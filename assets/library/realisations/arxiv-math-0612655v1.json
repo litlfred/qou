@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Butruille's Theorem 1.** Each homogeneous strict nearly Kähler 6-manifold is a finite quotient\nof `S³ × S³`, `S⁶`, `ℂP³` or the flag manifold, and the invariant structure of each model is unique\nup to homothety."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:homogeneous-nearly-kahler-six-manifolds",
+       "title": "Proof: The homogeneous nearly Kähler six-manifolds",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-standard-model/#prf:homogeneous-nearly-kahler-six-manifolds"
+      },
+      {
+       "label": "prop:homogeneous-nearly-kahler-six-manifolds",
+       "title": "The homogeneous nearly Kähler six-manifolds",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds.ts",
+       "how": "formalises",
+       "href": "en/meqou-standard-model/#prop:homogeneous-nearly-kahler-six-manifolds"
+      }
+     ]
     }
    ],
    "pages": "1-4",
@@ -239,8 +256,14 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/meqou-standard-model/eightfold-way",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/eightfold-way"
+    }
+   ]
   }
  },
  "source": {

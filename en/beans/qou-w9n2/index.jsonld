@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-w9n2",
   "dcterms:title": "Settle conj:proton-borromean-assembly: Proton Borromean mass assembly",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:43:55Z",
-  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T17:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtg3/",
     "dcterms:identifier": "qou-dtg3",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w9n2--settle-conjproton-borromean-assembly-proton-borrom.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/proton-borromean-assembly.ts` (conj:proton-borromean-assembly, \"Proton Borromean mass assembly\"). Lean carrier: `QOU.AppendixQValues.ProtonBorromeanAssembly`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/proton-borromean-assembly.ts` (conj:proton-borromean-assembly, \"Proton Borromean mass assembly\"). Lean carrier: `QOU.AppendixQValues.ProtonBorromeanAssembly`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n\n## 2027-01-01 claimed (thread \"Derive the missing strong binding\", epic qou-dtg3 drain)\n\nClaimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd) on the coordinator's hand-off. Plan: prove, refute or sort under the owner ruling of 2027-01-01 (relabelling rule, PR #22398). Real open questions stay conjectures; a math PR waits on the owner's tap.\n\n\n## 2027-01-01 relabelled (owner card tap 17:48:30Z, \"Yes, sort all three\")\n\nPR https://github.com/litlfred/qou/pull/22527 relabels the block under the 2027-01-01 rule (5zjp: remark marked as a reading; v0gn: definition, spacing named as a choice; w9n2: definition of the q0 calibration). No number changes. Close this bean when the PR lands: with the block no longer a conjecture, its goal (settle it) is met."
 }

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:block-determinants-see-only-the-writhe</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-block-determinants-see-only-the-writhe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:block-determinants-see-only-the-writhe",
+  "kind": "proposition",
+  "title": "The determinant of a braid on a Hecke block depends only on its writhe",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-full-twist-two-row-isospin",
+    "papers/meqou-standard-model/blocks/prop-vertex-words-carry-no-strand-sign",
+    "papers/meqou-standard-model/blocks/prop-content-scaling-correspondence"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-block-determinants-see-only-the-writhe"
+  ],
+  "cites": [
+    "references/ram1997"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "determinant",
+    "writhe",
+    "isospin"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinTwistWrithe.seminormal_det_word_pow",
+  "text": "block-determinants-see-only-the-writhe.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-block-determinants-see-only-the-writhe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:block-determinants-see-only-the-writhe</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-block-determinants-see-only-the-writhe</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:block-determinants-see-only-the-writhe">en/meqou-standard-model/#prop:block-determinants-see-only-the-writhe</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The determinant of a braid on a Hecke block depends only on its writhe.</strong> <em>Let <code class="language-math math-inline">K</code> be a field, let <code class="language-math math-inline">q \in K</code> be non-zero and not a root of unity, and <code class="language-math math-inline">N \ge 2</code>. For a braid word <code class="language-math math-inline">w</code> on <code class="language-math math-inline">N</code> strands let <code class="language-math math-inline">e(w)</code> be its writhe, the number of letters <code class="language-math math-inline">\sigma_i</code> minus the number of letters <code class="language-math math-inline">\sigma_i^{-1}</code>.</em></p>
+<p><em>(a) Let <code class="language-math math-inline">\chi</code> be a multiplicative map, <code class="language-math math-inline">\chi(1) = 1</code>, from the Hecke algebra <code class="language-math math-inline">H_N(q)</code> to a commutative monoid. Then <code class="language-math math-inline">\chi(\sigma_i)</code> is the same unit <code class="language-math math-inline">a</code> for all <code class="language-math math-inline">i</code>, and <code class="language-math math-inline">\chi(w) = a^{e(w)}</code> for every braid word <code class="language-math math-inline">w</code>.</em></p>
+<p><em>(b) Let <code class="language-math math-inline">S_\lambda</code> be the seminormal module of a shape <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">N</code> boxes, <code class="language-math math-inline">f_\lambda</code> its dimension and <code class="language-math math-inline">c(\lambda)</code> its content sum. Then for every braid word <code class="language-math math-inline">w</code></em></p>
+<pre><code class="language-math math-display">  \det(w \mid S_\lambda)^{N(N-1)} \;=\; q^{\,2\,c(\lambda)\,f_\lambda\,e(w)} .</code></pre>
+<p><em>(c) If <code class="language-math math-inline">\lambda</code> has at most two rows and <code class="language-math math-inline">T</code> is half the difference of their lengths, the exponent of <code class="language-math math-inline">q</code> per letter and per dimension is</em></p>
+<pre><code class="language-math math-display">  \frac{2\,c(\lambda)}{N(N-1)} \;=\; \frac{2\,T(T+1)}{N(N-1)} + \frac{N-4}{2(N-1)} .</code></pre>
+<p>In <a href="../../../../../en/meqou-standard-model/#prop:vertex-words-carry-no-strand-sign">the proposition on vertex words</a> it is assumed that all crossings <code class="language-math math-inline">\sigma_i</code> have the same value. For a map that respects the braid relations this is not an extra assumption: the proof of (a) uses only these relations and that each <code class="language-math math-inline">\sigma_i</code> is a unit. So no such map to a commutative monoid can tell two positive crossings apart. For a word of photon vertices <code class="language-math math-inline">e(w) = 0</code>, so its determinant on every block is <code class="language-math math-inline">1</code>.</p>
+<p><em>Reading.</em> Let <code class="language-math math-inline">q</code> be real, positive and not <code class="language-math math-inline">1</code>. Suppose that an energy is read from <code class="language-math math-inline">\log\lvert\det\rvert</code> per dimension of a block, in units of <code class="language-math math-inline">\log q</code>. By (c) a word of writhe <code class="language-math math-inline">e</code> then has an isospin term with the coefficient <code class="language-math math-inline">2e/(N(N-1))</code> in front of <code class="language-math math-inline">T(T+1)</code>. For <a href="../../../../../en/meqou-standard-model/#prop:full-twist-two-row-isospin">the full twist</a> <code class="language-math math-inline">e = N(N-1)</code>, and the coefficient is <code class="language-math math-inline">2</code> for every number of strands. For <code class="language-math math-inline">A \ge 2</code> nucleons with <code class="language-math math-inline">N = 3A</code> strands that are joined in a chain by <code class="language-math math-inline">A - 1</code> positive crossings, and with cores of writhe <code class="language-math math-inline">0</code>, the coefficient is <code class="language-math math-inline">\frac{2(A-1)}{3A(3A-1)}</code>. It lies between <code class="language-math math-inline">\frac{1}{9A}</code> and <code class="language-math math-inline">\frac{2}{9A}</code>, so it falls like <code class="language-math math-inline">1/A</code>, as the symmetry energy of a nucleus does. If the nucleons are joined by photon vertices, this term is zero. The proposition does not say which word a nucleus has, or that its energy is a determinant.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/block-determinants-see-only-the-writhe.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/block-determinants-see-only-the-writhe.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:block-determinants-see-only-the-writhe</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The determinant of a braid on a Hecke block depends only on its writhe</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-full-twist-two-row-isospin</li><li>papers/meqou-standard-model/blocks/prop-vertex-words-carry-no-strand-sign</li><li>papers/meqou-standard-model/blocks/prop-content-scaling-correspondence</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-block-determinants-see-only-the-writhe</dd>
+<dt>cites</dt><dd>references/ram1997</dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>determinant</li><li>writhe</li><li>isospin</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.IsospinTwistWrithe.seminormal_det_word_pow</dd>
+<dt>text</dt><dd>block-determinants-see-only-the-writhe.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

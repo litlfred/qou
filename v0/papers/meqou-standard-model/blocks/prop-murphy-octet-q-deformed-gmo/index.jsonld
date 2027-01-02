@@ -15,7 +15,7 @@
   "title": "For the weighted Murphy operator the time orientation fixes the signs of the octet defect and of the Λ–Σ⁰ gap",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-baryon-octet-decomposition",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold"
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels"
   ],
   "cites": [
     "references/jimbo1986",

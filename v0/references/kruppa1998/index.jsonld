@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kruppa1998",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Calculation of the continuum level density",
+  "dcterms:creator": [
+    "Kruppa, A.T."
+  ],
+  "dcterms:issued": "1998",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "431",
+  "bibo:issue": "3-4",
+  "bibo:pages": "237-241",
+  "bibo:doi": "10.1016/s0370-2693(98)00573-5"
+}

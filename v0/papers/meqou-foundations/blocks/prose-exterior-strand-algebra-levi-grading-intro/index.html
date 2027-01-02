@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:exterior-strand-algebra-levi-grading-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-exterior-strand-algebra-levi-grading-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:exterior-strand-algebra-levi-grading-intro",
+  "kind": "prose",
+  "title": "Exterior strand algebra, Levi gradings, and split-bundle invariance",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique",
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
+    "papers/meqou-foundations/blocks/prop-even-exterior-z16-neutral-singlet",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign",
+    "papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor",
+    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm",
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free"
+  ],
+  "tags": [
+    "exterior-algebra",
+    "levi-grading",
+    "split-bundle",
+    "ring-first"
+  ],
+  "text": "exterior-strand-algebra-levi-grading-intro.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prose-exterior-strand-algebra-levi-grading-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:exterior-strand-algebra-levi-grading-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prose-exterior-strand-algebra-levi-grading-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prose:exterior-strand-algebra-levi-grading-intro">en/meqou-foundations/#prose:exterior-strand-algebra-levi-grading-intro</a>.</p>
+<section class="fa-node-text">
+<p>An <code class="language-math math-inline">n</code>-strand bundle <code class="language-math math-inline">R^n</code> over a commutative ring <code class="language-math math-inline">R</code> carries an exterior algebra <code class="language-math math-inline">\Lambda^{\bullet} R^n = \Lambda^{\mathrm{even}} R^n \oplus \Lambda^{\mathrm{odd}} R^n</code> together with complement duality <code class="language-math math-inline">S \mapsto S^c</code> on strand subsets. The propositions below establish the purely algebraic and geometric properties of this exterior strand algebra, its split strand bundles <code class="language-math math-inline">(p, r)</code>, its trace-zero <strong>Levi gradings</strong>, and its invariant bilinear forms over an arbitrary commutative ring, independent of any physical species identification. Downstream chapters and annexes specialize these results to concrete physical models.</p>
+<ul>
+<li><strong>Chirality and split-bundle counting:</strong> <a href="../../../../../en/meqou-foundations/#prop:odd-rank-exterior-chirality">odd rank forces exterior chirality</a>, <a href="../../../../../en/meqou-foundations/#prop:split-bundle-five-unique">five strands with one non-self-conjugate and one self-conjugate non-abelian block force <code class="language-math math-inline">(3, 2)</code></a>, and <a href="../../../../../en/meqou-foundations/#prop:exclusion-channel-exterior-square">the exclusion channel selects the exterior square <code class="language-math math-inline">\Lambda^2 R^5</code></a>.</li>
+<li><strong>Cubic balance and mod-<code class="language-math math-inline">16</code> count:</strong> <a href="../../../../../en/meqou-foundations/#prop:levi-grading-fermat-cubic">the rational Levi-grading cubic reduces to Fermat's cubic</a>, <a href="../../../../../en/meqou-foundations/#prop:even-exterior-z16-neutral-singlet">the <code class="language-math math-inline">\mathbb{Z}/16</code> residue of <code class="language-math math-inline">\Lambda^{\mathrm{even}} R^5</code> vanishes only with the neutral singlet <code class="language-math math-inline">\Lambda^0</code></a>, and <a href="../../../../../en/meqou-foundations/#prop:unit-tangent-lift-blind-to-levi-sign">unit-tangent lifts are blind to the Levi-grading sign</a>.</li>
+<li><strong>Braid trading, bilinear invariance, and scale-free split norm ratio:</strong> <a href="../../../../../en/meqou-foundations/#prop:split-bundle-label-trading-one-factor">label-trading braids force a common eigenvalue pair across both bundle blocks</a>, <a href="../../../../../en/meqou-foundations/#prop:split-bundle-cross-symmetry-single-norm">a single cross-block permutation collapses the trace-zero bilinear form to one norm</a>, <a href="../../../../../en/meqou-foundations/#prop:split-bundle-reflection-single-norm">the same cross-block symmetry with reflection invariance collapses the full <code class="language-math math-inline">R^5</code> form to one norm</a>, and <a href="../../../../../en/meqou-foundations/#prop:two-stage-split-norm-ratio-scale-free">the two-stage split norm ratio eliminates the upper scale and unified norm</a>.</li>
+</ul>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/exterior-strand-algebra-levi-grading-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/exterior-strand-algebra-levi-grading-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:exterior-strand-algebra-levi-grading-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Exterior strand algebra, Levi gradings, and split-bundle invariance</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality</li><li>papers/meqou-foundations/blocks/prop-split-bundle-five-unique</li><li>papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square</li><li>papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic</li><li>papers/meqou-foundations/blocks/prop-even-exterior-z16-neutral-singlet</li><li>papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign</li><li>papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor</li><li>papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm</li><li>papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm</li><li>papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free</li></ul></dd>
+<dt>tags</dt><dd><ul><li>exterior-algebra</li><li>levi-grading</li><li>split-bundle</li><li>ring-first</li></ul></dd>
+<dt>text</dt><dd>exterior-strand-algebra-levi-grading-intro.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

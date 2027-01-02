@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:three-strands-turn-by-every-angle</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-three-strands-turn-by-every-angle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:three-strands-turn-by-every-angle",
+  "kind": "proof",
+  "title": "The square of the commutator is a negative number on the two-dimensional representation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-normal-form"
+  ],
+  "leanRef": "qou:QOU.QBeta.EigenphaseAnyAngle.turn_quadratic",
+  "text": "three-strands-turn-by-every-angle-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prf-three-strands-turn-by-every-angle/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:three-strands-turn-by-every-angle</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prf-three-strands-turn-by-every-angle</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prf:three-strands-turn-by-every-angle">en/speculative-open-problems/#prf:three-strands-turn-by-every-angle</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The square of the commutator is a negative number on the two-dimensional representation.</strong> The reason is a familiar one. An operator whose square is a negative number <code class="language-math math-inline">-m</code> acts like <code class="language-math math-inline">\sqrt m</code> times the imaginary unit, and <code class="language-math math-inline">1 + sK + tK^2</code> is then a complex number of absolute value <code class="language-math math-inline">1</code> written out in <code class="language-math math-inline">K</code>. The commutator of the two crossings is such an operator.</p>
+<p><em>Item 1.</em> Write <code class="language-math math-inline">a = \sigma_0</code>, <code class="language-math math-inline">b = \sigma_1</code>. Expanding the square gives</p>
+<pre><code class="language-math math-display">  K^2 = (ab)^2 + (ba)^2 - ab^2a - ba^2b .</code></pre>
+<p>The braid relation <code class="language-math math-inline">aba = bab</code> and the quadratic relations reduce each term: <code class="language-math math-inline">(ab)^2 = h\,aba + ba</code>, <code class="language-math math-inline">(ba)^2 = h\,aba + ab</code>, <code class="language-math math-inline">ab^2a = h\,aba + ha + 1</code> and <code class="language-math math-inline">ba^2b = h\,aba + hb + 1</code>. The words of length three cancel, and the stated form of <code class="language-math math-inline">K^2</code> remains. Multiply it by <code class="language-math math-inline">K</code> and reduce in the same way. The words of length three cancel again, and what is left is <code class="language-math math-inline">-(h^2 + 3)(ab - ba)</code>. On <code class="language-math math-inline">V_{(2,1)}</code> the element <code class="language-math math-inline">K^2 + m = ab + ba - h(a+b) + h^2 + 1</code> acts as zero; this is checked on the two-by-two matrices of <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>.</p>
+<p><em>Item 2.</em> From <code class="language-math math-inline">K^3 = -mK</code> also <code class="language-math math-inline">K^4 = -mK^2</code>, so the product of <code class="language-math math-inline">1 + sK + tK^2</code> and <code class="language-math math-inline">1 + s'K + t'K^2</code> is again of this form. Its coefficients are <code class="language-math math-inline">s'' = s(1 - mt') + (1 - mt)s'</code> and <code class="language-math math-inline">t'' = t + t' + ss' - mtt'</code>, which is the addition law for <code class="language-math math-inline">c = 1 - mt</code>. The product is a turn again: with <code class="language-math math-inline">P = s^2 - 2t + mt^2</code>, and <code class="language-math math-inline">P'</code>, <code class="language-math math-inline">P''</code> formed in the same way, <code class="language-math math-inline">P'' = P + P' + mPP'</code>, so <code class="language-math math-inline">P''</code> vanishes when <code class="language-math math-inline">P</code> and <code class="language-math math-inline">P'</code> do. The condition <code class="language-math math-inline">s^2 = 2t - mt^2</code> is the same as <code class="language-math math-inline">c^2 + ms^2 = 1</code> when <code class="language-math math-inline">m</code> is not a zero divisor, because <code class="language-math math-inline">1 - c^2 = m(2t - mt^2)</code>. For <code class="language-math math-inline">s' = -s</code> and <code class="language-math math-inline">t' = t</code> the addition law gives <code class="language-math math-inline">s'' = 0</code> and <code class="language-math math-inline">t'' = 2t - s^2 - mt^2 = 0</code>, so the product is <code class="language-math math-inline">1</code>. For the quadratic equation, <code class="language-math math-inline">T^2</code> has coefficients <code class="language-math math-inline">2sc</code> and <code class="language-math math-inline">2t + s^2 - mt^2</code>. Since <code class="language-math math-inline">s^2 - mt^2 = 2t - 2mt^2 = 2tc</code>, collecting terms gives <code class="language-math math-inline">T^2 - 2cT + 1 = 2t\,(K^2 + m)</code>. By item 1, <code class="language-math math-inline">(K^2 + m)K = 0</code>, and <code class="language-math math-inline">K^2 + m</code> is already zero on <code class="language-math math-inline">V_{(2,1)}</code>. The trace on <code class="language-math math-inline">V_{(2,1)}</code> is <code class="language-math math-inline">2</code> on <code class="language-math math-inline">1</code>, <code class="language-math math-inline">h</code> on each crossing and <code class="language-math math-inline">-1</code> on <code class="language-math math-inline">ab</code> and <code class="language-math math-inline">ba</code>. So <code class="language-math math-inline">K</code> has trace <code class="language-math math-inline">0</code>, <code class="language-math math-inline">K^2</code> has trace <code class="language-math math-inline">-2m</code>, and <code class="language-math math-inline">T</code> has trace <code class="language-math math-inline">2 - 2mt = 2c</code>.</p>
+<p><em>Item 3.</em> Put <code class="language-math math-inline">s = 2u/(1 + mu^2)</code> and <code class="language-math math-inline">t = 2u^2/(1 + mu^2)</code>. Then <code class="language-math math-inline">2t - mt^2 = 4u^2/(1 + mu^2)^2 = s^2</code>.</p>
+<p><em>Item 4.</em> For real <code class="language-math math-inline">q \ne 0</code> the number <code class="language-math math-inline">m = h^2 + 3</code> is positive, so <code class="language-math math-inline">\sqrt m</code> exists. With <code class="language-math math-inline">s = \sin\theta/\sqrt m</code> and <code class="language-math math-inline">t = (1 - \cos\theta)/m</code> one finds <code class="language-math math-inline">2t - mt^2 = (1 - \cos^2\theta)/m = s^2</code> and <code class="language-math math-inline">1 - mt = \cos\theta</code>. By item 2 the turn has trace <code class="language-math math-inline">2\cos\theta</code> on <code class="language-math math-inline">V_{(2,1)}</code> and satisfies <code class="language-math math-inline">T^2 - 2\cos\theta\,T + 1 = 0</code>. The Cayley–Hamilton identity <code class="language-math math-inline">T^2 - 2\cos\theta\,T + \det T = 0</code> then gives <code class="language-math math-inline">\det T = 1</code>. So the characteristic polynomial is <code class="language-math math-inline">x^2 - 2x\cos\theta + 1</code>, whose roots are <code class="language-math math-inline">e^{i\theta}</code> and <code class="language-math math-inline">e^{-i\theta}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/three-strands-turn-by-every-angle-proof.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/three-strands-turn-by-every-angle-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:three-strands-turn-by-every-angle</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>The square of the commutator is a negative number on the two-dimensional representation</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-hecke-normal-form</dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.EigenphaseAnyAngle.turn_quadratic</dd>
+<dt>text</dt><dd>three-strands-turn-by-every-angle-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

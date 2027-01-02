@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:surreal-limit-transfer</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-surreal-limit-transfer",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:surreal-limit-transfer",
+  "kind": "proposition",
+  "title": "Surreal limit transfer: limits as standard-part equalities via an $\\omega$-evaluation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
+    "papers/meqou-annexes/blocks/rem-st-is-median-resummation"
+  ],
+  "cites": [
+    "references/berarducci-mantova2019",
+    "references/robinson1966",
+    "references/berarducci-mantova2018",
+    "references/conway1976",
+    "references/ehrlich2012",
+    "references/ehrlich2001",
+    "references/alling1987",
+    "references/chang-keisler1990",
+    "references/goldblatt1998"
+  ],
+  "tags": [
+    "archimedean-bridge",
+    "surreal-numbers",
+    "standard-part",
+    "nonstandard-analysis",
+    "limits",
+    "inequality-to-equality",
+    "archimedean",
+    "cited-theorem"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.SurrealLimitTransfer",
+  "text": "surreal-limit-transfer.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prop-surreal-limit-transfer/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:surreal-limit-transfer</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prop-surreal-limit-transfer</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prop:surreal-limit-transfer">en/meqou-annexes/#prop:surreal-limit-transfer</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition D.37</span> <strong>Surreal limit transfer: limits as standard-part equalities via an <code class="language-math math-inline">\omega</code>-evaluation.</strong> <strong>Proposition (archimedean specialisation).</strong> There is an <code class="language-math math-inline">\omega</code>-evaluation
+<code class="language-math math-inline">\mathrm{ev}_\omega : \mathbb{R}^{\mathbb{N}} \to \mathbf{No}</code> of real
+sequences, sending constants to their embedded reals, respecting
+pointwise addition and multiplication, transferring eventual pointwise
+domination to the surreal order, and evaluating every convergent
+sequence infinitesimally close to its limit:</p>
+<pre><code class="language-math math-display">  a_n \to L
+  \quad\Longrightarrow\quad
+  \mathrm{ev}_\omega(a) - L \in \mathfrak{m},
+  \qquad
+  \mathrm{st}\bigl(\mathrm{ev}_\omega(a)\bigr) = L .</code></pre>
+<p>Here <code class="language-math math-inline">\mathfrak{m}</code> is the infinitesimal ideal of the finite valuation
+ring (<a href="../../../../../en/meqou-annexes/#rem:valuation-ring-finite-surreals">valuation ring of finite surreals</a>)
+and <code class="language-math math-inline">\mathrm{st}</code> the <a href="../../../../../en/meqou-foundations/index.html#def:surreal-standard-part-functor">standard-part map</a>.</p>
+<p><strong>Proof (cited).</strong> Let <code class="language-math math-inline">\mathcal{U}</code> be a non-principal ultrafilter on <code class="language-math math-inline">\mathbb{N}</code> and <code class="language-math math-inline">{}^*\mathbb{R} = \mathbb{R}^{\mathbb{N}}/\mathcal{U}</code> the ultrapower, with <code class="language-math math-inline">[a]</code> the class of a sequence <code class="language-math math-inline">a</code>. By Łoś's theorem <code class="language-math math-inline">{}^*\mathbb{R}</code> is a real-closed ordered field containing <code class="language-math math-inline">\mathbb{R}</code> as the classes of constant sequences <span class="cite" data-keys="robinson1966 goldblatt1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/robinson1966/">Robinson 1966</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goldblatt1998/">Goldblatt 1998</a>]</span>. The map <code class="language-math math-inline">a \mapsto [a]</code> respects pointwise addition and multiplication. If <code class="language-math math-inline">a_n \le b_n</code> for all <code class="language-math math-inline">n \ge N</code>, the set of such <code class="language-math math-inline">n</code> is cofinite, so it lies in <code class="language-math math-inline">\mathcal{U}</code> and <code class="language-math math-inline">[a] \le [b]</code>. If <code class="language-math math-inline">a_n \to L</code>, then for every real <code class="language-math math-inline">r > 0</code> the set <code class="language-math math-inline">\{n : |a_n - L| &#x3C; r\}</code> is cofinite, so <code class="language-math math-inline">|[a] - L| &#x3C; r</code>; thus <code class="language-math math-inline">[a] - L</code> is infinitesimal.</p>
+<p>It remains to embed <code class="language-math math-inline">{}^*\mathbb{R}</code> into <code class="language-math math-inline">\mathbf{No}</code> <strong>over <code class="language-math math-inline">\mathbb{R}</code></strong>, so that constants go to their embedded reals. Ehrlich's theorem that every real-closed ordered field is isomorphic to an initial subfield of <code class="language-math math-inline">\mathbf{No}</code> <span class="cite" data-keys="ehrlich2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ehrlich2001/">Ehrlich 2001</a>, p. 1253]</span> gives some embedding, but not necessarily one fixing <code class="language-math math-inline">\mathbb{R}</code>: an archimedean real-closed subfield of <code class="language-math math-inline">\mathbf{No}</code> need not be <code class="language-math math-inline">\mathbb{R}</code> (for example the real closure of <code class="language-math math-inline">\mathbb{Q}(\pi + \varepsilon)</code>). The over-<code class="language-math math-inline">\mathbb{R}</code> embedding comes from saturation:</p>
+<ol>
+<li><code class="language-math math-inline">\mathbf{No}</code> is an <code class="language-math math-inline">\eta_{\mathrm{On}}</code>-ordered real-closed field: for any sets <code class="language-math math-inline">L &#x3C; R</code> of surreals there is an <code class="language-math math-inline">x</code> with <code class="language-math math-inline">L &#x3C; x &#x3C; R</code> <span class="cite" data-keys="conway1976 alling1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/alling1987/">Alling 1987</a>]</span>. By Tarski's quantifier elimination for real-closed fields, a 1-type over a set <code class="language-math math-inline">A</code> is determined by the cut it makes in the real closure of <code class="language-math math-inline">A</code>, so <code class="language-math math-inline">\mathbf{No}</code> is <code class="language-math math-inline">\kappa</code>-saturated for every cardinal <code class="language-math math-inline">\kappa</code>.</li>
+<li>The theory of real-closed fields is model complete, so <code class="language-math math-inline">\mathbb{R} \preceq \mathbf{No}</code> and <code class="language-math math-inline">\mathbb{R} \preceq {}^*\mathbb{R}</code>; hence <code class="language-math math-inline">{}^*\mathbb{R}</code> and <code class="language-math math-inline">\mathbf{No}</code> satisfy the same sentences with parameters from <code class="language-math math-inline">\mathbb{R}</code>.</li>
+<li>A <code class="language-math math-inline">\kappa^+</code>-saturated model elementarily embeds, over any parameter set of size at most <code class="language-math math-inline">\kappa</code>, every model of size at most <code class="language-math math-inline">\kappa</code> of its theory with those parameters <span class="cite" data-keys="chang-keisler1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/chang-keisler1990/">Chang and Keisler 1990</a>, §5.1]</span>. With <code class="language-math math-inline">\kappa = 2^{\aleph_0}</code> this gives an elementary embedding <code class="language-math math-inline">\iota : {}^*\mathbb{R} \to \mathbf{No}</code> fixing <code class="language-math math-inline">\mathbb{R}</code> pointwise.</li>
+</ol>
+<p>An ordered-field embedding over <code class="language-math math-inline">\mathbb{R}</code> keeps order and infinitesimals, so <code class="language-math math-inline">\mathrm{ev}_\omega := \iota \circ [\,\cdot\,]</code> has every listed property, including <code class="language-math math-inline">\mathrm{ev}_\omega(r, r, \ldots) = r</code>. <code class="language-math math-inline">\square</code></p>
+<p>This is the block-level home for the "move analytic <code class="language-math math-inline">\to</code> surreal"
+operation: an analytic <em>limit statement</em> becomes a surreal
+<em>equality up to an infinitesimal</em> — and, after <code class="language-math math-inline">\mathrm{st}</code>, an exact
+equality. Two consequences follow:</p>
+<ol>
+<li><em>Limits are computed by</em> <code class="language-math math-inline">\mathrm{st} \circ \mathrm{ev}_\omega</code>.</li>
+<li><em>Limit comparison</em>: if <code class="language-math math-inline">a_n \le b_n</code> eventually and both converge,
+then <code class="language-math math-inline">\lim a_n \le \lim b_n</code>.
+The eventual inequality is
+transferred to a single surreal inequality at <code class="language-math math-inline">\omega</code> and the
+archimedean conclusion recovered by the proved monotonicity of
+<code class="language-math math-inline">\mathrm{st}</code>. The classical strict-inequality collapse is visible
+structurally: <code class="language-math math-inline">\mathrm{ev}_\omega(a) &#x3C; \mathrm{ev}_\omega(b)</code> is
+compatible with equal standard parts, so only <code class="language-math math-inline">\le</code> survives the
+wall.</li>
+</ol>
+<p><strong>Scope</strong></p>
+<p>The evaluation is not canonical: it depends on the ultrafilter and
+on the embedding. The Berarducci–Mantova interpretation of
+transseries as germs of surreal functions <span class="cite" data-keys="berarducci-mantova2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/berarducci-mantova2019/">Berarducci and Mantova 2019</a>]</span> supplies a
+canonical one for the definable-germ class (evaluation of the germ at
+<code class="language-math math-inline">\omega</code>). Neither construction is available from the axiomatised
+surreal-field interface alone, so on that interface the properties
+are carried as a hypothesis; the proposition is that <code class="language-math math-inline">\mathbf{No}</code>
+satisfies it.</p>
+<p><strong>Relation to resummation</strong></p>
+<p>For a <em>convergent</em> sequence, <code class="language-math math-inline">\mathrm{st} \circ \mathrm{ev}_\omega</code> is
+ordinary summation. For a <em>divergent Gevrey-1</em> asymptotic series the
+same composite, applied to the Berarducci–Mantova evaluation of the
+associated transseries, is the median resummation — the identification
+recorded in <a href="../../../../../en/meqou-annexes/#rem:st-is-median-resummation">st is median resummation</a>.
+The proposition is therefore the convergent-sector base case of the
+resummation dictionary: it fixes the normalisation that any
+median-resummation extension must restrict to.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/surreal-limit-transfer.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/surreal-limit-transfer.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:surreal-limit-transfer</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Surreal limit transfer: limits as standard-part equalities via an $\omega$-evaluation</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-surreal-standard-part-functor</li><li>papers/meqou-annexes/blocks/rem-st-is-median-resummation</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/berarducci-mantova2019</li><li>references/robinson1966</li><li>references/berarducci-mantova2018</li><li>references/conway1976</li><li>references/ehrlich2012</li><li>references/ehrlich2001</li><li>references/alling1987</li><li>references/chang-keisler1990</li><li>references/goldblatt1998</li></ul></dd>
+<dt>tags</dt><dd><ul><li>archimedean-bridge</li><li>surreal-numbers</li><li>standard-part</li><li>nonstandard-analysis</li><li>limits</li><li>inequality-to-equality</li><li>archimedean</li><li>cited-theorem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AppendixSurreals.SurrealLimitTransfer</dd>
+<dt>text</dt><dd>surreal-limit-transfer.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:groupoid-hecke-realization</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:groupoid-hecke-realization",
+  "kind": "conjecture",
+  "title": "Faithful Hecke realization of the gauge action groupoid",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
+  ],
+  "cites": [
+    "references/long1986",
+    "references/bigelow2005-iwahori-hecke",
+    "references/maria-queffelec2025-hecke",
+    "references/krammer2002",
+    "references/bigelow2001",
+    "references/bharathram-birman-brendle2026-burau4"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "braid-groupoid",
+    "faithfulness",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeHeckeRealization",
+  "text": "groupoid-hecke-realization.md",
+  "leanSource": "groupoid-hecke-realization.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/conj-groupoid-hecke-realization/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:groupoid-hecke-realization</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/conj-groupoid-hecke-realization</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#conj:groupoid-hecke-realization">en/meqou-foundations/#conj:groupoid-hecke-realization</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Faithful Hecke realization of the gauge action groupoid.</strong> Let <code class="language-math math-inline">q</code> be transcendental over <code class="language-math math-inline">\mathbb{Q}</code>, and let <code class="language-math math-inline">H_n(q)</code> be the Hecke algebra over <code class="language-math math-inline">\mathbb{Q}(q)</code>. Let <code class="language-math math-inline">\mathbf{G}</code> be a <a href="../../../../../en/meqou-foundations/#def:gauge-action-groupoid">gauge action groupoid</a> in which the gauge automorphisms of an <code class="language-math math-inline">n</code>-strand state form the braid group <code class="language-math math-inline">B_n</code>. The conjecture is that this gauge symmetry realises faithfully inside the Hecke algebra: for every topological state <code class="language-math math-inline">X</code> on <code class="language-math math-inline">n</code> strands the quotient map of <code class="language-math math-inline">B_n</code> gives an injective monoid homomorphism</p>
+<pre><code class="language-math math-display">  \Phi_X \colon \mathrm{End}_{\mathbf{G}}(X) \longrightarrow H_n(q)</code></pre>
+<p>from the gauge automorphisms of <code class="language-math math-inline">X</code> into the multiplicative monoid of <code class="language-math math-inline">H_n(q)</code>.</p>
+<p>The surjective part of this picture is standard and is not the conjectural content: the <a class="refterm" href="../../../../../en/meqou-foundations/#term-braid-group">braid group</a> <code class="language-math math-inline">B_n</code> maps onto <code class="language-math math-inline">H_n(q)</code> by imposing the Hecke relation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> on the braid generators, as recorded in <a href="../../../../../en/meqou-foundations/#rem:hecke-algebra-from-braiding">the Hecke-algebra-from-braiding remark</a>. The conjectural content is <em>faithfulness on gauge automorphisms</em>: the Hecke relation is a quotient, and a quotient can collapse symmetry. The conjecture asserts that no gauge transformation of a state is collapsed: gauge equivalence computed in the Hecke image coincides with gauge equivalence computed in <code class="language-math math-inline">\mathbf{G}</code>, so that the Markov-trace evaluation of the derivation chain sees the full gauge structure rather than a proper quotient of it.</p>
+<p>Consequences, contingent on the conjecture: gauge invariance of an observable becomes equivalent to topological invariance of the corresponding Hecke class, and the generators of the gauge symmetry acquire the concrete matrix realisations (Hoefsmit) already used by the compute layer. Neither consequence is available unconditionally.</p>
+<p>Read through the canonical quotient, with the gauge automorphisms of an <code class="language-math math-inline">n</code>-strand state identified with <code class="language-math math-inline">B_n</code>, the conjecture is the faithfulness of the Iwahori--Hecke representation <code class="language-math math-inline">B_n \to H_n(q)^{\times}</code>. Its status in the literature is sharp. The reduced Burau representation is a summand of <code class="language-math math-inline">H_n(q)</code>, so Burau faithfulness gives Hecke faithfulness at generic <code class="language-math math-inline">q</code>: this covers <code class="language-math math-inline">n = 3</code> (Magnus--Peluso; <a href="../../../../../en/meqou-foundations/#prop:hecke-braid-three-faithful">proved here</a> from the kernel of <code class="language-math math-inline">B_3 \to \mathrm{SL}(2, \mathbb{Z})</code>) and <code class="language-math math-inline">n = 4</code> (Bharathram--Birman--Brendle, a 2026 preprint, arXiv:2607.05283 <span class="cite" data-keys="bharathram-birman-brendle2026-burau4">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bharathram-birman-brendle2026-burau4/">Bharathram et al. 2026</a>]</span>). Burau is unfaithful for <code class="language-math math-inline">n \ge 5</code>, and whether the full Hecke representation of <code class="language-math math-inline">B_n</code> is faithful for <code class="language-math math-inline">n \ge 5</code> is an open problem; for those <code class="language-math math-inline">n</code> the conjecture contains it <span class="cite" data-keys="bigelow2005-iwahori-hecke">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bigelow2005-iwahori-hecke/">Bigelow 2005</a>, Question 1]</span>. The Lawrence--Krammer representation, faithful for all <code class="language-math math-inline">n</code> <span class="cite" data-keys="bigelow2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bigelow2001/">Bigelow 2001</a>]</span>, does <strong>not</strong> support the conjecture: it factors through the Birman--Murakami--Wenzl algebra, not through <code class="language-math math-inline">H_n(q)</code>. The case <code class="language-math math-inline">n = 2</code> is proved exactly: on <code class="language-math math-inline">B_2 \cong \mathbb{Z}</code> the quotient is injective if and only if <code class="language-math math-inline">q</code> is not a root of unity (<a href="../../../../../en/meqou-foundations/#rem:hecke-image-of-braid-words-scope">braid-word image scope</a>). Faithfulness at generic <code class="language-math math-inline">q</code> does not imply faithfulness at a specialised value; for <code class="language-math math-inline">B_3</code> the faithful real specialisations of Burau are classified only partially.</p>
+<p><strong>What is left for five strands.</strong> The question concerns a single block of size <code class="language-math math-inline">5</code>. For <code class="language-math math-inline">n \ge 3</code> only central elements of <code class="language-math math-inline">B_n</code> commute with a normal subgroup that is not central. Long <span class="cite" data-keys="long1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/long1986/">Long 1986</a>]</span> observed the consequence: two normal subgroups that are not central meet in a subgroup that is not central. Their commutators lie in both, and a central commutator has exponent sum <code class="language-math math-inline">0</code>, so it is <code class="language-math math-inline">1</code>. If all were central, the two subgroups would commute. So a sum of finitely many representations of <code class="language-math math-inline">B_n</code> is faithful exactly when one summand is faithful modulo the centre, provided the sum is faithful on the centre. <code class="language-math math-inline">H_n(q)</code> is the sum of its blocks, one for each partition of <code class="language-math math-inline">n</code>, and the full twist acts on the block of <code class="language-math math-inline">(n)</code> by <code class="language-math math-inline">q^{n(n-1)}</code>, so the centre is seen.</p>
+<ul>
+<li>The block of <code class="language-math math-inline">(n-k, 1^k)</code> is the exterior power <code class="language-math math-inline">\Lambda^k</code> of the reduced Burau block, up to a power of <code class="language-math math-inline">q</code> for each crossing. For <code class="language-math math-inline">n \ge 5</code> Burau is not faithful. A braid in its kernel has exponent sum <code class="language-math math-inline">0</code>, by the determinant, so it is in the kernel of every hook. So these blocks are not faithful modulo the centre.</li>
+<li>The blocks of a partition and of its transpose are dual to each other up to the sign <code class="language-math math-inline">(-1)^{e}</code>, where <code class="language-math math-inline">e</code> is the exponent sum. They are faithful modulo the centre together.</li>
+<li>If the partition is a rectangle, <code class="language-math math-inline">n \ge 4</code>, its restriction to <code class="language-math math-inline">n-1</code> strands is a single block. So the braid <code class="language-math math-inline">A = \sigma_1 \cdots \sigma_{n-1}\sigma_{n-1} \cdots \sigma_1</code>, which is not central, acts as a power of <code class="language-math math-inline">q</code>, like the full twist. A product of powers of the two is in the kernel, and the block is not faithful modulo the centre.</li>
+</ul>
+<p>For <code class="language-math math-inline">n = 5</code> the partitions that are not hooks are <code class="language-math math-inline">(3,2)</code> and its transpose. So <code class="language-math math-inline">B_5 \to H_5(q)</code> is injective if and only if the block of <code class="language-math math-inline">(3,2)</code>, of size <code class="language-math math-inline">5</code>, is faithful; the full twist acts on it by <code class="language-math math-inline">q^4</code>, so the centre is seen there too. This block already occurs in the Temperley--Lieb algebra, so the maps from <code class="language-math math-inline">B_5</code> to the Hecke algebra and to the Temperley--Lieb algebra have the same kernel. For <code class="language-math math-inline">n = 6</code> two blocks are left, <code class="language-math math-inline">(4,2)</code> and <code class="language-math math-inline">(3,2,1)</code>, of sizes <code class="language-math math-inline">9</code> and <code class="language-math math-inline">16</code>. The full twist acts trivially on the second, which can be faithful only modulo the centre.</p>
+<p><strong>Why the rational numbers are named.</strong> With coefficients in <code class="language-math math-inline">\mathbb{F}_2[q^{\pm1}]</code> the map is not injective for <code class="language-math math-inline">n = 5</code>: Maria and Queffelec give a braid with <code class="language-math math-inline">186</code> crossings in the kernel <span class="cite" data-keys="maria-queffelec2025-hecke">[<a href="../../../../../en/folio-assistant-core/bibliography/references/maria-queffelec2025-hecke/">Maria and Queffelec 2025</a>, Thm. 22]</span>. Hence it is not injective for any <code class="language-math math-inline">n \ge 5</code> either. That braid is not in the kernel over <code class="language-math math-inline">\mathbb{Q}(q)</code>.</p>
+<p><strong>Why the braid groups are named.</strong> For an arbitrary groupoid the statement is false, already for reasons of size: for every monoid <code class="language-math math-inline">H</code> there is a groupoid with one object whose automorphism group has more elements than <code class="language-math math-inline">H</code>.</p>
+<p><strong>Why the quotient map is named.</strong> If any injective homomorphism <code class="language-math math-inline">B_n \to H_n(q)^\times</code> is allowed, the statement is weaker, and for <code class="language-math math-inline">n \ge 6</code> it holds over the field <code class="language-math math-inline">\mathbb{Q}(q)</code>. Krammer's representation is faithful on a free module of rank <code class="language-math math-inline">n(n-1)/2</code> over <code class="language-math math-inline">\mathbb{R}[t^{\pm1}]</code> when its other parameter is a real number in <code class="language-math math-inline">(0,1)</code> <span class="cite" data-keys="krammer2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/krammer2002/">Krammer 2002</a>, Thm. B]</span>. Take that number rational and rename <code class="language-math math-inline">t</code> to <code class="language-math math-inline">q</code>. The semisimple algebra <code class="language-math math-inline">H_n(q)</code> has a matrix block of size <code class="language-math math-inline">n(n-2)(n-4)/3</code>, for the partition <code class="language-math math-inline">(n-3,2,1)</code>, and this is at least <code class="language-math math-inline">n(n-1)/2</code> for <code class="language-math math-inline">n \ge 6</code>. Placing Krammer's matrices in that block, with <code class="language-math math-inline">1</code> in the other blocks, is an injective homomorphism. It is not the quotient map and says nothing about the trace.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/groupoid-hecke-realization.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/groupoid-hecke-realization.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:groupoid-hecke-realization</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Faithful Hecke realization of the gauge action groupoid</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-gauge-action-groupoid</li><li>papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/long1986</li><li>references/bigelow2005-iwahori-hecke</li><li>references/maria-queffelec2025-hecke</li><li>references/krammer2002</li><li>references/bigelow2001</li><li>references/bharathram-birman-brendle2026-burau4</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>braid-groupoid</li><li>faithfulness</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.GaugeHeckeRealization</dd>
+<dt>text</dt><dd>groupoid-hecke-realization.md</dd>
+<dt>leanSource</dt><dd>groupoid-hecke-realization.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -40,11 +40,51 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/def-q-hecke-eigensheaf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:q-hecke-eigensheaf</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/def-q-hecke-eigensheaf</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#def:q-hecke-eigensheaf">en/speculative-open-problems/#def:q-hecke-eigensheaf</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 7.12</span> <strong><code class="language-math math-inline">q</code>-Hecke eigensheaf.</strong> A <code class="language-math math-inline">q</code>-<code class="language-math math-inline">\mathcal{D}</code>-module <code class="language-math math-inline">\mathcal{M}</code> on <code class="language-math math-inline">\mathrm{Bun}_{G_q}(X)</code> is a <strong><dfn class="defterm" id="term-q-hecke-eigensheaf"><code class="language-math math-inline">q</code>-Hecke eigensheaf</dfn></strong> with eigenvalue <code class="language-math math-inline">\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)</code> if it admits functorial isomorphisms</p>
+<pre><code class="language-math math-display">  \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})
+  \simeq
+  \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x</code></pre>
+<p>for every closed point <code class="language-math math-inline">x \in X</code> and every dominant coweight <code class="language-math math-inline">\lambda</code>. Here, <code class="language-math math-inline">V_\lambda^{(q)}</code> is the irreducible representation of <code class="language-math math-inline">\check{G}_q</code> of highest weight <code class="language-math math-inline">\lambda</code>, and <code class="language-math math-inline">V_\lambda^{(q)}(\mathcal{L}_q)_x</code> is its fibre at <code class="language-math math-inline">x</code> under the <code class="language-math math-inline">q</code>-local system <code class="language-math math-inline">\mathcal{L}_q</code> (<a href="../../../../../en/speculative-open-problems/#def:q-local-system">q-local system</a>).</p>
+<p>These isomorphisms must be compatible with:</p>
+<ol>
+<li><strong>Tensor products</strong>: The isomorphism for <code class="language-math math-inline">\lambda + \mu</code> is the composition of the isomorphisms for <code class="language-math math-inline">\lambda</code> and <code class="language-math math-inline">\mu</code>, twisted by the braiding <code class="language-math math-inline">\sigma_q \colon V_\lambda^{(q)} \otimes V_\mu^{(q)} \to V_\mu^{(q)} \otimes V_\lambda^{(q)}</code>.</li>
+<li><strong>Factorisation</strong>: For distinct points <code class="language-math math-inline">x \neq y</code>, the Hecke operators commute up to a <code class="language-math math-inline">(q-1)</code>-correction: <code class="language-math math-inline">[\mathbf{T}_{x,\lambda}^{(q)}, \mathbf{T}_{y,\mu}^{(q)}] = O(q-1)</code>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>

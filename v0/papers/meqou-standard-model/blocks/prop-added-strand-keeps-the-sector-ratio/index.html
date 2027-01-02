@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:added-strand-keeps-the-sector-ratio</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-added-strand-keeps-the-sector-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:added-strand-keeps-the-sector-ratio",
+  "kind": "proposition",
+  "title": "A strand added on the right keeps the ratio of the two nucleon sectors",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-sector-labelled-mass",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin",
+    "papers/meqou-standard-model/blocks/prop-colour-factor-nucleon-blind"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-added-strand-keeps-the-sector-ratio"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "isospin",
+    "nucleon",
+    "partial-trace"
+  ],
+  "leanRef": "qou:QOU.QBeta.HydrogenFlavourSplit.left_ratio",
+  "text": "added-strand-keeps-the-sector-ratio.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-added-strand-keeps-the-sector-ratio/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:added-strand-keeps-the-sector-ratio</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-added-strand-keeps-the-sector-ratio</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:added-strand-keeps-the-sector-ratio">en/meqou-standard-model/#prop:added-strand-keeps-the-sector-ratio</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A strand added on the right keeps the ratio of the two nucleon sectors.</strong> <em>Let <code class="language-math math-inline">R</code> be a field and <code class="language-math math-inline">q \in R</code> with <code class="language-math math-inline">q \ne 0</code> and <code class="language-math math-inline">q^2 + 1 \ne 0</code>. Each strand has the basis <code class="language-math math-inline">d, u</code> with <code class="language-math math-inline">Kd = q\,d</code> and <code class="language-math math-inline">Ku = q^{-1}u</code>. Let <code class="language-math math-inline">\sigma_i</code> act on the strands <code class="language-math math-inline">i, i+1</code> by</em></p>
+<pre><code class="language-math math-display">  dd \mapsto q\,dd, \qquad uu \mapsto q\,uu, \qquad du \mapsto ud, \qquad ud \mapsto du + (q - q^{-1})\,ud .</code></pre>
+<p><em>Let <code class="language-math math-inline">w</code> be a braid word on four strands. Let <code class="language-math math-inline">\tau_{\mathfrak n}(w)</code> be the trace of <code class="language-math math-inline">K^{\otimes 4}w</code> over the basis states in which the first three strands hold two <code class="language-math math-inline">d</code> and one <code class="language-math math-inline">u</code>, and <code class="language-math math-inline">\tau_{\mathfrak p}(w)</code> the same with one <code class="language-math math-inline">d</code> and two <code class="language-math math-inline">u</code>. Then</em></p>
+<pre><code class="language-math math-display">  \tau_{\mathfrak n}(w) = q^2\,\tau_{\mathfrak p}(w) .</code></pre>
+<p>Three strands alone have <a href="../../../../../en/meqou-standard-model/#prop:colour-factor-nucleon-blind">the same ratio</a>, because <code class="language-math math-inline">K^{\otimes 3}</code> is <code class="language-math math-inline">q</code> on the neutron sector and <code class="language-math math-inline">q^{-1}</code> on the proton sector. So a strand on the right that carries the same action, summed over both of its states with the weight <code class="language-math math-inline">K</code>, leaves the ratio as it is, whatever braid joins it. It changes only the common factor.</p>
+<p>The sum over both states is needed. If the fourth strand is held in one state, for example in <code class="language-math math-inline">d</code> as <a href="../../../../../en/meqou-standard-model/#def:sector-labelled-mass">an electron on the line <code class="language-math math-inline">K = q</code></a> would be, the ratio is in general different. For <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^3\sigma_3^{-2}</code> the parts of <code class="language-math math-inline">\tau_{\mathfrak n} - q^2\tau_{\mathfrak p}</code> with the fourth strand in <code class="language-math math-inline">d</code> and in <code class="language-math math-inline">u</code> are not zero, and only their sum is.</p>
+<p>The side matters. If the three strands <code class="language-math math-inline">2, 3, 4</code> hold the nucleon and strand <code class="language-math math-inline">1</code> is added on the left with the same weight <code class="language-math math-inline">K</code>, the ratio is in general different. For the word <code class="language-math math-inline">w = (\sigma_3\sigma_2^{-1})^3(\sigma_1\sigma_2\sigma_3^2\sigma_2\sigma_1)^{-1}</code></p>
+<pre><code class="language-math math-display">  \tau_{\mathfrak p}(w) - q^{-2}\,\tau_{\mathfrak n}(w) = -\,\frac{(q^2-1)^2\,(q^2+1)\,\bigl(q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1\bigr)}{q^{12}} ,</code></pre>
+<p>which is of second order in <code class="language-math math-inline">q - 1</code> in characteristic zero. The reason is that the partial trace with <code class="language-math math-inline">K</code> respects the isospin action on the right of the nucleon, and on the left this needs the weight <code class="language-math math-inline">K^{-1}</code>. Which side an electron in hydrogen takes is not decided here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/added-strand-keeps-the-sector-ratio.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/added-strand-keeps-the-sector-ratio.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:added-strand-keeps-the-sector-ratio</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A strand added on the right keeps the ratio of the two nucleon sectors</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-sector-labelled-mass</li><li>papers/meqou-standard-model/blocks/def-nuclear-isospin</li><li>papers/meqou-standard-model/blocks/prop-colour-factor-nucleon-blind</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-added-strand-keeps-the-sector-ratio</dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>isospin</li><li>nucleon</li><li>partial-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.HydrogenFlavourSplit.left_ratio</dd>
+<dt>text</dt><dd>added-strand-keeps-the-sector-ratio.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

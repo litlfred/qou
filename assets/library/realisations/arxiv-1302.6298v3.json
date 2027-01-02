@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 222
+      "line": 239
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi",
      "description": {
       "layer": "L2",
-      "text": "**KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in\n`QuantumR.koy_gamma_eq_phi`."
+      "text": "**KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in\n`QuantumR.koy_gamma_eq_phi`. For all types `A` to `G` see `MathlibExt/QuantumCoordinate/GammaPhi.lean`; there the labels of the\ntwo words have different types, so the statement does not use this definition."
      },
      "usedBy": []
     },
@@ -128,12 +128,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 3,
+   "files": 10,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/QuantumCoordinate",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/QuantumCoordinate"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

@@ -25,7 +25,11 @@
   "title": "Open problems: deriving the $1.55 \\times 10^{-3}$ correction to the bare $1/\\alpha_{EM} = q[9]_q[10]_q$",
   "uses": [
     "papers/meqou-empirics/blocks/rem-em-coupling-chern-simons",
-    "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode"
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
   "tags": [
@@ -69,10 +73,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-alpha-em-derivation-open-problems</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:alpha-em-derivation-open-problems">en/meqou-empirics/#rem:alpha-em-derivation-open-problems</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 1.24</span> <strong>Open problems: deriving the <code class="language-math math-inline">1.55 \times 10^{-3}</code> correction to the bare <code class="language-math math-inline">1/\alpha_{EM} = q[9]_q[10]_q</code>.</strong> The bare singlet derivation (<a href="../../../../../en/meqou-standard-model/index.html#prop:em-coupling-projection">electromagnetic coupling from antisymmetric braiding</a>) gives</p>
+<p><span class="fa-block-kind">Remark 1.23</span> <strong>Open problems: deriving the <code class="language-math math-inline">1.55 \times 10^{-3}</code> correction to the bare <code class="language-math math-inline">1/\alpha_{EM} = q[9]_q[10]_q</code>.</strong> The bare formula (<a href="../../../../../en/meqou-standard-model/index.html#prop:em-coupling-projection">The bare electromagnetic coupling and the torus knots of genus <code class="language-math math-inline">4</code></a>) gives</p>
 <pre><code class="language-math math-display">  \frac{1}{\alpha_{\text{bare}}} \;=\; q\cdot[9]_q\cdot[10]_q
   \;\approx\; 136.823 \quad \text{at}\;\; q = q_0.</code></pre>
-<p>This agrees with the CODATA-2022 <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> value <code class="language-math math-inline">137.035999177(21)</code> to within <code class="language-math math-inline">-0.155\%</code>. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of <code class="language-math math-inline">1.55 \times 10^{-3}</code> remains. Two candidate closures of this gap are open conjectures:</p>
+<p>This agrees with the CODATA-2022 <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> value <code class="language-math math-inline">137.035999177(21)</code> to within <code class="language-math math-inline">-0.155\%</code>. The bare formula reproduces the fine-structure constant to three significant figures with no adjustable parameter, given its assumptions, among them that the two torus knots of genus <code class="language-math math-inline">4</code> set the coupling (<a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n76">N76</a>). A relative gap of <code class="language-math math-inline">1.55 \times 10^{-3}</code> remains. Two candidate closures of this gap are open conjectures:</p>
 <table>
 <thead>
 <tr>
@@ -87,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <td>Bare</td>
 <td><code class="language-math math-inline">q[9]_q[10]_q</code></td>
 <td><code class="language-math math-inline">-1.55\times 10^{-3}</code></td>
-<td>Derived</td>
+<td>Rests on assumptions, among them <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n76">N76</a></td>
 </tr>
 <tr>
 <td>Form A (CS)</td>
@@ -143,13 +147,13 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td><strong>PSLQ at 100 dps over 54-element basis incl. <code class="language-math math-inline">\pi, \zeta(3), \log 2</code></strong></td>
 <td><strong>No non-trivial integer relation</strong></td>
-<td><strong>Decisively ruled out</strong></td>
+<td><strong>Ruled out in this basis</strong></td>
 </tr>
 </tbody>
 </table>
 <p>The closest single-term near-match is</p>
 <pre><code class="language-math math-display"> F - 1 \;\approx\; \frac{\hbar_q^2}{\pi \cdot [2]_q} </code></pre>
-<p>at <code class="language-math math-inline">7.4 \times 10^{-4}</code> relative residual. This structure relates to <code class="language-math math-inline">\mathrm{Vol}(S^3_q) = \pi^2[2]_q</code> geometry, but it is not exact. A direct closed-form correction in any natural <code class="language-math math-inline">q</code>-arithmetic basis at low degree is impossible.</p>
+<p>at <code class="language-math math-inline">7.4 \times 10^{-4}</code> relative residual. This structure relates to <code class="language-math math-inline">\mathrm{Vol}(S^3_q) = \pi^2[2]_q</code> geometry, but it is not exact. No low-degree closed-form correction exists in the scanned <code class="language-math math-inline">q</code>-arithmetic basis.</p>
 <p><strong>Insufficiency of block-diagonal Gram deformations</strong></p>
 <p>A natural ansatz deforms the Gram matrix by a framing correction <code class="language-math math-inline">\mathcal{A}</code> induced by a chiral anomaly on Bring's surface, <code class="language-math math-inline">G_{\mathrm{CS},n}' = G_{\mathrm{CS},n} \otimes \mathcal{A}</code>. Every <code class="language-math math-inline">G</code> in this section is a <strong>Chern--Simons</strong> pairing Gram on Bring's surface, indexed by jet level <code class="language-math math-inline">n</code>; none of them is the Markov--Gram <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j)</code> of the <code class="language-math math-inline">H_3(q)</code> normal-form basis (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:frobenius-gram-matrix">Frobenius Gram matrix</a>), whose own determinants appear elsewhere in the corpus under the same glyph and whose <code class="language-math math-inline">q</code>-dependence runs through the Markov parameter <code class="language-math math-inline">z</code>, which never enters here. There are two sub-cases:</p>
 <ol>
@@ -157,12 +161,18 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Block-diagonal <code class="language-math math-inline">2{\times}2</code> <code class="language-math math-inline">\mathcal{A}</code></strong>. This acts on the two Hecke eigenchannels <code class="language-math math-inline">V_{(2)}, V_{(1,1)}</code>. The determinant of <code class="language-math math-inline">G_{\mathrm{CS},n}'</code> factors as a product of per-channel scalar powers. Again, <code class="language-math math-inline">\kappa'</code> is a multiplicative perturbation of <code class="language-math math-inline">\kappa_{\text{Witten}}</code>. This route yields <code class="language-math math-inline">\kappa \approx 1.722</code>. It agrees with the Wedderburn-block Plancherel sum but falls short of the CODATA value.</li>
 </ol>
 <p>Both sub-cases live in the multiplicative <code class="language-math math-inline">q</code>-rational family. The 100-dps PSLQ scan over the 54-element basis ruled out this family. Any Gram deformation preserving block-diagonal structure on <code class="language-math math-inline">V_{(2)} \oplus V_{(1,1)}</code> cannot close the gap.</p>
-<p>Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form (<a href="../../../../../en/meqou-empirics/#conj:em-coupling-bring-zero-mode">additive Bring zero-mode form of <code class="language-math math-inline">1/\alpha_{EM}</code></a>) supplies the correction <code class="language-math math-inline">2/(3\pi) = 2g/(4\pi(g-1))</code> at <code class="language-math math-inline">g=4</code> as a summand. The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group <code class="language-math math-inline">B(\mathbb{C})</code>. Bloch-Suslin pentagon-uniqueness forces every real-valued archimedean realization to coincide with the Bloch-Wigner dilogarithm <code class="language-math math-inline">D</code>. The <code class="language-math math-inline">\pi</code> in <code class="language-math math-inline">2/(3\pi)</code> is the unique archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order <code class="language-math math-inline">\alpha/(4\pi)</code> term to a higher Bloch group <code class="language-math math-inline">B_n(\mathbb{C})</code>.</p>
+<p>Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form (<a href="../../../../../en/meqou-empirics/#def:em-coupling-bring-zero-mode">additive Bring zero-mode form of <code class="language-math math-inline">1/\alpha_{EM}</code></a>) supplies the correction <code class="language-math math-inline">2/(3\pi) = 2g/(4\pi(g-1))</code> at <code class="language-math math-inline">g=4</code> as a summand. Pentagon coherence of the aether factors the QOU mass-formula state sum through a class in the Bloch group <code class="language-math math-inline">B(\mathbb{C})</code>. Bloch--Suslin pentagon uniqueness forces every real-valued archimedean realization to coincide with the Bloch--Wigner dilogarithm <code class="language-math math-inline">D</code>, so the <code class="language-math math-inline">\pi</code> in <code class="language-math math-inline">2/(3\pi)</code> appears as an archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order <code class="language-math math-inline">\alpha/(4\pi)</code> term to a higher Bloch group <code class="language-math math-inline">B_n(\mathbb{C})</code>.</p>
 <p><strong>Implications</strong></p>
-<p><strong>The correction is a genuine two-loop effect.</strong>
-The additive photon zero-mode <code class="language-math math-inline">2/(3\pi)</code> has arithmetic weight <code class="language-math math-inline">1</code>. It is <code class="language-math math-inline">b_1/\mathrm{Area}</code>, and its identification as the zero-mode shift is conjectural (<a href="../../../../../en/meqou-empirics/#conj:photon-ir-zero-mode-bring">photon IR zero-mode</a>); it brings the residual to <code class="language-math math-inline">-4.2\;\mathrm{ppm}</code>. The remaining <code class="language-math math-inline">\mathcal{O}(\alpha^2)</code> correction has arithmetic weight <code class="language-math math-inline">3</code>. Its home is <code class="language-math math-inline">\zeta(3)</code>. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight <code class="language-math math-inline">\le 2</code>. Conditionally on that conjecture, the parameter-free prediction is complete to <code class="language-math math-inline">\approx 4\;\mathrm{ppm}</code>. The finer <code class="language-math math-inline">\mathcal{O}(\alpha^2)</code> correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.</p>
+<p>The additive photon zero-mode <code class="language-math math-inline">2/(3\pi) = b_1/\mathrm{Area}</code> has arithmetic weight <code class="language-math math-inline">1</code>, and its identification as the zero-mode shift is conjectural (<a href="../../../../../en/meqou-empirics/#rem:photon-ir-zero-mode-bring">photon IR zero-mode</a>); it brings the residual to <code class="language-math math-inline">-4.2\;\mathrm{ppm}</code>. Conditionally on that conjecture and on the assumptions behind the bare formula, among them <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n76">N76</a>, the prediction reaches <code class="language-math math-inline">\approx 4\;\mathrm{ppm}</code> with no adjustable parameter. The remaining <code class="language-math math-inline">\mathcal{O}(\alpha^2)</code> correction carries arithmetic weight <code class="language-math math-inline">3</code> (the level of <code class="language-math math-inline">\zeta(3)</code>), where QED vacuum polarisation enters at two loops rather than at tree level (weight <code class="language-math math-inline">\le 2</code>).</p>
+<p><strong>What the axioms say about the strength of the electric force</strong></p>
+<p>The axioms do not give the size of <code class="language-math math-inline">\alpha</code>. With the assumptions named here they give how the force depends on the charges and on the distance, and exactly one number is left.</p>
+<p>Let <code class="language-math math-inline">q > 1</code> be real and let the line <code class="language-math math-inline">L</code> <a href="../../../../../en/meqou-standard-model/index.html#prop:strength-of-the-line">cross itself by a positive number</a>. Suppose that <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are <a href="../../../../../en/meqou-foundations/index.html#def:bound-to-a-line">bound to <code class="language-math math-inline">L</code></a>, as in <a href="../../../../../en/meqou-standard-model/index.html#def:standard-model">the Standard Model</a>. In the exponent of a <a href="../../../../../en/meqou-foundations/index.html#def:strand-force">full turn</a> of two bodies, the part that belongs to their electric charges <code class="language-math math-inline">Q_A</code> and <code class="language-math math-inline">Q_B</code> is then <code class="language-math math-inline">2c \ln q \cdot Q_A Q_B</code>, with <code class="language-math math-inline">c = \tfrac34</code>. This uses one reading: at long distance only the part along the electric charge is kept.</p>
+<p>This exponent is not yet a force. It contains no distance. Suppose further that the exponent divided by a duration is an energy, that energies add, and that no mass enters. Then, in units with <code class="language-math math-inline">\hbar = c_{\mathrm{light}} = 1</code>, the energy is <code class="language-math math-inline">\alpha\, Q_A Q_B / r</code> with</p>
+<pre><code class="language-math math-display">  \alpha \;=\; 2 f c \ln q .</code></pre>
+<p>The number <code class="language-math math-inline">f</code> is the same for all charges. It says how often two charges meet in the time that light needs for their distance <code class="language-math math-inline">r</code>. Every positive value of <code class="language-math math-inline">f</code> is compatible with these assumptions. The formula <code class="language-math math-inline">q\,[9]_q[10]_q</code> above is a choice of this number (<a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n76">N76</a>).</p>
+<p>Three attempts to fix <code class="language-math math-inline">f</code> do not fix it. The duration of a meeting stays free under these assumptions. For an action built from the second and fourth powers of the twisted Dirac operator of a cell complex, with weights that contain no lengths, invariance under the <code class="language-math math-inline">2</code>–<code class="language-math math-inline">3</code> move removes the term of light. Refining a lattice in four dimensions classically selects no strength. Other principles are not excluded.</p>
 <p><strong>Promising lead: additive QED-style correction</strong></p>
-<p>An additive form yields a striking numerical match:</p>
+<p>An additive form yields the following numerical comparison:</p>
 <pre><code class="language-math math-display">  \frac{1}{\alpha_{EM}}
   \;\approx\;
   q \cdot [9]_q \cdot [10]_q
@@ -197,11 +207,11 @@ The additive photon zero-mode <code class="language-math math-inline">2/(3\pi)</
 <tr>
 <td>CODATA 2022</td>
 <td><code class="language-math math-inline">137.035999177(21)</code></td>
-<td>—</td>
+<td>reference</td>
 </tr>
 </tbody>
 </table>
-<p>The first correction is conjectural (<a href="../../../../../en/meqou-empirics/#conj:photon-ir-zero-mode-bring">Photon IR zero-mode on Bring's surface</a>). The conjecture identifies it with the photon infrared zero-mode on the 2-surface <code class="language-math math-inline">M_{\text{Bring}}</code>. The harmonic <code class="language-math math-inline">1</code>-form sector <code class="language-math math-inline">b_1(M_g) = 2g</code> normalises by the Gauss–Bonnet area <code class="language-math math-inline">4\pi(g-1)</code>:</p>
+<p>The first correction is conjectural (<a href="../../../../../en/meqou-empirics/#rem:photon-ir-zero-mode-bring">Photon IR zero-mode on Bring's surface</a>). The conjecture identifies it with the photon infrared zero-mode on the 2-surface <code class="language-math math-inline">M_{\text{Bring}}</code>. The harmonic <code class="language-math math-inline">1</code>-form sector <code class="language-math math-inline">b_1(M_g) = 2g</code> normalises by the Gauss–Bonnet area <code class="language-math math-inline">4\pi(g-1)</code>:</p>
 <pre><code class="language-math math-display">  \frac{2}{3\pi}
   \;=\; \frac{b_1(M_g)}{\mathrm{Area}(M_g)}
   \;=\; \frac{2g}{4\pi(g-1)}\Big|_{g=4}
@@ -218,7 +228,7 @@ The additive photon zero-mode <code class="language-math math-inline">2/(3\pi)</
 <dt>label</dt><dd>rem:alpha-em-derivation-open-problems</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Open problems: deriving the $1.55 \times 10^{-3}$ correction to the bare $1/\alpha_{EM} = q[9]_q[10]_q$</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/rem-em-coupling-chern-simons</li><li>papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/rem-em-coupling-chern-simons</li><li>papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode</li><li>papers/meqou-foundations/blocks/def-bound-to-a-line</li><li>papers/meqou-foundations/blocks/def-strand-force</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-strength-of-the-line</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-em-coupling-projection</dd>
 <dt>tags</dt><dd><ul><li>alpha-em</li><li>fine-structure</li><li>open-problem</li><li>derivation-roadmap</li></ul></dd>
 <dt>text</dt><dd>alpha-em-derivation-open-problems.md</dd>

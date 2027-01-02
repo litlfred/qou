@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:network-prefers-swaps</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-network-prefers-swaps",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:network-prefers-swaps",
+  "kind": "proposition",
+  "title": "An electrical network prefers swaps to a one-way loop",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action",
+    "papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-network-prefers-swaps"
+  ],
+  "cites": [
+    "references/chaiken1982"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "colour-neutrality",
+    "electrical-network"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NetworkPrefersSwaps.tree_swaps_ge_loop",
+  "text": "network-prefers-swaps.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-network-prefers-swaps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:network-prefers-swaps</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-network-prefers-swaps</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:network-prefers-swaps">en/meqou-standard-model/#prop:network-prefers-swaps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>An electrical network prefers swaps to a one-way loop.</strong> Read nucleons as the nodes of an electrical network and each strand that an <a href="../../../../../en/meqou-standard-model/#prop:neutral-bonds-least-action">exchange</a> takes from one nucleon to another as a conductor between them. A conductor has no direction, so the network does not see which way a strand runs. All conductances are nonnegative elements of a linearly ordered commutative ring.</p>
+<p>Let <code class="language-math math-inline">Z</code> be the set of edges of a cycle through <code class="language-math math-inline">\ell \ge 3</code> nucleons. Compare two exchanges along <code class="language-math math-inline">Z</code>:</p>
+<ul>
+<li><em>the loop</em> takes one strand from each nucleon to the next, and puts one conductor <code class="language-math math-inline">c</code> on each of the <code class="language-math math-inline">\ell</code> edges;</li>
+<li><em>the swaps without <code class="language-math math-inline">e</code></em>, for an edge <code class="language-math math-inline">e</code> of <code class="language-math math-inline">Z</code>, exchange two strands along every other edge of <code class="language-math math-inline">Z</code>, and put two conductors, together <code class="language-math math-inline">2c</code>, on each of these <code class="language-math math-inline">\ell - 1</code> edges.</li>
+</ul>
+<p>The loop moves <code class="language-math math-inline">\ell</code> strands in one loop. The swaps move <code class="language-math math-inline">2(\ell - 1)</code> strands in <code class="language-math math-inline">\ell - 1</code> loops. The cost is the number of moved strands minus the number of loops, so it is <code class="language-math math-inline">\ell - 1</code> crossings for both.</p>
+<p>Let the rest of the network, with conductance <code class="language-math math-inline">b_f</code> on the edge <code class="language-math math-inline">f</code>, be the same for both, and write <code class="language-math math-inline">w_f</code> for the total conductance on <code class="language-math math-inline">f</code>. For a finite family <code class="language-math math-inline">F</code> of finite sets of edges put <code class="language-math math-inline">S_F(w) = \sum_{T \in F} \prod_{f \in T} w_f</code>.</p>
+<ol>
+<li><em>On the average.</em> Suppose no member of <code class="language-math math-inline">F</code> contains all of <code class="language-math math-inline">Z</code>. Then</li>
+</ol>
+<pre><code class="language-math math-display">  \frac1\ell \sum_{e \in Z} S_F(\text{swaps without } e) \;\ge\; S_F(\text{loop}),</code></pre>
+<p>where the inequality is read after multiplication by <code class="language-math math-inline">\ell</code>.
+2. <em>Trees and forests.</em> If every member of <code class="language-math math-inline">F</code> is the edge set of a graph without cycles, then for some edge <code class="language-math math-inline">e</code> of <code class="language-math math-inline">Z</code> the swaps without <code class="language-math math-inline">e</code> have <code class="language-math math-inline">S_F</code> at least as large as the loop.
+3. <em>Energy.</em> Let <code class="language-math math-inline">L</code> be a function with values in the same ring that is nondecreasing on the positive elements, for example the logarithm over the real numbers, and give the network the energy <code class="language-math math-inline">-\kappa\,L(S_F(w))</code> with <code class="language-math math-inline">\kappa \ge 0</code>. In the setting of item 2, if <code class="language-math math-inline">S_F</code> is positive for the loop, some choice of swaps has no more energy than the loop.</p>
+<p>The two families that matter are the spanning trees of the complete graph on the nodes, where an edge without a conductor has <code class="language-math math-inline">w_f = 0</code>, whose sum is the determinant of the network Laplacian with the row and column of one node removed, and the spanning trees of the complete graph with one more node, the ground, whose sum is the determinant of the Laplacian plus the conductances to ground. This is the matrix-tree theorem [@chaiken1982]. So the logarithm of either determinant, when it is positive for the loop, is a gain that never prefers a one-way loop to every choice of swaps. Swaps make neutral bonds, because one strand goes each way. The loop does not, because each of its bonds carries one strand one way and none back. This sets the network apart from <a href="../../../../../en/meqou-standard-model/#prop:gain-for-neutral-bonds">an equal gain for each bond</a>, for which a loop through three nucleons, as soon as it gains anything, beats every exchange made of swaps.</p>
+<p>The conductances may depend on the parameter <code class="language-math math-inline">q</code> of the model. Only their being nonnegative is used.</p>
+<p>What is not claimed:</p>
+<ul>
+<li>That a nuclear bond has this energy, or how many crossings one unit of it is worth. So it is not shown that a bond forms.</li>
+<li>That the swaps are always available. A nucleon between two swaps gives two strands, and it gives only one to the loop. If its strands are used elsewhere, the comparison does not apply.</li>
+<li>That the best exchange of all is made of swaps. The comparison replaces one loop, with the rest of the network fixed.</li>
+<li>That two neutrons are unbound. With the same conductance for every strand, the same exchange gives two neutrons the energy that it gives a proton and a neutron.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/network-prefers-swaps.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/network-prefers-swaps.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:network-prefers-swaps</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>An electrical network prefers swaps to a one-way loop</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action</li><li>papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-network-prefers-swaps</dd>
+<dt>cites</dt><dd>references/chaiken1982</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>colour-neutrality</li><li>electrical-network</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.NetworkPrefersSwaps.tree_swaps_ge_loop</dd>
+<dt>text</dt><dd>network-prefers-swaps.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

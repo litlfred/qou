@@ -44,12 +44,12 @@
        "href": "en/meqou-foundations/#lem:ccg-crossed-module-structure"
       },
       {
-       "label": "conj:cosimplicial-crossed-groupoid",
+       "label": "prop:cosimplicial-crossed-groupoid",
        "title": "Cosimplicial crossed groupoid",
        "document": "meqou-foundations",
        "path": "folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
        "how": "cites",
-       "href": "en/meqou-foundations/#conj:cosimplicial-crossed-groupoid"
+       "href": "en/meqou-foundations/#prop:cosimplicial-crossed-groupoid"
       }
      ]
     }
@@ -96,12 +96,12 @@
        "href": "en/meqou-foundations/#def:ccg-cosimplicial-identities"
       },
       {
-       "label": "conj:cosimplicial-crossed-groupoid",
+       "label": "prop:cosimplicial-crossed-groupoid",
        "title": "Cosimplicial crossed groupoid",
        "document": "meqou-foundations",
        "path": "folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
        "how": "cites",
-       "href": "en/meqou-foundations/#conj:cosimplicial-crossed-groupoid"
+       "href": "en/meqou-foundations/#prop:cosimplicial-crossed-groupoid"
       }
      ]
     }
@@ -140,12 +140,12 @@
      },
      "usedBy": [
       {
-       "label": "conj:cosimplicial-crossed-groupoid",
+       "label": "prop:cosimplicial-crossed-groupoid",
        "title": "Cosimplicial crossed groupoid",
        "document": "meqou-foundations",
        "path": "folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
        "how": "cites",
-       "href": "en/meqou-foundations/#conj:cosimplicial-crossed-groupoid"
+       "href": "en/meqou-foundations/#prop:cosimplicial-crossed-groupoid"
       }
      ]
     }
@@ -353,27 +353,27 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 12,
+   "files": 14,
    "places": [
     {
      "path": "folio/meqou-foundations/lifting-and-descent",
-     "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-foundations/lifting-and-descent"
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/meqou-annexes/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/notation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/notation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     }
    ]
   }

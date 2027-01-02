@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Proof strategy: three mechanisms for $q$-deformed regularity",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-q-ns-nonlinear-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-ns-nonlinear-uniqueness",
     "papers/meqou-geometry-and-mass/blocks/prop-quantum-peter-weyl",
     "papers/meqou-geometry-and-mass/blocks/prop-quantum-peter-weyl-casimir"
   ],

@@ -24,14 +24,10 @@
   "kind": "remark",
   "title": "The curl is the time operator in a ribbon category",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities"
+    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
+    "papers/meqou-foundations/blocks/thm-curl-is-twist"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
-  "cites": [
-    "references/turaev1994",
-    "references/kassel1995",
-    "references/egno2015"
-  ],
   "tags": [
     "category-theory",
     "braid",
@@ -73,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-markov-curl-twist</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:markov-curl-twist">en/meqou-foundations/#rem:markov-curl-twist</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 3.12</span> <strong>The curl is the time operator in a ribbon category.</strong> In a ribbon category with the pivotal structure induced by its time operator, the curl <code class="language-math math-inline">\kappa^{+}_V</code> of the <a href="../../../../../en/meqou-foundations/#thm:markov-moves-trace-identities">Markov II identity</a> is the time operator <code class="language-math math-inline">T_V</code>, and <code class="language-math math-inline">\kappa^{-}_V = T_V^{-1}</code> <span class="cite" data-keys="turaev1994 kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. In a braided rigid category, pivotal structures correspond to balancings through the Drinfeld isomorphism; ribbon is the further condition that the balancing is compatible with duals <span class="cite" data-keys="egno2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/egno2015/">Etingof et al. 2015</a>]</span>. When <code class="language-math math-inline">T_V</code> is a scalar multiple of <code class="language-math math-inline">\mathrm{id}_V</code> the second Markov move multiplies the closure by that scalar, and the writhe normalisation of the Jones–Markov trace in the braids-and-knots chapter removes it.</p>
+<p><span class="fa-block-kind">Remark 3.13</span> <strong>The curl is the time operator in a ribbon category.</strong> By <a href="../../../../../en/meqou-foundations/#thm:curl-is-twist">the curl theorem</a>, the curl <code class="language-math math-inline">\kappa^{+}_V</code> of the <a href="../../../../../en/meqou-foundations/#thm:markov-moves-trace-identities">Markov II identity</a> is the twist <code class="language-math math-inline">\theta_V</code> of the pivotal structure, and in a ribbon category <code class="language-math math-inline">\kappa^{-}_V = \theta_V^{-1}</code>. When <code class="language-math math-inline">\theta_V</code> is a scalar multiple of <code class="language-math math-inline">\mathrm{id}_V</code>, the second Markov move multiplies the closure by that scalar, and the writhe normalisation of the Jones–Markov trace in the braids-and-knots chapter removes it.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 
@@ -84,9 +80,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:markov-curl-twist</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The curl is the time operator in a ribbon category</dd>
-<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-markov-moves-trace-identities</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-markov-moves-trace-identities</li><li>papers/meqou-foundations/blocks/thm-curl-is-twist</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-foundations/blocks/thm-markov-moves-trace-identities</dd>
-<dt>cites</dt><dd><ul><li>references/turaev1994</li><li>references/kassel1995</li><li>references/egno2015</li></ul></dd>
 <dt>tags</dt><dd><ul><li>category-theory</li><li>braid</li><li>ribbon</li><li>markov</li></ul></dd>
 <dt>text</dt><dd>markov-curl-twist.md</dd>
 <dt>provenance</dt><dd>authored</dd>

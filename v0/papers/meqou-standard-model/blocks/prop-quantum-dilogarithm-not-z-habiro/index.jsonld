@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-quantum-dilogarithm-not-z-habiro",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-dilogarithm-not-z-habiro",
+  "kind": "proposition",
+  "title": "The quantum dilogarithm is not an element of the $z$-Habiro ring",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-z-habiro-ring",
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
+  "tags": [
+    "tier:S",
+    "brane-tower",
+    "habiro-ring",
+    "cyclotomic-completion",
+    "regularization",
+    "quantum-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ZHabiroNoDilogarithm.no_quantum_dilogarithm",
+  "text": "brane-tower-z-habiro.md",
+  "leanSource": "brane-tower-z-habiro.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-basis-for-every-coxeter-group</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-basis-for-every-coxeter-group",
+  "kind": "proof",
+  "title": "Proof: The standard basis of the Hecke algebra of every Coxeter group",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group",
+    "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange"
+  ],
+  "cites": [
+    "references/matsumoto1964"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.Generic.linearIndependent_Tw",
+  "text": "hecke-basis-for-every-coxeter-group-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-basis-for-every-coxeter-group</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:hecke-basis-for-every-coxeter-group">en/meqou-foundations/#prf:hecke-basis-for-every-coxeter-group</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The standard basis of the Hecke algebra of every Coxeter group.</strong> The idea is to build the module that the basis would give, and to check the relations there. The braid relation is hard to check directly. It follows because multiplication on the right commutes with multiplication on the left.</p>
+<p><em>Parts 1 and 2.</em> Two reduced words of <code class="language-math math-inline">w</code> are connected by braid relations. This is Matsumoto's theorem <span class="cite" data-keys="matsumoto1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/matsumoto1964/">Matsumoto 1964</a>]</span>, and it gives part 1. We have <code class="language-math math-inline">\ell(ws) = \ell(w) \pm 1</code>. If <code class="language-math math-inline">\ell(ws) > \ell(w)</code>, a reduced word of <code class="language-math math-inline">w</code> followed by <code class="language-math math-inline">s</code> is a reduced word of <code class="language-math math-inline">ws</code>, so <code class="language-math math-inline">T_wT_s = T_{ws}</code>. If <code class="language-math math-inline">\ell(ws) &#x3C; \ell(w)</code>, then <code class="language-math math-inline">T_w = T_{ws}T_s</code> by the first case, and <code class="language-math math-inline">T_wT_s = T_{ws}T_s^2 = T_{ws}\,(a_sT_s + b_s) = a_sT_w + b_sT_{ws}</code>.</p>
+<p><em>Spanning.</em> By part 2 the span of the <code class="language-math math-inline">T_w</code> is closed under multiplication by every <code class="language-math math-inline">T_s</code> on the right, and it contains <code class="language-math math-inline">1</code>. So it is <code class="language-math math-inline">H</code>.</p>
+<p><em>Two families of operators.</em> Let <code class="language-math math-inline">E</code> be the free <code class="language-math math-inline">R</code>-module with basis <code class="language-math math-inline">e_w</code>, <code class="language-math math-inline">w \in W</code>. For <code class="language-math math-inline">s \in S</code> define linear maps</p>
+<pre><code class="language-math math-display">  L_s\,e_w = \begin{cases} e_{sw} \\ a_s\,e_w + b_s\,e_{sw} \end{cases}
+  \qquad
+  R_s\,e_w = \begin{cases} e_{ws} &#x26; \text{if the length goes up,} \\ a_s\,e_w + b_s\,e_{ws} &#x26; \text{if the length goes down.} \end{cases}</code></pre>
+<p>Here the length is compared for <code class="language-math math-inline">w</code> and <code class="language-math math-inline">sw</code> on the left, and for <code class="language-math math-inline">w</code> and <code class="language-math math-inline">ws</code> on the right.</p>
+<p><em>A lemma. If <code class="language-math math-inline">\ell(sw) = \ell(wt) = \ell(w) + 1</code> and <code class="language-math math-inline">\ell(swt) \ne \ell(w) + 2</code>, then <code class="language-math math-inline">sw = wt</code>.</em> For let <code class="language-math math-inline">s_1 \cdots s_k</code> be a reduced word of <code class="language-math math-inline">w</code>. Then <code class="language-math math-inline">s\,s_1 \cdots s_k</code> is a reduced word of <code class="language-math math-inline">sw</code>, and <code class="language-math math-inline">\ell(swt) &#x3C; \ell(sw)</code>. By the <a href="../../../../../en/meqou-foundations/#prop:coxeter-strong-exchange">exchange property</a> <code class="language-math math-inline">swt</code> comes from this word by deleting one letter. If it is an <code class="language-math math-inline">s_i</code>, then <code class="language-math math-inline">swt = s\,s_1 \cdots \widehat{s_i} \cdots s_k</code>, so <code class="language-math math-inline">wt</code> has length less than <code class="language-math math-inline">k</code>, which is false. So it is the first letter, and <code class="language-math math-inline">swt = w</code>.</p>
+<p><em><code class="language-math math-inline">L_s</code> and <code class="language-math math-inline">R_t</code> commute.</em> We compare <code class="language-math math-inline">L_sR_te_w</code> and <code class="language-math math-inline">R_tL_se_w</code>. If <code class="language-math math-inline">sw = wt</code>, then <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> are conjugate, so <code class="language-math math-inline">a_s = a_t</code> and <code class="language-math math-inline">b_s = b_t</code>.</p>
+<ul>
+<li>All lengths go up, <code class="language-math math-inline">\ell(swt) = \ell(w) + 2</code>: both are <code class="language-math math-inline">e_{swt}</code>.</li>
+<li><code class="language-math math-inline">\ell(sw) = \ell(wt) = \ell(w) + 1</code> and <code class="language-math math-inline">\ell(swt) = \ell(w)</code>: by the lemma <code class="language-math math-inline">sw = wt</code> and <code class="language-math math-inline">swt = w</code>. Both are <code class="language-math math-inline">a_s\,e_{sw} + b_s\,e_w</code>.</li>
+<li><code class="language-math math-inline">\ell(sw) = \ell(w) + 1</code> and <code class="language-math math-inline">\ell(wt) = \ell(w) - 1</code>: then <code class="language-math math-inline">\ell(swt) = \ell(w)</code>, and both are <code class="language-math math-inline">a_t\,e_{sw} + b_t\,e_{swt}</code>. The case with the two sides exchanged is the same.</li>
+<li><code class="language-math math-inline">\ell(sw) = \ell(wt) = \ell(w) - 1</code> and <code class="language-math math-inline">\ell(swt) = \ell(w) - 2</code>: both are <code class="language-math math-inline">a_sa_t\,e_w + a_tb_s\,e_{sw} + a_sb_t\,e_{wt} + b_sb_t\,e_{swt}</code>.</li>
+<li><code class="language-math math-inline">\ell(sw) = \ell(wt) = \ell(w) - 1</code> and <code class="language-math math-inline">\ell(swt) = \ell(w)</code>: the lemma for <code class="language-math math-inline">wt</code> in place of <code class="language-math math-inline">w</code> gives <code class="language-math math-inline">swt = w</code>, so <code class="language-math math-inline">sw = wt</code>. Both are <code class="language-math math-inline">a_s^2\,e_w + a_sb_s\,e_{sw} + b_s\,e_w</code>.</li>
+</ul>
+<p><em>The relations hold for the <code class="language-math math-inline">R_s</code>.</em> The quadratic relation is checked on the pair <code class="language-math math-inline">e_w, e_{ws}</code>. For the braid relation let <code class="language-math math-inline">s \ne t</code> and <code class="language-math math-inline">m = m(s, t) &#x3C; \infty</code>. Let <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> be the two products of <code class="language-math math-inline">m</code> operators, applied in the order of the words <code class="language-math math-inline">sts\cdots</code> and <code class="language-math math-inline">tst\cdots</code>. Both commute with all <code class="language-math math-inline">L_u</code>. From <code class="language-math math-inline">e_1</code> one gets every <code class="language-math math-inline">e_w</code> by applying the <code class="language-math math-inline">L_u</code> along a reduced word. So <code class="language-math math-inline">X = Y</code> follows from <code class="language-math math-inline">X e_1 = Y e_1</code>.</p>
+<p>An alternating word in <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> with <code class="language-math math-inline">k \le m</code> letters is reduced in <code class="language-math math-inline">W</code>. For if not, its product has by the deletion property a word with fewer than <code class="language-math math-inline">k</code> letters that comes from it by deleting letters, and we may take it alternating. But in a dihedral group of order <code class="language-math math-inline">2m</code> two alternating words of different lengths at most <code class="language-math math-inline">m</code> have different products. The subgroup generated by <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> is such a group, because <code class="language-math math-inline">st</code> has order exactly <code class="language-math math-inline">m</code> in <code class="language-math math-inline">W</code>. So <code class="language-math math-inline">X e_1</code> and <code class="language-math math-inline">Y e_1</code> are <code class="language-math math-inline">e_x</code> and <code class="language-math math-inline">e_y</code> for the products <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> of the two words of length <code class="language-math math-inline">m</code>, and <code class="language-math math-inline">x = y</code> because <code class="language-math math-inline">(st)^m = 1</code>.</p>
+<p><em>Independence.</em> So <code class="language-math math-inline">E</code> is a right <code class="language-math math-inline">H</code>-module, with <code class="language-math math-inline">T_s</code> acting as <code class="language-math math-inline">R_s</code>. Along a reduced word of <code class="language-math math-inline">w</code> the length goes up at each step, so <code class="language-math math-inline">e_1\,T_w = e_w</code>. A relation <code class="language-math math-inline">\sum_w c_wT_w = 0</code> gives <code class="language-math math-inline">\sum_w c_w e_w = 0</code>, and all <code class="language-math math-inline">c_w</code> are <code class="language-math math-inline">0</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-basis-for-every-coxeter-group-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-basis-for-every-coxeter-group-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-basis-for-every-coxeter-group</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The standard basis of the Hecke algebra of every Coxeter group</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group</li><li>papers/meqou-foundations/blocks/prop-coxeter-strong-exchange</li></ul></dd>
+<dt>cites</dt><dd>references/matsumoto1964</dd>
+<dt>leanRef</dt><dd>qou:QOU.IwahoriHecke.Generic.linearIndependent_Tw</dd>
+<dt>text</dt><dd>hecke-basis-for-every-coxeter-group-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

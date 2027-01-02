@@ -26,7 +26,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
     "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content",
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+    "papers/meqou-standard-model/blocks/prop-electroweak-triplet-bring-embedding",
     "papers/meqou-standard-model/blocks/prop-bar-t-duality-aether"
   ],
   "proofs": [
@@ -78,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-weak-spectral-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:weak-spectral-completeness">en/meqou-standard-model/#prop:weak-spectral-completeness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 10.148</span> <strong>Spectral completeness and exhaustion for the EW/Higgs <code class="language-math math-inline">\{T(2,4), T(2,6), T(2,8)\}</code> idempotent decomposition.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra, and let
+<p><span class="fa-block-kind">Proposition 11.134</span> <strong>Spectral completeness and exhaustion for the EW/Higgs <code class="language-math math-inline">\{T(2,4), T(2,6), T(2,8)\}</code> idempotent decomposition.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra, and let
 <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5 \in A</code> each satisfy the Hecke relation
 <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code>, with <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>
 invertible in <code class="language-math math-inline">R</code>. Take the disjoint-strand-pair carriers of
@@ -153,13 +153,8 @@ eight <strong>joint projectors</strong></p>
 <p>which are idempotent, pairwise orthogonal and satisfy
 <code class="language-math math-inline">\sum_{a,b,c} E_{abc} = \mathbf{1}</code>. This part is a theorem of the
 Hecke quadratic relation alone.</p>
-<p>The <code class="language-math math-inline">T(2,8)</code> pair is indexed by its link rather than by <code class="language-math math-inline">H</code>, to keep it distinct from the Higgs idempotent <code class="language-math math-inline">e_H</code> of <a href="../../../../../en/meqou-standard-model/#conj:g-action-on-aether">the categorical <code class="language-math math-inline">\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y</code> action on the aether</a>, which is a rank-one idempotent on <code class="language-math math-inline">A^{(H)}</code> and not a Wedderburn block of <code class="language-math math-inline">H_2(q)</code>.</p>
-<p>The three torus links all embed in the same Bring-surface
-genus-<code class="language-math math-inline">4</code> Seifert fiber
-(<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:torus-embeddable-complete">completeness of torus-embeddable generators</a>),
-since their Seifert genera <code class="language-math math-inline">1, 2, 3</code> are each <code class="language-math math-inline">\leq 4</code>, the same
-ambient host as the saturating EM/strong carriers
-<code class="language-math math-inline">\{T_{2,9}, T_{3,5}\}</code>.</p>
+<p>The <code class="language-math math-inline">T(2,8)</code> pair is indexed by its link rather than by <code class="language-math math-inline">H</code>, to keep it distinct from the Higgs idempotent <code class="language-math math-inline">e_H</code> of <a href="../../../../../en/meqou-standard-model/#rem:g-action-on-aether">the categorical <code class="language-math math-inline">\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y</code> action on the aether</a>, which is a rank-one idempotent on <code class="language-math math-inline">A^{(H)}</code> and not a Wedderburn block of <code class="language-math math-inline">H_2(q)</code>.</p>
+<p>The Seifert surface of each of the three torus links embeds in Bring's surface, though not all three disjointly (<a href="../../../../../en/meqou-standard-model/#prop:electroweak-triplet-bring-embedding">genera of the three links</a>).</p>
 <p><strong>Proof</strong></p>
 <p>The argument mirrors
 <a href="../../../../../en/meqou-standard-model/#thm:em-spectral-completeness">Two-strand spectral completeness over a commutative ring <code class="language-math math-inline">R</code></a>
@@ -206,7 +201,7 @@ projectors <code class="language-math math-inline">e^{\pm}(\sigma_i)</code>, hen
 <dt>label</dt><dd>prop:weak-spectral-completeness</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Spectral completeness and exhaustion for the EW/Higgs $\{T(2,4), T(2,6), T(2,8)\}$ idempotent decomposition</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-em-spectral-completeness</li><li>papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content</li><li>papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete</li><li>papers/meqou-standard-model/blocks/prop-bar-t-duality-aether</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-em-spectral-completeness</li><li>papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content</li><li>papers/meqou-standard-model/blocks/prop-electroweak-triplet-bring-embedding</li><li>papers/meqou-standard-model/blocks/prop-bar-t-duality-aether</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-weak-spectral-completeness</dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>electroweak</li><li>spectral-completeness</li><li>plancherel</li><li>weak-coupling</li><li>force-carrier</li><li>nv-1</li><li>provable</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Conjectures.weak_spectral_completeness_full</dd>

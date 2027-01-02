@@ -24,8 +24,8 @@
   "kind": "proposition",
   "title": "An undersized radius can hide a missing force in mirror nuclei",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-watson-fcc-thomson-blob-coulomb",
-    "papers/meqou-empirics/blocks/conj-fcc-discrete-poisson-coulomb"
+    "papers/meqou-empirics/blocks/rem-watson-fcc-thomson-blob-coulomb",
+    "papers/meqou-empirics/blocks/rem-fcc-discrete-poisson-coulomb"
   ],
   "proofs": [
     "papers/meqou-empirics/blocks/prf-mirror-coulomb-error-cancellation"
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prop-mirror-coulomb-error-cancellation</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#prop:mirror-coulomb-error-cancellation">en/meqou-empirics/#prop:mirror-coulomb-error-cancellation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 2.51</span> <strong>An undersized radius can hide a missing force in mirror nuclei.</strong> <em>Let <code class="language-math math-inline">R</code> be an ordered commutative ring.</em></p>
+<p><span class="fa-block-kind">Proposition 2.55</span> <strong>An undersized radius can hide a missing force in mirror nuclei.</strong> <em>Let <code class="language-math math-inline">R</code> be an ordered commutative ring.</em></p>
 <ol>
 <li><em>Let <code class="language-math math-inline">\mu, S_1, S_2, r_1, r_2 > 0</code> and <code class="language-math math-inline">H</code> in <code class="language-math math-inline">R</code> satisfy <code class="language-math math-inline">2\mu S_1r_1^2 = H^2 = 2\mu S_2r_2^2</code>. If <code class="language-math math-inline">S_1 &#x3C; S_2</code>, then <code class="language-math math-inline">r_2 &#x3C; r_1</code>.</em></li>
 <li><em>Let <code class="language-math math-inline">K > 0</code>, <code class="language-math math-inline">0 &#x3C; r &#x3C; r'</code>, <code class="language-math math-inline">E\,r = K = E'r'</code> and <code class="language-math math-inline">\delta > 0</code>. Then <code class="language-math math-inline">E > E'</code>. If moreover <code class="language-math math-inline">E - E' &#x3C; 2\delta</code>, then</em></li>
@@ -84,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 </ol>
 <pre><code class="language-math math-display">  \frac{27}{125} &#x3C; \frac{3}{4\pi_0} &#x3C; \frac14 &#x3C; \frac{75}{256} .</code></pre>
 <p>Item 1 describes a nucleus bound by a separation energy <code class="language-math math-inline">S</code> with a size set by <code class="language-math math-inline">\hbar^2/(2\mu r^2) = S</code>: a model that binds too weakly makes the nucleus too large.</p>
-<p>Item 2 is a warning for mirror nuclei. Let <code class="language-math math-inline">E'</code> be the Coulomb energy at the correct radius <code class="language-math math-inline">r'</code>, and let the true displacement be <code class="language-math math-inline">E' + \delta</code>, where <code class="language-math math-inline">\delta</code> comes from a charge-symmetry-breaking part of the strong force. A calculation that leaves out <code class="language-math math-inline">\delta</code> and uses too small a radius <code class="language-math math-inline">r</code> overestimates the Coulomb energy. The two errors have opposite signs, and if the first is less than twice the second, the wrong radius gives the better number. So agreement with a measured displacement does not confirm a radius, or the absence of <code class="language-math math-inline">\delta</code>, unless one of them is checked separately. The same caution applies to the two lattice conjectures for <code class="language-math math-inline">{}^3\mathrm{He}</code> and <code class="language-math math-inline">{}^3\mathrm{H}</code>, <a href="../../../../../en/meqou-empirics/#conj:watson-fcc-thomson-blob-coulomb">the Watson pair energy</a> and <a href="../../../../../en/meqou-empirics/#conj:fcc-discrete-poisson-coulomb">the discrete Poisson energy</a>, where the length of the grid plays the part of the radius.</p>
+<p>Item 2 is a warning for mirror nuclei. Let <code class="language-math math-inline">E'</code> be the Coulomb energy at the correct radius <code class="language-math math-inline">r'</code>, and let the true displacement be <code class="language-math math-inline">E' + \delta</code>, where <code class="language-math math-inline">\delta</code> comes from a charge-symmetry-breaking part of the strong force. A calculation that leaves out <code class="language-math math-inline">\delta</code> and uses too small a radius <code class="language-math math-inline">r</code> overestimates the Coulomb energy. The two errors have opposite signs, and if the first is less than twice the second, the wrong radius gives the better number. So agreement with a measured displacement does not confirm a radius, or the absence of <code class="language-math math-inline">\delta</code>, unless one of them is checked separately. The same caution applies to the two lattice readings for <code class="language-math math-inline">{}^3\mathrm{He}</code> and <code class="language-math math-inline">{}^3\mathrm{H}</code>, <a href="../../../../../en/meqou-empirics/#rem:watson-fcc-thomson-blob-coulomb">the Watson pair energy</a> and <a href="../../../../../en/meqou-empirics/#rem:fcc-discrete-poisson-coulomb">the discrete Poisson energy</a>, where the length of the grid plays the part of the radius.</p>
 <p>Item 3, with <code class="language-math math-inline">\pi_0 = \pi</code>, compares charge shapes. For a unit charge of root-mean-square radius <code class="language-math math-inline">r</code> the electrostatic self-energy is <code class="language-math math-inline">f/r</code> in Gaussian units. The four numbers are <code class="language-math math-inline">f^2</code> for a uniform ball, a Gaussian, a thin shell and an exponential density. The shape alone moves <code class="language-math math-inline">f</code> from about <code class="language-math math-inline">0.46</code> to <code class="language-math math-inline">0.54</code>.</p>
 <blockquote>
 <p><strong>Scope.</strong> The self-energies behind item 3 are classical integrals and are not part of the Lean statement, which orders the four numbers. Which density a nucleus has is not derived. The Lean class <code>SpatialChargeDensityFromBraidTracePremise</code> names functions for the shape factor and the second moment with no condition on them, and has no instance. No measured radius enters.</p>
@@ -99,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:mirror-coulomb-error-cancellation</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>An undersized radius can hide a missing force in mirror nuclei</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/conj-watson-fcc-thomson-blob-coulomb</li><li>papers/meqou-empirics/blocks/conj-fcc-discrete-poisson-coulomb</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/rem-watson-fcc-thomson-blob-coulomb</li><li>papers/meqou-empirics/blocks/rem-fcc-discrete-poisson-coulomb</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-empirics/blocks/prf-mirror-coulomb-error-cancellation</dd>
 <dt>tags</dt><dd><ul><li>nuclear</li><li>mirror-nuclei</li><li>coulomb-energy</li><li>charge-radius</li><li>error-analysis</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.EightfoldWay.binding_length_monotonicity_and_cde_cancellation_guard</dd>

@@ -28,12 +28,12 @@
      },
      "usedBy": [
       {
-       "label": "prop:delta-lambda-dt-index-unification",
-       "title": "$\\\\Delta_\\\\lambda = (-1)^{n(\\\\lambda)}\\\\dim V_\\\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
-       "document": "meqou-standard-model",
-       "path": "folio/meqou-standard-model/mass-habiro-plancherel/delta-lambda-dt-index-unification.ts",
+       "label": "prop:partition-a-function-euler-characteristic",
+       "title": "Unconditional graded Euler characteristic and conjugate-partition sign identity for $\\\\Delta_\\\\lambda$",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/partition-a-function-euler-characteristic.ts",
        "how": "cites",
-       "href": "en/meqou-standard-model/#prop:delta-lambda-dt-index-unification"
+       "href": "en/meqou-foundations/#prop:partition-a-function-euler-characteristic"
       },
       {
        "label": "rem:springer-fibre-convention-scope",
@@ -327,19 +327,24 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/meqou-standard-model/mass-habiro-plancherel",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-habiro-plancherel"
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-habiro-plancherel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     }
    ]
   }

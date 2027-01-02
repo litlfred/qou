@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bring-h1-multiplicity-plane</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-h1-multiplicity-plane",
+  "kind": "proposition",
+  "title": "The rank-two multiplicity plane of Bring's first cohomology",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "cohomology",
+    "hodge",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:MathlibExt.BringMirrorCohomology.multiplicity_plane",
+  "text": "bring-h1-multiplicity-plane.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bring-h1-multiplicity-plane</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:bring-h1-multiplicity-plane">en/meqou-geometry-and-mass/#prop:bring-h1-multiplicity-plane</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.32</span> <strong>The rank-two multiplicity plane of Bring's first cohomology.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">30</code> is a unit (for instance <code class="language-math math-inline">\mathbb{R}</code>). Let <code class="language-math math-inline">H^1(B; R)</code> be the first cohomology of <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a>, computed from the cellular decomposition of <a href="../../../../../en/meqou-geometry-and-mass/#lem:bring-map-euler-characteristic">the Bring map</a>, and let <code class="language-math math-inline">c^*</code> be the action on <code class="language-math math-inline">H^1(B; R)</code> of the orientation-reversing involution <code class="language-math math-inline">c</code> given by right multiplication of the darts by <code class="language-math math-inline">(2\,4)</code>. Let <code class="language-math math-inline">W = \{y \in R^5 : \sum_{i=0}^4 y_i = 0\}</code> denote the standard <code class="language-math math-inline">S_5</code>-module <code class="language-math math-inline">[4, 1]</code>, so that <code class="language-math math-inline">W \otimes \operatorname{sgn}</code> is <code class="language-math math-inline">[2, 1, 1, 1]</code>. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">H^1(B; R) \cong M \otimes (W \otimes \operatorname{sgn})</code> as an <code class="language-math math-inline">S_5</code>-module, where <code class="language-math math-inline">M</code> is free of rank <code class="language-math math-inline">2</code>. Every <code class="language-math math-inline">S_5</code>-equivariant endomorphism of <code class="language-math math-inline">H^1(B; R)</code> has the form <code class="language-math math-inline">X \otimes 1</code> for an endomorphism <code class="language-math math-inline">X</code> of <code class="language-math math-inline">M</code>. The involution <code class="language-math math-inline">c^*</code> commutes with <code class="language-math math-inline">S_5</code>, so <code class="language-math math-inline">c^* = \sigma \otimes 1</code> with <code class="language-math math-inline">\sigma^2 = 1</code>.</em></li>
+<li><em>There exists an <code class="language-math math-inline">S_5</code>-equivariant endomorphism <code class="language-math math-inline">J</code> of <code class="language-math math-inline">H^1(B; R)</code> satisfying <code class="language-math math-inline">J^2 = -1</code> and <code class="language-math math-inline">c^* J = -J c^*</code>. For every such <code class="language-math math-inline">J</code>, the multiplicity module <code class="language-math math-inline">M</code> admits an <code class="language-math math-inline">R</code>-basis in which</em>
+<pre><code class="language-math math-display">  J \;=\; \begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 0 \end{pmatrix}, \qquad
+  \sigma \;=\; \begin{pmatrix} 1 &#x26; 0 \\ 0 &#x26; -1 \end{pmatrix}.</code></pre>
+<em>For <code class="language-math math-inline">R = \mathbb{R}</code>, the Hodge star of the complex structure of Bring's surface is such a <code class="language-math math-inline">J</code>. The <code class="language-math math-inline">S_5</code>-equivariant endomorphisms of <code class="language-math math-inline">H^1(B; R)</code> that commute with <code class="language-math math-inline">J</code> are precisely <code class="language-math math-inline">p + rJ</code> (<code class="language-math math-inline">p, r \in R</code>).</em></li>
+<li><em>Let <code class="language-math math-inline">P</code> be a free <code class="language-math math-inline">R</code>-module of rank <code class="language-math math-inline">2</code> equipped with an endomorphism <code class="language-math math-inline">J_P</code> taking the rotation matrix <code class="language-math math-inline">\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 0 \end{pmatrix}</code> in some basis. There is an isomorphism <code class="language-math math-inline">P \to M</code> intertwining <code class="language-math math-inline">J_P</code> with <code class="language-math math-inline">J</code>, unique up to composition with an invertible element <code class="language-math math-inline">p + rJ</code>. In particular, the rank-two transcription fibre <code class="language-math math-inline">\tau(V)</code> of <a href="../../../../../en/meqou-foundations/index.html#prop:transcription-fibre-rank-two">the transcription-fibre proposition</a> with its rotation <code class="language-math math-inline">J</code> is identified with <code class="language-math math-inline">M</code>, transporting <code class="language-math math-inline">\sigma</code> to a reflection of <code class="language-math math-inline">\tau(V)</code> anticommuting with <code class="language-math math-inline">J</code>.</em></li>
+<li><em>On the centraliser <code class="language-math math-inline">\{p + rJ\}</code>, conjugation by <code class="language-math math-inline">\sigma</code> agrees with the transpose: <code class="language-math math-inline">\sigma(p + rJ)\sigma = p - rJ = (p + rJ)^{\mathsf T}</code>. Choosing the identification so that <code class="language-math math-inline">\sigma = \operatorname{diag}(1, -1)</code> in the basis where the vacuum bilinear matrix is <code class="language-math math-inline">E_s = \begin{pmatrix} 0 &#x26; 1 \\ -s &#x26; 0 \end{pmatrix}</code> yields <code class="language-math math-inline">2E_s = E_1 P_s</code> with <code class="language-math math-inline">P_s = (1 + s) + (s - 1)\sigma</code>.</em></li>
+</ol>
+<p><em>Proof.</em> <strong>Item 1.</strong> The darts of the Bring map are the elements of <code class="language-math math-inline">S_5</code>; vertices, edges, and faces are the cosets of <code class="language-math math-inline">\langle S \rangle</code>, <code class="language-math math-inline">\langle A \rangle</code>, and <code class="language-math math-inline">\langle AS \rangle</code> with <code class="language-math math-inline">S = (1\,2\,3\,4)</code> and <code class="language-math math-inline">A = (0\,1)</code>, with <code class="language-math math-inline">S_5</code> acting by left multiplication. Eight explicit integral cycles (two copies of the basis <code class="language-math math-inline">e_j - e_4</code> of <code class="language-math math-inline">W</code>, carrying the twisted action <code class="language-math math-inline">W \otimes \operatorname{sgn}</code>) and eight explicit integral cocycles have period matrix <code class="language-math math-inline">30\,I_8</code>, and <code class="language-math math-inline">30</code> times any period-free cocycle is a coboundary. Since <code class="language-math math-inline">30</code> is invertible in <code class="language-math math-inline">R</code>, periods give an <code class="language-math math-inline">S_5</code>-module isomorphism <code class="language-math math-inline">H^1(B; R) \cong R^2 \otimes (W \otimes \operatorname{sgn})</code>. Any <code class="language-math math-inline">S_5</code>-equivariant endomorphism splits into four <code class="language-math math-inline">S_5</code>-equivariant blocks on <code class="language-math math-inline">W</code>, each forced to be scalar by testing against the transpositions <code class="language-math math-inline">(p\,4)</code> and <code class="language-math math-inline">(p\,r)</code>. Right multiplication by <code class="language-math math-inline">T = (2\,4)</code> satisfies <code class="language-math math-inline">TST^{-1} = S^{-1}</code>, <code class="language-math math-inline">TA = AT</code>, and <code class="language-math math-inline">T^2 = 1</code>, so it induces an orientation-reversing involution <code class="language-math math-inline">c^*</code> commuting with <code class="language-math math-inline">S_5</code>.</p>
+<p><strong>Item 2.</strong> In the period basis of item 1, <code class="language-math math-inline">\sigma(x, y) = (x, -x - y)</code>. Writing <code class="language-math math-inline">J(x, y) = (px + qy, rx + sy)</code>, the condition <code class="language-math math-inline">\sigma J = -J\sigma</code> gives <code class="language-math math-inline">q = 2p</code>, and <code class="language-math math-inline">J^2 = -1</code> gives <code class="language-math math-inline">p(p + 2r) = -1</code>; hence <code class="language-math math-inline">p</code> and <code class="language-math math-inline">q = 2p</code> are units (as <code class="language-math math-inline">2 \mid 30</code>). Passing to the coordinates <code class="language-math math-inline">(x, y')</code> with <code class="language-math math-inline">y' = -(px + qy)</code> puts <code class="language-math math-inline">J</code> and <code class="language-math math-inline">\sigma</code> simultaneously into the displayed normal form; one explicit witness is <code class="language-math math-inline">(x, y) \mapsto (x + 2y, -x - y)</code>. For <code class="language-math math-inline">R = \mathbb{R}</code>, the Hodge star satisfies <code class="language-math math-inline">J^2 = -1</code>, commutes with holomorphic automorphisms (<code class="language-math math-inline">S_5</code> <span class="cite" data-keys="riera-rodriguez-1992">[<a href="../../../../../en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span>), and anticommutes with antiholomorphic conjugation <code class="language-math math-inline">c</code> <span class="cite" data-keys="farkas-kra1992">[<a href="../../../../../en/folio-assistant-core/bibliography/references/farkas-kra1992/">Farkas and Kra 1992</a>]</span>. Equating <code class="language-math math-inline">XJ = JX</code> in normal form forces <code class="language-math math-inline">X = p + rJ</code>.</p>
+<p><strong>Item 3.</strong> Mapping the given basis of <code class="language-math math-inline">P</code> to the normal-form basis of <code class="language-math math-inline">M</code> intertwines <code class="language-math math-inline">J_P</code> with <code class="language-math math-inline">J</code>, and any two such isomorphisms differ by an invertible element of the centraliser <code class="language-math math-inline">\{p + rJ\}</code>.</p>
+<p><strong>Item 4.</strong> From <code class="language-math math-inline">\sigma J = -J\sigma</code> and <code class="language-math math-inline">\sigma^2 = 1</code> follows <code class="language-math math-inline">\sigma(p + rJ)\sigma = p - rJ = (p + rJ)^{\mathsf T}</code>. With <code class="language-math math-inline">\sigma = \operatorname{diag}(1, -1)</code> in the basis of <code class="language-math math-inline">E_s</code>, <code class="language-math math-inline">P_s = \operatorname{diag}(2s, 2)</code> satisfies <code class="language-math math-inline">E_1 P_s = 2E_s</code>. <code class="language-math math-inline">\square</code></p>
+<blockquote>
+<p><strong>Scope.</strong> This identifies the two-dimensional fibre, rotation, and mirror concretely as the multiplicity plane <code class="language-math math-inline">M</code>, the Hodge star <code class="language-math math-inline">J</code>, and the reflection <code class="language-math math-inline">c^*</code>; it does not determine which endomorphism of the fibre acts as the sector swap.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/bring-h1-multiplicity-plane.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/bring-h1-multiplicity-plane.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bring-h1-multiplicity-plane</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The rank-two multiplicity plane of Bring's first cohomology</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic</li><li>papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/riera-rodriguez-1992</li><li>references/farkas-kra1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>cohomology</li><li>hodge</li><li>commutative-ring</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.BringMirrorCohomology.multiplicity_plane</dd>
+<dt>text</dt><dd>bring-h1-multiplicity-plane.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

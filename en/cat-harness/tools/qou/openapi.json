@@ -3991,54 +3991,6 @@
         ]
       }
     },
-    "/tools/produce-audits-brundan-kleshchev-audit": {
-      "post": {
-        "operationId": "produce-audits-brundan-kleshchev-audit",
-        "summary": "Produce brundan-kleshchev-audit.witness.json",
-        "description": "Run the computation `computations/audits/brundan_kleshchev_audit.py`, which writes `computations/audits/brundan-kleshchev-audit.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/bar-involution-plancherel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-audits-brundan-kleshchev-audit/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "brundan-kleshchev-audit": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/audits/brundan-kleshchev-audit.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-audits-brundan-kleshchev-audit.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/audits/brundan_kleshchev_audit.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-audits-dimq-regularisation-schemes-probe": {
       "post": {
         "operationId": "produce-audits-dimq-regularisation-schemes-probe",
@@ -6527,54 +6479,6 @@
         ]
       }
     },
-    "/tools/produce-delta-lambda-z-coefficient-and-slope": {
-      "post": {
-        "operationId": "produce-delta-lambda-z-coefficient-and-slope",
-        "summary": "Produce delta-lambda-z-coefficient-and-slope.witness.json",
-        "description": "Run the computation `computations/delta_lambda_z_coefficient_and_slope.py`, which writes `computations/delta-lambda-z-coefficient-and-slope.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/mirror-baseline-cancellation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-delta-lambda-z-coefficient-and-slope/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "delta-lambda-z-coefficient-and-slope": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/delta-lambda-z-coefficient-and-slope.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-delta-lambda-z-coefficient-and-slope.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/delta_lambda_z_coefficient_and_slope.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-delta-q-decoration": {
       "post": {
         "operationId": "produce-delta-q-decoration",
@@ -8787,7 +8691,7 @@
       "post": {
         "operationId": "produce-gram-h3-symbolic-regression",
         "summary": "Produce gram-h3-symbolic-regression.witness.json",
-        "description": "Run the computation `computations/gram_h3_symbolic_regression.py`, which writes `computations/gram-h3-symbolic-regression.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/gram_h3_symbolic_regression.py`, which writes `computations/gram-h3-symbolic-regression.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -8835,7 +8739,7 @@
       "post": {
         "operationId": "produce-gram-matrix-dual",
         "summary": "Produce gram-matrix-dual.witness.json",
-        "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-matrix-dual.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts`, `folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-matrix-dual.witness.json`. Wired from 2 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts`, `folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9027,7 +8931,7 @@
       "post": {
         "operationId": "produce-h2s-bring-residual-mixing",
         "summary": "Produce h2s-bring-residual-mixing.witness.json",
-        "description": "Run the computation `computations/h2s_bring_residual_mixing.py`, which writes `computations/h2s-bring-residual-mixing.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/h2s_bring_residual_mixing.py`, which writes `computations/h2s-bring-residual-mixing.witness.json`. Wired from 0 content block(s): . Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9075,7 +8979,7 @@
       "post": {
         "operationId": "produce-h2s-chiral-residue-bar-antisymmetric",
         "summary": "Produce h2s-chiral-residue-bar-antisymmetric.witness.json",
-        "description": "Run the computation `computations/h2s_chiral_residue_bar_antisymmetric.py`, which writes `computations/h2s-chiral-residue-bar-antisymmetric.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/h2s_chiral_residue_bar_antisymmetric.py`, which writes `computations/h2s-chiral-residue-bar-antisymmetric.witness.json`. Wired from 0 content block(s): . Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9123,7 +9027,7 @@
       "post": {
         "operationId": "produce-h2s-chirality-residue-s3-holonomy",
         "summary": "Produce h2s-chirality-residue-s3-holonomy.witness.json",
-        "description": "Run the computation `computations/h2s_chirality_residue_s3_holonomy.py`, which writes `computations/h2s-chirality-residue-s3-holonomy.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/h2s_chirality_residue_s3_holonomy.py`, which writes `computations/h2s-chirality-residue-s3-holonomy.witness.json`. Wired from 0 content block(s): . Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11715,7 +11619,7 @@
       "post": {
         "operationId": "produce-nuclear-deuteron-triton-coupled-tensor-probe",
         "summary": "Produce deuteron-triton-coupled-tensor.witness.json",
-        "description": "Run the computation `computations/nuclear/deuteron_triton_coupled_tensor_probe.py`, which writes `computations/nuclear/deuteron-triton-coupled-tensor.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/nuclear-interactions/deuteron-and-hall-post-three-body.ts`, `folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/deuteron_triton_coupled_tensor_probe.py`, which writes `computations/nuclear/deuteron-triton-coupled-tensor.witness.json`. Wired from 2 content block(s): `folio/speculative-open-problems/nuclear-questions/deuteron-and-hall-post-three-body.ts`, `folio/speculative-open-problems/nuclear-questions/few-body-tensor-hall-post-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11811,7 +11715,7 @@
       "post": {
         "operationId": "produce-nuclear-fujita-miyazawa-3n-and-bbn-qvalues-probe",
         "summary": "Produce fujita-miyazawa-3n-and-bbn-qvalues.witness.json",
-        "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts`, `folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues.ts`, `folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -13107,7 +13011,7 @@
       "post": {
         "operationId": "produce-probes-adiabatic-boundary-observational-uncertainty-probe",
         "summary": "Produce adiabatic-boundary-observational-uncertainty-probe.witness.json",
-        "description": "Run the computation `computations/probes/adiabatic_boundary_observational_uncertainty_probe.py`, which writes `computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/measurement-observation/adiabatic-boundary-observational-uncertainty.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/adiabatic_boundary_observational_uncertainty_probe.py`, which writes `computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/knots-particles-confinement/adiabatic-boundary-observational-uncertainty.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -14931,7 +14835,7 @@
       "post": {
         "operationId": "produce-probes-framing-spin-orbit-belt-scale-probe",
         "summary": "Produce framing-spin-orbit-belt-scale.witness.json",
-        "description": "Run the computation `computations/probes/framing_spin_orbit_belt_scale_probe.py`, which writes `computations/probes/framing-spin-orbit-belt-scale.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.ts`, `folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/framing_spin_orbit_belt_scale_probe.py`, which writes `computations/probes/framing-spin-orbit-belt-scale.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.ts`, `folio/speculative-open-problems/nuclear-questions/light-nuclei-v3-bond-deficit.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -15267,7 +15171,7 @@
       "post": {
         "operationId": "produce-probes-gram-h3-convention-frame-probe",
         "summary": "Produce gram-h3-convention-frame-probe.witness.json",
-        "description": "Run the computation `computations/probes/gram_h3_convention_frame_probe.py`, which writes `computations/probes/gram-h3-convention-frame-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/gram_h3_convention_frame_probe.py`, which writes `computations/probes/gram-h3-convention-frame-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -15987,7 +15891,7 @@
       "post": {
         "operationId": "produce-probes-kirchhoff-tellegen-ckm-light-binding-probe",
         "summary": "Produce kirchhoff-tellegen-ckm-light-binding-probe.witness.json",
-        "description": "Run the computation `computations/probes/kirchhoff_tellegen_ckm_light_binding_probe.py`, which writes `computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/kirchhoff_tellegen_ckm_light_binding_probe.py`, which writes `computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json`. Wired from 1 content block(s): `folio/speculative-open-problems/nuclear-questions/kirchhoff-tellegen-ckm-light-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19543,7 +19447,7 @@
       "post": {
         "operationId": "produce-qbeta-qbeta-silver-ratio-pell-lucas-ck",
         "summary": "Produce qbeta-silver-ratio-pell-lucas-ck.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py`, which writes `computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py`, which writes `computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -20263,7 +20167,7 @@
       "post": {
         "operationId": "produce-sigma-f-electron-shell-chain",
         "summary": "Produce sigma-f-electron-shell-chain.witness.json",
-        "description": "Run the computation `computations/sigma_f_electron_shell_chain.py`, which writes `computations/sigma-f-electron-shell-chain.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/shell-closure-stability.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/sigma_f_electron_shell_chain.py`, which writes `computations/sigma-f-electron-shell-chain.witness.json`. Wired from 1 content block(s): `folio/speculative-open-problems/nuclear-questions/noble-gas-stability-index.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

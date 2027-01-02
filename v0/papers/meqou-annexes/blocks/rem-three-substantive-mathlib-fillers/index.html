@@ -127,11 +127,11 @@ addEventListener("DOMContentLoaded", () => {
 <p>for <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta, \varepsilon)</code> satisfying the pentagon closure relation: the five points <code class="language-math math-inline">e^{i\alpha}, \dots, e^{i\varepsilon}</code> are the five arguments <code class="language-math math-inline">x,\ y,\ y/x,\ (1-x^{-1})/(1-y^{-1}),\ (1-x)/(1-y)</code> of Suslin's five-term relation. The file provides:</p>
 <ul>
 <li><code>cl2PentagonClosure</code>, that closure condition as a definition.</li>
-<li><code>Cl_2_PentagonHolds</code>, a typeclass with one field asserting the pentagon on that condition. It is inhabited by <code>instCl_2_PentagonHolds</code> (<code>Cl2PentagonFromBlochWigner.lean</code>). That instance restricts the proved five-term relation of the Bloch–Wigner function <code class="language-math math-inline">D</code> to the unit circle, where <code class="language-math math-inline">D(e^{i\theta}) = \mathrm{Cl}_2(\theta)</code>. The closure condition leaves one free angle, and the relation is then <a href="../../../../../en/meqou-annexes/#prop:cl2-pentagon-unit-circle">the duplication formula of <code class="language-math math-inline">\mathrm{Cl}_2</code></a>.</li>
+<li><code>Cl_2_PentagonHolds</code>, a typeclass with one field asserting the pentagon on that condition. It is inhabited by <code>instCl_2_PentagonHolds</code> (<code>Cl2PentagonFromBlochWigner.lean</code>). That instance restricts the proved five-term relation of the Bloch–Wigner function <code class="language-math math-inline">D</code> to the unit circle, where <code class="language-math math-inline">D(e^{i\theta}) = \mathrm{Cl}_2(\theta)</code>. The closure condition leaves one free angle, and the relation is then <a href="../../../../../en/meqou-foundations/index.html#prop:clausen-unit-circle-pentagon">the duplication formula of <code class="language-math math-inline">\mathrm{Cl}_2</code></a>.</li>
 <li><code>Cl_2_pentagon_at_zero</code>, a theorem showing the pentagon holds at the boundary <code class="language-math math-inline">\mathrm{Cl}_2(0) = 0</code>.</li>
 </ul>
 <p><strong>(3) Faddeev-Kashaev quasi-classical limit</strong></p>
-<p>The relation <a href="../../../../../en/meqou-standard-model/index.html#thm:dilogarithm-archimedean-limit"><code class="language-math math-inline">(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)</code></a> specifies the convergence</p>
+<p>The relation <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:q-pochhammer-dilogarithm-limit"><code class="language-math math-inline">(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)</code></a> specifies the convergence</p>
 <pre><code class="language-math math-display">  (1 - q) \cdot \log \Phi_n(x; q) \;\to\; \mathrm{Li}_2(x)</code></pre>
 <p>along <code class="language-math math-inline">q \to 1</code>, <code class="language-math math-inline">n \to \infty</code>, and <code class="language-math math-inline">n(1-q) \to \infty</code>. The file adds:</p>
 <ul>
@@ -145,7 +145,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong><code>FaddeevKashaevQuasiClassicalLimit x</code> for <code class="language-math math-inline">x \in (0, 1)</code>:</strong> proving the uniform Tauberian limit.</li>
 </ol>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md</a>.</p>

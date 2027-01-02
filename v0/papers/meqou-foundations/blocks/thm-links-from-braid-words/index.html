@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:links-from-braid-words</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-links-from-braid-words",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:links-from-braid-words",
+  "kind": "theorem",
+  "title": "The Bloch classes of three links come out of their braid words",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-whitehead-link-bloch-class"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-links-from-braid-words"
+  ],
+  "tags": [
+    "bloch-group",
+    "figure-eight",
+    "five-two",
+    "whitehead-link",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.Archimedean.DiagramBlochClass.links_from_braid_words",
+  "text": "links-from-braid-words.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/thm-links-from-braid-words/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:links-from-braid-words</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/thm-links-from-braid-words</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#thm:links-from-braid-words">en/meqou-foundations/#thm:links-from-braid-words</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.7</span> <strong>The Bloch classes of three links come out of their braid words.</strong> <em>Let <code class="language-math math-inline">F</code> be a nontrivial commutative ring, and take classes <code class="language-math math-inline">[z]</code> in <a href="../../../../../en/meqou-foundations/#prop:pre-archimedean-five-two-bloch-class">the pre-Bloch group of a ring</a>, for <code class="language-math math-inline">z</code> and <code class="language-math math-inline">1 - z</code> units. The class of a diagram is the sum over its crossings of <code class="language-math math-inline">s\,\bigl([u_1] + [u_2] + [u_3] - [v_1] - [v_2]\bigr)</code>, with the shapes of <a href="../../../../../en/meqou-foundations/#thm:region-equations-of-a-link-diagram">the region equations</a>. In each row below, let the closed braid have the regions listed in the proof, and let the element of <code class="language-math math-inline">F</code> satisfy the equation.</em></p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Braid word</th>
+<th>Equation</th>
+<th>Tiles</th>
+<th>Class</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">4_1</code></td>
+<td><code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^2</code></td>
+<td><code class="language-math math-inline">\omega^2 - \omega + 1 = 0</code></td>
+<td>20</td>
+<td><code class="language-math math-inline">[1-\omega] - [\omega]</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">5_2</code></td>
+<td><code class="language-math math-inline">\sigma_0^3\sigma_1\sigma_0^{-1}\sigma_1</code></td>
+<td><code class="language-math math-inline">\varepsilon^3 + \varepsilon^2 - 1 = 0</code></td>
+<td>30</td>
+<td><code class="language-math math-inline">2[\varepsilon^3] - [1-\varepsilon^3]</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td>Whitehead link</td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-2}</code></td>
+<td><code class="language-math math-inline">i^2 + 1 = 0</code></td>
+<td>25</td>
+<td><code class="language-math math-inline">-4[i]</code></td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><em>The region equations, cleared of denominators, hold at the values in the proof.</em></li>
+<li><em>If the number in the last column is a unit of <code class="language-math math-inline">F</code>, the class of the diagram is equal to the class in the table.</em></li>
+</ol>
+<p>The equalities are exact: no torsion is lost. The sign is the orientation. For <code class="language-math math-inline">4_1</code> the other root of the equation is <code class="language-math math-inline">1 - \omega</code>, and it gives exactly the opposite class. Write <code class="language-math math-inline">c = [z] + [1-z]</code>, which does not depend on <code class="language-math math-inline">z</code> when there are enough units, and has <code class="language-math math-inline">6c = 0</code>. Then the class of <code class="language-math math-inline">4_1</code> is <code class="language-math math-inline">-2[\omega] + c</code>, and that of <code class="language-math math-inline">5_2</code> is <code class="language-math math-inline">3[\varepsilon^3] - c</code>. So up to orientation and a multiple of <code class="language-math math-inline">c</code> the classes are those of the known triangulations, and for the Whitehead link no <code class="language-math math-inline">c</code> is needed: two tetrahedra for <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:figure-eight-complement">the figure-eight knot</a>, three for <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:five-two-complement"><code class="language-math math-inline">5_2</code></a>, and four for <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:whitehead-link-bloch-class">the Whitehead link</a>. No triangulation is used here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/links-from-braid-words.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/links-from-braid-words.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:links-from-braid-words</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The Bloch classes of three links come out of their braid words</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram</li><li>papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class</li><li>papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class</li><li>papers/meqou-geometry-and-mass/blocks/thm-whitehead-link-bloch-class</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-links-from-braid-words</dd>
+<dt>tags</dt><dd><ul><li>bloch-group</li><li>figure-eight</li><li>five-two</li><li>whitehead-link</li><li>braid-word</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.DiagramBlochClass.links_from_braid_words</dd>
+<dt>text</dt><dd>links-from-braid-words.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

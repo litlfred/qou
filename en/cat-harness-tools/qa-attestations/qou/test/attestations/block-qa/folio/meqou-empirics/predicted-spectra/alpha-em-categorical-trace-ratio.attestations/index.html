@@ -545,6 +545,55 @@
       &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
       &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
       &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;750eea08099e&quot;,
+        &quot;ts&quot;: &quot;f671a490d8c6&quot;,
+        &quot;lean&quot;: &quot;9fa3ef90b6ff&quot;,
+        &quot;lean_statement&quot;: &quot;0a71ed6458a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:drain-block-qa-trap-fails-w1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;acd42577979673790445e527d3f5b2fd5360735a&quot;,
+      &quot;evidence&quot;: &quot;Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.&quot;,
+      &quot;notes&quot;: &quot;Refreshed field_hash.md after Wave 1 prose trap cleanup.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fb649c58f1f4&quot;,
+        &quot;ts&quot;: &quot;1cad0e1d8eec&quot;,
+        &quot;lean&quot;: &quot;8c53fc383b1c&quot;,
+        &quot;lean_statement&quot;: &quot;0a71ed6458a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-sw31-page-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;70aaecf18a07c07612aa08a0c2671073fd0b6d62&quot;,
+      &quot;notes&quot;: &quot;Only the target or the wording of one cross-reference changed (the cited block was merged into prop:torus-knot-generators, or prop:em-coupling-projection was retitled). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;992155a60c3b&quot;,
+        &quot;ts&quot;: &quot;1cad0e1d8eec&quot;,
+        &quot;lean&quot;: &quot;8c53fc383b1c&quot;,
+        &quot;lean_statement&quot;: &quot;0a71ed6458a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-sw31-verifier&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;21fc40b3048cee770b77e5741e401b5d09e7124c&quot;,
+      &quot;evidence&quot;: &quot;Read at ae789dccc5: narrative and Lean both take 1/(q [9][10]) as the definition of the bare value, use q^9 - q^-9 = h [9] and q^10 - q^-10 = h [10], and substitute; both say the value for T(3,5) is the top-channel one. The theorem in lean.ref is over a field with the two decorations nonzero; the page&#39;s form for every invertible q with h invertible is the division-free alpha_em_relation_iff. Lean file read, not rebuilt.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1379,6 +1428,23 @@
       &quot;reviewed_tree&quot;: &quot;61f7e1d00f31b0f83784a4703f6efac202f8e6b3&quot;,
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio.md:37 still ends with &#39;Expressing the relationship as a trace ratio on the q-dimension layer reformulates existing projection identities.&#39; under Numerical verification.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;750eea08099e&quot;,
+        &quot;ts&quot;: &quot;f671a490d8c6&quot;,
+        &quot;lean&quot;: &quot;9fa3ef90b6ff&quot;,
+        &quot;lean_statement&quot;: &quot;0a71ed6458a9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:drain-block-qa-trap-fails-w1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;acd42577979673790445e527d3f5b2fd5360735a&quot;,
+      &quot;evidence&quot;: &quot;Replaced the redundant closing thesis restatement under Numerical verification with a concrete parameter-scope sentence (&#39;No additional parameter enters beyond the deformation anchor q_0.&#39;).&quot;,
+      &quot;notes&quot;: &quot;Wave 1 block-QA drain: removed thesis restatement.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [

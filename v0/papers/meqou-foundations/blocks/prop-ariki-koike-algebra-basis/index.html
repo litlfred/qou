@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:ariki-koike-algebra-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-algebra-basis",
+  "kind": "proposition",
+  "title": "A basis of the Ariki–Koike algebra over every ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-power-sums-of-murphy-operators"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-algebra-basis"
+  ],
+  "cites": [
+    "references/ariki-koike1994"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "hecke-algebra",
+    "complex-reflection-group"
+  ],
+  "leanRef": "qou:ArikiKoike.words_independent",
+  "text": "ariki-koike-algebra-basis.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:ariki-koike-algebra-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-algebra-basis">en/meqou-foundations/#prop:ariki-koike-algebra-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A basis of the Ariki–Koike algebra over every ring.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> a unit, <code class="language-math math-inline">f \in R[X]</code> a monic polynomial of degree <code class="language-math math-inline">r \ge 1</code>, and <code class="language-math math-inline">n \ge 1</code>. The <em>Ariki–Koike algebra</em> <code class="language-math math-inline">H_n(q, f)</code> is the <code class="language-math math-inline">R</code>-algebra with the generators <code class="language-math math-inline">\tau, g_1, \dots, g_{n-1}</code> and the relations</p>
+<pre><code class="language-math math-display">\begin{gathered}
+  f(\tau) = 0 , \qquad g_i^2 = 1 + (q - q^{-1})\,g_i , \\
+  g_i g_{i+1} g_i = g_{i+1} g_i g_{i+1} , \qquad g_i g_j = g_j g_i \ \ (\lvert i - j\rvert \ge 2) , \\
+  \tau g_1 \tau g_1 = g_1 \tau g_1 \tau , \qquad \tau g_i = g_i \tau \ \ (i \ge 2) .
+\end{gathered}</code></pre>
+<p>Let <code class="language-math math-inline">x_1 = \tau</code> and <code class="language-math math-inline">x_{k+1} = g_k x_k g_k</code>.</p>
+<p><em><code class="language-math math-inline">H_n(q, f)</code> is a free <code class="language-math math-inline">R</code>-module of rank <code class="language-math math-inline">r^n\,n!</code>. A basis are the products</em></p>
+<pre><code class="language-math math-display">  \prod_{j=1}^{n} \bigl( g_{j-1} g_{j-2} \cdots g_{k_j} \bigr)\, x_{k_j}^{a_j} , \qquad 1 \le k_j \le j , \quad 0 \le a_j &#x3C; r ,</code></pre>
+<p><em>with the factors in the order <code class="language-math math-inline">j = 1, 2, \dots, n</code> from left to right. For <code class="language-math math-inline">k_j = j</code> the product of the <code class="language-math math-inline">g</code> is empty.</em></p>
+<p>Nothing is assumed about the roots of <code class="language-math math-inline">f</code>. They need not be units, they may coincide, and <code class="language-math math-inline">f</code> need not split over <code class="language-math math-inline">R</code>.</p>
+<p><em>Meaning.</em> The generators and all relations except <code class="language-math math-inline">f(\tau) = 0</code> and the one for <code class="language-math math-inline">g_i^2</code> are those of the braid group of the annulus: <code class="language-math math-inline">g_i</code> is a crossing of neighbouring strands, and <code class="language-math math-inline">\tau</code> is the first strand, going once around the hole. Then <code class="language-math math-inline">x_k</code> is the strand <code class="language-math math-inline">k</code>, going around the hole and the strands before it. So <code class="language-math math-inline">H_n(q, f)</code> describes <code class="language-math math-inline">n</code> strands near an obstacle for which one turn around the obstacle satisfies the equation <code class="language-math math-inline">f</code>.</p>
+<p><em>Examples.</em> For <code class="language-math math-inline">f = X - 1</code> we have <code class="language-math math-inline">\tau = 1</code>. Then <code class="language-math math-inline">H_n(q, f)</code> is the Hecke algebra of the symmetric group, and <code class="language-math math-inline">x_k</code> is the operator <code class="language-math math-inline">T(k)</code> of <a href="../../../../../en/meqou-foundations/#prop:power-sums-of-murphy-operators">the page on the power sums of the Murphy operators</a>. For <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">f = X^r - 1</code> we get the group algebra of the group <code class="language-math math-inline">G(r, 1, n)</code> of the monomial matrices whose non-zero entries are <code class="language-math math-inline">r</code>-th roots of unity, if <code class="language-math math-inline">R</code> contains <code class="language-math math-inline">\mathbb{Z}</code>. For <code class="language-math math-inline">f = (X - Q)(X + Q^{-1})</code> it is the Hecke algebra of type <code class="language-math math-inline">B_n</code> with two parameters.</p>
+<p>The algebra and the theorem are due to Ariki and Koike <span class="cite" data-keys="ariki-koike1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ariki-koike1994/">Ariki and Koike 1994</a>]</span>, for a product <code class="language-math math-inline">f = \prod_i (X - u_i)</code>; they use the basis of the products <code class="language-math math-inline">x_1^{a_1} \cdots x_n^{a_n}\,g_w</code> with <code class="language-math math-inline">w \in S_n</code>. The general case follows by an extension of the ring, which is in the proof.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-algebra-basis.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-algebra-basis.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:ariki-koike-algebra-basis</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A basis of the Ariki–Koike algebra over every ring</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-power-sums-of-murphy-operators</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-ariki-koike-algebra-basis</dd>
+<dt>cites</dt><dd>references/ariki-koike1994</dd>
+<dt>tags</dt><dd><ul><li>ariki-koike-algebra</li><li>hecke-algebra</li><li>complex-reflection-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ArikiKoike.words_independent</dd>
+<dt>text</dt><dd>ariki-koike-algebra-basis.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Brundan, Theorem 1.1.** For units `z`, `t` of a commutative ring, the oriented skein category\n`OS(z, t)` is isomorphic to the strict linear monoidal category with the generators `S`, `T`, `C`,\n`D` and the relations (1)–(5): the functors `toDiagrams` and `ofDiagrams` are inverse to each other,\nthey are linear and strictly monoidal, and `toDiagrams` sends `S` and `T` to the two crossings, `C`\nto a cup and `D` to a cap."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:oriented-skein-category-presentation",
+       "title": "Proof: The oriented skein category by generators and relations",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/oriented-skein-category-presentation-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:oriented-skein-category-presentation"
+      },
+      {
+       "label": "prop:oriented-skein-category-presentation",
+       "title": "The oriented skein category by generators and relations",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/oriented-skein-category-presentation.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:oriented-skein-category-presentation"
+      }
+     ]
     }
    ],
    "section": "Introduction",
@@ -68,17 +85,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 13,
+   "files": 14,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/Diagram",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/Diagram"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/Diagram"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     }
    ]
   }

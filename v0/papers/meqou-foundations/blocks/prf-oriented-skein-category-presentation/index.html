@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oriented-skein-category-presentation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-oriented-skein-category-presentation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oriented-skein-category-presentation",
+  "kind": "proof",
+  "title": "Proof: The oriented skein category by generators and relations",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-oriented-skein-category-presentation"
+  ],
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/turaev1994"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.Diagram.oriented_skein_presentation",
+  "text": "oriented-skein-category-presentation-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-oriented-skein-category-presentation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oriented-skein-category-presentation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-oriented-skein-category-presentation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:oriented-skein-category-presentation">en/meqou-foundations/#prf:oriented-skein-category-presentation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The oriented skein category by generators and relations.</strong> Let <code class="language-math math-inline">\mathcal{P}</code> be the category with the generators <code class="language-math math-inline">S</code>, <code class="language-math math-inline">T</code>, <code class="language-math math-inline">C</code>, <code class="language-math math-inline">D</code> and the relations (1)–(5), and write <code class="language-math math-inline">\delta = (t - t^{-1})/z</code>.</p>
+<p><em>From <code class="language-math math-inline">\mathcal{P}</code> to diagrams.</em> The diagrams of <code class="language-math math-inline">S</code>, <code class="language-math math-inline">T</code>, <code class="language-math math-inline">C</code>, <code class="language-math math-inline">D</code> satisfy the relations. (1) is the skein relation multiplied by the positive crossing. (2) is the third Reidemeister move and (3) is planar isotopy. In (4) the right side is <code class="language-math math-inline">S</code> turned by a quarter, which is the crossing of <code class="language-math math-inline">\uparrow \downarrow</code> that undoes <code class="language-math math-inline">T</code>. In (5) <code class="language-math math-inline">T</code> is a negative crossing, so <code class="language-math math-inline">D\,T\,C</code> is a circle with one negative curl, and its value is <code class="language-math math-inline">t^{-1} \delta</code>. So there is a monoidal functor <code class="language-math math-inline">H \colon \mathcal{P} \to \mathcal{OS}(z, t)</code>.</p>
+<p>For the inverse we show that <code class="language-math math-inline">\mathcal{P}</code> is a ribbon category. In the following a strand of <code class="language-math math-inline">X</code> passes over a strand of <code class="language-math math-inline">Y</code> in <code class="language-math math-inline">c_{X,Y} \colon X \otimes Y \to Y \otimes X</code>.</p>
+<p><em>Strands over <code class="language-math math-inline">E</code>.</em> Put <code class="language-math math-inline">c_{E,E} = S</code> and <code class="language-math math-inline">c_{F,E} = T</code>, and define <code class="language-math math-inline">c_{X,E}</code> for a word <code class="language-math math-inline">X</code> by moving its letters over <code class="language-math math-inline">E</code> one after the other. These maps are invertible, by (1) and (4). They are natural in <code class="language-math math-inline">X</code>. For <code class="language-math math-inline">S</code> this is (2). For <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code> it says</p>
+<pre><code class="language-math math-display">  (T \otimes 1_E)(1_F \otimes S)(C \otimes 1_E) = 1_E \otimes C , \qquad (1_E \otimes D)(S \otimes 1_F)(1_E \otimes T) = D \otimes 1_E ,</code></pre>
+<p>and both follow from (4) with (3). By (4) <code class="language-math math-inline">T^{-1}</code> is composed of <code class="language-math math-inline">C</code>, <code class="language-math math-inline">S</code> and <code class="language-math math-inline">D</code>, so the naturality for <code class="language-math math-inline">T^{-1}</code>, and then for <code class="language-math math-inline">T</code>, follows.</p>
+<p><em>Strands over <code class="language-math math-inline">F</code>.</em> Let</p>
+<pre><code class="language-math math-display">  c_{X,F} = (1_F \otimes 1_X \otimes D)(1_F \otimes c_{X,E}^{-1} \otimes 1_F)(C \otimes 1_X \otimes 1_F) .</code></pre>
+<p>This is natural in <code class="language-math math-inline">X</code> and compatible with products of words, because <code class="language-math math-inline">c_{X,E}</code> is. It is invertible. For this it is enough to take <code class="language-math math-inline">X = E</code> and <code class="language-math math-inline">X = F</code>. Since <code class="language-math math-inline">S^{-1} = S - z</code>, we have by (4)</p>
+<pre><code class="language-math math-display">  c_{E,F} = T^{-1} - z\,C D ,</code></pre>
+<p>and its inverse is <code class="language-math math-inline">T + z\,t^2\,T C D T</code>: in</p>
+<pre><code class="language-math math-display">  (T^{-1} - z\,C D)(T + z\,t^2\,T C D T) = 1 + (z t^2 - z - z^2 t^2\,(D T C))\,C D T</code></pre>
+<p>the coefficient is zero, because <code class="language-math math-inline">z^2 t^2\,(D T C) = z^2 t\,\delta = z t^2 - z</code> by (5). The product in the other order is <code class="language-math math-inline">1</code> in the same way. For <code class="language-math math-inline">X = F</code>, <code class="language-math math-inline">c_{F,F}</code> is <code class="language-math math-inline">S</code> turned by a half turn. A half turn by <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code> is an antiautomorphism from the endomorphisms of <code class="language-math math-inline">E \otimes E</code> to those of <code class="language-math math-inline">F \otimes F</code>, by (3). So <code class="language-math math-inline">c_{F,F}</code> is invertible like <code class="language-math math-inline">S</code>.</p>
+<p><em>The braiding.</em> Define <code class="language-math math-inline">c_{X,Y}</code> for a word <code class="language-math math-inline">Y</code> by moving <code class="language-math math-inline">X</code> over its letters one after the other. It is natural in <code class="language-math math-inline">X</code>. It is also natural in <code class="language-math math-inline">Y</code>: for <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code> this is the definition of <code class="language-math math-inline">c_{X,F}</code> together with (3). For <code class="language-math math-inline">S</code> we have to compare the two families <code class="language-math math-inline">c_{X, E \otimes E}</code> and <code class="language-math math-inline">(S^{-1} \otimes 1_X)\,c_{X, E \otimes E}\,(1_X \otimes S)</code>. Both are natural in <code class="language-math math-inline">X</code> and compatible with products of words. They agree for <code class="language-math math-inline">X = E</code> by (2). A family of this kind is determined on <code class="language-math math-inline">F</code> by its value on <code class="language-math math-inline">E</code>, by its naturality for <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code>. So they agree for all <code class="language-math math-inline">X</code>. Then naturality for <code class="language-math math-inline">T^{-1}</code> and <code class="language-math math-inline">T</code> follows as above. So <code class="language-math math-inline">c</code> is a braiding.</p>
+<p><em>The twist.</em> Let <code class="language-math math-inline">\theta_E = t</code>, <code class="language-math math-inline">\theta_F = t</code>, <code class="language-math math-inline">\theta_{\emptystrand} = 1</code> and <code class="language-math math-inline">\theta_{X \otimes Y} = c_{Y,X}\,c_{X,Y}\,(\theta_X \otimes \theta_Y)</code>. This is well defined, and natural for <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code>, because <code class="language-math math-inline">c</code> is a braiding. For the cup,</p>
+<pre><code class="language-math math-display">  \theta_{F \otimes E}\,C = t^2\,c_{E,F}\,T\,C = t^2\,(1 - z\,D T C)\,C = t^2\,(1 - z t^{-1} \delta)\,C = C ,</code></pre>
+<p>since <code class="language-math math-inline">z \delta = t - t^{-1}</code>, and in the same way <code class="language-math math-inline">D\,\theta_{E \otimes F} = t^2\,D\,T\,c_{E,F} = D</code>. So <code class="language-math math-inline">\theta</code> is natural. By (3) <code class="language-math math-inline">F</code> is a dual of <code class="language-math math-inline">E</code>, and <code class="language-math math-inline">\theta_F = t</code> is the dual of <code class="language-math math-inline">\theta_E = t</code>. So <code class="language-math math-inline">\mathcal{P}</code> is a ribbon category.</p>
+<p><em>From diagrams to <code class="language-math math-inline">\mathcal{P}</code>.</em> By the theorem of Reshetikhin and Turaev <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>, <span class="cite" data-keys="turaev1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>]</span> there is exactly one monoidal functor from the category of framed oriented tangles to the ribbon category <code class="language-math math-inline">\mathcal{P}</code> that sends <code class="language-math math-inline">\uparrow</code> to <code class="language-math math-inline">E</code>, <code class="language-math math-inline">\downarrow</code> to <code class="language-math math-inline">F</code>, the cup and the cap above to <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code>, crossings to the braiding and a curl to the twist. We extend it linearly. It respects the three local relations. By (1) <code class="language-math math-inline">S - S^{-1} = z</code>. A positive curl goes to <code class="language-math math-inline">\theta_E = t</code>. The cap <code class="language-math math-inline">F \otimes E \to \emptystrand</code> goes to <code class="language-math math-inline">D\,c_{F,E}\,(\theta_F \otimes 1_E) = t\,D T</code>, so a circle goes to <code class="language-math math-inline">t\,D\,T\,C = \delta</code>. This gives <code class="language-math math-inline">G \colon \mathcal{OS}(z, t) \to \mathcal{P}</code>.</p>
+<p><em>They are inverse.</em> <code class="language-math math-inline">G H</code> fixes <code class="language-math math-inline">S</code>, <code class="language-math math-inline">T</code>, <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code>, so it is the identity. <code class="language-math math-inline">H</code> respects the braiding, the twist and the duality, because this can be checked on <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code>. So <code class="language-math math-inline">H G</code> is a functor on tangles to <code class="language-math math-inline">\mathcal{OS}(z, t)</code> of the kind in the theorem of Reshetikhin and Turaev: it fixes <code class="language-math math-inline">\uparrow</code>, <code class="language-math math-inline">\downarrow</code>, the cup and the cap, and respects crossings and curls. The projection from tangles to <code class="language-math math-inline">\mathcal{OS}(z, t)</code> is another one, and by uniqueness <code class="language-math math-inline">H G</code> is the identity.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/oriented-skein-category-presentation-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/oriented-skein-category-presentation-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oriented-skein-category-presentation</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The oriented skein category by generators and relations</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-oriented-skein-category-presentation</dd>
+<dt>cites</dt><dd><ul><li>references/reshetikhin-turaev1990</li><li>references/turaev1994</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.OrientedSkein.Diagram.oriented_skein_presentation</dd>
+<dt>text</dt><dd>oriented-skein-category-presentation-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

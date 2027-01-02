@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:koszul-dirac</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-koszul-dirac",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:koszul-dirac",
+  "kind": "proposition",
+  "title": "The Dirac operator of the Koszul pair counts strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-koszul-pair",
+    "papers/meqou-foundations/blocks/def-odd-dirac-operator"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-koszul-dirac"
+  ],
+  "tags": [
+    "koszul",
+    "dirac",
+    "laplacian",
+    "exactness",
+    "ring-level"
+  ],
+  "leanRef": "qou:MathlibExt.KoszulPair.koszul_dirac",
+  "text": "koszul-dirac.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-koszul-dirac/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:koszul-dirac</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-koszul-dirac</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:koszul-dirac">en/meqou-foundations/#prop:koszul-dirac</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.101</span> <strong>The Dirac operator of the Koszul pair counts strands.</strong> <em>Let <code class="language-math math-inline">K^{p,j}</code>, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">\partial</code> be a <a href="../../../../../en/meqou-foundations/#def:koszul-pair">Koszul pair</a> over a commutative ring <code class="language-math math-inline">R</code>. Put <code class="language-math math-inline">\langle N \rangle = a^{N-1} + a^{N-2} b + \dots + b^{N-1}</code> and <code class="language-math math-inline">\langle 0 \rangle = 0</code>. For <code class="language-math math-inline">N \le n</code> let <code class="language-math math-inline">K_N = \bigoplus_{p + j = N} K^{p,j}</code>, and let <code class="language-math math-inline">d</code> and <code class="language-math math-inline">\partial</code> be zero where no strand is left to move. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">d \circ d = 0</code> and <code class="language-math math-inline">\partial \circ \partial = 0</code>.</em></li>
+<li><em>On <code class="language-math math-inline">K_N</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  d\,\partial + \partial\,d = \langle N \rangle, \qquad (d + \partial)^2 = \langle N \rangle .</code></pre>
+<ol start="3">
+<li><em>If <code class="language-math math-inline">\langle N \rangle</code> is a unit of <code class="language-math math-inline">R</code>, then the complex of <code class="language-math math-inline">d</code> and the complex of <code class="language-math math-inline">\partial</code> on <code class="language-math math-inline">K_N</code> are both exact, at every place.</em></li>
+<li><em>A linear map <code class="language-math math-inline">g \colon M \to M</code> that commutes with every <code class="language-math math-inline">\beta_i</code> acts on each <code class="language-math math-inline">K^{p,j}</code>, and it commutes with <code class="language-math math-inline">d</code> and with <code class="language-math math-inline">\partial</code>.</em></li>
+<li><em>If every <code class="language-math math-inline">K^{p,j}</code> is free of finite rank, then for such a <code class="language-math math-inline">g</code> and <code class="language-math math-inline">1 \le N \le n</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \langle N \rangle \cdot \sum_{j=0}^{N} (-1)^j\, \operatorname{tr}\bigl(g \mid K^{N-j,\,j}\bigr) = 0 .</code></pre>
+<p>Let <code class="language-math math-inline">D = d + \partial</code>. It exchanges the spaces with an even and with an odd number of exterior strands, so it is an <a href="../../../../../en/meqou-foundations/#def:odd-dirac-operator">odd Dirac operator</a>, and item 2 says that its two Laplacians are the same number. For a Hecke strand <code class="language-math math-inline">\langle N \rangle = r^{N-1} [N]_q</code>. The two maps do not anticommute: the sum <code class="language-math math-inline">d\partial + \partial d</code> is zero only where <code class="language-math math-inline">\langle N \rangle</code> is.</p>
+<p>Item 4 applies to every endomorphism of <code class="language-math math-inline">Y^{\otimes n}</code> that is natural for the crossings, for instance to the <a href="../../../../../en/meqou-foundations/#def:categorical-time">time operator</a> of <code class="language-math math-inline">n</code> strands. In item 5, <code class="language-math math-inline">g = 1</code> gives the relation between the ranks of the symmetric and the exterior powers. If <code class="language-math math-inline">\Lambda^j Y = 0</code> for <code class="language-math math-inline">j > k</code>, as for a strand of <a href="../../../../../en/meqou-foundations/#def:strand-degree">degree</a> <code class="language-math math-inline">k</code>, then each of the two complexes has at most <code class="language-math math-inline">k + 1</code> terms.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/koszul-dirac.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/koszul-dirac.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:koszul-dirac</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Dirac operator of the Koszul pair counts strands</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-koszul-pair</li><li>papers/meqou-foundations/blocks/def-odd-dirac-operator</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-koszul-dirac</dd>
+<dt>tags</dt><dd><ul><li>koszul</li><li>dirac</li><li>laplacian</li><li>exactness</li><li>ring-level</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.KoszulPair.koszul_dirac</dd>
+<dt>text</dt><dd>koszul-dirac.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

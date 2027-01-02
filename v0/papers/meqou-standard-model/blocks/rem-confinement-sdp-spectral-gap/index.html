@@ -22,7 +22,7 @@
   ],
   "label": "rem:confinement-sdp-spectral-gap",
   "kind": "remark",
-  "title": "SDP feasibility as Hecke spectral-gap condition",
+  "title": "The eigenvalue gap of a crossing is not a feasibility condition",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-confinement-sdp"
   ],
@@ -69,10 +69,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-confinement-sdp-spectral-gap</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:confinement-sdp-spectral-gap">en/meqou-standard-model/#rem:confinement-sdp-spectral-gap</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 12.30</span> <strong>SDP feasibility as Hecke spectral-gap condition.</strong> Feasibility of the confinement SDP is equivalent to a <strong>Hecke spectral-gap condition</strong>: the feasible cone is non-empty if and only if</p>
-<pre><code class="language-math math-display">  \Delta_{\sigma}(q) \;:=\; \lvert q + q^{-1} \rvert \;>\; 0.</code></pre>
-<p>The Hecke generator <code class="language-math math-inline">\sigma</code> on <code class="language-math math-inline">V \otimes V</code> has non-degenerate eigenvalues <code class="language-math math-inline">(q, -q^{-1})</code> on <code class="language-math math-inline">S^{2} V \oplus \Lambda^{2} V</code>. The dual certificate at optimum is the pair of Jones--Wenzl projectors onto these two isotypic components. The SDP's complementary-slackness matrix is their orthogonal decomposition.</p>
-<p><strong>Deconfinement.</strong> When <code class="language-math math-inline">q \to \pm i</code>, <code class="language-math math-inline">\Delta_{\sigma}(q) \to 0</code> and the feasible cone collapses. The SDP retains its role as a numerical certificate at a given <code class="language-math math-inline">q</code>. However, its existence is guaranteed by the categorical volume constraint and follows from the eigenvalue structure alone.</p>
+<p><span class="fa-block-kind">Remark 13.28</span> <strong>The eigenvalue gap of a crossing is not a feasibility condition.</strong> <a href="../../../../../en/meqou-standard-model/#prop:confinement-sdp">The confinement semidefinite program</a> is feasible at every <code class="language-math math-inline">q</code> at which its blocks are defined: the matrix <code class="language-math math-inline">\Phi = (n_{\mathrm{target}}/N)\, I</code> is positive, has the required trace, and satisfies the constraints on the blocks and on the adjacent pairs. So feasibility puts no further condition on <code class="language-math math-inline">q</code>, and the program itself has no point of deconfinement.</p>
+<p>The gap belongs to a single crossing. On <code class="language-math math-inline">V \otimes V</code> the generator <code class="language-math math-inline">\sigma</code> has the eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, which differ by <code class="language-math math-inline">q + q^{-1}</code>. As long as this is not zero, that is for <code class="language-math math-inline">q \ne \pm i</code>, <code class="language-math math-inline">V \otimes V</code> is the sum of the two eigenspaces, with the projectors</p>
+<pre><code class="language-math math-display">  \frac{\sigma + q^{-1}}{q + q^{-1}} \qquad \text{and} \qquad \frac{q - \sigma}{q + q^{-1}} .</code></pre>
+<p>At <code class="language-math math-inline">q = \pm i</code> the two eigenvalues coincide and <code class="language-math math-inline">\sigma</code> cannot be diagonalised.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -82,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:confinement-sdp-spectral-gap</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>SDP feasibility as Hecke spectral-gap condition</dd>
+<dt>title</dt><dd>The eigenvalue gap of a crossing is not a feasibility condition</dd>
 <dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-confinement-sdp</dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-confinement-sdp</dd>
 <dt>tags</dt><dd><ul><li>interpretation</li><li>sdp-feasibility</li><li>spectral-gap</li><li>deconfinement</li><li>kauffman-bracket</li></ul></dd>

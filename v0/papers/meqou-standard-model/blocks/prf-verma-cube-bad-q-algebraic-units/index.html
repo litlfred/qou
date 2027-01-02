@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:verma-cube-bad-q-algebraic-units</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-verma-cube-bad-q-algebraic-units",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:verma-cube-bad-q-algebraic-units",
+  "kind": "proof",
+  "title": "Proof that the values of q where the cube survives are algebraic units",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-verma-cube-bad-q-algebraic-units"
+  ],
+  "text": "verma-cube-bad-q-algebraic-units-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-verma-cube-bad-q-algebraic-units/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:verma-cube-bad-q-algebraic-units</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-verma-cube-bad-q-algebraic-units</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:verma-cube-bad-q-algebraic-units">en/meqou-standard-model/#prf:verma-cube-bad-q-algebraic-units</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the values of q where the cube survives are algebraic units.</strong> The proof of <a href="../../../../../en/meqou-standard-model/#prop:verma-cube-lambda-minus-one">the vanishing of the cube</a> uses the hypothesis on <code class="language-math math-inline">q</code> only once: the even/odd block of the <code class="language-math math-inline">q</code>-Racah matrix at weight <code class="language-math math-inline">\lambda = n</code> must have full column rank. Every other step needs only that <code class="language-math math-inline">q</code> is not a root of unity. So it is enough to show that this block keeps full rank at every <code class="language-math math-inline">q</code> that is not an algebraic unit. The idea is to read off the lowest power of <code class="language-math math-inline">q</code> in its determinant and find that its coefficient is <code class="language-math math-inline">\pm 1</code>.</p>
+<p>Write <code class="language-math math-inline">b = q^2</code> and let <code class="language-math math-inline">R_y(x)</code> be the entry of degree <code class="language-math math-inline">y</code> at the point <code class="language-math math-inline">x</code>, for <code class="language-math math-inline">0 \le x, y \le n</code>. These entries satisfy the <code class="language-math math-inline">q</code>-Racah three-term recurrence [@askey-wilson1979; @koekoek-lesky-swarttouw2010]. Divided by its leading coefficient, the recurrence reads <code class="language-math math-inline">R_{y+1} = P_y R_y - c_y R_{y-1}</code>, with <code class="language-math math-inline">R_0 = 1</code>. Its two coefficients are explicit products of factors <code class="language-math math-inline">1 - b^k</code> and powers of <code class="language-math math-inline">b</code>. With <code class="language-math math-inline">m = n - y</code>, the coefficient <code class="language-math math-inline">c_y</code> starts with <code class="language-math math-inline">b^{2m+1}</code> for <code class="language-math math-inline">y \ge 1</code> (and <code class="language-math math-inline">c_0 = 0</code>). The coefficient <code class="language-math math-inline">P_y</code> starts with <code class="language-math math-inline">b^x</code> if <code class="language-math math-inline">x &#x3C; m</code>, with <code class="language-math math-inline">-b^m</code> if <code class="language-math math-inline">x = m</code>, and with <code class="language-math math-inline">-2b^m</code> if <code class="language-math math-inline">x > m</code>. The reason is that <code class="language-math math-inline">P_y</code> is <code class="language-math math-inline">b^x</code> plus a correction whose lowest term is <code class="language-math math-inline">-2b^m</code>, and the two meet when <code class="language-math math-inline">x = m</code>.</p>
+<p>From this, induction on <code class="language-math math-inline">y</code> gives the lowest term of every entry. Put <code class="language-math math-inline">s = x + y - n</code>. Then</p>
+<pre><code class="language-math math-display">R_y(x) = (-1)^{\max(0,s)}\, b^{\,xy - \binom{s}{2}_+}\,(1 + O(b)),</code></pre>
+<p>where <code class="language-math math-inline">\binom{s}{2}_+</code> means <code class="language-math math-inline">s(s-1)/2</code> for <code class="language-math math-inline">s \ge 1</code> and <code class="language-math math-inline">0</code> otherwise. While <code class="language-math math-inline">x + y &#x3C; n</code>, the term <code class="language-math math-inline">P_y R_y</code> is lower than <code class="language-math math-inline">c_y R_{y-1}</code>, so it alone gives the new lowest term. In the step from a point <code class="language-math math-inline">R_y</code> on the line <code class="language-math math-inline">x + y = n</code> to <code class="language-math math-inline">R_{y+1}</code> (so <code class="language-math math-inline">x = m</code>), it is still lower, by one power, and it brings the sign <code class="language-math math-inline">-1</code>. Beyond that line the two terms have the same order. Their coefficients are <code class="language-math math-inline">-2(-1)^s</code> and <code class="language-math math-inline">(-1)^s</code>, and these do not cancel: their sum is <code class="language-math math-inline">(-1)^{s+1}</code>.</p>
+<p>Now split the exponent as <code class="language-math math-inline">xy - \binom{s}{2}_+ = \alpha(x) + \alpha(y) - \binom{n+1}{2} + w(x,y)</code>, with <code class="language-math math-inline">\alpha(t) = nt - \binom{t}{2}</code> and <code class="language-math math-inline">w = \binom{n+1-x-y}{2}_+</code>, with the same convention (<code class="language-math math-inline">0</code> when <code class="language-math math-inline">n + 1 - x - y \le 1</code>). Here <code class="language-math math-inline">w \ge 0</code>, and <code class="language-math math-inline">w = 0</code> exactly when <code class="language-math math-inline">x + y \ge n</code>. The part <code class="language-math math-inline">\alpha(x) + \alpha(y)</code> factors out of rows and columns. So the lowest term of a square minor is the determinant of the signs on the entries with <code class="language-math math-inline">x + y \ge n</code>, with zeros elsewhere. For odd <code class="language-math math-inline">n</code> take the rows with <code class="language-math math-inline">y</code> even and the columns with <code class="language-math math-inline">x</code> odd. Then <code class="language-math math-inline">x + y \ge n</code> means <code class="language-math math-inline">x \ge n - y</code>. This sign matrix is zero above its anti-diagonal and has <code class="language-math math-inline">+1</code> on it, so its determinant is <code class="language-math math-inline">\pm 1</code>. For even <code class="language-math math-inline">n</code> take the rows <code class="language-math math-inline">y = 2, 4, \dots, n</code>. Then the anti-diagonal is <code class="language-math math-inline">x + y = n + 1</code>, with sign <code class="language-math math-inline">-1</code>, and the determinant is again <code class="language-math math-inline">\pm 1</code>. One nonvanishing maximal minor is enough for full column rank.</p>
+<p>The same holds for the highest power of <code class="language-math math-inline">q</code>. The coefficients <code class="language-math math-inline">P_y</code> and <code class="language-math math-inline">c_y</code> are unchanged when <code class="language-math math-inline">b</code>, <code class="language-math math-inline">b^x</code>, <code class="language-math math-inline">b^y</code> and <code class="language-math math-inline">b^n</code> are all inverted, so every entry, and the determinant, is unchanged under <code class="language-math math-inline">q \mapsto 1/q</code>. The denominators are products of factors <code class="language-math math-inline">1 - q^{2k}</code>, whose end coefficients are <code class="language-math math-inline">\pm 1</code>. Write the determinant (odd <code class="language-math math-inline">n</code>) or the chosen minor (even <code class="language-math math-inline">n</code>) as <code class="language-math math-inline">q^{2E} N'(q)/\mathrm{Den}(q)</code> with <code class="language-math math-inline">N'(0) \ne 0</code>. Since <code class="language-math math-inline">\mathrm{Den}(0) = 1</code>, the lowest coefficient found above is <code class="language-math math-inline">N'(0) = \pm 1</code>. Since <code class="language-math math-inline">\mathrm{Den}(1/q)</code> is <code class="language-math math-inline">\pm q^{-K}\mathrm{Den}(q)</code> for the degree <code class="language-math math-inline">K</code> of <code class="language-math math-inline">\mathrm{Den}</code>, the invariance under <code class="language-math math-inline">q \mapsto 1/q</code> turns the same lowest coefficient into the leading coefficient of <code class="language-math math-inline">N'</code>, which is therefore <code class="language-math math-inline">\pm 1</code> too. So a nonzero root of <code class="language-math math-inline">N'</code> is an algebraic integer whose inverse is also an algebraic integer: an algebraic unit. A rational root <code class="language-math math-inline">a/d</code> in lowest terms would have <code class="language-math math-inline">a</code> dividing the constant coefficient and <code class="language-math math-inline">d</code> dividing the leading one, so it is <code class="language-math math-inline">\pm 1</code>.</p>
+<p>Lean checks the core steps over any commutative ring, with the inverses of the <code class="language-math math-inline">1 - X^k</code> given.</p>
+<ul>
+<li><code>QRacahLeads.qRacah_entry_lead</code> gives the lowest term of every entry, from the lowest terms of <code class="language-math math-inline">P_y</code> and <code class="language-math math-inline">c_y</code>. That step is <code>coeffLeads</code>.</li>
+<li><code>QRacahBlock.odd_block_lead</code> and <code>even_minor_lead</code> give the unit lowest coefficient of the block, using <code>LowestTerm.det_lead</code> and <code>UnitEnds.isUnit_det_of_antiTriangular</code>.</li>
+<li><code>QRacahLeads.cc_eq</code> and <code>PP_eq</code> show that the normalised coefficients are those of the <code class="language-math math-inline">q</code>-Racah recurrence, with denominators cleared and <code class="language-math math-inline">q^{-2}</code> written as an inverse of <code class="language-math math-inline">q^2</code>.</li>
+<li><code>QRacahLeads.cc_invariant</code> and <code>PP_invariant</code> give the invariance under <code class="language-math math-inline">q \mapsto 1/q</code>, and <code>qRacah_entry_top</code> applies the lowest-term theorem in <code class="language-math math-inline">1/q</code>, which gives the highest term of every entry.</li>
+<li><code>UnitEnds.isUnit_of_homogeneous_root</code> is the rational root step.</li>
+</ul>
+<p>Outside Lean are the specialisation of the ring statements to power series in <code class="language-math math-inline">q</code> with integer coefficients, where the inverses of the <code class="language-math math-inline">1 - q^{2k}</code> exist and a unit lowest coefficient means the order is exact, the identification of the entries there with the expansions of the actual entries, and the passage from the lowest coefficient to the end coefficients of <code class="language-math math-inline">N'</code> just given.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/verma-cube-bad-q-algebraic-units-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/verma-cube-bad-q-algebraic-units-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:verma-cube-bad-q-algebraic-units</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the values of q where the cube survives are algebraic units</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-verma-cube-bad-q-algebraic-units</dd>
+<dt>text</dt><dd>verma-cube-bad-q-algebraic-units-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

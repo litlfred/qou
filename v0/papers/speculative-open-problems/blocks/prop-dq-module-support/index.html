@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:dq-module-support</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-dq-module-support",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dq-module-support",
+  "kind": "proposition",
+  "title": "Where a $\\mathcal{D}_q$-module lives",
+  "uses": [
+    "papers/speculative-open-problems/blocks/def-dq-module-bun-g"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-dq-module-support"
+  ],
+  "cites": [
+    "references/benzvi-nadler2016-betti"
+  ],
+  "tags": [
+    "geometric-langlands",
+    "betti",
+    "twisted-sheaves",
+    "classical-limit"
+  ],
+  "leanRef": "qou:QOU.QGeometricLanglands.DqModule.dqModule_main",
+  "text": "dq-module-support.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prop-dq-module-support/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:dq-module-support</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prop-dq-module-support</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prop:dq-module-support">en/speculative-open-problems/#prop:dq-module-support</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 7.7</span> <strong>Where a <code class="language-math math-inline">\mathcal{D}_q</code>-module lives.</strong> Let <code class="language-math math-inline">\mathcal{C}</code> be a small category with an automorphism <code class="language-math math-inline">\zeta</code> of its identity functor, <code class="language-math math-inline">R</code> a commutative ring and <code class="language-math math-inline">q \in R</code> a unit. A <a href="../../../../../en/speculative-open-problems/#def:dq-module-bun-g"><code class="language-math math-inline">\mathcal{D}_q</code>-module</a> on <code class="language-math math-inline">(\mathcal{C}, \zeta)</code> is a functor <code class="language-math math-inline">F</code> from <code class="language-math math-inline">\mathcal{C}</code> to <code class="language-math math-inline">R</code>-modules such that every <code class="language-math math-inline">F(\zeta_x)</code> is multiplication by <code class="language-math math-inline">q</code>.</p>
+<ol>
+<li><em>(Loops of finite order.) Let <code class="language-math math-inline">x</code> be an object with <code class="language-math math-inline">\zeta_x^n = 1</code> for an integer <code class="language-math math-inline">n</code>. Then <code class="language-math math-inline">q^n</code> acts as <code class="language-math math-inline">1</code> on <code class="language-math math-inline">F(x)</code> for every <code class="language-math math-inline">\mathcal{D}_q</code>-module <code class="language-math math-inline">F</code>. If <code class="language-math math-inline">q^n - 1</code> is a unit, then <code class="language-math math-inline">F(x) = 0</code>.</em></li>
+<li><em>(One open point.) Let <code class="language-math math-inline">o</code> be an object with these properties: the endomorphisms of <code class="language-math math-inline">o</code> are the powers of <code class="language-math math-inline">\zeta_o</code>, and these are all different; every object that receives a map from <code class="language-math math-inline">o</code> is isomorphic to <code class="language-math math-inline">o</code>; every object <code class="language-math math-inline">y</code> that is not isomorphic to <code class="language-math math-inline">o</code> has an integer <code class="language-math math-inline">n</code> with <code class="language-math math-inline">\zeta_y^n = 1</code> and <code class="language-math math-inline">q^n - 1</code> a unit. Then <code class="language-math math-inline">F \mapsto F(o)</code> is an equivalence from the <code class="language-math math-inline">\mathcal{D}_q</code>-modules to the <code class="language-math math-inline">R</code>-modules.</em></li>
+<li><em>(The value at <code class="language-math math-inline">q = 1</code>.) Let <code class="language-math math-inline">\bar{\mathcal{C}}</code> be the category <code class="language-math math-inline">\mathcal{C}</code> with every <code class="language-math math-inline">\zeta_x</code> made equal to <code class="language-math math-inline">1</code>. For <code class="language-math math-inline">q = 1</code>, composition with <code class="language-math math-inline">\mathcal{C} \to \bar{\mathcal{C}}</code> is an equivalence from the functors <code class="language-math math-inline">\bar{\mathcal{C}} \to R\text{-}\mathrm{mod}</code> to the <code class="language-math math-inline">\mathcal{D}_q</code>-modules on <code class="language-math math-inline">(\mathcal{C}, \zeta)</code>.</em></li>
+</ol>
+<p><strong>Application to bundles.</strong> Items 1 to 3 are checked in Lean. The passage from bundles to categories is not, and is argued in the proof. Let <code class="language-math math-inline">\mathcal{L}</code> be a line bundle of level <code class="language-math math-inline">\kappa</code> on <code class="language-math math-inline">\mathrm{Bun}_G(X)</code>.</p>
+<ul>
+<li><em>Where a <code class="language-math math-inline">\mathcal{D}_q</code>-module vanishes.</em> Let <code class="language-math math-inline">\mathbb{G}_m</code> act on a bundle <code class="language-math math-inline">P</code> by automorphisms, with weight <code class="language-math math-inline">n</code> on the fibre <code class="language-math math-inline">\mathcal{L}_P</code>. Then the <code class="language-math math-inline">n</code>-th power of the loop around zero can be contracted in <code class="language-math math-inline">\mathcal{L}^\times</code> over the point <code class="language-math math-inline">P</code>. By item 1 every <code class="language-math math-inline">\mathcal{D}_q</code>-module has stalk zero at <code class="language-math math-inline">P</code> if <code class="language-math math-inline">q^n - 1</code> is a unit. In particular this holds for a bundle induced from a <code class="language-math math-inline">T</code>-bundle of degree <code class="language-math math-inline">\lambda</code> as soon as <code class="language-math math-inline">q^{\kappa(\lambda, \mu)} - 1</code> is a unit for some <code class="language-math math-inline">\mu</code>.</li>
+<li><em>Tori.</em> Let <code class="language-math math-inline">G = T</code> and let <code class="language-math math-inline">\kappa</code> be even. Every component of <code class="language-math math-inline">\mathrm{Bun}_T(X)</code> is, up to homotopy, a torus times <code class="language-math math-inline">BT</code>. Assume that the Chern class of <code class="language-math math-inline">\mathcal{L}</code> on this torus is, for every component and up to sign, the form <code class="language-math math-inline">\omega</code> of the <a href="../../../../../en/speculative-open-problems/#thm:q-gl-betti-torus">correspondence for a torus</a>, the tensor product of the intersection form with <code class="language-math math-inline">\kappa</code>. The level alone does not give this: it says nothing about the directions of the Jacobian. Every bundle of degree <code class="language-math math-inline">\lambda</code> has the automorphisms <code class="language-math math-inline">T</code>, and nilpotence says that the sheaf is locally constant. So the category of <code class="language-math math-inline">\mathcal{D}_q</code>-modules is equivalent to the automorphic side of that correspondence.</li>
+<li><em>The classical case.</em> For <code class="language-math math-inline">q = 1</code> a <code class="language-math math-inline">\mathcal{D}_q</code>-module is a sheaf on <code class="language-math math-inline">\mathrm{Bun}_G(X)</code> with nilpotent singular support. This is the ordinary category that belongs to the automorphic side of the classical correspondence in its topological form <span class="cite" data-keys="benzvi-nadler2016-betti">[<a href="../../../../../en/folio-assistant-core/bibliography/references/benzvi-nadler2016-betti/">Ben-Zvi and Nadler 2016</a>]</span>.</li>
+<li><em>The projective line.</em> Let <code class="language-math math-inline">X = \mathbb{P}^1</code>, let <code class="language-math math-inline">\kappa</code> be non-degenerate, and let <code class="language-math math-inline">q^n - 1</code> be a unit for every <code class="language-math math-inline">n \geq 1</code>, for example <code class="language-math math-inline">q</code> not a root of unity in a field. Then for every connected reductive <code class="language-math math-inline">G</code> the stalk at the trivial bundle is an equivalence</li>
+</ul>
+<pre><code class="language-math math-display">  \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_G(\mathbb{P}^1)) \xrightarrow{\ \sim\ } R\text{-}\mathrm{mod} .</code></pre>
+<p>This is a statement about ordinary categories. The derived category of these sheaves is not the derived category of <code class="language-math math-inline">R</code>-modules, because the trivial bundle has the automorphism group <code class="language-math math-inline">G</code> and the classifying space <code class="language-math math-inline">BG</code> has cohomology. At <code class="language-math math-inline">q = 1</code> all bundles contribute, and there are infinitely many if <code class="language-math math-inline">G</code> is not trivial.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-support.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-support.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:dq-module-support</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Where a $\mathcal{D}_q$-module lives</dd>
+<dt>uses</dt><dd>papers/speculative-open-problems/blocks/def-dq-module-bun-g</dd>
+<dt>proofs</dt><dd>papers/speculative-open-problems/blocks/prf-dq-module-support</dd>
+<dt>cites</dt><dd>references/benzvi-nadler2016-betti</dd>
+<dt>tags</dt><dd><ul><li>geometric-langlands</li><li>betti</li><li>twisted-sheaves</li><li>classical-limit</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QGeometricLanglands.DqModule.dqModule_main</dd>
+<dt>text</dt><dd>dq-module-support.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

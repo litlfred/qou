@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Theorem 6.20 of Chlouveraki** (Juyumaya's trace): for each choice of the parameters\n`z, x_1, …, x_{d-1}` there is one and only one Markov trace on the union of the Yokonuma–Hecke\nalgebras. The base `R` and the ring of values `K` are any commutative rings."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:markov-trace-framed-braids",
+       "title": "Proof: The Markov trace for framed braids",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/markov-trace-framed-braids-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:markov-trace-framed-braids"
+      },
+      {
+       "label": "prop:markov-trace-framed-braids",
+       "title": "The Markov trace for framed braids",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/markov-trace-framed-braids.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:markov-trace-framed-braids"
+      }
+     ]
     }
    ],
    "name": "The Markov trace on the Yokonuma-Hecke algebras",
@@ -465,12 +482,17 @@
    "remark": 28
   },
   "citedBy": {
-   "files": 3,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     }
    ]
   }

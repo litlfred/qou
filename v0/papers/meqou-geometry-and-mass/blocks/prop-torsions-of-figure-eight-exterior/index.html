@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:torsions-of-figure-eight-exterior</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-torsions-of-figure-eight-exterior",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torsions-of-figure-eight-exterior",
+  "kind": "proposition",
+  "title": "Six exact torsions of the figure-eight knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-torsions-of-figure-eight-exterior"
+  ],
+  "cites": [
+    "references/porti2015"
+  ],
+  "tags": [
+    "reidemeister-torsion",
+    "figure-eight",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonConditional.Fig8ExactTorsion.torsion_plus_two",
+  "text": "torsions-of-figure-eight-exterior.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-torsions-of-figure-eight-exterior/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:torsions-of-figure-eight-exterior</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-torsions-of-figure-eight-exterior</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:torsions-of-figure-eight-exterior">en/meqou-geometry-and-mass/#prop:torsions-of-figure-eight-exterior</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.104</span> <strong>Six exact torsions of the figure-eight knot.</strong> <em>Let <code class="language-math math-inline">G</code> be the group with the generators <code class="language-math math-inline">x, z</code> and the one relation <code class="language-math math-inline">r = 1</code>, where</em></p>
+<pre><code class="language-math math-display">  r = x^{-2}\,z\,x\,z^{-1}x\,z\,x^{-1}z^{-1}x^2z^{-1}x .</code></pre>
+<p><em>Let <code class="language-math math-inline">R</code> be a commutative ring with an element <code class="language-math math-inline">\omega</code> such that <code class="language-math math-inline">\omega^2 + \omega + 1 = 0</code>. Put</em></p>
+<pre><code class="language-math math-display">  X = \begin{pmatrix}1 &#x26; 1\\ 0 &#x26; 1\end{pmatrix}, \qquad
+  Z = \begin{pmatrix}1 - \omega &#x26; 1\\ -\omega &#x26; 1\end{pmatrix} .</code></pre>
+<p><em>For even <code class="language-math math-inline">N</code> let <code class="language-math math-inline">\rho_N^{\pm}</code> send <code class="language-math math-inline">x</code> to <code class="language-math math-inline">\pm\operatorname{Sym}^{N-1}(X)</code> and <code class="language-math math-inline">z</code> to <code class="language-math math-inline">\operatorname{Sym}^{N-1}(Z)</code>. For <code class="language-math math-inline">N = 2, 4, 6</code> this is a representation of <code class="language-math math-inline">G</code>, that is <code class="language-math math-inline">\rho_N^\pm(r) = 1</code>, and with the Fox derivative <code class="language-math math-inline">\partial r/\partial x</code></em></p>
+<pre><code class="language-math math-display">  \det\rho_N^{\pm}\Bigl(\frac{\partial r}{\partial x}\Bigr) = T_N^{\pm}\cdot\det\bigl(\rho_N^{\pm}(z) - 1\bigr),</code></pre>
+<p><em>where the integers <code class="language-math math-inline">T_N^\pm</code> are</em></p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">N</code></th>
+<th><code class="language-math math-inline">T_N^+</code></th>
+<th><code class="language-math math-inline">T_N^-</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">-2</code></td>
+<td><code class="language-math math-inline">6</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4</code></td>
+<td><code class="language-math math-inline">4</code></td>
+<td><code class="language-math math-inline">36</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">6</code></td>
+<td><code class="language-math math-inline">-98</code></td>
+<td><code class="language-math math-inline">726</code></td>
+</tr>
+</tbody>
+</table>
+<p><code class="language-math math-inline">G</code> is the group of the figure-eight knot, in a standard presentation that we quote. For <code class="language-math math-inline">R = \mathbb C</code> and <code class="language-math math-inline">\omega = e^{2\pi i/3}</code> the matrices <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Z</code> give the hyperbolic structure of the complement. The two signs are the two ways to lift it from <code class="language-math math-inline">\mathrm{PSL}_2(\mathbb C)</code> to <code class="language-math math-inline">\mathrm{SL}_2(\mathbb C)</code>. The second factor on the right is not <code class="language-math math-inline">0</code> in <code class="language-math math-inline">\mathbb C</code>, and the quotient <code class="language-math math-inline">T_N^\pm</code> is the twisted Reidemeister torsion of the exterior of the knot, in the form that Wada gave it and up to sign. This is the convention of <span class="cite" data-keys="porti2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/porti2015/">Porti 2015</a>]</span>. In the other common convention the torsion is the inverse.</p>
+<p>The shapes of the tetrahedra lie in <code class="language-math math-inline">\mathbb Q(\omega)</code>, and the two determinants do too. Their quotients are ordinary integers, the same for both roots <code class="language-math math-inline">\omega</code>. The equations hold in every characteristic, also where the second determinant is <code class="language-math math-inline">0</code> and there is no quotient.</p>
+<p>For <code class="language-math math-inline">N = 2</code> the values are those of Kitano's formula <code class="language-math math-inline">2 - 2\operatorname{tr}\rho(x)</code>, which <span class="cite" data-keys="porti2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/porti2015/">Porti 2015</a>]</span> quotes together with formulas for larger <code class="language-math math-inline">N</code>. For <code class="language-math math-inline">N = 4</code> the formula there agrees with the table up to a sign that is the same for both lifts. For <code class="language-math math-inline">N = 6</code> the printed formula gives <code class="language-math math-inline">44</code> and <code class="language-math math-inline">-564</code>. Its factor of degree <code class="language-math math-inline">8</code> is the square of <code class="language-math math-inline">\theta^4 + \theta^3 - 7\theta^2 - 3\theta + 3</code>, where <code class="language-math math-inline">\theta = \operatorname{tr}\rho(x)</code>, except for the constant term, which is printed as <code class="language-math math-inline">-18</code> instead of <code class="language-math math-inline">9</code>. With <code class="language-math math-inline">9</code> it gives <code class="language-math math-inline">98</code> and <code class="language-math math-inline">-726</code>, which is the table up to a common sign. We read this as a misprint.</p>
+<p>Only these six values are proved. No formula for all <code class="language-math math-inline">N</code> is given here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:torsions-of-figure-eight-exterior</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Six exact torsions of the figure-eight knot</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement</li><li>papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-torsions-of-figure-eight-exterior</dd>
+<dt>cites</dt><dd>references/porti2015</dd>
+<dt>tags</dt><dd><ul><li>reidemeister-torsion</li><li>figure-eight</li><li>hyperbolic-volume</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.MuonConditional.Fig8ExactTorsion.torsion_plus_two</dd>
+<dt>text</dt><dd>torsions-of-figure-eight-exterior.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fcc-zonotope-shadow-quadrupole-stiffness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-fcc-zonotope-shadow-quadrupole-stiffness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-zonotope-shadow-quadrupole-stiffness",
+  "kind": "proof",
+  "title": "Proof of prop:fcc-zonotope-shadow-quadrupole-stiffness",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fcc-zonotope-shadow-quadrupole-stiffness",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
+  ],
+  "tags": [
+    "fcc-lattice",
+    "zonotope",
+    "wulff-shape",
+    "quadrupole-stiffness",
+    "spherical-design",
+    "convex-geometry"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
+  "leanVerified": true,
+  "text": "fcc-zonotope-shadow-quadrupole-stiffness-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-fcc-zonotope-shadow-quadrupole-stiffness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fcc-zonotope-shadow-quadrupole-stiffness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-fcc-zonotope-shadow-quadrupole-stiffness</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:fcc-zonotope-shadow-quadrupole-stiffness">en/meqou-foundations/#prf:fcc-zonotope-shadow-quadrupole-stiffness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of prop:fcc-zonotope-shadow-quadrupole-stiffness.</strong> <strong>Great-circle shadow jet.</strong> Set <code class="language-math math-inline">R = 1</code> and <code class="language-math math-inline">b = \alpha/2</code>, so <code class="language-math math-inline">r = 1 + c\,b^2 + b\,P + b^2 E</code> with <code class="language-math math-inline">P(t) = 3t^2 - 1</code>, <code class="language-math math-inline">c = -\tfrac{4}{5}</code>, and <code class="language-math math-inline">E</code> the second-order angular profile. On the great circle orthogonal to an axis <code class="language-math math-inline">d</code>, write <code class="language-math math-inline">\gamma = (u \cdot d)^2</code> and <code class="language-math math-inline">\sigma = 1 - \gamma</code>, so <code class="language-math math-inline">u \cdot \nu = \sqrt{\sigma}\cos\theta</code> and the normal derivative is <code class="language-math math-inline">\psi = 6b(u \cdot \nu)(u \cdot d)</code> with <code class="language-math math-inline">\psi^2 = 36b^2\sigma\gamma\cos^2\theta</code>. Modulo <code class="language-math math-inline">b^3</code>,</p>
+<pre><code class="language-math math-display">  h^2 - h_\theta^2 \;=\; 1 + 2b\,P + b^2\bigl(2c + 2E + P^2 + 36\sigma\gamma C^2\bigr), \qquad C := \cos\theta,</code></pre>
+<p>whose circle mean uses the moments <code class="language-math math-inline">(1, \tfrac{1}{2}, \tfrac{3}{8})</code> of <code class="language-math math-inline">(1, C^2, C^4)</code> (<code class="language-math math-inline">8\,\mathrm{Mean}(a_0 + a_2 C^2 + a_4 C^4) = 8a_0 + 4a_2 + 3a_4</code>). At <code class="language-math math-inline">c = -\tfrac{4}{5}</code>, forty times the <code class="language-math math-inline">E = 0</code> quadratic mean is <code class="language-math math-inline">-3(195\gamma^2 - 190\gamma + 3)</code>, while <code class="language-math math-inline">E = e \cdot 8P_4(u \cdot x)</code> contributes <code class="language-math math-inline">240e\,P_4(u \cdot d)</code> via the Funk--Hecke factor <code class="language-math math-inline">P_4(0) = \tfrac{3}{8}</code>.</p>
+<p><strong>Six-axis summation and principal families.</strong> For unnormalised <code class="language-math math-inline">u = (x, y, z)</code> with <code class="language-math math-inline">n = x^2 + y^2 + z^2</code> and <code class="language-math math-inline">S = x^4 + y^4 + z^4</code>, the six quantities <code class="language-math math-inline">w_d = 2n\gamma_d \in \{(x \pm y)^2, (x \pm z)^2, (y \pm z)^2\}</code> satisfy <code class="language-math math-inline">\sum_d w_d = 4n</code>, so <code class="language-math math-inline">\sum_d (8n - 12w_d) = 0</code> (the six axes form a spherical <code class="language-math math-inline">2</code>-design, annihilating both the <code class="language-math math-inline">\alpha^1</code> term and <code class="language-math math-inline">e_2 P_2</code>). The quadratic sums</p>
+<pre><code class="language-math math-display">  \sum_d (-585 w_d^2 + 1140 n w_d - 36 n^2) = 834 n^2 + 1170 S,
+  \qquad
+  \sum_d (35 w_d^2 - 60 n w_d + 12 n^2) = -70\bigl(S - \tfrac{3}{5}n^2\bigr)</code></pre>
+<p>yield <code class="language-math math-inline">1920\,n^2\kappa = 834 n^2 + 1170 S + e(1260 n^2 - 2100 S)</code>; setting <code class="language-math math-inline">n = 1</code> and <code class="language-math math-inline">e_4 = 2e</code> proves item 1. Evaluating <code class="language-math math-inline">(n, S) = (1, 1), (2, 2), (3, 3)</code> at <code class="language-math math-inline">e_4 = 0</code> gives <code class="language-math math-inline">1920\kappa = 2004, 1419, 1224</code>, i.e. <code class="language-math math-inline">\tfrac{167}{160}, \tfrac{473}{640}, \tfrac{51}{80}</code>; the cleared Lebedev-26 weights <code class="language-math math-inline">(240, 384, 216)</code> average <code class="language-math math-inline">\kappa</code> to <code class="language-math math-inline">\tfrac{4}{5}</code> and annihilate the <code class="language-math math-inline">K_4</code> term, while <code class="language-math math-inline">P_2^2 = \tfrac{18}{35}P_4 + \tfrac{2}{7}P_2 + \tfrac{1}{5}</code> on the exact spheroid gives <code class="language-math math-inline">e_4 = \tfrac{27}{35}</code> and <code class="language-math math-inline">\tfrac{39 - 27}{64} = \tfrac{3}{16}</code>, proving item 2.</p>
+<p><strong>Wulff zonotope cusp.</strong> Scaling the six axes by <code class="language-math math-inline">\sqrt{2}</code> to integer vectors <code class="language-math math-inline">g_d</code>, <code class="language-math math-inline">P(T_\alpha W, d) \propto \sum_{i &#x3C; j} |\det(g_i, g_j, T_\alpha^{-1} g_d)|</code> with <code class="language-math math-inline">T_\alpha^{-1} g_d = g_d + \tfrac{\alpha}{2n} M g_d + O(\alpha^2)</code> and <code class="language-math math-inline">M v = n v - 3(u \cdot v)u</code>. Across the <code class="language-math math-inline">6 \times 15 = 90</code> generator triples, the <code class="language-math math-inline">\alpha = 0</code> determinants sum to <code class="language-math math-inline">96</code>, the signed linear derivatives on the <code class="language-math math-inline">48</code> non-vanishing triples cancel to <code class="language-math math-inline">0</code> by Wulff stationarity, and the <code class="language-math math-inline">42</code> vanishing triples contribute <code class="language-math math-inline">\sum |\det(g_i, g_j, M g_d)| = 72, 96, 144</code> along <code class="language-math math-inline">(n = 1, 2, 3)</code>; dividing by <code class="language-math math-inline">2n \cdot 96</code> yields <code class="language-math math-inline">s = \tfrac{3}{8}, \tfrac{1}{4}, \tfrac{1}{4}</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/fcc-zonotope-shadow-quadrupole-stiffness-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/fcc-zonotope-shadow-quadrupole-stiffness-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fcc-zonotope-shadow-quadrupole-stiffness</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of prop:fcc-zonotope-shadow-quadrupole-stiffness</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-fcc-zonotope-shadow-quadrupole-stiffness</li><li>papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors</li></ul></dd>
+<dt>tags</dt><dd><ul><li>fcc-lattice</li><li>zonotope</li><li>wulff-shape</li><li>quadrupole-stiffness</li><li>spherical-design</li><li>convex-geometry</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>fcc-zonotope-shadow-quadrupole-stiffness-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

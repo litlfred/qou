@@ -24,7 +24,9 @@
   "kind": "remark",
   "title": "Symmetry-preserving versus symmetry-broken lepton generators",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots"
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots",
   "tags": [
@@ -69,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-symmetry-preserving-leptons</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:symmetry-preserving-leptons">en/meqou-standard-model/#rem:symmetry-preserving-leptons</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 12.13</span> <strong>Symmetry-preserving versus symmetry-broken lepton generators.</strong> The classification of <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:s5-equivariant-torus-knots"><code class="language-math math-inline">S_5</code>-equivariant torus-knot embeddings</a> admits a sharp reading on the preserved <strong>two-strand torus-knot comparison ladder</strong> (which also indexes the quark-generation winding partners, alongside the primary three-strand charged-lepton link ladder <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0 \to 2^2_1</code>, <code class="language-math math-inline">\mu^- = \sigma_0^4\sigma_1^{-1} \to 4^2_1</code>, <code class="language-math math-inline">\tau^- = \sigma_0^6\sigma_1^{-1} \to T(2,6)</code>). In the two-strand torus-knot model, the three generations correspond to:</p>
+<p><span class="fa-block-kind">Remark 13.12</span> <strong>Symmetry-preserving versus symmetry-broken lepton generators.</strong> The classification of <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:s5-equivariant-torus-knots"><code class="language-math math-inline">S_5</code>-equivariant torus-knot embeddings</a> admits a sharp reading on the preserved <strong>two-strand torus-knot comparison ladder</strong> (which also indexes the quark-generation winding partners, alongside the primary three-strand charged-lepton link ladder <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0 \to 2^2_1</code>, <code class="language-math math-inline">\mu^- = \sigma_0^4\sigma_1^{-1} \to 4^2_1</code>, <code class="language-math math-inline">\tau^- = \sigma_0^6\sigma_1^{-1} \to T(2,6)</code>). In the two-strand torus-knot model, the three generations correspond to:</p>
 <pre><code class="language-math math-display">  \text{gen. 1 (backup } e^-\text{)} \;=\; T_{2,3},
   \qquad
   \text{gen. 2 (backup } \mu^-\text{)} \;=\; T_{2,5},
@@ -127,9 +129,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Reading.</strong>
 Within the two-strand torus-knot model, the first two rungs are the only odd torus knots whose cyclic rotational symmetry is realized by a genuine element of <code class="language-math math-inline">\mathrm{Aut}(\Sigma_4) = S_5</code>; <code class="language-math math-inline">T_{2,7}</code> embeds topologically by virtue of its genus (<code class="language-math math-inline">g(T_{2,7}) = 3 \leq 4</code>) while failing <code class="language-math math-inline">\mathbb{Z}_7 \hookrightarrow S_5</code>. The primary three-strand link ladder shows no such split: <code class="language-math math-inline">e^- \to 2^2_1 = T(2,2)</code>, <code class="language-math math-inline">\mu^- \to 4^2_1 = T(2,4)</code> and <code class="language-math math-inline">\tau^- \to 6^2_1 = T(2,6)</code> are all zero-volume torus links, with linking numbers <code class="language-math math-inline">+1</code>, <code class="language-math math-inline">+2</code>, <code class="language-math math-inline">+3</code>, so the <code class="language-math math-inline">2 + 1</code> split belongs to the two-strand comparison model only.</p>
 <p><strong>Physical consequence.</strong>
-If lepton-generation structure derives from the cyclic symmetry of a <code class="language-math math-inline">\Sigma_4</code>-embedded torus knot, the equivariant criterion predicts exactly two generations of charged leptons. Three generations are observed, matching the topological-embedding criterion. The equivariant proposition sharpens this: tau carries its mass because the symmetry-broken embedding still admits a Seifert surface, not because an <code class="language-math math-inline">S_5</code>-compatible cyclic structure exists. This aligns with the weight-identification picture (<a href="../../../../../en/meqou-standard-model/#rem:weight-identification-consequences">consequences of the weight identification</a>), where the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-knot">electron</a> and muon representations fit into the <code class="language-math math-inline">\mathbb{Z}_5</code>-graded structure of the <code class="language-math math-inline">\mathcal{X}_5</code> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:aether">aether</a>.</p>
+If lepton-generation structure derives from the cyclic symmetry of a <code class="language-math math-inline">\Sigma_4</code>-embedded torus knot, the equivariant criterion predicts exactly two generations of charged leptons. Three generations are observed, matching the topological-embedding criterion. The equivariant proposition sharpens this: tau carries its mass because the symmetry-broken embedding still admits a Seifert surface, not because an <code class="language-math math-inline">S_5</code>-compatible cyclic structure exists.</p>
 <p><strong>Scope.</strong>
-The proposition does not prohibit the tau. It dictates that the tau requires a different mechanism (symmetry-broken embedding) than the electron and muon (symmetry-preserving embedding). The genus saturation at <code class="language-math math-inline">T_{2,9}</code> excludes fourth and higher generations. The three-generation structure is <code class="language-math math-inline">2 + 1</code>, not <code class="language-math math-inline">3 + 0</code>.</p>
+The proposition does not prohibit the tau. It dictates that the tau requires a different mechanism (symmetry-broken embedding) than the electron and muon (symmetry-preserving embedding). All of this concerns the odd torus links <code class="language-math math-inline">T(2,n)</code> only, where the first three rungs split as <code class="language-math math-inline">2 + 1</code>. It does not derive the number of generations: that there are three is axiom S2 of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>, and a generation is a link of the <a href="../../../../../en/meqou-standard-model/#prop:three-generations-even-ladder">even ladder <code class="language-math math-inline">T(2,2g)</code></a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -140,7 +142,7 @@ The proposition does not prohibit the tau. It dictates that the tau requires a d
 <dt>label</dt><dd>rem:symmetry-preserving-leptons</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Symmetry-preserving versus symmetry-broken lepton generators</dd>
-<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-three-generations-even-ladder</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots</dd>
 <dt>tags</dt><dd><ul><li>leptons</li><li>generations</li><li>symmetry</li><li>s5</li><li>torus-knot</li></ul></dd>
 <dt>text</dt><dd>symmetry-preserving-leptons.md</dd>

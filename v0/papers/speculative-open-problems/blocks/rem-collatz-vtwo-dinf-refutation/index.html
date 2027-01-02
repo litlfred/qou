@@ -26,7 +26,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
     "papers/speculative-open-problems/blocks/def-collatz-contact-boundary",
-    "papers/meqou-annexes/blocks/def-two-q-adic-valuation"
+    "papers/meqou-foundations/blocks/def-skein-two-q-adic-valuation"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "tags": [
@@ -40,18 +40,56 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-collatz-vtwo-dinf-refutation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:collatz-vtwo-dinf-refutation</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-collatz-vtwo-dinf-refutation</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:collatz-vtwo-dinf-refutation">en/speculative-open-problems/#rem:collatz-vtwo-dinf-refutation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.7</span> <strong>Structural refutation of <code class="language-math math-inline">[2]_q</code>-adic valuation descent on <code class="language-math math-inline">D_\infty</code>.</strong> A natural algebraic candidate for proving convergence on <code class="language-math math-inline">D_\infty</code> is the <a href="../../../../../en/meqou-foundations/index.html#def:skein-two-q-adic-valuation"><code class="language-math math-inline">[2]_q</code>-adic valuation</a> <code class="language-math math-inline">v_{[2]}(P) = \mathrm{ord}_{q=-1}(P)</code>, which measures divisibility by the even-branch divisor <code class="language-math math-inline">[2]_q = q + 1</code>. That candidate fails structurally on <code class="language-math math-inline">D_\infty</code> for two independent reasons:</p>
+<ol>
+<li><strong>Zero-floor obstruction off the fundamental cycle.</strong> Any <code class="language-math math-inline">\mathbb{N}</code>-valued strict descent measure <code class="language-math math-inline">\mu \colon D_\infty \to \mathbb{N}</code> toward the fundamental attractor <code class="language-math math-inline">\mathcal{A} = \{q^{-1}, 1 + q^{-1}\}</code> must satisfy <code class="language-math math-inline">\mu(P) \ge 1</code> at every non-attractor point <code class="language-math math-inline">P \in D_\infty \setminus \mathcal{A}</code> (since <code class="language-math math-inline">\mu(\mathcal{C}_q(P)) &#x3C; \mu(P)</code> is impossible when <code class="language-math math-inline">\mu(P) = 0</code>). Yet every <code class="language-math math-inline">q</code>-odd element <code class="language-math math-inline">P \in D_\infty</code> has <code class="language-math math-inline">P(-1) = -1 \neq 0</code> and hence <code class="language-math math-inline">v_{[2]}(P) = 0</code>.</li>
+<li><strong>Explicit <code class="language-math math-inline">D_\infty</code> valuation-jump witness.</strong> Even along <code class="language-math math-inline">q</code>-odd steps inside <code class="language-math math-inline">D_\infty</code>, <code class="language-math math-inline">v_{[2]}</code> increases sharply rather than descending: the domain-stable Laurent polynomial</li>
+</ol>
+<pre><code class="language-math math-display">  P(q) \;=\; q^{-1}\bigl(q^6 + 7q^5 + 20q^4 + 29q^3 + 21q^2 + 6q + 1\bigr), \qquad P(1) = 85 > 0, \quad P(-1) = -1,</code></pre>
+<p>has <code class="language-math math-inline">v_{[2]}(P) = 0</code>, whereas a single odd step yields <code class="language-math math-inline">\mathcal{C}_q(P) = q^{-1}(q + 1)^7</code> with <code class="language-math math-inline">v_{[2]}(\mathcal{C}_q(P)) = 7</code> (followed by seven even divisions reaching <code class="language-math math-inline">q^{-1} \in \mathcal{A}</code>). Outside <code class="language-math math-inline">D_\infty</code>, the polynomial <code class="language-math math-inline">-q - 2</code> jumps <code class="language-math math-inline">v_{[2]} : 0 \to 2</code> before escaping domain stability at step <code class="language-math math-inline">4</code>, while on <code class="language-math math-inline">\mathcal{A}</code> itself the even step <code class="language-math math-inline">1 + q^{-1} \mapsto q^{-1}</code> drops <code class="language-math math-inline">v_{[2]} : 1 \to 0</code>.</p>
+<p>Consequently, <code class="language-math math-inline">v_{[2]}</code> is an output counter of consecutive post-odd divisions rather than an orbit Lyapunov function; any valid <code class="language-math math-inline">\mathbb{N}</code>-valued descent measure on <code class="language-math math-inline">D_\infty</code> must incorporate global degree or coefficient height alongside <code class="language-math math-inline">[2]_q</code>-divisibility.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/collatz-framing/collatz-vtwo-dinf-refutation.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/collatz-framing/collatz-vtwo-dinf-refutation.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:collatz-vtwo-dinf-refutation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Structural refutation of $[2]_q$-adic valuation descent on $D_\infty$</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-q-collatz</li><li>papers/speculative-open-problems/blocks/def-collatz-contact-boundary</li><li>papers/meqou-annexes/blocks/def-two-q-adic-valuation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-q-collatz</li><li>papers/speculative-open-problems/blocks/def-collatz-contact-boundary</li><li>papers/meqou-foundations/blocks/def-skein-two-q-adic-valuation</li></ul></dd>
 <dt>interprets</dt><dd>papers/speculative-open-problems/blocks/conj-q-collatz</dd>
 <dt>tags</dt><dd><ul><li>collatz</li><li>valuation-descent</li><li>obstruction</li><li>rung-1a</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Observations.collatz_vtwo_dinf_refutation</dd>

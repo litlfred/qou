@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/sumino2009",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Family gauge symmetry and Koide's mass formula",
+  "dcterms:creator": [
+    "Sumino, Yukinari"
+  ],
+  "dcterms:issued": "2009",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "671",
+  "bibo:issue": "4-5",
+  "bibo:pages": "477-480",
+  "bibo:doi": "10.1016/j.physletb.2008.12.060"
+}

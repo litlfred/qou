@@ -14,17 +14,17 @@
      "form": "lean",
      "name": "MathlibExt.MurakamiYokota.murakami_yokota",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota/Complex.lean",
-      "line": 50
+      "line": 56
      },
      "package": "qou",
      "module": "QOU.Transcendental.MathlibExt.MurakamiYokota.Complex",
      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.MurakamiYokota.Complex/MathlibExt.MurakamiYokota.murakami_yokota",
      "description": {
       "layer": "L2",
-      "text": "**The theorem of Murakami and Yokota on the figure-eight knot, corrected.** Let `J N` be the\n`N`-colored Jones polynomial at `exp ((u + 2πi)/N)`. For all `u` in a neighbourhood of `0`:\n\n1. If `Re u ≠ 0`, then `log (J N) / N` has a limit, for suitable logarithms. The limit is\n   `S(u)/(u + 2πi)` for `Re u > 0` and `S(-u)/(u + 2πi)` for `Re u < 0`, where\n   `S(u) = Li₂(e^{u-φ}) - Li₂(e^{u+φ}) - uφ` and `cosh φ = cosh u - 1/2`.\n2. If `Re u = 0` and `u` is not a rational multiple of `πi`, then a limit exists if and only if\n   the distance from `N · 2πi/(u + 2πi)` to the integers is not exponentially small: its\n   logarithm divided by `N` tends to `0`. The real part of a limit is that of `S(u)/(u + 2πi)`.\n3. For `u = 0`, the limit of `log |J N| / N` is `Vol(4₁)/(2π)`.\n\nThe theorem as printed claims a limit for every `u` in 2; `murakami_yokota_corrected` gives a\ncounterexample in every neighbourhood of `0`.\n\nChern-Simons invariant, in the sense of Kirk and Klassen, of the representation given by `u`)"
+      "text": "**The theorem of Murakami and Yokota on the figure-eight knot, corrected.** Let `J N` be the\n`N`-colored Jones polynomial at `exp ((u + 2πi)/N)`. For all `u` in a neighbourhood of `0`:\n\n1. If `Re u ≠ 0`, then `log (J N) / N` has a limit, for suitable logarithms. The limit is\n   `S(u)/(u + 2πi)` for `Re u > 0` and `S(-u)/(u + 2πi)` for `Re u < 0`, where\n   `S(u) = Li₂(e^{u-φ}) - Li₂(e^{u+φ}) - uφ` and `cosh φ = cosh u - 1/2`.\n2. If `Re u = 0` and `u` is not a rational multiple of `πi`, then a limit exists if and only if\n   the distance from `N · 2πi/(u + 2πi)` to the integers is not exponentially small: its\n   logarithm divided by `N` tends to `0`. The real part of a limit is that of `S(u)/(u + 2πi)`.\n3. For `u = 0`, the limit of `log |J N| / N` is `Vol(4₁)/(2π)`.\n\nThe theorem as printed claims a limit for every `u` in 2; `murakami_yokota_corrected` gives a\ncounterexample in every neighbourhood of `0`.\n\nBy `kirkKlassen_section`, `S(u)` gives the only section over the path of representations which\nsatisfies the variation formula of Kirk and Klassen and has the right value at `u = 0`. By\n`exists_totalIntegral_sub`, the integral of the Chern-Simons form over the knot exterior is\n`2 (S(u) - πiu - uv/4)` up to a constant, along each path of flat connections in normal form. By\n`totalIntegral_eq`, a path from the abelian representation with `cosh u = 3/2` gives the constant.\n\nProved in part. Missing: that the representations near `u = 0` come from such a path."
      },
      "usedBy": []
     },
@@ -123,7 +123,7 @@
     "lean": [
      {
       "name": "MathlibExt.MurakamiYokota.murakami_yokota",
-      "status": "proved",
+      "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.MurakamiYokota.Complex/MathlibExt.MurakamiYokota.murakami_yokota"
      },
      {
@@ -157,22 +157,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

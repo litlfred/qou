@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The channel rotation in the Askey scheme: same eigenfunctions rotated, different measures",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume",
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume",
     "papers/meqou-foundations/blocks/prop-q-gaussian-obstruction-at-q0",
     "papers/meqou-geometry-and-mass/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume",
   "cites": [
     "references/terashima-yamazaki2013",
     "references/askey1989qhermite",

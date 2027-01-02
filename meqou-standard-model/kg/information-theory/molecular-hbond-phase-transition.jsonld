@@ -23,7 +23,8 @@
     "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
     "papers/meqou-geometry-and-mass/blocks/def-boltzmann-constant",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-temperature",
-    "papers/meqou-standard-model/blocks/def-van-der-waals-hopf-channel"
+    "papers/meqou-standard-model/blocks/def-van-der-waals-hopf-channel",
+    "papers/meqou-standard-model/blocks/prop-two-hydrogen-bond-factor"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-phase-transition-boundary",
   "tags": [

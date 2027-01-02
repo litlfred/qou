@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:homogeneous-nearly-kahler-six-manifolds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:homogeneous-nearly-kahler-six-manifolds",
+  "kind": "proof",
+  "title": "Proof: The homogeneous nearly Kähler six-manifolds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+  "text": "homogeneous-nearly-kahler-six-manifolds-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:homogeneous-nearly-kahler-six-manifolds</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:homogeneous-nearly-kahler-six-manifolds">en/meqou-standard-model/#prf:homogeneous-nearly-kahler-six-manifolds</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The homogeneous nearly Kähler six-manifolds.</strong> Let <code class="language-math math-inline">X</code> be a homogeneous strict nearly Kähler six-manifold, and let <code class="language-math math-inline">x</code> be a point with <code class="language-math math-inline">\nabla J \ne 0</code> at <code class="language-math math-inline">x</code>.</p>
+<p><strong>The pair of <code class="language-math math-inline">X</code>.</strong> By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">items 1 and 2 of the page on infinitesimal automorphisms</a>, the infinitesimal automorphisms at <code class="language-math math-inline">x</code> form a Lie algebra <code class="language-math math-inline">\mathfrak{g}</code> of finite dimension that maps onto <code class="language-math math-inline">T_x X</code>, and it is a nearly Kähler pair. By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">item 1 of the algebraic page</a> the isotropy algebra <code class="language-math math-inline">\mathfrak{h}</code> has the dimension <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code>, <code class="language-math math-inline">3</code>, <code class="language-math math-inline">4</code> or <code class="language-math math-inline">8</code>.</p>
+<p><strong>The pairs of the models.</strong> The four models are compact and simply connected. Their groups act on them, and so the Lie algebra of each group maps to the algebra of infinitesimal automorphisms at the base point. For the flags, <code class="language-math math-inline">\mathbb{CP}^3</code> and <code class="language-math math-inline">S^6</code> the image is a nearly Kähler pair with an isotropy algebra of dimension <code class="language-math math-inline">2</code>, <code class="language-math math-inline">4</code> and <code class="language-math math-inline">8</code>. For <code class="language-math math-inline">S^3 \times S^3</code> and the group <code class="language-math math-inline">\mathrm{SU}(2) \times \mathrm{SU}(2)</code> it has the dimension <code class="language-math math-inline">0</code>.</p>
+<p><strong>Dimensions <code class="language-math math-inline">2</code>, <code class="language-math math-inline">4</code> and <code class="language-math math-inline">8</code>.</strong> Let <code class="language-math math-inline">Y</code> be the model with this dimension and <code class="language-math math-inline">\mathfrak{l}</code> the Lie algebra of its group. It is simple, so it maps injectively, and it is the pair of the model. By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">item 3 of the algebraic page</a> there is an isomorphism <code class="language-math math-inline">\mathfrak{l} \to \mathfrak{g}</code> that induces a complex linear homothety of the tangent spaces. By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">item 3 of the page on infinitesimal automorphisms</a>, <code class="language-math math-inline">X</code> is a finite quotient of <code class="language-math math-inline">Y</code>.</p>
+<p><strong>Dimensions <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>.</strong> By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">item 2 of the algebraic page</a>, <code class="language-math math-inline">\mathfrak{g}</code> contains a subalgebra <code class="language-math math-inline">\mathfrak{l} \cong \mathfrak{so}(3) \oplus \mathfrak{so}(3)</code> that maps bijectively to <code class="language-math math-inline">T_x X</code>, with the standard structure. The Lie algebra of <code class="language-math math-inline">\mathrm{SU}(2) \times \mathrm{SU}(2)</code> with the structure of the model has the same form. So <code class="language-math math-inline">X</code> is a finite quotient of <code class="language-math math-inline">S^3 \times S^3</code>.</p>
+<p><strong>Dimension <code class="language-math math-inline">3</code>.</strong> By the algebraic page, <code class="language-math math-inline">\mathfrak{g} \cong \mathfrak{so}(3) \oplus \mathfrak{so}(3) \oplus \mathfrak{so}(3)</code>, and <code class="language-math math-inline">\mathfrak{h}</code> is the diagonal. The elements with last component <code class="language-math math-inline">0</code> form a subalgebra that meets <code class="language-math math-inline">\mathfrak{h}</code> only in <code class="language-math math-inline">0</code>. It has dimension six, so it maps bijectively to <code class="language-math math-inline">T_x X</code>, and it is a nearly Kähler pair with isotropy algebra <code class="language-math math-inline">0</code>. We continue as in dimension <code class="language-math math-inline">0</code>.</p>
+<p><strong>Dimensions <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> do not occur for the full algebra.</strong> In these cases <code class="language-math math-inline">X</code> is a finite quotient of <code class="language-math math-inline">S^3 \times S^3</code>, so the algebras of infinitesimal automorphisms at a point of <code class="language-math math-inline">X</code> and of <code class="language-math math-inline">S^3 \times S^3</code> agree. That of <code class="language-math math-inline">S^3 \times S^3</code> has an isotropy algebra of dimension at least <code class="language-math math-inline">3</code>: the structure of the model is also preserved by the maps <code class="language-math math-inline">(p, q) \mapsto (p u^{-1}, q u^{-1})</code> with <code class="language-math math-inline">u \in \mathrm{SU}(2)</code>, because the formulas for <code class="language-math math-inline">g</code> and <code class="language-math math-inline">J</code> are invariant under simultaneous rotations of <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>. This justifies the table.</p>
+<p><strong>Uniqueness.</strong> This is <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">item 2 of the page of the models</a>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:homogeneous-nearly-kahler-six-manifolds</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The homogeneous nearly Kähler six-manifolds</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds</dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels</dd>
+<dt>text</dt><dd>homogeneous-nearly-kahler-six-manifolds-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

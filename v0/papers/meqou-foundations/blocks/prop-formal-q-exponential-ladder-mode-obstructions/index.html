@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:formal-q-exponential-ladder-mode-obstructions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-q-exponential-ladder-mode-obstructions",
+  "kind": "proposition",
+  "title": "Mode-number and $q$-Bessel obstructions for formal ladders with $(c_0, c_1, c_2) = (1, 0, -1)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-formal-q-exponential-ladder-mode-obstructions"
+  ],
+  "tags": [
+    "q-exponential",
+    "precision-ladder",
+    "recursion",
+    "q-bessel"
+  ],
+  "leanRef": "qou:QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints",
+  "text": "formal-q-exponential-ladder-mode-obstructions.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:formal-q-exponential-ladder-mode-obstructions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:formal-q-exponential-ladder-mode-obstructions">en/meqou-foundations/#prop:formal-q-exponential-ladder-mode-obstructions</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Mode-number and <code class="language-math math-inline">q</code>-Bessel obstructions for formal ladders with <code class="language-math math-inline">(c_0, c_1, c_2) = (1, 0, -1)</code>.</strong> <em>Let <code class="language-math math-inline">R \neq 0</code> be a commutative ring, let <code class="language-math math-inline">q \in R^\times</code> and <code class="language-math math-inline">(1 - q)(1 - q^2)</code> be units in <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">(c_k)_{k \ge 0}</code> be a sequence in <code class="language-math math-inline">R</code> satisfying <code class="language-math math-inline">c_0 = 1</code>, <code class="language-math math-inline">c_1 = 0</code>, <code class="language-math math-inline">c_2 = -1</code>. Write <code class="language-math math-inline">N_k = (q; q)_k\,c_k = \bigl(\prod_{m=1}^{k} (1 - q^m)\bigr) c_k</code>. Then:</em></p>
+<ol>
+<li><em>(No single mode.) There exist no <code class="language-math math-inline">d, r \in R</code> such that <code class="language-math math-inline">N_k = d\,r^k</code> for all <code class="language-math math-inline">k \ge 0</code>.</em></li>
+<li><em>(Two-mode algebraic relations.) If <code class="language-math math-inline">N_k = d_1 r_1^k + d_2 r_2^k</code> for all <code class="language-math math-inline">k \ge 0</code>, then</em>
+<pre><code class="language-math math-display">r_1 r_2 = (1 - q)(1 - q^2), \qquad r_1 + r_2 = -(1 - q^3)\,c_3,</code></pre>
+<pre><code class="language-math math-display">(1 - q^3)(1 - q^4)\,c_4 = (1 - q)(1 - q^2) - (1 - q^3)^2\,c_3^2.</code></pre>
+</li>
+<li><em>(Bar-involution obstruction.) In item 2, if <code class="language-math math-inline">q^3 \neq 1</code> and <code class="language-math math-inline">x \mapsto \bar x</code> is a ring endomorphism of <code class="language-math math-inline">R</code> with <code class="language-math math-inline">\bar q = q^{-1}</code>, then <code class="language-math math-inline">\bar r_1 = -r_1</code> and <code class="language-math math-inline">\bar r_2 = -r_2</code> cannot both hold.</em></li>
+<li><em>(No Hahn--Exton <code class="language-math math-inline">q</code>-Bessel recursion.) For any <code class="language-math math-inline">a, x \in R</code> with <code class="language-math math-inline">(1 - q^2)(1 - aq)</code> a unit, <code class="language-math math-inline">(c_k)</code> cannot satisfy the Hahn--Exton <code class="language-math math-inline">q</code>-Bessel recursion <code class="language-math math-inline">c_{k+1}(1 - q^{k+1})(1 - aq^k) = -q^k x\,c_k</code>.</em></li>
+</ol>
+<p>These values <code class="language-math math-inline">(c_0, c_1, c_2) = (1, 0, -1)</code> are the initial Taylor coefficients of a formal product ladder <code class="language-math math-inline">\prod_{k \ge 2}(1 + c_k\,\xi^k)</code> with <code class="language-math math-inline">c_2 = -1</code> (whose order-<code class="language-math math-inline">k</code> Taylor coefficient equals <code class="language-math math-inline">c_k</code> for <code class="language-math math-inline">2 \le k \le 4</code>), and <code class="language-math math-inline">\sum_k c_k \xi^k</code> is a sum of <code class="language-math math-inline">q</code>-exponentials with rates <code class="language-math math-inline">r_\lambda</code> exactly when <code class="language-math math-inline">N_k = \sum_\lambda d_\lambda r_\lambda^k</code> for all <code class="language-math math-inline">k</code> (<a href="../../../../../en/meqou-foundations/#prop:q-difference-coefficient-recursions">q-difference coefficient recursions</a>). In particular, if <code class="language-math math-inline">v \in R^\times</code> satisfies <code class="language-math math-inline">v^2 = q</code> and <code class="language-math math-inline">\bar v = v^{-1}</code>, then the partition rates <code class="language-math math-inline">r_\lambda = (q - 1)\mu_\lambda</code> with <code class="language-math math-inline">\mu_\lambda = v^{-1}\sum_{\square \in \lambda}(q^{c(\square)} - q^{-c(\square)})^2</code> satisfy <code class="language-math math-inline">\bar r_\lambda = -r_\lambda</code> and agree on conjugate partitions, giving one rate on partitions of <code class="language-math math-inline">2</code> and two on partitions of <code class="language-math math-inline">3</code>; by items 1 and 3, neither the <code class="language-math math-inline">H_2(q)</code> nor the <code class="language-math math-inline">H_3(q)</code> partition trace matches such a ladder.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/formal-q-exponential-ladder-mode-obstructions.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/formal-q-exponential-ladder-mode-obstructions.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:formal-q-exponential-ladder-mode-obstructions</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Mode-number and $q$-Bessel obstructions for formal ladders with $(c_0, c_1, c_2) = (1, 0, -1)$</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-formal-q-exponential-ladder-mode-obstructions</dd>
+<dt>tags</dt><dd><ul><li>q-exponential</li><li>precision-ladder</li><li>recursion</li><li>q-bessel</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints</dd>
+<dt>text</dt><dd>formal-q-exponential-ladder-mode-obstructions.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

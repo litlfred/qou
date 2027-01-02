@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kuribayashi-kimura1990",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Automorphism groups of compact riemann surfaces of genus five",
+  "dcterms:creator": [
+    "Kuribayashi, Akikazu",
+    "Kimura, Hideyuki"
+  ],
+  "dcterms:issued": "1990",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "134",
+  "bibo:issue": "1",
+  "bibo:pages": "80-103",
+  "bibo:doi": "10.1016/0021-8693(90)90212-7"
+}

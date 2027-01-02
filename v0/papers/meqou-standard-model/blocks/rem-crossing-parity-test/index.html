@@ -24,10 +24,10 @@
   "kind": "remark",
   "title": "Observational test of the $Z$-parity sublimation rule",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+    "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
     "papers/meqou-standard-model/blocks/def-phase-transition-boundary"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+  "interprets": "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
   "tags": [
     "crossing-parity",
     "sublimation",
@@ -70,20 +70,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-crossing-parity-test</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:crossing-parity-test">en/meqou-standard-model/#rem:crossing-parity-test</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 17.45</span> <strong>Observational test of the <code class="language-math math-inline">Z</code>-parity sublimation rule.</strong> The full sublimation criterion structurally relies on the Hecke representation structure, avoiding mere crossing parity. The determining variable strictly equals the <strong>valence <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-knot">electron</a> count</strong> <code class="language-math math-inline">\ell_v</code> relative to the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-shell-braid-capacity">shell capacity</a> <code class="language-math math-inline">\ell_{\max}</code>.</p>
+<p><span class="fa-block-kind">Remark 18.44</span> <strong>Observational test of the <code class="language-math math-inline">Z</code>-parity sublimation rule.</strong> The full sublimation criterion relies on the Hecke representation structure rather than crossing parity alone. The determining variable is the <strong>valence <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-knot">electron</a> count</strong> <code class="language-math math-inline">\ell_v</code> relative to the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-shell-braid-capacity">shell capacity</a> <code class="language-math math-inline">\ell_{\max}</code>.</p>
 <p><strong>Test against observed sublimation at 1 atm.</strong>
 See <a href="../../../../../en/meqou-standard-model/#tbl:crossing-parity-test-table-data">Table</a>.</p>
 <p><strong>Score: 11/12 (92%).</strong>
-The representation-theoretic criterion cleanly resolves all three counterexamples where the crude parity rule fails:</p>
+The representation-theoretic criterion resolves all three counterexamples where the simpler parity rule fails:</p>
 <ul>
-<li><strong>H</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The shell rests near-closed. The extension splits via the trivializing section. Liquid H exists at 20 K. <code class="language-math math-inline">\checkmark</code></li>
-<li><strong>Na</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The shell rests near-closed and explicitly exhibits metallic band delocalization. It melts normally. <code class="language-math math-inline">\checkmark</code></li>
-<li><strong>Cu</strong> (<code class="language-math math-inline">3d^{10}4s^1</code>): The <code class="language-math math-inline">3d</code> subshell closes perfectly. The single <code class="language-math math-inline">4s</code> valence electron rests near-closed and acts metallic. It melts normally. <code class="language-math math-inline">\checkmark</code></li>
+<li><strong>H</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The shell is one electron away from closure; the extension splits via a trivializing section, and liquid <code class="language-math math-inline">\mathrm{H}</code> exists at <code class="language-math math-inline">20\;\mathrm{K}</code>. <code class="language-math math-inline">\checkmark</code></li>
+<li><strong>Na</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The valence shell is near closure and forms a metallic band, so sodium melts normally. <code class="language-math math-inline">\checkmark</code></li>
+<li><strong>Cu</strong> (<code class="language-math math-inline">3d^{10}4s^1</code>): The <code class="language-math math-inline">3d</code> subshell is filled and the single <code class="language-math math-inline">4s</code> valence electron forms a metallic band, so copper melts normally. <code class="language-math math-inline">\checkmark</code></li>
 </ul>
 <p><strong>The molecular exception: iodine.</strong>
-Iodine (<code class="language-math math-inline">\ell_v = 5</code> of <code class="language-math math-inline">\ell_{\max} = 6</code>) holds a near-closed shell. The atomic criterion structurally predicts a stable liquid, yet iodine sublimes at 1 atm. This exception manifests strictly because iodine forms a molecular <code class="language-math math-inline">I_2</code> van der Waals solid. The weak intermolecular binding artificially renders sublimation favorable. The single-atom Hecke module represents the wrong fundamental unit. The <code class="language-math math-inline">I_2</code> dimer holds crossing number <code class="language-math math-inline">n_K(I_2) \equiv 0 \pmod{2}</code>, but the inter-dimer linking remains too weak to stabilize a liquid phase. The sublimation behaves molecularly, not atomically.</p>
+Iodine (<code class="language-math math-inline">\ell_v = 5</code> of <code class="language-math math-inline">\ell_{\max} = 6</code>) has a nearly filled valence shell. The atomic criterion predicts a stable liquid, yet iodine sublimes at <code class="language-math math-inline">1\;\mathrm{atm}</code> because solid iodine forms a molecular <code class="language-math math-inline">\mathrm{I}_2</code> van der Waals crystal whose weak intermolecular binding makes sublimation favorable. The single-atom Hecke module is therefore the wrong unit: the <code class="language-math math-inline">\mathrm{I}_2</code> dimer has even crossing number <code class="language-math math-inline">n_K(\mathrm{I}_2) \equiv 0 \pmod{2}</code>, and inter-dimer linking is too weak to stabilize a liquid phase at atmospheric pressure.</p>
 <p><strong>Connection to magic numbers.</strong>
-The decomposition <code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_\lambda V_\lambda \otimes S_\lambda</code> generates the nuclear magic numbers (2, 8, 20, 28, 50, 82, 126) exactly via palindromic Poincaré polynomials in the Bruhat lattice. The identical decomposition identically derives the sublimation criterion via Ext groups between the irreducible summands <code class="language-math math-inline">S_\lambda</code>. Magic shell closures smoothly trivialize the extension; half-filled shells ruthlessly maximize it.</p>
+The decomposition <code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_\lambda V_\lambda \otimes S_\lambda</code> produces the nuclear magic numbers <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126)</code> via palindromic Poincaré polynomials in the Bruhat lattice, and the same decomposition yields the sublimation criterion via <code class="language-math math-inline">\mathrm{Ext}</code> groups between the irreducible summands <code class="language-math math-inline">S_\lambda</code>: closed shells give trivial extensions, whereas half-filled shells maximize them.</p>
 </div>
 
 </section>
@@ -93,8 +93,8 @@ The decomposition <code class="language-math math-inline">V^{\otimes n} \cong \b
 <dt>label</dt><dd>rem:crossing-parity-test</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Observational test of the $Z$-parity sublimation rule</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/conj-composite-crossing-parity</li><li>papers/meqou-standard-model/blocks/def-phase-transition-boundary</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/conj-composite-crossing-parity</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-composite-crossing-parity</li><li>papers/meqou-standard-model/blocks/def-phase-transition-boundary</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-composite-crossing-parity</dd>
 <dt>tags</dt><dd><ul><li>crossing-parity</li><li>sublimation</li><li>observational-test</li><li>metallic-bonding</li><li>condensed-matter</li></ul></dd>
 <dt>text</dt><dd>crossing-parity-test.md</dd>
 <dt>provenance</dt><dd>authored</dd>

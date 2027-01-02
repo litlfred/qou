@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quadrupole-axisymmetric-jet-shape-factors</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quadrupole-axisymmetric-jet-shape-factors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quadrupole-axisymmetric-jet-shape-factors",
+  "kind": "proof",
+  "title": "Proof of prop:quadrupole-axisymmetric-jet-shape-factors",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
+  ],
+  "tags": [
+    "jet-calculus",
+    "legendre-polynomials",
+    "axisymmetric-surface",
+    "shape-factors",
+    "quadrupole-stiffness"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
+  "leanVerified": true,
+  "text": "quadrupole-axisymmetric-jet-shape-factors-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-quadrupole-axisymmetric-jet-shape-factors/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quadrupole-axisymmetric-jet-shape-factors</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-quadrupole-axisymmetric-jet-shape-factors</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:quadrupole-axisymmetric-jet-shape-factors">en/meqou-foundations/#prf:quadrupole-axisymmetric-jet-shape-factors</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of prop:quadrupole-axisymmetric-jet-shape-factors.</strong> Normalise <code class="language-math math-inline">R_0 = 1</code>; every geometric functional scales homogeneously in <code class="language-math math-inline">R_0</code> and the azimuthal factor <code class="language-math math-inline">2\pi</code> cancels out of each ratio.</p>
+<p><strong>Jet square-root identity.</strong> Modulo <code class="language-math math-inline">b^3 = 0</code>, every element <code class="language-math math-inline">1 + b\,u</code> satisfies</p>
+<pre><code class="language-math math-display">  \bigl(2(1 + b\,u) + b^2 w\bigr)^2 \;=\; 4(1 + b\,u)^2 + 4b^2 w,</code></pre>
+<p>because the cross-term <code class="language-math math-inline">4b^3 u w</code> and quartic term <code class="language-math math-inline">b^4 w^2</code> vanish modulo <code class="language-math math-inline">b^3</code>; dividing by <code class="language-math math-inline">4</code> gives <code class="language-math math-inline">\sqrt{(1 + b\,u)^2 + b^2 w} = 1 + b\,u + \tfrac{1}{2}b^2 w</code>.</p>
+<p><strong>Item 1 (Volume).</strong> Modulo <code class="language-math math-inline">b^3</code>, <code class="language-math math-inline">r(x)^3 = 1 + 3b\,P(x) + b^2\bigl(3c + 3P(x)^2\bigr)</code>. Applying the even-quartic functional gives <code class="language-math math-inline">\int_{-1}^1 P(x)\,dx = 0</code> and <code class="language-math math-inline">5\int_{-1}^1 P(x)^2\,dx = 8</code>, so <code class="language-math math-inline">5\int_{-1}^1 (3c + 3P(x)^2)\,dx = 30c + 24 = 6(5c + 4)</code>, which vanishes if and only if <code class="language-math math-inline">5c + 4 = 0</code>.</p>
+<p><strong>Item 2 (Surface area).</strong> With <code class="language-math math-inline">x = \cos\theta</code>, <code class="language-math math-inline">r_\theta^2 = (1 - x^2)r'(x)^2 = 36b^2 x^2(1 - x^2)</code>. Applying the jet square-root identity with <code class="language-math math-inline">1 + b\,u = r</code> and <code class="language-math math-inline">w = 36x^2(1 - x^2)</code> gives</p>
+<pre><code class="language-math math-display">  2r\sqrt{r^2 + r_\theta^2} \;=\; 2 + 4b\,P(x) + b^2\bigl(4c + 2P(x)^2 + 36x^2(1 - x^2)\bigr).</code></pre>
+<p>The constant term integrates to <code class="language-math math-inline">4</code>, the linear term to <code class="language-math math-inline">0</code>, and using <code class="language-math math-inline">15\int_{-1}^1 x^2(1 - x^2)\,dx = 4</code> together with <code class="language-math math-inline">5\int_{-1}^1 P^2\,dx = 8</code> gives</p>
+<pre><code class="language-math math-display">  5\int_{-1}^{1}\bigl(4c + 2P(x)^2 + 36x^2(1 - x^2)\bigr)\,dx \;=\; 40c + 16 + 48 \;=\; 8(5c + 4) + 32.</code></pre>
+<p>At <code class="language-math math-inline">5c + 4 = 0</code> this equals <code class="language-math math-inline">32 = 8 \cdot 4</code>, so the <code class="language-math math-inline">b^2</code> ratio to the constant term <code class="language-math math-inline">4</code> is <code class="language-math math-inline">\tfrac{32}{5 \cdot 4} = \tfrac{8}{5}</code>.</p>
+<p><strong>Items 3 and 4 (Potential and stiffness).</strong> Modulo <code class="language-math math-inline">b^3</code>, <code class="language-math math-inline">(1 + c\,b^2)^5 = 1 + 5c\,b^2</code>, <code class="language-math math-inline">\langle h \rangle = b\langle P \rangle = 0</code>, and <code class="language-math math-inline">\langle h^2 \rangle = b^2\langle P^2 \rangle = \tfrac{4}{5}b^2</code>. Normalising the spherical reference to <code class="language-math math-inline">15\,\hat{E}_0 = 1</code>, substituting into <code class="language-math math-inline">15\,\hat{E} = R_1^5 + 5R_1^4\langle h \rangle + 4\langle h^2 \rangle</code> gives <code class="language-math math-inline">1 + \bigl(5c + \tfrac{16}{5}\bigr)b^2</code>; at <code class="language-math math-inline">c = -\tfrac{4}{5}</code>, the quadratic coefficient is <code class="language-math math-inline">-4 + \tfrac{16}{5} = -\tfrac{4}{5}</code>, proving item 3. Adding <code class="language-math math-inline">E_s(1 + \tfrac{8}{5}b^2) + E_{\mathrm{pot}}(1 - \tfrac{4}{5}b^2) - (E_s + E_{\mathrm{pot}}) = \tfrac{1}{5}(8E_s - 4E_{\mathrm{pot}})b^2 = (\tfrac{2}{5}E_s - \tfrac{1}{5}E_{\mathrm{pot}})\alpha_2^2</code> proves item 4.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/quadrupole-axisymmetric-jet-shape-factors-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/quadrupole-axisymmetric-jet-shape-factors-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quadrupole-axisymmetric-jet-shape-factors</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of prop:quadrupole-axisymmetric-jet-shape-factors</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors</dd>
+<dt>tags</dt><dd><ul><li>jet-calculus</li><li>legendre-polynomials</li><li>axisymmetric-surface</li><li>shape-factors</li><li>quadrupole-stiffness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>quadrupole-axisymmetric-jet-shape-factors-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

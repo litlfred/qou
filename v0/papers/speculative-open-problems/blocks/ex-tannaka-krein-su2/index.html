@@ -40,11 +40,63 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/ex-tannaka-krein-su2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>ex:tannaka-krein-su2</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/ex-tannaka-krein-su2</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#ex:tannaka-krein-su2">en/speculative-open-problems/#ex:tannaka-krein-su2</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example 7.37</span> <strong>Constructive Tannaka--Krein reconstruction for <code class="language-math math-inline">\mathrm{SU}_q(2)</code>.</strong> The Tannaka--Krein reconstruction algorithm is executed concretely for <code class="language-math math-inline">\mathrm{SU}(2)</code>.</p>
+<p><strong>Step 1: The <a href="../../../../../en/meqou-annexes/index.html#rem:glossary-monoidal-category">monoidal category</a>.</strong> Start with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> and the forgetful fibre functor <code class="language-math math-inline">\tau \colon \mathbf{C} \to \mathrm{Vect}_\mathbb{C}</code>. The simple objects are <code class="language-math math-inline">V_0, V_{1/2}, V_1, V_{3/2}, \ldots</code> with dimension <code class="language-math math-inline">\dim V_j = 2j + 1</code>.</p>
+<p><strong>Step 2: Compute the coend.</strong> The reconstructed Hopf algebra is <code class="language-math math-inline">H = \mathrm{coend}(\tau^\vee \otimes \tau)</code>:</p>
+<pre><code class="language-math math-display">  H = \bigoplus_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}
+      V_j^* \otimes V_j
+  \bigg/ \sim.</code></pre>
+<p>The relation <code class="language-math math-inline">\sim</code> identifies <code class="language-math math-inline">(\tau(f)^* \otimes \mathrm{id})</code> with <code class="language-math math-inline">(\mathrm{id} \otimes \tau(f))</code> for all morphisms <code class="language-math math-inline">f</code>. The matrix coefficients <code class="language-math math-inline">t^j_{m,m'} \in V_j^* \otimes V_j</code> form a basis.</p>
+<p><strong>Step 3: Reconstruct the algebra structure.</strong> Multiplication on <code class="language-math math-inline">H</code> arises from the tensor product in <code class="language-math math-inline">\mathbf{C}</code>. For the fundamental representation <code class="language-math math-inline">V = V_{1/2}</code>, the four matrix-entry generators <code class="language-math math-inline">a, b, c, d</code> generate <code class="language-math math-inline">H</code>, subject to the <code class="language-math math-inline">R</code>-matrix relations of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}(2))</code>:</p>
+<pre><code class="language-math math-display">  ab = q\,ba, \quad
+  ac = q\,ca, \quad
+  bd = q\,db, \quad
+  cd = q\,dc, \quad
+  bc = cb, \quad
+  ad - da = (q - q^{-1})\,bc,</code></pre>
+<p>together with the quantum determinant <code class="language-math math-inline">ad - q\,bc = 1</code> (and for real <code class="language-math math-inline">q \neq 0</code>, the compact real form <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> sets <code class="language-math math-inline">a^* = d</code> and <code class="language-math math-inline">b^* = -q\,c</code>).</p>
+<p><strong>Step 4: Reconstruct the coalgebra.</strong> The comultiplication follows from the monoidal fibre functor via <code class="language-math math-inline">\Delta(t^j_{m,m'}) = \sum_{k} t^j_{m,k} \otimes t^j_{k,m'}</code>. On the generators:</p>
+<pre><code class="language-math math-display">  \Delta\begin{pmatrix} a &#x26; b \\ c &#x26; d \end{pmatrix}
+  = \begin{pmatrix} a &#x26; b \\ c &#x26; d \end{pmatrix}
+    \otimes
+    \begin{pmatrix} a &#x26; b \\ c &#x26; d \end{pmatrix}.</code></pre>
+<p>The counit is <code class="language-math math-inline">\varepsilon(t^j_{m,m'}) = \delta_{mm'}</code>. The antipode is <code class="language-math math-inline">S(a) = d</code>, <code class="language-math math-inline">S(b) = -q^{-1}b</code>, <code class="language-math math-inline">S(c) = -q\,c</code>, and <code class="language-math math-inline">S(d) = a</code>, so <code class="language-math math-inline">S(u) = u^{-1}</code> for <code class="language-math math-inline">u = \bigl(\begin{smallmatrix} a &#x26; b \\ c &#x26; d \end{smallmatrix}\bigr)</code>.</p>
+<p><strong>Result.</strong> From <code class="language-math math-inline">(\mathbf{C}, \tau)</code>, the coend construction recovers the Hopf algebra <code class="language-math math-inline">H \cong \mathcal{O}_q(\mathrm{SU}(2))</code> together with its Peter--Weyl decomposition into matrix-coefficient summands <code class="language-math math-inline">V_j^* \otimes V_j</code>; on Bring's <a href="../../../../../en/meqou-foundations/index.html#def:quantum-observable-universe">quantum observable universe</a>, specialising <code class="language-math math-inline">q</code> to the value selected by the <a href="../../../../../en/meqou-geometry-and-mass/index.html#def:archimedean-condition">Descartes condition</a> gives <code class="language-math math-inline">\mathcal{O}_{q_{\mathrm{Bring}}}(\mathrm{SU}(2))</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-su2.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-su2.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
 <dl>

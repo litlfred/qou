@@ -362,57 +362,67 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 90,
+   "files": 106,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch",
      "files": 71,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch"
     },
     {
-     "path": "folio/meqou-annexes/appendix-surreals",
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch/RingForm",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch/RingForm"
+    },
+    {
+     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
     },
     {
-     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
-    },
-    {
-     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Core",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Core"
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoExtendedClass",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoExtendedClass"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch/Coherent",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch/Coherent"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ExtendedBloch/Coherent"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/q-geometry"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }

@@ -33,11 +33,9 @@
   ],
   "tags": [
     "brane-boundary",
-    "codimension",
-    "blow-up",
-    "chirality"
+    "descent"
   ],
-  "leanRef": "qou:QOU.Torsion.BraneBoundary.brane_boundary_structure_of_splitting",
+  "leanRef": "qou:MathlibExt.TangentAlgebraBoundary.brane_boundary_properties",
   "text": "brane-boundary-structure.md",
   "leanSource": "brane-boundary-structure.lean",
   "provenance": "authored"
@@ -74,18 +72,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-brane-boundary</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:brane-boundary">en/meqou-foundations/#prop:brane-boundary</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 7.75</span> <strong>Structure of the defining boundary.</strong> Let <code class="language-math math-inline">n \geq 1</code>. The defining boundary <code class="language-math math-inline">\partial A_n</code> (<a href="../../../../../en/meqou-foundations/#def:brane-boundary">brane boundary</a>) has the following properties:</p>
+<p><span class="fa-block-kind">Proposition 8.75</span> <strong>Structure of the defining boundary.</strong> Let <code class="language-math math-inline">n \geq 1</code>. The defining boundary <code class="language-math math-inline">\partial A_n</code> (<a href="../../../../../en/meqou-foundations/#def:brane-boundary">brane boundary</a>) has the following properties. Here <code class="language-math math-inline">\ell_{n-1} \colon A_{n-1} \to A_{n}</code> is the ascent map that <a href="../../../../../en/meqou-foundations/#lem:descent">the descent lemma</a> writes <code class="language-math math-inline">\ell_{n}</code>.</p>
 <ol>
-<li><strong>Non-empty kernel.</strong> The kernel of the restriction <code class="language-math math-inline">r_n</code> is the complement of <code class="language-math math-inline">\ell_n(A_{n-1})</code> in <code class="language-math math-inline">A_n</code>. It is nonzero whenever <code class="language-math math-inline">\Omega^1_{A_{n-1}} \neq 0</code>, and then <code class="language-math math-inline">\partial A_n</code> is non-empty.</li>
-<li><strong>Codimension.</strong> Assume that, in the archimedean realisation, <code class="language-math math-inline">\partial A_n</code> corresponds to a proper complex-analytic subvariety of <code class="language-math math-inline">\mathcal{S}_n</code>. Then</li>
+<li><strong>Non-empty kernel.</strong> The kernel of the restriction <code class="language-math math-inline">r_n</code> is a complement of <code class="language-math math-inline">\ell_{n-1}(A_{n-1})</code> in <code class="language-math math-inline">A_n</code>. It is nonzero whenever <code class="language-math math-inline">\Omega^1_{A_{n-1}} \neq 0</code>, and then <code class="language-math math-inline">\partial A_n</code> is non-empty.</li>
+<li><strong>Descent projection.</strong> The <a class="refterm" href="../../../../../en/meqou-foundations/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_{n-1} = \ell_{n-1} \circ \mathfrak{d}_{n}</code> (<a href="../../../../../en/meqou-foundations/#def:descent-involution">descent projection</a>) is an idempotent endomorphism of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n})</code>. Its fixed part is its image, the descended subalgebra of endomorphisms of the form <code class="language-math math-inline">\ell_{n-1} \circ \beta \circ r_n</code> with <code class="language-math math-inline">\beta \in \mathrm{End}_{\mathbf{C}}(A_{n-1})</code>. Here <code class="language-math math-inline">\ell_{n-1}</code> acts on endomorphisms by <code class="language-math math-inline">\beta \mapsto \ell_{n-1} \circ \beta \circ r_n</code>.</li>
 </ol>
-<pre><code class="language-math math-display">  \mathrm{codim}_{\mathbb{R}}\!\left(\partial A_n \subset \mathcal{S}_n\right) \geq 2.</code></pre>
-<ol start="3">
-<li><strong>Descent projection.</strong> The <a class="refterm" href="../../../../../en/meqou-foundations/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_{n-1} = \ell_{n-1} \circ \mathfrak{d}_{n}</code> (<a href="../../../../../en/meqou-foundations/#def:descent-involution">descent projection</a>) is an idempotent endomorphism of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n})</code>. Its fixed part is its image, the descended subalgebra of endomorphisms that factor through level <code class="language-math math-inline">n-1</code>.</li>
-</ol>
-<p>The exceptional-object and monodromy clauses are stated separately as a conjecture, and the archimedean chirality reading as a remark.</p>
+<p>Whether the invariant degree-one generators of the boundary form a simple object is settled <a href="../../../../../en/meqou-foundations/#prop:brane-boundary-exceptional-object">separately</a>. The codimension in the archimedean realisation and the chirality reading are remarks.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/brane-boundary-structure.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/brane-boundary-structure.md</a>.</p>
@@ -96,8 +90,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Structure of the defining boundary</dd>
 <dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-brane-boundary</li><li>papers/meqou-foundations/blocks/def-descent-involution</li><li>papers/meqou-foundations/blocks/prop-jet-prolongation</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-brane-boundary</dd>
-<dt>tags</dt><dd><ul><li>brane-boundary</li><li>codimension</li><li>blow-up</li><li>chirality</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Torsion.BraneBoundary.brane_boundary_structure_of_splitting</dd>
+<dt>tags</dt><dd><ul><li>brane-boundary</li><li>descent</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.TangentAlgebraBoundary.brane_boundary_properties</dd>
 <dt>text</dt><dd>brane-boundary-structure.md</dd>
 <dt>leanSource</dt><dd>brane-boundary-structure.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

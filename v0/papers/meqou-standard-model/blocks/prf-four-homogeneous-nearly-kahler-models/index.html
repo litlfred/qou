@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:four-homogeneous-nearly-kahler-models</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:four-homogeneous-nearly-kahler-models",
+  "kind": "proof",
+  "title": "Proof: The four homogeneous nearly Kähler models",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_iff",
+  "text": "four-homogeneous-nearly-kahler-models-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:four-homogeneous-nearly-kahler-models</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:four-homogeneous-nearly-kahler-models">en/meqou-standard-model/#prf:four-homogeneous-nearly-kahler-models</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The four homogeneous nearly Kähler models.</strong> <strong>Item 1.</strong> In each case <code class="language-math math-inline">G</code> acts transitively, and the tensors at the base point are invariant under <code class="language-math math-inline">H</code>. So they give invariant tensors on the whole space. It is enough to prove <code class="language-math math-inline">(\nabla_v J) v = 0</code> and <code class="language-math math-inline">\nabla J \ne 0</code> at the base point. We do this with Koszul's formula in a chart.</p>
+<p><em><code class="language-math math-inline">S^3 \times S^3</code>.</em> The stabiliser is trivial. Let <code class="language-math math-inline">[\cdot, \cdot]</code> be the bracket of <code class="language-math math-inline">\mathfrak{su}(2) \oplus \mathfrak{su}(2)</code>. The scalar product of <code class="language-math math-inline">\mathbb{R}^3</code> is invariant under it. The identities follow from this and from the formulas for <code class="language-math math-inline">g</code> and <code class="language-math math-inline">J</code>, by a direct computation.</p>
+<p><em><code class="language-math math-inline">S^6</code>.</em> The group <code class="language-math math-inline">G_2</code> preserves the scalar product and the vector product, because <code class="language-math math-inline">\varphi</code> determines both. It acts transitively on the unit vectors: let <code class="language-math math-inline">p</code>, <code class="language-math math-inline">q</code> be unit vectors with <code class="language-math math-inline">1 + 2\, p \cdot q \ge 0</code>. Then a conjugation <code class="language-math math-inline">v \mapsto a v a^{-1}</code> with an octonion <code class="language-math math-inline">a</code> for which <code class="language-math math-inline">a^3</code> is real is in <code class="language-math math-inline">G_2</code>, and for a suitable such <code class="language-math math-inline">a</code> it moves <code class="language-math math-inline">p</code> to <code class="language-math math-inline">q</code>. Any two unit vectors are joined by two such steps. In the central projection <code class="language-math math-inline">(t, v) \mapsto v/t</code> of the half sphere around <code class="language-math math-inline">e_1</code>, the first derivatives of the metric are zero at the centre. The derivative of <code class="language-math math-inline">J</code> in the direction <code class="language-math math-inline">X</code> is <code class="language-math math-inline">v \mapsto X \times v</code>, without the component along <code class="language-math math-inline">e_1</code>. It is alternating in <code class="language-math math-inline">X</code> and <code class="language-math math-inline">v</code>, and it is not <code class="language-math math-inline">0</code>.</p>
+<p><em><code class="language-math math-inline">\mathbb{CP}^3</code> and the flags.</em> Let the weights of an invariant metric and the factors <code class="language-math math-inline">\pm i</code> of an invariant <code class="language-math math-inline">J</code> on the summands be free. Koszul's formula gives <code class="language-math math-inline">\nabla J</code> as a function of them. For the values in the statement, <code class="language-math math-inline">(\nabla_X J) v</code> is an alternating expression in <code class="language-math math-inline">X</code> and <code class="language-math math-inline">v</code>, and it is not <code class="language-math math-inline">0</code>. For <code class="language-math math-inline">\mathbb{CP}^3</code> its components are</p>
+<pre><code class="language-math math-display">  2i (X_1 v_2 - X_2 v_1) , \qquad i (X_0 \bar v_2 - v_0 \bar X_2) , \qquad i (v_0 \bar X_1 - X_0 \bar v_1) .</code></pre>
+<p><strong>Item 2.</strong> An invariant structure is known from its tensors at the base point, and these are invariant under <code class="language-math math-inline">H</code>.</p>
+<p><em><code class="language-math math-inline">S^6</code>.</em> The group <code class="language-math math-inline">\mathrm{SU}(3)</code> acts on the tangent space <code class="language-math math-inline">\mathbb{C}^3</code>. The invariant scalar products are the multiples of the standard one, and the invariant maps <code class="language-math math-inline">J</code> with <code class="language-math math-inline">J^2 = -1</code> that preserve it are <code class="language-math math-inline">\pm i</code>. So the structure is the given one, up to scale and sign.</p>
+<p><em>The flags.</em> The diagonal matrices act on the three entries by three different characters. So an invariant metric has three weights <code class="language-math math-inline">x, y, z > 0</code>, and an invariant <code class="language-math math-inline">J</code> has three factors <code class="language-math math-inline">a i, b i, c i</code> with <code class="language-math math-inline">a, b, c = \pm 1</code>. The equation <code class="language-math math-inline">(\nabla_v J) v = 0</code> gives</p>
+<pre><code class="language-math math-display">  (b - c)(x - y - z) = (a + c)(x - y + z) = (a - b)(x + y - z) ,</code></pre>
+<p>and strictness says that this number is not <code class="language-math math-inline">0</code>. If <code class="language-math math-inline">b = c</code> or <code class="language-math math-inline">a = -c</code> or <code class="language-math math-inline">a = b</code>, it would be <code class="language-math math-inline">0</code>. So <code class="language-math math-inline">b = -a</code> and <code class="language-math math-inline">c = a</code>. Then <code class="language-math math-inline">-(x - y - z) = x - y + z = x + y - z</code>, and this gives <code class="language-math math-inline">x = y = z</code>.</p>
+<p><em><code class="language-math math-inline">\mathbb{CP}^3</code>.</em> The stabiliser acts on <code class="language-math math-inline">\mathbb{C} \oplus \mathbb{C}^2</code> with two irreducible summands that are not isomorphic. On <code class="language-math math-inline">\mathbb{C}^2</code> the factor <code class="language-math math-inline">\mathrm{U}(1)</code> acts as well, so an invariant <code class="language-math math-inline">J</code> is <code class="language-math math-inline">\pm i</code> there. So there are two weights <code class="language-math math-inline">x, y > 0</code> and two factors <code class="language-math math-inline">ai</code>, <code class="language-math math-inline">bi</code>. The equation is <code class="language-math math-inline">2b(x - y) = x(a - b)</code>, and strictness is <code class="language-math math-inline">x(a - b) \ne 0</code>. So <code class="language-math math-inline">b = -a</code> and <code class="language-math math-inline">y = 2x</code>.</p>
+<p><em><code class="language-math math-inline">S^3 \times S^3</code>.</em> By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">the algebra of the pair</a>, item 2 in dimension <code class="language-math math-inline">0</code>, the tensors are the standard ones up to a scale, a sign and an automorphism <code class="language-math math-inline">\rho</code> of the Lie algebra of the second factor. Every such <code class="language-math math-inline">\rho</code> is a rotation of <code class="language-math math-inline">\mathbb{R}^3</code>, so it is the conjugation by an element <code class="language-math math-inline">u</code> of <code class="language-math math-inline">\mathrm{SU}(2)</code>. The map <code class="language-math math-inline">(p, q) \mapsto (p, u q u^{-1})</code> is then the homothety that we need.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:four-homogeneous-nearly-kahler-models</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The four homogeneous nearly Kähler models</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models</dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.butruilleThm1_iff</dd>
+<dt>text</dt><dd>four-homogeneous-nearly-kahler-models-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

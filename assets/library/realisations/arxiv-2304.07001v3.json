@@ -34,14 +34,6 @@
        "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
        "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
-      },
-      {
-       "label": "thm:torus-knot-kashaev-resurgence",
-       "title": "The conjecture of Costin and Garoufalidis for torus knots",
-       "document": "meqou-standard-model",
-       "path": "folio/meqou-standard-model/mass-archimedean-realisation/torus-knot-kashaev-resurgence.ts",
-       "how": "cites",
-       "href": "en/meqou-standard-model/#thm:torus-knot-kashaev-resurgence"
       }
      ]
     }
@@ -264,27 +256,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 8,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
      "path": "folio/meqou-annexes/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-surreals"
     },
     {
-     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "path": "folio/meqou-geometry-and-mass/climax-volume-mass",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/climax-volume-mass"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
     }
    ]
   }

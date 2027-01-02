@@ -24,8 +24,9 @@
   "kind": "conjecture",
   "title": "3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\\mathcal{N}{=}2$ gauge theories",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element",
-    "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture"
+    "papers/meqou-standard-model/blocks/rem-borromean-bloch-group-element-significance",
+    "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
+    "papers/meqou-standard-model/blocks/prop-borromean-h4-categorical-derivation"
   ],
   "cites": [
     "references/dimofte-gaiotto-gukov2014",
@@ -51,18 +52,127 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:mirror-3d-3d-correspondence</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#conj:mirror-3d-3d-correspondence">en/speculative-open-problems/#conj:mirror-3d-3d-correspondence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture 7.45</span> <strong>3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> gauge theories.</strong> The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold <code class="language-math math-inline">M^3</code> to a 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> gauge theory <code class="language-math math-inline">T[M^3]</code>. The partition function <code class="language-math math-inline">Z_{T[M^3]}(q)</code> on a squashed 3-sphere <code class="language-math math-inline">S^3_b</code> equals the state-integral invariant of <code class="language-math math-inline">M^3</code> constructed from the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code>. The conjecture is that this holds for the Borromean rings complement <code class="language-math math-inline">\mathbf{S}^3 \setminus \mathcal{B}_3</code>: there is a 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> theory <code class="language-math math-inline">T[\mathbf{S}^3 \setminus \mathcal{B}_3]</code> whose <code class="language-math math-inline">S^3_b</code> partition function is the state-integral invariant of the complement.</p>
+<p><strong>Significance</strong></p>
+<p>The 3d–3d correspondence gives the framework a <strong>gauge-theory
+realisation</strong> of every hyperbolic-3-manifold mass formula.
+Concretely, the framework's <strong>dimensionless</strong> Borromean dressing is
+expected to be the value of that partition function at <code class="language-math math-inline">q_0</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Framework side</th>
+<th>3d gauge theory side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathcal{B}_3</code> (Borromean rings complement)</td>
+<td><code class="language-math math-inline">T[\mathcal{B}_3]</code> — a 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> theory</td>
+</tr>
+<tr>
+<td>the dimensionless Borromean dressing <code class="language-math math-inline">F_{\mathcal{B}} = \lvert\mathrm{tr}_M(\beta_{\mathcal{B}})\rvert\,[3]_q!/q^3</code></td>
+<td>partition function <code class="language-math math-inline">Z_{T[\mathcal{B}_3]}(q_0)</code> on <code class="language-math math-inline">S^3_b</code></td>
+</tr>
+</tbody>
+</table>
+<p>The middle row is not <code class="language-math math-inline">m_p \leftrightarrow Z_{T[\mathcal{B}_3]}(q_0)</code>,
+an <strong>absolute</strong> proton mass in MeV as the value of the partition function.
+That form is excluded for two independent reasons. The framework no longer claims, targets, or scores an absolute
+nucleon mass as a prediction: absolute mass is <code class="language-math math-inline">\mathfrak{m}_e</code> times a
+dimensionless ratio, and <code class="language-math math-inline">\mathfrak{m}_e</code> is the calibration that fixes the MeV
+scale, so the MeV figure carries no content beyond the ratio. Independently of
+that, a partition function is a <strong>dimensionless</strong> number, so setting it
+equal to a quantity carried in MeV was never dimensionally coherent.</p>
+<p><strong>What is not settled, and is not settled here:</strong> <em>which</em> dimensionless
+Borromean quantity the correspondence should be tested against. <code class="language-math math-inline">F_{\mathcal{B}}</code>
+is the natural candidate because it is the dimensionless factor that dresses the
+muon anchor in the canonical nucleon relation, but no normalisation of
+<code class="language-math math-inline">Z_{T[\mathcal{B}_3]}</code> has been matched to it. The row above states the
+comparison the correspondence <em>ought</em> to make, not one that has been made.</p>
+<p><strong>Remark (the <code class="language-math math-inline">h^4</code> coefficient belongs to the trivial flat connection).</strong> The Markov-trace coefficient <code class="language-math math-inline">h^4 = -3/4</code> is a Taylor coefficient at <code class="language-math math-inline">q = 1</code>: its factor <code class="language-math math-inline">1/4 = [2]_q^{-2}\big|_{q=1}</code> is an evaluation at <code class="language-math math-inline">q = 1</code> (<a href="../../../../../en/meqou-standard-model/index.html#prop:borromean-h4-categorical-derivation">derivation</a>). Taylor coefficients of a quantum invariant at <code class="language-math math-inline">q = 1</code> are finite-type invariants. They form the perturbative expansion around the <strong>trivial</strong> flat connection, and they are rational numbers. The loop expansion of <code class="language-math math-inline">Z_{T[\mathcal{B}_3]}</code> is the expansion around the <strong>geometric</strong> flat connection. It begins with the exponential of the complex volume and the one-loop torsion, and its higher coefficients lie in the trace field. The trivial connection is reducible, so it is not among the vacua of the triangulation theory <code class="language-math math-inline">T^{DGG}</code>, which realises only irreducible flat connections <span class="cite" data-keys="arxiv-1803.04009v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-1803.04009v2/">Gang and Yonekura 2018</a>, §2.3]</span>. So <code class="language-math math-inline">h^4 = -3/4</code> is not a loop coefficient of <code class="language-math math-inline">Z_{T^{DGG}[\mathcal{B}_3]}</code>. The comparison that fits it is with the trivial-connection series, the expansion of the same invariant at <code class="language-math math-inline">q = 1</code>.</p>
+<p>This is <strong>mirror symmetry</strong> in the sense that the framework's mass
+formula and a quantum-field-theory partition function on a curved
+spacetime are two computations of the same hyperbolic invariant.</p>
+<p><strong>Structural position</strong></p>
+<ul>
+<li><strong>GB filtration.</strong> None: the duality is at the partition-function
+/ observable level, not at a specific Hecke-element level.</li>
+<li><strong>Jet order.</strong> All orders: the partition function has a full
+perturbative expansion around the geometric flat connection. The
+framework's <code class="language-math math-inline">h</code>-expansion at <code class="language-math math-inline">q = 1</code> is the expansion around the trivial
+flat connection (remark above).</li>
+<li><strong>Bar-symmetry.</strong> Depends on the gauge theory side; for
+<code class="language-math math-inline">\mathcal{N}{=}2</code> theories with a real-mass parameter, the
+bar-symmetry corresponds to the parity-reversal of the squashed
+3-sphere <code class="language-math math-inline">S^3_b \to S^3_{1/b}</code>.</li>
+</ul>
+<p><strong>Which theory the DGG construction produces (literature)</strong></p>
+<p>The construction cited in Open Question 1 does not by itself produce the theory the dictionary above assumes. For a knot complement <code class="language-math math-inline">N</code> the theory <code class="language-math math-inline">T^{DGG}[N]</code> built from an ideal triangulation has as its vacua only a subset of the irreducible flat <code class="language-math math-inline">SL(2,\mathbb{C})</code> connections on <code class="language-math math-inline">N</code>, because a triangulation captures only part of the character variety; it therefore describes a subsector of the six-dimensional theory <code class="language-math math-inline">T^{6d}[N]</code>, not all of it, and generically carries only a <code class="language-math math-inline">U(1)</code> flavour symmetry where <code class="language-math math-inline">T^{6d}</code> carries <code class="language-math math-inline">su(2)</code> <span class="cite" data-keys="arxiv-1803.04009v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-1803.04009v2/">Gang and Yonekura 2018</a>, §2.3]</span>. The same source gives a topological criterion for when that <code class="language-math math-inline">U(1)</code> enhances to <code class="language-math math-inline">SU(2)</code> or <code class="language-math math-inline">SO(3)</code> <span class="cite" data-keys="arxiv-1803.04009v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-1803.04009v2/">Gang and Yonekura 2018</a>, §3]</span>, and identifies the field-theoretic operation that corresponds to Dehn filling, which builds theories for closed <code class="language-math math-inline">3</code>-manifolds <span class="cite" data-keys="arxiv-1803.04009v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-1803.04009v2/">Gang and Yonekura 2018</a>, §4.1]</span>. All three statements are made for a <code class="language-math math-inline">3</code>-manifold with a single torus boundary. The Borromean complement <code class="language-math math-inline">\mathbf{S}^3 \setminus \mathcal{B}_3</code> has three cusps, so whether the criterion or the filling operation transfers to it has not been checked, and the equality of partition functions stated at the top of this block should be read as holding at most for the subsector that <code class="language-math math-inline">T^{DGG}</code> realises.</p>
+<p><strong>Open questions</strong></p>
+<ol>
+<li>Identify the 3d <code class="language-math math-inline">\mathcal{N}{=}2</code> theory <code class="language-math math-inline">T[\mathcal{B}_3]</code>
+explicitly (Dimofte–Gaiotto–Gukov <span class="cite" data-keys="dimofte-gaiotto-gukov2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-gaiotto-gukov2014/">Dimofte et al. 2014</a>]</span> provides the construction).
+The DGG theory realises only part of the flat <code class="language-math math-inline">SL(2,\mathbb{C})</code>
+connections as vacua, and the closing (Dehn-filling) operation on it is
+identified in <span class="cite" data-keys="arxiv-1803.04009v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-1803.04009v2/">Gang and Yonekura 2018</a>, §2.3, §4.1]</span>; both are stated for a
+single torus boundary, while <code class="language-math math-inline">\mathcal{B}_3</code> has three cusps.</li>
+<li>Find the gauge-theory sector that carries the trivial flat
+connection of <code class="language-math math-inline">\mathbf{S}^3 \setminus \mathcal{B}_3</code>, against whose
+expansion the <code class="language-math math-inline">h^4 = -3/4</code> coefficient can be compared.</li>
+<li>Closing the conjecture remains distant: the QFT-side
+formalisation it would require has not been developed.</li>
+</ol>
+<p><strong>Cross-references</strong></p>
+<ul>
+<li><a href="../../../../../en/meqou-standard-model/index.html#rem:borromean-bloch-group-element-significance">The Borromean complement as a Bloch-group class (cited facts)</a>
+— the extended Bloch class and <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G</code></li>
+<li><a href="../../../../../en/meqou-standard-model/index.html#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>
+— Volume Conjecture is the leading-order 3d–3d statement</li>
+<li>Dimofte–Gaiotto–Gukov <span class="cite" data-keys="dimofte-gaiotto-gukov2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-gaiotto-gukov2014/">Dimofte et al. 2014</a>]</span>; Terashima–Yamazaki <span class="cite" data-keys="terashima-yamazaki2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/terashima-yamazaki2011/">Terashima and Yamazaki 2011</a>]</span></li>
+</ul>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:mirror-3d-3d-correspondence</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element</li><li>papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-borromean-bloch-group-element-significance</li><li>papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture</li><li>papers/meqou-standard-model/blocks/prop-borromean-h4-categorical-derivation</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/dimofte-gaiotto-gukov2014</li><li>references/terashima-yamazaki2011</li><li>references/neumann-zagier1985</li><li>references/arxiv-1803.04009v2</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>mirror-symmetry</li><li>3d-3d</li><li>duality-d18</li><li>n2-gauge-theory</li><li>partition-function</li><li>research-grade</li><li>long-horizon</li><li>axiom-class</li><li>open-problem</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.Mirror3d3dCorrespondence</dd>

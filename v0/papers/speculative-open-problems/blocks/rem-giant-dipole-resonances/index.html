@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:giant-dipole-resonances</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-giant-dipole-resonances",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:giant-dipole-resonances",
+  "kind": "remark",
+  "title": "Giant dipole resonances from the symmetry energy",
+  "interprets": "papers/meqou-standard-model/blocks/chap-nuclear-interactions",
+  "cites": [
+    "references/myers1977",
+    "references/rocamaza2013",
+    "references/danos1958",
+    "references/okamoto1958",
+    "references/berman1975",
+    "references/birkhan2017",
+    "references/tamii2011",
+    "references/rocamaza2015"
+  ],
+  "tags": [
+    "giant-dipole-resonance",
+    "polarizability",
+    "symmetry-energy",
+    "comparison"
+  ],
+  "text": "giant-dipole-resonances.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-giant-dipole-resonances/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:giant-dipole-resonances</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-giant-dipole-resonances</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:giant-dipole-resonances">en/speculative-open-problems/#rem:giant-dipole-resonances</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 12.23</span> <strong>Giant dipole resonances from the symmetry energy.</strong> In a giant dipole resonance the protons of a nucleus swing against its neutrons. The energy of this motion depends on the size of the nucleus and on its symmetry energy, the cost of having unequal numbers of protons and neutrons. The monograph computes both from its lattice of nucleons. Here these values are put into known formulas, and the results are compared with measurements.</p>
+<p><strong>What is assumed.</strong> The formulas are those of nuclear physics. They are not derived from braids. They are the sum rule of Thomas, Reiche and Kuhn; the droplet model for the electric polarizability and for the energy of the resonance <span class="cite" data-keys="myers1977 rocamaza2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/myers1977/">Myers et al. 1977</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/rocamaza2013/">Roca-Maza et al. 2013</a>]</span>; and the rule of Danos and Okamoto <span class="cite" data-keys="danos1958 okamoto1958">[<a href="../../../../../en/folio-assistant-core/bibliography/references/danos1958/">Danos 1958</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/okamoto1958/">Okamoto 1958</a>]</span>, by which a deformed nucleus swings along each axis with an energy inversely proportional to its length.</p>
+<p><strong>What is proved.</strong> From these formulas a few relations follow by algebra, and they are checked in Lean. One links the polarizability <code class="language-math math-inline">\alpha_D</code> to the thickness <code class="language-math math-inline">\Delta R</code> of the neutron skin. In the droplet model <code class="language-math math-inline">\Delta R = S_0\, x/(1+x)</code>, where <code class="language-math math-inline">x</code> grows with the share of the surface and <code class="language-math math-inline">S_0</code> is the thickness approached for large <code class="language-math math-inline">x</code>. For every such <code class="language-math math-inline">x</code> one has</p>
+<pre><code class="language-math math-display">  72\, J\, (S_0 - \Delta R)\, \alpha_D = e^2 A \langle r^2 \rangle\, (3 S_0 + 2 \Delta R),</code></pre>
+<p>with the symmetry energy <code class="language-math math-inline">J</code>, the number <code class="language-math math-inline">A</code> of nucleons and the mean square radius <code class="language-math math-inline">\langle r^2 \rangle</code>.</p>
+<p><strong>What was computed.</strong> No parameter was adjusted to these measurements. But several versions were computed, and nothing in the model selects one. They differ in the symmetry energy, <code class="language-math math-inline">29.29</code> or <code class="language-math math-inline">28.03</code> MeV, and in the surface, sharp or diffuse. The energies depend also on the strength of the exchange currents; three strengths were taken with the sharp surface and one with the diffuse surface.</p>
+<ul>
+<li><em>Polarizability of <code class="language-math math-inline">{}^{48}\mathrm{Ca}</code>, <code class="language-math math-inline">{}^{68}\mathrm{Ni}</code>, <code class="language-math math-inline">{}^{120}\mathrm{Sn}</code> and <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code>.</em> With a sharp surface all four lie within <code class="language-math math-inline">1.2</code> standard deviations of the measured values. With a diffuse surface the largest deviation is <code class="language-math math-inline">2.8</code>. The measured values are those of <span class="cite" data-keys="birkhan2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/birkhan2017/">Birkhan et al. 2017</a>]</span> for calcium and the corrected ones of <span class="cite" data-keys="rocamaza2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rocamaza2015/">Roca-Maza et al. 2015</a>]</span> for tin and lead <span class="cite" data-keys="tamii2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tamii2011/">Tamii et al. 2011</a>]</span>. For nickel the published value <code class="language-math math-inline">3.40\;\mathrm{fm}^3</code> was used; the corrected one is <code class="language-math math-inline">3.88\;\mathrm{fm}^3</code> <span class="cite" data-keys="rocamaza2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rocamaza2015/">Roca-Maza et al. 2015</a>]</span>.</li>
+<li><em>Energy of the resonance.</em> For five nuclei from <code class="language-math math-inline">{}^{40}\mathrm{Ca}</code> to <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> the versions deviate from the measured energies <span class="cite" data-keys="berman1975 birkhan2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/berman1975/">Berman and Fultz 1975</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/birkhan2017/">Birkhan et al. 2017</a>]</span> by <code class="language-math math-inline">-10\%</code> to <code class="language-math math-inline">+9\%</code>. For <code class="language-math math-inline">{}^{16}\mathrm{O}</code> they deviate by <code class="language-math math-inline">-1\%</code> to <code class="language-math math-inline">+20\%</code>.</li>
+<li><em>Deformed nuclei.</em> In <code class="language-math math-inline">{}^{154}\mathrm{Sm}</code>, <code class="language-math math-inline">{}^{165}\mathrm{Ho}</code> and <code class="language-math math-inline">{}^{238}\mathrm{U}</code> the resonance splits in two. With the measured deformation as an input, the computed ratios of the two energies are <code class="language-math math-inline">1.36</code>, <code class="language-math math-inline">1.31</code> and <code class="language-math math-inline">1.30</code>. The measured ones are <code class="language-math math-inline">1.30</code>, <code class="language-math math-inline">1.29</code> and <code class="language-math math-inline">1.28</code>.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/giant-dipole-resonances.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/giant-dipole-resonances.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:giant-dipole-resonances</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Giant dipole resonances from the symmetry energy</dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/chap-nuclear-interactions</dd>
+<dt>cites</dt><dd><ul><li>references/myers1977</li><li>references/rocamaza2013</li><li>references/danos1958</li><li>references/okamoto1958</li><li>references/berman1975</li><li>references/birkhan2017</li><li>references/tamii2011</li><li>references/rocamaza2015</li></ul></dd>
+<dt>tags</dt><dd><ul><li>giant-dipole-resonance</li><li>polarizability</li><li>symmetry-energy</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>giant-dipole-resonances.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

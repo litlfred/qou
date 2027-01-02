@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:curl-is-twist</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-curl-is-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:curl-is-twist",
+  "kind": "proof",
+  "title": "Proof that the curl is the twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-curl-is-twist",
+    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "text": "curl-is-twist-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-curl-is-twist/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:curl-is-twist</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-curl-is-twist</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:curl-is-twist">en/meqou-foundations/#prf:curl-is-twist</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the curl is the twist.</strong> The Drinfeld isomorphism is natural but not monoidal, and the balancing axiom measures exactly how it fails. That gives item 1. The curls are then computed by pulling a loop off its strand.</p>
+<p><em>Item 1.</em> By the hexagon axioms, the braiding of <code class="language-math math-inline">X \otimes Y</code> with <code class="language-math math-inline">Y^{*} \otimes X^{*}</code> consists of four crossings. Two of them, of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">X^{*}</code> and of <code class="language-math math-inline">Y</code> with <code class="language-math math-inline">Y^{*}</code>, belong to <code class="language-math math-inline">D_X</code> and <code class="language-math math-inline">D_Y</code>. The other two are of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">Y^{*}</code> and of <code class="language-math math-inline">Y</code> with <code class="language-math math-inline">X^{*}</code>. A crossing of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">Y^{*}</code>, pulled around the evaluation of <code class="language-math math-inline">Y</code>, is the inverse crossing of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">Y</code>, and likewise for the other. Together they are the inverse of the monodromy <code class="language-math math-inline">c_{Y,X} \circ c_{X,Y}</code>. So, with <code class="language-math math-inline">X^{**} \otimes Y^{**}</code> identified with <code class="language-math math-inline">(X \otimes Y)^{**}</code>,</p>
+<pre><code class="language-math math-display">  D_{X \otimes Y} \;=\; (D_X \otimes D_Y) \circ (c_{Y,X} \circ c_{X,Y})^{-1}.</code></pre>
+<p>Put <code class="language-math math-inline">a = D \circ \theta</code>. Since <code class="language-math math-inline">D</code> is a natural isomorphism, <code class="language-math math-inline">a</code> is one if and only if <code class="language-math math-inline">\theta</code> is. By the formula, <code class="language-math math-inline">a</code> is monoidal if and only if <code class="language-math math-inline">\theta_X \otimes \theta_Y = (c_{Y,X} \circ c_{X,Y})^{-1} \circ \theta_{X \otimes Y}</code>, which is the balancing axiom. The condition <code class="language-math math-inline">\theta_{\mathbf{1}} = \mathrm{id}</code> is then automatic. The monodromy of <code class="language-math math-inline">\mathbf{1}</code> with itself is trivial, so the axiom at <code class="language-math math-inline">X = Y = \mathbf{1}</code> gives <code class="language-math math-inline">\theta_{\mathbf{1}} = \theta_{\mathbf{1}} \circ \theta_{\mathbf{1}}</code>, and <code class="language-math math-inline">\theta_{\mathbf{1}}</code> is invertible.</p>
+<p><em>Item 2.</em> The definition of <code class="language-math math-inline">D</code> says that the map closing the strand <code class="language-math math-inline">V</code> is <code class="language-math math-inline">\mathrm{ev}_{V^{*}} \circ (a_V \otimes \mathrm{id}) = \mathrm{ev}_V \circ c_{V, V^{*}} \circ (\theta_V \otimes \mathrm{id})</code>. The crossing of the curl is natural, so <code class="language-math math-inline">\theta_V</code> slides through it and off the loop, onto the open strand. What remains is the curl closed with <code class="language-math math-inline">\mathrm{ev}_V \circ c_{V,V^{*}}</code>. By the hexagon axiom its two crossings are the single braiding of <code class="language-math math-inline">V</code> with <code class="language-math math-inline">V \otimes V^{*}</code>. The coevaluation <code class="language-math math-inline">\mathbf{1} \to V \otimes V^{*}</code> slides through that braiding, and the <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identity</a> straightens the strand. So the remaining curl is the identity, and <code class="language-math math-inline">\kappa^{+}_V = \theta_V</code>. The formula for the stabilised braid is the Markov II identity.</p>
+<p><em>Item 3.</em> Dualising is faithful and full on automorphisms, because <code class="language-math math-inline">D</code> identifies the double dual of a morphism with the morphism. So there is a unique automorphism <code class="language-math math-inline">\psi</code> of <code class="language-math math-inline">V</code> with <code class="language-math math-inline">\psi^{*} = \theta_{V^{*}}</code>. Naturality of <code class="language-math math-inline">\theta</code> at <code class="language-math math-inline">\mathrm{ev}_V \colon V^{*} \otimes V \to \mathbf{1}</code>, with <code class="language-math math-inline">\theta_{\mathbf{1}} = \mathrm{id}</code> and the balancing axiom, gives</p>
+<pre><code class="language-math math-display">  \mathrm{ev}_V \circ (\theta_{V^{*}} \otimes \theta_V) \circ c_{V, V^{*}} \circ c_{V^{*}, V} \;=\; \mathrm{ev}_V .</code></pre>
+<p>Under the evaluation <code class="language-math math-inline">\theta_{V^{*}} = \psi^{*}</code> moves to the other strand as <code class="language-math math-inline">\psi</code>. So</p>
+<pre><code class="language-math math-display">  \mathrm{ev}_V \circ c_{V, V^{*}} \circ (\psi\,\theta_V \otimes \mathrm{id}) \;=\; \mathrm{ev}_V \circ c_{V^{*}, V}^{-1} .</code></pre>
+<p>The mirror image of the argument in item 2 shows that the negative curl closed with <code class="language-math math-inline">\mathrm{ev}_V \circ c_{V^{*},V}^{-1}</code> is the identity. The negative curl closed with <code class="language-math math-inline">\mathrm{ev}_V \circ c_{V,V^{*}} \circ (\theta_V \otimes \mathrm{id})</code> is <code class="language-math math-inline">\kappa^{-}_V</code>. By naturality <code class="language-math math-inline">\psi</code> and <code class="language-math math-inline">\theta_V</code> commute, so sliding <code class="language-math math-inline">\psi</code> onto the open strand compares the two and gives <code class="language-math math-inline">\kappa^{-}_V \circ \psi = \mathrm{id}</code>. Hence <code class="language-math math-inline">\kappa^{-}_V = \psi^{-1}</code>, whose dual is <code class="language-math math-inline">\theta_{V^{*}}^{-1}</code>.</p>
+<p><em>Item 4.</em> Dualising is faithful, so <code class="language-math math-inline">\kappa^{-}_V = \theta_V^{-1}</code> if and only if <code class="language-math math-inline">(\theta_V^{*})^{-1} = \theta_{V^{*}}^{-1}</code>.</p>
+<p><em>Item 5.</em> Take one object <code class="language-math math-inline">g</code> for each element of a cyclic group of order three, written additively as <code class="language-math math-inline">\{0, 1, 2\}</code>, and let the arrows <code class="language-math math-inline">g \to h</code> be the elements of the same group if <code class="language-math math-inline">g = h</code>, with none otherwise. Composition and the tensor product of arrows are addition, and <code class="language-math math-inline">g \otimes h = g + h</code>. With the trivial braiding this is a symmetric category, and the dual of <code class="language-math math-inline">g</code> is <code class="language-math math-inline">-g</code>. The balancing axiom says that <code class="language-math math-inline">\theta</code> is a homomorphism of the group, so <code class="language-math math-inline">\theta_g = g</code> is a balancing twist, and item 1 gives its pivotal structure. The dual of the arrow <code class="language-math math-inline">\theta_g</code> is the same element <code class="language-math math-inline">g</code>, while <code class="language-math math-inline">\theta_{g^{*}} = -g</code>. They differ at <code class="language-math math-inline">g = 1</code>, where <code class="language-math math-inline">-g = 2</code>, and item 4 applies.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/curl-is-twist-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/curl-is-twist-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:curl-is-twist</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the curl is the twist</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-curl-is-twist</li><li>papers/meqou-foundations/blocks/thm-markov-moves-trace-identities</li><li>papers/meqou-foundations/blocks/def-snake-identity</li></ul></dd>
+<dt>text</dt><dd>curl-is-twist-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

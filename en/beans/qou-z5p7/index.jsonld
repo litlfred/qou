@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-z5p7",
   "dcterms:title": "Settle conj:colour-fidelity-bond-premise: The colour-fidelity bond premise",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:34:08Z",
-  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T17:15:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtg1/",
     "dcterms:identifier": "qou-dtg1",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z5p7--settle-conjcolour-fidelity-bond-premise-the-colour.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.ts` (conj:colour-fidelity-bond-premise, \"The colour-fidelity bond premise\"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.ts` (conj:colour-fidelity-bond-premise, \"The colour-fidelity bond premise\"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n## 2027-01-01 claim\nClaimed by the thread \"Settle the bond share conjectures\" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.\nCorrection: the block is still on main, as `ident:colour-fidelity-bond-premise` (an identification, no longer a conjecture). Its own text says it is refuted as a model of light-nuclear binding, so what is left is whether to retire it (owner's decision).\n\n## 2027-01-01 verdict\nRefuted by its own text. Page goes to the Recycle Bin in https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, \"Yes, all three\"; fsh-guts 5f4cb47eae). Close when that PR lands.\n\n**2027-01-01 22:01Z.** PR #22523 merged. Closed."
 }

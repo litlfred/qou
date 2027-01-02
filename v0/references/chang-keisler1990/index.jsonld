@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chang-keisler1990",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Model Theory",
+  "dcterms:creator": [
+    "Chang, C. C.",
+    "Keisler, H. Jerome"
+  ],
+  "dcterms:issued": "1990",
+  "dcterms:publisher": "North-Holland",
+  "bibo:volume": "73"
+}

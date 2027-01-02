@@ -44,11 +44,57 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prop-q-oper-hecke/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:q-oper-hecke</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prop-q-oper-hecke</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prop:q-oper-hecke">en/speculative-open-problems/#prop:q-oper-hecke</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 7.24</span> <strong>Points of the spectral side give simple eigensheaves.</strong> Let <code class="language-math math-inline">S</code> be a commutative ring and let <code class="language-math math-inline">L \colon \mathcal{D} \to \mathrm{Mod}(S)</code> be an additive equivalence of categories, where <code class="language-math math-inline">\mathcal{D}</code> has finite direct sums. For a maximal ideal <code class="language-math math-inline">\mathfrak{m}</code> of <code class="language-math math-inline">S</code> let <code class="language-math math-inline">\delta_{\mathfrak{m}} = S/\mathfrak{m}</code> be the skyscraper module and</p>
+<pre><code class="language-math math-display">  \mathcal{M}_{\mathfrak{m}} = L^{-1}(\delta_{\mathfrak{m}}).</code></pre>
+<ol>
+<li>
+<p><em>(Eigenobject.) Let <code class="language-math math-inline">T \colon \mathcal{D} \to \mathcal{D}</code> be a functor that <code class="language-math math-inline">L</code> carries to the tensor product with an <code class="language-math math-inline">S</code>-module <code class="language-math math-inline">E</code>, that is, <code class="language-math math-inline">L \circ T \simeq E \otimes_S L</code>. If the fibre <code class="language-math math-inline">E/\mathfrak{m}E</code> has finite dimension <code class="language-math math-inline">r</code> over <code class="language-math math-inline">S/\mathfrak{m}</code>, then</em></p>
+<pre><code class="language-math math-display">  T(\mathcal{M}_{\mathfrak{m}}) \simeq \mathcal{M}_{\mathfrak{m}}^{\oplus r} = \mathcal{M}_{\mathfrak{m}} \otimes E/\mathfrak{m}E .</code></pre>
+</li>
+<li>
+<p><em>(Simplicity.) The object <code class="language-math math-inline">\mathcal{M}_{\mathfrak{m}}</code> is simple.</em></p>
+</li>
+<li>
+<p><em>(Different points.) If <code class="language-math math-inline">\mathcal{M}_{\mathfrak{m}} \simeq \mathcal{M}_{\mathfrak{m}'}</code>, then <code class="language-math math-inline">\mathfrak{m} = \mathfrak{m}'</code>.</em></p>
+</li>
+</ol>
+<p><strong>Application.</strong> The <a href="../../../../../en/speculative-open-problems/#conj:q-geometric-langlands"><code class="language-math math-inline">q</code>-Geometric Langlands conjecture</a> asks for an equivalence <code class="language-math math-inline">\mathbb{L}_q</code> that carries the Hecke functor <code class="language-math math-inline">\mathbf{T}_{x,\lambda}^{(q)}</code> to the tensor product with the bundle <code class="language-math math-inline">V_\lambda^{(q)}(-)_x</code> on <code class="language-math math-inline">\mathrm{LocSys}_{\check{G}_q}(X)</code>. Suppose that such an equivalence is given over an affine chart <code class="language-math math-inline">\mathrm{Spec}\, S</code> of this space. Then every closed point of the chart gives a simple eigensheaf, and its eigenvalue is the fibre of <code class="language-math math-inline">V_\lambda^{(q)}(-)_x</code> at the point. In particular every <a href="../../../../../en/speculative-open-problems/#def:q-oper"><code class="language-math math-inline">q</code>-oper</a> <code class="language-math math-inline">\nabla_q</code> in the chart gives a simple eigensheaf <code class="language-math math-inline">\mathcal{M}_{\nabla_q}</code> with eigenvalue <code class="language-math math-inline">V_\lambda^{(q)}(\nabla_q)_x</code>.</p>
+<p>The eigensheaf is simple because the point is closed, and not because of the oper condition. A connection that satisfies the oper condition can have an invariant line. For example the constant matrix <code class="language-math math-inline">\begin{pmatrix} q - q^{-1} &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix}</code> has the lower left entry <code class="language-math math-inline">1</code>, which is the oper condition, and it preserves the lines spanned by <code class="language-math math-inline">(q, 1)</code> and <code class="language-math math-inline">(-q^{-1}, 1)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-oper-hecke.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-oper-hecke.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>

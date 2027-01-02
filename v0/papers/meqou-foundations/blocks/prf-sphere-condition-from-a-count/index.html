@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sphere-condition-from-a-count</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-sphere-condition-from-a-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sphere-condition-from-a-count",
+  "kind": "proof",
+  "title": "Proof that the number of regions is enough",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-sphere-condition-from-a-count"
+  ],
+  "text": "sphere-condition-from-a-count-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-sphere-condition-from-a-count/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sphere-condition-from-a-count</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-sphere-condition-from-a-count</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:sphere-condition-from-a-count">en/meqou-foundations/#prf:sphere-condition-from-a-count</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the number of regions is enough.</strong> Consider the graph with the crossings as vertices and the arcs as edges, and call the labels faces. We have to show two things, for every group <code class="language-math math-inline">G</code>. First, the faces are connected through the arcs. This is easy: at a crossing neighbouring corners are the two sides of one arc, and the crossings are connected. Second, let <code class="language-math math-inline">o_\alpha \in G</code> be elements on the arcs whose product round each crossing is <code class="language-math math-inline">1</code>. Then there are elements <code class="language-math math-inline">z_u</code> on the faces with <code class="language-math math-inline">o_\alpha = z_{\text{left}}^{-1} z_{\text{right}}</code>.</p>
+<p><strong>Even sets of arcs.</strong> Work over the field with two elements. A set of arcs is even if each crossing meets an even number of its ends. A set <code class="language-math math-inline">A</code> of faces has a boundary: the arcs with exactly one side in <code class="language-math math-inline">A</code>. Every boundary is even, because each face has an even number of arc ends at each crossing. We claim that every even set is a boundary. There are <code class="language-math math-inline">2N</code> arcs. The crossings are connected, so the even sets form a space of dimension <code class="language-math math-inline">2N - (N - 1) = N + 1</code>. The faces are connected and there are <code class="language-math math-inline">N + 2</code> of them, so the boundaries form a space of dimension <code class="language-math math-inline">N + 1</code> as well.</p>
+<p><strong>Fewer and fewer arcs.</strong> Choose the elements <code class="language-math math-inline">z</code> on the faces such that as few arcs as possible have <code class="language-math math-inline">o'_\alpha = z_{\text{left}}\,o_\alpha\,z_{\text{right}}^{-1} \neq 1</code>. Suppose that there is such an arc. The product of the <code class="language-math math-inline">o'</code> round each crossing is still <code class="language-math math-inline">1</code>. So no crossing meets exactly one end of the arcs with <code class="language-math math-inline">o' \neq 1</code>. In a finite graph without ends that stand alone there is a cycle. So some nonempty even set <code class="language-math math-inline">C</code> consists of arcs with <code class="language-math math-inline">o' \neq 1</code>. Let <code class="language-math math-inline">A</code> be a set of faces with the boundary <code class="language-math math-inline">C</code>, and let <code class="language-math math-inline">\beta \in C</code>. Then there is an element <code class="language-math math-inline">x \in G</code> such that the change of <code class="language-math math-inline">z</code> by <code class="language-math math-inline">x</code> on all faces of <code class="language-math math-inline">A</code> makes <code class="language-math math-inline">o'_\beta = 1</code>. This change does nothing outside <code class="language-math math-inline">C</code>: an arc with both sides in <code class="language-math math-inline">A</code> has <code class="language-math math-inline">o' = 1</code> before and after, or <code class="language-math math-inline">o' \neq 1</code> before and after. So the number of arcs with <code class="language-math math-inline">o' \neq 1</code> gets smaller, which is a contradiction.</p>
+<p><strong>The labels are the regions.</strong> The labels are constant on the walk round each region, and all of them occur, so there are at least <code class="language-math math-inline">N + 2</code> regions. A connected diagram on a closed surface has at most <code class="language-math math-inline">N + 2</code> of them, with equality only on the sphere.</p>
+<p><strong>The link group.</strong> With the two properties <a href="../../../../../en/meqou-foundations/#thm:glued-octahedra-have-the-link-group">the earlier theorem</a> gives the result.</p>
+<p><strong>Meridians and longitudes.</strong> The element of a corner is <code class="language-math math-inline">1</code> on the left of the upper strand of its crossing and <code class="language-math math-inline">m_o</code> on the right. So at a passage below, the corner on the left where the strand enters and the corner on the left where it leaves have the elements <code class="language-math math-inline">m_o</code> and <code class="language-math math-inline">1</code> at the sign <code class="language-math math-inline">+1</code>, and <code class="language-math math-inline">1</code> and <code class="language-math math-inline">m_o</code> at the sign <code class="language-math math-inline">-1</code>. At a passage above, both are <code class="language-math math-inline">1</code>. In the product along the left side the elements of two consecutive arcs meet in the quotient of these two values, which is <code class="language-math math-inline">\lambda_i</code>. The first and the last corner remain. For the meridian insert the values at both ends of the arc. From above to below the left side gives <code class="language-math math-inline">e'^{-1}</code> and the right side <code class="language-math math-inline">m_\alpha\,e''^{-1}</code>, where <code class="language-math math-inline">e'</code> and <code class="language-math math-inline">e''</code> are both on the same side of the next upper strand, hence equal. From below to above both sides begin with the same element <code class="language-math math-inline">e</code>. The left side gives <code class="language-math math-inline">e</code> and the right side <code class="language-math math-inline">e\,m^{-1}</code>, where <code class="language-math math-inline">m</code> belongs to the upper strand of the next crossing. By the Wirtinger relation for the strand above, <code class="language-math math-inline">m = m_\alpha</code>. So the product is <code class="language-math math-inline">e\,m_\alpha\,e^{-1}</code>.</p>
+<p><strong>The surfaces at the vertices.</strong> The edges that end at a pole are, for each level, in bijection with the passages on that level, and the edges of the equator with the regions. Each pole vertex is a square in the surface of its component, with the four faces of the pole as sides. So a component with <code class="language-math math-inline">n</code> passages gives <code class="language-math math-inline">n</code> squares, <code class="language-math math-inline">2n</code> sides and <code class="language-math math-inline">n</code> corners. The surface is connected, because it follows the strand, and it is oriented. The <code class="language-math math-inline">4N</code> equator vertices have two kinds, and neighbours on an equator have different kinds, and the gluing keeps the kinds. Each face has one vertex of each kind. In one kind the two vertices at a crossing are in front of and behind the upper strand, which is on the left and on the right of the lower one. Follow the lower strand back to its last passage above. There the vertex in front of the strand is joined to both sides of the strand, and both sides run down to the crossing. So the two vertices of the crossing lie on one surface, and, along the arcs, so do those of all crossings. For the other kind exchange above and below. Each edge has two ends, one at a pole and one at the equator, or both at the equator. So the corners of the two surfaces are <code class="language-math math-inline">2(N + 2) + 2N</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sphere-condition-from-a-count</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the number of regions is enough</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-sphere-condition-from-a-count</dd>
+<dt>text</dt><dd>sphere-condition-from-a-count-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

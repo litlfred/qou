@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:muon-law-form-fixes-letters</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-muon-law-form-fixes-letters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:muon-law-form-fixes-letters",
+  "kind": "proposition",
+  "title": "The form of the muon law fixes the letters",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-muon-law-form-fixes-letters"
+  ],
+  "tags": [
+    "muon-mass",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonLetterList.law_form_fixes_letters",
+  "text": "muon-law-form-fixes-letters.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prop-muon-law-form-fixes-letters/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:muon-law-form-fixes-letters</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prop-muon-law-form-fixes-letters</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prop:muon-law-form-fixes-letters">en/meqou-empirics/#prop:muon-law-form-fixes-letters</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 2.90</span> <strong>The form of the muon law fixes the letters.</strong> Let <code class="language-math math-inline">m</code> be an additive map from a group of classes of graded states to a commutative ring <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">s</code> the shift by one step, with <code class="language-math math-inline">m(s\,x) = p\,m(x)</code>. A letter of weight <code class="language-math math-inline">a \ge 1</code> raises the degree by <code class="language-math math-inline">a</code> steps, so dividing it out takes the class <code class="language-math math-inline">A</code> to <code class="language-math math-inline">A - s^a A</code>. Let <code class="language-math math-inline">a_1, \dots, a_d \ge 1</code>, and let <code class="language-math math-inline">B</code> be what is left of <code class="language-math math-inline">A</code> when the letters of these weights are divided out one after the other.</p>
+<ol>
+<li><em>The factor.</em> <code class="language-math math-inline">\prod_i (1 - p^{a_i})\; m(A) = m(B)</code>.</li>
+<li><em>The form fixes the letters.</em> In <code class="language-math math-inline">\mathbb{Z}[X]</code>, <code class="language-math math-inline">\prod_i (1 - X^{a_i}) = (1 - X)^2</code> if and only if there are exactly two letters, each of weight one.</li>
+<li><em>One value can be enough.</em> If <code class="language-math math-inline">p</code> is a root of no nonzero polynomial with integer coefficients and <code class="language-math math-inline">\prod_i (1 - p^{a_i}) = (1 - p)^2</code>, then there are exactly two letters, each of weight one.</li>
+<li><em>The form excludes a last letter.</em> If <code class="language-math math-inline">R \ne 0</code>, no polynomial <code class="language-math math-inline">f \in R[X]</code> satisfies <code class="language-math math-inline">(1 - X)^2 f = 1</code>.</li>
+<li><em>Loop values have another form.</em> Let <code class="language-math math-inline">q</code> be a unit and <code class="language-math math-inline">n \ge 1</code>. If each letter of a two-letter strand weighs <code class="language-math math-inline">q^{-n}</code> and the strand counts as <code class="language-math math-inline">q + q^{-1}</code>, the factor is <code class="language-math math-inline">1 - (q + q^{-1})\,q^{-n} + q^{-2n} = (1 - q^{-(n-1)})(1 - q^{-(n+1)})</code>.</li>
+</ol>
+<p><strong>Reading.</strong> With <code class="language-math math-inline">p = q^{-1}</code>, item 2 is about the law <code class="language-math math-inline">m(B) = \hbar_q^2\,m(A)</code> of the <a href="../../../../../en/meqou-empirics/#def:muon-lepton-relation">lepton relation</a>, read as an identity in <code class="language-math math-inline">q</code>. A dressed state with finitely many states below it has a polynomial in <code class="language-math math-inline">X</code> as the sum of its weights, and item 4 says that this sum is never <code class="language-math math-inline">(1 - X)^{-2}</code>. In item 5 the two exponents <code class="language-math math-inline">n - 1</code> and <code class="language-math math-inline">n + 1</code> are never both one, so by item 2 loop values never give the form of the law. The proposition does not say why the law has this form. Letters whose weight is not a positive whole power of <code class="language-math math-inline">q^{-1}</code> are outside it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-law-form-fixes-letters.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-law-form-fixes-letters.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:muon-law-form-fixes-letters</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The form of the muon law fixes the letters</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-quantum-planck-constant</dd>
+<dt>proofs</dt><dd>papers/meqou-empirics/blocks/prf-muon-law-form-fixes-letters</dd>
+<dt>tags</dt><dd><ul><li>muon-mass</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.MuonLetterList.law_form_fixes_letters</dd>
+<dt>text</dt><dd>muon-law-form-fixes-letters.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -257,37 +257,37 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 6,
+   "files": 7,
    "places": [
+    {
+     "path": "folio/meqou-foundations/models-of-qous",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/models-of-qous"
+    },
     {
      "path": "folio/meqou-annexes/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-standard-model"
     },
     {
      "path": "folio/meqou-empirics/predicted-spectra",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-empirics/predicted-spectra"
-    },
-    {
-     "path": "folio/meqou-foundations/models-of-qous",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-foundations/models-of-qous"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-empirics/predicted-spectra"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
-     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

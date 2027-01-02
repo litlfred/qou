@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:temperley-lieb-separable</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-temperley-lieb-separable",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:temperley-lieb-separable",
+  "kind": "proposition",
+  "title": "When the Temperley–Lieb algebra is separable",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tl-loop-weight-cocycle",
+    "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-temperley-lieb-separable"
+  ],
+  "cites": [
+    "references/jones1983",
+    "references/goodman-delaharpe-jones1989",
+    "references/grahamlehrer1996"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "separable-algebra",
+    "hochschild-cohomology",
+    "jones-wenzl-projector"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLSeparableAllN.tlFin_hasSep",
+  "text": "temperley-lieb-separable.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-temperley-lieb-separable/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:temperley-lieb-separable</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-temperley-lieb-separable</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:temperley-lieb-separable">en/meqou-foundations/#prop:temperley-lieb-separable</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>When the Temperley–Lieb algebra is separable.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring and <code class="language-math math-inline">\delta \in K</code>. Put <code class="language-math math-inline">[1] = 1</code>, <code class="language-math math-inline">[2] = \delta</code> and <code class="language-math math-inline">[k+1] = \delta\,[k] - [k-1]</code>. For <code class="language-math math-inline">\delta = q + q^{-1}</code> these are the quantum integers <code class="language-math math-inline">[k] = q^{k-1} + q^{k-3} + \dots + q^{1-k}</code>. Let <code class="language-math math-inline">TL_n(\delta)</code> be the Temperley–Lieb algebra on <code class="language-math math-inline">n</code> strands, with generators <code class="language-math math-inline">e_1, \dots, e_{n-1}</code>; the planar diagrams are a basis of it, for every <code class="language-math math-inline">K</code> and <code class="language-math math-inline">\delta</code> (<a href="../../../../../en/meqou-foundations/#thm:jones-markov-trace">the rank of <code class="language-math math-inline">TL_n</code></a>).</p>
+<p>A <code class="language-math math-inline">K</code>-algebra <code class="language-math math-inline">A</code> is <em>separable</em> if there are finitely many <code class="language-math math-inline">x_i, y_i \in A</code> with <code class="language-math math-inline">\sum_i x_i y_i = 1</code> and <code class="language-math math-inline">\sum_i a x_i \otimes y_i = \sum_i x_i \otimes y_i a</code> for all <code class="language-math math-inline">a \in A</code>.</p>
+<ol>
+<li><em>If <code class="language-math math-inline">[2], [3], \dots, [n]</code> are units of <code class="language-math math-inline">K</code>, then <code class="language-math math-inline">TL_n(\delta)</code> is separable.</em></li>
+<li><em>If <code class="language-math math-inline">TL_n(\delta)</code> is separable, let <code class="language-math math-inline">M</code> be a bimodule over it, on which <code class="language-math math-inline">K</code> acts in the same way from both sides. Then every <code class="language-math math-inline">K</code>-linear derivation <code class="language-math math-inline">TL_n(\delta) \to M</code> is inner, and every <code class="language-math math-inline">K</code>-bilinear Hochschild 2-cocycle with values in <code class="language-math math-inline">M</code> is a coboundary: <code class="language-math math-inline">HH^1 = HH^2 = 0</code>.</em></li>
+<li><em>For every <code class="language-math math-inline">K</code> and <code class="language-math math-inline">\delta</code>: <code class="language-math math-inline">TL_2(\delta)</code> is separable exactly when <code class="language-math math-inline">[2]</code> is a unit, <code class="language-math math-inline">TL_3(\delta)</code> exactly when <code class="language-math math-inline">[3]</code> is a unit, and <code class="language-math math-inline">TL_4(\delta)</code> exactly when <code class="language-math math-inline">[3]\,[4]</code> is a unit.</em></li>
+<li><em>If <code class="language-math math-inline">K \ne 0</code> then <code class="language-math math-inline">HH^2(TL_2(0)) \ne 0</code>. The deformation with the product <code class="language-math math-inline">e_1^2 = t</code>, <code class="language-math math-inline">t^2 = 0</code>, is not equivalent to the trivial one.</em> (Its cocycle is not <code class="language-math math-inline">\Phi_0</code>, which has <code class="language-math math-inline">\Phi_0(e_1, e_1) = e_1</code> and is a coboundary here if <code class="language-math math-inline">2</code> is a unit.)</li>
+</ol>
+<p>By part 2 a separable <code class="language-math math-inline">TL_n(\delta)</code> is rigid: to first order its multiplication cannot be changed, up to a change of basis. A change of the loop value <code class="language-math math-inline">\delta</code> is a first order change of the multiplication, given by the <a href="../../../../../en/meqou-foundations/#prop:tl-loop-weight-cocycle">loop-weight cocycle</a> <code class="language-math math-inline">\Phi_\delta</code>. So when <code class="language-math math-inline">[2], \dots, [n]</code> are units, <code class="language-math math-inline">\Phi_\delta</code> is a coboundary. It can be non-trivial only at the values of <code class="language-math math-inline">\delta</code> where some <code class="language-math math-inline">[k]</code> with <code class="language-math math-inline">2 \le k \le n</code> is not a unit.</p>
+<p>The hypothesis of part 1 is not necessary. At <code class="language-math math-inline">\delta = 0</code> we have <code class="language-math math-inline">[2] = 0</code> and <code class="language-math math-inline">[3] = -1</code>, and <code class="language-math math-inline">TL_3(0)</code> is separable, but <code class="language-math math-inline">TL_2(0)</code> is not. For four strands <code class="language-math math-inline">[4] = \delta\,(\delta^2 - 2)</code>, so the condition in part 3 contains <code class="language-math math-inline">[2]</code>.</p>
+<p>As for <a href="../../../../../en/meqou-foundations/#prop:hecke-separable-quantum-integers">the Hecke algebra <code class="language-math math-inline">H_n</code></a>, which has <code class="language-math math-inline">TL_n</code> as a quotient, the only hypothesis is that quantum integers are units. The characteristic of <code class="language-math math-inline">K</code> enters only through them.</p>
+<p>Over a field these results are classical. The splitting for generic <code class="language-math math-inline">\delta</code> is due to Jones <span class="cite" data-keys="jones1983">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1983/">Jones 1983</a>]</span>, see also <span class="cite" data-keys="goodman-delaharpe-jones1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>, Ch. 2]</span>, and the criterion by determinants that we use for part 3 is from the theory of cellular algebras of Graham and Lehrer <span class="cite" data-keys="grahamlehrer1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/grahamlehrer1996/">Graham and Lehrer 1996</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/temperley-lieb-separable.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/temperley-lieb-separable.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:temperley-lieb-separable</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>When the Temperley–Lieb algebra is separable</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-tl-loop-weight-cocycle</li><li>papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers</li><li>papers/meqou-foundations/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-temperley-lieb-separable</dd>
+<dt>cites</dt><dd><ul><li>references/jones1983</li><li>references/goodman-delaharpe-jones1989</li><li>references/grahamlehrer1996</li></ul></dd>
+<dt>tags</dt><dd><ul><li>temperley-lieb</li><li>separable-algebra</li><li>hochschild-cohomology</li><li>jones-wenzl-projector</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.TLSeparableAllN.tlFin_hasSep</dd>
+<dt>text</dt><dd>temperley-lieb-separable.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

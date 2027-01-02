@@ -45,11 +45,48 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/def-q-local-system/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:q-local-system</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/def-q-local-system</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#def:q-local-system">en/speculative-open-problems/#def:q-local-system</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 7.1</span> <strong><code class="language-math math-inline">q</code>-Local system.</strong> Let <code class="language-math math-inline">q \in \mathbb{C}^\times</code> with <code class="language-math math-inline">|q| \neq 1</code> (<a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a>). Let <code class="language-math math-inline">\mathcal{O}</code> be the ring of holomorphic functions on <code class="language-math math-inline">\mathbb{C}^\times</code>, and let <code class="language-math math-inline">\sigma_q</code> be the ring automorphism <code class="language-math math-inline">(\sigma_q f)(z) = f(qz)</code>, applied entrywise to vectors and matrices.</p>
+<p>A <strong><dfn class="defterm" id="term-q-local-system"><code class="language-math math-inline">q</code>-local system</dfn></strong> of rank <code class="language-math math-inline">n</code> on <code class="language-math math-inline">\mathbb{C}^\times</code> is a matrix <code class="language-math math-inline">A \in \mathrm{GL}_n(\mathcal{O})</code>. It is read as the <code class="language-math math-inline">q</code>-difference equation</p>
+<pre><code class="language-math math-display">  s(qz) = A(z)\, s(z), \qquad s \colon \mathbb{C}^\times \to \mathbb{C}^n .</code></pre>
+<p>A <strong>gauge transformation</strong> is a matrix <code class="language-math math-inline">g \in \mathrm{GL}_n(\mathcal{O})</code>. It acts on <code class="language-math math-inline">q</code>-local systems by</p>
+<pre><code class="language-math math-display">  g \cdot A = \sigma_q(g)\, A\, g^{-1}.</code></pre>
+<p>This is an action of the group <code class="language-math math-inline">\mathrm{GL}_n(\mathcal{O})</code>: <code class="language-math math-inline">1 \cdot A = A</code> and <code class="language-math math-inline">(gh) \cdot A = g \cdot (h \cdot A)</code>. If <code class="language-math math-inline">s</code> solves the equation for <code class="language-math math-inline">A</code>, then <code class="language-math math-inline">gs</code> solves the equation for <code class="language-math math-inline">g \cdot A</code>. Two <code class="language-math math-inline">q</code>-local systems are <strong>equivalent</strong> if they lie in the same orbit.</p>
+<p>For a connected complex reductive group <code class="language-math math-inline">G</code>, a <code class="language-math math-inline">G</code>-valued <code class="language-math math-inline">q</code>-local system is defined in the same way, with <code class="language-math math-inline">G(\mathcal{O})</code> in place of <code class="language-math math-inline">\mathrm{GL}_n(\mathcal{O})</code>. The aether deformation parameter enters the chapter only as this difference parameter. The level <code class="language-math math-inline">\kappa</code> of the quantum-group form of geometric Langlands is a separate parameter and is not identified with <code class="language-math math-inline">q</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-local-system.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-local-system.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:four-homogeneous-nearly-kahler-models</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:four-homogeneous-nearly-kahler-models",
+  "kind": "proposition",
+  "title": "The four homogeneous nearly Kähler models",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/wolf-gray1968",
+    "references/fukami-ishihara1955",
+    "references/gray1970"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_iff",
+  "text": "four-homogeneous-nearly-kahler-models.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:four-homogeneous-nearly-kahler-models</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 9.26</span> <strong>The four homogeneous nearly Kähler models.</strong> Four compact, simply connected spaces of dimension six carry a homogeneous strict nearly Kähler structure: the product of two three-spheres, the six-sphere, the complex projective space <code class="language-math math-inline">\mathbb{CP}^3</code> and the space of flags in <code class="language-math math-inline">\mathbb{C}^3</code>. This page gives the structures. On each space the invariant structure is unique up to homothety.</p>
+<p><em>Definitions.</em> A <em>strict nearly Kähler six-manifold</em> <code class="language-math math-inline">X</code> is a connected smooth Hausdorff manifold of dimension six with a Riemannian metric <code class="language-math math-inline">g</code> and a smooth field <code class="language-math math-inline">J</code> of linear maps of the tangent spaces, with <code class="language-math math-inline">J^2 = -1</code>, <code class="language-math math-inline">g(Jv, Jw) = g(v, w)</code> and</p>
+<pre><code class="language-math math-display">  (\nabla_v J)\, v = 0 \quad \text{for all tangent vectors } v ,</code></pre>
+<p>where <code class="language-math math-inline">\nabla</code> is the Levi-Civita connection, and with <code class="language-math math-inline">\nabla J \ne 0</code> at some point. An <em>automorphism</em> is a diffeomorphism that preserves <code class="language-math math-inline">g</code> and <code class="language-math math-inline">J</code>. A <em>homothety</em> multiplies <code class="language-math math-inline">g</code> by a positive constant and carries <code class="language-math math-inline">J</code> to <code class="language-math math-inline">J</code>, or to <code class="language-math math-inline">-J</code> everywhere.</p>
+<p>Let <code class="language-math math-inline">G_2</code> be the group of the linear maps of <code class="language-math math-inline">\mathbb{R}^7</code> that preserve the <code class="language-math math-inline">3</code>-form</p>
+<pre><code class="language-math math-display">  \varphi = e^{123} + e^{145} + e^{167} + e^{246} - e^{257} - e^{347} - e^{356} ,</code></pre>
+<p>and let <code class="language-math math-inline">u \times v</code> be the vector product with <code class="language-math math-inline">(u \times v) \cdot w = \varphi(u, v, w)</code>. The stabiliser of <code class="language-math math-inline">e_1</code> in <code class="language-math math-inline">G_2</code> is called <code class="language-math math-inline">\mathrm{SU}(3)</code>.</p>
+<ol>
+<li><em>Each row of the table is a strict nearly Kähler six-manifold on which <code class="language-math math-inline">G</code> acts transitively by automorphisms, with stabiliser <code class="language-math math-inline">H</code> at a base point.</em></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>space</th>
+<th><code class="language-math math-inline">G</code></th>
+<th><code class="language-math math-inline">H</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">S^3 \times S^3</code></td>
+<td><code class="language-math math-inline">\mathrm{SU}(2) \times \mathrm{SU}(2)</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">S^6</code></td>
+<td><code class="language-math math-inline">G_2</code></td>
+<td><code class="language-math math-inline">\mathrm{SU}(3)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathbb{CP}^3</code></td>
+<td><code class="language-math math-inline">\mathrm{Sp}(2)</code></td>
+<td><code class="language-math math-inline">\mathrm{U}(1)\,\mathrm{Sp}(1)</code></td>
+</tr>
+<tr>
+<td>flags in <code class="language-math math-inline">\mathbb{C}^3</code></td>
+<td><code class="language-math math-inline">\mathrm{SU}(3)</code></td>
+<td><code class="language-math math-inline">\mathrm{U}(1)^2</code>, the diagonal matrices</td>
+</tr>
+</tbody>
+</table>
+<p><em>The structures are as follows.</em></p>
+<ul>
+<li><em>On <code class="language-math math-inline">S^3 \times S^3</code>, at the unit element, with the tangent space <code class="language-math math-inline">\mathbb{R}^3 \oplus \mathbb{R}^3</code>:</em> <code class="language-math math-inline">J(x, y) = (x - 2y, 2x - y)/\sqrt{3}</code> <em>and</em> <code class="language-math math-inline">g((x, y), (x', y')) = 2\, x \cdot x' - x \cdot y' - y \cdot x' + 2\, y \cdot y'</code>.</li>
+<li><em>On the unit sphere <code class="language-math math-inline">S^6 \subset \mathbb{R}^7</code>: the round metric, and <code class="language-math math-inline">J v = x \times v</code> for <code class="language-math math-inline">v</code> tangent at <code class="language-math math-inline">x</code>.</em></li>
+<li><em>On <code class="language-math math-inline">\mathbb{CP}^3</code>, the space of the complex lines in <code class="language-math math-inline">\mathbb{H}^2 = \mathbb{C}^4</code>: the tangent space at the line of the first basis vector is <code class="language-math math-inline">\mathbb{C} \oplus \mathbb{C}^2</code>, where the first summand is the direction of the lines in the same quaternionic line. The metric is <code class="language-math math-inline">|v_0|^2 + 2 (|v_1|^2 + |v_2|^2)</code>, and <code class="language-math math-inline">J</code> is <code class="language-math math-inline">i</code> on the first summand and <code class="language-math math-inline">-i</code> on the second.</em></li>
+<li><em>On the flags: the tangent space at the base point is given by the entries <code class="language-math math-inline">X_{21}</code>, <code class="language-math math-inline">X_{31}</code>, <code class="language-math math-inline">X_{32}</code> below the diagonal of a matrix in <code class="language-math math-inline">\mathfrak{su}(3)</code>. The metric is <code class="language-math math-inline">|X_{21}|^2 + |X_{31}|^2 + |X_{32}|^2</code>, and <code class="language-math math-inline">J</code> is <code class="language-math math-inline">i</code>, <code class="language-math math-inline">-i</code>, <code class="language-math math-inline">i</code> on the three entries.</em></li>
+</ul>
+<ol start="2">
+<li><em>Every strict nearly Kähler structure on one of these spaces that <code class="language-math math-inline">G</code> preserves is the image of the given one under a homothety of the space to itself.</em></li>
+</ol>
+<p>In item 2 the homothety is not always the identity map. On <code class="language-math math-inline">S^3 \times S^3</code> a right multiplication by an element of the second factor can carry one left-invariant structure to another.</p>
+<p><strong>Earlier work.</strong> The four spaces and their structures are classical; they are <code class="language-math math-inline">3</code>-symmetric spaces of Wolf and Gray <span class="cite" data-keys="wolf-gray1968">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wolf-gray1968/">Wolf and Gray 1968</a>]</span>. The structure of <code class="language-math math-inline">S^6</code> is due to Fukami and Ishihara <span class="cite" data-keys="fukami-ishihara1955">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fukami-ishihara1955/">Fukami and Ishihara 1955</a>]</span>; see also Gray <span class="cite" data-keys="gray1970">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gray1970/">Gray 1970</a>]</span>. Item 2 is due to Butruille <span class="cite" data-keys="butruille2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2010/">Butruille 2010</a>]</span>: Proposition 2.5 for <code class="language-math math-inline">S^3 \times S^3</code>, Propositions 3.2 and 3.3 for <code class="language-math math-inline">\mathbb{CP}^3</code>, where he uses work of Muškarov, and for the flags, and the beginning of his Section 4 for <code class="language-math math-inline">S^6</code>. For <code class="language-math math-inline">S^3 \times S^3</code> his proof uses differential forms and a basis in which a symmetric matrix is diagonal. The proof here uses polynomial identities.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:four-homogeneous-nearly-kahler-models</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The four homogeneous nearly Kähler models</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models</dd>
+<dt>cites</dt><dd><ul><li>references/butruille2010</li><li>references/wolf-gray1968</li><li>references/fukami-ishihara1955</li><li>references/gray1970</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nearly-kahler</li><li>homogeneous-space</li><li>six-sphere</li><li>lie-algebra</li><li>g2</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.butruilleThm1_iff</dd>
+<dt>text</dt><dd>four-homogeneous-nearly-kahler-models.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

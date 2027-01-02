@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the stratified mass coefficients with measurement",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-mass-tower-coefficient-stratification"
+    "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-mass-tower-coefficient-stratification",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation",
   "text": "mass-tower-coefficient-stratification-comparison.md",
   "provenance": "authored"
 }

@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Kim–Lee 2018, Proposition 3.1**, over every commutative ring and for every `δ`. Let `S` be the set of the relations\n`E_i² - δ E_i`; `E_i E_j - E_j E_i` for `i > j + 1`; `E_{i,j} E_i - E_{i-2,j} E_i` and `E_j E_{i,j} - E_j E_{i,j+2}` for `i > j`.\n\n1. The first word of each relation is its leading word, in the order by length, then lexicographically.\n2. `S` defines `TL_{m+1}(δ)`: the map from the free algebra is onto, and its kernel is the two-sided ideal that `S` spans.\n3. `S` is a Gröbner–Shirshov basis: the `S`-standard words are a basis of the algebra.\n4. The standard words are the `E_{i₁,j₁} ⋯ E_{i_p,j_p}` with `i₁ < ⋯ < i_p`, `j₁ < ⋯ < j_p`, `i_k ≥ j_k`.\n5. Their number is the Catalan number `C_{m+1}`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:temperley-lieb-groebner-shirshov-basis",
+       "title": "Proof: The Gröbner–Shirshov basis of the Temperley–Lieb algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:temperley-lieb-groebner-shirshov-basis"
+      },
+      {
+       "label": "prop:temperley-lieb-groebner-shirshov-basis",
+       "title": "The Gröbner–Shirshov basis of the Temperley–Lieb algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:temperley-lieb-groebner-shirshov-basis"
+      }
+     ]
     }
    ]
   }
@@ -106,22 +123,22 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 4,
+   "files": 5,
    "places": [
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
-    },
-    {
-     "path": "folio/meqou-foundations/braids-and-knots",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-foundations/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     }
    ]
   }

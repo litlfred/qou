@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-jl7r",
   "dcterms:title": "Settle conj:g-action-on-aether: Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-22T11:24:32Z",
-  "dcterms:modified": "2026-12-22T11:24:32Z",
+  "dcterms:modified": "2027-01-02T10:28:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jl7r--settle-conjg-action-on-aether-categorical-g-mathrm.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block conj:g-action-on-aether in the knots-particles-confinement chapter of the QOU paper (block status on main 2026-12-22: not_run). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose \"File all of them\". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR."
+  "dcterms:description": "Tracking bean for the conjecture block conj:g-action-on-aether in the knots-particles-confinement chapter of the QOU paper (block status on main 2026-12-22: not_run). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose \"File all of them\". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it to named premises. Ask the owner on a card before any math PR.\n\n## 2027-01-02 (thread \"Settle the particle and molecule conjectures\", PR 22796)\n`conj:g-action-on-aether` becomes a remark: (G-2) is false on the strand-pair slots and (G-3) contains a measured value.\n\nMerged in PR 22796 (d97a984b7b), 2027-01-02. The block is now the remark `rem:g-action-on-aether`, so this bean is done."
 }

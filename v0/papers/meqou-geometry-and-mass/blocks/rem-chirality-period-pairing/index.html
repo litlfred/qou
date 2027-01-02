@@ -24,8 +24,8 @@
   "kind": "remark",
   "title": "Chirality structure on Goncharov period classes via the bar involution",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume",
-    "papers/meqou-annexes/blocks/prop-chern-simons-orientation"
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic",
   "cites": [
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:chirality-period-pairing">en/meqou-geometry-and-mass/#rem:chirality-period-pairing</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>Chirality structure on Goncharov period classes via the bar involution.</strong> The <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:bar-involution">bar involution</a> <code class="language-math math-inline">* \colon q \mapsto q^{-1}</code> on <code class="language-math math-inline">H_n(q)</code> (equivalently, the Hecke algebra antipode <code class="language-math math-inline">*(\sigma_i) = \sigma_i^{-1}</code>) acts on the central primitive idempotents <code class="language-math math-inline">e_\lambda</code> by partition conjugation: <code class="language-math math-inline">*(e_\lambda) = e_{\lambda'}</code>, where <code class="language-math math-inline">\lambda'</code> denotes the transposed Young diagram (<a href="../../../../../en/meqou-geometry-and-mass/#prop:explicit-central-idempotent">Explicit central primitive idempotents <code class="language-math math-inline">e_\lambda</code> via Jucys–Murphy elements</a> Cross-check 3-4).</p>
-<p>Conditional on the conjectural correspondence between Gröbner--Shirshov filtration depth and Goncharov period depth, together with <a href="../../../../../en/meqou-geometry-and-mass/#prop:hecke-baer-star-generic">Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> is a Baer-*-ring at generic <code class="language-math math-inline">q</code></a>, this bar action categorifies the chirality structure of hyperbolic <code class="language-math math-inline">3</code>-manifold volumes:</p>
+<p>If the quantum polylogarithms are sorted by depth and their classical values by weight, then, with <a href="../../../../../en/meqou-geometry-and-mass/#prop:hecke-baer-star-generic">Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> is a Baer-*-ring at generic <code class="language-math math-inline">q</code></a>, this bar action categorifies the chirality structure of hyperbolic <code class="language-math math-inline">3</code>-manifold volumes:</p>
 <table>
 <thead>
 <tr>
@@ -113,7 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">G^{(n), +} \to \mathcal{P}_n(\mathbb{R})</code> produces real periods.</li>
 <li><code class="language-math math-inline">G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})</code> produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a <code class="language-math math-inline">(2\pi i)^n</code>-factor from the Tate motive.</li>
 </ul>
-<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code> and Chern–Simons in <code class="language-math math-inline">\mathcal{P}_2^-</code>: <a href="../../../../../en/meqou-annexes/index.html#prop:chern-simons-orientation">an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant</a>, and the number <code class="language-math math-inline">i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))</code> is <a href="../../../../../en/meqou-annexes/index.html#thm:complex-volume-finite-volume">a single value of the Rogers dilogarithm on the extended Bloch group</a>. Depth <code class="language-math math-inline">2</code> therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.</p>
+<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code> and Chern–Simons in <code class="language-math math-inline">\mathcal{P}_2^-</code>: <a href="../../../../../en/meqou-geometry-and-mass/#prop:hyperbolic-cs-orientation-sign">an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant</a>, and the number <code class="language-math math-inline">i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))</code> is <a href="../../../../../en/meqou-geometry-and-mass/#thm:finite-volume-rogers-complex-volume">a single value of the Rogers dilogarithm on the extended Bloch group</a>. Depth <code class="language-math math-inline">2</code> therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.</p>
 <p><strong>Provenance</strong></p>
 <p>The bar involution's role remains structural. It organises period classes by the orientation-reversal symmetry of the motivic base ring.</p>
 <p><strong>Falsifiability</strong></p>
@@ -134,7 +134,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:chirality-period-pairing</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Chirality structure on Goncharov period classes via the bar involution</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/thm-complex-volume-finite-volume</li><li>papers/meqou-annexes/blocks/prop-chern-simons-orientation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume</li><li>papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic</dd>
 <dt>cites</dt><dd>references/bloch2000</dd>
 <dt>tags</dt><dd><ul><li>chirality</li><li>amphichirality</li><li>bar-involution</li><li>period-pairing</li><li>chern-simons</li><li>tate-twist</li><li>graded-mikusinski</li></ul></dd>

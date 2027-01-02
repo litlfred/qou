@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:state-integral-lattice-finite-rank</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-state-integral-lattice-finite-rank",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:state-integral-lattice-finite-rank",
+  "kind": "proposition",
+  "title": "The lattice of state integrals is spanned by max(A,B) of them",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-state-integral-lattice-finite-rank"
+  ],
+  "cites": [
+    "references/fantini-wheeler2024"
+  ],
+  "tags": [
+    "state-integral",
+    "q-holonomic",
+    "q-difference"
+  ],
+  "leanRef": "qou:QOU.QBeta.StateIntegral.row_zero_in_window",
+  "text": "state-integral-lattice-finite-rank.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-state-integral-lattice-finite-rank/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:state-integral-lattice-finite-rank</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-state-integral-lattice-finite-rank</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:state-integral-lattice-finite-rank">en/meqou-standard-model/#prop:state-integral-lattice-finite-rank</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 12.64</span> <strong>The lattice of state integrals is spanned by max(A,B) of them.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring with <code class="language-math math-inline">1 \ne 0</code>, <code class="language-math math-inline">q \in R</code> a unit, <code class="language-math math-inline">M</code> an <code class="language-math math-inline">R</code>-module and <code class="language-math math-inline">A \ne B</code> positive integers. Let <code class="language-math math-inline">I_{m,\ell} \in M</code> for <code class="language-math math-inline">m, \ell \in \mathbb{Z}</code> satisfy</em></p>
+<pre><code class="language-math math-display">  \sum_{k=0}^{B} \binom{B}{k} (-1)^k q^{-\ell k}\, I_{m+k,\ell} \;=\; I_{m,\ell+1} \;=\; (-1)^A q^{A+m}\, I_{m+A,\ell} \qquad \text{for all } m, \ell \in \mathbb{Z} .</code></pre>
+<p><em>Then every <code class="language-math math-inline">I_{m,0}</code> with <code class="language-math math-inline">m \in \mathbb{Z}</code> is an <code class="language-math math-inline">R</code>-linear combination of the <code class="language-math math-inline">\max(A,B)</code> elements</em></p>
+<pre><code class="language-math math-display">  I_{0,0},\; I_{1,0},\; \dots,\; I_{\max(A,B)-1,\,0} ,</code></pre>
+<p><em>and so is every <code class="language-math math-inline">I_{m,\ell}</code> with <code class="language-math math-inline">m \in \mathbb{Z}</code> and <code class="language-math math-inline">\ell \ge 0</code>.</em></p>
+<p>The relations are those of the state integrals of Andersen and Kashaev with parameters <code class="language-math math-inline">(A,B)</code>, in the form of Fantini and Wheeler [@fantini-wheeler2024]; the values <code class="language-math math-inline">(1,2)</code> and <code class="language-math math-inline">(2,3)</code> belong to the knots <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code>. For the integrals the relations come from the quasi-periodicity of Faddeev's quantum dilogarithm. The proposition does not prove them; it takes them as the hypothesis. For a sum over charges whose charges may be shifted, <a href="../../../../../en/meqou-foundations/index.html#prose:link-diagram-integral">the recursion of this kind is a consequence of the shift</a>. The content of the proposition is that the finite rank is algebra and needs no division other than by powers of <code class="language-math math-inline">q</code>.</p>
+<p>The number <code class="language-math math-inline">\max(A,B)</code> cannot be lowered in general. Take any sequence <code class="language-math math-inline">J_m</code> in <code class="language-math math-inline">M</code> with</p>
+<pre><code class="language-math math-display">  \sum_{k=0}^{B} \binom{B}{k}(-1)^k J_{m+k} = (-1)^A q^{A+m} J_{m+A} \qquad \text{for all } m \in \mathbb{Z} .</code></pre>
+<p>Then <code class="language-math math-inline">I_{m,\ell} = (-1)^{A\ell} q^{\ell m + A\ell(\ell+1)/2}\, J_{m+\ell A}</code> satisfies both relations. The first and the last coefficient of this recursion for <code class="language-math math-inline">J</code> are units, so the <code class="language-math math-inline">N = \max(A,B)</code> values <code class="language-math math-inline">J_0, \dots, J_{N-1}</code> can be chosen freely. Take <code class="language-math math-inline">M = R^N</code> and the standard basis for them: <code class="language-math math-inline">R^N</code> is not generated by fewer than <code class="language-math math-inline">N</code> elements. Conversely, the second relation, used for <code class="language-math math-inline">\ell</code> in both directions, shows that every solution has this form with <code class="language-math math-inline">J_m = I_{m,0}</code>. So the second statement also holds for <code class="language-math math-inline">\ell &#x3C; 0</code>. For <code class="language-math math-inline">A = B</code> the last coefficient is <code class="language-math math-inline">(-1)^B(1 - q^{A+m})</code>, which is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">m = -A</code>, and the argument fails.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/state-integral-lattice-finite-rank.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/state-integral-lattice-finite-rank.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:state-integral-lattice-finite-rank</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The lattice of state integrals is spanned by max(A,B) of them</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-state-integral-lattice-finite-rank</dd>
+<dt>cites</dt><dd>references/fantini-wheeler2024</dd>
+<dt>tags</dt><dd><ul><li>state-integral</li><li>q-holonomic</li><li>q-difference</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.StateIntegral.row_zero_in_window</dd>
+<dt>text</dt><dd>state-integral-lattice-finite-rank.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

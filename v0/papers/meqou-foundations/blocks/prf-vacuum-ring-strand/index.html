@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:vacuum-ring-strand</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-vacuum-ring-strand",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-ring-strand",
+  "kind": "proof",
+  "title": "Proof: the strand of degree two over the vacuum ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item",
+  "leanVerified": true,
+  "text": "vacuum-ring-strand-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-vacuum-ring-strand/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:vacuum-ring-strand</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-vacuum-ring-strand</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:vacuum-ring-strand">en/meqou-foundations/#prf:vacuum-ring-strand</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified):</span> <strong>the strand of degree two over the vacuum ring.</strong> Write <code class="language-math math-inline">x = x_0 + x_1 q</code> and <code class="language-math math-inline">y = y_0 + y_1 q</code>. Everything rests on <code class="language-math math-inline">q + q^{-1} = \delta</code> and <code class="language-math math-inline">q q^{-1} = 1</code>.</p>
+<p><strong>Items 1 and 2.</strong> The product <code class="language-math math-inline">x \bar y</code> is linear in <code class="language-math math-inline">x</code> and, since the bar involution is <code class="language-math math-inline">k</code>-linear, in <code class="language-math math-inline">y</code>. Expanding with <code class="language-math math-inline">\bar q = \delta - q</code> gives</p>
+<pre><code class="language-math math-display">  E(x, y) = x_0 y_0 - x_0 y_1 + (1 + \delta)\,x_1 y_0 + x_1 y_1 ,</code></pre>
+<p>which is the list of entries, with determinant <code class="language-math math-inline">1 + (1 + \delta) = \delta + 2</code>. The form sees <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> only through <code class="language-math math-inline">x \bar y</code>, and <code class="language-math math-inline">(ux)\,\overline{(uy)} = u \bar u\, x \bar y</code>; so multiplication by an element of norm one preserves it, and <code class="language-math math-inline">q \bar q = 1</code>. For the exchange, the bar involution negates the coefficient of <code class="language-math math-inline">q</code>. Hence <code class="language-math math-inline">E(y, x)</code>, the coefficient of <code class="language-math math-inline">q</code> in <code class="language-math math-inline">(1 + q)\,y \bar x</code>, is minus the coefficient of <code class="language-math math-inline">q</code> in the conjugate <code class="language-math math-inline">(1 + q^{-1})\,x \bar y = (1 + q)\,q^{-1} x \bar y</code>, which is <code class="language-math math-inline">-E(q^{-1}x, y)</code>.</p>
+<p><strong>Item 3.</strong> For <code class="language-math math-inline">z \in k_q</code> the coefficient of <code class="language-math math-inline">q</code> is recovered from <code class="language-math math-inline">z</code> and its conjugate: <code class="language-math math-inline">z - \bar z</code> is that coefficient times <code class="language-math math-inline">q - q^{-1}</code>. Take <code class="language-math math-inline">z = (1 + q)\,x \bar y</code>. Then <code class="language-math math-inline">\bar z = (1 + q^{-1})\,\bar x y = (1 + q)\,q^{-1}\,\bar x y</code>, and <code class="language-math math-inline">z - \bar z</code> is the right-hand side. So after the root is adjoined, <code class="language-math math-inline">x</code> and <code class="language-math math-inline">\bar x</code> are the two coordinates of the strand in which <code class="language-math math-inline">E</code> is a multiple of the standard form.</p>
+<p><strong>Item 4.</strong> Let <code class="language-math math-inline">v</code> be the inverse of <code class="language-math math-inline">\delta + 2</code>. Since the determinant of <code class="language-math math-inline">E</code> is a unit, <code class="language-math math-inline">E</code> has a dual element, namely</p>
+<pre><code class="language-math math-display">  v\,\bigl(1 \otimes (1 + q) + q \otimes (q - 1 - \delta)\bigr),</code></pre>
+<p>and both snake identities are checked on coordinates. Its loop is <code class="language-math math-inline">v\,\bigl(E(1, 1 + q) + E(q, q - 1 - \delta)\bigr) = v\,\bigl(0 + 1 - (1 + \delta)^2\bigr) = -v\,\delta(\delta + 2) = -\delta</code>. For any form with a dual element, over any commutative ring, the universal bialgebra preserving the two has an antipode: the two invariance relations say that the generic coaction has a two-sided inverse, obtained by moving a strand around with the form and its dual element. No root of <code class="language-math math-inline">x^2 - \delta x + 1</code> in <code class="language-math math-inline">k</code> is used.</p>
+<p><strong>The discriminant identities.</strong> For entries <code class="language-math math-inline">a, b, c, d</code> with <code class="language-math math-inline">D = ad - bc</code>, adding or subtracting <code class="language-math math-inline">2D</code> in <code class="language-math math-inline">2ad - b^2 - c^2 = -\delta D</code> gives two equivalent forms of the same condition:</p>
+<pre><code class="language-math math-display">  (\delta + 2)\,D = (b - c)^2, \qquad (\delta - 2)\,D = (b + c)^2 - 4ad .</code></pre>
+<p>The first controls items 5 and 6, the second item 7.</p>
+<p><strong>Item 5.</strong> In <code class="language-math math-inline">k_q</code> the vector <code class="language-math math-inline">q</code> is determined by <code class="language-math math-inline">1</code> through item 2, because <code class="language-math math-inline">E</code> and its transpose differ by the operator <code class="language-math math-inline">-q^{-1}</code>. The same recipe applied to <code class="language-math math-inline">F</code> and <code class="language-math math-inline">e_1</code> produces</p>
+<pre><code class="language-math math-display">  f = \bigl(-1 + b(b - c)D^{-1},\; -(b - c)\,a\,D^{-1}\bigr).</code></pre>
+<p>Using the first identity one finds <code class="language-math math-inline">F(e_1, f) = -a</code>, <code class="language-math math-inline">F(f, e_1) = (1 + \delta)\,a</code> and <code class="language-math math-inline">F(f, f) = a</code>, which are <code class="language-math math-inline">a</code> times the entries of <code class="language-math math-inline">E</code>. The pair <code class="language-math math-inline">e_1, f</code> is a basis exactly when the second coordinate of <code class="language-math math-inline">f</code> is a unit. By the first identity <code class="language-math math-inline">(b - c)^2 = (\delta + 2) D</code> is a unit, hence so is <code class="language-math math-inline">b - c</code>, and <code class="language-math math-inline">a</code> is a unit by hypothesis.</p>
+<p><strong>Item 6.</strong> If a form exists, take <code class="language-math math-inline">v = D</code>; then <code class="language-math math-inline">(\delta + 2)v = (b - c)^2</code>. Conversely, if <code class="language-math math-inline">(\delta + 2)v = s^2</code> with <code class="language-math math-inline">v</code> a unit, the form with entries <code class="language-math math-inline">1, s, 0, v</code> has <code class="language-math math-inline">D = v</code> and <code class="language-math math-inline">b - c = s</code>, so its loop value is <code class="language-math math-inline">-\delta</code>.</p>
+<p><strong>Item 7.</strong> Suppose <code class="language-math math-inline">\delta - 2</code> divides <code class="language-math math-inline">a</code>, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">b + c</code>. Then <code class="language-math math-inline">(\delta - 2)^2</code> divides <code class="language-math math-inline">(b + c)^2 - 4ad = (\delta - 2) D</code>. As <code class="language-math math-inline">D</code> is a unit, <code class="language-math math-inline">\delta - 2 = (\delta - 2)^2 r</code> for some <code class="language-math math-inline">r \in k</code>. Since <code class="language-math math-inline">\delta - 2</code> is not a zero divisor it may be cancelled, leaving <code class="language-math math-inline">(\delta - 2)\,r = 1</code>, and <code class="language-math math-inline">\delta - 2</code> would be a unit. The point is a mismatch of orders: an antisymmetric limit forces the discriminant to vanish to second order, while <code class="language-math math-inline">\delta - 2</code> vanishes only to first order until <code class="language-math math-inline">q</code> is adjoined.</p>
+<p><strong>Item 8.</strong> Since <code class="language-math math-inline">\varphi(q - e) = q^{-1} - e</code>,</p>
+<pre><code class="language-math math-display">  (q - e)(q^{-1} - e) = 1 - (q + q^{-1})\,e + e^2 = 1,</code></pre>
+<p>and the product in the other order is the same because <code class="language-math math-inline">e</code> commutes with <code class="language-math math-inline">q</code>, hence with <code class="language-math math-inline">q^{-1}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:vacuum-ring-strand</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the strand of degree two over the vacuum ring</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-vacuum-ring-strand</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>leanRef</dt><dd>qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>vacuum-ring-strand-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

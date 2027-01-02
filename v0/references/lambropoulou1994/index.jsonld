@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lambropoulou1994",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Solid torus links and Hecke algebras of B-type",
+  "dcterms:creator": [
+    "Lambropoulou, Sofia"
+  ],
+  "bibo:editor": [
+    "Yetter, David N."
+  ],
+  "dcterms:issued": "1994",
+  "dcterms:publisher": "World Scientific",
+  "dcterms:isPartOf": "Proceedings of the Conference on Quantum Topology"
+}

@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-braid-action-tensor",
     "papers/meqou-foundations/blocks/def-braid-group",
-    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
     "papers/unital-groebner-bases/blocks/def-admissible-system"
   ],
   "tags": [

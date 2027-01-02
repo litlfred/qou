@@ -62,7 +62,16 @@
       "layer": "L2",
       "text": "**Theorem 3.3 of Halverson (Ram's theorem), for two parameters.** The product of a Schur polynomial and\nRam's polynomial is the weighted sum over the broken rim hooks. The parts are `γ_j − e` for a lower bound\n`e` of `γ`; for a partition take `e = 0`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:two-sided-hecke-algebra-characters",
+       "title": "Proof: The characters of the two-sided Hecke algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-characters-proof.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prf:two-sided-hecke-algebra-characters"
+      }
+     ]
     }
    ],
    "pages": "8-18",
@@ -169,12 +178,17 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 3,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     }
    ]
   }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gain-for-neutral-bonds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gain-for-neutral-bonds",
+  "kind": "proposition",
+  "title": "Which gain makes bonds form and be neutral",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action",
+    "papers/meqou-standard-model/blocks/prop-bond-factor-tree-vs-cycle",
+    "papers/meqou-standard-model/blocks/prop-binding-functional-is-the-log"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-gain-for-neutral-bonds"
+  ],
+  "cites": [
+    "references/parekh-thompson2021"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "colour-neutrality",
+    "least-action"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ExchangeGain.strand_gain_eq_iff",
+  "text": "gain-for-neutral-bonds.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gain-for-neutral-bonds</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:gain-for-neutral-bonds">en/meqou-standard-model/#prop:gain-for-neutral-bonds</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Which gain makes bonds form and be neutral.</strong> An <em>exchange</em> of strands, its <em>loops</em>, its <em>cost</em> in crossings and its <em>neutral</em> bonds are as in <a href="../../../../../en/meqou-standard-model/#prop:neutral-bonds-least-action">the fewest crossings</a>. Two nucleons are <em>bonded</em> by an exchange when it carries at least one strand from one to the other. The exchange that moves nothing costs nothing, so bonds form only if something is gained. Three ways to count a gain are compared, with values in a linearly ordered commutative ring that contains <code class="language-math math-inline">\tfrac12</code>.</p>
+<ol>
+<li><em>For each strand that changes its nucleon.</em> Let each such strand gain <code class="language-math math-inline">b/2</code> crossings. If <code class="language-math math-inline">b \le 1</code>, no exchange is cheaper than none. If <code class="language-math math-inline">b > 1</code>, cost minus gain is at least <code class="language-math math-inline">(1-b)/2</code> for each strand present, with equality exactly when every strand swaps with a strand of another nucleon. At equality every bond is neutral, and a nucleon with at most three strands has at most three bonds.</li>
+<li><em>For each bond, whatever it carries.</em> Let each bond gain <code class="language-math math-inline">c</code>. On three nucleons, one loop that takes one strand from each to the next has cost <code class="language-math math-inline">2</code> and three bonds, and they are not neutral. If <code class="language-math math-inline">2 - 3c &#x3C; 0</code>, so that this loop gains, then its cost minus gain is less than that of every exchange made of swaps.</li>
+<li><em>For each crossing.</em> If each crossing gains more than it costs, the exchanges with the most crossings are cheapest. An exchange of <code class="language-math math-inline">n \ge 1</code> strands costs at most <code class="language-math math-inline">n - 1</code>. On seven nucleons with three strands each there is an exchange of cost <code class="language-math math-inline">20</code>, the most possible, in which every nucleon is bonded to each of the six others.</li>
+</ol>
+<p>Now take strands with two isospin states at <code class="language-math math-inline">q = 1</code>, and let <code class="language-math math-inline">e_{st} = 1 - P_{st}</code>, where <code class="language-math math-inline">P_{st}</code> exchanges the states of the strands <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>. This is the value at <code class="language-math math-inline">q = 1</code> of the bond <code class="language-math math-inline">q - \sigma</code>, and it is <code class="language-math math-inline">2</code> on a pair of isospin <code class="language-math math-inline">0</code>. Let a set <code class="language-math math-inline">E</code> of pairs of strands be given, and give a real state <code class="language-math math-inline">\psi</code> the energy</p>
+<pre><code class="language-math math-display">  \sum_{\{s,t\} \in E} \bigl( k\,\langle \psi, \psi\rangle - g\,\langle \psi, e_{st}\,\psi\rangle \bigr).</code></pre>
+<ol start="4">
+<li><em>Bonds that share a strand.</em> If <code class="language-math math-inline">n</code> pairs of <code class="language-math math-inline">E</code> contain the strand <code class="language-math math-inline">s</code>, the values of their <code class="language-math math-inline">e</code> add up to at most <code class="language-math math-inline">(n+1)\,\langle\psi,\psi\rangle</code>.</li>
+<li><em>One bond on each strand.</em> If <code class="language-math math-inline">g \ge 0</code> and <code class="language-math math-inline">g \le k \le 2g</code>, the energy is at least <code class="language-math math-inline">\tfrac12(k - 2g)\,\langle\psi,\psi\rangle</code> for each strand present, for every <code class="language-math math-inline">E</code> and <code class="language-math math-inline">\psi</code>. A complete pairing of the strands into pairs of isospin <code class="language-math math-inline">0</code> reaches this. If <code class="language-math math-inline">g &#x3C; k &#x3C; 2g</code> and a state <code class="language-math math-inline">\psi \neq 0</code> reaches it for <code class="language-math math-inline">E</code>, then every strand lies in exactly one pair of <code class="language-math math-inline">E</code>.</li>
+<li><em>The lower end.</em> If <code class="language-math math-inline">k &#x3C; g</code>, four strands in a ring, each in two pairs, have a state whose energy is below that bound.</li>
+</ol>
+<p>The logarithm of the trace is a gain of the third kind. <a href="../../../../../en/meqou-standard-model/#prop:bond-factor-tree-vs-cycle">Each crossing of one sign that joins a fresh strand</a> multiplies the trace by the same <code class="language-math math-inline">z</code>, whichever strand it joins, so <code class="language-math math-inline">-\log z</code> is gained for each crossing. Among exchanges that move the same even number of strands, the weight <code class="language-math math-inline">z^{m-c}</code> with <code class="language-math math-inline">z &#x3C; 1</code> prefers swaps, but <code class="language-math math-inline">-\log z</code> read as a <a href="../../../../../en/meqou-standard-model/#prop:binding-functional-is-the-log">binding energy</a> is a gain that prefers long loops. The two readings cannot be used together as a reason for neutral bonds.</p>
+<p>So for <code class="language-math math-inline">g &#x3C; k &#x3C; 2g</code>, when the bound is reached, it need not be assumed that a strand has one bond only. It follows, and a nucleon with three strands is then joined to at most three others.</p>
+<p>What is not claimed:</p>
+<ul>
+<li>That a nuclear bond has this energy. The sign and the size of <code class="language-math math-inline">g</code>, a cost <code class="language-math math-inline">k</code> between <code class="language-math math-inline">g</code> and <code class="language-math math-inline">2g</code>, strands that are free to pair outside their nucleon, and no bonds inside a nucleon are premises.</li>
+<li>That the bound in item 5 is always reached. For <code class="language-math math-inline">g &#x3C; k &#x3C; 2g</code> a state that reaches it has total isospin <code class="language-math math-inline">0</code>, so it needs as many protons as neutrons.</li>
+<li>That two neutrons are unbound. If the strands are free to pair outside their nucleon, two pairs of isospin <code class="language-math math-inline">0</code> between two neutrons have energy <code class="language-math math-inline">2(k - 2g)</code>, which is negative for <code class="language-math math-inline">k &#x3C; 2g</code>.</li>
+<li>That two nucleons share at most one pair of strands, or that the strands are divided evenly among more than three neighbours.</li>
+</ul>
+<p>The bound in item 4 is known for the Heisenberg antiferromagnet as the star bound, which [@parekh-thompson2021, Theorem 8] states and credits to Anshu, Gosset and Morenz, using a result of Lieb and Mattis.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/gain-for-neutral-bonds.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/gain-for-neutral-bonds.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gain-for-neutral-bonds</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Which gain makes bonds form and be neutral</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-neutral-bonds-least-action</li><li>papers/meqou-standard-model/blocks/prop-bond-factor-tree-vs-cycle</li><li>papers/meqou-standard-model/blocks/prop-binding-functional-is-the-log</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-gain-for-neutral-bonds</dd>
+<dt>cites</dt><dd>references/parekh-thompson2021</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>colour-neutrality</li><li>least-action</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.ExchangeGain.strand_gain_eq_iff</dd>
+<dt>text</dt><dd>gain-for-neutral-bonds.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

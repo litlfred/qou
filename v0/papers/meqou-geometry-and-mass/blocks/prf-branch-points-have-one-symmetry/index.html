@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:branch-points-have-one-symmetry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-branch-points-have-one-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:branch-points-have-one-symmetry",
+  "kind": "proof",
+  "title": "Proof: The branch points of the colour curve have one Möbius symmetry besides the identity",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-branch-points-have-one-symmetry"
+  ],
+  "leanRef": "qou:QOU.Mass.BranchLocusStabiliser.sextic_stabiliser",
+  "text": "branch-points-have-one-symmetry-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-branch-points-have-one-symmetry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:branch-points-have-one-symmetry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-branch-points-have-one-symmetry</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:branch-points-have-one-symmetry">en/meqou-geometry-and-mass/#prf:branch-points-have-one-symmetry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The branch points of the colour curve have one Möbius symmetry besides the identity.</strong> <em>(a)</em> The idea is to attach to <code class="language-math math-inline">D</code> two quadratic forms in a way that is compatible with linear maps. A linear map that keeps <code class="language-math math-inline">D</code> up to a factor must keep both, and this leaves almost no freedom.</p>
+<p><em>Coordinates.</em> Put <code class="language-math math-inline">s = z + w</code> and <code class="language-math math-inline">t = z - w</code>. Then</p>
+<pre><code class="language-math math-display">  16\,D = f(s, t) := 50s^6 + 125s^4t^2 + 80s^2t^4 + t^6 ,</code></pre>
+<p>and the exchange of <code class="language-math math-inline">z</code> and <code class="language-math math-inline">w</code> is <code class="language-math math-inline">t \mapsto -t</code>. Let <code class="language-math math-inline">M</code> be the linear map in the statement, written in the coordinates <code class="language-math math-inline">s, t</code>, so that <code class="language-math math-inline">f\circ M = kf</code>. Here <code class="language-math math-inline">k \ne 0</code>, because <code class="language-math math-inline">M</code> is invertible and <code class="language-math math-inline">f \ne 0</code>.</p>
+<p><em>Two quadratic forms.</em> For a form <code class="language-math math-inline">g(s, t)</code> let <code class="language-math math-inline">g(\partial_t, -\partial_s)</code> be the differential operator obtained by putting in the derivatives. Also let</p>
+<pre><code class="language-math math-display">  (f, f)_4 = \sum_{j=0}^4(-1)^j\tbinom4j\,(\partial_s^{4-j}\partial_t^jf)(\partial_s^j\partial_t^{4-j}f) .</code></pre>
+<p>This is <code class="language-math math-inline">(\partial_s\partial_{t'} - \partial_t\partial_{s'})^4</code> applied to <code class="language-math math-inline">f(s, t)f(s', t')</code>, with <code class="language-math math-inline">(s', t') = (s, t)</code> afterwards. Under a linear change of variables with the matrix <code class="language-math math-inline">M</code>, the chain rule multiplies the operator in the bracket by <code class="language-math math-inline">\det M</code>, and it changes the pair <code class="language-math math-inline">(\partial_t, -\partial_s)</code> by <code class="language-math math-inline">M</code> and a factor <code class="language-math math-inline">\det M</code>. So for forms <code class="language-math math-inline">f, g</code></p>
+<pre><code class="language-math math-display">  (f\circ M, f\circ M)_4 = (\det M)^4\,(f, f)_4\circ M,</code></pre>
+<p>and <code class="language-math math-inline">(g\circ M)(\partial_t, -\partial_s)\,(f\circ M)</code> is a power of <code class="language-math math-inline">\det M</code> times <code class="language-math math-inline">\bigl(g(\partial_t, -\partial_s)f\bigr)\circ M</code>. For our <code class="language-math math-inline">f</code> these constructions give, up to non-zero constant factors,</p>
+<pre><code class="language-math math-display">  i = (f, f)_4 \sim 1425s^4 - 1050s^2t^2 + 281t^4,</code></pre>
+<pre><code class="language-math math-display">  l = i(\partial_t, -\partial_s)f \sim 387s^2 - 55t^2, \qquad m = l(\partial_t, -\partial_s)i \sim 36525s^2 - 29593t^2 .</code></pre>
+<p>Since <code class="language-math math-inline">f\circ M = kf</code>, the forms <code class="language-math math-inline">l\circ M</code> and <code class="language-math math-inline">m\circ M</code> are multiples of <code class="language-math math-inline">l</code> and <code class="language-math math-inline">m</code>. The forms <code class="language-math math-inline">l</code> and <code class="language-math math-inline">m</code> are linearly independent, since <code class="language-math math-inline">387\cdot29593 - 55\cdot36525 \ne 0</code> and <code class="language-math math-inline">K</code> has characteristic zero. So they span the same space as <code class="language-math math-inline">s^2</code> and <code class="language-math math-inline">t^2</code>. Hence <code class="language-math math-inline">M</code> maps the span of <code class="language-math math-inline">s^2</code> and <code class="language-math math-inline">t^2</code> to itself.</p>
+<p><em>The end.</em> Let <code class="language-math math-inline">M</code> be <code class="language-math math-inline">s \mapsto \alpha s + \beta t</code>, <code class="language-math math-inline">t \mapsto \gamma s + \epsilon t</code>. Then <code class="language-math math-inline">(\alpha s + \beta t)^2</code> has no term <code class="language-math math-inline">st</code>, so <code class="language-math math-inline">\alpha\beta = 0</code>, and in the same way <code class="language-math math-inline">\gamma\epsilon = 0</code>. Since <code class="language-math math-inline">M</code> is invertible, there are two cases.</p>
+<ul>
+<li><code class="language-math math-inline">\beta = \gamma = 0</code>. The coefficients of <code class="language-math math-inline">s^6</code> and <code class="language-math math-inline">s^4t^2</code> give <code class="language-math math-inline">\alpha^6 = k = \alpha^4\epsilon^2</code>, so <code class="language-math math-inline">\epsilon = \pm\alpha</code>. This is <code class="language-math math-inline">\alpha</code> times the identity or <code class="language-math math-inline">\alpha</code> times the exchange of <code class="language-math math-inline">z</code> and <code class="language-math math-inline">w</code>.</li>
+<li><code class="language-math math-inline">\alpha = \epsilon = 0</code>. The coefficients give <code class="language-math math-inline">\gamma^6 = 50k</code>, <code class="language-math math-inline">50\beta^6 = k</code>, <code class="language-math math-inline">80\beta^2\gamma^4 = 125k</code> and <code class="language-math math-inline">125\beta^4\gamma^2 = 80k</code>. Let <code class="language-math math-inline">r = \beta^2/\gamma^2</code>. The first two give <code class="language-math math-inline">r^3 = 1/2500</code>, and the last two give <code class="language-math math-inline">r = (80/125)^2 = 256/625</code>. But <code class="language-math math-inline">(256/625)^3 \ne 1/2500</code>, so this case is impossible.</li>
+</ul>
+<p><em>(b)</em> We have</p>
+<pre><code class="language-math math-display">  D(z, 1) = (4z^3 + 3z^2 + 3z + 4)^2 + 2z^2(z^2 + 1) .</code></pre>
+<p>For real <code class="language-math math-inline">z \ne 0</code> the second term is positive, and <code class="language-math math-inline">D(0, 1) = 16</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/branch-points-have-one-symmetry-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/branch-points-have-one-symmetry-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:branch-points-have-one-symmetry</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The branch points of the colour curve have one Möbius symmetry besides the identity</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-branch-points-have-one-symmetry</dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.BranchLocusStabiliser.sextic_stabiliser</dd>
+<dt>text</dt><dd>branch-points-have-one-symmetry-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

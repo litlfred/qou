@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:temperley-lieb-crossing-is-the-r-matrix</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-temperley-lieb-crossing-is-the-r-matrix",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:temperley-lieb-crossing-is-the-r-matrix",
+  "kind": "proof",
+  "title": "Proof: The Temperley--Lieb crossing is the R-matrix of quantum SU(2)",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-crossing-is-the-r-matrix",
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.rhoS_braiding",
+  "text": "temperley-lieb-crossing-is-the-r-matrix-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-temperley-lieb-crossing-is-the-r-matrix/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:temperley-lieb-crossing-is-the-r-matrix</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-temperley-lieb-crossing-is-the-r-matrix</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:temperley-lieb-crossing-is-the-r-matrix">en/meqou-foundations/#prf:temperley-lieb-crossing-is-the-r-matrix</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Temperley--Lieb crossing is the R-matrix of quantum SU(2).</strong> The idea is that both sides are built from the case of one strand over one strand by the same two rules.</p>
+<p><em>One strand over one strand.</em> The matrix of <code class="language-math math-inline">c_{1,1}</code> is read from the values of <code class="language-math math-inline">r</code> on the generators. The coaction is <code class="language-math math-inline">e_0 \mapsto e_0 \otimes a + e_1 \otimes c</code> and <code class="language-math math-inline">e_1 \mapsto e_0 \otimes b + e_1 \otimes d</code>. For example, <code class="language-math math-inline">c(e_1 \otimes e_0)</code> has the term <code class="language-math math-inline">e_0 \otimes e_1</code> with coefficient <code class="language-math math-inline">r(d, a) = s^{-1}</code>, and the other three coefficients <code class="language-math math-inline">r(b, a)</code>, <code class="language-math math-inline">r(b, c)</code>, <code class="language-math math-inline">r(d, c)</code> are <code class="language-math math-inline">0</code>. This gives the four formulas of the statement. On the other side</p>
+<pre><code class="language-math math-display">  U(e_0e_1) = e_1e_0 - q\,e_0e_1, \qquad U(e_1e_0) = e_0e_1 - q^{-1}\,e_1e_0, \qquad U(e_0e_0) = U(e_1e_1) = 0 .</code></pre>
+<p>With <code class="language-math math-inline">q = s^{-2}</code> the map <code class="language-math math-inline">s + s^{-1}U</code> sends <code class="language-math math-inline">e_1e_0</code> to <code class="language-math math-inline">(s - s^{-1}s^2)\,e_1e_0 + s^{-1}e_0e_1 = s^{-1}e_0e_1</code>, and <code class="language-math math-inline">e_0e_1</code> to <code class="language-math math-inline">(s - s^{-3})\,e_0e_1 + s^{-1}e_1e_0</code>. So <code class="language-math math-inline">\rho(\beta_{1,1}) = c_{1,1}</code>.</p>
+<p><em>The form <code class="language-math math-inline">r</code>.</em> It is unique, because the three rules reduce it to the generators. It exists: for a fixed generator matrix in the second place, the first rule asks for an algebra map from <code class="language-math math-inline">\mathcal{O}</code> to the <code class="language-math math-inline">2 \times 2</code> matrices, and the given values satisfy the relations of <code class="language-math math-inline">\mathcal{O}</code>. The second rule then asks for an algebra map in the second place, and again the relations hold on the generators. The exchange rule</p>
+<pre><code class="language-math math-display">  \sum y_{(1)}x_{(1)}\,r(x_{(2)}, y_{(2)}) = \sum r(x_{(1)}, y_{(1)})\,x_{(2)}y_{(2)} ,</code></pre>
+<p>holds on the generators, and the pairs <code class="language-math math-inline">(x, y)</code> for which it holds are closed under products in each place. It says that <code class="language-math math-inline">c_{n,m}</code> is a comodule map.</p>
+<p><em>The rules for more strands.</em> The matrix entries of <code class="language-math math-inline">V^{\otimes(n + 1)}</code> are products of a matrix entry of <code class="language-math math-inline">V^{\otimes n}</code> and a generator. So the rule for <code class="language-math math-inline">r(xy, z)</code> says</p>
+<pre><code class="language-math math-display">  c_{n+1,m} = (c_{n,m} \otimes 1)\,(1 \otimes c_{1,m}) ,</code></pre>
+<p>and the rule for <code class="language-math math-inline">r(x, yz)</code> says <code class="language-math math-inline">c_{n,m+1} = (1 \otimes c_{n,1})\,(c_{n,m} \otimes 1)</code>. The crossings <code class="language-math math-inline">\beta_{n,m}</code> are defined by the same two rules. The functor <code class="language-math math-inline">\rho</code> takes stacking to composition, and diagrams side by side to tensor products. By induction on <code class="language-math math-inline">n</code> we get <code class="language-math math-inline">\rho(\beta_{n,1}) = c_{n,1}</code>, and then by induction on <code class="language-math math-inline">m</code> we get <code class="language-math math-inline">\rho(\beta_{n,m}) = c_{n,m}</code>. If <code class="language-math math-inline">n</code> or <code class="language-math math-inline">m</code> is <code class="language-math math-inline">0</code>, both are the identity; for <code class="language-math math-inline">c</code> this is the rule <code class="language-math math-inline">r(x, 1) = r(1, x) = \varepsilon(x)</code>.</p>
+<p><em>The braiding.</em> The map <code class="language-math math-inline">\sigma</code> has the inverse <code class="language-math math-inline">s^{-1} + s\,U</code>, because <code class="language-math math-inline">U^2 = -(s^2 + s^{-2})\,U</code>. So every <code class="language-math math-inline">c_{n,m}</code> is invertible. The two rules above are the hexagon identities. Let <code class="language-math math-inline">f \colon V^{\otimes n} \to V^{\otimes n'}</code> be a comodule map. Moving the matrix of <code class="language-math math-inline">f</code> through the formula for <code class="language-math math-inline">c</code> gives <code class="language-math math-inline">(1 \otimes f)\,c_{n,m} = c_{n',m}\,(f \otimes 1)</code>, and the same holds in the second variable. So the <code class="language-math math-inline">c_{n,m}</code> are a braiding, and <code class="language-math math-inline">\rho</code> respects the braidings.</p>
+<p><em>Idempotent completions.</em> For idempotents <code class="language-math math-inline">e</code> and <code class="language-math math-inline">f</code> the crossing of their images is <code class="language-math math-inline">\beta \circ (e \otimes f)</code> on one side and <code class="language-math math-inline">c \circ (\rho(e) \otimes \rho(f))</code> on the other. The functor <code class="language-math math-inline">\rho</code> takes the first to the second.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/temperley-lieb-crossing-is-the-r-matrix-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/temperley-lieb-crossing-is-the-r-matrix-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:temperley-lieb-crossing-is-the-r-matrix</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Temperley--Lieb crossing is the R-matrix of quantum SU(2)</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-temperley-lieb-crossing-is-the-r-matrix</li><li>papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.TLRectFibre.rhoS_braiding</dd>
+<dt>text</dt><dd>temperley-lieb-crossing-is-the-r-matrix-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -292,6 +292,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-18T17:24:11.299653Z&quot;,
       &quot;reviewed_sha&quot;: &quot;466be112653b6202cd0f51469805744cad303506&quot;,
       &quot;evidence&quot;: &quot;cyclotomic-l-value-decomposition.md:1 now claims sufficiency only; checked: K prime so gcd(K,K-1)=1 and Q(zeta_K,zeta_{K-1})=Q(zeta_{K(K-1)}); every coefficient (chi(a), eps_n/G, G/eps_n, 1/(K-1), K^{1-n}-1) lies in F_{K,n}. K=5 odd n: only trivial and Legendre chars are even, G=sqrt5, so coefficients lie in Q(sqrt5) inside Q(zeta5), strictly smaller than F=Q(zeta20): true. Counterexamples true: K=3,n=2 L(chi_-3,2)=(2/sqrt3)Cl_2(2pi/3) (checked 30 dps, 0.78130241289648629687), 2/sqrt3 not in Q(sqrt-3), unconditional even for the span claim since both spaces are 1-dim and Cl_2(2pi/3)!=0; quartic chi mod 5: coefficient of Cl_n(4pi/5) in L(chibar,n) is chi(2)i/G=-1/G, G not in Q(zeta5) (proof.md inversion paragraph, sigma_11 argument; G^2=sqrt5(-1-2i) checked numerically). Statement formulas re-derived (eps_n, parity split, trivial-char term (K^{1-n}-1)zeta(n)) and agree with prf:cyclotomic-l-value-decomposition. Lean twisted_char_sum_eq_inv_mul_gaussSum (CyclotomicLValueDecomposition.lean:40) compiled, axioms propext/Classical.choice/Quot.sound, non-vacuous finite step; analytic step scoped in .ts status note and tracked by bean qou-u7cl (exists on cat-harness/beans, status todo). Optional: proof could say explicitly that the a=2 coefficient is -1/G so G notin Q(zeta5) gives the even-n quartic counterexample.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;56acb435f928&quot;,
+        &quot;ts&quot;: &quot;d71db97c9feb&quot;,
+        &quot;lean&quot;: &quot;df30fa91a006&quot;,
+        &quot;lean_statement&quot;: &quot;e1579672cbba&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:vol2-pullup-tranche-v2-7-move-qa&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;8b4543302184e32245c8ebb57ed6b2ee2a75c67b&quot;,
+      &quot;evidence&quot;: &quot;Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

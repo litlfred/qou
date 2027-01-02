@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:glued-octahedra-have-the-link-group</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-glued-octahedra-have-the-link-group",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:glued-octahedra-have-the-link-group",
+  "kind": "proof",
+  "title": "Proof that the glued octahedra have the link group",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-glued-octahedra-have-the-link-group"
+  ],
+  "text": "glued-octahedra-have-the-link-group-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-glued-octahedra-have-the-link-group/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:glued-octahedra-have-the-link-group</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-glued-octahedra-have-the-link-group</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:glued-octahedra-have-the-link-group">en/meqou-foundations/#prf:glued-octahedra-have-the-link-group</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the glued octahedra have the link group.</strong> <strong>Generators and relations.</strong> Remove the vertices of a space that is glued from tetrahedra. What is left contracts to a graph with one point for each tetrahedron and one line for each face, with one disc for each edge. An octahedron that is cut into tetrahedra is simply connected, so we may use one point for each octahedron, one line for each pair of glued faces, and one disc for each edge that is not inside an octahedron. An edge of the equator belongs to a region, and the walk round it is the walk round the region. Each edge that ends at a pole lies between two neighbouring faces of the pole. At a passage above, two of the four such edges lie between the left and the right side of one arc, and two go from an arc to the next one on the same side. At a passage below it is the same with the other two vertices of the equator. So an edge that starts between the two sides of an arc runs along the strand, on both sides, to the next passage on the same level. These are the relations of the statement. The component has to pass on both levels: otherwise the edge closes up on one side of the strand alone.</p>
+<p><strong>Regions.</strong> The sides of the arcs, each in the direction that has the region on the left, are permuted by the walk round the regions. If the product along every closed walk is <code class="language-math math-inline">1</code>, there are elements <code class="language-math math-inline">e(k) \in G</code> for the corners <code class="language-math math-inline">k</code> of the regions at the crossings such that <code class="language-math math-inline">g_{\alpha,s} = e\,e'^{-1}</code>, with the corners where the side begins and ends. The converse is clear. So <code class="language-math math-inline">e(k)</code> is the way from the octahedron to the region.</p>
+<p><strong>Strands.</strong> Fix a level, above or below. Given <code class="language-math math-inline">e</code>, the relations of the strands on this level hold exactly when each arc has an element <code class="language-math math-inline">t</code>, from its left region to its right one, such that <code class="language-math math-inline">t = e(\text{left})^{-1} e(\text{right})</code> at both sides of each passage on this level, and <code class="language-math math-inline">t</code> is carried along the two sides of the strand at the passages on the other level. Indeed, <code class="language-math math-inline">t</code> can be defined by starting at the last passage on this level, and the relation says that it has the right value at the next one. Here every component has to pass on both levels. Call these elements <code class="language-math math-inline">o</code> for the level below, where the way through the octahedron leads above the strand, and <code class="language-math math-inline">t</code> for the level above, where it leads below the strand.</p>
+<p><strong>From the link group.</strong> For a solution <code class="language-math math-inline">m</code> of the Wirtinger relations let <code class="language-math math-inline">e</code> be as in the statement. Then <code class="language-math math-inline">o = 1</code> and <code class="language-math math-inline">t = m</code> have the properties above, by the two Wirtinger relations. So the system is flat.</p>
+<p><strong>To the link group.</strong> Let a flat system be given by <code class="language-math math-inline">e</code>, <code class="language-math math-inline">o</code> and <code class="language-math math-inline">t</code>. The rule by which <code class="language-math math-inline">o</code> is carried along the upper strand at a crossing says that the product of the four values of <code class="language-math math-inline">o</code> round the crossing is <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">o = z(\text{left})^{-1} z(\text{right})</code> with elements <code class="language-math math-inline">z</code> on the regions, because the diagram is on a sphere. Replace <code class="language-math math-inline">e(k)</code> by <code class="language-math math-inline">d(k) = e(k)\,z(k)^{-1}</code>. This does not change the system, and now <code class="language-math math-inline">o = 1</code>. So <code class="language-math math-inline">d(k)</code> depends only on the crossing and on the side of the upper strand. Put <code class="language-math math-inline">m = z(\text{left})\,t\,z(\text{right})^{-1}</code>. At the strand above this is <code class="language-math math-inline">d(\text{left})^{-1} d(\text{right})</code> before and after the crossing, and at the strand below the rule for <code class="language-math math-inline">t</code> becomes the second Wirtinger relation. If the base point of each octahedron is moved by <code class="language-math math-inline">d(\text{left})^{-1}</code>, the system becomes that of <code class="language-math math-inline">m</code>.</p>
+<p><strong>Conjugation.</strong> Let <code class="language-math math-inline">m</code> and <code class="language-math math-inline">m'</code> give the same system up to elements <code class="language-math math-inline">h_c</code> at the crossings. Then the elements <code class="language-math math-inline">(h_c\,e(k))^{-1} e'(k)</code> depend only on the region of the corner <code class="language-math math-inline">k</code>, where <code class="language-math math-inline">e</code> and <code class="language-math math-inline">e'</code> now belong to <code class="language-math math-inline">m</code> and <code class="language-math math-inline">m'</code>. They are equal on both sides of every arc: this is clear at a passage below, and it is carried along the strand. So they are one element <code class="language-math math-inline">a</code>, and <code class="language-math math-inline">m' = a^{-1} m\, a</code> at every passage above. Every strand passes above, and the second Wirtinger relation carries the equation along the passages below. The converse is clear.</p>
+<p>The correspondence is natural in <code class="language-math math-inline">G</code>, so the two groups are isomorphic.</p>
+<p><strong>The figure-eight knot.</strong> With the value <code class="language-math math-inline">1</code> on the outer region the elements <code class="language-math math-inline">z</code> of the five other regions are products of values of <code class="language-math math-inline">o</code> along five arcs. Three of the four conditions at the crossings give the values on the other three arcs.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/glued-octahedra-have-the-link-group-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/glued-octahedra-have-the-link-group-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:glued-octahedra-have-the-link-group</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the glued octahedra have the link group</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-glued-octahedra-have-the-link-group</dd>
+<dt>text</dt><dd>glued-octahedra-have-the-link-group-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

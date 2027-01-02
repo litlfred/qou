@@ -26,7 +26,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid"
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-archimedean-functor-uniqueness"
@@ -91,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-archimedean-functor-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:archimedean-functor-uniqueness">en/meqou-standard-model/#prop:archimedean-functor-uniqueness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 9.112</span> <strong>Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional).</strong> <strong>Conditional on the pentagon coherence (C1).</strong> The Bloch-Suslin pentagon-uniqueness (C2) [<code>suslin1991</code>] is a theorem, used here as proved.
+<p><span class="fa-block-kind">Proposition 10.102</span> <strong>Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional).</strong> <strong>Conditional on the pentagon coherence (C1).</strong> The Bloch-Suslin pentagon-uniqueness (C2) [<code>suslin1991</code>] is a theorem, used here as proved.
 <em>Let <code class="language-math math-inline">\tau_{\text{arch}} = \pi_\infty \circ \tau</code> be the archimedean
 realization functor of the QOU <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:aether">aether</a>
 (<a href="../../../../../en/meqou-standard-model/#def:archimedean-realization-functor">archimedean realization functor</a>),
@@ -109,10 +109,8 @@ requirement that</em></p>
 <ul>
 <li><em>(C1) The aether's mass-formula state sum is pentagon-coherent:
 <code class="language-math math-inline">\tau_{\text{arch}}</code> is a continuous, antisymmetric, real-valued
-functional on <code class="language-math math-inline">B(\mathbb{C})</code>, so that <code class="language-math math-inline">f(z)=\tau_{\text{arch}}([z])</code> is continuous on <code class="language-math math-inline">\mathbb{C}\setminus\{0,1\}</code>, satisfies <code class="language-math math-inline">f(z^{-1})=-f(z)</code> and <code class="language-math math-inline">f(\bar z)=-f(z)</code>, and satisfies the five-term relation below — the structural content provided by
-the cosimplicial / <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:yekutieli-triple">Yekutieli triple</a> machinery
-(<a href="../../../../../en/meqou-foundations/index.html#conj:cosimplicial-crossed-groupoid">Cosimplicial crossed groupoid</a>)
-together with the <a href="../../../../../en/meqou-standard-model/#thm:dilogarithm-archimedean-limit">archimedean limit</a>.</em></li>
+functional on the pre-Bloch group <code class="language-math math-inline">\mathcal{P}(\mathbb{C})</code>, which contains <code class="language-math math-inline">B(\mathbb{C})</code>, so that <code class="language-math math-inline">f(z)=\tau_{\text{arch}}([z])</code> is continuous on <code class="language-math math-inline">\mathbb{C}\setminus\{0,1\}</code>, satisfies <code class="language-math math-inline">f(z^{-1})=-f(z)</code> and <code class="language-math math-inline">f(\bar z)=-f(z)</code>, and satisfies the five-term relation below. This is a hypothesis. The <a href="../../../../../en/meqou-foundations/index.html#prop:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid</a>
+of the tower contains no five-term relation and does not give it.</em></li>
 <li><em>(C2) Bloch-Suslin pentagon-uniqueness [<code>suslin1991</code>,
 <code>bloch2000</code>]: any continuous antisymmetric pentagon-coherent
 real-valued function on <code class="language-math math-inline">\mathbb{C} \setminus \{0,1\}</code> is a
@@ -129,7 +127,7 @@ identity</em></p>
 <p>(Suslin's orientation <span class="cite" data-keys="suslin1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span>. The order of the last two arguments matters: with them swapped the relation fails for <code class="language-math math-inline">D</code>, for example at <code class="language-math math-inline">x=0.3+0.7i</code>, <code class="language-math math-inline">y=-0.4+0.2i</code>.)</p>
 <blockquote>
 <p><strong>Proposition (conditional on (C1)).</strong>
-The archimedean limit is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance <code>QOU.Archimedean.blochSuslinRigidity_blochD</code> for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It rests on the open <a href="../../../../../en/meqou-foundations/index.html#conj:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid</a> conjecture, so the statement is a conditional proposition.</p>
+The <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:q-pochhammer-dilogarithm-limit">archimedean limit</a> of the quantum dilogarithm is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance <code>QOU.Archimedean.blochSuslinRigidity_blochD</code> for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It is not proved, so the statement is a conditional proposition.</p>
 </blockquote>
 </div>
 
@@ -140,7 +138,7 @@ The archimedean limit is a theorem, and so is the Bloch-Suslin rigidity (C2): it
 <dt>label</dt><dd>prop:archimedean-functor-uniqueness</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume</li><li>papers/meqou-geometry-and-mass/blocks/def-mass-identity</li><li>papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume</li><li>papers/meqou-geometry-and-mass/blocks/def-mass-identity</li><li>papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-archimedean-functor-uniqueness</dd>
 <dt>cites</dt><dd><ul><li>references/suslin1991</li><li>references/bloch2000</li><li>references/zagier1986</li><li>references/kashaev1997</li><li>references/murakami-murakami2001</li><li>references/faddeev1994</li><li>references/thurston1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>archimedean</li><li>realization-functor</li><li>uniqueness</li><li>bloch-wigner</li><li>pentagon-identity</li><li>dilogarithm</li><li>motivic</li><li>kashaev</li><li>alpha-em</li><li>fine-structure-constant</li><li>pre-archimedean</li><li>conditional-class</li></ul></dd>

@@ -26,7 +26,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical",
     "papers/meqou-standard-model/blocks/prop-wedderburn-as-noncomm-fourier",
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness",
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights",
     "papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation"
   ],
   "cites": [
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">\dim_q(\lambda) = \frac{[n]_q!}{\prod_{x \in \lambda} [h(x)]_q},
 \qquad\text{so}\qquad
 \tilde w_\lambda(q) = \frac{\dim_q(\lambda)^2}{[n]_q!} = \frac{[n]_q!}{\prod_{x\in\lambda}[h(x)]_q^{\,2}},</code></pre>
-<p>where <code class="language-math math-inline">h(x)</code> is the hook length of the cell <code class="language-math math-inline">x</code>. Thus <code class="language-math math-inline">\tilde w_\lambda</code> depends only on the shape of <code class="language-math math-inline">\lambda</code>, through its hook lengths, and lies in <code class="language-math math-inline">\mathbb{Q}(q)</code>. At <code class="language-math math-inline">q = 1</code> every <code class="language-math math-inline">[k]_q</code> becomes <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">\tilde w_\lambda(1) = (\dim V_\lambda)^2/n!</code> is the classical Plancherel weight, which is the coefficient of the block <code class="language-math math-inline">\lambda</code> in the inverse non-commutative Fourier transform on <code class="language-math math-inline">H_n</code> (<a href="../../../../../en/meqou-standard-model/#prop:wedderburn-as-noncomm-fourier">non-commutative Fourier reading</a>) and forms a probability distribution on the partitions of <code class="language-math math-inline">n</code> (<a href="../../../../../en/meqou-standard-model/#prop:plancherel-weight-boundedness">Plancherel weights</a>). So <code class="language-math math-inline">\tilde w_\lambda</code> is the <code class="language-math math-inline">q</code>-analogue of the one weight that the Wedderburn decomposition attaches to each block; this is the sense in which it is canonical.</p>
+<p>where <code class="language-math math-inline">h(x)</code> is the hook length of the cell <code class="language-math math-inline">x</code>. Thus <code class="language-math math-inline">\tilde w_\lambda</code> depends only on the shape of <code class="language-math math-inline">\lambda</code>, through its hook lengths, and lies in <code class="language-math math-inline">\mathbb{Q}(q)</code>. At <code class="language-math math-inline">q = 1</code> every <code class="language-math math-inline">[k]_q</code> becomes <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">\tilde w_\lambda(1) = (\dim V_\lambda)^2/n!</code> is the classical Plancherel weight, which is the coefficient of the block <code class="language-math math-inline">\lambda</code> in the inverse non-commutative Fourier transform on <code class="language-math math-inline">H_n</code> (<a href="../../../../../en/meqou-standard-model/#prop:wedderburn-as-noncomm-fourier">non-commutative Fourier reading</a>) and forms a probability distribution on the partitions of <code class="language-math math-inline">n</code> (<a href="../../../../../en/meqou-foundations/index.html#prop:split-hecke-plancherel-weights">Plancherel weights</a>). So <code class="language-math math-inline">\tilde w_\lambda</code> is the <code class="language-math math-inline">q</code>-analogue of the one weight that the Wedderburn decomposition attaches to each block; this is the sense in which it is canonical.</p>
 <p><strong>Step 2: the two scalings and their cross-relation.</strong> The BW mass coefficient and the trace-scaled weight are defined for every <code class="language-math math-inline">\lambda</code> by</p>
 <pre><code class="language-math math-display">\beta_\lambda = -\tfrac12\,\tilde w_\lambda,
 \qquad
@@ -93,7 +93,7 @@ C_\lambda = \tilde w_\lambda\cdot \tfrac{h}{2}.</code></pre>
 <dt>label</dt><dd>prf:wedderburn-weight-canonical</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the canonical Wedderburn-block weight and its BW and LP scalings</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical</li><li>papers/meqou-standard-model/blocks/prop-wedderburn-as-noncomm-fourier</li><li>papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness</li><li>papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical</li><li>papers/meqou-standard-model/blocks/prop-wedderburn-as-noncomm-fourier</li><li>papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights</li><li>papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation</li></ul></dd>
 <dt>cites</dt><dd>references/wenzl1988</dd>
 <dt>text</dt><dd>wedderburn-weight-canonical-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

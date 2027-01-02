@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/nagy2002",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Nearly Kähler geometry and Riemannian foliations",
+  "dcterms:creator": [
+    "Nagy, Paul-Andi"
+  ],
+  "dcterms:issued": "2002",
+  "dcterms:isPartOf": "Asian Journal of Mathematics",
+  "bibo:volume": "6",
+  "bibo:pages": "481-504",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0203038"
+}

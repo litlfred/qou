@@ -61,7 +61,16 @@
       "layer": "L2",
       "text": "**Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ̄`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:hadji-morton-basis",
+       "title": "The basis of Hadji and Morton for the Homfly skein of the annulus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:hadji-morton-basis"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -80,7 +89,16 @@
       "layer": "L2",
       "text": "**Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:hadji-morton-basis",
+       "title": "The basis of Hadji and Morton for the Homfly skein of the annulus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:hadji-morton-basis"
+      }
+     ]
     }
    ],
    "pages": "16-19",
@@ -128,7 +146,24 @@
       "layer": "L2",
       "text": "**Hadji–Morton, Theorem 3.4, over every commutative ring** in which the quantum integers are invertible: the\nelements `Q_{λ,μ}` are a basis of the Homfly skein of the annulus, and they are eigenvectors of both meridian maps."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:hadji-morton-basis",
+       "title": "Proof: The basis of Hadji and Morton for the Homfly skein of the annulus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:hadji-morton-basis"
+      },
+      {
+       "label": "prop:hadji-morton-basis",
+       "title": "The basis of Hadji and Morton for the Homfly skein of the annulus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:hadji-morton-basis"
+      }
+     ]
     }
    ],
    "pages": "19-23",
@@ -336,37 +371,42 @@
    "remark": 5
   },
   "citedBy": {
-   "files": 32,
+   "files": 33,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 12,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/meqou-standard-model/particles-defined",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/particles-defined"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/particles-defined"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     }
    ]
   }

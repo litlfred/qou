@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/birman-hilden1975",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Heegaard splittings of branched coverings of S^3",
+  "dcterms:creator": [
+    "Birman, Joan S.",
+    "Hilden, Hugh M."
+  ],
+  "dcterms:issued": "1975",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "213",
+  "bibo:pages": "315-352",
+  "bibo:doi": "10.1090/S0002-9947-1975-0380765-8",
+  "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1975-0380765-8"
+}

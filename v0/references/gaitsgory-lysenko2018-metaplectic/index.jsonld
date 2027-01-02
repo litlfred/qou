@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/gaitsgory-lysenko2018-metaplectic",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Parameters and duality for the metaplectic geometric Langlands theory",
+  "dcterms:creator": [
+    "Gaitsgory, Dennis",
+    "Lysenko, Sergey"
+  ],
+  "dcterms:issued": "2018",
+  "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
+  "bibo:volume": "24",
+  "bibo:pages": "227-301",
+  "bibo:doi": "10.1007/s00029-017-0360-4",
+  "dcterms:identifier": "https://arxiv.org/abs/1608.00284"
+}

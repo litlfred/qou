@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "The Garsia–Procesi ring carries Springer's representation",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-nilpotent-fixed-flag-count",
+    "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count",
     "papers/meqou-standard-model/blocks/thm-specht-module-recognition"
   ],
   "proofs": [

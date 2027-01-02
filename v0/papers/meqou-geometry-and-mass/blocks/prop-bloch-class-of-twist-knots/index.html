@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bloch-class-of-twist-knots</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bloch-class-of-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bloch-class-of-twist-knots",
+  "kind": "proposition",
+  "title": "Bloch classes from the state sum of a twist knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bloch-class-of-twist-knots"
+  ],
+  "cites": [
+    "references/masbaum2003"
+  ],
+  "tags": [
+    "twist-knot",
+    "bloch-group",
+    "state-sum",
+    "nahm-sum"
+  ],
+  "leanRef": "qou:QOU.Archimedean.TwistKnotNahm.twistClass_mem_blochGroup_isAlgClosed",
+  "text": "bloch-class-of-twist-knots.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-bloch-class-of-twist-knots/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bloch-class-of-twist-knots</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-bloch-class-of-twist-knots</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:bloch-class-of-twist-knots">en/meqou-geometry-and-mass/#prop:bloch-class-of-twist-knots</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.109</span> <strong>Bloch classes from the state sum of a twist knot.</strong> Let <code class="language-math math-inline">K_p</code> be the twist knot of <a href="../../../../../en/meqou-geometry-and-mass/#thm:coloured-jones-twist-knots">the formula for coloured Jones polynomials</a>. Its state sum can be written as a double sum <span class="cite" data-keys="masbaum2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/masbaum2003/">Masbaum 2003</a>]</span> with the terms</p>
+<pre><code class="language-math math-display">  S(n, k) = (-1)^k\,q^{pk(k+1) + k(k-1)/2}\,(1 - q^{2k+1})\,q^n\,\frac{(q)_n^3}{(q)_{n+k+1}\,(q)_{n-k}}, \qquad (q)_m = \prod_{j=1}^m(1 - q^j), \quad n \ge k \ge 0 .</code></pre>
+<p>Here <code class="language-math math-inline">q</code> is the square of the <code class="language-math math-inline">q</code> on that page. For generic <code class="language-math math-inline">q</code> the sum <code class="language-math math-inline">c_n(q) = \sum_{k\le n}S(n, k)</code> is a Laurent polynomial in <code class="language-math math-inline">q</code>. If <code class="language-math math-inline">q</code> is a primitive <code class="language-math math-inline">N</code>-th root of unity, then <code class="language-math math-inline">J_{K_p}(N)/[N] = \sum_{n&#x3C;N}c_n(q)</code>. A single term with <code class="language-math math-inline">n + k + 1 \ge N</code> has a pole there, and only the sum over <code class="language-math math-inline">k</code> has a value.</p>
+<p>Put <code class="language-math math-inline">X = q^n</code> and <code class="language-math math-inline">Y = q^k</code>, and let <code class="language-math math-inline">q \to 1</code> with <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> fixed, where <code class="language-math math-inline">X, Y \ne 0</code>, <code class="language-math math-inline">XY \ne 1</code>, <code class="language-math math-inline">X \ne Y</code> and <code class="language-math math-inline">Y^2 \ne 1</code>. The limits of the quotients <code class="language-math math-inline">S(n+1, k)/S(n, k)</code> and <code class="language-math math-inline">S(n, k+1)/S(n, k)</code> are both equal to <code class="language-math math-inline">1</code> exactly when</p>
+<pre><code class="language-math math-display">  (1 - X)^3 = (1 - XY)\Bigl(1 - \frac XY\Bigr), \qquad -Y^{2p+1}\Bigl(1 - \frac XY\Bigr) = 1 - XY .</code></pre>
+<p><em>Let <code class="language-math math-inline">F</code> be a field and <code class="language-math math-inline">p</code> an integer. Let <code class="language-math math-inline">X, Y \in F</code> be non-zero with <code class="language-math math-inline">XY \ne 1</code> and <code class="language-math math-inline">X \ne Y</code>, and suppose that they solve these two equations. Let</em></p>
+<pre><code class="language-math math-display">  \beta = 3[X] - [XY] - [X/Y]</code></pre>
+<p><em>in the <a href="../../../../../en/meqou-foundations/index.html#prop:pre-archimedean-figure-eight-bloch-class">pre-Bloch group</a> of <code class="language-math math-inline">F</code>. The Bloch group is the kernel of <code class="language-math math-inline">\delta</code>.</em></p>
+<p><em>(a) In the exterior square of <code class="language-math math-inline">F^\times</code> we have <code class="language-math math-inline">\delta(\beta) = (-1)\wedge Y</code>, where <code class="language-math math-inline">\delta[z] = z\wedge(1 - z)</code>.</em></p>
+<p><em>(b) So <code class="language-math math-inline">2\beta</code> lies in the Bloch group of <code class="language-math math-inline">F</code>. If <code class="language-math math-inline">Y</code> is a square in <code class="language-math math-inline">F</code>, then <code class="language-math math-inline">\beta</code> lies in the Bloch group. This holds for every solution when <code class="language-math math-inline">F</code> is algebraically closed.</em></p>
+<p><em>(c) Let <code class="language-math math-inline">p = 2</code>, the knot <code class="language-math math-inline">5_2</code>, and let <code class="language-math math-inline">5 \ne 0</code> in <code class="language-math math-inline">F</code>. If <code class="language-math math-inline">t^3 - t^2 + 2t - 1 = 0</code>, then <code class="language-math math-inline">X = 1 + t</code>, <code class="language-math math-inline">Y = t</code> is a solution, and <code class="language-math math-inline">\beta</code> lies in the Bloch group of <code class="language-math math-inline">F</code>.</em></p>
+<p>The point is that the terms of the state sum give the equations and the class. No triangulation of the complement is used. For <code class="language-math math-inline">5_2</code> the cubic is that of <a href="../../../../../en/meqou-foundations/index.html#prop:pre-archimedean-five-two-bloch-class">the class from three ideal tetrahedra</a>, with <code class="language-math math-inline">y = 1 - t</code>. That <code class="language-math math-inline">\beta</code> is equal to that class is not claimed.</p>
+<p><em>A solution to leave out.</em> For every <code class="language-math math-inline">p</code> the pair <code class="language-math math-inline">Y = -1</code>, <code class="language-math math-inline">X = 1 \pm 2i</code> solves the two equations over the complex numbers, and (a) and (b) hold for it. But it does not come from the state sum: for <code class="language-math math-inline">Y^2 = 1</code> the factor <code class="language-math math-inline">(1 - q^{2k+3})/(1 - q^{2k+1})</code> in the second quotient tends to <code class="language-math math-inline">3</code> and not to <code class="language-math math-inline">1</code>.</p>
+<p><em>A numerical check (not proved).</em> Apply the Bloch–Wigner function to <code class="language-math math-inline">\beta</code> and take the largest value over all complex solutions with <code class="language-math math-inline">Y^2 \ne 1</code>. To four decimals this gives <code class="language-math math-inline">2.0299</code> for <code class="language-math math-inline">p = -1</code>, <code class="language-math math-inline">2.8281</code> for <code class="language-math math-inline">p = 2</code>, <code class="language-math math-inline">3.1640</code> for <code class="language-math math-inline">p = -2</code> and <code class="language-math math-inline">3.3317</code> for <code class="language-math math-inline">p = 3</code>. These are the hyperbolic volumes of the complements of <code class="language-math math-inline">4_1</code>, <code class="language-math math-inline">5_2</code>, <code class="language-math math-inline">6_1</code> and <code class="language-math math-inline">7_2</code>. For <code class="language-math math-inline">p = 1</code>, the trefoil, which is not hyperbolic, it gives <code class="language-math math-inline">0</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/bloch-class-of-twist-knots.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/bloch-class-of-twist-knots.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bloch-class-of-twist-knots</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Bloch classes from the state sum of a twist knot</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots</li><li>papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class</li><li>papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-bloch-class-of-twist-knots</dd>
+<dt>cites</dt><dd>references/masbaum2003</dd>
+<dt>tags</dt><dd><ul><li>twist-knot</li><li>bloch-group</li><li>state-sum</li><li>nahm-sum</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.TwistKnotNahm.twistClass_mem_blochGroup_isAlgClosed</dd>
+<dt>text</dt><dd>bloch-class-of-twist-knots.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:solutions-from-representations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-solutions-from-representations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:solutions-from-representations",
+  "kind": "theorem",
+  "title": "Representations with transvections as meridians solve the equations of any degree",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-solutions-from-representations"
+  ],
+  "cites": [
+    "references/cho2014-existence",
+    "references/inoue-kabaya2010",
+    "references/garoufalidis-thurston-zickert2011"
+  ],
+  "tags": [
+    "nahm-equation",
+    "link-diagram",
+    "gluing-equations",
+    "link-group"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Degree.Colouring.colouring_peak",
+  "text": "solutions-from-representations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/thm-solutions-from-representations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:solutions-from-representations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/thm-solutions-from-representations</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#thm:solutions-from-representations">en/meqou-foundations/#thm:solutions-from-representations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.13</span> <strong>Representations with transvections as meridians solve the equations of any degree.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">k \ge 2</code>, and take a closed diagram. Give every region <code class="language-math math-inline">u</code> a matrix <code class="language-math math-inline">g_u \in \mathrm{SL}_k(R)</code>, and every arc with <code class="language-math math-inline">u</code> on its left and <code class="language-math math-inline">v</code> on its right a row <code class="language-math math-inline">\xi</code> and a column <code class="language-math math-inline">x</code> such that <code class="language-math math-inline">g_v = g_u (1 + x\,\xi)</code>. At a crossing with the regions <code class="language-math math-inline">b</code>, <code class="language-math math-inline">r</code>, <code class="language-math math-inline">t</code>, <code class="language-math math-inline">l</code> let <code class="language-math math-inline">(x, \xi)</code> belong to the arc between <code class="language-math math-inline">l</code> and <code class="language-math math-inline">b</code>, and <code class="language-math math-inline">(y, \eta)</code> to the arc between <code class="language-math math-inline">l</code> and <code class="language-math math-inline">t</code>. Suppose that</em></p>
+<ul>
+<li><em>at the sign <code class="language-math math-inline">+1</code> the first strand goes over: <code class="language-math math-inline">g_r = g_t (1 + x\,\xi)</code>, the row of the arc between <code class="language-math math-inline">t</code> and <code class="language-math math-inline">r</code> is <code class="language-math math-inline">\xi</code>, and that of the arc between <code class="language-math math-inline">b</code> and <code class="language-math math-inline">r</code> is <code class="language-math math-inline">\eta + (\eta x)\,\xi</code>;</em></li>
+<li><em>at the sign <code class="language-math math-inline">-1</code> the second strand goes over: <code class="language-math math-inline">g_r = g_b (1 + y\,\eta)</code>, the row of the arc between <code class="language-math math-inline">b</code> and <code class="language-math math-inline">r</code> is <code class="language-math math-inline">\eta</code>, and that of the arc between <code class="language-math math-inline">t</code> and <code class="language-math math-inline">r</code> is <code class="language-math math-inline">\xi + (\xi y)\,\eta</code>.</em></li>
+</ul>
+<p><em>Each row is asked for up to a unit only. Let <code class="language-math math-inline">\Delta_a(u)</code> be the minor of the first <code class="language-math math-inline">a</code> rows and columns of <code class="language-math math-inline">g_u</code>, so <code class="language-math math-inline">\Delta_0 = \Delta_k = 1</code>. If the matrices are in general position, as defined below, then the units</em></p>
+<pre><code class="language-math math-display">  w_{u,c} \;=\; \frac{\Delta_c(u)}{\Delta_{c-1}(u)}, \qquad c = 1, \dots, k,</code></pre>
+<p><em>are the charges of a point at <code class="language-math math-inline">q = 1</code> of <a href="../../../../../en/meqou-foundations/#thm:link-diagram-of-degree-k">the diagram with strands of degree <code class="language-math math-inline">k</code></a>, and this point solves the equation of every shift that keeps the colours.</em></p>
+<p><strong>Where such matrices come from.</strong> Take a homomorphism <code class="language-math math-inline">\rho</code> from the link group to <code class="language-math math-inline">\mathrm{SL}_k(R)</code> that sends every meridian to a transvection <code class="language-math math-inline">1 + x\,\xi</code> with <code class="language-math math-inline">\xi x = 0</code>. Choose two matrices <code class="language-math math-inline">h</code>, <code class="language-math math-inline">h'</code> in <code class="language-math math-inline">\mathrm{SL}_k(R)</code> and put <code class="language-math math-inline">g_u = h\,\rho(\gamma_u)\,h'</code>, where <code class="language-math math-inline">\gamma_u</code> is the product of the meridians of the arcs on a path from the outer region to <code class="language-math math-inline">u</code>, crossed from left to right. Over a field the two conditions are then the relations of the link group. For example, a parabolic representation in <code class="language-math math-inline">\mathrm{SL}_2</code> plus <code class="language-math math-inline">k - 2</code> trivial summands has this form. If <code class="language-math math-inline">h</code> is multiplied on the left by a lower triangular matrix, or <code class="language-math math-inline">h'</code> on the right by an upper triangular one, <code class="language-math math-inline">w_{u,c}</code> changes only by factors that are the same for all regions. Other changes give other values, so there is a family of solutions for each representation that reaches general position. Representations with other meridians, such as the symmetric square of a parabolic one, are not treated.</p>
+<p><strong>General position.</strong> Three kinds of elements have to be units:</p>
+<ul>
+<li>the minors <code class="language-math math-inline">\Delta_a(u)</code>;</li>
+<li>for each arc next to a crossing, and <code class="language-math math-inline">0 \le a &#x3C; k</code>, the minor of size <code class="language-math math-inline">a + 1</code> of <code class="language-math math-inline">g_u</code> with its last row replaced by the row of the arc; and for the two arcs on the right of each crossing also the minor of size <code class="language-math math-inline">a + 1</code> of <code class="language-math math-inline">g_u</code> with its last column replaced by <code class="language-math math-inline">g_u</code> times the column of the arc, where <code class="language-math math-inline">u</code> is the region on the left of the arc;</li>
+<li>at each crossing the values <code class="language-math math-inline">Y_{ij} = \Delta_i(b)\,\Delta_j(t) + \mu_i\,\kappa_j</code> with <code class="language-math math-inline">0 \le i &#x3C; j \le k</code>, where <code class="language-math math-inline">\mu</code> and <code class="language-math math-inline">\kappa</code> are the two sequences defined at the start of the proof, and the differences <code class="language-math math-inline">\Delta_{j+1}(r)\,Y_{ij} - \Delta_j(r)\,Y_{i,j+1}</code> with <code class="language-math math-inline">j &#x3C; k</code> and <code class="language-math math-inline">\Delta_{i+1}(r)\,Y_{ij} - \Delta_i(r)\,Y_{i+1,j}</code>. At the sign <code class="language-math math-inline">-1</code> everything is counted from the other end, <code class="language-math math-inline">a \mapsto k - a</code>.</li>
+</ul>
+<p>We do not show that general position can be reached for a given representation. <a href="../../../../../en/meqou-foundations/#prop:figure-eight-in-degree-three">For the figure-eight knot and <code class="language-math math-inline">k = 3</code> it can</a>.</p>
+<p><strong>What was known.</strong> For <code class="language-math math-inline">k = 2</code> over the complex numbers this is a theorem of Cho: every boundary-parabolic representation in <code class="language-math math-inline">\mathrm{PSL}_2(\mathbb{C})</code> and every diagram, apart from a trivial exception, give a solution, whose region values are the determinants of one fixed vector with the colours of the regions <span class="cite" data-keys="cho2014-existence">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cho2014-existence/">Cho 2014</a>]</span>. The colours of regions and arcs come from the quandle of parabolic elements of Inoue and Kabaya <span class="cite" data-keys="inoue-kabaya2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/inoue-kabaya2010/">Inoue and Kabaya 2014</a>]</span>. On triangulated manifolds determinants of this kind are the coordinates of boundary-unipotent representations in <code class="language-math math-inline">\mathrm{SL}(k,\mathbb{C})</code>, after Fock and Goncharov <span class="cite" data-keys="garoufalidis-thurston-zickert2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-thurston-zickert2011/">Garoufalidis et al. 2015</a>]</span>. We have not found the statement for the crossings of degree <code class="language-math math-inline">k</code> in the literature.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/solutions-from-representations.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/solutions-from-representations.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:solutions-from-representations</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Representations with transvections as meridians solve the equations of any degree</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-solutions-from-representations</dd>
+<dt>cites</dt><dd><ul><li>references/cho2014-existence</li><li>references/inoue-kabaya2010</li><li>references/garoufalidis-thurston-zickert2011</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nahm-equation</li><li>link-diagram</li><li>gluing-equations</li><li>link-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.TileIntegral.Degree.Colouring.colouring_peak</dd>
+<dt>text</dt><dd>solutions-from-representations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

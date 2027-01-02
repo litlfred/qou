@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:all-orders-saddle-knot-cuts</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:all-orders-saddle-knot-cuts",
+  "kind": "theorem",
+  "title": "Three-tier rational saddle growth, amphichiral Galois parity of $4_1$ cumulants, and five-knot cut separation",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-all-orders-saddle-knot-cuts"
+  ],
+  "cites": [
+    "references/zagier2010",
+    "references/garoufalidis2018",
+    "references/bettin-drappeau2019",
+    "references/lawvere1973",
+    "references/bugeaud2004"
+  ],
+  "tags": [
+    "lawvere-cuts",
+    "kashaev-invariant",
+    "saddle-point",
+    "asymptotic-expansion",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation",
+  "text": "all-orders-saddle-knot-cuts.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:all-orders-saddle-knot-cuts</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:all-orders-saddle-knot-cuts">en/meqou-geometry-and-mass/#thm:all-orders-saddle-knot-cuts</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.182</span> <strong>Three-tier rational saddle growth, amphichiral Galois parity of <code class="language-math math-inline">4_1</code> cumulants, and five-knot cut separation.</strong> <em>Let <code class="language-math math-inline">L \colon \mathbb{N} \to \mathbb{Q}</code> be a rational logarithmic observable, and call <code class="language-math math-inline">f \colon \mathbb{N} \to \mathbb{Q}</code> constructively sublinear (<code class="language-math math-inline">f(N) = o_{\mathbb{Q}}(N)</code>) if <code class="language-math math-inline">\forall \varepsilon \in \mathbb{Q}_{>0},\;\exists M_0,\;\forall N \ge M_0,\; f(N) \le \varepsilon N</code> <span class="cite" data-keys="zagier2010 bettin-drappeau2019 lawvere1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zagier2010/">Zagier 2010</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bettin-drappeau2019/">Bettin and Drappeau 2022</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>]</span>. Then:</em></p>
+<ol>
+<li><strong>Three-tier rational growth hierarchy and constructive jet uniqueness.</strong> <em>Consider: (i) a crude slope bracket <code class="language-math math-inline">V^- N - e^-(N) \le L(N) \le V^+ N + e^+(N)</code> with <code class="language-math math-inline">e^\pm = o_{\mathbb{Q}}(N)</code>; (ii) a one-loop saddle equivalence <code class="language-math math-inline">|L(N) - (VN + p\ell_N + c_0)| \le C_0/N</code> (<code class="language-math math-inline">N \ge N_0</code>) with <code class="language-math math-inline">\ell_N = o_{\mathbb{Q}}(N)</code>, <code class="language-math math-inline">\ell_N \to \infty</code>; and (iii) an all-orders Poincaré jet satisfying, for every <code class="language-math math-inline">K \ge 0</code>,</em>
+<pre><code class="language-math math-display">  \left\lvert L(N) - \left(V N + p\,\ell_N + c_0 + \sum_{k=1}^K \frac{\omega_k}{N^k}\right)\right\rvert \;\le\; \frac{C_K}{N^{K+1}} \qquad (\forall N \ge N_K).</code></pre>
+<em>Then (iii) <code class="language-math math-inline">\implies</code> (ii) <code class="language-math math-inline">\implies</code> (i) with <code class="language-math math-inline">[V, V]</code>, and the slope <code class="language-math math-inline">V</code>, constant <code class="language-math math-inline">c_0</code>, and every loop coefficient <code class="language-math math-inline">\omega_k</code> (<code class="language-math math-inline">k \ge 1</code>) are uniquely determined in <code class="language-math math-inline">\mathbb{Q}</code>.</em></li>
+<li><strong>Amphichiral Galois parity of the <code class="language-math math-inline">4_1</code> loop tower.</strong> <em>Over any commutative ring <code class="language-math math-inline">R</code>, <code class="language-math math-inline">\hbar \mapsto -\hbar</code> splits formal conjugate-saddle sums and differences into even and odd sub-towers. In <code class="language-math math-inline">\mathbb{Q}[\sqrt{3}]</code> with Galois involution <code class="language-math math-inline">\sigma(a + b\sqrt{3}) = a - b\sqrt{3}</code>, the normalized figure-eight saddle cumulants <code class="language-math math-inline">\widehat{\omega}_k = \omega_k(4_1)/\pi^k</code> (<code class="language-math math-inline">1 \le k \le 8</code>),</em>
+<pre><code class="language-math math-display">  \widehat{\omega}_1 = \frac{11\sqrt{3}}{108},\;
+  \widehat{\omega}_2 = \frac{2}{27},\;
+  \widehat{\omega}_3 = \frac{1081\sqrt{3}}{21870},\;
+  \widehat{\omega}_4 = \frac{98}{729},\;
+  \widehat{\omega}_5 = \frac{110011\sqrt{3}}{688905},\;
+  \widehat{\omega}_6 = \frac{207892}{295245},\;
+  \widehat{\omega}_7 = \frac{32729683\sqrt{3}}{26572050},\;
+  \widehat{\omega}_8 = \frac{139418294}{18600435},</code></pre>
+<em>satisfy <code class="language-math math-inline">\sigma(\widehat{\omega}_{2m}) = +\widehat{\omega}_{2m} \in \mathbb{Q}_{>0}</code> (<code class="language-math math-inline">m = 1, 2, 3, 4</code>), <code class="language-math math-inline">\sigma(\widehat{\omega}_{2m+1}) = -\widehat{\omega}_{2m+1} \in \mathbb{Q}_{>0}\sqrt{3}</code> (<code class="language-math math-inline">m = 0, 1, 2, 3</code>), and <code class="language-math math-inline">288\,\widehat{\omega}_1^2 = 121\,\widehat{\omega}_2</code>.</em></li>
+<li><strong>Strict slope-gap obstruction and pairwise five-knot separation.</strong> <em>Under unit-rate pro-morphisms <code class="language-math math-inline">(N \mapsto \rho(N) \le N + D_{\mathrm{lag}})</code> with arbitrary bounded index lag <code class="language-math math-inline">D_{\mathrm{lag}} \in \mathbb{N}</code> and <code class="language-math math-inline">o_{\mathbb{Q}}(N)</code> overhead, no unit-rate morphism <code class="language-math math-inline">K_1 \to K_2</code> exists whenever <code class="language-math math-inline">0 \le V^+(K_1) &#x3C; V^-(K_2)</code>. Across the rational volume brackets <code class="language-math math-inline">3_1\colon [0, 0]</code>, <code class="language-math math-inline">4_1\colon [\frac{202}{100}, \frac{203}{100}]</code>, <code class="language-math math-inline">5_2\colon [\frac{282}{100}, \frac{283}{100}]</code>, <code class="language-math math-inline">5^2_1\colon [\frac{366}{100}, \frac{367}{100}]</code>, and <code class="language-math math-inline">\mathcal{B}_3\colon [\frac{732}{100}, \frac{733}{100}]</code> <span class="cite" data-keys="garoufalidis2018 bugeaud2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis2018/">Garoufalidis 2018</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bugeaud2004/">Bugeaud 2004</a>]</span>, the five cuts <code class="language-math math-inline">(3_1, 4_1, 5_2, 5^2_1, \mathcal{B}_3)</code> satisfy <code class="language-math math-inline">\mathrm{Hom}_{\mathrm{unit}}(K_i, K_j) = \varnothing</code> for all <code class="language-math math-inline">0 \le i &#x3C; j \le 4</code> and are pairwise non-isomorphic.</em></li>
+</ol>
+<p><strong>Scope.</strong> The all-orders saddle expansion of <code class="language-math math-inline">J_N(4_1)</code> and its modular properties are due to Zagier <span class="cite" data-keys="zagier2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zagier2010/">Zagier 2010</a>]</span> and Bettin and Drappeau <span class="cite" data-keys="bettin-drappeau2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bettin-drappeau2019/">Bettin and Drappeau 2022</a>]</span>, with enriched cut categories due to Lawvere <span class="cite" data-keys="lawvere1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>]</span> and Diophantine root exclusion to Bugeaud <span class="cite" data-keys="bugeaud2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bugeaud2004/">Bugeaud 2004</a>]</span>. What is supplied here is the <code class="language-math math-inline">\mathbb{Q}</code>-valued asymptotic hierarchy with constructive uniqueness of <code class="language-math math-inline">(V, c_0, \omega_k)</code>, the exact Galois parity of <code class="language-math math-inline">\widehat{\omega}_1, \dots, \widehat{\omega}_8 \in \mathbb{Q}[\sqrt{3}]</code>, and the categorical non-isomorphism of <code class="language-math math-inline">(3_1, 4_1, 5_2, 5^2_1, \mathcal{B}_3)</code> from strict rational slope gaps. Providing a certified rational volume bracket <code class="language-math math-inline">[V^-, V^+]</code> as input to a staged cut separates distinct volume classes constructively, whereas establishing that the colored Jones or Kashaev sequence of an arbitrary hyperbolic knot actually enters that slope bracket is Kashaev's volume conjecture itself, proved in the literature only for specific low-crossing families such as <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/all-orders-saddle-knot-cuts.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/all-orders-saddle-knot-cuts.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:all-orders-saddle-knot-cuts</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Three-tier rational saddle growth, amphichiral Galois parity of $4_1$ cumulants, and five-knot cut separation</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-all-orders-saddle-knot-cuts</dd>
+<dt>cites</dt><dd><ul><li>references/zagier2010</li><li>references/garoufalidis2018</li><li>references/bettin-drappeau2019</li><li>references/lawvere1973</li><li>references/bugeaud2004</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lawvere-cuts</li><li>kashaev-invariant</li><li>saddle-point</li><li>asymptotic-expansion</li><li>hyperbolic-volume</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation</dd>
+<dt>text</dt><dd>all-orders-saddle-knot-cuts.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gluing-defect-of-a-sum-cable</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-gluing-defect-of-a-sum-cable",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gluing-defect-of-a-sum-cable",
+  "kind": "proof",
+  "title": "Proof: The defect of gluing along a sum of channels",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-defect-of-a-sum-cable"
+  ],
+  "leanRef": "qou:QOU.MTower.MixedCableTrace.cable_two_mul_defect",
+  "text": "gluing-defect-of-a-sum-cable-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-gluing-defect-of-a-sum-cable/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gluing-defect-of-a-sum-cable</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-gluing-defect-of-a-sum-cable</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:gluing-defect-of-a-sum-cable">en/meqou-geometry-and-mass/#prf:gluing-defect-of-a-sum-cable</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The defect of gluing along a sum of channels.</strong> <em>(a)</em> Let <code class="language-math math-inline">\iota_i\colon F_i \to F</code> and <code class="language-math math-inline">\pi_i\colon F \to F_i</code> be the maps of the direct sum. A piece that acts by <code class="language-math math-inline">p_i</code> on <code class="language-math math-inline">F_i</code> is <code class="language-math math-inline">\sum_i\iota_i\,p_i\,\pi_i</code>. The trace is additive, and <code class="language-math math-inline">\operatorname{tr}(xy) = \operatorname{tr}(yx)</code>. So the trace of this piece is <code class="language-math math-inline">\sum_i\operatorname{tr}(p_i\,\pi_i\,\iota_i) = \sum_i\operatorname{tr}(p_i)</code>. If <code class="language-math math-inline">p_i</code> is the action of a closed diagram <code class="language-math math-inline">s</code>, this diagram stands to the left of the strand <code class="language-math math-inline">F_i</code>. The right trace closes the strand on the right, so the diagram is outside the loop and can be taken out: <code class="language-math math-inline">\operatorname{tr}(p_i) = s\,d_i</code>. This gives the first three formulas. The product <code class="language-math math-inline">AB</code> acts on <code class="language-math math-inline">F_i</code> by <code class="language-math math-inline">a_ib_i</code>, and this gives the fourth.</p>
+<p><em>(b)</em> Expand the right side:</p>
+<pre><code class="language-math math-display">  \sum_{i,j}d_id_j\,(a_ib_i - a_ib_j - a_jb_i + a_jb_j) .</code></pre>
+<p>The first and the fourth term each give <code class="language-math math-inline">\bigl(\sum_jd_j\bigr)\bigl(\sum_id_ia_ib_i\bigr)</code>. The second and the third each give <code class="language-math math-inline">-\bigl(\sum_id_ia_i\bigr)\bigl(\sum_jd_jb_j\bigr)</code>. By (a) the sum is the left side.</p>
+<p><em>(c)</em> If <code class="language-math math-inline">a_i = c</code> for all <code class="language-math math-inline">i</code>, then both sides are <code class="language-math math-inline">c\,\bigl(\sum_id_i\bigr)\bigl(\sum_id_ib_i\bigr)</code> by (a). The case of <code class="language-math math-inline">B</code> is the same.</p>
+<p><em>The sign.</em> Under the assumptions every term on the right side of (b) is not negative, so twice the defect is not negative. In a totally ordered ring the defect is then not negative either.</p>
+</div>
+<div class="fa-block fa-block-corollary" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/gluing-defect-of-a-sum-cable-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/gluing-defect-of-a-sum-cable-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gluing-defect-of-a-sum-cable</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The defect of gluing along a sum of channels</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-gluing-defect-of-a-sum-cable</dd>
+<dt>leanRef</dt><dd>qou:QOU.MTower.MixedCableTrace.cable_two_mul_defect</dd>
+<dt>text</dt><dd>gluing-defect-of-a-sum-cable-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

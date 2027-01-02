@@ -22,8 +22,10 @@
   ],
   "label": "prop:torus-knot-generators",
   "kind": "proposition",
-  "title": "Finiteness of the $T_{m,n}$ generator set",
+  "title": "Seifert surfaces that embed in Bring's surface",
   "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus",
     "papers/meqou-foundations/blocks/prop-euler-char-stability",
     "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots"
   ],
@@ -74,10 +76,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:torus-knot-generators">en/meqou-geometry-and-mass/#prop:torus-knot-generators</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 2.54</span> <strong>Finiteness of the <code class="language-math math-inline">T_{m,n}</code> generator set.</strong> The genus <code class="language-math math-inline">g(M_0) = 4</code> of the base curve forces torus knots to serve as the generators of the particle spectrum. Because <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a> has genus <code class="language-math math-inline">g = 4</code>, the generators are the torus knots <code class="language-math math-inline">T_{m,n}</code> whose Seifert genus is at most <code class="language-math math-inline">4</code>. This constraint selects a finite, enumerable generator set <code class="language-math math-inline">\mathcal{G}</code> whose cardinality is entirely determined by <code class="language-math math-inline">g</code> (equivalently by <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = 2 - 2g</code>).</p>
-<p>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a Descartes universe, so that <code class="language-math math-inline">g(M_0) = 4</code> (<a href="../../../../../en/meqou-geometry-and-mass/#def:archimedean-condition">Descartes condition</a>). The torus knot <code class="language-math math-inline">T_{m,n}</code> with <code class="language-math math-inline">\gcd(m,n) = 1</code> and <code class="language-math math-inline">m &#x3C; n</code> is a generator only if:</p>
-<pre><code class="language-math math-display">  g(T_{m,n}) =  \frac{(m-1)(n-1)}{2}  \leq  g(A) =  4.</code></pre>
-<p>The constraint <code class="language-math math-inline">(m-1)(n-1) \leq 8</code> admits exactly six coprime pairs with <code class="language-math math-inline">m \geq 2</code>. Together with the unknot <code class="language-math math-inline">\unknot</code>, the generator set has <code class="language-math math-inline">|\mathcal{G}| = 7</code>.</p>
+<p><span class="fa-block-kind">Proposition 3.54</span> <strong>Seifert surfaces that embed in Bring's surface.</strong> Surfaces are compact, connected and oriented, and <code class="language-math math-inline">\Sigma_G</code> is the closed surface of genus <code class="language-math math-inline">G</code>.</p>
+<ol>
+<li>Let <code class="language-math math-inline">F</code> be a surface of genus <code class="language-math math-inline">k</code> with one boundary circle. Then <code class="language-math math-inline">F</code> embeds in <code class="language-math math-inline">\Sigma_G</code> if and only if <code class="language-math math-inline">k \leq G</code>.</li>
+<li>Let <code class="language-math math-inline">K</code> be a knot of <a href="../../../../../en/meqou-foundations/index.html#prop:positive-braid-genus">Seifert genus</a> <code class="language-math math-inline">g(K)</code>. A Seifert surface of <code class="language-math math-inline">K</code> of smallest genus embeds in <code class="language-math math-inline">\Sigma_G</code> if and only if <code class="language-math math-inline">g(K) \leq G</code>.</li>
+<li>For every <code class="language-math math-inline">G</code> only finitely many torus knots <code class="language-math math-inline">T_{m,n}</code> with <code class="language-math math-inline">\gcd(m,n) = 1</code> and <code class="language-math math-inline">2 \leq m &#x3C; n</code> satisfy</li>
+</ol>
+<pre><code class="language-math math-display">  g(T_{m,n}) = \frac{(m-1)(n-1)}{2} \leq G .</code></pre>
+<p>For <code class="language-math math-inline">G = 4</code> there are exactly six: <code class="language-math math-inline">T_{2,3}</code>, <code class="language-math math-inline">T_{2,5}</code>, <code class="language-math math-inline">T_{2,7}</code>, <code class="language-math math-inline">T_{2,9}</code>, <code class="language-math math-inline">T_{3,4}</code> and <code class="language-math math-inline">T_{3,5}</code>. Together with the unknot <code class="language-math math-inline">\unknot</code>, which bounds a disc, they form a set <code class="language-math math-inline">\mathcal{G}</code> with <code class="language-math math-inline">|\mathcal{G}| = 7</code>.
+4. Exactly two torus knots have genus <code class="language-math math-inline">4</code>, up to mirror image: <code class="language-math math-inline">T_{2,9}</code>, with crossing number <code class="language-math math-inline">9</code>, and <code class="language-math math-inline">T_{3,5}</code>, with crossing number <code class="language-math math-inline">10</code>.</p>
+<p><strong>Knots on Bring's surface.</strong> A knot lies on <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a> <code class="language-math math-inline">M_0</code>, in the sense used here, if a Seifert surface of smallest genus embeds in it. Since <code class="language-math math-inline">g(M_0) = 4</code>, this holds exactly if that genus is at most <code class="language-math math-inline">4</code>. Among the torus knots these are, up to mirror image, the six of part 3. Only the surface itself is embedded in <code class="language-math math-inline">M_0</code>; its position in space plays no part.</p>
+<p>That a knot of the model lies on Bring's surface is an assumption. Singling out the two torus knots of genus <code class="language-math math-inline">4</code> does not use it: part 4 does so among all torus knots, with no surface.</p>
 </div>
 
 </section>
@@ -86,8 +95,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:torus-knot-generators</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Finiteness of the $T_{m,n}$ generator set</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-euler-char-stability</li><li>papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots</li></ul></dd>
+<dt>title</dt><dd>Seifert surfaces that embed in Bring's surface</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-brings-surface</li><li>papers/meqou-foundations/blocks/prop-positive-braid-genus</li><li>papers/meqou-foundations/blocks/prop-euler-char-stability</li><li>papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-torus-knot-generators</dd>
 <dt>tags</dt><dd><ul><li>torus-knot</li><li>generator</li><li>euler-characteristic</li><li>genus</li><li>finiteness</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Torsion.torus_knot_generators</dd>

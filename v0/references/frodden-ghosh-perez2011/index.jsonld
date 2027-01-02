@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/frodden-ghosh-perez2011",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quasilocal first law for black hole thermodynamics",
+  "dcterms:creator": [
+    "Frodden, Ernesto",
+    "Ghosh, Amit",
+    "Perez, Alejandro"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "87",
+  "bibo:issue": "12",
+  "bibo:pages": "121503",
+  "bibo:doi": "10.1103/physrevd.87.121503"
+}

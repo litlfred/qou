@@ -28,12 +28,12 @@
      },
      "usedBy": [
       {
-       "label": "conj:binding-qbeta-complex-volume",
-       "title": "Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
+       "label": "rem:binding-qbeta-complex-volume",
+       "title": "Reading: Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
        "document": "meqou-geometry-and-mass",
        "path": "folio/meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.ts",
        "how": "cites",
-       "href": "en/meqou-geometry-and-mass/#conj:binding-qbeta-complex-volume"
+       "href": "en/meqou-geometry-and-mass/#rem:binding-qbeta-complex-volume"
       }
      ]
     },
@@ -56,12 +56,12 @@
      },
      "usedBy": [
       {
-       "label": "conj:binding-qbeta-complex-volume",
-       "title": "Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
+       "label": "rem:binding-qbeta-complex-volume",
+       "title": "Reading: Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
        "document": "meqou-geometry-and-mass",
        "path": "folio/meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.ts",
        "how": "cites",
-       "href": "en/meqou-geometry-and-mass/#conj:binding-qbeta-complex-volume"
+       "href": "en/meqou-geometry-and-mass/#rem:binding-qbeta-complex-volume"
       }
      ]
     }
@@ -224,27 +224,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 10,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
-    },
-    {
-     "path": "folio/meqou-annexes/appendix-surreals",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
+    },
+    {
+     "path": "folio/meqou-annexes/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
     }
    ]
   }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:ariki-koike-murnaghan-nakayama-rule</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-murnaghan-nakayama-rule",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-murnaghan-nakayama-rule",
+  "kind": "proposition",
+  "title": "The Murnaghan–Nakayama rule for the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-murnaghan-nakayama-rule"
+  ],
+  "cites": [
+    "references/halverson_ram_1998",
+    "references/ram1991"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "character",
+    "murnaghan-nakayama-rule",
+    "border-strip"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_15",
+  "text": "ariki-koike-murnaghan-nakayama-rule.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-ariki-koike-murnaghan-nakayama-rule/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:ariki-koike-murnaghan-nakayama-rule</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-ariki-koike-murnaghan-nakayama-rule</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-murnaghan-nakayama-rule">en/meqou-foundations/#prop:ariki-koike-murnaghan-nakayama-rule</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The Murnaghan–Nakayama rule for the Ariki–Koike algebra.</strong> Let <code class="language-math math-inline">H = H_n(q, f)</code> with <code class="language-math math-inline">f = \prod_{p=1}^{r} (X - u_p)</code> be the Ariki–Koike algebra over a commutative ring, with the units assumed on <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-simple-modules">the page on its simple modules</a>. The module <code class="language-math math-inline">V_\lambda</code>, the elements <code class="language-math math-inline">x_k</code> and the content of a box are as on that page. We give the character of <code class="language-math math-inline">V_\lambda</code> on products of Coxeter elements with powers of the <code class="language-math math-inline">x_k</code>.</p>
+<p>Let <code class="language-math math-inline">n = d_1 + \dots + d_m</code> with <code class="language-math math-inline">d_j \ge 1</code>, and let <code class="language-math math-inline">e_1, \dots, e_m \ge 0</code>. Block <code class="language-math math-inline">j</code> consists of <code class="language-math math-inline">d_j</code> consecutive strands, the first of which is <code class="language-math math-inline">k_j = 1 + d_1 + \dots + d_{j-1}</code>. The <em>standard element</em> is</p>
+<pre><code class="language-math math-display">  T = \prod_{j=1}^{m} x_{k_j}^{e_j}\, g_{k_j}\, g_{k_j+1} \cdots g_{k_j + d_j - 2} ,</code></pre>
+<p>in the order <code class="language-math math-inline">j = 1, \dots, m</code> from left to right. For <code class="language-math math-inline">d_j = 1</code> the product of the <code class="language-math math-inline">g</code> is empty.</p>
+<p>A skew shape <code class="language-math math-inline">\theta = \mu/\nu</code> is the set of boxes of an <code class="language-math math-inline">r</code>-partition <code class="language-math math-inline">\mu</code> with at most <code class="language-math math-inline">n</code> boxes that are not in an <code class="language-math math-inline">r</code>-partition <code class="language-math math-inline">\nu \subseteq \mu</code>. Then the contents of two boxes of <code class="language-math math-inline">\mu</code> that are not on one diagonal of one diagram differ by a unit, so the fractions below are defined. For <code class="language-math math-inline">\theta</code> with <code class="language-math math-inline">d \ge 1</code> boxes and <code class="language-math math-inline">e \ge 0</code> let</p>
+<pre><code class="language-math math-display">  \Delta_e(\theta) = \sum_{(b_1, \dots, b_d)} c_{b_1}^{\,e} \prod_{i=1}^{d-1} \frac{(q - q^{-1})\,c_{b_{i+1}}}{c_{b_{i+1}} - c_{b_i}} ,</code></pre>
+<p>where the sum is over the orders in which the boxes can be added to <code class="language-math math-inline">\nu</code>, and <code class="language-math math-inline">c_b</code> is the content of <code class="language-math math-inline">b</code>.</p>
+<ol>
+<li><em>The trace of <code class="language-math math-inline">T</code> on <code class="language-math math-inline">V_\lambda</code> is</em></li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{\varnothing = \lambda^0 \subset \lambda^1 \subset \dots \subset \lambda^m = \lambda}\ \prod_{j=1}^{m} \Delta_{e_j}(\lambda^j/\lambda^{j-1}) ,</code></pre>
+<p><em>where the sum is over the chains of <code class="language-math math-inline">r</code>-partitions in which <code class="language-math math-inline">\lambda^j/\lambda^{j-1}</code> has <code class="language-math math-inline">d_j</code> boxes.</em>
+2. <em>If <code class="language-math math-inline">\theta</code> contains a <code class="language-math math-inline">2 \times 2</code> block of boxes, then <code class="language-math math-inline">\Delta_e(\theta) = 0</code>.</em>
+3. <em>Otherwise the connected components <code class="language-math math-inline">K</code> of <code class="language-math math-inline">\theta</code> are border strips, where two boxes are neighbours if they share an edge. Let <code class="language-math math-inline">\kappa</code> be their number, and let <code class="language-math math-inline">K</code> have <code class="language-math math-inline">\mathrm{col}(K)</code> columns and <code class="language-math math-inline">\mathrm{row}(K)</code> rows. Then</em></p>
+<pre><code class="language-math math-display">  \Delta_0(\theta) = (q - q^{-1})^{\kappa - 1} \prod_K q^{\,\mathrm{col}(K) - 1}\,(-q^{-1})^{\mathrm{row}(K) - 1} .</code></pre>
+<ol start="4">
+<li><em>In the case of part 3 let <code class="language-math math-inline">S</code> be the set of boxes of <code class="language-math math-inline">\theta</code> with no box of <code class="language-math math-inline">\theta</code> above and none to the left, and <code class="language-math math-inline">D</code> the set of those with a box of <code class="language-math math-inline">\theta</code> above and one to the left. For <code class="language-math math-inline">e \ge 1</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  \Delta_e(\theta) = (-1)^{\kappa - 1}\,\Delta_0(\theta)\;\frac{\prod_{b \in S} c_b}{\prod_{b \in D} c_b}\;\sum_{i \ge 0} (-1)^i\,\varepsilon_i(D)\,\eta_{e - \kappa - i}(S) ,</code></pre>
+<p><em>where <code class="language-math math-inline">\varepsilon_i(D)</code> and <code class="language-math math-inline">\eta_i(S)</code> are the elementary and the complete symmetric polynomials in the contents of the boxes of <code class="language-math math-inline">D</code> and <code class="language-math math-inline">S</code>, and <code class="language-math math-inline">\eta_i = 0</code> for <code class="language-math math-inline">i &#x3C; 0</code>.</em></p>
+<p>So a character of a module of large rank is a sum over chains of shapes, and no matrix is needed. The denominators of the definition have disappeared in parts 3 and 4.</p>
+<p><em>Examples.</em> For a single box <code class="language-math math-inline">\Delta_e = c_b^{\,e}</code>. For <code class="language-math math-inline">r = 1</code> and <code class="language-math math-inline">T = g_1 \cdots g_{n-1}</code> the character is zero unless <code class="language-math math-inline">\lambda</code> is a hook, and for a hook with <code class="language-math math-inline">k</code> rows it is <code class="language-math math-inline">q^{n-k}(-q^{-1})^{k-1}</code>. In general, for <code class="language-math math-inline">r = 1</code> and all <code class="language-math math-inline">e_j = 0</code> this is the rule for the characters of the Hecke algebra of the symmetric group <span class="cite" data-keys="ram1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ram1991/">Ram 1991</a>]</span>. The value <code class="language-math math-inline">q = 1</code> is excluded by our assumptions, but if we put <code class="language-math math-inline">q = 1</code> in the formulas of parts 2 and 3 we get the classical rule: only one border strip can be removed at a time, with the sign <code class="language-math math-inline">(-1)^{\mathrm{row} - 1}</code>.</p>
+<p>Parts 1 to 4 are theorems of Halverson and Ram <span class="cite" data-keys="halverson_ram_1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/halverson_ram_1998/">Halverson and Ram 1996</a>, Thm. 2.15, 2.17]</span>, over the field of rational functions and for exponents smaller than <code class="language-math math-inline">r</code>. The proof is the same for all exponents. They follow an idea of Greene for the symmetric group, to sum the diagonal entries of the seminormal matrices.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-murnaghan-nakayama-rule.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-murnaghan-nakayama-rule.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:ariki-koike-murnaghan-nakayama-rule</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Murnaghan–Nakayama rule for the Ariki–Koike algebra</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-ariki-koike-murnaghan-nakayama-rule</dd>
+<dt>cites</dt><dd><ul><li>references/halverson_ram_1998</li><li>references/ram1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>ariki-koike-algebra</li><li>character</li><li>murnaghan-nakayama-rule</li><li>border-strip</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ArikiKoike.halverson_ram_theorem_2_15</dd>
+<dt>text</dt><dd>ariki-koike-murnaghan-nakayama-rule.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

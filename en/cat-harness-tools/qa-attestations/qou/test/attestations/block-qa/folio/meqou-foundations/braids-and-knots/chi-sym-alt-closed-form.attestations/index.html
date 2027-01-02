@@ -271,6 +271,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:22:18.415Z&quot;,
       &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form (lean/QOU/MassTheory/Backing/ChiSymAltClosedForm.lean:251-291): CommRing R, q*qi=1, HeckeAlgebra R (q^2) M with symmetric M (relations quadratic+braid, HeckeTemperleyLieb/IwahoriHeckeAlgebra.lean:98-104); chi_sym/chi_alt are indexRep/signRep AlgHoms (T-&gt;q^2, T-&gt;-1), so sigma-&gt;q, -qi (:67-75). Conjuncts match the statement exactly: sigma^2 = H_A sigma + 1 (:78-91), multiplicativity by induction using map_mul (:94-106), 4f(d)=(2d+H_A)^2-H_A^2-4 (:109), 4^{n_ud}-cleared closed form for any ClassOK classification (:128-188, P unconstrained so the Lean is at least as general), colour-blind corollary with (-1)^{#beta} (:192-244), and the divided form for 2*i2=1 with (1+H_A^2 i2^2)^{n_ud} (:278-291). Non-vacuous: characters are genuine algebra maps out of the quotient algebra. Narrative proof explains each step (roots of x^2-H_A x-1, letter-by-letter induction, multiplying by i2^{2n}). Nit: Lean&#39;s classification is a function of the letter (g,d), so two identical letters cannot be split between classes; the statement&#39;s &#39;sort the letters&#39; reads per-position, which only matters in degenerate overlaps (e.g. P vs ud at the same d) and does not change the identity. Sibling chi-sym-alt-closed-form.lean correctly marked SUPERSEDED (:1-20).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c21288e560ce&quot;,
+        &quot;ts&quot;: &quot;1bf92454bff3&quot;,
+        &quot;lean&quot;: &quot;3192e605c009&quot;,
+        &quot;lean_statement&quot;: &quot;e358c3b5457c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s2-x2v3-statements-w10-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;acd42577979673790445e527d3f5b2fd5360735a&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-RT check against QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form: per-letter product chi_sym(sigma+d)chi_alt(sigma+d) = d^2 - 1 + d H_A, perfect-square stationarity 4f(d)=(2d+H_A)^2 - H_A^2 - 4, and closed-form ud specialisation.&quot;,
+      &quot;notes&quot;: &quot;Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444).&quot;
     }
   ]
 }</pre></dd>

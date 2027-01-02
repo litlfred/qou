@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:brings-curve-modulo-primes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-brings-curve-modulo-primes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:brings-curve-modulo-primes",
+  "kind": "proof",
+  "title": "Proof: Bring's curve degenerates completely at the prime 2 and at no other prime",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-brings-curve-modulo-primes"
+  ],
+  "cites": [
+    "references/silverman2009",
+    "references/silverman1994",
+    "references/sga7-ix",
+    "references/serre-tate1968",
+    "references/raynaud1970"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate",
+  "text": "brings-curve-modulo-primes-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-brings-curve-modulo-primes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:brings-curve-modulo-primes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-brings-curve-modulo-primes</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:brings-curve-modulo-primes">en/meqou-geometry-and-mass/#prf:brings-curve-modulo-primes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Bring's curve degenerates completely at the prime 2 and at no other prime.</strong> The isogeny from the Jacobian to <code class="language-math math-inline">\mathcal E^4</code>, where <code class="language-math math-inline">\mathcal E</code> has <code class="language-math math-inline">j = -\frac{25}{2}</code>, exists over <code class="language-math math-inline">\mathbb{C}</code>. All curves here are defined over number fields, so the isogeny is defined over a number field too. Take a finite extension <code class="language-math math-inline">K</code> of <code class="language-math math-inline">\mathbb{Q}_\ell</code> over which the isogeny from the Jacobian <code class="language-math math-inline">J</code> to <code class="language-math math-inline">\mathcal E^4</code> is defined and <code class="language-math math-inline">B</code>, <code class="language-math math-inline">J</code> and <code class="language-math math-inline">\mathcal E</code> have semistable reduction. The identity component of the reduction of an abelian variety is then an extension of an abelian variety by a torus. Call the dimension of the torus the toric rank. We use four known facts.</p>
+<ol>
+<li>The toric rank of an elliptic curve is <code class="language-math math-inline">1</code> if <code class="language-math math-inline">v_\ell(j) &#x3C; 0</code>, and <code class="language-math math-inline">0</code> if <code class="language-math math-inline">v_\ell(j) \ge 0</code> <span class="cite" data-keys="silverman2009 silverman1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/silverman2009/">Silverman 2009</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/silverman1994/">Silverman 1994</a>]</span>.</li>
+<li>The toric rank of a product is the sum of the toric ranks.</li>
+<li>Isogenous abelian varieties have the same toric rank <span class="cite" data-keys="sga7-ix serre-tate1968">[<a href="../../../../../en/folio-assistant-core/bibliography/references/sga7-ix/">Grothendieck 1972</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/serre-tate1968/">Serre and Tate 1968</a>]</span>.</li>
+<li>The toric rank of the Jacobian of a curve is the number of independent loops in the graph of the stable reduction <span class="cite" data-keys="raynaud1970">[<a href="../../../../../en/folio-assistant-core/bibliography/references/raynaud1970/">Raynaud 1970</a>]</span>.</li>
+</ol>
+<p>Since <code class="language-math math-inline">-\frac{25}{2} = -5^2\cdot2^{-1}</code>, we have <code class="language-math math-inline">v_2(j) = -1</code>, <code class="language-math math-inline">v_5(j) = 2</code> and <code class="language-math math-inline">v_\ell(j) = 0</code> for the other primes. So the toric rank of <code class="language-math math-inline">J</code> is <code class="language-math math-inline">4</code> for <code class="language-math math-inline">\ell = 2</code> and <code class="language-math math-inline">0</code> for every other prime. By fact 4 this is the number <code class="language-math math-inline">b</code> of loops in the graph.</p>
+<p>The genus of <code class="language-math math-inline">B</code> is <code class="language-math math-inline">4</code>, and for a stable curve it is the sum of <code class="language-math math-inline">b</code> and the genera of the components:</p>
+<pre><code class="language-math math-display">  4 = b + \sum_vg_v .</code></pre>
+<p>For <code class="language-math math-inline">\ell = 2</code> we get <code class="language-math math-inline">\sum_vg_v = 0</code>, so all components are rational. For <code class="language-math math-inline">\ell \ne 2</code> we get <code class="language-math math-inline">b = 0</code>, so the graph is a tree, and <code class="language-math math-inline">\sum_vg_v = 4</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/brings-curve-modulo-primes-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/brings-curve-modulo-primes-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:brings-curve-modulo-primes</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Bring's curve degenerates completely at the prime 2 and at no other prime</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-brings-curve-modulo-primes</dd>
+<dt>cites</dt><dd><ul><li>references/silverman2009</li><li>references/silverman1994</li><li>references/sga7-ix</li><li>references/serre-tate1968</li><li>references/raynaud1970</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate</dd>
+<dt>text</dt><dd>brings-curve-modulo-primes-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

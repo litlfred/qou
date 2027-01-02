@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Jucys–Murphy elements as the Hecke shadow of commuting Casimirs",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-jucys-murphy-central-elements-qou"
+    "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-jucys-murphy-central-elements-qou",
+  "interprets": "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum",
   "text": "jucys-murphy-central-elements-qou-interpretation.md",
   "provenance": "authored"
 }

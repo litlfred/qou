@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-li6s",
+  "dcterms:title": "The lithium-6 fusion row rests on a shape that is not the one of greatest binding",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T23:25:00Z",
+  "dcterms:modified": "2027-01-02T01:28:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-li6s--lithium-6-row-rests-on-a-shape-that-is-not-the-lowest-energy-one.md"
+  },
+  "dcterms:description": "The radial placement and the greatest binding both give two glued tetrahedra; the fusion row uses alpha plus deuteron. Goal: show the row for both shapes, or find a rule of the model that gives alpha plus deuteron. Changing the row needs the owner. Never choose by the miss. Summary: docs/audits/2027-01-01-four-selected-nuclear-choices.md.\n\n2027-01-02: done. PR #22726 (merged) shows the row for both shapes, neither preferred (owner tap 2027-01-01 23:36Z). The row stays Selected."
+}

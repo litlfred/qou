@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k",
+      "description": "The block-qa judgements recorded for block folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k (folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

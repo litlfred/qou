@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:parameter-blind-linear-slope-no-go</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:parameter-blind-linear-slope-no-go",
+  "kind": "proposition",
+  "title": "Parameter-blind functions cannot match $11N - 2n$, and discrete Hecke step identities",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-parameter-blind-linear-slope-no-go"
+  ],
+  "tags": [
+    "algebra",
+    "hecke-algebra",
+    "no-go",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind",
+  "text": "parameter-blind-linear-slope-no-go.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:parameter-blind-linear-slope-no-go</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:parameter-blind-linear-slope-no-go">en/meqou-geometry-and-mass/#prop:parameter-blind-linear-slope-no-go</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.40</span> <strong>Parameter-blind functions cannot match <code class="language-math math-inline">11N - 2n</code>, and discrete Hecke step identities.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">6 \neq 0</code>. If <code class="language-math math-inline">s \colon R \times R \to R</code> satisfies <code class="language-math math-inline">s(3, n) = s(3, 0)</code> for every <code class="language-math math-inline">n \in R</code>, then <code class="language-math math-inline">s</code> cannot coincide with the linear function <code class="language-math math-inline">(N, n) \mapsto 11N - 2n</code>.</em></p>
+<p>Three standard discrete rational families depending only on a level <code class="language-math math-inline">k</code>, a deformation parameter <code class="language-math math-inline">q</code>, or a separation parameter <code class="language-math math-inline">\ell</code> are independent of <code class="language-math math-inline">n</code> and satisfy the following exact polynomial identities:</p>
+<ul>
+<li><em>Rational weight step:</em> For <code class="language-math math-inline">F(k) = (N^2 - 1)k/(k + N)</code>, the cleared forward difference <code class="language-math math-inline">(k + 1)(k + N) - k(k + 1 + N)</code> equals <code class="language-math math-inline">N</code>, so <code class="language-math math-inline">F(k + 1) - F(k)</code> has cleared numerator <code class="language-math math-inline">(N^2 - 1)N</code> (<code>ocneanu_power_law_and_discrete_step</code>).</li>
+<li><em>Level-<code class="language-math math-inline">3</code> branching step:</em> For <code class="language-math math-inline">J(k, q) = \bigl((k + 3)q^8 + (2k + 2)q^4 + 5k - 5\bigr)/(8k q^2)</code>, the cleared forward difference <code class="language-math math-inline">J(k + 1, q) - J(k, q)</code> has numerator <code class="language-math math-inline">-8 q^2 (q^2 - 1)(q^2 + 1)(3q^4 + 5)</code>. Over a strictly ordered ring with <code class="language-math math-inline">q > 1</code> invertible, this numerator is strictly negative at <code class="language-math math-inline">q</code> and strictly positive at <code class="language-math math-inline">q^{-1}</code> (<code>jmSu3_discrete_step_sign_flips_ordered</code>).</li>
+<li><em>Channel Casimir gap:</em> For quadratic Casimirs <code class="language-math math-inline">c_1, c_2</code>, the doubled exponent difference <code class="language-math math-inline">(c_R - c_1 - c_2)</code> between <code class="language-math math-inline">c_R = N</code> and <code class="language-math math-inline">c_R = 0</code> equals <code class="language-math math-inline">N</code> independently of <code class="language-math math-inline">c_1, c_2</code>; the linear form <code class="language-math math-inline">N(\kappa_1 \log \ell - \kappa_2 \theta)</code> is independent of <code class="language-math math-inline">\ell</code> whenever <code class="language-math math-inline">\kappa_1 = 0</code> (<code>kz_real_patch_q_zero_running_and_no_resonance</code>).</li>
+</ul>
+<blockquote>
+<p><strong>Scope.</strong> The statement excludes these three quantities as sources of the one-loop slope, as long as <code class="language-math math-inline">k</code>, <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\ell</code> do not themselves depend on <code class="language-math math-inline">n</code>. It does not show that no quantity of the model can produce it. In the Lean development, the condition that a given slope function equals <code class="language-math math-inline">11N - 2n</code> is a named premise, with no instance; no scale variable is constructed.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/parameter-blind-linear-slope-no-go.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/parameter-blind-linear-slope-no-go.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:parameter-blind-linear-slope-no-go</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Parameter-blind functions cannot match $11N - 2n$, and discrete Hecke step identities</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-parameter-blind-linear-slope-no-go</dd>
+<dt>tags</dt><dd><ul><li>algebra</li><li>hecke-algebra</li><li>no-go</li><li>commutative-ring</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind</dd>
+<dt>text</dt><dd>parameter-blind-linear-slope-no-go.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

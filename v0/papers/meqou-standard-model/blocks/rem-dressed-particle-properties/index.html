@@ -22,7 +22,7 @@
   ],
   "label": "rem:dressed-particle-properties",
   "kind": "remark",
-  "title": "Composition, stability, and Markov-trace functoriality of dressing",
+  "title": "Composition of dressings",
   "uses": [
     "papers/meqou-standard-model/blocks/def-dressed-particle"
   ],
@@ -30,8 +30,6 @@
   "tags": [
     "dressing",
     "composition",
-    "noble-gas",
-    "markov-trace",
     "confinement-category"
   ],
   "text": "dressed-particle-properties.md",
@@ -69,21 +67,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-dressed-particle-properties</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:dressed-particle-properties">en/meqou-standard-model/#rem:dressed-particle-properties</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 7.141</span> <strong>Composition, stability, and Markov-trace functoriality of dressing.</strong> <strong>Composition.</strong>
+<p><span class="fa-block-kind">Remark 8.136</span> <strong>Composition of dressings.</strong> <strong>Composition.</strong>
 <em>Dressing is not generally invertible. Stripping electrons changes the binding subword via the SDP. However, dressings compose:</em></p>
 <pre><code class="language-math math-display">  \mathrm{dress}_{S_2} \circ \mathrm{dress}_{S_1}
   \;=\;
   \mathrm{dress}_{S_1 \oplus S_2}</code></pre>
 <p><em>Here <code class="language-math math-inline">\oplus</code> concatenates shell data when the combined <code class="language-math math-inline">Z</code> remains SDP-feasible. Partial dressing (<code class="language-math math-inline">0 &#x3C; Z' &#x3C; Z_{\max}</code>) yields <strong>ions</strong>.</em></p>
-<p><strong>Stability under dressing.</strong>
-<em>The Frobenius-stability index of <code class="language-math math-inline">P_{\mathrm{dressed}}</code> is monotonically non-decreasing along the dressing chain toward closed-shell noble-gas configurations (<code class="language-math math-inline">Z \in \{2, 10, 18, 36, 54, 86\}</code>). Each shell closure is a <code class="language-math math-inline">\mu \ge 2</code> multi-operator fixed point of the SDP. Breaking the bond requires simultaneously breaking every tight dual block. Noble-gas objects are therefore local terminal objects of the dressing sub-diagram of <code class="language-math math-inline">\mathbf{Conf}</code>.</em></p>
-<p><strong>Functoriality of the Markov trace.</strong>
-<em>Under dressing, the Markov trace transforms as:</em></p>
-<pre><code class="language-math math-display">  \mathrm{tr}_M(P_{\mathrm{dressed}})
-  \;=\;
-  \mathrm{tr}_M(P_{\mathrm{bare}}) \cdot
-  \prod_{\lambda \in \mathcal{S}^*(S, q)} w_\lambda^{\,\langle \pi_\lambda, \Phi^* \rangle}</code></pre>
-<p><em>Here <code class="language-math math-inline">\mathcal{S}^*(S, q)</code> is the SDP active support and <code class="language-math math-inline">w_\lambda</code> are the block shadow prices. For <code class="language-math math-inline">\mu(S, q) = 1</code>, this collapses to the scalar-LP product. For <code class="language-math math-inline">\mu \ge 2</code>, the full matrix shadow contributes.</em></p>
 <p><strong>Typical bare particle.</strong> In the <a href="../../../../../en/meqou-standard-model/#def:dressed-particle">dressing morphism</a> the bare particle <code class="language-math math-inline">P_{\mathrm{bare}}</code> is typically a bare <a class="refterm" href="../../../../../en/meqou-standard-model/#term-stable-nucleus">nucleus</a>, at level <code class="language-math math-inline">\ell = 2</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
@@ -94,10 +83,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:dressed-particle-properties</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Composition, stability, and Markov-trace functoriality of dressing</dd>
+<dt>title</dt><dd>Composition of dressings</dd>
 <dt>uses</dt><dd>papers/meqou-standard-model/blocks/def-dressed-particle</dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-dressed-particle</dd>
-<dt>tags</dt><dd><ul><li>dressing</li><li>composition</li><li>noble-gas</li><li>markov-trace</li><li>confinement-category</li></ul></dd>
+<dt>tags</dt><dd><ul><li>dressing</li><li>composition</li><li>confinement-category</li></ul></dd>
 <dt>text</dt><dd>dressed-particle-properties.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:modular-s-transform-q-q-tilde</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-modular-s-transform-q-q-tilde",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:modular-s-transform-q-q-tilde",
+  "kind": "proposition",
+  "title": "The modular transform does not act on the Hecke parameter, and no nonconstant Hecke coefficient obeys a modular law",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-bar-involution",
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-complexified-cartan-modular-double-hitchin",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-modular-s-transform-q-q-tilde"
+  ],
+  "cites": [
+    "references/garoufalidis-kashaev2017",
+    "references/garoufalidis-wheeler-modular"
+  ],
+  "tags": [
+    "modular-s-transform",
+    "duality-d14",
+    "q-tilde",
+    "hecke-algebra",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Transcendental.QCalculus.ModularLaw.modular_transform_of_hecke_parameter",
+  "text": "modular-s-transform-q-q-tilde.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prop-modular-s-transform-q-q-tilde/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:modular-s-transform-q-q-tilde</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prop-modular-s-transform-q-q-tilde</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prop:modular-s-transform-q-q-tilde">en/speculative-open-problems/#prop:modular-s-transform-q-q-tilde</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 7.46</span> <strong>The modular transform does not act on the Hecke parameter, and no nonconstant Hecke coefficient obeys a modular law.</strong> Let <code class="language-math math-inline">\tau</code> be a complex number with <code class="language-math math-inline">\mathrm{Im}\,\tau > 0</code>, and put</p>
+<pre><code class="language-math math-display">  q = e^{2\pi i \tau}, \qquad \tilde q = e^{-2\pi i/\tau}.</code></pre>
+<p>Then <code class="language-math math-inline">\tilde q</code> is the value of <code class="language-math math-inline">q</code> at <code class="language-math math-inline">-1/\tau</code>.</p>
+<ol>
+<li>
+<p><em>(No action on <code class="language-math math-inline">q</code>.)</em> There is no function <code class="language-math math-inline">f</code> with <code class="language-math math-inline">\tilde q = f(q)</code> for all <code class="language-math math-inline">\tau</code>. Also, <code class="language-math math-inline">\tilde q \neq q^{-1}</code> for every <code class="language-math math-inline">\tau</code>.</p>
+</li>
+<li>
+<p><em>(Hecke coefficients.)</em> Let <code class="language-math math-inline">P</code> and <code class="language-math math-inline">Q</code> be Laurent polynomials in one variable over <code class="language-math math-inline">\mathbb{C}</code>. Let <code class="language-math math-inline">k</code> be a real number, and let <code class="language-math math-inline">c</code> be a function of <code class="language-math math-inline">\tau</code> with <code class="language-math math-inline">|c(\tau)| = |\tau|^k</code>. If</p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  P(\tilde q) = c(\tau)\, Q(q) \qquad \text{for all } \tau ,</code></pre>
+<p>then <code class="language-math math-inline">P = Q = 0</code>, or <code class="language-math math-inline">k = 0</code> and <code class="language-math math-inline">P</code> and <code class="language-math math-inline">Q</code> are constants of the same absolute value.</p>
+<ol start="3">
+<li>
+<p><em>(Functions meromorphic at <code class="language-math math-inline">q = 1</code>.)</em> Let <code class="language-math math-inline">G</code> and <code class="language-math math-inline">H</code> be functions of one complex variable with values in a complex normed space, and let <code class="language-math math-inline">c</code> and <code class="language-math math-inline">k</code> be as in item 2. Suppose that <code class="language-math math-inline">G</code> is meromorphic at <code class="language-math math-inline">1</code> and that <code class="language-math math-inline">G(\tilde q) = c(\tau)\, H(q)</code> for all <code class="language-math math-inline">\tau</code>. Then <code class="language-math math-inline">H(q) = 0</code> for all <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code>, or <code class="language-math math-inline">k = 0</code> and <code class="language-math math-inline">|H(q)|</code> is constant on <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code>.</p>
+</li>
+<li>
+<p><em>(Weight.)</em> Let <code class="language-math math-inline">f</code> be any function of <code class="language-math math-inline">q</code>, and let <code class="language-math math-inline">k</code> be a complex number. Suppose that <code class="language-math math-inline">f(\tilde q) = (-i\tau)^k f(q)</code> for all <code class="language-math math-inline">\tau</code>, with the principal value of the power, and that <code class="language-math math-inline">f(q) \neq 0</code> for some <code class="language-math math-inline">\tau</code>. Then <code class="language-math math-inline">k = 4n</code> for an integer <code class="language-math math-inline">n</code>.</p>
+</li>
+<li>
+<p><em>(The theta function.)</em> The Jacobi theta function <code class="language-math math-inline">\vartheta(\tau) = \sum_{n \in \mathbb{Z}} e^{\pi i n^2 \tau}</code> satisfies <code class="language-math math-inline">\vartheta(-1/\tau) = (-i\tau)^{1/2}\, \vartheta(\tau)</code>, and it is not a function of <code class="language-math math-inline">q</code>.</p>
+</li>
+</ol>
+<p><strong>What this says about the Hecke algebra.</strong> In a basis, every element of <code class="language-math math-inline">H_n(q)</code> has coefficients that are Laurent polynomials in <code class="language-math math-inline">q</code> (<a href="../../../../../en/meqou-foundations/index.html#def:hecke-normal-form">the normal form</a>). They continue to <code class="language-math math-inline">q = e^{2\pi i\tau}</code> by substitution. By item 2, no such coefficient obeys a modular law unless it is constant. By item 3 and the maximum principle, the same holds for a rational function of <code class="language-math math-inline">q</code> without poles in <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code>; a pole at <code class="language-math math-inline">q = 1</code> is allowed. More generally, a nonconstant holomorphic function on <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code> that obeys such a law is not meromorphic at <code class="language-math math-inline">q = 1</code>.</p>
+<p><strong>Real <code class="language-math math-inline">q > 1</code>.</strong> The <a href="../../../../../en/meqou-annexes/index.html#rem:glossary-aether">aether</a> has <code class="language-math math-inline">q_0 > 1</code>, so its <code class="language-math math-inline">\tau</code> has <code class="language-math math-inline">\mathrm{Im}\,\tau &#x3C; 0</code>, and <code class="language-math math-inline">q_0^{-1}</code> lies in the disc. Items 1 and 2 hold for <code class="language-math math-inline">|q| > 1</code> as well: the substitution <code class="language-math math-inline">\tau \mapsto -\tau</code> replaces <code class="language-math math-inline">P(q)</code> by <code class="language-math math-inline">P(q^{-1})</code>. For real <code class="language-math math-inline">q</code> in <code class="language-math math-inline">(0, 1)</code> close to <code class="language-math math-inline">1</code>, one choice of <code class="language-math math-inline">\tau</code> lies on the positive imaginary axis close to <code class="language-math math-inline">0</code>, and for it <code class="language-math math-inline">\tilde q</code> is real and close to <code class="language-math math-inline">0</code>. The choices <code class="language-math math-inline">\tau + n</code> with an integer <code class="language-math math-inline">n \neq 0</code> give the same <code class="language-math math-inline">q</code>, and for them <code class="language-math math-inline">\tilde q</code> is close to the root of unity <code class="language-math math-inline">e^{-2\pi i/n}</code>. The variable <code class="language-math math-inline">\tau</code> of this page is not the period of the <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:descartes-elliptic-curve">Descartes curve</a>.</p>
+<p><strong>Bar and the modular transform.</strong> The <a href="../../../../../en/meqou-foundations/index.html#def:bar-involution">bar involution</a> <code class="language-math math-inline">q \mapsto q^{-1}</code> is <code class="language-math math-inline">\tau \mapsto -\tau</code>, and the Hermitian star <code class="language-math math-inline">q \mapsto 1/\bar q</code> is <code class="language-math math-inline">\tau \mapsto \bar\tau</code>. Both are functions of <code class="language-math math-inline">q</code>, and both exchange <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code> with <code class="language-math math-inline">|q| > 1</code>. The modular transform keeps <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code> and is not a function of <code class="language-math math-inline">q</code>, because <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">\tau + 1</code> give the same <code class="language-math math-inline">q</code> and different <code class="language-math math-inline">\tilde q</code>. So it does not extend the bar involution. On nonreal <code class="language-math math-inline">\tau</code> the three maps are commuting involutions, and only the modular one does not descend to <code class="language-math math-inline">q</code>.</p>
+<p><strong>Where <code class="language-math math-inline">\tilde q</code> does occur.</strong></p>
+<ul>
+<li><em>As the parameter of a commuting algebra.</em> Two Weyl algebras, with parameters <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\tilde q</code>, commute with each other, and a swap exchanges them. This is the modular double. It is defined over every commutative ring, for any two invertible half-twist parameters with squares <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\tilde q</code>; there <code class="language-math math-inline">\tilde q</code> need not be the modular transform of <code class="language-math math-inline">q</code> (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:complexified-cartan-modular-double-hitchin">item 3 there</a>).</li>
+<li><em>In a pairing.</em> A product <code class="language-math math-inline">f(q) f(\tilde q)</code> is unchanged by the modular transform for every function <code class="language-math math-inline">f</code>, so invariance alone says nothing about <code class="language-math math-inline">f</code>. The state integral of the figure-eight knot says more. For <code class="language-math math-inline">\mathrm{Im}\,\tau > 0</code> it is a bilinear combination of two <code class="language-math math-inline">q</code>-series at <code class="language-math math-inline">q</code> and at <code class="language-math math-inline">\tilde q</code>, with elementary coefficients in <code class="language-math math-inline">\tau</code> <span class="cite" data-keys="garoufalidis-kashaev2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2017/">Garoufalidis and Kashaev 2017</a>, §1.3]</span>. The combination continues analytically to all <code class="language-math math-inline">\tau</code> outside <code class="language-math math-inline">(-\infty, 0]</code>. Garoufalidis and Wheeler prove the corresponding extension for the cocycle of the <code class="language-math math-inline">q</code>-difference module of the knot <span class="cite" data-keys="garoufalidis-wheeler-modular">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-wheeler-modular/">Garoufalidis and Wheeler 2022</a>, Theorem 1.7]</span>.</li>
+</ul>
+<p>For holomorphic modular forms, item 4 is the classical fact that the sign of the law is fixed by the weight. Here <code class="language-math math-inline">f</code> need not be continuous.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:modular-s-transform-q-q-tilde</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The modular transform does not act on the Hecke parameter, and no nonconstant Hecke coefficient obeys a modular law</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-bar-involution</li><li>papers/meqou-foundations/blocks/def-hecke-normal-form</li><li>papers/meqou-geometry-and-mass/blocks/prop-complexified-cartan-modular-double-hitchin</li><li>papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve</li></ul></dd>
+<dt>proofs</dt><dd>papers/speculative-open-problems/blocks/prf-modular-s-transform-q-q-tilde</dd>
+<dt>cites</dt><dd><ul><li>references/garoufalidis-kashaev2017</li><li>references/garoufalidis-wheeler-modular</li></ul></dd>
+<dt>tags</dt><dd><ul><li>modular-s-transform</li><li>duality-d14</li><li>q-tilde</li><li>hecke-algebra</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.QCalculus.ModularLaw.modular_transform_of_hecke_parameter</dd>
+<dt>text</dt><dd>modular-s-transform-q-q-tilde.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

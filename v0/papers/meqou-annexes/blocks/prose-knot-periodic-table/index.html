@@ -87,8 +87,8 @@ protons, neutrons, and electrons via the three generation operations
 The knot formula for an atom with <code class="language-math math-inline">Z</code> protons and <code class="language-math math-inline">N</code> neutrons is</p>
 <pre><code class="language-math math-display">  Z\mathfrak{p}  \oplus  N\mathfrak{n}
    \oplus  Z \cdot e^-</code></pre>
-<p>where <code class="language-math math-inline">\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H</code> is the
-<a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-proton">proton</a> (color-linked quark triple), <code class="language-math math-inline">\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H</code> is the <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-neutron">neutron</a>, <code class="language-math math-inline">e^-</code> is the <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:electron-knot">electron</a>, the closure of the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code> (the positive Hopf link <code class="language-math math-inline">T(2,2)</code>; the trefoil <code class="language-math math-inline">T_{2,3}</code> is the single-component alternative model), and <code class="language-math math-inline">\oplus</code> denotes Hopf linking.
+<p>where <code class="language-math math-inline">\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p</code> is the
+<a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-proton">proton</a> (three quark strands joined by the Borromean word), <code class="language-math math-inline">\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p</code> is the <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-neutron">neutron</a>, <code class="language-math math-inline">e^-</code> is the <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:electron-knot">electron</a>, the closure of the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code> (the positive Hopf link <code class="language-math math-inline">T(2,2)</code>; the trefoil <code class="language-math math-inline">T_{2,3}</code> is the single-component alternative model), and <code class="language-math math-inline">\oplus</code> denotes Hopf linking.
 Here <code class="language-math math-inline">Z</code> is the atomic number (proton count) and <code class="language-math math-inline">N</code> is the
 neutron count, with <code class="language-math math-inline">A = Z + N</code> the mass number.
 Throughout, fraktur letters name particles (<code class="language-math math-inline">\mathfrak{p}</code> the
@@ -143,12 +143,12 @@ all evaluated in milliseconds.</p>
 photon-electron transfer matrix <code class="language-math math-inline">T_{\gamma e}(q)</code>
 (<a href="../../../../../en/meqou-empirics/index.html#prop:shell-structure-eigenvalues">shell structure eigenvalues</a>).
 At the <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code>, the dominant eigenvalue
-<code class="language-math math-inline">\lambda_+ = 1.1073</code> governs shell energy scaling via the
+<code class="language-math math-inline">\lambda_+ = q</code> governs shell energy scaling via the
 Chebyshev recurrence
 <code class="language-math math-inline">\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)</code>,
 giving the geometric ladder <code class="language-math math-inline">\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}</code>, which is not the Rydberg ladder <code class="language-math math-inline">1/n^2</code>.  Sub-shell
 structure (<code class="language-math math-inline">s, p, d, f</code> with capacities <code class="language-math math-inline">2, 6, 10, 14</code>) is formulated on the single-component <code class="language-math math-inline">T_{2,3}</code> normal-bundle model; on the primary two-component <code class="language-math math-inline">T(2,2)</code> closure of the stabilised electron braids <code class="language-math math-inline">e_n \in B_{n+2}</code>
-(<a href="../../../../../en/meqou-empirics/index.html#conj:hydrogen-shell-writhe">shell--writhe correspondence</a>), the corresponding two-component orbital multiplicity and <code class="language-math math-inline">1/n^2</code> energy derivations remain open.</p>
+(<a href="../../../../../en/meqou-empirics/index.html#prop:hydrogen-shell-writhe">shell--writhe correspondence</a>), the orbital multiplicity <code class="language-math math-inline">n^2</code> follows from <a href="../../../../../en/meqou-standard-model/index.html#thm:two-component-seifert-orbital-and-spin-stats">the two-component Seifert surfaces</a>, and the <code class="language-math math-inline">1/n^2</code> energies are not derived.</p>
 <p><strong><a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:beta-decay-skein">Beta decay</a> universality.</strong></p>
 <p>Beta transitions between table entries are governed by a single
 universal matrix <code class="language-math math-inline">\Delta_\beta(q)</code>
@@ -200,7 +200,7 @@ The monograph's primary <a class="refterm" href="../../../../../en/meqou-annexes
 </tr>
 <tr>
 <td><code class="language-math math-inline">s</code></td>
-<td><code class="language-math math-inline">q_0^{1/2} - q_0^{-1/2}</code></td>
+<td><code class="language-math math-inline">\check{q}_0 - \check{q}_0^{-1}</code> (<code class="language-math math-inline">\check{q}_0^2 = q_0</code>)</td>
 <td align="center"><code class="language-math math-inline">\approx 0.10439</code></td>
 </tr>
 <tr>

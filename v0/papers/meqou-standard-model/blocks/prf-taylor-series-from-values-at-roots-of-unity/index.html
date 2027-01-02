@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:taylor-series-from-values-at-roots-of-unity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-taylor-series-from-values-at-roots-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:taylor-series-from-values-at-roots-of-unity",
+  "kind": "proof",
+  "title": "Proof: The Taylor series at $q = 1$ from the values at roots of unity",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-taylor-series-from-values-at-roots-of-unity",
+    "papers/meqou-standard-model/blocks/prop-habiro-cyclotomic-series",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
+  ],
+  "cites": [
+    "references/habiro2004cyclotomic"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.QHabiro.jet_eq_of_values",
+  "text": "taylor-series-from-values-at-roots-of-unity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-taylor-series-from-values-at-roots-of-unity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:taylor-series-from-values-at-roots-of-unity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-taylor-series-from-values-at-roots-of-unity</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:taylor-series-from-values-at-roots-of-unity">en/meqou-standard-model/#prf:taylor-series-from-values-at-roots-of-unity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Taylor series at <code class="language-math math-inline">q = 1</code> from the values at roots of unity.</strong> <strong>Item 1, integer-valued polynomials.</strong> Fix <code class="language-math math-inline">j</code> and let <code class="language-math math-inline">c = c_j</code>, of degree at most <code class="language-math math-inline">d</code>. The values <code class="language-math math-inline">c(N)</code>, <code class="language-math math-inline">N \ge 1</code>, are integers. The <code class="language-math math-inline">(d+1)</code>-st difference of <code class="language-math math-inline">c</code> is zero, so <code class="language-math math-inline">c(0)</code> is a combination of <code class="language-math math-inline">c(1), \dots, c(d + 1)</code> with integer coefficients, and it is an integer. So</p>
+<pre><code class="language-math math-display">  c(N) = \sum_{k=0}^{d} g_k \binom{N}{k}</code></pre>
+<p>with integers <code class="language-math math-inline">g_k</code>, the differences of <code class="language-math math-inline">c</code> at <code class="language-math math-inline">0</code>. Let <code class="language-math math-inline">p</code> be a prime and <code class="language-math math-inline">p^m > d</code>. For <code class="language-math math-inline">1 \le k \le d</code> the binomial <code class="language-math math-inline">\binom{p^m}{k}</code> is divisible by <code class="language-math math-inline">p</code>. So</p>
+<pre><code class="language-math math-display">  c(p^m) \equiv c(0) \pmod p .</code></pre>
+<p><strong>Item 1, the congruence.</strong> Let <code class="language-math math-inline">N = p^m</code>, with <code class="language-math math-inline">m</code> so large that <code class="language-math math-inline">p^m > d</code> and <code class="language-math math-inline">p^m - p^{m-1} > j</code>. Let <code class="language-math math-inline">Q \in \mathbb{Z}[q]</code> be a polynomial in the class <code class="language-math math-inline">x_N</code>. The Laurent polynomial <code class="language-math math-inline">q^e Q - J_N</code> is zero at all primitive <code class="language-math math-inline">N</code>-th roots of unity. So it is <code class="language-math math-inline">\Phi_N K</code> with <code class="language-math math-inline">K \in \mathbb{Z}[q, q^{-1}]</code>, where <code class="language-math math-inline">\Phi_N</code> is the cyclotomic polynomial. Modulo <code class="language-math math-inline">p</code> we have <code class="language-math math-inline">q^{p^m} - 1 = (q - 1)^{p^m}</code>, and so</p>
+<pre><code class="language-math math-display">  \Phi_{p^m}(q) = \frac{q^{p^m} - 1}{q^{p^{m-1}} - 1} \equiv (q - 1)^{p^m - p^{m-1}} = h^{\,p^m - p^{m-1}} \pmod p .</code></pre>
+<p>So the coefficients of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">(1 + h)^e Q(1 + h)</code> and in <code class="language-math math-inline">J_N(1 + h)</code> are congruent modulo <code class="language-math math-inline">p</code>. As <code class="language-math math-inline">N > j</code>, the first one is the coefficient <code class="language-math math-inline">T_j</code> of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">(1 + h)^e\, T(x)</code>. The second one is <code class="language-math math-inline">c(N) \equiv c(0)</code>. So <code class="language-math math-inline">T_j - c(0)</code> is an integer that is divisible by every prime <code class="language-math math-inline">p</code>, and it is <code class="language-math math-inline">0</code>.</p>
+<p><strong>Item 2, a functional equation.</strong> For <code class="language-math math-inline">L \ge 0</code> and a unit <code class="language-math math-inline">a</code> of <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> let <code class="language-math math-inline">(a;q)_n = \prod_{k=0}^{n-1} (1 - a q^k)</code> and</p>
+<pre><code class="language-math math-display">  S_L(a) = \sum_{n=0}^{L-1} a^n\, (a;q)_{n+1} .</code></pre>
+<p>We claim</p>
+<pre><code class="language-math math-display">  S_L(a) + q^2 a^3\, S_L(aq) = 1 - q a^2 - a^L\, (aq;q)_L\, \bigl(1 - q^{L+1} a^2\bigr) .</code></pre>
+<p>For <code class="language-math math-inline">L = 0</code> both sides are <code class="language-math math-inline">0</code>. When <code class="language-math math-inline">L</code> goes to <code class="language-math math-inline">L + 1</code>, both sides change by <code class="language-math math-inline">a^L (aq;q)_L</code> times</p>
+<pre><code class="language-math math-display">  1 - a + q^{L+2} a^3 - q^{2L+3} a^4 .</code></pre>
+<p>On the left this is <code class="language-math math-inline">(1 - a) + q^{L+2} a^3 (1 - a q^{L+1})</code>. On the right it is <code class="language-math math-inline">(1 - q^{L+1} a^2) - a (1 - a q^{L+1})(1 - q^{L+2} a^2)</code>. So the claim holds by induction.</p>
+<p>Let <code class="language-math math-inline">Z_N = S_N(q^{-N})</code>. We put <code class="language-math math-inline">a = q^{-N-1}</code> and <code class="language-math math-inline">L = N + 1</code>. Then <code class="language-math math-inline">(aq;q)_L = 0</code>, because its last factor is <code class="language-math math-inline">1 - q^{-N} q^{N}</code>. For the same reason the last term of <code class="language-math math-inline">S_{N+1}(q^{-N})</code> is zero, and <code class="language-math math-inline">S_{N+1}(q^{-N}) = Z_N</code>. So</p>
+<pre><code class="language-math math-display">  Z_{N+1} = 1 - q^{-1-2N} - q^{-1-3N}\, Z_N , \qquad Z_0 = 0 .</code></pre>
+<p><strong>Item 2, Morton's formula.</strong> By <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:torus-knot-n-dim-jones">Morton's formula</a> for <code class="language-math math-inline">s = 2</code>, <code class="language-math math-inline">t = 3</code>, <code class="language-math math-inline">g = 1</code> we have <code class="language-math math-inline">(q^N - 1) J_N = M_N</code> with</p>
+<pre><code class="language-math math-display">  M_N = \sum_{j=0}^{N-1} \bigl( q^{\,6j^2 - 6Nj + j + 1} - q^{\,6j^2 - 6Nj + 5j - 2N + 2} \bigr) .</code></pre>
+<p>In <code class="language-math math-inline">M_{N+1}</code> the exponents are <code class="language-math math-inline">6j^2 - 6Nj - 5j + 1</code> and <code class="language-math math-inline">6j^2 - 6Nj - j - 2N</code>. The term <code class="language-math math-inline">j = 0</code> is <code class="language-math math-inline">q - q^{-2N}</code>. In the terms <code class="language-math math-inline">1 \le j \le N</code> we put <code class="language-math math-inline">j = N - i</code>. The exponents are then <code class="language-math math-inline">6i^2 - 6Ni + 5i - 5N + 1</code> and <code class="language-math math-inline">6i^2 - 6Ni + i - 3N</code>. These are the second and the first exponent of the term <code class="language-math math-inline">i</code> of <code class="language-math math-inline">M_N</code>, minus <code class="language-math math-inline">1 + 3N</code>. So</p>
+<pre><code class="language-math math-display">  M_{N+1} = q - q^{-2N} - q^{-1-3N} M_N , \qquad M_0 = 0 .</code></pre>
+<p>This is the recursion for <code class="language-math math-inline">q Z_N</code>. So <code class="language-math math-inline">M_N = q Z_N</code>. In <code class="language-math math-inline">Z_N</code> we have <code class="language-math math-inline">(q^{-N};q)_{n+1} = (1 - q^{-N})\,(q^{1-N};q)_n</code>. As <code class="language-math math-inline">q^N - 1 = q^N (1 - q^{-N})</code>, we get</p>
+<pre><code class="language-math math-display">  J_N = q^{1-N} \sum_{n=0}^{N-1} q^{-nN}\, (q^{1-N};q)_n .</code></pre>
+<p>This is an identity in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>. We put <code class="language-math math-inline">q = z</code> with <code class="language-math math-inline">z^N = 1</code>. Then the right side is <code class="language-math math-inline">z \sum_{n &#x3C; N} (z;z)_n = z\,F(z)</code>, because <code class="language-math math-inline">F_N</code> is the class of <code class="language-math math-inline">\sum_{n &#x3C; N} (q;q)_n</code>.</p>
+<p><strong>Item 3.</strong> The first condition of item 1 is item 2. For the second one we use <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:torus-knot-n-dim-jones">Habiro's sum for the trefoil</a>, which we may write as</p>
+<pre><code class="language-math math-display">  J_N = \sum_{m \ge 0} q^{-m(m+2)} \prod_{k=1}^{m} \bigl(1 - q^{k+N}\bigr)\bigl(1 - q^{k-N}\bigr) ,</code></pre>
+<p>because the terms with <code class="language-math math-inline">m \ge N</code> are zero. For <code class="language-math math-inline">q = 1 + h</code> the coefficients of <code class="language-math math-inline">q^{k \pm N}</code> are polynomials in <code class="language-math math-inline">N</code>, and the constant coefficient is <code class="language-math math-inline">1</code>. So the term <code class="language-math math-inline">m</code> is divisible by <code class="language-math math-inline">h^{2m}</code>. For a fixed <code class="language-math math-inline">j</code> only the terms with <code class="language-math math-inline">2m \le j</code> count, and the coefficient of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">J_N</code> is a polynomial in <code class="language-math math-inline">N</code>. Its value at <code class="language-math math-inline">N = 0</code> is the coefficient of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">\sum_m q^{-m(m+2)} \prod_{k=1}^{m} (1 - q^k)^2</code>. By item 1, the two sides of item 3 have the same Taylor series. An element of the Habiro ring is determined by its Taylor series at <code class="language-math math-inline">q = 1</code> <span class="cite" data-keys="habiro2004cyclotomic">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2004cyclotomic/">Habiro 2004</a>, Theorem 5.4]</span>. So the two sides are equal.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:taylor-series-from-values-at-roots-of-unity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Taylor series at $q = 1$ from the values at roots of unity</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-taylor-series-from-values-at-roots-of-unity</li><li>papers/meqou-standard-model/blocks/prop-habiro-cyclotomic-series</li><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones</li></ul></dd>
+<dt>cites</dt><dd>references/habiro2004cyclotomic</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.QHabiro.jet_eq_of_values</dd>
+<dt>text</dt><dd>taylor-series-from-values-at-roots-of-unity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

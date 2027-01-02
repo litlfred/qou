@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:q-dimension-with-a-long-first-row</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-dimension-with-a-long-first-row",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-dimension-with-a-long-first-row",
+  "kind": "proposition",
+  "title": "The $q$-dimension of a shape with a long first row",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-hook-product-divides-q-factorial"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-dimension-with-a-long-first-row"
+  ],
+  "cites": [
+    "references/deligne2007-st"
+  ],
+  "tags": [
+    "q-dimension",
+    "hook-length",
+    "partition",
+    "stable-range"
+  ],
+  "leanRef": "qou:QOU.Mass.PaddedShapeLevelRational.qDim_cons_level_rational",
+  "text": "q-dimension-with-a-long-first-row.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-q-dimension-with-a-long-first-row/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:q-dimension-with-a-long-first-row</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-q-dimension-with-a-long-first-row</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:q-dimension-with-a-long-first-row">en/meqou-geometry-and-mass/#prop:q-dimension-with-a-long-first-row</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.51</span> <strong>The <code class="language-math math-inline">q</code>-dimension of a shape with a long first row.</strong> Let <code class="language-math math-inline">\mu</code> be a partition of <code class="language-math math-inline">m</code> with columns of lengths <code class="language-math math-inline">\mu'_1 \ge \dots \ge \mu'_b</code>, so <code class="language-math math-inline">b = \mu_1</code> is the length of its first row. For <code class="language-math math-inline">n \ge m + b</code> let <code class="language-math math-inline">\mu[n] = (n - m, \mu_1, \mu_2, \dots)</code> be the partition of <code class="language-math math-inline">n</code> that has <code class="language-math math-inline">\mu</code> below a long first row. Let <code class="language-math math-inline">q</code> be a unit of a commutative ring. Write <code class="language-math math-inline">[k] = q^{k-1} + q^{k-3} + \dots + q^{1-k}</code> and <code class="language-math math-inline">H_q(\mu) = \prod_{\square\in\mu}[h(\square)]</code>, where <code class="language-math math-inline">h</code> is the hook length. For a partition <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n</code> let <code class="language-math math-inline">\dim_q(\lambda) = [n]!/H_q(\lambda)</code> be its <a href="../../../../../en/meqou-geometry-and-mass/#prop:q-hook-product-divides-q-factorial"><code class="language-math math-inline">q</code>-dimension</a>.</p>
+<p><em>If the quantum integers <code class="language-math math-inline">[1], \dots, [n]</code> are units, then</em></p>
+<pre><code class="language-math math-display">  \dim_q(\mu[n]) = \frac{1}{H_q(\mu)}\cdot\frac{\prod_{i=0}^{m+b-1}[n - i]}{\prod_{j=1}^b[n - c_j]}, \qquad c_j = m + j - 1 - \mu'_j .</code></pre>
+<p>So the dependence on <code class="language-math math-inline">n</code> is explicit: both products have a fixed number of factors, and <code class="language-math math-inline">H_q(\mu)</code> does not depend on <code class="language-math math-inline">n</code>.</p>
+<p><em>The short form.</em> The numbers <code class="language-math math-inline">c_1 &#x3C; \dots &#x3C; c_b</code> lie between <code class="language-math math-inline">0</code> and <code class="language-math math-inline">m + b - 1</code>, so the denominator cancels. The <code class="language-math math-inline">m</code> numbers that remain are <code class="language-math math-inline">m + \mu_i - i</code> for <code class="language-math math-inline">i = 1, \dots, m</code>, with <code class="language-math math-inline">\mu_i = 0</code> below the last row. Hence</p>
+<pre><code class="language-math math-display">  \dim_q(\mu[n]) = \frac{1}{H_q(\mu)}\prod_{i=1}^m[n - m - \mu_i + i] .</code></pre>
+<p>If <code class="language-math math-inline">q - q^{-1}</code> is a unit, then <code class="language-math math-inline">[n - c] = (q^{n-c} - q^{c-n})/(q - q^{-1})</code>, so this is a fixed Laurent polynomial in <code class="language-math math-inline">q^n</code>, with coefficients that do not depend on <code class="language-math math-inline">n</code>. At <code class="language-math math-inline">q = 1</code> it is a polynomial in <code class="language-math math-inline">n</code> of degree <code class="language-math math-inline">m</code>. It is the classical polynomial behind the representations of the symmetric groups <code class="language-math math-inline">S_n</code> with <code class="language-math math-inline">n</code> not an integer <span class="cite" data-keys="deligne2007-st">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deligne2007-st/">Deligne 2007</a>]</span>.</p>
+<p><em>Examples</em>, for <code class="language-math math-inline">n \ge 2</code>, <code class="language-math math-inline">n \ge 4</code> and <code class="language-math math-inline">n \ge 3</code>.</p>
+<pre><code class="language-math math-display">  \dim_q(n-1, 1) = [n-1], \qquad \dim_q(n-2, 2) = \frac{[n]\,[n-3]}{[2]}, \qquad \dim_q(n-2, 1, 1) = \frac{[n-1]\,[n-2]}{[2]} .</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:q-dimension-with-a-long-first-row</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $q$-dimension of a shape with a long first row</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-q-hook-product-divides-q-factorial</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-q-dimension-with-a-long-first-row</dd>
+<dt>cites</dt><dd>references/deligne2007-st</dd>
+<dt>tags</dt><dd><ul><li>q-dimension</li><li>hook-length</li><li>partition</li><li>stable-range</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.PaddedShapeLevelRational.qDim_cons_level_rational</dd>
+<dt>text</dt><dd>q-dimension-with-a-long-first-row.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quartic-family-through-brings-curve</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quartic-family-through-brings-curve",
+  "kind": "proof",
+  "title": "Proof: A family of curves through Bring's curve, from quartic polynomials",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve"
+  ],
+  "cites": [
+    "references/kani-rosen1989",
+    "references/silverman1994"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringS4LegendreFamily.bring_jE",
+  "text": "quartic-family-through-brings-curve-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quartic-family-through-brings-curve</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:quartic-family-through-brings-curve">en/meqou-geometry-and-mass/#prf:quartic-family-through-brings-curve</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>A family of curves through Bring's curve, from quartic polynomials.</strong> <em>(a)</em> The derivative <code class="language-math math-inline">f' = 4t^3 + 2pt + q</code> has the discriminant <code class="language-math math-inline">-16(27q^2 + 8p^3) \ne 0</code>, so <code class="language-math math-inline">f</code> has three different critical points. The discriminant of <code class="language-math math-inline">f(t) - x</code> in <code class="language-math math-inline">t</code> is the cubic</p>
+<pre><code class="language-math math-display">  D(x) = -256x^3 - 128p^2x^2 - (16p^4 + 144pq^2)x - (4p^3q^2 + 27q^4),</code></pre>
+<p>and the discriminant of <code class="language-math math-inline">D</code> is a non-zero constant times <code class="language-math math-inline">q^2(27q^2 + 8p^3)^3</code>. So the three critical values are different. Hence <code class="language-math math-inline">t \mapsto f(t)</code> is branched over three finite points, each time with one transposition, and over <code class="language-math math-inline">\infty</code> with a <code class="language-math math-inline">4</code>-cycle. The group of the cover is transitive, since <code class="language-math math-inline">f(t) - x</code> is irreducible over <code class="language-math math-inline">k(x)</code>, and it is generated by the three transpositions, since the <code class="language-math math-inline">4</code>-cycle is the inverse of their product. So it is <code class="language-math math-inline">S_4</code>. The Riemann–Hurwitz formula gives</p>
+<pre><code class="language-math math-display">  2g - 2 = 24\Bigl(-2 + 3\cdot\tfrac12 + \tfrac34\Bigr) = 6, \qquad g = 4 .</code></pre>
+<p>Substituting <code class="language-math math-inline">t \to st</code> and <code class="language-math math-inline">x \to s^4x</code> changes <code class="language-math math-inline">(p, q)</code> into <code class="language-math math-inline">(s^2p, s^3q)</code> or back.</p>
+<p>On Bring's curve five coordinates satisfy <code class="language-math math-inline">\sum x_i = \sum x_i^2 = \sum x_i^3 = 0</code>. So their elementary symmetric functions of degrees <code class="language-math math-inline">1, 2, 3</code> are <code class="language-math math-inline">0</code>, and they are the roots of some <code class="language-math math-inline">z^5 + e z - e'</code>. Scale the last coordinate to <code class="language-math math-inline">1</code>. Division by <code class="language-math math-inline">z - 1</code> shows that the other four are the roots of <code class="language-math math-inline">z^4 + z^3 + z^2 + z + (1 + e)</code>. So Bring's curve belongs to the quartic <code class="language-math math-inline">Z^4 + Z^3 + Z^2 + Z</code>. With <code class="language-math math-inline">Z = t - \frac14</code> it is <code class="language-math math-inline">t^4 + \frac58t^2 + \frac58t - \frac{51}{256}</code>, and the constant only shifts <code class="language-math math-inline">x</code>.</p>
+<p><em>(b)</em> The product of the differences of the roots is <code class="language-math math-inline">y</code> with <code class="language-math math-inline">y^2 = D(x)</code>, and it is fixed by <code class="language-math math-inline">A_4</code>. This gives <code class="language-math math-inline">E</code>. For <code class="language-math math-inline">F</code> put</p>
+<pre><code class="language-math math-display">  \theta = ab + cd, \qquad \psi = (a^2 - b^2)(c - d) .</code></pre>
+<p>The <code class="language-math math-inline">4</code>-cycle <code class="language-math math-inline">a \to c \to b \to d \to a</code> fixes both. The sum of the roots is <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\theta - p = -(a + b)(c + d) = (a + b)^2</code>. Hence <code class="language-math math-inline">\psi^2 = (\theta - p)(\theta' - \theta'')^2</code>, where <code class="language-math math-inline">\theta' = ac + bd</code> and <code class="language-math math-inline">\theta'' = ad + bc</code>. The three numbers <code class="language-math math-inline">\theta, \theta', \theta''</code> are the roots of <code class="language-math math-inline">T^3 - pT^2 + 4xT - 4px - q^2</code>. Elimination of <code class="language-math math-inline">x</code> gives the equation of <code class="language-math math-inline">F</code>. Conversely <code class="language-math math-inline">x</code> is a rational function of <code class="language-math math-inline">\theta</code>, since <code class="language-math math-inline">4x(\theta - p) = q^2 + p\theta^2 - \theta^3</code>. So <code class="language-math math-inline">\theta</code> and <code class="language-math math-inline">\psi</code> generate a field of degree <code class="language-math math-inline">6</code> over <code class="language-math math-inline">k(x)</code>, the fixed field of <code class="language-math math-inline">C_4</code>.</p>
+<p>For a cubic <code class="language-math math-inline">y^2 = \alpha x^3 + \beta x^2 + \gamma x + \delta</code> we have</p>
+<pre><code class="language-math math-display">  j = \frac{6912\,(3\alpha\gamma - \beta^2)^3}{4(3\alpha\gamma - \beta^2)^3 + (2\beta^3 - 9\alpha\beta\gamma + 27\alpha^2\delta)^2} .</code></pre>
+<p>Inserting the two cubics gives the formulas.</p>
+<p><em>(c)</em> Put <code class="language-math math-inline">p = q = \frac58</code>, or <code class="language-math math-inline">p = 10</code>, <code class="language-math math-inline">q = 40</code> after scaling with <code class="language-math math-inline">s = 4</code>.</p>
+<p><em>(d)</em> The group <code class="language-math math-inline">S_4</code> acts on the <code class="language-math math-inline">4</code>-dimensional space of holomorphic differentials. The differentials fixed by a subgroup are those of the quotient curve. The quotients by <code class="language-math math-inline">S_4</code> and by <code class="language-math math-inline">S_3</code> have genus <code class="language-math math-inline">0</code>, and the quotients by <code class="language-math math-inline">A_4</code> and by <code class="language-math math-inline">C_4</code> have genus <code class="language-math math-inline">1</code>. So the sign character occurs once. The rest has dimension <code class="language-math math-inline">3</code> and contains neither the trivial character, nor the sign, nor the standard representation, so it is the standard representation times the sign. In it <code class="language-math math-inline">C_4</code> fixes one line. Hence the Jacobian is isogenous to <code class="language-math math-inline">E \times F^3</code> <span class="cite" data-keys="kani-rosen1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kani-rosen1989/">Kani and Rosen 1989</a>]</span>.</p>
+<p>Now let <code class="language-math math-inline">p \ne 0</code> be fixed. At <code class="language-math math-inline">q = 0</code> the pole orders of <code class="language-math math-inline">j(E)</code> and <code class="language-math math-inline">j(F)</code> are <code class="language-math math-inline">2</code> and <code class="language-math math-inline">2</code>. At a zero of <code class="language-math math-inline">27q^2 + 8p^3</code> they are <code class="language-math math-inline">3</code> and <code class="language-math math-inline">1</code>. Suppose that there is an isogeny. Then there is one whose kernel is cyclic, of some order <code class="language-math math-inline">N</code>. By the theory of the Tate curve <span class="cite" data-keys="silverman1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/silverman1994/">Silverman 1994</a>]</span> the quotient of the two pole orders at each such point is <code class="language-math math-inline">N</code> times the square of a rational number. So <code class="language-math math-inline">N</code> and <code class="language-math math-inline">N/3</code> would both be squares of rational numbers. This is impossible, since <code class="language-math math-inline">3</code> is not such a square.</p>
+<p><em>(e)</em> A family with one parameter or more has at least four branch points over a quotient of genus <code class="language-math math-inline">0</code>, or at least one over a quotient of genus <code class="language-math math-inline">1</code>, or a quotient of genus at least <code class="language-math math-inline">2</code>. For a group of order <code class="language-math math-inline">60</code> and genus <code class="language-math math-inline">4</code> the formula <code class="language-math math-inline">6 = 60\bigl(2h - 2 + \sum(1 - \frac1{m_i})\bigr)</code> excludes <code class="language-math math-inline">h \ge 2</code>. For <code class="language-math math-inline">h = 1</code> and one point it gives <code class="language-math math-inline">\frac1m = \frac9{10}</code>, and for <code class="language-math math-inline">h = 0</code> and four points <code class="language-math math-inline">\sum\frac1{m_i} = \frac{19}{10}</code>. The largest values of this sum with <code class="language-math math-inline">m_i \ge 2</code> are <code class="language-math math-inline">2</code> and <code class="language-math math-inline">\frac{11}6</code>, so this is impossible. More points make the right side larger than <code class="language-math math-inline">6</code>. For order <code class="language-math math-inline">120</code> the values are <code class="language-math math-inline">\frac{19}{20}</code> and <code class="language-math math-inline">\frac{39}{20}</code>, and the same argument applies.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quartic-family-through-brings-curve</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: A family of curves through Bring's curve, from quartic polynomials</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve</dd>
+<dt>cites</dt><dd><ul><li>references/kani-rosen1989</li><li>references/silverman1994</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BringS4LegendreFamily.bring_jE</dd>
+<dt>text</dt><dd>quartic-family-through-brings-curve-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -68,25 +68,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-jet-tower-convergence-context</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:jet-tower-convergence-context">en/meqou-standard-model/#rem:jet-tower-convergence-context</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 11.142</span> <strong>Boundedness hypothesis, engineering consequence, and confinement-SDP relation for jet-tower convergence.</strong> <strong>On the hypothesis.</strong></p>
+<p><span class="fa-block-kind">Remark 12.139</span> <strong>Boundedness hypothesis, engineering consequence, and confinement-SDP relation for jet-tower convergence.</strong> <strong>On the hypothesis.</strong></p>
 <p>The hypothesis <code class="language-math math-inline">|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)</code>,
 uniform boundedness of per-level binding across the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:brane">brane</a> tower,
-is the named conjecture
-<a href="../../../../../en/meqou-standard-model/#conj:jet-tower-uniform-delta-max">uniform per-level binding bound</a>.
-This proposition therefore
-<strong>reduces the convergence question to a single boundedness
-statement</strong>: once <code class="language-math math-inline">\Delta^{(n)}</code> is shown to be bounded (uniformly
-or with growth slower than <code class="language-math math-inline">\hbar_q^{-2n}</code>), the tail decays as a
-geometric series.</p>
+holds when the generator values at level <code class="language-math math-inline">n</code> are <code class="language-math math-inline">z^{n-1}V_i</code>: then
+<a href="../../../../../en/meqou-standard-model/#prop:jet-tower-uniform-delta-max"><code class="language-math math-inline">\Delta^{(n)}</code> decays geometrically</a>, provided the
+level-one values and their products are below <code class="language-math math-inline">1</code>.
+That the values of the tower are these is a choice. For any other choice the
+convergence still needs only one statement: that <code class="language-math math-inline">\Delta^{(n)}</code> is bounded, or grows
+more slowly than <code class="language-math math-inline">\hbar_q^{-2n}</code>.</p>
 <p>Empirically, the per-level terms for <code class="language-math math-inline">\mathrm{D}</code>,
 <code class="language-math math-inline">\mathrm{T}</code>, <code class="language-math math-inline">\mathrm{^{3}He}</code> satisfy
 <code class="language-math math-inline">|\hbar_q^{2n} \Delta^{(n)}| \leq |\hbar_q^{2(n-1)} \Delta^{(n-1)}|
 \cdot \hbar_q^2</code> to three significant figures, and the
-uniform bound holds numerically for D, T, <code class="language-math math-inline">{}^{3}</code>He across <code class="language-math math-inline">n = 1, \dots, 7</code> — consistent
-with <code class="language-math math-inline">\Delta^{(n)}</code> being bounded (in fact roughly constant).
-Promoting that observation to a theorem closes the open
-subconjecture
-<a href="../../../../../en/meqou-standard-model/#conj:jet-tower-uniform-delta-max">uniform per-level binding bound</a>.</p>
+computed values of <code class="language-math math-inline">|\Delta^{(n)}|</code> for D, T, <code class="language-math math-inline">{}^{3}</code>He decrease across <code class="language-math math-inline">n = 1, \dots, 7</code>,
+as the proposition says they must.</p>
 <p><strong>Engineering consequence</strong></p>
 <p>Combined with the empirical level-1 residual <code class="language-math math-inline">\varepsilon^{(1)} =
 |\Delta^{(1)}|</code> reported by the engine, the proposition gives a

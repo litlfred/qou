@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:exchange-and-skin-lower-mirror-splitting</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-exchange-and-skin-lower-mirror-splitting",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exchange-and-skin-lower-mirror-splitting",
+  "kind": "proof",
+  "title": "Proof: Exchange and the neutron skin both lower a mirror splitting",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-exchange-and-skin-lower-mirror-splitting",
+    "papers/meqou-empirics/blocks/def-surface-skin-exchange-quartet-terms"
+  ],
+  "leanRef": "qou:QOU.Nuclear.MirrorSplittingExchangeSkin.exchange_and_skin_lower_mirror_splitting",
+  "text": "exchange-and-skin-lower-mirror-splitting-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prf-exchange-and-skin-lower-mirror-splitting/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:exchange-and-skin-lower-mirror-splitting</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prf-exchange-and-skin-lower-mirror-splitting</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prf:exchange-and-skin-lower-mirror-splitting">en/meqou-empirics/#prf:exchange-and-skin-lower-mirror-splitting</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Exchange and the neutron skin both lower a mirror splitting.</strong> Exchange takes more away from the nucleus with more protons, and the skin spreads the protons of that nucleus while it squeezes those of its partner. Both reduce the difference.</p>
+<p>Write <code class="language-math math-inline">Z = z^3</code> with <code class="language-math math-inline">z \ge 1</code>, so <code class="language-math math-inline">Z^{4/3} - Z = z^3(z - 1)</code>. This is a product of two nonnegative factors that grow with <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">z^3</code> grows strictly and is positive. So <code class="language-math math-inline">e(Z) = Z^{4/3} - Z</code> is strictly increasing in <code class="language-math math-inline">Z \ge 1</code>.</p>
+<p>(a) The left side is <code class="language-math math-inline">\Delta - c\,\bigl(e(Z+1) - e(Z)\bigr)\varphi(R_0)</code>, and the subtracted term is positive.</p>
+<p>(b) Since <code class="language-math math-inline">\varphi</code> does not increase, <code class="language-math math-inline">\varphi(R_+) \le \varphi(R_0) \le \varphi(R_-)</code>. The counts <code class="language-math math-inline">n(Z+1)</code> and <code class="language-math math-inline">n(Z)</code> are nonnegative. So the first term of the splitting does not rise and the term subtracted from it does not fall.</p>
+<p>(c) The same argument works with <code class="language-math math-inline">n_c</code> in place of <code class="language-math math-inline">n</code> once <code class="language-math math-inline">n_c</code> is nonnegative. That is where <code class="language-math math-inline">c \le 1</code> enters: <code class="language-math math-inline">n_c(Z) \ge (z^6 - z^3) - (z^4 - z^3) = z^6 - z^4 \ge 0</code>. So the splitting with both effects is at most the one in (a), which is below <code class="language-math math-inline">\Delta</code>.</p>
+<p>The last inequality is <code class="language-math math-inline">\varphi(R_0) \le \varphi(R_-)</code> times <code class="language-math math-inline">n(Z) \ge 0</code>.</p>
+<p>It remains to check the hypotheses for the terms of the model. The Slater value satisfies <code class="language-math math-inline">256\,\pi^2 c_{\mathrm{FS}}^3 = 1125</code>, and <code class="language-math math-inline">\pi^2 > 9</code> gives <code class="language-math math-inline">c_{\mathrm{FS}}^3 &#x3C; 1125/2304 &#x3C; 1</code>. In a mirror pair <code class="language-math math-inline">I = (N - Z)/A</code> is <code class="language-math math-inline">-1/A</code> for the larger charge and <code class="language-math math-inline">+1/A</code> for the smaller. The factor <code class="language-math math-inline">I(1 + I)</code> is therefore negative in the first case, since <code class="language-math math-inline">A \ge 3</code>, and positive in the second, which gives <code class="language-math math-inline">R_- &#x3C; R_0 &#x3C; R_+</code>. Finally, the charge is a fixed shape scaled by <code class="language-math math-inline">R</code>, and two elements of charge at distance <code class="language-math math-inline">r</code> interact through a positive function of <code class="language-math math-inline">r</code> that decreases. Enlarging <code class="language-math math-inline">R</code> moves every pair apart, so the energy decreases.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/exchange-and-skin-lower-mirror-splitting-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/exchange-and-skin-lower-mirror-splitting-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:exchange-and-skin-lower-mirror-splitting</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Exchange and the neutron skin both lower a mirror splitting</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/prop-exchange-and-skin-lower-mirror-splitting</li><li>papers/meqou-empirics/blocks/def-surface-skin-exchange-quartet-terms</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.MirrorSplittingExchangeSkin.exchange_and_skin_lower_mirror_splitting</dd>
+<dt>text</dt><dd>exchange-and-skin-lower-mirror-splitting-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

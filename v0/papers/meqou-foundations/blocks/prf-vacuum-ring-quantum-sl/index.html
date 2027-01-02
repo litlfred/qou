@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:vacuum-ring-quantum-sl</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-vacuum-ring-quantum-sl",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-ring-quantum-sl",
+  "kind": "proof",
+  "title": "Proof: quantum $SL_n$ over the vacuum ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-quantum-sl",
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_quantum_sl_every_item",
+  "leanVerified": true,
+  "text": "vacuum-ring-quantum-sl-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-vacuum-ring-quantum-sl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:vacuum-ring-quantum-sl</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-vacuum-ring-quantum-sl</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:vacuum-ring-quantum-sl">en/meqou-foundations/#prf:vacuum-ring-quantum-sl</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified):</span> <strong>quantum <code class="language-math math-inline">SL_n</code> over the vacuum ring.</strong> The idea is that <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> enter the relations of <code class="language-math math-inline">\mathcal{O}_q(SL_n)</code> symmetrically, once the letters are counted from the other end. That gives an involution, and the fixed elements of an involution over a quadratic extension always recover the whole.</p>
+<p><strong>Splitting along the extension.</strong> Let <code class="language-math math-inline">M</code> be a <code class="language-math math-inline">k_q</code>-module with an additive involution <code class="language-math math-inline">\sigma</code> such that <code class="language-math math-inline">\sigma(am) = \bar a\,\sigma(m)</code>, and let <code class="language-math math-inline">M^\sigma</code> be its fixed elements, a <code class="language-math math-inline">k</code>-module. Every <code class="language-math math-inline">m \in M</code> is <code class="language-math math-inline">a + qb</code> for exactly one pair <code class="language-math math-inline">a, b \in M^\sigma</code>. Indeed, applying <code class="language-math math-inline">\sigma</code> gives <code class="language-math math-inline">\sigma(m) = a + q^{-1} b</code>, so</p>
+<pre><code class="language-math math-display">  b = (q - q^{-1})^{-1}\,(m - \sigma(m)), \qquad a = m - qb ,</code></pre>
+<p>and both are fixed, because <code class="language-math math-inline">\sigma</code> changes the sign of <code class="language-math math-inline">m - \sigma(m)</code> and of <code class="language-math math-inline">q - q^{-1}</code>. Since <code class="language-math math-inline">1, q</code> is a basis of <code class="language-math math-inline">k_q</code> over <code class="language-math math-inline">k</code>, this says <code class="language-math math-inline">k_q \otimes_k M^\sigma = M</code>. For <code class="language-math math-inline">M = k_q</code> the fixed elements are <code class="language-math math-inline">k</code>. If <code class="language-math math-inline">M</code> and <code class="language-math math-inline">M'</code> have such involutions then so has <code class="language-math math-inline">M \otimes_{k_q} M'</code>, with fixed elements <code class="language-math math-inline">M^\sigma \otimes_k M'^{\sigma}</code>, and a <code class="language-math math-inline">k_q</code>-linear map that commutes with the involutions restricts to the fixed elements. Identities between restricted maps hold because they hold after the injective passage to <code class="language-math math-inline">k_q</code>.</p>
+<p><strong>Item 5.</strong> Reversing the letters exchanges the cases <code class="language-math math-inline">i &#x3C; j</code> and <code class="language-math math-inline">i > j</code>, and bar exchanges <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>. So the diagonal coefficients of <code class="language-math math-inline">\beta c \beta</code> are <code class="language-math math-inline">q</code> for <code class="language-math math-inline">i = j</code>, <code class="language-math math-inline">q - q^{-1}</code> for <code class="language-math math-inline">i &#x3C; j</code> and <code class="language-math math-inline">0</code> for <code class="language-math math-inline">i > j</code>, each of which is the coefficient of <code class="language-math math-inline">c</code> plus <code class="language-math math-inline">q - q^{-1}</code>. The exchange of the two strands is unchanged. Hence <code class="language-math math-inline">\beta c \beta = c + (q - q^{-1})</code>. On the coordinates <code class="language-math math-inline">t_{ij}, t_{ji}</code> one checks <code class="language-math math-inline">c^2 + (q - q^{-1})\,c = 1</code>, so this operator is <code class="language-math math-inline">c^{-1}</code>. Finally <code class="language-math math-inline">\beta (c + q) \beta = c + (q - q^{-1}) + q^{-1} = c + q</code>.</p>
+<p><strong>Item 1.</strong> Commuting with <code class="language-math math-inline">c</code> and commuting with <code class="language-math math-inline">c^{-1}</code> are the same condition. By item 5 the array <code class="language-math math-inline">(x_{i'j'})</code>, with the scalars conjugated, therefore satisfies the relations of <code class="language-math math-inline">x</code>. For the quantum determinant, the sum <code class="language-math math-inline">\sum_w (-q)^{\ell(w)} x_{\rho(1) w(1)} \cdots x_{\rho(n) w(n)}</code> with the rows in the order <code class="language-math math-inline">\rho</code> equals <code class="language-math math-inline">(-q)^{\ell(\rho)}</code> times the determinant. Under <code class="language-math math-inline">\theta</code> the coefficient <code class="language-math math-inline">(-q)^{\ell(w)}</code> becomes <code class="language-math math-inline">(-q)^{-\ell(w)}</code>, the rows are reversed, and <code class="language-math math-inline">w</code> is replaced by <code class="language-math math-inline">w'(i) = w(i)'</code>, which has length <code class="language-math math-inline">N - \ell(w)</code>. The image is thus <code class="language-math math-inline">(-q)^{-N}</code> times the determinant with reversed rows, and reversal has length <code class="language-math math-inline">N</code>, so the image is the determinant again. This defines <code class="language-math math-inline">\theta</code>. The remaining identities are between maps that are multiplicative or antimultiplicative, so they need checking on generators only: <code class="language-math math-inline">\theta^2 = 1</code> since <code class="language-math math-inline">i'' = i</code>; the coproduct <code class="language-math math-inline">x_{ij} \mapsto \sum_l x_{il} \otimes x_{lj}</code> and the counit are unchanged when all letters are reversed; and the antipode of <code class="language-math math-inline">x_{ij}</code> is a signed quantum minor, to which the computation for the determinant applies.</p>
+<p><strong>Item 2.</strong> Apply the splitting to <code class="language-math math-inline">M = \mathcal{O}_q(SL_n)</code> and <code class="language-math math-inline">\sigma = \theta</code>. The fixed elements form a <code class="language-math math-inline">k</code>-algebra, and by item 1 the coproduct, the counit and the antipode restrict to it. The axioms of a Hopf algebra are identities between restricted maps.</p>
+<p><strong>Item 3.</strong> The map <code class="language-math math-inline">v \mapsto (\overline{v_{i'}})_i</code> is an involution of <code class="language-math math-inline">k_q^n</code> of the kind above, with fixed elements <code class="language-math math-inline">L_n</code>. It sends the basis vector <code class="language-math math-inline">e_j</code> to <code class="language-math math-inline">e_{j'}</code>, and the coaction sends <code class="language-math math-inline">e_j</code> to <code class="language-math math-inline">\sum_i e_i \otimes x_{ij}</code>, so the two commute and the coaction restricts. A vector of <code class="language-math math-inline">L_2</code> is <code class="language-math math-inline">(x, \bar x)</code> with <code class="language-math math-inline">x \in k_q</code> arbitrary. A vector of <code class="language-math math-inline">L_3</code> is <code class="language-math math-inline">(x, a, \bar x)</code> with <code class="language-math math-inline">a = \bar a</code>, which means <code class="language-math math-inline">a \in k</code>.</p>
+<p><strong>Item 4.</strong> From <code class="language-math math-inline">q - q^{-1} = q\,(1 - q^{-1})(1 + q^{-1})</code> the element <code class="language-math math-inline">1 - q^{-1}</code> is a unit. Conjugating the sum and reversing the letters of <code class="language-math math-inline">w</code> turns <code class="language-math math-inline">(-q)^{\ell(w)}</code> into <code class="language-math math-inline">(-q)^{\ell(w) - N}</code>, so the sum on vectors of <code class="language-math math-inline">L_n</code> is multiplied by <code class="language-math math-inline">(-q)^{-N}</code> under bar. On the other side, <code class="language-math math-inline">\overline{1 - q^{-1}} = 1 - q = -q\,(1 - q^{-1})</code>, so <code class="language-math math-inline">(1 - q^{-1})^N</code> is multiplied by <code class="language-math math-inline">(-q)^N</code>. The product is fixed by bar and lies in <code class="language-math math-inline">k</code>.</p>
+<p><strong>Item 6.</strong> Here <code class="language-math math-inline">\delta + 2</code> is a unit, with inverse <code class="language-math math-inline">(\delta - 2)(\delta^2 - 4)^{-1}</code>, so <code class="language-math math-inline">E</code> has a dual element and the Hopf algebra <code class="language-math math-inline">H</code> that preserves both exists over <code class="language-math math-inline">k</code>. Let <code class="language-math math-inline">B</code> be an algebra over <code class="language-math math-inline">k_q</code>. A <code class="language-math math-inline">k</code>-linear map <code class="language-math math-inline">k_q \to k_q \otimes_k B</code> is the same as a <code class="language-math math-inline">2 \times 2</code> array over <code class="language-math math-inline">B</code>, in the coordinates <code class="language-math math-inline">(\bar x, x)</code> of the strand. In these coordinates <code class="language-math math-inline">E</code> is a unit times the standard form, by item 3 of the <a href="../../../../../en/meqou-foundations/#prop:vacuum-ring-strand">proposition on the strand of degree two</a>; the factor <code class="language-math math-inline">(1 + q)/(q - q^{-1})</code> is a unit because <code class="language-math math-inline">(1 + q)(1 + q^{-1}) = \delta + 2</code>. Preserving the standard form and its dual element amounts to eight equations for the entries of the array, and these are equivalent to the relations of <code class="language-math math-inline">\mathcal{O}_q(SL_2)</code>. So <code class="language-math math-inline">k_q \otimes_k H</code> and <code class="language-math math-inline">\mathcal{O}_q(SL_2)</code> have the same universal property, and the map between them is an isomorphism.</p>
+<p>The coaction of item 3 on <code class="language-math math-inline">L_2 \cong k_q</code> preserves <code class="language-math math-inline">E</code>, because it does so over <code class="language-math math-inline">k_q</code> and <code class="language-math math-inline">\mathcal{O}_\delta(SL_2)</code> embeds in <code class="language-math math-inline">\mathcal{O}_q(SL_2)</code>. This gives a map of bialgebras <code class="language-math math-inline">\varphi \colon H \to \mathcal{O}_\delta(SL_2)</code>, and <code class="language-math math-inline">k_q \otimes \varphi</code> is the isomorphism just found. Then <code class="language-math math-inline">\varphi</code> is injective, as <code class="language-math math-inline">H</code> embeds in <code class="language-math math-inline">k_q \otimes_k H</code>. It is surjective: a fixed element <code class="language-math math-inline">b</code> is the image of <code class="language-math math-inline">1 \otimes h_0 + q \otimes h_1</code>, so <code class="language-math math-inline">b = \varphi(h_0) + q\,\varphi(h_1)</code>, and uniqueness of the splitting gives <code class="language-math math-inline">b = \varphi(h_0)</code>. Adjoining the root and using item 2 gives the second claim.</p>
+<p>For the last claim, if <code class="language-math math-inline">E</code> is replaced by <code class="language-math math-inline">uE</code> then its dual element is replaced by <code class="language-math math-inline">u^{-1}</code> times itself. A map preserves the new pair exactly when it preserves the old one, so the two universal bialgebras are isomorphic.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-quantum-sl-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-quantum-sl-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:vacuum-ring-quantum-sl</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: quantum $SL_n$ over the vacuum ring</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-vacuum-ring-quantum-sl</li><li>papers/meqou-foundations/blocks/prop-vacuum-ring-strand</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>leanRef</dt><dd>qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_quantum_sl_every_item</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>vacuum-ring-quantum-sl-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

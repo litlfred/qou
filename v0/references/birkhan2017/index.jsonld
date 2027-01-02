@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/birkhan2017",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Electric Dipole Polarizability of 48Ca and Implications for the Neutron Skin",
+  "dcterms:creator": [
+    "Birkhan, J.",
+    "Miorelli, M.",
+    "Bacca, S.",
+    "Bassauer, S.",
+    "Bertulani, C. A.",
+    "Hagen, G.",
+    "Matsubara, H.",
+    "von Neumann-Cosel, P."
+  ],
+  "dcterms:issued": "2017",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "118",
+  "bibo:issue": "25",
+  "bibo:pages": "252501",
+  "bibo:doi": "10.1103/physrevlett.118.252501"
+}

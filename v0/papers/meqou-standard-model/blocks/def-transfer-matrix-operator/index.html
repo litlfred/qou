@@ -23,6 +23,9 @@
   "label": "def:transfer-matrix-operator",
   "kind": "definition",
   "title": "Transfer Matrix Operator for Nuclear Braid Interactions",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-transfer-matrix-operator"
+  ],
   "tags": [
     "transfer-matrix",
     "operator",
@@ -74,29 +77,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/def-transfer-matrix-operator</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#def:transfer-matrix-operator">en/meqou-standard-model/#def:transfer-matrix-operator</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition 9.38</span> <strong>Transfer Matrix Operator for Nuclear Braid Interactions.</strong> Every particle interaction in the Descartes universe encodes as a <dfn class="defterm" id="term-transfer-matrix-operator">transfer matrix</dfn> <code class="language-math math-inline">T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])</code> acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in <code class="language-math math-inline">q</code>.</p>
-<p>Let <code class="language-math math-inline">K_1, K_2</code> be two building block knots meeting at a
-crossing in a braid word <code class="language-math math-inline">\beta \in B_n</code>.  The <strong>transfer
-matrix</strong> of the crossing is:</p>
-<pre><code class="language-math math-display">  T_{K_1, K_2}(q)
-  = 
-  \begin{pmatrix}
-    c(q - q^{-1}) + d &#x26; c \\
-    c &#x26; d
-  \end{pmatrix}</code></pre>
-<p>where the <strong><a class="refterm" href="../../../../../en/meqou-standard-model/#term-chebyshev-torus-coefficients">crossing coefficients</a></strong> <code class="language-math math-inline">(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2</code>
-are determined by the knot types:</p>
+<p><span class="fa-block-kind">Definition 10.33</span> <strong>Transfer Matrix Operator for Nuclear Braid Interactions.</strong> Every particle interaction in the Descartes universe encodes as a <dfn class="defterm" id="term-transfer-matrix-operator">transfer matrix</dfn> <code class="language-math math-inline">T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])</code> acting on the Gröbner--Shirshov ideal of the Iwahori--Hecke algebra, specializing the ring-first <a href="../../../../../en/meqou-foundations/index.html#def:hecke-transfer-matrix-operator">Hecke transfer matrix operator</a> <code class="language-math math-inline">T(h; c, d)</code> at <code class="language-math math-inline">h = q - q^{-1}</code> to knot-pair crossings.</p>
+<p>Let <code class="language-math math-inline">K_1, K_2</code> be two building-block knots meeting at a crossing in a braid word <code class="language-math math-inline">\beta \in B_n</code>. The knot-pair transfer matrix is <code class="language-math math-inline">T_{K_1, K_2}(q) := T(q - q^{-1}; c_{K_1, K_2}, d_{K_1, K_2})</code>, where the <strong><a class="refterm" href="../../../../../en/meqou-standard-model/#term-chebyshev-torus-coefficients">crossing coefficients</a></strong> <code class="language-math math-inline">(c_{K_1, K_2}, d_{K_1, K_2}) \in \mathbb{Z}[q^{\pm 1/2}]^2</code> are assigned from the knot types by</p>
 <pre><code class="language-math math-display">  c_{K_1, K_2}
-  = 
+  =
   \frac{J_{K_1}(q) \cdot J_{K_2}(q)}{J_{K_1 \# K_2}(q)},
   \qquad
   d_{K_1, K_2}
-  = 
-  -c \cdot \frac{q  s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)}</code></pre>
-<p>where <code class="language-math math-inline">J_K(q)</code> is the Jones polynomial of knot <code class="language-math math-inline">K</code> and
-<code class="language-math math-inline">s = q^{1/2} - q^{-1/2}</code> is the Skein amplitude.</p>
-<p>For the three nuclear crossing types (quarks as Borromean
-unknot components), this specializes to:</p>
+  =
+  -c_{K_1, K_2} \cdot \frac{q\,s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)},</code></pre>
+<p>with <code class="language-math math-inline">J_K(q)</code> the Jones polynomial of knot <code class="language-math math-inline">K</code> and <code class="language-math math-inline">s = q^{1/2} - q^{-1/2}</code> the Skein amplitude.</p>
+<p>For the three nuclear crossing types (quarks as Borromean unknot components), <code class="language-math math-inline">(T_+, T_-, T_0)</code> specializes to:</p>
 <table>
 <thead>
 <tr>
@@ -110,7 +101,7 @@ unknot components), this specializes to:</p>
 </thead>
 <tbody>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code></td>
+<td><code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code> (<code class="language-math math-inline">T_{pp} = T_+</code>)</td>
 <td><code class="language-math math-inline">u</code></td>
 <td><code class="language-math math-inline">u</code></td>
 <td><code class="language-math math-inline">1</code></td>
@@ -118,7 +109,7 @@ unknot components), this specializes to:</p>
 <td><code class="language-math math-inline">\sigma</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{n}</code>-<code class="language-math math-inline">\mathfrak{n}</code></td>
+<td><code class="language-math math-inline">\mathfrak{n}</code>-<code class="language-math math-inline">\mathfrak{n}</code> (<code class="language-math math-inline">T_{nn} = T_-</code>)</td>
 <td><code class="language-math math-inline">d</code></td>
 <td><code class="language-math math-inline">d</code></td>
 <td><code class="language-math math-inline">1</code></td>
@@ -126,7 +117,7 @@ unknot components), this specializes to:</p>
 <td><code class="language-math math-inline">\sigma^{-1}</code></td>
 </tr>
 <tr>
-<td>mixed</td>
+<td>mixed (<code class="language-math math-inline">T_{pn} = T_0</code>)</td>
 <td><code class="language-math math-inline">u</code></td>
 <td><code class="language-math math-inline">d</code></td>
 <td><code class="language-math math-inline">1</code></td>
@@ -145,6 +136,7 @@ unknot components), this specializes to:</p>
 <dt>label</dt><dd>def:transfer-matrix-operator</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Transfer Matrix Operator for Nuclear Braid Interactions</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-hecke-transfer-matrix-operator</dd>
 <dt>tags</dt><dd><ul><li>transfer-matrix</li><li>operator</li><li>hecke-algebra</li><li>groebner</li><li>hadron</li><li>knot</li><li>crossing</li><li>universal</li><li>interaction</li></ul></dd>
 <dt>defines</dt><dd>transfer-matrix-operator</dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.TransferMatrixOperator</dd>

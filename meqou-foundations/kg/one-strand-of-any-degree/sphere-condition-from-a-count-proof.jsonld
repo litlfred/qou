@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-sphere-condition-from-a-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sphere-condition-from-a-count",
+  "kind": "proof",
+  "title": "Proof that the number of regions is enough",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-sphere-condition-from-a-count"
+  ],
+  "text": "sphere-condition-from-a-count-proof.md",
+  "provenance": "authored"
+}

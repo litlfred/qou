@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:characters-and-weights</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-characters-and-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:characters-and-weights",
+  "kind": "proposition",
+  "title": "Characters and weights of charged strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-characters-and-weights"
+  ],
+  "cites": [
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "exterior-power",
+    "charge",
+    "character",
+    "weight"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqMat.characters_and_weights",
+  "text": "characters-and-weights.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-characters-and-weights/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:characters-and-weights</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-characters-and-weights</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:characters-and-weights">en/meqou-foundations/#prop:characters-and-weights</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.52</span> <strong>Characters and weights of charged strands.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q</code> a unit of <code class="language-math math-inline">R</code>.</em></p>
+<ol>
+<li><em>(Characters) Suppose <code class="language-math math-inline">q^2 - 1</code> is not a zero divisor. For every <code class="language-math math-inline">k \ge 1</code>, the algebra maps <code class="language-math math-inline">\mathcal{O}_q(SL_k) \to R</code> are the diagonal tuples <code class="language-math math-inline">(t_1, \dots, t_k)</code> with <code class="language-math math-inline">t_1 \cdots t_k = 1</code>, and convolution is the product of tuples. For <code class="language-math math-inline">k = 1</code> there is only one. For <code class="language-math math-inline">k \ge 2</code> and <code class="language-math math-inline">R \neq 0</code> the statement fails at <code class="language-math math-inline">q = 1</code> and at <code class="language-math math-inline">q = -1</code>.</em></li>
+<li><em>(Weights) The tuple <code class="language-math math-inline">t</code> acts on the fundamental comodule by <code class="language-math math-inline">e_a \mapsto t_a e_a</code>.</em></li>
+</ol>
+<p><em>For items 3 and 4, let <code class="language-math math-inline">Y_i</code>, for <code class="language-math math-inline">i = 1, \dots, r</code>, be the fundamental comodule of <code class="language-math math-inline">\mathcal{O}_{q_i}(SL_{k_i})</code> for a unit <code class="language-math math-inline">q_i</code> of <code class="language-math math-inline">R</code>, a strand of <a href="../../../../../en/meqou-foundations/#def:strand-degree">degree</a> <code class="language-math math-inline">k_i</code>. Let <code class="language-math math-inline">L</code> be a <a href="../../../../../en/meqou-foundations/#def:strand-degree">line</a>, and let <code class="language-math math-inline">x_1, \dots, x_r</code> be integers. A</em> weight <em>consists of integer exponents of <code class="language-math math-inline">t_1, \dots, t_{k_i}</code> for each <code class="language-math math-inline">i</code>, up to adding one number to all exponents of the same <code class="language-math math-inline">i</code>, together with an integer, the charge. The basis state <code class="language-math math-inline">a</code> of <code class="language-math math-inline">Y_i \otimes L^{\otimes x_i}</code> has the weight of <code class="language-math math-inline">t_a</code> and the charge <code class="language-math math-inline">x_i</code>. Assume that the exterior states of <code class="language-math math-inline">Y_1 \otimes L^{\otimes x_1} \oplus \dots \oplus Y_r \otimes L^{\otimes x_r}</code> have a basis indexed by the subsets of the <code class="language-math math-inline">k_1 + \dots + k_r</code> basis states, and that the weight of a subset is the sum of the weights of its elements. A state is even or odd as its subset has an even or an odd number of elements.</em></p>
+<ol start="3">
+<li><em>(Duality of weights) A subset with <code class="language-math math-inline">j_i</code> states of <code class="language-math math-inline">Y_i</code> has charge <code class="language-math math-inline">\sum x_i j_i</code>. Suppose <code class="language-math math-inline">x_i \neq 0</code> whenever <code class="language-math math-inline">k_i = 1</code>. Then the weights of the even states are, with multiplicity, the negatives of those of the odd states if and only if <code class="language-math math-inline">\sum k_i</code> is odd and <code class="language-math math-inline">\sum k_i x_i = 0</code>. If <code class="language-math math-inline">\sum k_i</code> is even and positive, the weights of the even states are, with multiplicity, their own negatives if and only if <code class="language-math math-inline">\sum k_i x_i = 0</code>, and the same holds for the odd states.</em></li>
+<li><em>(Empty and full) The empty state has weight zero. The full state has charge <code class="language-math math-inline">\sum k_i x_i</code> and no other weight. The two weights agree if and only if <code class="language-math math-inline">\sum k_i x_i = 0</code>.</em></li>
+</ol>
+<p><strong>The assumption.</strong> For two strands whose exterior powers exist and have duals, the exterior states <a href="../../../../../en/meqou-foundations/#prop:exterior-states-of-a-sum">split</a> into products of the exterior powers of each, so there the assumption is about one strand at a time. For more than two strands the splitting is part of the assumption. For one strand <code class="language-math math-inline">Y</code> of degree <code class="language-math math-inline">k</code>, let <code class="language-math math-inline">1 + q^2</code> be a unit and let <code class="language-math math-inline">z</code> be a unit with <code class="language-math math-inline">z^k q = 1</code>, which fixes the crossing. Then <code class="language-math math-inline">\Lambda^j Y</code> is free with a basis indexed by the subsets of <code class="language-math math-inline">j</code> basis states. That the weight of a subset is the sum of the weights of its elements remains part of the assumption.</p>
+<p>Weights that are negatives of each other, with multiplicity, are necessary for a duality of comodules. They are not claimed to be sufficient.</p>
+<p><strong>Reading.</strong> The definite states of a <a href="../../../../../en/meqou-foundations/#def:fundamental-object">fundamental strand</a> are labelled by its weights: the <code class="language-math math-inline">k</code> coordinate characters <code class="language-math math-inline">t \mapsto t_a</code> of the torus of tuples. These are characters of the symmetry of the strand. Nothing is claimed about characters of the aether, which has the same coalgebra and another product. A crossing of two strands keeps the total character; it need not keep the characters of the two strands apart.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/characters-and-weights.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/characters-and-weights.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:characters-and-weights</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Characters and weights of charged strands</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-foundations/blocks/def-fundamental-object</li><li>papers/meqou-foundations/blocks/def-exterior-states-of-a-sum</li><li>papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-characters-and-weights</dd>
+<dt>cites</dt><dd>references/klimyk-schmudgen1997</dd>
+<dt>tags</dt><dd><ul><li>exterior-power</li><li>charge</li><li>character</li><li>weight</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.OqMat.characters_and_weights</dd>
+<dt>text</dt><dd>characters-and-weights.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/def-hadron",
     "papers/meqou-standard-model/blocks/prop-pairwise-interaction-decomposition",
     "papers/meqou-standard-model/blocks/sec-particle-knot-notation",
+    "papers/meqou-foundations/blocks/def-bodies-by-turns",
     "papers/meqou-foundations/blocks/sec-knot-notation-convention"
   ],
   "tags": [

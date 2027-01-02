@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Clausen function $\\mathrm{Cl}_2$ as repo-internal Mathlib filler",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode"
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration",
   "cites": [

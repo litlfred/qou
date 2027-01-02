@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Thurston relaxation: SDP as a hyperbolic Newton solver</strong></p>
 <p>Once the two vortex cores merge inside a tubular neighbourhood <code class="language-math math-inline">U \subset M</code>, the operative geometry is the complement <code class="language-math math-inline">U \setminus K</code>. Thurston's hyperbolisation programme proves that, excluding a finite list of exceptions, <code class="language-math math-inline">U \setminus K</code> admits a complete finite-volume hyperbolic structure. A triangulation into ideal tetrahedra <code class="language-math math-inline">\Delta_{z_k}</code> and a system of <em>gluing equations</em> in the shape parameters <code class="language-math math-inline">z_k</code> encode this structure.</p>
-<p>The algebraic SDP solver of <a href="../../../../../en/meqou-standard-model/index.html#chap:nuclear-interactions">Nuclear Interactions and Binding</a> is the <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>-shadow of the hyperbolic-geometry calculation. This rests on three correspondences, which are asserted here, not established; no witness checks them:</p>
+<p>The algebraic SDP solver of <a href="../../../../../en/meqou-standard-model/index.html#chap:nuclear-interactions">Nuclear Interactions and Binding</a> is the <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>-shadow of the hyperbolic-geometry calculation. This rests on three correspondences, which are asserted here, not established; no witness checks them:</p>
 <ul>
 <li><strong>Constraints from poles.</strong> The roots of the <code class="language-math math-inline">q</code>-Pochhammer denominator <code class="language-math math-inline">\Phi_n(x; q) = \prod_{k=0}^{n-1}(1 - x q^k)^{-1}</code> seed the Frobenius positivity constraints in the SDP.</li>
 <li><strong>Newton iteration on the gluing equations.</strong> The Newton solver for Thurston's gluing equations (e.g. SnapPy) converges to the shape parameters <code class="language-math math-inline">z_k</code> realising the complete hyperbolic structure. The poles are real, so <a href="../../../../../en/meqou-standard-model/index.html#prop:q-product-zeros-not-cusps">they are not shape parameters</a>, and they do not express completeness of a cusp. The SDP and the gluing solver are expected to be different <em>evaluations</em> of one categorical object.</li>
@@ -70,6 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 </ul>
 <p>In short: <strong>two knots settle into the lowest-energy operator because that operator is the unique fixed point of Newton iteration on the Thurston gluing equations, and that fixed point is the Archimedean realisation of the SDP optimum</strong>.</p>
 <p>The next remark details why this functions as the "hyperbolic relaxation" picture, mapping SDP dual variables to thimble depths.</p>
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/thurston-relaxation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/thurston-relaxation.md</a>.</p>

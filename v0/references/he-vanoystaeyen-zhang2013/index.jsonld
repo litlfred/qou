@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/he-vanoystaeyen-zhang2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Skew polynomial algebras with coefficients in Koszul Artin-Schelter regular algebras",
+  "dcterms:creator": [
+    "He, Ji-Wei",
+    "Van Oystaeyen, Fred",
+    "Zhang, Yinhuo"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "dcterms:identifier": "https://arxiv.org/abs/1304.3799"
+}

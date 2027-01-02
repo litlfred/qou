@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:hecke-basis-for-every-coxeter-group</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-basis-for-every-coxeter-group",
+  "kind": "proposition",
+  "title": "The standard basis of the Hecke algebra of every Coxeter group",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis",
+    "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/iwahori1964",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "coxeter-group",
+    "standard-basis"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.Generic.linearIndependent_Tw",
+  "text": "hecke-basis-for-every-coxeter-group.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:hecke-basis-for-every-coxeter-group</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-hecke-basis-for-every-coxeter-group</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:hecke-basis-for-every-coxeter-group">en/meqou-foundations/#prop:hecke-basis-for-every-coxeter-group</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.37</span> <strong>The standard basis of the Hecke algebra of every Coxeter group.</strong> Let <code class="language-math math-inline">(W, S)</code> be a Coxeter group, finite or infinite, with <code class="language-math math-inline">m(s, t)</code> the order of <code class="language-math math-inline">st</code>. Let <code class="language-math math-inline">\ell(w)</code> be the least number of generators in a word for <code class="language-math math-inline">w</code>; a word of that length is <em>reduced</em>. Let <code class="language-math math-inline">R</code> be a commutative ring. For each <code class="language-math math-inline">s \in S</code> let <code class="language-math math-inline">a_s, b_s \in R</code>, with <code class="language-math math-inline">a_s = a_t</code> and <code class="language-math math-inline">b_s = b_t</code> when <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> are conjugate in <code class="language-math math-inline">W</code>. Let <code class="language-math math-inline">H</code> be the <code class="language-math math-inline">R</code>-algebra with generators <code class="language-math math-inline">T_s</code>, <code class="language-math math-inline">s \in S</code>, and relations</p>
+<pre><code class="language-math math-display">  T_s^2 = a_s T_s + b_s , \qquad
+  \underbrace{T_s T_t T_s \cdots}_{m(s,t)} = \underbrace{T_t T_s T_t \cdots}_{m(s,t)} \quad (s \ne t,\ m(s, t) &#x3C; \infty) .</code></pre>
+<ol>
+<li><em>The product <code class="language-math math-inline">T_w = T_{s_1} \cdots T_{s_k}</code> is the same for every reduced word <code class="language-math math-inline">s_1 \cdots s_k</code> of <code class="language-math math-inline">w</code>.</em></li>
+<li><em>For <code class="language-math math-inline">w \in W</code> and <code class="language-math math-inline">s \in S</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  T_w\,T_s =
+  \begin{cases}
+    T_{ws} &#x26; \text{if } \ell(ws) > \ell(w), \\
+    a_s\,T_w + b_s\,T_{ws} &#x26; \text{if } \ell(ws) &#x3C; \ell(w).
+  \end{cases}</code></pre>
+<ol start="3">
+<li><em>The elements <code class="language-math math-inline">T_w</code>, <code class="language-math math-inline">w \in W</code>, are a basis of the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">H</code>.</em></li>
+</ol>
+<p>Nothing else is assumed about the parameters. They need not be units. For <code class="language-math math-inline">a_s = q - 1</code> and <code class="language-math math-inline">b_s = q</code> the quadratic relation is <code class="language-math math-inline">(T_s - q)(T_s + 1) = 0</code>.</p>
+<p>For the symmetric group this is the <a href="../../../../../en/meqou-foundations/#prop:hecke-standard-basis">standard basis</a>. The general case covers the other finite reflection groups, and the affine groups, where <code class="language-math math-inline">H</code> has infinite rank if <code class="language-math math-inline">R \ne 0</code>. For the group of type <code class="language-math math-inline">B</code> it allows two independent parameters, one for the last generator and one for the others. This is the algebra of braids around a pole.</p>
+<p>The theorem is classical. For finite Weyl groups the algebra is Iwahori's <span class="cite" data-keys="iwahori1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>, and the general theorem is in <span class="cite" data-keys="humphreys1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>, \S 7.1--7.3]</span> and <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>.</p>
+<p><em>Example.</em> Let <code class="language-math math-inline">W</code> be the infinite dihedral group, with <code class="language-math math-inline">S = \{s, t\}</code> and no relation between <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>. Then <code class="language-math math-inline">H</code> is the algebra with two generators and only the two quadratic relations. Its basis consists of <code class="language-math math-inline">1</code> and the alternating words <code class="language-math math-inline">T_sT_tT_s\cdots</code> and <code class="language-math math-inline">T_tT_sT_t\cdots</code> of every length.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-basis-for-every-coxeter-group.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-basis-for-every-coxeter-group.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:hecke-basis-for-every-coxeter-group</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The standard basis of the Hecke algebra of every Coxeter group</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-hecke-standard-basis</li><li>papers/meqou-foundations/blocks/prop-coxeter-strong-exchange</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-hecke-basis-for-every-coxeter-group</dd>
+<dt>cites</dt><dd><ul><li>references/humphreys1990</li><li>references/iwahori1964</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>coxeter-group</li><li>standard-basis</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.IwahoriHecke.Generic.linearIndependent_Tw</dd>
+<dt>text</dt><dd>hecke-basis-for-every-coxeter-group.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

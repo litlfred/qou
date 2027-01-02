@@ -25,7 +25,7 @@
   "title": "Proof of the cancellation in the ratio of parent and daughter Markov traces",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-trace-ratio-observable",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "text": "trace-ratio-observable-proof.md",
   "provenance": "authored"
@@ -63,7 +63,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:trace-ratio-observable">en/meqou-standard-model/#prf:trace-ratio-observable</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>of the cancellation in the ratio of parent and daughter Markov traces.</strong> The trace factorises into one volume per generator, so the question is which volumes the decay changes. The answer follows from locality: a volume sees only its own nucleon and the later ones.</p>
-<p><strong>Why a ratio.</strong> By the <a href="../../../../../en/meqou-standard-model/#thm:markov-trace-factorization">factorisation theorem</a>, the Markov trace of a nuclear braid is a product of <code class="language-math math-inline">A - 1</code> generator volumes <code class="language-math math-inline">\hat{V}_i = z\,a_i + b_i</code>, so it grows exponentially with <code class="language-math math-inline">A</code>. Parent and daughter have the same <code class="language-math math-inline">A</code> and share most of their crossings, so most of that growth is common to both. The ratio of the two traces removes the part of the nucleus that the transition leaves alone. For parent <code class="language-math math-inline">\mathcal{N}(Z, N)</code> and daughter <code class="language-math math-inline">\mathcal{N}(Z+1, N-1)</code> the factorisation gives</p>
+<p><strong>Why a ratio.</strong> By the <a href="../../../../../en/meqou-foundations/index.html#thm:markov-trace-generator-ordered-factorisation">factorisation theorem</a>, the Markov trace of a nuclear braid is a product of <code class="language-math math-inline">A - 1</code> generator volumes <code class="language-math math-inline">\hat{V}_i = z\,a_i + b_i</code>, so it grows exponentially with <code class="language-math math-inline">A</code>. Parent and daughter have the same <code class="language-math math-inline">A</code> and share most of their crossings, so most of that growth is common to both. The ratio of the two traces removes the part of the nucleus that the transition leaves alone. For parent <code class="language-math math-inline">\mathcal{N}(Z, N)</code> and daughter <code class="language-math math-inline">\mathcal{N}(Z+1, N-1)</code> the factorisation gives</p>
 <pre><code class="language-math math-display">  \frac{\mathrm{tr}(\mathcal{N}(Z, N))}{\mathrm{tr}(\mathcal{N}(Z+1, N-1))}
   = \prod_{i=0}^{A-2}\frac{\hat{V}_i^{\mathrm{par}}}{\hat{V}_i^{\mathrm{dau}}}.</code></pre>
 <p><strong>Which factors cancel.</strong> The volume <code class="language-math math-inline">\hat{V}_i</code> at generator <code class="language-math math-inline">\sigma_i</code> is built from the crossings of nucleon <code class="language-math math-inline">i</code> with the later nucleons <code class="language-math math-inline">j > i</code>, and each crossing coefficient depends only on the types of the two nucleons involved. The decay changes the type of nucleon <code class="language-math math-inline">p</code> alone. For <code class="language-math math-inline">i > p</code>, neither nucleon <code class="language-math math-inline">i</code> nor any later nucleon <code class="language-math math-inline">j > i</code> changes type, so every crossing entering <code class="language-math math-inline">\hat{V}_i</code> is the same in parent and daughter, and <code class="language-math math-inline">\hat{V}_i^{\mathrm{par}} = \hat{V}_i^{\mathrm{dau}}</code>. For <code class="language-math math-inline">i \leq p</code> the list of later nucleons includes nucleon <code class="language-math math-inline">p</code> (or is headed by it when <code class="language-math math-inline">i = p</code>), so these volumes can change. The product therefore reduces to</p>
@@ -80,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:trace-ratio-observable</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the cancellation in the ratio of parent and daughter Markov traces</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-trace-ratio-observable</li><li>papers/meqou-standard-model/blocks/thm-markov-trace-factorization</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-trace-ratio-observable</li><li>papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation</li></ul></dd>
 <dt>text</dt><dd>trace-ratio-observable-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

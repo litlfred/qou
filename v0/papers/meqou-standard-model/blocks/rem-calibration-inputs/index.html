@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-calibration-inputs</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:calibration-inputs">en/meqou-standard-model/#rem:calibration-inputs</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 9.16</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires three calibration inputs from experiment, denoted <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code>: the leptonic mass scale <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>), the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">\mathrm{Cal}_q</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the dimensionless ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> (which pins <code class="language-math math-inline">q_0</code>; the alternative pin <code class="language-math math-inline">m_\mu/m_e</code> is on hold), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/meqou-standard-model/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
+<p><span class="fa-block-kind">Remark 10.14</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires three calibration inputs from experiment, denoted <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code>: the leptonic mass scale <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>), the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">\mathrm{Cal}_q</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the dimensionless ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> (which pins <code class="language-math math-inline">q_0</code>; the alternative pin <code class="language-math math-inline">m_\mu/m_e</code> is on hold), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/meqou-standard-model/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
 <p><strong>The three inputs</strong></p>
 <table>
 <thead>
@@ -144,11 +144,12 @@ The dimensional factor <code class="language-math math-inline">1/\hbar_q^2</code
 The canonical operator-valued form replaces it with the
 Wedderburn-graded expansion. The Skein form closes <code class="language-math math-inline">m_\mu/m_e = 206.77</code> because it evaluates the Kashaev <code class="language-math math-inline">q \to 1</code> limit (the hyperbolic volume <code class="language-math math-inline">\mathrm{Vol}(4_1)</code>), dressed by the scalar <code class="language-math math-inline">1/\hbar_q^2</code>. The lepton-sector factor <code class="language-math math-inline">\xi_\ell(q)</code> that replaces <code class="language-math math-inline">1/\hbar_q^2</code> remains open.</p>
 </blockquote>
-<p>The second input sets the <strong>leptonic mass scale</strong>, the
+<p>The <code class="language-math math-inline">\mathrm{Cal}_e</code> input (<code class="language-math math-inline">m_e</code>, listed first in the table above) sets the <strong>leptonic mass scale</strong>, the
 conversion from dimensionless natural units to MeV.  The
-electron is the natural choice: it is the simplest charged
-lepton, its mass is the most precisely measured particle mass
-in the Standard Model, and its brane tower is fully computable
+electron is a natural anchor: it is the lightest charged
+lepton, its mass in MeV is known to <code class="language-math math-inline">3.1 \times 10^{-10}</code> relative
+uncertainty (at the CODATA 2022 eV-conversion limit shared with the
+proton mass in MeV <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>), and its brane tower is computable
 from <code class="language-math math-inline">q_0</code> alone:</p>
 <pre><code class="language-math math-display">  m_e(\text{natural})
   =
@@ -157,10 +158,10 @@ from <code class="language-math math-inline">q_0</code> alone:</p>
 <p>where <code class="language-math math-inline">\mathrm{Li}_2(q^{-2}) = \sum_{n=1}^{\infty} q^{-2n}/n^2</code>
 converges in <code class="language-math math-inline">\sim 20</code> terms.  The conversion factor is then
 <code class="language-math math-inline">m_e(\text{MeV}) / m_e(\text{natural}) \approx 4.57 \times 10^{-3}</code> MeV.</p>
-<p><strong><code class="language-math math-inline">\mathrm{Cal}_q</code> realization — the hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> and
+<p><strong><code class="language-math math-inline">\mathrm{Cal}_q</code> realization: the hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> and
 the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> cross-check.</strong> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code> proper is the meson scale
 <code class="language-math math-inline">m_\pi</code>; see below.) Under Convention U-1 (<a href="../../../../../en/meqou-standard-model/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>), the leptonic inputs (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">q_0</code>) define a
-candidate backup hadronic scale in two forms — the order-zero value
+candidate backup hadronic scale in two forms: the order-zero value
 <code class="language-math math-inline">\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186</code> MeV and the tower-summed
 <code class="language-math math-inline">\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2)
 \approx 4.228</code> MeV (<a href="../../../../../en/meqou-standard-model/#rem:beta-decay-energy-scale">beta-decay energy scale</a>). The free neutron <code class="language-math math-inline">\beta</code>-decay Q-value
@@ -173,7 +174,7 @@ provides a cross-check ratio for <code class="language-math math-inline">\mathfr
   \approx  7.364 \text{ MeV},</code></pre>
 <p>where <code class="language-math math-inline">\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})</code> is the convention-D Markov trace of the
 neutron–proton difference (<a href="../../../../../en/meqou-standard-model/#prop:deuteron-binding-dressing-proton-net">in characters</a>).
-The free neutron is the simplest hadronic decay — one
+The free neutron is the simplest hadronic decay: one
 crossing change (<code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code>) inside
 one nucleon, no nuclear environment. Once <code class="language-math math-inline">\mathfrak{E}_0</code> is chosen under Convention U-1, every <code class="language-math math-inline">\mathfrak{E}_0</code>-scaled decay amplitude is determined without introducing a fourth empirical parameter.</p>
 <p><strong><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cross-check gap.</strong>
@@ -218,7 +219,7 @@ constant <code class="language-math math-inline">\hbar</code> in the Standard Mo
 <code class="language-math math-inline">m_\pi</code>).</strong>  The brane tower converts the single-level Hecke
 algebra to full particle masses, but the meson sector carries an
 orthogonal class (<code class="language-math math-inline">\mathrm{Vol}(\mathrm{Hopf})=0</code>)
-independent of <code class="language-math math-inline">(m_e, q_0)</code> — the charged-pion mass <code class="language-math math-inline">m_\pi</code> fixes
+independent of <code class="language-math math-inline">(m_e, q_0)</code>, and the charged-pion mass <code class="language-math math-inline">m_\pi</code> fixes
 it (SDP-validated). The hadronic <code class="language-math math-inline">\beta</code>-decay scale <code class="language-math math-inline">\mathfrak{E}_0</code>
 (backup to the Convention U-1 class unit <code class="language-math math-inline">m_e/f</code>) is built from
 <code class="language-math math-inline">(m_e, q_0)</code> with zero new empirical inputs and cross-checked by
@@ -256,7 +257,7 @@ orthogonality.</li>
 <p><strong>From <code class="language-math math-inline">q_0</code> + <code class="language-math math-inline">m_e</code> (in MeV):</strong></p>
 <ul>
 <li>Muon mass: <code class="language-math math-inline">m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2</code>
-(<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:estimate-status-conditional">conditional</a> on the <a href="../../../../../en/meqou-empirics/index.html#conj:muon-lepton-relation">lepton relation</a>; at the proton pin it is
+(<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:estimate-status-selected">selected</a>, by the choice in the <a href="../../../../../en/meqou-empirics/index.html#def:muon-lepton-relation">lepton relation</a>; at the proton pin it is
 <code class="language-math math-inline">211</code> ppb above the measured value)</li>
 <li>Proton mass: not a prediction, since <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> is the <code class="language-math math-inline">\mathrm{Cal}_q</code> input; the Skein pair
 formula with dressed quark masses would be a cross-check (tractable computation)</li>

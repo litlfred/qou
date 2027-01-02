@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/baker-norine2007",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Riemann–Roch and Abel–Jacobi theory on a finite graph",
+  "dcterms:creator": [
+    "Baker, Matthew",
+    "Norine, Serguei"
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "Advances in Mathematics",
+  "bibo:volume": "215",
+  "bibo:issue": "2",
+  "bibo:pages": "766-788",
+  "bibo:doi": "10.1016/j.aim.2007.04.012"
+}

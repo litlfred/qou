@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:hecke-single-generator-polynomial-reduction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-single-generator-polynomial-reduction",
+  "kind": "proposition",
+  "title": "Division-free Cayley--Hamilton reduction of single-generator Hecke products",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-single-generator-polynomial-reduction"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "cayley-hamilton",
+    "polynomial-reduction"
+  ],
+  "leanRef": "qou:QOU.Braiding.hecke_gen_poly_reduction",
+  "text": "hecke-single-generator-polynomial-reduction.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:hecke-single-generator-polynomial-reduction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:hecke-single-generator-polynomial-reduction">en/meqou-foundations/#prop:hecke-single-generator-polynomial-reduction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Division-free Cayley--Hamilton reduction of single-generator Hecke products.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">A</code> an associative <code class="language-math math-inline">R</code>-algebra, and <code class="language-math math-inline">\sigma \in A</code> an element satisfying the Hecke quadratic relation <code class="language-math math-inline">\sigma^2 = h\,\sigma + 1</code> for some <code class="language-math math-inline">h \in R</code> (such as a Hecke generator <code class="language-math math-inline">\sigma_i</code> with <code class="language-math math-inline">h = q - q^{-1}</code>). For any finite list of scalars <code class="language-math math-inline">d_1, \dots, d_r \in R</code>, the product collapses to an <code class="language-math math-inline">R</code>-linear combination of <code class="language-math math-inline">\sigma</code> and <code class="language-math math-inline">1</code>,</em></p>
+<pre><code class="language-math math-display">  \prod_{j=1}^{r} (\sigma + d_j\,1) = \alpha\,\sigma + \beta\,1,</code></pre>
+<p><em>where <code class="language-math math-inline">(\alpha, \beta) \in R \times R</code> is computed by the division-free recursion</em></p>
+<pre><code class="language-math math-display">  (\alpha, \beta)_{\varnothing} = (0, 1),
+  \qquad
+  (\alpha, \beta)_{d :: \mathrm{ds}} = \bigl(\alpha'(h + d) + \beta',\; \alpha' + \beta' d\bigr),</code></pre>
+<p><em>with <code class="language-math math-inline">(\alpha', \beta')</code> the pair for the tail <code class="language-math math-inline">\mathrm{ds}</code>.</em></p>
+<p>The recursion is purely ring-theoretic and holds over any commutative ring <code class="language-math math-inline">R</code> with no invertibility hypothesis. In a seminormal representation, whenever a braid word has a monotone generator sequence (never revisiting a generator), each per-generator factor reduces to <code class="language-math math-inline">\alpha_g \sigma_g + \beta_g 1</code>, so the character factorises as a sum over Bratteli chains of local diagonal factors <code class="language-math math-inline">\alpha_g D(\delta'_g) + \beta_g</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-single-generator-polynomial-reduction.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-single-generator-polynomial-reduction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:hecke-single-generator-polynomial-reduction</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Division-free Cayley--Hamilton reduction of single-generator Hecke products</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-hecke-normal-form</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-hecke-single-generator-polynomial-reduction</dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>cayley-hamilton</li><li>polynomial-reduction</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Braiding.hecke_gen_poly_reduction</dd>
+<dt>text</dt><dd>hecke-single-generator-polynomial-reduction.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

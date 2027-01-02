@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/babu-mohapatra1989",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Is there a connection between quantization of electric charge and a Majorana neutrino?",
+  "dcterms:creator": [
+    "Babu, K. S.",
+    "Mohapatra, R. N."
+  ],
+  "dcterms:issued": "1989",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "63",
+  "bibo:issue": "9",
+  "bibo:pages": "938-941",
+  "bibo:doi": "10.1103/physrevlett.63.938"
+}

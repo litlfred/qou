@@ -15,7 +15,7 @@
   "title": "Proof that the complement of the Borromean rings is two regular ideal octahedra",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-borromean-complement",
-    "papers/meqou-standard-model/blocks/prop-borromean-octahedral-tiling",
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "borromean-complement-proof.md",

@@ -25,7 +25,7 @@
   "title": "Causal writhe well-foundedness, homogeneous Lawvere cuts, and finite-birthday Tarski decidability",
   "uses": [
     "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
-    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth",
+    "papers/meqou-foundations/blocks/prop-ordered-field-tarski-sign-depth",
     "papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts"
   ],
   "cites": [
@@ -46,18 +46,54 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-causal-writhe-and-tarski-decidability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:causal-writhe-and-tarski-decidability</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-causal-writhe-and-tarski-decidability</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:causal-writhe-and-tarski-decidability">en/speculative-open-problems/#rem:causal-writhe-and-tarski-decidability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 1.1</span> <strong>Causal writhe well-foundedness, homogeneous Lawvere cuts, and finite-birthday Tarski decidability.</strong> Two algebraic properties keep every finite stage of a quantum observable universe free of causal paradoxes and undecidable real-algebraic predicates:</p>
+<ol>
+<li><strong>Braid writhe forbids closed causal and self-referential loops (<a href="../../../../../en/meqou-foundations/index.html#rem:no-goedel-closed-chains">no closed causal chains</a>).</strong> In a symmetric monoidal category where the braiding satisfies <code class="language-math math-inline">c^2 = \mathrm{id}</code>, two swaps form a closed <code class="language-math math-inline">2</code>-cycle. By contrast, in the non-symmetric braid group <code class="language-math math-inline">B_n</code> at <code class="language-math math-inline">q(x) > 1</code>, the writhe homomorphism <code class="language-math math-inline">w \colon B_n \to \mathbb{Z}</code> strictly increments on every positive crossing tick, inducing a well-founded strict partial order on forward causal histories. No forward tick chain can close into a loop within a fixed stage.</li>
+<li><strong>Homogeneous Lawvere cuts and finite-birthday Tarski decidability (<a href="../../../../../en/meqou-foundations/index.html#prop:ordered-field-tarski-sign-depth">Tarski sign decision depth</a>, <a href="../../../../../en/meqou-annexes/index.html#thm:staged-surreal-lawvere-cuts">staged surreal Lawvere cuts</a>).</strong> Over any real-closed or located ordered ring, unquotiented homogeneous Lawvere cuts <code class="language-math math-inline">(L, U)</code> retain exact infinitesimal scale separation—distinguishing <code class="language-math math-inline">x</code> from <code class="language-math math-inline">x + \varepsilon</code> prior to the classical Eudoxus <code class="language-math math-inline">O(1)</code> slope quotient that collapses <code class="language-math math-inline">\varepsilon \mapsto 0</code>—and Sturm--Tarski quantifier elimination <span class="cite" data-keys="tarski1951">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tarski1951/">Tarski 1951</a>]</span> decides the sign of any real polynomial system of bounded degree and variable count within an explicit finite surreal birthday <span class="cite" data-keys="conway1976 gonshor1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span>, with zero coevaluation obstruction.</li>
+</ol>
+<p>Consequently, no Gödel or Turing obstruction arises inside bounded real-algebraic sign evaluation or at a fixed finite truncation stage <code class="language-math math-inline">N</code>. Undecidability and open analytic walls enter exclusively when a question quantifies over an <em>unbounded</em> discrete ring or braid orbit (<code class="language-math math-inline">\mathbb{Z}</code>, <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>, or <code class="language-math math-inline">\bigcup_n B_n</code> as <code class="language-math math-inline">N \to \infty</code>), where Matiyasevich--Robinson--Davis integer encoding and Turing halting become expressible.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/introduction/causal-writhe-and-tarski-decidability.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/introduction/causal-writhe-and-tarski-decidability.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:causal-writhe-and-tarski-decidability</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Causal writhe well-foundedness, homogeneous Lawvere cuts, and finite-birthday Tarski decidability</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/rem-no-goedel-closed-chains</li><li>papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth</li><li>papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/rem-no-goedel-closed-chains</li><li>papers/meqou-foundations/blocks/prop-ordered-field-tarski-sign-depth</li><li>papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/conway1976</li><li>references/gonshor1986</li><li>references/tarski1951</li></ul></dd>
 <dt>tags</dt><dd><ul><li>causal-order</li><li>writhe</li><li>tarski-decidability</li><li>lawvere-cuts</li><li>surreal-birthday</li><li>rung-0</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Core.NoClosedCausalChains</dd>

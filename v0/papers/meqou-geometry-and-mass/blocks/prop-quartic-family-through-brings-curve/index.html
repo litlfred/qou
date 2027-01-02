@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quartic-family-through-brings-curve</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quartic-family-through-brings-curve",
+  "kind": "proposition",
+  "title": "A family of curves through Bring's curve, from quartic polynomials",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve"
+  ],
+  "cites": [
+    "references/braden-disney-hogg-2022",
+    "references/riera-rodriguez-1992"
+  ],
+  "tags": [
+    "bring",
+    "elliptic-curve",
+    "family-of-curves",
+    "j-invariant"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringS4LegendreFamily.bring_jE",
+  "text": "quartic-family-through-brings-curve.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quartic-family-through-brings-curve</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:quartic-family-through-brings-curve">en/meqou-geometry-and-mass/#prop:quartic-family-through-brings-curve</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 3.145</span> <strong>A family of curves through Bring's curve, from quartic polynomials.</strong> Let <code class="language-math math-inline">k</code> be an algebraically closed field of characteristic <code class="language-math math-inline">0</code>. For <code class="language-math math-inline">p, q \in k</code> with <code class="language-math math-inline">q \ne 0</code> and <code class="language-math math-inline">27q^2 + 8p^3 \ne 0</code> let</p>
+<pre><code class="language-math math-display">  f(t) = t^4 + pt^2 + qt ,</code></pre>
+<p>and let <code class="language-math math-inline">C_{p,q}</code> be the curve whose function field is generated over <code class="language-math math-inline">k(x)</code> by the four roots <code class="language-math math-inline">a, b, c, d</code> of <code class="language-math math-inline">f(t) = x</code>. In this block <code class="language-math math-inline">q</code> is a coefficient and not the deformation parameter.</p>
+<p><em>(a) The symmetric group <code class="language-math math-inline">S_4</code> acts on <code class="language-math math-inline">C_{p,q}</code>, and <code class="language-math math-inline">C_{p,q}</code> has genus <code class="language-math math-inline">4</code>.</em> <a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's curve</a> <em>is the member <code class="language-math math-inline">(p, q) = (\tfrac58, \tfrac58)</code>. For <code class="language-math math-inline">s \ne 0</code> the pairs <code class="language-math math-inline">(p, q)</code> and <code class="language-math math-inline">(s^2p, s^3q)</code> give the same curve, so this is a family with one parameter.</em></p>
+<p><em>(b) The quotients of <code class="language-math math-inline">C_{p,q}</code> by <code class="language-math math-inline">A_4</code> and by a cyclic subgroup <code class="language-math math-inline">C_4</code> are the elliptic curves</em></p>
+<pre><code class="language-math math-display">  E\colon\ y^2 = \operatorname{disc}_t\bigl(f(t) - x\bigr), \qquad F\colon\ \psi^2 = (\theta + p)^2(\theta - p) - 4q^2 ,</code></pre>
+<p><em>and their <code class="language-math math-inline">j</code>-invariants are</em></p>
+<pre><code class="language-math math-display">  j(E) = \frac{4096\,p^3(27q^2 - p^3)^3}{q^2(27q^2 + 8p^3)^3}, \qquad j(F) = \frac{-1024\,p^6}{q^2(27q^2 + 8p^3)} .</code></pre>
+<p><em>(c) For Bring's curve <code class="language-math math-inline">j(E) = \dfrac{5\cdot211^3}{2^{15}}</code> and <code class="language-math math-inline">j(F) = -\dfrac{25}{2}</code>.</em></p>
+<p><em>(d) The Jacobian of <code class="language-math math-inline">C_{p,q}</code> is isogenous to <code class="language-math math-inline">E \times F^3</code>. Fix <code class="language-math math-inline">p \ne 0</code> and let <code class="language-math math-inline">q</code> vary. Then <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> are not isogenous over an algebraic closure of <code class="language-math math-inline">k(q)</code>.</em></p>
+<p><em>(e) No such family keeps more of the symmetry of Bring's curve: a curve of genus <code class="language-math math-inline">4</code> with a faithful action of <code class="language-math math-inline">A_5</code> or <code class="language-math math-inline">S_5</code> does not vary in a family with that action.</em></p>
+<p><a href="../../../../../en/meqou-geometry-and-mass/#prop:bring-quotient-genus">The genera of the two quotients of Bring's curve</a> are in the paper. The values in (c) are those found by Harry W. Braden and Linden Disney-Hogg <span class="cite" data-keys="braden-disney-hogg-2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/braden-disney-hogg-2022/">Braden and Disney-Hogg 2024</a>]</span>. At Bring's curve the two elliptic curves are isogenous, and the Jacobian is isogenous to the fourth power of one curve <span class="cite" data-keys="riera-rodriguez-1992">[<a href="../../../../../en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span>, whose <a href="../../../../../en/meqou-geometry-and-mass/#thm:klein-and-bring-elliptic-quotient-j-invariants">model over the integers</a> is in the paper. Part (d) says that this does not hold along the whole family: for general <code class="language-math math-inline">q</code> only three of the four factors are isogenous to each other. It also holds at some other members, for example at <code class="language-math math-inline">p = 0</code>, where <code class="language-math math-inline">j(E) = j(F) = 0</code>.</p>
+<p><em>The ends of the family.</em> Fix <code class="language-math math-inline">p \ne 0</code>. At <code class="language-math math-inline">q = 0</code> and at <code class="language-math math-inline">27q^2 + 8p^3 = 0</code> both <code class="language-math math-inline">j(E)</code> and <code class="language-math math-inline">j(F)</code> have a pole, so all four elliptic factors degenerate there. The number of factors that degenerate is the number of independent loops in the stable limit curve, by the facts used for <a href="../../../../../en/meqou-geometry-and-mass/#prop:brings-curve-modulo-primes">Bring's curve at a prime</a>. So the limit curve is made of rational curves that meet in points, with four independent loops.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quartic-family-through-brings-curve</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A family of curves through Bring's curve, from quartic polynomials</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-brings-surface</li><li>papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants</li><li>papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve</dd>
+<dt>cites</dt><dd><ul><li>references/braden-disney-hogg-2022</li><li>references/riera-rodriguez-1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bring</li><li>elliptic-curve</li><li>family-of-curves</li><li>j-invariant</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BringS4LegendreFamily.bring_jE</dd>
+<dt>text</dt><dd>quartic-family-through-brings-curve.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

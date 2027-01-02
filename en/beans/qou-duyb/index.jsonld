@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-duyb",
+  "dcterms:title": "GAP: are n turns of the clock transport by the categorical Dirac operator round a loop?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2027-01-02T16:13:27Z",
+  "dcterms:modified": "2027-01-02T16:13:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-duyb--gap-are-n-turns-of-the-clock-transport-by-the-cate.md"
+  },
+  "dcterms:description": "rem:wavefront-propagation moves a state with D_nabla; prop:clock-huygens runs the clock T^n on the parts of an object. No page or Lean file connects the two. Nothing was attempted beyond a text search of the pages. Next step: state the monodromy of D_nabla round one Reeb orbit on an object X and compare it with T_X. Open until proved or refuted."
+}

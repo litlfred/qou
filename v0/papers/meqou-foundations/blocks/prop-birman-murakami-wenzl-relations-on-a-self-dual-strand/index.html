@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:birman-murakami-wenzl-relations-on-a-self-dual-strand</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:birman-murakami-wenzl-relations-on-a-self-dual-strand",
+  "kind": "proposition",
+  "title": "The Birman–Murakami–Wenzl relations on a self-dual strand",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tl-relations-from-self-dual-strand",
+    "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-birman-murakami-wenzl-relations-on-a-self-dual-strand"
+  ],
+  "cites": [
+    "references/birmanwenzl1989",
+    "references/murakami1987",
+    "references/turaev1988",
+    "references/wenzl1990"
+  ],
+  "tags": [
+    "birman-murakami-wenzl",
+    "temperley-lieb",
+    "braiding",
+    "self-dual-object"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.isBMWRep_strand",
+  "text": "birman-murakami-wenzl-relations-on-a-self-dual-strand.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:birman-murakami-wenzl-relations-on-a-self-dual-strand</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:birman-murakami-wenzl-relations-on-a-self-dual-strand">en/meqou-foundations/#prop:birman-murakami-wenzl-relations-on-a-self-dual-strand</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.17</span> <strong>The Birman–Murakami–Wenzl relations on a self-dual strand.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring and <code class="language-math math-inline">V</code> an object of a braided monoidal category that is linear over <code class="language-math math-inline">K</code>, with a <code class="language-math math-inline">K</code>-bilinear tensor product. Let <code class="language-math math-inline">V</code> be its own dual: there are a cap <code class="language-math math-inline">\mathrm{ev} \colon V \otimes V \to \emptystrand</code> and a cup <code class="language-math math-inline">\mathrm{coev} \colon \emptystrand \to V \otimes V</code> that satisfy both <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identities</a>, with <code class="language-math math-inline">V^\vee = V</code>. Put <code class="language-math math-inline">e = \mathrm{coev} \circ \mathrm{ev}</code> and let <code class="language-math math-inline">\beta</code> be the braiding of <code class="language-math math-inline">V</code> with itself. Suppose that there are a unit <code class="language-math math-inline">r \in K</code> and <code class="language-math math-inline">z, \delta \in K</code> with</p>
+<pre><code class="language-math math-display">  \beta \circ \mathrm{coev} = r\,\mathrm{coev} , \qquad
+  \mathrm{ev} \circ \mathrm{coev} = \delta\,\mathrm{id} , \qquad
+  \beta - \beta^{-1} = z\,(1 - e) .</code></pre>
+<p>For <code class="language-math math-inline">1 \le i \le n - 1</code> let <code class="language-math math-inline">\beta_i</code> and <code class="language-math math-inline">e_i</code> act by <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">e</code> on the strands <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code> of <code class="language-math math-inline">V^{\otimes n}</code>.</p>
+<p><em>Then for every <code class="language-math math-inline">n</code> the following relations hold, where <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code> are neighbours, <code class="language-math math-inline">\lvert i - j\rvert = 1</code>, in all but the first line:</em></p>
+<pre><code class="language-math math-display">\begin{gathered}
+  \beta_i, e_i \ \text{commute with}\ \beta_j, e_j \quad \text{for } \lvert i - j\rvert \ge 2 , \\
+  \beta_i \beta_j \beta_i = \beta_j \beta_i \beta_j , \qquad \beta_i^2 = 1 + z\,\beta_i - z r\,e_i , \\
+  e_i^2 = \delta\,e_i , \qquad e_i e_j e_i = e_i , \qquad \beta_i e_i = e_i \beta_i = r\,e_i , \\
+  \beta_i \beta_j e_i = e_j e_i , \qquad e_i \beta_j \beta_i = e_i e_j , \qquad e_i \beta_j e_i = r^{-1} e_i .
+\end{gathered}</code></pre>
+<p><em>So <code class="language-math math-inline">V^{\otimes n}</code> is a module over <a href="../../../../../en/meqou-foundations/#def:hecke-curvature-2-cocycle">the Birman–Murakami–Wenzl algebra</a> with the parameters <code class="language-math math-inline">z</code>, <code class="language-math math-inline">r</code>, <code class="language-math math-inline">r' = r^{-1}</code>, <code class="language-math math-inline">\delta</code>.</em></p>
+<p>The relations between the <code class="language-math math-inline">e_i</code> alone are those of Temperley and Lieb, which are on <a href="../../../../../en/meqou-foundations/#prop:tl-relations-from-self-dual-strand">an earlier page</a> for three strands. Here the crossing is added. The three numbers are not independent: applying the third assumption to the cup gives <code class="language-math math-inline">(r - r^{-1})\,\mathrm{coev} = z\,(1 - \delta)\,\mathrm{coev}</code>, so <code class="language-math math-inline">r - r^{-1} = z\,(1 - \delta)</code> if the cup is not killed by a non-zero scalar.</p>
+<p><em>Two examples.</em></p>
+<ul>
+<li>Let <code class="language-math math-inline">\beta = A + A^{-1} e</code> with a unit <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\delta = -(A^2 + A^{-2})</code>, the crossing of Kauffman. Then the assumptions hold with <code class="language-math math-inline">z = A - A^{-1}</code> and <code class="language-math math-inline">r = -A^{-3}</code>. So whenever the braiding has this form, the action of the Temperley–Lieb algebra on <code class="language-math math-inline">V^{\otimes n}</code> extends to one of the Birman–Murakami–Wenzl algebra, with the same <code class="language-math math-inline">e_i</code>.</li>
+<li>If <code class="language-math math-inline">\beta^2 = 1</code>, we can take <code class="language-math math-inline">z = 0</code>. Let <code class="language-math math-inline">K</code> be an integral domain and let the cup not be killed by a non-zero scalar. Then <code class="language-math math-inline">r = \pm 1</code>, and the operators <code class="language-math math-inline">r\beta_i</code> and <code class="language-math math-inline">e_i</code> satisfy the relations of the Brauer algebra. For the vector representation of an orthogonal group <code class="language-math math-inline">r = 1</code>, and for a symplectic group <code class="language-math math-inline">r = -1</code>.</li>
+</ul>
+<p>The algebra was found by Birman and Wenzl <span class="cite" data-keys="birmanwenzl1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/birmanwenzl1989/">Birman and Wenzl 1989</a>]</span> and by Murakami <span class="cite" data-keys="murakami1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami1987/">Murakami 1987</a>]</span>, from the two-variable link polynomial of Kauffman. That it acts on tensor powers in this way is known; for quantum groups of types <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> and <code class="language-math math-inline">D</code> see Turaev <span class="cite" data-keys="turaev1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/turaev1988/">The Yang-Baxter equation and…</a>]</span> and Wenzl <span class="cite" data-keys="wenzl1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1990/">Wenzl 1990</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/birman-murakami-wenzl-relations-on-a-self-dual-strand.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/birman-murakami-wenzl-relations-on-a-self-dual-strand.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:birman-murakami-wenzl-relations-on-a-self-dual-strand</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Birman–Murakami–Wenzl relations on a self-dual strand</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-tl-relations-from-self-dual-strand</li><li>papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle</li><li>papers/meqou-foundations/blocks/def-snake-identity</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-birman-murakami-wenzl-relations-on-a-self-dual-strand</dd>
+<dt>cites</dt><dd><ul><li>references/birmanwenzl1989</li><li>references/murakami1987</li><li>references/turaev1988</li><li>references/wenzl1990</li></ul></dd>
+<dt>tags</dt><dd><ul><li>birman-murakami-wenzl</li><li>temperley-lieb</li><li>braiding</li><li>self-dual-object</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.isBMWRep_strand</dd>
+<dt>text</dt><dd>birman-murakami-wenzl-relations-on-a-self-dual-strand.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

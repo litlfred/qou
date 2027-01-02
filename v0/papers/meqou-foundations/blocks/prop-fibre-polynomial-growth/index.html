@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fibre-polynomial-growth</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fibre-polynomial-growth",
+  "kind": "proposition",
+  "title": "Polynomial growth of the fibre",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-fibre-polynomial-growth"
+  ],
+  "cites": [
+    "references/zhang1998",
+    "references/kauffman1987",
+    "references/goodman-delaharpe-jones1989",
+    "references/kyed2008",
+    "references/banicavergnioux2009"
+  ],
+  "tags": [
+    "fibre-functor",
+    "growth",
+    "coamenability"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreCoamenability.fibreRanks_growth_dichotomy",
+  "text": "fibre-polynomial-growth.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-fibre-polynomial-growth/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fibre-polynomial-growth</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-fibre-polynomial-growth</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:fibre-polynomial-growth">en/meqou-foundations/#prop:fibre-polynomial-growth</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.15</span> <strong>Polynomial growth of the fibre.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a model of a <a href="../../../../../en/meqou-foundations/#def:quantum-observable-universe">quantum observable universe</a> over a nonzero commutative ring <code class="language-math math-inline">R</code>. Suppose its fundamental object <code class="language-math math-inline">V</code> generates a semisimple Temperley–Lieb category with simple objects <code class="language-math math-inline">V_0 = \emptystrand</code>, <code class="language-math math-inline">V_1 = V</code>, <code class="language-math math-inline">V_2, \dots</code> and <code class="language-math math-inline">V \otimes V_{k+1} \cong V_k \oplus V_{k+2}</code>, and that <code class="language-math math-inline">\tau(V) \cong R^n</code>. Since <code class="language-math math-inline">\tau</code> is additive and monoidal, the ranks <code class="language-math math-inline">d_k = \operatorname{rank} \tau(V_k)</code> satisfy</p>
+<pre><code class="language-math math-display">  d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .</code></pre>
+<p>The <a class="refterm" href="../../../../../en/meqou-foundations/#term-vacuum-algebra">vacuum algebra</a> has rank <code class="language-math math-inline">d_k</code> in degree <code class="language-math math-inline">k</code> <span class="cite" data-keys="zhang1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zhang1998/">Zhang 1998</a>]</span>. Axiom N0 asks that these ranks grow at most polynomially: <code class="language-math math-inline">d_k \le c(k+1)^m</code> for some <code class="language-math math-inline">c</code>, <code class="language-math math-inline">m</code> and every <code class="language-math math-inline">k</code>.</p>
+<p><strong>Proposition.</strong> <em>Let <code class="language-math math-inline">n \ge 2</code>.</em></p>
+<ol>
+<li><em>The ranks <code class="language-math math-inline">d_k</code> grow at most polynomially if and only if <code class="language-math math-inline">n = 2</code>, and then <code class="language-math math-inline">d_k = k + 1</code>.</em></li>
+<li><em>If <code class="language-math math-inline">n \ge 3</code>, then <code class="language-math math-inline">d_k \ge 2^k</code> for every <code class="language-math math-inline">k</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">C_k</code> be the <code class="language-math math-inline">k</code>-th Catalan number. There are <code class="language-math math-inline">c</code> and <code class="language-math math-inline">m</code> with <code class="language-math math-inline">n^{2k} \le c(k+1)^m\, C_k</code> for every <code class="language-math math-inline">k</code> if and only if <code class="language-math math-inline">n = 2</code>.</em></li>
+</ol>
+<p>The number of invariants <code class="language-math math-inline">\dim \operatorname{Hom}(\emptystrand, V^{\otimes 2k})</code> is <code class="language-math math-inline">C_k</code> <span class="cite" data-keys="kauffman1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kauffman1987/">Kauffman 1987</a>]</span> <span class="cite" data-keys="goodman-delaharpe-jones1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>]</span>, so item 3 says that axiom N0 holds exactly when <code class="language-math math-inline">\tau</code> preserves the Frobenius–Perron dimension of <code class="language-math math-inline">V</code>. For Banica's free orthogonal quantum groups this is coamenability <span class="cite" data-keys="kyed2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kyed2008/">Kyed 2008</a>]</span> <span class="cite" data-keys="banicavergnioux2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/banicavergnioux2009/">Banica and Vergnioux 2009</a>]</span>. The category alone does not fix <code class="language-math math-inline">n</code>: it also has <a href="../../../../../en/meqou-foundations/#prop:fibre-functors-from-forms">fibre functors of every rank</a> <code class="language-math math-inline">n \ge 3</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/fibre-polynomial-growth.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/fibre-polynomial-growth.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fibre-polynomial-growth</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Polynomial growth of the fibre</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li><li>papers/meqou-foundations/blocks/prop-fibre-functors-from-forms</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-fibre-polynomial-growth</dd>
+<dt>cites</dt><dd><ul><li>references/zhang1998</li><li>references/kauffman1987</li><li>references/goodman-delaharpe-jones1989</li><li>references/kyed2008</li><li>references/banicavergnioux2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>fibre-functor</li><li>growth</li><li>coamenability</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FibreCoamenability.fibreRanks_growth_dichotomy</dd>
+<dt>text</dt><dd>fibre-polynomial-growth.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

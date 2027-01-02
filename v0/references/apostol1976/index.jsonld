@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/apostol1976",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Modular Functions and Dirichlet Series in Number Theory",
+  "dcterms:creator": [
+    "Apostol, Tom M."
+  ],
+  "dcterms:issued": "1976",
+  "dcterms:publisher": "Springer New York",
+  "bibo:doi": "10.1007/978-1-4684-9910-0"
+}

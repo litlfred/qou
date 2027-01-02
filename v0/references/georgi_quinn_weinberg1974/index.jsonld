@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/georgi_quinn_weinberg1974",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Hierarchy of Interactions in Unified Gauge Theories",
+  "dcterms:creator": [
+    "Georgi, H.",
+    "Quinn, H. R.",
+    "Weinberg, S."
+  ],
+  "dcterms:issued": "1974",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "33",
+  "bibo:issue": "7",
+  "bibo:pages": "451-454",
+  "bibo:doi": "10.1103/physrevlett.33.451"
+}

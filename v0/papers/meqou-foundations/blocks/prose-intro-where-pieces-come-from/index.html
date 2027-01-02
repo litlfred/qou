@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-where-pieces-come-from</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-intro-where-pieces-come-from",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-where-pieces-come-from",
+  "kind": "prose",
+  "title": "Where each piece comes from",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-koszul-dirac"
+  ],
+  "text": "intro-where-pieces-come-from.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prose-intro-where-pieces-come-from/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-where-pieces-come-from</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prose-intro-where-pieces-come-from</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prose:intro-where-pieces-come-from">en/meqou-foundations/#prose:intro-where-pieces-come-from</a>.</p>
+<section class="fa-node-text">
+<p><strong>Where each piece comes from.</strong></p>
+<p>Six things are put in, and the rest of the general theory is read off them. Three belong to every universe: a time operator, a frame, and an integral. The other three belong to a strand: an antistrand, a crossing with two eigenvalues, and a volume form. This page says what comes from where. Unless it says otherwise, a statement holds over every commutative ring, and its page lists the exact hypotheses.</p>
+<p><strong>Time.</strong> A <a href="../../../../../en/meqou-foundations/#def:quantum-universe">quantum universe</a> has a time operator <code class="language-math math-inline">T</code>. This is an axiom. Two strands turn together as each one alone and then once around each other, so the double crossing comes from <code class="language-math math-inline">T</code>. For many strands nothing new appears: <a href="../../../../../en/meqou-foundations/#thm:lantern-relation">the time of the whole is made from the times of singles and pairs</a>.</p>
+<p><strong>The aether.</strong> The second axiom is the frame. It is one object <code class="language-math math-inline">A</code> on which every strand can be looked at. The <a href="../../../../../en/meqou-foundations/#prop:strands-determine-aether">strands then determine the aether</a> together with its product and its coproduct <code class="language-math math-inline">\Delta</code>, so these are not further choices.</p>
+<p><strong>Antistrand, cap and cup.</strong> In an <a href="../../../../../en/meqou-foundations/#def:quantum-observable-universe">observable universe</a> every strand has an antistrand, and the pair can appear from the vacuum and close back to it. This is assumed. After transcription the antipode of the aether <a href="../../../../../en/meqou-foundations/#prop:tannaka-krein-equivalence">is a consequence</a>: it is the passage from a strand to its antistrand, read on <code class="language-math math-inline">A</code>.</p>
+<p><strong>The integral.</strong> Its existence is part of the last axiom. It is then <a href="../../../../../en/meqou-foundations/#prop:haar-integral-facts">unique once its value on the unit is fixed</a>, if that value is invertible, and the antipode does not change it.</p>
+<p><strong>The parameter <code class="language-math math-inline">q</code> and exclusion.</strong> Let the crossing of a strand with itself have two eigenvalues, <code class="language-math math-inline">rq</code> and <code class="language-math math-inline">-rq^{-1}</code>. This is the assumption that makes it a <a href="../../../../../en/meqou-foundations/#def:hecke-strand">Hecke strand</a>. The <a href="../../../../../en/meqou-foundations/#prop:two-eigenvalue-strand">exterior states</a> come from the second eigenvalue: on them every crossing of neighbours is <code class="language-math math-inline">-rq^{-1}</code>. At <code class="language-math math-inline">q = r = 1</code> this is the exclusion principle.</p>
+<p><strong>The Dirac operator of a strand.</strong> The two eigenvalues also give two maps, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">\partial</code>, that move one strand between the symmetric and the exterior side. Their sum is an odd Dirac operator, and <a href="../../../../../en/meqou-foundations/#prop:koszul-dirac">its square counts the strands</a>. No volume form is needed for this.</p>
+<p><strong>The volume form.</strong> A <a href="../../../../../en/meqou-foundations/#def:fundamental-object">fundamental strand</a> of degree <code class="language-math math-inline">k</code> has a volume form: <code class="language-math math-inline">k</code> copies of it close to the vacuum. This is the last input, and much follows from it.</p>
+<ul>
+<li><em>The size.</em> The closed strand has <a href="../../../../../en/meqou-foundations/#prop:strand-dimension-duality">the value <code class="language-math math-inline">r^{-1}q^{-k}[k]</code></a>.</li>
+<li><em>The antistrand.</em> It is <a href="../../../../../en/meqou-foundations/#prop:strand-dimension-duality">made of <code class="language-math math-inline">k - 1</code> strands</a>.</li>
+<li><em>The scale of the crossing.</em> It is not free: <code class="language-math math-inline">r^{-1}</code> is <a href="../../../../../en/meqou-foundations/#thm:volume-form-root-of-q">a <code class="language-math math-inline">k</code>-th root of <code class="language-math math-inline">q</code></a>.</li>
+<li><em>The number of states.</em> It is <a href="../../../../../en/meqou-foundations/#prop:fundamental-strand-degree">at most <code class="language-math math-inline">k</code></a>, and exactly <code class="language-math math-inline">k</code> for <code class="language-math math-inline">k = 2</code> and <code class="language-math math-inline">k = 3</code>. Whether it is exactly <code class="language-math math-inline">k</code> for every larger degree is open.</li>
+<li><em>The laws of motion.</em> They are <a href="../../../../../en/meqou-foundations/#thm:volume-form-stationary">the places where the volume form is stationary</a>.</li>
+</ul>
+<p><strong>Phase and force.</strong> A strand acts on any other by going around it. When the vacuum splits off from strand and antistrand, this action is <a href="../../../../../en/meqou-foundations/#prop:phase-or-force">a phase plus a force</a>. A line has only a phase, and this phase is what is called a charge. For two independent strands the <a href="../../../../../en/meqou-foundations/#prop:exterior-states-of-a-sum">exterior states multiply</a>.</p>
+<p><strong>Traces and mass.</strong> Closing every strand of a braid gives a number, its <a href="../../../../../en/meqou-foundations/#thm:braid-closure-quantum-trace">quantum trace</a>. The <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:mass-of-a-closed-braid">mass of a closed braid</a> is this trace. That the number is an inertial mass is an identification, not a theorem.</p>
+<p><strong>Hyperbolic volume.</strong> It is not one of the six inputs, and it does not follow from the volume form. It is the rate at which traces with many colours grow at roots of unity. This is <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:figure-eight-borromean-volume-conjecture">proved for the figure-eight knot and the Borromean rings</a> and open for a general link. For the figure-eight knot the same traces lead to <a href="../../../../../en/meqou-foundations/#prop:pre-archimedean-figure-eight-bloch-class">a class in the Bloch group</a>.</p>
+<p>Two groups of words are easy to confuse. The <em>volume form</em> is a map, the <em>quantum size</em> <code class="language-math math-inline">[k]</code> is an element of the ring, and the <em>hyperbolic volume</em> is a limit. The <em>dual</em> exchanges a strand and its antistrand, the <em>antipode</em> is the same step on the aether, and the <a href="../../../../../en/meqou-foundations/#def:bar-involution"><em>bar involution</em></a> is the mirror image, <code class="language-math math-inline">q \mapsto q^{-1}</code>.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/introduction/intro-where-pieces-come-from.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/introduction/intro-where-pieces-come-from.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-where-pieces-come-from</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Where each piece comes from</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-universe</li><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li><li>papers/meqou-foundations/blocks/def-fundamental-object</li><li>papers/meqou-foundations/blocks/prop-koszul-dirac</li></ul></dd>
+<dt>text</dt><dd>intro-where-pieces-come-from.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

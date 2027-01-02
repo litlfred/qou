@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wl4i",
+  "dcterms:title": "The 2-3 move and the Whitehead link's four geometric tetrahedra, proved in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T21:10:00Z",
+  "dcterms:modified": "2027-01-01T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wl4i--whitehead-link-tetrahedra-and-the-two-three-move.md"
+  },
+  "dcterms:description": "Follows qou-f8bc. Owner, 2027-01-01: \"keep working. make sure some one is queued to attack all\". The two facts that were still cited are now proved.\n\nClaimed by thread \"Prove the figure-eight's geometric tetrahedra\", branch claude/pachner-whitehead-2027-01-01 (no PR before the owner's yes on a card; the card is posted).\n\n## Done when\n\n- A 2-3 move changes the shapes by the five-term relation over any commutative ring (`shapeClass_five_points`) and does not change the glued space (`Glue.IsMove.exists_homeomorph`). Lean done.\n- The complement of the Whitehead link is four ideal tetrahedra, and every complete structure with them ideal has the shapes i and the class 4[i] (`whitehead_blochClass`). Lean done.\n- A quantum 2-3 move with two parameters and non-commuting arguments forces both parameters to be the commutator (`pentagon_iff`). Lean done. The present axioms give no such mixed move (argued by hand, not in Lean).\n- The pull request is merged.\n\n## Pull requests (2027-01-01)\n\n- https://github.com/litlfred/qou/pull/22642 merged 21:53Z: the 2-3 move, the Whitehead link, one parameter in the quantum pentagon.\n- https://github.com/litlfred/qou/pull/22671 merged, on Carl's tap: the same for 5_2 (`fiveTwo_blochClass`, class 3[y]), the equations of #22637 have the solutions of the proved gluing (`exists_solution_iff`), and one corrected sentence on the Whitehead page."
+}

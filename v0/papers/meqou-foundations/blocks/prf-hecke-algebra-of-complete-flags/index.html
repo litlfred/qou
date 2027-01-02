@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-algebra-of-complete-flags</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-algebra-of-complete-flags",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-algebra-of-complete-flags",
+  "kind": "proof",
+  "title": "Proof that the Hecke algebra is the relative-position operator algebra on complete flags",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags"
+  ],
+  "cites": [
+    "references/iwahori1964"
+  ],
+  "text": "hecke-algebra-of-complete-flags-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-hecke-algebra-of-complete-flags/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-algebra-of-complete-flags</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-hecke-algebra-of-complete-flags</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:hecke-algebra-of-complete-flags">en/meqou-foundations/#prf:hecke-algebra-of-complete-flags</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the Hecke algebra is the relative-position operator algebra on complete flags.</strong> <em>Relative position and the modular gate.</em> If <code class="language-math math-inline">w(i) = w(j) = k</code> with <code class="language-math math-inline">i &#x3C; j</code>, then <code class="language-math math-inline">c_k \wedge d_i \not\le c_{k-1}</code> (else modularity gives <code class="language-math math-inline">d_i = d_{i-1} \vee (c_k \wedge d_i) \le d_{i-1} \vee c_{k-1}</code>), so <code class="language-math math-inline">c_{k-1} \lessdot c_k</code> forces <code class="language-math math-inline">c_k = c_{k-1} \vee (c_k \wedge d_i)</code> and <code class="language-math math-inline">d_j \le d_{j-1} \vee c_k \le d_{j-1} \vee c_{k-1}</code>, contradicting minimality of <code class="language-math math-inline">k</code>; thus <code class="language-math math-inline">w</code> is injective and hence a permutation, with <code class="language-math math-inline">w = 1 \iff c = d</code> by induction on <code class="language-math math-inline">i</code>. On any length-two interval <code class="language-math math-inline">x_0 \lessdot x_1 \lessdot x_2</code>, modularity of <code class="language-math math-inline">y_k = x_0 \vee (c_k \wedge x_2)</code> singles out a unique gate element <code class="language-math math-inline">m</code> (<code class="language-math math-inline">x_0 \lessdot m \lessdot x_2</code>) such that among the <code class="language-math math-inline">q + 1</code> flags agreeing with <code class="language-math math-inline">d</code> away from index <code class="language-math math-inline">i</code>, the unique flag through <code class="language-math math-inline">m</code> has position <code class="language-math math-inline">v</code> with <code class="language-math math-inline">v(i) &#x3C; v(i+1)</code> and the remaining <code class="language-math math-inline">q</code> flags have position <code class="language-math math-inline">v s_i</code>.</p>
+<p><em>Items 1–3.</em> Counting intermediate flags <code class="language-math math-inline">e \neq d</code> via the unique gate element directly yields the multiplication law <code class="language-math math-inline">A_w T_i = A_{w s_i}</code> when <code class="language-math math-inline">w(i) &#x3C; w(i+1)</code> and <code class="language-math math-inline">(q - 1)A_w + q A_{w s_i}</code> otherwise (item 1). Because <code class="language-math math-inline">A_1 = \mathrm{id}</code>, <code class="language-math math-inline">T_i = A_{s_i}</code> satisfies <code class="language-math math-inline">T_i^2 = (q - 1)T_i + q</code>, and reduced words in <code class="language-math math-inline">S_{n+1}</code> multiply length-additively to <code class="language-math math-inline">A_w</code>, giving the braid relations, <code class="language-math math-inline">T_w \mapsto A_w</code>, and the relative-position range characterisation; when <code class="language-math math-inline">R \neq 0</code>, <code class="language-math math-inline">q \ge 1</code>, and a flag exists, item 3 shows every <code class="language-math math-inline">A_w</code> is non-zero on disjoint supports, giving injectivity (item 2). Applying <code class="language-math math-inline">A_w</code> over <code class="language-math math-inline">\mathbb{Z}</code> to the constant function <code class="language-math math-inline">1</code> multiplies by <code class="language-math math-inline">q</code> at each of the <code class="language-math math-inline">\ell(w)</code> factors <code class="language-math math-inline">T_i</code>, giving <code class="language-math math-inline">q^{\ell(w)}</code> flags in position <code class="language-math math-inline">w</code>, total flag count <code class="language-math math-inline">\sum_w q^{\ell(w)}</code>, and non-emptiness of every position when <code class="language-math math-inline">q \ge 1</code> (item 3).</p>
+<p><em>Items 4–5.</em> For <code class="language-math math-inline">V \simeq_A S^{n+1}</code> with <code class="language-math math-inline">S</code> simple (so nonzero endomorphisms of <code class="language-math math-inline">S</code> are invertible by Schur's lemma, and <code class="language-math math-inline">|\mathrm{End}_A(A)| = |A|</code> via evaluation at <code class="language-math math-inline">1</code>), any length-two interval <code class="language-math math-inline">a \lessdot x \lessdot b</code> is parametrised by <code class="language-math math-inline">x</code> together with <code class="language-math math-inline">a + (v + u \lambda)(S)</code> as <code class="language-math math-inline">\lambda</code> ranges over <code class="language-math math-inline">\mathrm{End}_A(S)</code>, giving <code class="language-math math-inline">q + 1</code> elements. Given any two flags <code class="language-math math-inline">c, d</code> of relative position <code class="language-math math-inline">w</code>, choosing <code class="language-math math-inline">v_i \colon S \to V</code> with image in <code class="language-math math-inline">(d_i \cap c_{w(i)}) \setminus d_{i-1}</code> decomposes <code class="language-math math-inline">V = \bigoplus_{i=1}^{n+1} v_i(S)</code> simultaneously adapting both flags, so <code class="language-math math-inline">\mathrm{Aut}_A(V)</code> acts transitively on flag pairs of equal relative position (item 4). Consequently an operator commutes with <code class="language-math math-inline">G = \mathrm{Aut}_A(V)</code> if and only if its entries depend solely on relative position, which by item 2 identifies the commutant with the injective image of <code class="language-math math-inline">H_{n+1}</code>, and orbit–stabiliser on the transitive flag set gives <code class="language-math math-inline">(\sum_w q^{\ell(w)}) |B| = |G|</code> (item 5) <span class="cite" data-keys="iwahori1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>.</p>
+<p><em>Items 6–7.</em> By item 4, <code class="language-math math-inline">g \cdot c</code> and <code class="language-math math-inline">g' \cdot c</code> share the same position relative to <code class="language-math math-inline">c</code> if and only if some <code class="language-math math-inline">b \in G</code> fixes <code class="language-math math-inline">c</code> (<code class="language-math math-inline">b \in B</code>) and sends <code class="language-math math-inline">g \cdot c</code> to <code class="language-math math-inline">g' \cdot c</code> (<code class="language-math math-inline">g^{-1} b^{-1} g' \in B</code>), i.e., <code class="language-math math-inline">g' \in B g B</code>; transitivity on flags gives a section <code class="language-math math-inline">s(d) \cdot c = d</code> and realises every <code class="language-math math-inline">w \in S_{n+1}</code> (item 6). Replacing <code class="language-math math-inline">s(d)</code> by <code class="language-math math-inline">s(d) b</code> (<code class="language-math math-inline">b \in B</code>) leaves <code class="language-math math-inline">\varphi(s(d) b)\,\psi(b^{-1} s(d)^{-1} g) = \varphi(s(d))\,\psi(s(d)^{-1} g)</code> unchanged by <code class="language-math math-inline">B</code>-bi-invariance, and for <code class="language-math math-inline">G</code>-equivariant operators <code class="language-math math-inline">M, N</code> one has <code class="language-math math-inline">(M N)(c, g \cdot c) = \sum_d M(c, s(d) \cdot c)\,N(c, s(d)^{-1} g \cdot c)</code>, establishing the division-free <code class="language-math math-inline">R</code>-algebra isomorphism onto the <code class="language-math math-inline">B</code>-bi-invariant convolution algebra sending <code class="language-math math-inline">T_w \mapsto \mathbf{1}_{C_w}</code> (item 7).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-algebra-of-complete-flags-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-algebra-of-complete-flags-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-algebra-of-complete-flags</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Hecke algebra is the relative-position operator algebra on complete flags</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags</dd>
+<dt>cites</dt><dd>references/iwahori1964</dd>
+<dt>text</dt><dd>hecke-algebra-of-complete-flags-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

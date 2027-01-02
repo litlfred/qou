@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:no-stokes-morphism-to-binding-square</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-stokes-morphism-to-binding-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-stokes-morphism-to-binding-square",
+  "kind": "proposition",
+  "title": "The Stokes module has no morphism to a twist of the tensor square of the binding module",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-binding-genfun-qdifference"
+  ],
+  "cites": [
+    "references/mcspirit-rolen2025"
+  ],
+  "tags": [
+    "q-difference",
+    "binding",
+    "stokes",
+    "colored-jones"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BindingStokesNoMorphism.binding_tensor_square",
+  "text": "c1-ggm-bar-parity-faces.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-no-stokes-morphism-to-binding-square/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:no-stokes-morphism-to-binding-square</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-no-stokes-morphism-to-binding-square</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:no-stokes-morphism-to-binding-square">en/meqou-standard-model/#prop:no-stokes-morphism-to-binding-square</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.50</span> <strong>The Stokes module has no morphism to a twist of the tensor square of the binding module.</strong> Let <code class="language-math math-inline">\mathcal{K}</code> be the rank-<code class="language-math math-inline">2</code> <code class="language-math math-inline">q</code>-difference module of the binding recurrence <code class="language-math math-inline">[m+2]_q\,b_{m+2}=b_{m+1}+b_m</code> (<a href="../../../../../en/meqou-standard-model/#prop:binding-genfun-qdifference">the binding generating function</a>), and let <code class="language-math math-inline">\mathcal{G}</code> be the module of</p>
+<pre><code class="language-math math-display">y_{m+2}-(2-q^{m+1})\,y_{m+1}+y_m \;=\; 0,</code></pre>
+<p>the Stokes carrier of the resurgent coloured Jones series of [garoufalidis-gu-marino2021]. Their Newton polygons at <code class="language-math math-inline">x = q^m = \infty</code> are <code class="language-math math-inline">\{\tfrac12,\tfrac12\}</code> and <code class="language-math math-inline">\{-1,+1\}</code>, so <code class="language-math math-inline">\mathcal{K}\not\cong\mathcal{G}</code>. This block shows that passing to the tensor square of <code class="language-math math-inline">\mathcal{K}</code>, with any twist of rank one, does not relate them either.</p>
+<p><em>Let <code class="language-math math-inline">k</code> be the fraction field of an integral domain, <code class="language-math math-inline">p \in k</code> a unit with <code class="language-math math-inline">q = p^2</code> and <code class="language-math math-inline">q \ne q^{-1}</code>. Work over <code class="language-math math-inline">k(t)</code>, <code class="language-math math-inline">t^2 = q^m</code>, with the shift <code class="language-math math-inline">t \mapsto p\,t</code>.</em></p>
+<ol>
+<li><em>(One slope.) In a basis <code class="language-math math-inline">e</code>, <code class="language-math math-inline">\Phi e</code> of <code class="language-math math-inline">\mathcal{K}</code>, after the change of basis by <code class="language-math math-inline">\mathrm{diag}(1, t)</code>, the shift is <code class="language-math math-inline">t^{-1} V</code> with <code class="language-math math-inline">V</code> invertible over the valuation ring at <code class="language-math math-inline">t = \infty</code>. So <code class="language-math math-inline">\mathcal{K}</code> has one slope, and so has <code class="language-math math-inline">\mathcal{K}^{\otimes 2}</code>.</em></li>
+<li><em>(Irreducibility.) For a polynomial <code class="language-math math-inline">g</code> of positive degree the equation <code class="language-math math-inline">\sigma(r)\,r = g\,r - 1</code> has no solution <code class="language-math math-inline">r \in k(t)</code>. So <code class="language-math math-inline">\mathcal{G}</code> has no submodule of rank one.</em></li>
+<li><em>(No morphism.) For every <code class="language-math math-inline">\chi \in k(t)</code>, a vector <code class="language-math math-inline">u \in \mathcal{K}^{\otimes 2} \otimes \chi</code> with <code class="language-math math-inline">\Phi^2 u = (2 - q\,x)\,\Phi u - u</code> is <code class="language-math math-inline">0</code>. So every morphism from <code class="language-math math-inline">\mathcal{G}</code> to a rank-one twist of <code class="language-math math-inline">\mathcal{K}^{\otimes 2}</code> is <code class="language-math math-inline">0</code>, the sign twist <code class="language-math math-inline">(-1)^m</code> and the twist by <code class="language-math math-inline">[m]_q!</code> included.</em></li>
+</ol>
+<p><em>Proof.</em> (1) With <code class="language-math math-inline">c = 1/[m+2]_q</code> the shift of <code class="language-math math-inline">\mathcal{K}</code> has the columns <code class="language-math math-inline">(0, 1)</code> and <code class="language-math math-inline">(c, c)</code>. The stated change of basis turns it into <code class="language-math math-inline">t^{-1}V</code>, where <code class="language-math math-inline">V</code> has the columns <code class="language-math math-inline">(0, 1)</code> and <code class="language-math math-inline">(\delta, \delta/t)</code> with <code class="language-math math-inline">\delta = c\,t\,\sigma(t)</code>. The degree of <code class="language-math math-inline">[m+2]_q</code> in <code class="language-math math-inline">t</code> is <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">\delta</code> has degree <code class="language-math math-inline">0</code> and is a unit at <code class="language-math math-inline">t = \infty</code>. The tensor square has <code class="language-math math-inline">t^{-2}\,V \otimes V</code>.</p>
+<p>(2) Write <code class="language-math math-inline">r = P/Q</code> in lowest terms. Then <code class="language-math math-inline">\sigma(P)P = g\,P\,\sigma(Q) - Q\,\sigma(Q)</code>, so <code class="language-math math-inline">P</code> and <code class="language-math math-inline">\sigma(Q)</code> divide each other, <code class="language-math math-inline">\sigma(Q) = cP</code> with <code class="language-math math-inline">c</code> constant, and <code class="language-math math-inline">\sigma(P) + cQ = c\,g\,P</code>. The left side has degree at most <code class="language-math math-inline">\deg P</code>, the right side <code class="language-math math-inline">\deg P + \deg g</code>.</p>
+<p>(3) Take the largest absolute value at <code class="language-math math-inline">t = \infty</code> of the coordinates as a norm. By (1), <code class="language-math math-inline">\Phi</code> multiplies the norm of every vector by one constant <code class="language-math math-inline">|\lambda|</code>, and it multiplies the norm of the exterior square by <code class="language-math math-inline">|\lambda|^2</code>. If <code class="language-math math-inline">u \wedge \Phi u = 0</code> then <code class="language-math math-inline">u = 0</code> by (2). Otherwise the equation gives <code class="language-math math-inline">\Phi(u \wedge \Phi u) = u \wedge \Phi u</code>, so <code class="language-math math-inline">|\lambda| = 1</code>, and then <code class="language-math math-inline">|g|\,|u| = |g\,\Phi u| = |\Phi^2u + u| \le |u|</code> with <code class="language-math math-inline">|g| > 1</code> forces <code class="language-math math-inline">u = 0</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Morphisms in the other direction.</strong> The dual of <code class="language-math math-inline">\mathcal{G}</code> is isomorphic to <code class="language-math math-inline">\mathcal{G}</code>, and the dual of <code class="language-math math-inline">\mathcal{K}^{\otimes 2}</code> again has one slope, so the same argument excludes non-zero morphisms from a twist of <code class="language-math math-inline">\mathcal{K}^{\otimes 2}</code> to <code class="language-math math-inline">\mathcal{G}</code>. This direction is not formalised.</p>
+<p><strong>The slopes <code class="language-math math-inline">\{+1, 0, -1\}</code>.</strong> These belong to the tensor square of <code class="language-math math-inline">\mathcal{K} \oplus \mathcal{K}\otimes[m]_q!</code>, whose two summands have different slopes, and not to <code class="language-math math-inline">\mathcal{K}^{\otimes 2}</code>.</p>
+<p><strong>The sign obstruction.</strong> No combination <code class="language-math math-inline">\alpha p_n+\beta q_n</code> with <code class="language-math math-inline">\alpha,\beta\ge 0</code> and <code class="language-math math-inline">p,q\ge 0</code> can equal a sequence with a consecutive sign flip, because the left side lies in the non-negative cone. Hence non-negative combinations of the squares of solutions of <code class="language-math math-inline">\mathcal{K}</code> do not produce the alternating growing solution of <code class="language-math math-inline">\mathcal{G}</code>, for which <code class="language-math math-inline">y_{m+1}\sim -q^{m}y_m</code>. The twist by <code class="language-math math-inline">(-1)^m</code> does not help as long as <code class="language-math math-inline">2-q^{m+1}</code> is positive, which at the aether value of <code class="language-math math-inline">q</code> holds for <code class="language-math math-inline">m \le 5</code>: there a sign flip is always followed by a same-sign pair, since <code class="language-math math-inline">y_{m+2}y_{m+1} = (2-q^{m+1})\,y_{m+1}^2 - y_m y_{m+1} > 0</code> whenever <code class="language-math math-inline">y_m y_{m+1} &#x3C; 0</code>, and the twist turns that pair into a flip. This holds over any ordered field.</p>
+<p><strong>Median resummation.</strong> McSpirit and Rolen prove that cusp forms of integral or half-integral weight, Eichler integrals of such cusp forms, and two periodic functions attached to weight-<code class="language-math math-inline">\tfrac12</code> Maass and Eisenstein data are holomorphic quantum modular forms whose modular obstruction is a Borel--Laplace sum of the asymptotic series at a cusp <span class="cite" data-keys="mcspirit-rolen2025">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mcspirit-rolen2025/">McSpirit and Rolen 2025</a>, §1.1, Thm. 1.5]</span>. Those results apply to <code class="language-math math-inline">\mathcal{G}</code> or <code class="language-math math-inline">\mathcal{K}</code> only after their solutions are shown to lie in one of these classes, which is not known.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/c1-ggm-bar-parity-faces.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/c1-ggm-bar-parity-faces.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:no-stokes-morphism-to-binding-square</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Stokes module has no morphism to a twist of the tensor square of the binding module</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-binding-genfun-qdifference</dd>
+<dt>cites</dt><dd>references/mcspirit-rolen2025</dd>
+<dt>tags</dt><dd><ul><li>q-difference</li><li>binding</li><li>stokes</li><li>colored-jones</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BindingStokesNoMorphism.binding_tensor_square</dd>
+<dt>text</dt><dd>c1-ggm-bar-parity-faces.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

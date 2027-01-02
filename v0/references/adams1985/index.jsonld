@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/adams1985",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Thrice-punctured spheres in hyperbolic 3-manifolds",
+  "dcterms:creator": [
+    "Adams, Colin C."
+  ],
+  "dcterms:issued": "1985",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "287",
+  "bibo:issue": "2",
+  "bibo:pages": "645-645",
+  "bibo:doi": "10.1090/s0002-9947-1985-0768730-6"
+}

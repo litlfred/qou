@@ -263,8 +263,19 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/meqou-foundations/one-strand-of-any-degree",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/one-strand-of-any-degree"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/TileIntegral",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/TileIntegral"
+    }
+   ]
   }
  },
  "source": {

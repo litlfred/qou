@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:figure-eight-quadratic</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-quadratic",
+  "kind": "proposition",
+  "title": "The figure-eight quadratic is the quadratic of the aether ring, reached by $q \\mapsto q^n$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-quadratic"
+  ],
+  "cites": [
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "figure-eight",
+    "aether-ring",
+    "vacuum-ring",
+    "gluing-equations",
+    "kashaev",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.StationaryRing.figure_eight_quadratic_every_item",
+  "text": "figure-eight-quadratic.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-figure-eight-quadratic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:figure-eight-quadratic</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-figure-eight-quadratic</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:figure-eight-quadratic">en/meqou-geometry-and-mass/#prop:figure-eight-quadratic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.111</span> <strong>The figure-eight quadratic is the quadratic of the aether ring, reached by <code class="language-math math-inline">q \mapsto q^n</code>.</strong> Let <code class="language-math math-inline">k</code> be a commutative ring with <code class="language-math math-inline">\delta \in k</code>, for instance the vacuum ring with its loop value. Write <code class="language-math math-inline">A(\delta) = k[x]/(x^2 - \delta x + 1)</code> for the <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether ring</a>, with root <code class="language-math math-inline">q</code> and bar involution <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>. Define <code class="language-math math-inline">s_n \in k</code> by <code class="language-math math-inline">s_0 = 2</code>, <code class="language-math math-inline">s_1 = \delta</code>, <code class="language-math math-inline">s_{n+2} = \delta s_{n+1} - s_n</code>, and write <code class="language-math math-inline">\{m\} = v^m - v^{-m}</code> for a unit <code class="language-math math-inline">v</code>.</p>
+<ol>
+<li><em>The power map.</em> <code class="language-math math-inline">q^n + q^{-n} = s_n</code> in <code class="language-math math-inline">A(\delta)</code>. So <code class="language-math math-inline">q^n</code> is a root of <code class="language-math math-inline">x^2 - s_n x + 1</code>, and there is a homomorphism of <code class="language-math math-inline">k</code>-algebras <code class="language-math math-inline">A(s_n) \to A(\delta)</code> that sends the root to <code class="language-math math-inline">q^n</code>.</li>
+<li><em>The factors lie in <code class="language-math math-inline">k</code>.</em> If <code class="language-math math-inline">\delta = v^2 + v^{-2}</code> with <code class="language-math math-inline">v \in k^\times</code>, then <code class="language-math math-inline">\{N - j\}\{N + j\} = s_N - s_j</code>. Moreover <code class="language-math math-inline">2 - s_n = (1 - q^n)(1 - q^{-n})</code>, the norm of <code class="language-math math-inline">1 - q^n</code>.</li>
+<li><em>The peak.</em> These are equivalent: <code class="language-math math-inline">s_n = 1</code>; the element <code class="language-math math-inline">1 - q^n</code> has norm <code class="language-math math-inline">1</code>; <code class="language-math math-inline">q^n</code> is a root of <code class="language-math math-inline">x^2 - x + 1</code>. More generally, for <code class="language-math math-inline">T \in k</code>, <code class="language-math math-inline">T - s_n = 1</code> if and only if <code class="language-math math-inline">q^n</code> is a root of <code class="language-math math-inline">x^2 - (T - 1)x + 1</code>.</li>
+<li><em>The gluing ring.</em> The ring generated over <code class="language-math math-inline">\mathbb{Z}</code> by the shapes of the two tetrahedra of <a href="../../../../../en/meqou-geometry-and-mass/#cor:figure-eight-bloch-class">the figure-eight complement</a> and the inverses of <code class="language-math math-inline">z_i</code> and <code class="language-math math-inline">1 - z_i</code>, subject to the gluing equations, is the aether ring <code class="language-math math-inline">\mathbb{Z}[x]/(x^2 - x + 1)</code> of loop value <code class="language-math math-inline">1</code>. For general <code class="language-math math-inline">\delta</code>, <code class="language-math math-inline">1 - q</code> is a unit of <code class="language-math math-inline">A(\delta)</code> if and only if <code class="language-math math-inline">2 - \delta</code> is a unit of <code class="language-math math-inline">k</code>.</li>
+<li><em>The knot <code class="language-math math-inline">5_2</code>.</em> Let <code class="language-math math-inline">q \in k^\times</code>, let <code class="language-math math-inline">J_m \in k</code> satisfy <code class="language-math math-inline">J_{m+1}(1 - q^{-(m+1)}) = J_m</code>, and put <code class="language-math math-inline">t_{n,m} = (q;q)_n^2\, J_m\, q^{-m(n+1)}</code>. Then</li>
+</ol>
+<pre><code class="language-math math-display">  t_{n+1,m} = t_{n,m}\,(1 - q^{n+1})^2\, q^{-m}, \qquad t_{n,m+1}\; q^{n+1}\,(1 - q^{-(m+1)}) = t_{n,m}.</code></pre>
+<p>For <code class="language-math math-inline">x, y \in k</code>, the equations <code class="language-math math-inline">(1 - x)^2 = y</code> and <code class="language-math math-inline">x(y - 1) = y</code> hold if and only if there is a root <code class="language-math math-inline">z \in k</code> of <code class="language-math math-inline">z^3 + z^2 - 1</code> with <code class="language-math math-inline">x = z^{-3}</code> and <code class="language-math math-inline">y = z^{-2}</code>. This root is unique.</p>
+<p><strong>What the items say about the sums.</strong> The <a href="../../../../../en/meqou-geometry-and-mass/#thm:coloured-jones-twist-knots">value of the figure-eight knot with <code class="language-math math-inline">N</code> colours</a> is <code class="language-math math-inline">\sum_n \prod_{j \le n} \{N - j\}\{N + j\}</code>. By item 2 every factor is an element of the vacuum ring, and no choice of <code class="language-math math-inline">q</code> is made. At an <code class="language-math math-inline">N</code>-th root of unity <code class="language-math math-inline">q</code> the factor is <code class="language-math math-inline">2 - s_j</code>, as in <a href="../../../../../en/meqou-geometry-and-mass/#prop:figure-eight-kashaev-habiro-reading">Kashaev's sum</a>, and two neighbouring terms are equal exactly when <code class="language-math math-inline">s_j = 1</code>. By item 3, <code class="language-math math-inline">q^j</code> is then a root of the polynomial of item 4. So the quadratic of the knot is the quadratic that defines <code class="language-math math-inline">q</code>, read at a power of <code class="language-math math-inline">q</code>. The variable <code class="language-math math-inline">q^j</code> is the phase of <code class="language-math math-inline">j</code> parallel copies of a line that has phase <code class="language-math math-inline">q</code> around the strand.</p>
+<p>The value <code class="language-math math-inline">1</code> comes from the sum and not from the strand. The loop value of the strand is <code class="language-math math-inline">\delta = q + q^{-1}</code>, and for <code class="language-math math-inline">q = e^{2\pi i/N}</code> it tends to <code class="language-math math-inline">2</code> as <code class="language-math math-inline">N</code> grows; it is <code class="language-math math-inline">s_j</code> that equals <code class="language-math math-inline">1</code>. Item 4 also says which loop values can carry shapes: a shape <code class="language-math math-inline">z</code> needs <code class="language-math math-inline">1 - z</code> to be a unit. At loop value <code class="language-math math-inline">1</code> this needs no denominator. At loop value <code class="language-math math-inline">0</code> it needs <code class="language-math math-inline">2^{-1}</code>, and at the classical value <code class="language-math math-inline">2</code> it never holds over a nonzero ring.</p>
+<p>For <code class="language-math math-inline">5_2</code>, Kashaev's sum is <code class="language-math math-inline">\sum_{m \le n} t_{n,m}</code> at <code class="language-math math-inline">q = e^{2\pi i/N}</code>, with <code class="language-math math-inline">J_m</code> the inverse of <code class="language-math math-inline">(q^{-1}; q^{-1})_m</code> <span class="cite" data-keys="kashaev1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span>. Two neighbouring terms agree to leading order in both directions when the ratios of item 5 are <code class="language-math math-inline">1</code> at common phases <code class="language-math math-inline">x</code> of <code class="language-math math-inline">q^n</code> and <code class="language-math math-inline">y</code> of <code class="language-math math-inline">q^m</code>, which gives the two equations. The first one contains the strand, since <code class="language-math math-inline">(1 - x)^2</code> is the alternating row <code class="language-math math-inline">1 - 2x + x^2</code> of its exterior states at phase <code class="language-math math-inline">x</code>. The second belongs to a second line, with phase <code class="language-math math-inline">y</code>. Together they give a cubic. Its ring is free of rank three over <code class="language-math math-inline">\mathbb{Z}</code>, so it is not an aether ring.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/figure-eight-quadratic.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/figure-eight-quadratic.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:figure-eight-quadratic</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The figure-eight quadratic is the quadratic of the aether ring, reached by $q \mapsto q^n$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading</li><li>papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class</li><li>papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-figure-eight-quadratic</dd>
+<dt>cites</dt><dd>references/kashaev1997</dd>
+<dt>tags</dt><dd><ul><li>figure-eight</li><li>aether-ring</li><li>vacuum-ring</li><li>gluing-equations</li><li>kashaev</li><li>five-two</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.StationaryRing.figure_eight_quadratic_every_item</dd>
+<dt>text</dt><dd>figure-eight-quadratic.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -74,12 +74,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-dt-spectrum-bar-eigenspace</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:dt-spectrum-bar-eigenspace">en/meqou-standard-model/#prop:dt-spectrum-bar-eigenspace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 11.132</span> <strong>The DT-spectrum split is the bar-eigenspace decomposition of the <code class="language-math math-inline">q\to0</code> Stokes constants.</strong> <em>Let <code class="language-math math-inline">(\mathfrak{d}^+, \mathfrak{d}^-) = (4, 3)</code> be the ordered
+<p><span class="fa-block-kind">Proposition 12.130</span> <strong>The DT-spectrum split is the bar-eigenspace decomposition of the <code class="language-math math-inline">q\to0</code> Stokes constants.</strong> <em>Let <code class="language-math math-inline">(\mathfrak{d}^+, \mathfrak{d}^-) = (4, 3)</code> be the ordered
 pair of certified <code class="language-math math-inline">q\to0</code> Stokes constants of the chiral knot
 <code class="language-math math-inline">5_2</code> (the <code class="language-math math-inline">(96)</code>/<code class="language-math math-inline">(97)</code> factorization constants of <code class="language-math math-inline">S^+(0)</code>, <code class="language-math math-inline">S^-(0)</code>; both
-integer <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, §3.2, eqs. (96)--(98)]</span>; see also <span class="cite" data-keys="garoufalidis-gu-marino2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2021/">Garoufalidis et al. 2021</a>, §5.3, eqs. (100a)--(100b)]</span>). Under the chirality involution <code class="language-math math-inline">\tau</code> — the <code class="language-math math-inline">q\mapsto q^{-1}</code>
-mirror swap <code class="language-math math-inline">(\mathfrak{d}^+,\mathfrak{d}^-)\mapsto(\mathfrak{d}^-,\mathfrak{d}^+)</code>
-— the pair carries a faithful <code class="language-math math-inline">\mathbb{Z}/2</code> grading into a bar-even and a bar-odd
+integer <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, §3.2, eqs. (96)--(98)]</span>; see also <span class="cite" data-keys="garoufalidis-gu-marino2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2021/">Garoufalidis et al. 2021</a>, §5.3, eqs. (100a)--(100b)]</span>). Under the chirality involution <code class="language-math math-inline">\tau</code>, given by the <code class="language-math math-inline">q\mapsto q^{-1}</code>
+mirror swap <code class="language-math math-inline">(\mathfrak{d}^+,\mathfrak{d}^-)\mapsto(\mathfrak{d}^-,\mathfrak{d}^+)</code>,
+the pair carries a faithful <code class="language-math math-inline">\mathbb{Z}/2</code> grading into a bar-even and a bar-odd
 part,</em></p>
 <pre><code class="language-math math-display">  \mathrm{even} = \mathfrak{d}^+ + \mathfrak{d}^- = 7 \quad(\tau\text{-fixed}),
   \qquad
@@ -90,27 +90,20 @@ the ordered datum; for the amphichiral <code class="language-math math-inline">4
 spectrum degenerates to a single constant.</em></p>
 <p>This provides the algebraic base step of the categorical bar-eigenspace programme for the
 figure-eight monodromy datum <code class="language-math math-inline">A_\omega</code>. The
-<a href="../../../../../en/meqou-standard-model/#conj:stokes-dt-bps-bridge">scalar exclusion</a> — no single-valued Wedderburn
+<a href="../../../../../en/meqou-standard-model/#conj:stokes-dt-bps-bridge">scalar exclusion</a> (that no single-valued Wedderburn
 Euler characteristic, recursion order, block count, or A-polynomial <code class="language-math math-inline">L</code>-degree
-equals the <code class="language-math math-inline">5_2</code> DT datum — is a <em>negative</em> statement. The bar-eigenspace
+equals the <code class="language-math math-inline">5_2</code> DT datum) is a <em>negative</em> statement. The bar-eigenspace
 decomposition converts it into a <em>positive</em> one: the DT count is not a number but
 a <code class="language-math math-inline">\mathbb{Z}/2</code>-graded (bar-even <code class="language-math math-inline">\oplus</code> bar-odd) object, of which a scalar is
-the <code class="language-math math-inline">\tau</code>-trivial shadow. "No scalar serves the datum" is exactly "the bar-odd
-part is nonzero", which for the chiral <code class="language-math math-inline">5_2</code> it is (<code class="language-math math-inline">=1</code>) and for the amphichiral
-<code class="language-math math-inline">4_1</code> it is not (<code class="language-math math-inline">=0</code>).</p>
-<p>The grading is the <code class="language-math math-inline">q\mapsto q^{-1}</code> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:bar-involution">bar-involution</a> that runs through the whole
-even/odd programme; the chirality-refined, set-valued count the exclusion forces is
-therefore the categorification of that involution's eigenspaces, not a generic
-cohomological-Hall computation. This proposition supplies a <em>structural
-characterization</em> of the putative closed-sector BPS spectrum — <strong>not</strong> a
-construction of it: taking the certified eq-(98) constants as Donaldson–Thomas
-invariants (conditional on the <a href="../../../../../en/meqou-standard-model/#conj:stokes-dt-bps-bridge">DT/BPS bridge</a>), every
-Borel ray is distinct, so the Davison–Meinhardt plethystic log is trivial and
-<code class="language-math math-inline">\dim \mathrm{BPS}_d = |\Omega_d|</code> with no superpotential and no motivic
-<code class="language-math math-inline">q</code>-correction — the spectrum would be <em>abelian</em>, which is why <code class="language-math math-inline">A_\omega</code> and the
-whole Stokes tower are integers rather than Poincaré polynomials
-.
-This does <strong>not</strong> build the closed-sector quiver-with-potential <code class="language-math math-inline">(Q,W)</code> (which remains open), does not compute a cohomology from a category, and does not
+the <code class="language-math math-inline">\tau</code>-trivial shadow. "No scalar serves the datum" is equivalent to "the bar-odd
+part is nonzero", which holds for the chiral <code class="language-math math-inline">5_2</code> (<code class="language-math math-inline">=1</code>) and fails for the amphichiral
+<code class="language-math math-inline">4_1</code> (<code class="language-math math-inline">=0</code>).</p>
+<p>The grading is the <code class="language-math math-inline">q\mapsto q^{-1}</code> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:bar-involution">bar-involution</a> that runs through the
+even/odd programme; the chirality-refined, set-valued count forced by the exclusion is
+therefore the categorification of that involution's eigenspaces, rather than a generic
+cohomological-Hall computation.</p>
+<p>This proposition gives a <em>structural characterization</em> of the putative closed-sector BPS spectrum, not a construction of it. Conditional on the <a href="../../../../../en/meqou-standard-model/#conj:stokes-dt-bps-bridge">DT/BPS bridge</a>, reading the certified eq.-(98) constants as Donaldson--Thomas invariants places every active charge on a distinct Borel ray. The Davison--Meinhardt plethystic logarithm is therefore trivial, giving <code class="language-math math-inline">\dim \mathrm{BPS}_d = |\Omega_d|</code> with no superpotential and no motivic <code class="language-math math-inline">q</code>-correction; the resulting spectrum is <em>abelian</em>, which explains why <code class="language-math math-inline">A_\omega</code> and the Stokes tower are integers rather than Poincaré polynomials.</p>
+<p>This does <strong>not</strong> build the closed-sector quiver-with-potential <code class="language-math math-inline">(Q,W)</code> (which remains open), does not compute a cohomology from a category, and does not
 derive <code class="language-math math-inline">A_\omega</code>: the count is <em>imported</em> (conditional on the bridge above), and
 what this characterization adds is only that its BPS realization would carry no hidden motivic
 multiplicity. The Hecke-to-BPS bridge (M3) that would <em>derive</em> rather than <em>import</em>

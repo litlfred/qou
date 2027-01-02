@@ -26,7 +26,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
     "papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero",
-    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
     "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
     "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation",
     "papers/meqou-foundations/blocks/thm-qu-to-qou"
@@ -45,18 +45,85 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-q-bsd-classical-limit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:q-bsd-classical-limit</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-q-bsd-classical-limit</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:q-bsd-classical-limit">en/speculative-open-problems/#rem:q-bsd-classical-limit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 5.4</span> <strong>Parameter regimes of the formal <code class="language-math math-inline">q</code>-BSD dictionary and classical Kolyvagin rank zero.</strong> Treating <code class="language-math math-inline">q</code> as a coordinate on <code class="language-math math-inline">\mathbb{G}_m \hookrightarrow \mathbb{P}^1</code> separates three formal regimes of the <a href="../../../../../en/speculative-open-problems/#conj:q-birch-swinnerton-dyer">speculative <code class="language-math math-inline">q</code>-BSD data</a>:</p>
+<ol>
+<li><strong>Non-torsion <code class="language-math math-inline">q \in \mathbb{G}_m^{\mathrm{nt}}</code>.</strong> The representation category <code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}_q(2))</code> is semisimple, <code class="language-math math-inline">r_q = 0</code> by <a href="../../../../../en/speculative-open-problems/#rem:q-bsd-rank-zero">invariant-module vanishing</a>, and each finite Euler product of local factors <code class="language-math math-inline">(1 - \alpha_{\mathcal{E}} t + N t^2)^{-1}</code> is non-vanishing away from <code class="language-math math-inline">|t| = N^{-1/2}</code>; analytic continuation of an infinite product to <code class="language-math math-inline">s = 1</code> is not proved.</li>
+<li><strong>Roots of unity <code class="language-math math-inline">q = \zeta_n</code>.</strong> The <code class="language-math math-inline">q</code>-integers satisfy <code class="language-math math-inline">[n]_{\zeta_n} = 0</code>, the representation category truncates, and the Kummer image <code class="language-math math-inline">\chi_{\mathrm{eu}}(\Sigma_4) \bmod n = -6 \bmod n \in H^2(\Sigma_4, \mu_n) \cong \mathbb{Z}/n</code> vanishes for <code class="language-math math-inline">n \mid 6</code> and is nonzero for <code class="language-math math-inline">n \nmid 6</code>. That divisibility is a topological property of the unit tangent bundle of <code class="language-math math-inline">\Sigma_4</code>, not an arithmetic invariant of an elliptic curve over <code class="language-math math-inline">\mathbb{Q}</code>.</li>
+<li><strong>Classical arithmetic comparison.</strong> The elliptic curve <code class="language-math math-inline">E : y^2 + xy + y = x^3 - x - 2</code> (Cremona <code class="language-math math-inline">50\mathrm{a}1</code>) whose fourth power is isogenous to <code class="language-math math-inline">J(\mathcal{B})</code> has Mordell--Weil rank <code class="language-math math-inline">\mathrm{rank}\,E(\mathbb{Q}) = 0</code> and <code class="language-math math-inline">L(E, 1) \neq 0</code>. That rank-zero theorem is a classical result of Gross--Zagier and Kolyvagin in arithmetic geometry; the persistence of <code class="language-math math-inline">V_{1/2}^{\mathrm{SU}(2)} = 0</code> at <code class="language-math math-inline">q = 1</code> does not prove or recover it, because <code class="language-math math-inline">\tau(E_q)^G</code> and <code class="language-math math-inline">E(\mathbb{Q})</code> are distinct mathematical objects.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Classical BSD object</th>
+<th>Categorical QOU analogue</th>
+<th>Status of link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">E(\mathbb{Q})</code></td>
+<td><code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, E_q)</code></td>
+<td>Analogy only; no group map to rational points</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{rank}\,E(\mathbb{Q}) = 0</code> on <code class="language-math math-inline">50\mathrm{a}1</code></td>
+<td><code class="language-math math-inline">r_q = 0</code> from <code class="language-math math-inline">V_{1/2}^{\mathrm{SU}(2)} = 0</code></td>
+<td>Classical theorem (Kolyvagin), not derived from <code class="language-math math-inline">r_q = 0</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">L(E, s)</code></td>
+<td>Finite/formal Euler product <code class="language-math math-inline">L(\mathcal{E}_q, s)</code></td>
+<td>Analytic continuation at <code class="language-math math-inline">s = 1</code> cited for <code class="language-math math-inline">E/\mathbb{Q}</code>, unproved for <code class="language-math math-inline">\mathcal{E}_q</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{Sha}(E/\mathbb{Q})</code></td>
+<td><code class="language-math math-inline">\mathrm{Sha}_q(\mathcal{E}_q) = \ker(H^1_\otimes \to \prod_\rho H^1_\otimes)</code></td>
+<td>Formal kernel definition; finiteness unproved</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/birch-swinnerton-dyer-framing/q-bsd-classical-limit.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/birch-swinnerton-dyer-framing/q-bsd-classical-limit.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:q-bsd-classical-limit</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Parameter regimes of the formal $q$-BSD dictionary and classical Kolyvagin rank zero</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer</li><li>papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero</li><li>papers/meqou-annexes/blocks/def-categorical-mordell-weil</li><li>papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion</li><li>papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation</li><li>papers/meqou-foundations/blocks/thm-qu-to-qou</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer</li><li>papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero</li><li>papers/meqou-foundations/blocks/def-categorical-invariant-hom-group</li><li>papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion</li><li>papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation</li><li>papers/meqou-foundations/blocks/thm-qu-to-qou</li></ul></dd>
 <dt>interprets</dt><dd>papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer</dd>
 <dt>cites</dt><dd>references/tate1974</dd>
 <dt>tags</dt><dd><ul><li>birch-swinnerton-dyer</li><li>gm-torsion</li><li>kummer</li><li>classical-limit</li></ul></dd>

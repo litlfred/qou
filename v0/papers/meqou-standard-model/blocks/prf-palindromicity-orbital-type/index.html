@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:palindromicity-orbital-type</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-palindromicity-orbital-type",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:palindromicity-orbital-type",
+  "kind": "proof",
+  "title": "Proof that the word-length histogram of the quotient atom is symmetric",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-palindromicity-orbital-type",
+    "papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count"
+  ],
+  "text": "palindromicity-orbital-type-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-palindromicity-orbital-type/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:palindromicity-orbital-type</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-palindromicity-orbital-type</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:palindromicity-orbital-type">en/meqou-standard-model/#prf:palindromicity-orbital-type</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the word-length histogram of the quotient atom is symmetric.</strong> The atom is an element of a smaller algebra times one fixed word. If it has the largest possible number of terms, every normal word of the smaller algebra occurs in that element, and the lengths of all normal words are distributed symmetrically.</p>
+<p><em>Factorisation.</em> Put <code class="language-math math-inline">m = \lceil Z/2\rceil</code> and <code class="language-math math-inline">k = \lfloor Z/2\rfloor</code>. The claim is that <code class="language-math math-inline">P_Z = E\,x</code>, where <code class="language-math math-inline">E</code> lies in the algebra on the first <code class="language-math math-inline">m + 1</code> strands, generated by <code class="language-math math-inline">\sigma_0, \dots, \sigma_{m-1}</code>, and <code class="language-math math-inline">x</code> is the product of <code class="language-math math-inline">k</code> descending runs that start at <code class="language-math math-inline">\sigma_m, \sigma_{m+1}, \dots, \sigma_{m+k-1}</code> and have lengths <code class="language-math math-inline">k, k-1, \dots, 1</code>.</p>
+<p>Fix a power <code class="language-math math-inline">N</code> of <code class="language-math math-inline">\sigma_0^{-1}</code>, and let <code class="language-math math-inline">Q_n = \prod_{j=1}^{n} N\,\sigma_1\sigma_2\cdots\sigma_{j-1}</code>, so that <code class="language-math math-inline">P_Z</code> is <code class="language-math math-inline">Q_Z</code> for <code class="language-math math-inline">N = (\sigma_0^{-1})^Z</code>. We show by induction on <code class="language-math math-inline">n</code>, with <code class="language-math math-inline">N</code> fixed, that <code class="language-math math-inline">Q_n</code> factors in this way with <code class="language-math math-inline">n</code> in place of <code class="language-math math-inline">Z</code>. For <code class="language-math math-inline">n = 0</code> both factors are <code class="language-math math-inline">1</code>. Now multiply <code class="language-math math-inline">Q_n = E\,x</code> by the next factor <code class="language-math math-inline">N\,\sigma_1\cdots\sigma_n</code>.</p>
+<ol>
+<li>If <code class="language-math math-inline">n</code> is even and positive, the first run of <code class="language-math math-inline">x</code> is <code class="language-math math-inline">\sigma_m\cdots\sigma_1</code>. It joins <code class="language-math math-inline">E</code>, which now has one strand more.</li>
+<li>The runs that are left use only letters <code class="language-math math-inline">\sigma_i</code> with <code class="language-math math-inline">i \ge 2</code>, so <code class="language-math math-inline">N</code> commutes with them and joins <code class="language-math math-inline">E</code>.</li>
+<li>The braid relations give <code class="language-math math-inline">\sigma_{a+1}\,(\sigma_1\cdots\sigma_n) = (\sigma_1\cdots\sigma_n)\,\sigma_a</code> for <code class="language-math math-inline">1 \le a &#x3C; n</code>. So the whole ascending run <code class="language-math math-inline">\sigma_1\cdots\sigma_n</code> passes to the left of the remaining runs, and each of their letters goes down by one.</li>
+<li>Put <code class="language-math math-inline">m' = \lceil (n+1)/2\rceil</code>. The letters <code class="language-math math-inline">\sigma_1, \dots, \sigma_{m'-1}</code> of the ascending run join <code class="language-math math-inline">E</code>. Each of the letters <code class="language-math math-inline">\sigma_{m'}, \dots, \sigma_n</code> becomes the new first letter of one lowered run, because it commutes with all the runs before that one. The last of them, <code class="language-math math-inline">\sigma_n</code>, finds no run left and is a run of its own.</li>
+</ol>
+<p>The new runs start at <code class="language-math math-inline">\sigma_{m'}, \sigma_{m'+1}, \dots, \sigma_n</code> and have lengths <code class="language-math math-inline">\lfloor (n+1)/2\rfloor, \dots, 2, 1</code>, as claimed.</p>
+<p><em>Shift.</em> Let <code class="language-math math-inline">u</code> be a normal word on the first <code class="language-math math-inline">m + 1</code> strands. The runs of <code class="language-math math-inline">x</code> start at <code class="language-math math-inline">\sigma_m, \sigma_{m+1}, \dots</code>, above every letter of <code class="language-math math-inline">u</code> and in increasing order, so <code class="language-math math-inline">u\,x</code> is again a normal word. So the normal form of <code class="language-math math-inline">P_Z</code> is that of <code class="language-math math-inline">E</code> with <code class="language-math math-inline">x</code> appended to every word, and every length grows by the length of <code class="language-math math-inline">x</code>, which is <code class="language-math math-inline">r = k(k+1)/2</code>.</p>
+<p><em>All words occur.</em> There are <code class="language-math math-inline">(m+1)!</code> normal words on <code class="language-math math-inline">m + 1</code> strands. If <code class="language-math math-inline">P_Z</code> has that many terms, so has <code class="language-math math-inline">E</code>, and every normal word occurs in <code class="language-math math-inline">E</code>.</p>
+<p><em>Symmetry.</em> A normal word on <code class="language-math math-inline">m + 1</code> strands is a product of descending runs of lengths <code class="language-math math-inline">j_1, \dots, j_m</code> with <code class="language-math math-inline">0 \le j_i \le i</code>, chosen freely. Replacing each <code class="language-math math-inline">j_i</code> by <code class="language-math math-inline">i - j_i</code> is a bijection that sends length <code class="language-math math-inline">\ell</code> to <code class="language-math math-inline">m(m+1)/2 - \ell</code>. So the lengths are distributed symmetrically, and after the shift by <code class="language-math math-inline">r</code> they still are, with <code class="language-math math-inline">s = m(m+1)/2 + 2r</code>.</p>
+<p><em>Five and six electrons.</em> Here the <a href="../../../../../en/meqou-standard-model/#conj:shell-closure-nf-term-count">term count is <code class="language-math math-inline">24 = 4!</code></a> and <code class="language-math math-inline">m = 3</code>. The four-strand lengths are distributed as <code class="language-math math-inline">1, 3, 5, 6, 5, 3, 1</code>, and <code class="language-math math-inline">r = 3</code> for <code class="language-math math-inline">Z = 5</code>, where <code class="language-math math-inline">k = 2</code>, and <code class="language-math math-inline">r = 6</code> for <code class="language-math math-inline">Z = 6</code>, where <code class="language-math math-inline">k = 3</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/palindromicity-orbital-type-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/palindromicity-orbital-type-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:palindromicity-orbital-type</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the word-length histogram of the quotient atom is symmetric</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-palindromicity-orbital-type</li><li>papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count</li></ul></dd>
+<dt>text</dt><dd>palindromicity-orbital-type-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

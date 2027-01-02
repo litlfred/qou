@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:casimir-epsilon-vacuum-weight-question</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-casimir-epsilon-vacuum-weight-question",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:casimir-epsilon-vacuum-weight-question",
+  "kind": "remark",
+  "title": "Reading: the three-dimensional Casimir value and the missing weight",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-casimir-epsilon-vacuum",
+    "papers/meqou-annexes/blocks/rem-vacuum-epsilon"
+  ],
+  "cites": [
+    "references/casimir1948"
+  ],
+  "tags": [
+    "casimir",
+    "regularisation",
+    "reading",
+    "open-problem",
+    "surreal-numbers"
+  ],
+  "text": "casimir-epsilon-vacuum-weight-question.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-casimir-epsilon-vacuum-weight-question/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:casimir-epsilon-vacuum-weight-question</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-casimir-epsilon-vacuum-weight-question</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:casimir-epsilon-vacuum-weight-question">en/meqou-annexes/#rem:casimir-epsilon-vacuum-weight-question</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark D.25</span> <strong>Reading: the three-dimensional Casimir value and the missing weight.</strong> <em>This remark is a reading, not a result.</em> <a href="../../../../../en/meqou-annexes/#prop:casimir-epsilon-vacuum">The mode half-sum</a> is one-dimensional. Adding two continuous directions parallel to the plates gives the modes <code class="language-math math-inline">\sqrt{|k_\parallel|^2 + \omega_k^2}</code>. In the continuum limit across the gap, <code class="language-math math-inline">\omega_k \to k\pi/L</code>, the sum over <code class="language-math math-inline">k</code> becomes <code class="language-math math-inline">\sum_n n^3</code>, which diverges, and its finite part depends on the regulator.</p>
+<p>With a smooth regulator the <code class="language-math math-inline">L</code>-dependent finite part of the energy per unit area is <code class="language-math math-inline">-\tfrac{\pi^{2}}{6}\,\zeta(-3)\,L^{-3} = -\tfrac{\pi^{2}}{720}\,L^{-3}</code> <span class="cite" data-keys="casimir1948">[<a href="../../../../../en/folio-assistant-core/bibliography/references/casimir1948/">Casimir 1948</a>]</span>, where <code class="language-math math-inline">\pi^2/6</code> comes from the integral over <code class="language-math math-inline">k_\parallel</code> and <code class="language-math math-inline">\zeta(-3) = 1/120</code>. A sharp cutoff gives a different finite part: <code class="language-math math-inline">\sum_{n \le N} n^3 = N^2(N+1)^2/4</code> has constant term <code class="language-math math-inline">0</code>, so cutting the sum off at a surreal <code class="language-math math-inline">\omega</code> yields <code class="language-math math-inline">0</code>.</p>
+<p>So the value depends on a weight on the modes, and the model does not yet determine one. An exponential weight <code class="language-math math-inline">w(n) = e^{-\varepsilon n}</code> with <code class="language-math math-inline">\varepsilon</code> infinitesimal reproduces the smooth-regulator value; the sharp cutoff does not. <a href="../../../../../en/meqou-annexes/#rem:vacuum-epsilon">An <code class="language-math math-inline">\varepsilon</code>-relaxed vacuum loop</a> would be one way to produce a weight, once it is defined. Until a weight is derived, the textbook force <code class="language-math math-inline">-\pi^2\hbar c/(240 d^4)</code> per unit area is a comparison with the literature after calibration, not a prediction.</p>
+<p>Also open: the passage from the truncation at <code class="language-math math-inline">q = e^{i\pi/L}</code> to the aether deformation parameter <code class="language-math math-inline">q_0</code>, which is not a root of unity, and the two directions along the plates, which the categorical model does not supply.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum-weight-question.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum-weight-question.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:casimir-epsilon-vacuum-weight-question</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Reading: the three-dimensional Casimir value and the missing weight</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-casimir-epsilon-vacuum</li><li>papers/meqou-annexes/blocks/rem-vacuum-epsilon</li></ul></dd>
+<dt>cites</dt><dd>references/casimir1948</dd>
+<dt>tags</dt><dd><ul><li>casimir</li><li>regularisation</li><li>reading</li><li>open-problem</li><li>surreal-numbers</li></ul></dd>
+<dt>text</dt><dd>casimir-epsilon-vacuum-weight-question.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

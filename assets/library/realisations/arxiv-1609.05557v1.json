@@ -7,7 +7,7 @@
    "claim": "arxiv-1609.05557v1#proposition:1",
    "kind": "proposition",
    "number": "1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -28,12 +28,40 @@
      },
      "usedBy": [
       {
-       "label": "conj:gb-depth-period-correspondence",
-       "title": "GS-depth $\\\\leftrightarrow$ Goncharov period-depth correspondence",
+       "label": "def:depth-dictionary",
+       "title": "The depth dictionary: quantum polylogarithms and weights of values",
        "document": "meqou-standard-model",
-       "path": "folio/meqou-standard-model/mass-archimedean-realisation/gb-depth-period-correspondence.ts",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/depth-dictionary.ts",
        "how": "cites",
-       "href": "en/meqou-standard-model/#conj:gb-depth-period-correspondence"
+       "href": "en/meqou-standard-model/#def:depth-dictionary"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Polylog.Gangl.prop1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog/GanglWeightFour.lean",
+      "line": 692
+     },
+     "package": "qou",
+     "module": "MathlibExt.Polylog.GanglWeightFour",
+     "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.prop1",
+     "description": {
+      "layer": "L2",
+      "text": "**Gangl, Proposition 1**, with part (b) corrected, holds.\n`I_{1,1,1} = -Li_{1,1,1}` and with `Li₃(y/(y - 1))`; the printed form fails)"
+     },
+     "usedBy": [
+      {
+       "label": "def:depth-dictionary",
+       "title": "The depth dictionary: quantum polylogarithms and weights of values",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/depth-dictionary.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#def:depth-dictionary"
       }
      ]
     }
@@ -49,8 +77,27 @@
    "claim": "arxiv-1609.05557v1#theorem:17",
    "kind": "theorem",
    "number": "17",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Polylog.Gangl.thm17",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog/GanglThm17.lean",
+      "line": 2917
+     },
+     "package": "qou",
+     "module": "MathlibExt.Polylog.GanglThm17",
+     "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglThm17/MathlibExt.Polylog.Gangl.thm17",
+     "description": {
+      "layer": "L2",
+      "text": "**Gangl, Theorem 17** holds: the witness is the list of the `122` terms, with coefficients\n`-cⱼ / 4`."
+     },
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -59,7 +106,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog/GanglWeightFour.lean",
-      "line": 699
+      "line": 701
      },
      "package": "qou",
      "module": "MathlibExt.Polylog.GanglWeightFour",
@@ -83,22 +130,32 @@
    {
     "claim": "arxiv-1609.05557v1#proposition:1",
     "kind": "proposition",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "lean": [
      {
       "name": "MathlibExt.Polylog.Gangl.Prop1",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.Prop1"
+     },
+     {
+      "name": "MathlibExt.Polylog.Gangl.prop1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.prop1"
      }
     ]
    },
    {
     "claim": "arxiv-1609.05557v1#theorem:17",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "17",
     "lean": [
+     {
+      "name": "MathlibExt.Polylog.Gangl.thm17",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglThm17/MathlibExt.Polylog.Gangl.thm17"
+     },
      {
       "name": "MathlibExt.Polylog.Gangl.Thm17",
       "status": "stated",
@@ -108,7 +165,7 @@
    }
   ],
   "tally": {
-   "stated": 2
+   "proved": 2
   },
   "notListed": {
    "remark": 2
@@ -117,24 +174,24 @@
    "files": 6,
    "places": [
     {
-     "path": "folio/meqou-annexes/appendix-formalisation-notes",
+     "path": "folio/meqou-foundations/dynamics-of-the-vacuum",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/dynamics-of-the-vacuum"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
     }
    ]
   }

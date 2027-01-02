@@ -24,11 +24,11 @@
   "kind": "remark",
   "title": "The sign-sequence functor as a transfinite refinement of the crossing number",
   "uses": [
-    "papers/meqou-annexes/blocks/def-sign-sequence-of-braid",
+    "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-sign-sequence-of-braid",
+  "interprets": "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence",
   "tags": [
     "surreal-numbers",
     "braid-group",
@@ -71,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-sign-sequence-of-braid-invariant</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:sign-sequence-of-braid-invariant">en/meqou-annexes/#rem:sign-sequence-of-braid-invariant</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark D.93</span> <strong>The sign-sequence functor as a transfinite refinement of the crossing number.</strong> A surreal number <code class="language-math math-inline">x \in \mathbf{No}</code> admits a canonical sign-sequence presentation: a function <code class="language-math math-inline">s_x : \alpha \to \{+, -\}</code> for some ordinal <code class="language-math math-inline">\alpha = b(x)</code>. The sequence encodes Conway's <code class="language-math math-inline">\{L \mid R\}</code> construction step-by-step: at stage <code class="language-math math-inline">\beta &#x3C; \alpha</code>, <code class="language-math math-inline">s_x(\beta) = +</code> means "<code class="language-math math-inline">x</code> is the rightmost option", and <code class="language-math math-inline">s_x(\beta) = -</code> means "leftmost option". Hecke generators have two eigenvalues, <code class="language-math math-inline">q</code> (symmetric channel) and <code class="language-math math-inline">-q^{-1}</code> (antisymmetric channel) (<a href="../../../../../en/meqou-foundations/index.html#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a>). This binary choice at each level is exactly the sign-sequence data, providing a canonical functor from braid words to surreals.</p>
+<p><span class="fa-block-kind">Remark D.44</span> <strong>The sign-sequence functor as a transfinite refinement of the crossing number.</strong> A surreal number <code class="language-math math-inline">x \in \mathbf{No}</code> admits a canonical sign-sequence presentation: a function <code class="language-math math-inline">s_x : \alpha \to \{+, -\}</code> for some ordinal <code class="language-math math-inline">\alpha = b(x)</code>. The sequence encodes Conway's <code class="language-math math-inline">\{L \mid R\}</code> construction step-by-step: at stage <code class="language-math math-inline">\beta &#x3C; \alpha</code>, <code class="language-math math-inline">s_x(\beta) = +</code> means "<code class="language-math math-inline">x</code> is the rightmost option", and <code class="language-math math-inline">s_x(\beta) = -</code> means "leftmost option". Hecke generators have two eigenvalues, <code class="language-math math-inline">q</code> (symmetric channel) and <code class="language-math math-inline">-q^{-1}</code> (antisymmetric channel) (<a href="../../../../../en/meqou-foundations/index.html#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a>). This binary choice at each level is exactly the sign-sequence data, providing a canonical functor from braid words to surreals.</p>
 <p>The sign sequence has length equal to the crossing number <code class="language-math math-inline">c(\beta)</code>, so <code class="language-math math-inline">b(\mathrm{surr}(\beta, t)) \leq c(\beta)</code>. Equality holds when the braid is reduced. This cleanly refines the crossing-number invariant by an ordinal-valued quantity.</p>
 <p>The sign sequence carries strictly more information than the crossing number: it records which eigenchannel is chosen at each crossing. Distinct braids with the same crossing number generally give distinct surreals. Surrealisation is a stronger braid invariant valued in <code class="language-math math-inline">\mathbf{No} / \sim</code>. It is the precise sense in which "Hoefsmit seminormal form is the surreal <code class="language-math math-inline">\{L \mid R\}</code> construction".</p>
 </div>
@@ -84,8 +84,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:sign-sequence-of-braid-invariant</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The sign-sequence functor as a transfinite refinement of the crossing number</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/def-sign-sequence-of-braid</li><li>papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form</li><li>papers/meqou-annexes/blocks/def-birthday-grading</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-annexes/blocks/def-sign-sequence-of-braid</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence</li><li>papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form</li><li>papers/meqou-foundations/blocks/def-surreal-birthday-grading</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence</dd>
 <dt>tags</dt><dd><ul><li>surreal-numbers</li><li>braid-group</li><li>hecke-algebra</li><li>sign-sequence</li><li>knot-invariant</li></ul></dd>
 <dt>text</dt><dd>sign-sequence-of-braid-invariant.md</dd>
 <dt>provenance</dt><dd>authored</dd>

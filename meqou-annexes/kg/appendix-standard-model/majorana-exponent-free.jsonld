@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-majorana-exponent-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:majorana-exponent-free",
+  "kind": "proposition",
+  "title": "The ring relations do not fix the exponent of the Majorana scale",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-majorana-condensate-scale"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-majorana-exponent-free"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "neutrino",
+    "seesaw"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MajoranaExponentOrder.majorana_exponent_free",
+  "text": "majorana-exponent-free.md",
+  "provenance": "authored"
+}

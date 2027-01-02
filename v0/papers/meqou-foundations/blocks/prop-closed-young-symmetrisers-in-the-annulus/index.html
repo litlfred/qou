@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:closed-young-symmetrisers-in-the-annulus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-closed-young-symmetrisers-in-the-annulus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-young-symmetrisers-in-the-annulus",
+  "kind": "proposition",
+  "title": "Closed Young symmetrisers are eigenvectors of the meridian map",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus",
+    "papers/meqou-foundations/blocks/prop-hadji-morton-basis",
+    "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-closed-young-symmetrisers-in-the-annulus"
+  ],
+  "cites": [
+    "references/lukac-2001",
+    "references/aiston-morton-1997"
+  ],
+  "tags": [
+    "homfly",
+    "skein-module",
+    "annulus",
+    "young-symmetrizer",
+    "meridian"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.lukac_idempotent_meridian",
+  "text": "closed-young-symmetrisers-in-the-annulus.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-closed-young-symmetrisers-in-the-annulus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:closed-young-symmetrisers-in-the-annulus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-closed-young-symmetrisers-in-the-annulus</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:closed-young-symmetrisers-in-the-annulus">en/meqou-foundations/#prop:closed-young-symmetrisers-in-the-annulus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Closed Young symmetrisers are eigenvectors of the meridian map.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with units <code class="language-math math-inline">s</code>, <code class="language-math math-inline">v</code> and an element <code class="language-math math-inline">\delta</code> with <code class="language-math math-inline">(s - s^{-1})\,\delta = v^{-1} - v</code>. Let <code class="language-math math-inline">\mathcal{C}</code> be <a href="../../../../../en/meqou-foundations/#prop:homfly-skein-of-the-annulus">the Homfly skein of the annulus</a>, and let <code class="language-math math-inline">\bar\varphi</code> be the meridian map of <a href="../../../../../en/meqou-foundations/#prop:hadji-morton-basis">the page on the basis of Hadji and Morton</a>. It puts a circle around the whole diagram, in the direction in which its crossings with counter-clockwise strands are negative.</p>
+<p>Let <code class="language-math math-inline">\lambda</code> be a partition of <code class="language-math math-inline">n \ge 1</code> and <code class="language-math math-inline">e_\lambda \in H_n</code> <a href="../../../../../en/meqou-foundations/#prop:young-symmetrisers-over-any-ring">the Young symmetriser of Aiston and Morton</a>. We read <code class="language-math math-inline">g_i</code> as the positive crossing of the strands <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code>. For <code class="language-math math-inline">a \in R</code> let <code class="language-math math-inline">Q \in \mathcal{C}</code> be the closure of <code class="language-math math-inline">a\,e_\lambda</code> around the annulus, with all strands counter-clockwise.</p>
+<p><em><code class="language-math math-inline">Q</code> is an eigenvector of <code class="language-math math-inline">\bar\varphi</code>:</em></p>
+<pre><code class="language-math math-display">  \bar\varphi(Q) = \Bigl( \delta - (s - s^{-1})\,v \sum_{c \in \lambda} s^{-2c} \Bigr)\,Q = \Bigl( \delta + v\,s^{-1} \sum_{k=1}^{\ell(\lambda)} \bigl( s^{2(k - \lambda_k)} - s^{2k} \bigr) \Bigr)\,Q ,</code></pre>
+<p><em>where the first sum is over the cells of <code class="language-math math-inline">\lambda</code>, and <code class="language-math math-inline">c</code> is the content, column minus row.</em></p>
+<p>Nothing is assumed about the quantum integers. So <code class="language-math math-inline">s^2</code> may be a root of unity, and there <code class="language-math math-inline">e_\lambda</code> can have square zero. Then it is not a multiple of an idempotent.</p>
+<p><em>Meaning.</em> If a link contains a meridian circle around <code class="language-math math-inline">n</code> parallel strands, and the strands carry <code class="language-math math-inline">e_\lambda</code>, the circle can be removed with this factor. For the other direction of the circle the factor is <code class="language-math math-inline">\delta + (s - s^{-1})\,v^{-1} \sum_c s^{2c}</code>, by the same proof.</p>
+<p><em>Relation to the determinants.</em> If <code class="language-math math-inline">1 - s^k</code> is a unit for all <code class="language-math math-inline">k \ne 0</code>, one can take <code class="language-math math-inline">a</code> such that <code class="language-math math-inline">a\,e_\lambda</code> is an idempotent. The factor above is the eigenvalue of the element <code class="language-math math-inline">Q_{\lambda,\emptyset}</code> of the basis of Hadji and Morton. Lukac <span class="cite" data-keys="lukac-2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lukac-2001/">Lukac 2001</a>, Thm. 8.1]</span> proved over the field of rational functions that the two elements are equal, and by a change of rings this holds over <code class="language-math math-inline">R</code>. So the closure of the idempotent of <code class="language-math math-inline">\lambda</code> is the Schur function of <code class="language-math math-inline">\lambda</code> in the closures <code class="language-math math-inline">h_1, h_2, \dots</code> of the symmetrisers. We do not use this here.</p>
+<p>The statement is Lemma 4.1 of Lukac <span class="cite" data-keys="lukac-2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lukac-2001/">Lukac 2001</a>]</span>, for the idempotents and over the field of rational functions in <code class="language-math math-inline">v</code> and <code class="language-math math-inline">s</code>. He derives it from work of Aiston and Morton <span class="cite" data-keys="aiston-morton-1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/aiston-morton-1997/">Aiston and Morton 1998</a>]</span> and of Morton.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/closed-young-symmetrisers-in-the-annulus.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/closed-young-symmetrisers-in-the-annulus.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:closed-young-symmetrisers-in-the-annulus</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Closed Young symmetrisers are eigenvectors of the meridian map</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus</li><li>papers/meqou-foundations/blocks/prop-hadji-morton-basis</li><li>papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-closed-young-symmetrisers-in-the-annulus</dd>
+<dt>cites</dt><dd><ul><li>references/lukac-2001</li><li>references/aiston-morton-1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>homfly</li><li>skein-module</li><li>annulus</li><li>young-symmetrizer</li><li>meridian</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.OrientedSkein.OS.lukac_idempotent_meridian</dd>
+<dt>text</dt><dd>closed-young-symmetrisers-in-the-annulus.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

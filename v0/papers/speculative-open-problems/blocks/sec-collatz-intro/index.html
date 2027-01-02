@@ -24,9 +24,9 @@
   "kind": "prose",
   "uses": [
     "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
-    "papers/meqou-annexes/blocks/prop-q-syracuse-lift",
-    "papers/meqou-annexes/blocks/prop-laurent-bounded-window",
-    "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion"
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
+    "papers/meqou-foundations/blocks/prop-q-affine-bounded-window",
+    "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy"
   ],
   "cites": [
     "references/collatz1937",
@@ -47,17 +47,67 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/sec-collatz-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>sec:collatz-intro</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/sec-collatz-intro</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#sec:collatz-intro">en/speculative-open-problems/#sec:collatz-intro</a>.</p>
+<section class="fa-node-text">
+<p>This section uses the chapters <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:mechanics-of-the-aether"><em>Mechanics of the Aether</em></a> and <a href="../../../../../en/meqou-annexes/index.html#app:surreals"><em>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</em></a> of the monograph <span class="cite cite-unresolved" data-keys="leitner2026">[leitner2026]</span>.</p>
+<p><strong>Rung 1a position and scope.</strong> Stepping up from Rung 0's <a href="../../../../../en/speculative-open-problems/#rem:lacunary-qseries-logical-bridge">finite-stage decidability and lacunary <code class="language-math math-inline">q</code>-series dichotomy</a>, Rung 1a asks the simplest unbounded discrete orbit-reachability question on the zero-strand Laurent skein ring <code class="language-math math-inline">\mathcal{S}(q) = \mathbb{Z}[q^{\pm 1}]</code>. Nothing in the Quantum Observable Universe monograph <span class="cite cite-unresolved" data-keys="leitner2026">[leitner2026]</span> or in this chapter proves the classical Collatz conjecture <span class="cite" data-keys="collatz1937 lagarias2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/collatz1937/">Collatz 1986</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/lagarias2010/">Lagarias 2010</a>]</span>, and nothing here reduces classical Collatz to a simpler problem. The underlying algebraic system is a partial affine <code class="language-math math-inline">[2]_q</code>-division map <code class="language-math math-inline">\mathcal{C}_q</code> on <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>: for <code class="language-math math-inline">[2]_q = q + 1</code> and <code class="language-math math-inline">[3]_q = q^2 + q + 1</code>,</p>
+<pre><code class="language-math math-display">\mathcal{C}_q(P) =
+\begin{cases}
+  P / [2]_q &#x26; \text{if } P(-1) = 0,\\[4pt]
+  \bigl([3]_q P + 1\bigr) / [2]_q &#x26; \text{if } P(-1) = -1,
+\end{cases}</code></pre>
+<p>undefined when <code class="language-math math-inline">P(-1) \notin \{0, -1\}</code>. An element whose entire forward orbit stays in the domain is called <em>domain-stable</em>.</p>
+<p><strong>Proved Laurent-ring algebra (established in the main monograph).</strong></p>
+<ol>
+<li><em>Specialisation at <code class="language-math math-inline">q = 1</code> recovers the Syracuse map (<a href="../../../../../en/meqou-foundations/index.html#prop:q-affine-syracuse-lift">Syracuse lift</a>).</em> Evaluating <code class="language-math math-inline">P \mapsto P(1)</code> sends an even step to <code class="language-math math-inline">n \mapsto n/2</code> and an odd step to <code class="language-math math-inline">n \mapsto (3n + 1)/2</code>, matching the classical parity of <code class="language-math math-inline">P(1)</code> at every step.</li>
+<li><em>Complete cycle classification in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code> (<a href="../../../../../en/meqou-foundations/index.html#prop:q-affine-balanced-holonomy">balanced holonomy exclusion</a>).</em> The only periodic orbits of <code class="language-math math-inline">\mathcal{C}_q</code> in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code> are <code class="language-math math-inline">\{0\}</code>, the odd fixed point <code class="language-math math-inline">\{-q^{-2}\}</code>, and the fundamental <code class="language-math math-inline">2</code>-cycle <code class="language-math math-inline">\{q^{-1}, 1 + q^{-1}\}</code> (lifting <code class="language-math math-inline">\{0\}</code>, <code class="language-math math-inline">\{-1\}</code>, and <code class="language-math math-inline">\{1, 2\}</code>).</li>
+<li><em>Classical convergence implies <code class="language-math math-inline">q</code>-convergence on lifts.</em> If the Syracuse orbit of <code class="language-math math-inline">P(1)</code> is eventually periodic, any domain-stable lift <code class="language-math math-inline">P</code> reaches one of the three cycles above; consequently, classical no-divergence implies <code class="language-math math-inline">q</code>-Collatz convergence, not the reverse, and non-trivial negative integer cycles (such as classical <code class="language-math math-inline">3n - 1</code> cycles <code class="language-math math-inline">\{-5, -7, -10\}</code>) admit no domain-stable lift.</li>
+<li><em>Bounded exponent window implies convergence (<a href="../../../../../en/meqou-foundations/index.html#prop:q-affine-bounded-window">bounded Laurent window</a>).</em> Any domain-stable orbit whose support stays within a fixed degree window <code class="language-math math-inline">q^{-N_0}\mathbb{Z}[q]_{\le m}</code> has finitely many <code class="language-math math-inline">\mathbb{F}_2[q]</code> reductions, forcing an eventually periodic parity word and hence convergence to one of the three cycles; any counterexample must therefore have unbounded exponent support and lift an unbounded Syracuse orbit.</li>
+</ol>
+<p><strong>Withdrawn over-claims and open boundaries (recorded below).</strong></p>
+<ul>
+<li><em>Contact-average threshold <code class="language-math math-inline">\langle v_{[2]} \rangle \ge 2</code> fails.</em> Because <code class="language-math math-inline">\mathcal{C}_q</code> already divides by <code class="language-math math-inline">[2]_q</code> inside its odd step, the fundamental cycle <code class="language-math math-inline">\{q^{-1}, 1 + q^{-1}\}</code> has <code class="language-math math-inline">\langle v_{[2]} \rangle = 1 &#x3C; 2</code>, and a degree count forces <code class="language-math math-inline">\limsup \langle v_{[2]} \rangle \le 1</code> on every domain-stable orbit with infinitely many odd steps.</li>
+<li><em>Odd-step output need not be <code class="language-math math-inline">q</code>-even.</em> Differentiating <code class="language-math math-inline">[2]_q R = [3]_q P + 1</code> at <code class="language-math math-inline">q = -1</code> gives <code class="language-math math-inline">R(-1) = 1 + P'(-1)</code>, as witnessed by the odd fixed point <code class="language-math math-inline">-q^{-2} \mapsto -q^{-2}</code>.</li>
+<li><em>Heuristic contractions and surreal monomials.</em> Real-valued Lyapunov expressions <code class="language-math math-inline">\log_q |P(q)|</code> are undefined on general Laurent polynomials, leave the classical parity sequence unchanged, and in the surreal register assert unproved contact-volume scalings whose conclusion is withdrawn.</li>
+</ul>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/collatz-framing/collatz-section-intro.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/collatz-framing/collatz-section-intro.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>sec:collatz-intro</dd>
 <dt>kind</dt><dd>prose</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge</li><li>papers/meqou-annexes/blocks/prop-q-syracuse-lift</li><li>papers/meqou-annexes/blocks/prop-laurent-bounded-window</li><li>papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge</li><li>papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift</li><li>papers/meqou-foundations/blocks/prop-q-affine-bounded-window</li><li>papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/collatz1937</li><li>references/lagarias2010</li><li>references/hicksmullenyucaszavislak2008</li><li>references/leitner2026</li></ul></dd>
 <dt>tags</dt><dd><ul><li>collatz</li><li>laurent-polynomial</li><li>syracuse</li><li>rung-1a</li></ul></dd>
 <dt>text</dt><dd>collatz-section-intro.md</dd>

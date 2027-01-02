@@ -24,6 +24,7 @@
   "kind": "conjecture",
   "title": "The Lamb self-energy term from real states",
   "uses": [
+    "papers/meqou-empirics/blocks/thm-lamb-real-state-cut",
     "papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment"
   ],
   "cites": [
@@ -73,12 +74,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/conj-lamb-self-energy-real-state</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#conj:lamb-self-energy-real-state">en/meqou-empirics/#conj:lamb-self-energy-real-state</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 2.94</span> <strong>The Lamb self-energy term from real states.</strong> In the hydrogen Lamb shift, the next order after Bethe's term is <code class="language-math math-inline">\alpha(Z\alpha)^5</code>. There the electron's self-energy contributes <code class="language-math math-inline">A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi</code> in units of <code class="language-math math-inline">\alpha(Z\alpha)^5 m_e c^2/(\pi n^3)</code> for an <code class="language-math math-inline">S</code> state <span class="cite" data-keys="eides-grotch-shelyuto2001-light-hydrogenlike codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/eides-grotch-shelyuto2001-light-hydrogenlike/">Eides et al. 2001</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>. In the standard calculation this coefficient is an integral over the momentum <code class="language-math math-inline">k</code> exchanged with the nucleus, in units <code class="language-math math-inline">m_e = 1</code>:</p>
+<p><span class="fa-block-kind">Conjecture 2.118</span> <strong>The Lamb self-energy term from real states.</strong> In the hydrogen Lamb shift, the next order after Bethe's term is <code class="language-math math-inline">\alpha(Z\alpha)^5</code>. There the electron's self-energy contributes <code class="language-math math-inline">A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi</code> in units of <code class="language-math math-inline">\alpha(Z\alpha)^5 m_e c^2/(\pi n^3)</code> for an <code class="language-math math-inline">S</code> state <span class="cite" data-keys="eides-grotch-shelyuto2001-light-hydrogenlike codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/eides-grotch-shelyuto2001-light-hydrogenlike/">Eides et al. 2001</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>. In the standard calculation this coefficient is an integral over the momentum <code class="language-math math-inline">k</code> exchanged with the nucleus, in units <code class="language-math math-inline">m_e = 1</code>:</p>
 <pre><code class="language-math math-display">\frac{A_{50}^{\mathrm{SE}}}{\pi} = -\frac{16}{\pi^2}\int_0^\infty \frac{L(k) - \bigl(\tfrac23 \ln k^2 - \tfrac59\bigr)}{k^2}\,dk .</code></pre>
 <p>Here <code class="language-math math-inline">L</code> is the electron factor and <code class="language-math math-inline">\tfrac23\ln k^2 - \tfrac59</code> is its low-momentum part.</p>
-<p>The conjecture concerns <code class="language-math math-inline">L</code> as a function of the virtuality <code class="language-math math-inline">x = k^2</code>. Apart from one subtraction fixed by the charge,</p>
+<p>The argument reads <code class="language-math math-inline">L</code> as a function of the virtuality <code class="language-math math-inline">x = k^2</code>. Apart from one subtraction fixed by the charge,</p>
 <pre><code class="language-math math-display">L(x) = -\int_0^\infty \frac{g(t)}{t\,(t + x)}\,dt ,</code></pre>
-<p>where <code class="language-math math-inline">g</code> is the jump of <code class="language-math math-inline">L</code> across its cut. On that cut every intermediate particle is real:</p>
+<p>where <code class="language-math math-inline">g</code> is the jump of <code class="language-math math-inline">x\,L(x)</code> across its cut. On that cut every intermediate particle is real:</p>
 <ul>
 <li>an electron and a photon on their mass shells for every <code class="language-math math-inline">t > 0</code>;</li>
 <li>an electron–positron pair on its mass shell for <code class="language-math math-inline">t \ge 4</code>.</li>
@@ -91,21 +92,19 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">\frac{A_{50}^{\mathrm{SE}}}{\pi} = \frac{16}{3} - \frac{8K}{\pi},
 \qquad
 K = \int_0^\infty \frac{g(t) - g_{\mathrm{base}}(t)}{t^{5/2}}\,dt .</code></pre>
-<p>For the cut <code class="language-math math-inline">g_{\mathrm{lit}}</code> of the electron factor in its literature form, this moment is known exactly: <code class="language-math math-inline">768\,K_{\mathrm{lit}} = \pi\,(95 + 192\ln 2)</code> (<a href="../../../../../en/meqou-empirics/#prop:lamb-literature-cut-moment">the moment of the literature cut</a>). What is open is whether the real states give that same cut.</p>
-<p><strong>Conjecture.</strong> <em>The cut built from the real states equals the literature cut: <code class="language-math math-inline">g(t) = g_{\mathrm{lit}}(t)</code> for every <code class="language-math math-inline">t > 0</code>.</em></p>
-<p>Given the reduction and the proposition, the conjecture implies <code class="language-math math-inline">768\,K = \pi\,(95 + 192\ln 2)</code> and so <code class="language-math math-inline">A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi</code>. With the vacuum-polarisation term <code class="language-math math-inline">\tfrac{5\pi}{48}</code> it gives the whole <code class="language-math math-inline">\alpha(Z\alpha)^5</code> coefficient <code class="language-math math-inline">\bigl(\tfrac{427}{96} - 2\ln 2\bigr)\pi</code>. These algebraic steps are proved over any commutative ring, with <code class="language-math math-inline">\pi</code> and <code class="language-math math-inline">\ln 2</code> as ring elements.</p>
-<p>The weight <code class="language-math math-inline">g</code> was built from the two real-state channels alone, with no input from the literature value. It matches <code class="language-math math-inline">g_{\mathrm{lit}}</code> at 4814 values of <code class="language-math math-inline">t</code> to between <code class="language-math math-inline">10^{-19}</code> and <code class="language-math math-inline">10^{-28}</code>. Its moment reproduces <code class="language-math math-inline">139/32 - 2\ln 2</code> to a relative <code class="language-math math-inline">2.5\times10^{-22}</code>, and at five sample momenta it reproduces the electron factor <code class="language-math math-inline">L(k)</code> to <code class="language-math math-inline">10^{-21}</code>. This is numerical agreement, not a proof. Each real-state contribution is an angular integral of a rational function over a two-body phase space, and arctangents and square roots are the expected outcome, which is the form of <code class="language-math math-inline">g_{\mathrm{lit}}</code>.</p>
-<p>The reduction rests on premises that are named, not derived:</p>
+<p><strong>Conjecture.</strong> <em>The electron factor <code class="language-math math-inline">L</code> is the subtracted integral of its real-state cut <code class="language-math math-inline">g</code>, and the self-energy coefficient is the skeleton integral of <code class="language-math math-inline">L</code>.</em></p>
+<p>The conjecture collects physical premises, none of them derived here:</p>
 <ol>
-<li>on-shell intermediate states with their phase space;</li>
-<li>the cut rule;</li>
-<li>analyticity of <code class="language-math math-inline">L</code> in <code class="language-math math-inline">x</code> off the cut;</li>
-<li>the skeleton integral above;</li>
-<li>the reduction to <code class="language-math math-inline">S</code> states at <code class="language-math math-inline">n = 2</code>.</li>
+<li>the intermediate states are on their mass shells, with two-body phase space;</li>
+<li>the jump of <code class="language-math math-inline">x\,L(x)</code> is given by the cut rule;</li>
+<li><code class="language-math math-inline">L</code> is analytic in <code class="language-math math-inline">x</code> off the cut;</li>
+<li>the coefficient is the skeleton integral above;</li>
+<li>only <code class="language-math math-inline">S</code> states contribute, at <code class="language-math math-inline">n = 2</code>.</li>
 </ol>
+<p>The value needs no further assumption. <a href="../../../../../en/meqou-empirics/#thm:lamb-real-state-cut">The real-state cut equals the cut of the published electron factor</a> for every <code class="language-math math-inline">t > 0</code>, and <a href="../../../../../en/meqou-empirics/#prop:lamb-literature-cut-moment">its moment</a> is <code class="language-math math-inline">768\,K = \pi\,(95 + 192\ln 2)</code>. So the premises give <code class="language-math math-inline">A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi</code>. With the vacuum-polarisation term <code class="language-math math-inline">\tfrac{5\pi}{48}</code> the whole <code class="language-math math-inline">\alpha(Z\alpha)^5</code> coefficient is <code class="language-math math-inline">\bigl(\tfrac{427}{96} - 2\ln 2\bigr)\pi</code>. These last steps hold over any commutative ring, with <code class="language-math math-inline">\pi</code> and <code class="language-math math-inline">\ln 2</code> as ring elements.</p>
 <p>The two <code class="language-math math-inline">\alpha(Z\alpha)^5</code> terms carry the hydrogen <code class="language-math math-inline">2S_{1/2}</code>–<code class="language-math math-inline">2P_{1/2}</code> interval from <code class="language-math math-inline">1050.559\;\mathrm{MHz}</code> at leading order to <code class="language-math math-inline">1057.688\;\mathrm{MHz}</code>. The measured value is <code class="language-math math-inline">1057.845(9)\;\mathrm{MHz}</code>. The remaining <code class="language-math math-inline">-0.157\;\mathrm{MHz}</code> is the next orders: recoil, <code class="language-math math-inline">(Z\alpha)^6</code> self-energy, two-loop terms and proton size.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/lamb-self-energy-real-state.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/lamb-self-energy-real-state.md</a>.</p>
@@ -114,7 +113,7 @@ K = \int_0^\infty \frac{g(t) - g_{\mathrm{base}}(t)}{t^{5/2}}\,dt .</code></pre>
 <dt>label</dt><dd>conj:lamb-self-energy-real-state</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>The Lamb self-energy term from real states</dd>
-<dt>uses</dt><dd>papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/thm-lamb-real-state-cut</li><li>papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/eides-grotch-shelyuto2001-light-hydrogenlike</li><li>references/codata2022</li><li>references/bethe1947</li></ul></dd>
 <dt>tags</dt><dd><ul><li>lamb-shift</li><li>hydrogen</li><li>radiative-shifts</li><li>real-states</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity</dd>

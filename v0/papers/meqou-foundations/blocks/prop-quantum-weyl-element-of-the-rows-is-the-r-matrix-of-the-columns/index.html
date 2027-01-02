@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "kind": "proposition",
+  "title": "The quantum Weyl element of the rows is the R-matrix of the columns",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-coproduct-of-the-quantum-weyl-element"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns"
+  ],
+  "cites": [
+    "references/toledano-laredo2000",
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "quantum-group",
+    "quantum-weyl-group",
+    "r-matrix",
+    "quantum-matrices",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.weylOp_eq_columnR",
+  "text": "quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns">en/meqou-foundations/#prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The quantum Weyl element of the rows is the R-matrix of the columns.</strong> Take polynomials in the entries of a matrix with two rows and <code class="language-math math-inline">n</code> columns. One quantum group acts on the two rows, another one on the <code class="language-math math-inline">n</code> columns. To exchange the two rows we can use the Weyl element of the first group. We can also use the braiding of the second group, because the polynomials are a tensor product with one factor for each row. Here we show that the two operators are the same, up to a sign and a power of <code class="language-math math-inline">q</code> that depend only on the degree of one row. So in this case, up to this factor and the exchange of the rows, the R-matrix of a large group is the Weyl element of a small one.</p>
+<p><em>The space.</em> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R^\times</code>, such that <code class="language-math math-inline">q - q^{-1}</code> and all <code class="language-math math-inline">[m] = q^{m-1} + q^{m-3} + \dots + q^{1-m}</code> with <code class="language-math math-inline">m \ge 1</code> are units. Let <code class="language-math math-inline">P = R[x_1, \dots, x_n]</code>, <code class="language-math math-inline">n \ge 1</code>. The space <code class="language-math math-inline">P \otimes P</code> has the basis <code class="language-math math-inline">x^a \otimes x^b</code> with <code class="language-math math-inline">a, b \in \mathbb{N}^n</code>. The first factor belongs to the first row and the second one to the second row, so <code class="language-math math-inline">a_l</code> and <code class="language-math math-inline">b_l</code> are the exponents in the column <code class="language-math math-inline">l</code>. Let <code class="language-math math-inline">\epsilon_l</code> be the unit vectors.</p>
+<p><em>The action on the rows.</em> The quantum group of <code class="language-math math-inline">\mathfrak{sl}_2</code> acts by</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  E\,(x^a \otimes x^b) &#x26;= \sum_{i=1}^{n} q^{\,\sum_{l > i} (a_l - b_l)}\,[b_i]\; x^{a + \epsilon_i} \otimes x^{b - \epsilon_i} , \\
+  F\,(x^a \otimes x^b) &#x26;= \sum_{j=1}^{n} q^{-\sum_{l &#x3C; j} (a_l - b_l)}\,[a_j]\; x^{a - \epsilon_j} \otimes x^{b + \epsilon_j} ,
+\end{aligned}</code></pre>
+<p>and <code class="language-math math-inline">x^a \otimes x^b</code> has the weight <code class="language-math math-inline">|a| - |b|</code>, with <code class="language-math math-inline">|a| = \sum_l a_l</code>. Terms with <code class="language-math math-inline">[b_i] = 0</code> or <code class="language-math math-inline">[a_j] = 0</code> are zero. For each <code class="language-math math-inline">d \in \mathbb{N}^n</code> the <code class="language-math math-inline">x^a \otimes x^b</code> with <code class="language-math math-inline">a + b = d</code> span a weight module with finitely many weights, and <code class="language-math math-inline">P \otimes P</code> is the direct sum of these. Let <code class="language-math math-inline">T</code> be the operator on <code class="language-math math-inline">P \otimes P</code> that is <a href="../../../../../en/meqou-foundations/#prop:coproduct-of-the-quantum-weyl-element">the quantum Weyl element</a> on each of them.</p>
+<p><em>The action on the columns.</em> For <code class="language-math math-inline">i &#x3C; j</code> the root vectors of the quantum group of <code class="language-math math-inline">\mathfrak{gl}_n</code> act on <code class="language-math math-inline">P</code> by</p>
+<pre><code class="language-math math-display">  E_{i j}\,x^a = q^{\,\sum_{i &#x3C; l &#x3C; j} a_l}\,[a_j]\; x^{a + \epsilon_i - \epsilon_j} , \qquad
+  E_{j i}\,x^a = q^{-\sum_{i &#x3C; l &#x3C; j} a_l}\,[a_i]\; x^{a - \epsilon_i + \epsilon_j} .</code></pre>
+<p>Let <code class="language-math math-inline">D_l\,x^a = a_l\,x^a</code>. The R-matrix of this group, for the coproduct <code class="language-math math-inline">E \mapsto E \otimes K + 1 \otimes E</code>, <code class="language-math math-inline">F \mapsto F \otimes 1 + K^{-1} \otimes F</code> and in its product form over the positive roots <span class="cite" data-keys="toledano-laredo2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/toledano-laredo2000/">Toledano Laredo 2002</a>, (6.11)]</span>, acts on <code class="language-math math-inline">P \otimes P</code> by</p>
+<pre><code class="language-math math-display">  \mathcal{R} = q^{\,\sum_l D_l \otimes D_l} \cdot \prod_{j=2}^{n}\, \prod_{i=1}^{j-1}\, \sum_{k \ge 0} c_k\,(E_{i j} \otimes E_{j i})^k , \qquad c_k = q^{\,k(k-1)/2}\,\frac{(q - q^{-1})^k}{[1] \cdots [k]} ,</code></pre>
+<p>where the first factor is the multiplication of <code class="language-math math-inline">x^a \otimes x^b</code> by <code class="language-math math-inline">q^{\,\sum_l a_l b_l}</code>, and the others are in the order of increasing <code class="language-math math-inline">j</code> and, for equal <code class="language-math math-inline">j</code>, of increasing <code class="language-math math-inline">i</code>, from left to right. On each vector the sums are finite. Let <code class="language-math math-inline">\tau (f \otimes g) = g \otimes f</code>.</p>
+<p><em>For all <code class="language-math math-inline">a, b \in \mathbb{N}^n</code></em></p>
+<pre><code class="language-math math-display">  T\,(x^a \otimes x^b) = (-q)^{|a|}\; \tau\,\mathcal{R}\,(x^a \otimes x^b) .</code></pre>
+<p><em>Examples.</em> For <code class="language-math math-inline">n = 1</code> this is <code class="language-math math-inline">T (x^a \otimes x^b) = (-q)^a q^{a b}\,x^b \otimes x^a</code>. For <code class="language-math math-inline">|a| = |b| = 1</code> the space is <code class="language-math math-inline">R^n \otimes R^n</code>, with <code class="language-math math-inline">e_l = x_l</code>, and <code class="language-math math-inline">-q^{-1}\,T</code> is the braiding</p>
+<pre><code class="language-math math-display">  e_l \otimes e_l \mapsto q\; e_l \otimes e_l , \qquad e_i \otimes e_j \mapsto e_j \otimes e_i , \qquad e_j \otimes e_i \mapsto e_i \otimes e_j + (q - q^{-1})\; e_j \otimes e_i \qquad (i &#x3C; j) .</code></pre>
+<p>This is Jimbo's braiding <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>.</p>
+<p><strong>Earlier work.</strong> This is Theorem 6.5 of Toledano Laredo <span class="cite" data-keys="toledano-laredo2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/toledano-laredo2000/">Toledano Laredo 2002</a>]</span>, for two rows. He works over formal power series. He states it for any number of rows and for the Weyl elements of neighbouring rows, and he deduces this from the case of two rows. His R-matrix is the one of <code class="language-math math-inline">\mathfrak{sl}_n</code>. It differs from the one here by the factor <code class="language-math math-inline">q^{-|a| |b| / n}</code>, so his formula has another diagonal factor. He remarks that Baumann had noted the case where all rows have degree <code class="language-math math-inline">1</code>. He uses the theorem to find <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:colour-tube-monodromy-quantum-weyl">the monodromy of the Casimir connection</a>. He compares the two operators on the highest weight vectors of the quantum group that acts on the columns. Here we split the matrix into its columns and use the coproduct formula, which we proved with the highest weight vectors of <code class="language-math math-inline">\mathfrak{sl}_2</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The quantum Weyl element of the rows is the R-matrix of the columns</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-coproduct-of-the-quantum-weyl-element</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</dd>
+<dt>cites</dt><dd><ul><li>references/toledano-laredo2000</li><li>references/jimbo1986</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-group</li><li>quantum-weyl-group</li><li>r-matrix</li><li>quantum-matrices</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.Alg.weylOp_eq_columnR</dd>
+<dt>text</dt><dd>quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/blr1990",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Néron Models",
+  "dcterms:creator": [
+    "Bosch, Siegfried",
+    "Lütkebohmert, Werner",
+    "Raynaud, Michel"
+  ],
+  "dcterms:issued": "1990",
+  "dcterms:publisher": "Springer Berlin Heidelberg",
+  "bibo:doi": "10.1007/978-3-642-51438-8"
+}

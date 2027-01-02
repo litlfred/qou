@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:lamb-real-state-cut</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/thm-lamb-real-state-cut",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:lamb-real-state-cut",
+  "kind": "theorem",
+  "title": "The real states give the literature cut of the electron factor",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-lamb-real-state-cut"
+  ],
+  "cites": [
+    "references/eides-grotch-shelyuto2001-light-hydrogenlike"
+  ],
+  "tags": [
+    "lamb-shift",
+    "hydrogen",
+    "radiative-shifts",
+    "real-states"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LambRealStateCut.realStateCut_eq_litCut",
+  "text": "lamb-real-state-cut.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/thm-lamb-real-state-cut/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:lamb-real-state-cut</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/thm-lamb-real-state-cut</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#thm:lamb-real-state-cut">en/meqou-empirics/#thm:lamb-real-state-cut</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 2.117</span> <strong>The real states give the literature cut of the electron factor.</strong> Let <code class="language-math math-inline">L(x)</code> be the electron factor of the <code class="language-math math-inline">\alpha(Z\alpha)^5</code> self-energy term, in units <code class="language-math math-inline">m_e = 1</code>, and let <code class="language-math math-inline">g(t)</code> be the jump of <code class="language-math math-inline">x\,L(x)</code> at <code class="language-math math-inline">x = -t</code> built from its real intermediate states:</p>
+<ul>
+<li>an electron and a photon on their mass shells, for every <code class="language-math math-inline">t > 0</code>;</li>
+<li>an electron–positron pair on its mass shell, for <code class="language-math math-inline">t > 4</code>.</li>
+</ul>
+<p>Three diagrams enter: the self-energy on the inner electron line, the correction of one Coulomb vertex, counted twice, and the photon that spans both vertices.</p>
+<p><strong>The traces.</strong> Let <code class="language-math math-inline">a</code> be the exchanged momentum, <code class="language-math math-inline">(l_0, \cdot, \cdot, l_3)</code> the photon momentum and <code class="language-math math-inline">P = l_1^2 + l_2^2</code>. The Dirac traces of the vertex correction, of the spanning photon, and of a self-energy <code class="language-math math-inline">A\,\gamma\!\cdot\!p + B</code> on the inner line are</p>
+<pre><code class="language-math math-display">\begin{aligned}
+N_v &#x26;= -4\bigl(a^2l_0 - a^2 - 2al_0l_3 + 2l_0^2 + 4l_0 + 2P + 2l_3^2 - 4\bigr),\\
+N_s &#x26;= 4\bigl(-2al_0l_3 - 2al_3 + l_0^3 + 3l_0^2 + 3l_0P + 3l_0l_3^2 - 6l_0 - P - l_3^2 + 4\bigr),\\
+N_\Sigma(A, B) &#x26;= -2\bigl(3a^2A + a^2B - 4A - 4B\bigr).
+\end{aligned}</code></pre>
+<p>They are evaluated exactly by computer algebra, and the theorem starts from them. On the cut, <code class="language-math math-inline">a = iw</code> with <code class="language-math math-inline">w = \sqrt t</code>. Write <code class="language-math math-inline">\langle f\rangle = \tfrac12\int_{-1}^1 f\,dc</code> for the average over the cosine <code class="language-math math-inline">c</code> of the angle between the two particles and the exchanged momentum.</p>
+<p><strong>Electron and photon.</strong> Here <code class="language-math math-inline">l_0 = \frac{t}{2(1+t)}(1 + iwc)</code>, <code class="language-math math-inline">l_3 = \frac{t}{2(1+t)}(iw + c)</code> and <code class="language-math math-inline">P = \frac{t^2}{4(1+t)}(1 - c^2)</code>. With the two-body phase space <code class="language-math math-inline">t/(1+t)</code> in front, the vertex and spanning diagrams give</p>
+<pre><code class="language-math math-display">g_{e\gamma} = \frac{t}{1+t}\Bigl\langle -\frac{N_v}{t\,l_0} + \frac{N_s}{4\,l_0^2}\Bigr\rangle ,</code></pre>
+<p>and the self-energy diagram gives <code class="language-math math-inline">g_\Sigma = \frac1{t^2}\,N_\Sigma\bigl(-\frac{t(2+t)}{4(1+t)^2},\ \frac{t}{1+t}\bigr)</code>.</p>
+<p><strong>Electron and positron.</strong> Give one line of the pair the squared mass <code class="language-math math-inline">M</code>. The pair has momentum <code class="language-math math-inline">r = \sqrt{k^2 - M}</code> with <code class="language-math math-inline">k = \frac{1-M-t}{2w}</code>, and <code class="language-math math-inline">l_0 = 1 - irc</code>, <code class="language-math math-inline">l_3 = -ik</code>, <code class="language-math math-inline">P = r^2(1 - c^2)</code>. For <code class="language-math math-inline">N = N_v</code> or <code class="language-math math-inline">N_s</code> put</p>
+<pre><code class="language-math math-display">A_N(M) = \frac{2r}{w}\Bigl\langle \frac{N}{1 + M - 2irc}\Bigr\rangle .</code></pre>
+<p>In the vertex diagrams the remaining propagator is off its mass shell, and <code class="language-math math-inline">M = 1</code>. The spanning photon meets the same electron propagator on both sides, so that propagator is on its mass shell twice. This double pole is not an average: it is the derivative in <code class="language-math math-inline">M</code>. Together</p>
+<pre><code class="language-math math-display">g_{e\bar e} = \frac{2A_{N_v}(1)}{t} + A_{N_s}'(1).</code></pre>
+<p><strong>The jump.</strong> The jump from real states is</p>
+<pre><code class="language-math math-display">g(t) = \frac t4\Bigl[\frac14\bigl(g_{e\gamma} + g_{e\bar e}\,[t>4]\bigr) + g_\Sigma\Bigr].</code></pre>
+<p><strong>Theorem.</strong> <em><code class="language-math math-inline">g(t) = g_{\mathrm{lit}}(t)</code> for every <code class="language-math math-inline">t > 0</code>, where <code class="language-math math-inline">g_{\mathrm{lit}}</code> is <a href="../../../../../en/meqou-empirics/#prop:lamb-literature-cut-moment">the cut of the published electron factor</a>.</em></p>
+<p>That the jump of the electron factor is the one built from real states is a physical premise. It belongs to <a href="../../../../../en/meqou-empirics/#conj:lamb-self-energy-real-state">the Lamb self-energy term from real states</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/lamb-real-state-cut.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/lamb-real-state-cut.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:lamb-real-state-cut</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The real states give the literature cut of the electron factor</dd>
+<dt>uses</dt><dd>papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment</dd>
+<dt>proofs</dt><dd>papers/meqou-empirics/blocks/prf-lamb-real-state-cut</dd>
+<dt>cites</dt><dd>references/eides-grotch-shelyuto2001-light-hydrogenlike</dd>
+<dt>tags</dt><dd><ul><li>lamb-shift</li><li>hydrogen</li><li>radiative-shifts</li><li>real-states</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.LambRealStateCut.realStateCut_eq_litCut</dd>
+<dt>text</dt><dd>lamb-real-state-cut.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

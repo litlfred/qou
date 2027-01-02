@@ -29,8 +29,8 @@
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-foundations/blocks/thm-quantum-gap-collapse",
-    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
@@ -46,18 +46,51 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-rh-surreal-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:rh-surreal-bound</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-rh-surreal-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:rh-surreal-bound">en/speculative-open-problems/#rem:rh-surreal-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 4.5</span> <strong>A surreal heuristic for the Riemann hypothesis, and why it is not a proof.</strong> <strong>Heuristic order comparison (not a proof).</strong> Let <code class="language-math math-inline">\varepsilon > 0</code> be the positive infinitesimal in <code class="language-math math-inline">\mathbb{R}(\varepsilon) \subset \mathbf{No}</code> <span class="cite" data-keys="conway1976">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span> with <code class="language-math math-inline">q = 1 + \varepsilon</code>, Reeb period <code class="language-math math-inline">\Omega_q \asymp \varepsilon^{-1}</code>, and crossing-energy gap <code class="language-math math-inline">\Delta_q \asymp \varepsilon^3</code>. For a hypothetical zero <code class="language-math math-inline">\rho</code> of <code class="language-math math-inline">\zeta(s)</code> with standard-real off-line drift <code class="language-math math-inline">\delta = \mathrm{Re}(\rho) - 1/2 > 0</code>, positing a relocation cost <code class="language-math math-inline">E(\delta) \asymp \delta^2 \Omega_q \asymp \delta^2 \varepsilon^{-1}</code> against a dissipation budget <code class="language-math math-inline">\Delta_q \asymp \varepsilon^3</code> gives</p>
+<pre><code class="language-math math-display">  \delta^2 \cdot \varepsilon^{-1} > \varepsilon^3</code></pre>
+<p>in <code class="language-math math-inline">\mathbb{R}(\varepsilon)</code>, equivalently <code class="language-math math-inline">\ordw(E(\delta)) = 1 > -3 = \ordw(\Delta_q)</code>, leaving <code class="language-math math-inline">\delta = 0</code> as the only standard real with <code class="language-math math-inline">E(\delta) \le \Delta_q</code>.</p>
+<p><strong>Why this is not a proof.</strong> Neither modelling assumption is derived: nothing in the QOU framework attaches an energy functional <code class="language-math math-inline">E(\delta) \asymp \delta^2 \Omega_q</code> to a zero of <code class="language-math math-inline">\zeta(s)</code> or restricts zeros to configurations below <code class="language-math math-inline">\Delta_q</code>, and the local Frobenius exponents of Bring's curve belong to <code class="language-math math-inline">L(E, s)</code> for <code class="language-math math-inline">50\mathrm{a}1</code> rather than <code class="language-math math-inline">\zeta(s)</code>. Decisively, the inequality <code class="language-math math-inline">\delta^2\varepsilon^{-1} > \varepsilon^3</code> holds for every standard real <code class="language-math math-inline">\delta > 0</code> without invoking a single property of <code class="language-math math-inline">\zeta(s)</code>—neither its Euler product nor its Dirichlet coefficients. The identical lines would exclude off-line zeros for the Davenport--Heilbronn function, which satisfies a functional equation and possesses zeros off the critical line. An inequality that cannot distinguish the <a href="../../../../../en/speculative-open-problems/#conj:classical-riemann-hypothesis">classical Riemann hypothesis</a> from a known counterexample on a sibling Dirichlet series carries no evidence for it.</p>
+</div>
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/riemann-hypothesis-framing/rh-surreal-bound.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/riemann-hypothesis-framing/rh-surreal-bound.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:rh-surreal-bound</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>A surreal heuristic for the Riemann hypothesis, and why it is not a proof</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis</li><li>papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence</li><li>papers/meqou-foundations/blocks/def-reeb-epsilon</li><li>papers/meqou-foundations/blocks/def-q-from-epsilon</li><li>papers/meqou-foundations/blocks/thm-quantum-gap-collapse</li><li>papers/meqou-annexes/blocks/prop-surreal-rate-calculus</li><li>papers/meqou-annexes/blocks/lem-surreal-squeeze</li><li>papers/meqou-annexes/blocks/rem-conway-normal-form</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis</li><li>papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence</li><li>papers/meqou-foundations/blocks/def-reeb-epsilon</li><li>papers/meqou-foundations/blocks/def-q-from-epsilon</li><li>papers/meqou-foundations/blocks/thm-quantum-gap-collapse</li><li>papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus</li><li>papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze</li><li>papers/meqou-annexes/blocks/rem-conway-normal-form</li></ul></dd>
 <dt>interprets</dt><dd>papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis</dd>
 <dt>cites</dt><dd>references/conway1976</dd>
 <dt>tags</dt><dd><ul><li>surreal</li><li>riemann-hypothesis</li><li>heuristic</li></ul></dd>

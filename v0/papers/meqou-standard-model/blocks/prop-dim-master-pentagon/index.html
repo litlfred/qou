@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:dim-master-pentagon</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-dim-master-pentagon",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dim-master-pentagon",
+  "kind": "proposition",
+  "title": "The master pentagon in the Ding–Iohara–Miki algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-dilogarithm"
+  ],
+  "cites": [
+    "references/hu2025-skein-pentagon",
+    "references/zenkevich2023",
+    "references/garsia-mellit2016",
+    "references/ding-iohara1997",
+    "references/miki2007",
+    "references/feigin-hashizume2009",
+    "references/schiffmann-vasserot2011",
+    "references/schiffmann-vasserot2013",
+    "references/burban-schiffmann2012",
+    "references/morton-samuelson2021",
+    "references/bittmann-chandler-mellit-novarini2023",
+    "references/faddeev-kashaev1994"
+  ],
+  "tags": [
+    "tier:S",
+    "dim-algebra",
+    "master-pentagon",
+    "duality-d17",
+    "macdonald",
+    "q-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.EllipticHallFromSpherical.pentagon",
+  "text": "dim-master-pentagon.md",
+  "leanSource": "dim-master-pentagon.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-dim-master-pentagon/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:dim-master-pentagon</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-dim-master-pentagon</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:dim-master-pentagon">en/meqou-standard-model/#prop:dim-master-pentagon</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 12.227</span> <strong>The master pentagon in the Ding–Iohara–Miki algebra.</strong> <em>Let <code class="language-math math-inline">e_{(a,b)}</code>, <code class="language-math math-inline">(a,b) \in \mathbb{Z}^2 \setminus \{0\}</code>, be the standard generators of the
+Ding–Iohara–Miki algebra, the quantum toroidal algebra of <code class="language-math math-inline">\mathfrak{gl}_1</code> with generic
+parameters <code class="language-math math-inline">q_1, q_2, q_3</code> and <code class="language-math math-inline">q_1q_2q_3 = 1</code>. Put</em></p>
+<pre><code class="language-math math-display">  T_{(a,b)}(u) \;=\; \exp\Bigl( -\sum_{n \ge 1} \frac{(-u)^n}{n}\, e_{(na,\,nb)} \Bigr).</code></pre>
+<p><em>Then, as an identity of formal power series in <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>,</em></p>
+<pre><code class="language-math math-display">  T_{(0,1)}(v)\; T_{(1,0)}(u) \;=\; T_{(1,0)}(u)\; T_{(1,1)}(uv)\; T_{(0,1)}(v) .</code></pre>
+<p>The identity was conjectured by Zenkevich <span class="cite" data-keys="zenkevich2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zenkevich2023/">Zenkevich 2023</a>, Conj. 1]</span>. Hu proved the
+corresponding pentagon in the skein algebra of the punctured torus
+<span class="cite" data-keys="hu2025-skein-pentagon">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hu2025-skein-pentagon/">Hu 2025</a>, Thm. 2.12]</span>. The positive part of that algebra maps onto the positive part of
+the elliptic Hall algebra. Morton and Samuelson proved this under a conjecture
+<span class="cite" data-keys="morton-samuelson2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/morton-samuelson2021/">Morton and Samuelson 2021</a>, Thm. 5.7]</span>, which Bittmann, Chandler, Mellit and Novarini then proved
+<span class="cite" data-keys="bittmann-chandler-mellit-novarini2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bittmann-chandler-mellit-novarini2023/">Bittmann et al. 2023</a>, Cor. 5.11]</span>. The map carries Hu's pentagon to this one
+<span class="cite" data-keys="hu2025-skein-pentagon">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hu2025-skein-pentagon/">Hu 2025</a>, Rem. 2.13]</span>.</p>
+<p><strong>A proof from the relations.</strong> Hu's proof is topological. There is also a short algebraic one. The
+relations of the algebra <span class="cite" data-keys="burban-schiffmann2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/burban-schiffmann2012/">Burban and Schiffmann 2012</a>]</span> give, for the three rays of the identity,</p>
+<pre><code class="language-math math-display">  T_{(0,1)}(v)\,e_{(1,0)} = \bigl(e_{(1,0)} + v\,e_{(1,1)}\bigr)\,T_{(0,1)}(v), \qquad
+  T_{(1,1)}(w)\,e_{(1,0)} = \bigl(e_{(1,0)} + w\,e_{(2,1)}\bigr)\,T_{(1,1)}(w),</code></pre>
+<pre><code class="language-math math-display">  e_{(1,1)}\,T_{(1,0)}(u) = T_{(1,0)}(u)\,\bigl(e_{(1,1)} + u\,e_{(2,1)}\bigr),</code></pre>
+<p>while <code class="language-math math-inline">e_{(1,0)}</code> commutes with <code class="language-math math-inline">T_{(1,0)}</code> and <code class="language-math math-inline">e_{(1,1)}</code> with <code class="language-math math-inline">T_{(1,1)}</code>. Moving <code class="language-math math-inline">e_{(1,0)}</code> through each side
+of the pentagon, one finds that both sides <code class="language-math math-inline">X</code> satisfy</p>
+<pre><code class="language-math math-display">  X\, e_{(1,0)} = \bigl(e_{(1,0)} + v\,e_{(1,1)}\bigr)\, X .</code></pre>
+<p>On the right-hand side the two terms with <code class="language-math math-inline">e_{(2,1)}</code> combine, and that is why the factor <code class="language-math math-inline">T_{(1,1)}(uv)</code> has to
+be there. So the difference <code class="language-math math-inline">D</code> of the two sides satisfies the same equation. Let <code class="language-math math-inline">D_b v^b</code> be its lowest term in <code class="language-math math-inline">v</code>. Then <code class="language-math math-inline">D_b</code>
+commutes with <code class="language-math math-inline">e_{(1,0)}</code>. At <code class="language-math math-inline">v = 0</code> both sides are <code class="language-math math-inline">T_{(1,0)}(u)</code>, so <code class="language-math math-inline">b > 0</code>.</p>
+<p>It remains to see that only zero commutes with <code class="language-math math-inline">e_{(1,0)}</code> in degree <code class="language-math math-inline">b > 0</code>. This is easy to check on
+operators. Let <code class="language-math math-inline">x_1, \dots, x_n</code> be variables, and consider finite sums <code class="language-math math-inline">\sum_g a_g\, g</code>, where the <code class="language-math math-inline">a_g</code>
+are rational functions of the <code class="language-math math-inline">x_i</code> and each <code class="language-math math-inline">g</code> permutes the variables and multiplies them by powers of
+<code class="language-math math-inline">q</code>. The product is given by <code class="language-math math-inline">g\,a = g(a)\,g</code>. Give <code class="language-math math-inline">g</code> the degree <code class="language-math math-inline">b</code> if the exponents of these powers
+add up to <code class="language-math math-inline">b</code>. Suppose that <code class="language-math math-inline">z = \sum_g a_g\, g</code> commutes with <code class="language-math math-inline">p = x_1 + \dots + x_n</code>. Then
+<code class="language-math math-inline">a_g\,(g(p) - p) = 0</code> for every <code class="language-math math-inline">g</code>. If <code class="language-math math-inline">b > 0</code>, then <code class="language-math math-inline">g</code> multiplies at least one variable by a positive
+power of <code class="language-math math-inline">q</code>, so <code class="language-math math-inline">g(p) \ne p</code> when <code class="language-math math-inline">q</code> is not a root of unity. Hence every <code class="language-math math-inline">a_g</code> is zero.</p>
+<p>These operators contain the double affine Hecke algebra <code class="language-math math-inline">H</code> of <code class="language-math math-inline">GL_n</code>, by Cherednik's embedding
+<span class="cite" data-keys="schiffmann-vasserot2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schiffmann-vasserot2011/">Schiffmann and Vasserot 2011</a>, Lemma 4.2]</span>. It is
+generated by the <code class="language-math math-inline">x_i^{\pm 1}</code>, the shift <code class="language-math math-inline">w</code> that sends <code class="language-math math-inline">x_i</code> to <code class="language-math math-inline">x_{i+1}</code> and <code class="language-math math-inline">x_n</code> to <code class="language-math math-inline">q\,x_1</code>, its inverse, and the operators</p>
+<pre><code class="language-math math-display">  T_i = \frac{t\,x_i - t^{-1} x_{i+1}}{x_i - x_{i+1}}\; s_i \;-\; \frac{(t - t^{-1})\,x_{i+1}}{x_i - x_{i+1}} ,</code></pre>
+<p>where <code class="language-math math-inline">s_i</code> exchanges <code class="language-math math-inline">x_i</code> and <code class="language-math math-inline">x_{i+1}</code> and <code class="language-math math-inline">t</code> is the second parameter. In the notation of the statement, <code class="language-math math-inline">q_1, q_2, q_3</code> are
+<code class="language-math math-inline">q,\ t^2,\ q^{-1}t^{-2}</code>. Put <code class="language-math math-inline">Y_1 = w\,T_{n-1}\cdots T_1</code> and <code class="language-math math-inline">Y_{i+1} = T_i^{-1} Y_i\, T_i^{-1}</code>.
+The <code class="language-math math-inline">Y_i</code> commute with each other. Let <code class="language-math math-inline">Z_i</code> be the same elements made from <code class="language-math math-inline">x_1 w</code> in place of <code class="language-math math-inline">w</code>. Let <code class="language-math math-inline">S</code> be the
+idempotent with <code class="language-math math-inline">T_i S = S\,T_i = t\,S</code>. The elements</p>
+<pre><code class="language-math math-display">  e_{(k,0)} = \frac{S \sum_i x_i^k\, S}{q^k - 1}, \qquad
+  e_{(0,k)} = \frac{S \sum_i Y_i^k\, S}{q^k - 1}, \qquad
+  e_{(k,k)} = \frac{S \sum_i Z_i^k\, S}{q^k - 1}</code></pre>
+<p>satisfy the relations used above. The reason is a shift on each side. We have
+<code class="language-math math-inline">w \sum_i x_i^k = \bigl(\sum_i x_i^k + (q^k - 1)\,x_1^k\bigr)\,w</code>, because <code class="language-math math-inline">w</code> moves the variables around a circle and
+picks up one factor <code class="language-math math-inline">q</code>. The element <code class="language-math math-inline">P = x_1 T_1 \cdots T_{n-1}</code> does the same for the <code class="language-math math-inline">Y_i</code>, namely
+<code class="language-math math-inline">\bigl(\sum_i Y_i^k\bigr)\,P = P\,\bigl(\sum_i Y_i^k + (q^k - 1)\,Y_n^k\bigr)</code>. The two descriptions agree
+where they meet, because <code class="language-math math-inline">P\,Y_n = x_1 w</code>. So the pentagon holds in the algebra <code class="language-math math-inline">S\,H\,S</code> of <code class="language-math math-inline">GL_n</code>, for every <code class="language-math math-inline">n</code>.</p>
+<p>Finally, Schiffmann and Vasserot map the elliptic Hall algebra to these algebras, and show that on the
+part generated by the <code class="language-math math-inline">e_{(a,b)}</code> with <code class="language-math math-inline">a, b \ge 0</code> the maps for all <code class="language-math math-inline">n</code> together are injective
+<span class="cite" data-keys="schiffmann-vasserot2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schiffmann-vasserot2011/">Schiffmann and Vasserot 2011</a>, Thm. 4.6]</span>. Their double affine Hecke algebra is written with the variables in the
+opposite order. The isomorphism <code class="language-math math-inline">T_i \mapsto T_{n-i}^{-1}</code>, <code class="language-math math-inline">X_i \mapsto X_{n+1-i}</code>, <code class="language-math math-inline">Y_i \mapsto Y_{n+1-i}</code>, with
+their <code class="language-math math-inline">v</code> equal to <code class="language-math math-inline">t^{-1}</code> and the same <code class="language-math math-inline">q</code>, turns it into the one above. Then
+<code class="language-math math-inline">e_{(a,b)}</code> on the three rays goes to <code class="language-math math-inline">q^a</code> times the element above <span class="cite" data-keys="schiffmann-vasserot2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schiffmann-vasserot2011/">Schiffmann and Vasserot 2011</a>, Thm. 3.1, Lemmas 2.2--2.4]</span>: on the axes this is
+their Lemma 2.4, and the diagonal follows from the map of <code class="language-math math-inline">H</code> that replaces <code class="language-math math-inline">w</code> by <code class="language-math math-inline">q\,x_1 w</code>. The elements <code class="language-math math-inline">q^{-a}e_{(a,b)}</code> satisfy the same
+relations, and the factor only rescales <code class="language-math math-inline">u</code>. The pentagon lies in the part with <code class="language-math math-inline">a, b \ge 0</code>, so it holds in the elliptic Hall algebra.</p>
+<p>The relations for the operators, the injectivity and the pentagon in <code class="language-math math-inline">S\,H\,S</code> are proved in Lean, for every <code class="language-math math-inline">n</code>. The passage to the
+elliptic Hall algebra in the last paragraph is cited. It enters the Lean as a hypothesis: the algebra maps to the algebras <code class="language-math math-inline">S\,H\,S</code> of all <code class="language-math math-inline">GL_n</code>, the maps together are injective, and the
+generators on the three rays go to the elements above. There is a second way to see the injectivity, through the embedding
+of the part with <code class="language-math math-inline">b > 0</code> in the shuffle algebra <span class="cite" data-keys="schiffmann-vasserot2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schiffmann-vasserot2013/">Schiffmann and Vasserot 2013</a>]</span>, where the commutator with <code class="language-math math-inline">e_{(1,0)}</code> is
+multiplication by <code class="language-math math-inline">\sum_i x_i</code>.</p>
+<p><strong>What it contains.</strong> A homomorphism of algebras carries a pentagon to a pentagon, so every
+representation in which the series act gives one. Zenkevich identifies two of them
+<span class="cite" data-keys="zenkevich2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zenkevich2023/">Zenkevich 2023</a>, §3]</span>. In the vector representation the identity becomes the pentagon of
+Faddeev and Kashaev for the <a href="../../../../../en/meqou-foundations/index.html#def:q-dilogarithm"><code class="language-math math-inline">q</code>-dilogarithm</a>, and in the
+Fock representation the five-term relation of Garsia and Mellit for operators on Macdonald
+polynomials <span class="cite" data-keys="garsia-mellit2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garsia-mellit2016/">Garsia and Mellit 2016</a>]</span>. For the first of these, two variables with
+<code class="language-math math-inline">YX = qXY</code>, the injectivity is easy to check when <code class="language-math math-inline">q</code> is central, all <code class="language-math math-inline">q^n - 1</code> with <code class="language-math math-inline">n \ge 1</code> are invertible, and
+<code class="language-math math-inline">Xx = 0</code> only for <code class="language-math math-inline">x = 0</code>. Under these conditions the proof above is complete in Lean: it gives the
+pentagon of Faddeev and Kashaev <span class="cite" data-keys="faddeev-kashaev1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/faddeev-kashaev1994/">FADDEEV and KASHAEV 1994</a>]</span> directly.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/dim-master-pentagon.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/dim-master-pentagon.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:dim-master-pentagon</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The master pentagon in the Ding–Iohara–Miki algebra</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-q-dilogarithm</dd>
+<dt>cites</dt><dd><ul><li>references/hu2025-skein-pentagon</li><li>references/zenkevich2023</li><li>references/garsia-mellit2016</li><li>references/ding-iohara1997</li><li>references/miki2007</li><li>references/feigin-hashizume2009</li><li>references/schiffmann-vasserot2011</li><li>references/schiffmann-vasserot2013</li><li>references/burban-schiffmann2012</li><li>references/morton-samuelson2021</li><li>references/bittmann-chandler-mellit-novarini2023</li><li>references/faddeev-kashaev1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:S</li><li>dim-algebra</li><li>master-pentagon</li><li>duality-d17</li><li>macdonald</li><li>q-dilogarithm</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.EllipticHallFromSpherical.pentagon</dd>
+<dt>text</dt><dd>dim-master-pentagon.md</dd>
+<dt>leanSource</dt><dd>dim-master-pentagon.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

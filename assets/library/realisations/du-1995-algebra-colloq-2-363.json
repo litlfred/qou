@@ -107,8 +107,19 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
+    },
+    {
+     "path": "folio/meqou-foundations/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/quantum-observable-universes"
+    }
+   ]
   }
  },
  "source": {

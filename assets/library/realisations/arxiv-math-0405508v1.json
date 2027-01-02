@@ -62,7 +62,24 @@
       "layer": "L2",
       "text": "**All the Markov traces on the Hecke algebras of type `B`** (Geck–Lambropoulou, Theorem 4.3).\nFor each `z` and each sequence `y₁, y₂, …` there is exactly one Markov trace `τ` with parameter `z`\non the union of the algebras `H_n` such that `τ (t_0' t_1' … t_{k-1}') = y_k` for all `k ≥ 1`. Here\n`t_i' = g_i … g₁ t g₁⁻¹ … g_i⁻¹`.\n\nThe quadratic relations are `g_i² = a g_i + b` with `b` a unit, and `t² = c t + d` with any `c` and\n`d`. The source has `b = q`, `a = q - 1`, `d = Q`, `c = Q - 1` with `q` and `Q` units. The base is\nany commutative ring, as in the source."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:markov-traces-solid-torus",
+       "title": "Proof: All Markov traces for braids in a solid torus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:markov-traces-solid-torus"
+      },
+      {
+       "label": "prop:markov-traces-solid-torus",
+       "title": "All Markov traces for braids in a solid torus",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:markov-traces-solid-torus"
+      }
+     ]
     }
    ],
    "name": "Classification of the Markov traces",
@@ -112,27 +129,32 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 9,
+   "files": 10,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-annexes/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-foundations/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/quantum-observable-universes"
     }
    ]
   }

@@ -1,0 +1,66 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:ribbon-w-boson",
+  "title": "The mass word of the W boson",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:braid-ribbons",
+    "title": "Braids as woven ribbons",
+    "path": "simulators/braid_ribbons.html",
+    "commit": "40e4a2572b750752d6df85088cea605ba3598f32",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/braid_ribbons.html": "6aa6d000feaf49efaa2a585f64137ff0976d99c8e95332beb9521673345a5c40",
+      "simulators/lib/braid-ribbons-cards.js": "1c2581a12abed942874c6bca731160618c0a03f5dccd0bfb28194cf115b3e09d",
+      "simulators/lib/braid-ribbons.js": "35a8056dab6ae57e662ddd474db04fe780a9f47c32dfecc8b4d2d46c9825d46c",
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
+      "simulators/lib/qou-theme.js": "3ab81199c69f7cdd07f635935a3af22bcec0e2c8c35a3ae22543c043fb8fbedc",
+      "simulators/lib/qou-ui.css": "aaae92999b01f75e77599991e3d658436b82b278ce154255417548bf73f516c9"
+    },
+    "engine": "JavaScript in the page (words and signs exact, coordinates floating point)"
+  },
+  "view": "w-boson",
+  "params": {
+    "card": "w-boson"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "meqou-standard-model:def:w-boson"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/ribbon-w-boson.svg",
+    "mime": "image/svg+xml",
+    "pdf": "figures/ribbon-w-boson.pdf",
+    "sha256": "7533284849a0649ea7ab372ffa47b9e2964b425ed58e2fe6cac7c047193315e9"
+  },
+  "sceneUrl": "simulators/braid_ribbons.html?card=w-boson",
+  "generatedAt": "2027-01-02T01:05:27Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
+  "generatedWith": "Generated with: Braids as woven ribbons (sim:braid-ribbons), view w-boson, card = w-boson; simulators/braid_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 7533284849a0; 2027-01-02."
+}

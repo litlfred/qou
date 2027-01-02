@@ -75,26 +75,26 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-faddeev-phib-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:faddeev-phib-uniqueness">en/meqou-standard-model/#prop:faddeev-phib-uniqueness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 10.98</span> <strong>Uniqueness of the modular-double <code class="language-math math-inline">\Phi_b</code>: strip growth pins the quantum dilogarithm up to scale.</strong> <strong>Conditional on the Faddeev shift-class and its strip-growth characterization.</strong>
+<p><span class="fa-block-kind">Proposition 11.89</span> <strong>Uniqueness of the modular-double <code class="language-math math-inline">\Phi_b</code>: strip growth pins the quantum dilogarithm up to scale.</strong> <strong>Conditional on the Faddeev shift-class and its strip-growth characterization.</strong>
 <em>Fix the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">b = b(t)</code> on the product-supported branch <code class="language-math math-inline">\mathrm{Im} b^2 > 0</code>
 (in particular the physical map <code class="language-math math-inline">b(t) = \sqrt{t/2\pi}\,e^{i\pi/4}</code> with <code class="language-math math-inline">t = \ln q_0 > 0</code>).
 Let <code class="language-math math-inline">\Phi_1</code> be any solution of the two modular-double <code class="language-math math-inline">q</code>-difference equations of the
 non-compact quantum dilogarithm at <code class="language-math math-inline">b</code> that is (i) comparable in modulus to the canonical
-product <code class="language-math math-inline">\Phi_b</code> — some <code class="language-math math-inline">C > 0</code> bounds each of <code class="language-math math-inline">\lVert\Phi_1\rVert,\ \lVert\Phi_b\rVert</code> by <code class="language-math math-inline">C</code>
-times the other — and (ii) meromorphic on <code class="language-math math-inline">\mathbb{C}</code> and continuous wherever <code class="language-math math-inline">\Phi_b \neq 0</code>.
+product <code class="language-math math-inline">\Phi_b</code> (some <code class="language-math math-inline">C > 0</code> bounds each of <code class="language-math math-inline">\lVert\Phi_1\rVert,\ \lVert\Phi_b\rVert</code> by <code class="language-math math-inline">C</code>
+times the other) and (ii) meromorphic on <code class="language-math math-inline">\mathbb{C}</code> and continuous wherever <code class="language-math math-inline">\Phi_b \neq 0</code>.
 Then <code class="language-math math-inline">\Phi_1 = c\,\Phi_b</code> for a single constant <code class="language-math math-inline">c</code>, on the nonvanishing locus of <code class="language-math math-inline">\Phi_b</code>.</em></p>
 <p>Here <code class="language-math math-inline">\Phi_b</code> is the modular-double product</p>
 <pre><code class="language-math math-display">\Phi_b(z) \;=\;
 \frac{\prod_{k\ge 0}\bigl(1 + e^{i\pi b^2(2k+1)}\,e^{2\pi b z}\bigr)}
      {\prod_{k\ge 0}\bigl(1 + e^{-i\pi b^{-2}(2k+1)}\,e^{2\pi z/b}\bigr)},</code></pre>
 <p>which on the branch <code class="language-math math-inline">\mathrm{Im} b^2 > 0</code> converges and equals the Faddeev contour
-integral. It is the canonical solution — it satisfies both hypotheses with <code class="language-math math-inline">c = 1</code>, so the
-admissible class is nonempty and the constant is genuinely pinned.</p>
+integral. It is the canonical solution: it satisfies both hypotheses with <code class="language-math math-inline">c = 1</code>, so the
+admissible class is nonempty and the constant is uniquely pinned.</p>
 <p><strong>Why the shift equations alone do not suffice</strong></p>
 <p>The two first-order <code class="language-math math-inline">q</code>-difference equations are invariant under multiplication by any function
 elliptic for the aether lattice <code class="language-math math-inline">\langle ib, i/b\rangle</code>: the shift multipliers cancel in the
-ratio <code class="language-math math-inline">\Phi_1/\Phi_b</code>, which is therefore doubly periodic. A nonconstant elliptic factor — a
-full-lattice Weierstrass <code class="language-math math-inline">\wp</code> — is thus compatible with the difference equations and would give
+ratio <code class="language-math math-inline">\Phi_1/\Phi_b</code>, which is therefore doubly periodic. A nonconstant elliptic factor (such as a
+full-lattice Weierstrass <code class="language-math math-inline">\wp</code>) is thus compatible with the difference equations and would give
 a second, non-proportional solution. Rigidity requires two further inputs the shift class does
 not record, and one growth condition:</p>
 <ol>
@@ -113,9 +113,8 @@ entire partial products), its zeros are isolated (each factor's zeros form a dis
 the products vanish only where a factor does), and the strip growth follows from elementary
 product-norm bounds. The ratio's global boundedness is derived from comparability by a
 removable-singularity extension, and the two periodicity loci are dense because their complements
-are countable unions of the factor lattices. The remaining hypotheses — that the <em>second</em> solution
-is comparable, meromorphic, and continuous where finite — are the honest content of "the physical
-<code class="language-math math-inline">\Phi_b</code> is a bona-fide meromorphic function", not a mathematical gap.</p>
+are countable unions of the factor lattices. The remaining hypotheses (that the second solution <code class="language-math math-inline">\Phi_1</code>
+is comparable in modulus to <code class="language-math math-inline">\Phi_b</code>, meromorphic on <code class="language-math math-inline">\mathbb{C}</code>, and continuous where <code class="language-math math-inline">\Phi_b \neq 0</code>) specify the admissible analytic function class in which uniqueness holds.</p>
 <p><strong>Published form of the product and the growth</strong></p>
 <p>Faddeev, Kashaev and Volkov write the non-compact quantum dilogarithm, for
 <code class="language-math math-inline">\mathrm{Re}\,b > 0</code>, <code class="language-math math-inline">\mathrm{Im}\,b \ge 0</code>, as a ratio of two <code class="language-math math-inline">q</code>-exponentials,

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:birthday-axioms-underdetermination</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-birthday-axioms-underdetermination",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:birthday-axioms-underdetermination",
+  "kind": "theorem",
+  "title": "The six birthday axioms admit a two-valued model and bound natural birthdays only from above",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-birthday-axioms-underdetermination"
+  ],
+  "cites": [
+    "references/conway1976",
+    "references/gonshor1986"
+  ],
+  "tags": [
+    "surreals",
+    "birthday",
+    "axiom-audit",
+    "independence",
+    "hyperreals"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday",
+  "text": "birthday-axioms-underdetermination.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-birthday-axioms-underdetermination/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:birthday-axioms-underdetermination</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-birthday-axioms-underdetermination</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:birthday-axioms-underdetermination">en/meqou-geometry-and-mass/#thm:birthday-axioms-underdetermination</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.178</span> <strong>The six birthday axioms admit a two-valued model and bound natural birthdays only from above.</strong> <em>In the six-axiom birthday-field interface abstracting Conway's surreal birthday <span class="cite" data-keys="conway1976 gonshor1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span>:</em></p>
+<ol>
+<li><em>The hyperreal field <code class="language-math math-inline">\mathbb{R}^*</code> equipped with the flat two-valued function</em>
+<pre><code class="language-math math-display">  \mathrm{birthday}_{\flat}(x) \;=\; \begin{cases} 0 &#x26; x = 0, \\ 1 &#x26; x \neq 0 \end{cases}</code></pre>
+<em>satisfies all six birthday axioms, obeys <code class="language-math math-inline">\mathrm{birthday}_{\flat}(x) \le 1</code> for every <code class="language-math math-inline">x \in \mathbb{R}^*</code>, and falsifies <code class="language-math math-inline">\forall n \in \mathbb{N},\; \mathrm{birthday}(n) = n</code>. Consequently, no unbounded lower bound on birthdays is derivable from those six axioms alone.</em></li>
+<li><em>In every model <code class="language-math math-inline">K</code> of the six birthday axioms, natural numbers satisfy the upper bound <code class="language-math math-inline">\mathrm{birthday}(n) \le n</code> for every <code class="language-math math-inline">n \in \mathbb{N}</code>.</em></li>
+</ol>
+<p><strong>No lower bound on birthday is derivable from the six axioms.</strong> Any statement <code class="language-math math-inline">\mathrm{birthday}(x) \ge f(x)</code> with <code class="language-math math-inline">f</code> unbounded is refuted by the flat model <code class="language-math math-inline">\mathrm{birthday}_\flat(0) = 0</code>, <code class="language-math math-inline">\mathrm{birthday}_\flat(x) = 1</code> (<code class="language-math math-inline">x \neq 0</code>), which satisfies all six axioms while failing the mixin <code class="language-math math-inline">\mathrm{birthday}(n) = n</code> at <code class="language-math math-inline">n = 2</code>.</p>
+<p><strong>What is not claimed.</strong> This does not claim that the mixin is sufficient to characterise Conway's birthday. It rules out the flat model; it does not rule out every degenerate model, and whether the strengthened axiom set is categorical is open and untouched here. Nor does any of this bear on the standard-part theory, which never mentions birthdays.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:birthday-axioms-underdetermination</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The six birthday axioms admit a two-valued model and bound natural birthdays only from above</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-birthday-axioms-underdetermination</dd>
+<dt>cites</dt><dd><ul><li>references/conway1976</li><li>references/gonshor1986</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreals</li><li>birthday</li><li>axiom-audit</li><li>independence</li><li>hyperreals</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday</dd>
+<dt>text</dt><dd>birthday-axioms-underdetermination.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

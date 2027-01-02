@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:nearly-kahler-pairs-of-dimension-six</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nearly-kahler-pairs-of-dimension-six",
+  "kind": "proposition",
+  "title": "Nearly Kähler pairs of dimension six",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nearly-kahler-pairs-of-dimension-six"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/butruille2005",
+    "references/wolf-gray1968",
+    "references/gray1976"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2"
+  ],
+  "leanRef": "qou:MathlibExt.ThreeSymmetric.IsNearlyKahlerPair.classification",
+  "text": "nearly-kahler-pairs-of-dimension-six.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:nearly-kahler-pairs-of-dimension-six</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 9.25</span> <strong>Nearly Kähler pairs of dimension six.</strong> A nearly Kähler space is an almost Hermitian space whose complex structure is not parallel, but changes in the most symmetric way. In dimension six a homogeneous space of this kind is known from very little: from the dimension of the group that fixes a point. This page proves the algebraic part of that statement. It is about a Lie algebra with a complement of a subalgebra, and no manifold or group occurs.</p>
+<p><em>Definition.</em> Let <code class="language-math math-inline">\mathfrak{g}</code> be a real Lie algebra of finite dimension, <code class="language-math math-inline">\mathfrak{h}</code> a subalgebra, and <code class="language-math math-inline">\mathfrak{m}</code> a linear complement of <code class="language-math math-inline">\mathfrak{h}</code> with <code class="language-math math-inline">[\mathfrak{h}, \mathfrak{m}] \subseteq \mathfrak{m}</code>. Let <code class="language-math math-inline">\dim \mathfrak{m} = 6</code>, and let only <code class="language-math math-inline">0</code> in <code class="language-math math-inline">\mathfrak{h}</code> act as zero on <code class="language-math math-inline">\mathfrak{m}</code>. Let <code class="language-math math-inline">g</code> be a scalar product on <code class="language-math math-inline">\mathfrak{m}</code> and <code class="language-math math-inline">J</code> a linear map of <code class="language-math math-inline">\mathfrak{m}</code> with <code class="language-math math-inline">J^2 = -1</code> and <code class="language-math math-inline">g(Jx, y) = -g(x, Jy)</code>, and let <code class="language-math math-inline">\mathfrak{h}</code> act by skew maps that commute with <code class="language-math math-inline">J</code>. Write <code class="language-math math-inline">[x, y]_{\mathfrak{m}}</code> for the part of <code class="language-math math-inline">[x, y]</code> in <code class="language-math math-inline">\mathfrak{m}</code>. There is exactly one bilinear map <code class="language-math math-inline">(x, y) \mapsto \Lambda_x y</code> on <code class="language-math math-inline">\mathfrak{m}</code> with</p>
+<pre><code class="language-math math-display">  g(\Lambda_x y, z) = -g(y, \Lambda_x z) , \qquad \Lambda_x y - \Lambda_y x = [x, y]_{\mathfrak{m}} .</code></pre>
+<p>Let <code class="language-math math-inline">P(x, y) = \Lambda_x(Jy) - J(\Lambda_x y)</code>. We say that <code class="language-math math-inline">(\mathfrak{g}, \mathfrak{h}, \mathfrak{m}, g, J)</code> is a <em>nearly Kähler pair</em> if <code class="language-math math-inline">P(x, x) = 0</code> for all <code class="language-math math-inline">x</code>, and <code class="language-math math-inline">P \ne 0</code>.</p>
+<p>For a homogeneous space <code class="language-math math-inline">G/H</code> with an invariant metric and an invariant almost complex structure, <code class="language-math math-inline">\mathfrak{m}</code> is the tangent space at the base point, <code class="language-math math-inline">\Lambda</code> gives the Levi-Civita connection, and <code class="language-math math-inline">P(x, y) = (\nabla_x J) y</code>. The condition <code class="language-math math-inline">P \ne 0</code> says that the space is not Kähler. Two pairs are <em>isomorphic up to scale</em> if there is an isomorphism <code class="language-math math-inline">\mathfrak{g} \to \mathfrak{g}'</code> of Lie algebras that maps <code class="language-math math-inline">\mathfrak{h}</code> to <code class="language-math math-inline">\mathfrak{h}'</code>, and for which the induced map <code class="language-math math-inline">\mathfrak{g}/\mathfrak{h} \to \mathfrak{g}'/\mathfrak{h}'</code>, that is <code class="language-math math-inline">\mathfrak{m} \to \mathfrak{m}'</code>, commutes with the complex structures and multiplies the scalar product by a positive number. (The isomorphism need not map <code class="language-math math-inline">\mathfrak{m}</code> to <code class="language-math math-inline">\mathfrak{m}'</code> inside the Lie algebras.)</p>
+<p><em>For every nearly Kähler pair of dimension six:</em></p>
+<ol>
+<li>
+<p><em>The dimension of <code class="language-math math-inline">\mathfrak{h}</code> is <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code>, <code class="language-math math-inline">3</code>, <code class="language-math math-inline">4</code> or <code class="language-math math-inline">8</code>.</em></p>
+</li>
+<li>
+<p><em>If <code class="language-math math-inline">\dim \mathfrak{h} \le 1</code>, then <code class="language-math math-inline">\mathfrak{h}</code> has a complement <code class="language-math math-inline">\mathfrak{m}'</code> that is a subalgebra, and there is an isomorphism <code class="language-math math-inline">\mathfrak{m}' \cong \mathfrak{so}(3) \oplus \mathfrak{so}(3)</code>, with <code class="language-math math-inline">\mathfrak{so}(3) = \mathbb{R}^3</code> and the vector product as bracket, in which</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  J(x, y) = \tfrac{1}{\sqrt{3}} (x - 2y,\; 2x - y) , \qquad
+  g\big((x, y), (x', y')\big) = m\, (2\, x \cdot x' - x \cdot y' - y \cdot x' + 2\, y \cdot y')</code></pre>
+<p><em>for a number <code class="language-math math-inline">m > 0</code>. Here <code class="language-math math-inline">J</code> and <code class="language-math math-inline">g</code> are carried to <code class="language-math math-inline">\mathfrak{m}'</code> by <code class="language-math math-inline">\mathfrak{m} \cong \mathfrak{g}/\mathfrak{h} \cong \mathfrak{m}'</code>.</em></p>
+<ol start="3">
+<li>
+<p><em>If <code class="language-math math-inline">\dim \mathfrak{h} \ge 2</code>, then every other nearly Kähler pair of dimension six with an isotropy algebra of the same dimension is isomorphic to the given one, up to scale.</em></p>
+</li>
+<li>
+<p><em>If <code class="language-math math-inline">\dim \mathfrak{h} \ge 2</code>, then <code class="language-math math-inline">\mathfrak{g}</code> is given by the table, and each row occurs. The second column says how <code class="language-math math-inline">\mathfrak{h}</code> acts on <code class="language-math math-inline">\mathfrak{m} \cong \mathbb{C}^3</code> in a suitable unitary basis.</em></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">\dim \mathfrak{h}</code></th>
+<th>action of <code class="language-math math-inline">\mathfrak{h}</code> on <code class="language-math math-inline">\mathbb{C}^3</code></th>
+<th><code class="language-math math-inline">\mathfrak{g}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">2</code></td>
+<td>diagonal matrices in <code class="language-math math-inline">\mathfrak{su}(3)</code></td>
+<td><code class="language-math math-inline">\mathfrak{su}(3)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">3</code></td>
+<td>real matrices in <code class="language-math math-inline">\mathfrak{su}(3)</code>, that is <code class="language-math math-inline">\mathfrak{so}(3)</code></td>
+<td><code class="language-math math-inline">\mathfrak{so}(3) \oplus \mathfrak{so}(3) \oplus \mathfrak{so}(3)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4</code></td>
+<td>matrices in <code class="language-math math-inline">\mathfrak{su}(3)</code> that preserve the third coordinate line</td>
+<td><code class="language-math math-inline">\mathfrak{sp}(2)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">8</code></td>
+<td><code class="language-math math-inline">\mathfrak{su}(3)</code></td>
+<td><code class="language-math math-inline">\mathfrak{g}_2</code>, the compact form</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Earlier work.</strong> This is the algebraic content of Lemma 5.1 of Butruille <span class="cite" data-keys="butruille2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2010/">Butruille 2010</a>]</span>, and the uniqueness in it is part of his Theorem 1; the first proof is in <span class="cite" data-keys="butruille2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2005/">Butruille 2005</a>]</span>. The four pairs of the table are the compact examples of dimension six that are not Kähler among the <code class="language-math math-inline">3</code>-symmetric spaces of Wolf and Gray <span class="cite" data-keys="wolf-gray1968">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wolf-gray1968/">Wolf and Gray 1968</a>]</span>. Butruille starts from a homogeneous space. He uses that a nearly Kähler space of dimension six is an Einstein space of positive curvature, by Gray <span class="cite" data-keys="gray1976">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gray1976/">Gray 1976</a>]</span>. So it is compact with a finite fundamental group, by the theorem of Myers, and then the list of the compact Lie algebras and the homotopy sequence of <code class="language-math math-inline">G/H</code> leave few cases. The proof here does not assume that a group is compact and does not use that list. It works with the pair only.</p>
+<p>The table in his lemma lists candidates, and it has two more rows, both for <code class="language-math math-inline">S^3 \times S^3</code>: <code class="language-math math-inline">\mathbb{R}^2 \oplus \mathfrak{su}(2)^2</code> with <code class="language-math math-inline">\dim \mathfrak{h} = 2</code>, and <code class="language-math math-inline">\mathbb{R} \oplus \mathfrak{su}(2)^3</code> with <code class="language-math math-inline">\dim \mathfrak{h} = 4</code>. By items 3 and 4 they do not occur if <code class="language-math math-inline">\mathfrak{h}</code> acts faithfully. This does not change his theorem.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:nearly-kahler-pairs-of-dimension-six</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Nearly Kähler pairs of dimension six</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-nearly-kahler-pairs-of-dimension-six</dd>
+<dt>cites</dt><dd><ul><li>references/butruille2010</li><li>references/butruille2005</li><li>references/wolf-gray1968</li><li>references/gray1976</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nearly-kahler</li><li>homogeneous-space</li><li>six-sphere</li><li>lie-algebra</li><li>g2</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.ThreeSymmetric.IsNearlyKahlerPair.classification</dd>
+<dt>text</dt><dd>nearly-kahler-pairs-of-dimension-six.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

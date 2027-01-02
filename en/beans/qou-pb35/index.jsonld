@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pb35",
+  "dcterms:title": "Derive or replace the distance bound 135 of the polar placement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T23:25:00Z",
+  "dcterms:modified": "2027-01-02T01:31:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pb35--derive-or-replace-the-distance-bound-of-the-polar-placement.md"
+  },
+  "dcterms:description": "The polar placement needs a distance bound (prop:polar-placement-needs-bound). The code uses 135, which is a choice, and the deformation at A = 234 runs from 0.154 (bound 99) through 0.289 (135) to 1.218 (none). Goal: derive a bound from the model, or show that none is forced. Never choose a bound by its miss. Summary: docs/audits/2027-01-01-four-selected-nuclear-choices.md.\n\n2027-01-02: taken by the thread \"Derive the selected choices\" (https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1), branch claude/prolate-lithium-choices-2027-01-02, Lean QOU.Nuclear.PolarBoundFree: no bound is singled out."
+}

@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/ma-et-al2024",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Lattice QCD Calculation of Electroweak Box Contributions to Superallowed Nuclear and Neutron Beta Decays",
+  "dcterms:creator": [
+    "Ma, Peng-Xiang",
+    "Feng, Xu",
+    "Gorchtein, Mikhail",
+    "Jin, Lu-Chang",
+    "Liu, Keh-Fei",
+    "Seng, Chien-Yeah",
+    "Wang, Bi-Geng",
+    "Zhang, Zhao-Long"
+  ],
+  "dcterms:issued": "2024",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "132",
+  "bibo:issue": "19",
+  "bibo:pages": "191901",
+  "bibo:doi": "10.1103/physrevlett.132.191901"
+}

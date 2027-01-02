@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:os-reflection-positivity-from-reeb</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-os-reflection-positivity-from-reeb",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:os-reflection-positivity-from-reeb",
+  "kind": "proof",
+  "title": "Proof of the reflection-positive field on the thermal circle",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb",
+    "papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle"
+  ],
+  "cites": [
+    "references/chen-junge2023"
+  ],
+  "text": "os-reflection-positivity-from-reeb-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-os-reflection-positivity-from-reeb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:os-reflection-positivity-from-reeb</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-os-reflection-positivity-from-reeb</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:os-reflection-positivity-from-reeb">en/meqou-annexes/#prf:os-reflection-positivity-from-reeb</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the reflection-positive field on the thermal circle.</strong> The idea is to let observables be particles. The field of <code class="language-math math-inline">b</code> may create a particle <code class="language-math math-inline">b</code>, multiply one that is there by <code class="language-math math-inline">b</code>, absorb one, or do nothing. The correlation functions are then expectation values in the state without particles, and positivity is that of an inner product.</p>
+<p><em>The recursion.</em> Sort the partitions by the block of the first letter <code class="language-math math-inline">p</code>. The formula for <code class="language-math math-inline">S</code> becomes a recursion: <code class="language-math math-inline">S(p\,l)</code> is the sum, over all ways to split <code class="language-math math-inline">l</code> into two subwords <code class="language-math math-inline">l'</code> and <code class="language-math math-inline">l''</code>, of <code class="language-math math-inline">\langle p\,l' \rangle_c\, S(l'')</code>. Together with <code class="language-math math-inline">S = 1</code> for the empty word, this fixes <code class="language-math math-inline">S</code> by induction on the length of the word.</p>
+<p><em>The space of particles.</em> Let <code class="language-math math-inline">B</code> be the algebra of maps <code class="language-math math-inline">Z \to A</code> that are zero outside a finite set, with pointwise product and star, and let <code class="language-math math-inline">\mu(f) = \sum_z \nu_z\, h(f(z))</code>. The matrix coefficients of the irreducible corepresentations, placed at the sites, form a basis <code class="language-math math-inline">(e_i)</code> of <code class="language-math math-inline">B</code>. By the Peter–Weyl relations it is orthogonal: <code class="language-math math-inline">\mu(e_i^* e_j)</code> is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">i \ne j</code>, and it is some <code class="language-math math-inline">d_i \ge 0</code> for <code class="language-math math-inline">i = j</code>. Let <code class="language-math math-inline">F</code> be the polynomial ring over <code class="language-math math-inline">K</code> in variables <code class="language-math math-inline">x_i</code>, one for each <code class="language-math math-inline">e_i</code>, so that <code class="language-math math-inline">B</code> is the space of linear polynomials. For <code class="language-math math-inline">b \in B</code> define</p>
+<pre><code class="language-math math-display">  N(b) \;=\; b \;+\; \Gamma(b) \;+\; a(b) \;+\; \mu(b) ,</code></pre>
+<p>where the first term is multiplication by the linear polynomial <code class="language-math math-inline">b</code>, <code class="language-math math-inline">\Gamma(b)</code> is the derivation with <code class="language-math math-inline">e \mapsto b e</code>, and <code class="language-math math-inline">a(b)</code> is the derivation with <code class="language-math math-inline">e \mapsto \mu(b e)</code>. For a word <code class="language-math math-inline">v = b_1 \cdots b_n</code> of elements of <code class="language-math math-inline">B</code> let <code class="language-math math-inline">V(v) = N(b_1) \cdots N(b_n)\, 1</code>, and let <code class="language-math math-inline">P(v)</code> be the constant term of <code class="language-math math-inline">V(v)</code>.</p>
+<p><em><code class="language-math math-inline">P</code> satisfies the recursion.</em> On generators one checks <code class="language-math math-inline">[a(b), \Gamma(c)] = a(bc)</code> and <code class="language-math math-inline">[a(b), c] = \mu(bc)</code>. So moving <code class="language-math math-inline">a(b)</code> to the right past <code class="language-math math-inline">N(c)</code> leaves <code class="language-math math-inline">a(bc) + \mu(bc)</code>: the letter <code class="language-math math-inline">c</code> has been absorbed into <code class="language-math math-inline">b</code>, on its right. Repeating this over the whole word gives</p>
+<pre><code class="language-math math-display">  \bigl(a(b) + \mu(b)\bigr) V(v) \;=\; \sum \mu(b\, c_1 \cdots c_k)\, V(v'') ,</code></pre>
+<p>the sum over all splittings of <code class="language-math math-inline">v</code> into subwords <code class="language-math math-inline">c_1 \cdots c_k</code> and <code class="language-math math-inline">v''</code>. Creation and <code class="language-math math-inline">\Gamma(b)</code> do not contribute to the constant term, so the constant term of the left side is <code class="language-math math-inline">P(b\,v)</code>. Put <code class="language-math math-inline">b_i = \varphi_{u_i}(f_i)</code>. Then <code class="language-math math-inline">\mu(b_1 \cdots b_k)</code> is the connected function, and <code class="language-math math-inline">S(l) = P(\varphi_{u_1}(f_1) \cdots \varphi_{u_n}(f_n))</code>.</p>
+<p><em>Item 1.</em> Give <code class="language-math math-inline">F</code> the symmetric form in which different monomials are orthogonal and <code class="language-math math-inline">\prod_i x_i^{m_i}</code> has square <code class="language-math math-inline">\prod_i m_i!\, d_i^{m_i}</code>. This is non-negative, so <code class="language-math math-inline">\langle x, x \rangle \ge 0</code> for every <code class="language-math math-inline">x</code>. The factorials make multiplication by <code class="language-math math-inline">x_i</code> adjoint to <code class="language-math math-inline">d_i\, \partial_i</code>. By linearity, multiplication by <code class="language-math math-inline">b</code> is adjoint to <code class="language-math math-inline">a(b^*)</code>. Comparing commutators with multiplication by a generator shows that <code class="language-math math-inline">\Gamma(b)</code> is adjoint to <code class="language-math math-inline">\Gamma(b^*)</code>, by induction on the degree; it starts because <code class="language-math math-inline">\Gamma(b)\,1 = 0</code> and <code class="language-math math-inline">\Gamma(b^*)\,y</code> has no constant term. Also <code class="language-math math-inline">\mu(b^*) = \mu(b)</code>, because the Haar state is real. So <code class="language-math math-inline">N(b)</code> is adjoint to <code class="language-math math-inline">N(b^*)</code>. Since <code class="language-math math-inline">(\varphi_u a)^* = \varphi_{u^{-1}}(a^*)</code>, moving the reflected letters to the other side gives <code class="language-math math-inline">S(\Theta(l)\, l') = \langle V(l), V(l') \rangle</code>, and the sum in item 1 is <code class="language-math math-inline">\langle x, x \rangle</code> with <code class="language-math math-inline">x = \sum_i c_i V(l_i)</code>.</p>
+<p><em>Item 2.</em> Let <code class="language-math math-inline">c</code> be such that <code class="language-math math-inline">\mu(bx) = \mu(xc)</code> for all <code class="language-math math-inline">x</code>, and <code class="language-math math-inline">\mu(b) = \mu(c)</code>. Let <code class="language-math math-inline">N'(c)</code> be the operator defined like <code class="language-math math-inline">N(c)</code>, with multiplication from the right: its derivations are <code class="language-math math-inline">e \mapsto e c</code> and <code class="language-math math-inline">e \mapsto \mu(e c)</code>. Left and right multiplication commute, and the derivation of each operator sends the created element of the other to the same <code class="language-math math-inline">bc + \mu(bc)</code>. So <code class="language-math math-inline">N(b)</code> and <code class="language-math math-inline">N'(c)</code> commute. Since <code class="language-math math-inline">N(c)\,1 = N'(c)\,1</code>, it follows that <code class="language-math math-inline">V(v\,c) = N'(c)\, V(v)</code>. Its constant term is that of <code class="language-math math-inline">N(b)\, V(v)</code>, by the choice of <code class="language-math math-inline">c</code>, so <code class="language-math math-inline">P(b\,v) = P(v\,c)</code>. The thermal identity <code class="language-math math-inline">h(xy) = h(y\, \varphi_{q^{-2}}(x))</code> of the Haar state says that <code class="language-math math-inline">c = \varphi_{q^{-2}}(b)</code> is such an element.</p>
+<p><em>Item 3.</em> The Reeb flow and the bijections of the sites that keep the weights are automorphisms of <code class="language-math math-inline">B</code> that preserve <code class="language-math math-inline">\mu</code>. They preserve the connected functions, and so <code class="language-math math-inline">S</code>.</p>
+<p><em>Item 4.</em> If <code class="language-math math-inline">b c = c b = 0</code> for every letter <code class="language-math math-inline">c</code> of <code class="language-math math-inline">w</code>, then the derivation <code class="language-math math-inline">D_b = \Gamma(b) + a(b)</code> kills <code class="language-math math-inline">V(w)</code>: it kills <code class="language-math math-inline">1</code>, it commutes with each <code class="language-math math-inline">D_c</code>, and it sends <code class="language-math math-inline">c</code> to <code class="language-math math-inline">bc + \mu(bc) = 0</code>. Hence <code class="language-math math-inline">N(b)\bigl(x\, V(w)\bigr) = \bigl(N(b)\, x\bigr)\, V(w)</code> for every <code class="language-math math-inline">x</code>. So <code class="language-math math-inline">V(v\,w) = V(v)\, V(w)</code> when this holds for all letters of <code class="language-math math-inline">v</code>, and the constant term of a product is the product of the constant terms.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/os-reflection-positivity-from-reeb-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/os-reflection-positivity-from-reeb-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:os-reflection-positivity-from-reeb</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the reflection-positive field on the thermal circle</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb</li><li>papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity</li><li>papers/meqou-foundations/blocks/def-reeb-thermal-circle</li></ul></dd>
+<dt>cites</dt><dd>references/chen-junge2023</dd>
+<dt>text</dt><dd>os-reflection-positivity-from-reeb-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

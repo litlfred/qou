@@ -22,17 +22,15 @@
   ],
   "label": "rem:confinement-sdp-multi-operator",
   "kind": "remark",
-  "title": "Multi-operator binding from active dual support",
+  "title": "Which blocks carry the optimum",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-confinement-sdp"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-confinement-sdp",
   "tags": [
     "interpretation",
-    "multi-operator-binding",
-    "active-support",
-    "shell-closure",
-    "magic-numbers"
+    "complementary-slackness",
+    "wedderburn-blocks"
   ],
   "text": "confinement-sdp-multi-operator.md",
   "provenance": "authored"
@@ -69,18 +67,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-confinement-sdp-multi-operator</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:confinement-sdp-multi-operator">en/meqou-standard-model/#rem:confinement-sdp-multi-operator</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 12.31</span> <strong>Multi-operator binding from active dual support.</strong> Let <code class="language-math math-inline">P_1</code> and <code class="language-math math-inline">P_2</code> be confined particles whose composite satisfies the confinement SDP. Their <strong>binding subword</strong> is</p>
-<pre><code class="language-math math-display">  W_{\mathrm{bind}}
-  \;=\;
-  \sum_{\lambda \in \mathcal{S}^*} y_\lambda^* \cdot \pi_\lambda \cdot \Phi^*</code></pre>
-<p>where <code class="language-math math-inline">\mathcal{S}^* = \{\lambda : y_\lambda^* > 0\}</code> is the <strong>active support</strong> at optimum. The cardinality <code class="language-math math-inline">|\mathcal{S}^*| \ge 1</code> is the <strong>binding multiplicity</strong>:</p>
+<p><span class="fa-block-kind">Remark 13.29</span> <strong>Which blocks carry the optimum.</strong> Let the <code class="language-math math-inline">\pi_\lambda</code> be the orthogonal projections onto the blocks of <code class="language-math math-inline">H_n(q)</code>, with sum <code class="language-math math-inline">I</code>, and let the cost operator <code class="language-math math-inline">T</code> commute with them. The blocks that carry an optimum <code class="language-math math-inline">\Phi^*</code> of <a href="../../../../../en/meqou-standard-model/#prop:confinement-sdp">the confinement semidefinite program</a> are read from <code class="language-math math-inline">\Phi^*</code> itself. The identity <code class="language-math math-inline">\Phi^*(T - y_0^* I) = 0</code> says that <code class="language-math math-inline">\Phi^*</code> lives on the eigenspace of <code class="language-math math-inline">T</code> for its least eigenvalue. So a block can carry a part of <code class="language-math math-inline">\Phi^*</code> only if this least eigenvalue occurs in it.</p>
 <ul>
-<li><code class="language-math math-inline">|\mathcal{S}^*| = 1</code> is the scalar LP regime (single-channel binding).</li>
-<li><code class="language-math math-inline">|\mathcal{S}^*| \ge 2</code> is the generic multi-operator regime. It includes all shell-closure and magic-number configurations.</li>
+<li>If it occurs in one block, every optimum lies in that block.</li>
+<li>If it occurs in several blocks, some optima are spread over all of them.</li>
 </ul>
-<p>The optimality identity</p>
-<pre><code class="language-math math-display">  \Phi^* \cdot \bigl(y_0^* I + \textstyle\sum_\lambda y_\lambda^* \pi_\lambda - T\bigr) \;=\; 0</code></pre>
-<p>is a matrix equation. Its rank counts the <strong>active dual support</strong>: the number of Wedderburn blocks simultaneously coupled at the optimum. When the rank exceeds one, the confined state is a sum of operators from distinct blocks.</p>
+<p>Which case holds depends on <code class="language-math math-inline">T</code>, and the program does not decide it.</p>
+<p>The multipliers <code class="language-math math-inline">y_\lambda</code> do not show these blocks. There is a dual optimum in which all of them are zero. If one is positive, complementary slackness gives <code class="language-math math-inline">\langle \pi_\lambda, \Phi^* \rangle = 0</code>, so the optimum avoids that block.</p>
 </div>
 
 </section>
@@ -89,10 +82,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:confinement-sdp-multi-operator</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Multi-operator binding from active dual support</dd>
+<dt>title</dt><dd>Which blocks carry the optimum</dd>
 <dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-confinement-sdp</dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-confinement-sdp</dd>
-<dt>tags</dt><dd><ul><li>interpretation</li><li>multi-operator-binding</li><li>active-support</li><li>shell-closure</li><li>magic-numbers</li></ul></dd>
+<dt>tags</dt><dd><ul><li>interpretation</li><li>complementary-slackness</li><li>wedderburn-blocks</li></ul></dd>
 <dt>text</dt><dd>confinement-sdp-multi-operator.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

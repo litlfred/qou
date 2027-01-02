@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:multiplicative-families-of-shapes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-multiplicative-families-of-shapes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:multiplicative-families-of-shapes",
+  "kind": "proposition",
+  "title": "The families of shapes that multiply and count the strand once are the symmetric and the exterior one",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-multiplicative-families-of-shapes"
+  ],
+  "tags": [
+    "young-diagram",
+    "schur-functor",
+    "symmetric-power",
+    "exterior-power",
+    "branching"
+  ],
+  "leanRef": "qou:QOU.MTower.StrandColourFamily.colour_family_cases",
+  "text": "multiplicative-families-of-shapes.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-multiplicative-families-of-shapes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:multiplicative-families-of-shapes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-multiplicative-families-of-shapes</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:multiplicative-families-of-shapes">en/meqou-foundations/#prop:multiplicative-families-of-shapes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.47</span> <strong>The families of shapes that multiply and count the strand once are the symmetric and the exterior one.</strong> A <em>shape</em> is a Young diagram. Write <code class="language-math math-inline">\square</code> for the shape with one box, and <code class="language-math math-inline">\mu \nearrow \nu</code> if <code class="language-math math-inline">\nu</code> is <code class="language-math math-inline">\mu</code> with one box added.</p>
+<p><em>Let <code class="language-math math-inline">c</code> give each shape a number <code class="language-math math-inline">c_\mu \in \{0, 1, 2, \dots\}</code> such that <code class="language-math math-inline">c_\square = 1</code> and</em></p>
+<pre><code class="language-math math-display">  c_\mu = \sum_{\nu\,:\,\mu \nearrow \nu} c_\nu \qquad\text{for every shape } \mu .</code></pre>
+<p><em>Then there are only two cases. Either <code class="language-math math-inline">c_\mu = 1</code> for the shapes with at most one row and <code class="language-math math-inline">c_\mu = 0</code> for all others, or the same with columns in place of rows. Both cases satisfy the condition.</em></p>
+<p><em>Where the condition comes from.</em> Over a field of characteristic <code class="language-math math-inline">0</code>, a shape <code class="language-math math-inline">\mu</code> gives a construction <code class="language-math math-inline">S_\mu Y</code> on vector spaces <code class="language-math math-inline">Y</code>, the Schur functor. One row of <code class="language-math math-inline">n</code> boxes gives the symmetric power <code class="language-math math-inline">S^nY</code>, and one column gives the exterior power <code class="language-math math-inline">\Lambda^nY</code>. Let a family <code class="language-math math-inline">c</code> count how often each shape is used:</p>
+<pre><code class="language-math math-display">  F(Y) = \bigoplus_\mu \bigl(S_\mu Y\bigr)^{\oplus c_\mu} .</code></pre>
+<p>Suppose that <code class="language-math math-inline">F(Y \oplus L) \cong F(Y) \otimes F(L)</code> for every <code class="language-math math-inline">Y</code> and every line <code class="language-math math-inline">L</code>, naturally in <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">L</code>, and that <code class="language-math math-inline">Y</code> itself is counted once. Then <code class="language-math math-inline">c</code> satisfies the condition. So <code class="language-math math-inline">F(Y)</code> is either the sum of all symmetric powers or the sum of all exterior powers of <code class="language-math math-inline">Y</code>. Both do have the property. In each degree, the exterior case also holds for <a href="../../../../../en/meqou-foundations/#prop:exterior-states-of-a-sum">strands with a crossing</a> whose exterior powers exist and have duals. That these are the only two families is shown here for vector spaces.</p>
+<p><em>What is excluded.</em> The family that uses every shape once does not multiply: a shape with at least one box can be enlarged in at least two ways, so the sum on the right is at least <code class="language-math math-inline">2</code> and not <code class="language-math math-inline">1</code>.</p>
+<p><em>Counting <code class="language-math math-inline">Y</code> once is needed.</em> The product <code class="language-math math-inline">F(Y) = \bigoplus_{i,j} S^iY \otimes \Lambda^jY</code> multiplies too, but it contains <code class="language-math math-inline">Y</code> twice. It uses each hook, that is, each shape with one row and one column that share a corner box, twice.</p>
+<p><em>Whole numbers are needed.</em> Let <code class="language-math math-inline">f^\mu</code> be the number of standard tableaux of <code class="language-math math-inline">\mu</code>, and <code class="language-math math-inline">|\mu|</code> its number of boxes. Then <code class="language-math math-inline">c_\mu = f^\mu/|\mu|!</code> satisfies <code class="language-math math-inline">c_\square = 1</code> and the condition, because <code class="language-math math-inline">\sum_\nu f^\nu = (|\mu| + 1)\,f^\mu</code>. It is neither of the two families.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/multiplicative-families-of-shapes.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/multiplicative-families-of-shapes.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:multiplicative-families-of-shapes</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The families of shapes that multiply and count the strand once are the symmetric and the exterior one</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-multiplicative-families-of-shapes</dd>
+<dt>tags</dt><dd><ul><li>young-diagram</li><li>schur-functor</li><li>symmetric-power</li><li>exterior-power</li><li>branching</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MTower.StrandColourFamily.colour_family_cases</dd>
+<dt>text</dt><dd>multiplicative-families-of-shapes.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

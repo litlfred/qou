@@ -105,7 +105,24 @@
       "layer": "L2",
       "text": "**Toledano Laredo, Lemma 6.1.** Let the quantum integers be units in the commutative ring `R`,\nand let the values of `χ` differ by units. Then `S^{μ₁} ⊗ S^{μ₂}` is the direct sum of the\nsubmodules that the vectors `v_i = highVec i`, `0 ≤ i ≤ min(μ₁, μ₂)`, generate. The vector `v_i` has\nthe weight `(μ₁ + μ₂ - i, i, 0, …, 0)`, and every `E_p` kills it. The summand of `v_i` is simple\nmodulo every maximal ideal `I` of `R`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:products-of-two-quantum-symmetric-powers",
+       "title": "Proof: Products of two quantum symmetric powers",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/products-of-two-quantum-symmetric-powers-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:products-of-two-quantum-symmetric-powers"
+      },
+      {
+       "label": "prop:products-of-two-quantum-symmetric-powers",
+       "title": "Products of two quantum symmetric powers",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/products-of-two-quantum-symmetric-powers.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:products-of-two-quantum-symmetric-powers"
+      }
+     ]
     }
    ],
    "section": "§6",
@@ -303,7 +320,16 @@
       "layer": "L2",
       "text": "**The quantum Weyl group element is the R-matrix braiding** of two adjacent columns, times `(−q)^d`.\n\nHere `K` only has to be larger than the degrees, and the R-matrix is that of `U_q(𝔤𝔩_{n+1})`. The R-matrix of `U_q(𝔰𝔩_{n+1})`, which the source uses, is\n`q^{−d d'/(n+1)}` times this one on columns of degrees `d`, `d'`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+       "title": "The quantum Weyl element of the rows is the R-matrix of the columns",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns"
+      }
+     ]
     }
    ],
    "section": "§6",
@@ -494,42 +520,47 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 79,
+   "files": 82,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
      "files": 28,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/QMat"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/QMat"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
     }
    ]
   }

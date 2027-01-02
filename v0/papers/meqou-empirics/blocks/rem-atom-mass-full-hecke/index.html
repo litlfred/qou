@@ -26,7 +26,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/rem-mass-comparison-table",
     "papers/meqou-standard-model/blocks/rem-hecke-charge-mass-duality",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
   "interprets": "papers/meqou-empirics/blocks/rem-mass-comparison-table",
@@ -108,14 +108,14 @@ addEventListener("DOMContentLoaded", () => {
 <td align="right"><code class="language-math math-inline">0</code></td>
 </tr>
 <tr>
-<td align="left">Auxiliary parameter <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt{q}/(q+1)</code></td>
+<td align="left">Auxiliary parameter <code class="language-math math-inline">z_{\mathrm{aux}} = u/(u^2+1)</code> (<code class="language-math math-inline">u > 0</code>, <code class="language-math math-inline">u^2 = q</code>)</td>
 <td align="right"><code class="language-math math-inline">0.42</code></td>
 <td align="right"><code class="language-math math-inline">0.56</code></td>
 <td align="right"><code class="language-math math-inline">0.02</code></td>
 </tr>
 </tbody>
 </table>
-<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the alternating weight <code class="language-math math-inline">\hat y_{\mathrm{alt}}</code> is <strong>identically zero</strong> rather than merely small. The <code class="language-math math-inline">Z = 1\text{--}10</code> numerical table below was evaluated at <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt{q}/(q+1)</code> (<code class="language-math math-inline">q = 111/100</code>) and has not yet been regenerated at <code class="language-math math-inline">z = q^3/(q^2+1)</code>; both rows above are shown so the tabulated channel weights are explicit.</p>
+<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the alternating weight <code class="language-math math-inline">\hat y_{\mathrm{alt}}</code> is <strong>identically zero</strong> rather than merely small. The <code class="language-math math-inline">Z = 1\text{--}10</code> numerical table below was evaluated at <code class="language-math math-inline">z_{\mathrm{aux}} = u/(u^2+1)</code> (<code class="language-math math-inline">u > 0</code>, <code class="language-math math-inline">u^2 = q = 111/100</code>) and has not yet been regenerated at <code class="language-math math-inline">z = q^3/(q^2+1)</code>; both rows above are shown so the tabulated channel weights are explicit.</p>
 <p><strong>Mass decomposition</strong></p>
 <p>The mass integrand splits into:</p>
 <ol>
@@ -143,7 +143,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:atom-mass-full-hecke</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Atomic mass of $Z = 1$--$10$ via full three-channel Hecke algebra</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/rem-mass-comparison-table</li><li>papers/meqou-standard-model/blocks/rem-hecke-charge-mass-duality</li><li>papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge</li><li>papers/meqou-standard-model/blocks/def-transfer-matrix-operator</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/rem-mass-comparison-table</li><li>papers/meqou-standard-model/blocks/rem-hecke-charge-mass-duality</li><li>papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights</li><li>papers/meqou-standard-model/blocks/def-transfer-matrix-operator</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-empirics/blocks/rem-mass-comparison-table</dd>
 <dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/kock2004</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>hecke-engine</li><li>three-channel</li><li>symmetric</li><li>alternating</li><li>standard</li><li>wedderburn</li><li>binding-energy</li><li>skein-lagrangian</li></ul></dd>

@@ -18,7 +18,7 @@
     "papers/speculative-open-problems/blocks/rem-rh-surreal-bound",
     "papers/speculative-open-problems/blocks/rem-p-vs-np-surreal-bound",
     "papers/speculative-open-problems/blocks/rem-collatz-surreal-bound",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
     "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-hecke-groebner-shirshov-basis",
     "papers/meqou-foundations/blocks/prop-gs-composition-diamond",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form"
+    "papers/meqou-foundations/blocks/lem-hecke-normal-words-basis"
   ],
   "text": "hecke-groebner-shirshov-basis-proof.md",
   "provenance": "authored"

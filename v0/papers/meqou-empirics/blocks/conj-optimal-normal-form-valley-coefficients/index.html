@@ -22,20 +22,20 @@
   ],
   "label": "conj:optimal-normal-form-valley-coefficients",
   "kind": "conjecture",
-  "title": "The nuclear normal form in the valley of stability has a prefix-closed support, with traced-volume coefficients",
+  "title": "The nuclear normal form has a prefix-closed support",
   "uses": [
+    "papers/meqou-empirics/blocks/prop-neutron-normal-form-support",
     "papers/meqou-empirics/blocks/thm-optimal-normal-form-valley",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
-    "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
+    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form"
   ],
   "interprets": "papers/meqou-empirics/blocks/thm-optimal-normal-form-valley",
   "tags": [
     "groebner-basis",
     "normal-form",
     "valley-of-stability",
-    "markov-trace",
     "nuclear-structure"
   ],
+  "leanRef": "qou:QOU.Molecular.NormalFormConjectures.NucleusPrefixClosedSupport",
   "text": "optimal-normal-form-valley-coefficients.md",
   "provenance": "authored"
 }
@@ -71,13 +71,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/conj-optimal-normal-form-valley-coefficients</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#conj:optimal-normal-form-valley-coefficients">en/meqou-empirics/#conj:optimal-normal-form-valley-coefficients</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 1.82</span> <strong>The nuclear normal form in the valley of stability has a prefix-closed support, with traced-volume coefficients.</strong> For every <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:stable-nucleus">nucleus</a> <code class="language-math math-inline">\mathcal{N}(Z, N)</code> in the valley of stability, <code class="language-math math-inline">N \geq Z - 1</code>, with <code class="language-math math-inline">A = Z + N \geq 2</code>:</p>
-<ol>
-<li>the Gröbner--Shirshov normal form of the sequentially built nucleus (<a href="../../../../../en/meqou-standard-model/index.html#prop:shell-closure-normal-form">shell closure normal form</a>) has a prefix-closed support that contains the empty word and every generator <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{A-2}</code>, so that <a href="../../../../../en/meqou-empirics/#thm:optimal-normal-form-valley">the optimal normal form theorem</a> applies and leaves exactly <code class="language-math math-inline">A</code> terms;</li>
-<li>the surviving coefficient of <code class="language-math math-inline">\sigma_i</code> is the Markov-traced volume <code class="language-math math-inline">c_i = \hat{V}_i(q)</code> of the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:transfer-matrix-operator">transfer matrix</a> chain at that generator.</li>
-</ol>
-<p><strong>Status.</strong> Part 1 is supported by a partial argument: multiplying a prefix-closed support by a crossing factor <code class="language-math math-inline">c\,\sigma_k + d</code> with <code class="language-math math-inline">d \neq 0</code> keeps it prefix-closed, because every new word <code class="language-math math-inline">w\,\sigma_k</code> has its prefix <code class="language-math math-inline">w</code> still present. The argument does not control the Hecke reductions and cancellations that follow each multiplication, and it does not use the valley condition, whose role is open. Part 2 has no proof.</p>
+<p><span class="fa-block-kind">Conjecture 1.82</span> <strong>The nuclear normal form has a prefix-closed support.</strong> <em>Let <code class="language-math math-inline">(Z, N)</code> satisfy <code class="language-math math-inline">N \ge Z - 1</code> and <code class="language-math math-inline">A = Z + N \ge 2</code>, and be neither <code class="language-math math-inline">(1, 2)</code> nor <code class="language-math math-inline">(2, 3)</code>. Order the nucleons with the protons first and add them one at a time, nucleon <code class="language-math math-inline">j</code> contributing one crossing factor for each earlier nucleon <code class="language-math math-inline">i = 0, \dots, j - 1</code> in increasing order, on the generator <code class="language-math math-inline">\sigma_i</code>: <code class="language-math math-inline">\sigma_i</code> for two protons, <code class="language-math math-inline">\sigma_i - h</code> for two neutrons and <code class="language-math math-inline">\sigma_i - h/2</code> for a mixed pair, with <code class="language-math math-inline">h = q - q^{-1}</code>. For generic <code class="language-math math-inline">q</code> the Gröbner–Shirshov normal form of the product has a prefix-closed support that contains the empty word and every generator <code class="language-math math-inline">\sigma_0, \dots, \sigma_{A-2}</code>. So <a href="../../../../../en/meqou-empirics/#thm:optimal-normal-form-valley">the optimal normal form theorem</a> applies and leaves exactly <code class="language-math math-inline">A</code> terms.</em></p>
+<p><strong>Status.</strong> The whole statement is proved for <code class="language-math math-inline">Z = 0</code>: <a href="../../../../../en/meqou-empirics/#prop:neutron-normal-form-support">the support of neutron matter</a> is known exactly. For <code class="language-math math-inline">Z = 1</code> with <code class="language-math math-inline">N</code> odd it is proved that the empty word and every generator occur. With protons the argument for <code class="language-math math-inline">Z = 0</code> still shows that the support lies below the crossing word, but the coefficients at <code class="language-math math-inline">q^{-2} = 0</code> can cancel, and the statement is open. It is computed for <code class="language-math math-inline">A \le 8</code>. For <code class="language-math math-inline">A = 9, 10, 11</code> it is computed at one random value of <code class="language-math math-inline">h</code> modulo a <code class="language-math math-inline">61</code>-bit prime. There, and for all smaller <code class="language-math math-inline">A</code>, the only exceptions with <code class="language-math math-inline">N \ge Z - 1</code> are the two named above.</p>
+<p>The two exceptions are real. At <code class="language-math math-inline">(1, 2)</code> the product is <code class="language-math math-inline">(1 + h^2/4)(\sigma_1 - h)</code>, with no <code class="language-math math-inline">\sigma_0</code> term; this is proved. At <code class="language-math math-inline">(2, 3)</code> the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.</p>
 </div>
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md</a>.</p>
@@ -85,10 +83,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>conj:optimal-normal-form-valley-coefficients</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>The nuclear normal form in the valley of stability has a prefix-closed support, with traced-volume coefficients</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/thm-optimal-normal-form-valley</li><li>papers/meqou-standard-model/blocks/prop-shell-closure-normal-form</li><li>papers/meqou-standard-model/blocks/def-transfer-matrix-operator</li></ul></dd>
+<dt>title</dt><dd>The nuclear normal form has a prefix-closed support</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/prop-neutron-normal-form-support</li><li>papers/meqou-empirics/blocks/thm-optimal-normal-form-valley</li><li>papers/meqou-standard-model/blocks/prop-shell-closure-normal-form</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-empirics/blocks/thm-optimal-normal-form-valley</dd>
-<dt>tags</dt><dd><ul><li>groebner-basis</li><li>normal-form</li><li>valley-of-stability</li><li>markov-trace</li><li>nuclear-structure</li></ul></dd>
+<dt>tags</dt><dd><ul><li>groebner-basis</li><li>normal-form</li><li>valley-of-stability</li><li>nuclear-structure</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Molecular.NormalFormConjectures.NucleusPrefixClosedSupport</dd>
 <dt>text</dt><dd>optimal-normal-form-valley-coefficients.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -25,7 +25,7 @@
   "title": "Proof that the complement of the Borromean rings is two regular ideal octahedra",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-borromean-complement",
-    "papers/meqou-standard-model/blocks/prop-borromean-octahedral-tiling",
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "borromean-complement-proof.md",
@@ -113,7 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p>Both are regular, and the translation by <code class="language-math math-inline">1 + i</code> carries the first set of points to the second. Let <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> be the generators of <code class="language-math math-inline">\Gamma</code> from <a href="../../../../../en/meqou-standard-model/#prop:borromean-octahedral-tiling">the tiling by two octahedra</a>,</p>
+<p>Both are regular, and the translation by <code class="language-math math-inline">1 + i</code> carries the first set of points to the second. Let <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> be the generators of <code class="language-math math-inline">\Gamma</code> from <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:borromean-ideal-octahedra-volume">the tiling by two octahedra</a>,</p>
 <pre><code class="language-math math-display">A = \begin{pmatrix} 2 &#x26; -i \\ -i &#x26; 0 \end{pmatrix}, \qquad
 B = \begin{pmatrix} 1-i &#x26; i \\ -i &#x26; 1+i \end{pmatrix}, \qquad
 C = \begin{pmatrix} 1 &#x26; -2 \\ 0 &#x26; 1 \end{pmatrix} .</code></pre>
@@ -150,8 +150,9 @@ C = \begin{pmatrix} 1 &#x26; -2 \\ 0 &#x26; 1 \end{pmatrix} .</code></pre>
 <p>These are the pairings of step 3, so the angles around each edge add up to <code class="language-math math-inline">2\pi</code> and the horospheres match. In <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{Z}[i])</code> the product around each edge is the identity matrix, not only up to sign. To see this, change the sign of <code class="language-math math-inline">e_m</code> in <code class="language-math math-inline">\varepsilon</code> to get <code class="language-math math-inline">\varepsilon'</code>, change the sign of <code class="language-math math-inline">e_{m+1}</code> to get <code class="language-math math-inline">\varepsilon''</code>, and change both to get <code class="language-math math-inline">\varepsilon'''</code>. Then</p>
 <pre><code class="language-math math-display">  g_\varepsilon^{-1}\, g_{\varepsilon''}\, g_{\varepsilon'''}^{-1}\, g_{\varepsilon'} = 1 .</code></pre>
 <p>There are six such relations, one for each edge: <code class="language-math math-inline">m</code> is one of three indices, and the third sign is free. So the conditions of Poincaré's theorem hold. The images of <code class="language-math math-inline">O</code> and <code class="language-math math-inline">O'</code> under <code class="language-math math-inline">\Gamma</code> tile <code class="language-math math-inline">\mathbb{H}^3</code>. Mapping a point of <code class="language-math math-inline">\mathbb{H}^3</code> to the point of <code class="language-math math-inline">O</code> or <code class="language-math math-inline">O'</code> in its orbit is a quotient map onto <code class="language-math math-inline">X</code>, which by step 2 is <code class="language-math math-inline">S^3 \setminus L</code>, and its fibres are the orbits. The two octahedra form a fundamental domain, so the volume of <code class="language-math math-inline">\mathbb{H}^3/\Gamma</code> is <code class="language-math math-inline">8G</code>.</p>
-<p><em>Another tiling.</em> The octahedra in <a href="../../../../../en/meqou-standard-model/#prop:borromean-octahedral-tiling">the first tiling</a> stand over squares of side <code class="language-math math-inline">1</code>, those here over squares of side <code class="language-math math-inline">\sqrt2</code>. Both pairs are fundamental domains of the same group <code class="language-math math-inline">\Gamma</code>, but only the pair here is glued as the octahedra of step 2.</p>
+<p><em>Another tiling.</em> The octahedra in <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:borromean-ideal-octahedra-volume">the first tiling</a> stand over squares of side <code class="language-math math-inline">1</code>, those here over squares of side <code class="language-math math-inline">\sqrt2</code>. Both pairs are fundamental domains of the same group <code class="language-math math-inline">\Gamma</code>, but only the pair here is glued as the octahedra of step 2.</p>
 </div>
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/borromean-complement-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/borromean-complement-proof.md</a>.</p>
@@ -160,7 +161,7 @@ C = \begin{pmatrix} 1 &#x26; -2 \\ 0 &#x26; 1 \end{pmatrix} .</code></pre>
 <dt>label</dt><dd>prf:borromean-complement</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the complement of the Borromean rings is two regular ideal octahedra</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-borromean-complement</li><li>papers/meqou-standard-model/blocks/prop-borromean-octahedral-tiling</li><li>papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-borromean-complement</li><li>papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume</li><li>papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume</li></ul></dd>
 <dt>text</dt><dd>borromean-complement-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/aaronson2005-postbqp",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quantum computing, postselection, and probabilistic polynomial-time",
+  "dcterms:creator": [
+    "Aaronson, S."
+  ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "Proceedings of the Royal Society A",
+  "bibo:volume": "461",
+  "bibo:issue": "2063",
+  "bibo:pages": "3473-3482",
+  "bibo:doi": "10.1098/rspa.2005.1546",
+  "dcterms:identifier": "https://arxiv.org/abs/quant-ph/0412187"
+}

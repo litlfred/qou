@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-modular-s-transform-q-q-tilde",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:modular-s-transform-q-q-tilde",
+  "kind": "proposition",
+  "title": "The modular transform does not act on the Hecke parameter, and no nonconstant Hecke coefficient obeys a modular law",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-bar-involution",
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-complexified-cartan-modular-double-hitchin",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-modular-s-transform-q-q-tilde"
+  ],
+  "cites": [
+    "references/garoufalidis-kashaev2017",
+    "references/garoufalidis-wheeler-modular"
+  ],
+  "tags": [
+    "modular-s-transform",
+    "duality-d14",
+    "q-tilde",
+    "hecke-algebra",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Transcendental.QCalculus.ModularLaw.modular_transform_of_hecke_parameter",
+  "text": "modular-s-transform-q-q-tilde.md",
+  "provenance": "authored"
+}

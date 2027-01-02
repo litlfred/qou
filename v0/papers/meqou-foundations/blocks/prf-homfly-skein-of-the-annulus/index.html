@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:homfly-skein-of-the-annulus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-homfly-skein-of-the-annulus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:homfly-skein-of-the-annulus",
+  "kind": "proof",
+  "title": "Proof: The Homfly skein of the annulus is a polynomial algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.annulus_polynomial_turns",
+  "text": "homfly-skein-of-the-annulus-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-homfly-skein-of-the-annulus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:homfly-skein-of-the-annulus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-homfly-skein-of-the-annulus</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:homfly-skein-of-the-annulus">en/meqou-foundations/#prf:homfly-skein-of-the-annulus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Homfly skein of the annulus is a polynomial algebra.</strong> <em>Descending diagrams.</em> The skein relation replaces a crossing by the opposite crossing and a diagram with fewer crossings. So by induction on the number of crossings, and for a fixed number on the number of crossings that are not yet as we want them, every element of <code class="language-math math-inline">\mathcal{C}</code> or <code class="language-math math-inline">\mathcal{A}</code> is a combination of diagrams that are <em>layered</em>: the components lie at different heights, in an order that we choose, and each component is descending, which means that from a chosen starting point on, each crossing is first passed on the upper strand. A descending arc or closed curve is determined up to isotopy and framing by its homotopy class, and the class is the number <code class="language-math math-inline">j</code> of turns. A change of the framing is a power of the unit <code class="language-math math-inline">v</code>. So a closed component is a unit times <code class="language-math math-inline">t_j</code>, and the arc, which starts at the inner point, is a unit times <code class="language-math math-inline">a^j</code>.</p>
+<p><em>Generators.</em> For <code class="language-math math-inline">x \in \mathcal{C}</code> let <code class="language-math math-inline">l(x) \in \mathcal{A}</code> be <code class="language-math math-inline">x</code> below the radial arc. In <code class="language-math math-inline">\mathcal{C}</code> two elements commute, because <code class="language-math math-inline">x</code> can be moved over <code class="language-math math-inline">y</code> to the other side. So with the closed components in layers, <code class="language-math math-inline">\mathcal{C}</code> is generated by the <code class="language-math math-inline">t_j</code>, <code class="language-math math-inline">j \neq 0</code>. In <code class="language-math math-inline">\mathcal{A}</code> we put the arc into the highest layer. Then every element of <code class="language-math math-inline">\mathcal{A}</code> is a sum of elements <code class="language-math math-inline">l(x_j)\,a^j</code> with <code class="language-math math-inline">x_j \in \mathcal{C}</code>.</p>
+<p><em>Part 1.</em> The element <code class="language-math math-inline">l(x)</code> commutes with every <code class="language-math math-inline">y \in \mathcal{A}</code>: <code class="language-math math-inline">x</code> can be moved below <code class="language-math math-inline">y</code> from the inner to the outer half. In the same way <code class="language-math math-inline">l(x)\,l(x') = l(xx')</code>. So <code class="language-math math-inline">\mathcal{A}</code> is generated by elements that commute with each other.</p>
+<p><em>Part 2, when the quantum integers are units.</em> Let <code class="language-math math-inline">[n] = s^{n-1} + s^{n-3} + \dots + s^{1-n}</code> be a unit for every <code class="language-math math-inline">n \ge 1</code>. <a href="../../../../../en/meqou-foundations/#prop:hadji-morton-basis">On the next page</a> we define elements <code class="language-math math-inline">h_n, h^*_n \in \mathcal{C}</code>, <code class="language-math math-inline">n \ge 1</code>, and show that <code class="language-math math-inline">\mathcal{C}</code> is the polynomial algebra in them. That proof uses part 1 and the paragraph on generators above, but not part 2. It also contains the identity</p>
+<pre><code class="language-math math-display">  s^{-1}v\,\bigl(1 + s^{-2} + \dots + s^{-2(n-1)}\bigr)\,h_n = \sum_{k=1}^{n} s^{-k}\,t_k\,h_{n-k} , \qquad h_0 = 1 ,</code></pre>
+<p>and the same for <code class="language-math math-inline">h^*_n</code> and <code class="language-math math-inline">t_{-k}</code> with <code class="language-math math-inline">s^{-1}, v^{-1}</code> in place of <code class="language-math math-inline">s, v</code>. The factor on the left is a unit times <code class="language-math math-inline">[n]</code>. So <code class="language-math math-inline">t_n</code> is a unit times <code class="language-math math-inline">h_n</code> plus a polynomial in <code class="language-math math-inline">h_1, \dots, h_{n-1}</code>. Such a triangular change of variables is invertible, and <code class="language-math math-inline">\mathcal{C}</code> is the polynomial algebra in the <code class="language-math math-inline">t_j</code>.</p>
+<p><em>Part 2 in general.</em> Let <code class="language-math math-inline">U = \mathbb{Z}[s^{\pm 1}, v^{\pm 1}, \delta]/\bigl((s - s^{-1})\delta - v^{-1} + v\bigr)</code>. The relation has degree <code class="language-math math-inline">1</code> in <code class="language-math math-inline">\delta</code>, and its two coefficients have no common factor. So <code class="language-math math-inline">U</code> is an integral domain, and it is a subring of the field <code class="language-math math-inline">\mathbb{Q}(s, v)</code>. Let <code class="language-math math-inline">U'</code> be <code class="language-math math-inline">U</code> with the inverses of all <code class="language-math math-inline">[n]</code>. A linear relation over <code class="language-math math-inline">U</code> between monomials in the <code class="language-math math-inline">t_j</code> gives one in the skein over <code class="language-math math-inline">U'</code>, and there its coefficients are zero. Because <code class="language-math math-inline">U \subset U'</code> they are zero in <code class="language-math math-inline">U</code>. So the skein over <code class="language-math math-inline">U</code> is a free module, and the monomials in the <code class="language-math math-inline">t_j</code> are a basis. The skein is defined by generators and relations, so the skein over <code class="language-math math-inline">R</code> is obtained from the one over <code class="language-math math-inline">U</code> by the change of rings <code class="language-math math-inline">U \to R</code>. This carries a basis to a basis.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/homfly-skein-of-the-annulus-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/homfly-skein-of-the-annulus-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:homfly-skein-of-the-annulus</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Homfly skein of the annulus is a polynomial algebra</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus</dd>
+<dt>leanRef</dt><dd>qou:QOU.OrientedSkein.OS.annulus_polynomial_turns</dd>
+<dt>text</dt><dd>homfly-skein-of-the-annulus-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

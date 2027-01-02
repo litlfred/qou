@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hook-sum-and-squared-contents</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hook-sum-and-squared-contents",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hook-sum-and-squared-contents",
+  "kind": "proof",
+  "title": "Proof: Hook lengths and squared contents are positively correlated",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hook-sum-and-squared-contents",
+    "papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions"
+  ],
+  "cites": [
+    "references/jucys1974",
+    "references/macdonald1995",
+    "references/lascoux-thibon2001"
+  ],
+  "leanRef": "qou:QOU.PlancherelFirstMoment.sum_hook_content",
+  "text": "hook-sum-and-squared-contents-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-hook-sum-and-squared-contents/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hook-sum-and-squared-contents</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-hook-sum-and-squared-contents</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:hook-sum-and-squared-contents">en/meqou-geometry-and-mass/#prf:hook-sum-and-squared-contents</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Hook lengths and squared contents are positively correlated.</strong> The idea is that <code class="language-math math-inline">p_2</code> is a character value, and <code class="language-math math-inline">H</code> is the constant term of a product of two functions that act on symmetric functions by a simple operator.</p>
+<p><em>Step 1: a character of a <code class="language-math math-inline">3</code>-cycle.</em> Let <code class="language-math math-inline">\chi^\lambda_3</code> be the value of the character of <code class="language-math math-inline">\lambda</code> at a <code class="language-math math-inline">3</code>-cycle. The sum of the squares of the Jucys–Murphy elements is <code class="language-math math-inline">n(n-1)/2</code> plus the sum of all <code class="language-math math-inline">3</code>-cycles <span class="cite" data-keys="jucys1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jucys1974/">Jucys 1974</a>]</span>, and there are <code class="language-math math-inline">n(n-1)(n-2)/3</code> of these. So</p>
+<pre><code class="language-math math-display">  f^\lambda\Bigl(p_2(\lambda) - \tfrac{n(n-1)}2\Bigr) = \tfrac13\,n(n-1)(n-2)\,\chi^\lambda_3 .</code></pre>
+<p>Since <code class="language-math math-inline">\sum_\lambda f^\lambda\chi^\lambda_3 = 0</code>, the mean of <code class="language-math math-inline">p_2</code> is <code class="language-math math-inline">n(n-1)/2</code>. It remains to show <code class="language-math math-inline">\sum_\lambda f^\lambda\,\chi^\lambda_3\,H(\lambda) = S_m</code>.</p>
+<p><em>Step 2: the hook sum.</em> Let <code class="language-math math-inline">C_\lambda(q) = \sum_\square q^{\,c(\square)}</code>. Let <code class="language-math math-inline">d</code> be the number of cells with content <code class="language-math math-inline">c</code>. The cells in row <code class="language-math math-inline">i</code> and column <code class="language-math math-inline">j</code> with this content have <code class="language-math math-inline">i + j - 1 = |c| + 2k + 1</code> for <code class="language-math math-inline">k = 0, \dots, d - 1</code>, with sum <code class="language-math math-inline">|c|\,d + d^2</code>. Also <code class="language-math math-inline">H(\lambda) = \sum (i + j - 1)</code>. So</p>
+<pre><code class="language-math math-display">  H(\lambda) = \mathrm{CT}\bigl(C_\lambda(q)\,C_\lambda(q^{-1})\bigr) + \Lambda\bigl(C_\lambda(q)\bigr) ,</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{CT}</code> is the constant term of a Laurent polynomial in <code class="language-math math-inline">q</code>, and <code class="language-math math-inline">\Lambda</code> is linear with <code class="language-math math-inline">\Lambda(q^c) = |c|</code>. Put <code class="language-math math-inline">\sigma = (1 - q)(1 - q^{-1}) = 2 - q - q^{-1}</code>. Then <code class="language-math math-inline">\mathrm{CT}(\sigma^k) = c_k</code>, and <code class="language-math math-inline">\Lambda(\sigma\,g) = -2\,\mathrm{CT}(g)</code>, because <code class="language-math math-inline">2|c| - |c + 1| - |c - 1|</code> is <code class="language-math math-inline">-2</code> for <code class="language-math math-inline">c = 0</code> and <code class="language-math math-inline">0</code> otherwise.</p>
+<p><em>Step 3: an operator.</em> This operator is in <span class="cite" data-keys="lascoux-thibon2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lascoux-thibon2001/">Lascoux and Thibon 2001</a>, \S 3]</span>; we include the proof. Let <code class="language-math math-inline">p_1, p_2, \dots</code> now be the power sums in the ring of symmetric functions, <code class="language-math math-inline">\partial_r = \partial/\partial p_r</code> and <code class="language-math math-inline">s_\lambda</code> the Schur functions. Let <code class="language-math math-inline">V</code> be the coefficient of <code class="language-math math-inline">w^0</code> in</p>
+<pre><code class="language-math math-display">  V(w) = \exp\Bigl(\sum_{r \ge 1}(q^r - 1)\,w^r\,\frac{p_r}r\Bigr)\,\exp\Bigl(\sum_{r \ge 1}(1 - q^{-r})\,w^{-r}\,\partial_r\Bigr) .</code></pre>
+<p><em>Then <code class="language-math math-inline">V s_\lambda = (1 - \sigma\,C_\lambda(q))\,s_\lambda</code>.</em> To see this, take <code class="language-math math-inline">N</code> variables <code class="language-math math-inline">x_1, \dots, x_N</code> with <code class="language-math math-inline">N \ge n</code>. Let <code class="language-math math-inline">\tau_i</code> replace <code class="language-math math-inline">x_i</code> by <code class="language-math math-inline">q\,x_i</code>. Write <code class="language-math math-inline">s_\lambda</code> as the quotient of two alternating sums, with denominator <code class="language-math math-inline">\prod_{i&#x3C;j}(x_i - x_j)</code> <span class="cite" data-keys="macdonald1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>]</span>. The operator</p>
+<pre><code class="language-math math-display">  f \mapsto \sum_i \prod_{j \ne i}\frac{q\,x_i - x_j}{x_i - x_j}\;\tau_i f</code></pre>
+<p>multiplies <code class="language-math math-inline">s_\lambda</code> by <code class="language-math math-inline">\sum_i q^{\lambda_i + N - i}</code>. On a polynomial in the <code class="language-math math-inline">p_r</code>, <code class="language-math math-inline">\tau_i</code> is <code class="language-math math-inline">\exp(\sum_r(q^r - 1)\,x_i^r\,\partial_r)</code>. The sum over <code class="language-math math-inline">i</code> is the sum of the residues at <code class="language-math math-inline">z = x_i</code> of</p>
+<pre><code class="language-math math-display">  \prod_j \frac{q\,z - x_j}{z - x_j}\;\exp\Bigl(\sum_r(q^r - 1)\,z^r\,\partial_r\Bigr)f\;\frac{dz}{(q - 1)\,z} .</code></pre>
+<p>The residue at <code class="language-math math-inline">z = 0</code> is <code class="language-math math-inline">f/(q - 1)</code>. At infinity the product is <code class="language-math math-inline">q^N\exp\bigl(\sum_r(1 - q^{-r})\,z^{-r}\,p_r/r\bigr)</code>. With <code class="language-math math-inline">z = q^{-1}w^{-1}</code> the residue there gives <code class="language-math math-inline">q^N\,Vf/(q - 1)</code>. So the operator is <code class="language-math math-inline">(q^N V - 1)/(q - 1)</code>. Comparing with</p>
+<pre><code class="language-math math-display">  \sum_i q^{\lambda_i + N - i} = \frac{q^N - 1}{q - 1} + q^{N-1}(q - 1)\,C_\lambda(q)</code></pre>
+<p>and <code class="language-math math-inline">q^{-1}(q - 1)^2 = -\sigma</code> gives the claim.</p>
+<p><em>Step 4: a pairing.</em> For <code class="language-math math-inline">f</code> of degree <code class="language-math math-inline">n</code> let <code class="language-math math-inline">\langle f\rangle</code> be <code class="language-math math-inline">n!</code> times the coefficient of <code class="language-math math-inline">p_1^n</code>. Then <code class="language-math math-inline">\langle s_\lambda\rangle = f^\lambda</code>, and <code class="language-math math-inline">p_3\,p_1^m = \sum_\lambda \chi^\lambda_3\,s_\lambda</code>.</p>
+<p><em>One operator.</em> In <code class="language-math math-inline">V(w)</code> the second exponential replaces <code class="language-math math-inline">p_r</code> by <code class="language-math math-inline">p_r + (1 - q^{-r})\,w^{-r}</code>. After that only the terms without <code class="language-math math-inline">p_2, p_3, \dots</code> count. So <code class="language-math math-inline">\langle V\,p_3\,p_1^m\rangle</code> is the coefficient of <code class="language-math math-inline">w^0</code> in</p>
+<pre><code class="language-math math-display">  (1 - q^{-3})\,w^{-3}\,\bigl\langle e^{(q - 1)\,w\,p_1}\,\bigl(p_1 + (1 - q^{-1})\,w^{-1}\bigr)^m\bigr\rangle .</code></pre>
+<p>Since <code class="language-math math-inline">(1 - q^{-3})(q - 1)^3 = \sigma^2(3 - \sigma)</code> and <code class="language-math math-inline">(1 - q^{-1})(q - 1) = -\sigma</code>, this is <code class="language-math math-inline">\sigma^2(3 - \sigma)\,O</code> with</p>
+<pre><code class="language-math math-display">  O = \sum_{i=0}^m \binom mi(-\sigma)^i\frac{(m+3)!}{(i+3)!} .</code></pre>
+<p>By step 3, and since <code class="language-math math-inline">\langle p_3\,p_1^m\rangle = 0</code>,</p>
+<pre><code class="language-math math-display">  \sum_\lambda f^\lambda\,\chi^\lambda_3\,C_\lambda(q) = -\sigma\,(3 - \sigma)\,O . \qquad (1)</code></pre>
+<p><em>Two operators.</em> Let <code class="language-math math-inline">V'</code> be <code class="language-math math-inline">V</code> with <code class="language-math math-inline">q^{-1}</code> in place of <code class="language-math math-inline">q</code>, and write its variable as <code class="language-math math-inline">q\,v</code>. Moving the second exponential of <code class="language-math math-inline">V(w)</code> past the first one of <code class="language-math math-inline">V'(qv)</code> gives the factor</p>
+<pre><code class="language-math math-display">  k(y) = \frac{(1 - q\,y)(1 - q^{-1}y)}{(1 - y)^2} = 1 + \frac{\sigma\,y}{(1 - y)^2} , \qquad y = v/w ,</code></pre>
+<p>as a power series in <code class="language-math math-inline">y</code>. The rest is as before, with <code class="language-math math-inline">w - v</code> in place of <code class="language-math math-inline">w</code> in the first exponential and <code class="language-math math-inline">w^{-r} - v^{-r}</code> in place of <code class="language-math math-inline">w^{-r}</code> in the second. So</p>
+<pre><code class="language-math math-display">  \langle V V'\,p_3\,p_1^m\rangle = \sigma^2(3 - \sigma)\sum_{i=0}^m\binom mi(-\sigma)^i\frac{(m+3)!}{(i+3)!}\,t_i ,</code></pre>
+<p>where <code class="language-math math-inline">t_i</code> is the coefficient of <code class="language-math math-inline">y^0</code> in <code class="language-math math-inline">k(y)\,(1 - y^{-3})\,(1 - y^{-1})^i\,(1 - y)^{i+3} = (-1)^i\,k(y)\,(1 - y^{-3})\,y^{-i}\,(1 - y)^{2i+3}</code>. Expanding,</p>
+<pre><code class="language-math math-display">  t_i = 2\tbinom{2i+3}{i} - 2\,\sigma\tbinom{2i+1}{i-1} .</code></pre>
+<p>Let <code class="language-math math-inline">T</code> be the sum <code class="language-math math-inline">O</code> with the <code class="language-math math-inline">i</code>-th term multiplied by <code class="language-math math-inline">\tfrac12t_i</code>. By step 3 the left side is <code class="language-math math-inline">\sum_\lambda f^\lambda\chi^\lambda_3\,(1 - \sigma C_\lambda(q))(1 - \sigma C_\lambda(q^{-1}))</code>. With (1), which does not change under <code class="language-math math-inline">q \to q^{-1}</code>,</p>
+<pre><code class="language-math math-display">  \sum_\lambda f^\lambda\,\chi^\lambda_3\,C_\lambda(q)\,C_\lambda(q^{-1}) = 2\,(3 - \sigma)(T - O) . \qquad (2)</code></pre>
+<p><em>Step 5: the constant term.</em> By (1) and step 2, <code class="language-math math-inline">\Lambda</code> of (1) is <code class="language-math math-inline">2\,\mathrm{CT}((3 - \sigma)\,O)</code>. Adding the constant term of (2) gives</p>
+<pre><code class="language-math math-display">  \sum_\lambda f^\lambda\,\chi^\lambda_3\,H(\lambda) = 2\,\mathrm{CT}\bigl((3 - \sigma)\,T\bigr) .</code></pre>
+<p>With <code class="language-math math-inline">\mathrm{CT}(\sigma^k) = c_k</code> this is <code class="language-math math-inline">S_m</code>.</p>
+<p><em>Step 6: the sign.</em> The terms of <code class="language-math math-inline">S_m</code> alternate and are large, so the sign is not visible in the formula. The sequence <code class="language-math math-inline">S_{n-3}/(n-3)!</code>, for <code class="language-math math-inline">n \ge 3</code>, satisfies a linear recurrence of order four with polynomial coefficients. From <code class="language-math math-inline">n = 300</code> on, this recurrence keeps the differences of the sequence in a region where the sequence is positive and stays positive. For <code class="language-math math-inline">3 \le n \le 300</code> the recurrence is run in exact integers. Both parts are long calculations with polynomials and integers, and they are checked in Lean (<code>momentSum_pos</code>), not on this page.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/hook-sum-and-squared-contents-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/hook-sum-and-squared-contents-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hook-sum-and-squared-contents</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Hook lengths and squared contents are positively correlated</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-hook-sum-and-squared-contents</li><li>papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jucys1974</li><li>references/macdonald1995</li><li>references/lascoux-thibon2001</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PlancherelFirstMoment.sum_hook_content</dd>
+<dt>text</dt><dd>hook-sum-and-squared-contents-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -100,7 +100,10 @@ some slot contain the factor <code class="language-math math-inline">e^+(\sigma_
 Multiplying out
 <code class="language-math math-inline">\prod_{i}\bigl(e^+(\sigma_i) + e^-(\sigma_i)\bigr) = \mathbf{1}</code> gives
 <code class="language-math math-inline">\sum_{a,b,c} E_{abc} = \mathbf{1}</code>. Each <code class="language-math math-inline">E_{abc}</code> is a polynomial in the generators,
-so by item 2 it lies in <code class="language-math math-inline">\mathcal{A}_{\rm EW}</code>.</p>
+so by item 2 it lies in <code class="language-math math-inline">\mathcal{A}_{\rm EW}</code>. Since the three generators commute,
+<code class="language-math math-inline">R\langle\sigma_1, \sigma_3, \sigma_5\rangle</code> is a commutative algebra containing all eight
+<code class="language-math math-inline">E_{abc}</code>. The computation takes place there, and this is the case the Lean theorem
+states.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

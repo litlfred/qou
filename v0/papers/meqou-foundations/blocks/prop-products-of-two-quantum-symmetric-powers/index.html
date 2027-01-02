@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:products-of-two-quantum-symmetric-powers</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-products-of-two-quantum-symmetric-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:products-of-two-quantum-symmetric-powers",
+  "kind": "proposition",
+  "title": "Products of two quantum symmetric powers",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-products-of-two-quantum-symmetric-powers"
+  ],
+  "cites": [
+    "references/toledano-laredo2000"
+  ],
+  "tags": [
+    "quantum-group",
+    "symmetric-power",
+    "highest-weight",
+    "pieri-rule",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+  "text": "products-of-two-quantum-symmetric-powers.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-products-of-two-quantum-symmetric-powers/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:products-of-two-quantum-symmetric-powers</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-products-of-two-quantum-symmetric-powers</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:products-of-two-quantum-symmetric-powers">en/meqou-foundations/#prop:products-of-two-quantum-symmetric-powers</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Products of two quantum symmetric powers.</strong> Over a field of characteristic <code class="language-math math-inline">0</code> the product of two symmetric powers of a vector space splits into irreducible parts. There is one part for each number <code class="language-math math-inline">i</code> of factors of the first power that are antisymmetrised with factors of the second. This is a case of the Pieri rule. The same holds for the quantum group of <code class="language-math math-inline">\mathfrak{gl}_N</code>, and the highest weight vectors have a simple formula. Here we give the splitting over a commutative ring. We only need that the quantum integers are units and that the diagonal operators separate the weights.</p>
+<p><em>The operators.</em> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R^\times</code> and <code class="language-math math-inline">N \ge 2</code>. Let <code class="language-math math-inline">[m] = q^{m-1} + q^{m-3} + \dots + q^{1-m}</code>, <code class="language-math math-inline">[m]! = [1] \cdots [m]</code>, and let <code class="language-math math-inline">\binom{i}{a}_{\!q}</code> be the quotient of <code class="language-math math-inline">[i]!</code> by <code class="language-math math-inline">[a]!\,[i - a]!</code>. For <code class="language-math math-inline">a \in \mathbb{N}^N</code> write <code class="language-math math-inline">x^a</code> for the monomial <code class="language-math math-inline">x_1^{a_1} \cdots x_N^{a_N}</code>, and <code class="language-math math-inline">|a| = \sum_l a_l</code>. Let <code class="language-math math-inline">S^{\mu}</code> be the free <code class="language-math math-inline">R</code>-module with the basis <code class="language-math math-inline">x^a</code>, <code class="language-math math-inline">|a| = \mu</code>. On <code class="language-math math-inline">S^{\mu_1} \otimes S^{\mu_2}</code> define for <code class="language-math math-inline">1 \le p &#x3C; N</code></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  E_p\,(x^a \otimes x^b) &#x26;= q^{\,b_p - b_{p+1}}\,[a_{p+1}]\; x^{a + \epsilon_p - \epsilon_{p+1}} \otimes x^b + [b_{p+1}]\; x^a \otimes x^{b + \epsilon_p - \epsilon_{p+1}} , \\
+  F_p\,(x^a \otimes x^b) &#x26;= [a_p]\; x^{a - \epsilon_p + \epsilon_{p+1}} \otimes x^b + q^{\,a_{p+1} - a_p}\,[b_p]\; x^a \otimes x^{b - \epsilon_p + \epsilon_{p+1}} ,
+\end{aligned}</code></pre>
+<p>where <code class="language-math math-inline">\epsilon_l</code> are the unit vectors, and for <code class="language-math math-inline">1 \le l \le N</code> let <code class="language-math math-inline">K_l\,(x^a \otimes x^b) = q^{\,a_l + b_l}\,x^a \otimes x^b</code>. The <code class="language-math math-inline">E_p</code>, <code class="language-math math-inline">F_p</code> and <code class="language-math math-inline">K_l</code> give the action of the quantum group of <code class="language-math math-inline">\mathfrak{gl}_N</code> on the product, by its coproduct. The <em>weight</em> of <code class="language-math math-inline">x^a \otimes x^b</code> is <code class="language-math math-inline">a + b</code>.</p>
+<p>Let <code class="language-math math-inline">\chi : \mathbb{N} \to R</code> be a function, and let <code class="language-math math-inline">D_l</code> multiply <code class="language-math math-inline">x^a \otimes x^b</code> by <code class="language-math math-inline">\chi(a_l + b_l)</code>. We assume:</p>
+<ul>
+<li>all <code class="language-math math-inline">[m]</code> with <code class="language-math math-inline">m \ge 1</code> are units;</li>
+<li><code class="language-math math-inline">\chi(s) - \chi(t)</code> is a unit for all <code class="language-math math-inline">s \ne t</code>.</li>
+</ul>
+<p>There are two main cases. For <code class="language-math math-inline">\chi(m) = q^m</code> we have <code class="language-math math-inline">D_l = K_l</code>, and both conditions hold if all <code class="language-math math-inline">q^m - 1</code>, <code class="language-math math-inline">m \ge 1</code>, are units. For <code class="language-math math-inline">\chi(m) = m</code> the <code class="language-math math-inline">D_l</code> are the diagonal matrices of <code class="language-math math-inline">\mathfrak{gl}_N</code>, and both conditions hold in <code class="language-math math-inline">k[[\hbar]]</code> with <code class="language-math math-inline">q = e^\hbar</code>, for a <code class="language-math math-inline">\mathbb{Q}</code>-algebra <code class="language-math math-inline">k</code>. The second case is also possible for <code class="language-math math-inline">q = 1</code>, if <code class="language-math math-inline">R</code> is a <code class="language-math math-inline">\mathbb{Q}</code>-algebra.</p>
+<p>Let <code class="language-math math-inline">A</code> be the algebra that all <code class="language-math math-inline">E_p</code>, <code class="language-math math-inline">F_p</code>, <code class="language-math math-inline">K_l^{\pm 1}</code> and <code class="language-math math-inline">D_l</code> generate. For <code class="language-math math-inline">0 \le i \le \min(\mu_1, \mu_2)</code> let</p>
+<pre><code class="language-math math-display">  v_i = \sum_{a=0}^{i} (-1)^a\, \binom{i}{a}_{\!q}\; q^{\,a (\mu_2 - a + 1)}\; x_1^{\mu_1 - i + a}\,x_2^{\,i - a} \otimes x_1^{\mu_2 - a}\,x_2^{\,a} .</code></pre>
+<ol>
+<li><em>The vector <code class="language-math math-inline">v_i</code> has the weight <code class="language-math math-inline">(\mu_1 + \mu_2 - i,\, i,\, 0, \dots, 0)</code>, and <code class="language-math math-inline">E_p\,v_i = 0</code> for all <code class="language-math math-inline">p</code>.</em></li>
+<li><em>The product is the direct sum of the submodules that these vectors generate:</em></li>
+</ol>
+<pre><code class="language-math math-display">  S^{\mu_1} \otimes S^{\mu_2} = \bigoplus_{i=0}^{\min(\mu_1, \mu_2)} A\,v_i .</code></pre>
+<ol start="3">
+<li><em>For every maximal ideal <code class="language-math math-inline">I</code> of <code class="language-math math-inline">R</code> the module <code class="language-math math-inline">A\,v_i / I A\,v_i</code> is simple.</em></li>
+</ol>
+<p>So if <code class="language-math math-inline">R</code> is a field, this is the decomposition into simple modules. For <code class="language-math math-inline">N = 2</code> it is the Clebsch–Gordan rule: <code class="language-math math-inline">S^{\mu_1} \otimes S^{\mu_2}</code> has one part of each of the ranks <code class="language-math math-inline">\mu_1 + \mu_2 - 2i + 1</code>.</p>
+<p><em>The condition on the quantum integers is needed.</em> Let <code class="language-math math-inline">N = 2</code>, <code class="language-math math-inline">\mu_1 = \mu_2 = 1</code> and <code class="language-math math-inline">q^2 = -1</code>, so that <code class="language-math math-inline">[2] = 0</code>. Then <code class="language-math math-inline">v_0 = x_1 \otimes x_1</code> and <code class="language-math math-inline">F_1 v_0 = x_2 \otimes x_1 + q^{-1}\,x_1 \otimes x_2</code>. As <code class="language-math math-inline">q^{-1} = -q</code>, this is <code class="language-math math-inline">v_1 = x_2 \otimes x_1 - q\,x_1 \otimes x_2</code>. So <code class="language-math math-inline">v_1 \in A\,v_0</code>, and the sum is not direct.</p>
+<p><strong>Earlier work.</strong> Over a field in which <code class="language-math math-inline">q</code> is not a root of unity this decomposition is standard. Over <code class="language-math math-inline">\mathbb{C}[[\hbar]]</code> the splitting and the vectors <code class="language-math math-inline">v_i</code> are Lemma 6.1 of Toledano Laredo <span class="cite" data-keys="toledano-laredo2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/toledano-laredo2000/">Toledano Laredo 2002</a>]</span>. He deduces the splitting from the classical Pieri rule, because a representation over <code class="language-math math-inline">\mathbb{C}[[\hbar]]</code> is determined by its value at <code class="language-math math-inline">\hbar = 0</code>. The proof here does not use the classical case. It works with a bilinear form.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/products-of-two-quantum-symmetric-powers.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/products-of-two-quantum-symmetric-powers.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:products-of-two-quantum-symmetric-powers</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Products of two quantum symmetric powers</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-products-of-two-quantum-symmetric-powers</dd>
+<dt>cites</dt><dd>references/toledano-laredo2000</dd>
+<dt>tags</dt><dd><ul><li>quantum-group</li><li>symmetric-power</li><li>highest-weight</li><li>pieri-rule</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.Alg.pair_decomposition</dd>
+<dt>text</dt><dd>products-of-two-quantum-symmetric-powers.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

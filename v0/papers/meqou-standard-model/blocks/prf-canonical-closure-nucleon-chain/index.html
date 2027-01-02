@@ -26,11 +26,14 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
-    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum"
+    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum",
+    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian"
   ],
   "cites": [
     "references/birman1974",
-    "references/baader-blair-kjuchukova2021"
+    "references/baader-blair-kjuchukova2021",
+    "references/grushko1940",
+    "references/stallings1965"
   ],
   "text": "canonical-closure-nucleon-chain-proof.md",
   "provenance": "authored"
@@ -69,9 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof (cited)</span> <strong>that the canonical closure is a chain of <code class="language-math math-inline">A</code> nucleon links whose group needs <code class="language-math math-inline">2A+1</code> meridians.</strong> Neighbouring blocks share one strand with the interface letter between them, so
 the closure falls apart into its blocks. For the count of meridians, we let the
-group act on a vector space in which each meridian moves vectors along a single
-line. Generating meridians must then have lines that span the space, and each
-new nucleon adds two dimensions.</p>
+group act on two copies of another group <code class="language-math math-inline">\Gamma</code>, so that each meridian swaps the two
+copies. How many meridians are needed then follows from how many generators
+<code class="language-math math-inline">\Gamma</code> needs, and each new nucleon adds two.</p>
 <p><strong>Part 1.</strong> Build <code class="language-math math-inline">W</code> by adding one nucleon at a time. The word so far ends on
 strand <code class="language-math math-inline">3k+2</code>. The interface letter <code class="language-math math-inline">\sigma_{3k+2}^{\pm 1}</code> acts on this strand
 and the next one, and the block of nucleon <code class="language-math math-inline">k+1</code> begins on that next strand. So
@@ -98,72 +101,40 @@ are closed up by themselves, and the argument can be repeated for <code class="l
 the <code class="language-math math-inline">A - 1</code> interfaces makes two generators equal, which leaves at most
 <code class="language-math math-inline">3A - (A-1) = 2A+1</code>. That no further ones are equal follows from the bound below.</p>
 <p><strong>Part 3, fewer are not enough.</strong> The idea of bounding the number of meridians
-by sending them to reflections is that of <span class="cite" data-keys="baader-blair-kjuchukova2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baader-blair-kjuchukova2021/">Baader et al. 2021</a>]</span>.
-Here we use maps of the form</p>
-<pre><code class="language-math math-display">  r_{v,f}(x) = x + f(x)\,v, \qquad f(v) = 1,</code></pre>
-<p>on a vector space <code class="language-math math-inline">V</code> over the field with <code class="language-math math-inline">11</code> elements, where <code class="language-math math-inline">v</code> is a vector
-and <code class="language-math math-inline">f</code> a linear form. Such a map fixes the kernel of <code class="language-math math-inline">f</code> and doubles <code class="language-math math-inline">v</code>, so it
-is invertible. A conjugate of it has the same form.</p>
-<p><em>The bound.</em> Suppose the group of a closed braid acts on <code class="language-math math-inline">V</code> so that the
-generator of strand <code class="language-math math-inline">p</code> acts as <code class="language-math math-inline">r_{v_p, f_p}</code>, and that the vectors <code class="language-math math-inline">v_p</code> span
-<code class="language-math math-inline">V</code>. Then every meridian <code class="language-math math-inline">m</code> acts as <code class="language-math math-inline">r_{u,e}</code> for some <code class="language-math math-inline">u</code> and <code class="language-math math-inline">e</code>, so <code class="language-math math-inline">mx - x</code>
-is always a multiple of <code class="language-math math-inline">u</code>. Let a set <code class="language-math math-inline">S</code> of meridians generate the group, and
-let <code class="language-math math-inline">U</code> be the span of their vectors <code class="language-math math-inline">u</code>. Then <code class="language-math math-inline">gx - x \in U</code> for every <code class="language-math math-inline">g</code> in
-the group and every <code class="language-math math-inline">x \in V</code>: this holds for the elements of <code class="language-math math-inline">S</code>, and it passes
-to products and inverses because
-<code class="language-math math-inline">abx - x = (a(bx) - bx) + (bx - x)</code>. For the generator of strand <code class="language-math math-inline">p</code> and
-<code class="language-math math-inline">x = v_p</code> it says <code class="language-math math-inline">v_p \in U</code>. So <code class="language-math math-inline">U = V</code>, and <code class="language-math math-inline">S</code> has at least <code class="language-math math-inline">\dim V</code>
-elements.</p>
-<p><em>One block.</em> For a block on three strands take <code class="language-math math-inline">V</code> of dimension <code class="language-math math-inline">3</code>, with</p>
-<pre><code class="language-math math-display">  v_0 = (1,0,0),\quad v_1 = (1,1,0),\quad v_2 = (1,0,1),\qquad f_0 = (1,0,0),</code></pre>
-<p>and the forms <code class="language-math math-inline">f_1, f_2</code> in the following table, written by their coefficients.</p>
-<table>
-<thead>
-<tr>
-<th>block</th>
-<th><code class="language-math math-inline">f_1</code></th>
-<th><code class="language-math math-inline">f_2</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>proton, <code class="language-math math-inline">\sigma</code> branch</td>
-<td><code class="language-math math-inline">(7,5,4)</code></td>
-<td><code class="language-math math-inline">(10,1,2)</code></td>
-</tr>
-<tr>
-<td>neutron, <code class="language-math math-inline">\sigma</code> branch</td>
-<td><code class="language-math math-inline">(2,10,6)</code></td>
-<td><code class="language-math math-inline">(10,9,2)</code></td>
-</tr>
-<tr>
-<td>neutron, <code class="language-math math-inline">\sigma^{-1}</code> branch</td>
-<td><code class="language-math math-inline">(4,8,6)</code></td>
-<td><code class="language-math math-inline">(9,4,3)</code></td>
-</tr>
-</tbody>
-</table>
-<p>A crossing replaces one of its two maps by its conjugate by the other, or by the
-inverse of the other. Going through the eleven letters of the block, one finds
-each time that the three maps at the end are the three maps at the start. This
-is a finite calculation with residues modulo <code class="language-math math-inline">11</code>. So the maps satisfy the
-relations of the closed block, and the group of <code class="language-math math-inline">N_k</code> acts on <code class="language-math math-inline">V</code>. The three
-vectors <code class="language-math math-inline">v_0, v_1, v_2</code> are independent.</p>
-<p><em>Joining a block.</em> Let the word so far act on <code class="language-math math-inline">V</code> with vectors that span <code class="language-math math-inline">V</code>,
-and let its last strand act as <code class="language-math math-inline">r_{v,f}</code>. Put <code class="language-math math-inline">V' = V \oplus K^2</code>, where <code class="language-math math-inline">K</code> is
-the field, and let the old group act trivially on <code class="language-math math-inline">K^2</code>. The three-dimensional
-space of the new block embeds in <code class="language-math math-inline">V'</code> by sending <code class="language-math math-inline">v_0</code> to <code class="language-math math-inline">v</code> and the last two
-coordinates to <code class="language-math math-inline">K^2</code>. Its forms extend to <code class="language-math math-inline">V'</code> by first applying <code class="language-math math-inline">f</code> on <code class="language-math math-inline">V</code>. Then
-the first strand of the new block acts on <code class="language-math math-inline">V'</code> exactly as the last strand of the
-old word does. Two equal maps are not changed by a crossing between them, so the
-interface letter holds with either sign, and all relations of the joined word
-hold. The new vectors, together with those of <code class="language-math math-inline">V</code>, span <code class="language-math math-inline">V'</code>. So the dimension
-grows by two with each nucleon.</p>
-<p>Starting with one block, of dimension <code class="language-math math-inline">3</code>, and joining <code class="language-math math-inline">A - 1</code> more gives an
-action in dimension <code class="language-math math-inline">3 + 2(A-1) = 2A + 1</code> whose vectors span. By the bound, at
-least <code class="language-math math-inline">2A+1</code> meridians are needed.</p>
+by sending them to involutions is that of <span class="cite" data-keys="baader-blair-kjuchukova2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baader-blair-kjuchukova2021/">Baader et al. 2021</a>]</span>.</p>
+<p><em>The colours.</em> A <a href="../../../../../en/meqou-standard-model/#prop:nucleon-link-cover-nonabelian">core colouring</a> gives each strand
+a colour in a group, and at a crossing with overstrand <code class="language-math math-inline">x</code> the understrand changes from
+<code class="language-math math-inline">y</code> to <code class="language-math math-inline">x y^{-1} x</code>. Each of the four nucleon blocks has a core colouring <code class="language-math math-inline">a, b, c</code> for which
+<code class="language-math math-inline">a^{-1}b</code> and <code class="language-math math-inline">a^{-1}c</code> do not commute. If we multiply all colours on the left by one element,
+we get a colouring again, because <code class="language-math math-inline">(gx)(gy)^{-1}(gx) = g\,xy^{-1}x</code>. So we may take
+<code class="language-math math-inline">a = 1</code>. Let <code class="language-math math-inline">\Gamma_k</code> be the group that the colours of block <code class="language-math math-inline">k</code> then generate. It is not
+abelian, so one element does not generate it.</p>
+<p>Put <code class="language-math math-inline">\Gamma = \Gamma_0 * \Gamma_1 * \cdots * \Gamma_{A-1}</code>. Colour the first block in <code class="language-math math-inline">\Gamma_0</code>.
+Colour each further block by its own colouring, multiplied on the left by the last colour of the block before
+it. Then the two strands at an interface letter have the same colour <code class="language-math math-inline">x</code>, and since <code class="language-math math-inline">x x^{-1} x = x</code>
+they keep it, for either sign. So we have a colouring of the whole closed word. Its colours <code class="language-math math-inline">t_0 = 1,
+t_1, \dots, t_{3A-1}</code> generate <code class="language-math math-inline">\Gamma</code>. By Grushko's theorem <span class="cite" data-keys="grushko1940 stallings1965">[<a href="../../../../../en/folio-assistant-core/bibliography/references/grushko1940/">Gruschko 1940</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/stallings1965/">Stallings 1965</a>]</span> the least number of generators of
+a free product is the sum of the least numbers for the factors, so <code class="language-math math-inline">\Gamma</code> needs at least <code class="language-math math-inline">2A</code>
+generators.</p>
+<p><em>The action.</em> For <code class="language-math math-inline">x \in \Gamma</code> let <code class="language-math math-inline">\rho_x</code> be the permutation of two copies of
+<code class="language-math math-inline">\Gamma</code> that sends <code class="language-math math-inline">g</code> in the first copy to <code class="language-math math-inline">x^{-1}g</code> in the second, and <code class="language-math math-inline">g</code> in the second copy
+to <code class="language-math math-inline">xg</code> in the first. Then <code class="language-math math-inline">\rho_x^2 = 1</code>, and by following an element through the two copies one
+finds</p>
+<pre><code class="language-math math-display">  \rho_x\,\rho_y\,\rho_x^{-1} \;=\; \rho_{x y^{-1} x} .</code></pre>
+<p>This is the rule of the colours. So the relations of Part 2 hold for the permutations <code class="language-math math-inline">\rho_{t_p}</code>, and the
+group of <code class="language-math math-inline">L</code> acts on the two copies with <code class="language-math math-inline">x_p</code> acting as <code class="language-math math-inline">\rho_{t_p}</code>. A conjugate of <code class="language-math math-inline">\rho_x</code> by some
+<code class="language-math math-inline">\rho_y</code> has the same form, so every meridian acts as <code class="language-math math-inline">\rho_z</code> for some <code class="language-math math-inline">z \in \Gamma</code>.</p>
+<p><em>The count.</em> Let a finite set of meridians generate the group of <code class="language-math math-inline">L</code>, and let them act as
+<code class="language-math math-inline">\rho_{c_0}, \dots, \rho_{c_m}</code>. Let <code class="language-math math-inline">K</code> be the subgroup of <code class="language-math math-inline">\Gamma</code> generated by the <code class="language-math math-inline">m</code> elements
+<code class="language-math math-inline">c_i c_0^{-1}</code>. Look at the set that consists of <code class="language-math math-inline">K</code> in the first copy and of
+<code class="language-math math-inline">c_0^{-1}K</code> in the second. Each <code class="language-math math-inline">\rho_{c_i}</code> maps it to itself: an element <code class="language-math math-inline">g \in K</code> goes to
+<code class="language-math math-inline">c_i^{-1}g = c_0^{-1}(c_i c_0^{-1})^{-1}g</code>, and <code class="language-math math-inline">c_0^{-1}g</code> goes to <code class="language-math math-inline">c_i c_0^{-1} g</code>. So the
+whole group does. It contains <code class="language-math math-inline">1</code> in the first copy, and <code class="language-math math-inline">x_p</code> sends this to <code class="language-math math-inline">t_p^{-1}</code> in the second.
+Hence <code class="language-math math-inline">c_0 t_p^{-1} \in K</code> for every <code class="language-math math-inline">p</code>. For <code class="language-math math-inline">p = 0</code> this says <code class="language-math math-inline">c_0 \in K</code>, and then every <code class="language-math math-inline">t_p</code> is
+in <code class="language-math math-inline">K</code>. So <code class="language-math math-inline">K = \Gamma</code>. It is generated by <code class="language-math math-inline">m</code> elements, which gives <code class="language-math math-inline">m \ge 2A</code>, and there
+are at least <code class="language-math math-inline">2A + 1</code> meridians.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-nucleon-chain-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-nucleon-chain-proof.md</a>.</p>
@@ -172,8 +143,8 @@ least <code class="language-math math-inline">2A+1</code> meridians are needed.<
 <dt>label</dt><dd>prf:canonical-closure-nucleon-chain</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the canonical closure is a chain of $A$ nucleon links whose group needs $2A+1$ meridians</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain</li><li>papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition</li><li>papers/meqou-foundations/blocks/prop-closed-braid-connected-sum</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/birman1974</li><li>references/baader-blair-kjuchukova2021</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain</li><li>papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition</li><li>papers/meqou-foundations/blocks/prop-closed-braid-connected-sum</li><li>papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/birman1974</li><li>references/baader-blair-kjuchukova2021</li><li>references/grushko1940</li><li>references/stallings1965</li></ul></dd>
 <dt>text</dt><dd>canonical-closure-nucleon-chain-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

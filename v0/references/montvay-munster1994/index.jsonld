@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/montvay-munster1994",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Quantum Fields on a Lattice",
+  "dcterms:creator": [
+    "Montvay, Istvan",
+    "Münster, Gernot"
+  ],
+  "dcterms:issued": "1994",
+  "dcterms:publisher": "Cambridge University Press",
+  "bibo:doi": "10.1017/cbo9780511470783"
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:orthogonal-symplectic-bmw-kernel</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-orthogonal-symplectic-bmw-kernel",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:orthogonal-symplectic-bmw-kernel",
+  "kind": "proposition",
+  "title": "The kernel of the orthogonal and symplectic actions of the Birman–Murakami–Wenzl algebra contains the others",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-orthogonal-symplectic-bmw-kernel"
+  ],
+  "cites": [
+    "references/faddeev-reshetikhin-takhtajan1988",
+    "references/turaev1988",
+    "references/wenzl1990",
+    "references/hu-xiao2010",
+    "references/lehrer-zhang2015"
+  ],
+  "tags": [
+    "birman-murakami-wenzl-algebra",
+    "orthogonal-group",
+    "symplectic-group",
+    "positive-form"
+  ],
+  "leanRef": "qou:QOU.KohnoBCD.BMWTensor.so_ker_le",
+  "text": "orthogonal-symplectic-bmw-kernel.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-orthogonal-symplectic-bmw-kernel/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:orthogonal-symplectic-bmw-kernel</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-orthogonal-symplectic-bmw-kernel</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:orthogonal-symplectic-bmw-kernel">en/meqou-foundations/#prop:orthogonal-symplectic-bmw-kernel</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The kernel of the orthogonal and symplectic actions of the Birman–Murakami–Wenzl algebra contains the others.</strong> A self-dual strand carries <a href="../../../../../en/meqou-foundations/#prop:birman-murakami-wenzl-relations-on-a-self-dual-strand">an action of the Birman–Murakami–Wenzl algebra</a>. Here we take the vector strand of the quantum orthogonal and symplectic groups, and compare its action with other actions of the same algebra. Let the cups and caps be non-degenerate in the other action, in the sense of (1) below, and let there be enough strands. Then every relation that holds in the other action also holds in this one.</p>
+<p><em>The algebra.</em> Let <code class="language-math math-inline">K</code> be a commutative ring, and <code class="language-math math-inline">z, \delta \in K</code>, <code class="language-math math-inline">r \in K^\times</code>. For <code class="language-math math-inline">n \ge 2</code> the algebra <code class="language-math math-inline">\mathrm{BMW}_n</code> has the generators <code class="language-math math-inline">t_i</code> and <code class="language-math math-inline">e_i</code>, <code class="language-math math-inline">1 \le i \le n-1</code>. Its relations are those on <a href="../../../../../en/meqou-foundations/#prop:birman-murakami-wenzl-relations-on-a-self-dual-strand">the page just cited</a>, with <code class="language-math math-inline">t_i</code> for <code class="language-math math-inline">\beta_i</code>. Among them are <code class="language-math math-inline">t_i^2 = 1 + z\,t_i - z r\,e_i</code>, <code class="language-math math-inline">t_i e_i = r\,e_i</code> and <code class="language-math math-inline">e_i^2 = \delta\,e_i</code>. Let <code class="language-math math-inline">\mathrm{BMW}_p \to \mathrm{BMW}_n</code>, <code class="language-math math-inline">p \le n</code>, be the map to the first <code class="language-math math-inline">p</code> strands, and call its image <code class="language-math math-inline">S_p</code>. For <code class="language-math math-inline">p = 1</code> let <code class="language-math math-inline">S_1 = K</code>.</p>
+<p><em>The vector representation.</em> Let <code class="language-math math-inline">s \in K^\times</code>, <code class="language-math math-inline">q = s^2</code>, <code class="language-math math-inline">N \ge 0</code>, and let <code class="language-math math-inline">v_1, \dots, v_N</code> be the basis of <code class="language-math math-inline">K^N</code>. Put <code class="language-math math-inline">i' = N + 1 - i</code>. There are two cases, and in each we give units <code class="language-math math-inline">d_i</code>.</p>
+<ul>
+<li><code class="language-math math-inline">\mathfrak{so}(N)</code>: <code class="language-math math-inline">d_i = s^{N-2i}</code> for <code class="language-math math-inline">i &#x3C; i'</code>, <code class="language-math math-inline">d_i = 1</code> for <code class="language-math math-inline">i = i'</code>, and <code class="language-math math-inline">d_i = s^{N-2i+2}</code> for <code class="language-math math-inline">i > i'</code>. Here <code class="language-math math-inline">r = q^{1-N}</code>.</li>
+<li><code class="language-math math-inline">\mathfrak{sp}(N)</code>, with <code class="language-math math-inline">N</code> even: <code class="language-math math-inline">d_i = s^{N-2i+2}</code> for <code class="language-math math-inline">i &#x3C; i'</code> and <code class="language-math math-inline">d_i = -s^{N-2i}</code> for <code class="language-math math-inline">i > i'</code>. Here <code class="language-math math-inline">r = -q^{-1-N}</code>.</li>
+</ul>
+<p>Let <code class="language-math math-inline">z = q - q^{-1}</code>. On <code class="language-math math-inline">K^N \otimes K^N</code> let</p>
+<pre><code class="language-math math-display">  E(v_a \otimes v_b) = [b = a']\; d_a^{-1} \sum_{i} d_i\; v_{i'} \otimes v_i ,</code></pre>
+<p>and let <code class="language-math math-inline">T</code> be the R-matrix of Faddeev, Reshetikhin and Takhtajan <span class="cite" data-keys="faddeev-reshetikhin-takhtajan1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/faddeev-reshetikhin-takhtajan1988/">Faddeev et al. 1988</a>]</span>. If <code class="language-math math-inline">b \neq a'</code>, it is the same as <a href="../../../../../en/meqou-foundations/#prop:quantum-schur-weyl-duality">the one of <code class="language-math math-inline">\mathfrak{gl}(N)</code></a>: <code class="language-math math-inline">T(v_a \otimes v_a) = q\,v_a \otimes v_a</code> for <code class="language-math math-inline">b = a</code>, and for <code class="language-math math-inline">b \ne a</code></p>
+<pre><code class="language-math math-display">  T(v_a \otimes v_b) = v_b \otimes v_a + [a &#x3C; b]\,z\; v_a \otimes v_b ,</code></pre>
+<p>and for <code class="language-math math-inline">b = a'</code></p>
+<pre><code class="language-math math-display">  T(v_a \otimes v_{a'}) = \mu_a\, v_{a'} \otimes v_a + [a &#x3C; a']\,z\; v_a \otimes v_{a'} - z \sum_{i > a} d_i\,d_a^{-1}\; v_{i'} \otimes v_i ,</code></pre>
+<p>where <code class="language-math math-inline">\mu_a = 1</code> if <code class="language-math math-inline">a = a'</code> and <code class="language-math math-inline">\mu_a = q^{-1}</code> otherwise. The bracket <code class="language-math math-inline">[\,\cdot\,]</code> is <code class="language-math math-inline">1</code> if the condition holds and <code class="language-math math-inline">0</code> if not.</p>
+<p><em>Then <code class="language-math math-inline">t_i \mapsto T</code> and <code class="language-math math-inline">e_i \mapsto E</code> on the factors <code class="language-math math-inline">i</code>, <code class="language-math math-inline">i+1</code> define a representation <code class="language-math math-inline">\rho</code> of <code class="language-math math-inline">\mathrm{BMW}_n</code> on <code class="language-math math-inline">(K^N)^{\otimes n}</code>, with <code class="language-math math-inline">\delta = \sum_i d_i\,d_{i'}^{-1}</code>. The operators <code class="language-math math-inline">\rho(t_i)</code> and <code class="language-math math-inline">\rho(e_i)</code> commute with the quantum group, that is, with the operators <code class="language-math math-inline">x^{(n)}_{ab}</code>, <code class="language-math math-inline">x^{(n)}_{ba}</code> and <code class="language-math math-inline">h_{ab}^{\otimes n}</code> below for all simple pairs <code class="language-math math-inline">(a, b)</code>.</em></p>
+<p><em>The quantum group.</em> For <code class="language-math math-inline">\mathfrak{so}(N)</code> the simple pairs are the <code class="language-math math-inline">(a, a+1)</code> with <code class="language-math math-inline">a + 1 \le (a+1)'</code> and, for <code class="language-math math-inline">N = 2m \ge 4</code>, also <code class="language-math math-inline">(m-1, m+1)</code>. For <code class="language-math math-inline">\mathfrak{sp}(N)</code> they are the <code class="language-math math-inline">(a, a+1)</code> with <code class="language-math math-inline">a &#x3C; a'</code>. Let <code class="language-math math-inline">h_{ab}</code> be diagonal, with <code class="language-math math-inline">h_{ab}\,v_a = s\,v_a</code>, <code class="language-math math-inline">h_{ab}\,v_b = s^{-1} v_b</code>, <code class="language-math math-inline">h_{ab}\,v_{a'} = s^{-1} v_{a'}</code>, <code class="language-math math-inline">h_{ab}\,v_{b'} = s\,v_{b'}</code>, where the factors are multiplied if two of these vectors are equal, and <code class="language-math math-inline">h_{ab}\,v_i = v_i</code> for the others. Let <code class="language-math math-inline">x_{ab}</code> map <code class="language-math math-inline">v_a</code> to <code class="language-math math-inline">v_b</code> and, if <code class="language-math math-inline">b \ne a'</code>, subtract from this the map <code class="language-math math-inline">v_{b'} \mapsto v_{a'}</code>. All other basis vectors go to zero, and <code class="language-math math-inline">x_{ba}</code> is defined in the same way with <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> exchanged. On <code class="language-math math-inline">n</code> factors let</p>
+<pre><code class="language-math math-display">  x^{(n)} = \sum_{j=1}^{n} h_{ab}^{\otimes (j-1)} \otimes x \otimes (h_{ab}^{-1})^{\otimes (n-j)} , \qquad x = x_{ab} \ \text{or}\ x_{ba} .</code></pre>
+<p>For <code class="language-math math-inline">\mathfrak{so}(1)</code> and <code class="language-math math-inline">\mathfrak{so}(2)</code> there are no simple pairs, and the statement is empty.</p>
+<p>Now let <code class="language-math math-inline">K</code> be a linearly ordered commutative ring, for example <code class="language-math math-inline">\mathbb{R}</code> or a subring of it. Let <code class="language-math math-inline">p \ge 1</code> and <code class="language-math math-inline">n \ge 2p + 1</code>. Let <code class="language-math math-inline">\theta : \mathrm{BMW}_n \to A</code> be any homomorphism of <code class="language-math math-inline">K</code>-algebras, with the same parameters <code class="language-math math-inline">z, r, \delta</code>, such that</p>
+<pre><code class="language-math math-display">  c \cdot \theta(e_1 e_3 \cdots e_{2p-1}) = 0 \ \text{ for } c \in K \quad \text{implies} \quad c = 0 . \tag{1}</code></pre>
+<ol>
+<li><em>If <code class="language-math math-inline">x \in S_p</code> and <code class="language-math math-inline">\theta(x) = 0</code>, then <code class="language-math math-inline">\rho(x) = 0</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">A</code> be an algebra over a commutative <code class="language-math math-inline">K</code>-algebra <code class="language-math math-inline">L</code> that is free of finite rank as a <code class="language-math math-inline">K</code>-module, and let (1) hold for all <code class="language-math math-inline">c \in L</code>. If <code class="language-math math-inline">x_1, \dots, x_g \in S_p</code> and the <code class="language-math math-inline">\rho(x_i)</code> are linearly independent over <code class="language-math math-inline">K</code>, then the <code class="language-math math-inline">\theta(x_i)</code> are linearly independent over <code class="language-math math-inline">L</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">L</code> be as in part 2. Then part 1 also holds over <code class="language-math math-inline">L</code>: for the algebra <code class="language-math math-inline">\mathrm{BMW}_n</code> over <code class="language-math math-inline">L</code> and its representation <code class="language-math math-inline">\rho</code>, with <code class="language-math math-inline">s \in K^\times</code>, and for a homomorphism <code class="language-math math-inline">\theta</code> of <code class="language-math math-inline">L</code>-algebras with (1) for all <code class="language-math math-inline">c \in L</code>. For example, <code class="language-math math-inline">K = \mathbb{R}</code> and <code class="language-math math-inline">L = \mathbb{C}</code>.</em></li>
+</ol>
+<p>There is no bound on <code class="language-math math-inline">N</code>, and <code class="language-math math-inline">q</code> may be the square of any unit of <code class="language-math math-inline">K</code>, also <code class="language-math math-inline">q = 1</code>. The algebra need not be semisimple. For <code class="language-math math-inline">N \ge 1</code> the representation <code class="language-math math-inline">\rho</code> itself satisfies (1). So among all <code class="language-math math-inline">\theta</code> with (1) it has the largest kernel on <code class="language-math math-inline">p</code> strands. Condition (1) is needed: <code class="language-math math-inline">t_i \mapsto q</code>, <code class="language-math math-inline">e_i \mapsto 0</code> defines a homomorphism <code class="language-math math-inline">\theta</code> to <code class="language-math math-inline">K</code>, in which <code class="language-math math-inline">e_1</code> is zero, but <code class="language-math math-inline">\rho(e_1) \ne 0</code>.</p>
+<p><em>Example.</em> For <code class="language-math math-inline">\mathfrak{so}(1)</code> we have <code class="language-math math-inline">r = 1</code> and <code class="language-math math-inline">\delta = 1</code>, and <code class="language-math math-inline">\rho</code> maps all <code class="language-math math-inline">t_i</code> and <code class="language-math math-inline">e_i</code> to <code class="language-math math-inline">1</code>. So part 1 says: if a polynomial in the <code class="language-math math-inline">t_i</code> and <code class="language-math math-inline">e_i</code> with <code class="language-math math-inline">i &#x3C; p</code> vanishes in some <code class="language-math math-inline">\theta</code> with (1), then the sum of its coefficients is zero.</p>
+<p><strong>Earlier work.</strong> The representation <code class="language-math math-inline">\rho</code> is the one of <span class="cite" data-keys="turaev1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/turaev1988/">The Yang-Baxter equation and…</a>]</span> and <span class="cite" data-keys="wenzl1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1990/">Wenzl 1990</a>]</span>. Generators of its kernel are known: Hu and Xiao found one for the symplectic group <span class="cite" data-keys="hu-xiao2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hu-xiao2010/">Hu and Xiao 2010</a>]</span>, and Lehrer and Zhang showed over <code class="language-math math-inline">\mathbb{C}(q)</code> that one idempotent generates it, for the quantum orthogonal and symplectic groups <span class="cite" data-keys="lehrer-zhang2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lehrer-zhang2015/">Lehrer and Zhang 2015</a>]</span>. The statement here does not describe the kernel, it only compares it with others. The argument, a positive form and a closure of all strands, is a standard one for link polynomials. We do not know a reference for the statement in this form.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/orthogonal-symplectic-bmw-kernel.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/orthogonal-symplectic-bmw-kernel.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:orthogonal-symplectic-bmw-kernel</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The kernel of the orthogonal and symplectic actions of the Birman–Murakami–Wenzl algebra contains the others</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-birman-murakami-wenzl-relations-on-a-self-dual-strand</li><li>papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-orthogonal-symplectic-bmw-kernel</dd>
+<dt>cites</dt><dd><ul><li>references/faddeev-reshetikhin-takhtajan1988</li><li>references/turaev1988</li><li>references/wenzl1990</li><li>references/hu-xiao2010</li><li>references/lehrer-zhang2015</li></ul></dd>
+<dt>tags</dt><dd><ul><li>birman-murakami-wenzl-algebra</li><li>orthogonal-group</li><li>symplectic-group</li><li>positive-form</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.KohnoBCD.BMWTensor.so_ker_le</dd>
+<dt>text</dt><dd>orthogonal-symplectic-bmw-kernel.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:diophantine-birthday-growth</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-diophantine-birthday-growth",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:diophantine-birthday-growth",
+  "kind": "theorem",
+  "title": "Birthday-value collapse versus Liouville--Roth Diophantine sign-trajectory separation",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-diophantine-birthday-growth"
+  ],
+  "cites": [
+    "references/conway1976",
+    "references/gonshor1986"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "birthday",
+    "sign-expansion",
+    "diophantine",
+    "liouville",
+    "roth"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.diophantine_birthday_trajectory",
+  "text": "diophantine-birthday-growth.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-diophantine-birthday-growth/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:diophantine-birthday-growth</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-diophantine-birthday-growth</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:diophantine-birthday-growth">en/meqou-geometry-and-mass/#thm:diophantine-birthday-growth</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.180</span> <strong>Birthday-value collapse versus Liouville--Roth Diophantine sign-trajectory separation.</strong> <em>Let <code class="language-math math-inline">K</code> be a birthday field <span class="cite" data-keys="conway1976 gonshor1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/gonshor1986/">Gonshor 1986</a>]</span>.</em></p>
+<ol>
+<li><strong>No birthday-value separation.</strong> <em>If two reals <code class="language-math math-inline">a, b \in \mathbb{R}</code> have equal image birthday in <code class="language-math math-inline">K</code> (as holds for all non-dyadic reals in <code class="language-math math-inline">\mathbf{No}</code>, where <code class="language-math math-inline">\mathrm{birthday}(\sqrt{2}) = \omega = \mathrm{birthday}(\pi)</code>), then no predicate depending solely on <code class="language-math math-inline">\mathrm{birthday}(\iota(\cdot))</code> separates <code class="language-math math-inline">a</code> from <code class="language-math math-inline">b</code>.</em></li>
+<li><strong>Rational-shift invariance and separation by <code class="language-math math-inline">\mathrm{LiouvilleWith}\ p</code>.</strong> <em>The Diophantine approximation predicate <code class="language-math math-inline">\mathrm{LiouvilleWith}\ p</code> is invariant under rational shifts, separates reals with distinct approximation exponents (exhibiting <code class="language-math math-inline">x, y \in \mathbb{R}</code> with <code class="language-math math-inline">\mathrm{LiouvilleWith}\ 2\ x</code> and <code class="language-math math-inline">\neg\mathrm{LiouvilleWith}\ 2\ y</code>), and implies transcendence over <code class="language-math math-inline">\mathbb{Z}</code> whenever it holds for all <code class="language-math math-inline">p</code>; in particular <code class="language-math math-inline">\sum_{n \ge 0} 2^{-n!}</code> is transcendental.</em></li>
+<li><strong>Sign-expansion runs imply Liouville exponents.</strong> <em>If an irrational <code class="language-math math-inline">\alpha \in \mathbb{R}</code> has arbitrarily large indices <code class="language-math math-inline">n</code> where the bracketed dyadic sign-expansion state has gap <code class="language-math math-inline">\le 1</code> and remains strictly on one side of <code class="language-math math-inline">\alpha</code> for <code class="language-math math-inline">n \cdot t</code> consecutive steps, then <code class="language-math math-inline">\mathrm{LiouvilleWith}\ t\ \alpha</code> holds.</em></li>
+<li><strong>Roth separation at exponent <code class="language-math math-inline">3</code>.</strong> <em>Assuming Roth's exponent theorem, every algebraic irrational <code class="language-math math-inline">\alpha</code> satisfies <code class="language-math math-inline">\neg\mathrm{LiouvilleWith}\ 3\ \alpha</code>, whereas the Liouville constant <code class="language-math math-inline">\sum_{n \ge 0} 2^{-n!}</code> satisfies <code class="language-math math-inline">\mathrm{LiouvilleWith}\ 3</code>.</em></li>
+</ol>
+<p><strong>Scope.</strong> What makes the Liouville-order criterion separate algebraic from transcendental numbers is Thue--Siegel--Roth: the Liouville witness <code class="language-math math-inline">\sum_n 2^{-n!}</code> is unconditional, whereas excluding order-<code class="language-math math-inline">3</code> approximability on every algebraic irrational is conditional on Thue--Siegel--Roth (which is not yet in Mathlib and is distinct from Roth's theorem on three-term arithmetic progressions). Moreover, the birthday bound is proved in Conway's surreals and does not follow from the abstract birthday axioms alone: it requires a per-step bound on <code class="language-math math-inline">\mathrm{birthday}(x/2)</code>, which the axioms neither supply nor imply.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/diophantine-birthday-growth.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/diophantine-birthday-growth.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:diophantine-birthday-growth</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Birthday-value collapse versus Liouville--Roth Diophantine sign-trajectory separation</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-diophantine-birthday-growth</dd>
+<dt>cites</dt><dd><ul><li>references/conway1976</li><li>references/gonshor1986</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreal-numbers</li><li>birthday</li><li>sign-expansion</li><li>diophantine</li><li>liouville</li><li>roth</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AppendixSurreals.diophantine_birthday_trajectory</dd>
+<dt>text</dt><dd>diophantine-birthday-growth.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

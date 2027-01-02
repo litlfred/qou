@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/csiszar1967",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Information-type measures of difference of probability distributions and indirect observations",
+  "dcterms:creator": [
+    "Csiszár, Imre"
+  ],
+  "dcterms:issued": "1967",
+  "dcterms:isPartOf": "Studia Scientiarum Mathematicarum Hungarica",
+  "bibo:volume": "2",
+  "bibo:pages": "299-318"
+}

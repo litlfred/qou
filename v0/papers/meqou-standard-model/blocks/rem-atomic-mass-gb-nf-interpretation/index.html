@@ -29,7 +29,6 @@
     "papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion",
     "papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot",
     "papers/meqou-standard-model/blocks/def-binding-scale-catalan",
-    "papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations",
     "papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity",
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
     "papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted"
@@ -83,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-atomic-mass-gb-nf-interpretation</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:atomic-mass-gb-nf-interpretation">en/meqou-standard-model/#rem:atomic-mass-gb-nf-interpretation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 11.341</span> <strong>Three equivalent forms, the density factor <code class="language-math math-inline">\rho_K</code>, and Class-A discipline status.</strong> <strong>Three equivalent forms</strong></p>
+<p><span class="fa-block-kind">Remark 12.325</span> <strong>Three equivalent forms, the density factor <code class="language-math math-inline">\rho_K</code>, and Class-A discipline status.</strong> <strong>Three equivalent forms</strong></p>
 <p>The same observable <code class="language-math math-inline">\mathfrak{m}(K)</code> admits three rewritings.
 Each exposes different structure:</p>
 <table>
@@ -191,11 +190,10 @@ data alone. The categorical-density derivation lives in
   \;+\; \underbrace{\tfrac{\alpha}{2} \sum_i \ln\bigl(\hat V_i^{\mathrm{full}} \cdot \overline{\hat V_i^{\mathrm{full}}}\bigr)}_{\rho_K^{\text{single-gen}}\text{-piece}}
   \;+\; \underbrace{\tfrac{\alpha\, z^2}{2}\!\!\sum_{i&#x3C;j}\!\ln\bigl(\hat V_i \hat V_j \cdot \overline{\hat V_i \hat V_j}\bigr)\!\big|_{\mathrm{Wedd}}}_{\rho_K^{\text{pair-gen}}\text{-piece (open)}}
   \;+\; \dots</code></pre>
-<p><strong>The LO piece is not an ansatz.</strong> It constitutes the categorical
-consequence of <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span> Markov multiplicativity for disjoint
+<p><strong>Leading-order decomposition.</strong> The leading-order piece follows from <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span> Markov multiplicativity for disjoint
 braids (<code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)</code>,
 verified numerically to <code class="language-math math-inline">3.2 \times 10^{-14}</code>)
-plus free-constituent mass additivity:</p>
+together with free-constituent mass additivity:</p>
 <pre><code class="language-math math-display">  \rho_K^{\mathrm{LO}}
   \;=\;
   \frac{Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e}{m_e \cdot \lvert\!\mathrm{tr}_M(\mathcal{B}_K)\!\rvert}.</code></pre>
@@ -204,8 +202,7 @@ plus free-constituent mass additivity:</p>
 at the archimedean specialization with real <code class="language-math math-inline">q_0</code> and real <code class="language-math math-inline">\hat V_i</code>,
 this equals <code class="language-math math-inline">\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|</code>)
 with the chosen scale <code class="language-math math-inline">\alpha = m_e \cdot 8G</code> (<a href="../../../../../en/meqou-standard-model/#def:binding-scale-catalan">Borromean energy scale</a>)
-takes <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.49\%</code> mean error across <code class="language-math math-inline">Z = 1..10</code>
-(<a href="../../../../../en/meqou-standard-model/#sec:atomic-braid-mass-foundations">atomic braid mass</a>). The pair-gen and
+takes <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.49\%</code> mean error across <code class="language-math math-inline">Z = 1..10</code>. The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
 (open work; see <a href="../../../../../en/meqou-standard-model/#rem:rho-k-graded-expansion">graded ρ_K expansion</a>).</p>
 <p><strong>Mirror-pair check</strong> (T and <code class="language-math math-inline">{}^3\mathrm{He}</code>, both <code class="language-math math-inline">A=3</code>, <code class="language-math math-inline">n=9</code>
@@ -229,19 +226,19 @@ of the muon–lepton relation, not a calibration input.</p>
 <p><strong>Connection to the <code class="language-math math-inline">\alpha_{\mathrm{shift}}</code> framework.</strong>
 The Habiro denominator factorisation provides the exact structure for <code class="language-math math-inline">D(u)</code>:</p>
 <pre><code class="language-math math-display">  D(u) \;=\; 2^{2A+1} \cdot u^{\mathrm{shift}} \cdot (1 + u^2)^{3A-1}.</code></pre>
-<p>With <code class="language-math math-inline">q_0</code> pinned on the proton identity, <code class="language-math math-inline">\rho_K</code> is a function of <code class="language-math math-inline">q_0</code> and adds no further calibration scalar. The small binding correction is a JSJ/q-CLT trace extrapolation.</p>
+<p>With <code class="language-math math-inline">q_0</code> pinned on the proton identity, <code class="language-math math-inline">\rho_K</code> is determined as a function of <code class="language-math math-inline">q_0</code> with no additional calibration scalar. The remaining binding correction is modelled as a JSJ/<code class="language-math math-inline">q</code>-CLT trace extrapolation.</p>
 <p><strong>Reading the three forms</strong></p>
 <p>The three forms encode the same physical mass <code class="language-math math-inline">\mathfrak{m}(K)</code>
 parameterised by different calibration data:</p>
 <ul>
-<li><strong>(constituent)</strong> anchors at the nucleon level but evaluates the exact constituent masses through the identity <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, on which <code class="language-math math-inline">q_0</code> is pinned. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">10</code>.</li>
+<li><strong>(constituent)</strong> anchors at the nucleon level and evaluates the constituent masses through the identity <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, on which <code class="language-math math-inline">q_0</code> is pinned. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">10</code>.</li>
 <li><strong>(muon-anchored)</strong> is the identity on which <code class="language-math math-inline">q_0</code> is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the <code class="language-math math-inline">m_e</code> scale and is a rendering, not an absolute-mass claim.</li>
-<li><strong>(GB-NF)</strong> states the algebraic statement. The atomic mass is
-proportional to the Markov trace of the normal form, with the
+<li><strong>(GB-NF)</strong> states the algebraic form: the atomic mass is
+proportional to the Markov trace of the normal form, with
 proportionality constant <code class="language-math math-inline">\rho_K</code> as the categorical density.</li>
 </ul>
-<p>The propositional content carried by (GB-NF) — that the atomic mass
-factors through the Gröbner–Shirshov quotient — renders the
+<p>The propositional content carried by (GB-NF), namely that the atomic mass
+factors through the Gröbner--Shirshov quotient, renders the
 <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:descent">descent</a> in <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:categorical-mass-markov">categorical mass = Markov</a>
 applicable. The trace depends only on the braid class modulo the
 PBW relations.</p>
@@ -263,7 +260,7 @@ PBW relations.</p>
 <dt>label</dt><dd>rem:atomic-mass-gb-nf-interpretation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Three equivalent forms, the density factor $\rho_K$, and Class-A discipline status</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li><li>papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov</li><li>papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion</li><li>papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot</li><li>papers/meqou-standard-model/blocks/def-binding-scale-catalan</li><li>papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations</li><li>papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity</li><li>papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading</li><li>papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li><li>papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov</li><li>papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion</li><li>papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot</li><li>papers/meqou-standard-model/blocks/def-binding-scale-catalan</li><li>papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity</li><li>papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading</li><li>papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>atomic-mass</li><li>markov-trace</li><li>categorical-density</li><li>three-calibration-discipline</li></ul></dd>

@@ -20,9 +20,9 @@
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
-    "papers/meqou-annexes/blocks/prop-hypercharge-fermat-cubic",
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
   "proofs": [

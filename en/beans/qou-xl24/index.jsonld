@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-xl24",
   "dcterms:title": "Settle conj:weyl-balanced-finite-qdilog-scale: C9-Λ (Weyl-balanced): the nine-strand release scale",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:47:10Z",
   "dcterms:modified": "2026-12-07T23:47:10Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xl24--settle-conjweyl-balanced-finite-qdilog-scale-c9-%CE%BB.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/weyl-balanced-finite-qdilog-scale.ts` (conj:weyl-balanced-finite-qdilog-scale, \"C9-Λ (Weyl-balanced): the nine-strand release scale\"). Lean carrier: `QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/weyl-balanced-finite-qdilog-scale.ts` (conj:weyl-balanced-finite-qdilog-scale, \"C9-Λ (Weyl-balanced): the nine-strand release scale\"). Lean carrier: `QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n- 2027-01-01 18:3xZ: claimed by the dtg4 thread (\"Derive generations, chirality and mixing\") to sort under the one-rule ruling of 2027-01-01; owner card pending."
 }

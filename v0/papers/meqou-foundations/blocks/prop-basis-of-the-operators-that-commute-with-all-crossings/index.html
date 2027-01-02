@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:basis-of-the-operators-that-commute-with-all-crossings</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-basis-of-the-operators-that-commute-with-all-crossings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:basis-of-the-operators-that-commute-with-all-crossings",
+  "kind": "proposition",
+  "title": "A basis of the operators that commute with all crossings",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-basis-of-the-operators-that-commute-with-all-crossings"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/dipper-james1989",
+    "references/dipper-james1991"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "q-schur-algebra",
+    "roots-of-unity",
+    "schur-weyl-duality",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QSchurStandardBasis.qSchur_standard_basis",
+  "text": "basis-of-the-operators-that-commute-with-all-crossings.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-basis-of-the-operators-that-commute-with-all-crossings/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:basis-of-the-operators-that-commute-with-all-crossings</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-basis-of-the-operators-that-commute-with-all-crossings</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:basis-of-the-operators-that-commute-with-all-crossings">en/meqou-foundations/#prop:basis-of-the-operators-that-commute-with-all-crossings</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A basis of the operators that commute with all crossings.</strong> The crossings of <code class="language-math math-inline">n</code> strands act on words with <code class="language-math math-inline">n</code> letters. Here we count the operators that commute with all of them, and we give a basis. An <code class="language-math math-inline">N \times N</code> table of natural numbers with the sum <code class="language-math math-inline">n</code> gives one operator, and each coefficient of this operator is a polynomial in <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>. This holds over every commutative ring and for every unit <code class="language-math math-inline">q</code>, also at a root of unity. There the space of words need not split into simple parts, but the number of commuting operators does not change.</p>
+<p><em>The crossings.</em> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R^\times</code>, <code class="language-math math-inline">N, n \ge 1</code>, and <code class="language-math math-inline">V = R^N</code>. The space <code class="language-math math-inline">V^{\otimes n}</code> has the basis <code class="language-math math-inline">e_b = e_{b_1} \otimes \dots \otimes e_{b_n}</code>, where <code class="language-math math-inline">b = (b_1, \dots, b_n)</code> is a word in the letters <code class="language-math math-inline">1, \dots, N</code>. Let <code class="language-math math-inline">s_k b</code> be the word <code class="language-math math-inline">b</code> with the letters at the places <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k + 1</code> exchanged. <a href="../../../../../en/meqou-foundations/#prop:quantum-schur-weyl-duality">The crossing</a> <code class="language-math math-inline">\sigma_k</code>, <code class="language-math math-inline">1 \le k &#x3C; n</code>, is</p>
+<pre><code class="language-math math-display">  \sigma_k\,e_b =
+  \begin{cases}
+    q\,e_b &#x26; b_k = b_{k+1} , \\
+    e_{s_k b} + (q - q^{-1})\,e_b &#x26; b_k &#x3C; b_{k+1} , \\
+    e_{s_k b} &#x26; b_k > b_{k+1} .
+  \end{cases}</code></pre>
+<p>Let <code class="language-math math-inline">S_q(N, n)</code> be the algebra of all <code class="language-math math-inline">R</code>-linear maps <code class="language-math math-inline">X : V^{\otimes n} \to V^{\otimes n}</code> with <code class="language-math math-inline">X \sigma_k = \sigma_k X</code> for every <code class="language-math math-inline">k</code>. It is called <em>the <code class="language-math math-inline">q</code>-Schur algebra</em>.</p>
+<p><em>The pairs.</em> Let <code class="language-math math-inline">\mathcal{P}</code> be the set of pairs <code class="language-math math-inline">(u, c)</code> of words such that <code class="language-math math-inline">u_1 \le u_2 \le \dots \le u_n</code>, and <code class="language-math math-inline">c_k \ge c_{k+1}</code> for every <code class="language-math math-inline">k</code> with <code class="language-math math-inline">u_k = u_{k+1}</code>. So <code class="language-math math-inline">c</code> decreases weakly on every block of equal letters of <code class="language-math math-inline">u</code>. A pair is the same as an <code class="language-math math-inline">N \times N</code> matrix <code class="language-math math-inline">(a_{i j})</code> of natural numbers with the sum <code class="language-math math-inline">n</code>: <code class="language-math math-inline">a_{i j}</code> is the number of places <code class="language-math math-inline">k</code> with <code class="language-math math-inline">u_k = i</code> and <code class="language-math math-inline">c_k = j</code>.</p>
+<p><strong>Statement.</strong> <em>For every pair <code class="language-math math-inline">(u, c) \in \mathcal{P}</code> there is exactly one <code class="language-math math-inline">X_{u, c} \in S_q(N, n)</code> such that, for all <code class="language-math math-inline">(u', c') \in \mathcal{P}</code>, the coefficient of <code class="language-math math-inline">e_{c'}</code> in <code class="language-math math-inline">X_{u, c}\,e_{u'}</code> is <code class="language-math math-inline">1</code> if <code class="language-math math-inline">(u', c') = (u, c)</code>, and <code class="language-math math-inline">0</code> otherwise. The <code class="language-math math-inline">X_{u, c}</code> are a basis of the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">S_q(N, n)</code>. So this module is free, and its rank is</em></p>
+<pre><code class="language-math math-display">  \binom{N^2 + n - 1}{n} .</code></pre>
+<p><em>A homomorphism <code class="language-math math-inline">\varphi : R \to R'</code> of commutative rings maps the coefficients of <code class="language-math math-inline">X_{u, c}</code> for <code class="language-math math-inline">(R, q)</code> to the coefficients of <code class="language-math math-inline">X_{u, c}</code> for <code class="language-math math-inline">(R', \varphi(q))</code>. So each coefficient of <code class="language-math math-inline">X_{u, c}</code> is the value at <code class="language-math math-inline">q</code> of a Laurent polynomial with integer coefficients that does not depend on <code class="language-math math-inline">R</code>.</em></p>
+<p><em>Explicit form.</em> Let <code class="language-math math-inline">[u, c]</code> be the set of the words <code class="language-math math-inline">c'</code> that we get from <code class="language-math math-inline">c</code> when we permute the letters inside the blocks of <code class="language-math math-inline">u</code>. Let <code class="language-math math-inline">\mathrm{asc}(c')</code> be the number of pairs <code class="language-math math-inline">k &#x3C; l</code> with <code class="language-math math-inline">u_k = u_l</code> and <code class="language-math math-inline">c'_k &#x3C; c'_l</code>. Then</p>
+<pre><code class="language-math math-display">  X_{u, c}\,e_u = \sum_{c' \in [u, c]} q^{\,\mathrm{asc}(c')}\,e_{c'} ,</code></pre>
+<p><code class="language-math math-inline">X_{u, c}\,e_{u'} = 0</code> for all other weakly increasing words <code class="language-math math-inline">u'</code>, and <code class="language-math math-inline">X_{u, c}\,e_{s_k b} = \sigma_k^{-1} X_{u, c}\,e_b</code> if <code class="language-math math-inline">b_k &#x3C; b_{k+1}</code>.</p>
+<p><em>Example.</em> For <code class="language-math math-inline">N = n = 2</code> the rank is <code class="language-math math-inline">\binom{5}{2} = 10</code>. For <code class="language-math math-inline">u = (1, 2)</code> and <code class="language-math math-inline">c = (2, 1)</code> the operator <code class="language-math math-inline">X_{u, c}</code> maps <code class="language-math math-inline">e_1 \otimes e_2</code> to <code class="language-math math-inline">e_2 \otimes e_1</code>, and <code class="language-math math-inline">e_2 \otimes e_1</code> to <code class="language-math math-inline">e_1 \otimes e_2 - (q - q^{-1})\,e_2 \otimes e_1</code>, and the other two basis vectors to <code class="language-math math-inline">0</code>. If <code class="language-math math-inline">q + q^{-1}</code> is a unit, then <code class="language-math math-inline">V \otimes V</code> is the direct sum of the kernels of <code class="language-math math-inline">\sigma_1 - q</code>, of rank <code class="language-math math-inline">3</code>, and <code class="language-math math-inline">\sigma_1 + q^{-1}</code>, of rank <code class="language-math math-inline">1</code>. The commuting operators are those that preserve both kernels, so <code class="language-math math-inline">10 = 3^2 + 1^2</code>. If <code class="language-math math-inline">q^2 = -1</code> and <code class="language-math math-inline">R \ne 0</code>, then <code class="language-math math-inline">(\sigma_1 - q)^2 = 0</code> but <code class="language-math math-inline">\sigma_1 \ne q</code>. So there is no such decomposition, but the rank is still <code class="language-math math-inline">10</code>.</p>
+<p><strong>Earlier work.</strong> This is the basis theorem of Dipper and James for homomorphisms between the permutation modules of the Hecke algebra <span class="cite" data-keys="dipper-james1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1986/">Dipper and James 1986</a>, Theorem 3.4]</span>; see also <span class="cite" data-keys="dipper-james1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1991/">Dipper and James 1991</a>, Theorem 1.4]</span>. They introduced the <code class="language-math math-inline">q</code>-Schur algebra in <span class="cite" data-keys="dipper-james1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1989/">Dipper and James 1989</a>]</span>, and they described it with the tensor space in <span class="cite" data-keys="dipper-james1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1991/">Dipper and James 1991</a>]</span>. Their basis comes from the double cosets of the Young subgroups, and a double coset is the same as a matrix <code class="language-math math-inline">(a_{i j})</code>. Here we use only words. The converse question, which operators are combinations of products of crossings, is answered in <a href="../../../../../en/meqou-foundations/#prop:quantum-schur-weyl-duality">the quantum Schur--Weyl duality</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/basis-of-the-operators-that-commute-with-all-crossings.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/basis-of-the-operators-that-commute-with-all-crossings.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:basis-of-the-operators-that-commute-with-all-crossings</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A basis of the operators that commute with all crossings</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-basis-of-the-operators-that-commute-with-all-crossings</dd>
+<dt>cites</dt><dd><ul><li>references/dipper-james1986</li><li>references/dipper-james1989</li><li>references/dipper-james1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>q-schur-algebra</li><li>roots-of-unity</li><li>schur-weyl-duality</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.QSchurStandardBasis.qSchur_standard_basis</dd>
+<dt>text</dt><dd>basis-of-the-operators-that-commute-with-all-crossings.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

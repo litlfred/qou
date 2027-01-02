@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Dominant normal-form terms of the nucleon-addition operators for $A \\le 3$",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-per-nucleon-channel-decomposition",
     "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
     "papers/meqou-standard-model/blocks/def-atomic-braid",
     "papers/meqou-foundations/blocks/def-hecke-normal-form"

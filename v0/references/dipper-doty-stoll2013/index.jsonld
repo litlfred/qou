@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/dipper-doty-stoll2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quantized mixed tensor space and Schur–Weyl duality",
+  "dcterms:creator": [
+    "Dipper, Richard",
+    "Doty, Stephen",
+    "Stoll, Friederike"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Algebra & Number Theory",
+  "bibo:volume": "7",
+  "bibo:issue": "5",
+  "bibo:pages": "1121-1146",
+  "bibo:doi": "10.2140/ant.2013.7.1121",
+  "dcterms:identifier": "https://doi.org/10.2140/ant.2013.7.1121"
+}

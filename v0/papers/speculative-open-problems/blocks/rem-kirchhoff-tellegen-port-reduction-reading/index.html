@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:kirchhoff-tellegen-port-reduction-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-kirchhoff-tellegen-port-reduction-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kirchhoff-tellegen-port-reduction-reading",
+  "kind": "remark",
+  "title": "Reading the port matrix $\\mathcal{L}_A$ as what remains of the $3A$ quark strands",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+  "tags": [
+    "kirchhoff-networks",
+    "tellegen-gyrator",
+    "sl3-webs",
+    "light-nuclei",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ReciprocalReductionSymmetric.gyrator_eq_zero",
+  "text": "kirchhoff-tellegen-port-reduction-reading.md",
+  "leanSource": "kirchhoff-tellegen-port-reduction-reading.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-kirchhoff-tellegen-port-reduction-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:kirchhoff-tellegen-port-reduction-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-kirchhoff-tellegen-port-reduction-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:kirchhoff-tellegen-port-reduction-reading">en/speculative-open-problems/#rem:kirchhoff-tellegen-port-reduction-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 12.12</span> <strong>Reading the port matrix <code class="language-math math-inline">\mathcal{L}_A</code> as what remains of the <code class="language-math math-inline">3A</code> quark strands.</strong> <strong>Reading.</strong> For <code class="language-math math-inline">A \in \{2, 3, 4\}</code> the light-nucleus formulas use the <code class="language-math math-inline">A \times A</code> port matrix <code class="language-math math-inline">\mathcal{L}_A = I_A + L(\delta\chi) + G</code>, with <code class="language-math math-inline">L(\delta\chi)</code> a symmetric graph Laplacian and <code class="language-math math-inline">G</code> a skew-symmetric gyrator coupling of strength <code class="language-math math-inline">q - q^{-1}</code>, and they read it as what remains of the <code class="language-math math-inline">3A</code> quark strands when the degrees of freedom inside each nucleon are eliminated. The operator on the <code class="language-math math-inline">3A</code> strands has not been defined, so this is not yet a statement that can be proved or refuted. One condition on it is proved: it cannot be symmetric. Eliminating interior nodes from a symmetric operator leaves a symmetric one, so the gyrator part would vanish, and <code class="language-math math-inline">q - q^{-1} = 0</code> only when <code class="language-math math-inline">q^2 = 1</code>. Without a condition on the operator there is nothing to prove, because every port matrix is the reduction of some larger operator.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/kirchhoff-tellegen-port-reduction-reading.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/nuclear-questions/kirchhoff-tellegen-port-reduction-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:kirchhoff-tellegen-port-reduction-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Reading the port matrix $\mathcal{L}_A$ as what remains of the $3A$ quark strands</dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/prop-kirchhoff-tellegen-ckm-light-binding</li><li>papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment</li></ul></dd>
+<dt>interprets</dt><dd>papers/speculative-open-problems/blocks/prop-kirchhoff-tellegen-ckm-light-binding</dd>
+<dt>tags</dt><dd><ul><li>kirchhoff-networks</li><li>tellegen-gyrator</li><li>sl3-webs</li><li>light-nuclei</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.ReciprocalReductionSymmetric.gyrator_eq_zero</dd>
+<dt>text</dt><dd>kirchhoff-tellegen-port-reduction-reading.md</dd>
+<dt>leanSource</dt><dd>kirchhoff-tellegen-port-reduction-reading.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

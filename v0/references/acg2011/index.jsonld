@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/acg2011",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Geometry of Algebraic Curves",
+  "dcterms:creator": [
+    "Arbarello, Enrico",
+    "Cornalba, Maurizio",
+    "Griffiths, Phillip A."
+  ],
+  "dcterms:issued": "2011",
+  "dcterms:publisher": "Springer Berlin Heidelberg",
+  "bibo:doi": "10.1007/978-3-540-69392-5"
+}

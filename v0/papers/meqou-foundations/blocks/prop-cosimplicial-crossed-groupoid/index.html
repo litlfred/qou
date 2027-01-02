@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:cosimplicial-crossed-groupoid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cosimplicial-crossed-groupoid",
+  "kind": "proposition",
+  "title": "Cosimplicial crossed groupoid",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-yekutieli-triple",
+    "papers/meqou-foundations/blocks/def-recursive-brane-tower",
+    "papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities",
+    "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group",
+    "papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure",
+    "papers/meqou-foundations/blocks/prop-twisted-cocycle-lift",
+    "papers/meqou-foundations/blocks/prop-characters-and-weights"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-cosimplicial-crossed-groupoid"
+  ],
+  "cites": [
+    "references/yekutieli2014-descent"
+  ],
+  "tags": [
+    "cosimplicial",
+    "crossed-groupoid",
+    "gerbe",
+    "yekutieli",
+    "proved"
+  ],
+  "leanRef": "qou:MathlibExt.DualNumberMonad.cosimplicial_crossed_groupoid",
+  "text": "cosimplicial-crossed-groupoid.md",
+  "leanSource": "cosimplicial-crossed-groupoid.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:cosimplicial-crossed-groupoid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:cosimplicial-crossed-groupoid">en/meqou-foundations/#prop:cosimplicial-crossed-groupoid</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 8.84</span> <strong>Cosimplicial crossed groupoid.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. Let <code class="language-math math-inline">\mathcal{S}</code> be the category of all <code class="language-math math-inline">R</code>-algebras, or the category of commutative ones. For <code class="language-math math-inline">S</code> in <code class="language-math math-inline">\mathcal{S}</code> write <code class="language-math math-inline">S[\epsilon_1, \dots, \epsilon_n]</code> for <code class="language-math math-inline">S</code> with <code class="language-math math-inline">n</code> central elements adjoined, each of square zero.</p>
+<p>A gerbe that is totally trivial on a given cover, so that its local objects exist over the cover and are isomorphic over the double overlaps, is described by a descent datum <span class="cite" data-keys="yekutieli2014-descent">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2014-descent/">Yekutieli 2014</a>, Def. 1.5, Rem. 3.1]</span>, as follows. There is a functor <code class="language-math math-inline">\mathcal{G}</code> from <code class="language-math math-inline">\mathcal{S}</code> to crossed groupoids: over an overlap with functions <code class="language-math math-inline">S</code>, the crossed groupoid <code class="language-math math-inline">\mathcal{G}(S)</code> has the local objects, the <code class="language-math math-inline">1</code>-morphisms between them, and at each object a group of <code class="language-math math-inline">2</code>-morphisms, with a feedback <code class="language-math math-inline">D</code> and a twisting <code class="language-math math-inline">\mathrm{Ad}</code>. The functions on the overlaps of the cover form a cosimplicial object <code class="language-math math-inline">K</code> of <code class="language-math math-inline">\mathcal{S}</code>. A descent datum is a triple <code class="language-math math-inline">(x, g, a)</code>: an object <code class="language-math math-inline">x</code> over the cover, a <code class="language-math math-inline">1</code>-morphism <code class="language-math math-inline">g \colon x_{(0)} \to x_{(1)}</code> over the double overlaps and a <code class="language-math math-inline">2</code>-morphism <code class="language-math math-inline">a</code> over the triple overlaps, with</p>
+<pre><code class="language-math math-display">  g_{02}^{-1} \circ g_{12} \circ g_{01} = D(a),
+  \qquad
+  a_{013}^{-1}\, a_{023}\, a_{012} = \mathrm{Ad}(g_{01}^{-1})(a_{123}).</code></pre>
+<p>For <code class="language-math math-inline">n \ge 0</code> let <code class="language-math math-inline">\mathcal{G}_n(S) = \mathcal{G}(S[\epsilon_1, \dots, \epsilon_n])</code>, so that <code class="language-math math-inline">\mathcal{G}_0 = \mathcal{G}</code>. Then:</p>
+<ol>
+<li><em>Structure maps.</em> The assignment <code class="language-math math-inline">[n] \mapsto \mathcal{G}_{n+1}</code> satisfies the <a href="../../../../../en/meqou-foundations/#def:ccg-cosimplicial-identities">cosimplicial identities</a>. The coface <code class="language-math math-inline">\delta^i \colon \mathcal{G}_{n+1} \to \mathcal{G}_{n+2}</code>, <code class="language-math math-inline">0 \le i \le n+1</code>, inserts a new direction at place <code class="language-math math-inline">i</code> with tangent vector zero. Places are counted from <code class="language-math math-inline">0</code>, starting with the direction adjoined last. The codegeneracy <code class="language-math math-inline">\sigma^j \colon \mathcal{G}_{n+2} \to \mathcal{G}_{n+1}</code>, <code class="language-math math-inline">0 \le j \le n</code>, adds the tangent vectors at the places <code class="language-math math-inline">j</code> and <code class="language-math math-inline">j+1</code>. The inclusion <code class="language-math math-inline">S \to S[\epsilon]</code> gives a coaugmentation <code class="language-math math-inline">\mathcal{G}_0 \to \mathcal{G}_1</code>. All these maps are morphisms of crossed groupoids: they respect composition, the feedback and the twisting.</li>
+<li><em>Every descent datum lifts.</em> Every descent datum <code class="language-math math-inline">d</code> for <code class="language-math math-inline">\mathcal{G}_0</code> has descent data <code class="language-math math-inline">d_n</code> for <code class="language-math math-inline">\mathcal{G}_{n+1}</code>, <code class="language-math math-inline">n \ge 0</code>, such that the coaugmentation carries <code class="language-math math-inline">d</code> to <code class="language-math math-inline">d_0</code>, every <code class="language-math math-inline">\delta^i</code> carries <code class="language-math math-inline">d_n</code> to <code class="language-math math-inline">d_{n+1}</code>, and every <code class="language-math math-inline">\sigma^j</code> carries <code class="language-math math-inline">d_{n+1}</code> to <code class="language-math math-inline">d_n</code>.</li>
+<li><em>The strict lift is unique.</em> All equations here are equalities, not gauge equivalences. If descent data <code class="language-math math-inline">d_n</code> for <code class="language-math math-inline">\mathcal{G}_{n+1}</code>, <code class="language-math math-inline">n \ge 0</code>, satisfy <code class="language-math math-inline">\delta^i(d_n) = d_{n+1}</code> for all <code class="language-math math-inline">0 \le i \le n+1</code>, then there is exactly one descent datum for <code class="language-math math-inline">\mathcal{G}_0</code> whose images are the <code class="language-math math-inline">d_n</code>.</li>
+</ol>
+<p><strong>The brane tower.</strong> Let <code class="language-math math-inline">A</code> be a commutative Hopf algebra and <code class="language-math math-inline">G = \operatorname{Spec} A</code>. Then <code class="language-math math-inline">G(S[\epsilon_1, \dots, \epsilon_n])</code> is the group of points of <code class="language-math math-inline">T^n G</code> over <code class="language-math math-inline">S</code>, and for the functor of points of <code class="language-math math-inline">G</code> item 1 is the <a href="../../../../../en/meqou-foundations/#prop:tangent-cosimplicial-group">cosimplicial group of iterated tangent groups</a>, with the order of the directions reversed. The <code class="language-math math-inline">2</code>-morphisms of <code class="language-math math-inline">\mathcal{G}_n</code> may have tangent directions too. If they are central scalars, those of the lift in item 2 have none, and the lift is the one of <a href="../../../../../en/meqou-foundations/#prop:twisted-cocycle-lift">twisted cocycles</a>, with the same twist at every level.</p>
+<p><strong>Transition maps that are automorphisms of the levels.</strong> In a <a href="../../../../../en/meqou-foundations/#def:yekutieli-triple">lifting triple</a> the transition map <code class="language-math math-inline">g^{(n)}_{ij}</code> is an automorphism of <code class="language-math math-inline">A_n</code> itself, and the band <code class="language-math math-inline">\mathcal{B}</code> is the same at every level. Transition maps of the form <code class="language-math math-inline">T^n(g)</code> with <code class="language-math math-inline">g</code> in <code class="language-math math-inline">\mathrm{Aut}(A)</code> are compatible with the structure maps. Indeed, since <code class="language-math math-inline">T</code> is a functor, <code class="language-math math-inline">g \mapsto T^n(g)</code> is a homomorphism <code class="language-math math-inline">\mathrm{Aut}(A) \to \mathrm{Aut}(A_n)</code>. Since <code class="language-math math-inline">r</code> and <code class="language-math math-inline">\nu</code> are natural, all maps <code class="language-math math-inline">T^i(r)</code> and <code class="language-math math-inline">T^j(\nu)</code> commute with these automorphisms. So if <code class="language-math math-inline">g_{ij}\, g_{jk} = \partial(e_{ijk})\, g_{ik}</code> in <code class="language-math math-inline">\mathrm{Aut}(A)</code> over the overlaps, with <code class="language-math math-inline">e_{ijk}</code> in <code class="language-math math-inline">\mathcal{B}</code>, then <code class="language-math math-inline">T^n(g_{ij})</code> satisfies the same relation in <code class="language-math math-inline">\mathrm{Aut}(A_n)</code> with the same twist. So every lifting triple at level <code class="language-math math-inline">0</code> has compatible triples above it. The group <code class="language-math math-inline">\mathrm{Aut}(A_n)</code> is in general larger than the image of <code class="language-math math-inline">\mathrm{Aut}(A)</code>. No structure maps between the full groups <code class="language-math math-inline">\mathrm{Aut}(A_n)</code> are claimed, and no uniqueness.</p>
+<p><strong>The <code class="language-math math-inline">2</code>-morphisms between levels.</strong> In the lift of item 2 the <code class="language-math math-inline">2</code>-morphism <code class="language-math math-inline">a^{(n)}_{ij}</code> from the image of level <code class="language-math math-inline">n</code> to level <code class="language-math math-inline">n+1</code> is the identity. If <code class="language-math math-inline">a^{(0)}_{ij}</code> is prescribed in <code class="language-math math-inline">\mathcal{G}_0</code>, as for a fixed band, and is not the identity, first change <code class="language-math math-inline">d</code> by the gauge transformation <code class="language-math math-inline">(\mathrm{id}, a^{(0)})</code> and lift the result. Then <code class="language-math math-inline">d_0</code> is the image of <code class="language-math math-inline">d</code> up to the image of this gauge transformation, and all maps between the levels <code class="language-math math-inline">n \ge 1</code> are strict.</p>
+<p><strong>Non-commutative structure algebras.</strong> Let <code class="language-math math-inline">A</code> be any <code class="language-math math-inline">R</code>-algebra and let <code class="language-math math-inline">S</code> be commutative. The units of <code class="language-math math-inline">A \otimes S</code>, with the units of <code class="language-math math-inline">S</code> as <a href="../../../../../en/meqou-foundations/#lem:ccg-crossed-module-structure">central scalars</a>, form a crossed module that is functorial in <code class="language-math math-inline">S</code>, so items 1 to 3 apply. For the algebra of <code class="language-math math-inline">k \times k</code> matrices this is <code class="language-math math-inline">\mathrm{GL}_k</code>.</p>
+<p>These units are not the points of a quantum group. Over commutative overlaps in which <code class="language-math math-inline">q^2 - 1</code> is not a zero divisor, the points of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> <a href="../../../../../en/meqou-foundations/#prop:characters-and-weights">lie on its diagonal torus</a>, and for the torus the lift exists. Over overlaps with non-commutative functions the points of a quantum group do not form a group. No notion of gerbe is fixed here for that case, and the <a href="../../../../../en/meqou-foundations/#def:recursive-brane-tower">recursive brane tower</a> is defined only for commutative <code class="language-math math-inline">A</code>. The proposition says nothing about it.</p>
+<p><strong>What the levels do not add.</strong> By item 3 the strictly compatible lift is the constant one, in which every tangent direction is zero. Families that are compatible only up to <code class="language-math math-inline">2</code>-morphisms are not classified here.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:cosimplicial-crossed-groupoid</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Cosimplicial crossed groupoid</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-yekutieli-triple</li><li>papers/meqou-foundations/blocks/def-recursive-brane-tower</li><li>papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities</li><li>papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group</li><li>papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure</li><li>papers/meqou-foundations/blocks/prop-twisted-cocycle-lift</li><li>papers/meqou-foundations/blocks/prop-characters-and-weights</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-cosimplicial-crossed-groupoid</dd>
+<dt>cites</dt><dd>references/yekutieli2014-descent</dd>
+<dt>tags</dt><dd><ul><li>cosimplicial</li><li>crossed-groupoid</li><li>gerbe</li><li>yekutieli</li><li>proved</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.DualNumberMonad.cosimplicial_crossed_groupoid</dd>
+<dt>text</dt><dd>cosimplicial-crossed-groupoid.md</dd>
+<dt>leanSource</dt><dd>cosimplicial-crossed-groupoid.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

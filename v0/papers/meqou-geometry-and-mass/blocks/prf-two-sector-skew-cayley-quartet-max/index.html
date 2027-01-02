@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:two-sector-skew-cayley-quartet-max</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-two-sector-skew-cayley-quartet-max",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-sector-skew-cayley-quartet-max",
+  "kind": "proof",
+  "title": "Proof of two-sector skew-Cayley unitarity, quadrature, and quartet maximization",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package",
+  "text": "two-sector-skew-cayley-quartet-max-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-two-sector-skew-cayley-quartet-max/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:two-sector-skew-cayley-quartet-max</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-two-sector-skew-cayley-quartet-max</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:two-sector-skew-cayley-quartet-max">en/meqou-geometry-and-mass/#prf:two-sector-skew-cayley-quartet-max</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of two-sector skew-Cayley unitarity, quadrature, and quartet maximization.</strong> <em>Item 1.</em> Applying <a href="../../../../../en/meqou-geometry-and-mass/#thm:nearest-neighbor-skew-cayley-su3">the nearest-neighbor skew-Cayley theorem</a> to <code class="language-math math-inline">N_A = N(w_{12}, w_{23})</code> and <code class="language-math math-inline">N_B = N(z_{12}, z_{23})</code> gives <code class="language-math math-inline">V^\dagger V = N_B^\dagger (N_A N_A^\dagger) N_B = D_A^2 D_B^2 I_3</code>, similarly <code class="language-math math-inline">V V^\dagger = D_A^2 D_B^2 I_3</code>, and <code class="language-math math-inline">\det V = \overline{\det N_A}\det N_B = (D_A^3 D_B^3, 0)</code>.</p>
+<p><em>Item 2.</em> Expanding the <code class="language-math math-inline">(1, 2)</code> and <code class="language-math math-inline">(1, 3)</code> entries of <code class="language-math math-inline">V_{\mathrm{gen}}</code> in <code class="language-math math-inline">R[i]</code> expresses them as <code class="language-math math-inline">A_{12} + B_{12}(c_1, -s_1)</code> and <code class="language-math math-inline">C_{13} + D_{13}(c_1, -s_1)</code> (up to conjugation sign on <code class="language-math math-inline">s_1</code>). Taking squared moduli and applying <code class="language-math math-inline">c_1^2 + s_1^2 = 1</code> yields the interference laws; setting <code class="language-math math-inline">(c_1, s_1) = (0, 1)</code> kills the <code class="language-math math-inline">c_1</code> cross-term.</p>
+<p><em>Item 3.</em> Row orthogonality of <code class="language-math math-inline">V</code> (since <code class="language-math math-inline">V V^\dagger = D_A^2 D_B^2 I_3</code>) implies <code class="language-math math-inline">V_{11}\bar V_{21} + V_{12}\bar V_{22} + V_{13}\bar V_{23} = 0</code>; multiplying by <code class="language-math math-inline">V_{22}\bar V_{12}</code> and taking imaginary parts forces <code class="language-math math-inline">J_{12}^{\mathrm{cl}}(V) = J_{23}^{\mathrm{cl}}(V)</code>. Evaluating on <code class="language-math math-inline">V_{\mathrm{gen}}</code> and <code class="language-math math-inline">V_{0,\mathrm{gen}}</code> factors out <code class="language-math math-inline">s_1</code> linearly with strictly positive prefactor <code class="language-math math-inline">P = 8 a_1 a_2 b_2^2 (1 - a_1^2)(1 + a_1^2)^2 (1 + a_2^2 - b_2^2)(1 + a_2^2 + b_2^2) > 0</code>. Along <code class="language-math math-inline">c_1^2 + s_1^2 = 1</code> in a strictly ordered ring, <code class="language-math math-inline">s_1^2 \le 1</code>, hence <code class="language-math math-inline">s_1 \le 1</code> with strict inequality whenever <code class="language-math math-inline">s_1 \ne 1</code>, giving the unique strict maximum at <code class="language-math math-inline">(c_1, s_1) = (0, 1)</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:two-sector-skew-cayley-quartet-max</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of two-sector skew-Cayley unitarity, quadrature, and quartet maximization</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max</dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package</dd>
+<dt>text</dt><dd>two-sector-skew-cayley-quartet-max-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

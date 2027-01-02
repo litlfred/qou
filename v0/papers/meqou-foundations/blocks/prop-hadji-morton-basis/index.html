@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:hadji-morton-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hadji-morton-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hadji-morton-basis",
+  "kind": "proposition",
+  "title": "The basis of Hadji and Morton for the Homfly skein of the annulus",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hadji-morton-basis"
+  ],
+  "cites": [
+    "references/morton-hadji2002",
+    "references/hadji-morton-2009",
+    "references/lukac-2001",
+    "references/koike1989"
+  ],
+  "tags": [
+    "homfly",
+    "skein-module",
+    "annulus",
+    "schur-functions",
+    "meridian"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.hadji_morton_basis_every_ring",
+  "text": "hadji-morton-basis.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-hadji-morton-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:hadji-morton-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-hadji-morton-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:hadji-morton-basis">en/meqou-foundations/#prop:hadji-morton-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The basis of Hadji and Morton for the Homfly skein of the annulus.</strong> Let <code class="language-math math-inline">R</code>, <code class="language-math math-inline">s</code>, <code class="language-math math-inline">v</code>, <code class="language-math math-inline">\delta</code> and the algebra <code class="language-math math-inline">\mathcal{C}</code> be as on <a href="../../../../../en/meqou-foundations/#prop:homfly-skein-of-the-annulus">the page on the skein of the annulus</a>, and suppose that <code class="language-math math-inline">[n] = s^{n-1} + s^{n-3} + \dots + s^{1-n}</code> is a unit of <code class="language-math math-inline">R</code> for every <code class="language-math math-inline">n \ge 1</code>.</p>
+<p>Let <code class="language-math math-inline">x_n</code> be the idempotent of the Hecke algebra on <code class="language-math math-inline">n</code> strands with <code class="language-math math-inline">\sigma_i x_n = x_n \sigma_i = s\,x_n</code> for all <code class="language-math math-inline">i</code>, where <code class="language-math math-inline">\sigma_i</code> is the positive crossing, and with the value <code class="language-math math-inline">1</code> under the character <code class="language-math math-inline">\sigma_i \mapsto s</code>. It exists and is unique: it is <code class="language-math math-inline">\sum_w s^{\ell(w)}\sigma_w</code> divided by <code class="language-math math-inline">\sum_w s^{2\ell(w)}</code>. Let <code class="language-math math-inline">h_n \in \mathcal{C}</code> be its closure around the annulus, with the strands in the positive direction (counter-clockwise), and <code class="language-math math-inline">h^*_n</code> the closure with all strands in the other direction. Put <code class="language-math math-inline">h_0 = h^*_0 = 1</code>, and <code class="language-math math-inline">h_n = h^*_n = 0</code> for <code class="language-math math-inline">n &#x3C; 0</code>.</p>
+<p>For partitions <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\ell</code> parts and <code class="language-math math-inline">\mu</code> with <code class="language-math math-inline">k</code> parts let <code class="language-math math-inline">Q_{\lambda,\mu} \in \mathcal{C}</code> be the determinant of size <code class="language-math math-inline">k + \ell</code> with the entry</p>
+<pre><code class="language-math math-display">  h^*_{\mu_{k+1-i} + i - j} \quad (i \le k) , \qquad h_{\lambda_{i-k} + j - i} \quad (i > k)</code></pre>
+<p>in row <code class="language-math math-inline">i</code> and column <code class="language-math math-inline">j</code>. For <code class="language-math math-inline">\mu = \emptyset</code> this is the formula of Jacobi and Trudi for a Schur function. Let <code class="language-math math-inline">\varphi, \bar\varphi \colon \mathcal{C} \to \mathcal{C}</code> be the two <em>meridian maps</em>, which put one circle around the whole diagram. For <code class="language-math math-inline">\varphi</code> the circle has the direction in which all its crossings with <code class="language-math math-inline">h_1</code> are positive, and for <code class="language-math math-inline">\bar\varphi</code> the other one.</p>
+<ol>
+<li><em>The elements <code class="language-math math-inline">Q_{\lambda,\mu}</code>, for all pairs of partitions, are a basis of the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">\mathcal{C}</code>.</em></li>
+<li><em>They are eigenvectors: <code class="language-math math-inline">\varphi(Q_{\lambda,\mu}) = e_{\lambda,\mu}\,Q_{\lambda,\mu}</code> and <code class="language-math math-inline">\bar\varphi(Q_{\lambda,\mu}) = e_{\mu,\lambda}\,Q_{\lambda,\mu}</code> with</em></li>
+</ol>
+<pre><code class="language-math math-display">  e_{\lambda,\mu} = \delta + (s - s^{-1}) \Bigl( v^{-1} \sum_{c \in \lambda} s^{2 c} - v \sum_{c \in \mu} s^{-2 c} \Bigr) ,</code></pre>
+<p><em>where the sums are over the cells, and <code class="language-math math-inline">c</code> stands for the content, column minus row.</em>
+3. <em><code class="language-math math-inline">\mathcal{C}</code> is the polynomial algebra over <code class="language-math math-inline">R</code> in the <code class="language-math math-inline">h_n</code> and <code class="language-math math-inline">h^*_n</code>, <code class="language-math math-inline">n \ge 1</code>.</em>
+4. <em>A product <code class="language-math math-inline">Q_{\lambda,\mu}\,Q_{\lambda',\mu'}</code> is a combination of the basis elements with coefficients in <code class="language-math math-inline">\mathbb{N}</code>, and these do not depend on <code class="language-math math-inline">R</code>, <code class="language-math math-inline">s</code> and <code class="language-math math-inline">v</code>.</em></p>
+<p><em>Example.</em> <code class="language-math math-inline">Q_{(1),(1)} = h_1 h^*_1 - 1</code>: two curves in opposite directions, minus the empty diagram.</p>
+<p>The eigenvalues, and the basis of eigenvectors, were found by Morton and Hadji <span class="cite" data-keys="morton-hadji2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/morton-hadji2002/">Morton and Hadji 2002</a>]</span>. The determinants and part 4 are due to Hadji and Morton <span class="cite" data-keys="hadji-morton-2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hadji-morton-2009/">Hadji and Morton 2006</a>, Thm. 3.1, 3.4, 3.5]</span>; for <code class="language-math math-inline">\mu = \emptyset</code> the method is that of Lukac <span class="cite" data-keys="lukac-2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lukac-2001/">Lukac 2001</a>]</span>. Part 3 is a form of the theorem of Turaev. They work over the ring <code class="language-math math-inline">\mathbb{Z}[s^{\pm1}, v^{\pm1}]</code> with inverses of all <code class="language-math math-inline">s^n - s^{-n}</code>. Here the ring is arbitrary, as long as the <code class="language-math math-inline">[n]</code> are units; <code class="language-math math-inline">s = 1</code> is allowed if <code class="language-math math-inline">R</code> contains <code class="language-math math-inline">\mathbb{Q}</code>. The determinants are the universal characters of Koike <span class="cite" data-keys="koike1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/koike1989/">Koike 1989</a>]</span>: under the map to characters of <code class="language-math math-inline">\mathrm{GL}_N</code> with <code class="language-math math-inline">N \ge \ell + k</code>, <code class="language-math math-inline">Q_{\lambda,\mu}</code> becomes the irreducible character with highest weight <code class="language-math math-inline">(\lambda, 0, \dots, 0, -\mu)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hadji-morton-basis.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hadji-morton-basis.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:hadji-morton-basis</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The basis of Hadji and Morton for the Homfly skein of the annulus</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-hadji-morton-basis</dd>
+<dt>cites</dt><dd><ul><li>references/morton-hadji2002</li><li>references/hadji-morton-2009</li><li>references/lukac-2001</li><li>references/koike1989</li></ul></dd>
+<dt>tags</dt><dd><ul><li>homfly</li><li>skein-module</li><li>annulus</li><li>schur-functions</li><li>meridian</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.OrientedSkein.OS.hadji_morton_basis_every_ring</dd>
+<dt>text</dt><dd>hadji-morton-basis.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

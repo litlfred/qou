@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:vacuum-ring-strand</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-ring-strand",
+  "kind": "proposition",
+  "title": "The strand of degree two over the vacuum ring is the aether ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-vacuum-ring-strand"
+  ],
+  "cites": [
+    "references/bichon2003"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "aether-ring",
+    "volume-form",
+    "hopf-algebra",
+    "chirality",
+    "classical-limit"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item",
+  "text": "vacuum-ring-strand.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-vacuum-ring-strand/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:vacuum-ring-strand</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-vacuum-ring-strand</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:vacuum-ring-strand">en/meqou-foundations/#prop:vacuum-ring-strand</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.2</span> <strong>The strand of degree two over the vacuum ring is the aether ring.</strong> Let <code class="language-math math-inline">k</code> be a commutative ring with <code class="language-math math-inline">\delta \in k</code>, for instance the <a href="../../../../../en/meqou-foundations/#cor:vacuum-ring">vacuum ring</a> with its loop value, and let <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> be the <a href="../../../../../en/meqou-foundations/#def:aether-parameter">aether ring</a>, with root <code class="language-math math-inline">q</code> and bar involution <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>, written <code class="language-math math-inline">x \mapsto \bar x</code>. Regard <code class="language-math math-inline">k_q</code> as a free <code class="language-math math-inline">k</code>-module of rank two with basis <code class="language-math math-inline">1, q</code>, and define</p>
+<pre><code class="language-math math-display">  E \colon k_q \times k_q \to k, \qquad E(x, y) = \text{the coefficient of } q \text{ in } (1 + q)\,x\,\bar y .</code></pre>
+<p>A form on <code class="language-math math-inline">k^2</code> with entries <code class="language-math math-inline">a, b, c, d</code> (rows first) <em>has loop value <code class="language-math math-inline">-\delta</code></em> when <code class="language-math math-inline">D = ad - bc</code> is a unit and <code class="language-math math-inline">2ad - b^2 - c^2 = -\delta D</code>.</p>
+<ol>
+<li><em>The form.</em> <code class="language-math math-inline">E</code> is <code class="language-math math-inline">k</code>-bilinear, with <code class="language-math math-inline">E(1,1) = 1</code>, <code class="language-math math-inline">E(1,q) = -1</code>, <code class="language-math math-inline">E(q,1) = 1 + \delta</code> and <code class="language-math math-inline">E(q,q) = 1</code>. Its determinant is <code class="language-math math-inline">\delta + 2</code>.</li>
+<li><em>The root acts on the strand.</em> If <code class="language-math math-inline">u \bar u = 1</code> then <code class="language-math math-inline">E(ux, uy) = E(x, y)</code>; in particular this holds for <code class="language-math math-inline">u = q</code>. Exchanging the two arguments is multiplication by <code class="language-math math-inline">-q^{-1}</code>: <code class="language-math math-inline">E(y, x) = -E(q^{-1}x, y)</code>.</li>
+<li><em>The standard form.</em> In <code class="language-math math-inline">k_q</code>, <code class="language-math math-inline">\;(q - q^{-1})\,E(x, y) = (1 + q)\,(x\,\bar y - q^{-1}\,\bar x\,y)</code>.</li>
+<li><em>The Hopf algebra.</em> If <code class="language-math math-inline">\delta + 2</code> is a unit of <code class="language-math math-inline">k</code>, then <code class="language-math math-inline">E</code> has a dual element <code class="language-math math-inline">\sum_i a_i \otimes b_i \in k_q \otimes_k k_q</code> satisfying the <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identities</a>, and <code class="language-math math-inline">\sum_i E(a_i, b_i) = -\delta</code>. The universal bialgebra over <code class="language-math math-inline">k</code> that coacts on <code class="language-math math-inline">k_q</code> and preserves <code class="language-math math-inline">E</code> and its dual element is a Hopf algebra.</li>
+<li><em>One form up to scale.</em> Let <code class="language-math math-inline">\delta + 2</code> be a unit, and let <code class="language-math math-inline">F</code> be a form on <code class="language-math math-inline">k^2</code> with loop value <code class="language-math math-inline">-\delta</code> for which <code class="language-math math-inline">a = F(e_1, e_1)</code> is a unit. Then there is a basis <code class="language-math math-inline">e_1, f</code> of <code class="language-math math-inline">k^2</code> with <code class="language-math math-inline">F(s e_1 + t f,\; s' e_1 + t' f) = a\,E(s + tq,\; s' + t'q)</code> for all <code class="language-math math-inline">s, t, s', t' \in k</code>.</li>
+<li><em>Existence.</em> A form on <code class="language-math math-inline">k^2</code> with loop value <code class="language-math math-inline">-\delta</code> exists if and only if <code class="language-math math-inline">(\delta + 2)\,v</code> is a square in <code class="language-math math-inline">k</code> for some unit <code class="language-math math-inline">v</code>.</li>
+<li><em>The classical point.</em> If <code class="language-math math-inline">\delta - 2</code> is neither a unit nor a zero divisor, then no form on <code class="language-math math-inline">k^2</code> with loop value <code class="language-math math-inline">-\delta</code> is antisymmetric modulo <code class="language-math math-inline">\delta - 2</code>: the three elements <code class="language-math math-inline">a</code>, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">b + c</code> are never all divisible by <code class="language-math math-inline">\delta - 2</code>.</li>
+<li><em>The mirror.</em> Let <code class="language-math math-inline">B</code> be a ring containing elements <code class="language-math math-inline">q, q^{-1}, e</code>, with <code class="language-math math-inline">q^{-1}</code> inverse to <code class="language-math math-inline">q</code>, <code class="language-math math-inline">qe = eq</code> and <code class="language-math math-inline">e^2 = (q + q^{-1})\,e</code>. If a ring homomorphism <code class="language-math math-inline">\varphi \colon B \to B</code> sends <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q^{-1}</code> and fixes <code class="language-math math-inline">e</code>, then <code class="language-math math-inline">\varphi(q - e)</code> is the inverse of <code class="language-math math-inline">q - e</code>.</li>
+</ol>
+<p>The quadratic extension therefore enters the theory twice: as the ring that holds <code class="language-math math-inline">q</code>, and as the strand on which <code class="language-math math-inline">q</code> acts. Items 4 and 5 say which data need only <code class="language-math math-inline">\delta</code>: the form that closes two strands, and the symmetry preserving it, are defined over <code class="language-math math-inline">k</code> with no root chosen. In degree two, a Hopf algebra of this kind is attached to any invertible form <span class="cite" data-keys="bichon2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>. Where <code class="language-math math-inline">\delta^2 - 4</code> is a unit, adjoining the root turns the one here into quantum <code class="language-math math-inline">SL_2</code>, and <a href="../../../../../en/meqou-foundations/#prop:vacuum-ring-quantum-sl">the same holds for quantum <code class="language-math math-inline">SL_n</code> in every degree</a>.</p>
+<p>Two things need the root. The first is the crossing. The composite <code class="language-math math-inline">e</code> of closing and reopening two strands, with the sign that makes <code class="language-math math-inline">e^2 = \delta e</code>, is defined over <code class="language-math math-inline">k</code>, while the crossing <code class="language-math math-inline">q - e</code> is not, and by item 8 the bar involution exchanges it with its inverse. Choosing <code class="language-math math-inline">q</code> is choosing a crossing over its mirror image. The antistrand is a different operation: by item 2, <code class="language-math math-inline">E</code> identifies the strand with its dual over <code class="language-math math-inline">k</code> compatibly with the action of <code class="language-math math-inline">q</code>, whereas the mirror exchanges <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>. The second is the classical limit. Over <code class="language-math math-inline">k = \mathbb{Z}[\delta, (\delta + 2)^{-1}]</code> the form <code class="language-math math-inline">E</code> has a dual element and item 7 applies, so no form over this ring with loop value <code class="language-math math-inline">-\delta</code> specialises at <code class="language-math math-inline">\delta = 2</code> to the area form of a plane. Over <code class="language-math math-inline">k_q</code> the obstruction disappears, because <code class="language-math math-inline">\delta - 2 = q^{-1}(q - 1)^2</code> and <code class="language-math math-inline">x_0 y_1 - q^{-1} x_1 y_0</code> is antisymmetric at <code class="language-math math-inline">q = 1</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:vacuum-ring-strand</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The strand of degree two over the vacuum ring is the aether ring</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-foundations/blocks/cor-vacuum-ring</li><li>papers/meqou-foundations/blocks/def-snake-identity</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-vacuum-ring-strand</dd>
+<dt>cites</dt><dd>references/bichon2003</dd>
+<dt>tags</dt><dd><ul><li>vacuum-ring</li><li>aether-ring</li><li>volume-form</li><li>hopf-algebra</li><li>chirality</li><li>classical-limit</li></ul></dd>
+<dt>leanRef</dt><dd>qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item</dd>
+<dt>text</dt><dd>vacuum-ring-strand.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

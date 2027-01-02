@@ -37,11 +37,88 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-six-rung-hierarchy-diagram/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:six-rung-hierarchy-diagram</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-six-rung-hierarchy-diagram</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:six-rung-hierarchy-diagram">en/speculative-open-problems/#rem:six-rung-hierarchy-diagram</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 15.2</span> <strong>Poset diagram of the six-rung relational obstruction hierarchy.</strong> The directed poset below summarises the proved inter-rung arrows (solid), cross-rung structural feedback arrows (dashed), and localized classical bridge walls across <a href="../../../../../en/speculative-open-problems/#rem:six-rung-obstruction-hierarchy">the six-rung obstruction hierarchy</a>:</p>
+<pre><code class="language-mermaid">flowchart TD
+  R0["Rung 0 (Causal &#x26; Logical Apex): Writhe B_n -> Z loop-freeness;
+  finite-stage Tarski decidability; Stage N+1 proves Con(Stage N);
+  Lawvere counter-intent -> degree-0 horizon Gamma(H, A_0) = 0 &#x26; lacunary q-series"]
+
+  R1A["Rung 1a (Collatz on S(q) = Z[q, q^-1]):
+  Proved: Level-2 Kummer 2 | chi(-6) cleared; Laurent cycle classification;
+  Eisenstein norm 1 + 6k + 12k^2 >= 19 blocks chained odd preimages
+  WALL: v_[2] vanishes on q-odd D_inf + classical q = 1 Steiner band 2^k ~ 3^m"]
+
+  R1B["Rung 1b (P vs NP on H_n(q)):
+  Proved on HH_0 = A/[A,A]: cyclic traces &#x26; witness birthdays blind to [A,A];
+  exponential transseries 3^(3n) >> n^k tree-bandwidth bound; all-rank TL Schur drop
+  WALL on HH^1(H_n(zeta)): Toda/Valiant counting-transfer barrier + cost identification"]
+
+  R2A["Rung 2a (Riemann Hypothesis over Z_hat &#x26; R):
+  Proved: B_3 -> SL_2(Z) kernel &#x3C;Delta^4>; SL_2(Z_hat) divided powers; Tate Z/NZ Fourier;
+  finite H^1 = 0 -> integral Kummer lim^1 = Z_p/Z_(p) &#x26; H^1(Gamma_4, Q) = Q^8; H^0 vs H^1 split
+  WALL: Archimedean Gaussian self-duality &#x26; Weil fibre-functor polarisation positivity"]
+
+  R2B["Rung 2b (Birch &#x26; Swinnerton-Dyer at s = 1):
+  Proved: division-free comm-ring rank-0 carrier; Hom_C(1, E_q) = 0 by observability;
+  Kummer torsion Z/n -> torsion-free rank vanishes identically
+  WALL: Representation-fibre rank r_q = 0 vs arithmetic Galois Selmer torsors H^1(Q, E)"]
+
+  R3A["Rung 3a (Yang-Mills Continuum):
+  Proved on q(x) > 1 patches (n >= 2): Madelung pressure P(q(x)) > 0 derives
+  2*Delta_q(x) = q(x)*h_q(x)*P(q(x)) > 0; Bogomolny c_2 = 0 flatness; simplicial 2-Stokes
+  WALLS to Clay q = 1 on R^4 (all simple G): tower transport, physical q(x) > 1 &#x26; 16 doublers,
+  Bichon coamenability (of SU_q(2) reconstructed from TL, not of TL), and Delta_q / hbar_q^2 -> 0 dimensional transmutation"]
+
+  R3B["Rung 3b (q-Navier-Stokes Bridge, Main Monograph Ch 18):
+  Proved: q(x) > 1 cutoff regularity; curve H^2(Sigma) = 0 vs surface Euler e(xi) = -6;
+  unit-layer split nu_q = (q-1)/(2q) -> 0 (Euler) vs nu_phys = 1/(2q) -> 1/2 (NS); Leray L1-L5
+  WALLS: Part A nonlinear triad enstrophy growth + Part B |V| ~ |y|^-1 not in L^3 single-point profile"]
+
+  R0 -->|"Unbounded N -> inf discrete orbit reachability"| R1A
+  R0 -->|"Clocked Sigma_2 polynomial-rate extraction"| R1B
+  R1A -->|"PolyObservable => HaltsObserved on length-filtered systems"| R1B
+  R1B -->|"Root-of-unity fibres zeta_N from (q;q)_n &#x26; HH^1(H_n(zeta_N))"| R2A
+  R2A -->|"Central-point s = 1 evaluation of Bring H^1 factor L(E_50a1, s)^4"| R2B
+  R2A -->|"Archimedean operator positivity &#x26; continuum scale limit"| R3A
+  R3A &#x3C;-->|"Shared G_m torsion &#x26; Madelung bulk quantum pressure P(q(x))"| R3B
+  R1B -.->|"Shared length-filtered observation signature (word / circuit / vortex)"| R3B
+  R3B -.->|"Galerkin finite-dim projections => rational Mittag-Leffler lim^1 (x) Q = 0"| R2A
+</code></pre>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/cross-problem-unification/six-rung-hierarchy-diagram.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/cross-problem-unification/six-rung-hierarchy-diagram.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>

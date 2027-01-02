@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-monodromy-step-two</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-hecke-monodromy-step-two",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-monodromy-step-two",
+  "kind": "proof",
+  "title": "Around a branch point two roots make a half turn",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-hecke-monodromy-step-two",
+    "papers/meqou-standard-model/blocks/prop-kz-flat-every-n",
+    "papers/meqou-geometry-and-mass/blocks/prop-drinfeld-kohno-theorem",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful"
+  ],
+  "cites": [
+    "references/kohno1987"
+  ],
+  "text": "hecke-monodromy-step-two-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-hecke-monodromy-step-two/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-monodromy-step-two</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-hecke-monodromy-step-two</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:hecke-monodromy-step-two">en/meqou-standard-model/#prf:hecke-monodromy-step-two</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Around a branch point two roots make a half turn.</strong> A loop in <code class="language-math math-inline">\mathbb{C} \setminus \Delta</code> moves the three roots of the colour cubic and brings them back as
+a set. So it is a braid, and the parallel transport along the motion of the roots depends only on this
+braid. What has to be computed is the braid of a small loop around a point of <code class="language-math math-inline">\Delta</code>.</p>
+<p>We use the connection <code class="language-math math-inline">d - 2\kappa\sum_{i&#x3C;j} P_{ij}\, d\log(X_i - X_j)</code> with
+<code class="language-math math-inline">\kappa = \ln q/(2\pi i)</code>, so that <code class="language-math math-inline">q = e^{2\pi i\kappa}</code>. Here
+<code class="language-math math-inline">P_{ij}</code> exchanges the tensor factors <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>. Since <code class="language-math math-inline">\Omega = P - \tfrac12</code>, it is the connection of
+the text with <code class="language-math math-inline">\lambda = 2\kappa</code>, after the twist by a flat line bundle.</p>
+<p><strong>Step 1: the roots move.</strong> The pairs <code class="language-math math-inline">(X, z)</code> with <code class="language-math math-inline">P(X,z) = 0</code> and <code class="language-math math-inline">z \notin \Delta</code> cover
+<code class="language-math math-inline">\mathbb{C}\setminus\Delta</code> three times: no two roots meet there, so the inverse function theorem
+gives each root as a function of <code class="language-math math-inline">z</code> nearby, and the roots stay bounded while <code class="language-math math-inline">z</code> does. Hence along a path <code class="language-math math-inline">\gamma</code>
+the ordered triple <code class="language-math math-inline">x</code> of roots moves along a path <code class="language-math math-inline">\Gamma</code> of configurations, and homotopic paths
+give homotopic motions. If <code class="language-math math-inline">\gamma</code> is a loop, <code class="language-math math-inline">\Gamma</code> ends at <code class="language-math math-inline">x \circ \pi</code> for a permutation <code class="language-math math-inline">\pi</code>.
+Put <code class="language-math math-inline">\Theta(\gamma) = P(\pi)\,T(\Gamma)</code>, with <code class="language-math math-inline">T</code> the parallel transport. It depends only on the class of
+<code class="language-math math-inline">\gamma</code> because the connection is <a href="../../../../../en/meqou-standard-model/#prop:kz-flat-every-n">flat</a>.</p>
+<p>It is multiplicative because relabelling the points relabels the connection:
+<code class="language-math math-inline">T(\Gamma\circ\pi) = P(\pi)^{-1}T(\Gamma)P(\pi)</code>. On a straight segment both sides solve the same linear
+equation, and every path is homotopic to a chain of segments. So <code class="language-math math-inline">\Theta</code> is the monodromy
+representation of the pulled-back bundle.</p>
+<p><strong>Step 2: every motion is a braid.</strong> The half turns of neighbouring points, together with the relabellings,
+generate all motions of three points up to homotopy. This is Artin's theorem. So there is a braid <code class="language-math math-inline">b</code>
+with permutation <code class="language-math math-inline">\pi</code> such that <code class="language-math math-inline">\Theta(\gamma) = g\,\theta(b)\,g^{-1}</code>. Here <code class="language-math math-inline">\theta</code> is the representation
+of <code class="language-math math-inline">B_3</code> with <code class="language-math math-inline">\sigma_j</code> acting as the half turn, and <code class="language-math math-inline">g</code> is the transport from a fixed base
+configuration to <code class="language-math math-inline">x</code>, the same for all loops. Each half turn satisfies <code class="language-math math-inline">(\theta(\sigma_j) - q)(\theta(\sigma_j)+q^{-1}) = 0</code>:
+near the meeting of the two points only the term <code class="language-math math-inline">2\kappa P_{ij}\,d\log(X_i - X_j)</code> is singular, and it
+gives <code class="language-math math-inline">P e^{2\pi i \kappa P}</code> up to conjugation, with <code class="language-math math-inline">P = P_{ij}</code>. This is <code class="language-math math-inline">q</code> where <code class="language-math math-inline">P = 1</code> and <code class="language-math math-inline">-q^{-1}</code> where <code class="language-math math-inline">P = -1</code>.
+(The conjugation is clear when <code class="language-math math-inline">4\kappa</code> is not a nonzero integer, and here <code class="language-math math-inline">\kappa</code> is imaginary. The quadratic
+relation then holds for every complex <code class="language-math math-inline">\kappa</code>, since both sides are analytic in <code class="language-math math-inline">\kappa</code>.) So <code class="language-math math-inline">\theta</code> factors
+through <code class="language-math math-inline">H_3(q)</code>.</p>
+<p><strong>Step 3: the braid is unique.</strong> The braid <code class="language-math math-inline">b</code> is the same for all <code class="language-math math-inline">\kappa</code>. For <code class="language-math math-inline">q > 1</code> the representation
+<code class="language-math math-inline">\theta</code> is equivalent to the action of <code class="language-math math-inline">B_3</code> on <code class="language-math math-inline">(\mathbb{C}^2)^{\otimes 3}</code> by the <code class="language-math math-inline">R</code>-matrix, by the
+<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:drinfeld-kohno-theorem">theorem of Drinfeld and Kohno</a>. Take <code class="language-math math-inline">q</code>
+transcendental. Then a braid that acts trivially is trivial. Indeed <code class="language-math math-inline">e_1 \otimes e_1 \otimes e_1</code> is multiplied by
+<code class="language-math math-inline">q</code> at each crossing and by <code class="language-math math-inline">q^{-1}</code> at each inverse crossing, so the exponent sum is <code class="language-math math-inline">0</code>. The braid also acts
+trivially on the two-dimensional block, and <a href="../../../../../en/meqou-foundations/index.html#prop:hecke-braid-three-faithful">these two facts</a>
+leave only the identity. So for this <code class="language-math math-inline">q</code> the map <code class="language-math math-inline">\theta</code> is injective, while
+<code class="language-math math-inline">\theta(b) = g^{-1}\Theta(\gamma)g</code> is multiplicative in <code class="language-math math-inline">\gamma</code>. Hence <code class="language-math math-inline">b</code> depends only on <code class="language-math math-inline">\gamma</code>, and
+<code class="language-math math-inline">\gamma \mapsto b</code> is a homomorphism <code class="language-math math-inline">\beta\colon \pi_1(\mathbb{C}\setminus\Delta) \to B_3</code>. For every <code class="language-math math-inline">\kappa</code> we get
+<code class="language-math math-inline">\Theta = g\,(\theta\circ\beta)\,g^{-1}</code>, which is item 1.</p>
+<p><strong>Step 4: the small loop is a half turn.</strong> Let <code class="language-math math-inline">\Delta</code> vanish at <code class="language-math math-inline">z_0</code>. Two roots meet there at a point
+<code class="language-math math-inline">x_0</code>, with <code class="language-math math-inline">\partial_X P = 0</code>, while <code class="language-math math-inline">\partial_X^2 P \neq 0</code> and <code class="language-math math-inline">\partial_z P \ne 0</code>. Put <code class="language-math math-inline">z = z_0 + w^2</code> and
+<code class="language-math math-inline">X = x_0 + wy</code>. Then <code class="language-math math-inline">P(X,z) = w^2F(w,y)</code> for a polynomial <code class="language-math math-inline">F</code> with</p>
+<pre><code class="language-math math-display">  F(0,y) = \tfrac12\partial_X^2P\; y^2 + \partial_z P .</code></pre>
+<p>This has a simple root <code class="language-math math-inline">y_0 \neq 0</code>, and the implicit function theorem continues it to a root <code class="language-math math-inline">y(w)</code> of
+<code class="language-math math-inline">F(w, \cdot)</code>. So the two roots that meet are <code class="language-math math-inline">x_0 + w\,y(w)</code> and <code class="language-math math-inline">x_0 - w\,y(-w)</code>. When <code class="language-math math-inline">z</code> runs once
+around <code class="language-math math-inline">z_0</code>, <code class="language-math math-inline">w</code> runs through a half circle from <code class="language-math math-inline">w</code> to <code class="language-math math-inline">-w</code>, and the two formulas change places. The
+difference of the two roots is <code class="language-math math-inline">w\,(y(w) + y(-w))</code>, and its second factor stays close to <code class="language-math math-inline">2y_0</code>, so the
+difference makes a half turn. The third root stays away.</p>
+<p>To see that this motion is the standard half turn, describe a configuration by the midpoint <code class="language-math math-inline">m</code> of the two
+points, and by numbers <code class="language-math math-inline">v, u</code> with third point <code class="language-math math-inline">m + e^{v}</code> and difference of the two points <code class="language-math math-inline">e^{v+u}</code>. The
+configurations with <code class="language-math math-inline">\operatorname{Re} u &#x3C; \ln 2</code> are allowed, and these <code class="language-math math-inline">(m, v, u)</code> form a convex set, so two paths with the same ends are homotopic. The motion
+adds <code class="language-math math-inline">\pi i</code> to the last coordinate, as the half turn does. So a path from the base point to <code class="language-math math-inline">z_0</code>, the small circle, and the way back
+act by <code class="language-math math-inline">h\,\theta(\sigma_1)\,h^{-1}</code>. Here <code class="language-math math-inline">h</code> is the transport along a motion from the base configuration to <code class="language-math math-inline">x</code>, with a
+relabelling. So <code class="language-math math-inline">g^{-1}h</code> belongs to a motion that brings the base configuration back as a set, and by Step 2 it is
+<code class="language-math math-inline">\theta(b')</code> for a braid <code class="language-math math-inline">b'</code>. Hence the braid <code class="language-math math-inline">\beta</code> of this loop has <code class="language-math math-inline">\theta(\beta) = \theta(b'\sigma_1 b'^{-1})</code>. Since
+<code class="language-math math-inline">\theta</code> is injective for the <code class="language-math math-inline">q</code> of Step 3, <code class="language-math math-inline">\beta = b'\sigma_1b'^{-1}</code> in <code class="language-math math-inline">B_3</code>. This gives item 2.</p>
+<p><strong>Step 5: the value at <code class="language-math math-inline">q = 1</code>.</strong> Here <code class="language-math math-inline">\kappa = 0</code>, the connection is <code class="language-math math-inline">d</code>, and every transport is the
+identity. Then <code class="language-math math-inline">\Theta(\gamma) = P(\pi)</code>, and for the small loop <code class="language-math math-inline">\pi</code> is the exchange <code class="language-math math-inline">(i\,j)</code> of the two roots that
+meet at <code class="language-math math-inline">z_0</code>: on the circle of radius <code class="language-math math-inline">\varepsilon^2</code> their distance is at most <code class="language-math math-inline">C\varepsilon</code>.
+This is item 3.</p>
+<p><strong>What is formal.</strong> All five steps are proved in Lean, with the flatness of the connection and with the part of
+Artin's theorem that is used, that the half turns generate the motions. In the Lean theorem <code class="language-math math-inline">\beta</code> has the
+permutation of the roots, and <code class="language-math math-inline">\theta\circ\beta</code> is, up to the fixed conjugation, the transport along the motion of the
+roots for every <code class="language-math math-inline">\kappa</code>. The Lean statement is for any representation of the symmetric group <code class="language-math math-inline">S_3</code> in a complete normed algebra
+and for every complex <code class="language-math math-inline">\kappa</code>. That the monodromy of this connection on three points factors through the Hecke
+algebra is due to Kohno <span class="cite" data-keys="kohno1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kohno1987/">Kohno 1987</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-monodromy-step-two</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Around a branch point two roots make a half turn</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-hecke-monodromy-step-two</li><li>papers/meqou-standard-model/blocks/prop-kz-flat-every-n</li><li>papers/meqou-geometry-and-mass/blocks/prop-drinfeld-kohno-theorem</li><li>papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful</li></ul></dd>
+<dt>cites</dt><dd>references/kohno1987</dd>
+<dt>text</dt><dd>hecke-monodromy-step-two-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

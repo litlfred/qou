@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/ericson1973",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Pionic field and renormalization of the axial coupling constant in nuclei",
+  "dcterms:creator": [
+    "Ericson, M.",
+    "Figureau, A.",
+    "Thévenet, C."
+  ],
+  "dcterms:issued": "1973",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "45",
+  "bibo:issue": "1",
+  "bibo:pages": "19-22",
+  "bibo:doi": "10.1016/0370-2693(73)90242-6"
+}

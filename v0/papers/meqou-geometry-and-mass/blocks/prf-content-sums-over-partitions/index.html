@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:content-sums-over-partitions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-content-sums-over-partitions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:content-sums-over-partitions",
+  "kind": "proof",
+  "title": "Proof: Sums of contents over all partitions of a number",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions",
+    "papers/meqou-geometry-and-mass/blocks/lem-piece-a-hook-content-identity"
+  ],
+  "cites": [
+    "references/frobenius-schur1906",
+    "references/jucys1974"
+  ],
+  "leanRef": "qou:QOU.Mass.JMClassSums.jm_class_sums",
+  "text": "content-sums-over-partitions-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-content-sums-over-partitions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:content-sums-over-partitions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-content-sums-over-partitions</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:content-sums-over-partitions">en/meqou-geometry-and-mass/#prf:content-sums-over-partitions</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Sums of contents over all partitions of a number.</strong> The idea is to count square roots of permutations. By a theorem of Frobenius and Schur <span class="cite" data-keys="frobenius-schur1906">[<a href="../../../../../en/folio-assistant-core/bibliography/references/frobenius-schur1906/">Frobenius and Schur 1906</a>]</span>, and since all irreducible representations of the symmetric group <code class="language-math math-inline">S_n</code> are real,</p>
+<pre><code class="language-math math-display">  \sum_\lambda\chi^\lambda(g) = \#\{h \in S_n : h^2 = g\} .</code></pre>
+<p>Call this number <code class="language-math math-inline">r(g)</code> and extend <code class="language-math math-inline">r</code> linearly to the group ring. Let <code class="language-math math-inline">J_i = \sum_{a&#x3C;i}(a\;i)</code> be the Jucys–Murphy elements. A symmetric polynomial in <code class="language-math math-inline">J_1, \dots, J_n</code> acts on the representation of <code class="language-math math-inline">\lambda</code> as the same polynomial in the contents <span class="cite" data-keys="jucys1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jucys1974/">Jucys 1974</a>]</span>. So</p>
+<pre><code class="language-math math-display">  \sum_\lambda f^\lambda\,p_k(\lambda) = r\Bigl(\sum_iJ_i^k\Bigr),</code></pre>
+<p>and in the same way for the products. It remains to write each element as a sum of permutations.</p>
+<p><em>Square roots.</em> A root of <code class="language-math math-inline">g</code> commutes with <code class="language-math math-inline">g</code>, so it preserves the set of fixed points. It acts on the fixed points of <code class="language-math math-inline">g</code> by an involution, or the identity, and on the other points by a root of the rest. A <code class="language-math math-inline">3</code>-cycle and a <code class="language-math math-inline">5</code>-cycle have one root on their points. Two disjoint transpositions have two, both <code class="language-math math-inline">4</code>-cycles. Two disjoint <code class="language-math math-inline">3</code>-cycles have four: the product of the two roots, and three <code class="language-math math-inline">6</code>-cycles. So</p>
+<pre><code class="language-math math-display">  r(1) = I(n), \quad r(3) = I(n-3), \quad r(2^2) = 2I(n-4), \quad r(5) = I(n-5), \quad r(3^2) = 4I(n-6),</code></pre>
+<p>where the argument is the cycle type. In <code class="language-math math-inline">S_n</code> there are <code class="language-math math-inline">\frac13n^{\underline3}</code> permutations of type <code class="language-math math-inline">3</code>, <code class="language-math math-inline">\frac18n^{\underline4}</code> of type <code class="language-math math-inline">2^2</code> and <code class="language-math math-inline">\frac15n^{\underline5}</code> of type <code class="language-math math-inline">5</code>.</p>
+<p><em>The sum with <code class="language-math math-inline">f^\lambda</code></em> is <code class="language-math math-inline">r(1)</code>.</p>
+<p><em>The sum with <code class="language-math math-inline">p_2</code>.</em> We have <code class="language-math math-inline">J_i^2 = (i - 1) + \sum_{a\ne b}(a\;i)(b\;i)</code>, and each product is a <code class="language-math math-inline">3</code>-cycle with largest letter <code class="language-math math-inline">i</code>. Every <code class="language-math math-inline">3</code>-cycle occurs once. So</p>
+<pre><code class="language-math math-display">  \sum_iJ_i^2 = \tfrac12n^{\underline2} + C, \qquad C = \text{the sum of all \(3\)-cycles}.</code></pre>
+<p><em>The sum with <code class="language-math math-inline">p_1^2</code>.</em> Here <code class="language-math math-inline">\sum_iJ_i</code> is the sum of all transpositions. In its square the identity occurs <code class="language-math math-inline">\frac12n^{\underline2}</code> times, each <code class="language-math math-inline">3</code>-cycle three times, and each permutation of type <code class="language-math math-inline">2^2</code> twice. This gives <code class="language-math math-inline">n^{\underline3}I(n-3)</code> and <code class="language-math math-inline">2\cdot\frac18n^{\underline4}\cdot2I(n-4)</code>.</p>
+<p><em>The sum with <code class="language-math math-inline">p_4</code>.</em> Put <code class="language-math math-inline">m = i - 1</code> and expand <code class="language-math math-inline">J_i^4</code> into words <code class="language-math math-inline">(a\;i)(b\;i)(c\;i)(d\;i)</code> with <code class="language-math math-inline">a, b, c, d &#x3C; i</code>.</p>
+<ul>
+<li>The identity comes from the words <code class="language-math math-inline">aabb</code> and <code class="language-math math-inline">abba</code>, with <code class="language-math math-inline">a = b</code> allowed. There are <code class="language-math math-inline">2m^2 - m</code> of them.</li>
+<li>A <code class="language-math math-inline">3</code>-cycle comes from three kinds of words. Words with two equal neighbours whose product is not the identity: <code class="language-math math-inline">m(m-1)(3m-2)</code>. Words <code class="language-math math-inline">abab</code>: <code class="language-math math-inline">m(m-1)</code>. Words <code class="language-math math-inline">abca</code> with different <code class="language-math math-inline">a, b, c</code>: <code class="language-math math-inline">m(m-1)(m-2)</code>. Together these are <code class="language-math math-inline">m(m-1)(4m-3)</code>.</li>
+<li>Type <code class="language-math math-inline">2^2</code> comes from the words <code class="language-math math-inline">abac</code> and <code class="language-math math-inline">abcb</code> with different <code class="language-math math-inline">a, b, c</code>: <code class="language-math math-inline">2m(m-1)(m-2)</code>.</li>
+<li>A <code class="language-math math-inline">5</code>-cycle comes from the words with four different letters: <code class="language-math math-inline">m^{\underline4}</code>.</li>
+</ul>
+<p>Summation over <code class="language-math math-inline">m = 0, \dots, n - 1</code> gives</p>
+<pre><code class="language-math math-display">  \tfrac16n^{\underline2}(4n - 5), \qquad \tfrac13n^{\underline3}(3n - 4), \qquad \tfrac12n^{\underline4}, \qquad \tfrac15n^{\underline5} .</code></pre>
+<p>Multiply by <code class="language-math math-inline">r</code> of the four types.</p>
+<p><em>The sum with <code class="language-math math-inline">p_2^2</code>.</em> Put <code class="language-math math-inline">u = \frac12n^{\underline2}</code>. Then <code class="language-math math-inline">(u + C)^2 = u^2 + 2uC + C^2</code>. Count the ordered pairs of <code class="language-math math-inline">3</code>-cycles by the number of letters that they share.</p>
+<ul>
+<li>Three letters: <code class="language-math math-inline">\frac13n^{\underline3}</code> pairs of inverse cycles, with product <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">\frac13n^{\underline3}</code> pairs of equal cycles, with a <code class="language-math math-inline">3</code>-cycle as product.</li>
+<li>Two letters: <code class="language-math math-inline">2n^{\underline4}</code> pairs. In the alternating group on the four letters, half of the products are <code class="language-math math-inline">3</code>-cycles and half are of type <code class="language-math math-inline">2^2</code>.</li>
+<li>One letter: <code class="language-math math-inline">n^{\underline5}</code> pairs, and the product is a <code class="language-math math-inline">5</code>-cycle.</li>
+<li>No letter: <code class="language-math math-inline">\frac19n^{\underline6}</code> pairs, and the product has type <code class="language-math math-inline">3^2</code>.</li>
+</ul>
+<p>So the identity occurs <code class="language-math math-inline">u^2 + \frac13n^{\underline3} = \frac1{12}n^{\underline2}(3n^2 + n - 8)</code> times. The <code class="language-math math-inline">3</code>-cycles contribute</p>
+<pre><code class="language-math math-display">  \tfrac13n^{\underline3}\bigl(2u + 1 + 3(n - 3)\bigr) = \tfrac13n^{\underline3}(n^2 + 2n - 8) = \tfrac13n^{\underline3}(n - 2)(n + 4) .</code></pre>
+<p>Type <code class="language-math math-inline">2^2</code> contributes <code class="language-math math-inline">n^{\underline4}\cdot2I(n-4)</code>, type <code class="language-math math-inline">5</code> contributes <code class="language-math math-inline">n^{\underline5}I(n-5)</code>, and type <code class="language-math math-inline">3^2</code> contributes <code class="language-math math-inline">\frac19n^{\underline6}\cdot4I(n-6)</code>.</p>
+<p><em>The expansion near <code class="language-math math-inline">q = 1</code>.</em> From <code class="language-math math-inline">[m]_q = m\bigl(1 + \frac{\hbar^2}6(m^2 - 1) + O(\hbar^4)\bigr)</code> and <code class="language-math math-inline">\dim_q(\lambda) = [n]_q!/\prod[h]_q</code> we get</p>
+<pre><code class="language-math math-display">  \dim_q(\lambda) = f^\lambda\Bigl(1 + \tfrac{\hbar^2}6\Bigl(\sum_{m=1}^nm^2 - \sum_\square h(\square)^2\Bigr) + O(\hbar^4)\Bigr) .</code></pre>
+<p>We use <a href="../../../../../en/meqou-geometry-and-mass/#lem:piece-a-hook-content-identity">the identity</a> <code class="language-math math-inline">\sum_\square h(\square)^2 = n^2 + \sum_\square c(\square)^2</code>. Since <code class="language-math math-inline">\sum_{m\le n}m^2 - n^2 - \frac12n^{\underline2} = \frac13n^{\underline3}</code>, the second sum gives the formula.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/content-sums-over-partitions-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/content-sums-over-partitions-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:content-sums-over-partitions</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Sums of contents over all partitions of a number</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions</li><li>papers/meqou-geometry-and-mass/blocks/lem-piece-a-hook-content-identity</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/frobenius-schur1906</li><li>references/jucys1974</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.JMClassSums.jm_class_sums</dd>
+<dt>text</dt><dd>content-sums-over-partitions-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

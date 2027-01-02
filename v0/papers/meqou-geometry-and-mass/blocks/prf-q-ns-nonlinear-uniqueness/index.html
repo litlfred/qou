@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-ns-nonlinear-uniqueness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-ns-nonlinear-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-ns-nonlinear-uniqueness",
+  "kind": "proof",
+  "title": "Proof of the enstrophy bound and of uniqueness",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-ns-nonlinear-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-fourier-model-spectral-sobolev"
+  ],
+  "text": "p1-nonlinear-uniqueness-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-q-ns-nonlinear-uniqueness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-ns-nonlinear-uniqueness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-q-ns-nonlinear-uniqueness</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:q-ns-nonlinear-uniqueness">en/meqou-geometry-and-mass/#prf:q-ns-nonlinear-uniqueness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the enstrophy bound and of uniqueness.</strong> The advection is a convolution, so its size is controlled by the sum of the absolute values of the modes of <code class="language-math math-inline">v</code>. That sum is where the Sobolev norm enters. After that, the energy inequality supplies an integrable bound on the enstrophy, and Gronwall's inequality does the rest.</p>
+<p><em>Item 1.</em> Since <code class="language-math math-inline">|c_{m,k}| \le |w_k|</code>, the mode <code class="language-math math-inline">B(v,v)_m</code> is at most <code class="language-math math-inline">\sum_k |w_k v_k|\,|v_{m-k}|</code>. Young's inequality for convolutions gives</p>
+<pre><code class="language-math math-display">  \sum_m B(v,v)_m^2 \le \Bigl( \sum_k |v_k| \Bigr)^2 \Omega .</code></pre>
+<p>Write <code class="language-math math-inline">|v_k| = (1 + w_k^2)^{-1/2} \cdot (1 + w_k^2)^{1/2} |v_k|</code> and apply Cauchy--Schwarz: <code class="language-math math-inline">\bigl( \sum_k |v_k| \bigr)^2 \le S_F\,(E + \Omega)</code>.</p>
+<p><em>Item 2.</em> Differentiate the energy. The advection does no work, so <code class="language-math math-inline">E' = -2\nu\,\Omega</code>. In particular <code class="language-math math-inline">E</code> decreases, and the integral of <code class="language-math math-inline">\Omega</code> over any time interval is at most <code class="language-math math-inline">E(0)/2\nu</code>.</p>
+<p>Differentiate the enstrophy: <code class="language-math math-inline">\Omega' = -2 \sum_m w_m^2 v_m B(v,v)_m - 2\nu \sum_m (w_m^2 v_m)^2</code>. The elementary inequality <code class="language-math math-inline">2|xy| \le 2\nu x^2 + y^2/2\nu</code> absorbs the factor <code class="language-math math-inline">w_m^2 v_m</code> into the viscous term and leaves <code class="language-math math-inline">\tfrac{1}{2\nu} \sum_m B(v,v)_m^2</code>. By item 1,</p>
+<pre><code class="language-math math-display">  \Omega' \le \frac{S}{2\nu}\,(E + \Omega)\,\Omega .</code></pre>
+<p>This is a linear inequality for <code class="language-math math-inline">\Omega</code> whose coefficient has a known integral. The function <code class="language-math math-inline">g(t) = \frac{S E(0)}{2\nu}\, t - \frac{S}{4\nu^2}\, E(t)</code> has <code class="language-math math-inline">g' \ge \frac{S}{2\nu}(E + \Omega)</code>, because <code class="language-math math-inline">-E' = 2\nu\,\Omega</code>. So <code class="language-math math-inline">\Omega\, e^{-g}</code> decreases, and over a time <code class="language-math math-inline">t</code></p>
+<pre><code class="language-math math-display">  \Omega(t) \le \Omega(0) \exp\Bigl( \frac{S E(0)\,t}{2\nu} + \frac{S E(0)}{4\nu^2} \Bigr).</code></pre>
+<p>This bound still grows with <code class="language-math math-inline">t</code>. To remove the growth, restart the clock. For <code class="language-math math-inline">t \ge 1</code> consider the window <code class="language-math math-inline">[t-1, t]</code>. The energy falls by at most <code class="language-math math-inline">E(0)</code> there, so by the mean value theorem there is a time <code class="language-math math-inline">r</code> in the window with <code class="language-math math-inline">2\nu\,\Omega(r) \le E(0)</code>. Apply the last bound from <code class="language-math math-inline">r</code> to <code class="language-math math-inline">t</code>, a time at most <code class="language-math math-inline">1</code>. For <code class="language-math math-inline">t \le 1</code> start at <code class="language-math math-inline">0</code>. Both cases give the stated bound.</p>
+<p><em>Item 3.</em> Let <code class="language-math math-inline">z = u - v</code> and <code class="language-math math-inline">Z = \sum_k z_k^2</code>. Since <code class="language-math math-inline">B</code> is bilinear, <code class="language-math math-inline">B(u,u) - B(v,v) = B(u,z) + B(z,v)</code>. The first term is bounded as in item 1 by <code class="language-math math-inline">S_F\,\Omega_u\,(Z + \Omega_z)</code> and the second by <code class="language-math math-inline">S_F\,(E_v + \Omega_v)\,\Omega_z</code>, where the subscript names the velocity. Pair both with <code class="language-math math-inline">2z</code> and absorb each factor <code class="language-math math-inline">\Omega_z</code> into the viscous term <code class="language-math math-inline">2\nu\,\Omega_z</code>. What is left is</p>
+<pre><code class="language-math math-display">  Z' \le \Bigl( \nu + \frac{S_F}{\nu}\,(\Omega_u + E_v + \Omega_v) \Bigr) Z .</code></pre>
+<p>The energy <code class="language-math math-inline">E_v</code> decreases, so by item 2 the bracket is bounded by a constant <code class="language-math math-inline">K</code> for all time. So <code class="language-math math-inline">Z(t) \le Z(0)\,e^{Kt} = 0</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-ns-nonlinear-uniqueness</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the enstrophy bound and of uniqueness</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-q-ns-nonlinear-uniqueness</li><li>papers/meqou-geometry-and-mass/blocks/def-q-fourier-model</li><li>papers/meqou-geometry-and-mass/blocks/prop-q-fourier-model-spectral-sobolev</li></ul></dd>
+<dt>text</dt><dd>p1-nonlinear-uniqueness-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

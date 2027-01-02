@@ -25,9 +25,9 @@
   "title": "Proof of the terms of many bodies",
   "uses": [
     "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
-    "papers/meqou-standard-model/blocks/def-cell-term",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-connected",
+    "papers/meqou-foundations/blocks/def-cell-term",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-exhaustive",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-connected",
     "papers/meqou-annexes/blocks/prop-sm-pair-terms"
   ],
   "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_of_many_bodies",
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:sm-many-body-terms">en/meqou-annexes/#prf:sm-many-body-terms</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the terms of many bodies.</strong> The idea is that the terms are the differences one is forced to take. The value on one body gives the one-body terms. What a pair has beyond its two members is the pair term, and so on upwards.</p>
-<p><em>Item 1.</em> For each sector separately, <a href="../../../../../en/meqou-standard-model/index.html#thm:cell-expansion-exhaustive">the cell expansion</a> says that <code class="language-math math-inline">O_s(X)</code> is the sum of its cell terms over all clusters in <code class="language-math math-inline">X</code>, and that no other family of terms has this property for every <code class="language-math math-inline">X</code>. This is Möbius inversion on finite sets, and it gives the last claim. Since <code class="language-math math-inline">O_s</code> is separable for its own relation, <a href="../../../../../en/meqou-standard-model/index.html#thm:cell-expansion-connected">its cell terms vanish on clusters that are not connected</a>. Dropping those clusters and adding up over the sectors gives the formula.</p>
+<p><em>Item 1.</em> For each sector separately, <a href="../../../../../en/meqou-foundations/index.html#thm:cell-expansion-exhaustive">the cell expansion</a> says that <code class="language-math math-inline">O_s(X)</code> is the sum of its cell terms over all clusters in <code class="language-math math-inline">X</code>, and that no other family of terms has this property for every <code class="language-math math-inline">X</code>. This is Möbius inversion on finite sets, and it gives the last claim. Since <code class="language-math math-inline">O_s</code> is separable for its own relation, <a href="../../../../../en/meqou-foundations/index.html#thm:cell-expansion-connected">its cell terms vanish on clusters that are not connected</a>. Dropping those clusters and adding up over the sectors gives the formula.</p>
 <p><em>Item 2.</em> Expand the square into ordered pairs, <code class="language-math math-inline">O(X) = \sum_{(i,j) \in X \times X} y_i y_j</code>. Group the pairs by the set <code class="language-math math-inline">\{i, j\}</code> they form. Then <code class="language-math math-inline">O(X)</code> is a sum over clusters <code class="language-math math-inline">S \subseteq X</code> of the pairs with <code class="language-math math-inline">\{i, j\} = S</code>. By the uniqueness in the cell expansion these group sums are the cell terms. For <code class="language-math math-inline">S = \{i, j\}</code> with <code class="language-math math-inline">i \ne j</code> there are two ordered pairs, <code class="language-math math-inline">(i, j)</code> and <code class="language-math math-inline">(j, i)</code>, which give <code class="language-math math-inline">2 y_i y_j</code>. A set <code class="language-math math-inline">\{i, j\}</code> has at most two elements, so no pair belongs to a cluster of three or more bodies, and the term there is an empty sum.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
@@ -80,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:sm-many-body-terms</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the terms of many bodies</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-sm-many-body-terms</li><li>papers/meqou-standard-model/blocks/def-cell-term</li><li>papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive</li><li>papers/meqou-standard-model/blocks/thm-cell-expansion-connected</li><li>papers/meqou-annexes/blocks/prop-sm-pair-terms</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-sm-many-body-terms</li><li>papers/meqou-foundations/blocks/def-cell-term</li><li>papers/meqou-foundations/blocks/thm-cell-expansion-exhaustive</li><li>papers/meqou-foundations/blocks/thm-cell-expansion-connected</li><li>papers/meqou-annexes/blocks/prop-sm-pair-terms</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.TermAddresses.terms_of_many_bodies</dd>
 <dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>sm-many-body-terms-proof.md</dd>

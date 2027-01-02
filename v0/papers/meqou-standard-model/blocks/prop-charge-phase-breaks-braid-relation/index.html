@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:charge-phase-breaks-braid-relation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-charge-phase-breaks-braid-relation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:charge-phase-breaks-braid-relation",
+  "kind": "proposition",
+  "title": "A charge phase on the strands breaks the braid relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-jimbo-braiding-commutes-with-coproducts"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-charge-phase-breaks-braid-relation"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "coulomb",
+    "yang-baxter",
+    "braiding",
+    "quark-charge"
+  ],
+  "leanRef": "qou:QOU.QBeta.ChargePhaseYangBaxterObstruction.ybe_forces",
+  "text": "charge-phase-breaks-braid-relation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-charge-phase-breaks-braid-relation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:charge-phase-breaks-braid-relation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-charge-phase-breaks-braid-relation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:charge-phase-breaks-braid-relation">en/meqou-standard-model/#prop:charge-phase-breaks-braid-relation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A charge phase on the strands breaks the braid relation.</strong> <em>Let <code class="language-math math-inline">K</code> be a commutative ring without zero divisors, <code class="language-math math-inline">q \in K</code> a unit with <code class="language-math math-inline">q^2 \ne 1</code>, and <code class="language-math math-inline">h = q - q^{-1}</code>. Let <code class="language-math math-inline">V</code> have the basis <code class="language-math math-inline">u, d</code>. For <code class="language-math math-inline">a, b, c \in K</code> with <code class="language-math math-inline">b \ne 0</code> let <code class="language-math math-inline">R'</code> act on <code class="language-math math-inline">V \otimes V</code> by</em></p>
+<pre><code class="language-math math-display">  uu \mapsto qa\,uu, \qquad ud \mapsto b\,du, \qquad du \mapsto b\,ud + hb\,du, \qquad dd \mapsto qc\,dd .</code></pre>
+<p><em>If <code class="language-math math-inline">R'_1R'_2R'_1 = R'_2R'_1R'_2</code> on <code class="language-math math-inline">V^{\otimes 3}</code>, where <code class="language-math math-inline">R'_1</code> acts on the first two factors and <code class="language-math math-inline">R'_2</code> on the last two, then</em></p>
+<pre><code class="language-math math-display">  a = b \qquad\text{or}\qquad aq^2 = -b .</code></pre>
+<p>For <code class="language-math math-inline">a = b = c = 1</code> this is the braiding <code class="language-math math-inline">\check R</code> of <a href="../../../../../en/meqou-foundations/index.html#prop:jimbo-braiding-commutes-with-coproducts">quantum <code class="language-math math-inline">\mathfrak{sl}_2</code></a>. In general <code class="language-math math-inline">R'</code> is <code class="language-math math-inline">\check R</code> after a diagonal factor <code class="language-math math-inline">a</code> on <code class="language-math math-inline">uu</code>, <code class="language-math math-inline">b</code> on <code class="language-math math-inline">ud</code> and <code class="language-math math-inline">du</code>, and <code class="language-math math-inline">c</code> on <code class="language-math math-inline">dd</code>. This is the most general diagonal factor that does not depend on the order of the two strands.</p>
+<p><em>Reading.</em> Let the factor be a Coulomb phase <code class="language-math math-inline">t^{9QQ'}</code> with the quark charges <code class="language-math math-inline">Q_u = \tfrac23</code> and <code class="language-math math-inline">Q_d = -\tfrac13</code>. Then <code class="language-math math-inline">a = t^4</code>, <code class="language-math math-inline">b = t^{-2}</code> and <code class="language-math math-inline">c = t</code>. For real <code class="language-math math-inline">q > 1</code> and real <code class="language-math math-inline">t > 0</code> the second case is impossible, because both sides would have different signs. The first case is <code class="language-math math-inline">t^6 = 1</code>, so <code class="language-math math-inline">t = 1</code> and the coupling is zero. If <code class="language-math math-inline">t</code> is a complex number with <code class="language-math math-inline">|t| = 1</code> and <code class="language-math math-inline">q > 1</code> is real, the second case is impossible too, because <code class="language-math math-inline">|aq^2| > |b|</code>. Then <code class="language-math math-inline">t^6 = 1</code>, and only six phases <code class="language-math math-inline">t</code> are left.</p>
+<p>The reason is the term <code class="language-math math-inline">hb\,du</code>, in which the two strands keep their order. For two strands with different charges a pure exchange, without this term, would allow any phase. So a Coulomb coupling with a continuous value cannot be a phase of the crossings that depends only on the two charges, as long as <code class="language-math math-inline">h \neq 0</code>. It has to enter in another way, for example as an energy that is added.</p>
+<p><em>The converse.</em> The coefficient of <code class="language-math math-inline">ddu</code> in the image of <code class="language-math math-inline">ddu</code> gives in the same way <code class="language-math math-inline">c = b</code> or <code class="language-math math-inline">cq^2 = -b</code>. If both conditions hold, all entries of <code class="language-math math-inline">R'_1R'_2R'_1 - R'_2R'_1R'_2</code> are zero. So for <code class="language-math math-inline">b \ne 0</code> these four cases are exactly the ones in which the braid relation holds.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/charge-phase-breaks-braid-relation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/charge-phase-breaks-braid-relation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:charge-phase-breaks-braid-relation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A charge phase on the strands breaks the braid relation</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-jimbo-braiding-commutes-with-coproducts</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-charge-phase-breaks-braid-relation</dd>
+<dt>cites</dt><dd>references/jimbo1986</dd>
+<dt>tags</dt><dd><ul><li>coulomb</li><li>yang-baxter</li><li>braiding</li><li>quark-charge</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.ChargePhaseYangBaxterObstruction.ybe_forces</dd>
+<dt>text</dt><dd>charge-phase-breaks-braid-relation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

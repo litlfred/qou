@@ -286,6 +286,23 @@
       &quot;reviewed_tree&quot;: &quot;d5562579d79d72b1fbf68c2e01c187b94997d242&quot;,
       &quot;evidence&quot;: &quot;Re-read statement, proof and jimbo_weight_trace_mirror_q. The Lean is stated on the weight (number of 1s minus number of 0s) and never names an isospin, so naming the weight 2I3 (up to sign) changes nothing it proves. Same matrices, same hypothesis (q a unit), same conclusion for every weight m.&quot;,
       &quot;notes&quot;: &quot;The reviewer also wrote the change: only the name of the label moved from T3 to the nuclear isospin I3.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f9026d36e688&quot;,
+        &quot;ts&quot;: &quot;122ee5b2f931&quot;,
+        &quot;lean&quot;: &quot;5ee179d2c1d6&quot;,
+        &quot;lean_statement&quot;: &quot;ccdce2151c85&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-one-rule-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0051539257484da55c98aeda517c7e0aeb0ac895&quot;,
+      &quot;evidence&quot;: &quot;Statement agrees: jimbo_weight_trace_mirror_q (q : Rˣ, any CommRing R, any A, m : ℤ, X ∈ Algebra.adjoin R (genE (q - q⁻¹) q A &#39;&#39; {i | i &lt; A - 1})) concludes &#39;LinearMap.trace R _ (op (wproj A m) * X) = LinearMap.trace R _ (op (wproj A (-m)) * X)&#39;, which is the .md&#39;s tr(P_m X) = tr(P_{-m} X) with rloc giving R(00)=q 00, R(11)=q 11, R(01)=10, R(10)=01+(q-q⁻¹)10 and wt = #true - #false; only hypothesis is q a unit, X = 1 admissible, no sorry in either Lean file. The proof .md explains the Lean route (flip-reverse F via rloc_flip/flipRevMat_mul_gen/flipRevMat_mul_wproj, Garside half twist delta_mul with cyc_shift and cyc_sq, jimboHecke_of for braid relation and invertibility, Y = Δ⁻¹F and the cyclic-trace chain of trace_weight_mirror). The one changed sentence (&#39;This proves strong charge symmetry (def:strong-charge-symmetric) for that reading&#39;) is consistent: the link target exists, that definition states the mirror property and itself says it holds for the plain weight-space trace, and the next sentence still excludes the production placement.&quot;,
+      &quot;notes&quot;: &quot;Read-only review (Lean not compiled, per task); statement .md changed in one sentence since the 14961d pass, proof .md and Lean statement unchanged. Advisory: the .ts status note of 2026-12-15 still names conj:strong-charge-symmetric (now def:, renamedFrom covers it).&quot;
     }
   ]
 }</pre></dd>

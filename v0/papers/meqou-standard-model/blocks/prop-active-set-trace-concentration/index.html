@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:active-set-trace-concentration</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-active-set-trace-concentration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:active-set-trace-concentration",
+  "kind": "proposition",
+  "title": "The trace of a braid on 3A strands is carried by the blocks with at most A rows",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-he4-two-row-dominance",
+    "papers/meqou-standard-model/blocks/def-two-row-stratum",
+    "papers/meqou-standard-model/blocks/def-atomic-braid"
+  ],
+  "tags": [
+    "active-set",
+    "trace-concentration",
+    "littlewood-richardson",
+    "kostka",
+    "wedderburn",
+    "he4"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ActiveSetTwoRows.trace_eq_sum_rows_le",
+  "text": "active-set-trace-concentration.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-active-set-trace-concentration/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:active-set-trace-concentration</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-active-set-trace-concentration</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:active-set-trace-concentration">en/meqou-standard-model/#prop:active-set-trace-concentration</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.22</span> <strong>The trace of a braid on 3A strands is carried by the blocks with at most A rows.</strong> Out of the many Wedderburn--Artin partitions of the <code class="language-math math-inline">3A</code>-strand Hecke algebra <code class="language-math math-inline">H_{3A}(q)</code>, the macroscopic Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> of the canonical atom braid concentrates on a small subset of "active" partitions. For <code class="language-math math-inline">^4\mathrm{He}</code> (<code class="language-math math-inline">A = 4</code>, <code class="language-math math-inline">12</code> strands) the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-two-row-stratum">two-row stratum</a> carries the whole trace: every Markov weight <code class="language-math math-inline">y_\lambda</code> with three or more rows vanishes, so the <code class="language-math math-inline">70</code> partitions of <code class="language-math math-inline">12</code> outside the stratum contribute exactly <code class="language-math math-inline">0</code>, the sign block <code class="language-math math-inline">(1^{12})</code> included (<a href="../../../../../en/meqou-standard-model/#prop:he4-two-row-dominance">two-row dominance</a>). At <code class="language-math math-inline">q_0</code> the largest signed shares of <code class="language-math math-inline">\mathrm{tr}_M</code> are <code class="language-math math-inline">(12)</code> at <code class="language-math math-inline">+85.4\%</code>, <code class="language-math math-inline">(9,3)</code> at <code class="language-math math-inline">+64.4\%</code>, <code class="language-math math-inline">(11,1)</code> at <code class="language-math math-inline">-40.9\%</code> and <code class="language-math math-inline">(8,4)</code> at <code class="language-math math-inline">-31.7\%</code>.</p>
+<p><strong>Bound on the active set.</strong>
+<em>Let <code class="language-math math-inline">A \ge 2</code>, let <code class="language-math math-inline">q</code> and all <code class="language-math math-inline">1 - q^m</code>, <code class="language-math math-inline">m \ne 0</code>, be units of a commutative ring, and let <code class="language-math math-inline">z = q^3/(q^2+1)</code>. For every element <code class="language-math math-inline">x</code> of <code class="language-math math-inline">H_{3A}(q)</code>, in particular for the image of every braid on <code class="language-math math-inline">3A</code> strands, the blocks with more than <code class="language-math math-inline">A</code> rows contribute <code class="language-math math-inline">0</code> to the Markov trace of <code class="language-math math-inline">x</code>:</em></p>
+<pre><code class="language-math math-display">  \mathrm{supp}\bigl(\mathrm{tr}_M\text{-active set}\bigr)
+  \;\subseteq\;
+  \bigl\{\, \lambda \vdash 3A \;:\; \ell(\lambda) \le A \,\bigr\}
+  \;=\;
+  \bigl\{\, \lambda \vdash 3A \;:\; K_{\lambda,\,(3^A)} > 0 \,\bigr\},</code></pre>
+<p><em>where <code class="language-math math-inline">K_{\lambda,\,(3^A)}</code> is the Kostka multiplicity of <code class="language-math math-inline">\lambda</code> in <code class="language-math math-inline">[3]^{\otimes A}</code> and <code class="language-math math-inline">\ell(\lambda)</code> is the number of rows.</em></p>
+<p><em>Proof.</em> At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the Markov weight of every diagram with more than two rows is <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">2 \le A</code>. For the equality of the two sets, a partition of <code class="language-math math-inline">3A</code> dominates <code class="language-math math-inline">(3^A)</code> exactly when it has at most <code class="language-math math-inline">A</code> parts, and <code class="language-math math-inline">K_{\lambda\mu} > 0</code> exactly when <code class="language-math math-inline">\lambda</code> dominates <code class="language-math math-inline">\mu</code>. <code class="language-math math-inline">\square</code></p>
+<p>The bound comes from the weights of the trace alone, and the trace satisfies the stronger bound <code class="language-math math-inline">\ell(\lambda) \le 2</code>. It does not use how the braid is built from nucleons. For <code class="language-math math-inline">A = 1</code> it fails, because the block <code class="language-math math-inline">(2,1)</code> has non-zero weight.</p>
+<p><strong>A reading, not used above.</strong> One may picture the braid of a nucleus as factoring through <code class="language-math math-inline">(H_3)^{\otimes A} \hookrightarrow H_{3A}</code>, with each nucleon in the one-row block <code class="language-math math-inline">[3]</code>. The Littlewood--Richardson support of <code class="language-math math-inline">[3]^{\otimes A}</code> is then the set on the right. That the braid factors in this way is not shown, and crossings between nucleons do not lie in <code class="language-math math-inline">(H_3)^{\otimes A}</code>.</p>
+<p><strong>The <code class="language-math math-inline">^4\mathrm{He}</code> (<code class="language-math math-inline">A = 4</code>) fusion computation</strong></p>
+<p>Direct enumeration of the Kostka multiplicities <code class="language-math math-inline">K_{\lambda,\,(3,3,3,3)}</code> gives the decomposition of <code class="language-math math-inline">[3]^{\otimes 4}</code>: the two-row components are</p>
+<pre><code class="language-math math-display">  [12] \,\oplus\, 3\,[11,1] \,\oplus\, 6\,[10,2] \,\oplus\, 10\,[9,3]
+  \,\oplus\, 11\,[8,4] \,\oplus\, 9\,[7,5] \,\oplus\, 4\,[6,6],</code></pre>
+<p>together with the three-row rectangle <code class="language-math math-inline">[4,4,4]</code> (multiplicity <code class="language-math math-inline">1</code>) and <code class="language-math math-inline">26</code> further components with three or four rows, for <code class="language-math math-inline">34</code> non-vanishing components in total. The remaining <code class="language-math math-inline">43</code> partitions of <code class="language-math math-inline">12</code> — exactly those with five or more rows — have Kostka multiplicity <code class="language-math math-inline">0</code> and lie outside the fusion support.</p>
+<p>Comparison with the observed fingerprint:</p>
+<ol>
+<li><strong>Support exclusion.</strong> Every partition with <code class="language-math math-inline">\ell(\lambda) > 4</code> is outside the fusion support; consistently, the sign block <code class="language-math math-inline">(1^{12})</code> contributes exactly <code class="language-math math-inline">0</code>.</li>
+<li><strong>Two-row concentration is compatible but not implied.</strong> The fusion multiplicities are not concentrated on the two-row strip: the largest is <code class="language-math math-inline">16</code>, at <code class="language-math math-inline">(7,4,1)</code>, against <code class="language-math math-inline">11</code> at <code class="language-math math-inline">(8,4)</code>. The three-row components contribute <code class="language-math math-inline">0</code> to the trace only because their Markov weights <code class="language-math math-inline">y_\lambda</code> vanish. The fusion support says which blocks the product contains; the concentration onto the two-row stratum comes from the weights of the trace itself, not from the fusion bound.</li>
+<li><strong>The <code class="language-math math-inline">(4,4,4)</code> block.</strong> The fusion generates exactly one copy of <code class="language-math math-inline">(4,4,4)</code>, the rectangle with three rows in the active set.</li>
+</ol>
+<p><strong>Active-set truncation</strong></p>
+<p>The Markov trace of any element of <code class="language-math math-inline">H_{3A}(q)</code>, <code class="language-math math-inline">A \ge 2</code>, may be computed on the blocks with at most <code class="language-math math-inline">A</code> rows, and even on the two-row stratum, without loss. This concerns the trace; it says nothing about operators on the blocks whose weight is <code class="language-math math-inline">0</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/active-set-trace-concentration.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/active-set-trace-concentration.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:active-set-trace-concentration</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The trace of a braid on 3A strands is carried by the blocks with at most A rows</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-he4-two-row-dominance</li><li>papers/meqou-standard-model/blocks/def-two-row-stratum</li><li>papers/meqou-standard-model/blocks/def-atomic-braid</li></ul></dd>
+<dt>tags</dt><dd><ul><li>active-set</li><li>trace-concentration</li><li>littlewood-richardson</li><li>kostka</li><li>wedderburn</li><li>he4</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.ActiveSetTwoRows.trace_eq_sum_rows_le</dd>
+<dt>text</dt><dd>active-set-trace-concentration.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

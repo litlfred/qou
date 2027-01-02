@@ -25,12 +25,11 @@
   "title": "Crossing reversal gives the mirror picture of the antiparticle",
   "uses": [
     "papers/meqou-standard-model/blocks/def-knot-particle-generation",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/def-electron-knot",
-    "papers/meqou-standard-model/blocks/def-positron-knot",
-    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger"
+    "papers/meqou-standard-model/blocks/def-positron-knot"
   ],
   "tags": [
     "trefoil",
@@ -77,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:antiparticle-crossing-reversal">en/meqou-standard-model/#prop:antiparticle-crossing-reversal</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 7.6</span> <strong>Crossing reversal gives the mirror picture of the antiparticle.</strong> The electron is the word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/meqou-standard-model/#def:electron-knot">electron</a>). Its mirror image <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> has all crossings reversed. Crossing reversal is the mirror, which is parity; time reversal <code class="language-math math-inline">T</code> is word reversal, and braid inversion <code class="language-math math-inline">\beta \mapsto \beta^{-1}</code> is their composite. The mirror and braid inversion take the same value on every Markov trace and agree as words on palindromes such as the electron (<a href="../../../../../en/meqou-standard-model/#prop:p-from-braid-mirror">crossing reversal and orientation reversal</a>). The mirror word with the dual weights is the mirror picture of the <a href="../../../../../en/meqou-standard-model/#def:antiparticle">antiparticle</a>, so the mirror word is the word of that picture of the <a href="../../../../../en/meqou-standard-model/#def:positron-knot">positron</a>.</p>
+<p><span class="fa-block-kind">Proposition 8.7</span> <strong>Crossing reversal gives the mirror picture of the antiparticle.</strong> The electron is the word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/meqou-standard-model/#def:electron-knot">electron</a>). Its mirror image <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> has all crossings reversed. Crossing reversal is the mirror, which is parity; time reversal <code class="language-math math-inline">T</code> is word reversal, and braid inversion <code class="language-math math-inline">\beta \mapsto \beta^{-1}</code> is their composite. The mirror and braid inversion take the same value on every Markov trace and agree as words on palindromes such as the electron (<a href="../../../../../en/meqou-foundations/index.html#prop:braid-crossing-mirror-markov-shift">crossing reversal and orientation reversal</a>). The mirror word with the dual weights is the mirror picture of the <a href="../../../../../en/meqou-standard-model/#def:antiparticle">antiparticle</a>, so the mirror word is the word of that picture of the <a href="../../../../../en/meqou-standard-model/#def:positron-knot">positron</a>.</p>
 <p><strong>Statement.</strong></p>
 <ol>
 <li>
@@ -93,10 +92,10 @@ addEventListener("DOMContentLoaded", () => {
 <p>Positive crossings (<code class="language-math math-inline">+q</code>) become negative (<code class="language-math math-inline">-q^{-1}</code>) and vice versa.</p>
 </li>
 <li>
-<p><strong><a class="refterm" href="../../../../../en/meqou-standard-model/#term-coulomb-charge">Coulomb charge</a> reversal.</strong> The Coulomb charge <code class="language-math math-inline">Q = \tfrac{1}{2}(n_+ - n_-)</code> is the coefficient of the symmetric weight <code class="language-math math-inline">q + q^{-1}</code> in the crossing energy. Reversing every crossing swaps <code class="language-math math-inline">n_+</code> and <code class="language-math math-inline">n_-</code>, so it reverses sign: <code class="language-math math-inline">Q(\mathfrak{H}^{\sigma}) = -Q(\mathfrak{H})</code>. For the proton the Borromean word is conjugate to its mirror, so <code class="language-math math-inline">\mathfrak{p}^{\sigma}</code> has the class and the trace of <code class="language-math math-inline">\mathfrak{p}</code>, and the antiproton is distinguished by its dual weights.</p>
+<p><strong><a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:writhe-character">Coulomb charge</a> reversal.</strong> The Coulomb charge <code class="language-math math-inline">Q = \tfrac{1}{2}(n_+ - n_-)</code> is the coefficient of the symmetric weight <code class="language-math math-inline">q + q^{-1}</code> in the crossing energy. Reversing every crossing swaps <code class="language-math math-inline">n_+</code> and <code class="language-math math-inline">n_-</code>, so it reverses sign: <code class="language-math math-inline">Q(\mathfrak{H}^{\sigma}) = -Q(\mathfrak{H})</code>. For the proton the Borromean word is conjugate to its mirror, so <code class="language-math math-inline">\mathfrak{p}^{\sigma}</code> has the class and the trace of <code class="language-math math-inline">\mathfrak{p}</code>, and the antiproton is distinguished by its dual weights.</p>
 </li>
 </ol>
-<p><strong>Scope of item 3.</strong> The quantity <code class="language-math math-inline">Q</code> in item 3 is the Coulomb channel of <a href="../../../../../en/meqou-standard-model/#def:coulomb-charge">the Coulomb charge</a>, which is not the electric charge. The electric charge, the effect of the mirror on the link complement and its volume are discussed in <a href="../../../../../en/meqou-empirics/index.html#rem:antiparticle-mirror-volume">the mirror-volume remark</a>.</p>
+<p><strong>Scope of item 3.</strong> The quantity <code class="language-math math-inline">Q</code> in item 3 is the Coulomb channel of <a href="../../../../../en/meqou-foundations/index.html#def:writhe-character">the Coulomb charge</a>, which is not the electric charge. The electric charge, the effect of the mirror on the link complement and its volume are discussed in <a href="../../../../../en/meqou-empirics/index.html#rem:antiparticle-mirror-volume">the mirror-volume remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -107,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:antiparticle-crossing-reversal</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Crossing reversal gives the mirror picture of the antiparticle</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-knot-particle-generation</li><li>papers/meqou-standard-model/blocks/def-coulomb-charge</li><li>papers/meqou-standard-model/blocks/def-antiparticle</li><li>papers/meqou-standard-model/blocks/def-crossing-energy</li><li>papers/meqou-standard-model/blocks/def-electron-knot</li><li>papers/meqou-standard-model/blocks/def-positron-knot</li><li>papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-knot-particle-generation</li><li>papers/meqou-foundations/blocks/def-writhe-character</li><li>papers/meqou-standard-model/blocks/def-antiparticle</li><li>papers/meqou-standard-model/blocks/def-crossing-energy</li><li>papers/meqou-standard-model/blocks/def-electron-knot</li><li>papers/meqou-standard-model/blocks/def-positron-knot</li></ul></dd>
 <dt>tags</dt><dd><ul><li>trefoil</li><li>chirality</li><li>electron</li><li>positron</li><li>antiparticle</li><li>crossing-energy</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3</dd>
 <dt>text</dt><dd>antiparticle-crossing-reversal.md</dd>

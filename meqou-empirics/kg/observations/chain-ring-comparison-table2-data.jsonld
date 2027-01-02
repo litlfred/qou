@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Threading-link predictions versus experimental $\\mathrm{C}_6$ observables",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison"
+    "papers/meqou-standard-model/blocks/rem-chain-ring-comparison"
   ],
   "tags": [
     "extracted-table"

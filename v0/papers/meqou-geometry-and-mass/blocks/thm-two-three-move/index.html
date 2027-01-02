@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:two-three-move</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-two-three-move",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:two-three-move",
+  "kind": "theorem",
+  "title": "A 2–3 move changes the shapes by the five-term relation and does not change the space",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/suslin1991"
+  ],
+  "tags": [
+    "bloch-group",
+    "five-term-relation",
+    "pachner-move",
+    "ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.ShapedPachnerMove.two_three_move",
+  "text": "two-three-move.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-two-three-move/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:two-three-move</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-two-three-move</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:two-three-move">en/meqou-geometry-and-mass/#thm:two-three-move</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 1.84</span> <strong>A 2–3 move changes the shapes by the five-term relation and does not change the space.</strong> <em>Let <code class="language-math math-inline">P_0, \dots, P_4</code> be five points of the projective line over a nontrivial commutative ring <code class="language-math math-inline">R</code>, given by pairs <code class="language-math math-inline">P_i = (a_i, b_i)</code>. Write <code class="language-math math-inline">[ij] = a_i b_j - a_j b_i</code>. The points are in general position when all <code class="language-math math-inline">[ij]</code> with <code class="language-math math-inline">i \neq j</code> are units. They span a bipyramid with the axis <code class="language-math math-inline">\{0,3\}</code> and the equator <code class="language-math math-inline">\{1,2,4\}</code>. It can be cut into the two tetrahedra <code class="language-math math-inline">0124</code> and <code class="language-math math-inline">1243</code> with the common face <code class="language-math math-inline">124</code>, or into the three tetrahedra <code class="language-math math-inline">0123</code>, <code class="language-math math-inline">0134</code> and <code class="language-math math-inline">0243</code> around the axis. A <strong>2--3 move</strong> replaces one cut by the other.</em></p>
+<p><em>The parameter of the edge <code class="language-math math-inline">ij</code> in the tetrahedron <code class="language-math math-inline">ijkl</code> is the cross-ratio</em></p>
+<pre><code class="language-math math-display">  z_{ij|kl} = \frac{[ik]\,[jl]}{[il]\,[jk]} ,</code></pre>
+<p><em>the coordinate of <code class="language-math math-inline">P_l</code> when <code class="language-math math-inline">P_i, P_j, P_k</code> are put at <code class="language-math math-inline">\infty, 0, 1</code>. The shape of a tetrahedron <code class="language-math math-inline">ijkl</code>, with the vertices in this order, is <code class="language-math math-inline">z_{ij|kl}</code>. Exchanging <code class="language-math math-inline">k</code> and <code class="language-math math-inline">l</code> inverts the parameter. So at the other edges the vertices are taken in an order that is an even permutation of the order in which the tetrahedron is listed above. A pair <code class="language-math math-inline">(x, y)</code> is admissible when <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code>, <code class="language-math math-inline">1-y</code> and <code class="language-math math-inline">x-y</code> are units. Classes <code class="language-math math-inline">[z]</code> are taken in the <a href="../../../../../en/meqou-foundations/index.html#prop:pre-archimedean-figure-eight-bloch-class">pre-Bloch group</a>; over a ring it has the same symbols and relations, for elements <code class="language-math math-inline">z</code> such that <code class="language-math math-inline">z</code> and <code class="language-math math-inline">1-z</code> are units, with one five-term relation for each admissible pair, and <code class="language-math math-inline">[z] = 0</code> for all other <code class="language-math math-inline">z</code>.</em></p>
+<ol>
+<li><em>(the five shapes) Let the points be in general position, and let <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> be the shapes of <code class="language-math math-inline">0123</code> and <code class="language-math math-inline">0124</code>. Then <code class="language-math math-inline">(x, y)</code> is admissible, and the shapes of <code class="language-math math-inline">0134</code>, <code class="language-math math-inline">0243</code> and <code class="language-math math-inline">1243</code> are</em></li>
+</ol>
+<pre><code class="language-math math-display">  \frac{y}{x}, \qquad \frac{1-x}{1-y}, \qquad \frac{1-x^{-1}}{1-y^{-1}} .</code></pre>
+<p><em>Every admissible pair comes from five points in this way.</em></p>
+<ol start="2">
+<li>
+<p><em>(the gluing equations) The product of the three parameters at the axis is <code class="language-math math-inline">1</code>. At each of the nine other edges of the bipyramid, the product of the parameters is the same for both cuts.</em></p>
+</li>
+<li>
+<p><em>(the class) In a triangulation in which the other tetrahedra have any shapes, the sum of the classes of all shapes is the same before and after the move.</em></p>
+</li>
+<li>
+<p><em>(the space) Let two gluings of tetrahedra along their faces differ by a 2--3 move: three different tetrahedra around an edge are replaced by two with a common face, and all outer faces stay glued in the same way. Then the glued spaces, without the vertices, are homeomorphic.</em></p>
+</li>
+</ol>
+<p><em>Proof.</em> The idea is that a cross-ratio is a quotient of brackets, and brackets that two neighbouring tetrahedra share cancel.</p>
+<p><em>Items 1 and 2.</em> Let two tetrahedra <code class="language-math math-inline">ijkl</code> and <code class="language-math math-inline">ijlm</code> lie side by side at the edge <code class="language-math math-inline">ij</code>. In the product of their parameters the brackets with <code class="language-math math-inline">P_l</code> cancel, so</p>
+<pre><code class="language-math math-display">  z_{ij|kl}\; z_{ij|lm} = z_{ij|km} .</code></pre>
+<p>This is the whole of item 2. At an edge of the boundary, one cut has one tetrahedron and the other cut has two that lie side by side, and the rule says that their products agree. At the axis the three tetrahedra go once around, and the rule gives <code class="language-math math-inline">z_{ij|kl}\, z_{ij|lk} = 1</code>. The same rule gives the shape of <code class="language-math math-inline">0134</code>: the tetrahedra <code class="language-math math-inline">0123</code> and <code class="language-math math-inline">0134</code> lie side by side at the edge <code class="language-math math-inline">01</code>, and together they have the parameter <code class="language-math math-inline">y</code>. So the shape of <code class="language-math math-inline">0134</code> is <code class="language-math math-inline">y/x</code>. For the next two shapes one needs the parameters at other edges. The identity <code class="language-math math-inline">[ij][kl] - [ik][jl] + [il][jk] = 0</code> says that <code class="language-math math-inline">z_{ij|kl} + z_{ik|jl} = 1</code>, and exchanging <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code> inverts the parameter. So <code class="language-math math-inline">z_{02|13} = 1-x</code> and <code class="language-math math-inline">z_{02|14} = 1-y</code>, and the rule at the edge <code class="language-math math-inline">02</code> gives <code class="language-math math-inline">z_{02|43} = (1-x)/(1-y)</code>, the shape of <code class="language-math math-inline">0243</code>. In the same way <code class="language-math math-inline">z_{12|03} = 1-x^{-1}</code> and <code class="language-math math-inline">z_{12|04} = 1-y^{-1}</code>, and the rule at the edge <code class="language-math math-inline">12</code> gives <code class="language-math math-inline">z_{12|43}</code>, the shape of <code class="language-math math-inline">1243</code>. All brackets are units, so <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code> and <code class="language-math math-inline">1-y</code> are units. Also <code class="language-math math-inline">x - y = x\,(1 - y/x)</code>, and <code class="language-math math-inline">1 - y/x = z_{03|14}</code> is a unit, so <code class="language-math math-inline">x - y</code> is a unit. Conversely, for an admissible pair take the points <code class="language-math math-inline">\infty, 0, 1, x, y</code>. Their brackets are, up to sign, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y</code>, <code class="language-math math-inline">1-x</code>, <code class="language-math math-inline">1-y</code> and <code class="language-math math-inline">x-y</code>.</p>
+<p><em>Item 3.</em> The three shapes around the axis are <code class="language-math math-inline">x</code>, <code class="language-math math-inline">y/x</code>, <code class="language-math math-inline">(1-x)/(1-y)</code>, and the two others are <code class="language-math math-inline">y</code> and <code class="language-math math-inline">(1-x^{-1})/(1-y^{-1})</code>. The five-term relation for <code class="language-math math-inline">(x, y)</code> is</p>
+<pre><code class="language-math math-display">  [x] - [y] + \Big[\frac{y}{x}\Big] - \Big[\frac{1-x^{-1}}{1-y^{-1}}\Big] + \Big[\frac{1-x}{1-y}\Big] = 0 ,</code></pre>
+<p>which says that the two sums are equal. The other tetrahedra do not change.</p>
+<p><em>Item 4.</em> Both cuts are cuts of one solid bipyramid. Let the axis meet the common face in its centre. Then a point of the bipyramid has coordinates in a tetrahedron of the first cut and in a tetrahedron of the second, and one is a piecewise linear function of the other. On a face between two tetrahedra of a cut, the two descriptions agree. On the boundary of the bipyramid, the change of coordinates respects the gluing, because the move does not change how the outer faces are glued. So the two changes of coordinates define maps between the glued spaces. They are continuous, and each is the inverse of the other. <code class="language-math math-inline">\square</code></p>
+<p><strong>Remark (not part of the proved statement).</strong> For ideal tetrahedra in <code class="language-math math-inline">\mathbb{H}^3</code> the five points lie on the boundary <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code>. The products in item 2 are then the factors that the bipyramid contributes to the gluing equations of <span class="cite" data-keys="neumann-zagier1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann-zagier1985/">Neumann and Zagier 1985</a>]</span>. At the axis this is the whole equation. The five-term relation is used in the form of Suslin <span class="cite" data-keys="suslin1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/two-three-move.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/two-three-move.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:two-three-move</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>A 2–3 move changes the shapes by the five-term relation and does not change the space</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class</dd>
+<dt>cites</dt><dd><ul><li>references/neumann-zagier1985</li><li>references/suslin1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bloch-group</li><li>five-term-relation</li><li>pachner-move</li><li>ideal-tetrahedron</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.ShapedPachnerMove.two_three_move</dd>
+<dt>text</dt><dd>two-three-move.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

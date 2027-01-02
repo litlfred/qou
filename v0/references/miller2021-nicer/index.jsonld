@@ -1,0 +1,55 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/miller2021-nicer",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The Radius of PSR J0740+6620 from NICER and XMM-Newton Data",
+  "dcterms:creator": [
+    "Miller, M. C.",
+    "Lamb, F. K.",
+    "Dittmann, A. J.",
+    "Bogdanov, S.",
+    "Arzoumanian, Z.",
+    "Gendreau, K. C.",
+    "Guillot, S.",
+    "Ho, W. C. G.",
+    "Lattimer, J. M.",
+    "Loewenstein, M.",
+    "Morsink, S. M.",
+    "Ray, P. S.",
+    "Wolff, M. T.",
+    "Baker, C. L.",
+    "Cazeau, T.",
+    "Manthripragada, S.",
+    "Markwardt, C. B.",
+    "Okajima, T.",
+    "Pollard, S.",
+    "Cognard, I.",
+    "Cromartie, H. T.",
+    "Fonseca, E.",
+    "Guillemot, L.",
+    "Kerr, M.",
+    "Parthasarathy, A.",
+    "Pennucci, T. T.",
+    "Ransom, S.",
+    "Stairs, I."
+  ],
+  "dcterms:issued": "2021",
+  "dcterms:isPartOf": "The Astrophysical Journal Letters",
+  "bibo:volume": "918",
+  "bibo:issue": "2",
+  "bibo:pages": "L28",
+  "bibo:doi": "10.3847/2041-8213/ac089b"
+}

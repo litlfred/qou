@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/ehrlich2001",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Number systems with simplicity hierarchies: a generalization of Conway's theory of surreal numbers",
+  "dcterms:creator": [
+    "Ehrlich, Philip"
+  ],
+  "dcterms:issued": "2001",
+  "dcterms:isPartOf": "The Journal of Symbolic Logic",
+  "bibo:volume": "66",
+  "bibo:issue": "3",
+  "bibo:pages": "1231-1258",
+  "bibo:doi": "10.2307/2695104",
+  "dcterms:identifier": "https://doi.org/10.2307/2695104"
+}

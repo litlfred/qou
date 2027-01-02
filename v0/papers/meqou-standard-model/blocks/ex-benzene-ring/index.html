@@ -25,7 +25,7 @@
   "title": "Benzene as a molecular Hopf ring $\\mathrm{C}_6$",
   "uses": [
     "papers/meqou-standard-model/blocks/ex-carbon-chain-c6",
-    "papers/meqou-standard-model/blocks/conj-ring-closure-barrier"
+    "papers/meqou-standard-model/blocks/rem-ring-closure-barrier"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-molecular-hopf-ring",
   "cites": [
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/ex-benzene-ring</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#ex:benzene-ring">en/meqou-standard-model/#ex:benzene-ring</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Example 14.17</span> <strong>Benzene as a molecular Hopf ring <code class="language-math math-inline">\mathrm{C}_6</code>.</strong> Benzene (<code class="language-math math-inline">\mathrm{C}_6\mathrm{H}_6</code>) is the prototypical threaded molecular ring: six carbon atoms bound by a single <a class="refterm" href="../../../../../en/meqou-standard-model/#term-threading-link">threading link</a> <code class="language-math math-inline">T(2,6)</code>.</p>
+<p><span class="fa-block-kind">Example 15.18</span> <strong>Benzene as a molecular Hopf ring <code class="language-math math-inline">\mathrm{C}_6</code>.</strong> Benzene (<code class="language-math math-inline">\mathrm{C}_6\mathrm{H}_6</code>) is the prototypical threaded molecular ring: six carbon atoms bound by a single <a class="refterm" href="../../../../../en/meqou-standard-model/#term-threading-link">threading link</a> <code class="language-math math-inline">T(2,6)</code>.</p>
 <p><strong>Construction.</strong>
 The six carbon atoms form the ring <code class="language-math math-inline">\mathcal{R}_6</code>:</p>
 <pre><code class="language-math math-display">  \mathrm{C}_6^{\mathrm{ring}}
@@ -84,22 +84,22 @@ The six carbon atoms form the ring <code class="language-math math-inline">\math
   [\mathcal{A}(6,6)_1, \ldots, \mathcal{A}(6,6)_6]
    \oplus 
   T(2,6).</code></pre>
-<p>The threading link <code class="language-math math-inline">T(2,6)</code> has 10 crossings of the same sign.</p>
-<p><strong>The two components are the <code class="language-math math-inline">\pi</code> electrons.</strong>
-<code class="language-math math-inline">T(2,6)</code> has two components, each an unknotted loop winding 3 times through all 6 carbons. These components are the two delocalised <code class="language-math math-inline">\pi</code> electrons of benzene. Delocalisation is topological.</p>
+<p>The threading link <code class="language-math math-inline">T(2,6)</code> has minimal crossing number <code class="language-math math-inline">6</code> (six crossings of the same sign in its two-strand braid closure <code class="language-math math-inline">\widehat{\sigma_1^6}</code>, realised on six strands by the <code class="language-math math-inline">10</code>-crossing positive braid <code class="language-math math-inline">\beta_6 = (\sigma_1\sigma_2\sigma_3\sigma_4\sigma_5)^2</code>).</p>
+<p><strong>The two components and the <code class="language-math math-inline">\pi</code> system.</strong>
+The link <code class="language-math math-inline">T(2,6)</code> has two components, each an unknotted loop winding three times through all six carbons, modelling the delocalised <code class="language-math math-inline">\pi</code> electrons across the ring as a single two-component link.</p>
 <p><strong>Reduced Alexander polynomial.</strong></p>
 <pre><code class="language-math math-display">  \tilde\Delta_{T(2,6)}(q)
   = 
   q^2 + 1 + q^{-2}
   = 
   (q + q^{-1})^2 - 1.</code></pre>
-<p>Under <a href="../../../../../en/meqou-standard-model/#conj:ring-closure-barrier">the ring-closure barrier conjecture</a> the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-crossing-energy">crossing energy</a> is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.</p>
+<p>Under <a href="../../../../../en/meqou-standard-model/#rem:ring-closure-barrier">the ring-closure barrier reading</a> the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-crossing-energy">crossing energy</a> is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.</p>
 <p><strong>Bond order equalisation.</strong>
-There are no individual bonds; the threading link distributes binding uniformly. Each carbon is threaded identically, producing equal bond lengths and equal bond orders of <code class="language-math math-inline">3/2</code>.</p>
+Alongside the six localised <code class="language-math math-inline">\mathrm{C}</code>--<code class="language-math math-inline">\mathrm{C}</code> <code class="language-math math-inline">\sigma</code> bonds of the ring backbone, the threading link distributes the <code class="language-math math-inline">\pi</code> binding uniformly across all six carbons, producing equal bond lengths and equal bond orders of <code class="language-math math-inline">3/2</code>.</p>
 <p><strong>Hydrogen attachment.</strong>
-<code class="language-math math-inline">T(2,6)</code> consumes 2 sites per carbon. One remaining site bonds to hydrogen, and one participates in the <code class="language-math math-inline">\sigma</code>-backbone. Total hydrogen capacity is 6, giving <code class="language-math math-inline">\mathrm{C}_6\mathrm{H}_6</code>.</p>
+The link <code class="language-math math-inline">T(2,6)</code> consumes 2 sites per carbon. One remaining site bonds to hydrogen, and one participates in the <code class="language-math math-inline">\sigma</code>-backbone. Total hydrogen capacity is 6, giving <code class="language-math math-inline">\mathrm{C}_6\mathrm{H}_6</code>.</p>
 <p><strong>Aromaticity as threading.</strong>
-Aromaticity corresponds to the existence of a threading link. For even <code class="language-math math-inline">N</code>, the threading link is universally twice as efficient as pairwise bonding. The odd-<code class="language-math math-inline">N</code> case requires separate treatment.</p>
+At <code class="language-math math-inline">N = 6</code>, the threading link <code class="language-math math-inline">T(2,6)</code> has reduced Alexander weight <code class="language-math math-inline">\tilde\Delta_{T(2,6)}(q) = q^2 + 1 + q^{-2} \approx 3</code> near <code class="language-math math-inline">|q| \approx 1</code>, half the pairwise Hopf-link sum <code class="language-math math-inline">N = 6</code>. Even <code class="language-math math-inline">N</code> alone does not imply aromaticity (cyclobutadiene at <code class="language-math math-inline">N = 4</code> is anti-aromatic and cyclooctatetraene at <code class="language-math math-inline">N = 8</code> is non-aromatic); identifying the invariant that distinguishes aromatic from anti-aromatic even-<code class="language-math math-inline">N</code> rings remains open, and the odd-<code class="language-math math-inline">N</code> case requires separate treatment.</p>
 <p><strong>Historical note.</strong> That the ring is flat and hexagonal was shown by Kathleen Lonsdale in 1929, from X-ray diffraction by hexamethylbenzene <span class="cite" data-keys="lonsdale1929">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lonsdale1929/">Lonsdale 1929</a>]</span>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
@@ -111,7 +111,7 @@ Aromaticity corresponds to the existence of a threading link. For even <code cla
 <dt>label</dt><dd>ex:benzene-ring</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Benzene as a molecular Hopf ring $\mathrm{C}_6$</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/ex-carbon-chain-c6</li><li>papers/meqou-standard-model/blocks/conj-ring-closure-barrier</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/ex-carbon-chain-c6</li><li>papers/meqou-standard-model/blocks/rem-ring-closure-barrier</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-molecular-hopf-ring</dd>
 <dt>cites</dt><dd>references/lonsdale1929</dd>
 <dt>tags</dt><dd><ul><li>benzene</li><li>c6</li><li>ring</li><li>aromatic</li><li>hexagon</li><li>circulant</li><li>rigid</li><li>delocalized</li></ul></dd>

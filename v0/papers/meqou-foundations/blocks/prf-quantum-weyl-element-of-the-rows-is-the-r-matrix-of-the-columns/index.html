@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "kind": "proof",
+  "title": "Proof: The quantum Weyl element of the rows is the R-matrix of the columns",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.weylOp_eq_columnR",
+  "text": "quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns">en/meqou-foundations/#prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The quantum Weyl element of the rows is the R-matrix of the columns.</strong> Fix <code class="language-math math-inline">d \in \mathbb{N}^n</code>, and take the submodule that the <code class="language-math math-inline">x^a \otimes x^b</code> with <code class="language-math math-inline">a + b = d</code> span. The column <code class="language-math math-inline">l</code> of such a monomial has the exponents <code class="language-math math-inline">a_l</code> and <code class="language-math math-inline">b_l</code> with <code class="language-math math-inline">a_l + b_l = d_l</code>. Let <code class="language-math math-inline">S^m</code> be the weight module with the basis <code class="language-math math-inline">x^a y^b</code>, <code class="language-math math-inline">a + b = m</code>, and <code class="language-math math-inline">E (x^a y^b) = [b]\,x^{a+1} y^{b-1}</code>, <code class="language-math math-inline">F (x^a y^b) = [a]\,x^{a-1} y^{b+1}</code>, where <code class="language-math math-inline">x^a y^b</code> has the weight <code class="language-math math-inline">a - b</code>. By the formulas for <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> and the coproduct, the map</p>
+<pre><code class="language-math math-display">  x^a \otimes x^b \;\mapsto\; x^{a_1} y^{b_1} \otimes \dots \otimes x^{a_n} y^{b_n}</code></pre>
+<p>is an isomorphism of weight modules from the submodule to <code class="language-math math-inline">S^{d_1} \otimes \dots \otimes S^{d_n}</code>. It commutes with <code class="language-math math-inline">T</code>.</p>
+<p>On this product we use <a href="../../../../../en/meqou-foundations/#prop:coproduct-of-the-quantum-weyl-element">the formula for several factors</a>:</p>
+<pre><code class="language-math math-display">  T = (T_{S^{d_1}} \otimes \dots \otimes T_{S^{d_n}}) \cdot \prod_{j=2}^{n}\, \prod_{i=1}^{j-1}\, \sum_{k \ge 0} c_k\,X_{i j}^{\,k} .</code></pre>
+<p>The operator <code class="language-math math-inline">X_{i j}</code> acts as <code class="language-math math-inline">E</code> on the column <code class="language-math math-inline">i</code>, as <code class="language-math math-inline">K</code> on the columns between <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>, and as <code class="language-math math-inline">F</code> on the column <code class="language-math math-inline">j</code>. So</p>
+<pre><code class="language-math math-display">  X_{i j}\,(x^a \otimes x^b) = [b_i]\,[a_j]\; q^{\,\sum_{i &#x3C; l &#x3C; j} (a_l - b_l)}\; x^{a + \epsilon_i - \epsilon_j} \otimes x^{b - \epsilon_i + \epsilon_j} .</code></pre>
+<p>This is <code class="language-math math-inline">(E_{i j} \otimes E_{j i})(x^a \otimes x^b)</code>.</p>
+<p>On one column <code class="language-math math-inline">T (x^a y^b) = (-q)^a\,q^{a b}\,x^b y^a</code>; this is step 1 in the proof of the coproduct formula. So the first factor acts by</p>
+<pre><code class="language-math math-display">  x^a \otimes x^b \;\mapsto\; (-q)^{|a|}\,q^{\,\sum_l a_l b_l}\; x^b \otimes x^a = \tau\,q^{\,\sum_l D_l \otimes D_l}\,(-q)^{|a|}\,(x^a \otimes x^b) .</code></pre>
+<p>The operators <code class="language-math math-inline">E_{i j} \otimes E_{j i}</code> do not change <code class="language-math math-inline">|a|</code>. So we can take the factor <code class="language-math math-inline">(-q)^{|a|}</code> out, and the rest is <code class="language-math math-inline">\tau\,\mathcal{R}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The quantum Weyl element of the rows is the R-matrix of the columns</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns</dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.Alg.weylOp_eq_columnR</dd>
+<dt>text</dt><dd>quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

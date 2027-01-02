@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the chirality residue with measured nuclear binding energies",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term"
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
+  "interprets": "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
   "text": "chirality-residue-mass-term-comparison.md",
   "provenance": "authored"
 }

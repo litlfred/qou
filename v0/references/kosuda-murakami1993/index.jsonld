@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kosuda-murakami1993",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Centralizer algebras of the mixed tensor representations of quantum group $U_q(\\mathfrak{gl}(n, \\mathbb{C}))$",
+  "dcterms:creator": [
+    "Kosuda, Masashi",
+    "Murakami, Jun"
+  ],
+  "dcterms:issued": "1993",
+  "dcterms:isPartOf": "Osaka Journal of Mathematics",
+  "bibo:volume": "30",
+  "bibo:issue": "3",
+  "bibo:pages": "475-507",
+  "dcterms:identifier": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4084/ojm30_03_06.pdf"
+}

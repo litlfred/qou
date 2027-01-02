@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/fukami-ishihara1955",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Almost Hermitian structure on S^6",
+  "dcterms:creator": [
+    "Fukami, T.",
+    "Ishihara, S."
+  ],
+  "dcterms:issued": "1955",
+  "dcterms:isPartOf": "Tohoku Mathematical Journal",
+  "bibo:volume": "7",
+  "bibo:pages": "151-156"
+}

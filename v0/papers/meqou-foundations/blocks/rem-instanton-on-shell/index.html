@@ -22,7 +22,7 @@
   ],
   "label": "rem:instanton-on-shell",
   "kind": "remark",
-  "title": "On-shell simplification: instanton backgrounds",
+  "title": "The Yang--Mills functional on an instanton background",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-lagrangian",
     "papers/meqou-foundations/blocks/prop-categorical-self-duality"
@@ -69,11 +69,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-instanton-on-shell</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:instanton-on-shell">en/meqou-foundations/#rem:instanton-on-shell</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 5.356</span> <strong>On-shell simplification: instanton backgrounds.</strong> On an <a class="refterm" href="../../../../../en/meqou-foundations/#term-categorical-instanton">instanton</a> background, the curvature is <code class="language-math math-inline">\star_q</code>-self-dual. The Bogomolny decomposition yields</p>
+<p><span class="fa-block-kind">Remark 5.391</span> <strong>The Yang--Mills functional on an instanton background.</strong> On an <a class="refterm" href="../../../../../en/meqou-foundations/#term-categorical-instanton">instanton</a> background, the curvature is <code class="language-math math-inline">\star_q</code>-self-dual. The Bogomolny decomposition yields</p>
 <pre><code class="language-math math-display">  \lVert F_\nabla \rVert^2 = c_2(A) + 2\lVert F_\nabla^- \rVert^2.</code></pre>
-<p>The instanton condition forces <code class="language-math math-inline">F_\nabla^- = 0</code>, reducing the gauge sector to the topological term <code class="language-math math-inline">\mathcal{D}_\nabla^{2} = c_2(A)</code>. The <a class="refterm" href="../../../../../en/meqou-foundations/#term-categorical-lagrangian">categorical Lagrangian</a> simplifies on-shell to</p>
-<pre><code class="language-math math-display">  \mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\nabla\psi.</code></pre>
-<p>There are no dynamical gauge degrees of freedom beyond topology, so the dynamics lies in the matter equation <code class="language-math math-inline">\mathcal{D}_\nabla\psi = 0</code>. The background topology determines the wavefront and the Green's function of <code class="language-math math-inline">\mathcal{D}_\nabla</code>.</p>
+<p>The instanton condition forces <code class="language-math math-inline">F_\nabla^- = 0</code>, so the Yang--Mills functional <code class="language-math math-inline">\lVert F_\nabla \rVert^2</code> takes its topological value <code class="language-math math-inline">c_2(A)</code>. This functional is a quantity of its own, outside the <a href="../../../../../en/meqou-foundations/#prop:qou-canonical-action">canonical action</a>. The <a class="refterm" href="../../../../../en/meqou-foundations/#term-categorical-lagrangian">categorical Lagrangian</a> is not changed by it: its summand <code class="language-math math-inline">\mathcal{D}_\nabla^2</code> is not <code class="language-math math-inline">\lVert F_\nabla \rVert^2</code>, since the traced square is linear in the curvature.</p>
+<p>On an instanton the Yang--Mills functional carries no information beyond the topological class. Whether the gauge field has further degrees of freedom is not decided here, because the functional is not part of the canonical action. On a fixed instanton background, a state that is stationary under variations of <code class="language-math math-inline">\psi^*</code> satisfies the matter equation <code class="language-math math-inline">\mathcal{D}_\nabla\psi = 0</code>, and the background determines the wavefront and the Green's function of <code class="language-math math-inline">\mathcal{D}_\nabla</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -83,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:instanton-on-shell</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>On-shell simplification: instanton backgrounds</dd>
+<dt>title</dt><dd>The Yang--Mills functional on an instanton background</dd>
 <dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-categorical-lagrangian</li><li>papers/meqou-foundations/blocks/prop-categorical-self-duality</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-foundations/blocks/def-categorical-instanton</dd>
 <dt>tags</dt><dd><ul><li>instanton</li><li>on-shell</li><li>topological</li><li>bogomolny</li></ul></dd>

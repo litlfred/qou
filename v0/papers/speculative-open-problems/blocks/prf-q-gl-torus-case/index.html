@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-gl-torus-case</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-q-gl-torus-case",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-gl-torus-case",
+  "kind": "proof",
+  "title": "Proof of the $q$-Langlands statement for a torus",
+  "uses": [
+    "papers/speculative-open-problems/blocks/thm-q-gl-betti-torus",
+    "papers/speculative-open-problems/blocks/prop-dq-module-support"
+  ],
+  "tags": [
+    "geometric-langlands",
+    "quantum-torus"
+  ],
+  "leanVerified": true,
+  "text": "q-gl-torus-case-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prf-q-gl-torus-case/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-gl-torus-case</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prf-q-gl-torus-case</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prf:q-gl-torus-case">en/speculative-open-problems/#prf:q-gl-torus-case</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the <code class="language-math math-inline">q</code>-Langlands statement for a torus.</strong> The equivalence and its Hecke property come from the correspondence for a torus. The normalisation is a statement about the object of degree <code class="language-math math-inline">0</code>. The other equivalences come from automorphisms of <code class="language-math math-inline">\mathcal{O}_q</code>, and an isomorphism between two of them is multiplication by an element that commutes with the generators up to <code class="language-math math-inline">\chi</code>.</p>
+<p><strong>Item 1.</strong> By the case of tori in <a href="../../../../../en/speculative-open-problems/#prop:dq-module-support">where a <code class="language-math math-inline">\mathcal{D}_q</code>-module lives</a>, the <code class="language-math math-inline">\mathcal{D}_q</code>-modules are the objects of the automorphic side of the <a href="../../../../../en/speculative-open-problems/#thm:q-gl-betti-torus">correspondence for a torus</a>. Its item 1 gives the equivalence and the statement on shifts. A <code class="language-math math-inline">\mathcal{D}_q</code>-module <code class="language-math math-inline">F</code> of degree <code class="language-math math-inline">0</code> is an <code class="language-math math-inline">\mathcal{O}_q</code>-module <code class="language-math math-inline">M</code>, and the stalk of <code class="language-math math-inline">F</code> at a point is the underlying <code class="language-math math-inline">R</code>-module of <code class="language-math math-inline">M</code>. The functor <code class="language-math math-inline">M \mapsto M</code> is corepresented by <code class="language-math math-inline">\mathcal{O}_q</code>, because a map of modules <code class="language-math math-inline">\mathcal{O}_q \to M</code> is fixed by the image of <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">\mathbb{L}_q(P)</code> corepresents the same functor as <code class="language-math math-inline">\mathcal{O}</code>, and the two are isomorphic.</p>
+<p><strong>Item 2.</strong> The elements <code class="language-math math-inline">\chi(v)\,X_v</code> satisfy the relations of <code class="language-math math-inline">\mathcal{O}_q</code>: their product is <code class="language-math math-inline">\chi(v)\chi(w)\,q^{c(v, w)}\,X_{v + w} = q^{c(v, w)}\,\chi(v + w)\,X_{v + w}</code>. So <code class="language-math math-inline">\varphi_\chi</code> is an algebra map, and <code class="language-math math-inline">\varphi_{\chi^{-1}}</code> is its inverse. It fixes <code class="language-math math-inline">R</code>, so the scalars <code class="language-math math-inline">q^{\kappa(\lambda, \mu)}</code> act on a twisted module as on the original, and the condition on the degrees is kept. Restriction of scalars along an automorphism is an equivalence, and it commutes with the shift of the degree, which does not change the modules. Finally <code class="language-math math-inline">\varphi_\chi</code> itself is an isomorphism of modules from <code class="language-math math-inline">\mathcal{O}_q</code> to <code class="language-math math-inline">\mathcal{O}_q</code> with the twisted action, because <code class="language-math math-inline">\varphi_\chi(a x) = \varphi_\chi(a)\,\varphi_\chi(x)</code>. So the twist of <code class="language-math math-inline">\mathcal{O}</code> is isomorphic to <code class="language-math math-inline">\mathcal{O}</code>.</p>
+<p><strong>Item 3.</strong> Both equivalences have the same source, so an isomorphism <code class="language-math math-inline">\mathbb{L}_q^\chi \simeq \mathbb{L}_q</code> is a natural isomorphism <code class="language-math math-inline">\eta</code> from the identity of <code class="language-math math-inline">\mathcal{S}_q</code> to the twist. At <code class="language-math math-inline">\mathcal{O}</code> it is a bijection <code class="language-math math-inline">\eta \colon \mathcal{O}_q \to \mathcal{O}_q</code> with <code class="language-math math-inline">\eta(a x) = \varphi_\chi(a)\,\eta(x)</code>. The maps <code class="language-math math-inline">x \mapsto x b</code> are maps of modules from <code class="language-math math-inline">\mathcal{O}</code> to itself, and the twist does not change them, so naturality gives <code class="language-math math-inline">\eta(x b) = \eta(x)\,b</code>. Put <code class="language-math math-inline">u = \eta(1)</code>. Then <code class="language-math math-inline">\varphi_\chi(b)\,u = \eta(b) = u\,b</code> for every <code class="language-math math-inline">b</code>, and <code class="language-math math-inline">u \neq 0</code> because <code class="language-math math-inline">\eta</code> is injective. Take <code class="language-math math-inline">b = X_v</code> and write <code class="language-math math-inline">u = \sum_w u_w X_w</code>. The coefficient of <code class="language-math math-inline">X_{v + w}</code> on the two sides is <code class="language-math math-inline">\chi(v)\,q^{c(v, w)}\,u_w</code> and <code class="language-math math-inline">q^{c(w, v)}\,u_w</code>. Choose <code class="language-math math-inline">w</code> with <code class="language-math math-inline">u_w \neq 0</code>. Since <code class="language-math math-inline">R</code> is a domain, <code class="language-math math-inline">\chi(v) = q^{c(w, v) - c(v, w)} = q^{\omega(w, v)}</code>. Conversely, for this <code class="language-math math-inline">\chi</code> one has <code class="language-math math-inline">\varphi_\chi(X_v)\,X_w = X_w\,X_v</code>, so multiplication by the unit <code class="language-math math-inline">X_w</code> is a natural isomorphism from the identity to the twist.</p>
+<p><strong>Item 4.</strong> Suppose <code class="language-math math-inline">(-1)^{f(v)} = q^{\omega(w, v)}</code> for all <code class="language-math math-inline">v</code>. At <code class="language-math math-inline">v_0</code> this says <code class="language-math math-inline">q^n = -1</code> with <code class="language-math math-inline">n = \omega(w, v_0)</code>, so <code class="language-math math-inline">q^{2n} = 1</code>. If <code class="language-math math-inline">q</code> is not a root of unity, then <code class="language-math math-inline">n = 0</code> and <code class="language-math math-inline">-1 = 1</code>, against <code class="language-math math-inline">2 \neq 0</code>. A linear form with <code class="language-math math-inline">f(v_0) = 1</code> exists because <code class="language-math math-inline">L</code> is free of positive rank when <code class="language-math math-inline">g \geq 1</code> and <code class="language-math math-inline">T \neq 1</code>. At <code class="language-math math-inline">q = 1</code> every <code class="language-math math-inline">q^{\omega(w, v)}</code> is <code class="language-math math-inline">1</code>. Two twists <code class="language-math math-inline">\mathbb{L}_q^\chi</code> and <code class="language-math math-inline">\mathbb{L}_q^{\chi'}</code> differ by the twist with <code class="language-math math-inline">\chi^{-1}\chi'</code>, so they are isomorphic exactly when <code class="language-math math-inline">\chi^{-1}\chi'</code> has the form of item 3.</p>
+<p><strong>Item 5.</strong> Nothing in items 1 to 3 used a condition on <code class="language-math math-inline">q</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-case-proof.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-case-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-gl-torus-case</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the $q$-Langlands statement for a torus</dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/thm-q-gl-betti-torus</li><li>papers/speculative-open-problems/blocks/prop-dq-module-support</li></ul></dd>
+<dt>tags</dt><dd><ul><li>geometric-langlands</li><li>quantum-torus</li></ul></dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>q-gl-torus-case-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

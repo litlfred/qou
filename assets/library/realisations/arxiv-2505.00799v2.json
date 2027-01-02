@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**McSpirit–Rolen, Corollary 1.6.** The asymptotic series of\n* (a) Eichler integrals of cusp forms of weight `m + ½` on `Γ₀(N)`, at every cusp `-d/c`,\n* (b) periodic functions of Maass waveforms with `s = ½` on `SL₂(ℤ)`, at `0`; there are none,\n  `MaassWaveformHalf.coeff_eq_zero`,\n* (c) the periodic function of `E_{1/2}` without its singular part, at `0`,\n\nare modular resurgent. The median sum of each is the function, which is a holomorphic quantum\nmodular form."
      },
-     "usedBy": [
-      {
-       "label": "conj:c1-ggm-bar-parity-faces",
-       "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity ",
-       "document": "meqou-standard-model",
-       "path": "folio/meqou-standard-model/mass-habiro-plancherel/c1-ggm-bar-parity-faces.ts",
-       "how": "cites",
-       "href": "en/meqou-standard-model/#conj:c1-ggm-bar-parity-faces"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "pages": "7-7",
@@ -86,12 +77,12 @@
      },
      "usedBy": [
       {
-       "label": "conj:c1-ggm-bar-parity-faces",
-       "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity ",
+       "label": "prop:no-stokes-morphism-to-binding-square",
+       "title": "The Stokes module has no morphism to a twist of the tensor square of the binding module",
        "document": "meqou-standard-model",
        "path": "folio/meqou-standard-model/mass-habiro-plancherel/c1-ggm-bar-parity-faces.ts",
        "how": "cites",
-       "href": "en/meqou-standard-model/#conj:c1-ggm-bar-parity-faces"
+       "href": "en/meqou-standard-model/#prop:no-stokes-morphism-to-binding-square"
       }
      ]
     }
@@ -175,22 +166,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence"
     },
     {
      "path": "folio/meqou-annexes/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-surreals"
     },
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     }
    ]
   }

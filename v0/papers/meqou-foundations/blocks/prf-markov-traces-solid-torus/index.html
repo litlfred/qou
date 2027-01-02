@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:markov-traces-solid-torus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-markov-traces-solid-torus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-traces-solid-torus",
+  "kind": "proof",
+  "title": "Proof: All Markov traces for braids in a solid torus",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-traces-solid-torus"
+  ],
+  "leanRef": "qou:TypeBMarkov.geck_lambropoulou_theorem_4_3",
+  "text": "markov-traces-solid-torus-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-markov-traces-solid-torus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:markov-traces-solid-torus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-markov-traces-solid-torus</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:markov-traces-solid-torus">en/meqou-foundations/#prf:markov-traces-solid-torus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>All Markov traces for braids in a solid torus.</strong> <em>The algebra over the smaller one.</em> Let <code class="language-math math-inline">n \ge 1</code> and let <code class="language-math math-inline">J_n = g_n \cdots g_1\,t\,g_1 \cdots g_n</code>, and <code class="language-math math-inline">J_0 = t</code>. Take the <code class="language-math math-inline">2n + 2</code> elements</p>
+<pre><code class="language-math math-display">  1, \quad g_n, \quad g_{n-1} g_n, \ \dots, \quad g_1 \cdots g_n, \quad t g_1 \cdots g_n, \quad g_1 t g_1 \cdots g_n, \ \dots, \quad J_n .</code></pre>
+<p>They are a basis of <code class="language-math math-inline">H_{n+1}</code> as a right <code class="language-math math-inline">H_n</code>-module, and <code class="language-math math-inline">1, t</code> are a basis of <code class="language-math math-inline">H_1</code>. To see this, one writes down how the generators multiply these elements, and checks that the same formulas define an action of <code class="language-math math-inline">H_{n+1}</code> on a free <code class="language-math math-inline">H_n</code>-module with <code class="language-math math-inline">2n + 2</code> basis elements. In particular <code class="language-math math-inline">H_n \to H_{n+1}</code> is injective. The element <code class="language-math math-inline">J_n</code> commutes with <code class="language-math math-inline">H_n</code>. Each of the other elements except <code class="language-math math-inline">1</code> is <code class="language-math math-inline">w\,g_n</code> with <code class="language-math math-inline">w \in H_n</code>. So for <code class="language-math math-inline">n \ge 1</code></p>
+<pre><code class="language-math math-display">  H_{n+1} = H_n + H_n\,g_n\,H_n + J_n H_n . \tag{1}</code></pre>
+<p>For <code class="language-math math-inline">n = 0</code> we have <code class="language-math math-inline">H_1 = H_0 + J_0 H_0</code>. So (1) holds there without the middle term, and the cases with <code class="language-math math-inline">g_0</code> below do not occur.</p>
+<p><em>Existence, for <code class="language-math math-inline">y_k = y^k</code>.</em> Let <code class="language-math math-inline">y \in R</code>. We define elements <code class="language-math math-inline">r_n \in H_n</code> by <code class="language-math math-inline">r_0 = y</code> and <code class="language-math math-inline">r_n = b\,r_{n-1} + a z\,J_{n-1}</code>. They commute with <code class="language-math math-inline">H_n</code>. For <code class="language-math math-inline">n = 1</code> this is clear. For <code class="language-math math-inline">n \ge 2</code> they commute with <code class="language-math math-inline">H_{n-1}</code> by induction, and it remains to take <code class="language-math math-inline">g_{n-1}</code>. Write <code class="language-math math-inline">g = g_{n-1}</code> and <code class="language-math math-inline">[u, v] = u v - v u</code>. From <code class="language-math math-inline">J_{n-1} = g J_{n-2}\,g</code> and <code class="language-math math-inline">g^2 = a g + b</code> we get <code class="language-math math-inline">[g, J_{n-1}] = -b\,[g, J_{n-2}]</code>. As <code class="language-math math-inline">r_{n-2}</code> commutes with <code class="language-math math-inline">g</code>, we have <code class="language-math math-inline">[g, r_{n-1}] = a z\,[g, J_{n-2}]</code>, and so <code class="language-math math-inline">[g, r_n] = 0</code>. Let <code class="language-math math-inline">\mathcal{E}_n : H_{n+1} \to H_n</code> be the map of right <code class="language-math math-inline">H_n</code>-modules with</p>
+<pre><code class="language-math math-display">  \mathcal{E}_n(1) = 1 , \qquad \mathcal{E}_n(w\,g_n) = z\,w , \qquad \mathcal{E}_n(J_n) = r_n</code></pre>
+<p>on the basis. A check on the basis shows that it is also a map of left <code class="language-math math-inline">H_n</code>-modules. Let <code class="language-math math-inline">\tau = \mathcal{E}_0 \mathcal{E}_1 \cdots \mathcal{E}_{n-1}</code> on <code class="language-math math-inline">H_n</code>. These maps are compatible with the inclusions, <code class="language-math math-inline">\tau(1) = 1</code>, and <code class="language-math math-inline">\tau(h g_n) = \tau(\mathcal{E}_n(h g_n)) = z\,\tau(h)</code>.</p>
+<p>We show that <code class="language-math math-inline">\tau</code> is a trace on <code class="language-math math-inline">H_{n+1}</code> if it is one on <code class="language-math math-inline">H_n</code>. First, for <code class="language-math math-inline">x \in H_n</code> and <code class="language-math math-inline">n \ge 1</code>,</p>
+<pre><code class="language-math math-display">  \mathcal{E}_n(g_n\,x\,g_n) = b\,\mathcal{E}_{n-1}(x) + a z\,x . \tag{2}</code></pre>
+<p>By (1) it is enough to take three kinds of <code class="language-math math-inline">x</code>, with <code class="language-math math-inline">u, v \in H_{n-1}</code>. For <code class="language-math math-inline">x = u</code> the left side is <code class="language-math math-inline">\mathcal{E}_n(u g_n^2) = a z\,u + b\,u</code>. For <code class="language-math math-inline">x = u g_{n-1} v</code> we have <code class="language-math math-inline">g_n x g_n = u\,g_{n-1} g_n g_{n-1}\,v</code>, and the left side is <code class="language-math math-inline">z\,u g_{n-1}^2 v = a z\,x + b z\,u v</code>. For <code class="language-math math-inline">x = J_{n-1} u</code> it is <code class="language-math math-inline">\mathcal{E}_n(J_n) u = r_n u</code>, and <code class="language-math math-inline">\mathcal{E}_{n-1}(x) = r_{n-1} u</code>. In each case this is the right side.</p>
+<p>Since <code class="language-math math-inline">\mathcal{E}_n</code> is a map of bimodules, <code class="language-math math-inline">\tau(x h) = \tau(h x)</code> for <code class="language-math math-inline">h \in H_n</code> and <code class="language-math math-inline">x \in H_{n+1}</code>. So we only need <code class="language-math math-inline">\tau(g_n x) = \tau(x g_n)</code> for the <code class="language-math math-inline">x</code> in (1). (For <code class="language-math math-inline">n = 0</code> the algebra <code class="language-math math-inline">H_1</code> is commutative.)</p>
+<ul>
+<li>For <code class="language-math math-inline">x \in H_n</code> both sides are <code class="language-math math-inline">z\,\tau(x)</code>.</li>
+<li>For <code class="language-math math-inline">x = u\,g_n v</code> with <code class="language-math math-inline">u, v \in H_n</code>, by (2) the two sides are</li>
+</ul>
+<pre><code class="language-math math-display">  b\,\tau(\mathcal{E}_{n-1}(u)\,v) + a z\,\tau(u v) \quad \text{and} \quad b\,\tau(u\,\mathcal{E}_{n-1}(v)) + a z\,\tau(u v) ,</code></pre>
+<p>and both first terms are <code class="language-math math-inline">b\,\tau(\mathcal{E}_{n-1}(u)\,\mathcal{E}_{n-1}(v))</code>.</p>
+<ul>
+<li>For <code class="language-math math-inline">x = J_n u</code> with <code class="language-math math-inline">u \in H_n</code> we use <code class="language-math math-inline">g_n J_n = a J_n + b\,J_{n-1} g_n</code> and <code class="language-math math-inline">J_n g_n = a J_n + b\,g_n J_{n-1}</code>. As <code class="language-math math-inline">J_n</code> commutes with <code class="language-math math-inline">u</code>, the two sides are <code class="language-math math-inline">a\,\tau(J_n u) + b z\,\tau(J_{n-1} u)</code> and <code class="language-math math-inline">a\,\tau(u J_n) + b z\,\tau(u J_{n-1})</code>, which are equal.</li>
+</ul>
+<p>So <code class="language-math math-inline">\tau</code> is a Markov trace on <code class="language-math math-inline">H</code>. From <code class="language-math math-inline">g_n^{-1} = b^{-1}(g_n - a)</code> and (2) we get, by induction on <code class="language-math math-inline">n</code>,</p>
+<pre><code class="language-math math-display">  \mathcal{E}_n(t_n) = b^{-1} \bigl( b\,\mathcal{E}_{n-1}(t_{n-1}) + a z\,t_{n-1} - a z\,t_{n-1} \bigr) = \mathcal{E}_{n-1}(t_{n-1}) = y .</code></pre>
+<p>So <code class="language-math math-inline">\tau(h\,t_n) = y\,\tau(h)</code> for <code class="language-math math-inline">h \in H_n</code>, and <code class="language-math math-inline">\tau(t_0 \cdots t_{k-1}) = y^k</code>.</p>
+<p><em>Existence, for all sequences.</em> Take the trace just constructed over the polynomial ring <code class="language-math math-inline">R[X]</code>, with <code class="language-math math-inline">y = X</code>, and restrict it to <code class="language-math math-inline">H</code> over <code class="language-math math-inline">R</code>. This gives an <code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">\tau_X : H \to R[X]</code> with <code class="language-math math-inline">\tau_X(t_0 \cdots t_{k-1}) = X^k</code>. Let <code class="language-math math-inline">\varphi : R[X] \to R</code> be the <code class="language-math math-inline">R</code>-linear map with <code class="language-math math-inline">\varphi(1) = 1</code> and <code class="language-math math-inline">\varphi(X^k) = y_k</code>. Then <code class="language-math math-inline">\varphi \circ \tau_X</code> is a Markov trace with the parameter <code class="language-math math-inline">z</code> and the values <code class="language-math math-inline">y_k</code>. Indeed <code class="language-math math-inline">\varphi(\tau_X(1)) = \varphi(1) = 1</code>, the other conditions on a Markov trace are linear in <code class="language-math math-inline">\tau</code> over <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">z \in R</code>. No product of values of <code class="language-math math-inline">\tau</code> occurs in them, so it does not matter that <code class="language-math math-inline">\varphi</code> is not a homomorphism of rings.</p>
+<p><em>Uniqueness.</em> Let <code class="language-math math-inline">\Delta</code> be the difference of two Markov traces with the same <code class="language-math math-inline">z</code> and the same <code class="language-math math-inline">y_k</code>. Then <code class="language-math math-inline">\Delta(x y) = \Delta(y x)</code>, <code class="language-math math-inline">\Delta(h g_n) = z\,\Delta(h)</code> for <code class="language-math math-inline">h \in H_n</code>, and <code class="language-math math-inline">\Delta</code> is zero on <code class="language-math math-inline">1</code> and on all <code class="language-math math-inline">t_0 \cdots t_{k-1}</code>. We show <code class="language-math math-inline">\Delta = 0</code> on <code class="language-math math-inline">H_n</code> by induction on <code class="language-math math-inline">n</code>. It holds for <code class="language-math math-inline">n = 0</code>. Let it hold for <code class="language-math math-inline">n</code>, and write <code class="language-math math-inline">\Pi(j, m) = t_j t_{j+1} \cdots t_{j+m-1}</code> and <code class="language-math math-inline">M_j = H_j + H_j\,g_j\,H_j</code>, with <code class="language-math math-inline">M_0 = R</code>.</p>
+<p>(i) <em>Shift.</em> Let <code class="language-math math-inline">j + m = n</code> and <code class="language-math math-inline">h \in H_j</code>. Then</p>
+<pre><code class="language-math math-display">  \Delta(h\,\Pi(j+1, m)) = 0 \quad \text{and, for } j \ge 1, \quad \Delta(h\,g_j\,\Pi(j+1, m)) = 0 .</code></pre>
+<p>The element <code class="language-math math-inline">t_i</code> commutes with <code class="language-math math-inline">g_l</code>, <code class="language-math math-inline">l \ge 1</code>, for <code class="language-math math-inline">l \ne i, i+1</code>. So with <code class="language-math math-inline">C = g_{j+1} g_{j+2} \cdots g_{j+m}</code> we have <code class="language-math math-inline">C\,\Pi(j, m)\,C^{-1} = \Pi(j+1, m)</code>, and <code class="language-math math-inline">C</code> commutes with <code class="language-math math-inline">H_j</code>. This gives <code class="language-math math-inline">\Delta(h\,\Pi(j+1, m)) = \Delta(h\,\Pi(j, m))</code>, which is zero, since <code class="language-math math-inline">h\,\Pi(j,m) \in H_n</code>. For the second claim we use</p>
+<pre><code class="language-math math-display">  C^{-1} g_j\,C = F\,g_n\,F^{-1} , \qquad F = g_j g_{j+1} \cdots g_{n-1} ,</code></pre>
+<p>which follows from <code class="language-math math-inline">g_{l+1}^{-1} g_l\,g_{l+1} = g_l\,g_{l+1}\,g_l^{-1}</code>. So the value is <code class="language-math math-inline">\Delta(h F g_n F^{-1} \Pi(j, m)) = z\,\Delta(F^{-1}\,\Pi(j, m)\,h F)</code>, and this is zero by induction. For <code class="language-math math-inline">m = 0</code> we have <code class="language-math math-inline">j = n</code>, and the claims are <code class="language-math math-inline">\Delta(h) = 0</code> and <code class="language-math math-inline">\Delta(h g_n) = z\,\Delta(h) = 0</code>.</p>
+<p>(ii) <em>The commutator.</em> For <code class="language-math math-inline">v \in H_j</code> we have <code class="language-math math-inline">v\,t_j - t_j\,v \in M_j</code>. To see this, we show <code class="language-math math-inline">t_j \in b^{-j} J_j + M_j</code> by induction. It is clear for <code class="language-math math-inline">j = 0</code>. For <code class="language-math math-inline">j \ge 1</code> we have <code class="language-math math-inline">t_j = b^{-1} g_j t_{j-1}\,(g_j - a)</code>, and <code class="language-math math-inline">g_j t_{j-1} \in M_j</code>. Also <code class="language-math math-inline">g_j\,M_{j-1}\,g_j \subseteq M_j</code>, by <code class="language-math math-inline">g_j^2 = a g_j + b</code> and the braid relation. So <code class="language-math math-inline">t_j \in b^{-1} g_j\,b^{-(j-1)} J_{j-1}\,g_j + M_j = b^{-j} J_j + M_j</code>. As <code class="language-math math-inline">J_j</code> commutes with <code class="language-math math-inline">H_j</code> and <code class="language-math math-inline">M_j</code> is an <code class="language-math math-inline">H_j</code>-bimodule, the claim follows. We also see from (1) that</p>
+<pre><code class="language-math math-display">  H_{j+1} = M_j + H_j\,t_j . \tag{3}</code></pre>
+<p>(iii) <em>Cyclic.</em> Let <code class="language-math math-inline">j + m = n + 1</code>. We show by induction on <code class="language-math math-inline">m</code> that</p>
+<pre><code class="language-math math-display">  \Delta(u v\,\Pi(j, m)) = \Delta(v u\,\Pi(j, m)) \quad \text{for } u, v \in H_j , \qquad
+  \Delta(x\,\Pi(j, m)) = 0 \quad \text{for } x \in M_{j-1} ,\ j \ge 1 .</code></pre>
+<p>The second claim follows from the first for the same <code class="language-math math-inline">j</code> and <code class="language-math math-inline">m</code>: for <code class="language-math math-inline">x = h</code> and <code class="language-math math-inline">x = h g_{j-1} h'</code> with <code class="language-math math-inline">h, h' \in H_{j-1}</code>, the first claim allows us to move <code class="language-math math-inline">h'</code> to the front, and then (i) applies. For <code class="language-math math-inline">m = 0</code> the first claim holds since <code class="language-math math-inline">\Delta</code> is a trace. Let <code class="language-math math-inline">m \ge 1</code>, and write <code class="language-math math-inline">\Pi = \Pi(j+1, m-1)</code>, so that <code class="language-math math-inline">\Pi(j, m) = t_j \Pi</code>. By (ii) <code class="language-math math-inline">u v t_j = u t_j v + x</code> with <code class="language-math math-inline">x \in M_j</code>, and <code class="language-math math-inline">\Delta(x \Pi) = 0</code> by the second claim for <code class="language-math math-inline">m - 1</code>. By the first claim for <code class="language-math math-inline">m - 1</code>, with <code class="language-math math-inline">u t_j</code> and <code class="language-math math-inline">v</code> in <code class="language-math math-inline">H_{j+1}</code>, we get <code class="language-math math-inline">\Delta(u t_j v\,\Pi) = \Delta(v u t_j\,\Pi)</code>. This is the first claim for <code class="language-math math-inline">m</code>.</p>
+<p>(iv) <em>The end.</em> We show <code class="language-math math-inline">\Delta(h\,\Pi(j, m)) = 0</code> for <code class="language-math math-inline">h \in H_j</code> and <code class="language-math math-inline">j + m = n + 1</code>, by induction on <code class="language-math math-inline">j</code>. For <code class="language-math math-inline">j = 0</code> this is <code class="language-math math-inline">\Delta(t_0 \cdots t_n) = 0</code>. For the step let <code class="language-math math-inline">h \in H_{j+1}</code>. By (3) <code class="language-math math-inline">h = x + h' t_j</code> with <code class="language-math math-inline">x \in M_j</code> and <code class="language-math math-inline">h' \in H_j</code>. Then <code class="language-math math-inline">\Delta(x\,\Pi(j+1, m-1)) = 0</code> by (iii), and <code class="language-math math-inline">\Delta(h' t_j\,\Pi(j+1, m-1)) = \Delta(h'\,\Pi(j, m)) = 0</code>. For <code class="language-math math-inline">j = n + 1</code> we get <code class="language-math math-inline">\Delta = 0</code> on <code class="language-math math-inline">H_{n+1}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:markov-traces-solid-torus</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: All Markov traces for braids in a solid torus</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-markov-traces-solid-torus</dd>
+<dt>leanRef</dt><dd>qou:TypeBMarkov.geck_lambropoulou_theorem_4_3</dd>
+<dt>text</dt><dd>markov-traces-solid-torus-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

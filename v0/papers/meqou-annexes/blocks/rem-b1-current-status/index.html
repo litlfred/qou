@@ -25,11 +25,11 @@
   "title": "The GS-depth / period-depth correspondence: what is theorem-level and what is open",
   "uses": [
     "papers/meqou-annexes/blocks/conj-b1-hyperbolic-rows-theorem",
-    "papers/meqou-standard-model/blocks/thm-joint-galois-braid-cells",
+    "papers/meqou-geometry-and-mass/blocks/thm-joint-galois-braid-cells",
     "papers/meqou-standard-model/blocks/prop-cl3-zeta5-orbit-sum-identity",
     "papers/meqou-standard-model/blocks/rem-jones-faithfulness-crossing-8"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
+  "interprets": "papers/meqou-standard-model/blocks/def-depth-dictionary",
   "cites": [
     "references/murakami-murakami2001",
     "references/bloch2000",
@@ -80,24 +80,24 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-b1-current-status</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:b1-current-status">en/meqou-annexes/#rem:b1-current-status</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark D.27</span> <strong>The GS-depth / period-depth correspondence: what is theorem-level and what is open.</strong> The current status of the depth correspondence (<a href="../../../../../en/meqou-standard-model/index.html#conj:gb-depth-period-correspondence">GS-depth <code class="language-math math-inline">\leftrightarrow</code> Goncharov period-depth correspondence</a>) is collected here in one place.</p>
-<p><strong>Summary:</strong> the correspondence is theorem-level at depth 1; at the 7 torus-knot rows the volume and the Chern–Simons values are proved, from cited theorems, to lie in the predicted step; at depth 2 over every Bring-natural number field and at the figure-8 / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code> modulo a single specific real number; conjectural at depth <code class="language-math math-inline">\ge</code> 3 over arbitrary <code class="language-math math-inline">F</code> via Beilinson/Goncharov.</p>
-<p>Its open content reduces to:</p>
+<p><span class="fa-block-kind">Remark D.11</span> <strong>The GS-depth / period-depth correspondence: what is theorem-level and what is open.</strong> This remark collects what is known about the values in the <a href="../../../../../en/meqou-standard-model/index.html#def:depth-dictionary">depth dictionary</a>, row by row. The <a href="../../../../../en/meqou-standard-model/index.html#conj:gb-depth-period-correspondence">conjecture</a> that the filtration grows at every step <code class="language-math math-inline">n \geq 3</code> is a separate statement about values alone, and no knot bears on it.</p>
+<p><strong>Summary:</strong> growth of the filtration is proved <a href="../../../../../en/meqou-standard-model/index.html#prop:polylog-weight-filtration">at step 1</a> and, from a theorem of Roy, <a href="../../../../../en/meqou-standard-model/index.html#prop:polylog-weight-second-step">at step 2</a>; at the rows of the 6 distinct torus knots the volume and the Chern–Simons values are proved, from cited theorems, to lie in the assigned step. The identification of the values with K-theory classes has a different status: at depth 2 over every Bring-natural number field and at the figure-8 / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; it is conditionally theorem-level at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code> modulo a single specific real number; and it is conjectural at depth <code class="language-math math-inline">\ge</code> 3 over arbitrary <code class="language-math math-inline">F</code> via Beilinson/Goncharov.</p>
+<p>What is open about the rows:</p>
 <ol>
 <li><strong>Per-knot VC discharges</strong> for chiral hyperbolic Bring-embeddable knots (<code class="language-math math-inline">5_2</code>, <code class="language-math math-inline">6_*</code>, <code class="language-math math-inline">7_*</code>, <code class="language-math math-inline">8_*</code>). This is active classical knot-theory research, not paper-internal.</li>
 <li><strong>One specific real number</strong> at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>:
 <pre><code class="language-math math-display">  \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) - \mathrm{Cl}_3\!\left(\tfrac{4\pi}{5}\right) \approx 0.95572314353826862\ldots</code></pre>
 This has no known closed form modulo <code class="language-math math-inline">\zeta(3) + (2\pi i)^3 \mathbb{Q}</code>. It generates the antisymmetric component of the 2-dim regulator image.</li>
-<li><strong>Goncharov motivic conjecture at <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code></strong>. What a discharge would require is set out in <a href="../../../../../en/meqou-annexes/#conj:qou-infra-discharges-goncharov-zeta5">Goncharov's depth-3 conjecture at <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code></a>.</li>
+<li><strong>Goncharov motivic conjecture at <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code></strong>. What a discharge would require is set out in the <a href="../../../../../en/meqou-annexes/#def:qou-infra-discharges-goncharov-zeta5">research programme for Goncharov's depth-3 relations at <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code></a>.</li>
 <li><strong>Beilinson's conjecture at depth <code class="language-math math-inline">\ge</code> 4</strong> (external).</li>
-<li><strong>Geometric realisation of <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code></strong>. Three candidates are listed; SnapPy CS computation on Bring torus knots is the smallest concrete test.</li>
+<li><strong>Geometric realisation of <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code></strong>. The candidates are listed in <a href="../../../../../en/meqou-standard-model/index.html#rem:cl3-zeta5-geometric-realization">the remark on its geometric realisation</a>.</li>
 </ol>
 <p>See <a href="../../../../../en/meqou-annexes/#tbl:b1-current-status-table2-data">Table 2</a> for numerical witnesses (50-dps verified).</p>
 <p>The graded-Mikusiński / Goncharov-period-correspondence framework is substantially established:</p>
 <ul>
-<li><strong>Structural conjectures</strong> (joint action, bridge map at small <code class="language-math math-inline">n</code>, <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:hq-bi-filtration">bi-filtration</a> well-definedness, Hecke-Baer-* at generic <code class="language-math math-inline">q</code>) are all theorem-level.</li>
+<li><strong>Structural conjectures</strong> (joint action, bridge map at small <code class="language-math math-inline">n</code>, <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-geometry-and-mass:hq-bi-filtration">bi-filtration</a> well-definedness, Hecke-Baer-* at generic <code class="language-math math-inline">q</code>) are all theorem-level.</li>
 <li><strong>Numerical witnesses</strong> at depths 2 and 3 are verified to 50 dps.</li>
-<li><strong>The depth correspondence</strong> on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.</li>
+<li><strong>The depth dictionary</strong> on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.</li>
 <li><strong>The depth-3 unproved surface</strong> is a single specific real number plus standard external conjectures.</li>
 </ul>
 <p>The remaining work is outsourced to established research areas (Volume Conjecture, Beilinson, motivic cohomology) rather than residing as paper-internal conjectural content.</p>
@@ -110,8 +110,8 @@ This has no known closed form modulo <code class="language-math math-inline">\ze
 <dt>label</dt><dd>rem:b1-current-status</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The GS-depth / period-depth correspondence: what is theorem-level and what is open</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/conj-b1-hyperbolic-rows-theorem</li><li>papers/meqou-standard-model/blocks/thm-joint-galois-braid-cells</li><li>papers/meqou-standard-model/blocks/prop-cl3-zeta5-orbit-sum-identity</li><li>papers/meqou-standard-model/blocks/rem-jones-faithfulness-crossing-8</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/conj-b1-hyperbolic-rows-theorem</li><li>papers/meqou-geometry-and-mass/blocks/thm-joint-galois-braid-cells</li><li>papers/meqou-standard-model/blocks/prop-cl3-zeta5-orbit-sum-identity</li><li>papers/meqou-standard-model/blocks/rem-jones-faithfulness-crossing-8</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-depth-dictionary</dd>
 <dt>cites</dt><dd><ul><li>references/murakami-murakami2001</li><li>references/bloch2000</li><li>references/suslin1991</li><li>references/kashaev1997</li><li>references/thurston1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>B1-status</li><li>synthesis</li><li>current-status</li><li>theorem-vs-open</li><li>graded-mikusinski</li><li>exposition</li></ul></dd>
 <dt>text</dt><dd>b1-current-status.md</dd>

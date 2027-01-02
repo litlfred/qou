@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/schiffmann-vasserot2011",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The elliptic Hall algebra, Cherednik Hecke algebras and Macdonald polynomials",
+  "dcterms:creator": [
+    "Schiffmann, Olivier",
+    "Vasserot, Eric"
+  ],
+  "dcterms:issued": "2011",
+  "dcterms:isPartOf": "Compositio Mathematica",
+  "bibo:volume": "147",
+  "bibo:issue": "1",
+  "bibo:pages": "188-234",
+  "bibo:doi": "10.1112/S0010437X10004872",
+  "dcterms:identifier": "https://arxiv.org/abs/0802.4001"
+}

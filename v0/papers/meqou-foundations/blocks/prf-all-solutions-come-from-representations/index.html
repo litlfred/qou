@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:all-solutions-come-from-representations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-all-solutions-come-from-representations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:all-solutions-come-from-representations",
+  "kind": "proof",
+  "title": "Proof that all solutions come from representations",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-all-solutions-come-from-representations"
+  ],
+  "text": "all-solutions-come-from-representations-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-all-solutions-come-from-representations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:all-solutions-come-from-representations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-all-solutions-come-from-representations</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:all-solutions-come-from-representations">en/meqou-foundations/#prf:all-solutions-come-from-representations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that all solutions come from representations.</strong> The notation is that of <a href="../../../../../en/meqou-foundations/#thm:solutions-from-representations">the first theorem</a>. For a region let <code class="language-math math-inline">\Delta_a = w_1 \cdots w_a</code>, so <code class="language-math math-inline">\Delta_0 = \Delta_k = 1</code>, and write <code class="language-math math-inline">l_a</code>, <code class="language-math math-inline">b_a</code>, <code class="language-math math-inline">r_a</code>, <code class="language-math math-inline">t_a</code> for these units at the regions of a crossing. At the sign <code class="language-math math-inline">-1</code> count all indices from the other end.</p>
+<p><strong>The triangle of a crossing.</strong> Let <code class="language-math math-inline">\alpha_{ij}</code>, <code class="language-math math-inline">\beta_{ij}</code>, <code class="language-math math-inline">\nu_{ij}</code> be the values of the two strands and of the quanta at the pass <code class="language-math math-inline">(i,j)</code>, <code class="language-math math-inline">0 \le i &#x3C; j &#x3C; k</code>. Define <code class="language-math math-inline">Y_{ij}</code> for <code class="language-math math-inline">i \le j</code> by <code class="language-math math-inline">Y_{ii} = l_i r_i</code> and, with <code class="language-math math-inline">\alpha_{00} = (t_1/t_0)(r_0/r_1)</code> and <code class="language-math math-inline">\alpha_{ii} = \alpha_{i-1,i}\,\nu_{i-1,i}</code> for <code class="language-math math-inline">i > 0</code>, by <code class="language-math math-inline">Y_{i,j+1} = \alpha_{ij}\,Y_{ij}\,r_{j+1}/r_j</code>. The rules for the charges give <code class="language-math math-inline">Y_{0j} = t_j</code>, <code class="language-math math-inline">Y_{ik} = b_i</code>, and</p>
+<pre><code class="language-math math-display">  \beta_{ij} = \frac{r_i\,Y_{i+1,j}}{r_{i+1}\,Y_{ij}} , \qquad \nu_{ij} = \frac{Y_{ij}\,Y_{i+1,j+1}}{Y_{i+1,j}\,Y_{i,j+1}} .</code></pre>
+<p>With <code class="language-math math-inline">W_{ij} = r_{j+1}Y_{ij} - r_jY_{i,j+1}</code> and <code class="language-math math-inline">Z_{ij} = r_{i+1}Y_{ij} - r_iY_{i+1,j}</code> put</p>
+<pre><code class="language-math math-display">  L_{ij} = Y_{i+1,j}\,Y_{i,j+1} - Y_{ij}\,Y_{i+1,j+1} \quad (i &#x3C; j), \qquad L_{jj} = \frac{W_{jj}\,Z_{j,j+1}}{r_j\,r_{j+1}} .</code></pre>
+<p>All of these are units, by conditions 1 and 3.</p>
+<p><strong>The equations inside a crossing.</strong> For <code class="language-math math-inline">i &#x3C; j</code> and <code class="language-math math-inline">j + 1 &#x3C; k</code> there is a shift that changes only the quanta of one crossing: by <code class="language-math math-inline">1</code> at <code class="language-math math-inline">(i,j)</code> and <code class="language-math math-inline">(i+1,j+1)</code> and by <code class="language-math math-inline">-1</code> at <code class="language-math math-inline">(i,j+1)</code> and <code class="language-math math-inline">(i+1,j)</code>, where a place with equal indices is left out. The product over the passes telescopes as before, and the equation of this shift is</p>
+<pre><code class="language-math math-display">  L_{ij}\,L_{i+1,j+1} = L_{i+1,j}\,L_{i,j+1} .</code></pre>
+<p>So the rows of the triangle <code class="language-math math-inline">L</code> are proportional, and <code class="language-math math-inline">L_{ij} = U_i\,V_j</code> for <code class="language-math math-inline">i \le j</code>, for example with <code class="language-math math-inline">U_i = L_{i,k-1}</code> and <code class="language-math math-inline">V_j = L_{0j}/L_{0,k-1}</code>.</p>
+<p><strong>Two products.</strong> Put</p>
+<pre><code class="language-math math-display">  \mu_a = b_a \sum_{i &#x3C; a} \frac{U_i}{b_i b_{i+1}} , \qquad \kappa_a = t_a \sum_{a \le i &#x3C; k} \frac{V_i}{t_i t_{i+1}} .</code></pre>
+<p>Then <code class="language-math math-inline">Y_{ij} = b_i t_j + \mu_i \kappa_j</code> for all <code class="language-math math-inline">i \le j</code>. Both sides agree for <code class="language-math math-inline">i = 0</code> and for <code class="language-math math-inline">j = k</code>, and the definition of <code class="language-math math-inline">L_{ij}</code> gives <code class="language-math math-inline">Y_{i+1,j}</code> from the three other values, because <code class="language-math math-inline">Y_{i,j+1}</code> is a unit. So the triangle has the form of the first theorem. The units of the four strands at the crossing are then known from the factors of <code class="language-math math-inline">U</code>, <code class="language-math math-inline">V</code>, <code class="language-math math-inline">W</code> and <code class="language-math math-inline">Z</code>, up to one free unit <code class="language-math math-inline">\tau_a</code> for each state <code class="language-math math-inline">a</code>: all four may be multiplied by <code class="language-math math-inline">\tau_a</code>.</p>
+<p><strong>The arcs.</strong> Now take the shifts of the regions. Every change of the region charges with the sum <code class="language-math math-inline">0</code> at each region belongs to a shift. After the sum over the passes of each crossing its equation contains, for each arc, only the quotient <code class="language-math math-inline">f_a</code> of the unit at its beginning and the unit at its end, for the state <code class="language-math math-inline">a</code>. The equations say that the product of the <code class="language-math math-inline">f_a / f_0</code> round each region, with signs for the two sides, is <code class="language-math math-inline">1</code>. On a sphere such a function on the arcs is a quotient of units at the crossings. Lean proves this from the count of the regions, as in <a href="../../../../../en/meqou-foundations/#thm:sphere-condition-from-a-count">the theorem on the octahedra</a>. So the free units <code class="language-math math-inline">\tau_a</code> can be chosen such that the units at the two ends of each arc agree, up to one factor that does not depend on <code class="language-math math-inline">a</code>.</p>
+<p><strong>Matrices at one crossing.</strong> Let <code class="language-math math-inline">g_l</code> be the diagonal matrix with the minors <code class="language-math math-inline">l_a</code>. Let <code class="language-math math-inline">\xi</code> and <code class="language-math math-inline">\eta</code> be the rows with the entries <code class="language-math math-inline">\Xi_a/l_a</code>, for the units <code class="language-math math-inline">\Xi_a</code> of the two arcs on the left. The columns <code class="language-math math-inline">g_l\,x</code> and <code class="language-math math-inline">g_l\,y</code> are determined by the steps of <code class="language-math math-inline">b_a</code> and <code class="language-math math-inline">t_a</code>. The formulas of elimination in the proof of the first theorem, read backwards, show that <code class="language-math math-inline">g_l</code>, <code class="language-math math-inline">g_l T</code>, <code class="language-math math-inline">g_l S</code> and <code class="language-math math-inline">g_r</code> have the minors <code class="language-math math-inline">l_a</code>, <code class="language-math math-inline">b_a</code>, <code class="language-math math-inline">t_a</code>, <code class="language-math math-inline">r_a</code>, and that the two arcs on the right have the right units too. Here <code class="language-math math-inline">\mu_0 = 0</code> and <code class="language-math math-inline">\kappa_k = 0</code> at the sign <code class="language-math math-inline">+1</code> give <code class="language-math math-inline">\eta x = \kappa_0</code> and the relation <code class="language-math math-inline">g_r = g_t T</code>, and at the sign <code class="language-math math-inline">-1</code> one gets <code class="language-math math-inline">g_r = g_b S</code> in the same way.</p>
+<p><strong>Gluing.</strong> Let <code class="language-math math-inline">H</code> be the group of pairs <code class="language-math math-inline">(n, m)</code> of a lower and an upper triangular matrix with ones on the diagonals. It acts by <code class="language-math math-inline">g \mapsto n\,g\,m^{-1}</code>, and this changes neither the leading minors nor the units of the arcs. Three facts are needed.</p>
+<ul>
+<li>A matrix whose leading minors are units is carried to the diagonal matrix with the same minors by exactly one element of <code class="language-math math-inline">H</code>.</li>
+<li>If <code class="language-math math-inline">g</code> is diagonal, the matrix <code class="language-math math-inline">g\,(1 + x\,\xi)</code> is known from its leading minors and the units of <code class="language-math math-inline">\xi</code>, even if these are given only up to a common factor: the minors give the products <code class="language-math math-inline">x_a \xi_a</code>.</li>
+<li>If elements of a group on the arcs have product <code class="language-math math-inline">1</code> round each crossing, they are quotients of elements at the regions.</li>
+</ul>
+<p>At each crossing let <code class="language-math math-inline">h_u \in H</code> carry the matrix of the region <code class="language-math math-inline">u</code> to the diagonal one. For an arc from <code class="language-math math-inline">u</code> to <code class="language-math math-inline">v</code> the element <code class="language-math math-inline">h_u h_v^{-1}</code> is the same at both ends, by the first two facts. The product of these elements round a crossing is <code class="language-math math-inline">1</code>. So there are <code class="language-math math-inline">z_u \in H</code> with <code class="language-math math-inline">h_u h_v^{-1} = z_u^{-1} z_v</code> for every arc. Then <code class="language-math math-inline">z_u h_u</code> is the same for the four regions of a crossing. Let <code class="language-math math-inline">g_u</code> be the diagonal matrix of <code class="language-math math-inline">u</code> moved by <code class="language-math math-inline">z_u</code>. At each crossing these four matrices are the local ones moved by one element of <code class="language-math math-inline">H</code>. So they have the right minors, and the relations of the crossing hold.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:all-solutions-come-from-representations</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that all solutions come from representations</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-all-solutions-come-from-representations</dd>
+<dt>text</dt><dd>all-solutions-come-from-representations-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

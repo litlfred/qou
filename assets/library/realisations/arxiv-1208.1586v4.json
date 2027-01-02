@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 136
+      "line": 151
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -36,7 +36,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 141
+      "line": 156
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -55,7 +55,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 174
+      "line": 189
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -82,7 +82,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 209
+      "line": 225
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -128,7 +128,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 160
+      "line": 175
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -155,7 +155,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 77
+      "line": 76
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -174,14 +174,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 86
+      "line": 90
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.birR_involutive",
      "description": {
       "layer": "L2",
-      "text": "**KO: `R⁻¹ = R`.** The birational 3D R is an involution where defined."
+      "text": "**KO: `R⁻¹ = R`.** The birational 3D R is an involution wherever `x₁ + x₃` and `x₂` are units."
      },
      "usedBy": []
     }
@@ -201,14 +201,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 104
+      "line": 111
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.unipotent_braid_move",
      "description": {
       "layer": "L2",
-      "text": "**KO eq. (2.43), `(i,j) = (1,2)`.** With `(ã, b̃, c̃) = birR (c, b, a)`,\n`G₁(a) G₂(b) G₁(c) = G₂(ã) G₁(b̃) G₂(c̃)`: the birational R is the braid move of the unipotent"
+      "text": "**KO eq. (2.43), `(i,j) = (1,2)`.** With `(ã, b̃, c̃) = birRR (c, b, a)`,\n`G₁(a) G₂(b) G₁(c) = G₂(ã) G₁(b̃) G₂(c̃)`: the birational R is the braid move of the unipotent\nsubgroup over any commutative ring with `c + a` a unit."
      },
      "usedBy": []
     },
@@ -220,14 +220,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 115
+      "line": 127
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.unipotent_braid_move_unique",
      "description": {
       "layer": "L2",
-      "text": "**Uniqueness in (2.43).** If `G₁(a)G₂(b)G₁(c) = G₂(u)G₁(v)G₂(w)` then `(u,v,w)` is the"
+      "text": "**Uniqueness in (2.43).** If `G₁(a)G₂(b)G₁(c) = G₂(u)G₁(v)G₂(w)` then `(u,v,w)` is the\nbirational R of `(c,b,a)` over any commutative ring with `c + a` a unit."
      },
      "usedBy": []
     }
@@ -359,7 +359,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:higgs-pair-plain-45</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-higgs-pair-plain-45",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-pair-plain-45",
+  "kind": "remark",
+  "title": "Comparison: strands alone select the 45 for the top's partner, and its plain form fails the bottom and tau masses",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/prop-symmetric-square-on-strand-sets",
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
+    "papers/meqou-annexes/blocks/rem-higgs-pair-fermion-masses",
+    "papers/meqou-annexes/blocks/rem-higgs-pair-bottom-tau"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
+  "cites": [
+    "references/hall-harigaya2019"
+  ],
+  "tags": [
+    "electroweak",
+    "left-right",
+    "higgs",
+    "fermion-masses",
+    "comparison"
+  ],
+  "text": "higgs-pair-plain-45.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-higgs-pair-plain-45/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:higgs-pair-plain-45</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-higgs-pair-plain-45</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:higgs-pair-plain-45">en/meqou-annexes/#rem:higgs-pair-plain-45</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.66</span> <strong>Comparison: strands alone select the 45 for the top's partner, and its plain form fails the bottom and tau masses.</strong> This remark compares with measured masses. Nothing here enters a proof. <a href="../../../../../en/meqou-annexes/#rem:higgs-pair-fermion-masses">The heavy partner of the top quark</a> can belong to the <code class="language-math math-inline">45</code> or to the <code class="language-math math-inline">54</code> of <code class="language-math math-inline">\mathrm{SO}(10)</code>, and <a href="../../../../../en/meqou-annexes/#rem:higgs-pair-bottom-tau">the bottom and tau masses</a> do not decide between them. Here we ask what the strands say, with the notation of the two remarks.</p>
+<p><em>Strands alone select the <code class="language-math math-inline">45</code>.</em> The partner couples to one matter state and one Higgs state, and one of the two is conjugated. Suppose that the coupling is direct, which means that it is invariant under <code class="language-math math-inline">\mathrm{SO}(10)</code> without the help of a condensate. Then <a href="../../../../../en/meqou-annexes/#prop:symmetric-square-on-strand-sets">the <code class="language-math math-inline">54</code> cannot couple</a>. What remains is the content of <code class="language-math math-inline">16 \otimes \overline{16}</code>, which is <code class="language-math math-inline">1</code>, <code class="language-math math-inline">45</code> and <code class="language-math math-inline">210</code>. The <code class="language-math math-inline">1</code> has no colour, so it cannot contain the partner. A complete light <code class="language-math math-inline">210</code> makes a gauge coupling diverge at <code class="language-math math-inline">\log_{10}(\mu/\mathrm{GeV})</code> of <code class="language-math math-inline">14.1</code> to <code class="language-math math-inline">14.6</code>, before the couplings meet. So a single complete light multiplet with a direct coupling is the <code class="language-math math-inline">45</code>.</p>
+<p><em>Its plain form fails.</em> Let the whole <code class="language-math math-inline">45</code> have one mass and one coupling where the gauge couplings meet. In the <code class="language-math math-inline">45</code> the right-handed tau mixes with a triplet of the right isospin. This mixing has the same mass and the same coupling as that of the quark doublet with its partner. So both are reduced by the same factor, up to a small change by the running, and the two reductions cancel in the ratio <code class="language-math math-inline">y_b/y_\tau</code>. We take the partners of the bottom quark and the tau in one <code class="language-math math-inline">10</code>, with equal couplings at the same energy and small mass parameters. The table compares the ratio at the start of the left--right stage, at one loop and with gauge couplings only. The ranges are over the two values of <code class="language-math math-inline">\alpha_s</code>, over two loops with and without the shift for the third loop, and over two choices of the light multiplets.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code class="language-math math-inline">y_b/y_\tau</code> at <code class="language-math math-inline">v_R</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain <code class="language-math math-inline">45</code>, for any size of the mixing</td>
+<td><code class="language-math math-inline">1.09</code> to <code class="language-math math-inline">1.14</code></td>
+</tr>
+<tr>
+<td>measured masses</td>
+<td><code class="language-math math-inline">0.701</code> to <code class="language-math math-inline">0.713</code></td>
+</tr>
+</tbody>
+</table>
+<p>The plain <code class="language-math math-inline">45</code> is too large by more than <code class="language-math math-inline">50\%</code>. For <code class="language-math math-inline">x \le 2y_t</code> we estimate the loops left out at a few percent. A large common mass parameter for the partners of the bottom quark and the tau makes the ratio larger still. So this version, with these assumptions and without mixing between the generations, is excluded. Hall and Harigaya already note that the <code class="language-math math-inline">45</code> needs triplets heavier than the partner of the quark doublet <span class="cite" data-keys="hall-harigaya2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hall-harigaya2019/">Hall and Harigaya 2019</a>]</span>.</p>
+<p><em>The condensate does not split the two relevant masses in first order.</em> <a href="../../../../../en/meqou-foundations/index.html#prop:split-bundle-block-neutral-projector">The projector <code class="language-math math-inline">P</code></a> onto colour-free sets is a constant plus a multiple of a four-form. In the mass term of the <code class="language-math math-inline">45</code> the four-form has these values, up to a common factor:</p>
+<table>
+<thead>
+<tr>
+<th>Part of the <code class="language-math math-inline">45</code>, as (colour, left, right)</th>
+<th>role</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">(8, 1, 1)</code></td>
+<td></td>
+<td><code class="language-math math-inline">-1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(3, 1, 1)</code> and its conjugate</td>
+<td>partner of the right-handed top</td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(1, 1, 1)</code></td>
+<td></td>
+<td><code class="language-math math-inline">2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(3, 2, 2)</code> and its conjugate</td>
+<td>partner of the quark doublet</td>
+<td><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(1, 3, 1)</code> and <code class="language-math math-inline">(1, 1, 3)</code></td>
+<td>partners of the leptons</td>
+<td><code class="language-math math-inline">0</code></td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows have the same value, so the two reductions still cancel.</p>
+<p><em>Using the condensate once in a coupling repairs this.</em> There are two ways.</p>
+<ul>
+<li><em>Keep the <code class="language-math math-inline">45</code>.</em> <code class="language-math math-inline">P</code> is <code class="language-math math-inline">0</code> on the matter states with colour and <code class="language-math math-inline">1</code> on the leptons. So a factor <code class="language-math math-inline">1 + \varepsilon P</code> in the coupling to the <code class="language-math math-inline">10</code> separates the bottom quark from the tau. The masses need a bottom coupling of <code class="language-math math-inline">0.63</code> to <code class="language-math math-inline">0.65</code> times the tau coupling, which is <code class="language-math math-inline">\varepsilon</code> between <code class="language-math math-inline">0.55</code> and <code class="language-math math-inline">0.59</code>.</li>
+<li><em>Allow the <code class="language-math math-inline">54</code>.</em> The four-form of <code class="language-math math-inline">P</code>, together with the <code class="language-math math-inline">54</code>, has an invariant coupling to a matter state and a Higgs state. With the vacuum value of <code class="language-math math-inline">H_R</code> it mixes the quark doublet with its partner, and it does not mix the charged leptons. This is the case of the <code class="language-math math-inline">54</code> in <a href="../../../../../en/meqou-annexes/#rem:higgs-pair-bottom-tau">the remark on the bottom and tau masses</a>.</li>
+</ul>
+<p>Both terms have a higher dimension, and their size is free. So the strands do not decide between the <code class="language-math math-inline">45</code> and the <code class="language-math math-inline">54</code> either. Other repairs are possible, for example unequal masses inside the <code class="language-math math-inline">45</code> or the <code class="language-math math-inline">10</code>, more multiplets, or mixing between the generations. Hall and Harigaya allow such corrections from the breaking of <code class="language-math math-inline">\mathrm{SO}(10)</code> <span class="cite" data-keys="hall-harigaya2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hall-harigaya2019/">Hall and Harigaya 2019</a>]</span>. None of them is derived from strands here.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/higgs-pair-plain-45.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/higgs-pair-plain-45.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:higgs-pair-plain-45</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Comparison: strands alone select the 45 for the top's partner, and its plain form fails the bottom and tau masses</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/def-higgs-pair-scale</li><li>papers/meqou-annexes/blocks/prop-symmetric-square-on-strand-sets</li><li>papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector</li><li>papers/meqou-annexes/blocks/rem-higgs-pair-fermion-masses</li><li>papers/meqou-annexes/blocks/rem-higgs-pair-bottom-tau</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-annexes/blocks/def-higgs-pair-scale</dd>
+<dt>cites</dt><dd>references/hall-harigaya2019</dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>left-right</li><li>higgs</li><li>fermion-masses</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>higgs-pair-plain-45.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

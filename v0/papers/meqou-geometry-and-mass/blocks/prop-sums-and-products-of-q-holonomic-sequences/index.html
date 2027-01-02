@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sums-and-products-of-q-holonomic-sequences</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sums-and-products-of-q-holonomic-sequences",
+  "kind": "proposition",
+  "title": "Sums and products of $q$-holonomic sequences",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-q-holonomic",
+    "papers/meqou-standard-model/blocks/thm-coloured-jones-connected-sum-volume"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences"
+  ],
+  "cites": [
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "q-holonomic",
+    "q-difference",
+    "coloured-jones",
+    "connected-sum"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order",
+  "text": "sums-and-products-of-q-holonomic-sequences.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:sums-and-products-of-q-holonomic-sequences</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:sums-and-products-of-q-holonomic-sequences">en/meqou-geometry-and-mass/#prop:sums-and-products-of-q-holonomic-sequences</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.106</span> <strong>Sums and products of <code class="language-math math-inline">q</code>-holonomic sequences.</strong> Let <code class="language-math math-inline">R</code> be an integral domain and <code class="language-math math-inline">q \in R</code> with <code class="language-math math-inline">q \ne 0</code>. A sequence <code class="language-math math-inline">J(0), J(1), \dots</code> in <code class="language-math math-inline">R</code> is <em><code class="language-math math-inline">q</code>-holonomic of order at most <code class="language-math math-inline">d</code></em>, where <code class="language-math math-inline">d \ge 1</code>, if there are polynomials <code class="language-math math-inline">a_0, \dots, a_d \in R[Q]</code>, not all zero, such that</p>
+<pre><code class="language-math math-display">  \sum_{j=0}^{d} a_j(q^n)\, J(n + j) = 0 \qquad \text{for all } n \ge 0 .</code></pre>
+<p><em>(a) If <code class="language-math math-inline">J_1</code> and <code class="language-math math-inline">J_2</code> are <code class="language-math math-inline">q</code>-holonomic, then the sequence <code class="language-math math-inline">J_1(n) + J_2(n)</code> is <code class="language-math math-inline">q</code>-holonomic.</em></p>
+<p><em>(b) If <code class="language-math math-inline">J_1</code> and <code class="language-math math-inline">J_2</code> are <code class="language-math math-inline">q</code>-holonomic of order at most <code class="language-math math-inline">d_1</code> and <code class="language-math math-inline">d_2</code>, then the sequence <code class="language-math math-inline">J_1(n)\,J_2(n)</code> is <code class="language-math math-inline">q</code>-holonomic of order at most <code class="language-math math-inline">d_1d_2</code>.</em></p>
+<p>This is part of Zeilberger's theory of holonomic sequences, which Garoufalidis and Lê use for <a href="../../../../../en/meqou-geometry-and-mass/#prop:coloured-jones-q-holonomic">the coloured Jones function</a> <span class="cite" data-keys="garoufalidis-le-2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-le-2005/">Garoufalidis and Lê 2005</a>]</span>. The proof of (a) gives the order <code class="language-math math-inline">d_1 + d_2</code>.</p>
+<p><em>Roots of unity.</em> If <code class="language-math math-inline">q^N = 1</code> for some <code class="language-math math-inline">N \ge 1</code>, then the one polynomial <code class="language-math math-inline">Q^N - 1</code> is zero at every <code class="language-math math-inline">q^n</code>, so every sequence is <code class="language-math math-inline">q</code>-holonomic. The statement says something only if <code class="language-math math-inline">q</code> is not a root of unity.</p>
+<p><em>Connected sums.</em> Let <code class="language-math math-inline">J'_K(n) = J_K(n)/[n+1]</code> be the coloured Jones polynomial of a knot <code class="language-math math-inline">K</code> with the value <code class="language-math math-inline">1</code> on the unknot. It is a sequence in <code class="language-math math-inline">\mathbb{Z}[q^{\pm1}]</code>. If <code class="language-math math-inline">\sum_j a_j(q^n)\,J_K(n + j) = 0</code>, then <code class="language-math math-inline">\sum_j a_j(q^n)\,[n + j + 1]\,J'_K(n + j) = 0</code>. Multiplication by <code class="language-math math-inline">(q - q^{-1})\,q^n</code> turns each <code class="language-math math-inline">[n + j + 1]</code> into the non-zero polynomial <code class="language-math math-inline">q^{j+1}Q^2 - q^{-j-1}</code> at <code class="language-math math-inline">Q = q^n</code>. So <code class="language-math math-inline">J'_K</code> is <code class="language-math math-inline">q</code>-holonomic with the same bound on the order as <code class="language-math math-inline">J_K</code>. Now <code class="language-math math-inline">J'_{K_1 \# K_2} = J'_{K_1}\,J'_{K_2}</code> by <a href="../../../../../en/meqou-standard-model/index.html#thm:coloured-jones-connected-sum-volume">the product formula for connected sums</a>, in dimension <code class="language-math math-inline">n + 1</code>. So if <code class="language-math math-inline">J_{K_1}</code> and <code class="language-math math-inline">J_{K_2}</code> have order at most <code class="language-math math-inline">d_1</code> and <code class="language-math math-inline">d_2</code>, then <code class="language-math math-inline">J'_{K_1 \# K_2}</code> has order at most <code class="language-math math-inline">d_1d_2</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:sums-and-products-of-q-holonomic-sequences</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Sums and products of $q$-holonomic sequences</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-q-holonomic</li><li>papers/meqou-standard-model/blocks/thm-coloured-jones-connected-sum-volume</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences</dd>
+<dt>cites</dt><dd>references/garoufalidis-le-2005</dd>
+<dt>tags</dt><dd><ul><li>q-holonomic</li><li>q-difference</li><li>coloured-jones</li><li>connected-sum</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order</dd>
+<dt>text</dt><dd>sums-and-products-of-q-holonomic-sequences.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

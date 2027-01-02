@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:markov-traces-solid-torus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-markov-traces-solid-torus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-traces-solid-torus",
+  "kind": "proposition",
+  "title": "All Markov traces for braids in a solid torus",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level-unique"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-markov-traces-solid-torus"
+  ],
+  "cites": [
+    "references/geck-lambropoulou-2004",
+    "references/jones1987",
+    "references/lambropoulou1994"
+  ],
+  "tags": [
+    "markov-trace",
+    "hecke-algebra-type-b",
+    "solid-torus",
+    "braid-closure"
+  ],
+  "leanRef": "qou:TypeBMarkov.geck_lambropoulou_theorem_4_3",
+  "text": "markov-traces-solid-torus.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-markov-traces-solid-torus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:markov-traces-solid-torus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-markov-traces-solid-torus</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:markov-traces-solid-torus">en/meqou-foundations/#prop:markov-traces-solid-torus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>All Markov traces for braids in a solid torus.</strong> For braids in space there is one Markov trace for each value of a single crossing <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, and <a href="../../../../../en/meqou-foundations/#thm:markov-trace-ring-level-unique">it is unique</a>. If the braids also wind around a fixed line, their closures are links in a solid torus, and there are more traces. Here we list all of them. A trace is given by the value of one crossing and one free number for each <code class="language-math math-inline">k \ge 1</code>, the value of <code class="language-math math-inline">k</code> strands that each wind once around the line and are not linked with each other.</p>
+<p><em>The algebra.</em> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">a, c, d \in R</code> and <code class="language-math math-inline">b \in R^\times</code>. For <code class="language-math math-inline">n \ge 0</code> let <code class="language-math math-inline">H_n</code> be the <code class="language-math math-inline">R</code>-algebra with the generators <code class="language-math math-inline">t, g_1, \dots, g_{n-1}</code> (for <code class="language-math math-inline">n = 0</code> there are none, and <code class="language-math math-inline">H_0 = R</code>) and the relations</p>
+<pre><code class="language-math math-display">\begin{gathered}
+  t^2 = c\,t + d , \qquad g_i^2 = a\,g_i + b , \qquad t g_1 t g_1 = g_1 t g_1 t , \\
+  g_i g_{i+1} g_i = g_{i+1} g_i g_{i+1} , \qquad g_i g_j = g_j g_i \ \ (|i - j| \ge 2) , \qquad t g_i = g_i t \ \ (i \ge 2) .
+\end{gathered}</code></pre>
+<p>This is the Hecke algebra of type <code class="language-math math-inline">B_n</code>. The <code class="language-math math-inline">g_i</code> are the crossings, and <code class="language-math math-inline">t</code> is the turn of the first strand around the fixed line. The maps <code class="language-math math-inline">H_n \to H_{n+1}</code> are injective. Let <code class="language-math math-inline">H</code> be the union of all <code class="language-math math-inline">H_n</code>. Put</p>
+<pre><code class="language-math math-display">  t_0 = t , \qquad t_i = g_i \cdots g_1\; t\; g_1^{-1} \cdots g_i^{-1} \quad (i \ge 1) .</code></pre>
+<p>In <code class="language-math math-inline">t_i</code> the strand number <code class="language-math math-inline">i + 1</code> makes the turn. A <em>Markov trace</em> with the parameter <code class="language-math math-inline">z \in R</code> is an <code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">\tau : H \to R</code> with</p>
+<pre><code class="language-math math-display">  \tau(x y) = \tau(y x) , \qquad \tau(1) = 1 , \qquad \tau(h\,g_n) = z\,\tau(h) \quad \text{for } n \ge 1 ,\ h \in H_n .</code></pre>
+<p><em>For every <code class="language-math math-inline">z \in R</code> and every sequence <code class="language-math math-inline">y_1, y_2, \dots</code> in <code class="language-math math-inline">R</code> there is exactly one Markov trace <code class="language-math math-inline">\tau</code> with the parameter <code class="language-math math-inline">z</code> and</em></p>
+<pre><code class="language-math math-display">  \tau(t_0 t_1 \cdots t_{k-1}) = y_k \qquad \text{for all } k \ge 1 .</code></pre>
+<p>So the Markov traces with the parameter <code class="language-math math-inline">z</code> correspond to the sequences <code class="language-math math-inline">(y_k)</code>. Each of them restricts to the Markov trace with the parameter <code class="language-math math-inline">z</code> on the algebra of <code class="language-math math-inline">g_1, g_2, \dots</code>, so the <code class="language-math math-inline">y_k</code> are not seen by braids that do not wind.</p>
+<p><em>Example.</em> We have <code class="language-math math-inline">\tau(t) = y_1</code>, and <code class="language-math math-inline">g_1 t g_1 = b\,t_1 + a\,g_1 t</code> gives</p>
+<pre><code class="language-math math-display">  \tau(g_1 t g_1) = b\,y_1 + a z\,y_1 , \qquad
+  \tau(t g_1 t g_1) = b\,y_2 + a z\,(c\,y_1 + d) .</code></pre>
+<p>In the second formula the two strands also wind around each other. The number <code class="language-math math-inline">y_2</code> is free. It need not be <code class="language-math math-inline">y_1^2</code>.</p>
+<p><strong>Earlier work.</strong> This is Theorem 4.3 of Geck and Lambropoulou <span class="cite" data-keys="geck-lambropoulou-2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geck-lambropoulou-2004/">Geck and Lambropoulou 1997</a>]</span>, for <code class="language-math math-inline">a = q - 1</code>, <code class="language-math math-inline">b = q</code>, <code class="language-math math-inline">c = Q - 1</code>, <code class="language-math math-inline">d = Q</code> with units <code class="language-math math-inline">q</code>, <code class="language-math math-inline">Q</code>. Before that Lambropoulou had constructed the traces with <code class="language-math math-inline">y_k = y^k</code> <span class="cite" data-keys="lambropoulou1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lambropoulou1994/">Lambropoulou 1994</a>]</span>. They obtain link invariants in the solid torus from these traces. Their proof uses a theorem on trace functions and elements of minimal length in conjugacy classes, which is not needed here. They remark (4.6) that they do not see how the inductive construction of Jones <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, which gives the case <code class="language-math math-inline">y_k = y^k</code>, can be changed to give all sequences. The proof on the next page does this: it uses a variant of that construction, over the ring <code class="language-math math-inline">R[X]</code>. We do not know if this has been noted before.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:markov-traces-solid-torus</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>All Markov traces for braids in a solid torus</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-markov-trace-ring-level-unique</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-markov-traces-solid-torus</dd>
+<dt>cites</dt><dd><ul><li>references/geck-lambropoulou-2004</li><li>references/jones1987</li><li>references/lambropoulou1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>hecke-algebra-type-b</li><li>solid-torus</li><li>braid-closure</li></ul></dd>
+<dt>leanRef</dt><dd>qou:TypeBMarkov.geck_lambropoulou_theorem_4_3</dd>
+<dt>text</dt><dd>markov-traces-solid-torus.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

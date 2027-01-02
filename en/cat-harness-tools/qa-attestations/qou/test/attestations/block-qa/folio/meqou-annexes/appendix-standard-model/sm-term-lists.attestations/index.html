@@ -232,6 +232,22 @@
       },
       &quot;reviewed_tree&quot;: &quot;312bb416055ea7e63f93f771ae4f017ab35647bc&quot;,
       &quot;evidence&quot;: &quot;Cold 3-round-trip independent review against QOU.StandardModel.TermLists.term_lists (QOU/StandardModel/TermLists.lean:326-365). All 7 numbered items match the 7 conjuncts of term_lists: (1) elementary_mass_list classifies colour-free pairs on the 6 matter positions with 0 Higgs ((0,0)+(0,0)), 1 Higgs (the 4 Dirac pairs), and 2 Higgs on two doublets ((3,1)+(3,1)); (2) link_two and link_three over any AddCommGroup M with O(empty)=0; (3) binding_list for localSum C N g with c subseteq N(c), Mobius expansion over c subseteq T subseteq N(c), vanishing outside neighbourhoods, and collapse to g_T(T) on cells when constant on T; (4) cap_term_four giving 0 for |B| in {2,3} and f(4) - 4w for |B| = 4 when f(k) = k*w for k &lt;= 3; (5) release_list + release_pairs giving a + b - B(A union D) = -sum_{T meets A,D} cellTerm B T + (a - B(A)) + (b - B(D)) and 2*(|A union D| - 2) cross-pairs when |A| = 2; (6) odd_loop over CommRing R with IsAddTorsionFree R for involutive antiparticle pairing flipping Q and fixing w; (7) charge_sums giving odd power sums 0, chargePower 2 = 192 (16/3), and chargePower 4 = 4224 (88/27). Narrative proof matches Lean step by step; 0 sorry.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;83f3650e86af&quot;,
+        &quot;ts&quot;: &quot;cf042b6bce8f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All seven items are conjuncts of term_lists. Hypercharge is counted in sixths and the charge sums are scaled by 6^k: 192 = 36 * 16/3, 4224 = 1296 * 88/27. In item 5 the Lean counts the pairs of the whole as those of A, those of D and 2(Z-2), which is the page&#39;s number.&quot;,
+      &quot;notes&quot;: &quot;Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker&#39;s message, at its request.&quot;,
+      &quot;reviewed_at&quot;: &quot;2027-01-01T22:53:03.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;302a42bb1126dd9ef3040c0ee297e76966a4c306&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cold-reviewer-lean-verifier&quot;,
+        &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
     }
   ]
 }</pre></dd>

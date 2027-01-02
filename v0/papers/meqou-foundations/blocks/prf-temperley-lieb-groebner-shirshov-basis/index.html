@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:temperley-lieb-groebner-shirshov-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-temperley-lieb-groebner-shirshov-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:temperley-lieb-groebner-shirshov-basis",
+  "kind": "proof",
+  "title": "Proof: The Gröbner–Shirshov basis of the Temperley–Lieb algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-groebner-shirshov-basis",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/bergman1978"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1",
+  "text": "temperley-lieb-groebner-shirshov-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-temperley-lieb-groebner-shirshov-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:temperley-lieb-groebner-shirshov-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-temperley-lieb-groebner-shirshov-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:temperley-lieb-groebner-shirshov-basis">en/meqou-foundations/#prf:temperley-lieb-groebner-shirshov-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Gröbner–Shirshov basis of the Temperley–Lieb algebra.</strong> <em>The rules hold in the algebra and lower the order.</em> Rules (a) and (b) are relations. For (c) with <code class="language-math math-inline">i = j + 1</code> we have <code class="language-math math-inline">e_i e_j e_i = e_i</code>. For <code class="language-math math-inline">i > j + 1</code> the last <code class="language-math math-inline">e_i</code> commutes with <code class="language-math math-inline">e_{i-2}, \dots, e_j</code>, so</p>
+<pre><code class="language-math math-display">  e_{i,j}\,e_i = e_i e_{i-1} e_i\,e_{i-2,j} = e_i\,e_{i-2,j} = e_{i-2,j}\,e_i .</code></pre>
+<p>Rule (d) is the same from the other side: <code class="language-math math-inline">e_j\,e_{i,j} = e_{i,j+2}\,e_j e_{j+1} e_j = e_{i,j+2}\,e_j = e_j\,e_{i,j+2}</code>. Rule (b) gives a word of the same length that is earlier in the order, and the other rules shorten the word. So a word can be rewritten only finitely many times, and the words without a left-hand side span <code class="language-math math-inline">TL_n(\delta)</code>. All relations of the algebra are among the rules: <code class="language-math math-inline">e_i e_{i-1} e_i = e_i</code> is (c) and <code class="language-math math-inline">e_{i-1} e_i e_{i-1} = e_{i-1}</code> is (d), each for <code class="language-math math-inline">j = i - 1</code>.</p>
+<p><em>Every word without a left-hand side is of the form in part 2.</em> By (a) and (b) a letter <code class="language-math math-inline">e_i</code> is followed by <code class="language-math math-inline">e_{i-1}</code> or by a letter with a larger index. So the word is a product of descending runs <code class="language-math math-inline">e_{i_1,j_1} \cdots e_{i_p,j_p}</code> with <code class="language-math math-inline">i_{k+1} > j_k</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">i_{k+1} \le i_k</code>, then the run <code class="language-math math-inline">e_{i_k,j_k}</code> contains the letter with index <code class="language-math math-inline">i = i_{k+1}</code>, and the word contains <code class="language-math math-inline">e_{i,j_k}\,e_i</code> with <code class="language-math math-inline">j_k &#x3C; i</code>. This is a left-hand side of (c). So <code class="language-math math-inline">i_{k+1} > i_k</code>.</li>
+<li>If <code class="language-math math-inline">j_{k+1} \le j_k</code>, then the next run contains the letter with index <code class="language-math math-inline">j = j_k</code>, because <code class="language-math math-inline">j_k \le i_k &#x3C; i_{k+1}</code>, and the word contains <code class="language-math math-inline">e_j\,e_{i_{k+1},j}</code>. This is a left-hand side of (d). So <code class="language-math math-inline">j_{k+1} > j_k</code>.</li>
+</ul>
+<p><em>The words in part 2 are a basis.</em> The pairs of sequences in part 2 correspond to the lattice paths from <code class="language-math math-inline">(0, 0)</code> to <code class="language-math math-inline">(n, n)</code> that stay on one side of the diagonal, where the <code class="language-math math-inline">i_k</code> and <code class="language-math math-inline">j_k</code> give the positions of the corners. So the number of these words is the Catalan number <code class="language-math math-inline">C_n = \frac{1}{n+1}\binom{2n}{n}</code>. They span <code class="language-math math-inline">TL_n(\delta)</code> by the first two steps. They are linearly independent for every <code class="language-math math-inline">K</code> and <code class="language-math math-inline">\delta</code>, because <code class="language-math math-inline">TL_n(\delta)</code> maps onto the free module on the <code class="language-math math-inline">C_n</code> planar diagrams, and a spanning set of <code class="language-math math-inline">C_n</code> elements in a free module of rank <code class="language-math math-inline">C_n</code> over a commutative ring is a basis. This step is done in detail in the proof for <a href="../../../../../en/meqou-foundations/#thm:jones-markov-trace">the Markov trace of Jones</a>, under the heading on the rank of <code class="language-math math-inline">TL_n</code>.</p>
+<p><em>Every word in part 2 is without a left-hand side.</em> Otherwise one rule would write it as <code class="language-math math-inline">1</code> or <code class="language-math math-inline">\delta</code> times a word that is smaller. Further rules end at <code class="language-math math-inline">c\,v</code>, with <code class="language-math math-inline">c \in K</code> and <code class="language-math math-inline">v</code> a smaller word without a left-hand side. This <code class="language-math math-inline">v</code> is again a word in part 2, so there would be a linear relation between two different basis words. (If <code class="language-math math-inline">K = 0</code> there is nothing to prove in part 1, and part 2 does not depend on <code class="language-math math-inline">K</code>.)</p>
+<p>So the words without a left-hand side are linearly independent, and this is the statement that the rules form a Gröbner–Shirshov basis, by the diamond lemma <span class="cite" data-keys="bergman1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bergman1978/">Bergman 1978</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:temperley-lieb-groebner-shirshov-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Gröbner–Shirshov basis of the Temperley–Lieb algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-temperley-lieb-groebner-shirshov-basis</li><li>papers/meqou-foundations/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>cites</dt><dd>references/bergman1978</dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.TemperleyLiebGrobner.kim_lee_proposition_3_1</dd>
+<dt>text</dt><dd>temperley-lieb-groebner-shirshov-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

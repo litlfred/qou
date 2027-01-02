@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:adjoint-triplet-quadratic-extension</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:adjoint-triplet-quadratic-extension",
+  "kind": "proposition",
+  "title": "Adjoint triplet Lie bracket and commutant on the rank-two quadratic extension",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-adjoint-triplet-quadratic-extension"
+  ],
+  "tags": [
+    "adjoint-triplet",
+    "quadratic-extension",
+    "bar-involution",
+    "lie-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension",
+  "text": "adjoint-triplet-quadratic-extension.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:adjoint-triplet-quadratic-extension</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:adjoint-triplet-quadratic-extension">en/meqou-foundations/#prop:adjoint-triplet-quadratic-extension</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 3.127</span> <strong>Adjoint triplet Lie bracket and commutant on the rank-two quadratic extension.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">d \in R</code>, and let <code class="language-math math-inline">E = R[x]/(x^2 - d\,x + 1)</code> be the free rank-two quadratic <code class="language-math math-inline">R</code>-algebra with basis <code class="language-math math-inline">(1, x)</code>, inverse <code class="language-math math-inline">x^{-1} = d - x</code>, and bar conjugation <code class="language-math math-inline">c \colon E \to E</code> exchanging <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x^{-1}</code> (<code class="language-math math-inline">c(v_0 + v_1 x) = (v_0 + d\,v_1) - v_1 x</code>; for <code class="language-math math-inline">d = q + q^{-1}</code> the roots are <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>). Define the diagonal Cartan operator <code class="language-math math-inline">N(v) = (x - x^{-1})\,v</code> and, for each <code class="language-math math-inline">e = e_0 + e_1 x \in E</code>, the conjugate-linear shift operator <code class="language-math math-inline">W_e(v) = e\,c(v)</code> (<a href="../../../../../en/meqou-foundations/#prop:adjoint-triplet-two-strand-vertex">two-strand adjoint triplet vertex</a>). Then:</em></p>
+<ol>
+<li><em><strong>Bar exchange.</strong></em> <em>For every <code class="language-math math-inline">v \in E</code>, <code class="language-math math-inline">c(x\,v) = x^{-1} c(v)</code> and <code class="language-math math-inline">c(N(v)) = -N(c(v))</code>.</em></li>
+<li><em><strong>Adjoint triplet Lie closure.</strong></em> <em>The <code class="language-math math-inline">R</code>-span of <code class="language-math math-inline">N</code> and <code class="language-math math-inline">\{W_e : e \in E\}</code> in <code class="language-math math-inline">\mathrm{End}_R(E)</code> is closed under commutators: for all <code class="language-math math-inline">e = e_0 + e_1 x</code> and <code class="language-math math-inline">f = f_0 + f_1 x</code> in <code class="language-math math-inline">E</code>,</em>
+<pre><code class="language-math math-display">  [N, W_e] \;=\; W_{2(x - x^{-1}) e},
+  \qquad
+  [W_e, W_f] \;=\; (e_1 f_0 - e_0 f_1)\,N.</code></pre>
+</li>
+<li><em><strong>Scalar commutant.</strong></em> <em>In <code class="language-math math-inline">\mathrm{End}_R(E)</code>, <code class="language-math math-inline">c = W_1</code> and <code class="language-math math-inline">N(v) = 2 x\,v - d\,v</code>. If <code class="language-math math-inline">2</code> is a regular element (non-zero-divisor) in <code class="language-math math-inline">R</code>, every <code class="language-math math-inline">R</code>-linear endomorphism of <code class="language-math math-inline">E</code> commuting with multiplication by <code class="language-math math-inline">x</code> and with <code class="language-math math-inline">c</code> is scalar multiplication by an element of <code class="language-math math-inline">R</code>, and likewise every <code class="language-math math-inline">R</code>-linear endomorphism commuting with all <code class="language-math math-inline">W_e</code> (<code class="language-math math-inline">e \in E</code>) is scalar multiplication by an element of <code class="language-math math-inline">R</code>.</em></li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/adjoint-triplet-quadratic-extension.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/adjoint-triplet-quadratic-extension.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:adjoint-triplet-quadratic-extension</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Adjoint triplet Lie bracket and commutant on the rank-two quadratic extension</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-adjoint-triplet-quadratic-extension</dd>
+<dt>tags</dt><dd><ul><li>adjoint-triplet</li><li>quadratic-extension</li><li>bar-involution</li><li>lie-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension</dd>
+<dt>text</dt><dd>adjoint-triplet-quadratic-extension.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

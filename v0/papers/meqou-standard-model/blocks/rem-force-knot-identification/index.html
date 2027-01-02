@@ -22,12 +22,14 @@
   ],
   "label": "rem:force-knot-identification",
   "kind": "remark",
-  "title": "Force carriers from the involutive structure and saturating generators",
+  "title": "Forces and the weak vertex, from the involutive structure and the saturating generators",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-torus-knot-prime-powers",
-    "papers/meqou-foundations/blocks/def-reeb-time-loop"
+    "papers/meqou-foundations/blocks/def-reeb-time-loop",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [
     "force",
     "electromagnetic",
@@ -75,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-force-knot-identification</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:force-knot-identification">en/meqou-standard-model/#rem:force-knot-identification</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 7.212</span> <strong>Force carriers from the involutive structure and saturating generators.</strong> The three Standard Model forces arise from three distinct layers of the torus knot architecture on <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:brings-surface">Bring's surface</a>. The saturating genus-<code class="language-math math-inline">4</code> generators <code class="language-math math-inline">T_{2,9}</code> and <code class="language-math math-inline">T_{3,5}</code> carry the strong and weak forces. Electromagnetism is not a knot. It is the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:involutive-structure">involutive structure</a> of the category itself.</p>
+<p><span class="fa-block-kind">Remark 8.209</span> <strong>Forces and the weak vertex, from the involutive structure and the saturating generators.</strong> The three Standard Model forces arise from three distinct layers of the torus knot architecture on <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:brings-surface">Bring's surface</a>. In this reading the genus-<code class="language-math math-inline">4</code> generators <code class="language-math math-inline">T_{2,9}</code> and <code class="language-math math-inline">T_{3,5}</code> stand for the strong force and for the weak vertex. The carriers <code class="language-math math-inline">W</code>, <code class="language-math math-inline">Z</code> and Higgs are read as <a href="../../../../../en/meqou-standard-model/#ident:electroweak-higgs-torus-link-triplet">the links <code class="language-math math-inline">T(2,4)</code>, <code class="language-math math-inline">T(2,6)</code>, <code class="language-math math-inline">T(2,8)</code></a>. Electromagnetism is not a knot. It is the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:involutive-structure">involutive structure</a> of the category itself.</p>
 <p><strong>I. Electromagnetism.</strong>
 Electromagnetism requires no dedicated torus knot generator. It exists in the <code class="language-math math-inline">\dagger</code>-structure on <code class="language-math math-inline">\mathbf{C}</code> and the crossing-sign decomposition of the Skein algebra.</p>
 <p>The <a class="refterm" href="../../../../../en/meqou-standard-model/#term-crossing-energy">crossing energy</a> at each site decomposes into symmetric and antisymmetric channels:</p>
@@ -136,11 +138,11 @@ The knot <code class="language-math math-inline">T_{2,9}</code>, the three-fold 
 </tr>
 </tbody>
 </table>
-<p>The strong force binds by interpolation. The knot <code class="language-math math-inline">T_{2,9}</code> wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. The three <code class="language-math math-inline">S_3</code> subgroups of the automorphism group <code class="language-math math-inline">S_5</code> of Bring's surface are the subgroups that leave one of the three <code class="language-math math-inline">T_{2,3}</code> periods of <code class="language-math math-inline">T_{2,9}</code> invariant.</p>
+<p>The strong force binds by interpolation. The knot <code class="language-math math-inline">T_{2,9}</code> wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. Inside <code class="language-math math-inline">\mathrm{Aut}(\Sigma_4) = S_5</code>, the subgroup <code class="language-math math-inline">S_3</code> that permutes <code class="language-math math-inline">x_2, x_3, x_4</code> is read as permuting the three <code class="language-math math-inline">T_{2,3}</code> periods of <code class="language-math math-inline">T_{2,9}</code>.</p>
 <p>This topology forces confinement. The knot <code class="language-math math-inline">T_{2,9}</code> cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting <code class="language-math math-inline">T_{2,9}</code> into an open arc. This is topologically forbidden.</p>
-<p>At scales smaller than the color tube radius, the three strands of <code class="language-math math-inline">T_{2,9}</code> are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.</p>
+<p>At scales smaller than the color tube radius, the three turns of <code class="language-math math-inline">T_{2,9}</code> over the trefoil are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.</p>
 <p><strong>III. Weak force.</strong>
-The knot <code class="language-math math-inline">T_{3,5}</code> carries the weak interaction. It is the cross-family generator connecting <code class="language-math math-inline">m = 2</code> (leptons) and <code class="language-math math-inline">m = 3</code> (quarks).</p>
+In this reading the knot <code class="language-math math-inline">T_{3,5}</code> is the vertex of the weak interaction, not its carrier. That it is the vertex is an assumption of <a href="../../../../../en/meqou-standard-model/#def:beta-decay-skein">the definition of beta decay</a>. The knot is the cross-family generator connecting <code class="language-math math-inline">m = 2</code> (leptons) and <code class="language-math math-inline">m = 3</code> (quarks).</p>
 <table>
 <thead>
 <tr>
@@ -168,7 +170,7 @@ The knot <code class="language-math math-inline">T_{3,5}</code> carries the weak
 <tr>
 <td>Hyperbolic volume</td>
 <td><code class="language-math math-inline">0</code></td>
-<td>Vacuum volume scale <code class="language-math math-inline">0</code>; mass from crossings</td>
+<td>Vacuum volume scale <code class="language-math math-inline">0</code></td>
 </tr>
 <tr>
 <td>Knot group</td>
@@ -186,7 +188,6 @@ The knot <code class="language-math math-inline">T_{3,5}</code> carries the weak
 <pre><code class="language-math math-display">  [2]_q\,W_L = [2]_q\,\sigma_i - \bigl(q\,\sigma_i - q^{-1}\sigma_i^{-1}\bigr).</code></pre>
 <p>Both identities hold for every <code class="language-math math-inline">q</code> with <code class="language-math math-inline">q \neq 0</code> and <code class="language-math math-inline">q + q^{-1} \neq 0</code>. Which eigenline is singled out is fixed by which crossing carries the weight <code class="language-math math-inline">q</code>: the mirror weighting <code class="language-math math-inline">q^{-1}\sigma_i - q\,\sigma_i^{-1}</code> gives <code class="language-math math-inline">(q - q^{-1})\,[2]_q\,P_-</code> instead. This one-sidedness holds at a single crossing. The Markov trace of <code class="language-math math-inline">T_{3,5}</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code> is not supported on the left line.</p>
 <p>The following is a model statement without derivation. The weak force maximizes this asymmetry because <code class="language-math math-inline">T_{3,5}</code> has the highest crossing count (<code class="language-math math-inline">10</code>) among generators, and the <code class="language-math math-inline">q</code>-vs-<code class="language-math math-inline">q^{-1}</code> imbalance accumulates over these crossings. No computation here relates the crossing count to the size of the asymmetry.</p>
-<p>Unlike the massless <code class="language-math math-inline">T_{2,9}</code>, <code class="language-math math-inline">T_{3,5}</code> gives nonzero mass to the weak bosons. Its hyperbolic volume is zero, but its <code class="language-math math-inline">10</code> crossings generate crossing energy via the mass formula. The <code class="language-math math-inline">10</code> crossings of <code class="language-math math-inline">T_{3,5}</code> do not cancel. This yields the massive <code class="language-math math-inline">W</code> and <code class="language-math math-inline">Z</code>. This too is a model statement without derivation: the crossing energy of <code class="language-math math-inline">T_{3,5}</code> is not computed here, and no <code class="language-math math-inline">W</code> or <code class="language-math math-inline">Z</code> mass is derived from it.</p>
 <p><strong>Summary.</strong></p>
 <table>
 <thead>
@@ -215,14 +216,13 @@ The knot <code class="language-math math-inline">T_{3,5}</code> carries the weak
 </tr>
 <tr>
 <td><strong>Weak</strong></td>
-<td><code class="language-math math-inline">T_{3,5}</code>: cross-family mediator</td>
+<td><code class="language-math math-inline">T_{3,5}</code>: vertex (a reading)</td>
 <td>Genus <code class="language-math math-inline">4</code>, vol <code class="language-math math-inline">= 0</code></td>
-<td>Massive (net crossing energy <code class="language-math math-inline">\neq 0</code>)</td>
+<td>Not from this knot</td>
 <td>Violated (<code class="language-math math-inline">q \neq 1</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>The genus-<code class="language-math math-inline">4</code> constraint <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> specifies all three forces.</p>
 </div>
 
 </section>
@@ -231,9 +231,9 @@ The knot <code class="language-math math-inline">T_{3,5}</code> carries the weak
 <dl>
 <dt>label</dt><dd>rem:force-knot-identification</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Force carriers from the involutive structure and saturating generators</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-torus-knot-prime-powers</li><li>papers/meqou-foundations/blocks/def-reeb-time-loop</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete</dd>
+<dt>title</dt><dd>Forces and the weak vertex, from the involutive structure and the saturating generators</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-torus-knot-prime-powers</li><li>papers/meqou-foundations/blocks/def-reeb-time-loop</li><li>papers/meqou-standard-model/blocks/def-beta-decay-skein</li><li>papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators</dd>
 <dt>tags</dt><dd><ul><li>force</li><li>electromagnetic</li><li>strong</li><li>weak</li><li>involution</li><li>dagger</li><li>torus-knot</li><li>crossing-energy</li><li>coulomb</li><li>symplectic</li></ul></dd>
 <dt>text</dt><dd>force-knot-identification.md</dd>
 <dt>provenance</dt><dd>authored</dd>

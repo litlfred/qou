@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:thermal-field-on-space</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-thermal-field-on-space",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:thermal-field-on-space",
+  "kind": "remark",
+  "title": "The thermal field on three-dimensional space",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb",
+  "cites": [
+    "references/chen-junge2023",
+    "references/osterwalder1973",
+    "references/osterwalder1975",
+    "references/glimm1981"
+  ],
+  "tags": [
+    "osterwalder-schrader",
+    "reflection-positivity",
+    "reeb",
+    "euclidean-field",
+    "open-problem"
+  ],
+  "text": "thermal-field-on-space.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-thermal-field-on-space/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:thermal-field-on-space</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-thermal-field-on-space</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:thermal-field-on-space">en/meqou-annexes/#rem:thermal-field-on-space</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark D.39</span> <strong>The thermal field on three-dimensional space.</strong> <strong>The field on <code class="language-math math-inline">(\mathbb{R}/\beta\mathbb{Z}) \times \mathbb{R}^3</code>.</strong> Let <code class="language-math math-inline">q > 1</code> be real and <code class="language-math math-inline">\beta = 2 \ln q</code>, and write a point of the thermal circle as <code class="language-math math-inline">u = e^{-\tau}</code>. In the <a href="../../../../../en/meqou-annexes/#prop:os-reflection-positivity-from-reeb">field on a set of sites</a> let the sites be the points of a lattice of spacing <code class="language-math math-inline">\varepsilon</code> in <code class="language-math math-inline">\mathbb{R}^3</code>, each with weight <code class="language-math math-inline">\varepsilon^3</code>, and let <code class="language-math math-inline">f_i = a_i\, g_i</code> with <code class="language-math math-inline">a_i</code> an observable and <code class="language-math math-inline">g_i</code> a continuous function of compact support on <code class="language-math math-inline">\mathbb{R}^3</code>. As <code class="language-math math-inline">\varepsilon \to 0</code> the connected functions converge to</p>
+<pre><code class="language-math math-display">  h\bigl(\varphi_{u_1}(a_1) \cdots \varphi_{u_n}(a_n)\bigr) \int_{\mathbb{R}^3} g_1(x) \cdots g_n(x)\, dx ,</code></pre>
+<p>with the observables in time order. Each <code class="language-math math-inline">S</code> is a finite sum of products of these, so it converges too, and an inequality between finite sums passes to the limit. This gives Schwinger functions of a field with one component for each observable. Scalars are real here, and the complex case follows by extending the form sesquilinearly. For pairwise distinct times the functions are symmetric, because the time order and not the order of the labels decides the product; after integration over <code class="language-math math-inline">\tau</code> coincident times do not matter. They are reflection positive for insertions in the half circle <code class="language-math math-inline">0 &#x3C; \tau &#x3C; \beta/2</code>, and invariant under the rotations of the circle and the Euclidean motions of <code class="language-math math-inline">\mathbb{R}^3</code>. As soon as two groups of insertions have disjoint supports in <code class="language-math math-inline">\mathbb{R}^3</code>, at any distance, their correlation is exactly the product: in space the field is independent noise. The construction is the Poissonization <span class="cite" data-keys="chen-junge2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/chen-junge2023/">Chen and Junge 2023</a>]</span> of the quantum group times space. The Hilbert space obtained from reflection positivity contains <code class="language-math math-inline">L^2(h) \otimes L^2(\mathbb{R}^3)</code>, as the vectors of one insertion with their mean removed, and translation in <code class="language-math math-inline">\tau</code> acts on them by the Reeb step.</p>
+<p><strong>What is missing for a theory with propagation.</strong> The connected functions vanish unless all insertions are at one point of <code class="language-math math-inline">\mathbb{R}^3</code>. Smearing the field with a fixed function gives correlations at a distance, but these only record the overlap of the smearing functions. The quantum group supplies the time evolution at a point, and nothing in it yet relates the time step to a distance in space. If the time evolution is the Reeb step at every point, it maps the observables at a point to themselves, and nothing moves, whatever the state is. A field in which an excitation moves needs an evolution that is not of this form.</p>
+<p><strong>Why a circle and not a line.</strong> For <code class="language-math math-inline">u > 0</code>, <code class="language-math math-inline">u \ne 1</code>, no Reeb step <code class="language-math math-inline">\varphi_u</code> is a contraction for <code class="language-math math-inline">h</code>. On a line, reflection positivity with bounded two-point functions makes the translations contractions <span class="cite" data-keys="osterwalder1973 osterwalder1975 glimm1981">[<a href="../../../../../en/folio-assistant-core/bibliography/references/osterwalder1973/">Osterwalder and Schrader 1973</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/osterwalder1975/">Osterwalder and Schrader 1975</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/glimm1981/">Glimm and Jaffe 1987</a>]</span>. So at a fixed <code class="language-math math-inline">q</code> the Reeb parameter cannot be the time coordinate of a theory on <code class="language-math math-inline">\mathbb{R}^4</code>. It is the time of a state of finite temperature, with inverse temperature <code class="language-math math-inline">\beta</code>. A theory on <code class="language-math math-inline">\mathbb{R}^4</code> would need a limit in which the circle grows without bound against the unit of length. The Osterwalder–Schrader theorem would then ask for the other axioms as well: temperedness, covariance under all Euclidean motions, symmetry and clustering. Whether there is such a limit is open, and no mass gap is claimed.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/thermal-field-on-space.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/thermal-field-on-space.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:thermal-field-on-space</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The thermal field on three-dimensional space</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb</li><li>papers/meqou-foundations/blocks/def-reeb-thermal-circle</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-annexes/blocks/prop-os-reflection-positivity-from-reeb</dd>
+<dt>cites</dt><dd><ul><li>references/chen-junge2023</li><li>references/osterwalder1973</li><li>references/osterwalder1975</li><li>references/glimm1981</li></ul></dd>
+<dt>tags</dt><dd><ul><li>osterwalder-schrader</li><li>reflection-positivity</li><li>reeb</li><li>euclidean-field</li><li>open-problem</li></ul></dd>
+<dt>text</dt><dd>thermal-field-on-space.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

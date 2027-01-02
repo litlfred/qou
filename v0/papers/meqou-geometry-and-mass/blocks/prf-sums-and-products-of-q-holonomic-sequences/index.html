@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sums-and-products-of-q-holonomic-sequences</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sums-and-products-of-q-holonomic-sequences",
+  "kind": "proof",
+  "title": "Proof: Sums and products of $q$-holonomic sequences",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order",
+  "text": "sums-and-products-of-q-holonomic-sequences-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sums-and-products-of-q-holonomic-sequences</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:sums-and-products-of-q-holonomic-sequences">en/meqou-geometry-and-mass/#prf:sums-and-products-of-q-holonomic-sequences</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Sums and products of <code class="language-math math-inline">q</code>-holonomic sequences.</strong> The idea is that all shifts of a <code class="language-math math-inline">q</code>-holonomic sequence are combinations of finitely many of them, and that the same is then true for sums and products.</p>
+<p><em>Notation.</em> For <code class="language-math math-inline">a \in R[Q]</code> and a sequence <code class="language-math math-inline">J</code> write <code class="language-math math-inline">a \cdot J</code> for the sequence <code class="language-math math-inline">a(q^n)\,J(n)</code>, and <code class="language-math math-inline">J^{[k]}</code> for the shifted sequence <code class="language-math math-inline">J(n + k)</code>. So sequences form a module over <code class="language-math math-inline">R[Q]</code>. If <code class="language-math math-inline">a \ne 0</code>, then <code class="language-math math-inline">a(q^sQ) \ne 0</code> for every <code class="language-math math-inline">s \ge 0</code>, because <code class="language-math math-inline">q^s \ne 0</code> and <code class="language-math math-inline">R</code> is a domain.</p>
+<p><em>Step 1: all shifts from finitely many.</em> Let <code class="language-math math-inline">J</code> be <code class="language-math math-inline">q</code>-holonomic of order at most <code class="language-math math-inline">d</code>, and let <code class="language-math math-inline">a_m</code> be the last of the polynomials <code class="language-math math-inline">a_0, \dots, a_d</code> that is not zero. Then <code class="language-math math-inline">m \le d</code> and <code class="language-math math-inline">\sum_{j \le m} a_j \cdot J^{[j]} = 0</code>. We claim that for every <code class="language-math math-inline">k \ge 0</code> there is <code class="language-math math-inline">E_k \in R[Q]</code>, <code class="language-math math-inline">E_k \ne 0</code>, such that</p>
+<pre><code class="language-math math-display">  E_k \cdot J^{[k]} \in \langle J^{[0]}, \dots, J^{[m-1]}\rangle ,</code></pre>
+<p>where the brackets are the set of all combinations with coefficients in <code class="language-math math-inline">R[Q]</code>. For <code class="language-math math-inline">k &#x3C; m</code> take <code class="language-math math-inline">E_k = 1</code>. For <code class="language-math math-inline">k = s + m</code> with <code class="language-math math-inline">s \ge 0</code>, shift the relation by <code class="language-math math-inline">s</code>:</p>
+<pre><code class="language-math math-display">  a_m(q^sQ) \cdot J^{[k]} = -\sum_{j &#x3C; m} a_j(q^sQ) \cdot J^{[s + j]} .</code></pre>
+<p>By induction <code class="language-math math-inline">E_{s+j} \cdot J^{[s+j]}</code> is a combination of the first <code class="language-math math-inline">m</code> shifts for each <code class="language-math math-inline">j &#x3C; m</code>. So <code class="language-math math-inline">E_k = a_m(q^sQ)\prod_{j&#x3C;m}E_{s+j}</code> has the property, and it is not zero.</p>
+<p><em>Step 2: products.</em> Let <code class="language-math math-inline">m_1</code> and <code class="language-math math-inline">m_2</code> be the numbers of step 1 for <code class="language-math math-inline">J_1</code> and <code class="language-math math-inline">J_2</code>, and <code class="language-math math-inline">E_k</code>, <code class="language-math math-inline">E'_k</code> the polynomials. Put <code class="language-math math-inline">P^{[k]} = J_1^{[k]}J_2^{[k]}</code>. The product of the two combinations shows that <code class="language-math math-inline">E_kE'_k \cdot P^{[k]}</code> is a combination of the <code class="language-math math-inline">m_1m_2</code> sequences <code class="language-math math-inline">J_1^{[i]}J_2^{[i']}</code> with <code class="language-math math-inline">i &#x3C; m_1</code> and <code class="language-math math-inline">i' &#x3C; m_2</code>. Let <code class="language-math math-inline">G</code> be the product of all <code class="language-math math-inline">E_kE'_k</code> for <code class="language-math math-inline">0 \le k \le m_1m_2</code>. Then <code class="language-math math-inline">G \ne 0</code>, and for each of these <code class="language-math math-inline">k</code></p>
+<pre><code class="language-math math-display">  G \cdot P^{[k]} = \sum_{i, i'} c_{k,i,i'} \cdot J_1^{[i]}J_2^{[i']}, \qquad c_{k,i,i'} \in R[Q] .</code></pre>
+<p>These are <code class="language-math math-inline">m_1m_2 + 1</code> vectors <code class="language-math math-inline">c_k</code> in <code class="language-math math-inline">R[Q]^{m_1m_2}</code>. Since <code class="language-math math-inline">R[Q]</code> is a domain, they are linearly dependent: there are <code class="language-math math-inline">g_k \in R[Q]</code>, not all zero, with <code class="language-math math-inline">\sum_k g_kc_k = 0</code>. So</p>
+<pre><code class="language-math math-display">  \sum_{k=0}^{m_1m_2} (g_kG) \cdot P^{[k]} = 0 ,</code></pre>
+<p>and the coefficients <code class="language-math math-inline">g_kG</code> are not all zero. This is a relation of order at most <code class="language-math math-inline">d_1d_2</code>, since <code class="language-math math-inline">m_1m_2 \le d_1d_2</code>; the coefficients that are missing are put equal to zero. This proves (b).</p>
+<p><em>Step 3: sums.</em> Put <code class="language-math math-inline">T^{[k]} = J_1^{[k]} + J_2^{[k]}</code>. Now <code class="language-math math-inline">E_kE'_k \cdot T^{[k]}</code> is a combination of the <code class="language-math math-inline">m_1 + m_2</code> sequences <code class="language-math math-inline">J_1^{[i]}</code> and <code class="language-math math-inline">J_2^{[i']}</code>. The argument of step 2 with <code class="language-math math-inline">m_1 + m_2 + 1</code> shifts gives a relation of order at most <code class="language-math math-inline">m_1 + m_2 \le d_1 + d_2</code>. This proves (a).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sums-and-products-of-q-holonomic-sequences</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Sums and products of $q$-holonomic sequences</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order</dd>
+<dt>text</dt><dd>sums-and-products-of-q-holonomic-sequences-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

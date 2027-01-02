@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:muon-law-and-its-unit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-muon-law-and-its-unit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:muon-law-and-its-unit",
+  "kind": "proposition",
+  "title": "The muon law and its unit",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+    "papers/meqou-foundations/blocks/def-quantum-plane-covariant-action",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-muon-law-and-its-unit"
+  ],
+  "tags": [
+    "muon-mass",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonLawFromThreeChoices.muon_law_and_its_unit",
+  "text": "muon-law-and-its-unit.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prop-muon-law-and-its-unit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:muon-law-and-its-unit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prop-muon-law-and-its-unit</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prop:muon-law-and-its-unit">en/meqou-empirics/#prop:muon-law-and-its-unit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 2.87</span> <strong>The muon law and its unit.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> with <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> <a href="../../../../../en/meqou-foundations/index.html#def:quantum-planck-constant">a unit</a>, where <code class="language-math math-inline">q^{-1}</code> is read as <code class="language-math math-inline">0</code> if <code class="language-math math-inline">q</code> is not invertible. Let <code class="language-math math-inline">m</code> be an additive map from a group of classes of graded states to <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">s</code> the shift by one letter, with <code class="language-math math-inline">m(s\,x) = q^{-1} m(x)</code>. Let <code class="language-math math-inline">B</code> be an undressed state and <code class="language-math math-inline">A</code> the state that dresses it freely with the two letters of the <a href="../../../../../en/meqou-foundations/index.html#def:quantum-plane-covariant-action">quantum plane</a>. On classes this means <code class="language-math math-inline">A = K + B</code> and <code class="language-math math-inline">2\,sA = s^2A + K</code>, with <code class="language-math math-inline">K</code> the part of <code class="language-math math-inline">A</code> that has at least one letter. Let <code class="language-math math-inline">m_e, v \in R</code>.</p>
+<ol>
+<li><em>The law is a choice of unit.</em> <code class="language-math math-inline">m(A) = m_e\,v\,\hbar_q^{-2}</code> holds if and only if <code class="language-math math-inline">m(B) = m_e\,v</code>.</li>
+<li><em>The unit is free.</em> For every <code class="language-math math-inline">b \in R</code> there are such <code class="language-math math-inline">m</code>, <code class="language-math math-inline">s</code>, <code class="language-math math-inline">A</code>, <code class="language-math math-inline">K</code>, <code class="language-math math-inline">B</code> with <code class="language-math math-inline">m(B) = b</code>.</li>
+<li><em>Three assumptions give the law.</em> Let <code class="language-math math-inline">R</code> be an Archimedean ordered ring. Let <code class="language-math math-inline">\mathrm{vol}</code> and <code class="language-math math-inline">m_0</code> be additive maps from a group of geometric pieces to <code class="language-math math-inline">R</code> such that <code class="language-math math-inline">m_0</code> never falls when <code class="language-math math-inline">\mathrm{vol}</code> grows. Suppose <code class="language-math math-inline">m_0(y) = m_e\,\mathrm{vol}(y)</code> for one piece <code class="language-math math-inline">y</code> of positive volume, and <code class="language-math math-inline">m(B) = m_0(x)</code> for a piece <code class="language-math math-inline">x</code> of positive volume. Then <code class="language-math math-inline">m(A) = m_e\,\mathrm{vol}(x)\,\hbar_q^{-2}</code>.</li>
+<li><em>The ring masses do not satisfy the law.</em> Let <code class="language-math math-inline">R</code> be an ordered ring in which <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^6(q^4+1)</code> are units, with <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">m_e > 0</code> and <code class="language-math math-inline">v \ge 1</code>. Let <code class="language-math math-inline">\rho = (q^8 + q^4 - q^2 + 1)/(q^6(q^4+1))</code> be the ratio of the <a href="../../../../../en/meqou-geometry-and-mass/index.html#def:mass-identity">ring masses</a> of the muon and electron words. Then <code class="language-math math-inline">\rho\,m_e \ne m_e\,v\,\hbar_q^{-2}</code>.</li>
+</ol>
+<p><strong>Reading.</strong> With <code class="language-math math-inline">v = \mathrm{Vol}(4_1) > 1</code> and <code class="language-math math-inline">m(A)</code> read as the muon mass, this is the <a href="../../../../../en/meqou-empirics/#def:muon-lepton-relation">lepton relation</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-law-and-its-unit.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-law-and-its-unit.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:muon-law-and-its-unit</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The muon law and its unit</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-planck-constant</li><li>papers/meqou-foundations/blocks/def-quantum-plane-covariant-action</li><li>papers/meqou-geometry-and-mass/blocks/def-mass-identity</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-empirics/blocks/prf-muon-law-and-its-unit</dd>
+<dt>tags</dt><dd><ul><li>muon-mass</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.MuonLawFromThreeChoices.muon_law_and_its_unit</dd>
+<dt>text</dt><dd>muon-law-and-its-unit.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

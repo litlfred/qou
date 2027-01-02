@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fcc-charge-pair-energy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-fcc-charge-pair-energy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-charge-pair-energy",
+  "kind": "proof",
+  "title": "Proof: The energy of two charges on the face-centred cubic lattice",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-fcc-charge-pair-energy"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Nuclear.FccPairEnergy.fcc_pair_energy",
+  "text": "fcc-charge-pair-energy-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prf-fcc-charge-pair-energy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fcc-charge-pair-energy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prf-fcc-charge-pair-energy</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prf:fcc-charge-pair-energy">en/meqou-empirics/#prf:fcc-charge-pair-energy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The energy of two charges on the face-centred cubic lattice.</strong> <em>The function <code class="language-math math-inline">G</code>.</em> Put <code class="language-math math-inline">\lambda(k) = \tfrac13(\cos k_1\cos k_2 + \cos k_2\cos k_3 + \cos k_1\cos k_3)</code>. The mean of <code class="language-math math-inline">e^{i e\cdot k}</code> over <code class="language-math math-inline">e \in N</code> is <code class="language-math math-inline">\lambda(k)</code>, so the equation for <code class="language-math math-inline">G</code> says that its Fourier transform times <code class="language-math math-inline">1 - \lambda</code> is one, and</p>
+<pre><code class="language-math math-display">  G(v) = \frac1{(2\pi)^3}\int_{[-\pi,\pi]^3} \frac{\cos(v\cdot k)}{1 - \lambda(k)}\,dk .</code></pre>
+<p>The integrand is singular only where <code class="language-math math-inline">\lambda = 1</code>, and there like <code class="language-math math-inline">1/|k|^2</code>, which is integrable in three dimensions. By the Riemann–Lebesgue lemma this <code class="language-math math-inline">G</code> tends to zero. It is the only solution that does: the difference of two solutions equals its mean over neighbours at every site. A positive maximum would then be shared by all neighbours and spread to infinity, where the difference tends to zero. The same holds for a negative minimum, so the difference vanishes.</p>
+<p><em>(a)</em> At <code class="language-math math-inline">v = 0</code> the integral is Watson's triple integral for this lattice, whose value is the stated one. The coordinate permutations and sign changes preserve <code class="language-math math-inline">N</code> and hence <code class="language-math math-inline">G</code>, so <code class="language-math math-inline">G</code> has one value on <code class="language-math math-inline">N</code>. The equation at the origin then reads <code class="language-math math-inline">G(0) - G(e) = 1</code>.</p>
+<p><em>(b)</em> Near <code class="language-math math-inline">k = 0</code> we have <code class="language-math math-inline">1 - \lambda(k) = \tfrac13|k|^2 + O(|k|^4)</code>, so <code class="language-math math-inline">1/(1-\lambda)</code> differs from <code class="language-math math-inline">3/|k|^2</code> by a bounded function whose <code class="language-math math-inline">j</code>-th derivatives are <code class="language-math math-inline">O(|k|^{-j})</code>. Cut out a neighbourhood of each singular point with a smooth function. Two integrations by parts show that the bounded remainders and the smooth rest contribute <code class="language-math math-inline">O(|v|^{-2})</code>, which is <code class="language-math math-inline">o(1/|v|)</code>. What is left is the leading term at each singular point. The inverse Fourier transform of <code class="language-math math-inline">3/|k|^2</code> over <code class="language-math math-inline">\mathbb{R}^3</code> is <code class="language-math math-inline">3/(4\pi|v|)</code>. The function <code class="language-math math-inline">1-\lambda</code> also vanishes at the corners of the cube, which are one point modulo <code class="language-math math-inline">2\pi</code>. There it has the same expansion, and for <code class="language-math math-inline">v \in \Lambda</code> the factor <code class="language-math math-inline">\cos(v\cdot k)</code> behaves as it does at <code class="language-math math-inline">k = 0</code>, because <code class="language-math math-inline">v_1+v_2+v_3</code> is even. The two points together give <code class="language-math math-inline">3/(2\pi|v|)</code>.</p>
+<p><em>(c)</em> Suppose that <code class="language-math math-inline">m = G(v)</code> satisfies <code class="language-math math-inline">G(u) \ge m</code> for every <code class="language-math math-inline">u \ne 0</code> in <code class="language-math math-inline">\Lambda</code>. Then <code class="language-math math-inline">G(0) \ge m</code> as well, since <code class="language-math math-inline">G(0)</code> is one more than a mean of such values. So <code class="language-math math-inline">m</code> is the least value of <code class="language-math math-inline">G</code> on <code class="language-math math-inline">\Lambda</code>. At a site <code class="language-math math-inline">u</code> with <code class="language-math math-inline">G(u) = m</code>, the equation says that the mean of <code class="language-math math-inline">G</code> over the twelve neighbours of <code class="language-math math-inline">u</code> is at most <code class="language-math math-inline">m</code>. None of the twelve values is below <code class="language-math math-inline">m</code>, so each of them equals <code class="language-math math-inline">m</code>. Starting from <code class="language-math math-inline">v</code> and always stepping by <code class="language-math math-inline">(1,1,0)</code>, we find <code class="language-math math-inline">G = m</code> along a half-line. Far out on it <code class="language-math math-inline">G</code> is positive by (b), so <code class="language-math math-inline">m > 0</code>. But <code class="language-math math-inline">G</code> tends to zero along it, so <code class="language-math math-inline">m = 0</code>. This is a contradiction.</p>
+<p>At a nearest neighbour <code class="language-math math-inline">e</code> one can see the smaller value directly. Of the twelve neighbours of <code class="language-math math-inline">e</code> one is the origin, where <code class="language-math math-inline">G</code> is larger by <code class="language-math math-inline">1</code>. The mean of all twelve is <code class="language-math math-inline">G(e)</code>, so the other eleven have a mean below <code class="language-math math-inline">G(e)</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/fcc-charge-pair-energy-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/fcc-charge-pair-energy-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fcc-charge-pair-energy</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The energy of two charges on the face-centred cubic lattice</dd>
+<dt>uses</dt><dd>papers/meqou-empirics/blocks/prop-fcc-charge-pair-energy</dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.Nuclear.FccPairEnergy.fcc_pair_energy</dd>
+<dt>text</dt><dd>fcc-charge-pair-energy-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

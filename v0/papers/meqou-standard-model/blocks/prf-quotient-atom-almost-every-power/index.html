@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quotient-atom-almost-every-power</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-quotient-atom-almost-every-power",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quotient-atom-almost-every-power",
+  "kind": "proof",
+  "title": "Proof of Term count of the quotient atom for almost every crossing power",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-quotient-atom-almost-every-power",
+    "papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count"
+  ],
+  "text": "quotient-atom-almost-every-power-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-quotient-atom-almost-every-power/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quotient-atom-almost-every-power</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-quotient-atom-almost-every-power</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:quotient-atom-almost-every-power">en/meqou-standard-model/#prf:quotient-atom-almost-every-power</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of Term count of the quotient atom for almost every crossing power.</strong> The word <code class="language-math math-inline">P_{k,n}</code> has as many terms as a shorter factor <code class="language-math math-inline">C</code> on about half the strands. Each coefficient of <code class="language-math math-inline">C</code> is, up to a non-zero factor, the value at <code class="language-math math-inline">(-q^2)^n</code> of a polynomial that does not depend on <code class="language-math math-inline">n</code>. It is enough that none of these polynomials is zero.</p>
+<p><strong>The crossing.</strong> Put <code class="language-math math-inline">s = (-q^2)^n</code>. By induction on <code class="language-math math-inline">n</code>,</p>
+<pre><code class="language-math math-display">  [2]_q\, q^n\, (\sigma_0^{-1})^n = (1 - s)\,\sigma_0 + (q^{-1} + q s).</code></pre>
+<p><strong>The reduced factor.</strong> Put <code class="language-math math-inline">N = (\sigma_0^{-1})^n</code>, <code class="language-math math-inline">C_0 = 1</code>, and for <code class="language-math math-inline">m \ge 0</code></p>
+<pre><code class="language-math math-display">  C_{2m+1} = C_{2m}\,(\sigma_m\cdots\sigma_1)\,N\,(\sigma_1\cdots\sigma_m),
+  \qquad
+  C_{2m+2} = C_{2m+1}\,N\,(\sigma_1\cdots\sigma_m).</code></pre>
+<p>The braid relations move each letter <code class="language-math math-inline">\sigma_i</code> with a large index to the right, past the later crossings. By induction on <code class="language-math math-inline">k</code> this gives <code class="language-math math-inline">P_{k,n} = C_k\,x</code>, where <code class="language-math math-inline">x</code> is a product of descending runs. Appending these runs to a normal word in the letters of <code class="language-math math-inline">C_k</code> gives again a normal word, and different words stay different. So <code class="language-math math-inline">P_{k,n}</code> and <code class="language-math math-inline">C_k</code> have the same number of terms. This is the argument behind the upper bound in <a href="../../../../../en/meqou-standard-model/#conj:shell-closure-nf-term-count">the term-count conjecture</a>.</p>
+<p><strong>The coefficients.</strong> Write <code class="language-math math-inline">k = 2m + 1</code> or <code class="language-math math-inline">k = 2m + 2</code>, and <code class="language-math math-inline">C = C_k</code>. The factor <code class="language-math math-inline">C</code> contains the crossing <code class="language-math math-inline">k</code> times and lies in the span of the basis elements <code class="language-math math-inline">T_w</code> with <code class="language-math math-inline">w</code> a permutation of <code class="language-math math-inline">m + 2</code> strands. So the count is at most <code class="language-math math-inline">(m+2)! = (\lceil k/2\rceil + 1)!</code>, with equality when every such <code class="language-math math-inline">T_w</code> has a non-zero coefficient in <code class="language-math math-inline">C</code>. Multiplying <code class="language-math math-inline">C</code> by <code class="language-math math-inline">([2]_q q^n)^k</code> replaces each crossing by the right side above. Hence <code class="language-math math-inline">([2]_q q^n)^k</code> times the coefficient of <code class="language-math math-inline">T_w</code> is <code class="language-math math-inline">f_w(s)</code>, where the polynomial <code class="language-math math-inline">f_w \in \mathbb{Z}[q, q^{-1}][x]</code> does not depend on <code class="language-math math-inline">n</code>.</p>
+<p><strong>The polynomials are not zero.</strong> Set <code class="language-math math-inline">x = 0</code> and <code class="language-math math-inline">q = 2</code>. The crossing becomes <code class="language-math math-inline">\sigma_0 + \tfrac12</code>. In the rule <code class="language-math math-inline">T_w\sigma_i = T_{ws_i}</code>, or <code class="language-math math-inline">T_w\sigma_i = (q - q^{-1})T_w + T_{ws_i}</code>, all coefficients are non-negative, so every coefficient of <code class="language-math math-inline">C</code> is non-negative. By induction on <code class="language-math math-inline">m</code> every one is positive. Adding the next electron strand multiplies by <code class="language-math math-inline">\sigma_m\cdots\sigma_1</code>, by the crossing, and by <code class="language-math math-inline">\sigma_1\cdots\sigma_m</code>. The first product moves the new largest value to the second place, the crossing allows it at the first or second place, and each further <code class="language-math math-inline">\sigma_i</code> allows it one place more. So at the end it may stand at any place, and every permutation of <code class="language-math math-inline">m + 2</code> strands occurs. For <code class="language-math math-inline">k = 2m + 2</code> the last electron multiplies by the crossing and <code class="language-math math-inline">\sigma_1\cdots\sigma_m</code> only, which keeps every coefficient positive. Hence <code class="language-math math-inline">f_w(0) \ne 0</code>.</p>
+<p><strong>Conclusion.</strong> Each <code class="language-math math-inline">f_w</code> has finitely many roots, and there are finitely many <code class="language-math math-inline">w</code>. The powers <code class="language-math math-inline">(-q^2)^n</code> are all different, so for all but finitely many <code class="language-math math-inline">n</code> no <code class="language-math math-inline">f_w</code> vanishes at <code class="language-math math-inline">s</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/quotient-atom-almost-every-power-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/quotient-atom-almost-every-power-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quotient-atom-almost-every-power</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Term count of the quotient atom for almost every crossing power</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-quotient-atom-almost-every-power</li><li>papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count</li></ul></dd>
+<dt>text</dt><dd>quotient-atom-almost-every-power-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

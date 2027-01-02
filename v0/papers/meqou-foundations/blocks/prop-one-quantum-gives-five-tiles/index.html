@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:one-quantum-gives-five-tiles</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-quantum-gives-five-tiles",
+  "kind": "proposition",
+  "title": "One kind of exchanged quantum gives a phase times five tiles",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-one-quantum-gives-five-tiles"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990"
+  ],
+  "tags": [
+    "braiding",
+    "quantum-dilogarithm",
+    "r-matrix",
+    "hexagon"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.split_of_one_quantum",
+  "text": "one-quantum-gives-five-tiles.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:one-quantum-gives-five-tiles</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:one-quantum-gives-five-tiles">en/meqou-foundations/#prop:one-quantum-gives-five-tiles</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 6.2</span> <strong>One kind of exchanged quantum gives a phase times five tiles.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, and let <code class="language-math math-inline">p \in R</code> be a unit that has a tile <code class="language-math math-inline">f</code>, as in <a href="../../../../../en/meqou-foundations/#thm:crossing-is-a-phase-times-five-tiles">the theorem on the crossing</a>. Suppose that, before the phase of the charges is applied, a crossing of two strands is a sum <code class="language-math math-inline">\sum_n c_n\, D^n \otimes D'^{\,n}</code>: <code class="language-math math-inline">n</code> quanta are taken out on each strand, with a weight <code class="language-math math-inline">c_n \in R</code> and <code class="language-math math-inline">c_0 = 1</code>. Suppose also:</em></p>
+<ol>
+<li><em>(hexagon) To cross two strands that lie side by side is to cross one after the other. Let <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> be the operators that exchange one quantum with the first and with the second of them, with <code class="language-math math-inline">YX = p\,XY</code>, and let the products <code class="language-math math-inline">X^i Y^j</code> be linearly independent. Then for all <code class="language-math math-inline">N</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  c_N\,(X + Y)^N = \sum_{i + j = N} c_i\, c_j\; X^i Y^j .</code></pre>
+<ol start="2">
+<li><em>(Leibniz rule) The states of a strand are products of quanta. The operator <code class="language-math math-inline">D</code> turns a quantum <code class="language-math math-inline">y</code> into <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x</code> into <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">D(ab) = D(a)\,b + \sigma(a)\,D(b)</code> with a multiplicative linear map <code class="language-math math-inline">\sigma</code>. Here <code class="language-math math-inline">\sigma(y) = s\,y</code>, <code class="language-math math-inline">\sigma(x) = w\,x</code> and <code class="language-math math-inline">yx = t\,xy</code> with <code class="language-math math-inline">st = p</code>. The same holds for <code class="language-math math-inline">D'</code>, with its own quanta and factors and the same <code class="language-math math-inline">p</code>.</em></li>
+</ol>
+<p><em>Since <code class="language-math math-inline">(1-p)\,f(1) = 1</code>, there is exactly one <code class="language-math math-inline">g \in R</code> with <code class="language-math math-inline">c_1 = g\,(1-p)</code>.</em></p>
+<p><em>Take a state with <code class="language-math math-inline">j + n</code> quanta <code class="language-math math-inline">y</code> next to each other on the first strand, and one with <code class="language-math math-inline">r + n</code> such quanta on the second. Let the other factors <code class="language-math math-inline">u</code>, <code class="language-math math-inline">v</code> of each state be killed by its operator, and let <code class="language-math math-inline">\sigma(u) = k\,u</code>, and <code class="language-math math-inline">\sigma'(u') = k' u'</code> on the second strand. Then the term <code class="language-math math-inline">n</code> of the crossing takes them to the states with <code class="language-math math-inline">j</code> and <code class="language-math math-inline">r</code> such quanta, with the coefficient</em></p>
+<pre><code class="language-math math-display">  (g\,k\,k')^n\,(w\,w')^{n(n-1)/2}\;\cdot\;(p)_{j+n}\,(p)_{r+n}\;f(j)\,f(r)\,f(n) .</code></pre>
+<p>So each of the five tiles has a reason. The tile <code class="language-math math-inline">f(n)</code> comes from the hexagon. The other four come from counting: to take one quantum out of <code class="language-math math-inline">m</code> equal ones gives <code class="language-math math-inline">1 + p + \cdots + p^{m-1}</code>. If <code class="language-math math-inline">g</code> and the factors <code class="language-math math-inline">k, k', w, w'</code> are units, for example powers of <code class="language-math math-inline">q</code>, the rest is a phase. The ingredients are standard: the hexagon is the addition rule of the <code class="language-math math-inline">q</code>-exponential, and the Leibniz rule is the action of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> on the quantum plane <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>.</p>
+<p><strong>The weight of one quantum.</strong> That <code class="language-math math-inline">g</code> is a unit follows if the crossing of two single strands has two eigenvalues <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, with <code class="language-math math-inline">a</code> a unit, and <code class="language-math math-inline">p = -b/a</code>. Let it take <code class="language-math math-inline">e_1</code> to <code class="language-math math-inline">t'(c_1 e_1 + e_2)</code> and <code class="language-math math-inline">e_2</code> to a multiple of <code class="language-math math-inline">e_1</code>, where <code class="language-math math-inline">e_1</code>, <code class="language-math math-inline">e_2</code> are independent and the phase <code class="language-math math-inline">t'</code> is a unit. Then <code class="language-math math-inline">t' c_1 = a + b = a\,(1-p)</code>, so <code class="language-math math-inline">g = a/t'</code>.</p>
+<p><strong>A phase or a force.</strong> If <code class="language-math math-inline">c_1 = 0</code>, then <code class="language-math math-inline">c_n = 0</code> for all <code class="language-math math-inline">n \ge 1</code>: no quantum passes, and the crossing is a phase. This case does occur. The plain exchange of two strands is a braiding, and over a nontrivial ring it is not a unit times the five tiles, for any <code class="language-math math-inline">p</code> that has a tile. So the axioms alone do not give a split crossing. What gives it is an exchange of quanta of one kind that obeys the hexagon and the Leibniz rule with the same <code class="language-math math-inline">p</code>. Over a field these two properties leave only two cases: <code class="language-math math-inline">c_1 = 0</code>, and the crossing is a phase; or <code class="language-math math-inline">c_1 \neq 0</code>, and then <code class="language-math math-inline">g</code> is a unit.</p>
+<p><strong>Where the two properties hold.</strong> For <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> the states are the monomials in <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> with <code class="language-math math-inline">yx = q^{-1}xy</code>, <code class="language-math math-inline">D</code> is the operator <code class="language-math math-inline">E</code>, which takes <code class="language-math math-inline">y</code> to <code class="language-math math-inline">x</code>, and <code class="language-math math-inline">D'</code> is <code class="language-math math-inline">F</code>, which takes <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code>, with the products of the second strand read in the opposite order. The two properties hold with <code class="language-math math-inline">p = q^{-2}</code>, and <code class="language-math math-inline">g = q</code>. In the hexagon, <code class="language-math math-inline">X = E \otimes K</code> and <code class="language-math math-inline">Y = 1 \otimes E</code>. For a strand of degree <code class="language-math math-inline">k \ge 3</code> there is one kind of quantum for each pair of states of the strand. The crossing of <code class="language-math math-inline">U_q(\mathfrak{sl}_k)</code> is an ordered product over the <code class="language-math math-inline">k(k-1)/2</code> pairs, with one sum of the above form for each <span class="cite" data-keys="kirillov-reshetikhin1990 levendorskii-soibelman1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kirillov-reshetikhin1990/">Kirillov and Reshetikhin 1990</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/levendorskii-soibelman1990/">Levendorskii and Soibelman 1990</a>]</span>. In a symmetric power of the strand the counting stays the same, because the other quanta are in the factors <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>. A quantum made of two steps, <code class="language-math math-inline">y \to z \to x</code>, also counts like a single one: with <code class="language-math math-inline">[m] = 1 + p + \cdots + p^{m-1}</code>,</p>
+<pre><code class="language-math math-display">  [m+1]\,[n] - p\,[m]\,[n] = [n] .</code></pre>
+<p>So each of these sums has phases and five tiles again. <a href="../../../../../en/meqou-foundations/#thm:degree-k-crossing-is-a-product-of-passes">The theorem on crossings of degree <code class="language-math math-inline">k</code></a> gives the exact formula.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/one-quantum-gives-five-tiles.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/one-quantum-gives-five-tiles.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:one-quantum-gives-five-tiles</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One kind of exchanged quantum gives a phase times five tiles</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-one-quantum-gives-five-tiles</dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/kirillov-reshetikhin1990</li><li>references/levendorskii-soibelman1990</li></ul></dd>
+<dt>tags</dt><dd><ul><li>braiding</li><li>quantum-dilogarithm</li><li>r-matrix</li><li>hexagon</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.TileIntegral.split_of_one_quantum</dd>
+<dt>text</dt><dd>one-quantum-gives-five-tiles.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

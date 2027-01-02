@@ -16,6 +16,7 @@
 </style>
 <link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/how-to-build/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#architecture--trust-boundary-overview","label":"Architecture & Trust-Boundary Overview"},{"href":"#1-prerequisites--one-command-platform-bootstrap","label":"Prerequisites & One-Command Platform Bootstrap","icon":"1","children":[{"href":"#system-prerequisites","label":"System Prerequisites","depth":1},{"href":"#clone-and-bootstrap-the-pinned-platform-layers","label":"Clone and Bootstrap the Pinned Platform Layers","depth":1}],"fold":"2 sub-sections"},{"href":"#2-verify-the-lean-4-formalization-leanproverlean4v4350","label":"Verify the Lean 4 Formalization (leanprover/lean4:v4.35.0)","icon":"2","children":[{"href":"#two-important-workspace-conventions-before-running-lake","label":"Two Important Workspace Conventions Before Running lake","depth":1},{"href":"#2a-fast-verification-using-upstream-mathlib-v4350-olean-cache-1545-min","label":"2A. Fast Verification Using Upstream Mathlib v4.35.0 .olean Cache (~15–45 min)","depth":1},{"href":"#2b-cold-zero-trust-verification-completely-from-source-24-hours","label":"2B. Cold Zero-Trust Verification Completely From Source (~2–4 hours)","depth":1},{"href":"#2c-audit-kernel-axioms-sorryax-and-ring-first-boundaries","label":"2C. Audit Kernel Axioms, sorryAx, and Ring-First Boundaries","depth":1}],"fold":"4 sub-sections"},{"href":"#3-reproduce-8085-dps-numerical-witnesses--accuracymd","label":"Reproduce 80/85-dps Numerical Witnesses & ACCURACY.md","icon":"3","children":[{"href":"#set-up-a-clean-python-scientific-environment","label":"Set Up a Clean Python Scientific Environment","depth":1},{"href":"#authenticate-all-scorecard-witnesses-and-accuracymd","label":"Authenticate All Scorecard Witnesses and ACCURACY.md","depth":1},{"href":"#re-run-individual-8085-dps-producers-from-scratch","label":"Re-Run Individual 80/85-dps Producers From Scratch","depth":1},{"href":"#verify-no-float64-precision-gates--optional-native-rust-engine","label":"Verify NO-FLOAT64 Precision Gates & Optional Native Rust Engine","depth":1}],"fold":"4 sub-sections"},{"href":"#4-validate-content-objects-knowledge-graph-and-build-typeset-pdfs","label":"Validate Content Objects, Knowledge Graph, and Build Typeset PDFs","icon":"4","children":[{"href":"#4a-validate-json-ld-knowledge-graph--content-blocks","label":"4A. Validate JSON-LD Knowledge Graph & Content Blocks","depth":1},{"href":"#4b-fast-latex--cross-reference-preflight-no-tex-live-required","label":"4B. Fast LaTeX & Cross-Reference Preflight (No TeX Live Required)","depth":1},{"href":"#4c-build-typeset-pdfs-from-scratch-requires-tex-live","label":"4C. Build Typeset PDFs From Scratch (Requires TeX Live)","depth":1}],"fold":"3 sub-sections"},{"href":"#5-build--serve-the-full-html-site-lean-visualizers--simulators-locally","label":"Build & Serve the Full HTML Site, Lean Visualizers, & Simulators Locally","icon":"5","children":[{"href":"#5a-full-local-site-build-_site","label":"5A. Full Local Site Build (_site/)","depth":1},{"href":"#5b-running-individual-browser-simulators-without-a-full-site-build","label":"5B. Running Individual Browser Simulators Without a Full Site Build","depth":1},{"href":"#5c-optional-building-upstream-style-doc-gen4-lean-html-docs-locally","label":"5C. Optional: Building Upstream-Style doc-gen4 Lean HTML Docs Locally","depth":1},{"href":"#5d-optional-reproducible-container-image-githubdockerdockerfilepaper-builder","label":"5D. Optional: Reproducible Container Image (.github/docker/Dockerfile.paper-builder)","depth":1}],"fold":"4 sub-sections"},{"href":"#6-troubleshooting--hardware-resource-guide","label":"Troubleshooting & Hardware Resource Guide","icon":"6"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><main class="fa-page-main">
+<p><a href="../">← Home</a> · <a href="../en/lean/">Lean visualizers</a> · <a href="../en/accuracy/">Accuracy scorecard</a> · <a href="https://litlfred.github.io/qou/papers/status.html">PDF build status</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a></p>
 <h1 id="how-to-build-and-independently-verify-litlfredqou">How to Build
 and Independently Verify (<code>litlfred/qou</code>)</h1>
 <p>This guide gives step-by-step instructions for an independent reader,
@@ -83,14 +84,17 @@ PDG 2024, NIST, and AME2020.</td>
 <tr class="odd">
 <td><strong>3. Content Objects, Knowledge Graph &amp; Typeset
 PDFs</strong></td>
-<td>5 MEQOU volumes
-(<code>folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/</code>)
+<td>Unified 5-volume edition (<a
+href="https://github.com/litlfred/qou/blob/main/folio/compilations/meqou-complete.ts"><code>folio/compilations/meqou-complete.ts</code></a>),
+5 standalone MEQOU volumes
+(<code>folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/</code>),
 + companion papers
 (<code>folio/{speculative-open-problems,unital-groebner-bases,leitner2005-formal-groups,fothleitner2003-quaternionic-flags,visualizer}/</code>)</td>
 <td>Zod schema validation of every <code>.ts</code> + <code>.md</code> +
 <code>.lean</code> block triple, SHA-verified JSON-LD Knowledge Graph
-nodes (<code>*.jsonld</code>), and clean LaTeX → PDF compilation
-(<code>latexmk -pdf</code>) via <a
+nodes (<code>*.jsonld</code> + <code>CompositePublication</code>), and
+clean LaTeX → PDF compilation (<code>meqou-complete.pdf</code> +
+per-volume &amp; per-chapter PDFs via <code>latexmk -pdf</code>) in <a
 href="https://github.com/litlfred/qou/blob/main/scripts/build-paper-pdf.sh"><code>scripts/build-paper-pdf.sh</code></a>.</td>
 </tr>
 <tr class="even">
@@ -244,9 +248,17 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3c. Type-check ALL 18 Lake libraries across every paper and block sidecar in the repository:</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> build <span class="va">$(</span><span class="ex">python3</span> scripts/lean-build-coverage.py <span class="at">--targets</span><span class="va">)</span></span></code></pre></div>
-<p><em>(Optional repository cache helper: if a pre-warmed repository
-cache snapshot is published for the current toolchain on
-<code>origin</code>,
+<p><em>(To verify the <code>MathlibContrib</code> package in isolation,
+either run
+<code>(cd .lake/packages/mathlibContrib &amp;&amp; lake build)</code>
+after <code>lake exe cache get</code>, or clone <a
+href="https://github.com/litlfred/mathlib4"><code>litlfred/mathlib4</code></a>
+directly and run
+<code>cd MathlibContrib &amp;&amp; lake exe cache get &amp;&amp; lake build</code>
+per <a
+href="https://litlfred.github.io/mathlib4/how-to-build/"><code>litlfred.github.io/mathlib4/how-to-build/</code></a>.
+Optional repository cache helper: if a pre-warmed repository cache
+snapshot is published for the current toolchain on <code>origin</code>,
 <code>bash scripts/lean-cache-restore.sh --check</code> reports
 <code>0</code> and <code>bash scripts/lean-cache-restore.sh</code>
 restores <code>.lake/packages</code> + <code>.olean</code> artifacts in
@@ -371,7 +383,7 @@ been run, then verify all JSON-LD nodes and <code>.ts</code> +
 <code>.md</code> + <code>.lean</code> content blocks across the 5 MEQOU
 volumes and 5 companion papers:</p>
 <div class="sourceCode" id="cb11"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Verify all ~7,100+ JSON-LD Knowledge Graph nodes match their .ts/.md/.lean sources:</span></span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Verify all ~7,100+ block JSON-LD nodes and the CompositePublication node match their .ts/.md/.lean sources:</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/kg-update-check.sh <span class="at">--check</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Run full Zod schema, cross-reference, citation, and LaTeX AST validation on every paper:</span></span>
@@ -402,7 +414,11 @@ Fast LaTeX &amp; Cross-Reference Preflight (No TeX Live Required)</h3>
 citations, duplicate labels, or unrendered raw Markdown without needing
 a TeX installation:</p>
 <div class="sourceCode" id="cb12"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/paper-preflight.sh <span class="at">--paper</span> meqou-foundations <span class="at">--tex-only</span></span></code></pre></div>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Emit and preflight Volume 0 (Foundations):</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/paper-preflight.sh <span class="at">--paper</span> meqou-foundations</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or emit the unified 5-volume monograph LaTeX sources without TeX Live:</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--composite</span> meqou-complete <span class="at">--out-dir</span> build/tex/meqou-complete <span class="at">--tex-only</span></span></code></pre></div>
 <h3 id="4c-build-typeset-pdfs-from-scratch-requires-tex-live">4C. Build
 Typeset PDFs From Scratch (Requires TeX Live)</h3>
 <p><a
@@ -413,25 +429,39 @@ complete typeset PDF (<code>pdflatex</code> + <code>bibtex</code> via
 <code>??</code> references and <code>0</code> <code>[MISSING:</code>
 markers:</p>
 <div class="sourceCode" id="cb13"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build Volume 0 (Foundations):</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--paper</span> meqou-foundations <span class="at">--out-dir</span> build/pdf/meqou-foundations</span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the unified all-volumes MEQOU monograph PDF (Volumes 0–3 + Annexes A–K -&gt; build/pdf/meqou-complete/main.pdf):</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--composite</span> meqou-complete <span class="at">--out-dir</span> build/pdf/meqou-complete</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build all 5 MEQOU volumes + 4 typeset companion papers:</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> slug <span class="kw">in</span> <span class="dt">\</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  meqou-foundations <span class="dt">\</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  meqou-geometry-and-mass <span class="dt">\</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  meqou-standard-model <span class="dt">\</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  meqou-empirics <span class="dt">\</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  meqou-annexes <span class="dt">\</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  speculative-open-problems <span class="dt">\</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  unital-groebner-bases <span class="dt">\</span></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  leitner2005-formal-groups <span class="dt">\</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  fothleitner2003-quaternionic-flags<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--paper</span> <span class="st">&quot;</span><span class="va">$slug</span><span class="st">&quot;</span> <span class="at">--out-dir</span> <span class="st">&quot;build/pdf/</span><span class="va">$slug</span><span class="st">&quot;</span></span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build Volume 0 (Foundations -&gt; build/pdf/meqou-foundations/main.pdf):</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--paper</span> meqou-foundations <span class="at">--out-dir</span> build/pdf/meqou-foundations</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Build all 5 standalone MEQOU volumes + 4 typeset companion papers:</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> slug <span class="kw">in</span> <span class="dt">\</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  meqou-foundations <span class="dt">\</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  meqou-geometry-and-mass <span class="dt">\</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  meqou-standard-model <span class="dt">\</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  meqou-empirics <span class="dt">\</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  meqou-annexes <span class="dt">\</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  speculative-open-problems <span class="dt">\</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  unital-groebner-bases <span class="dt">\</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  leitner2005-formal-groups <span class="dt">\</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  fothleitner2003-quaternionic-flags<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> scripts/build-paper-pdf.sh <span class="at">--paper</span> <span class="st">&quot;</span><span class="va">$slug</span><span class="st">&quot;</span> <span class="at">--out-dir</span> <span class="st">&quot;build/pdf/</span><span class="va">$slug</span><span class="st">&quot;</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
 <p>Each finished PDF is written to
-<code>build/pdf/&lt;slug&gt;/&lt;slug&gt;.pdf</code> alongside
-per-chapter standalone PDFs.</p>
+<code>build/pdf/&lt;slug&gt;/main.pdf</code> (published on
+<code>gh-pages</code> at
+<code>papers/&lt;slug&gt;/&lt;slug&gt;.pdf</code>, including
+<code>papers/meqou-complete/meqou-complete.pdf</code>). To cut
+standalone per-chapter PDFs locally from any built volume (requiring
+<code>pypdf</code> in your Python environment):</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> cat-harness-tools/scripts/split-pdf-by-chapter.py <span class="dt">\</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--pdf</span> build/pdf/meqou-foundations/main.pdf <span class="dt">\</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--paper</span> meqou-foundations <span class="dt">\</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> . <span class="dt">\</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--out-dir</span> build/pdf/meqou-foundations/chapters <span class="dt">\</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--include-appendices</span></span></code></pre></div>
 <hr />
 <h2
 id="5-build--serve-the-full-html-site-lean-visualizers--simulators-locally">5.
@@ -446,13 +476,13 @@ runs the exact platform build pipeline
 href="https://github.com/litlfred/qou/blob/main/scripts/site-step.sh"><code>scripts/site-step.sh</code></a>)
 used by CI to publish <a
 href="https://litlfred.github.io/qou/"><code>https://litlfred.github.io/qou/</code></a>:</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the complete interactive site into _site/</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (Set QOU_PDF_CONCURRENT=0 on machines with &lt;= 24 GB RAM or without TeX Live):</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="va">QOU_PDF_CONCURRENT</span><span class="op">=</span>0 <span class="fu">bash</span> scripts/build-site.sh</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Serve _site/ locally on port 8000:</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server <span class="at">-d</span> _site 8000</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the complete interactive site into _site/</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (Set QOU_PDF_CONCURRENT=0 on machines with &lt;= 24 GB RAM or without TeX Live):</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="va">QOU_PDF_CONCURRENT</span><span class="op">=</span>0 <span class="fu">bash</span> scripts/build-site.sh</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Serve _site/ locally on port 8000:</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server <span class="at">-d</span> _site 8000</span></code></pre></div>
 <p>Once serving, every paper and visualizer is available offline in your
 browser:</p>
 <table>
@@ -547,9 +577,9 @@ Running Individual Browser Simulators Without a Full Site Build</h3>
 href="https://github.com/litlfred/qou/tree/main/simulators/"><code>simulators/</code></a> is self-contained and
 fetches any needed <code>computations/**/*.witness.json</code> artifacts
 directly over HTTP from the repository root:</p>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8000</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Open http://localhost:8000/simulators/double_slit_simulator.html (or any file in simulators/*.html)</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8000</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Open http://localhost:8000/simulators/double_slit_simulator.html (or any file in simulators/*.html)</span></span></code></pre></div>
 <h3
 id="5c-optional-building-upstream-style-doc-gen4-lean-html-docs-locally">5C.
 Optional: Building Upstream-Style <code>doc-gen4</code> Lean HTML Docs
@@ -584,9 +614,9 @@ Live (<code>texlive-full</code>, <code>latexmk</code>), Python
 href="https://github.com/litlfred/qou/blob/main/.github/docker/Dockerfile.paper-builder"><code>.github/docker/Dockerfile.paper-builder</code></a>
 (and install <code>python-flint</code> + <code>elan</code> inside if
 verifying witnesses and Lean):</p>
-<div class="sourceCode" id="cb16"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-f</span> .github/docker/Dockerfile.paper-builder <span class="at">-t</span> qou-verify:local .</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$PWD</span><span class="st">:/workspace&quot;</span> <span class="at">-w</span> /workspace qou-verify:local bash</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-f</span> .github/docker/Dockerfile.paper-builder <span class="at">-t</span> qou-verify:local .</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$PWD</span><span class="st">:/workspace&quot;</span> <span class="at">-w</span> /workspace qou-verify:local bash</span></code></pre></div>
 <hr />
 <h2 id="6-troubleshooting--hardware-resource-guide">6. Troubleshooting
 &amp; Hardware Resource Guide</h2>

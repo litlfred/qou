@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quantum-pentagon-one-parameter</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-quantum-pentagon-one-parameter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-pentagon-one-parameter",
+  "kind": "proposition",
+  "title": "The quantum pentagon holds for two quantum exponentials only if they have the same parameter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-faddeev-kashaev-pentagon-quantum-plane"
+  ],
+  "cites": [
+    "references/kirillov1995",
+    "references/faddeev_kashaev1994"
+  ],
+  "tags": [
+    "pentagon",
+    "quantum-dilogarithm",
+    "quantum-torus"
+  ],
+  "leanRef": "qou:QOU.Core.MixedPentagon.mixed_pentagon",
+  "text": "quantum-pentagon-one-parameter.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-quantum-pentagon-one-parameter/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quantum-pentagon-one-parameter</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-quantum-pentagon-one-parameter</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:quantum-pentagon-one-parameter">en/meqou-standard-model/#prop:quantum-pentagon-one-parameter</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.102</span> <strong>The quantum pentagon holds for two quantum exponentials only if they have the same parameter.</strong> <em>Let <code class="language-math math-inline">K</code> be a commutative ring and <code class="language-math math-inline">l \in K</code>. In the completed quantum plane over <code class="language-math math-inline">K</code> with the generators <code class="language-math math-inline">a, b</code> and the relation <code class="language-math math-inline">ab = l\,ba</code>, consider the equation</em></p>
+<pre><code class="language-math math-display">  f(a)\,g(b) = g(b)\,H\,f(a), \qquad H = \sum_{j \geq 0} h_j\, b^j a^j, \tag{P}</code></pre>
+<p><em>for power series <code class="language-math math-inline">f = \sum f_n x^n</code> and <code class="language-math math-inline">g = \sum g_n x^n</code> and for coefficients <code class="language-math math-inline">h_j</code>, with <code class="language-math math-inline">f_0 = g_0 = h_0 = 1</code>. Every power series in <code class="language-math math-inline">ba</code> has the form <code class="language-math math-inline">H</code>, because <code class="language-math math-inline">(ba)^j = l^{\,j(j-1)/2}\, b^j a^j</code>. For <code class="language-math math-inline">p \in K</code> such that all <code class="language-math math-inline">1 - p^i</code> with <code class="language-math math-inline">i \geq 1</code> are units, let <code class="language-math math-inline">e_p(x) = \sum_{n \geq 0} x^n / \big((1-p)(1-p^2)\cdots(1-p^n)\big)</code> be the quantum exponential with the parameter <code class="language-math math-inline">p</code>.</em></p>
+<ol>
+<li><em>If (P) holds, and the coefficients <code class="language-math math-inline">f_1</code> and <code class="language-math math-inline">g_1</code> are units, then for all <code class="language-math math-inline">n \geq 0</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  (1 - l^{\,n+1})\,f_{n+1} = (1 - l)\,f_1 f_n, \qquad (1 - l^{\,n+1})\,g_{n+1} = (1 - l)\,g_1 g_n .</code></pre>
+<ol start="2">
+<li><em>Let all <code class="language-math math-inline">1 - l^i</code>, <code class="language-math math-inline">1 - p^i</code> and <code class="language-math math-inline">1 - r^i</code> with <code class="language-math math-inline">i \geq 1</code> be units. There are coefficients <code class="language-math math-inline">h_j</code> such that (P) holds for <code class="language-math math-inline">f = e_p</code> and <code class="language-math math-inline">g = e_r</code> if and only if <code class="language-math math-inline">p = l</code> and <code class="language-math math-inline">r = l</code>.</em></li>
+<li><em>If <code class="language-math math-inline">l = 1</code>, so that <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> commute, then (P) holds for all <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code>, with <code class="language-math math-inline">H = 1</code>.</em></li>
+</ol>
+<p><em>Proof.</em> The idea is that (P) links each coefficient of <code class="language-math math-inline">f</code> to the next one by a rule that contains <code class="language-math math-inline">l</code> and <code class="language-math math-inline">f_1</code>, but not <code class="language-math math-inline">p</code> or <code class="language-math math-inline">r</code>. For a quantum exponential, the coefficients of <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x^2</code> together then determine the parameter.</p>
+<p><em>Item 1.</em> Write every product with the powers of <code class="language-math math-inline">b</code> on the left. Compare the coefficients of <code class="language-math math-inline">b\,a^{n+1}</code> in (P). On the left, moving <code class="language-math math-inline">b</code> past <code class="language-math math-inline">a^{n+1}</code> gives <code class="language-math math-inline">l^{\,n+1} f_{n+1} g_1</code>. On the right, the one factor <code class="language-math math-inline">b</code> comes either from <code class="language-math math-inline">g</code> or from <code class="language-math math-inline">H</code>, and this gives <code class="language-math math-inline">g_1 f_{n+1} + h_1 f_n</code>. So</p>
+<pre><code class="language-math math-display">  (1 - l^{\,n+1})\,f_{n+1}\,g_1 = -h_1 f_n .</code></pre>
+<p>For <code class="language-math math-inline">n = 0</code> this is <code class="language-math math-inline">-h_1 = (1-l)\,f_1 g_1</code>. Insert this, and cancel the unit <code class="language-math math-inline">g_1</code>. The coefficients of <code class="language-math math-inline">b^{n+1} a</code> give the rule for <code class="language-math math-inline">g</code> in the same way.</p>
+<p><em>Item 2.</em> Let (P) hold for <code class="language-math math-inline">e_p</code> and <code class="language-math math-inline">e_r</code>. Their first coefficients <code class="language-math math-inline">1/(1-p)</code> and <code class="language-math math-inline">1/(1-r)</code> are units, so item 1 applies. The rule for <code class="language-math math-inline">f = e_p</code> and <code class="language-math math-inline">n = 1</code> is</p>
+<pre><code class="language-math math-display">  \frac{1 - l^2}{(1-p)(1-p^2)} = \frac{1-l}{(1-p)^2} ,</code></pre>
+<p>and after clearing the denominators it is <code class="language-math math-inline">(1-l)(1-p)(l-p) = 0</code>. Since <code class="language-math math-inline">1-l</code> and <code class="language-math math-inline">1-p</code> are units, <code class="language-math math-inline">p = l</code>. In the same way <code class="language-math math-inline">r = l</code>. Conversely, for <code class="language-math math-inline">p = r = l</code> the equation is <a href="../../../../../en/meqou-standard-model/#prop:faddeev-kashaev-pentagon-quantum-plane">the quantum pentagon</a> with <code class="language-math math-inline">H = e_l(-ba)</code> <span class="cite" data-keys="kirillov1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kirillov1995/">Kirillov 1995</a>, §2.5, Thm. I]</span>.</p>
+<p><em>Item 3.</em> All factors commute, so <code class="language-math math-inline">f(a)\,g(b) = g(b)\,f(a)</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Remark (not part of the proved statement).</strong> The classical limit of the pentagon is Rogers' five-term identity for the dilogarithm <span class="cite" data-keys="faddeev_kashaev1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/faddeev_kashaev1994/">Faddeev and Kashaev 1994</a>]</span>. Its five-term pattern is that of the shapes in a <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:two-three-move">2--3 move</a>. By item 2, if all <code class="language-math math-inline">1 - l^i</code> are units, the pentagon (P) holds for two quantum exponentials only if they have the same parameter. By item 3, if <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> commute, it gives no condition.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quantum-pentagon-one-parameter</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The quantum pentagon holds for two quantum exponentials only if they have the same parameter</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-faddeev-kashaev-pentagon-quantum-plane</dd>
+<dt>cites</dt><dd><ul><li>references/kirillov1995</li><li>references/faddeev_kashaev1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>pentagon</li><li>quantum-dilogarithm</li><li>quantum-torus</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.MixedPentagon.mixed_pentagon</dd>
+<dt>text</dt><dd>quantum-pentagon-one-parameter.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

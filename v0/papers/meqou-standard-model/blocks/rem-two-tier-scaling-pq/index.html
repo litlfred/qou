@@ -24,12 +24,15 @@
   "kind": "remark",
   "title": "Two-tier scaling of $P_K(q)$: quantum dimension $[N]_q$ (topological) and base mass $m_0$ (physical)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
+    "papers/meqou-standard-model/blocks/rem-three-calibration-inputs",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form",
     "papers/meqou-standard-model/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+  "cites": [
+    "references/codata2022"
+  ],
   "tags": [
     "calibration",
     "mass-scale",
@@ -73,8 +76,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-two-tier-scaling-pq</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:two-tier-scaling-pq">en/meqou-standard-model/#rem:two-tier-scaling-pq</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 11.15</span> <strong>Two-tier scaling of <code class="language-math math-inline">P_K(q)</code>: quantum dimension <code class="language-math math-inline">[N]_q</code> (topological) and base mass <code class="language-math math-inline">m_0</code> (physical).</strong> <em>The map from a braid word to a physical mass passes through two logically separate scaling factors. Topological constants are separated (intrinsic to the Hecke trace) from dimensional constants (set by the choice of physical anchor).</em></p>
-<p><strong>Tier 1: topological scaling — quantum dimension <code class="language-math math-inline">[N]_q</code></strong></p>
+<p><span class="fa-block-kind">Remark 12.14</span> <strong>Two-tier scaling of <code class="language-math math-inline">P_K(q)</code>: quantum dimension <code class="language-math math-inline">[N]_q</code> (topological) and base mass <code class="language-math math-inline">m_0</code> (physical).</strong> <em>The map from a braid word to a physical mass passes through two logically separate scaling factors. Topological constants are separated (intrinsic to the Hecke trace) from dimensional constants (set by the choice of physical anchor).</em></p>
+<p><strong>Tier 1: topological scaling (quantum dimension <code class="language-math math-inline">[N]_q</code>)</strong></p>
 <p>Before the Markov trace
 (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:categorical-mass-markov">categorical mass as Markov trace</a>)
 qualifies as an isotopy invariant on the closure <code class="language-math math-inline">\hat{\beta}</code>, the
@@ -93,8 +96,8 @@ Physically, it acts as a vacuum-loop subtraction: <code class="language-math mat
 unbraided aether, not the absolute count of strands. Without
 this normalisation the polynomial would grow with every additional
 trivial component, and Reidemeister-I invariance would fail
-(<a href="../../../../../en/meqou-standard-model/#conj:reidemeister-mass-invariance">Reidemeister mass invariance</a>).</p>
-<p><strong>Tier 2: physical scaling — base mass <code class="language-math math-inline">m_0</code></strong></p>
+(<a href="../../../../../en/meqou-standard-model/#rem:reidemeister-mass-invariance">Reidemeister mass invariance</a>).</p>
+<p><strong>Tier 2: physical scaling (base mass <code class="language-math math-inline">m_0</code>)</strong></p>
 <p>Evaluating the normalised <code class="language-math math-inline">P_K(q)</code> at the aether deformation parameter
 <code class="language-math math-inline">q_0 = 1.109978582751381\ldots</code> (proton pin) produces a dimensionless real number; converting
 to MeV requires multiplication by a base mass scale,</p>
@@ -127,16 +130,16 @@ a derivation. Three natural anchors appear in the literature:</p>
 </tr>
 </tbody>
 </table>
-<p>QOU selects <code class="language-math math-inline">m_0 = m_e</code> on empirical grounds: <code class="language-math math-inline">m_e</code> is the most
-precisely measured particle mass in the Standard Model, and the
-leptonic brane tower is fully computable from <code class="language-math math-inline">q_0</code> alone via
+<p>QOU selects <code class="language-math math-inline">m_0 = m_e</code> because the electron mass is measured to high
+relative precision in CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> and the leptonic brane tower is computable
+from <code class="language-math math-inline">q_0</code> alone via
 <code class="language-math math-inline">m_e(\text{natural}) = \mathrm{Li}_2(q^{-2})/\hbar_q^2</code>
-(<a href="../../../../../en/meqou-standard-model/#conj:three-calibration-inputs">three calibration inputs</a>). The
+(<a href="../../../../../en/meqou-standard-model/#rem:three-calibration-inputs">three calibration inputs</a>). The
 electroweak (<code class="language-math math-inline">v</code>) and Planck (<code class="language-math math-inline">M_{\mathrm{Pl}}</code>) choices correspond to
 different fibre-functor normalisations and produce algebraically
 equivalent predictions for dimensionless ratios such as
-<code class="language-math math-inline">m_\mu/m_e</code> and <code class="language-math math-inline">m_n - m_p</code>, but require independent calibration of
-the leptonic sector to match observed masses.</p>
+<code class="language-math math-inline">m_\mu/m_e</code> and <code class="language-math math-inline">(m_n - m_p)/m_e</code>, while requiring independent calibration of
+the leptonic sector to convert to physical mass units.</p>
 <p><strong>Significance of the separation</strong></p>
 <p>The two tiers commute with disjoint operations:</p>
 <ul>
@@ -146,9 +149,9 @@ fibre and on <code class="language-math math-inline">q</code>).</li>
 <li><code class="language-math math-inline">m_0</code> acts <strong>outside</strong> the trace (Tier 2 is a unit conversion; it
 has dimensions of mass and is independent of the braid word).</li>
 </ul>
-<p>Mixing the two — for instance, by absorbing a power of <code class="language-math math-inline">[N]_q</code> into
-<code class="language-math math-inline">m_0</code> — would make <code class="language-math math-inline">m_0</code> depend on the local Wedderburn channel and
-break the parameter count of <a href="../../../../../en/meqou-standard-model/#conj:three-calibration-inputs">three calibration inputs</a>.
+<p>Mixing the two (for instance, by absorbing a power of <code class="language-math math-inline">[N]_q</code> into
+<code class="language-math math-inline">m_0</code>) would make <code class="language-math math-inline">m_0</code> depend on the local Wedderburn channel and
+break the parameter count of <a href="../../../../../en/meqou-standard-model/#rem:three-calibration-inputs">three calibration inputs</a>.
 The volume-density factorisation
 <code class="language-math math-inline">\mathfrak{v}_q(K) = \mathrm{Vol}(K) \cdot \rho_q</code>
 (<a href="../../../../../en/meqou-standard-model/#rem:kashaev-volume-density">Kashaev volume density</a>) inherits the
@@ -173,8 +176,9 @@ through the electroweak or gravitational sector respectively.</p>
 <dt>label</dt><dd>rem:two-tier-scaling-pq</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Two-tier scaling of $P_K(q)$: quantum dimension $[N]_q$ (topological) and base mass $m_0$ (physical)</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/conj-three-calibration-inputs</li><li>papers/meqou-standard-model/blocks/def-three-calibration-discipline</li><li>papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form</li><li>papers/meqou-standard-model/blocks/rem-kashaev-volume-density</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-three-calibration-inputs</li><li>papers/meqou-standard-model/blocks/def-three-calibration-discipline</li><li>papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form</li><li>papers/meqou-standard-model/blocks/rem-kashaev-volume-density</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/rem-calibration-inputs</dd>
+<dt>cites</dt><dd>references/codata2022</dd>
 <dt>tags</dt><dd><ul><li>calibration</li><li>mass-scale</li><li>quantum-dimension</li><li>markov-trace</li><li>normalization</li><li>boundary-conditions</li></ul></dd>
 <dt>text</dt><dd>two-tier-scaling-pq.md</dd>
 <dt>provenance</dt><dd>authored</dd>

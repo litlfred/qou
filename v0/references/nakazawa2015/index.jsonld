@@ -1,0 +1,51 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/nakazawa2015",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The first evidence of a deeply bound state of Xi--14N system",
+  "dcterms:creator": [
+    "Nakazawa, K.",
+    "Endo, Y.",
+    "Fukunaga, S.",
+    "Hoshino, K.",
+    "Hwang, S. H.",
+    "Imai, K.",
+    "Ito, H.",
+    "Itonaga, K.",
+    "Kanda, T.",
+    "Kawasaki, M.",
+    "Kim, J. H.",
+    "Kinbara, S.",
+    "Kobayashi, H.",
+    "Mishina, A.",
+    "Ogawa, S.",
+    "Shibuya, H.",
+    "Sugimura, T.",
+    "Soe, M. K.",
+    "Takahashi, H.",
+    "Takahashi, T.",
+    "Tint, K. T.",
+    "Umehara, K.",
+    "Yoon, C. S.",
+    "Yoshida, J."
+  ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Progress of Theoretical and Experimental Physics",
+  "bibo:volume": "2015",
+  "bibo:issue": "3",
+  "bibo:pages": "033D02",
+  "bibo:doi": "10.1093/ptep/ptv008"
+}

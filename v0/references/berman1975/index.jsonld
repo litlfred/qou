@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/berman1975",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Measurements of the giant dipole resonance with monoenergetic photons",
+  "dcterms:creator": [
+    "Berman, B. L.",
+    "Fultz, S. C."
+  ],
+  "dcterms:issued": "1975",
+  "dcterms:isPartOf": "Reviews of Modern Physics",
+  "bibo:volume": "47",
+  "bibo:issue": "3",
+  "bibo:pages": "713-761",
+  "bibo:doi": "10.1103/revmodphys.47.713"
+}

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:recomputed-low-isotope-mass-table-table4-data",
   "kind": "table",
-  "title": "Summary of low-isotope Markov-trace observables at the proton-pinned aether deformation parameter $q_0$",
+  "title": "Summary of low-isotope Markov-trace evaluation paths at the proton-pinned aether deformation parameter $q_0$",
   "uses": [
     "papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table"
   ],

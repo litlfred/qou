@@ -23,6 +23,9 @@
   "label": "def:chebyshev-torus-coefficients",
   "kind": "definition",
   "title": "Chebyshev crossing coefficients of $T_{2,n}$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-chebyshev-crossing-coefficients"
+  ],
   "tags": [
     "torus-knot",
     "chebyshev",
@@ -70,23 +73,22 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/def-chebyshev-torus-coefficients</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#def:chebyshev-torus-coefficients">en/meqou-standard-model/#def:chebyshev-torus-coefficients</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition 7.179</span> <strong>Chebyshev crossing coefficients of <code class="language-math math-inline">T_{2,n}</code>.</strong> The torus knot <code class="language-math math-inline">T_{2,n}</code> is the closure of <code class="language-math math-inline">\sigma^n</code> in <code class="language-math math-inline">H_2(q)</code>.
-Its <strong><dfn class="defterm" id="term-chebyshev-torus-coefficients">crossing coefficients</dfn></strong> <code class="language-math math-inline">(c_n, d_n)</code> in the <code class="language-math math-inline">2 \times 2</code> transfer matrix of a crossing,</p>
-<pre><code class="language-math math-display">  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d &#x26; c \\ c &#x26; d \end{pmatrix},</code></pre>
-<p>satisfy the <strong>Chebyshev recurrence</strong>:</p>
+<p><span class="fa-block-kind">Definition 8.176</span> <strong>Chebyshev crossing coefficients of <code class="language-math math-inline">T_{2,n}</code>.</strong> The torus knot <code class="language-math math-inline">T_{2,n}</code> is the closure of <code class="language-math math-inline">\sigma^n</code> in <code class="language-math math-inline">H_2(q)</code> (see the ring-first <a href="../../../../../en/meqou-foundations/index.html#def:hecke-chebyshev-crossing-coefficients">Hecke--Chebyshev crossing coefficients</a> in Volume 0 for the universal power sequence <code class="language-math math-inline">T_+^n = T(h; a_n, a_{n-1})</code> over any commutative ring).
+Every element of <code class="language-math math-inline">H_2(q)</code> has the form <code class="language-math math-inline">c\,\sigma + d</code> with <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\,\sigma + 1</code>; the pair <code class="language-math math-inline">(c, d)</code> is its pair of <strong><dfn class="defterm" id="term-chebyshev-torus-coefficients">crossing coefficients</dfn></strong>, and its matrix of left multiplication in the basis <code class="language-math math-inline">(\sigma, 1)</code> is the <code class="language-math math-inline">2 \times 2</code> transfer matrix of a crossing,</p>
+<pre><code class="language-math math-display">  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d &#x26; c \\ c &#x26; d \end{pmatrix} = c\,T(1,0) + d\,\mathbb{I},</code></pre>
+<p>so products in <code class="language-math math-inline">H_2(q)</code> become products of these matrices. The crossing coefficients <code class="language-math math-inline">(c_n, d_n)</code> of <code class="language-math math-inline">T_{2,n}</code> are those of <code class="language-math math-inline">\sigma^n</code>:</p>
+<pre><code class="language-math math-display">  \sigma^n = c_n\,\sigma + d_n, \qquad T(1,0)^n = T(c_n, d_n).</code></pre>
+<p>Multiplying by <code class="language-math math-inline">\sigma</code> once more and reducing <code class="language-math math-inline">\sigma^2</code> gives the <strong>Chebyshev recurrence</strong></p>
+<pre><code class="language-math math-display">  c_0 = 0,\quad d_0 = 1, \qquad
+  c_{n+1} = (q - q^{-1})\,c_n + d_n, \qquad d_{n+1} = c_n ,</code></pre>
+<p>so <code class="language-math math-inline">c_1 = 1</code>, <code class="language-math math-inline">d_1 = 0</code> (bare crossing), <code class="language-math math-inline">d_n = c_{n-1}</code> and <code class="language-math math-inline">c_{n+1} = (q - q^{-1})\,c_n + c_{n-1}</code>. The roots of <code class="language-math math-inline">x^2 - (q - q^{-1})x - 1</code> are <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, which gives the closed form</p>
 <pre><code class="language-math math-display">  \boxed{
-    c_n = U_{n-1}(\tfrac{q - q^{-1}}{2}),
+    c_n = \sum_{k=0}^{n-1} (-1)^k\, q^{\,n-1-2k}
+        = i^{-(n-1)}\, U_{n-1}\!\bigl(\tfrac{i(q - q^{-1})}{2}\bigr),
     \qquad
-    d_n = -\frac{c_n \cdot qs_q}{1 + c_n}
+    d_n = c_{n-1}
   }</code></pre>
-<p>where <code class="language-math math-inline">U_k</code> is the Chebyshev polynomial of the second kind and
-<code class="language-math math-inline">s_q = q^{1/2} - q^{-1/2}</code>.</p>
-<p>Equivalently, from the matrix power
-<code class="language-math math-inline">T(1,0)^n = \bigl(\begin{smallmatrix} a_n &#x26; c_n \\ c_n &#x26; d_n \end{smallmatrix}\bigr)</code>:</p>
-<pre><code class="language-math math-display">  c_1 = 1, \quad d_1 = 0
-  \qquad\text{(bare crossing)}</code></pre>
-<pre><code class="language-math math-display">  c_{n+1} = c_n(q - q^{-1}) + c_n + d_n, \qquad
-  d_{n+1} = c_n</code></pre>
+<p>where <code class="language-math math-inline">U_k</code> is the Chebyshev polynomial of the second kind. The factor <code class="language-math math-inline">i</code> is there because <code class="language-math math-inline">\det T(1,0) = -1</code>. For example <code class="language-math math-inline">c_2 = q - q^{-1}</code> and <code class="language-math math-inline">c_3 = q^2 - 1 + q^{-2}</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -97,6 +99,7 @@ Its <strong><dfn class="defterm" id="term-chebyshev-torus-coefficients">crossing
 <dt>label</dt><dd>def:chebyshev-torus-coefficients</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Chebyshev crossing coefficients of $T_{2,n}$</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-hecke-chebyshev-crossing-coefficients</dd>
 <dt>tags</dt><dd><ul><li>torus-knot</li><li>chebyshev</li><li>transfer-matrix</li><li>hecke-algebra</li><li>recurrence</li></ul></dd>
 <dt>defines</dt><dd>chebyshev-torus-coefficients</dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.chebyshevTorusCoefficients</dd>

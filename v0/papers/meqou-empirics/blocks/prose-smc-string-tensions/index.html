@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:smc-string-tensions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-string-tensions",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-string-tensions",
+  "kind": "prose",
+  "title": "String tensions for other numbers of colours",
+  "text": "smc-string-tensions.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prose-smc-string-tensions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:smc-string-tensions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prose-smc-string-tensions</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prose:smc-string-tensions">en/meqou-empirics/#prose:smc-string-tensions</a>.</p>
+<section class="fa-node-text">
+<p><strong>String tensions for other numbers of colours.</strong></p>
+<p>This comparison goes with <a href="../../../../../en/meqou-standard-model/index.html#prose:sm-qcd-confinement">Confinement</a> in Volume II.</p>
+<p><strong>General-tower <code class="language-math math-inline">\mathrm{SU}(N)</code> confinement, <code class="language-math math-inline">k</code>-string tensions, and 't Hooft <code class="language-math math-inline">1/N</code> planar scaling.</strong> Lifting color confinement across arbitrary rank <code class="language-math math-inline">N = 2, \dots, 9</code> separates visible <code class="language-math math-inline">\mathrm{SU}(3)</code> cleanly from QOU's dark <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> sector. For <code class="language-math math-inline">k</code>-index antisymmetric flux tubes, quadratic Casimir scaling satisfies the exact cleared law <code class="language-math math-inline">(N - 1)\sigma_k = k(N - k)\sigma_1</code>, obeying exact <code class="language-math math-inline">\mathbb{Z}_N</code> charge-conjugation symmetry <code class="language-math math-inline">\sigma_{N-k} = \sigma_k</code>, strict subadditivity <code class="language-math math-inline">(N - 1)(k\sigma_1 - \sigma_k) = k(k - 1)\sigma_1 > 0 \implies \sigma_k &#x3C; k\sigma_1</code> (guaranteeing bound multi-quark flux tubes), and strict ascent up to the midpoint <code class="language-math math-inline">\lfloor N/2 \rfloor</code>. Because <code class="language-math math-inline">\lfloor N/2 \rfloor = 1 \iff N \in \{2, 3\}</code>, <code class="language-math math-inline">\mathrm{SU}(3)</code> is the largest color rank supporting only a single independent confining string tension, whereas QOU's <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> necessarily supports three distinct stable dark <code class="language-math math-inline">k</code>-strings (<code class="language-math math-inline">k = 1, 2, 3</code>, with Casimir tension ratios <code class="language-math math-inline">1 : 5/3 : 2</code>). Over every ordered ring, Casimir scaling lies strictly below the Chebyshev sine law (<code class="language-math math-inline">4/3 &#x3C; \sqrt{2} &#x3C; 2</code> at <code class="language-math math-inline">N = 4</code>, <code class="language-math math-inline">8/5 &#x3C; \sqrt{3} &#x3C; 2</code> at <code class="language-math math-inline">N = 6</code>). On the topological diagram expansion, Euler characteristic <code class="language-math math-inline">\chi = 2 - 2g - b</code> suppresses each non-planar handle by <code class="language-math math-inline">1/N^2</code> and each dynamical quark loop by <code class="language-math math-inline">1/N</code>, making <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> sharper than <code class="language-math math-inline">\mathrm{SU}(3)</code> by factors of <code class="language-math math-inline">7/3 = 2.333\times</code> (quark-loop suppression), <code class="language-math math-inline">49/9 = 5.444\times</code> (non-planar handle suppression), and <code class="language-math math-inline">2{,}401/81 = 29.64\times</code> (two-handle OZI suppression). Both the four-dimensional Yang--Mills mass gap and continuum lattice Monte Carlo <code class="language-math math-inline">k</code>-string comparisons remain open.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/standard-model-comparisons/smc-string-tensions.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/standard-model-comparisons/smc-string-tensions.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:smc-string-tensions</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>String tensions for other numbers of colours</dd>
+<dt>text</dt><dd>smc-string-tensions.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

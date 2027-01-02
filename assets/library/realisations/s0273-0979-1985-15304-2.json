@@ -58,7 +58,16 @@
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesThreeBraidKnot",
      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraidKnot/QOU.LinkCarrier.burau₀",
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:alexander-values-of-closed-three-braids",
+       "title": "The Alexander polynomial at $t = i$ of a knot that is a closed three-strand braid",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:alexander-values-of-closed-three-braids"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -77,7 +86,16 @@
       "layer": "L2",
       "text": "**Jones 1985, Corollary 23, for closed braids.** If the Alexander polynomial of a knot at `t = i` has absolute value more\nthan `3`, the knot is not the closure of a 3-braid. It holds in every normed domain with `(√t)⁴ = −1`; for the complex\nnumbers `√t` is a primitive eighth root of unity."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:alexander-values-of-closed-three-braids",
+       "title": "The Alexander polynomial at $t = i$ of a knot that is a closed three-strand braid",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:alexander-values-of-closed-three-braids"
+      }
+     ]
     }
    ],
    "pages": "1-7",
@@ -203,25 +221,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.jones_theorem_10",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremTen.lean",
-      "line": 22
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10",
-     "description": {
-      "layer": "L2",
-      "text": "**Jones 1985, Theorem 10**: at `t = e^{2πi/k}`, `k ≥ 3`, the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−2 cos(π/k))^m` exactly when `b` is in the kernel of `r_t`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
      "keyword": "theorem",
      "status": "proved",
@@ -235,6 +234,25 @@
      "description": {
       "layer": "L2",
       "text": "**Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_10",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremTen.lean",
+      "line": 22
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 10**: at `t = e^{2πi/k}`, `k ≥ 3`, the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−2 cos(π/k))^m` exactly when `b` is in the kernel of `r_t`."
      },
      "usedBy": []
     }
@@ -309,21 +327,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.closureSign_stab",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidValues.lean",
-      "line": 27
-     },
-     "package": "qou",
-     "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
-     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.sign_genPerm",
      "keyword": "theorem",
      "status": "proved",
@@ -334,6 +337,21 @@
      "package": "qou",
      "module": "QOU.BraidsAndKnots.LinkCarrierConway",
      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.closureSign_stab",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidValues.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
      "usedBy": []
     }
    ],
@@ -356,21 +374,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
-      "line": 44
-     },
-     "package": "qou",
-     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
-     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.permHom",
      "keyword": "def",
      "status": "stated",
@@ -381,7 +384,16 @@
      "package": "qou",
      "module": "QOU.BraidsAndKnots.LinkCarrierComponents",
      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom",
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:jones-prime-power-level",
+       "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/information-theory/jones-prime-power-level-proof.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#prf:jones-prime-power-level"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -400,7 +412,64 @@
       "layer": "L2",
       "text": "**Jones 1985, Theorem 15, on closed braids.** With `(−2) · z = 1`, the normalised Markov trace\n`(−2)^m · tr_m` at `q = 1` of a braid on `m + 1` strands is `(−2)^{p − 1}`, where `p` is the number\nof components of its closure. In particular it depends only on the closure."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:jones-prime-power-level",
+       "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/information-theory/jones-prime-power-level-proof.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#prf:jones-prime-power-level"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "usedBy": [
+      {
+       "label": "prf:jones-prime-power-level",
+       "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/information-theory/jones-prime-power-level-proof.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#prf:jones-prime-power-level"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_int_at_one",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesPrimePowerLevel.lean",
+      "line": 32
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesPrimePowerLevel",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesPrimePowerLevel/QOU.LinkCarrier.jones_int_at_one",
+     "usedBy": [
+      {
+       "label": "prf:jones-prime-power-level",
+       "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/information-theory/jones-prime-power-level-proof.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#prf:jones-prime-power-level"
+      }
+     ]
     }
    ],
    "pages": "1-7",
@@ -528,7 +597,24 @@
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesFourBraid",
      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesFourBraid/QOU.LinkCarrier.jones_four_braid",
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:jones-relation-for-closed-four-braids",
+       "title": "Proof: A relation between $V(t)$, $V(1/t)$ and the Alexander polynomial for closed four-strand braids",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/jones-relation-for-closed-four-braids-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:jones-relation-for-closed-four-braids"
+      },
+      {
+       "label": "prop:jones-relation-for-closed-four-braids",
+       "title": "A relation between $V(t)$, $V(1/t)$ and the Alexander polynomial for closed four-strand braids",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/jones-relation-for-closed-four-braids.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:jones-relation-for-closed-four-braids"
+      }
+     ]
     }
    ],
    "pages": "1-7",
@@ -592,7 +678,16 @@
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesClosedBraidDegree",
      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDegree/QOU.LinkCarrier.jones_close",
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:jones-test-against-the-mirror-image",
+       "title": "A test that a closed braid is not its mirror image",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/jones-test-against-the-mirror-image.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:jones-test-against-the-mirror-image"
+      }
+     ]
     }
    ],
    "pages": "1-7",
@@ -614,25 +709,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.jones_theorem_7",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeForm.lean",
-      "line": 248
-     },
-     "package": "qou",
-     "module": "QOU.BraidsAndKnots.JonesExchangeForm",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7",
-     "description": {
-      "layer": "L2",
-      "text": "**Jones 1985, Theorem 7**: for every `n ≥ 1` there are infinitely many closures of braids on\n`n + 1` strands (here `n = k + 1`) which are not closures of braids `U s⁻¹ V s`, with `U`, `V` on\nthe first `n` strands and `s` the last generator."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
      "keyword": "theorem",
      "status": "proved",
@@ -646,6 +722,25 @@
      "description": {
       "layer": "L2",
       "text": "**Jones 1985, Theorem 7, the example**: all but finitely many powers of `s₁⁻¹s₂s₃` have a\nclosure which is not the closure of a braid `U s₃⁻¹ V s₃` with `U`, `V` braids on the first three\nstrands."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeForm.lean",
+      "line": 248
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesExchangeForm",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 7**: for every `n ≥ 1` there are infinitely many closures of braids on\n`n + 1` strands (here `n = k + 1`) which are not closures of braids `U s⁻¹ V s`, with `U`, `V` on\nthe first `n` strands and `s` the last generator."
      },
      "usedBy": []
     }
@@ -669,25 +764,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.LinkCarrier.jones_theorem_8",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremEight.lean",
-      "line": 22
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8",
-     "description": {
-      "layer": "L2",
-      "text": "**Jones 1985, Theorem 8**: if `b` is in the kernel of `r_t` at `t = e^{2πi/k}` for some `k > 3`,\nthen no braid with the same closure has fewer strands than `b`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
      "keyword": "theorem",
      "status": "proved",
@@ -701,6 +777,25 @@
      "description": {
       "layer": "L2",
       "text": "Theorem 8 for a braid in the kernel of `r_t`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremEight.lean",
+      "line": 22
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 8**: if `b` is in the kernel of `r_t` at `t = e^{2πi/k}` for some `k > 3`,\nthen no braid with the same closure has fewer strands than `b`."
      },
      "usedBy": []
     }
@@ -804,14 +899,14 @@
     "block": "thm-sec-front-matter-08",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.jones_theorem_7",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7"
-     },
-     {
       "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example"
+     },
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_7",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7"
      }
     ]
    },
@@ -824,14 +919,14 @@
     "block": "thm-sec-front-matter-09",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.jones_theorem_8",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8"
-     },
-     {
       "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker"
+     },
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_8",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8"
      }
     ]
    },
@@ -859,14 +954,14 @@
     "block": "thm-sec-front-matter-11",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.jones_theorem_10",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10"
-     },
-     {
       "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff"
+     },
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_10",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10"
      }
     ]
    },
@@ -922,14 +1017,14 @@
     "block": "thm-sec-front-matter-15",
     "lean": [
      {
-      "name": "QOU.LinkCarrier.closureSign_stab",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
-     },
-     {
       "name": "QOU.LinkCarrier.sign_genPerm",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm"
+     },
+     {
+      "name": "QOU.LinkCarrier.closureSign_stab",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
      }
     ]
    },
@@ -942,11 +1037,6 @@
     "block": "thm-sec-front-matter-16",
     "lean": [
      {
-      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
-     },
-     {
       "name": "QOU.LinkCarrier.permHom",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom"
@@ -955,6 +1045,16 @@
       "name": "QOU.LinkCarrier.jones_one_close",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.jones_one_close"
+     },
+     {
+      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
+     },
+     {
+      "name": "QOU.LinkCarrier.jones_int_at_one",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesPrimePowerLevel/QOU.LinkCarrier.jones_int_at_one"
      }
     ]
    },
@@ -1085,72 +1185,82 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 32,
+   "files": 39,
    "places": [
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
-     "path": "folio/meqou-standard-model/nuclear-interactions",
+     "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mechanics-of-the-aether"
     },
     {
      "path": "folio/meqou-standard-model/particles-defined",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/particles-defined"
-    },
-    {
-     "path": "folio/meqou-standard-model/stochastic-mechanics",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/particles-defined"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-empirics/observations"
+    },
+    {
+     "path": "folio/meqou-standard-model/nuclear-interactions",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
-     "path": "folio/meqou-foundations/braids-and-knots",
+     "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-foundations/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/quantum-observable-universes"
+    },
+    {
+     "path": "folio/meqou-standard-model/information-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/information-theory"
     },
     {
      "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

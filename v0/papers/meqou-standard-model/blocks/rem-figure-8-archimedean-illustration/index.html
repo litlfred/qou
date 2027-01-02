@@ -79,16 +79,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:figure-8-archimedean-illustration">en/meqou-standard-model/#rem:figure-8-archimedean-illustration</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 11.19</span> <strong>Figure-8 knot <code class="language-math math-inline">4_1</code> as illustration of the algebraic / archimedean dichotomy.</strong> The figure-8 knot <code class="language-math math-inline">4_1</code> is the hyperbolic knot whose complement has the smallest volume
-<span class="cite" data-keys="cao-meyerhoff2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cao-meyerhoff2001/">Cao and Meyerhoff 2001</a>]</span> and serves as the cleanest illustration of the
-dual existence forced by
+<p><span class="fa-block-kind">Remark 12.18</span> <strong>Figure-8 knot <code class="language-math math-inline">4_1</code> as illustration of the algebraic / archimedean dichotomy.</strong> The figure-8 knot <code class="language-math math-inline">4_1</code> is the hyperbolic knot whose complement has the smallest volume
+<span class="cite" data-keys="cao-meyerhoff2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cao-meyerhoff2001/">Cao and Meyerhoff 2001</a>]</span> and illustrates the
+dual existence implied by
 <a href="../../../../../en/meqou-standard-model/#prop:archimedean-functor-uniqueness">Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)</a>:
 <em>algebraic / motivic in the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:aether">aether</a>, transcendental in the
 laboratory</em>.</p>
 <p><strong>Embedding in <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:brings-surface">Bring's surface</a>.</strong> The figure-8 knot embeds smoothly
 into Bring's surface (genus <code class="language-math math-inline">4</code>) as the amphichiral mass mechanism.
-Its braid word <code class="language-math math-inline">\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}</code> realises
-on <code class="language-math math-inline">4</code> strands and the braid closure reproduces <code class="language-math math-inline">4_1</code> inside the
+Its braid word <code class="language-math math-inline">\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1}</code> realises
+on <code class="language-math math-inline">3</code> strands and the braid closure reproduces <code class="language-math math-inline">4_1</code> inside the
 genus-<code class="language-math math-inline">4</code> handlebody. The amphichirality
 <code class="language-math math-inline">4_1 \cong 4_1^{\,\text{mirror}}</code>, equivalently invariance under
 the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:bar-involution">bar involution</a> <code class="language-math math-inline">q \mapsto q^{-1}</code>, is what selects the
@@ -97,28 +97,32 @@ figure-8 as a <em>mass</em> invariant rather than a chirality invariant.</p>
 On the algebraic side, <code class="language-math math-inline">4_1</code> has a rigorous motivic
 representation via its <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:hecke-normal-form">Hecke normal form</a>. The
 <a href="../../../../../en/meqou-geometry-and-mass/index.html#def:algebraic-quantum-volume">algebraic quantum volume</a> of <code class="language-math math-inline">4_1</code>
-is a finite product of Laurent polynomials,</p>
+is a finite product of Laurent polynomials. In spite of its name it is not
+a volume of a space, and it is not <a href="../../../../../en/meqou-foundations/index.html#rem:link-diagram-conventions">the volume form or the quantum size of a
+strand</a>. It is</p>
 <pre><code class="language-math math-display">  \mathrm{Vol}_q(4_1)
   \;=\;
   \prod_{i=0}^{2} \hat{V}_i(q)
   \;\in\;
   \mathbb{Z}[q^{\pm 1/2}],</code></pre>
-<p>with the <code class="language-math math-inline">\hat{V}_i(q)</code> explicitly determined by the four-strand
+<p>with the <code class="language-math math-inline">\hat{V}_i(q)</code> explicitly determined by the three-strand
 braid word above (cf.
-<a href="../../../../../en/meqou-standard-model/#thm:markov-trace-factorization">Exact factorization of the nuclear Markov trace</a>).
+<a href="../../../../../en/meqou-foundations/index.html#thm:markov-trace-generator-ordered-factorisation">Exact factorization of the nuclear Markov trace</a>).
 At this level no <code class="language-math math-inline">\pi</code>, no <code class="language-math math-inline">\zeta</code>-values, no real-analytic
 transcendentals appear: the entire object is a Laurent polynomial
-in <code class="language-math math-inline">q^{\pm 1/2}</code> and lives strictly in the aether ring <code class="language-math math-inline">R</code>.</p>
+in <code class="language-math math-inline">q^{\pm 1/2}</code> and lies in the aether ring <code class="language-math math-inline">R</code>.</p>
 <p><strong>Archimedean (laboratory) image.</strong>
 Apply the archimedean realization functor <code class="language-math math-inline">\tau_{\text{arch}} =
 \pi_\infty \circ \tau</code>
 (<a href="../../../../../en/meqou-standard-model/#def:archimedean-realization-functor">archimedean realization functor</a>).
-The image of <code class="language-math math-inline">\mathrm{Vol}_q(4_1)</code> under <code class="language-math math-inline">\tau_{\text{arch}}</code> in
-the Faddeev-Kashaev quasi-classical limit is the <em>hyperbolic
-volume</em> of the figure-8 knot complement
-<code class="language-math math-inline">S^3 \setminus 4_1</code>
-(<a href="../../../../../en/meqou-standard-model/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>) <span class="cite" data-keys="kashaev1997 murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>,
-which evaluates as the transcendental</p>
+In this paper's reading, the image of <code class="language-math math-inline">\mathrm{Vol}_q(4_1)</code> under
+<code class="language-math math-inline">\tau_{\text{arch}}</code> in the Faddeev-Kashaev quasi-classical limit is the
+<em>hyperbolic volume</em> of the figure-8 knot complement <code class="language-math math-inline">S^3 \setminus 4_1</code>.
+This reading is not proved. For the Kashaev invariant of <code class="language-math math-inline">4_1</code> the growth rate
+<a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:figure-eight-borromean-volume-conjecture">is this volume</a>,
+which is the case <code class="language-math math-inline">4_1</code> of the
+<a href="../../../../../en/meqou-standard-model/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a> <span class="cite" data-keys="kashaev1997 murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>.
+The volume evaluates as the transcendental</p>
 <pre><code class="language-math math-display">  \boxed{\;
     \mathrm{Vol}(4_1)
     \;=\;
@@ -164,14 +168,14 @@ measurement. Both pictures are needed:</p>
 </tr>
 </tbody>
 </table>
-<p>The bridge between the two columns is uniquely determined by
-<a href="../../../../../en/meqou-standard-model/#prop:archimedean-functor-uniqueness">Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)</a>:
-no other archimedean image is admissible.</p>
+<p>Conditionally on
+<a href="../../../../../en/meqou-standard-model/#prop:archimedean-functor-uniqueness">Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)</a>,
+the bridge between the two columns factors through the Bloch--Wigner dilogarithm <code class="language-math math-inline">D</code>.</p>
 <p>The value <code class="language-math math-inline">2.02988\ldots =
 2\,\mathrm{Cl}_2(\pi/3)</code> is the volume of the standard triangulation
 by two regular ideal tetrahedra <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md</a>.</p>

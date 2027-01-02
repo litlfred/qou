@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:levi-grading-fermat-cubic</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:levi-grading-fermat-cubic",
+  "kind": "proposition",
+  "title": "Rational cubic balance on a $(3, 2)$ split exterior module reduces to Fermat's cubic",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-levi-grading-fermat-cubic"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990"
+  ],
+  "tags": [
+    "levi-grading",
+    "cubic-balance",
+    "number-theory",
+    "split-bundle",
+    "key-result"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic",
+  "text": "levi-grading-fermat-cubic.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:levi-grading-fermat-cubic</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:levi-grading-fermat-cubic">en/meqou-foundations/#prop:levi-grading-fermat-cubic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.159</span> <strong>Rational cubic balance on a <code class="language-math math-inline">(3, 2)</code> split exterior module reduces to Fermat's cubic.</strong> Assign five scalar weights <code class="language-math math-inline">(y_Q, y_u, y_d, y_L, y_e)</code> in a commutative ring <code class="language-math math-inline">K</code> to the five irreducible <code class="language-math math-inline">(3, 2)</code>-split blocks of the non-trivial part of <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> (of dimensions <code class="language-math math-inline">6, 3, 3, 2, 1</code>), and suppose only the two linear block-trace conditions and the cubic balance condition vanish:</p>
+<pre><code class="language-math math-display">  2 y_Q + y_u + y_d = 0,
+  \qquad
+  3 y_Q + y_L = 0,
+  \qquad
+  6 y_Q^3 + 3 y_u^3 + 3 y_d^3 + 2 y_L^3 + y_e^3 = 0.</code></pre>
+<ol>
+<li><em>(Polynomial reduction over any commutative ring <code class="language-math math-inline">K</code>.)</em> Under the two linear conditions, the cubic condition is equivalent to the Fermat cubic</li>
+</ol>
+<pre><code class="language-math math-display">  y_e^3 + (y_u - 2 y_Q)^3 = (y_u + 4 y_Q)^3.</code></pre>
+<ol start="2">
+<li><em>(Classification over <code class="language-math math-inline">\mathbb{Q}</code>.)</em> Over <code class="language-math math-inline">\mathbb{Q}</code>, the three conditions hold if and only if the weights are chiral,</li>
+</ol>
+<pre><code class="language-math math-display">  y_L = -3 y_Q, \qquad y_e = 6 y_Q, \qquad \{y_u, y_d\} = \{-4 y_Q, 2 y_Q\},</code></pre>
+<p>or vector-like,</p>
+<pre><code class="language-math math-display">  y_Q = y_L = y_e = 0, \qquad y_d = -y_u.</code></pre>
+<ol start="3">
+<li><em>(Automatic total linear trace vanishing over <code class="language-math math-inline">\mathbb{Q}</code>.)</em> Consequently, over <code class="language-math math-inline">\mathbb{Q}</code> the mixed linear (gravitational) trace <code class="language-math math-inline">6 y_Q + 3 y_u + 3 y_d + 2 y_L + y_e</code> vanishes automatically.</li>
+</ol>
+<blockquote>
+<p><strong>Scope.</strong> This is the observation of Lohitsiri and Tong <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span>. Without it, the linear trace condition <code class="language-math math-inline">6 y_Q + 3 y_u + 3 y_d + 2 y_L + y_e = 0</code> is needed as a separate hypothesis to single out the chiral weights <span class="cite" data-keys="geng-marshak1989 minahan-ramond-warner1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geng-marshak1989/">Geng and Marshak 1989</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/minahan-ramond-warner1990/">Minahan et al. 1990</a>]</span>. Rationality is essential: over <code class="language-math math-inline">\mathbb{R}</code> the Fermat cubic has many other solutions, and the linear trace condition is not implied.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/levi-grading-fermat-cubic.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/levi-grading-fermat-cubic.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:levi-grading-fermat-cubic</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Rational cubic balance on a $(3, 2)$ split exterior module reduces to Fermat's cubic</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-levi-grading-fermat-cubic</dd>
+<dt>cites</dt><dd><ul><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/geng-marshak1989</li><li>references/minahan-ramond-warner1990</li></ul></dd>
+<dt>tags</dt><dd><ul><li>levi-grading</li><li>cubic-balance</li><li>number-theory</li><li>split-bundle</li><li>key-result</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic</dd>
+<dt>text</dt><dd>levi-grading-fermat-cubic.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

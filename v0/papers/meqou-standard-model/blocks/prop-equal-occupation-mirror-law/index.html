@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:equal-occupation-mirror-law</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-equal-occupation-mirror-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:equal-occupation-mirror-law",
+  "kind": "proposition",
+  "title": "The mirror difference of a charge on sites depends only on how often each site is occupied",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-equal-occupation-mirror-law"
+  ],
+  "tags": [
+    "coulomb",
+    "mirror-nuclei"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ChargePlacementMirrorLaw.mirrorLaw_forall_iff_uniform",
+  "text": "equal-occupation-mirror-law.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-equal-occupation-mirror-law/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:equal-occupation-mirror-law</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-equal-occupation-mirror-law</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:equal-occupation-mirror-law">en/meqou-standard-model/#prop:equal-occupation-mirror-law</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The mirror difference of a charge on sites depends only on how often each site is occupied.</strong> Let <code class="language-math math-inline">S</code> be a set of <code class="language-math math-inline">A = 2Z+1</code> sites with <code class="language-math math-inline">Z \ge 1</code>, and let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">2x = 0</code> only for <code class="language-math math-inline">x = 0</code>. A <em>pair potential</em> is a symmetric function <code class="language-math math-inline">V : S \times S \to R</code> with <code class="language-math math-inline">V(i,i) = 0</code>. The energy <code class="language-math math-inline">E_V(P)</code> of protons on <code class="language-math math-inline">P \subseteq S</code> is the sum of <code class="language-math math-inline">V</code> over the pairs of distinct sites in <code class="language-math math-inline">P</code>. Let <code class="language-math math-inline">\mu</code> give each set of <code class="language-math math-inline">Z</code> sites a weight in <code class="language-math math-inline">R</code>, with total weight <code class="language-math math-inline">1</code>. Write <code class="language-math math-inline">p_i</code> for the total weight of the sets that contain <code class="language-math math-inline">i</code>, and <code class="language-math math-inline">\Delta_V</code> for the mean of <code class="language-math math-inline">E_V(S \setminus P) - E_V(P)</code> under <code class="language-math math-inline">\mu</code>.</p>
+<p><em>The equation</em></p>
+<pre><code class="language-math math-display">  A\,\Delta_V = \sum_{\{i,j\} \subseteq S} V(i,j)</code></pre>
+<p><em>holds for every pair potential <code class="language-math math-inline">V</code> if and only if <code class="language-math math-inline">A\,p_i = Z</code> for every site <code class="language-math math-inline">i</code>. If <code class="language-math math-inline">V</code> has the same value on all pairs, it holds for every <code class="language-math math-inline">\mu</code>.</em></p>
+<p>The set <code class="language-math math-inline">S \setminus P</code> holds the protons of the mirror nucleus. So the mean mirror difference does not depend on how the protons are correlated, only on how often each site is occupied. Multiplied by <code class="language-math math-inline">2Z = A - 1</code>, the equation reads <code class="language-math math-inline">A(A-1)\,\Delta_V = 2Z\sum V</code>. For three nucleons on mutually touching sites it is automatic.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/equal-occupation-mirror-law.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/equal-occupation-mirror-law.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:equal-occupation-mirror-law</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The mirror difference of a charge on sites depends only on how often each site is occupied</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-equal-occupation-mirror-law</dd>
+<dt>tags</dt><dd><ul><li>coulomb</li><li>mirror-nuclei</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.ChargePlacementMirrorLaw.mirrorLaw_forall_iff_uniform</dd>
+<dt>text</dt><dd>equal-occupation-mirror-law.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

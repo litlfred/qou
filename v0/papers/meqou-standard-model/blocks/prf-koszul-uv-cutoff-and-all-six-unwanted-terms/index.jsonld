@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-koszul-uv-cutoff-and-all-six-unwanted-terms",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:koszul-uv-cutoff-and-all-six-unwanted-terms",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-koszul-uv-cutoff-and-all-six-unwanted-terms"
+  ],
+  "tags": [
+    "koszul-resolution",
+    "supertrace",
+    "uv-cutoff",
+    "proof"
+  ],
+  "text": "koszul-uv-cutoff-and-all-six-unwanted-terms-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:mass-is-two-colour-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-mass-is-two-colour-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-is-two-colour-trace",
+  "kind": "proof",
+  "title": "Proof that the mass is the coloured Jones polynomial at two colours",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-mass-is-two-colour-trace"
+  ],
+  "text": "mass-is-two-colour-trace-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-mass-is-two-colour-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:mass-is-two-colour-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-mass-is-two-colour-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:mass-is-two-colour-trace">en/meqou-geometry-and-mass/#prf:mass-is-two-colour-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the mass is the coloured Jones polynomial at two colours.</strong> Both sides are traces of a representation of the braid group on <code class="language-math math-inline">V^{\otimes n}</code>, where <code class="language-math math-inline">V = R^2</code> and <code class="language-math math-inline">n</code> is the number of strands, weighted by a diagonal operator. So it is enough to compare three things: the crossing, the weight and the framing correction.</p>
+<p><em>The crossing.</em> In the basis <code class="language-math math-inline">v_0, v_1</code> of <code class="language-math math-inline">V</code>, the crossing of the coloured trace at <code class="language-math math-inline">N = 2</code> has the entry <code class="language-math math-inline">r</code> on <code class="language-math math-inline">v_i \otimes v_i</code>, the entry <code class="language-math math-inline">r^{-1}</code> where it exchanges <code class="language-math math-inline">v_0 \otimes v_1</code> and <code class="language-math math-inline">v_1 \otimes v_0</code>, and one further diagonal entry <code class="language-math math-inline">r - r^{-3}</code>. The crossing <code class="language-math math-inline">\check R</code> of the mass has the entries <code class="language-math math-inline">q</code>, <code class="language-math math-inline">1</code> and <code class="language-math math-inline">q - q^{-1}</code> in the same places. Since <code class="language-math math-inline">q = r^2</code>, the first is <code class="language-math math-inline">r^{-1}\check R</code>. Each representation sends a generator to its crossing on two neighbouring strands and the identity elsewhere. So the two representations differ by one factor <code class="language-math math-inline">r^{-1}</code> for each positive crossing and <code class="language-math math-inline">r</code> for each negative one: on <code class="language-math math-inline">\beta</code> they differ by <code class="language-math math-inline">r^{-w(\beta)}</code>, with <code class="language-math math-inline">w(\beta)</code> the writhe.</p>
+<p><em>The framing.</em> The coloured trace removes the framing with <code class="language-math math-inline">r^{-3}</code> per crossing, counted with sign. Together with the factor from the crossing this is <code class="language-math math-inline">r^{-4w(\beta)} = q^{-2w(\beta)}</code>, which is the framing factor of the mass.</p>
+<p><em>The weight.</em> On each strand the coloured trace has the weights <code class="language-math math-inline">(q^{-1}, q)</code> and the mass has <code class="language-math math-inline">(1, q^2)</code>, which is <code class="language-math math-inline">q</code> times as large. Over <code class="language-math math-inline">n</code> strands this gives a factor <code class="language-math math-inline">q^{-n}</code>. The mass uses the normalised trace, which divides by <code class="language-math math-inline">(1 + q^2)^n</code>, and its prefactor <code class="language-math math-inline">(1 + q^2)^n q^{-n}</code> restores exactly <code class="language-math math-inline">q^{-n}</code>.</p>
+<p>So the framing-corrected form of <code class="language-math math-inline">\beta</code> is the full weighted trace of the coloured side. By definition <code class="language-math math-inline">J_2(\beta)</code> is that trace divided once by its value on one strand, <code class="language-math math-inline">q^{-1} + q = [2]</code>. Hence the framing-corrected form is <code class="language-math math-inline">[2]\, J_2(\beta)</code>. The mass is the same form divided by <code class="language-math math-inline">[2]</code> once for each of the <code class="language-math math-inline">c</code> components, and multiplying by <code class="language-math math-inline">[2]^{c-1}</code> leaves <code class="language-math math-inline">J_2(\beta)</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:mass-is-two-colour-trace</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the mass is the coloured Jones polynomial at two colours</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-mass-is-two-colour-trace</dd>
+<dt>text</dt><dd>mass-is-two-colour-trace-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

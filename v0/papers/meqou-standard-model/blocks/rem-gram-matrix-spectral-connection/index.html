@@ -24,10 +24,10 @@
   "kind": "remark",
   "title": "Gram matrix of Markov pairing $\\leftrightarrow$ Frobenius co-Casimir / $E_\\infty$ pairing",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-e-infinity-page-identifications",
+    "papers/meqou-standard-model/blocks/rem-e-infinity-page-identifications",
     "papers/meqou-foundations/blocks/prop-q-laplacian-spectral-tower"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-e-infinity-page-identifications",
+  "interprets": "papers/meqou-standard-model/blocks/rem-e-infinity-page-identifications",
   "tags": [
     "gram-matrix",
     "frobenius",
@@ -70,65 +70,28 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-gram-matrix-spectral-connection</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:gram-matrix-spectral-connection">en/meqou-standard-model/#rem:gram-matrix-spectral-connection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 10.216</span> <strong>Gram matrix of Markov pairing <code class="language-math math-inline">\leftrightarrow</code> Frobenius co-Casimir / <code class="language-math math-inline">E_\infty</code> pairing.</strong></p>
-<blockquote>
-<p><strong>Domain of <code class="language-math math-inline">G^{-1}</code>: the Temperley–Lieb quotient <code class="language-math math-inline">H_n/\mathrm{rad} \cong \mathrm{TL}_n</code>.</strong> At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the relation <code class="language-math math-inline">z(q^2+1) = q^3</code> forces
-<code class="language-math math-inline">y_{(1^3)} = 0</code> <em>exactly</em>, so on the full Hecke algebra <code class="language-math math-inline">H_n</code> (<code class="language-math math-inline">n \ge 3</code>) the <code class="language-math math-inline">(1^3)</code> block lies in the radical of the trace
-form, <code class="language-math math-inline">\det G = 0</code> identically — not "numerically singular", zero — and <code class="language-math math-inline">G^{-1}</code> does not
-exist on <code class="language-math math-inline">H_n</code>.</p>
-<p><strong>Block-diagonal verification.</strong> The Wedderburn paragraph
-below derives <code class="language-math math-inline">G_{\lambda\mu} = \delta_{\lambda\mu}\,\tau(e_\lambda)</code> — block
-diagonal with the <em>weights themselves</em> on the diagonal. So
-<code class="language-math math-inline">\det G = \prod_\lambda \tau(e_\lambda)^{\,\cdot}</code>, and <code class="language-math math-inline">z = q^3/(q^2+1)</code> sends every <code class="language-math math-inline">\ell(\lambda) \ge 3</code>
-factor to zero. The very next line then writes down
-<code class="language-math math-inline">G^{-1}_{\lambda\mu} = \delta_{\lambda\mu}\,[n]_q!/(\dim_q(\lambda)\dim(\lambda))</code>,
-which for that block is a division by zero.</p>
-<p>Nothing structural is lost, only relocated. The radical is a two-sided ideal,
-so <code class="language-math math-inline">\mathrm{tr}_M</code> descends and the induced pairing on the quotient <strong>is</strong>
-non-degenerate. Ranks: <code class="language-math math-inline">\mathrm{corank}\,G = 1</code> at <code class="language-math math-inline">n = 3</code>, <code class="language-math math-inline">10 = 3^2 + 1^2</code> at
-<code class="language-math math-inline">n = 4</code>, <code class="language-math math-inline">78 = 6^2+5^2+4^2+1^2</code> at <code class="language-math math-inline">n = 5</code>; what survives is
-<code class="language-math math-inline">\sum \dim^2 = C_n</code> — the Catalan numbers <code class="language-math math-inline">5, 14, 42</code>.</p>
-<p>Both halves are proved: the vanishing (the <code class="language-math math-inline">(1^3)</code> block lies in the radical,
-hence <code class="language-math math-inline">\det G = 0</code>) and the descent of the pairing to a non-degenerate pairing
-on the quotient.</p>
-</blockquote>
+<p><span class="fa-block-kind">Remark 11.199</span> <strong>Gram matrix of Markov pairing <code class="language-math math-inline">\leftrightarrow</code> Frobenius co-Casimir / <code class="language-math math-inline">E_\infty</code> pairing.</strong> <strong>Domain of <code class="language-math math-inline">G^{-1}</code>: the Temperley–Lieb quotient <code class="language-math math-inline">H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code>.</strong>
+At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the relation <code class="language-math math-inline">z(q^2+1) = q^3</code> forces <code class="language-math math-inline">y_\lambda = 0</code> identically for every partition <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\ell(\lambda) \geq 3</code> (starting with <code class="language-math math-inline">(1^3)</code> at <code class="language-math math-inline">n = 3</code>). Consequently, on the full Hecke algebra <code class="language-math math-inline">H_n(R, q)</code> (<code class="language-math math-inline">n \geq 3</code>), every block with <code class="language-math math-inline">\ell(\lambda) \geq 3</code> lies in the radical <code class="language-math math-inline">\mathrm{rad}\,\mathrm{tr}_M</code> of the trace pairing, so <code class="language-math math-inline">\det G = 0</code> identically and <code class="language-math math-inline">G^{-1}</code> does not exist on <code class="language-math math-inline">H_n</code>. Because the radical is a two-sided ideal, <code class="language-math math-inline">\mathrm{tr}_M</code> descends to a non-degenerate pairing on the Temperley–Lieb quotient <code class="language-math math-inline">H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code>, where <code class="language-math math-inline">G^{-1}</code> is well defined. The corank of <code class="language-math math-inline">G</code> is <code class="language-math math-inline">1</code> at <code class="language-math math-inline">n = 3</code>, <code class="language-math math-inline">10 = 3^2 + 1^2</code> at <code class="language-math math-inline">n = 4</code>, and <code class="language-math math-inline">78 = 6^2 + 5^2 + 4^2 + 1^2</code> at <code class="language-math math-inline">n = 5</code>; the surviving quotient dimension is <code class="language-math math-inline">\sum_{\ell(\lambda) \le 2} \dim(\lambda)^2 = C_n</code> (the Catalan numbers <code class="language-math math-inline">5, 14, 42</code>).</p>
 <p><strong>Role of the Gram matrix.</strong>
-<em>The <strong>Gram matrix</strong> <code class="language-math math-inline">G</code> of the Markov pairing is the common
-algebraic object that encodes:</em></p>
+The Gram matrix <code class="language-math math-inline">G</code> of the Markov pairing enters four parts of the construction:</p>
 <ol>
-<li><em>The <strong>Frobenius algebra structure</strong> of the <strong>quotient</strong>
-<code class="language-math math-inline">H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code>: the pairing
-<code class="language-math math-inline">\langle x, y \rangle_\tau := \tau(x \cdot y)</code> is non-degenerate
-iff <code class="language-math math-inline">\det G \neq 0</code>
-(<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:frobenius-gram-matrix">Frobenius Gram matrix</a>). At <code class="language-math math-inline">z = q^3/(q^2+1)</code> that holds on the quotient and <strong>fails on <code class="language-math math-inline">H_n</code> itself</strong>, where
-<code class="language-math math-inline">\det G = 0</code> exactly — see the note above.</em></li>
-<li><em>The <strong>inverse</strong> <code class="language-math math-inline">G^{-1}</code> — which exists on that quotient, <strong>not</strong> on <code class="language-math math-inline">H_n</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code> — enters the <strong>Frobenius co-Casimir</strong>
-(<a href="../../../../../en/meqou-standard-model/#thm:frobenius-codim-universal">Frobenius universal</a>):
-<code class="language-math math-inline">C_{\dim_q} = \sum_{i, j} (G^{-1})_{ij} \cdot b_i \cdot b_j</code>
-in a non-central-idempotent basis (standard Frobenius
-identity), with <code class="language-math math-inline">i, j</code> running over the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-two-row-stratum">two-row stratum</a> only.</em></li>
-<li><em>The <strong>spectral-sequence pairing</strong>: each <code class="language-math math-inline">E_\infty^{p, *}</code> is
-paired with <code class="language-math math-inline">\mathrm{tr}_M</code> via the Gram matrix restricted to
-the stratum — so <code class="language-math math-inline">E_\infty^{p, *}(T_w) \to R</code> is really
-<code class="language-math math-inline">T_w \mapsto G_{T_w, *}</code> projected to the stratum.</em></li>
-<li><em>The <strong>knot-factor <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:frobenius-pairing">Frobenius pairing</a></strong>
-(<a href="../../../../../en/meqou-standard-model/#conj:knot-factor-frobenius-pairing">knot factor Frobenius pairing</a>)
-computes <code class="language-math math-inline">G_{\beta, \beta^*}</code> for braid-mirror pairs — the
-<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-geometry-and-mass:frobenius-self-pairing-chirality">chirality factor</a> <code class="language-math math-inline">a_K</code> of Term 5 is a normalised Gram-matrix
-entry.</em></li>
+<li><strong>Frobenius algebra structure on the quotient</strong> <code class="language-math math-inline">H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code>: the pairing <code class="language-math math-inline">\langle x, y \rangle_\tau := \tau(x \cdot y)</code> is non-degenerate if and only if <code class="language-math math-inline">\det G \neq 0</code> (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:frobenius-gram-matrix">Frobenius Gram matrix</a>). At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, non-degeneracy holds on the quotient <code class="language-math math-inline">\mathrm{TL}_n</code> and fails on <code class="language-math math-inline">H_n</code> itself, where <code class="language-math math-inline">\det G = 0</code>.</li>
+<li><strong>Frobenius co-Casimir</strong> (<a href="../../../../../en/meqou-standard-model/#thm:frobenius-codim-universal">Frobenius universal</a>): the inverse <code class="language-math math-inline">G^{-1}</code> on the quotient <code class="language-math math-inline">\mathrm{TL}_n</code> yields the surviving co-dimension element <code class="language-math math-inline">C^{\circ}_{\dim_q} = \sum_{\ell(\lambda) \le 2} (G^{-1})_{\lambda\lambda}\,\dim_q(\lambda)^{-1}\,e_\lambda = \sum_{\ell(\lambda) \le 2} (\dim_q(\lambda)\,y_\lambda\,d_\lambda)^{-1}\,e_\lambda</code> supported on the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-two-row-stratum">two-row stratum</a> only.</li>
+<li><strong>Spectral-sequence pairing</strong>: each <code class="language-math math-inline">E_\infty^{p, *}</code> is paired with <code class="language-math math-inline">\mathrm{tr}_M</code> via the Gram matrix restricted to the corresponding stratum, so the evaluation <code class="language-math math-inline">E_\infty^{p, *}(T_w) \to R</code> is given by projecting <code class="language-math math-inline">T_w \mapsto G_{T_w, *}</code> onto that stratum.</li>
+<li><strong>Knot-factor <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:frobenius-pairing">Frobenius pairing</a></strong> (<a href="../../../../../en/meqou-standard-model/#def:knot-factor-frobenius-pairing">knot factor Frobenius pairing</a>): the pairing evaluates <code class="language-math math-inline">G_{\beta, \beta^*}</code> for braid-mirror pairs; with the antipode reading the normalised entry <code class="language-math math-inline">G_{\beta, \beta^*}/G_{\mathbf{1}, \mathbf{1}}</code> is <code class="language-math math-inline">1</code> for every braid (<a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:antipode-self-pairing-is-one">the antipode self-pairing</a>). The <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-geometry-and-mass:frobenius-self-pairing-chirality">chirality factor</a> <code class="language-math math-inline">a_K</code> of Term 5 is the ribbon-framed writhe factor, a ratio of two first-column entries, <code class="language-math math-inline">a_K = G_{\beta\Delta_n^{2w}, \mathbf{1}}/G_{\beta, \mathbf{1}}</code> with <code class="language-math math-inline">w</code> the writhe of <code class="language-math math-inline">\beta</code>.</li>
 </ol>
-<p><strong>Gram matrix in the three derived terms.</strong></p>
+<p><strong>Gram matrix in the six terms.</strong></p>
 <table>
 <thead>
 <tr>
-<th>term</th>
+<th>Term</th>
 <th>Gram matrix role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Term 1 (descended)</td>
-<td><code class="language-math math-inline">G_{T_w, \mathbf{1}} = \tau(T_w)</code> — single matrix entry</td>
+<td><code class="language-math math-inline">G_{T_w, \mathbf{1}} = \tau(T_w)</code> (single matrix entry)</td>
 </tr>
 <tr>
 <td>Term 2, 3 (<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:brane">brane</a> tower)</td>
@@ -136,11 +99,11 @@ entry.</em></li>
 </tr>
 <tr>
 <td>Term 4 (Frobenius co-Casimir)</td>
-<td><code class="language-math math-inline">\tau(C_{\dim_q}) = \mathrm{tr}(G^{-1} \cdot D)</code> where <code class="language-math math-inline">D_{ij} = \delta_{ij}/\dim_q</code> per block basis — on the non-degenerate quotient <code class="language-math math-inline">H_n/\mathrm{rad} \cong \mathrm{TL}_n</code> (<code class="language-math math-inline">G</code> is singular on <code class="language-math math-inline">H_n</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>)</td>
+<td><code class="language-math math-inline">\tau(C^{\circ}_{\dim_q}) = \sum_{\ell(\lambda) \le 2} (G^{-1})_{\lambda\lambda}\,\tau(e_\lambda)/\dim_q(\lambda) = \sum_{\ell(\lambda) \le 2} 1/\dim_q(\lambda)</code> on the non-degenerate quotient <code class="language-math math-inline">H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n</code></td>
 </tr>
 <tr>
 <td>Term 5 (chirality)</td>
-<td><code class="language-math math-inline">a_K = G_{\beta, \beta^*} / G_{\mathbf{1}, \mathbf{1}}</code></td>
+<td><code class="language-math math-inline">a_K = G_{\beta\Delta_n^{2w}, \mathbf{1}} / G_{\beta, \mathbf{1}}</code>, <code class="language-math math-inline">w = w(\beta)</code> (ribbon-framed writhe factor)</td>
 </tr>
 <tr>
 <td>Term 6 (jet-prefix)</td>
@@ -149,77 +112,25 @@ entry.</em></li>
 </tbody>
 </table>
 <p><strong>Gram matrix for <code class="language-math math-inline">H_3(R, q)</code> over <code class="language-math math-inline">R</code>.</strong></p>
-<p><em>Basis: <code class="language-math math-inline">\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}</code>.
-Markov trace on <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:su2-basis">standard basis</a> (<a href="../../../../../en/meqou-standard-model/#thm:markov-trace-factorization">Markov trace factorization</a>):
-<code class="language-math math-inline">\tau(T_w) = z^{\ell(w)}</code> when the reduced word of <code class="language-math math-inline">w</code> uses each
-generator at most once, where <code class="language-math math-inline">\ell(w)</code> is the length.  So <code class="language-math math-inline">\tau(1) = 1</code>, <code class="language-math math-inline">\tau(\sigma_i) = z</code>,
-<code class="language-math math-inline">\tau(\sigma_i \sigma_j) = z^2</code>. The naïve length rule <code class="language-math math-inline">z^{\ell(w)}</code>
-<strong>fails for adjacent triples</strong> (the rule assumes the rightmost
-generator lies in the proper sub-algebra; this fails for
-<code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> since <code class="language-math math-inline">\sigma_1\sigma_0 \notin H_2</code>).
-The canonical Ocneanu--Wenzl recursion gives
-<code class="language-math math-inline">\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z</code>.</em></p>
-<p><em>Gram matrix <code class="language-math math-inline">G_{ij} = \tau(b_i b_j^{-1})</code> (cyclic self-pairing).
-The first-row/column entries shown as <code class="language-math math-inline">z^3</code> below are uncorrected: by the
-recursion just quoted they should read <code class="language-math math-inline">hz^2 + z</code>:</em></p>
+<p>Take the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:su2-basis">standard basis</a> <code class="language-math math-inline">\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}</code> of <code class="language-math math-inline">H_3(R, q)</code>. By <a href="../../../../../en/meqou-foundations/index.html#thm:markov-trace-generator-ordered-factorisation">Markov trace factorization</a>, <code class="language-math math-inline">\tau(T_w) = z^{\ell(w)}</code> whenever the reduced word of <code class="language-math math-inline">w</code> uses each generator at most once, giving <code class="language-math math-inline">\tau(1) = 1</code>, <code class="language-math math-inline">\tau(\sigma_i) = z</code>, and <code class="language-math math-inline">\tau(\sigma_i \sigma_j) = z^2</code> for <code class="language-math math-inline">i \neq j</code>. For the repeated-generator triple <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, the Ocneanu--Wenzl recursion gives <code class="language-math math-inline">\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z</code> (since <code class="language-math math-inline">\sigma_1\sigma_0 \notin H_2</code>).</p>
+<p>With pairing <code class="language-math math-inline">G_{ij} = \tau(b_i b_j)</code>, the first row, first column, and leading diagonal entries are:</p>
 <pre><code class="language-math math-display">  G \;=\;
   \begin{pmatrix}
-    1 &#x26; z &#x26; z &#x26; z^2 &#x26; z^2 &#x26; z^3 \\
+    1 &#x26; z &#x26; z &#x26; z^2 &#x26; z^2 &#x26; hz^2 + z \\
     z &#x26; 1 + hz &#x26; * &#x26; * &#x26; * &#x26; * \\
     z &#x26; * &#x26; 1 + hz &#x26; * &#x26; * &#x26; * \\
     z^2 &#x26; * &#x26; * &#x26; * &#x26; * &#x26; * \\
     z^2 &#x26; * &#x26; * &#x26; * &#x26; * &#x26; * \\
-    z^3 &#x26; * &#x26; * &#x26; * &#x26; * &#x26; *
+    hz^2 + z &#x26; * &#x26; * &#x26; * &#x26; * &#x26; *
   \end{pmatrix},</code></pre>
-<p><em>with off-diagonal entries computed via Hecke relations.</em></p>
-<p><em>At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">\det G = 0</code> at <code class="language-math math-inline">q = q_0</code> and at every generic <code class="language-math math-inline">q</code>:
-the vanishing is forced by the pin <code class="language-math math-inline">z(q^2+1) = q^3</code>, not by a coincidence at a
-special point, so "generically" does not rescue it. <code class="language-math math-inline">H_3</code> is <strong>not</strong> a Frobenius
-algebra under <code class="language-math math-inline">\mathrm{tr}_M</code>; the <code class="language-math math-inline">5</code>-dimensional quotient
-<code class="language-math math-inline">H_3/\mathrm{rad} \cong \mathrm{TL}_3</code> is.</em></p>
-<p><strong>Gram <code class="language-math math-inline">\leftrightarrow</code> Wedderburn conjugation.</strong>
-<em>In the central-idempotent basis <code class="language-math math-inline">\{e_\lambda\}</code>, the Gram matrix
-is <strong>block-diagonal</strong>: <code class="language-math math-inline">G_{\lambda, \mu} = \delta_{\lambda \mu}
-\cdot \tau(e_\lambda^2) = \delta_{\lambda \mu} \cdot \tau(e_\lambda)
-= \delta_{\lambda \mu} \cdot \frac{\dim_q(\lambda) \cdot \dim(\lambda)}{[n]_q!}</code>.
-The inverse — on the surviving blocks only, since at <code class="language-math math-inline">z = q^3/(q^2+1)</code> the
-radical blocks have <code class="language-math math-inline">\tau(e_\lambda) = 0</code> — is
-<code class="language-math math-inline">G^{-1}_{\lambda, \mu} = \delta_{\lambda \mu} \cdot \frac{[n]_q!}{\dim_q(\lambda) \cdot \dim(\lambda)}</code>.
-Summing <code class="language-math math-inline">G^{-1}</code> diagonal times <code class="language-math math-inline">1/\dim_q</code> gives exactly the Frobenius
-co-Casimir trace <code class="language-math math-inline">\sum_\lambda 1/\dim_q(\lambda)</code> — recovering
-(<a href="../../../../../en/meqou-standard-model/#thm:frobenius-codim-universal">Frobenius universal</a>).</em></p>
-<p><em><strong>The inversion in the previous sentence is only valid block-by-block on the
-surviving blocks.</strong> The block-diagonal form <code class="language-math math-inline">G_{\lambda\mu} =
-\delta_{\lambda\mu}\tau(e_\lambda)</code> holds for any trace and is the
-sharpest statement in this remark: it shows <code class="language-math math-inline">\det G</code> is a product of the
-Wedderburn weights, so <code class="language-math math-inline">G</code> inverts <strong>iff every weight is nonzero</strong>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> that fails for <code class="language-math math-inline">n \geq 3</code> — <code class="language-math math-inline">y_\lambda = 0</code>
-for every <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\ell(\lambda) \geq 3</code>, since the fibre is the
-two-dimensional fundamental of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> and no three-row partition
-survives Schur–Weyl. For those <code class="language-math math-inline">\lambda</code> the displayed <code class="language-math math-inline">G^{-1}_{\lambda\lambda}</code>
-divides by zero, and the co-Casimir sum <code class="language-math math-inline">\sum_\lambda 1/\dim_q(\lambda)</code> must run
-over the two-row stratum only. Restricted there, every statement above stands
-unchanged — which is precisely the sense in which the Frobenius structure
-survives on <code class="language-math math-inline">\mathrm{TL}_n</code>.</em></p>
-<p><em>The quantum dimensions <code class="language-math math-inline">\dim_q(\lambda)</code> entering this Wedderburn block structure
-are the Wedderburn-block face of the <code class="language-math math-inline">q</code>-Laplacian spectral tower
-(<a href="../../../../../en/meqou-foundations/index.html#prop:q-laplacian-spectral-tower">the <code class="language-math math-inline">q</code>-Laplacian spectral tower</a>):
-at a root of unity <code class="language-math math-inline">q = e^{i\pi/\kappa}</code> they truncate to the finite
-Verlinde/ADE set, so the Gram matrix becomes finite block-diagonal
-modular-tensor data there.</em></p>
+<p>with the remaining off-diagonal entries determined by the Hecke relations. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">\det G = 0</code> identically in <code class="language-math math-inline">q</code> because the relation <code class="language-math math-inline">z(q^2+1) = q^3</code> places the <code class="language-math math-inline">(1^3)</code> block in the trace radical. Thus <code class="language-math math-inline">H_3</code> is not a Frobenius algebra under <code class="language-math math-inline">\mathrm{tr}_M</code>, whereas its <code class="language-math math-inline">5</code>-dimensional quotient <code class="language-math math-inline">H_3/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_3</code> is.</p>
+<p><strong>Gram and Wedderburn conjugation.</strong>
+In the central-idempotent basis <code class="language-math math-inline">\{e_\lambda\}</code> of <code class="language-math math-inline">H_n(R, q)</code>, the Gram matrix is block-diagonal for any Markov trace:</p>
+<pre><code class="language-math math-display">  G_{\lambda, \mu} = \delta_{\lambda\mu}\,\tau(e_\lambda^2) = \delta_{\lambda\mu}\,\tau(e_\lambda).</code></pre>
+<p>Hence <code class="language-math math-inline">\det G</code> is a product of powers of the Wedderburn weights <code class="language-math math-inline">\tau(e_\lambda)</code>, so <code class="language-math math-inline">G</code> is invertible on <code class="language-math math-inline">H_n</code> if and only if every weight is nonzero. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, Schur--Weyl duality on the two-dimensional fundamental of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> forces <code class="language-math math-inline">y_\lambda = 0</code> for every partition with <code class="language-math math-inline">\ell(\lambda) \geq 3</code>, so inversion is valid only block-by-block on the surviving two-row stratum <code class="language-math math-inline">\ell(\lambda) \leq 2</code>. Restricted to the quotient <code class="language-math math-inline">\mathrm{TL}_n</code>, each surviving central-idempotent diagonal entry is <code class="language-math math-inline">G_{\lambda, \mu} = \delta_{\lambda\mu}\,\tau(e_\lambda) = \delta_{\lambda\mu}\,y_\lambda\,d_\lambda</code> (where <code class="language-math math-inline">y_\lambda</code> is the Ocneanu Markov weight and <code class="language-math math-inline">d_\lambda = \dim(\lambda)</code> is the Specht-module dimension, matching <a href="../../../../../en/meqou-standard-model/#thm:frobenius-codim-universal">Frobenius universal</a>), with inverse <code class="language-math math-inline">G^{-1}_{\lambda, \mu} = \delta_{\lambda\mu}/(y_\lambda\,d_\lambda)</code>. Weighting each surviving central idempotent <code class="language-math math-inline">e_\lambda</code> by <code class="language-math math-inline">(G^{-1})_{\lambda\lambda}/\dim_q(\lambda)</code> forms <code class="language-math math-inline">C^{\circ}_{\dim_q} = \sum_{\ell(\lambda) \le 2} (\dim_q(\lambda)\,y_\lambda\,d_\lambda)^{-1}\,e_\lambda</code>, whose Markov trace <code class="language-math math-inline">\tau(C^{\circ}_{\dim_q}) = \sum_{\ell(\lambda) \le 2} 1/\dim_q(\lambda)</code> recovers the surviving two-row co-dimension trace of <a href="../../../../../en/meqou-standard-model/#thm:frobenius-codim-universal">Frobenius universal</a>.</p>
+<p>The quantum dimensions <code class="language-math math-inline">\dim_q(\lambda)</code> entering this Wedderburn block structure are the Wedderburn-block face of the <code class="language-math math-inline">q</code>-Laplacian spectral tower (<a href="../../../../../en/meqou-foundations/index.html#prop:q-laplacian-spectral-tower">the <code class="language-math math-inline">q</code>-Laplacian spectral tower</a>): at a root of unity <code class="language-math math-inline">q = e^{i\pi/\kappa}</code> they truncate to the finite Verlinde/ADE set, so the Gram matrix becomes finite block-diagonal modular-tensor data there.</p>
 <p><strong>Gram-matrix rank and the spectral sequence.</strong></p>
-<p><em>The filtration <code class="language-math math-inline">J^\bullet(q)</code> induces a block structure on <code class="language-math math-inline">G</code>:
-entries <code class="language-math math-inline">G_{ij}</code> with <code class="language-math math-inline">b_i \in J^p</code> and <code class="language-math math-inline">b_j \in J^{q}</code> sit in
-the <code class="language-math math-inline">(p, q)</code>-block.  The filtered Gram matrix has <strong>block-triangular</strong>
-shape in the standard basis (since <code class="language-math math-inline">\tau(J^p \cdot J^q) \subset J^{p+q}</code>
-generically), and its <strong>diagonal blocks</strong> <code class="language-math math-inline">G^{(p)} :=
-G|_{J^p/J^{p+1}}</code> are the <strong>pairings on <code class="language-math math-inline">E_0^{p, *}</code></strong>.  The
-spectral-sequence differentials <code class="language-math math-inline">d_r</code> are encoded in the
-<strong>off-diagonal</strong> blocks of <code class="language-math math-inline">G</code> under filtered inversion.</em></p>
-<p><em>So the Gram matrix is the <strong>single algebraic object</strong> whose
-block structure generates the entire spectral sequence and its
-mass-term identification.  Computing <code class="language-math math-inline">G</code> explicitly for <code class="language-math math-inline">H_3(R, q)</code>
-(<a href="../../../../../en/meqou-standard-model/#prop:spectral-sequence-h3-explicit">spectral-sequence H3 explicit</a>)
-is equivalent to computing all pages <code class="language-math math-inline">E_r^{p, *}</code>.</em></p>
+<p>The filtration <code class="language-math math-inline">J^\bullet(q)</code> induces a block structure on <code class="language-math math-inline">G</code>: entries <code class="language-math math-inline">G_{ij}</code> with <code class="language-math math-inline">b_i \in J^p</code> and <code class="language-math math-inline">b_j \in J^q</code> sit in the <code class="language-math math-inline">(p, q)</code>-block. The filtered Gram matrix has block-triangular shape in the standard basis (since <code class="language-math math-inline">\tau(J^p \cdot J^q) \subset J^{p+q}</code> generically), and its diagonal blocks <code class="language-math math-inline">G^{(p)} := G|_{J^p/J^{p+1}}</code> give the pairings on <code class="language-math math-inline">E_0^{p, *}</code>. The off-diagonal blocks of <code class="language-math math-inline">G</code> under filtered inversion encode the coupling data associated with higher spectral-sequence differentials <code class="language-math math-inline">d_r</code>, as computed explicitly for <code class="language-math math-inline">H_3(R, q)</code> in <a href="../../../../../en/meqou-foundations/index.html#prop:hecke-h3-cocenter-length-filtration">spectral-sequence H3 explicit</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -230,8 +141,8 @@ is equivalent to computing all pages <code class="language-math math-inline">E_r
 <dt>label</dt><dd>rem:gram-matrix-spectral-connection</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Gram matrix of Markov pairing $\leftrightarrow$ Frobenius co-Casimir / $E_\infty$ pairing</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/conj-e-infinity-page-identifications</li><li>papers/meqou-foundations/blocks/prop-q-laplacian-spectral-tower</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/conj-e-infinity-page-identifications</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-e-infinity-page-identifications</li><li>papers/meqou-foundations/blocks/prop-q-laplacian-spectral-tower</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/rem-e-infinity-page-identifications</dd>
 <dt>tags</dt><dd><ul><li>gram-matrix</li><li>frobenius</li><li>co-casimir</li><li>markov-pairing</li><li>spectral-sequence</li></ul></dd>
 <dt>text</dt><dd>gram-matrix-spectral-connection.md</dd>
 <dt>provenance</dt><dd>authored</dd>

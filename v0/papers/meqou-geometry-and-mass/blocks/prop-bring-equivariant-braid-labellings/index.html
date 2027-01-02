@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bring-equivariant-braid-labellings</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-equivariant-braid-labellings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-equivariant-braid-labellings",
+  "kind": "proposition",
+  "title": "Ten and thirty strands for Bring's surface, from three facts about braids",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/def-braid-group",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-equivariant-braid-labellings"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/dehornoy2015",
+    "references/ivanov1992",
+    "references/birman-lubotzky-mccarthy1983",
+    "references/gonzalez-meneses-wiest2004",
+    "references/birman-gebhardt-gonzalez-meneses2007"
+  ],
+  "tags": [
+    "bring-surface",
+    "braid-group",
+    "equivariance"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.ThirtyStrands.ten_and_thirty",
+  "text": "bring-equivariant-braid-labellings.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-bring-equivariant-braid-labellings/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bring-equivariant-braid-labellings</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-bring-equivariant-braid-labellings</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:bring-equivariant-braid-labellings">en/meqou-geometry-and-mass/#prop:bring-equivariant-braid-labellings</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 3.57</span> <strong>Ten and thirty strands for Bring's surface, from three facts about braids.</strong> Let <code class="language-math math-inline">K = \pi_1(\mathcal{B})</code> be the fundamental group of <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a> <code class="language-math math-inline">\mathcal{B}</code>, a normal subgroup of the orbifold group <code class="language-math math-inline">\Delta = \Delta(2,5,5)</code> of <code class="language-math math-inline">\mathcal{B} \to \mathcal{B}/A_5</code>. Call a homomorphism <code class="language-math math-inline">f : K \to B_n</code> to the <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:braid-group">braid group</a> <em><code class="language-math math-inline">A_5</code>-equivariant</em> if for every <code class="language-math math-inline">\delta \in \Delta</code> there is <code class="language-math math-inline">b_\delta \in B_n</code> with <code class="language-math math-inline">f(\delta k \delta^{-1}) = b_\delta\, f(k)\, b_\delta^{-1}</code> for all <code class="language-math math-inline">k \in K</code>.</p>
+<p>Assume the following facts about the braid groups.</p>
+<ul>
+<li><strong>(T)</strong> <code class="language-math math-inline">B_n</code> has no element of finite order other than <code class="language-math math-inline">1</code>.</li>
+<li><strong>(Z)</strong> For <code class="language-math math-inline">n \ge 3</code> the centre <code class="language-math math-inline">Z(B_n)</code> is generated by the full twist, which has exponent sum <code class="language-math math-inline">n(n-1)</code>.</li>
+<li><strong>(R)</strong> Let <code class="language-math math-inline">n \ge 3</code> and let <code class="language-math math-inline">G \le B_n</code> be a subgroup. Then <code class="language-math math-inline">G</code> embeds in <code class="language-math math-inline">\mathbb{Z}^2</code>, or its centraliser is contained in <code class="language-math math-inline">Z(B_n)</code>, or <code class="language-math math-inline">G</code> <em>reduces to tubes</em>. The last means that the normaliser <code class="language-math math-inline">N(G)</code> has a homomorphism <code class="language-math math-inline">\pi : N(G) \to B_m</code> with <code class="language-math math-inline">m &#x3C; n</code> and permutes a finite, possibly empty, set of tubes, each with at least two and fewer than <code class="language-math math-inline">n</code> strands, together at most <code class="language-math math-inline">n</code>, such that:
+<ul>
+<li>if <code class="language-math math-inline">\pi(G)</code> is commutative, it embeds in <code class="language-math math-inline">\mathbb{Z}^2</code>;</li>
+<li>the braid inside a tube <code class="language-math math-inline">t</code> is a homomorphism to <code class="language-math math-inline">B_s</code> on the stabiliser of <code class="language-math math-inline">t</code> in <code class="language-math math-inline">N(G)</code>, where <code class="language-math math-inline">s</code> is the number of strands in <code class="language-math math-inline">t</code>, and conjugation by <code class="language-math math-inline">g \in N(G)</code> carries the one for <code class="language-math math-inline">t</code> to the one for <code class="language-math math-inline">g t</code>, up to conjugation in <code class="language-math math-inline">B_s</code>;</li>
+<li>a braid in the kernel of <code class="language-math math-inline">\pi</code> keeps every tube, and it is trivial if all the braids inside the tubes are.</li>
+</ul>
+</li>
+</ul>
+<p>Then the following hold.</p>
+<ul>
+<li>(a) A non-trivial <code class="language-math math-inline">A_5</code>-equivariant homomorphism <code class="language-math math-inline">K \to B_n</code> exists if and only if <code class="language-math math-inline">n \ge 10</code>.</li>
+<li>(b) An <code class="language-math math-inline">A_5</code>-equivariant homomorphism <code class="language-math math-inline">K \to B_n</code> with non-commutative image exists if and only if <code class="language-math math-inline">n \ge 30</code>.</li>
+</ul>
+<p><strong>The three facts are known.</strong> For (T) and (Z) see <span class="cite" data-keys="garside1969 dehornoy2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garside1969/">Garside 1969</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/dehornoy2015/">Dehornoy et al. 2015</a>]</span>. Fact (R) collects what the theory of Nielsen and Thurston says about subgroups <span class="cite" data-keys="ivanov1992 birman-lubotzky-mccarthy1983">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ivanov1992/">Ivanov 1992</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/birman-lubotzky-mccarthy1983/">Birman et al. 1983</a>]</span>.</p>
+<ul>
+<li><em><code class="language-math math-inline">G</code> finite modulo the centre.</em> By (T) and (Z) the exponent sum is injective on <code class="language-math math-inline">G</code>, so <code class="language-math math-inline">G</code> embeds in <code class="language-math math-inline">\mathbb{Z}</code>.</li>
+<li><em><code class="language-math math-inline">G</code> irreducible and not finite modulo the centre.</em> Then <code class="language-math math-inline">G</code> contains a pseudo-Anosov braid. If <code class="language-math math-inline">G</code> is commutative, it lies in the centraliser of that braid, which is <code class="language-math math-inline">\mathbb{Z}^2</code> <span class="cite" data-keys="gonzalez-meneses-wiest2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gonzalez-meneses-wiest2004/">González-Meneses and Wiest 2004</a>]</span>. If <code class="language-math math-inline">G</code> is not commutative and its centraliser is not central, the centraliser is generated by a periodic braid, and the exponent sum shows that <code class="language-math math-inline">N(G)</code> commutes with it. The centraliser of a periodic braid that is not central is an annular braid group on <code class="language-math math-inline">d \le n/2</code> strands, inside <code class="language-math math-inline">B_{d+1}</code> <span class="cite" data-keys="gonzalez-meneses-wiest2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gonzalez-meneses-wiest2004/">González-Meneses and Wiest 2004</a>]</span>. This embedding is <code class="language-math math-inline">\pi</code>, with <code class="language-math math-inline">m = d + 1</code>, and there are no tubes.</li>
+<li><em><code class="language-math math-inline">G</code> reducible and not finite modulo the centre.</em> Its canonical reduction system is not empty and is invariant under <code class="language-math math-inline">N(G)</code> <span class="cite" data-keys="birman-gebhardt-gonzalez-meneses2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/birman-gebhardt-gonzalez-meneses2007/">Birman et al. 2007</a>]</span>. The tubes are bounded by the outermost curves, and <code class="language-math math-inline">\pi</code> replaces each of them by one strand. The braid inside a tube is found by forgetting all other strands.</li>
+</ul>
+<p>In Lean the three facts are hypotheses, and everything else is proved.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bring-equivariant-braid-labellings</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Ten and thirty strands for Bring's surface, from three facts about braids</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-brings-surface</li><li>papers/meqou-foundations/blocks/def-braid-group</li><li>papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-bring-equivariant-braid-labellings</dd>
+<dt>cites</dt><dd><ul><li>references/garside1969</li><li>references/dehornoy2015</li><li>references/ivanov1992</li><li>references/birman-lubotzky-mccarthy1983</li><li>references/gonzalez-meneses-wiest2004</li><li>references/birman-gebhardt-gonzalez-meneses2007</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bring-surface</li><li>braid-group</li><li>equivariance</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.ThirtyStrands.ten_and_thirty</dd>
+<dt>text</dt><dd>bring-equivariant-braid-labellings.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

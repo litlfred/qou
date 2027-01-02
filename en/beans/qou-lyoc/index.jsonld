@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lyoc",
+  "dcterms:title": "Huygens' principle for the clock, and the q-spiral",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2027-01-02T16:13:27Z",
+  "dcterms:modified": "2027-01-02T16:13:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lyoc--huygens-principle-for-the-clock-and-the-q-spiral.md"
+  },
+  "dcterms:description": "Issue #22942, branch claude/clock-huygens-q-spiral-2027-01-02. Owner card 2026-12-29: 'Yes, its own draft PR'. Page quantum-observable-universes/clock-huygens, Lean QOU/QuantumGroup/ClockHuygens.lean."
+}

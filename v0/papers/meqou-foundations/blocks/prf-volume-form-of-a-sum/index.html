@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:volume-form-of-a-sum</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-volume-form-of-a-sum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:volume-form-of-a-sum",
+  "kind": "proof",
+  "title": "Proof that the volume form of a sum gives both laws and the crossing law",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-volume-form-of-a-sum",
+    "papers/meqou-foundations/blocks/thm-volume-form-stationary"
+  ],
+  "text": "volume-form-of-a-sum-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-volume-form-of-a-sum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:volume-form-of-a-sum</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-volume-form-of-a-sum</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:volume-form-of-a-sum">en/meqou-foundations/#prf:volume-form-of-a-sum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the volume form of a sum gives both laws and the crossing law.</strong> A partial of <code class="language-math math-inline">\Omega</code> takes strands off its two ends. The proof follows what is left of <code class="language-math math-inline">\omega</code> and of <code class="language-math math-inline">\eta</code> when that happens. The sign of <code class="language-math math-inline">-c</code> plays no role until the end: if <code class="language-math math-inline">c</code> slides through <code class="language-math math-inline">\omega</code> and <code class="language-math math-inline">\eta</code>, then <code class="language-math math-inline">-c</code> does so up to the units <code class="language-math math-inline">(-1)^k</code> and <code class="language-math math-inline">(-1)^l</code>, and its inverses are those of <code class="language-math math-inline">c</code> with the opposite sign.</p>
+<p><strong>Item 1.</strong> For a tensor <code class="language-math math-inline">F \in M^{\otimes i} \otimes N^{\otimes j}</code> write <code class="language-math math-inline">I(F)</code> for the sum of its interleavings, so <code class="language-math math-inline">\Omega = I(\omega \otimes \eta)</code>. It can be built from the left. Either the first factor is the first factor of <code class="language-math math-inline">F</code> in <code class="language-math math-inline">M</code>, or it is the first factor of <code class="language-math math-inline">F</code> in <code class="language-math math-inline">N</code>, which has then been carried to the left through all of <code class="language-math math-inline">M^{\otimes i}</code>. In the second case the last crossing is with the first factor of <code class="language-math math-inline">M^{\otimes i}</code>. This is the crossing rule at the first two places, and the rule further right follows by induction on the length. If no factor is carried, <code class="language-math math-inline">F</code> itself remains, and no step changes the degree.</p>
+<p><strong>Item 4.</strong> The same recursion runs backwards. A tensor that obeys the crossing rule is known at the word that starts with a factor of <code class="language-math math-inline">N</code> once it is known at the words where that factor stands further right. By induction on the length, <code class="language-math math-inline">t = I(F)</code>, where <code class="language-math math-inline">F</code> consists of the sorted components of <code class="language-math math-inline">t</code>. Here <code class="language-math math-inline">F = a\,(\omega \otimes \eta)</code>, and <code class="language-math math-inline">I</code> is linear.</p>
+<p><strong>The crossing slides through partials.</strong> <em>If <code class="language-math math-inline">u</code> is a mixed partial of <code class="language-math math-inline">\omega</code>, then carrying <code class="language-math math-inline">n</code> through <code class="language-math math-inline">u</code> gives a sum of terms <code class="language-math math-inline">n' \otimes u'</code> in which every <code class="language-math math-inline">u'</code> is a combination of mixed partials of <code class="language-math math-inline">\omega</code> of the same length.</em> For <code class="language-math math-inline">u = \omega</code> this is the assumption. Suppose it holds for <code class="language-math math-inline">t</code>, and let <code class="language-math math-inline">u_m</code> be the partials of <code class="language-math math-inline">t</code> in its first factor. Carrying <code class="language-math math-inline">n</code> through <code class="language-math math-inline">t</code> crosses the other factors first and the first factor last. So the partials of the result in its first factor of <code class="language-math math-inline">M</code> are combinations of the results for the <code class="language-math math-inline">u_m</code>, with the coefficients of <code class="language-math math-inline">c</code>. Since <code class="language-math math-inline">c</code> is invertible, the results for the <code class="language-math math-inline">u_m</code> are in turn combinations of partials of elements of the span, and so lie in the span. For partials in the last factor, <code class="language-math math-inline">n</code> meets that factor first. The coefficients are then those of <code class="language-math math-inline">c</code> with <code class="language-math math-inline">M</code> turned around, which is invertible too. For <code class="language-math math-inline">m</code> carried through the partials of <code class="language-math math-inline">\eta</code> the two ends change places: partials in the last factor use that <code class="language-math math-inline">c</code> is invertible, and partials in the first factor use <code class="language-math math-inline">c</code> with <code class="language-math math-inline">N</code> turned around.</p>
+<p><strong>Every partial of <code class="language-math math-inline">\Omega</code> is an interleaving of partials.</strong> Let <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> be mixed partials of <code class="language-math math-inline">\omega</code> and <code class="language-math math-inline">\eta</code>. Take one factor off an end of <code class="language-math math-inline">I(u \otimes v)</code>.</p>
+<ul>
+<li>A factor of <code class="language-math math-inline">M</code> at the left end is the first factor of <code class="language-math math-inline">u</code>. This leaves <code class="language-math math-inline">I(u' \otimes v)</code>, with <code class="language-math math-inline">u'</code> a partial of <code class="language-math math-inline">u</code>.</li>
+<li>A factor of <code class="language-math math-inline">N</code> at the left end is the first factor of <code class="language-math math-inline">v</code> after passing through <code class="language-math math-inline">u</code>. This leaves a sum of terms <code class="language-math math-inline">I(u'' \otimes v')</code>, with <code class="language-math math-inline">v'</code> a partial of <code class="language-math math-inline">v</code> and <code class="language-math math-inline">u''</code> in the span of the partials of <code class="language-math math-inline">\omega</code> of the same length as <code class="language-math math-inline">u</code>.</li>
+<li>At the right end the roles are exchanged.</li>
+</ul>
+<p>By induction, every partial of <code class="language-math math-inline">\Omega</code> of length <code class="language-math math-inline">m</code> is a combination of <code class="language-math math-inline">I(u \otimes v)</code> with <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> mixed partials of <code class="language-math math-inline">\omega</code> and <code class="language-math math-inline">\eta</code> whose lengths add up to <code class="language-math math-inline">m</code>.</p>
+<p><strong>Item 2.</strong> Let <code class="language-math math-inline">m = 2</code>. There are three cases.</p>
+<ul>
+<li><em>Lengths <code class="language-math math-inline">2</code> and <code class="language-math math-inline">0</code>.</em> Then <code class="language-math math-inline">v</code> is a constant, and <code class="language-math math-inline">I(u \otimes v)</code> is a multiple of <code class="language-math math-inline">u</code>, a law of <code class="language-math math-inline">\omega</code>.</li>
+<li><em>Lengths <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code>.</em> This gives the laws of <code class="language-math math-inline">\eta</code>.</li>
+<li><em>Lengths <code class="language-math math-inline">1</code> and <code class="language-math math-inline">1</code>.</em> Then <code class="language-math math-inline">I(m \otimes n) = m \otimes n - c(m \otimes n)</code>.</li>
+</ul>
+<p>So the laws of <code class="language-math math-inline">\Omega</code> lie in the span of the three kinds. For the converse, each kind has to be reached.</p>
+<ul>
+<li><em>The crossing law.</em> Take all but one factor of <code class="language-math math-inline">N</code> off the left end of <code class="language-math math-inline">\Omega</code> while all of <code class="language-math math-inline">\omega</code> is still there. By the sliding assumption each such step leaves <code class="language-math math-inline">\omega</code> as it was, up to a unit. Then take factors of <code class="language-math math-inline">M</code> off the left end, all but one. This gives <code class="language-math math-inline">I(u \otimes v)</code> for all partials <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> of length one taken from the first factors, up to units. By assumption these <code class="language-math math-inline">u</code> span <code class="language-math math-inline">M</code> and these <code class="language-math math-inline">v</code> span <code class="language-math math-inline">N</code>.</li>
+<li><em>The laws of <code class="language-math math-inline">\eta</code>.</em> Take factors of <code class="language-math math-inline">N</code> off the left end in the same way, and then off the right end, where nothing has to be crossed. Then take off all of <code class="language-math math-inline">\omega</code> from the left. What is left is any law of <code class="language-math math-inline">\eta</code> times a coefficient of <code class="language-math math-inline">\omega</code>. These coefficients generate the unit ideal: one more partial of an element of <code class="language-math math-inline">M</code> that belongs to a basis is <code class="language-math math-inline">1</code>.</li>
+<li><em>The laws of <code class="language-math math-inline">\omega</code>.</em> Exchange the roles and the two ends. Factors of <code class="language-math math-inline">M</code> come off the right end while all of <code class="language-math math-inline">\eta</code> is still there.</li>
+</ul>
+<p><strong>Item 3.</strong> A map satisfies a span of laws exactly when it satisfies the generators. The value of <code class="language-math math-inline">m \otimes n - c(m \otimes n)</code> at <code class="language-math math-inline">z</code> is the difference of the two sides of the equation.</p>
+<p><strong>Item 5.</strong> Carrying <code class="language-math math-inline">n</code> through <code class="language-math math-inline">\omega</code> uses <code class="language-math math-inline">k</code> crossings. So with <code class="language-math math-inline">s\,c</code> in place of <code class="language-math math-inline">c</code>, the result <code class="language-math math-inline">n \otimes \omega</code> is multiplied by <code class="language-math math-inline">s^k</code>, and <code class="language-math math-inline">s^k \omega = \omega</code>. A scalar that kills <code class="language-math math-inline">\omega</code> kills its partials, hence <code class="language-math math-inline">M</code>, so it is zero. Therefore <code class="language-math math-inline">s^k = 1</code>, and in the same way <code class="language-math math-inline">s^l = 1</code>. Since <code class="language-math math-inline">k</code> and <code class="language-math math-inline">l</code> are coprime, <code class="language-math math-inline">s = 1</code>.</p>
+<p><strong>Item 6.</strong> The exchange carries a factor through any tensor without changing either. It is its own inverse, and turned around it is again an exchange.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/volume-form-of-a-sum-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/volume-form-of-a-sum-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:volume-form-of-a-sum</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the volume form of a sum gives both laws and the crossing law</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-volume-form-of-a-sum</li><li>papers/meqou-foundations/blocks/thm-volume-form-stationary</li></ul></dd>
+<dt>text</dt><dd>volume-form-of-a-sum-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

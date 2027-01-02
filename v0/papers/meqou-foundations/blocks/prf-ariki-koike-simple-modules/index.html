@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:ariki-koike-simple-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ariki-koike-simple-modules",
+  "kind": "proof",
+  "title": "Proof: The simple modules of the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules",
+    "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_4",
+  "text": "ariki-koike-simple-modules-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:ariki-koike-simple-modules</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:ariki-koike-simple-modules">en/meqou-foundations/#prf:ariki-koike-simple-modules</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The simple modules of the Ariki–Koike algebra.</strong> <em>The relations.</em> Let <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> be two boxes that follow each other in a standard tableau. Then <code class="language-math math-inline">c_y - c_x</code> is a unit: in different diagrams by the second assumption. In the same diagram the contents differ by a factor <code class="language-math math-inline">q^{2d}</code> with <code class="language-math math-inline">\lvert d\rvert \le n - 1</code>, and <code class="language-math math-inline">d \ne 0</code>, because of two boxes on one diagonal the lower one can be added only after two boxes between them. So <code class="language-math math-inline">\alpha</code> is defined. If <code class="language-math math-inline">y</code> is the right neighbour of <code class="language-math math-inline">x</code>, then <code class="language-math math-inline">c_y = q^2 c_x</code> and <code class="language-math math-inline">\alpha = q</code>. If <code class="language-math math-inline">y</code> is below <code class="language-math math-inline">x</code>, then <code class="language-math math-inline">c_y = q^{-2} c_x</code> and <code class="language-math math-inline">\alpha = -q^{-1}</code>. In both cases <code class="language-math math-inline">L'</code> is not standard, and <code class="language-math math-inline">g_i</code> acts by a root of <code class="language-math math-inline">X^2 = 1 + (q - q^{-1}) X</code>. Otherwise <code class="language-math math-inline">L'</code> is standard. On the span of <code class="language-math math-inline">v_L</code> and <code class="language-math math-inline">v_{L'}</code> the trace of <code class="language-math math-inline">g_i</code> is</p>
+<pre><code class="language-math math-display">  \alpha + \alpha' = (q - q^{-1})\,\frac{c_{i+1} - c_i}{c_{i+1} - c_i} = q - q^{-1} ,</code></pre>
+<p>and the determinant is <code class="language-math math-inline">\alpha \alpha' - (q^{-1} + \alpha)(q^{-1} + \alpha') = -q^{-2} - q^{-1}(q - q^{-1}) = -1</code>. This gives the quadratic relation.</p>
+<p>The relation <code class="language-math math-inline">f(\tau) = 0</code> holds because <code class="language-math math-inline">L(1)</code> is the first box of one of the diagrams, so <code class="language-math math-inline">c_1</code> is one of the <code class="language-math math-inline">u_p</code>. The <code class="language-math math-inline">g_i</code> and <code class="language-math math-inline">g_j</code> with <code class="language-math math-inline">\lvert i - j\rvert \ge 2</code> act on different places of <code class="language-math math-inline">L</code> and commute, and <code class="language-math math-inline">\tau</code> commutes with <code class="language-math math-inline">g_i</code> for <code class="language-math math-inline">i \ge 2</code>. Next, <code class="language-math math-inline">g_i x_i g_i</code> acts on <code class="language-math math-inline">v_L</code> by <code class="language-math math-inline">c_{i+1}</code> if <code class="language-math math-inline">x_i</code> acts by <code class="language-math math-inline">c_i</code>. To see this, multiply <code class="language-math math-inline">x_{i+1}\,g_i = g_i\,x_i + (q - q^{-1})\,x_{i+1}</code>, where <code class="language-math math-inline">x_i, x_{i+1}</code> stand for the diagonal operators with the entries <code class="language-math math-inline">c_i</code>, <code class="language-math math-inline">c_{i+1}</code>. On <code class="language-math math-inline">v_L</code> the coefficient of <code class="language-math math-inline">v_L</code> is <code class="language-math math-inline">c_{i+1}\,\alpha = \alpha\,c_i + (q - q^{-1})\,c_{i+1}</code>, and the coefficient of <code class="language-math math-inline">v_{L'}</code> is <code class="language-math math-inline">c_i\,(q^{-1} + \alpha)</code> on both sides, because <code class="language-math math-inline">L'</code> has the content <code class="language-math math-inline">c_i</code> at the place <code class="language-math math-inline">i + 1</code>. Since <code class="language-math math-inline">g_i - (q - q^{-1}) = g_i^{-1}</code>, this says <code class="language-math math-inline">x_{i+1} = g_i x_i g_i</code>. For <code class="language-math math-inline">i = 1</code> the operators <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">g_1 \tau g_1</code> are both diagonal, so they commute, which is the relation between <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">g_1</code>.</p>
+<p>For the braid relation consider the places <code class="language-math math-inline">i</code>, <code class="language-math math-inline">i+1</code>, <code class="language-math math-inline">i+2</code> of <code class="language-math math-inline">L</code>. For boxes <code class="language-math math-inline">x, y</code> with contents <code class="language-math math-inline">c_x</code>, <code class="language-math math-inline">c_y</code> let</p>
+<pre><code class="language-math math-display">  \alpha(x, y) = \frac{(q - q^{-1})\,c_y}{c_y - c_x} , \qquad \beta(x, y) = q^{-1} + \alpha(x, y) ,</code></pre>
+<p>but <code class="language-math math-inline">\beta(x, y) = 0</code> if <code class="language-math math-inline">y</code> is the right neighbour of <code class="language-math math-inline">x</code>. The differences of the contents of the three boxes are units: two boxes on one diagonal are at least three places apart. In all cases</p>
+<pre><code class="language-math math-display">  \alpha(x, y) + \alpha(y, x) = q - q^{-1} , \qquad \beta(x, y)\,\beta(y, x) = 1 + (q - q^{-1})\,\alpha(x, y) - \alpha(x, y)^2 . \tag{1}</code></pre>
+<p>Let <code class="language-math math-inline">g_i</code> act by <code class="language-math math-inline">\alpha\,v_L + \beta\,v_{L'}</code> on the free module on all six orders of the three boxes, standard or not. The standard orders span a submodule, because <code class="language-math math-inline">\beta = 0</code> if <code class="language-math math-inline">L</code> is standard and <code class="language-math math-inline">L'</code> is not, and there the action is the given one. So it is enough to prove the braid relation on the six orders. Let <code class="language-math math-inline">x, y, z</code> be one of them, and <code class="language-math math-inline">a = \alpha(x, y)</code>, <code class="language-math math-inline">b = \alpha(y, z)</code>, <code class="language-math math-inline">e = \alpha(x, z)</code>. In <code class="language-math math-inline">g_i g_{i+1} g_i</code> and in <code class="language-math math-inline">g_{i+1} g_i g_{i+1}</code> the coefficients of the orders <code class="language-math math-inline">zyx</code>, <code class="language-math math-inline">yzx</code> and <code class="language-math math-inline">zxy</code> agree at once. For <code class="language-math math-inline">xyz</code>, <code class="language-math math-inline">yxz</code> and <code class="language-math math-inline">xzy</code> one uses (1), and what remains is</p>
+<pre><code class="language-math math-display">  a\,b + (q - q^{-1})\,e = e\,(a + b) ,</code></pre>
+<p>which one checks by multiplying out. So <code class="language-math math-inline">V_\lambda</code> is a module, and <code class="language-math math-inline">x_k</code> acts by <code class="language-math math-inline">c_k</code>.</p>
+<p><em>The map is surjective.</em> Let <code class="language-math math-inline">L \ne M</code> be standard tableaux, possibly of different shapes, and let <code class="language-math math-inline">k</code> be the first place where they differ. Then <code class="language-math math-inline">L(k)</code> and <code class="language-math math-inline">M(k)</code> are two boxes that can be added to one and the same <code class="language-math math-inline">r</code>-partition with <code class="language-math math-inline">k - 1</code> boxes. If they are in different diagrams, their contents are <code class="language-math math-inline">u_p\,q^{2a}</code> and <code class="language-math math-inline">u_{p'}\,q^{2b}</code>, where <code class="language-math math-inline">\lvert a\rvert</code> and <code class="language-math math-inline">\lvert b\rvert</code> are at most the numbers of boxes of these diagrams. So <code class="language-math math-inline">\lvert a - b\rvert \le k - 1 &#x3C; n</code>. If they are in the same diagram, they lie on different diagonals. Their distance is at most the sum of the lengths of the first row and the first column, which is at most <code class="language-math math-inline">k \le n</code>. In both cases the difference of the contents is a unit. So the product over all <code class="language-math math-inline">M \ne L</code> of</p>
+<pre><code class="language-math math-display">  \frac{x_k - c_k(M)}{c_k(L) - c_k(M)} , \qquad k = k(L, M) ,</code></pre>
+<p>acts as the projection to <code class="language-math math-inline">v_L</code> on the sum of all <code class="language-math math-inline">V_\lambda</code>. Call it <code class="language-math math-inline">E_{LL}</code>.</p>
+<p>If <code class="language-math math-inline">L</code> and <code class="language-math math-inline">L'</code> are standard, then <code class="language-math math-inline">E_{L'L'}\,g_i\,E_{LL}</code> is the matrix unit from <code class="language-math math-inline">v_L</code> to <code class="language-math math-inline">v_{L'}</code> times</p>
+<pre><code class="language-math math-display">  q^{-1} + \alpha = \frac{q\,c_{i+1} - q^{-1} c_i}{c_{i+1} - c_i} .</code></pre>
+<p>This is a unit. In different diagrams <code class="language-math math-inline">c_{i+1}/c_i</code> is <code class="language-math math-inline">(u_{p'}/u_p)\,q^{2d}</code> with <code class="language-math math-inline">\lvert d\rvert \le n - 2</code>. In the same diagram it is <code class="language-math math-inline">q^{2d}</code> with <code class="language-math math-inline">2 \le \lvert d\rvert \le n - 1</code>. So in both cases the assumption applies to <code class="language-math math-inline">d + 1</code>. Any two standard tableaux <code class="language-math math-inline">L \ne M</code> of the same shape are connected by such exchanges: some box <code class="language-math math-inline">L(i+1)</code> comes before <code class="language-math math-inline">L(i)</code> in <code class="language-math math-inline">M</code>, and to exchange the two keeps <code class="language-math math-inline">L</code> standard and brings it closer to <code class="language-math math-inline">M</code>. So all matrix units are in the image.</p>
+<p><em>The dimensions.</em> Let <code class="language-math math-inline">N_\lambda</code> be the number of standard tableaux of shape <code class="language-math math-inline">\lambda</code>. Then <code class="language-math math-inline">\sum_\lambda N_\lambda^2 = r^n\,n!</code>. Indeed, an <code class="language-math math-inline">r</code>-partition has <code class="language-math math-inline">r</code> more boxes that can be added than boxes that can be removed. By induction this gives <code class="language-math math-inline">\sum_{\lambda' = \lambda + \text{box}} N_{\lambda'} = r\,(n + 1)\,N_\lambda</code>, and hence <code class="language-math math-inline">\sum_{\lambda'} N_{\lambda'}^2 = \sum_\lambda N_\lambda \sum_{\lambda'} N_{\lambda'} = r\,(n+1) \sum_\lambda N_\lambda^2</code>.</p>
+<p><em>The map is injective.</em> By the paragraph <em>The products span</em> in the proof on <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-algebra-basis">the page on the basis</a>, <code class="language-math math-inline">H</code> is spanned by <code class="language-math math-inline">m = r^n\,n!</code> elements. So there is a surjective map <code class="language-math math-inline">R^m \to H \to \prod_\lambda \mathrm{End}(V_\lambda) \cong R^m</code>. A surjective endomorphism of a finitely generated module over a commutative ring is injective. So <code class="language-math math-inline">H \to \prod_\lambda \mathrm{End}(V_\lambda)</code> is injective, and part 1 is proved.</p>
+<p><em>Simple modules.</em> Over a field the simple modules of a product of matrix algebras are the standard modules of the factors, and two different ones are not isomorphic.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:ariki-koike-simple-modules</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The simple modules of the Ariki–Koike algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules</li><li>papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ArikiKoike.halverson_ram_theorem_2_4</dd>
+<dt>text</dt><dd>ariki-koike-simple-modules-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

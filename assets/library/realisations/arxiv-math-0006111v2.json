@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**Biane's definition of approximate factorization, squared.** Let `q ≥ 1`, `c_l ≥ 0` and\n`δ ≥ 0`. A complex function `ψ` on `S_q` is in the class `Fⁿ_{c,δ}` exactly when it is central,\npositive definite, `ψ(1) = 1`, `|ψ(ρ)|² q^l ≤ c_l²` for every `ρ` with `|ρ| = l ≤ n`, and\n`|ψ(ρσ) - ψ(ρ) ψ(σ)|² q^l ≤ δ²` for all `ρ`, `σ` with disjoint supports and `|ρσ| = l ≤ n`."
      },
-     "usedBy": [
-      {
-       "label": "conj:q-plancherel-asymptotic-skeleton",
-       "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
-       "document": "meqou-empirics",
-       "path": "folio/meqou-empirics/observations/q-plancherel-asymptotic-skeleton.ts",
-       "how": "cites",
-       "href": "en/meqou-empirics/#conj:q-plancherel-asymptotic-skeleton"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "Approximate factorization",
@@ -71,16 +62,7 @@
       "layer": "L2",
       "text": "**Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`.\n\nThe moments are those of `transitionWeight`, Kerov's product formula. That this is the one\nmeasure solving Biane's equation (1.1) is `equation_iff_eq_transitionMeasure` in\n`BianeConcentration/TransitionMeasureUnique.lean`."
      },
-     "usedBy": [
-      {
-       "label": "conj:q-plancherel-asymptotic-skeleton",
-       "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
-       "document": "meqou-empirics",
-       "path": "folio/meqou-empirics/observations/q-plancherel-asymptotic-skeleton.ts",
-       "how": "cites",
-       "href": "en/meqou-empirics/#conj:q-plancherel-asymptotic-skeleton"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -99,16 +81,7 @@
       "layer": "L2",
       "text": "**Biane, Theorem 1** (moments concentrate), from Theorem 2."
      },
-     "usedBy": [
-      {
-       "label": "conj:q-plancherel-asymptotic-skeleton",
-       "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
-       "document": "meqou-empirics",
-       "path": "folio/meqou-empirics/observations/q-plancherel-asymptotic-skeleton.ts",
-       "how": "cites",
-       "href": "en/meqou-empirics/#conj:q-plancherel-asymptotic-skeleton"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "pages": "4-4",
@@ -283,22 +256,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     }
    ]
   }

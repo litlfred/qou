@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rt7k",
+  "dcterms:title": "Formalise prop:root-of-unity-truncation in Lean (truncation of U_q(sl2) tilting category at q = e^{i pi/kappa})",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2027-01-01T20:10:00Z",
+  "dcterms:modified": "2027-01-01T20:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cj90/",
+    "dcterms:identifier": "qou-cj90",
+    "dcterms:title": "Epic: Attack QOU-Internal Structural & Physical Bridge Conjectures (~110 blocks across Waves C1-C7)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rt7k--formalise-root-of-unity-truncation-in-lean.md"
+  },
+  "dcterms:description": "Created with the provedIn citation of prop:root-of-unity-truncation (result-completeness rule: a provedIn adds a bean to formalise it). The proposition was a conjecture until the one-rule relabelling (owner card tap 2027-01-01 19:27:13Z, \"Yes, seven; N46 one waits\"), thread \"Narrow the mass tower's unknowns\". Cited proof: Bakalov–Kirillov 2001 Ch. 3 Sec. 3.3; Kirby–Melvin 1991; Reshetikhin–Turaev 1991.\n\nMinimal Lean target: [2j+1]_q = 0 at q = e^{i pi/kappa} exactly when 2j+1 is a multiple of kappa, so the simples of nonzero quantum dimension are j = 0..(kappa-2)/2; the modular-category statement can stay cited."
+}

@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Comparison: the mixing angle if the bottom and tau masses fix the partner's coupling",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/def-higgs-pair-scale",
     "papers/meqou-annexes/blocks/rem-higgs-pair-fermion-masses",
     "papers/meqou-annexes/blocks/rem-higgs-pair-scale-comparison"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "cites": [
     "references/hall-harigaya2019",
     "references/huang2021",

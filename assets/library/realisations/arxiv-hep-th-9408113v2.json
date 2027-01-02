@@ -144,6 +144,14 @@
        "path": "folio/meqou-standard-model/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane.ts",
        "how": "cites",
        "href": "en/meqou-standard-model/#prop:faddeev-kashaev-pentagon-quantum-plane"
+      },
+      {
+       "label": "prop:quantum-pentagon-one-parameter",
+       "title": "The quantum pentagon holds for two quantum exponentials only if they have the same parameter",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#prop:quantum-pentagon-one-parameter"
       }
      ]
     }
@@ -552,27 +560,27 @@
    "remark": 8
   },
   "citedBy": {
-   "files": 6,
+   "files": 7,
    "places": [
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-habiro-plancherel"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
-    },
-    {
-     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Core"
     }
    ]
   }

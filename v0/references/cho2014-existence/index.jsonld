@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/cho2014-existence",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Optimistic limit of the colored Jones polynomial and the existence of a solution",
+  "dcterms:creator": [
+    "Cho, Jinseok"
+  ],
+  "dcterms:issued": "2014",
+  "dcterms:identifier": "https://arxiv.org/abs/1410.0525"
+}

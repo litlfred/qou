@@ -12,13 +12,15 @@
   ],
   "label": "rem:helium-hopf-diagram",
   "kind": "remark",
-  "title": "Helium: two electrons forming a closed Hopf link",
-  "interprets": "papers/meqou-standard-model/blocks/def-stable-nucleus",
+  "title": "Helium: two electrons forming a Hopf link",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-electron-knot",
   "tags": [
     "helium",
     "hopf-link",
-    "braid-word",
-    "diagram"
+    "braid-word"
   ],
   "text": "helium-hopf-diagram.md",
   "provenance": "authored"

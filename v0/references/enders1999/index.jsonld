@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/enders1999",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Comprehensive analysis of the scissors mode in heavy even-even nuclei",
+  "dcterms:creator": [
+    "Enders, J.",
+    "Kaiser, H.",
+    "von Neumann-Cosel, P.",
+    "Rangacharyulu, C.",
+    "Richter, A."
+  ],
+  "dcterms:issued": "1999",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "59",
+  "bibo:issue": "4",
+  "bibo:pages": "R1851-R1854",
+  "bibo:doi": "10.1103/physrevc.59.r1851"
+}

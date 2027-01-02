@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-skew-howe-mutual-commutants</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-skew-howe-mutual-commutants",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-skew-howe-mutual-commutants",
+  "kind": "proof",
+  "title": "Proof: Quantum skew Howe duality: two quantum groups that are each other's commutants",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-skew-howe-mutual-commutants"
+  ],
+  "cites": [
+    "references/du1995weyl"
+  ],
+  "leanRef": "qou:QOU.SkewHowe.theorem_4_2_2",
+  "text": "quantum-skew-howe-mutual-commutants-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-quantum-skew-howe-mutual-commutants/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-skew-howe-mutual-commutants</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-quantum-skew-howe-mutual-commutants</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:quantum-skew-howe-mutual-commutants">en/meqou-foundations/#prf:quantum-skew-howe-mutual-commutants</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Quantum skew Howe duality: two quantum groups that are each other's commutants.</strong> <em>A basis.</em> By the relations every product of generators is a linear combination of products in the order of the pairs <code class="language-math math-inline">(i, c)</code>, without repetition. These <code class="language-math math-inline">2^{nm}</code> products are a basis of <code class="language-math math-inline">\Lambda_q(n, m)</code> over every ring: the rewriting rules are confluent, which is a check on products of three generators.</p>
+<p><em>The operators are well defined.</em> For a relation <code class="language-math math-inline">\sum a b = 0</code> of degree <code class="language-math math-inline">2</code>, the formula for <code class="language-math math-inline">X(ab)</code> gives an expression of degree <code class="language-math math-inline">2</code> that is zero by the relations. For <code class="language-math math-inline">z_{i+1,c}^2</code> and <code class="language-math math-inline">E_i</code>, for example, it is <code class="language-math math-inline">z_{i+1,c} z_{ic} + q^{-1} z_{ic} z_{i+1,c} = 0</code>. The relations do not change if the two indices of all generators are exchanged, so the second action is the first one for <code class="language-math math-inline">\Lambda_q(m, n)</code>. The two actions commute on generators, and by the formula for products on all of the algebra.</p>
+<p><em>Part 1.</em> At <code class="language-math math-inline">q = 1</code> the relations say that the generators anticommute and have square zero. This is the exterior algebra of the free module on the <code class="language-math math-inline">z_{ic}</code>. The maps <code class="language-math math-inline">K_i</code> become the identity, and the formula for <code class="language-math math-inline">X(ab)</code> becomes the product rule.</p>
+<p><em>Part 4.</em> By the basis, in the order of columns, the product map is an isomorphism of modules. An <code class="language-math math-inline">X = E_i</code> or <code class="language-math math-inline">F_i</code> acts on a product <code class="language-math math-inline">a_1 \cdots a_m</code> of elements of the columns by <code class="language-math math-inline">\sum_c a_1 \cdots a_{c-1}\,X(a_c)\,K_i(a_{c+1}) \cdots K_i(a_m)</code>, which is the action on the tensor product. The element <code class="language-math math-inline">L_c</code> acts on the product of homogeneous <code class="language-math math-inline">a_1, \dots, a_m</code> by <code class="language-math math-inline">q^{\deg a_c}</code>. Since <code class="language-math math-inline">q</code> is not a root of unity, the degrees can be read from these values.</p>
+<p><em>Part 3.</em> Let <code class="language-math math-inline">C = (R^n)^{\otimes k}</code> and <code class="language-math math-inline">F = (R^m)^{\otimes k}</code>. The Hecke algebra <code class="language-math math-inline">H = H_k</code> acts on both by <a href="../../../../../en/meqou-foundations/#prop:quantum-schur-weyl-duality">the R-matrix</a> with <code class="language-math math-inline">q^{-1}</code> in place of <code class="language-math math-inline">q</code>. This is the one that commutes with the action of the quantum groups on tensor products defined here. The eigenvalues of <code class="language-math math-inline">\sigma_a</code> are then <code class="language-math math-inline">q^{-1}</code> and <code class="language-math math-inline">-q</code>. The map</p>
+<pre><code class="language-math math-display">  C \otimes F \to \Lambda^k , \qquad (v_{i_1} \otimes \cdots) \otimes (w_{c_1} \otimes \cdots) \mapsto z_{i_1 c_1} \cdots z_{i_k c_k}</code></pre>
+<p>is surjective and commutes with both quantum groups. The relations of <code class="language-math math-inline">\Lambda_q(n, m)</code> say that its kernel is the sum of the images of the operators <code class="language-math math-inline">\sigma_a \otimes 1 + 1 \otimes \sigma_a^{-1}</code>, where <code class="language-math math-inline">\sigma_a</code> is the crossing on the factors <code class="language-math math-inline">a</code>, <code class="language-math math-inline">a+1</code>. Here <code class="language-math math-inline">q + q^{-1} \ne 0</code> is used. So <code class="language-math math-inline">\Lambda^k = C \otimes_H F</code>, where <code class="language-math math-inline">H</code> acts on <code class="language-math math-inline">F</code> through the automorphism <code class="language-math math-inline">\sigma_a \mapsto -\sigma_a^{-1}</code>.</p>
+<p>Since <code class="language-math math-inline">q</code> is not a root of unity, <code class="language-math math-inline">H</code> is a product of matrix algebras, <a href="../../../../../en/meqou-foundations/#prop:hecke-semisimple-criterion">one for each <code class="language-math math-inline">\lambda \vdash k</code></a>. The image of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_d)</code> in the endomorphisms of a tensor power is the commutant of <code class="language-math math-inline">H</code>. Over every field this is known for the integral form with divided powers <span class="cite" data-keys="du1995weyl">[<a href="../../../../../en/folio-assistant-core/bibliography/references/du1995weyl/">Du 1995</a>]</span>, and here all quantum integers are units, so that form acts through the same operators. Hence</p>
+<pre><code class="language-math math-display">  C \cong \bigoplus_{\lambda} V_n(\lambda) \otimes S^\lambda , \qquad F \cong \bigoplus_\mu V_m(\mu) \otimes S^\mu .</code></pre>
+<p>where <code class="language-math math-inline">V_n(\lambda) = \mathrm{Hom}_H(S^\lambda, C)</code> is simple or zero, and the same for <code class="language-math math-inline">V_m(\mu)</code>. The vectors of weight <code class="language-math math-inline">\alpha</code> in the tensor power form the module of <code class="language-math math-inline">H</code> that is induced from the one-dimensional module <code class="language-math math-inline">\sigma_a \mapsto q^{-1}</code> of the Young subalgebra of <code class="language-math math-inline">\alpha</code>. By Young's rule it contains <code class="language-math math-inline">S^\mu</code> as often as there are semistandard tableaux of shape <code class="language-math math-inline">\mu</code> and content <code class="language-math math-inline">\alpha</code>. This is the coefficient of <code class="language-math math-inline">x^\alpha</code> in <code class="language-math math-inline">s_\mu</code>. So the character is <code class="language-math math-inline">s_\mu</code>, and it has no terms exactly when <code class="language-math math-inline">\mu</code> has more than <code class="language-math math-inline">d</code> rows.</p>
+<p>The automorphism exchanges <code class="language-math math-inline">S^\mu</code> and <code class="language-math math-inline">S^{\mu'}</code>. Indeed it maps the Jucys–Murphy elements, which are products of the <code class="language-math math-inline">\sigma_a</code>, to their inverses. So it changes the sign of all contents. Since <code class="language-math math-inline">q</code> is not a root of unity, the contents of a standard tableau are determined by the eigenvalues, and they determine the shape. In <code class="language-math math-inline">C \otimes_H F</code> the modules <code class="language-math math-inline">S^\lambda</code> and <code class="language-math math-inline">S^{\mu'}</code> give a space of dimension <code class="language-math math-inline">1</code> if <code class="language-math math-inline">\lambda = \mu'</code>, and <code class="language-math math-inline">0</code> otherwise. This is the formula in part 3.</p>
+<p><em>Part 2.</em> For <code class="language-math math-inline">k = 0</code> both images are <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">k \ge 1</code>. By part 3, <code class="language-math math-inline">\Lambda^k</code> is the direct sum of the <code class="language-math math-inline">V_n(\lambda) \otimes V_m(\lambda')</code> over the <code class="language-math math-inline">\lambda \vdash k</code> with at most <code class="language-math math-inline">n</code> rows and <code class="language-math math-inline">m</code> columns. As we saw, the image of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_n)</code> in the endomorphisms of <code class="language-math math-inline">C</code> is the product of all <code class="language-math math-inline">\mathrm{End}(V_n(\lambda))</code>. The image of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{sl}_n)</code> is the same: the missing torus element acts on <code class="language-math math-inline">C</code>, and so on <code class="language-math math-inline">\Lambda^k</code>, in a way that is determined by the degree <code class="language-math math-inline">k</code> and the values of the <code class="language-math math-inline">K_i</code>. In fact the weights of degree <code class="language-math math-inline">k</code> are separated by the <code class="language-math math-inline">K_i</code>, because two weights with the same differences <code class="language-math math-inline">a_i - a_{i+1}</code> and the same sum <code class="language-math math-inline">k</code> are equal. So both images are the full products</p>
+<pre><code class="language-math math-display">  \prod_\lambda \mathrm{End}(V_n(\lambda)) \otimes 1 \quad \text{and} \quad \prod_\lambda 1 \otimes \mathrm{End}(V_m(\lambda')) ,</code></pre>
+<p>and each is the commutant of the other.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-skew-howe-mutual-commutants-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/quantum-skew-howe-mutual-commutants-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-skew-howe-mutual-commutants</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Quantum skew Howe duality: two quantum groups that are each other's commutants</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-quantum-skew-howe-mutual-commutants</dd>
+<dt>cites</dt><dd>references/du1995weyl</dd>
+<dt>leanRef</dt><dd>qou:QOU.SkewHowe.theorem_4_2_2</dd>
+<dt>text</dt><dd>quantum-skew-howe-mutual-commutants-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:beilinson-cyclotomic-zeta5-span</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-beilinson-cyclotomic-zeta5-span",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:beilinson-cyclotomic-zeta5-span",
+  "kind": "proposition",
+  "title": "The cyclotomic trilogarithm elements span $K_5(\\mathbb{Q}(\\zeta_5)) \\otimes \\mathbb{Q}$ (Beilinson)",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models"
+  ],
+  "cites": [
+    "references/beilinson1985",
+    "references/huber-wildeshaus1998",
+    "references/neukirch1988",
+    "references/kerr-yang2018",
+    "references/borel1974",
+    "references/borel1986"
+  ],
+  "tags": [
+    "cited-theorem",
+    "k-theory",
+    "borel-regulator",
+    "cyclotomic-elements",
+    "trilogarithm",
+    "bring-S5"
+  ],
+  "text": "beilinson-cyclotomic-zeta5-span.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prop-beilinson-cyclotomic-zeta5-span/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:beilinson-cyclotomic-zeta5-span</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prop-beilinson-cyclotomic-zeta5-span</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prop:beilinson-cyclotomic-zeta5-span">en/meqou-annexes/#prop:beilinson-cyclotomic-zeta5-span</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition D.6</span> <strong>The cyclotomic trilogarithm elements span <code class="language-math math-inline">K_5(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}</code> (Beilinson).</strong> Let <code class="language-math math-inline">F = \mathbb{Q}(\zeta_5)</code>, a totally complex field with <code class="language-math math-inline">r_1 = 0</code>, <code class="language-math math-inline">r_2 = 2</code>. By Borel <span class="cite" data-keys="borel1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/borel1974/">Borel 1974</a>]</span>, <code class="language-math math-inline">\dim_{\mathbb{Q}} K_5(F) \otimes \mathbb{Q} = r_1 + r_2 = 2</code>; for a number field this group equals <code class="language-math math-inline">K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>. Beilinson <span class="cite" data-keys="beilinson1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beilinson1985/">Beilinson 1985</a>, §7]</span> constructs cyclotomic elements <code class="language-math math-inline">b_3(\zeta_5^k) \in K_5(F) \otimes \mathbb{Q}</code>, <code class="language-math math-inline">k = 1, 2, 3, 4</code>, whose regulator is given by the trilogarithm values <code class="language-math math-inline">\mathrm{Li}_3(\zeta_5^{k})</code> at the complex embeddings of <code class="language-math math-inline">F</code>; the construction in motivic cohomology and the regulator compatibility are set out in <span class="cite" data-keys="huber-wildeshaus1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/huber-wildeshaus1998/">Huber and Wildeshaus 1998</a>]</span>.</p>
+<p><strong>Proposition.</strong> The four elements <code class="language-math math-inline">b_3(\zeta_5^k)</code>, <code class="language-math math-inline">k = 1, 2, 3, 4</code>, span <code class="language-math math-inline">K_5(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}</code>, a <code class="language-math math-inline">\mathbb{Q}</code>-vector space of dimension <code class="language-math math-inline">2</code>.</p>
+<p>This is the case <code class="language-math math-inline">N = 5</code>, <code class="language-math math-inline">n = 3</code> of Beilinson's theorem that the cyclotomic elements span <code class="language-math math-inline">K_{2n-1}(\mathbb{Q}(\zeta_N)) \otimes \mathbb{Q}</code> <span class="cite" data-keys="beilinson1985 neukirch1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beilinson1985/">Beilinson 1985</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/neukirch1988/">Neukirch 1988</a>]</span>, stated in this form with the rank <code class="language-math math-inline">\varphi(N)/2</code> in <span class="cite" data-keys="kerr-yang2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kerr-yang2018/">Kerr and Yang 2018</a>, Introduction]</span>.</p>
+<p><strong>Proof (cited).</strong> The regulator of the cyclotomic elements is computed by Beilinson's formula <span class="cite" data-keys="beilinson1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beilinson1985/">Beilinson 1985</a>, §7]</span>, <span class="cite" data-keys="kerr-yang2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kerr-yang2018/">Kerr and Yang 2018</a>, Thm. 3.6, Cor. 3.7]</span>. Their images span the target of the regulator, because the character sums of these values are non-zero multiples of the Dirichlet values <code class="language-math math-inline">L(3, \chi)</code>, which do not vanish. Beilinson's regulator agrees with Borel's up to a non-zero constant, and Borel's regulator is injective on <code class="language-math math-inline">K_5(F) \otimes \mathbb{Q}</code> <span class="cite" data-keys="borel1974 borel1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/borel1974/">Borel 1974</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/borel1986/">Borel 1977</a>]</span>. So the elements span. <code class="language-math math-inline">\square</code></p>
+<p>The statement is about elements of <code class="language-math math-inline">K</code>-theory, not about the complex numbers <code class="language-math math-inline">\mathrm{Li}_3(\zeta_5^k)</code>. As numbers, the imaginary parts of the four values are non-zero rational multiples of <code class="language-math math-inline">\pi^3</code> and their real parts are <code class="language-math math-inline">\mathbb{Q}</code>-combinations of <code class="language-math math-inline">\zeta(3)</code> and <code class="language-math math-inline">\sqrt{5}\,L(3, \chi_5)</code>; their <code class="language-math math-inline">\mathbb{Q}</code>-span in <code class="language-math math-inline">\mathbb{C}</code> has rank <code class="language-math math-inline">3</code> exactly when <code class="language-math math-inline">\zeta(3)</code> and <code class="language-math math-inline">\sqrt{5}\,L(3, \chi_5)</code> are linearly independent over <code class="language-math math-inline">\mathbb{Q}</code>, which is expected but not known. Whether their classes modulo lower-weight periods span exactly rank <code class="language-math math-inline">2</code> is a transcendence question and is not claimed. Goncharov's conjecture <code class="language-math math-inline">K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong \mathcal{B}_3(F) \otimes \mathbb{Q}</code>, with <code class="language-math math-inline">\mathcal{B}_3</code> the weight-3 Bloch group, is not claimed either: it remains open in general.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/beilinson-cyclotomic-zeta5-span.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/beilinson-cyclotomic-zeta5-span.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:beilinson-cyclotomic-zeta5-span</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The cyclotomic trilogarithm elements span $K_5(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$ (Beilinson)</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models</dd>
+<dt>cites</dt><dd><ul><li>references/beilinson1985</li><li>references/huber-wildeshaus1998</li><li>references/neukirch1988</li><li>references/kerr-yang2018</li><li>references/borel1974</li><li>references/borel1986</li></ul></dd>
+<dt>tags</dt><dd><ul><li>cited-theorem</li><li>k-theory</li><li>borel-regulator</li><li>cyclotomic-elements</li><li>trilogarithm</li><li>bring-S5</li></ul></dd>
+<dt>text</dt><dd>beilinson-cyclotomic-zeta5-span.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

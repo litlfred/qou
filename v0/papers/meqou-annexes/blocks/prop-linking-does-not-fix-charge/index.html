@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "The linking number does not fix the charge sign",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign"
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution"
   ],
   "tags": [
     "appendix",
@@ -68,11 +69,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prop-linking-does-not-fix-charge</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-annexes/#prop:linking-does-not-fix-charge">en/meqou-annexes/#prop:linking-does-not-fix-charge</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition C.59</span> <strong>The linking number does not fix the charge sign.</strong> Over the three-strand words of the corpus, with linking sum
-<code class="language-math math-inline">\mathrm{linkSum} = 2\,\mathrm{lk}</code>:</p>
+<p><span class="fa-block-kind">Proposition C.24</span> <strong>The linking number does not fix the charge sign.</strong> Over the three-strand words of the corpus, with linking sum
+<code class="language-math math-inline">\mathrm{linkSum} = 2\,\mathrm{lk}</code> <a href="../../../../../en/meqou-standard-model/index.html#def:electron-knot">counted on <code class="language-math math-inline">V</code></a>:</p>
 <ol>
-<li>the leptons <code class="language-math math-inline">e = \sigma_1\sigma_2\sigma_1</code>, <code class="language-math math-inline">\mu = \sigma_1^2\sigma_2^{-1}</code>,
-<code class="language-math math-inline">\tau = \sigma_1^4\sigma_2^{-1}</code> have linking sums <code class="language-math math-inline">2, 2, 4</code> and all carry charge <code class="language-math math-inline">-1</code>;</li>
+<li>the leptons <code class="language-math math-inline">e = \sigma_1\sigma_2\sigma_1</code>, <code class="language-math math-inline">\mu = \sigma_1^4\sigma_2^{-1}</code>,
+<code class="language-math math-inline">\tau = \sigma_1^6\sigma_2^{-1}</code> have linking sums <code class="language-math math-inline">2, 4, 6</code> and all carry charge <code class="language-math math-inline">-1</code>;</li>
 <li>the three-strand block word <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^3</code> and the neutral <code class="language-math math-inline">4_1 = (\sigma_1\sigma_2^{-1})^2</code> both
 have linking sum <code class="language-math math-inline">0</code>, with charges <code class="language-math math-inline">+1</code> and <code class="language-math math-inline">0</code>, so electric charge is not a function of
 the linking sum;</li>
@@ -80,7 +81,7 @@ the linking sum;</li>
 unchanged.</li>
 </ol>
 <p>So the linking sign is the handedness of the braid, a parity-type datum, while the open
-sign of <a href="../../../../../en/meqou-annexes/#prop:chirality-sign-is-hypercharge-sign">the chirality--hypercharge sign proposition</a>
+sign of <a href="../../../../../en/meqou-annexes/chirality-sign-is-hypercharge-sign.md">the chirality--hypercharge sign proposition</a>
 is a charge-conjugation-type datum (<code class="language-math math-inline">Y \mapsto -Y</code>). The linking number, alone, does not fix
 it.</p>
 <p><strong>Proof.</strong> For a word in <code class="language-math math-inline">B_3</code> the closure has one component for each cycle of the
@@ -93,11 +94,11 @@ which pair crosses and with which sign.</p>
 <li><code class="language-math math-inline">e = \sigma_1\sigma_2\sigma_1</code>: the crossings are <code class="language-math math-inline">(a,b)^+</code>, <code class="language-math math-inline">(a,c)^+</code>, <code class="language-math math-inline">(b,c)^+</code> and the
 permutation is <code class="language-math math-inline">(1\,3)</code>, so the components are <code class="language-math math-inline">\{a,c\}</code> and <code class="language-math math-inline">\{b\}</code>. The inter-component
 crossings are <code class="language-math math-inline">(a,b)^+</code> and <code class="language-math math-inline">(b,c)^+</code>, so <code class="language-math math-inline">\mathrm{linkSum}=2</code>. For
-<code class="language-math math-inline">\mu = \sigma_1^2\sigma_2^{-1}</code> the crossings are <code class="language-math math-inline">(a,b)^+</code> twice and <code class="language-math math-inline">(b,c)^-</code>, the
-permutation is <code class="language-math math-inline">(2\,3)</code>, the components are <code class="language-math math-inline">\{a\}</code> and <code class="language-math math-inline">\{b,c\}</code>, and only the two
-<code class="language-math math-inline">(a,b)^+</code> crossings count: <code class="language-math math-inline">\mathrm{linkSum}=2</code>. For <code class="language-math math-inline">\tau = \sigma_1^4\sigma_2^{-1}</code> the
-same analysis gives four <code class="language-math math-inline">(a,b)^+</code> crossings and one intra-component <code class="language-math math-inline">(b,c)^-</code>:
-<code class="language-math math-inline">\mathrm{linkSum}=4</code>. The charges are part of the particle assignment, not computed
+<code class="language-math math-inline">\mu = \sigma_1^4\sigma_2^{-1}</code> the crossings are <code class="language-math math-inline">(a,b)^+</code> four times and <code class="language-math math-inline">(b,c)^-</code>, the
+permutation is <code class="language-math math-inline">(2\,3)</code>, the components are <code class="language-math math-inline">\{a\}</code> and <code class="language-math math-inline">\{b,c\}</code>, and only the four
+<code class="language-math math-inline">(a,b)^+</code> crossings count: <code class="language-math math-inline">\mathrm{linkSum}=4</code>. For <code class="language-math math-inline">\tau = \sigma_1^6\sigma_2^{-1}</code> the
+same analysis gives six <code class="language-math math-inline">(a,b)^+</code> crossings and one intra-component <code class="language-math math-inline">(b,c)^-</code>:
+<code class="language-math math-inline">\mathrm{linkSum}=6</code>. The charges are part of the particle assignment, not computed
 from the words: the three leptons carry <code class="language-math math-inline">-1</code>.</li>
 <li>For <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^3</code> the six crossings are, in order,
 <code class="language-math math-inline">(a,b)^+,(a,c)^-,(b,c)^+,(a,b)^-,(a,c)^+,(b,c)^-</code> and the permutation is the identity, so
@@ -123,7 +124,7 @@ word's linking with its strand subset.</p>
 <dt>label</dt><dd>prop:linking-does-not-fix-charge</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The linking number does not fix the charge sign</dd>
-<dt>uses</dt><dd>papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-electron-knot</li><li>papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution</li></ul></dd>
 <dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>chirality</li><li>linking-number</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.EightfoldWay.LinkingDoesNotFixCharge.linking_does_not_fix_charge</dd>
 <dt>text</dt><dd>linking-does-not-fix-charge.md</dd>

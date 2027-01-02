@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:chirality-roots-torsor</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-chirality-roots-torsor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chirality-roots-torsor",
+  "kind": "proof",
+  "title": "Proof: Chirality roots as a torsor",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-chirality-roots-torsor"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_torsor",
+  "text": "chirality-roots-torsor-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-chirality-roots-torsor/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:chirality-roots-torsor</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-chirality-roots-torsor</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:chirality-roots-torsor">en/meqou-foundations/#prf:chirality-roots-torsor</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Chirality roots as a torsor.</strong> A quadratic equation has two roots, <code class="language-math math-inline">x</code> and its partner. In a ring that is a product, one may take <code class="language-math math-inline">x</code> in some factors and the partner in the others, and the idempotent <code class="language-math math-inline">e</code> records where. The point is that nothing else can happen when the two roots are far enough apart.</p>
+<p><strong>Item 1.</strong> The partner of <code class="language-math math-inline">x</code> is <code class="language-math math-inline">-x - \delta_a</code>, and <code class="language-math math-inline">x(-x - \delta_a) = 1</code> by the equation, so it is <code class="language-math math-inline">x^{-1}</code>. Put <code class="language-math math-inline">d = x - x^{-1} = 2x + \delta_a</code>. Then <code class="language-math math-inline">d^2 = 4(x^2 + \delta_a x) + \delta_a^2 = \delta_a^2 - 4</code>, so <code class="language-math math-inline">d</code> is a unit.</p>
+<p>Let <code class="language-math math-inline">e</code> be an idempotent and <code class="language-math math-inline">y = e x + (1-e) x^{-1}</code>. Since <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x^{-1}</code> have sum <code class="language-math math-inline">-\delta_a</code> and product <code class="language-math math-inline">1</code>,</p>
+<pre><code class="language-math math-display">  y^2 + \delta_a y + 1 = (y - x)(y - x^{-1}) = (e - 1)\,e\,d^2 = 0 ,</code></pre>
+<p>so <code class="language-math math-inline">y</code> is a root. Conversely let <code class="language-math math-inline">y</code> be a root. The equation <code class="language-math math-inline">y = e x + (1-e) x^{-1}</code> says <code class="language-math math-inline">y - x^{-1} = e d</code>, so <code class="language-math math-inline">e = (y - x^{-1})/d</code> is its only solution, and by the same computation <code class="language-math math-inline">(e-1)\,e\,d^2 = 0</code>, so <code class="language-math math-inline">e</code> is idempotent. Hence the map is a bijection.</p>
+<p>It sends <code class="language-math math-inline">1</code> to <code class="language-math math-inline">x</code> and <code class="language-math math-inline">0</code> to <code class="language-math math-inline">x^{-1}</code>. So every root is <code class="language-math math-inline">x</code> or <code class="language-math math-inline">x^{-1}</code> exactly if every idempotent is <code class="language-math math-inline">0</code> or <code class="language-math math-inline">1</code>.</p>
+<p><strong>Item 2.</strong> The first sentence is the definition of a sheaf for a cover by two prefixes. If the roots are a sheaf for all finite covers, this holds, and the cover of the empty prefix by no prefix shows that it has exactly one root.</p>
+<p>Conversely, suppose both hold, and let roots on <code class="language-math math-inline">a_1, \dots, a_n</code> agree on all overlaps. Argue by induction on <code class="language-math math-inline">n</code>. The case <code class="language-math math-inline">n = 0</code> is the empty prefix. For <code class="language-math math-inline">n > 0</code> glue the first <code class="language-math math-inline">n - 1</code> roots to a root <code class="language-math math-inline">u</code> on <code class="language-math math-inline">b = a_1 \vee \dots \vee a_{n-1}</code>. Since the prefixes form a distributive lattice, <code class="language-math math-inline">b \wedge a_n</code> is the join of the <code class="language-math math-inline">a_i \wedge a_n</code> with <code class="language-math math-inline">i &#x3C; n</code>. There <code class="language-math math-inline">u</code> and the last root agree piece by piece, so they agree on <code class="language-math math-inline">b \wedge a_n</code> by the uniqueness for <code class="language-math math-inline">n - 1</code> pieces, and the two glue to a unique root on <code class="language-math math-inline">b \vee a_n</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/chirality-roots-torsor-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/chirality-roots-torsor-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:chirality-roots-torsor</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Chirality roots as a torsor</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-chirality-roots-torsor</dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_torsor</dd>
+<dt>text</dt><dd>chirality-roots-torsor-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

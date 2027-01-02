@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/fricke-klein1897",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Vorlesungen über die Theorie der automorphen Functionen. Erster Band: Die gruppentheoretischen Grundlagen",
+  "dcterms:creator": [
+    "Fricke, Robert",
+    "Klein, Felix"
+  ],
+  "dcterms:issued": "1897",
+  "dcterms:publisher": "B. G. Teubner",
+  "bibo:volume": "1"
+}

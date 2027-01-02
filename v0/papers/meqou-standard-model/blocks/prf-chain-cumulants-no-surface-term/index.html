@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:chain-cumulants-no-surface-term</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-chain-cumulants-no-surface-term",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chain-cumulants-no-surface-term",
+  "kind": "proof",
+  "title": "Proof: The cumulants of a chain of crossings have no surface term",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-chain-cumulants-no-surface-term"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TransferMatrixNoSurfaceTerm.cumulantSum_affine",
+  "text": "chain-cumulants-no-surface-term-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-chain-cumulants-no-surface-term/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:chain-cumulants-no-surface-term</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-chain-cumulants-no-surface-term</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:chain-cumulants-no-surface-term">en/meqou-standard-model/#prf:chain-cumulants-no-surface-term</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The cumulants of a chain of crossings have no surface term.</strong> It is enough to show the claim for one <code class="language-math math-inline">\kappa_r(S_n)</code>, because <code class="language-math math-inline">\lfloor r/2\rfloor \le \lfloor R/2\rfloor</code> for <code class="language-math math-inline">r \le R</code>. Write <code class="language-math math-inline">X_i = e_i - \varepsilon</code>, and for a word <code class="language-math math-inline">w = i_1 \cdots i_r</code> in the letters <code class="language-math math-inline">1, \dots, n</code> put <code class="language-math math-inline">M(w) = \tau(X_{i_1}\cdots X_{i_r})</code>.</p>
+<p><em>Step 1: the trace factorises.</em> <em>Let <code class="language-math math-inline">x</code> be in the algebra generated by <code class="language-math math-inline">e_1, \dots, e_c</code> and <code class="language-math math-inline">y</code> in the algebra generated by <code class="language-math math-inline">e_{c+1}, \dots, e_n</code>. Then <code class="language-math math-inline">\tau(xy) = \tau(x)\tau(y)</code>.</em> By linearity <code class="language-math math-inline">y</code> is a word in the generators, and we use induction on the largest index <code class="language-math math-inline">m</code> in it. A word can be reduced so that <code class="language-math math-inline">e_m</code> occurs at most once <span class="cite" data-keys="jones1983">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1983/">Jones 1983</a>]</span>. If <code class="language-math math-inline">y = y_1e_my_2</code> with <code class="language-math math-inline">y_1, y_2</code> in the generators <code class="language-math math-inline">e_{c+1}, \dots, e_{m-1}</code>, then</p>
+<pre><code class="language-math math-display">  \tau(xy_1e_my_2) = \tau(y_2xy_1e_m) = \varepsilon\,\tau(y_2xy_1) = \varepsilon\,\tau(xy_1y_2) ,</code></pre>
+<p>and in the same way <code class="language-math math-inline">\tau(y) = \varepsilon\,\tau(y_1y_2)</code>. The induction applies to <code class="language-math math-inline">y_1y_2</code>. The same reduction shows that <code class="language-math math-inline">M(w)</code> does not change when all letters of <code class="language-math math-inline">w</code> are shifted by the same number.</p>
+<p><em>Step 2: words.</em> Put <code class="language-math math-inline">\kappa(w) = 0</code> for the empty word, and define <code class="language-math math-inline">\kappa(w)</code> for the other words by the recursion</p>
+<pre><code class="language-math math-display">  M(iw) = \sum_{u \subseteq w} \kappa(iu)\,M(w \setminus u) ,</code></pre>
+<p>where <code class="language-math math-inline">u</code> runs over the subwords of <code class="language-math math-inline">w</code>, given by the <code class="language-math math-inline">2^{|w|}</code> subsets of its places. The sum of this over all words of length <code class="language-math math-inline">r + 1</code> is the recursion for the cumulants, so <code class="language-math math-inline">\kappa_r(S_n) = \sum_{|w| = r}\kappa(w)</code>.</p>
+<p><em>Step 3: a word with a gap.</em> Suppose that <code class="language-math math-inline">c</code> is not in <code class="language-math math-inline">w</code>, and <code class="language-math math-inline">w</code> has letters below and above <code class="language-math math-inline">c</code>. Then <code class="language-math math-inline">\kappa(w) = 0</code>. Generators below <code class="language-math math-inline">c</code> commute with those above <code class="language-math math-inline">c</code>, so by Step 1 <code class="language-math math-inline">M(v) = M(v_&#x3C;)M(v_>)</code> for every word <code class="language-math math-inline">v</code> in these letters, where <code class="language-math math-inline">v_&#x3C;</code> and <code class="language-math math-inline">v_></code> are the parts below and above <code class="language-math math-inline">c</code>. Use induction on the length. Let <code class="language-math math-inline">w = iw'</code> with <code class="language-math math-inline">i &#x3C; c</code>; the other case is the same. In the recursion for <code class="language-math math-inline">M(iw')</code> the terms with a letter of <code class="language-math math-inline">u</code> above <code class="language-math math-inline">c</code> and <code class="language-math math-inline">u \ne w'</code> are zero by induction. The others, apart from <code class="language-math math-inline">u = w'</code>, have <code class="language-math math-inline">u \subseteq w'_&#x3C;</code>, and their sum is</p>
+<pre><code class="language-math math-display">  \sum_{u \subseteq w'_&#x3C;} \kappa(iu)\,M(w'_&#x3C; \setminus u)\,M(w'_>) = M(iw'_&#x3C;)\,M(w'_>) = M(iw') .</code></pre>
+<p>So the remaining term <code class="language-math math-inline">\kappa(iw')</code> is zero.</p>
+<p><em>Step 4: a word with a single letter.</em> Suppose that <code class="language-math math-inline">c</code> occurs exactly once in <code class="language-math math-inline">w</code>. Then <code class="language-math math-inline">M(w) = 0</code> and <code class="language-math math-inline">\kappa(w) = 0</code>. By a cyclic rotation the letter <code class="language-math math-inline">c</code> is the last one, and the others separate into a part <code class="language-math math-inline">x</code> below <code class="language-math math-inline">c</code> and a part <code class="language-math math-inline">y</code> above <code class="language-math math-inline">c</code>, which commute. So <code class="language-math math-inline">M(w) = \tau(yxX_c) = \tau(xX_cy) = \tau(xX_c)\,\tau(y)</code> by Step 1, and <code class="language-math math-inline">\tau(xX_c) = \varepsilon\,\tau(x) - \varepsilon\,\tau(x) = 0</code>. For <code class="language-math math-inline">\kappa</code> use induction on the length: in every term of the recursion with <code class="language-math math-inline">u \ne w'</code> the letter <code class="language-math math-inline">c</code> occurs once in <code class="language-math math-inline">iu</code>, which is shorter, or once in the complement.</p>
+<p><em>Step 5: counting.</em> By Steps 3 and 4 a word <code class="language-math math-inline">w</code> of length <code class="language-math math-inline">r</code> with <code class="language-math math-inline">\kappa(w) \ne 0</code> uses all letters of an interval, each at least twice. So the interval has <code class="language-math math-inline">s \le \lfloor r/2\rfloor</code> letters. By Step 1 the sum <code class="language-math math-inline">W_r(s)</code> of <code class="language-math math-inline">\kappa(w)</code> over the words that use exactly a given interval depends only on <code class="language-math math-inline">s</code>. There are <code class="language-math math-inline">n - s + 1</code> such intervals in <code class="language-math math-inline">\{1, \dots, n\}</code> when <code class="language-math math-inline">s \le n + 1</code>. If <code class="language-math math-inline">n \ge \lfloor r/2\rfloor - 1</code>, this holds for every <code class="language-math math-inline">s</code> in the sum, so</p>
+<pre><code class="language-math math-display">  \kappa_r(S_n) = \sum_{s=1}^{\lfloor r/2\rfloor}(n - s + 1)\,W_r(s) .</code></pre>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/chain-cumulants-no-surface-term-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/chain-cumulants-no-surface-term-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:chain-cumulants-no-surface-term</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The cumulants of a chain of crossings have no surface term</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-chain-cumulants-no-surface-term</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.TransferMatrixNoSurfaceTerm.cumulantSum_affine</dd>
+<dt>text</dt><dd>chain-cumulants-no-surface-term-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

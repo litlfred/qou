@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/olver1975",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Second-order linear differential equations with two turning points",
+  "dcterms:creator": [
+    "Olver, Frank W. J."
+  ],
+  "dcterms:issued": "1975",
+  "dcterms:isPartOf": "Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences",
+  "bibo:volume": "278",
+  "bibo:issue": "1279",
+  "bibo:pages": "137-174",
+  "bibo:doi": "10.1098/rsta.1975.0023"
+}

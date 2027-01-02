@@ -62,7 +62,24 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.15** (the analogue of the Murnaghan–Nakayama rule), over every commutative\nring in which the parameters are separated. Let `T` be the standard element (2.10) of the\nAriki–Koike algebra on `n + 1` strands for blocks of `a j + 1` strands, `j < m`, and exponents `e j`. Its\ncharacter on the seminormal module of the `r`-partition `s` is the sum over the chains\n`∅ = v 0 ⊆ v 1 ⊆ … ⊆ v m = s`, with `a j + 1` boxes in `v (j + 1) / v j`, of the products of the scalars (2.14) of"
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:ariki-koike-murnaghan-nakayama-rule",
+       "title": "Proof: The Murnaghan–Nakayama rule for the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-murnaghan-nakayama-rule-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:ariki-koike-murnaghan-nakayama-rule"
+      },
+      {
+       "label": "prop:ariki-koike-murnaghan-nakayama-rule",
+       "title": "The Murnaghan–Nakayama rule for the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-murnaghan-nakayama-rule.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:ariki-koike-murnaghan-nakayama-rule"
+      }
+     ]
     }
    ],
    "pages": "5-5",
@@ -172,7 +189,16 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -191,7 +217,16 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -210,7 +245,16 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple\n`H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -229,7 +273,16 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 1**: the seminormal modules are simple. The hypothesis on\n`R` says that `R` is a field; it is needed, because `I • V` is a submodule for every ideal `I`"
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -248,7 +301,16 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 2**: the seminormal modules of different `r`-partitions are"
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "cites",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     },
     {
      "layer": "L3",
@@ -267,7 +329,24 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 3**: over a field every simple module of the Ariki–Koike\nalgebra is isomorphic to a seminormal module. For every commutative ring see `exists_iso_tensor`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:ariki-koike-simple-modules",
+       "title": "Proof: The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:ariki-koike-simple-modules"
+      },
+      {
+       "label": "prop:ariki-koike-simple-modules",
+       "title": "The simple modules of the Ariki–Koike algebra",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:ariki-koike-simple-modules"
+      }
+     ]
     }
    ],
    "pages": "4-4",
@@ -499,27 +578,32 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 7,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-standard-model/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/nuclear-interactions"
     }
    ]
   }

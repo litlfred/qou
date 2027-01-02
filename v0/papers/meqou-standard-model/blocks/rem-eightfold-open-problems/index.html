@@ -31,15 +31,18 @@
     "papers/meqou-standard-model/blocks/prop-color-su3-from-g2",
     "papers/meqou-standard-model/blocks/prop-fano-symmetries-lift-to-octonions",
     "papers/meqou-standard-model/blocks/prop-octahedral-quartic-pencil",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models",
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
     "papers/meqou-standard-model/blocks/rem-flavor-charge-assignments",
-    "papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities",
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities",
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+  "interprets": "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
   "cites": [
     "references/jimbo1986",
     "references/bichon2003",
@@ -85,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-eightfold-open-problems</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:eightfold-open-problems">en/meqou-standard-model/#rem:eightfold-open-problems</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 8.96</span> <strong>Open problems.</strong> This section collects the open problems of this chapter, each stated
+<p><span class="fa-block-kind">Remark 9.99</span> <strong>Open problems.</strong> This section collects the open problems of this chapter, each stated
 with a falsifiable test.</p>
 <p><strong>Consolidated inventory.</strong>
 Every structural ingredient the chapter uses, with its tier
@@ -119,13 +122,13 @@ the list cannot silently break the pointers.</p>
 </tr>
 <tr>
 <td>Weight multiplicities and tensor product multiplicities are <code class="language-math math-inline">q</code>-independent, for <code class="language-math math-inline">q</code> not a root of unity; the modules are still not tensor-equivalent to those of <code class="language-math math-inline">\mathfrak{g}</code></td>
-<td><strong>proved</strong> (<a href="../../../../../en/meqou-standard-model/#prop:quantum-weight-multiplicities">weight multiplicities</a>, <a href="../../../../../en/meqou-standard-model/#prop:quantum-modules-no-symmetry">no symmetry</a>)</td>
+<td><strong>proved</strong> (<a href="../../../../../en/meqou-foundations/index.html#prop:quantum-group-weight-multiplicities">weight multiplicities</a>, <a href="../../../../../en/meqou-standard-model/#prop:quantum-modules-no-symmetry">no symmetry</a>)</td>
 <td><a href="../../../../../en/meqou-standard-model/#rem:q-deformation-weight-lattice"><code class="language-math math-inline">q</code>-deformation</a></td>
 </tr>
 <tr>
 <td>Quantum Schur–Weyl duality <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)</code></td>
 <td>standard, <a href="../../../../../en/meqou-foundations/index.html#prop:quantum-schur-weyl-duality">Jimbo's theorem</a> <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>; at generic <code class="language-math math-inline">q</code> over a field the trace side is <strong>proved</strong>: the Markov trace of the Jimbo action is the level-<code class="language-math math-inline">N</code> Wenzl sum <code class="language-math math-inline">\sum_\lambda w_\lambda \chi_\lambda</code>, its kernel is the trace radical, and each multiplicity space has trace <code class="language-math math-inline">s_\lambda(1, q^2, \dots, q^{2(N-1)})</code>, the <code class="language-math math-inline">q</code>-Weyl character. The double centraliser is <strong>proved</strong> over any field, for every <code class="language-math math-inline">q \neq 0</code> that is not a root of unity</td>
-<td><a href="../../../../../en/meqou-standard-model/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+<td><a href="../../../../../en/meqou-foundations/index.html#prop:three-fold-quantum-schur-weyl-channels">Schur–Weyl</a></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}</code>; <code class="language-math math-inline">\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10</code>; quantum <code class="language-math math-inline">[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1</code>; weight tables</td>
@@ -135,7 +138,7 @@ the list cannot silently break the pointers.</p>
 <tr>
 <td><code class="language-math math-inline">N = 2</code> cannot host the eightfold-way decomposition</td>
 <td><strong>proved</strong>: <code class="language-math math-inline">\dim V_{(1^3)} = \binom{N}{3}</code> by the <a href="../../../../../en/meqou-foundations/index.html#prop:weyl-module-dimension">dimension formula</a>, and <code class="language-math math-inline">\binom{N}{3} = 0 \iff N &#x3C; 3</code>. For the singlet channel there is also a direct proof: the alternating part of <code class="language-math math-inline">(\mathbb{Q}^N)^{\otimes 3}</code> is zero if and only if <code class="language-math math-inline">N &#x3C; 3</code> (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap <code class="language-math math-inline">\ell(\lambda) \le N</code> is <strong>proved</strong> for the Jimbo action at generic <code class="language-math math-inline">q</code> and for the Wenzl weights, and from the Markov rule alone for the antisymmetriser: at <code class="language-math math-inline">[N] z = q^N</code> the antisymmetriser on <code class="language-math math-inline">N+1</code> or more strands has trace <code class="language-math math-inline">0</code>. The quantum dimensions are the principal specialisations <code class="language-math math-inline">s_\lambda(1, q^2, \dots)</code>; for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser</td>
-<td><a href="../../../../../en/meqou-standard-model/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+<td><a href="../../../../../en/meqou-foundations/index.html#prop:three-fold-quantum-schur-weyl-channels">Schur–Weyl</a></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\dim V = N = 3</code> for the rank-three fundamental <code class="language-math math-inline">W</code> (the colour triple)</td>
@@ -195,7 +198,7 @@ the list cannot silently break the pointers.</p>
 <tr>
 <td>Octonionic <code class="language-math math-inline">\mathbf{3}</code> passes the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate</td>
 <td><strong>proved</strong>: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every <code class="language-math math-inline">J_6</code>-compatible <code class="language-math math-inline">\mathfrak{su}(3)</code>-invariant bilinear form on the colour triplet vanishes, so <code class="language-math math-inline">\mathrm{Sym}^2(\mathbf{3})</code> has no singlet and <code class="language-math math-inline">\mathbf{3} \not\cong \bar{\mathbf{3}}</code></td>
-<td><a href="../../../../../en/meqou-standard-model/#prop:schur-weyl-eightfold">Schur–Weyl</a></td>
+<td><a href="../../../../../en/meqou-foundations/index.html#prop:three-fold-quantum-schur-weyl-channels">Schur–Weyl</a></td>
 </tr>
 <tr>
 <td>The octonion algebra <code class="language-math math-inline">\mathbb{O}</code> and <code class="language-math math-inline">G_2 = \mathrm{Aut}(\mathbb{O})</code></td>
@@ -204,7 +207,7 @@ the list cannot silently break the pointers.</p>
 </tr>
 <tr>
 <td>Continuous <code class="language-math math-inline">G_2</code> completion (<code class="language-math math-inline">S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}</code>)</td>
-<td>Lie-algebra level <strong>proved</strong>: <code class="language-math math-inline">\dim \mathrm{Der}(\mathbb{O}) = 14</code> and the stabilizer of a unit imaginary has <code class="language-math math-inline">\dim = 8</code>, so <code class="language-math math-inline">\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6</code>. <strong>Open</strong>: the continuous Lie group <code class="language-math math-inline">G_2</code> and the coset <code class="language-math math-inline">S^6</code> themselves — an infrastructure gap, not a structural one</td>
+<td>Lie-algebra level <strong>proved</strong>: <code class="language-math math-inline">\dim \mathrm{Der}(\mathbb{O}) = 14</code> and the stabilizer of a unit imaginary has <code class="language-math math-inline">\dim = 8</code>, so <code class="language-math math-inline">\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6</code>. <strong>Proved</strong> for the group: <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">the stabiliser <code class="language-math math-inline">G_2</code> of the <code class="language-math math-inline">3</code>-form of the vector product acts transitively on <code class="language-math math-inline">S^6</code></a>, and the stabiliser of a point is the group called <code class="language-math math-inline">\mathrm{SU}(3)</code> there. That these are <code class="language-math math-inline">\mathrm{Aut}(\mathbb{O})</code> and the unitary group <code class="language-math math-inline">\mathrm{SU}(3)</code> is classical <span class="cite" data-keys="baez2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baez2002/">Baez 2002</a>]</span></td>
 <td>item <em>Continuous <code class="language-math math-inline">G_2</code> completion</em></td>
 </tr>
 <tr>
@@ -234,7 +237,7 @@ the list cannot silently break the pointers.</p>
 </tr>
 <tr>
 <td>Three generations</td>
-<td><strong>superseded as the generation assignment</strong> (<a href="../../../../../en/meqou-foundations/index.html#sec:introduction-named-choices">named choice</a> N5): the charged leptons are the even ladder <code class="language-math math-inline">T(2,2g)</code>, <code class="language-math math-inline">g = 1,2,3</code>, and the count of three is proved on that ladder (<em>Conditional</em> on null-homologous components). The odd-winding filter <code class="language-math math-inline">n \in \{3,5,7\}</code> from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current</td>
+<td><strong>axiom</strong> (S2 of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>), with a reason: on the ladder <code class="language-math math-inline">T(2,2g)</code> the count of three is proved (<a href="../../../../../en/meqou-standard-model/#prop:three-generations-even-ladder">three generations</a>), <em>conditional</em> on null-homologous components; why a generation should be such a link is open</td>
 <td>item <em>Three generations</em></td>
 </tr>
 </tbody>
@@ -253,7 +256,7 @@ Gell-Mann--Nishijima relation.</p>
 <li>
 <p><strong>The <code class="language-math math-inline">N = 3</code> problem.</strong>
 Schur--Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>
-(<a href="../../../../../en/meqou-standard-model/#prop:schur-weyl-eightfold">Proposition</a>)
+(<a href="../../../../../en/meqou-foundations/index.html#prop:three-fold-quantum-schur-weyl-channels">Proposition</a>)
 requires the fundamental representation to be <code class="language-math math-inline">3</code>-dimensional.  The
 single-fibre tower has <code class="language-math math-inline">\dim V = 2</code> (the standard single-fibre
 construction; the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-geometry-and-mass:archimedean-condition">Descartes condition</a> <code class="language-math math-inline">\chi(\mathcal{A}) = -6</code> is
@@ -420,10 +423,14 @@ The discrete skeleton of <code class="language-math math-inline">\mathrm{SU}(3)_
 (<code class="language-math math-inline">\mathrm{GL}(3, \mathbb{F}_2) \cong \mathrm{PSL}(2,7)</code> Fano
 symmetry of the associator), and so is the Lie-algebra level:
 <code class="language-math math-inline">\mathrm{Der}(\mathbb{O})</code> has dimension <code class="language-math math-inline">14</code> and the stabilizer of
-<code class="language-math math-inline">e_1</code> has dimension <code class="language-math math-inline">8</code>, matching <code class="language-math math-inline">\dim S^6 = 14 - 8</code>.  The continuous Lie-group completion
---- specifically the coset <code class="language-math math-inline">S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}</code> --- not
-constructed here: the continuous Lie group <code class="language-math math-inline">G_2</code> is not available.
-This is an infrastructure obstruction, not a structural one.</p>
+<code class="language-math math-inline">e_1</code> has dimension <code class="language-math math-inline">8</code>, matching <code class="language-math math-inline">\dim S^6 = 14 - 8</code>.  The coset <code class="language-math math-inline">S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}</code> is constructed for the
+continuous group: with <code class="language-math math-inline">G_2</code> defined as the group of the linear maps of
+<code class="language-math math-inline">\mathbb{R}^7</code> that preserve the <code class="language-math math-inline">3</code>-form of the vector product,
+<a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">it acts transitively on <code class="language-math math-inline">S^6</code>, and it preserves there a nearly Kähler
+structure that is unique up to scale and sign</a>.
+That this group is <code class="language-math math-inline">\mathrm{Aut}(\mathbb{O})</code> <span class="cite" data-keys="baez2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baez2002/">Baez 2002</a>]</span>, and that the
+stabiliser of a point is the unitary group <code class="language-math math-inline">\mathrm{SU}(3)</code>, are classical
+facts that are cited and not proved here.</p>
 </li>
 <li>
 <p><strong>Flavour versus colour separation.</strong>
@@ -445,7 +452,7 @@ come from the same construction. That it excludes the icosahedral
 triple <code class="language-math math-inline">T_1</code> while the <code class="language-math math-inline">G_2</code> route passes compares <strong>two different
 objects</strong> and establishes only that those two differ, not that one
 construction cannot supply both roles. (The <code class="language-math math-inline">T_1</code> comparison is in
-<a href="../../../../../en/meqou-standard-model/#prop:schur-weyl-eightfold">the Schur--Weyl proposition</a>, where it
+<a href="../../../../../en/meqou-foundations/index.html#prop:three-fold-quantum-schur-weyl-channels">the Schur--Weyl proposition</a>, where it
 is stated as a proved pass: the octonionic triple is complex type.)</p>
 <p>The failure is structural, not a repairable gap in the inference.
 It is proved that
@@ -507,35 +514,14 @@ larger Lie group from <code class="language-math math-inline">V</code> alone.</p
 </li>
 <li>
 <p><strong>Three generations.</strong>
-<em>Superseded as the generation assignment by the even lepton ladder
-<code class="language-math math-inline">T(2,2g)</code> (named choice N5); the odd-winding
-reduction below is kept as the record of the earlier route, and former
-N39 (essential boundary) is retired.</em>
 The <code class="language-math math-inline">A_2</code> root system and eightfold-way classification are
-generation-independent.  Why there are exactly three generations
-of fermions is a separate open problem, not addressed here.</p>
-<p><strong>Reduction to one premise.</strong>  The Seifert-genus filter
-<code class="language-math math-inline">g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4</code> admits <code class="language-math math-inline">n \in \{3,5,7,9\}</code>.
-Refine its own premise rather than adding a filter: the minimal Seifert
-surface <code class="language-math math-inline">F</code> of the lepton sits in the aether surface <code class="language-math math-inline">\Sigma_4</code>, so
-<code class="language-math math-inline">\partial F</code> is a separating curve with sides of genus <code class="language-math math-inline">k = g(K)</code> and
-<code class="language-math math-inline">4 - k</code>.  <em>Premise (labelled, not derived):</em> a lepton is stable on the
-aether only if <code class="language-math math-inline">\partial F</code> is essential (not null-homotopic).  By the
-cited classification (a separating curve is null-homotopic iff it bounds a
-disk; Epstein 1966, Farb--Margalit §1.3), this means <code class="language-math math-inline">0 &#x3C; k &#x3C; 4</code>, so
-<code class="language-math math-inline">n \in \{3, 5, 7\}</code>, and for a genus-<code class="language-math math-inline">g</code> aether there are exactly <code class="language-math math-inline">g - 1</code>
-generations.  The single criterion removes both ends: <code class="language-math math-inline">n = 1</code> (the
-Seifert side is a disk) and <code class="language-math math-inline">n = 9</code> (the complement is a disk).  Among all
-torus knots the essential ones are <code class="language-math math-inline">T(2,3), T(2,5), T(2,7), T(3,4)</code>.
-All of this is proved, with no empirical input.</p>
-<p><em>What stays open.</em>  (i) The essentiality premise itself.  (ii) The count
-is of curves with a chosen side; the complement involution <code class="language-math math-inline">k \mapsto 4-k</code>
-pairs <code class="language-math math-inline">n = 3 \leftrightarrow 7</code> and fixes <code class="language-math math-inline">n = 5</code>, so up to that
-involution there are only <code class="language-math math-inline">2</code> curve types.  Whether the electron and the
-tau are distinct or complementary views of one curve type is not settled,
-and this is the same three-versus-two tension that the <code class="language-math math-inline">S_5</code>-equivariant
-filter exhibits.  (iii) Why leptons are the two-strand
-ladder is the dictionary's premise; <code class="language-math math-inline">T(3,4)</code> also passes.</p>
+generation-independent.  That there are three generations is the third
+axiom of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>.  Bring's surface
+offers a reason for the number.  Suppose a generation is a link
+<code class="language-math math-inline">T(2,2k)</code>, and its Seifert surface is drawn on Bring's surface so that
+each boundary curve bounds but cannot be shrunk.  Then <code class="language-math math-inline">k</code> is <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code>
+or <code class="language-math math-inline">3</code> (<a href="../../../../../en/meqou-standard-model/#prop:three-generations-even-ladder">three generations</a>).
+<em>Open:</em> why a generation should be such a link, drawn in this way.</p>
 </li>
 <li>
 <p><strong>Spin--flavour--colour selection rule.</strong>
@@ -627,8 +613,8 @@ means.</p>
 <dt>label</dt><dd>rem:eightfold-open-problems</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Open problems</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-fibre-functors-from-forms</li><li>papers/meqou-standard-model/blocks/prop-fibre-functor-cube-no-singlet</li><li>papers/meqou-foundations/blocks/prop-a2-from-three-strands</li><li>papers/meqou-standard-model/blocks/prop-cauchy-decomposition</li><li>papers/meqou-standard-model/blocks/prop-color-su3-from-g2</li><li>papers/meqou-standard-model/blocks/prop-fano-symmetries-lift-to-octonions</li><li>papers/meqou-standard-model/blocks/prop-octahedral-quartic-pencil</li><li>papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold</li><li>papers/meqou-standard-model/blocks/rem-flavor-charge-assignments</li><li>papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities</li><li>papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry</li><li>papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality</li><li>papers/meqou-foundations/blocks/prop-weyl-module-dimension</li><li>papers/meqou-foundations/blocks/conj-fibre-polynomial-growth</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-fibre-functors-from-forms</li><li>papers/meqou-standard-model/blocks/prop-fibre-functor-cube-no-singlet</li><li>papers/meqou-foundations/blocks/prop-a2-from-three-strands</li><li>papers/meqou-standard-model/blocks/prop-cauchy-decomposition</li><li>papers/meqou-standard-model/blocks/prop-color-su3-from-g2</li><li>papers/meqou-standard-model/blocks/prop-fano-symmetries-lift-to-octonions</li><li>papers/meqou-standard-model/blocks/prop-octahedral-quartic-pencil</li><li>papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models</li><li>papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels</li><li>papers/meqou-standard-model/blocks/rem-flavor-charge-assignments</li><li>papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities</li><li>papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry</li><li>papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality</li><li>papers/meqou-foundations/blocks/prop-weyl-module-dimension</li><li>papers/meqou-foundations/blocks/prop-fibre-polynomial-growth</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-three-generations-even-ladder</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels</dd>
 <dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/bichon2003</li><li>references/baez2002</li><li>references/kleinkreisler1996</li><li>references/muger2000-galois</li><li>references/gavrilik2001</li><li>references/greenberg1964</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10</dd>
 <dt>text</dt><dd>eightfold-open-problems.md</dd>

@@ -216,6 +216,20 @@
       &quot;reviewed_at&quot;: &quot;2026-11-28T22:55:41.707Z&quot;,
       &quot;reviewed_sha&quot;: &quot;cce1e95fb1c82fd7b53a90bfc879ec6e6360818d&quot;,
       &quot;notes&quot;: &quot;Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54b61553ea74&quot;,
+        &quot;ts&quot;: &quot;c5a5c4c0b43e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s2-tranche-a2-move-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7ccf9b7421aaecca4dc4974a30ac146c5db19ca6&quot;,
+      &quot;evidence&quot;: &quot;Re-verified after repointing retired Annex C cross-reference to #meqou-foundations:prop:two-strand-hecke-exclusion-and-symmetric-channels: statement items 1-3, Scope disclosures, and Milnor voice match OddExterior.evenExterior_cubic unchanged.&quot;
     }
   ],
   &quot;proof-narrative-lean-equiv&quot;: [
@@ -371,6 +385,50 @@
         &quot;reviewed_at&quot;: &quot;2026-12-31T12:01:00.000Z&quot;,
         &quot;md&quot;: &quot;1d355b09768e&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9f24037955f1&quot;,
+        &quot;ts&quot;: &quot;0361147d905b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ce82d3241b810a0372e4517c15c8e81576f04689&quot;,
+      &quot;notes&quot;: &quot;Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54b61553ea74&quot;,
+        &quot;ts&quot;: &quot;c5a5c4c0b43e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s2-tranche-a2-move-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7ccf9b7421aaecca4dc4974a30ac146c5db19ca6&quot;,
+      &quot;evidence&quot;: &quot;Re-verified after repointing retired Annex C cross-reference to #meqou-foundations:prop:two-strand-hecke-exclusion-and-symmetric-channels: statement items 1-3, Scope disclosures, and Milnor voice match OddExterior.evenExterior_cubic unchanged.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;02914ddd6069&quot;,
+        &quot;ts&quot;: &quot;b150f5ab0c1c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-majorana-scope-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2027-01-01T23:45:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8f37d51ff9fa564a086bef1c237badbc200ea23d&quot;,
+      &quot;reviewed_tree&quot;: &quot;3c2fd81f89145e99e758ce7ea65ab5eaa3bd10b1&quot;,
+      &quot;evidence&quot;: &quot;Independent agreement review of the rewritten Majorana paragraph of the Scope (PR 22701; author is another thread) against QOU/StandardModel/MajoranaFromAxioms.lean (sha256 80a57a529c82). Sentence by sentence: (1) &#39;By axiom S1, nu^c is the state with no strands, which is the vacuum&#39;: Axioms.neutrino_iso_unit, via IsGeneration.neutrino_iso_unit and exteriorPower_zero_iso; it uses only the state list of the field matter_generations (tagged S1 &amp; S2 in StandardModelComplete; for one generation only the S1 list is used, no S0 field). (2) &#39;the pair nu^c nu^c is the vacuum too, and every grading is zero on it&#39;: Axioms.majorana_allowed (for any two generations; assumes the vacuum identity is nonzero). (3) &#39;B - L is not zero on nu^c, so it is not a grading&#39;: Axioms.bMinusL_not_grading, first conjunct (no Z-grading has value 3 = 3(B-L) on the empty state). That the couplings preserve B - L is standard context, not claimed by the Lean. (4) &#39;given S0, axiom S1 says that their determinant is trivial&#39;: determinant_trivial_iff (hypothesis SplitStrands = S0; left side = the antimatter field, S1); Axioms.determinant_neutral uses strands (S0) and antimatter (S1). &#39;B - L is not zero on it&#39;: second conjunct of bMinusL_not_grading (3(-2)+2*0 = -6 against determinant_neutral). (5) &#39;The axioms do not say whether the mass is present or how large it is&#39; matches the file&#39;s stated scope (a nonzero morphism only). Credits agree: S1 alone for the neutrino, S0 and S1 for the determinant. The unproved premise and the N34 mention are gone. Items 1-3, the proof and the last paragraph are unchanged. No sorry, no new axiom in the file. Result: pass.&quot;
     }
   ]
 }</pre></dd>

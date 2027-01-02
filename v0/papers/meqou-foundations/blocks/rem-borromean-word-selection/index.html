@@ -25,6 +25,8 @@
   "title": "Selection criteria for the Borromean braid word",
   "uses": [
     "papers/meqou-foundations/blocks/thm-borromean-word-minimal",
+    "papers/meqou-foundations/blocks/thm-borromean-core-least-action",
+    "papers/meqou-standard-model/blocks/thm-photon-vertex-least-action",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-borromean-character-fibre",
@@ -68,20 +70,27 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-borromean-word-selection</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:borromean-word-selection">en/meqou-foundations/#rem:borromean-word-selection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Selection criteria for the Borromean braid word.</strong> The Borromean observable takes the word <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> as input. Two results
-fix it.</p>
-<p>Zero pairwise linking forces writhe <code class="language-math math-inline">0</code>. At writhe <code class="language-math math-inline">0</code> the <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-standard-model:crossing-energy">crossing energy</a> of a word is
+<p><span class="fa-block-kind">Remark</span> <strong>Selection criteria for the Borromean braid word.</strong> The Borromean observable takes the word <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> as input. The results
+below fix it.</p>
+<p><strong>It costs least.</strong> Zero pairwise linking forces writhe <code class="language-math math-inline">0</code>. At writhe <code class="language-math math-inline">0</code> the <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-standard-model:crossing-energy">crossing energy</a> of a word is
 its length times <code class="language-math math-inline">(q - q^{-1})/2</code>, so for <code class="language-math math-inline">q > 1</code> minimising the crossing energy is
 minimising length. By <a href="../../../../../en/meqou-foundations/#thm:borromean-word-minimal">the minimality theorem</a>, the
 words of least energy among non-trivial pure zero-linking three-braids are exactly the
 conjugates of <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>. Minimising crossing energy therefore selects
 the word up to conjugacy.</p>
-<p>The Wedderburn form of the Markov trace of a writhe-<code class="language-math math-inline">0</code> three-strand word depends on the
+<p><strong>Its trace leaves no room for a second word.</strong> The Wedderburn form of the Markov trace of a writhe-<code class="language-math math-inline">0</code> three-strand word depends on the
 word only through <code class="language-math math-inline">\chi_{(2,1)}</code>. By <a href="../../../../../en/meqou-foundations/#thm:borromean-character-fibre">the character theorem</a>,
 no other conjugacy class at writhe <code class="language-math math-inline">0</code>, of any length, shares the value of
 <code class="language-math math-inline">\chi_{(2,1)}</code> with <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> at <code class="language-math math-inline">q = i</code> and <code class="language-math math-inline">q = 2</code>. So the trace
 seen by the <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-geometry-and-mass:mass-identity">mass identity</a> does not leave room for a second word.</p>
 <p><strong>General-tower knot, link, and braid topology across <code class="language-math math-inline">d = 1, \dots, 7</code>.</strong> Codimension-<code class="language-math math-inline">2</code> knotting embeds <code class="language-math math-inline">S^{d-2}</code> in <code class="language-math math-inline">\mathbb{R}^d</code>, while Gauss linking pairs spheres of dimensions <code class="language-math math-inline">k_1, k_2</code> satisfying <code class="language-math math-inline">k_1 + k_2 + 1 = d</code>. Equal-dimension sphere self-linking (<code class="language-math math-inline">k + k + 1 = d</code> for <code class="language-math math-inline">k \ge 1</code>) therefore obeys an exact odd-dimension parity law: it exists if and only if <code class="language-math math-inline">d</code> is odd and <code class="language-math math-inline">d \ge 3</code> (<code class="language-math math-inline">S^1</code>--<code class="language-math math-inline">S^1</code> at <code class="language-math math-inline">d = 3</code>, <code class="language-math math-inline">S^2</code>--<code class="language-math math-inline">S^2</code> at <code class="language-math math-inline">d = 5</code>, <code class="language-math math-inline">S^3</code>--<code class="language-math math-inline">S^3</code> at <code class="language-math math-inline">d = 7</code>) and is strictly forbidden in every even spatial dimension (<code class="language-math math-inline">d = 2, 4, 6</code>). Moreover, one-dimensional loop knotting and loop-to-loop linking hold simultaneously if and only if <code class="language-math math-inline">d = 3</code>: in every <code class="language-math math-inline">d \ge 4</code>, <code class="language-math math-inline">1 + 1 + 1 &#x3C; d</code> unknots and unlinks all <code class="language-math math-inline">S^1</code> loops, shifting nontrivial topology strictly to higher <code class="language-math math-inline">(d - 2)</code>-spheres. At the algebraic exchange level, the Hecke quadratic relation <code class="language-math math-inline">(T - q)(T + q^{-1}) = 0</code> collapses to symmetric/antisymmetric exchange involution <code class="language-math math-inline">T^2 = 1</code> if and only if <code class="language-math math-inline">q^2 = 1</code>, whereas every QOU deformation <code class="language-math math-inline">q > 1</code> enforces non-involutive braiding with <code class="language-math math-inline">q^{-2} &#x3C; 1 &#x3C; q^2</code> (<code class="language-math math-inline">0.81165 &#x3C; 1 &#x3C; 1.23205</code> and <code class="language-math math-inline">[2]_{q_0} = 2.01090 > 2</code> at <code class="language-math math-inline">q_0</code>). Requiring both symmetric/antisymmetric exchange dimension and one-dimensional loop knotting selects <code class="language-math math-inline">d = 3</code> uniquely. At <code class="language-math math-inline">t = q_0^2</code> and <code class="language-math math-inline">u = t + t^{-1} - 2</code>, the distinguished <code class="language-math math-inline">d = 3</code> links obey exact Jones-polynomial locks: the right-handed trefoil <code class="language-math math-inline">3_1</code> is strictly chiral (<code class="language-math math-inline">0.79807</code> vs. mirror <code class="language-math math-inline">0.91236</code>), the figure-eight knot <code class="language-math math-inline">4_1</code> is identically amphichiral (<code class="language-math math-inline">V_{4_1}(t) = u^2 + 3u + 1 = 1.13303 > 1</code>), the Hopf link <code class="language-math math-inline">2_1^2</code> yields <code class="language-math math-inline">-2.79487</code>, and the three-component Borromean link <code class="language-math math-inline">6_2^3</code> is identically amphichiral with <code class="language-math math-inline">V_{\mathrm{Bor}}(t) = 4 + u - 3u^2 - u^3 = 4.03789</code> (<code class="language-math math-inline">V_{\mathrm{Bor}}(1) = 4</code>).</p>
+<p><strong>It has least action.</strong> The <a href="../../../../../en/meqou-foundations/#thm:borromean-core-least-action">least-action theorem</a> selects the same class by the
+principle that selects <a href="../../../../../en/meqou-standard-model/index.html#thm:photon-vertex-least-action">the photon vertex</a>, with no count of
+crossings. Among braids of exponent sum <code class="language-math math-inline">0</code> the photon vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> has
+least action, <code class="language-math math-inline">-2</code>. Its cube is pure with zero linking numbers, and among the non-trivial braids
+with these two properties it has least action, <code class="language-math math-inline">4</code>. The restriction to pure braids with zero
+linking is an input: without it the least action is that of <code class="language-math math-inline">V</code>. The trivial braid is excluded as
+well, since its action is <code class="language-math math-inline">0</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -92,7 +101,7 @@ seen by the <a class="refterm" href="../../../../../en/meqou-foundations/#term-m
 <dt>label</dt><dd>rem:borromean-word-selection</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Selection criteria for the Borromean braid word</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-borromean-word-minimal</li><li>papers/meqou-foundations/blocks/def-f-bor-borromean-observable</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-borromean-word-minimal</li><li>papers/meqou-foundations/blocks/thm-borromean-core-least-action</li><li>papers/meqou-standard-model/blocks/thm-photon-vertex-least-action</li><li>papers/meqou-foundations/blocks/def-f-bor-borromean-observable</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-foundations/blocks/thm-borromean-character-fibre</dd>
 <dt>tags</dt><dd><ul><li>borromean</li><li>selection-rule</li><li>crossing-energy</li></ul></dd>
 <dt>text</dt><dd>borromean-word-selection-remark.md</dd>

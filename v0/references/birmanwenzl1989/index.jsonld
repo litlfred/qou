@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/birmanwenzl1989",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Braids, link polynomials and a new algebra",
+  "dcterms:creator": [
+    "Birman, Joan S.",
+    "Wenzl, Hans"
+  ],
+  "dcterms:issued": "1989",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "313",
+  "bibo:issue": "1",
+  "bibo:pages": "249-273",
+  "bibo:doi": "10.1090/s0002-9947-1989-0992598-x"
+}

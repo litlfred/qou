@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tensor-powers-split-into-jones-wenzl-summands</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-tensor-powers-split-into-jones-wenzl-summands",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tensor-powers-split-into-jones-wenzl-summands",
+  "kind": "proposition",
+  "title": "Tensor powers of a doublet split into Jones--Wenzl summands when the quantum integers are units",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps",
+    "papers/meqou-foundations/blocks/prop-oq-su2-cosemisimple-averaging",
+    "papers/meqou-foundations/blocks/prop-oq-su2-haar-bi-invariance",
+    "papers/meqou-foundations/blocks/prop-fusion-rule-semisimple"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-tensor-powers-split-into-jones-wenzl-summands"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2",
+    "references/jones1983",
+    "references/wenzl1987-projections",
+    "references/kauffman-lins1994",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "jones-wenzl",
+    "comodule",
+    "clebsch-gordan"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.KaroubiTLDecomp.decompT_mult",
+  "text": "tensor-powers-split-into-jones-wenzl-summands.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-tensor-powers-split-into-jones-wenzl-summands/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tensor-powers-split-into-jones-wenzl-summands</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-tensor-powers-split-into-jones-wenzl-summands</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:tensor-powers-split-into-jones-wenzl-summands">en/meqou-foundations/#prop:tensor-powers-split-into-jones-wenzl-summands</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.44</span> <strong>Tensor powers of a doublet split into Jones--Wenzl summands when the quantum integers are units.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring and <code class="language-math math-inline">q \in K</code> a unit. Let <code class="language-math math-inline">\mathcal{O}</code> be the coordinate algebra of quantum <code class="language-math math-inline">\mathrm{SL}_2</code> at <code class="language-math math-inline">p = q^{-1}</code>, <code class="language-math math-inline">V = K^2</code> with basis <code class="language-math math-inline">e_0, e_1</code>, and <code class="language-math math-inline">\rho</code> the map from planar diagrams to comodule maps, as in <a href="../../../../../en/meqou-foundations/#prop:temperley-lieb-comodule-maps">the theorem on comodule maps</a>. Assume that every quantum integer <code class="language-math math-inline">[k]_q = q^{k-1} + q^{k-3} + \dots + q^{1-k}</code>, <code class="language-math math-inline">k \ge 1</code>, is a unit.</p>
+<p>Let <code class="language-math math-inline">p_N</code> be the <em>Jones--Wenzl projector</em>: the idempotent combination of planar diagrams on <code class="language-math math-inline">N</code> strands in which the identity has coefficient <code class="language-math math-inline">1</code> and which gives <code class="language-math math-inline">0</code> when a cup or a cap is attached to two neighbouring strands. Let <code class="language-math math-inline">V_N \subseteq V^{\otimes N}</code> be the image of <code class="language-math math-inline">\rho(p_N)</code>, and <code class="language-math math-inline">V_0 = K</code>.</p>
+<ol>
+<li><em><code class="language-math math-inline">V_N</code> is free of rank <code class="language-math math-inline">N + 1</code>. A basis is given by the vectors</em></li>
+</ol>
+<pre><code class="language-math math-display">  v_k = \sum_{w} q^{z(w)}\,e_w , \qquad 0 \le k \le N ,</code></pre>
+<p><em>a sum over the words <code class="language-math math-inline">w</code> in <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> with <code class="language-math math-inline">k</code> letters <code class="language-math math-inline">1</code>, where <code class="language-math math-inline">z(w)</code> is the sum of the positions <code class="language-math math-inline">0, \dots, N - 1</code> of the letters <code class="language-math math-inline">0</code>.</em>
+2. <em>Every comodule map <code class="language-math math-inline">V_N \to V_N</code> is a scalar, and every comodule map <code class="language-math math-inline">V_M \to V_N</code> with <code class="language-math math-inline">M \ne N</code> is <code class="language-math math-inline">0</code>.</em>
+3. <em>There is an isomorphism of comodules</em></p>
+<pre><code class="language-math math-display">  V^{\otimes N} \;\cong\; \bigoplus_{0 \le 2j \le N} V_{N - 2j}^{\;\oplus m_j} , \qquad m_j = \binom{N}{j} - \binom{N}{j - 1} .</code></pre>
+<ol start="4">
+<li><em>Assume also that <code class="language-math math-inline">p^n - 1</code> is a unit for every <code class="language-math math-inline">n \ge 1</code>. Then every comodule that is free of finite rank over <code class="language-math math-inline">K</code> is a direct summand of a finite direct sum of comodules <code class="language-math math-inline">V_N</code>. If <code class="language-math math-inline">K</code> is a field, it is isomorphic to such a direct sum.</em></li>
+</ol>
+<p>So over a field, under the assumption of part 4, the finite-dimensional comodules are the sums of the <code class="language-math math-inline">V_N</code>, and <code class="language-math math-inline">V_N \otimes V \cong V_{N+1} \oplus V_{N-1}</code> for <code class="language-math math-inline">N \ge 1</code>, as for the ordinary group <code class="language-math math-inline">\mathrm{SU}(2)</code> with spins <code class="language-math math-inline">N/2</code>. The case <code class="language-math math-inline">N = 2</code> of part 3 is also in <a href="../../../../../en/meqou-foundations/#prop:fusion-rule-semisimple">the fusion rule</a>. The assumption in part 4 is used for the invariant functional; it is not necessary, as the classical case <code class="language-math math-inline">q = 1</code> over <code class="language-math math-inline">\mathbb{Q}</code> shows.</p>
+<p>Over a ring that is not a field, the last sentence of part 4 can fail. Let <code class="language-math math-inline">\epsilon \in K</code> be an idempotent different from <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">C = \epsilon V_1 \oplus (1 - \epsilon)(V_0 \oplus V_0)</code>. Then <code class="language-math math-inline">C</code> is free of rank <code class="language-math math-inline">2</code> and a summand of <code class="language-math math-inline">V_1 \oplus V_0 \oplus V_0</code>. But it is neither <code class="language-math math-inline">V_1</code> nor <code class="language-math math-inline">V_0 \oplus V_0</code>, because over one of the two factors of <code class="language-math math-inline">K</code> it is the other one.</p>
+<p>The quantum trace <code class="language-math math-inline">\sum_w q^{N - 2k(w)}\,\rho(p_N)_{ww}</code>, with <code class="language-math math-inline">k(w)</code> the number of letters <code class="language-math math-inline">1</code>, is <code class="language-math math-inline">[N + 1]_q</code>.</p>
+<p>Over <code class="language-math math-inline">\mathbb{C}</code> these results are classical; for the comodules see Woronowicz <span class="cite" data-keys="woronowicz1987-twisted-su2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1987-twisted-su2/">Calculus</a>]</span>. The projectors are due to Jones and Wenzl <span class="cite" data-keys="jones1983 wenzl1987-projections">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1983/">Jones 1983</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1987-projections/">Wenzl 1987</a>]</span>; see <span class="cite" data-keys="kauffman-lins1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kauffman-lins1994/">Kauffman and Lins 1994</a>]</span> and <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>, Ch. VII]</span>.</p>
+<p><em>Example.</em> For <code class="language-math math-inline">N = 4</code> the multiplicities are <code class="language-math math-inline">1</code>, <code class="language-math math-inline">3</code>, <code class="language-math math-inline">2</code> for <code class="language-math math-inline">V_4</code>, <code class="language-math math-inline">V_2</code>, <code class="language-math math-inline">V_0</code>, and <code class="language-math math-inline">5 + 3 \cdot 3 + 2 = 16</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/tensor-powers-split-into-jones-wenzl-summands.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/tensor-powers-split-into-jones-wenzl-summands.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tensor-powers-split-into-jones-wenzl-summands</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Tensor powers of a doublet split into Jones--Wenzl summands when the quantum integers are units</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps</li><li>papers/meqou-foundations/blocks/prop-oq-su2-cosemisimple-averaging</li><li>papers/meqou-foundations/blocks/prop-oq-su2-haar-bi-invariance</li><li>papers/meqou-foundations/blocks/prop-fusion-rule-semisimple</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-tensor-powers-split-into-jones-wenzl-summands</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987-twisted-su2</li><li>references/jones1983</li><li>references/wenzl1987-projections</li><li>references/kauffman-lins1994</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>temperley-lieb</li><li>jones-wenzl</li><li>comodule</li><li>clebsch-gordan</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.KaroubiTLDecomp.decompT_mult</dd>
+<dt>text</dt><dd>tensor-powers-split-into-jones-wenzl-summands.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

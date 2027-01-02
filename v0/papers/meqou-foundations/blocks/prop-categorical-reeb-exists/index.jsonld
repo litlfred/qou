@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-reeb-exists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-reeb-exists",
+  "kind": "proposition",
+  "title": "Existence of a normalised invariant one-form",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-reeb"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-reeb-exists"
+  ],
+  "cites": [
+    "references/woronowicz1989"
+  ],
+  "tags": [
+    "existence",
+    "reeb",
+    "derivation",
+    "maurer-cartan"
+  ],
+  "leanRef": "qou:InvariantConnectionForm.exists_normalised_form",
+  "text": "categorical-reeb-exists.md",
+  "leanSource": "categorical-reeb-exists.lean",
+  "provenance": "authored"
+}

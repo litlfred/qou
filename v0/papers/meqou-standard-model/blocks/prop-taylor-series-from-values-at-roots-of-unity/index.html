@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:taylor-series-from-values-at-roots-of-unity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-taylor-series-from-values-at-roots-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:taylor-series-from-values-at-roots-of-unity",
+  "kind": "proposition",
+  "title": "The Taylor series at $q = 1$ from the values at roots of unity",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-habiro-cyclotomic-series",
+    "papers/meqou-standard-model/blocks/prop-habiro-ohtsuki-expansion",
+    "papers/meqou-standard-model/blocks/prop-habiro-trefoil-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-taylor-series-from-values-at-roots-of-unity"
+  ],
+  "cites": [
+    "references/zagier2001strange",
+    "references/habiro2000",
+    "references/masbaum2003",
+    "references/hikami-lovejoy2014",
+    "references/bryson-ono-pitman-rhoades2012",
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "habiro-ring",
+    "kontsevich-zagier-series",
+    "coloured-jones-polynomial",
+    "trefoil",
+    "roots-of-unity"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.QHabiro.jet_eq_of_values",
+  "text": "taylor-series-from-values-at-roots-of-unity.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-taylor-series-from-values-at-roots-of-unity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:taylor-series-from-values-at-roots-of-unity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-taylor-series-from-values-at-roots-of-unity</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:taylor-series-from-values-at-roots-of-unity">en/meqou-standard-model/#prop:taylor-series-from-values-at-roots-of-unity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.76</span> <strong>The Taylor series at <code class="language-math math-inline">q = 1</code> from the values at roots of unity.</strong> The <code class="language-math math-inline">N</code>-dimensional Jones polynomials <code class="language-math math-inline">J_N</code> of a knot are a sequence of polynomials, one for each <code class="language-math math-inline">N</code>. An element of <a href="../../../../../en/meqou-standard-model/#prop:habiro-cyclotomic-series">the Habiro ring</a> is one object, which has a value at every root of unity and a Taylor series at <code class="language-math math-inline">q = 1</code>. Suppose that its value at the primitive <code class="language-math math-inline">N</code>-th roots of unity is the value of <code class="language-math math-inline">J_N</code>, for every <code class="language-math math-inline">N</code>. Then its Taylor series is that of <code class="language-math math-inline">J_N</code> "at <code class="language-math math-inline">N = 0</code>". This sounds strange, as there is no colour <code class="language-math math-inline">N = 0</code>. But the Taylor coefficients of <code class="language-math math-inline">J_N</code> are polynomials in <code class="language-math math-inline">N</code>, so we can put <code class="language-math math-inline">N = 0</code> there. The reason is a congruence: for a prime <code class="language-math math-inline">p</code>, the numbers <code class="language-math math-inline">N = p, p^2, p^3, \dots</code> come near to <code class="language-math math-inline">0</code> in the sense of divisibility by <code class="language-math math-inline">p</code>.</p>
+<p><em>Notation.</em> Let <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> be <a href="../../../../../en/meqou-standard-model/#prop:habiro-cyclotomic-series">the Habiro ring</a> and <code class="language-math math-inline">(q;q)_n = \prod_{k=1}^{n} (1 - q^k)</code>. An element <code class="language-math math-inline">x</code> has a class <code class="language-math math-inline">x_N</code> in <code class="language-math math-inline">\mathbb{Z}[q] / ((q;q)_N)</code> for every <code class="language-math math-inline">N</code>. If <code class="language-math math-inline">z</code> is an element of a commutative ring with <code class="language-math math-inline">z^N = 1</code>, <code class="language-math math-inline">N \ge 1</code>, then <code class="language-math math-inline">x(z)</code> is the value of <code class="language-math math-inline">x_N</code> at <code class="language-math math-inline">q = z</code>. This is well defined, because <code class="language-math math-inline">(q;q)_N</code> has the factor <code class="language-math math-inline">1 - q^N</code>. It does not depend on <code class="language-math math-inline">N</code>: if also <code class="language-math math-inline">z^M = 1</code> and <code class="language-math math-inline">M \ge N</code>, then <code class="language-math math-inline">x_M</code> and <code class="language-math math-inline">x_N</code> agree modulo <code class="language-math math-inline">(q;q)_N</code>. With <code class="language-math math-inline">q = 1 + h</code>, the polynomial <code class="language-math math-inline">(q;q)_N</code> is divisible by <code class="language-math math-inline">h^N</code>. So <code class="language-math math-inline">x</code> has a <em>Taylor series</em> <code class="language-math math-inline">T(x) \in \mathbb{Z}[[h]]</code>: its coefficients up to <code class="language-math math-inline">h^{N-1}</code> are those of any polynomial in the class <code class="language-math math-inline">x_N</code>. This is the map <code class="language-math math-inline">\Omega</code> of <a href="../../../../../en/meqou-standard-model/#prop:habiro-ohtsuki-expansion">the page on the Ohtsuki expansion</a>.</p>
+<ol>
+<li>
+<p><em>Let <code class="language-math math-inline">x \in \widehat{\mathbb{Z}[q]}</code> and <code class="language-math math-inline">e \in \mathbb{Z}</code>. For every <code class="language-math math-inline">N \ge 1</code> let <code class="language-math math-inline">J_N \in \mathbb{Z}[q, q^{-1}]</code>, such that</em></p>
+<ul>
+<li><em><code class="language-math math-inline">\zeta^e\, x(\zeta) = J_N(\zeta)</code> for every primitive <code class="language-math math-inline">N</code>-th root of unity <code class="language-math math-inline">\zeta \in \mathbb{C}</code>;</em></li>
+<li><em>for every <code class="language-math math-inline">j \ge 0</code> there is a polynomial <code class="language-math math-inline">c_j \in \mathbb{Q}[t]</code> such that the coefficient of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">J_N(1 + h)</code> is <code class="language-math math-inline">c_j(N)</code>, for every <code class="language-math math-inline">N \ge 1</code>.</em></li>
+</ul>
+<p><em>Then the coefficient of <code class="language-math math-inline">h^j</code> in <code class="language-math math-inline">(1 + h)^e\, T(x)</code> is <code class="language-math math-inline">c_j(0)</code>, for every <code class="language-math math-inline">j</code>.</em></p>
+</li>
+<li>
+<p><em>Let <code class="language-math math-inline">F = \sum_{n \ge 0} (q;q)_n</code> be the series of Kontsevich and Zagier, and let <code class="language-math math-inline">J_N</code> be <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:torus-knot-n-dim-jones">the <code class="language-math math-inline">N</code>-dimensional Jones polynomial of the trefoil knot <code class="language-math math-inline">T(2, 3)</code></a>, with the value <code class="language-math math-inline">1</code> for the unknot. For every <code class="language-math math-inline">N \ge 1</code> and every element <code class="language-math math-inline">z</code> of a commutative ring with <code class="language-math math-inline">z^N = 1</code>,</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  z\, F(z) = J_N(z) .</code></pre>
+<ol start="3">
+<li><em>The pair <code class="language-math math-inline">x = F</code>, <code class="language-math math-inline">e = 1</code> with these <code class="language-math math-inline">J_N</code> satisfies the conditions of item 1. It follows that</em></li>
+</ol>
+<pre><code class="language-math math-display">  q \sum_{n \ge 0} (q;q)_n \;=\; \sum_{m \ge 0} q^{-m(m+2)}\, \bigl((q;q)_m\bigr)^2 \qquad \text{in } \widehat{\mathbb{Z}[q]} .</code></pre>
+<p><em>Example.</em> The trefoil has <code class="language-math math-inline">J_1 = 1</code>, <code class="language-math math-inline">J_2 = 1 - 3h^2 + 9h^3 - \dots</code> and <code class="language-math math-inline">J_3 = 1 - 8h^2 + 24h^3 - \dots</code>. The coefficients of <code class="language-math math-inline">h^2</code> and <code class="language-math math-inline">h^3</code> are <code class="language-math math-inline">1 - N^2</code> and <code class="language-math math-inline">3N^2 - 3</code>. At <code class="language-math math-inline">N = 0</code> they are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-3</code>, and indeed</p>
+<pre><code class="language-math math-display">  T(F) = 1 - h + 2h^2 - 5h^3 + 15h^4 - \dots , \qquad (1 + h)\, T(F) = 1 + h^2 - 3h^3 + 10h^4 - \dots</code></pre>
+<p><em>All torus knots.</em> The second condition of item 1 holds for the <code class="language-math math-inline">J_N</code> of every torus knot <code class="language-math math-inline">T(s, t)</code> with <code class="language-math math-inline">1 &#x3C; s &#x3C; t</code> coprime. So an element of the Habiro ring with the values of these <code class="language-math math-inline">J_N</code>, up to a power of <code class="language-math math-inline">q</code>, has the Taylor series that one gets at <code class="language-math math-inline">N = 0</code>. This is a step in the proof of <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:torus-knot-costin-garoufalidis-resurgence">the resurgence theorem for torus knots</a>, where the argument for item 1 is given for this case.</p>
+<p><strong>Earlier work.</strong> The series <code class="language-math math-inline">F</code> and its values at roots of unity are in Zagier's paper <span class="cite" data-keys="zagier2001strange">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zagier2001strange/">Zagier 2001</a>]</span>. The formula for <code class="language-math math-inline">J_N</code> in the proof of item 2 is known, from work of Habiro <span class="cite" data-keys="habiro2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2000/">Habiro 2000</a>]</span>, Le and Masbaum <span class="cite" data-keys="masbaum2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/masbaum2003/">Masbaum 2003</a>]</span>; see <span class="cite" data-keys="hikami-lovejoy2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hikami-lovejoy2014/">Hikami and Lovejoy 2014</a>, (1.6)]</span>. Our proof of it uses a finite form of Zagier's functional equation. Item 3 is known too. With <code class="language-math math-inline">q^{-1}</code> in place of <code class="language-math math-inline">q</code> it is the duality <code class="language-math math-inline">F(q^{-1}) = \sum_m q^{m+1} \bigl((q;q)_m\bigr)^2</code> of Bryson, Ono, Pitman and Rhoades <span class="cite" data-keys="bryson-ono-pitman-rhoades2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bryson-ono-pitman-rhoades2012/">Bryson et al. 2012</a>]</span> at roots of unity, and Hikami and Lovejoy derive it from two formulas for the trefoil <span class="cite" data-keys="hikami-lovejoy2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hikami-lovejoy2014/">Hikami and Lovejoy 2014</a>, (1.4) to (1.7)]</span>. The right side is the element on <a href="../../../../../en/meqou-standard-model/#prop:habiro-trefoil-cyclotomic-expansion">the page of the trefoil's expansion</a>. Item 1 is easy to see for a sequence <code class="language-math math-inline">J_N</code> that has an expansion like the one in the proof of item 3, where one can put <code class="language-math math-inline">N = 0</code>. We do not know a reference for the form given here. The Habiro ring is due to Habiro <span class="cite" data-keys="habiro2004cyclotomic">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2004cyclotomic/">Habiro 2004</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:taylor-series-from-values-at-roots-of-unity</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Taylor series at $q = 1$ from the values at roots of unity</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-habiro-cyclotomic-series</li><li>papers/meqou-standard-model/blocks/prop-habiro-ohtsuki-expansion</li><li>papers/meqou-standard-model/blocks/prop-habiro-trefoil-cyclotomic-expansion</li><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-taylor-series-from-values-at-roots-of-unity</dd>
+<dt>cites</dt><dd><ul><li>references/zagier2001strange</li><li>references/habiro2000</li><li>references/masbaum2003</li><li>references/hikami-lovejoy2014</li><li>references/bryson-ono-pitman-rhoades2012</li><li>references/habiro2004cyclotomic</li></ul></dd>
+<dt>tags</dt><dd><ul><li>habiro-ring</li><li>kontsevich-zagier-series</li><li>coloured-jones-polynomial</li><li>trefoil</li><li>roots-of-unity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.QHabiro.jet_eq_of_values</dd>
+<dt>text</dt><dd>taylor-series-from-values-at-roots-of-unity.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

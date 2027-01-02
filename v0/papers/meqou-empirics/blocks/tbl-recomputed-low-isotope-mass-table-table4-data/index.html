@@ -22,7 +22,7 @@
   ],
   "label": "tbl:recomputed-low-isotope-mass-table-table4-data",
   "kind": "table",
-  "title": "Summary of low-isotope Markov-trace observables at the proton-pinned aether deformation parameter $q_0$",
+  "title": "Summary of low-isotope Markov-trace evaluation paths at the proton-pinned aether deformation parameter $q_0$",
   "uses": [
     "papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table"
   ],
@@ -65,8 +65,42 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#tbl:recomputed-low-isotope-mass-table-table4-data">en/meqou-empirics/#tbl:recomputed-low-isotope-mass-table-table4-data</a>.</p>
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
-<p><strong>Table 133.</strong> <em>Summary of low-isotope Markov-trace observables at the proton-pinned aether deformation parameter <code class="language-math math-inline">q_0</code></em> <a href="../../../../../en/meqou-empirics/#tbl:recomputed-low-isotope-mass-table-table4-data" class="block-anchor" aria-label="Link to Table 133" title="Link to Table 133"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
-<p>The canonical values are rigorously evaluated via formal trace definitions.</p>
+<p><strong>Table 132.</strong> <em>Summary of low-isotope Markov-trace evaluation paths at the proton-pinned aether deformation parameter <code class="language-math math-inline">q_0</code></em> <a href="../../../../../en/meqou-empirics/#tbl:recomputed-low-isotope-mass-table-table4-data" class="block-anchor" aria-label="Link to Table 132" title="Link to Table 132"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<table>
+<thead>
+<tr>
+<th align="left">Evaluation path (<code class="language-math math-inline">p, n, D, T, {}^{3}\mathrm{He}</code>)</th>
+<th align="right">Working precision</th>
+<th align="right">Serialised floor</th>
+<th align="right">Recorded runtime (5 atoms)</th>
+<th align="left">Agreement vs canonical reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Canonical Markov-peel / Hoefsmit--Wenzl reference</td>
+<td align="right"><code class="language-math math-inline">70\text{ dps}</code></td>
+<td align="right"><code class="language-math math-inline">60\text{ dps}</code> (<code class="language-math math-inline">10^{-60}</code>)</td>
+<td align="right">precomputed baseline</td>
+<td align="left">reference path</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">q</code>-Hecke seminormal partition-sum (<code class="language-math math-inline">\sum_{\lambda \vdash 3A} y_\lambda \chi^\lambda_q</code>)</td>
+<td align="right"><code class="language-math math-inline">80\text{ dps}</code></td>
+<td align="right"><code class="language-math math-inline">60\text{ dps}</code> (<code class="language-math math-inline">10^{-60}</code>)</td>
+<td align="right"><code class="language-math math-inline">4.8\text{ s}</code></td>
+<td align="left">max rel. err. <code class="language-math math-inline">9.85 \times 10^{-49}</code> (tritium, <code class="language-math math-inline">n = 9</code>)</td>
+</tr>
+<tr>
+<td align="left">Canonical mass-table slice (<code class="language-math math-inline">A \le 3</code> projection)</td>
+<td align="right">upstream extended table</td>
+<td align="right"><code class="language-math math-inline">60\text{ dps}</code> (<code class="language-math math-inline">10^{-60}</code>)</td>
+<td align="right"><code class="language-math math-inline">7\text{ ms}</code> (projection)</td>
+<td align="left">matches canonical pipeline</td>
+</tr>
+</tbody>
+</table>
+<p>All three production paths evaluate the Borromean intra-nucleon word at <code class="language-math math-inline">z = q_0^3/(q_0^2+1)</code> on the proton-anchored <code class="language-math math-inline">q_0</code> and agree to the 60-digit serialisation floor (relative discrepancy <code class="language-math math-inline">\le 9.85 \times 10^{-49}</code> across all five light nuclides, with the seminormal characters additionally cross-checked at <code class="language-math math-inline">80\text{ dps}</code> against the closed-form hook and two-row formulas of Jing--Liu).</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -76,7 +110,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>tbl:recomputed-low-isotope-mass-table-table4-data</dd>
 <dt>kind</dt><dd>table</dd>
-<dt>title</dt><dd>Summary of low-isotope Markov-trace observables at the proton-pinned aether deformation parameter $q_0$</dd>
+<dt>title</dt><dd>Summary of low-isotope Markov-trace evaluation paths at the proton-pinned aether deformation parameter $q_0$</dd>
 <dt>uses</dt><dd>papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table</dd>
 <dt>tags</dt><dd>extracted-table</dd>
 <dt>text</dt><dd>recomputed-low-isotope-mass-table-table4-data.md</dd>

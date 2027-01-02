@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:n-v-leading-order-derivation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-n-v-leading-order-derivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:n-v-leading-order-derivation",
+  "kind": "remark",
+  "title": "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-trace-fixing-symmetric-group-action",
+    "papers/meqou-empirics/blocks/def-n-v-tower-depth-ninety",
+    "papers/meqou-empirics/blocks/ex-hadron-half-life-verification",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "n-v",
+    "electroweak",
+    "derivation",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.Observations.n_v_leading_order",
+  "text": "n-v-leading-order-derivation.md",
+  "leanSource": "n-v-leading-order-derivation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-n-v-leading-order-derivation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:n-v-leading-order-derivation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-n-v-leading-order-derivation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:n-v-leading-order-derivation">en/meqou-empirics/#rem:n-v-leading-order-derivation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.137</span> <strong>Leading-order <code class="language-math math-inline">N_v = |S_5| \cdot q_0^{90}</code> (<code class="language-math math-inline">= 120 \cdot q_0^{90}</code>).</strong> <em>This remark records a selected closed form, not a derived one.</em></p>
+<p>The electroweak number <code class="language-math math-inline">N_v = 3v/m_e</code> is compared with the closed form</p>
+<pre><code class="language-math math-display">  N_v \;=\; |S_5| \cdot q_0^{90} \;=\; 120 \cdot q_0^{90}.</code></pre>
+<p>The corresponding electroweak scale is <code class="language-math math-inline">v = 244.79 \;\mathrm{GeV}</code>, which is <code class="language-math math-inline">0.58\%</code> below <code class="language-math math-inline">v = (\sqrt{2}\,G_F)^{-1/2}</code> from the CODATA Fermi constant <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>.</p>
+<p><strong>The arithmetic.</strong> The form has two integers, the prefactor <code class="language-math math-inline">120</code> and <a href="../../../../../en/meqou-empirics/#def:n-v-tower-depth-ninety">the tower depth <code class="language-math math-inline">90</code></a>. If <code class="language-math math-inline">v = 40\,q^{90}(1 + e)\,m_e</code>, then <code class="language-math math-inline">N_v = 3v/m_e = 120\,q^{90}(1 + e)</code>, for every <code class="language-math math-inline">q</code> and every <code class="language-math math-inline">e</code>. So the relative error of <code class="language-math math-inline">N_v</code> is that of <code class="language-math math-inline">v</code>, and nothing else enters.</p>
+<p><strong>Why the fit does not support the two integers.</strong> Let <code class="language-math math-inline">q > 1</code> and let <code class="language-math math-inline">c > 0</code> be any prefactor with <code class="language-math math-inline">c \le N_v</code>. The numbers <code class="language-math math-inline">c,\, cq,\, cq^2, \dots</code> grow without bound, each by a factor <code class="language-math math-inline">q</code> over the last, so exactly one depth <code class="language-math math-inline">n</code> has</p>
+<pre><code class="language-math math-display">c\,q^n \;\le\; N_v \;&#x3C;\; c\,q^{n+1}.</code></pre>
+<p>Every prefactor therefore has a depth that comes within one factor <code class="language-math math-inline">q</code> of <code class="language-math math-inline">N_v</code>. Among many prefactors, some come much closer. A small residual for one pair of integers is not evidence for that pair.</p>
+<p><strong>Not a law in <code class="language-math math-inline">q</code>.</strong> In units of the electron mass, the muon and the proton grow without bound as <code class="language-math math-inline">q</code> comes down to <code class="language-math math-inline">1</code>, by the <a href="../../../../../en/meqou-empirics/#def:muon-lepton-relation">lepton relation</a> and the <a href="../../../../../en/meqou-standard-model/index.html#def:proton-borromean-assembly">proton relation</a>, and a form <code class="language-math math-inline">c\,q^n</code> does not. If <code class="language-math math-inline">v</code> is at least the proton mass for <code class="language-math math-inline">q</code> near <code class="language-math math-inline">1</code>, no prefactor and depth give <code class="language-math math-inline">v/m_e</code> for every <code class="language-math math-inline">q</code> (<a href="../../../../../quantum-observable-universe/lean/QOU/Observations/VevNoPowerLaw.lean"><code>no_power_law</code></a>). The closed form can hold at single values of <code class="language-math math-inline">q</code> only.</p>
+<p><strong>The two integers are choices.</strong> The depth <code class="language-math math-inline">90</code> is selected by its residual. The prefactor <code class="language-math math-inline">120</code> is read as the order of <code class="language-math math-inline">S_5</code>, the symmetry group of Bring's surface. The group <code class="language-math math-inline">S_5</code> does act on the Hecke algebra without changing the Markov trace, with <code class="language-math math-inline">120</code> as the factor of the group sum. But <a href="../../../../../en/meqou-standard-model/index.html#prop:trace-fixing-symmetric-group-action">the same holds for the other symmetric groups</a>, with their own orders, so this action does not select the number <code class="language-math math-inline">120</code>.</p>
+<p><strong>The remaining difference.</strong> The CODATA value corresponds to <code class="language-math math-inline">N_v = 120 \cdot q_0^{90.0558}</code>. No origin of the extra <code class="language-math math-inline">0.0558</code> is known.</p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/n-v-leading-order-derivation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/n-v-leading-order-derivation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:n-v-leading-order-derivation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Leading-order $N_v = |S_5| \cdot q_0^{90}$ ($= 120 \cdot q_0^{90}$)</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-trace-fixing-symmetric-group-action</li><li>papers/meqou-empirics/blocks/def-n-v-tower-depth-ninety</li><li>papers/meqou-empirics/blocks/ex-hadron-half-life-verification</li><li>papers/meqou-empirics/blocks/def-muon-lepton-relation</li><li>papers/meqou-standard-model/blocks/def-proton-borromean-assembly</li></ul></dd>
+<dt>cites</dt><dd>references/codata2022</dd>
+<dt>tags</dt><dd><ul><li>n-v</li><li>electroweak</li><li>derivation</li><li>conditional</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.n_v_leading_order</dd>
+<dt>text</dt><dd>n-v-leading-order-derivation.md</dd>
+<dt>leanSource</dt><dd>n-v-leading-order-derivation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

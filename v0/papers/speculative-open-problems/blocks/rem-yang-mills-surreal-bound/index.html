@@ -28,8 +28,8 @@
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-foundations/blocks/thm-quantum-gap-collapse",
-    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
     "papers/meqou-annexes/blocks/rem-conway-normal-form",
     "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon"
   ],
@@ -48,18 +48,57 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-yang-mills-surreal-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:yang-mills-surreal-bound</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-yang-mills-surreal-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:yang-mills-surreal-bound">en/speculative-open-problems/#rem:yang-mills-surreal-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 9.6</span> <strong>Surreal-order relabelling of the crossing-energy gap, and why it does not prove a Yang--Mills mass gap.</strong> <strong>Infinitesimal horizon expansion (not a continuum proof).</strong> Probing the conformal horizon boundary <code class="language-math math-inline">q = 1 + \varepsilon</code> for a positive infinitesimal <code class="language-math math-inline">\varepsilon \in \mathbb{R}(\varepsilon) \subset \mathbf{No}</code> <span class="cite" data-keys="conway1976">[<a href="../../../../../en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span> gives <code class="language-math math-inline">P(1 + \varepsilon) = \varepsilon^2 - \varepsilon^3 + \cdots \asymp \varepsilon^2</code> and <code class="language-math math-inline">h_{1+\varepsilon} = 2\varepsilon - \varepsilon^2 + \cdots \asymp 2\varepsilon</code>, so the two-strand quantum-pressure gap satisfies</p>
+<pre><code class="language-math math-display">  \Delta_{1+\varepsilon} \;=\; \tfrac{1}{2}(1+\varepsilon)\,h_{1+\varepsilon}\,P(1+\varepsilon) \;=\; \varepsilon^3 + \tfrac{1}{2}\varepsilon^4 - \cdots \;\asymp\; \varepsilon^3 \;>\; 0</code></pre>
+<p>in <code class="language-math math-inline">\mathbb{R}(\varepsilon)</code>, equivalently <code class="language-math math-inline">\ordw(\Delta_{1+\varepsilon}) = -3 > -\infty = \ordw(0)</code>.</p>
+<p>While this expansion reflects the genuine <code class="language-math math-inline">n \ge 2</code> quantum-pressure theorem <code class="language-math math-inline">\Delta_{q(x)} > 0</code> on every patch with <code class="language-math math-inline">q(x) > 1</code>, writing it in <code class="language-math math-inline">\mathbb{R}(\varepsilon)</code> does not solve the <code class="language-math math-inline">q \equiv 1</code> Clay Yang--Mills problem, for three independent reasons:</p>
+<ol>
+<li><strong>Departure from Clay's <code class="language-math math-inline">q \equiv 1</code> premise rather than continuum construction.</strong> Positivity of <code class="language-math math-inline">\varepsilon^3</code> in <code class="language-math math-inline">\mathbb{R}(\varepsilon)</code> holds because <code class="language-math math-inline">q = 1 + \varepsilon > 1</code> still carries nonzero infinitesimal aether quantum pressure <code class="language-math math-inline">P(1+\varepsilon) > 0</code>, whereas Clay stipulates <code class="language-math math-inline">q \equiv 1</code> (<code class="language-math math-inline">P(1) = 0</code>) on flat <code class="language-math math-inline">\mathbb{R}^4</code> across all compact simple Lie groups <code class="language-math math-inline">G</code> (<a href="../../../../../en/speculative-open-problems/#rem:ym-coamenability-and-continuum-walls">continuum bridge walls</a>).</li>
+<li><strong>Mismatch with the surreal squeeze threshold.</strong> The monomial inequality <code class="language-math math-inline">\delta^2 \varepsilon^{-1} > \varepsilon^3</code> is equivalent to <code class="language-math math-inline">|\delta| > \varepsilon^2</code>: it quantifies over standard-real <code class="language-math math-inline">\delta > 0</code> and sets a scale <code class="language-math math-inline">\varepsilon^2</code> infinitely larger than <code class="language-math math-inline">\Delta_{1+\varepsilon} \asymp \varepsilon^3</code> by a factor <code class="language-math math-inline">\varepsilon^{-1}</code>.</li>
+<li><strong>Vanishing standard part at <code class="language-math math-inline">q = 1</code>.</strong> Under the standard-part map <code class="language-math math-inline">\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}</code> sending <code class="language-math math-inline">\varepsilon \mapsto 0</code> (and even after dividing by <code class="language-math math-inline">\hbar_{1+\varepsilon}^2 \asymp \varepsilon^2</code>, where <code class="language-math math-inline">\Delta_{1+\varepsilon}/\hbar_{1+\varepsilon}^2 \asymp \varepsilon</code>), <code class="language-math math-inline">\mathrm{st}(\Delta_{1+\varepsilon}) = 0</code> and <code class="language-math math-inline">\mathrm{st}(\Delta_{1+\varepsilon}/\hbar_{1+\varepsilon}^2) = 0</code>. Extracting a nonzero translation-invariant physical mass scale <code class="language-math math-inline">\Lambda_{\mathrm{YM}} > 0</code> at <code class="language-math math-inline">q \equiv 1</code> requires four-dimensional continuum dimensional transmutation and Osterwalder--Schrader reconstruction <span class="cite" data-keys="jaffe2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jaffe2006/">Jaffe and Witten 2006</a>]</span>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:yang-mills-surreal-bound</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Surreal-order relabelling of the crossing-energy gap, and why it does not prove a Yang--Mills mass gap</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap</li><li>papers/meqou-foundations/blocks/def-reeb-epsilon</li><li>papers/meqou-foundations/blocks/def-q-from-epsilon</li><li>papers/meqou-foundations/blocks/thm-quantum-gap-collapse</li><li>papers/meqou-annexes/blocks/prop-surreal-rate-calculus</li><li>papers/meqou-annexes/blocks/lem-surreal-squeeze</li><li>papers/meqou-annexes/blocks/rem-conway-normal-form</li><li>papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap</li><li>papers/meqou-foundations/blocks/def-reeb-epsilon</li><li>papers/meqou-foundations/blocks/def-q-from-epsilon</li><li>papers/meqou-foundations/blocks/thm-quantum-gap-collapse</li><li>papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus</li><li>papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze</li><li>papers/meqou-annexes/blocks/rem-conway-normal-form</li><li>papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon</li></ul></dd>
 <dt>interprets</dt><dd>papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap</dd>
 <dt>cites</dt><dd><ul><li>references/conway1976</li><li>references/jaffe2006</li></ul></dd>
 <dt>tags</dt><dd><ul><li>surreal</li><li>yang-mills</li><li>mass-gap</li><li>heuristic</li></ul></dd>

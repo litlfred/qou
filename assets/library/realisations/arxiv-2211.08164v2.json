@@ -7,7 +7,7 @@
    "claim": "arxiv-2211.08164v2#theorem:2",
    "kind": "theorem",
    "number": "2",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -25,6 +25,34 @@
      "description": {
       "layer": "L2",
       "text": "**Reyes-Carocca, Theorem 2** (named hypothesis). For every compact Riemann surface of genus\n`g > 2`: `Aut(X)` is transitive on the Weierstrass points and they are simple iff `g = 4` and\n`X ≅` Bring's curve, or `g = 3` and `X ≅ 𝒞_t` for an admissible `t ≠ 0, 3`."
+     },
+     "usedBy": [
+      {
+       "label": "ex:chi-minus-six-derivation",
+       "title": "$\\\\chi_{\\\\mathrm{eu}}(M_0) = -6$: the derivation chain",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/brings-surface/chi-minus-six-chain.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#ex:chi-minus-six-derivation"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "CompactSurface.reyesCaroccaThm2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CompactSurface/ReyesCaroccaTheorem.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem/CompactSurface.reyesCaroccaThm2",
+     "description": {
+      "layer": "L2",
+      "text": "**Reyes-Carocca 2022, Theorem 2**, corrected at `t = 3`."
      },
      "usedBy": [
       {
@@ -67,7 +95,7 @@
    {
     "claim": "arxiv-2211.08164v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "6-7",
     "block": "thm-sec-003-01",
@@ -76,12 +104,17 @@
       "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2"
+     },
+     {
+      "name": "CompactSurface.reyesCaroccaThm2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem/CompactSurface.reyesCaroccaThm2"
      }
     ]
    }
   ],
   "tally": {
-   "stated": 1
+   "proved": 1
   },
   "notListed": {
    "remark": 1
@@ -92,22 +125,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     }
    ]
   }

@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/beilinson1985",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Higher regulators and values of L-functions",
+  "dcterms:creator": [
+    "Beilinson, A. A."
+  ],
+  "dcterms:issued": "1985",
+  "dcterms:isPartOf": "Journal of Soviet Mathematics",
+  "bibo:volume": "30",
+  "bibo:pages": "2036-2070",
+  "bibo:doi": "10.1007/BF02105861",
+  "dcterms:identifier": "https://doi.org/10.1007/BF02105861"
+}

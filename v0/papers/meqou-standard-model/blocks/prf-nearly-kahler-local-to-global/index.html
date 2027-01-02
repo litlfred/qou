@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nearly-kahler-local-to-global</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nearly-kahler-local-to-global",
+  "kind": "proof",
+  "title": "Proof: From infinitesimal automorphisms to a finite covering",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra",
+  "text": "nearly-kahler-local-to-global-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nearly-kahler-local-to-global</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:nearly-kahler-local-to-global">en/meqou-standard-model/#prf:nearly-kahler-local-to-global</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>From infinitesimal automorphisms to a finite covering.</strong> <strong>Item 1.</strong> The Levi-Civita connection gives a basis of the tangent space at each point of <code class="language-math math-inline">\mathcal{F}</code>, and local automorphisms preserve it. So the derivative of an invariant function along this basis is an invariant function, and the coefficients of the brackets of these vector fields are invariant functions.</p>
+<p>The dimension of the space of the vectors that annihilate the invariant functions is the same at all frames: a local automorphism moves <code class="language-math math-inline">(y, A)</code> to a frame over <code class="language-math math-inline">x</code>, and a change of the basis of <code class="language-math math-inline">T_x X</code> moves that one to <code class="language-math math-inline">(x, 1)</code>; the change maps invariant functions to invariant functions. So near <code class="language-math math-inline">(x, 1)</code> the common level set of the invariant functions is a submanifold <code class="language-math math-inline">\mathcal{L}</code>, with these spaces as tangent spaces. Hence <code class="language-math math-inline">\mathfrak{a}_x</code> is closed under the bracket that the structure coefficients give. The formula in the statement is this bracket; it is the negative of the bracket of vector fields, as usual for an action from the left. As the structure coefficients are invariant functions, they are constant on <code class="language-math math-inline">\mathcal{L}</code>, and this gives the Jacobi identity.</p>
+<p>To see that the projection to <code class="language-math math-inline">T_x X</code> is onto, let <code class="language-math math-inline">y</code> be near <code class="language-math math-inline">x</code>. An automorphism that carries <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code> carries <code class="language-math math-inline">(x, 1)</code> to a frame over <code class="language-math math-inline">y</code> with the same invariants. The length of a vector of the frame is an invariant function, so the frames over points near <code class="language-math math-inline">x</code> with the invariants of <code class="language-math math-inline">(x, 1)</code> are bounded. Let <code class="language-math math-inline">y \to x</code>. A subsequence of these frames <code class="language-math math-inline">(y, A_y)</code> converges to a frame <code class="language-math math-inline">(x, A)</code>, and it has the same invariants. A change of the basis of <code class="language-math math-inline">T_x X</code> maps invariant functions to invariant functions. So the frames <code class="language-math math-inline">(y, A_y A^{-1})</code> also have the invariants of <code class="language-math math-inline">(x, 1)</code>, and they converge to <code class="language-math math-inline">(x, 1)</code>. Hence they lie in <code class="language-math math-inline">\mathcal{L}</code>. So the projection <code class="language-math math-inline">\mathcal{L} \to X</code> covers a neighbourhood of <code class="language-math math-inline">x</code>. Its rank is constant, so its derivative at <code class="language-math math-inline">(x, 1)</code> is onto.</p>
+<p><strong>Item 2.</strong> The elements of <code class="language-math math-inline">\mathfrak{h}</code> have the form <code class="language-math math-inline">(0, B)</code>, where <code class="language-math math-inline">B</code> is skew and commutes with <code class="language-math math-inline">J_x</code>. Let <code class="language-math math-inline">a \in \mathfrak{h}</code>, <code class="language-math math-inline">a \ne 0</code>. The trace of <code class="language-math math-inline">(\mathrm{ad}\, a)^2</code> is the sum of the traces on <code class="language-math math-inline">\mathfrak{h}</code> and on <code class="language-math math-inline">T_x X</code>. Both are traces of squares of skew maps, for the form <code class="language-math math-inline">-\mathrm{tr}(B B')</code> on <code class="language-math math-inline">\mathfrak{h}</code> and for <code class="language-math math-inline">g_x</code>. So the trace is negative. The Killing form of <code class="language-math math-inline">\mathfrak{g}</code> is therefore negative on <code class="language-math math-inline">\mathfrak{h}</code>, and the orthogonal complement <code class="language-math math-inline">\mathfrak{m}</code> of <code class="language-math math-inline">\mathfrak{h}</code> for the Killing form is a complement with <code class="language-math math-inline">[\mathfrak{h}, \mathfrak{m}] \subseteq \mathfrak{m}</code>. This step replaces the average over a compact isotropy group. The value and the derivative of each element, with Koszul's formula, give the connection <code class="language-math math-inline">\Lambda</code> on <code class="language-math math-inline">\mathfrak{m}</code> and <code class="language-math math-inline">P = \nabla J</code> at <code class="language-math math-inline">x</code>. By homogeneity <code class="language-math math-inline">\nabla J \ne 0</code> at <code class="language-math math-inline">x</code>. So we have a nearly Kähler pair.</p>
+<p><strong>Item 3.</strong> <em>A local homothety.</em> The Lie algebra <code class="language-math math-inline">\mathfrak{l}</code> has an injective representation of finite dimension by the theorem of Ado. So there is a group of matrices with this Lie algebra, at least near the unit element, and its Maurer–Cartan form has values in <code class="language-math math-inline">\mathfrak{l}</code>. We map it to <code class="language-math math-inline">\mathfrak{a}_o</code> and to <code class="language-math math-inline">\mathfrak{a}_x</code>. The structure equations are the same as for the frames of <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">X</code>. By the theorem of Frobenius there are maps of a neighbourhood of the unit element to the frames of <code class="language-math math-inline">Y</code> and of <code class="language-math math-inline">X</code> with these forms. The first one covers a neighbourhood of <code class="language-math math-inline">o</code>. The second one is constant where the first one does not change the base point, because <code class="language-math math-inline">U</code> maps <code class="language-math math-inline">0</code> to <code class="language-math math-inline">0</code>. So we get a map <code class="language-math math-inline">f_0</code> from a neighbourhood of <code class="language-math math-inline">o</code> to <code class="language-math math-inline">X</code>, whose derivative at <code class="language-math math-inline">o</code> is <code class="language-math math-inline">U</code>. In the frames its derivative is <code class="language-math math-inline">U</code> everywhere. So <code class="language-math math-inline">f_0</code> is a homothety with the scale <code class="language-math math-inline">c</code> and the given sign.</p>
+<p><em>Extension over <code class="language-math math-inline">Y</code>.</em> The same construction can start from any frame over <code class="language-math math-inline">x</code> that has the invariants of <code class="language-math math-inline">(x, 1)</code>. These frames form a compact set. Two homotheties <code class="language-math math-inline">f</code> near <code class="language-math math-inline">y</code> with <code class="language-math math-inline">f(y) = x</code>, the scale <code class="language-math math-inline">c</code> and the given sign differ by a local automorphism of <code class="language-math math-inline">X</code> that fixes <code class="language-math math-inline">x</code>. So each of them belongs to a frame over <code class="language-math math-inline">x</code> with the invariants of <code class="language-math math-inline">(x, 1)</code>. Hence there is one neighbourhood <code class="language-math math-inline">V</code> of <code class="language-math math-inline">o</code>, such that the germ of each homothety <code class="language-math math-inline">f</code> with the scale <code class="language-math math-inline">c</code> and the given sign, at each point <code class="language-math math-inline">y \in V</code> with <code class="language-math math-inline">f(y) = x</code>, extends to <code class="language-math math-inline">V</code>. By homogeneity of <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">X</code> each point of <code class="language-math math-inline">Y</code> has such a neighbourhood. An isometry that is known near one point is known on a connected set, so the extensions are unique. As <code class="language-math math-inline">Y</code> is simply connected, <code class="language-math math-inline">f_0</code> extends to a map <code class="language-math math-inline">p : Y \to X</code> that is a homothety near each point.</p>
+<p><em>The covering.</em> The map <code class="language-math math-inline">p</code> is open, and <code class="language-math math-inline">Y</code> is compact, so <code class="language-math math-inline">p(Y)</code> is open and closed. As <code class="language-math math-inline">X</code> is connected and Hausdorff, <code class="language-math math-inline">p</code> is onto and is a covering map with finite fibres. As <code class="language-math math-inline">Y</code> is simply connected, the group of the maps <code class="language-math math-inline">f : Y \to Y</code> with <code class="language-math math-inline">p \circ f = p</code> is finite, and it acts transitively on each fibre. Each <code class="language-math math-inline">f</code> is an automorphism of <code class="language-math math-inline">Y</code>, because <code class="language-math math-inline">p</code> is a homothety near each point, with one scale and one sign.</p>
+<p><strong>Item 4.</strong> By item 2 both algebras are nearly Kähler pairs. By <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">item 3 of the algebraic page</a> there is an isomorphism <code class="language-math math-inline">\mathfrak{a}_o \to \mathfrak{a}_x</code> that induces a complex linear homothety <code class="language-math math-inline">U</code>. We apply item 3 with <code class="language-math math-inline">\mathfrak{l} = \mathfrak{a}_o</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nearly-kahler-local-to-global</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: From infinitesimal automorphisms to a finite covering</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global</dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra</dd>
+<dt>text</dt><dd>nearly-kahler-local-to-global-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

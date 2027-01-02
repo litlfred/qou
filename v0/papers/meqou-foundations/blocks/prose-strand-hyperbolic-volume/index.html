@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:strand-hyperbolic-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-strand-hyperbolic-volume",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:strand-hyperbolic-volume",
+  "kind": "prose",
+  "title": "Where the hyperbolic volume comes from",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
+    "papers/meqou-foundations/blocks/prop-koszul-dirac",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/vanderveen2008"
+  ],
+  "text": "strand-hyperbolic-volume.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prose-strand-hyperbolic-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:strand-hyperbolic-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prose-strand-hyperbolic-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prose:strand-hyperbolic-volume">en/meqou-foundations/#prose:strand-hyperbolic-volume</a>.</p>
+<section class="fa-node-text">
+<p>The volume form is a map and the size <code class="language-math math-inline">[k]</code> is an element of the ring. The hyperbolic volume of a knot complement is a third thing, and no single strand has one. It arises in four steps. The first and the third are algebra. The second is algebra at every level <code class="language-math math-inline">N</code>, and only the growth with <code class="language-math math-inline">N</code> is a limit. The last is geometry.</p>
+<p><strong>1. A row of exterior states is a product.</strong> Leave out the scale and add up the sizes of <code class="language-math math-inline">\Lambda^i Y</code> with signs and a variable <code class="language-math math-inline">t</code>. The result is</p>
+<pre><code class="language-math math-display">  \sum_{i=0}^{k} (-t)^i \begin{bmatrix} k \\ i \end{bmatrix} = \prod_{j=0}^{k-1} \bigl(1 - t\, q^{\,k-1-2j}\bigr) .</code></pre>
+<p>This is the <code class="language-math math-inline">q</code>-binomial theorem. The series of the symmetric powers is the inverse of this product, as the <a href="../../../../../en/meqou-foundations/#prop:koszul-dirac">Koszul pair</a> predicts. For a fixed degree <code class="language-math math-inline">k</code> the product is finite, and no dilogarithm appears. If the degree grows, and the weights are taken to be <code class="language-math math-inline">1, q, q^2, \dots</code>, the symmetric series becomes <code class="language-math math-inline">\prod_{j \ge 0} (1 - q^{j} t)^{-1}</code>, which is the quantum dilogarithm. The classical dilogarithm <code class="language-math math-inline">\sum_m t^m / m^2</code> is what remains of its logarithm at <code class="language-math math-inline">q = 1</code>, after multiplication by <code class="language-math math-inline">1 - q</code>. This is a statement about the coefficients, and no limit is needed.</p>
+<p><strong>2. Many colours.</strong> A colour of a strand is an irreducible object built from its copies. For a strand of degree <code class="language-math math-inline">k</code> it has one number for each of the bound states <code class="language-math math-inline">\Lambda^1 Y, \dots, \Lambda^{k-1} Y</code>. So a strand of degree two has one colour for each number of states <code class="language-math math-inline">N</code>, the symmetric power <code class="language-math math-inline">S^{N-1} Y</code>. Close the figure-eight knot with this colour. With <code class="language-math math-inline">\{m\} = v^m - v^{-m}</code> and <code class="language-math math-inline">q = v^2</code>, the normalised value is</p>
+<pre><code class="language-math math-display">  \sum_{n \ge 0}\, \prod_{j=1}^{n} \{N - j\}\{N + j\} .</code></pre>
+<p>Each factor comes from the exterior states of <code class="language-math math-inline">Y</code> itself. When <code class="language-math math-inline">Y</code> is linked with the colour, its loop has the value <code class="language-math math-inline">v^{N} + v^{-N}</code>, and the row of its exterior states is <code class="language-math math-inline">\chi(x) = 1 - x\,(v^{N} + v^{-N}) + x^2</code>. Then</p>
+<pre><code class="language-math math-display">  \chi(v^j)\, \chi(-v^j) = -v^{2j}\, \{N - j\}\{N + j\} .</code></pre>
+<p>This product is forced. Since <code class="language-math math-inline">\chi(x) = (1 - x\, v^{N})(1 - x\, v^{-N})</code>, the row at <code class="language-math math-inline">x = v^j</code> is zero on the colour with <code class="language-math math-inline">j</code> states, and the product over <code class="language-math math-inline">j \le n</code> is the only monic polynomial of degree <code class="language-math math-inline">n</code> in <code class="language-math math-inline">v^{2N} + v^{-2N}</code> that is zero on the colours with <code class="language-math math-inline">1, \dots, n</code> states, if the differences of these values are units.</p>
+<p><a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:knot-habiro-cyclotomic-expansion">Every knot has a value of this form</a>, <code class="language-math math-inline">\sum_n a_n \prod_{j \le n} \{N - j\}\{N + j\}</code> with unique coefficients <code class="language-math math-inline">a_n</code>. So the products belong to the strand, and the knot enters only through the <code class="language-math math-inline">a_n</code>. For the figure-eight knot all <code class="language-math math-inline">a_n</code> are <code class="language-math math-inline">1</code>. If <code class="language-math math-inline">q</code> is an <code class="language-math math-inline">N</code>-th root of unity <code class="language-math math-inline">\zeta</code>, the value of the figure-eight knot becomes Kashaev's sum <code class="language-math math-inline">\sum_n \prod_{j \le n} (1 - \zeta^j)(1 - \zeta^{-j})</code>. Kashaev's conjecture says that for a hyperbolic knot the growth rate of these values is the hyperbolic volume. It is <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:figure-eight-borromean-volume-conjecture">a theorem for the figure-eight knot and the Borromean rings</a>, <a href="../../../../../en/meqou-standard-model/index.html#thm:volume-conjecture-five-two">for the knot <code class="language-math math-inline">5_2</code></a> and for the Whitehead link <span class="cite" data-keys="vanderveen2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vanderveen2008/">van der Veen 2008</a>]</span>, and <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:torus-knot-kashaev-volume-zero">for torus knots the rate is zero</a>. For hyperbolic knots in general it is open.</p>
+<p><strong>3. The saddle.</strong> Ask where two neighbouring terms of the sum agree to leading order. For the figure-eight knot <a href="../../../../../en/meqou-foundations/#prop:pre-archimedean-figure-eight-bloch-class">this is the equation <code class="language-math math-inline">(1 - X)(1 - X^{-1}) = 1</code></a>, which is the same as <code class="language-math math-inline">X^2 - X + 1 = 0</code>. A solution is a shape: a unit <code class="language-math math-inline">X</code> for which <code class="language-math math-inline">1 - X</code> is also a unit. This makes sense over any commutative ring. The equations of a gluing say that certain products of integer powers of the shapes <code class="language-math math-inline">X</code> and of <code class="language-math math-inline">1 - X</code> are <code class="language-math math-inline">1</code>, so they are a homomorphism from the group of equations to the group of exponents, and no matrix has to be chosen. The shapes give a class in the Bloch group. For the figure-eight knot it is <code class="language-math math-inline">2[X]</code>.</p>
+<p><strong>4. Geometry.</strong> Over the complex numbers, suppose that the complement of the knot has a complete hyperbolic structure in which the tetrahedra of the gluing are ideal. For the figure-eight knot, <a href="../../../../../en/meqou-geometry-and-mass/index.html#cor:figure-eight-bloch-class">completeness forces the equations along the edges and at the cusp</a>. So both shapes are <code class="language-math math-inline">e^{i\pi/3}</code>, and the hyperbolic volume is the value of the Bloch class under the Bloch–Wigner function.</p>
+<p><strong>Meaning.</strong> The factors come from the strand. Three things do not: the coefficients <code class="language-math math-inline">a_n</code> of the knot, the growth with many colours, and the choice of a solution of the saddle equation. For this reason the mass of a closed braid and its hyperbolic volume are different readings of the braid. A line gives only phases, so a charge alone has no hyperbolic volume.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/strand-hyperbolic-volume.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/strand-hyperbolic-volume.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:strand-hyperbolic-volume</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Where the hyperbolic volume comes from</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-strand-dimension-duality</li><li>papers/meqou-foundations/blocks/prop-koszul-dirac</li><li>papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class</li></ul></dd>
+<dt>cites</dt><dd>references/vanderveen2008</dd>
+<dt>text</dt><dd>strand-hyperbolic-volume.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

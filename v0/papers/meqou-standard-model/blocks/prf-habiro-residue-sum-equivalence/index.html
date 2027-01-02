@@ -69,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof:</span> <strong>the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> The two constructions agree because they are two ways of writing out one rational
 function. The Markov trace of a fixed braid word is an element of <code class="language-math math-inline">\mathbb{Q}(u)</code>,
-<code class="language-math math-inline">u = q^{1/2}</code>, with a known integer denominator. The Habiro side expands its numerator in
+with <code class="language-math math-inline">u^2 = q</code>, and a known integer denominator. The Habiro side expands its numerator in
 the cyclotomic basis <code class="language-math math-inline">(u;u)_m</code>; the residue side splits the same function into its
 polynomial part and its principal parts. Both are exact identities of integer polynomials
 after clearing the denominator, so they remain equal after evaluation at any <code class="language-math math-inline">u_0</code> at
@@ -99,7 +99,7 @@ this finite sum is also the cyclotomic expansion of the image of <code class="la
 substituting Step 2 gives the Habiro value. Substituting the decomposition
 <code class="language-math math-inline">\widetilde N = P\,u^{e} C + A\,C + B\,u^{e}</code> instead gives
 <code class="language-math math-inline">f_w = P + A\,u^{-e} + B\,C^{-1}</code>, the residue value. Both are identities in any commutative
-ring where <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^4+1</code> are units, hence at the real number <code class="language-math math-inline">u_0 = q_0^{1/2} > 0</code>, where
+ring where <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^4+1</code> are units, hence at the real number <code class="language-math math-inline">u_0 > 0</code> with <code class="language-math math-inline">u_0^2 = q_0</code>, where
 <code class="language-math math-inline">u_0^4 + 1 > 0</code>:</p>
 <pre><code class="language-math math-display">  \frac{\sum_m a_m(u_0)\,(u_0;u_0)_m}{D(u_0)}
   \;=\; f_w(u_0) \;=\;

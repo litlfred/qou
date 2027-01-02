@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gain-for-neutral-bonds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-gain-for-neutral-bonds",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gain-for-neutral-bonds",
+  "kind": "proof",
+  "title": "Counting each bond from both ends",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondPairsStrands.one_bond_each",
+  "text": "gain-for-neutral-bonds-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-gain-for-neutral-bonds/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gain-for-neutral-bonds</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-gain-for-neutral-bonds</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:gain-for-neutral-bonds">en/meqou-standard-model/#prf:gain-for-neutral-bonds</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Counting each bond from both ends.</strong> A crossing is paid for by what it joins. A swap uses one crossing for two strands, a longer loop uses fewer strands per crossing, and a loop of three makes more bonds per crossing than swaps do. So what the gain is counted on decides which exchange is cheapest. For the bond operator the reason is different: a strand cannot be in two pairs of isospin <code class="language-math math-inline">0</code> at once, so its second bond is worth less than its first.</p>
+<p><em>Item 1.</em> Let <code class="language-math math-inline">m</code> strands move, and let <code class="language-math math-inline">\ell \le m</code> of them change their nucleon. <a href="../../../../../en/meqou-standard-model/#prop:neutral-bonds-least-action">The cost is at least <code class="language-math math-inline">m/2</code></a>, so cost minus gain is at least <code class="language-math math-inline">(m - b\ell)/2</code>. If <code class="language-math math-inline">b \le 1</code> this is at least <code class="language-math math-inline">0</code>, because <code class="language-math math-inline">\ell \le m</code> and <code class="language-math math-inline">\ell \ge 0</code>. If <code class="language-math math-inline">b > 1</code>, then <code class="language-math math-inline">\ell \le m</code> gives at least <code class="language-math math-inline">(1-b)m/2</code>, and since <code class="language-math math-inline">1 - b</code> is negative this is least when all <code class="language-math math-inline">n</code> strands move. Equality needs equality at each step: the cost is <code class="language-math math-inline">m/2</code>, so the exchange is made of swaps, and <code class="language-math math-inline">\ell = n</code>, so every strand changes its nucleon. Conversely such an exchange has cost <code class="language-math math-inline">n/2</code> and gain <code class="language-math math-inline">bn/2</code>. Swaps make every bond neutral and leave at most one bond for each strand of a nucleon, as shown there.</p>
+<p><em>Item 2.</em> A swap serves one bond at most, so an exchange made of swaps has at least as many crossings as bonds. If it has <code class="language-math math-inline">B</code> bonds, its cost minus gain is at least <code class="language-math math-inline">(1 - c)B</code>, and <code class="language-math math-inline">0 \le B \le 3</code> on three nucleons. If <code class="language-math math-inline">c \le 1</code> this is not negative, while the loop gains. If <code class="language-math math-inline">c > 1</code> it is at least <code class="language-math math-inline">3 - 3c</code>, which is more than <code class="language-math math-inline">2 - 3c</code>. The loop wins because its three strands make three bonds with two crossings: closing the loop is free. Each of its bonds carries one strand one way and none back, and <code class="language-math math-inline">1</code> is not a multiple of three.</p>
+<p><em>Item 3.</em> The cost is the number of moved strands minus the number of loops. If a strand moves there is at least one loop, so the cost is at most <code class="language-math math-inline">n - 1</code>, and it is <code class="language-math math-inline">0 \le n - 1</code> if none moves. On the circle of seven nucleons the strand <code class="language-math math-inline">j = 1, 2, 3</code> of the nucleon <code class="language-math math-inline">x</code> goes to the nucleon <code class="language-math math-inline">x + j</code>. This gives three loops of seven strands, which all pass through nucleon <code class="language-math math-inline">0</code>. Permute the three strands that arrive there cyclically. The three loops become one of <code class="language-math math-inline">21</code> strands, with cost <code class="language-math math-inline">20</code>, and the number of strands between any two nucleons does not change. Each nucleon sends one strand to three others and receives one from the remaining three.</p>
+<p><em>Item 4.</em> Let <code class="language-math math-inline">J</code> be the sum of the exchanges <code class="language-math math-inline">P_{st}</code> over the <code class="language-math math-inline">n</code> partners <code class="language-math math-inline">t</code> of <code class="language-math math-inline">s</code>. Three two-state strands cannot be antisymmetric, since two of them have the same state. So on any three strands the sum of the two cyclic permutations is the sum of the three exchanges minus <code class="language-math math-inline">1</code>. Used in <code class="language-math math-inline">J^2</code>, for every two partners of <code class="language-math math-inline">s</code>, this gives</p>
+<pre><code class="language-math math-display">  2(n+1)\,\langle\psi, (J + 1)\psi\rangle = 2\,\lVert (J+1)\psi \rVert^2 + \sum_{t, t'} \langle \psi, e_{tt'}\,\psi\rangle .</code></pre>
+<p>Every term on the right is nonnegative, because <code class="language-math math-inline">2\langle\psi, e_{tt'}\psi\rangle = \lVert \psi - P_{tt'}\psi\rVert^2</code>. So <code class="language-math math-inline">J \ge -1</code> in every state. The sum of the <code class="language-math math-inline">n</code> bonds is <code class="language-math math-inline">n - J</code>, which is at most <code class="language-math math-inline">n + 1</code>.</p>
+<p><em>Item 5.</em> Count every pair from both of its ends. Twice the energy is then a sum over the strands. A strand in <code class="language-math math-inline">n \ge 1</code> pairs contributes at least <code class="language-math math-inline">kn - g(n+1) = (k - 2g) + (k-g)(n-1)</code>, in units of <code class="language-math math-inline">\langle\psi,\psi\rangle</code>, by item 4 multiplied by <code class="language-math math-inline">g \ge 0</code>. This is at least <code class="language-math math-inline">k - 2g</code> because <code class="language-math math-inline">k \ge g</code>, and a strand in no pair contributes <code class="language-math math-inline">0 \ge k - 2g</code>. That is the bound. If <code class="language-math math-inline">g &#x3C; k &#x3C; 2g</code>, equality fails for <code class="language-math math-inline">n = 0</code> and for <code class="language-math math-inline">n \ge 2</code>, so <code class="language-math math-inline">n = 1</code> for every strand. In a complete pairing each strand has <code class="language-math math-inline">n = 1</code> and its bond has the full value <code class="language-math math-inline">2</code>, so each contributes <code class="language-math math-inline">k - 2g</code>.</p>
+<p><em>Item 6.</em> Add the two states that pair neighbours on the ring, with signs so that they support each other. A finite check over the <code class="language-math math-inline">16</code> configurations gives <code class="language-math math-inline">\langle\psi,\psi\rangle = 12</code> and total value <code class="language-math math-inline">72</code> for the four bonds, which is <code class="language-math math-inline">6\,\langle\psi,\psi\rangle</code>. So the energy is <code class="language-math math-inline">4k - 6g</code> in units of <code class="language-math math-inline">\langle\psi,\psi\rangle</code>. The bound is <code class="language-math math-inline">2k - 4g</code>, and <code class="language-math math-inline">4k - 6g &#x3C; 2k - 4g</code> exactly when <code class="language-math math-inline">k &#x3C; g</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/gain-for-neutral-bonds-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/gain-for-neutral-bonds-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gain-for-neutral-bonds</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Counting each bond from both ends</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-gain-for-neutral-bonds</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BondPairsStrands.one_bond_each</dd>
+<dt>text</dt><dd>gain-for-neutral-bonds-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

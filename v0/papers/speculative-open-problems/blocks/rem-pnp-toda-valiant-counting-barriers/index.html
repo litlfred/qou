@@ -26,7 +26,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split",
     "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
-    "papers/meqou-standard-model/blocks/prop-skein-transseries-grade-and-counting-decision-barrier"
+    "papers/meqou-geometry-and-mass/blocks/prop-skein-transseries-counting-barrier"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
   "cites": [
@@ -46,18 +46,54 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-pnp-toda-valiant-counting-barriers/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:pnp-toda-valiant-counting-barriers</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-pnp-toda-valiant-counting-barriers</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:pnp-toda-valiant-counting-barriers">en/speculative-open-problems/#rem:pnp-toda-valiant-counting-barriers</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 3.5</span> <strong>Logical independence from Toda's theorem, Valiant's bipartite-matching counterexample, and Temperley--Lieb Schur drop.</strong> Three barrier results (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:skein-transseries-counting-barrier">skein transseries grade and counting--decision barrier</a>) explain why <code class="language-math math-inline">\#\mathrm{P}</code>-hardness of exact skein-trace evaluation <span class="cite" data-keys="jaeger1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jaeger1990/">Jaeger et al. 1990</a>]</span> and Geometric Complexity Theory multiplicity comparisons <span class="cite" data-keys="burgisser2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/burgisser2019/">Bürgisser et al. 2019</a>]</span> do not automatically yield a decision-class separation:</p>
+<ol>
+<li><strong>Independence from Toda's inclusion.</strong> The classical containment <code class="language-math math-inline">\mathrm{NP} \subseteq \mathrm{P}^{\#\mathrm{P}}</code> yields the implication <code class="language-math math-inline">\mathrm{FP} = \#\mathrm{P} \Rightarrow \mathrm{P} = \mathrm{NP}</code>, equivalently <code class="language-math math-inline">\mathrm{P} \neq \mathrm{NP} \Rightarrow \mathrm{FP} \neq \#\mathrm{P}</code>. Every skein-trace separation route requires the <em>converse</em> transfer (<code class="language-math math-inline">\mathrm{FP} \neq \#\mathrm{P} \Rightarrow \mathrm{P} \neq \mathrm{NP}</code>). In propositional model theory, an explicit counter-model with <code class="language-math math-inline">\mathrm{FP} \neq \#\mathrm{P}</code> and <code class="language-math math-inline">\mathrm{P} = \mathrm{NP}</code> satisfies Toda's implication while falsifying counting-to-decision transfer, proving that trace faithfulness is logically independent of Toda's theorem.</li>
+<li><strong>Refutation of generic counting-to-decision transfer.</strong> A generic transfer principle asserting that <code class="language-math math-inline">\#\mathrm{P}</code>-completeness of a witness-counting function forces <code class="language-math math-inline">\mathrm{NP}</code>-hardness of the corresponding existence predicate is false: counting perfect matchings in a bipartite graph (the <code class="language-math math-inline">0/1</code> matrix permanent) is <code class="language-math math-inline">\#\mathrm{P}</code>-complete, whereas deciding whether a perfect matching exists lies in deterministic polynomial time <code class="language-math math-inline">\mathrm{P}</code> via augmenting-path flow. Any valid transfer for skein traces would therefore have to exploit non-cancellative root-of-unity interference specific to Jones amplitudes rather than generic witness counting.</li>
+<li><strong>All-rank Temperley--Lieb Schur-multiplicity drop.</strong> At the representation-theoretic level, passing from the full Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> to its planar Temperley--Lieb quotient <code class="language-math math-inline">\mathrm{TL}_n([2]_q)</code> kills every Young diagram with three or more rows (retaining only two-column/two-row hook partitions for <code class="language-math math-inline">\mathrm{SU}_q(2)</code>), creating a strict Schur-multiplicity deficit across <em>all</em> strand ranks <code class="language-math math-inline">n \ge 2</code>. While this all-rank multiplicity drop obstructs embedding arbitrary symmetric-group characters into planar <code class="language-math math-inline">\mathrm{TL}_n</code> circuits, lifting representation-multiplicity obstructions to uniform circuit lower bounds faces the same occurrence-obstruction wall documented in Geometric Complexity Theory <span class="cite" data-keys="burgisser2019">[<a href="../../../../../en/folio-assistant-core/bibliography/references/burgisser2019/">Bürgisser et al. 2019</a>]</span>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/p-vs-np-framing/pnp-toda-valiant-counting-barriers.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/p-vs-np-framing/pnp-toda-valiant-counting-barriers.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:pnp-toda-valiant-counting-barriers</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Logical independence from Toda's theorem, Valiant's bipartite-matching counterexample, and Temperley--Lieb Schur drop</dd>
-<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split</li><li>papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders</li><li>papers/meqou-standard-model/blocks/prop-skein-transseries-grade-and-counting-decision-barrier</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split</li><li>papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders</li><li>papers/meqou-geometry-and-mass/blocks/prop-skein-transseries-counting-barrier</li></ul></dd>
 <dt>interprets</dt><dd>papers/speculative-open-problems/blocks/conj-p-vs-np-boundary</dd>
 <dt>cites</dt><dd><ul><li>references/jaeger1990</li><li>references/burgisser2019</li></ul></dd>
 <dt>tags</dt><dd><ul><li>P-vs-NP</li><li>counting-barrier</li><li>permanent</li><li>geometric-complexity-theory</li><li>temperley-lieb</li><li>rung-1b</li></ul></dd>

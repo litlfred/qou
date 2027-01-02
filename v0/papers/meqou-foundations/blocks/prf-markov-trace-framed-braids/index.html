@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:markov-trace-framed-braids</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-markov-trace-framed-braids",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-framed-braids",
+  "kind": "proof",
+  "title": "Proof: The Markov trace for framed braids",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-trace-framed-braids"
+  ],
+  "leanRef": "qou:YokonumaMarkov.chlouveraki_theorem_6_20",
+  "text": "markov-trace-framed-braids-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-markov-trace-framed-braids/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:markov-trace-framed-braids</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-markov-trace-framed-braids</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:markov-trace-framed-braids">en/meqou-foundations/#prf:markov-trace-framed-braids</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Markov trace for framed braids.</strong> <em>The algebra over the smaller one.</em> Let <code class="language-math math-inline">n \ge 1</code>. The <code class="language-math math-inline">d\,(n+1)</code> elements</p>
+<pre><code class="language-math math-display">  g_p\,g_{p+1} \cdots g_n\,t_{n+1}^{\,k} \quad (1 \le p \le n) \qquad \text{and} \qquad t_{n+1}^{\,k} , \qquad 0 \le k &#x3C; d ,</code></pre>
+<p>are a basis of <code class="language-math math-inline">Y_{n+1}</code> as a right <code class="language-math math-inline">Y_n</code>-module. To see this, one writes down how the generators multiply these elements, and checks that the same formulas define an action of <code class="language-math math-inline">Y_{n+1}</code> on a free <code class="language-math math-inline">Y_n</code>-module. So <code class="language-math math-inline">Y_n \to Y_{n+1}</code> is injective. The element <code class="language-math math-inline">t_{n+1}</code> commutes with <code class="language-math math-inline">Y_n</code>. Because of <code class="language-math math-inline">g_n\,t_{n+1} = t_n\,g_n</code>,</p>
+<pre><code class="language-math math-display">  Y_{n+1} = \sum_{k=0}^{d-1} Y_n\,t_{n+1}^{\,k} + Y_n\,g_n\,Y_n . \tag{1}</code></pre>
+<p>For <code class="language-math math-inline">n = 0</code> the elements <code class="language-math math-inline">t_1^{\,k}</code> are a basis of <code class="language-math math-inline">Y_1</code> over <code class="language-math math-inline">Y_0 = R</code>, so (1) holds without the last term.</p>
+<p><em>Existence.</em> We may replace <code class="language-math math-inline">R</code> by <code class="language-math math-inline">K</code>: the <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">Y</code> maps to the same algebra over <code class="language-math math-inline">K</code>, and the conditions are kept. So let <code class="language-math math-inline">z, x_k \in R</code>, put <code class="language-math math-inline">x_0 = 1</code>, and read the index of <code class="language-math math-inline">x_k</code> modulo <code class="language-math math-inline">d</code>. Let <code class="language-math math-inline">\mathcal{E}_n : Y_{n+1} \to Y_n</code> be the map of right <code class="language-math math-inline">Y_n</code>-modules with</p>
+<pre><code class="language-math math-display">  \mathcal{E}_n(t_{n+1}^{\,k}) = x_k , \qquad
+  \mathcal{E}_n(g_p \cdots g_{n-1}\,g_n\,t_{n+1}^{\,k}) = z\;g_p \cdots g_{n-1}\,t_n^{\,k} .</code></pre>
+<p>A check on the basis shows that it is also a map of left <code class="language-math math-inline">Y_n</code>-modules. Let <code class="language-math math-inline">\tau = \mathcal{E}_0 \mathcal{E}_1 \cdots \mathcal{E}_{n-1}</code> on <code class="language-math math-inline">Y_n</code>. These maps are compatible with the inclusions, and the values at <code class="language-math math-inline">1</code>, <code class="language-math math-inline">u g_n</code> and <code class="language-math math-inline">u t_{n+1}^{\,k}</code> are the right ones.</p>
+<p>We show that <code class="language-math math-inline">\tau</code> is a trace on <code class="language-math math-inline">Y_{n+1}</code> if it is one on <code class="language-math math-inline">Y_n</code>. First, for <code class="language-math math-inline">v \in Y_n</code> and <code class="language-math math-inline">n \ge 1</code>,</p>
+<pre><code class="language-math math-display">  \mathcal{E}_n(g_n\,v\,g_n) = b\,\mathcal{E}_{n-1}(v) + c z \sum_{s=0}^{d-1} t_n^{\,s}\,v\,t_n^{\,-s} . \tag{2}</code></pre>
+<p>By (1) we need two kinds of <code class="language-math math-inline">v</code>, with <code class="language-math math-inline">u, u' \in Y_{n-1}</code>.</p>
+<ul>
+<li>Let <code class="language-math math-inline">v = u\,t_n^{\,k}</code>. Then <code class="language-math math-inline">g_n v g_n = u\,t_{n+1}^{\,k}\,g_n^2</code>. The term with <code class="language-math math-inline">b</code> gives <code class="language-math math-inline">b\,x_k u</code>. In the other term <code class="language-math math-inline">t_{n+1}^{\,k}\,t_n^{\,s}\,t_{n+1}^{\,-s} g_n = t_n^{\,s}\,g_n\,t_n^{\,k-s}</code> has the value <code class="language-math math-inline">z\,t_n^{\,k}</code>. The sum is <code class="language-math math-inline">b x_k u + c z d\,u\,t_n^{\,k}</code>, and this is the right side, because <code class="language-math math-inline">t_n</code> commutes with <code class="language-math math-inline">v</code>.</li>
+<li>Let <code class="language-math math-inline">v = u\,g_{n-1} u'</code>. Then <code class="language-math math-inline">g_n v g_n = u\,g_{n-1} g_n g_{n-1} u'</code> has the value <code class="language-math math-inline">z\,u\,g_{n-1}^2 u' = b z\,u u' + c z\,u\,e_{n-1}\,g_{n-1} u'</code>. On the right side <code class="language-math math-inline">\mathcal{E}_{n-1}(v) = z\,u u'</code> and <code class="language-math math-inline">t_n^{\,s}\,v\,t_n^{\,-s} = u\,t_n^{\,s}\,t_{n-1}^{\,-s}\,g_{n-1} u'</code>. The sum over <code class="language-math math-inline">s</code> is <code class="language-math math-inline">u\,e_{n-1}\,g_{n-1} u'</code>.</li>
+</ul>
+<p>Since <code class="language-math math-inline">\mathcal{E}_n</code> is a map of bimodules, <code class="language-math math-inline">\tau(x h) = \tau(h x)</code> for <code class="language-math math-inline">h \in Y_n</code> and <code class="language-math math-inline">x \in Y_{n+1}</code>. So we only need <code class="language-math math-inline">\tau(t_{n+1} x) = \tau(x\,t_{n+1})</code> and <code class="language-math math-inline">\tau(g_n x) = \tau(x g_n)</code> for the <code class="language-math math-inline">x</code> in (1). Let <code class="language-math math-inline">u, v \in Y_n</code>.</p>
+<ul>
+<li><code class="language-math math-inline">t_{n+1}</code> commutes with <code class="language-math math-inline">u\,t_{n+1}^{\,k}</code>. For <code class="language-math math-inline">x = u g_n v</code> we have <code class="language-math math-inline">t_{n+1} x = u g_n t_n v</code> and <code class="language-math math-inline">x\,t_{n+1} = u\,t_n g_n v</code>. Both have the value <code class="language-math math-inline">z\,\tau(u t_n v)</code>.</li>
+<li>For <code class="language-math math-inline">x = u\,t_{n+1}^{\,k}</code> we have <code class="language-math math-inline">g_n x = t_n^{\,k} g_n u</code> and <code class="language-math math-inline">x g_n = u\,g_n t_n^{\,k}</code>, with the values <code class="language-math math-inline">z\,\tau(t_n^{\,k} u)</code> and <code class="language-math math-inline">z\,\tau(u\,t_n^{\,k})</code>.</li>
+<li>For <code class="language-math math-inline">x = u g_n v</code> the two values are, by (2),</li>
+</ul>
+<pre><code class="language-math math-display">  b\,\tau(\mathcal{E}_{n-1}(u)\,v) + c z \sum_s \tau(t_n^{\,s} u\,t_n^{\,-s} v) \quad \text{and} \quad
+  b\,\tau(u\,\mathcal{E}_{n-1}(v)) + c z \sum_s \tau(u\,t_n^{\,s} v\,t_n^{\,-s}) .</code></pre>
+<p>The first terms are both <code class="language-math math-inline">b\,\tau(\mathcal{E}_{n-1}(u)\,\mathcal{E}_{n-1}(v))</code>. The sums are equal, if <code class="language-math math-inline">s</code> is replaced by <code class="language-math math-inline">-s</code> in one of them and the trace property on <code class="language-math math-inline">Y_n</code> is used.</p>
+<p>For <code class="language-math math-inline">n = 0</code> the algebra <code class="language-math math-inline">Y_1</code> is commutative.</p>
+<p><em>Uniqueness.</em> On <code class="language-math math-inline">Y_0 = R</code> the map is given by <code class="language-math math-inline">\tau(1) = 1</code>. If <code class="language-math math-inline">\tau</code> is known on <code class="language-math math-inline">Y_n</code>, then it is known on <code class="language-math math-inline">u\,t_{n+1}^{\,k}</code> by the third condition and <code class="language-math math-inline">\tau(1 \cdot u) = \tau(u)</code> for <code class="language-math math-inline">k = 0</code>. On <code class="language-math math-inline">u\,g_n v</code> with <code class="language-math math-inline">u, v \in Y_n</code> the value is <code class="language-math math-inline">\tau(v u\,g_n) = z\,\tau(v u)</code>. By (1) it is known on <code class="language-math math-inline">Y_{n+1}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-trace-framed-braids-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/markov-trace-framed-braids-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:markov-trace-framed-braids</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Markov trace for framed braids</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-markov-trace-framed-braids</dd>
+<dt>leanRef</dt><dd>qou:YokonumaMarkov.chlouveraki_theorem_6_20</dd>
+<dt>text</dt><dd>markov-trace-framed-braids-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

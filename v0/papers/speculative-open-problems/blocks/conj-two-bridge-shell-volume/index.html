@@ -24,10 +24,11 @@
   "kind": "conjecture",
   "title": "Shell-averaged volume of two-bridge links with fixed numerator",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
+    "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
   "cites": [
-    "references/gueritaud2006"
+    "references/gueritaud2006",
+    "references/marche2024-two-bridge-volume"
   ],
   "tags": [
     "tier:speculative",
@@ -39,19 +40,69 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/conj-two-bridge-shell-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:two-bridge-shell-volume</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/conj-two-bridge-shell-volume</code></p>
 <p>Read it in context: <a href="../../../../../en/speculative-open-problems/#conj:two-bridge-shell-volume">en/speculative-open-problems/#conj:two-bridge-shell-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture 15.10</span> <strong>Shell-averaged volume of two-bridge links with fixed numerator.</strong> For coprime integers <code class="language-math math-inline">1 \le q &#x3C; N</code> let <code class="language-math math-inline">b(N, q)</code> be the two-bridge link whose rational tangle has slope <code class="language-math math-inline">N/q</code>, i.e. whose continued fraction <code class="language-math math-inline">N/q = [a_1; a_2, \dots, a_n]</code> is a word in the Stern–Brocot generators of the <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:stern-brocot-located-cuts">Stern–Brocot Lawvere-cut proposition</a>. Write <code class="language-math math-inline">\mathrm{Vol}(b(N,q))</code> for the hyperbolic volume of its complement, set to <code class="language-math math-inline">0</code> when the complement is not hyperbolic, and define the <em>shell average</em></p>
+<pre><code class="language-math math-display">\overline{\mathcal{V}}(N) \;=\; \frac{1}{N} \sum_{\substack{1 \le q &#x3C; N \\ \gcd(q, N) = 1}} \mathrm{Vol}\bigl(b(N, q)\bigr).</code></pre>
+<p><strong>Conjecture (speculative).</strong> <em>The limit</em></p>
+<pre><code class="language-math math-display">c_{\mathrm{SB}} \;=\; \lim_{N \to \infty} \frac{\overline{\mathcal{V}}(N)}{\dfrac{\varphi(N)}{N}\,\log N}</code></pre>
+<p><em>exists, where <code class="language-math math-inline">\varphi</code> is Euler's function.</em></p>
+<p><strong>What is known</strong></p>
+<p>The order of magnitude is not conjectural. The complement of <code class="language-math math-inline">b(N, q)</code> is hyperbolic unless <code class="language-math math-inline">q \equiv \pm 1 \pmod N</code>, in which case <code class="language-math math-inline">b(N, q)</code> is a <code class="language-math math-inline">(2, N)</code> torus link. For a hyperbolic two-bridge link whose reduced alternating diagram has <code class="language-math math-inline">t</code> twist regions, Futer's appendix to <span class="cite" data-keys="gueritaud2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gueritaud2006/">Guéritaud 2006</a>]</span> gives</p>
+<pre><code class="language-math math-display">2 v_3\, t - 2.7066 \;&#x3C;\; \mathrm{Vol} \;&#x3C;\; 2 v_8\,(t - 1),</code></pre>
+<p>with <code class="language-math math-inline">v_3 \approx 1.01494</code> and <code class="language-math math-inline">v_8 \approx 3.66386</code> the volumes of the regular ideal tetrahedron and octahedron. The twist number <code class="language-math math-inline">t</code> is the length <code class="language-math math-inline">n</code> of the continued fraction with positive partial quotients, up to a bounded correction at the ends. Porter's theorem gives the mean of <code class="language-math math-inline">n</code> over <code class="language-math math-inline">q</code> coprime to <code class="language-math math-inline">N</code> as <code class="language-math math-inline">\frac{12 \log 2}{\pi^2} \log N + O(1)</code>. Together these give, for all large <code class="language-math math-inline">N</code>,</p>
+<pre><code class="language-math math-display">1.7107 \;\lesssim\; \frac{\overline{\mathcal{V}}(N)}{\dfrac{\varphi(N)}{N}\,\log N} \;\lesssim\; 6.1756,</code></pre>
+<p>the constants being <code class="language-math math-inline">2 v_3 \cdot \frac{12 \log 2}{\pi^2}</code> and <code class="language-math math-inline">2 v_8 \cdot \frac{12 \log 2}{\pi^2}</code>. The factor <code class="language-math math-inline">\varphi(N)/N</code> comes only from averaging over all <code class="language-math math-inline">q &#x3C; N</code> rather than over the coprime ones. The conjecture asks whether the ratio converges, which needs the distribution of individual volumes over a shell rather than the two bounds.</p>
+<p><strong>Literature</strong></p>
+<p>No average or limit law for the volumes over a shell is known to us. There are limit laws for other invariants of two-bridge knots, among them the signature, the braid index and the crosscap number. Marché gives a closed formula for the volume, as the Bloch invariant, through Fox derivatives <span class="cite" data-keys="marche2024-two-bridge-volume">[<a href="../../../../../en/folio-assistant-core/bibliography/references/marche2024-two-bridge-volume/">Marché 2024</a>]</span>. It is a maximum over the roots of a polynomial of a sum of dilogarithms, and it shows no locality in the continued fraction.</p>
+<p><strong>A reduction (not proved)</strong></p>
+<p>The limit would follow from two inputs.</p>
+<ol>
+<li><em>Quasi-locality of the volume.</em> For every <code class="language-math math-inline">k</code> there is a function <code class="language-math math-inline">f_k</code> of <code class="language-math math-inline">2k + 1</code> consecutive partial quotients with <code class="language-math math-inline">\mathrm{Vol}(b(N, q)) = \sum_i f_k(a_{i-k}, \dots, a_{i+k}) + \varepsilon_k\, n + O_k(1)</code>, where <code class="language-math math-inline">\varepsilon_k \to 0</code>. The angles of the canonical layered triangulation are the unique maximum of a strictly concave volume functional on its angle structures <span class="cite" data-keys="gueritaud2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gueritaud2006/">Guéritaud 2006</a>]</span>. So this input asks how far a change of one letter moves the maximising angles. That is the open geometric step.</li>
+<li><em>Pattern frequencies at a fixed denominator.</em> Averaged over <code class="language-math math-inline">q</code> coprime to <code class="language-math math-inline">N</code>, the frequency of each finite pattern of partial quotients of <code class="language-math math-inline">q/N</code> tends to its Gauss-measure value, with the mean length given by Porter's theorem. This is a number-theoretic input.</li>
+</ol>
+<p>Given both inputs, <code class="language-math math-inline">c_{\mathrm{SB}}</code> exists and is the Gauss-measure mean of <code class="language-math math-inline">f_k</code> in the limit <code class="language-math math-inline">k \to \infty</code>, times <code class="language-math math-inline">12 \log 2 / \pi^2</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:two-bridge-shell-volume</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Shell-averaged volume of two-bridge links with fixed numerator</dd>
-<dt>uses</dt><dd>papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts</dd>
-<dt>cites</dt><dd>references/gueritaud2006</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts</dd>
+<dt>cites</dt><dd><ul><li>references/gueritaud2006</li><li>references/marche2024-two-bridge-volume</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:speculative</li><li>continued-fractions</li><li>two-bridge-links</li><li>hyperbolic-volume</li></ul></dd>
 <dt>text</dt><dd>two-bridge-shell-volume.md</dd>
 <dt>provenance</dt><dd>authored</dd>

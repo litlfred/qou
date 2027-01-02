@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:categorical-fourier-peter-weyl</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-fourier-peter-weyl",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-fourier-peter-weyl",
+  "kind": "proposition",
+  "title": "Peter–Weyl for a Hopf algebra with a normalised integral",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-integer-peter-weyl",
+    "papers/meqou-foundations/blocks/def-categorical-fourier",
+    "papers/meqou-foundations/blocks/prop-categorical-fourier-exists",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-fourier-peter-weyl"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/sweedler1969",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "fourier",
+    "peter-weyl",
+    "proved"
+  ],
+  "leanRef": "qou:MathlibExt.PeterWeyl.peter_weyl",
+  "text": "categorical-fourier-peter-weyl.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-categorical-fourier-peter-weyl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:categorical-fourier-peter-weyl</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-categorical-fourier-peter-weyl</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:categorical-fourier-peter-weyl">en/meqou-foundations/#prop:categorical-fourier-peter-weyl</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.259</span> <strong>Peter–Weyl for a Hopf algebra with a normalised integral.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an ordinary <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:hopf-algebra">Hopf algebra</a> over <code class="language-math math-inline">R</code>, for the swap of tensor factors, with an <a class="refterm" href="../../../../../en/meqou-foundations/#term-invariant-integral">invariant integral</a> <code class="language-math math-inline">h</code>, <code class="language-math math-inline">h(1) = 1</code>. Let <code class="language-math math-inline">D^{(i)}</code>, <code class="language-math math-inline">i \in I</code>, be matrix corepresentations of sizes <code class="language-math math-inline">n_i \ge 1</code>: square matrices over <code class="language-math math-inline">A</code> with <code class="language-math math-inline">\Delta D^{(i)}_{ab} = \sum_k D^{(i)}_{ak} \otimes D^{(i)}_{kb}</code> and <code class="language-math math-inline">\varepsilon(D^{(i)}_{ab}) = \delta_{ab}</code>. Suppose:</p>
+<ul>
+<li><em>(Schur)</em> a matrix <code class="language-math math-inline">T</code> over <code class="language-math math-inline">R</code> with <code class="language-math math-inline">D^{(i)} T = T D^{(j)}</code> is zero if <code class="language-math math-inline">i \neq j</code>, and a scalar matrix if <code class="language-math math-inline">i = j</code>;</li>
+<li><em>(weights)</em> for each <code class="language-math math-inline">i</code> and some index <code class="language-math math-inline">a</code> the matrix <code class="language-math math-inline">\lambda^{(i)}_{bc} = h\bigl(D^{(i)}_{ab}\, S(D^{(i)}_{ca})\bigr)</code> is invertible;</li>
+<li><em>(enough states)</em> the coefficients <code class="language-math math-inline">D^{(i)}_{ab}</code> span <code class="language-math math-inline">A</code>.</li>
+</ul>
+<p>Then:</p>
+<ol>
+<li><em>The coefficients <code class="language-math math-inline">D^{(i)}_{ab}</code> form a basis of <code class="language-math math-inline">A</code>.</em></li>
+<li><em>The transform <code class="language-math math-inline">\mathcal{F}(\varphi)_i = \bigl(\varphi(D^{(i)}_{ab})\bigr)_{ab}</code> is a bijection from <code class="language-math math-inline">\mathrm{Hom}_R(A, R)</code> onto <code class="language-math math-inline">\prod_{i} \mathrm{Mat}_{n_i}(R)</code>. It takes the convolution <code class="language-math math-inline">\varphi * \psi = (\varphi \otimes \psi)\Delta</code> to the product of matrices, and the counit to the unit matrices.</em></li>
+</ol>
+<p>The matrix <code class="language-math math-inline">\lambda^{(i)}</code> does not depend on <code class="language-math math-inline">a</code>, and its trace is <code class="language-math math-inline">1</code>. For the corepresentation of spin <code class="language-math math-inline">n/2</code> of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> it is diagonal, with powers of <code class="language-math math-inline">q</code> divided by <code class="language-math math-inline">[n+1]_q</code> on the diagonal <span class="cite" data-keys="klimyk-schmudgen1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. This is where quantum integers enter, and <a href="../../../../../en/meqou-foundations/#prop:quantum-integer-peter-weyl">for this quantum group</a> it is enough that they are units.</p>
+<p>Over a field the weights are invertible without being asked to be. By averaging with <code class="language-math math-inline">h</code>, a corepresentation whose only endomorphisms are scalars is simple, and <code class="language-math math-inline">\lambda^{(i)}</code> is a map from it to its double dual, which is simple too. It is not zero, because its trace is <code class="language-math math-inline">1</code>.</p>
+<p><em>Braided aethers.</em> The aether of the comodules of a quantum group is the same coalgebra with another product. The statement is about <code class="language-math math-inline">\Delta</code>, <code class="language-math math-inline">\varepsilon</code> and <code class="language-math math-inline">h</code>, which do not change, so it holds for that aether as soon as it holds for the quantum group.</p>
+<p><strong>The axioms alone do not give this.</strong> A <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-observable-universe">quantum observable universe</a> has a faithful integral, but <code class="language-math math-inline">\int 1</code> may be zero, and then there may be no decomposition, even if all quantum integers are units. Take the representations of the group with two elements <code class="language-math math-inline">1, g</code> over <code class="language-math math-inline">\mathbb{F}_2(q)</code>. The aether is the ring of functions on the group, <code class="language-math math-inline">\int a = a(1) + a(g)</code> is faithful, and <code class="language-math math-inline">\int 1 = 2 = 0</code>. Every <code class="language-math math-inline">[n]_q</code> with <code class="language-math math-inline">n \ge 1</code> is a unit, since <code class="language-math math-inline">q</code> is transcendental. The functionals with convolution are the group algebra, which is commutative and contains <code class="language-math math-inline">1 + g \neq 0</code> with <code class="language-math math-inline">(1+g)^2 = 0</code>. A commutative product of matrix rings over a field contains no such element. This universe has no fundamental strand.</p>
+<p>Let <code class="language-math math-inline">A</code> be an ordinary Hopf algebra over an algebraically closed field with a non-zero invariant integral <code class="language-math math-inline">\int</code>. A family with the three properties exists if and only if <code class="language-math math-inline">\int 1 \neq 0</code>. If <code class="language-math math-inline">\int 1 \neq 0</code>, every comodule is a sum of simple ones <span class="cite" data-keys="sweedler1969">[<a href="../../../../../en/folio-assistant-core/bibliography/references/sweedler1969/">Sweedler 1969</a>, §14]</span>, and the simple comodules, one of each kind, are such a family. Conversely, the projection to the coefficient of the trivial corepresentation is a normalised integral, and every invariant integral is a multiple of it. For compact quantum groups the decomposition is due to Woronowicz <span class="cite" data-keys="woronowicz1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/categorical-fourier-peter-weyl.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/categorical-fourier-peter-weyl.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:categorical-fourier-peter-weyl</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Peter–Weyl for a Hopf algebra with a normalised integral</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-quantum-integer-peter-weyl</li><li>papers/meqou-foundations/blocks/def-categorical-fourier</li><li>papers/meqou-foundations/blocks/prop-categorical-fourier-exists</li><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-categorical-fourier-peter-weyl</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/sweedler1969</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>fourier</li><li>peter-weyl</li><li>proved</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.PeterWeyl.peter_weyl</dd>
+<dt>text</dt><dd>categorical-fourier-peter-weyl.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

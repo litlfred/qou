@@ -24,7 +24,7 @@
   "kind": "theorem",
   "title": "Two-strand spectral completeness over a commutative ring $R$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity"
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation"
   ],
   "tags": [
     "spectral-completeness",
@@ -36,7 +36,7 @@
     "gauge-channel",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand",
+  "leanRef": "qou:QOU.Archimedean.EmSpectral.em_spectral_completeness_hecke",
   "text": "em-spectral-completeness.md",
   "leanSource": "em-spectral-completeness.lean",
   "provenance": "authored"
@@ -73,21 +73,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/thm-em-spectral-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#thm:em-spectral-completeness">en/meqou-standard-model/#thm:em-spectral-completeness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem 9.77</span> <strong>Two-strand spectral completeness over a commutative ring <code class="language-math math-inline">R</code>.</strong> <strong>Setup (commutative ring of coefficients).</strong>
-Throughout, the categorical structure is <code class="language-math math-inline">R</code>-enriched over</p>
-<pre><code class="language-math math-display">  R \;=\; \mathbb{Z}\bigl[q^{\pm 1/2},\, (q - q^{-1})^{-1}\bigr].</code></pre>
-<p>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a rigid <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:braided-monoidal-category">braided monoidal category</a>
-<code class="language-math math-inline">R</code>-enriched with self-dual <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:fundamental-object">fundamental object</a> <code class="language-math math-inline">A</code> of categorical
-dimension <code class="language-math math-inline">\dim_q A = [2]_q \in R</code>, and <code class="language-math math-inline">\tau \colon \mathbf{C} \to
-R\text{-mod}</code> the fibre functor.</p>
+<p><span class="fa-block-kind">Theorem 10.73</span> <strong>Two-strand spectral completeness over a commutative ring <code class="language-math math-inline">R</code>.</strong> <strong>Setup.</strong>
+Let <code class="language-math math-inline">R</code> be an integral domain in which <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code> are units. Let
+<code class="language-math math-inline">\mathbf{C}</code> be an <code class="language-math math-inline">R</code>-linear
+<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:braided-monoidal-category">braided monoidal category</a> and <code class="language-math math-inline">A</code> an
+object of <code class="language-math math-inline">\mathbf{C}</code> with braiding <code class="language-math math-inline">c_{A,A}</code>. For item 4, assume also that <code class="language-math math-inline">\mathbf{C}</code>
+is pivotal with <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\emptystrand) = R</code>, so that the categorical
+trace <code class="language-math math-inline">\mathrm{tr}_q</code> has values in <code class="language-math math-inline">R</code>, and that <code class="language-math math-inline">\dim_q A = [2]_q</code>.</p>
 <p><strong>Theorem (two-strand spectral completeness).</strong>
-<em>Assume that the Frobenius <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">E := \mathrm{End}_{\mathbf{C}}(A \otimes A)</code>
-is a free <code class="language-math math-inline">R</code>-module with basis <code class="language-math math-inline">\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}</code>, and that the
-braiding satisfies the unimodular square-root Hecke relation
-<code class="language-math math-inline">(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0</code>. Put</em></p>
-<pre><code class="language-math math-display">  e_+ \;:=\; \frac{c_{A,A} + q^{-1/2}\,\mathrm{id}}{q^{1/2} + q^{-1/2}},
+<em>Assume that <code class="language-math math-inline">E := \mathrm{End}_{\mathbf{C}}(A \otimes A)</code> is a free <code class="language-math math-inline">R</code>-module with basis
+<code class="language-math math-inline">\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}</code>, and that there is a unit <code class="language-math math-inline">u</code> of <code class="language-math math-inline">R</code> such that the
+rescaled braiding <code class="language-math math-inline">c := u\,c_{A,A}</code> satisfies the Hecke relation
+<code class="language-math math-inline">(c - q)(c + q^{-1}) = 0</code>. Put</em></p>
+<pre><code class="language-math math-display">  e_+ \;:=\; \frac{c + q^{-1}\,\mathrm{id}}{[2]_q},
   \qquad
-  e_- \;:=\; \frac{q^{1/2}\,\mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}} .</code></pre>
+  e_- \;:=\; \frac{q\,\mathrm{id} - c}{[2]_q} .</code></pre>
 <p><em>Then:</em></p>
 <ol>
 <li><em><code class="language-math math-inline">e_+</code> and <code class="language-math math-inline">e_-</code> are non-zero central idempotents of <code class="language-math math-inline">E</code> with
@@ -97,20 +97,20 @@ and <code class="language-math math-inline">f g = 0</code>, then <code class="la
 <li><em>Each corner is of rank one: <code class="language-math math-inline">e_\pm\, E\, e_\pm = R\, e_\pm</code>. Where <code class="language-math math-inline">\mathbf{C}</code>
 splits idempotents, <code class="language-math math-inline">A \otimes A \cong V_+ \oplus V_-</code> with <code class="language-math math-inline">V_\pm</code> the image of
 <code class="language-math math-inline">e_\pm</code>, and <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(V_\pm) \cong R</code>.</em></li>
-<li><em>The braiding decomposes as</em>
-<pre><code class="language-math math-display">  c_{A,A} \;=\; q^{1/2}\, e_+ \;-\; q^{-1/2}\, e_-,</code></pre>
-<em>and <code class="language-math math-inline">\{q^{1/2},\, -q^{-1/2}\}</code> are exactly the eigenvalues of <code class="language-math math-inline">c_{A,A}</code> on <code class="language-math math-inline">E</code>:
-for <code class="language-math math-inline">\mu \in R</code> there is a non-zero <code class="language-math math-inline">x \in E</code> with <code class="language-math math-inline">c_{A,A}\, x = \mu\, x</code> if and
-only if <code class="language-math math-inline">\mu = q^{1/2}</code> or <code class="language-math math-inline">\mu = -q^{-1/2}</code>.</em></li>
+<li><em>The rescaled braiding decomposes as</em>
+<pre><code class="language-math math-display">  c \;=\; q\, e_+ \;-\; q^{-1}\, e_-,</code></pre>
+<em>and <code class="language-math math-inline">\{q,\, -q^{-1}\}</code> are exactly the eigenvalues of <code class="language-math math-inline">c</code> on <code class="language-math math-inline">E</code>:
+for <code class="language-math math-inline">\mu \in R</code> there is a non-zero <code class="language-math math-inline">x \in E</code> with <code class="language-math math-inline">c\, x = \mu\, x</code> if and
+only if <code class="language-math math-inline">\mu = q</code> or <code class="language-math math-inline">\mu = -q^{-1}</code>. The eigenvalues of the braiding <code class="language-math math-inline">c_{A,A}</code> itself
+are <code class="language-math math-inline">u^{-1} q</code> and <code class="language-math math-inline">-u^{-1} q^{-1}</code>.</em></li>
 <li><em>(Trace completeness.) The categorical trace adds over the splitting,
 <code class="language-math math-inline">\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})
 = [2]_q^{\,2}</code>, and <code class="language-math math-inline">[3]_q + 1 = [2]_q^{\,2}</code>. Hence the normalised traces
-<code class="language-math math-inline">w_\pm := \mathrm{tr}_q(e_\pm) / [2]_q^{\,2}</code> (in the fraction field of <code class="language-math math-inline">R</code>) satisfy <code class="language-math math-inline">w_+ + w_- = 1</code>, and
+<code class="language-math math-inline">w_\pm := \mathrm{tr}_q(e_\pm) / [2]_q^{\,2}</code> satisfy <code class="language-math math-inline">w_+ + w_- = 1</code>, and
 <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code> holds exactly when <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>.</em></li>
 </ol>
-<p>The identification of <code class="language-math math-inline">V_-</code> with the unit object, and the integer-power Hecke
-normalisation, are discussed in
-<a href="../../../../../en/meqou-standard-model/#rem:em-spectral-singlet-unit-object">the singlet remark</a>.</p>
+<p>Which of the two summands is the unit object, and which units <code class="language-math math-inline">u</code> occur, is discussed in
+<a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:two-strand-singlet-unit-trace">the singlet remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -121,9 +121,9 @@ normalisation, are discussed in
 <dt>label</dt><dd>thm:em-spectral-completeness</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Two-strand spectral completeness over a commutative ring $R$</dd>
-<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation</dd>
 <dt>tags</dt><dd><ul><li>spectral-completeness</li><li>wedderburn</li><li>central-idempotent</li><li>frobenius</li><li>commutative-ring</li><li>two-strand</li><li>gauge-channel</li><li>uniqueness</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.EmSpectral.em_spectral_completeness_hecke</dd>
 <dt>text</dt><dd>em-spectral-completeness.md</dd>
 <dt>leanSource</dt><dd>em-spectral-completeness.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

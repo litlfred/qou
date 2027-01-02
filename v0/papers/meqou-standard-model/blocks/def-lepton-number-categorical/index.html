@@ -22,17 +22,17 @@
   ],
   "label": "def:lepton-number-categorical",
   "kind": "definition",
-  "title": "Categorical Lepton Number",
+  "title": "Lepton number",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+    "papers/meqou-standard-model/blocks/def-lepton",
+    "papers/meqou-standard-model/blocks/def-antiparticle"
   ],
   "tags": [
     "lepton-number",
-    "skein-relation",
-    "smoothing",
     "conservation-law",
     "categorical",
-    "weak-force"
+    "weak-force",
+    "coordinate-free"
   ],
   "defines": [
     "lepton-number-categorical"
@@ -74,10 +74,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/def-lepton-number-categorical</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#def:lepton-number-categorical">en/meqou-standard-model/#def:lepton-number-categorical</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition 7.167</span> <strong>Categorical Lepton Number.</strong> <strong><dfn class="defterm" id="term-lepton-number-categorical">Lepton number</dfn></strong> is the count of Skein smoothings applied to the nuclear normal form.</p>
-<p>Let <code class="language-math math-inline">\mathcal{N}</code> be a nuclear link in Gröbner–Shirshov normal form. Let <code class="language-math math-inline">\mathcal{N}'</code> be obtained from <code class="language-math math-inline">\mathcal{N}</code> by a sequence of <code class="language-math math-inline">k</code> Skein crossing changes. The lepton number of this transition is <code class="language-math math-inline">L = k</code>.</p>
+<p><span class="fa-block-kind">Definition 8.163</span> <strong>Lepton number.</strong> A <strong><dfn class="defterm" id="term-lepton-number-categorical">lepton number</dfn></strong> is a whole number assigned to a state, the sum over the particles present.</p>
+<p>Each particle <code class="language-math math-inline">p</code> carries a lepton charge <code class="language-math math-inline">\ell(p)</code>: <code class="language-math math-inline">\ell(p) = +1</code> if <code class="language-math math-inline">p</code> is a <a href="../../../../../en/meqou-standard-model/#def:lepton">lepton</a> of items 1 or 2 of that definition, <code class="language-math math-inline">\ell(p) = -1</code> if <code class="language-math math-inline">p</code> is the <a href="../../../../../en/meqou-standard-model/#def:antiparticle">antiparticle</a> of such a lepton, and <code class="language-math math-inline">\ell(p) = 0</code> for every other particle. A state is a finite collection <code class="language-math math-inline">S</code> of particles, counted with multiplicity. Its lepton number is</p>
+<pre><code class="language-math math-display">  L(S) = \sum_{p \in S} \ell(p).</code></pre>
+<p>The value depends only on the state. It needs no normal form, no basis and no record of the moves that produced the state.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/lepton-number-categorical.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/lepton-number-categorical.md</a>.</p>
@@ -85,9 +87,9 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:lepton-number-categorical</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Categorical Lepton Number</dd>
-<dt>uses</dt><dd>papers/meqou-standard-model/blocks/def-beta-decay-skein</dd>
-<dt>tags</dt><dd><ul><li>lepton-number</li><li>skein-relation</li><li>smoothing</li><li>conservation-law</li><li>categorical</li><li>weak-force</li></ul></dd>
+<dt>title</dt><dd>Lepton number</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-lepton</li><li>papers/meqou-standard-model/blocks/def-antiparticle</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lepton-number</li><li>conservation-law</li><li>categorical</li><li>weak-force</li><li>coordinate-free</li></ul></dd>
 <dt>defines</dt><dd>lepton-number-categorical</dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.LeptonNumber</dd>
 <dt>text</dt><dd>lepton-number-categorical.md</dd>

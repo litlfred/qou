@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:muon-dressing-not-fixed</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-muon-dressing-not-fixed",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:muon-dressing-not-fixed",
+  "kind": "proof",
+  "title": "Proof: what the dressing of the muon leaves open",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-muon-dressing-not-fixed"
+  ],
+  "text": "muon-dressing-not-fixed-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prf-muon-dressing-not-fixed/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:muon-dressing-not-fixed</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prf-muon-dressing-not-fixed</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prf:muon-dressing-not-fixed">en/meqou-empirics/#prf:muon-dressing-not-fixed</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>what the dressing of the muon leaves open.</strong> Each dressing is an exact sequence, and an additive map turns an exact sequence into one linear equation. The equation relates the mass of the dressed state to that of the undressed one. It holds for whatever values are put in, so it cannot select them.</p>
+<p><em>Item 1.</em> A shift multiplies <code class="language-math math-inline">m</code> by <code class="language-math math-inline">p</code>. Applying <code class="language-math math-inline">m</code> to the first equation gives <code class="language-math math-inline">(1 - 2p + p^2)\,m(A) = m(B)</code>, and <code class="language-math math-inline">1 - 2p + p^2 = (1-p)^2</code>. Applying it to the second gives <code class="language-math math-inline">(1 - 3p + 3p^2 - p^3)\,m(C) = m(A)</code>, and the factor is <code class="language-math math-inline">(1-p)^3</code>. Insert the second in the first.</p>
+<p><em>Item 2.</em> The ring <code class="language-math math-inline">R</code> is itself a model. Take <code class="language-math math-inline">m</code> to be the identity of <code class="language-math math-inline">R</code> and <code class="language-math math-inline">s</code> multiplication by <code class="language-math math-inline">p</code>. Put <code class="language-math math-inline">B = b</code>, <code class="language-math math-inline">A = (1-p)^{-2}\,b</code> and <code class="language-math math-inline">C = (1-p)^{-5}\,b</code>. The two equations are then the two factorisations of item 1, divided by units. The same undressed state carries both dressings, so nothing in the equations prefers <code class="language-math math-inline">V</code> alone.</p>
+<p><em>Item 3.</em> Use the same model, with <code class="language-math math-inline">t</code> multiplication by <code class="language-math math-inline">v</code>, and put <code class="language-math math-inline">A = (1 - v\,p + p^2)^{-1}\,b</code>. The coefficient <code class="language-math math-inline">v</code> enters only through the middle term of the sequence. The last term does not see it, because the top exterior power of <code class="language-math math-inline">V</code> has one state whatever <code class="language-math math-inline">V</code> itself counts.</p>
+<p><em>Item 4.</em> With <code class="language-math math-inline">p = 1</code> the factor is <code class="language-math math-inline">2 - q - q^{-1}</code>, and multiplying out with <code class="language-math math-inline">q\,q^{-1} = 1</code> gives <code class="language-math math-inline">-\,q\,(1 - q^{-1})^2</code>. Since <code class="language-math math-inline">q \ne 1</code> the square is positive, and <code class="language-math math-inline">q > 0</code>, so the factor is negative. A positive <code class="language-math math-inline">b</code> needs a negative <code class="language-math math-inline">a</code>.</p>
+<p><em>Item 5.</em> Take the sum of all degrees from <code class="language-math math-inline">k</code> on. Multiplying by a letter raises the degree by one, and <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> keep it, since each exchanges one letter for the other. So the sum is stable. The quantum plane is the direct sum of its degrees, so the degrees below <code class="language-math math-inline">k</code> meet it in zero. The quotient is a state that carries at most <code class="language-math math-inline">k - 1</code> letters.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-dressing-not-fixed-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-dressing-not-fixed-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:muon-dressing-not-fixed</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: what the dressing of the muon leaves open</dd>
+<dt>uses</dt><dd>papers/meqou-empirics/blocks/prop-muon-dressing-not-fixed</dd>
+<dt>text</dt><dd>muon-dressing-not-fixed-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hopf-algebra-with-two-different-traces</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hopf-algebra-with-two-different-traces",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hopf-algebra-with-two-different-traces",
+  "kind": "proof",
+  "title": "Proof: A Hopf algebra with two different traces",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hopf-algebra-with-two-different-traces"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5",
+  "text": "hopf-algebra-with-two-different-traces-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-hopf-algebra-with-two-different-traces/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hopf-algebra-with-two-different-traces</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-hopf-algebra-with-two-different-traces</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:hopf-algebra-with-two-different-traces">en/meqou-foundations/#prf:hopf-algebra-with-two-different-traces</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>A Hopf algebra with two different traces.</strong> <strong>The module is finitely generated.</strong> By <code class="language-math math-inline">K X = s X K</code> every product of generators is a power of <code class="language-math math-inline">s</code> times some <code class="language-math math-inline">X^i K^j</code>. By the other two relations the <code class="language-math math-inline">X^i K^j</code> with <code class="language-math math-inline">0 \le i &#x3C; r</code> and <code class="language-math math-inline">0 \le j &#x3C; 4r</code> span <code class="language-math math-inline">B</code>.</p>
+<p><strong>Gaussian binomials.</strong> Let <code class="language-math math-inline">\binom{r}{k}_p</code> be the Gaussian binomial, a polynomial in <code class="language-math math-inline">p</code> with integer coefficients. For <code class="language-math math-inline">0 &#x3C; k &#x3C; r</code> it is zero at <code class="language-math math-inline">p = s^2</code>. Let <code class="language-math math-inline">\zeta</code> be a primitive <code class="language-math math-inline">2r</code>-th root of unity in <code class="language-math math-inline">\mathbb{C}</code>. Then <code class="language-math math-inline">\zeta^2</code> is a primitive <code class="language-math math-inline">r</code>-th root of unity. From <code class="language-math math-inline">(p^k - 1) \binom{r}{k}_p = (p^r - 1) \binom{r-1}{k-1}_p</code> we see that <code class="language-math math-inline">\binom{r}{k}_p</code> is zero at <code class="language-math math-inline">p = \zeta^2</code>. So the polynomial <code class="language-math math-inline">\binom{r}{k}_{x^2}</code> in <code class="language-math math-inline">x</code> is divisible by <code class="language-math math-inline">\Phi_{2r}(x)</code> in <code class="language-math math-inline">\mathbb{Z}[x]</code>, and it is zero at <code class="language-math math-inline">x = s</code>. In the same way <code class="language-math math-inline">s^{2r} = 1</code>.</p>
+<p><strong>The coproduct.</strong> We check that <code class="language-math math-inline">\Delta(K)</code> and <code class="language-math math-inline">\Delta(X)</code> satisfy the relations of <code class="language-math math-inline">B</code>. First,</p>
+<pre><code class="language-math math-display">  \Delta(K)\,\Delta(X) = K X \otimes K^2 + 1 \otimes K X = s\,(X K \otimes K^2 + 1 \otimes X K) = s\,\Delta(X)\,\Delta(K) ,</code></pre>
+<p>and <code class="language-math math-inline">\Delta(K)^{4r} = 1</code>. Let <code class="language-math math-inline">Y = X \otimes K</code> and <code class="language-math math-inline">Z = K^{-1} \otimes X</code>. We have <code class="language-math math-inline">K^{-1} X = s^{-1} X K^{-1}</code> and <code class="language-math math-inline">X K = s^{-1} K X</code>. So <code class="language-math math-inline">Z Y = K^{-1} X \otimes X K = s^{-2}\,X K^{-1} \otimes K X = s^{-2}\,Y Z</code>, that is <code class="language-math math-inline">Y Z = s^2 Z Y</code>. By the <code class="language-math math-inline">q</code>-binomial theorem</p>
+<pre><code class="language-math math-display">  \Delta(X)^r = (Z + Y)^r = \sum_{k=0}^{r} \binom{r}{k}_{\! s^2}\, Z^k\,Y^{\,r - k} .</code></pre>
+<p>The terms with <code class="language-math math-inline">0 &#x3C; k &#x3C; r</code> are zero by the previous step. The other two are zero because <code class="language-math math-inline">X^r = 0</code>. So <code class="language-math math-inline">\Delta</code> is an algebra homomorphism. It is coassociative, because on the generators both sides are <code class="language-math math-inline">K \otimes K \otimes K</code> and <code class="language-math math-inline">X \otimes K \otimes K + K^{-1} \otimes X \otimes K + K^{-1} \otimes K^{-1} \otimes X</code>. The counit respects the relations, and <code class="language-math math-inline">(\varepsilon \otimes 1) \Delta</code> and <code class="language-math math-inline">(1 \otimes \varepsilon) \Delta</code> are the identity on the generators.</p>
+<p><strong>The antipode.</strong> We want an algebra homomorphism <code class="language-math math-inline">\gamma</code> from <code class="language-math math-inline">B</code> to the opposite algebra. For the first relation we need <code class="language-math math-inline">\gamma(X) \gamma(K) = s\,\gamma(K) \gamma(X)</code>, and indeed <code class="language-math math-inline">-s X K^{-1} = s \cdot K^{-1} (-s X)</code>. The other two relations are clear. The two rules <code class="language-math math-inline">\sum \gamma(a_{(1)})\,a_{(2)} = \varepsilon(a) = \sum a_{(1)}\,\gamma(a_{(2)})</code> hold for products if they hold for the factors. They are clear for <code class="language-math math-inline">K</code>, and for <code class="language-math math-inline">X</code> they say</p>
+<pre><code class="language-math math-display">  -s\,X K + K X = 0 , \qquad X K^{-1} - s\,K^{-1} X = 0 .</code></pre>
+<p>So <code class="language-math math-inline">B</code> is a Hopf algebra.</p>
+<p><strong>The conditions (1).</strong> As <code class="language-math math-inline">\gamma</code> reverses products, <code class="language-math math-inline">\gamma^2</code> is an algebra homomorphism, and so is <code class="language-math math-inline">a \mapsto w a w^{-1}</code>. On <code class="language-math math-inline">K</code> both are the identity. On <code class="language-math math-inline">X</code> we have <code class="language-math math-inline">\gamma^2(X) = s^2 X</code> and <code class="language-math math-inline">K^2 X K^{-2} = s^2 X</code>. The other three conditions are clear for <code class="language-math math-inline">w = K^2</code>.</p>
+<p><strong>The condition (2).</strong> On <code class="language-math math-inline">V</code> we have <code class="language-math math-inline">X = 0</code> and <code class="language-math math-inline">K^{4r} = 1</code>, so <code class="language-math math-inline">V</code> is a <code class="language-math math-inline">B</code>-module, and <code class="language-math math-inline">\theta = K^{-2}</code> commutes with <code class="language-math math-inline">X</code> and <code class="language-math math-inline">K</code>. The first trace is <code class="language-math math-inline">\mathrm{tr}(K^{-2} K^2) = \mathrm{tr}(1) = 4r</code>. The second one is <code class="language-math math-inline">\mathrm{tr}(K^{-4})</code>. As <code class="language-math math-inline">r \ge 2</code>, <code class="language-math math-inline">4</code> is not zero in <code class="language-math math-inline">\mathbb{Z}/4r</code>. So <code class="language-math math-inline">K^{-4}</code> permutes the basis without a fixed element, and its trace is <code class="language-math math-inline">0</code>. As <code class="language-math math-inline">4r \ne 0</code> in <code class="language-math math-inline">F</code>, the two traces are different.</p>
+<p><strong>The last remarks.</strong> In an integral domain of characteristic zero the roots of <code class="language-math math-inline">\Phi_{2r}</code> are the primitive <code class="language-math math-inline">2r</code>-th roots of unity. For a module of rank <code class="language-math math-inline">1</code> with <code class="language-math math-inline">X = 0</code> and <code class="language-math math-inline">K = \zeta</code> the traces of <code class="language-math math-inline">w</code> and <code class="language-math math-inline">w^{-1}</code> are <code class="language-math math-inline">\zeta^2</code> and <code class="language-math math-inline">\zeta^{-2}</code>, and they are equal only if <code class="language-math math-inline">\zeta^4 = 1</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hopf-algebra-with-two-different-traces</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: A Hopf algebra with two different traces</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-hopf-algebra-with-two-different-traces</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5</dd>
+<dt>text</dt><dd>hopf-algebra-with-two-different-traces-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

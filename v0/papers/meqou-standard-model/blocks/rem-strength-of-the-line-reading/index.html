@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:strength-of-the-line-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-strength-of-the-line-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strength-of-the-line-reading",
+  "kind": "remark",
+  "title": "What the strength of the line gives for the weak mixing angle",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+  "tags": [
+    "standard-model",
+    "hypercharge",
+    "weak-mixing-angle",
+    "interpretation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.exchange_numbers",
+  "text": "strength-of-the-line-reading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-strength-of-the-line-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:strength-of-the-line-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-strength-of-the-line-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:strength-of-the-line-reading">en/meqou-standard-model/#rem:strength-of-the-line-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 7.3</span> <strong>What the strength of the line gives for the weak mixing angle.</strong> <a href="../../../../../en/meqou-standard-model/#prop:strength-of-the-line">The strength of the line</a> is a statement about crossings. Two more steps lead from it to the weak mixing angle, and both are readings that this paper does not derive.</p>
+<p><strong>From crossings to couplings.</strong> <em>Premise: the double crossing of two strands is the exchange of the gauge fields</em>, with the same <code class="language-math math-inline">q</code> for the weak field and for hypercharge, as in <a href="../../../../../en/meqou-annexes/index.html#rem:weak-mixing-angle-what-is-missing">what is missing for the weak mixing angle</a>. For a real <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> and a positive <code class="language-math math-inline">\mu</code>, one line carries the hypercharge <code class="language-math math-inline">1/(6m)</code>, and two hypercharges <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">Y'</code> cross by <code class="language-math math-inline">\mu^{36 m^2\, YY'} = q^{\frac65 YY'}</code>. In the notation of that remark <code class="language-math math-inline">r = \tfrac35</code>, so <code class="language-math math-inline">\sin^2\theta_W = r/(1 + r) = \tfrac38</code>. The value does not depend on <code class="language-math math-inline">q</code>. It belongs to the scale at which the crossing is read, and not to the <code class="language-math math-inline">Z</code> mass.</p>
+<p><strong>From the angle to electric charge.</strong> The exponent of a full turn of two states has a part along the electric charge <code class="language-math math-inline">Q = T_3 + Y</code>. With <code class="language-math math-inline">2\,T_3 T_3' + \tfrac65\, YY'</code> for one crossing, the part along <code class="language-math math-inline">Q Q'</code> has the coefficient <code class="language-math math-inline">c</code> with <code class="language-math math-inline">1/c = \tfrac12 + \tfrac56</code>, so <code class="language-math math-inline">c = \tfrac34</code>. This is the angle again, since <code class="language-math math-inline">\sin^2\theta_W = c/2</code>. It is not a value of the fine-structure constant.</p>
+<p><strong>What could replace the clause.</strong> Counted with equal weights over one generation, the squares of the charges give the same ratio, if the strengths of all crossings are one common constant divided by these sums. Equal weights and the common constant are then the premises in place of the clause.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-pieces/strength-of-the-line-reading.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-pieces/strength-of-the-line-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:strength-of-the-line-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What the strength of the line gives for the weak mixing angle</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-strength-of-the-line</li><li>papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-strength-of-the-line</dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>hypercharge</li><li>weak-mixing-angle</li><li>interpretation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.exchange_numbers</dd>
+<dt>text</dt><dd>strength-of-the-line-reading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

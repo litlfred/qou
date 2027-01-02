@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:strand-spin-on-the-mixed-block</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-strand-spin-on-the-mixed-block",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strand-spin-on-the-mixed-block",
+  "kind": "proof",
+  "title": "Proof: The spin of one strand on the mixed-symmetry block, and the number 5/3",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strand-spin-on-the-mixed-block"
+  ],
+  "leanRef": "qou:QOU.QBeta.AxialBlockEigenweight.sum_trace_Msq",
+  "text": "strand-spin-on-the-mixed-block-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-strand-spin-on-the-mixed-block/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:strand-spin-on-the-mixed-block</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-strand-spin-on-the-mixed-block</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:strand-spin-on-the-mixed-block">en/meqou-standard-model/#prf:strand-spin-on-the-mixed-block</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The spin of one strand on the mixed-symmetry block, and the number 5/3.</strong> <em>(a)</em> On neighbouring places with equal letters <code class="language-math math-inline">\check R</code> is multiplication by <code class="language-math math-inline">q</code>. On the span of two vectors <code class="language-math math-inline">b_k, b_{k+1}</code> that differ by an exchange of these places it is a symmetric matrix with the entries <code class="language-math math-inline">0, 1, 1, q - q^{-1}</code>. Write it on <code class="language-math math-inline">x\,b_k + y\,b_{k+1}</code>. The entry <code class="language-math math-inline">q - q^{-1}</code> belongs to <code class="language-math math-inline">b_{k+1}</code> in our numbering, so the image is <code class="language-math math-inline">y\,b_k + (x + (q - q^{-1})y)\,b_{k+1}</code>. For <code class="language-math math-inline">y = qx</code> this is <code class="language-math math-inline">q</code> times the vector. The coefficients of <code class="language-math math-inline">w</code> have this ratio, so both generators act on <code class="language-math math-inline">w</code> as <code class="language-math math-inline">q</code>. They are symmetric operators, so they also keep the orthogonal complement of <code class="language-math math-inline">w</code>, which is the image of <code class="language-math math-inline">P</code>: because <code class="language-math math-inline">w^{\mathsf T}w = [3]</code>, <code class="language-math math-inline">P^2 = P</code> and <code class="language-math math-inline">Pw = 0</code>. The trace of a generator on <code class="language-math math-inline">W</code> is <code class="language-math math-inline">q + (q - q^{-1})</code>, so on the complement it is <code class="language-math math-inline">q - q^{-1}</code>. The product <code class="language-math math-inline">\check R_1\check R_2</code> sends <code class="language-math math-inline">b_1</code> to <code class="language-math math-inline">b_3</code>, <code class="language-math math-inline">b_2</code> to <code class="language-math math-inline">q\,b_1 + (q - q^{-1})b_3</code> and <code class="language-math math-inline">b_3</code> to <code class="language-math math-inline">q\,b_2 + (q^2 - 1)b_3</code>. So its trace on <code class="language-math math-inline">W</code> is <code class="language-math math-inline">q^2 - 1</code>, and on the complement it is <code class="language-math math-inline">-1</code>. The values <code class="language-math math-inline">2</code>, <code class="language-math math-inline">q - q^{-1}</code> and <code class="language-math math-inline">-1</code> at <code class="language-math math-inline">1</code>, a generator and the product of the two generators are the character of the type <code class="language-math math-inline">(2,1)</code>.</p>
+<p><em>(b)</em> We have <code class="language-math math-inline">s_k = 1 - 2b_kb_k^{\mathsf T}</code>. Put <code class="language-math math-inline">v = Pb_k</code>. Then <code class="language-math math-inline">Ps_kP = P - 2vv^{\mathsf T}</code> and <code class="language-math math-inline">v^{\mathsf T}v = b_k^{\mathsf T}Pb_k = 1 - w_k^2/[3]</code>. So on the image of <code class="language-math math-inline">P</code></p>
+<pre><code class="language-math math-display">  (Ps_kP - 1)(Ps_kP - \mu_k) = 0, \qquad \mu_k = 1 - 2v^{\mathsf T}v = \frac{2w_k^2}{[3]} - 1,</code></pre>
+<p>because <code class="language-math math-inline">(vv^{\mathsf T})^2 = (v^{\mathsf T}v)\,vv^{\mathsf T}</code>, and <code class="language-math math-inline">\operatorname{tr}(Ps_kP) = 2 - 2v^{\mathsf T}v = 1 + \mu_k</code>. The sum of the <code class="language-math math-inline">\mu_k</code> is <code class="language-math math-inline">2 - 3 = -1</code>, because <code class="language-math math-inline">\sum w_k^2 = [3]</code>.</p>
+<p><em>(c)</em> From (b), <code class="language-math math-inline">\operatorname{tr}\bigl((Ps_kP)^2\bigr) = \operatorname{tr}P - 4v^{\mathsf T}v + 4(v^{\mathsf T}v)^2 = 1 + \mu_k^2</code>. Further</p>
+<pre><code class="language-math math-display">  \sum_k\mu_k^2 = \frac{4}{[3]^2}\sum_kw_k^4 - \frac4{[3]}\sum_kw_k^2 + 3, \qquad \sum_kw_k^4 = q^4 + 1 + q^{-4} = [3]^2 - 2[3] .</code></pre>
+<p>So <code class="language-math math-inline">\sum_k\mu_k^2 = 4 - \frac8{[3]} - 4 + 3 = 3 - \frac8{[3]}</code>. The sum of the traces is <code class="language-math math-inline">6 - \frac8{[3]}</code>, and half of it is <code class="language-math math-inline">3 - \frac4{[3]}</code>. At <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">[3] = 3</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/strand-spin-on-the-mixed-block-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/strand-spin-on-the-mixed-block-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:strand-spin-on-the-mixed-block</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The spin of one strand on the mixed-symmetry block, and the number 5/3</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-strand-spin-on-the-mixed-block</dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.AxialBlockEigenweight.sum_trace_Msq</dd>
+<dt>text</dt><dd>strand-spin-on-the-mixed-block-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

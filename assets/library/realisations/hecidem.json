@@ -107,7 +107,24 @@
       "layer": "L2",
       "text": "**Aiston-Morton, Theorem 5.5.** The full curl acts on `e_λ` by the framing factor\n`f_λ = x^{|λ|²} v^{-|λ|} s^{n_λ}`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:young-symmetrisers-over-any-ring",
+       "title": "Proof: Young symmetrisers of the Hecke algebra over any commutative ring",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/young-symmetrisers-over-any-ring-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:young-symmetrisers-over-any-ring"
+      },
+      {
+       "label": "prop:young-symmetrisers-over-any-ring",
+       "title": "Young symmetrisers of the Hecke algebra over any commutative ring",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/young-symmetrisers-over-any-ring.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:young-symmetrisers-over-any-ring"
+      }
+     ]
     }
    ]
   },

@@ -216,6 +216,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-16T11:43:02.218Z&quot;,
       &quot;reviewed_sha&quot;: &quot;e15fae22cb4db4e591b5c991c3277db5d58867ef&quot;,
       &quot;evidence&quot;: &quot;Statement (x, u in R^d, A = {i : u_i &gt; 0}, M symmetric, p(O, j); stationarity x_j = sum_{i in A} M_ji u_i on A and x_j = 0 off A; then (1) sum_j x_j p(O,j) = sum_{i,j in A} u_i M_ij p(O,j), (2) i in A iff u_i &gt; 0, (3) x != 0 implies A nonempty) matches QOU.ParticleInteractions.confinement_frobenius_reciprocity at e15fae22cb: hypotheses hsymm, hlin (physExp O = sum_j x_j pairing O j), hstat, hsupp; conclusions item 1, mem_activeSet, and ((exists i, x i != 0) -&gt; (activeSet u).Nonempty). Lean allows d = 0, more general than d &gt;= 1. Proof route matches: drop off-support terms (Finset.sum_subset), substitute stationarity, exchange sums, apply symmetry; item 3 by contradiction from support. Reviewer read the diff; authoring thread reports lean-direct exit 0; sorry-free.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0e63fc331dd5&quot;,
+        &quot;ts&quot;: &quot;4866561befdb&quot;,
+        &quot;lean&quot;: &quot;5040eec2dc40&quot;,
+        &quot;lean_statement&quot;: &quot;aada6de3a6ed&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s2-x2v3-statements-w12-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-RT check against QOU.ParticleInteractions.confinement_frobenius_reciprocity: for symmetric Ginv on Fin d, stationarity on active set A={i: u_i &gt; 0}, and zero support outside A, sum_j x_j p(O,j) = sum_{i,j in A} u_i M_{ij} p(O,j) and x != 0 implies A nonempty.&quot;,
+      &quot;notes&quot;: &quot;Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449).&quot;
     }
   ]
 }</pre></dd>

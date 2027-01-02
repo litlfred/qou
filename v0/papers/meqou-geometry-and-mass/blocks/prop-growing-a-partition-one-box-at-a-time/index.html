@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:growing-a-partition-one-box-at-a-time</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-growing-a-partition-one-box-at-a-time",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:growing-a-partition-one-box-at-a-time",
+  "kind": "proposition",
+  "title": "Growing a partition one box at a time",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-growing-a-partition-one-box-at-a-time"
+  ],
+  "cites": [
+    "references/kerov1992-q-hook-walk",
+    "references/feray-meliot2012"
+  ],
+  "tags": [
+    "q-plancherel-measure",
+    "partitions",
+    "hook-lengths",
+    "markov-chain",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.QPlancherelProcess.feray_meliot_proposition_2_1",
+  "text": "growing-a-partition-one-box-at-a-time.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-growing-a-partition-one-box-at-a-time/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:growing-a-partition-one-box-at-a-time</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-growing-a-partition-one-box-at-a-time</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:growing-a-partition-one-box-at-a-time">en/meqou-geometry-and-mass/#prop:growing-a-partition-one-box-at-a-time</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.49</span> <strong>Growing a partition one box at a time.</strong> <a href="../../../../../en/meqou-geometry-and-mass/#prop:q-plancherel-measure-conjugation-identities">The <code class="language-math math-inline">q</code>-Plancherel measure</a> <code class="language-math math-inline">\mathbb{M}_{n,q}</code> gives a weight to each partition of <code class="language-math math-inline">n</code>, for each <code class="language-math math-inline">n</code> separately. These measures belong together: we can start with the empty partition and add one box at a time, by a fixed rule, and the partition that we have after <code class="language-math math-inline">n</code> steps has the law <code class="language-math math-inline">\mathbb{M}_{n,q}</code>. The rule depends only on the present partition. That its weights add up to <code class="language-math math-inline">1</code> is an identity for hook lengths. It holds over every commutative ring and for every <code class="language-math math-inline">q</code>, if we clear the denominators.</p>
+<p><em>Notation.</em> As on <a href="../../../../../en/meqou-geometry-and-mass/#prop:q-plancherel-measure-conjugation-identities">the page of the measure</a>, <code class="language-math math-inline">\{k\}_q = 1 + q + \dots + q^{k-1}</code>, <code class="language-math math-inline">n(\lambda) = \sum_i (i - 1) \lambda_i</code>, and <code class="language-math math-inline">f^\lambda</code> is the number of standard Young tableaux of shape <code class="language-math math-inline">\lambda</code>. The measure is <code class="language-math math-inline">\mathbb{M}_{n,q}(\lambda) = q^{\,n(\lambda)} f^\lambda / H(\lambda)</code>, if all <code class="language-math math-inline">\{k\}_q</code> with <code class="language-math math-inline">k \ge 1</code> are units; here <code class="language-math math-inline">q</code> itself need not be a unit. Here</p>
+<pre><code class="language-math math-display">  H(\lambda) = \prod_{\square \in \lambda} \{h(\square)\}_q</code></pre>
+<p>is the product over the hook lengths. We write <code class="language-math math-inline">\lambda \nearrow \Lambda</code> if the partition <code class="language-math math-inline">\Lambda</code> is made from <code class="language-math math-inline">\lambda</code> by adding one box. If the new box is in row <code class="language-math math-inline">i</code> and column <code class="language-math math-inline">j</code>, then <code class="language-math math-inline">n(\Lambda) - n(\lambda) = i - 1</code> and <code class="language-math math-inline">n(\Lambda') - n(\lambda') = j - 1</code>, where <code class="language-math math-inline">\lambda'</code> is the conjugate partition.</p>
+<p>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code>.</p>
+<ol>
+<li><em>For every partition <code class="language-math math-inline">\lambda</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{\Lambda :\, \lambda \nearrow \Lambda} q^{\,n(\Lambda) - n(\lambda)}\, H(\lambda) \prod_{\substack{M :\, \lambda \nearrow M \\ M \ne \Lambda}} H(M) \;=\; \prod_{\Lambda :\, \lambda \nearrow \Lambda} H(\Lambda) .</code></pre>
+<p><em>The same is true with <code class="language-math math-inline">n(\Lambda') - n(\lambda')</code> in place of <code class="language-math math-inline">n(\Lambda) - n(\lambda)</code>.</em></p>
+<ol start="2">
+<li><em>Let <code class="language-math math-inline">\{k\}_q</code> be a unit of <code class="language-math math-inline">R</code> for every <code class="language-math math-inline">k \ge 1</code>, and for <code class="language-math math-inline">\lambda \nearrow \Lambda</code> let</em></li>
+</ol>
+<pre><code class="language-math math-display">  p_q(\lambda, \Lambda) = q^{\,n(\Lambda) - n(\lambda)}\, \frac{H(\lambda)}{H(\Lambda)} .</code></pre>
+<p><em>Then, for every partition <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n</code> and every partition <code class="language-math math-inline">\Lambda</code> of <code class="language-math math-inline">n + 1</code>,</em></p>
+<pre><code class="language-math math-display">  \sum_{M :\, \lambda \nearrow M} p_q(\lambda, M) = 1 , \qquad
+  \mathbb{M}_{n+1,q}(\Lambda) = \sum_{\mu :\, \mu \nearrow \Lambda} \mathbb{M}_{n,q}(\mu)\, p_q(\mu, \Lambda) .</code></pre>
+<ol start="3">
+<li><em>If moreover <code class="language-math math-inline">R</code> is a totally ordered ring and <code class="language-math math-inline">q > 0</code>, then <code class="language-math math-inline">p_q(\lambda, \Lambda) > 0</code>. So the <code class="language-math math-inline">p_q(\lambda, \Lambda)</code> are the transition probabilities of a Markov chain. If it starts at the empty partition, its law after <code class="language-math math-inline">n</code> steps is <code class="language-math math-inline">\mathbb{M}_{n,q}</code>.</em></li>
+</ol>
+<p><em>Example.</em> From <code class="language-math math-inline">(2, 1)</code> we can go to <code class="language-math math-inline">(3, 1)</code>, <code class="language-math math-inline">(2, 2)</code> and <code class="language-math math-inline">(2, 1, 1)</code>. The weights are</p>
+<pre><code class="language-math math-display">  \frac{\{3\}_q}{\{2\}_q \{4\}_q} , \qquad \frac{q}{\{2\}_q^2} , \qquad \frac{q^2 \{3\}_q}{\{2\}_q \{4\}_q} .</code></pre>
+<p>At <code class="language-math math-inline">q = 1</code> they are <code class="language-math math-inline">3/8</code>, <code class="language-math math-inline">1/4</code> and <code class="language-math math-inline">3/8</code>.</p>
+<p><strong>Earlier work.</strong> The chain and its law are due to Kerov <span class="cite" data-keys="kerov1992-q-hook-walk">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kerov1992-q-hook-walk/">Kerov 1992</a>]</span>. Items 2 and 3 are in Section 2.1 of Féray and Méliot <span class="cite" data-keys="feray-meliot2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/feray-meliot2012/">Féray and Méliot 2012</a>]</span>, for real <code class="language-math math-inline">q > 0</code>. It is headed "Definition-Proposition 1" in the arXiv version. They give this history, and they refer to Strahov for the relation to another definition of the measure. To describe a partition by the contents of its corners, as in the proof, is also a method of Kerov. For <code class="language-math math-inline">q = 1</code> the chain is the Plancherel growth process.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/growing-a-partition-one-box-at-a-time.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/growing-a-partition-one-box-at-a-time.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:growing-a-partition-one-box-at-a-time</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Growing a partition one box at a time</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-growing-a-partition-one-box-at-a-time</dd>
+<dt>cites</dt><dd><ul><li>references/kerov1992-q-hook-walk</li><li>references/feray-meliot2012</li></ul></dd>
+<dt>tags</dt><dd><ul><li>q-plancherel-measure</li><li>partitions</li><li>hook-lengths</li><li>markov-chain</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QPlancherelProcess.feray_meliot_proposition_2_1</dd>
+<dt>text</dt><dd>growing-a-partition-one-box-at-a-time.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

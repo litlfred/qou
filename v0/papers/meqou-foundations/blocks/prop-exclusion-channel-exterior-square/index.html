@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:exclusion-channel-exterior-square</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exclusion-channel-exterior-square",
+  "kind": "proposition",
+  "title": "Exclusion-channel exchange places a strand pair in the exterior square $\\Lambda^2 R^5$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique"
+  ],
+  "tags": [
+    "exterior-algebra",
+    "exclusion-channel",
+    "levi-grading",
+    "split-bundle"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge",
+  "text": "exclusion-channel-exterior-square.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:exclusion-channel-exterior-square</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:exclusion-channel-exterior-square">en/meqou-foundations/#prop:exclusion-channel-exterior-square</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.158</span> <strong>Exclusion-channel exchange places a strand pair in the exterior square <code class="language-math math-inline">\Lambda^2 R^5</code>.</strong> Consider a split five-strand bundle <code class="language-math math-inline">5 = V_3 \oplus V_2</code> with basis <code class="language-math math-inline">\{e_0, e_1, e_2\}</code> on the rank-<code class="language-math math-inline">3</code> block and <code class="language-math math-inline">\{e_3, e_4\}</code> on the rank-<code class="language-math math-inline">2</code> block, equipped with the trace-zero Levi grading <code class="language-math math-inline">Y_0 = \mathrm{diag}(-2, -2, -2, 3, 3)</code> on <code class="language-math math-inline">\mathbb{Q}^5</code> and shifted writhe grading <code class="language-math math-inline">Q(\tfrac16) = \mathrm{diag}(-\tfrac13, -\tfrac13, -\tfrac13, 1, 0)</code> (so that <code class="language-math math-inline">e_3</code> has weight <code class="language-math math-inline">1</code> and <code class="language-math math-inline">e_4</code> has weight <code class="language-math math-inline">0</code>). Call a two-strand state <code class="language-math math-inline">f : \{0,\dots,4\}^2 \to \mathbb{Q}</code> an <strong>exclusion-channel (Fermi) state</strong> if it is antisymmetric under exchange, <code class="language-math math-inline">f(j, i) = -f(i, j)</code>.</p>
+<ol>
+<li><em>Exterior-square basis.</em> An exclusion-channel state vanishes on equal labels (<code class="language-math math-inline">f(i, i) = 0</code>) and is uniquely determined by its values on <code class="language-math math-inline">i &#x3C; j</code>, so the exclusion-channel states are indexed by the ten wedges <code class="language-math math-inline">\{e_i \wedge e_j : 0 \le i &#x3C; j \le 4\}</code> of the exterior square <code class="language-math math-inline">\Lambda^2 \mathbb{Q}^5</code>.</li>
+<li><em>Split-bundle decomposition.</em> Under the <code class="language-math math-inline">(3, 2)</code> split, the ten wedges partition by label type as <code class="language-math math-inline">3 + 6 + 1</code>: three pairs inside <code class="language-math math-inline">V_3</code>, six mixed pairs between <code class="language-math math-inline">V_3</code> and <code class="language-math math-inline">V_2</code>, and one pair inside <code class="language-math math-inline">V_2</code>. There is no rank-<code class="language-math math-inline">6</code> symmetric sextet on <code class="language-math math-inline">V_3</code>, and there is exactly one <code class="language-math math-inline">V_3</code>-singlet (<code class="language-math math-inline">e_3 \wedge e_4</code>).</li>
+<li><em>Exclusion versus symmetric channel on the rank-<code class="language-math math-inline">2</code> block.</em> At <code class="language-math math-inline">\alpha = \tfrac16</code>, the excluded symmetric pair <code class="language-math math-inline">e_3 \otimes e_3</code> is a <code class="language-math math-inline">V_3</code>-singlet of weight <code class="language-math math-inline">2</code> under <code class="language-math math-inline">Q(\tfrac16)</code>, whereas the unique <code class="language-math math-inline">V_3</code>-singlet of the exclusion channel, <code class="language-math math-inline">e_3 \wedge e_4</code>, has weight <code class="language-math math-inline">1</code>.</li>
+<li><em>Cubic Levi-grading balance.</em> The cubic trace of <code class="language-math math-inline">Y_0</code> is <code class="language-math math-inline">-30</code> on the dual fundamental <code class="language-math math-inline">\bar 5</code>, <code class="language-math math-inline">30</code> on <code class="language-math math-inline">\Lambda^2 5</code>, <code class="language-math math-inline">30</code> on <code class="language-math math-inline">5</code>, and <code class="language-math math-inline">270</code> on <code class="language-math math-inline">\mathrm{Sym}^2 5</code>. Hence <code class="language-math math-inline">a</code> copies of <code class="language-math math-inline">\bar 5</code> and <code class="language-math math-inline">c</code> copies of <code class="language-math math-inline">\Lambda^2 5</code> have vanishing cubic trace if and only if <code class="language-math math-inline">a = c</code>.</li>
+</ol>
+<p><strong>Proof.</strong> Item 1: <code class="language-math math-inline">f(i, i) = -f(i, i)</code> gives <code class="language-math math-inline">f(i, i) = 0</code> over <code class="language-math math-inline">\mathbb{Q}</code>, and <code class="language-math math-inline">f(j, i) = -f(i, j)</code> recovers all values with <code class="language-math math-inline">i > j</code> from the <code class="language-math math-inline">\binom{5}{2} = 10</code> strictly ordered pairs. Items 2 to 4 are direct finite evaluations over the diagonal weights <code class="language-math math-inline">Y_0 = \mathrm{diag}(-2, -2, -2, 3, 3)</code> and <code class="language-math math-inline">Q(\tfrac16)</code>. <code class="language-math math-inline">\square</code></p>
+<blockquote>
+<p><strong>Scope.</strong> Three inputs remain. Antisymmetric (Fermi) exchange on strand pairs is assumed. That a multiplet is one strand or one strand pair is assumed. Vanishing of the cubic trace is imposed as a consistency condition, and it does not exclude vector-like content, since <code class="language-math math-inline">5 \oplus \bar 5</code> also cancels. What this proposition removes from the sector-content input is the choice of <code class="language-math math-inline">\Lambda^2</code> over <code class="language-math math-inline">\mathrm{Sym}^2</code> for a strand pair, and the relative multiplicity of <code class="language-math math-inline">\bar 5</code> and <code class="language-math math-inline">\Lambda^2 5</code>.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/exclusion-channel-exterior-square.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/exclusion-channel-exterior-square.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:exclusion-channel-exterior-square</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Exclusion-channel exchange places a strand pair in the exterior square $\Lambda^2 R^5$</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-split-bundle-five-unique</dd>
+<dt>tags</dt><dd><ul><li>exterior-algebra</li><li>exclusion-channel</li><li>levi-grading</li><li>split-bundle</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge</dd>
+<dt>text</dt><dd>exclusion-channel-exterior-square.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

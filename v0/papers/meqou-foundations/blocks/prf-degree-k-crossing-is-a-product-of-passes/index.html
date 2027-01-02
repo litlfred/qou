@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:degree-k-crossing-is-a-product-of-passes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-degree-k-crossing-is-a-product-of-passes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:degree-k-crossing-is-a-product-of-passes",
+  "kind": "proof",
+  "title": "Proof that a crossing of degree k is a product of crossings of degree two",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-degree-k-crossing-is-a-product-of-passes"
+  ],
+  "text": "degree-k-crossing-is-a-product-of-passes-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-degree-k-crossing-is-a-product-of-passes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:degree-k-crossing-is-a-product-of-passes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-degree-k-crossing-is-a-product-of-passes</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:degree-k-crossing-is-a-product-of-passes">en/meqou-foundations/#prf:degree-k-crossing-is-a-product-of-passes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that a crossing of degree k is a product of crossings of degree two.</strong> By <a href="../../../../../en/meqou-foundations/#thm:crossing-is-a-phase-times-five-tiles">the theorem for degree two</a>, for one pair with <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">n</code>,</p>
+<pre><code class="language-math math-display">  \frac{\{a+1\}\cdots\{a+n\}\,\{b+1\}\cdots\{b+n\}}{\{1\}\cdots\{n\}} = q^{\,(a+b)n + n(n+1)/2}\,(p)_{a+n}(p)_{b+n}\,f(a)f(b)f(n) .</code></pre>
+<p>So the tiles agree, and only the powers of <code class="language-math math-inline">q</code> have to be compared. Since <code class="language-math math-inline">p^{ab} = q^{-2ab}</code>, the claim is</p>
+<pre><code class="language-math math-display">  \sum_c x'_c y'_c + \sum_{i&#x3C;j} \bigl( n_{ij}^2 + (a_{ij} + b_{ij})\,n_{ij} + n_{ij} s_{ij} + 2 a_{ij} b_{ij} \bigr) = C .</code></pre>
+<p><em>One stage.</em> Take the pairs <code class="language-math math-inline">(k-1,k), \ldots, (1,k)</code> and write <code class="language-math math-inline">n_i = n_{ik}</code>. After the pass of <code class="language-math math-inline">(i,k)</code> we have <code class="language-math math-inline">a_{ik} = x_k - \sum_{c \ge i} n_c</code> and <code class="language-math math-inline">b_{ik} = y_i - n_i</code>, and the states in between have changed to <code class="language-math math-inline">x_c + n_c</code> and <code class="language-math math-inline">y_c - n_c</code>. With <code class="language-math math-inline">n = \sum_c n_c</code> and <code class="language-math math-inline">B = \sum_{c&#x3C;k} y_c</code>, the sum of the terms of this stage is</p>
+<pre><code class="language-math math-display">  2 x_k B - n\,(x_k + B - n) + \sum_{i&#x3C;j&#x3C;k} y_i x_j - \sum_{i&#x3C;j&#x3C;k} (y_i - n_i)(x_j + n_j) .</code></pre>
+<p>This is proved by induction, adding one pair after the other. Both sides change by the same polynomial.</p>
+<p><em>All stages.</em> After the first stage <code class="language-math math-inline">x_k</code> and <code class="language-math math-inline">y_k</code> have their final values <code class="language-math math-inline">x_k - n</code> and <code class="language-math math-inline">y_k + n</code>. The other stages are a crossing of degree <code class="language-math math-inline">k - 1</code> with the states <code class="language-math math-inline">x_c + n_c</code> and <code class="language-math math-inline">y_c - n_c</code>. Its exponent is known by induction on <code class="language-math math-inline">k</code>. The crossing keeps <code class="language-math math-inline">\sum_c x_c</code> and <code class="language-math math-inline">\sum_c y_c</code>. Adding the two parts gives <code class="language-math math-inline">C</code>.</p>
+<p><em>The text after the statement.</em> If <code class="language-math math-inline">z \ge 0</code> then <code class="language-math math-inline">(p)_z f(z) = 1</code>, and if <code class="language-math math-inline">z &#x3C; 0</code> and <code class="language-math math-inline">m \ge 0</code> then <code class="language-math math-inline">f(z) = f(z-m) = 0</code>. So <code class="language-math math-inline">(p)_z\,f(z) \cdot f(z-m) f(m) = f(z-m) f(m)</code> for all <code class="language-math math-inline">z</code> and <code class="language-math math-inline">m</code>, and the tiles of a state cancel between two passes that follow each other. For <code class="language-math math-inline">x_1</code> and <code class="language-math math-inline">y_k</code> nothing is left, as no pass lowers them. The formula for <code class="language-math math-inline">4C</code> is an identity of polynomials in the charges of the four regions. It is proved by induction on <code class="language-math math-inline">k</code>.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/degree-k-crossing-is-a-product-of-passes-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/one-strand-of-any-degree/degree-k-crossing-is-a-product-of-passes-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:degree-k-crossing-is-a-product-of-passes</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a crossing of degree k is a product of crossings of degree two</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-degree-k-crossing-is-a-product-of-passes</dd>
+<dt>text</dt><dd>degree-k-crossing-is-a-product-of-passes-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

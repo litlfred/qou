@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:plane-partitions-in-a-box</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-plane-partitions-in-a-box",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plane-partitions-in-a-box",
+  "kind": "proposition",
+  "title": "Plane partitions in a box",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-plane-partitions-in-a-box"
+  ],
+  "cites": [
+    "references/stanley1999",
+    "references/chapoton2016"
+  ],
+  "tags": [
+    "plane-partitions",
+    "q-ehrhart-polynomial",
+    "schur-polynomial",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mathlib.MacMahonBox.qEhrhart_grid",
+  "text": "plane-partitions-in-a-box.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-plane-partitions-in-a-box/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:plane-partitions-in-a-box</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-plane-partitions-in-a-box</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:plane-partitions-in-a-box">en/meqou-foundations/#prop:plane-partitions-in-a-box</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Plane partitions in a box.</strong> Put at most <code class="language-math math-inline">k</code> cubes on each cell of an <code class="language-math math-inline">a \times b</code> board, so that the heights never go down along a row or along a column. MacMahon counted these piles by the number of cubes, and the answer is a product. Here we state his formula over every commutative ring. We also give the form that Chapoton found: the count for height <code class="language-math math-inline">k</code> is the value of one polynomial at the <code class="language-math math-inline">q</code>-integer <code class="language-math math-inline">1 + q + \dots + q^{k-1}</code>.</p>
+<p><em>Notation.</em> On this page <code class="language-math math-inline">[m] = 1 + q + \dots + q^{m-1}</code> for <code class="language-math math-inline">m \ge 0</code>. This is not the balanced <code class="language-math math-inline">[m]</code> of the other pages. Let <code class="language-math math-inline">a, b, k \ge 0</code>. Let <code class="language-math math-inline">\mathcal{B}_k</code> be the set of all functions <code class="language-math math-inline">\sigma</code> from <code class="language-math math-inline">\{1, \dots, a\} \times \{1, \dots, b\}</code> to <code class="language-math math-inline">\{0, \dots, k\}</code> with</p>
+<pre><code class="language-math math-display">  \sigma(i, j) \le \sigma(i', j') \quad \text{if } i \le i' \text{ and } j \le j' ,</code></pre>
+<p>and let <code class="language-math math-inline">|\sigma| = \sum_{i, j} \sigma(i, j)</code>. When we turn the board by <code class="language-math math-inline">180</code> degrees, the heights go down along the rows and columns. So these functions are the plane partitions in a box of size <code class="language-math math-inline">a \times b \times k</code>.</p>
+<ol>
+<li><em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code>. Then</em></li>
+</ol>
+<pre><code class="language-math math-display">  \prod_{i=1}^{a} \prod_{j=1}^{b} \,[i + j - 1] \;\cdot \sum_{\sigma \in \mathcal{B}_k} q^{|\sigma|} \;=\; \prod_{i=1}^{a} \prod_{j=1}^{b} \,[i + j - 1 + k] .</code></pre>
+<ol start="2">
+<li><em>Over the field <code class="language-math math-inline">\mathbb{Q}(q)</code>, the polynomial</em></li>
+</ol>
+<pre><code class="language-math math-display">  E(x) = \prod_{i=1}^{a} \prod_{j=1}^{b} \frac{[i + j - 1] + q^{\,i + j - 1}\,x}{[i + j - 1]}</code></pre>
+<p><em>satisfies <code class="language-math math-inline">E([k]) = \sum_{\sigma \in \mathcal{B}_k} q^{|\sigma|}</code> for every <code class="language-math math-inline">k \ge 0</code>. It is the only polynomial in <code class="language-math math-inline">x</code> with this property.</em></p>
+<p><em>Example.</em> For <code class="language-math math-inline">a = b = 2</code> and <code class="language-math math-inline">k = 1</code> the sum is <code class="language-math math-inline">1 + q + 2 q^2 + q^3 + q^4</code>, for six piles. The right side of item 1 divided by the first product on the left is <code class="language-math math-inline">[3][4] / [2] = (1 + q + q^2)(1 + q^2)</code>, which is the same.</p>
+<p><strong>Earlier work.</strong> Item 1 is MacMahon's box formula; see <span class="cite" data-keys="stanley1999">[<a href="../../../../../en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>, Section 7.21]</span>. Item 2 is due to Chapoton; it is Proposition 4.12 in the arXiv version of <span class="cite" data-keys="chapoton2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/chapoton2016/">Chapoton 2016</a>]</span>. There <code class="language-math math-inline">E</code> is called the <code class="language-math math-inline">q</code>-Ehrhart polynomial of the product of two chains.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/plane-partitions-in-a-box.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/plane-partitions-in-a-box.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:plane-partitions-in-a-box</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Plane partitions in a box</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-plane-partitions-in-a-box</dd>
+<dt>cites</dt><dd><ul><li>references/stanley1999</li><li>references/chapoton2016</li></ul></dd>
+<dt>tags</dt><dd><ul><li>plane-partitions</li><li>q-ehrhart-polynomial</li><li>schur-polynomial</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mathlib.MacMahonBox.qEhrhart_grid</dd>
+<dt>text</dt><dd>plane-partitions-in-a-box.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

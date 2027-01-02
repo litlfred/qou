@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:dq-module-support</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-dq-module-support",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dq-module-support",
+  "kind": "proof",
+  "title": "Proof of where a $\\mathcal{D}_q$-module lives",
+  "tags": [
+    "geometric-langlands",
+    "twisted-sheaves"
+  ],
+  "leanVerified": true,
+  "text": "dq-module-support-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prf-dq-module-support/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:dq-module-support</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prf-dq-module-support</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prf:dq-module-support">en/speculative-open-problems/#prf:dq-module-support</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of where a <code class="language-math math-inline">\mathcal{D}_q</code>-module lives.</strong> The loop acts in two ways at once: as the number <code class="language-math math-inline">q</code>, because of the twist, and with finite order at objects with many automorphisms. Both together leave room only for zero. What remains is a statement about extending functors by zero.</p>
+<p><strong>Item 1.</strong> The functor <code class="language-math math-inline">F</code> respects composition, so <code class="language-math math-inline">F(\zeta_x^n)</code> is multiplication by <code class="language-math math-inline">q^n</code>. If <code class="language-math math-inline">\zeta_x^n = 1</code>, this is the identity, and <code class="language-math math-inline">(q^n - 1)\,m = 0</code> for every <code class="language-math math-inline">m \in F(x)</code>. If <code class="language-math math-inline">q^n - 1</code> is a unit, then <code class="language-math math-inline">m = 0</code>.</p>
+<p><strong>Item 2.</strong> By item 1 every <code class="language-math math-inline">\mathcal{D}_q</code>-module is zero at all objects that are not isomorphic to <code class="language-math math-inline">o</code>.</p>
+<p><em>Maps.</em> A map <code class="language-math math-inline">F \to F'</code> of <code class="language-math math-inline">\mathcal{D}_q</code>-modules is determined by its value at <code class="language-math math-inline">o</code>, because it is zero where <code class="language-math math-inline">F</code> is zero. Conversely let <code class="language-math math-inline">g \colon F(o) \to F'(o)</code> be linear. It commutes with the endomorphisms of <code class="language-math math-inline">o</code>, because these act as powers of <code class="language-math math-inline">q</code>. So <code class="language-math math-inline">g</code> can be moved along isomorphisms to all objects isomorphic to <code class="language-math math-inline">o</code>, and the result does not depend on the isomorphism. At all other objects take the map zero. This is natural for a map <code class="language-math math-inline">x \to y</code> of <code class="language-math math-inline">\mathcal{C}</code>. If <code class="language-math math-inline">x</code> is not isomorphic to <code class="language-math math-inline">o</code>, then <code class="language-math math-inline">F(x) = 0</code> and there is nothing to check. If <code class="language-math math-inline">x</code> is isomorphic to <code class="language-math math-inline">o</code>, then so is <code class="language-math math-inline">y</code> by the second property of <code class="language-math math-inline">o</code>, and naturality is the statement that <code class="language-math math-inline">g</code> commutes with the endomorphisms of <code class="language-math math-inline">o</code>.</p>
+<p><em>Objects.</em> Let <code class="language-math math-inline">M</code> be an <code class="language-math math-inline">R</code>-module. The powers of <code class="language-math math-inline">\zeta_o</code> are all different, so letting <code class="language-math math-inline">\zeta_o^n</code> act as <code class="language-math math-inline">q^n</code> defines a functor on the full subcategory with the one object <code class="language-math math-inline">o</code>. Its left Kan extension <code class="language-math math-inline">F</code> to <code class="language-math math-inline">\mathcal{C}</code> has <code class="language-math math-inline">F(o) = M</code>. At an object <code class="language-math math-inline">y</code> that is not isomorphic to <code class="language-math math-inline">o</code> there is no map from <code class="language-math math-inline">o</code> to <code class="language-math math-inline">y</code>, so <code class="language-math math-inline">F(y)</code> is a colimit over the empty category, which is zero. So <code class="language-math math-inline">F</code> is the extension by zero, and <code class="language-math math-inline">F(\zeta_x)</code> is multiplication by <code class="language-math math-inline">q</code> at every object.</p>
+<p><strong>Item 3.</strong> For <code class="language-math math-inline">q = 1</code> the condition says <code class="language-math math-inline">F(\zeta_x) = 1</code> for all <code class="language-math math-inline">x</code>. These are the functors that factor through <code class="language-math math-inline">\bar{\mathcal{C}}</code>, in exactly one way, and the natural transformations are the same.</p>
+<p><strong>The application.</strong> <em>Weights.</em> The automorphisms <code class="language-math math-inline">\mathbb{G}_m</code> of <code class="language-math math-inline">P</code> act on the fibre <code class="language-math math-inline">\mathcal{L}_P^\times = \mathbb{C}^\times</code> through <code class="language-math math-inline">t \mapsto t^n</code>. In the quotient of <code class="language-math math-inline">\mathcal{L}_P^\times</code> by this action an orbit becomes a point up to automorphisms, so the image of the circle in <code class="language-math math-inline">\mathbb{G}_m</code> becomes contractible. This image goes <code class="language-math math-inline">n</code> times around zero.</p>
+<p><em>Tori.</em> For a torus all Higgs fields that are nilpotent are zero, so nilpotence means locally constant. In degree <code class="language-math math-inline">\lambda</code> the stack is, up to homotopy, a torus with fundamental group <code class="language-math math-inline">L = H_1(X, \mathbb{Z}) \otimes \Lambda</code> times <code class="language-math math-inline">BT</code>. The complement of the zero section over the torus has as its fundamental group a central extension of <code class="language-math math-inline">L</code> by <code class="language-math math-inline">\mathbb{Z}</code>, and its commutator is the Chern class of <code class="language-math math-inline">\mathcal{L}</code> restricted to the torus. By assumption this is <code class="language-math math-inline">\omega</code> or <code class="language-math math-inline">-\omega</code>. Central extensions of a free abelian group are determined by their commutator, and <code class="language-math math-inline">v \mapsto -v</code> on half of a symplectic basis of <code class="language-math math-inline">H_1(X, \mathbb{Z})</code> changes the sign. So the extension is the group <code class="language-math math-inline">E</code> of the <a href="../../../../../en/speculative-open-problems/#thm:q-gl-betti-torus">torus case</a>, with the same central loop. The automorphisms <code class="language-math math-inline">T</code> make the powers <code class="language-math math-inline">\kappa(\lambda, \mu)</code> of the loop trivial. A representation of this group in which the loop acts as <code class="language-math math-inline">q</code> is a representation of <code class="language-math math-inline">E</code> with the same property on which every <code class="language-math math-inline">q^{\kappa(\lambda, \mu)}</code> acts as <code class="language-math math-inline">1</code>. This is the description given there.</p>
+<p><em>The case <code class="language-math math-inline">q = 1</code>.</em> The fibres of <code class="language-math math-inline">\mathcal{L}^\times \to \mathrm{Bun}_G(X)</code> are connected. So a sheaf that is constant along them comes from exactly one sheaf on <code class="language-math math-inline">\mathrm{Bun}_G(X)</code>.</p>
+<p><em>The projective line.</em> Every <code class="language-math math-inline">G</code>-bundle on <code class="language-math math-inline">\mathbb{P}^1</code> is induced from a <code class="language-math math-inline">T</code>-bundle. Its degree <code class="language-math math-inline">\lambda</code> is unique up to the Weyl group. If <code class="language-math math-inline">\lambda \neq 0</code>, there is a <code class="language-math math-inline">\mu</code> with <code class="language-math math-inline">n = \kappa(\lambda, \mu) \neq 0</code>, and <code class="language-math math-inline">q^n - 1</code> is a unit: for negative <code class="language-math math-inline">n</code> it is <code class="language-math math-inline">-q^n(q^{-n} - 1)</code>. So all stalks vanish except at the trivial bundle. The trivial bundle is an open point, because <code class="language-math math-inline">H^1(\mathbb{P}^1, \mathfrak{g} \otimes \mathcal{O}) = 0</code>, and its automorphism group is <code class="language-math math-inline">G</code>. The group <code class="language-math math-inline">G</code> acts on the fibre of <code class="language-math math-inline">\mathcal{L}</code> there through a character. This character has weight <code class="language-math math-inline">\kappa(0, \mu) = 0</code> on every <code class="language-math math-inline">\mu</code>, so it is trivial. Hence <code class="language-math math-inline">\mathcal{L}^\times</code> over this point is <code class="language-math math-inline">\mathbb{C}^\times \times BG</code>. Since <code class="language-math math-inline">G</code> is connected, a sheaf on it with monodromy <code class="language-math math-inline">q</code> is an <code class="language-math math-inline">R</code>-module. A sheaf whose stalks vanish outside an open set is the extension by zero of its restriction to that set. So the stalk at the trivial bundle is an equivalence, as in item 2. Nilpotence is no condition here: the characteristic coefficients of a Higgs field are sections of powers of the canonical bundle of positive degree, and on <code class="language-math math-inline">\mathbb{P}^1</code> these are zero.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-support-proof.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-support-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:dq-module-support</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of where a $\mathcal{D}_q$-module lives</dd>
+<dt>tags</dt><dd><ul><li>geometric-langlands</li><li>twisted-sheaves</li></ul></dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>dq-module-support-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

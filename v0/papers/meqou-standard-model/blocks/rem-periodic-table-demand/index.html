@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:periodic-table-demand">en/meqou-standard-model/#rem:periodic-table-demand</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>The valley of stability is the demand-minimizing locus in <code class="language-math math-inline">(Z, N)</code>-space.</strong> <strong>Conjecture.</strong>
-<em>For each mass number <code class="language-math math-inline">A = Z + N</code>, the experimentally observed stable isotope <code class="language-math math-inline">(Z_*, N_*)</code> is the unique minimizer of the demand magnitude:</em></p>
+<em>For each mass number <code class="language-math math-inline">A = Z + N</code>, the experimentally observed stable isotope <code class="language-math math-inline">(Z_*, N_*)</code> minimizes the demand magnitude (up to stable isobaric pairs or triples where multiple nuclides share minimal demand):</em></p>
 <pre><code class="language-math math-display">  (Z_*, N_*)
   =
   \arg\min_{Z + N = A}
@@ -94,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
     |\mathrm{dem}(\mathcal{A}^{\mathrm{der}}(Z', N'))|
     \text{ for all } Z' + N' = Z + N
   \right\}.</code></pre>
-<p><strong>Conjecture.</strong> <em><code class="language-math math-inline">\mathcal{V}</code> coincides with the experimentally observed valley of stability for all <code class="language-math math-inline">A \leq 238</code>.</em></p>
+<p><strong>Conjecture.</strong> <em>For every mass number <code class="language-math math-inline">A \leq 209</code> admitting at least one stable nuclide (excluding unstable <code class="language-math math-inline">A = 5, 8</code> and actinide <code class="language-math math-inline">A > 209</code> where only long-lived primordial nuclides exist), <code class="language-math math-inline">\mathcal{V}</code> coincides with the experimentally observed valley of stability.</em></p>
 <p><strong>Subsidiary conjectures</strong></p>
 <p><strong>(i) Magic numbers from demand closure.</strong>
 <em>The nuclear magic numbers <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> are the values of <code class="language-math math-inline">Z</code> (or <code class="language-math math-inline">N</code>) at which the nucleus <code class="language-math math-inline">\mathcal{N}(Z, N)</code> achieves demand closure <code class="language-math math-inline">\mathrm{dem}(\mathcal{N}) = \varnothing</code> for at least one value of the complementary quantum number.</em></p>
@@ -102,14 +102,14 @@ addEventListener("DOMContentLoaded", () => {
 <em>The atomic noble gases (<code class="language-math math-inline">Z = 2, 10, 18, 36, 54, 86</code>) are the values of <code class="language-math math-inline">Z</code> at which the atom <code class="language-math math-inline">\mathcal{A}^{\mathrm{der}}(Z, N_*)</code> achieves <code class="language-math math-inline">\mathrm{dem}(\mathcal{A}^{\mathrm{der}}) = \varnothing</code> for the most abundant stable isotope <code class="language-math math-inline">N_*</code>.</em></p>
 <p><strong>(iii) Drip lines from Layer-2 binomial dissociation.</strong>
 <em>Microscopic braid reduction (<a href="../../../../../en/meqou-standard-model/#prop:nuclear-groebner-reduction">Unique nuclear normal form via Gröbner reduction in <code class="language-math math-inline">H_n(q)</code></a>) terminates with a finite normal form for every braid word. The proton and neutron drip lines arise instead in the macroscopic toric layer (<a href="../../../../../en/meqou-standard-model/#prop:nuclear-chamber-groebner-basis">Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck</a>): crossing the drip wall flips the binomial orientation <code class="language-math math-inline">x_{(Z, N \pm 1)} \to x_{(Z, N)} x_{p/n}</code>, so the normal form ceases to be a connected degree-<code class="language-math math-inline">1</code> nuclide monomial (<a href="../../../../../en/meqou-standard-model/#def:lp-confined">LP-confined element of <code class="language-math math-inline">H_3(q)</code></a>) and reduces to a disconnected product <code class="language-math math-inline">x_{\mathrm{core}} x_{p/n}^k</code> (or exceeds the finite hole capacity <code class="language-math math-inline">u_s + w_s = C_s</code> of the active Mayer--Jensen shells).</em></p>
-<p><strong>Inductive verification</strong></p>
-<p>This conjecture is verified computationally by inductive Gröbner--Shirshov reduction (<a href="../../../../../en/meqou-standard-model/#def:derived-atom">derived atom</a>). For each <code class="language-math math-inline">A</code>:</p>
+<p><strong>How to test it</strong></p>
+<p>The conjecture can be tested by inductive Gröbner--Shirshov reduction (<a href="../../../../../en/meqou-standard-model/#def:derived-atom">derived atom</a>). For each <code class="language-math math-inline">A</code>:</p>
 <ol>
 <li>Compute <code class="language-math math-inline">\mathcal{A}^{\mathrm{der}}(Z, A - Z)</code> for all <code class="language-math math-inline">0 \leq Z \leq A</code>.</li>
 <li>Evaluate <code class="language-math math-inline">|\mathrm{dem}|</code> for each.</li>
 <li>Check that the minimizer matches the known stable isotope(s).</li>
 </ol>
-<p>The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For <code class="language-math math-inline">A \leq 12</code>, this is computationally tractable. For <code class="language-math math-inline">A > 12</code>, the transfer matrix identities <code class="language-math math-inline">C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}</code> and <code class="language-math math-inline">C_{nn}^2 = h_{\mathrm{A}} C_{nn} + \mathbf{1}</code> compress the calculation.</p>
+<p>The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For <code class="language-math math-inline">A \leq 12</code>, this is computationally tractable. For <code class="language-math math-inline">A > 12</code>, the transfer matrix identities <code class="language-math math-inline">C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}</code> and <code class="language-math math-inline">C_{nn}^2 = -h_{\mathrm{A}} C_{nn} + \mathbf{1}</code> compress the calculation.</p>
 <p><strong>Predicted vs observed for <code class="language-math math-inline">A \leq 4</code></strong></p>
 <table>
 <thead>
@@ -147,7 +147,8 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p>He-3 achieves exact demand closure (<code class="language-math math-inline">|\mathrm{dem}| = 0</code>). He-4 has nonzero demand but minimal Markov trace. The doubly magic stability of He-4 arises from action minimization, not demand closure.</p>
+<p>These values do not support the conjecture yet. Those for <code class="language-math math-inline">A = 1</code> and <code class="language-math math-inline">A = 4</code> come from normal forms in <code class="language-math math-inline">H_3(q)</code>, where all nucleons and electrons share three strands. By its definition the derived atom has <code class="language-math math-inline">3A + Z</code> strands, which is <code class="language-math math-inline">4</code> for hydrogen and <code class="language-math math-inline">14</code> for helium-4. The values for <code class="language-math math-inline">A = 2</code> and <code class="language-math math-inline">A = 3</code> have not been traced to a computation.</p>
+<p>In these values He-3 achieves exact demand closure (<code class="language-math math-inline">|\mathrm{dem}| = 0</code>). He-4 has nonzero demand but minimal Markov trace. On these values, the stability of He-4 would come from action minimization, not demand closure.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kwa1",
+  "dcterms:title": "Leftover \"knot\" wording: sorted list, then owner card and batches",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2027-01-02T10:19:41Z",
+  "dcterms:modified": "2027-01-02T10:19:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kwa1--knot-wording-audit.md"
+  },
+  "dcterms:description": "Owner, 2027-01-02: \"some knots languate is old leftover... needs to be braids\".\n\n- [x] Sorted list: `docs/audits/2027-01-02-knot-wording-audit.md`, full list in `docs/audits/2027-01-02-knot-wording/hits.tsv` (branch `claude/knot-wording-audit-2027-01-02`).\n- [ ] Independent read.\n- [ ] Owner card.\n- [ ] Batches. No page changes before the card.\n\n## 2027-01-02, follow-up\n\n- Lean: `QOU.BraidKnot.BraidFactorNotKnotInvariant` proves that the \"knot factor\" belongs to the braid (two braids of the unknot differ; unknot and trefoil share a value).\n- Note: `docs/audits/2027-01-02-braid-factor-and-torus-pages.md` (PR #22805): before/after for the \"knot factor\" pages; 77 torus-knot pages sorted (19 agree, 25 settled with text to follow, 19 leave, 14 on three owner questions).\n- Waiting: owner answers to four questions; no page changes before them."
+}

@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/rocamaza2015",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Neutron skin thickness from the measured electric dipole polarizability in 68Ni, 120Sn, and 208Pb",
+  "dcterms:creator": [
+    "Roca-Maza, X.",
+    "Viñas, X.",
+    "Centelles, M.",
+    "Agrawal, B. K.",
+    "Colò, G.",
+    "Paar, N.",
+    "Piekarewicz, J.",
+    "Vretenar, D."
+  ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "92",
+  "bibo:issue": "6",
+  "bibo:pages": "064304",
+  "bibo:doi": "10.1103/PhysRevC.92.064304"
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:depth-dictionary</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/def-depth-dictionary",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:depth-dictionary",
+  "kind": "definition",
+  "title": "The depth dictionary: quantum polylogarithms and weights of values",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-polylog-weight-filtration",
+    "papers/meqou-standard-model/blocks/prop-polylog-weight-second-step",
+    "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
+    "papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration"
+  ],
+  "cites": [
+    "references/deligne-goncharov2005",
+    "references/gangl2016-weight4",
+    "references/lewin1981",
+    "references/goncharov1995"
+  ],
+  "tags": [
+    "iterated-integral-depth",
+    "goncharov-periods",
+    "polylogarithm"
+  ],
+  "leanRef": "qou:QOU.DepthDictionary",
+  "text": "depth-dictionary.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/def-depth-dictionary/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:depth-dictionary</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/def-depth-dictionary</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#def:depth-dictionary">en/meqou-standard-model/#def:depth-dictionary</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 12.22</span> <strong>The depth dictionary: quantum polylogarithms and weights of values.</strong> Give the quantum logarithm <code class="language-math math-inline">\log_q</code> the weight <code class="language-math math-inline">1</code> and the quantum polylogarithm <code class="language-math math-inline">\mathrm{Li}_k^q</code>, for <code class="language-math math-inline">k \geq 2</code>, the weight <code class="language-math math-inline">k</code>. Let
+<code class="language-math math-inline">G^{(n)}</code> be the span, over the scalars, of the products of these functions of total weight at most <code class="language-math math-inline">n</code>. So <code class="language-math math-inline">G^{(0)}</code> consists of the
+scalars, and a product of elements of <code class="language-math math-inline">G^{(m)}</code> and <code class="language-math math-inline">G^{(n)}</code> is in <code class="language-math math-inline">G^{(m+n)}</code>. The <em>depth dictionary</em>, also called the
+<em>depth correspondence</em>, compares a product in <code class="language-math math-inline">G^{(n)}</code> with the product of the classical values of its factors at algebraic arguments. This value
+lies in the step <code class="language-math math-inline">\mathcal{P}_n</code> of the <a href="../../../../../en/meqou-standard-model/#prop:polylog-weight-filtration">filtration by weight</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Step <code class="language-math math-inline">n</code></th>
+<th>Model side</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>scalars</td>
+<td>algebraic numbers</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code class="language-math math-inline">\log_q</code></td>
+<td><code class="language-math math-inline">\log\alpha</code>, <code class="language-math math-inline">\alpha \in \overline{\mathbb{Q}}</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code class="language-math math-inline">\mathrm{Li}_2^q</code>, <code class="language-math math-inline">\log_q \cdot \log_q</code></td>
+<td><code class="language-math math-inline">\mathrm{Li}_2(\alpha)</code> and products of two logarithms; volumes of hyperbolic 3-manifolds</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">n</code></td>
+<td><code class="language-math math-inline">\mathrm{Li}_n^q</code> and products of total weight <code class="language-math math-inline">n</code></td>
+<td><code class="language-math math-inline">\mathrm{Li}_n(\alpha)</code> and products of total weight <code class="language-math math-inline">n</code>; all multiple polylogarithms of weight <code class="language-math math-inline">n</code> only for <code class="language-math math-inline">n \leq 3</code></td>
+</tr>
+</tbody>
+</table>
+<p>The quantum exponential is not in the table, because the values of <code class="language-math math-inline">\exp</code> at algebraic numbers
+<a href="../../../../../en/meqou-standard-model/#prop:polylog-weight-filtration">are not in <code class="language-math math-inline">\mathcal{P}_0</code></a>. The dictionary is a way of
+sorting values, and it makes no prediction. That a value of step <code class="language-math math-inline">n</code> is not already in step <code class="language-math math-inline">n - 1</code> is a separate question of transcendence. It is
+settled for some value <a href="../../../../../en/meqou-standard-model/#prop:polylog-weight-filtration">at <code class="language-math math-inline">n = 1</code></a> and <a href="../../../../../en/meqou-standard-model/#prop:polylog-weight-second-step">at <code class="language-math math-inline">n = 2</code></a>, and it is
+<a href="../../../../../en/meqou-standard-model/#conj:gb-depth-period-correspondence">a conjecture for <code class="language-math math-inline">n \geq 3</code></a>.</p>
+<p>The index <code class="language-math math-inline">n</code> is the weight. Where other pages call it the depth, they mean this index. It is not the depth in the sense of Deligne and Goncharov,
+for which <code class="language-math math-inline">\mathrm{Li}_n</code> has depth <code class="language-math math-inline">1</code> <span class="cite" data-keys="deligne-goncharov2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov 2005</a>, §6.1]</span>. Every multiple polylogarithm of weight <code class="language-math math-inline">2</code> is a combination of
+<code class="language-math math-inline">\mathrm{Li}_2</code> values and products of logarithms. In weight <code class="language-math math-inline">3</code>, <code class="language-math math-inline">\mathrm{Li}_{2,1}</code> and <code class="language-math math-inline">\mathrm{Li}_{1,1,1}</code> reduce to <code class="language-math math-inline">\mathrm{Li}_3</code> modulo products
+<span class="cite" data-keys="gangl2016-weight4">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gangl2016-weight4/">Gangl 2016</a>, §1.1, §3.1, Prop. 1]</span> <span class="cite" data-keys="lewin1981">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lewin1981/">Lewin 1981</a>, p. 309]</span> <span class="cite" data-keys="goncharov1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/goncharov1995/">Goncharov 1995</a>]</span>. In weight <code class="language-math math-inline">4</code> this stops, and a function
+such as <code class="language-math math-inline">\mathrm{Li}_{3,1}</code> is needed <span class="cite" data-keys="gangl2016-weight4">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gangl2016-weight4/">Gangl 2016</a>, §3.3]</span>. So for <code class="language-math math-inline">n \geq 4</code> the space <code class="language-math math-inline">\mathcal{P}_n</code> holds only the part of the periods
+of weight <code class="language-math math-inline">n</code> that comes from classical polylogarithms.</p>
+<p><strong>Example of weight 2.</strong> The <a href="../../../../../en/meqou-standard-model/#rem:figure-8-archimedean-illustration">figure-eight knot</a> has the hyperbolic volume
+<code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3) = 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3})</code>, which is in <code class="language-math math-inline">\mathcal{P}_2</code>. That it is not in <code class="language-math math-inline">\mathcal{P}_1</code> is not known.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/depth-dictionary.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/depth-dictionary.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:depth-dictionary</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>The depth dictionary: quantum polylogarithms and weights of values</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-polylog-weight-filtration</li><li>papers/meqou-standard-model/blocks/prop-polylog-weight-second-step</li><li>papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence</li><li>papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/deligne-goncharov2005</li><li>references/gangl2016-weight4</li><li>references/lewin1981</li><li>references/goncharov1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>iterated-integral-depth</li><li>goncharov-periods</li><li>polylogarithm</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.DepthDictionary</dd>
+<dt>text</dt><dd>depth-dictionary.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

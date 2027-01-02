@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Quantum skew Howe duality.** Let `L` be a field and `q ≠ 0` not a root of unity.\n\n1. For every ring map `A → S` that sends a unit `t` to `1`, the base change of the algebra with the\n   parameter `t` is the exterior algebra of `S^n ⊗ S^m`, with the classical actions of `sl_n` and\n   `gl_m`.\n2. For each `K` the images of `U_q(sl_n)` and `U_q(gl_m)` on `Λ_q^K(L^n ⊗ L^m)` are each other's\n   commutants.\n3. `Λ_q(L^n ⊗ L^m)` is the direct sum of the `Λ_q^K`. The degree `0` is spanned by `1`, and the degree\n   `r + 1` is `⨁_λ V λ ⊗ W λ` over the partitions of `r + 1`, where `V λ` is the module of `U_q(sl_n)`\n   for `λ` and `W λ` that of `U_q(gl_m)` for the transposed partition. The generators of `U_q(sl_n)`\n   act on the first factor and those of `U_q(gl_m)` on the second.\n4. `Λ_q(L^n ⊗ L^m)` is `Λ_q(L^n)^{⊗m}` as a module of `U_q(sl_n)`, and the weight space `k` of\n   `U_q(gl_m)` is `Λ_q^{k_1}(L^n) ⊗ ⋯ ⊗ Λ_q^{k_m}(L^n)`.\n\nRef: [cautis-kamnitzer-morrison2014] Theorem 4.2.2."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:quantum-skew-howe-mutual-commutants",
+       "title": "Proof: Quantum skew Howe duality: two quantum groups that are each other",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/quantum-skew-howe-mutual-commutants-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:quantum-skew-howe-mutual-commutants"
+      },
+      {
+       "label": "prop:quantum-skew-howe-mutual-commutants",
+       "title": "Quantum skew Howe duality: two quantum groups that are each other",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/quantum-skew-howe-mutual-commutants.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:quantum-skew-howe-mutual-commutants"
+      }
+     ]
     }
    ],
    "pages": "18-21",
@@ -186,32 +203,42 @@
    "remark": 6
   },
   "citedBy": {
-   "files": 18,
+   "files": 20,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SkewHowe",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/SkewHowe"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/SkewHowe"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QuantumExterior",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/MathlibExt/QuantumExterior"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/MathlibExt/QuantumExterior"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/meqou-annexes/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/appendix-standard-model"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
+    },
+    {
+     "path": "folio/meqou-foundations/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     }
    ]
   }

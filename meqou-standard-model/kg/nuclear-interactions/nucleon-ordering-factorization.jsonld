@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Nucleon-level ordering factorization via jet-descended confinement",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-topological",
     "papers/meqou-foundations/blocks/prop-ordering-jet-compatibility",
     "papers/meqou-foundations/blocks/def-jet-stratified-reduction"
   ],

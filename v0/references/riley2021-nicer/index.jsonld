@@ -1,0 +1,57 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/riley2021-nicer",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A NICER View of the Massive Pulsar PSR J0740+6620 Informed by Radio Timing and XMM-Newton Spectroscopy",
+  "dcterms:creator": [
+    "Riley, Thomas E.",
+    "Watts, Anna L.",
+    "Ray, Paul S.",
+    "Bogdanov, Slavko",
+    "Guillot, Sebastien",
+    "Morsink, Sharon M.",
+    "Bilous, Anna V.",
+    "Arzoumanian, Zaven",
+    "Choudhury, Devarshi",
+    "Deneva, Julia S.",
+    "Gendreau, Keith C.",
+    "Harding, Alice K.",
+    "Ho, Wynn C. G.",
+    "Lattimer, James M.",
+    "Loewenstein, Michael",
+    "Ludlam, Renee M.",
+    "Markwardt, Craig B.",
+    "Okajima, Takashi",
+    "Prescod-Weinstein, Chanda",
+    "Remillard, Ronald A.",
+    "Wolff, Michael T.",
+    "Fonseca, Emmanuel",
+    "Cromartie, H. Thankful",
+    "Kerr, Matthew",
+    "Pennucci, Timothy T.",
+    "Parthasarathy, Aditya",
+    "Ransom, Scott",
+    "Stairs, Ingrid",
+    "Guillemot, Lucas",
+    "Cognard, Ismael"
+  ],
+  "dcterms:issued": "2021",
+  "dcterms:isPartOf": "The Astrophysical Journal Letters",
+  "bibo:volume": "918",
+  "bibo:issue": "2",
+  "bibo:pages": "L27",
+  "bibo:doi": "10.3847/2041-8213/ac0a81"
+}

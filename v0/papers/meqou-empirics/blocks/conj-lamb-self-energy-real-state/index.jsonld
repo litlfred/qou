@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "The Lamb self-energy term from real states",
   "uses": [
+    "papers/meqou-empirics/blocks/thm-lamb-real-state-cut",
     "papers/meqou-empirics/blocks/prop-lamb-literature-cut-moment"
   ],
   "cites": [

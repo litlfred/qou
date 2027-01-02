@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/hartle1967",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Slowly Rotating Relativistic Stars. I. Equations of Structure",
+  "dcterms:creator": [
+    "Hartle, James B."
+  ],
+  "dcterms:issued": "1967",
+  "dcterms:isPartOf": "The Astrophysical Journal",
+  "bibo:volume": "150",
+  "bibo:pages": "1005",
+  "bibo:doi": "10.1086/149400"
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:closed-braids-under-the-markov-moves</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-closed-braids-under-the-markov-moves",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-braids-under-the-markov-moves",
+  "kind": "proof",
+  "title": "Proof: Markov moves do not change the closed braid",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-closed-braids-under-the-markov-moves"
+  ],
+  "leanRef": "qou:PLDiagram.reidemeisterEquiv_of_markovEquiv",
+  "text": "closed-braids-under-the-markov-moves-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-closed-braids-under-the-markov-moves/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:closed-braids-under-the-markov-moves</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-closed-braids-under-the-markov-moves</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:closed-braids-under-the-markov-moves">en/meqou-foundations/#prf:closed-braids-under-the-markov-moves</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Markov moves do not change the closed braid.</strong> The idea is to treat each step on words separately, and then to see that the steps generate everything.</p>
+<p><em>Words of one braid.</em> Two words represent the same braid exactly when they are connected by inserting or deleting <code class="language-math math-inline">\sigma_i^{\pm1}\sigma_i^{\mp1}</code>, by exchanging two letters whose indices differ by at least <code class="language-math math-inline">2</code>, and by the braid relation for three positive letters. The forms of the last two with inverse letters follow from these by inserting and deleting cancelling pairs. In the closure a cancelling pair is two strands that run in the same direction and cross twice with opposite signs, and the second Reidemeister move removes it. Letters with distant indices touch different strands, and one crossing slides past the other. The braid relation is the third move for three positive crossings. Each step changes only a part of the diagram between two levels of the braid, so it may be done inside any word.</p>
+<p><em>Conjugation.</em> In the closure of <code class="language-math math-inline">\alpha\beta</code> the part <code class="language-math math-inline">\alpha</code> slides out of the braid, along the parallel closing arcs, and back in on the other side of <code class="language-math math-inline">\beta</code>. The closing arcs do not cross, so this is a deformation of the plane. The result is the closure of <code class="language-math math-inline">\beta\alpha</code>.</p>
+<p><em>Stabilisation.</em> The closure of <code class="language-math math-inline">\beta\,\sigma_n^{\pm1}</code> on <code class="language-math math-inline">n + 1</code> strands has one crossing that involves the new strand. The closing arc of the new strand is the innermost one. Together with this crossing it bounds an empty curl on the last strand of <code class="language-math math-inline">\hat\beta</code>. The first Reidemeister move removes it.</p>
+<p>Every chain of Markov moves is a chain of these steps, and being connected by Reidemeister moves is an equivalence relation.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:closed-braids-under-the-markov-moves</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Markov moves do not change the closed braid</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-closed-braids-under-the-markov-moves</dd>
+<dt>leanRef</dt><dd>qou:PLDiagram.reidemeisterEquiv_of_markovEquiv</dd>
+<dt>text</dt><dd>closed-braids-under-the-markov-moves-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

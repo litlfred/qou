@@ -25,6 +25,7 @@
   "title": "Conservation, $\\mathbb{Z}$-grading, and the $\\chi = -6$ constraint on lepton number",
   "uses": [
     "papers/meqou-standard-model/blocks/def-lepton-number-categorical",
+    "papers/meqou-standard-model/blocks/prop-lepton-number-additive",
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
@@ -75,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:lepton-number-categorical-properties">en/meqou-empirics/#rem:lepton-number-categorical-properties</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark 1.41</span> <strong>Conservation, <code class="language-math math-inline">\mathbb{Z}</code>-grading, and the <code class="language-math math-inline">\chi = -6</code> constraint on lepton number.</strong> The categorical <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:lepton-number-categorical">lepton number</a> has several structural properties.</p>
-<p>Each <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:beta-decay-skein">beta decay</a> applies the Skein relation at one crossing. This produces a smoothing <code class="language-math math-inline">L_0^{\pm}</code>. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.</p>
+<p>Each <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:beta-decay-skein">beta decay</a> applies the Skein relation at one crossing. This produces a smoothing <code class="language-math math-inline">L_0^{\pm}</code>. It contains exactly one lepton and one antilepton, so it leaves the sum of lepton charges unchanged (<a href="../../../../../en/meqou-standard-model/index.html#prop:lepton-number-additive">lepton number is additive</a>).</p>
 <p>Each smoothing <code class="language-math math-inline">L_0^{\pm}</code> contributes:</p>
 <ul>
 <li>One charged lepton (<code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code>, or <code class="language-math math-inline">e^+</code>, its mirror word with dual strand weights by <a href="../../../../../en/meqou-standard-model/index.html#def:antiparticle">antiparticle</a>) with lepton number <code class="language-math math-inline">\pm 1</code>.</li>
@@ -85,7 +86,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Conservation.</strong>
 Lepton number is conserved by construction:</p>
 <ol>
-<li>Skein smoothings produce lepton pairs with net lepton number <code class="language-math math-inline">0</code>. The nuclear sector loses one crossing. Hadrons carry lepton number <code class="language-math math-inline">0</code>. The total is <code class="language-math math-inline">\Delta L = 0</code>.</li>
+<li>Skein smoothings produce lepton pairs with net lepton number <code class="language-math math-inline">0</code> (<a href="../../../../../en/meqou-standard-model/index.html#prop:lepton-number-additive">item 2</a>). The nuclear sector loses one crossing. Hadrons carry lepton number <code class="language-math math-inline">0</code>. The total is <code class="language-math math-inline">\Delta L = 0</code>.</li>
 <li>Gröbner–Shirshov re-reduction acts within the Iwahori–Hecke algebra. It produces no smoothings. The total is <code class="language-math math-inline">\Delta L = 0</code>.</li>
 <li>Markov moves change the braid representative but not the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:link-type">link type</a>. The total is <code class="language-math math-inline">\Delta L = 0</code>.</li>
 </ol>
@@ -118,7 +119,7 @@ unknot is amphichiral. It is also the convention of
 <em>preserves the knot type</em>, and notes that it agrees with braid inversion on traces.</p>
 <p>In its two-strand diagram <code class="language-math math-inline">\nu_e</code> is the closure of <code class="language-math math-inline">\sigma_1</code>. The braid words are <code class="language-math math-inline">\nu_e = \sigma_1</code> and, under the three-strand electron assignment
 (<a href="../../../../../en/meqou-standard-model/index.html#def:electron-knot">electron</a>), <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code>, with
-mirrors <code class="language-math math-inline">\sigma_1^{-1}</code> and <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> --- distinct braid words
+mirrors <code class="language-math math-inline">\sigma_1^{-1}</code> and <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>, which are distinct braid words
 (the neutrino words close to the unknot, the electron words to the positive and
 negative Hopf links), which is exactly how the mirror acts freely. Both electron
 words have writhe <code class="language-math math-inline">\pm 3</code>.
@@ -131,7 +132,7 @@ quark braid word is still not yet specified, and chirality (<code class="languag
 <code class="language-math math-inline">u_R</code>) is not yet represented.</p>
 <p><strong>And it is refuted, under both readings of the gauge freedom.</strong></p>
 <p><em>Markov II.</em> Stabilisation raises the writhe by <code class="language-math math-inline">1</code> without changing the link,
-so <code class="language-math math-inline">L</code> jumps from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">1</code> on the baryon --- violating conservation clause 3
+so <code class="language-math math-inline">L</code> jumps from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">1</code> on the baryon, violating conservation clause 3
 above, which requires <code class="language-math math-inline">\Delta L = 0</code> under Markov moves.</p>
 <p><em>Minimal-level normal forms.</em> The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
@@ -140,14 +141,14 @@ it. The neutrino words <code class="language-math math-inline">\sigma_1^{\pm 1}<
 braid index is <code class="language-math math-inline">1</code>: its minimal-level normal form is the <em>empty</em> word, and so is
 its mirror's. At the level where the framework says observables live, <code class="language-math math-inline">\nu_e</code>
 and <code class="language-math math-inline">\nu_e^{\sigma}</code> are the <strong>same state</strong>, and no function of the state can
-give them <code class="language-math math-inline">+1</code> and <code class="language-math math-inline">-1</code> --- quite apart from <code class="language-math math-inline">\mathrm{sign}(0) = 0 \neq +1</code>.
+give them <code class="language-math math-inline">+1</code> and <code class="language-math math-inline">-1</code>, quite apart from <code class="language-math math-inline">\mathrm{sign}(0) = 0 \neq +1</code>.
 This is proved, and it is the same obstruction
 established above for the unframed knot type,
 reappearing once the canonical representative is pinned.</p>
 <p>So the "carrier is the braid word, not the knot type" escape is unavailable at
 minimal level, where the braid word is determined by the knot type. Thus <code class="language-math math-inline">L = \mathrm{sign}(w)</code> is refuted; lepton number itself and the <code class="language-math math-inline">Y = B - L</code>
 route are untouched, and what the refutation locates is that <code class="language-math math-inline">L</code> must come from
-data the writhe does not carry --- the framing or the smoothing history, not the
+data the writhe does not carry: the framing or the smoothing history, not the
 crossing sum.</p>
 <p><strong>The antiparticle is told by the strand, not by the word.</strong> The <a href="../../../../../en/meqou-standard-model/index.html#def:antiparticle">antiparticle</a> keeps the sign of every crossing and has the dual strand weights, so a lepton and its antilepton have the same writhe. The mirror pairs in the paragraphs above are a lepton's word and the mirror picture of its antilepton, and only in that picture does the orientation of the word separate them. The refutation of <code class="language-math math-inline">L = \mathrm{sign}(w)</code> above does not depend on this and still stands. The weights are data the writhe does not carry, of the kind the refutation calls for.</p>
 <p><strong>Individual lepton assignments.</strong></p>
@@ -203,7 +204,7 @@ In the Standard Model, lepton number conservation is an accidental symmetry. Her
 <dt>label</dt><dd>rem:lepton-number-categorical-properties</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Conservation, $\mathbb{Z}$-grading, and the $\chi = -6$ constraint on lepton number</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-lepton-number-categorical</li><li>papers/meqou-standard-model/blocks/def-beta-decay-skein</li><li>papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators</li><li>papers/meqou-annexes/blocks/prop-even-strand-generation</li><li>papers/meqou-standard-model/blocks/def-standard-model</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-lepton-number-categorical</li><li>papers/meqou-standard-model/blocks/prop-lepton-number-additive</li><li>papers/meqou-standard-model/blocks/def-beta-decay-skein</li><li>papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators</li><li>papers/meqou-annexes/blocks/prop-even-strand-generation</li><li>papers/meqou-standard-model/blocks/def-standard-model</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-lepton-number-categorical</dd>
 <dt>tags</dt><dd><ul><li>lepton-number</li><li>skein-relation</li><li>smoothing</li><li>conservation-law</li><li>categorical</li><li>weak-force</li></ul></dd>
 <dt>text</dt><dd>lepton-number-categorical-properties.md</dd>

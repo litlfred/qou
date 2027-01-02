@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/adrich2005",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Evidence for Pygmy and Giant Dipole Resonances in 130Sn and 132Sn",
+  "dcterms:creator": [
+    "Adrich, P.",
+    "Klimkiewicz, A.",
+    "Fallot, M.",
+    "Boretzky, K.",
+    "Aumann, T.",
+    "Cortina-Gil, D.",
+    "Pramanik, U. Datta",
+    "Elze, Th. W."
+  ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "95",
+  "bibo:issue": "13",
+  "bibo:pages": "132501",
+  "bibo:doi": "10.1103/physrevlett.95.132501"
+}

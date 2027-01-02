@@ -22,13 +22,15 @@
   ],
   "label": "rem:helium-hopf-diagram",
   "kind": "remark",
-  "title": "Helium: two electrons forming a closed Hopf link",
-  "interprets": "papers/meqou-standard-model/blocks/def-stable-nucleus",
+  "title": "Helium: two electrons forming a Hopf link",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-electron-knot",
   "tags": [
     "helium",
     "hopf-link",
-    "braid-word",
-    "diagram"
+    "braid-word"
   ],
   "text": "helium-hopf-diagram.md",
   "provenance": "authored"
@@ -65,50 +67,26 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-helium-hopf-diagram</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:helium-hopf-diagram">en/meqou-standard-model/#rem:helium-hopf-diagram</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Helium: two electrons forming a closed Hopf link.</strong> The helium atom <code class="language-math math-inline">\mathcal{A}(2, 2)</code> provides the simplest closed electron shell. Its electron cloud comprises two electrons <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/meqou-standard-model/#def:electron-knot">electron knot</a>) joined by a Hopf link <code class="language-math math-inline">\mathcal{L}_H</code>.</p>
-<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{tikzcd}[row sep=3em, column sep=4em]
-  &amp; \boxed{\mathcal{N}(2{,}2)} \ar[dl, &quot;\oplus&quot;', dashed] \ar[dr, &quot;\oplus&quot;, dashed] &amp; \\
-  e^- \ar[rr, &quot;\mathcal{L}_H&quot;', &quot;\text{Hopf link}&quot;, bend right=15]
-  &amp; &amp; e^- \\
-  \underset{e_1}{\text{electron 1}} &amp; \underset{1s^2 \text{ (closed)}}{\text{—————————————}} &amp; \underset{e_2}{\text{electron 2}}
-\end{tikzcd}</pre></details></div></div>
-<p>The Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> defines the linking operation between <code class="language-math math-inline">e_1</code> and <code class="language-math math-inline">e_2</code>. Each electron threads the Seifert surface of the other exactly once (<code class="language-math math-inline">\mathrm{lk}(e_1, e_2) = 1</code>). The closure of each electron is itself a two-component Hopf link, so this linking number is taken between one chosen component of each; which component is not fixed in the corpus.</p>
-<p><strong>Full atom structure.</strong></p>
-<pre><code class="language-math math-display">  \mathcal{A}(2, 2) = 
-  \underbrace{2\mathfrak{p} \oplus 2\mathfrak{n}}_{\alpha\text{-particle}}
-   \oplus 
-  \underbrace{e^- \oplus e^-}_{1s^2\text{ shell (closed)}}</code></pre>
-<p><strong>Closure of the shell.</strong></p>
-<p>The linking matrix of the two-electron Hopf link is:</p>
-<pre><code class="language-math math-display">  L =  \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix}.</code></pre>
-<p>This matrix has rank <code class="language-math math-inline">2</code>. Adding a third component <code class="language-math math-inline">e_3</code> requires <code class="language-math math-inline">\mathrm{lk}(e_3, e_1) \geq 1</code> and <code class="language-math math-inline">\mathrm{lk}(e_3, e_2) \geq 1</code>. This increases the total linking number from <code class="language-math math-inline">1</code> to at least <code class="language-math math-inline">3</code>. The <a class="refterm" href="../../../../../en/meqou-standard-model/#term-crossing-energy">crossing energy</a> cost of these extra links exceeds the binding energy gain. The atom expels the third electron to a higher shell.</p>
-<p><strong>Comparison: lithium (<code class="language-math math-inline">p = 3</code>, <code class="language-math math-inline">n = 4</code>).</strong></p>
-<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{tikzcd}[row sep=2.5em, column sep=3em]
-  &amp; \boxed{\mathcal{N}(3{,}4)} \ar[d, &quot;\oplus&quot;', dashed] &amp; \\
-  &amp; \underset{1s^2}{\bigl(e^- \oplus e^-\bigr)} \ar[d, &quot;\oplus&quot;', dashed, &quot;\text{level 2}&quot;] &amp; \\
-  &amp; e^- &amp; \\
-  &amp; \underset{2s^1}{\text{outer electron}} &amp;
-\end{tikzcd}</pre></details></div></div>
-<pre><code class="language-math math-display">  \mathcal{A}(3, 4) = 
-  3\mathfrak{p} \oplus 4\mathfrak{n}
-   \oplus 
-  \underbrace{(e^- \oplus e^-)}_{1s^2}
-   \oplus 
-  \underbrace{e^-}_{2s^1}</code></pre>
-<p>The third electron links to the closed <code class="language-math math-inline">1s^2</code> sub-link at a higher linking level. It passes around the entire Hopf pair instead of threading through it. This forms the <code class="language-math math-inline">2s</code> shell. The electron links to the <code class="language-math math-inline">1s^2</code> cluster as a single unit.</p>
-<p>The ground energy of this closed shell is computed in the <a href="../../../../../en/meqou-standard-model/#prop:helium-scale-balance">two-electron balance</a> and refined in the <a href="../../../../../en/meqou-standard-model/#rem:helium-hylleraas-convergence">Hylleraas remark</a>.</p>
+<p><span class="fa-block-kind">Remark 14.32</span> <strong>Helium: two electrons forming a Hopf link.</strong> Helium has two electrons, and they fill the first shell. In the picture used here the two electrons are linked with each other. Each <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-knot">electron</a> <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> closes to a Hopf link, which has two components. Choose one component of each electron and let the two chosen components link once:</p>
+<pre><code class="language-math math-display">  \mathrm{lk}(e_1, e_2) = 1,
+  \qquad
+  L = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix}.</code></pre>
+<p>Here <code class="language-math math-inline">L</code> is the linking matrix of the chosen components. Together they form a Hopf link. Which component is chosen is a choice of the picture, and the model does not fix it.</p>
+<p>A third electron that is linked with both raises the number of linked pairs from <code class="language-math math-inline">1</code> to <code class="language-math math-inline">3</code>. In lithium the third electron is in the second shell instead. The picture fits this if the two further links cost more energy than they bring. That has not been computed, so counting links does not prove that the first shell is full at two electrons.</p>
+<p>The energy of the two electrons does not use the picture. It is estimated in <a href="../../../../../en/meqou-standard-model/#prop:helium-scale-balance">the two-electron balance</a> and refined in <a href="../../../../../en/meqou-standard-model/#rem:helium-hylleraas-convergence">the remark that follows it</a>.</p>
 </div>
-<div class="fa-block fa-block-example" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/helium-hopf-diagram.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/helium-hopf-diagram.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/helium-hopf-diagram.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/helium-hopf-diagram.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:helium-hopf-diagram</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Helium: two electrons forming a closed Hopf link</dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-stable-nucleus</dd>
-<dt>tags</dt><dd><ul><li>helium</li><li>hopf-link</li><li>braid-word</li><li>diagram</li></ul></dd>
+<dt>title</dt><dd>Helium: two electrons forming a Hopf link</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/def-electron-knot</dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-electron-knot</dd>
+<dt>tags</dt><dd><ul><li>helium</li><li>hopf-link</li><li>braid-word</li></ul></dd>
 <dt>text</dt><dd>helium-hopf-diagram.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

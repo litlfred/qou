@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:two-sided-hecke-algebra-characters</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-characters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-sided-hecke-algebra-characters",
+  "kind": "proposition",
+  "title": "The characters of the two-sided Hecke algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-on-mixed-tensors",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-sided-hecke-algebra-characters"
+  ],
+  "cites": [
+    "references/halverson1995",
+    "references/halverson1996",
+    "references/geckpfeiffer2000",
+    "references/ram1991"
+  ],
+  "tags": [
+    "two-sided-hecke-algebra",
+    "character",
+    "murnaghan-nakayama-rule",
+    "rational-schur-function"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MixedTensor.chi_std_eq_tableaux",
+  "text": "two-sided-hecke-algebra-characters.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-characters/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:two-sided-hecke-algebra-characters</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-characters</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:two-sided-hecke-algebra-characters">en/meqou-foundations/#prop:two-sided-hecke-algebra-characters</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The characters of the two-sided Hecke algebra.</strong> Let <code class="language-math math-inline">H = H^d_{m,n}(t)</code> be <a href="../../../../../en/meqou-foundations/#prop:two-sided-hecke-algebra-on-mixed-tensors">the two-sided Hecke algebra</a>, for <code class="language-math math-inline">m</code> strands in one direction and <code class="language-math math-inline">n</code> in the other. We give a list of elements on which a character is determined, and the values there of the characters of the simple modules <code class="language-math math-inline">M_\gamma</code> of that page. For <code class="language-math math-inline">d \ge m + n</code> and generic <code class="language-math math-inline">q</code> these are all the simple modules; for smaller <code class="language-math math-inline">d</code> in general they are not.</p>
+<p><em>The standard elements.</em> Put <code class="language-math math-inline">e_1 = e</code> and, for <code class="language-math math-inline">1 \le k &#x3C; \min(m, n)</code>,</p>
+<pre><code class="language-math math-display">  e_{k+1} = g_{m-k}\,(g^*_k)^{-1}\; e_k\; g^*_k\,g_{m-k}^{-1} .</code></pre>
+<p>So <code class="language-math math-inline">e_k</code> joins the strand <code class="language-math math-inline">m + 1 - k</code> of the first kind to the strand <code class="language-math math-inline">k</code> of the second. Let <code class="language-math math-inline">0 \le h \le \min(m, n)</code>, let <code class="language-math math-inline">a = (a_1, \dots, a_s)</code> be a sequence of positive integers with sum <code class="language-math math-inline">m - h</code>, and <code class="language-math math-inline">b = (b_1, \dots, b_u)</code> one with sum <code class="language-math math-inline">n - h</code>. Divide the strands <code class="language-math math-inline">1, \dots, m-h</code> of the first kind into consecutive blocks of <code class="language-math math-inline">a_1, \dots, a_s</code> strands, and the strands <code class="language-math math-inline">h+1, \dots, n</code> of the second kind into blocks of <code class="language-math math-inline">b_1, \dots, b_u</code> strands. The standard element is</p>
+<pre><code class="language-math math-display">  T_{a,b} = \Big( \prod g_i \Big)\; e_1 e_2 \cdots e_h\; \Big( \prod (g^*_j)^{-1} \Big) ,</code></pre>
+<p>where the products are over the <code class="language-math math-inline">i</code> for which the strands <code class="language-math math-inline">i</code>, <code class="language-math math-inline">i+1</code> lie in one block, and the <code class="language-math math-inline">j</code> likewise, with increasing index from left to right.</p>
+<ol>
+<li><em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">t</code> and <code class="language-math math-inline">[d]_t</code> are units, and let <code class="language-math math-inline">\chi, \chi' : H \to X</code> be linear maps to an <code class="language-math math-inline">R</code>-module with <code class="language-math math-inline">\chi(xy) = \chi(yx)</code> and <code class="language-math math-inline">\chi'(xy) = \chi'(yx)</code> for all <code class="language-math math-inline">x, y</code>. If <code class="language-math math-inline">\chi = \chi'</code> on all <code class="language-math math-inline">T_{a,b}</code>, then <code class="language-math math-inline">\chi = \chi'</code>.</em></li>
+</ol>
+<p>For parts 2 and 3 let <code class="language-math math-inline">K</code> be a field of characteristic <code class="language-math math-inline">0</code>, <code class="language-math math-inline">q \in K^\times</code> not a root of unity, <code class="language-math math-inline">t = q^2</code> and <code class="language-math math-inline">d \ge 1</code>. For a staircase <code class="language-math math-inline">\gamma \in \Gamma_{m,n}</code> let <code class="language-math math-inline">\chi_\gamma</code> be the character of the simple module <code class="language-math math-inline">M_\gamma</code>.</p>
+<p><em>Symmetric functions.</em> For <code class="language-math math-inline">k \ge 1</code> and <code class="language-math math-inline">x = (x_1, \dots, x_d)</code> let</p>
+<pre><code class="language-math math-display">  p_k(x; t) = \sum_{\kappa} t^{\,k - \ell(\kappa)}\,(t-1)^{\ell(\kappa) - 1}\, x^\kappa , \qquad p_{-k}(x; t) = p_k(x^{-1}; t^{-1}) ,</code></pre>
+<p>where <code class="language-math math-inline">\kappa</code> runs over the sequences of <code class="language-math math-inline">d</code> non-negative integers with sum <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">\ell(\kappa)</code> is the number of its non-zero entries. The rational Schur function of a staircase <code class="language-math math-inline">\gamma</code> is <code class="language-math math-inline">s_\gamma(x) = (x_1 \cdots x_d)^{-c}\, s_{\gamma + c}(x)</code> for any <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\gamma_x + c \ge 0</code> for all <code class="language-math math-inline">x</code>, where <code class="language-math math-inline">s_{\gamma + c}</code> is the Schur polynomial of the partition with the parts <code class="language-math math-inline">\gamma_x + c</code>.</p>
+<ol start="2">
+<li><em>For all <code class="language-math math-inline">x_1, \dots, x_d \in K^\times</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  [d]_t^{\,h}\; \prod_i p_{a_i}(x; t)\, \prod_j p_{-b_j}(x; t) = \sum_{\gamma \in \Gamma_{m,n}} \chi_\gamma(T_{a,b})\; s_\gamma(x) .</code></pre>
+<p><em>Broken rim hooks.</em> We draw a staircase as a diagram in which row <code class="language-math math-inline">x</code> contains the boxes in the columns <code class="language-math math-inline">\le \gamma_x</code>, and the rows get longer from the bottom to the top. For staircases <code class="language-math math-inline">\delta \le \gamma</code> the difference <code class="language-math math-inline">\gamma/\delta</code> is a finite set of boxes. It is a <em>broken rim hook</em> if it contains no <code class="language-math math-inline">2 \times 2</code> block. Two boxes are neighbours if they share an edge. The connected components are then border strips. Let <code class="language-math math-inline">\nu</code> be their number, and with <code class="language-math math-inline">\mathrm{row}</code> and <code class="language-math math-inline">\mathrm{col}</code> for the numbers of their rows and columns we put</p>
+<pre><code class="language-math math-display">  \mathrm{wt}_t(\gamma/\delta) = (t-1)^{\nu - 1} \prod_{\text{components}} (-1)^{\mathrm{row} - 1}\, t^{\,\mathrm{col} - 1} .</code></pre>
+<ol start="3">
+<li><em>For all <code class="language-math math-inline">\gamma \in \Gamma_{m,n}</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  \chi_\gamma(T_{a,b}) = [d]_t^{\,h} \sum\ \prod_{\text{steps}} \mathrm{wt} ,</code></pre>
+<p><em>where the sum is over all ways to go from <code class="language-math math-inline">\gamma</code> to the staircase <code class="language-math math-inline">0</code> in <code class="language-math math-inline">s + u</code> steps: in step <code class="language-math math-inline">i \le s</code> a broken rim hook with <code class="language-math math-inline">a_i</code> boxes is removed, with the weight <code class="language-math math-inline">\mathrm{wt}_t</code>, and in step <code class="language-math math-inline">s + j</code> a broken rim hook with <code class="language-math math-inline">b_j</code> boxes is added, with the weight <code class="language-math math-inline">\mathrm{wt}_{t^{-1}}</code>.</em></p>
+<p>So again a character value is a sum over shapes, and no matrix of the action is needed. The order of the parts of <code class="language-math math-inline">a</code>, and of the parts of <code class="language-math math-inline">b</code>, does not matter, since the left side in part 2 does not depend on it and the <code class="language-math math-inline">s_\gamma</code> are linearly independent.</p>
+<p><em>Examples.</em> Let <code class="language-math math-inline">m = n = 1</code> and <code class="language-math math-inline">d \ge 2</code>, and let <code class="language-math math-inline">\gamma = (-1, 0, \dots, 0, 1)</code>. For <code class="language-math math-inline">h = 0</code> there is only one way: the box of the top row is removed, and then the box of the bottom row is added. So <code class="language-math math-inline">\chi_\gamma(1) = 1</code>. For <code class="language-math math-inline">h = 1</code> there is no way from <code class="language-math math-inline">\gamma</code> to <code class="language-math math-inline">0</code> in <code class="language-math math-inline">0</code> steps, so <code class="language-math math-inline">\chi_\gamma(e) = 0</code>. For <code class="language-math math-inline">\gamma = 0</code> one box can be removed in the bottom row and added again, so <code class="language-math math-inline">\chi_0(1) = 1</code>, and <code class="language-math math-inline">\chi_0(e) = [d]_t</code>. For <code class="language-math math-inline">n = 0</code> part 3 is the rule for the Hecke algebra <span class="cite" data-keys="ram1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ram1991/">Ram 1991</a>]</span>, with <code class="language-math math-inline">g_i = q\,\sigma_i</code>.</p>
+<p><strong>Earlier work.</strong> Parts 2 and 3 are due to Halverson. He works over <code class="language-math math-inline">\mathbb{C}(q)</code>, with partitions for <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>. Part 2 is his Frobenius formula <span class="cite" data-keys="halverson1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/halverson1996/">Halverson 1996</a>]</span>. Part 3 is <span class="cite" data-keys="halverson1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/halverson1995/">Halverson 1995</a>, Thm. 3.5]</span> for <code class="language-math math-inline">h = 0</code> and (1.4) there for <code class="language-math math-inline">h > 0</code>, for <code class="language-math math-inline">d \ge m + n</code>. The proof is the same for all <code class="language-math math-inline">d</code> and for every <code class="language-math math-inline">q</code> that is not a root of unity. Part 1 is stated for characters in <span class="cite" data-keys="halverson1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/halverson1995/">Halverson 1995</a>, Thm. 1.4]</span>. Part 1 for one Hecke algebra, that is for <code class="language-math math-inline">n = 0</code>, is a theorem of Geck and Pfeiffer <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-characters.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-characters.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:two-sided-hecke-algebra-characters</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The characters of the two-sided Hecke algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-on-mixed-tensors</li><li>papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-two-sided-hecke-algebra-characters</dd>
+<dt>cites</dt><dd><ul><li>references/halverson1995</li><li>references/halverson1996</li><li>references/geckpfeiffer2000</li><li>references/ram1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>two-sided-hecke-algebra</li><li>character</li><li>murnaghan-nakayama-rule</li><li>rational-schur-function</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.MixedTensor.chi_std_eq_tableaux</dd>
+<dt>text</dt><dd>two-sided-hecke-algebra-characters.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

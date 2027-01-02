@@ -12,9 +12,9 @@
   ],
   "label": "tbl:bloch-group-quotient-construction-table-data",
   "kind": "table",
-  "title": "Data table from prop:bloch-group-quotient-construction",
+  "title": "Data table from prop:pre-bloch-pentagon-quotient",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-bloch-group-quotient-construction"
+    "papers/meqou-foundations/blocks/prop-pre-bloch-pentagon-quotient"
   ],
   "tags": [
     "extracted-table"

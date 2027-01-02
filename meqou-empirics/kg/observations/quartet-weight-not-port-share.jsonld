@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The quartet weight is not a reallocation of ports",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bond-energy-counts-both-ends"
+    "papers/meqou-empirics/blocks/def-bond-energy-counts-both-ends"
   ],
   "tags": [
     "nuclear-binding",

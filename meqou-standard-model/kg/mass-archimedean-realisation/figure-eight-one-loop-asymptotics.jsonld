@@ -15,7 +15,7 @@
   "title": "The leading constant of the figure-eight Kashaev invariant is $(2|\\tau|)^{-1/2}$, for the $1$-loop invariant $\\tau$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading",
-    "papers/meqou-standard-model/blocks/lem-figure-eight-kashaev-saddle",
+    "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-saddle-analysis",
     "papers/meqou-standard-model/blocks/prop-two-bridge-one-loop-torsion"
   ],
   "proofs": [

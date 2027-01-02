@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gluing-matrices-of-punctured-torus-bundles</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-gluing-matrices-of-punctured-torus-bundles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gluing-matrices-of-punctured-torus-bundles",
+  "kind": "proof",
+  "title": "Proof: The gluing matrices of the punctured-torus bundles of $R^aL$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-equations-give-a-bloch-class"
+  ],
+  "leanRef": "qou:QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup",
+  "text": "gluing-matrices-of-punctured-torus-bundles-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-gluing-matrices-of-punctured-torus-bundles/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gluing-matrices-of-punctured-torus-bundles</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-gluing-matrices-of-punctured-torus-bundles</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:gluing-matrices-of-punctured-torus-bundles">en/meqou-geometry-and-mass/#prf:gluing-matrices-of-punctured-torus-bundles</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The gluing matrices of the punctured-torus bundles of <code class="language-math math-inline">R^aL</code>.</strong> The first three parts become short after one change: add <code class="language-math math-inline">B</code> to <code class="language-math math-inline">A</code>. Put <code class="language-math math-inline">A' = A + B</code>. Its rows are</p>
+<pre><code class="language-math math-display">  A'_0 = -4e_a, \qquad A'_1 = -2e_{a-1} - 2e_a, \qquad A'_2 = -2e_0, \qquad A'_{m+2} = -2e_m \quad (1 \le m \le a - 2),</code></pre>
+<p>and row <code class="language-math math-inline">m + 2</code> of <code class="language-math math-inline">B</code> is the second difference <code class="language-math math-inline">e_{m-1} - 2e_m + e_{m+1}</code>.</p>
+<p><em>(a), symmetry.</em> <code class="language-math math-inline">A'B^{\mathsf T} = AB^{\mathsf T} + BB^{\mathsf T}</code>, so it is enough that <code class="language-math math-inline">A'B^{\mathsf T}</code> is symmetric. Write <code class="language-math math-inline">(k|l)</code> for the product of row <code class="language-math math-inline">k</code> of <code class="language-math math-inline">A'</code> with row <code class="language-math math-inline">l</code> of <code class="language-math math-inline">B</code>, and <code class="language-math math-inline">m, n</code> for numbers from <code class="language-math math-inline">1</code> to <code class="language-math math-inline">a - 2</code>.</p>
+<ul>
+<li><code class="language-math math-inline">(m{+}2|n{+}2)</code> is <code class="language-math math-inline">-2</code> times the entry <code class="language-math math-inline">m</code> of the second difference at <code class="language-math math-inline">n</code>: it is <code class="language-math math-inline">4</code> for <code class="language-math math-inline">m = n</code>, <code class="language-math math-inline">-2</code> for <code class="language-math math-inline">|m - n| = 1</code> and <code class="language-math math-inline">0</code> otherwise. This is symmetric.</li>
+<li><code class="language-math math-inline">(2|m{+}2) = (m{+}2|2) = -2</code> for <code class="language-math math-inline">m = 1</code>, and both are <code class="language-math math-inline">0</code> for <code class="language-math math-inline">m > 1</code>.</li>
+<li><code class="language-math math-inline">(1|m{+}2) = (m{+}2|1) = -2</code> for <code class="language-math math-inline">m = a - 2</code>, and both are <code class="language-math math-inline">0</code> for <code class="language-math math-inline">m &#x3C; a - 2</code>.</li>
+<li><code class="language-math math-inline">(0|m{+}2) = (m{+}2|0) = 0</code>.</li>
+<li><code class="language-math math-inline">(1|2) = (2|1) = -2</code>, <code class="language-math math-inline">\;(0|2) = (2|0) = -4</code>, <code class="language-math math-inline">\;(0|1) = (1|0) = 8</code>.</li>
+</ul>
+<p><em>(a), determinant.</em> Let <code class="language-math math-inline">B</code> act on columns <code class="language-math math-inline">x = (x_0, \dots, x_a)</code>. Take <code class="language-math math-inline">x_0</code>, <code class="language-math math-inline">x_1</code>, the second differences <code class="language-math math-inline">x_{m-1} - 2x_m + x_{m+1}</code> for <code class="language-math math-inline">1 \le m \le a - 2</code>, and <code class="language-math math-inline">x_a</code> as new coordinates. The change is unitriangular. In the new coordinates <code class="language-math math-inline">a - 2</code> rows of <code class="language-math math-inline">B</code> are coordinates, so <code class="language-math math-inline">|\det B|</code> is the determinant of the other three rows on the columns with all second differences zero, up to sign. These are <code class="language-math math-inline">x_j = r + js</code> for <code class="language-math math-inline">j \le a - 1</code> and <code class="language-math math-inline">x_a = t</code>, and the rows <code class="language-math math-inline">2, 1, 0</code> give</p>
+<pre><code class="language-math math-display">  -r + s + t, \qquad -as - 2t, \qquad -2(a - 1)s - 2t .</code></pre>
+<p>The determinant is <code class="language-math math-inline">-\bigl(2a - 4(a - 1)\bigr) = 2(a - 2)</code>. The statement on the class is <a href="../../../../../en/meqou-geometry-and-mass/#prop:gluing-equations-give-a-bloch-class">the previous result</a>.</p>
+<p><em>(b)</em> <code class="language-math math-inline">A + BN = 0</code> is the same as <code class="language-math math-inline">B\,(1 - N) = A'</code>. So <code class="language-math math-inline">N</code> exists if and only if for each column <code class="language-math math-inline">c</code> of <code class="language-math math-inline">A'</code> the system <code class="language-math math-inline">Bx = c</code> has an integer solution.</p>
+<p>Let <code class="language-math math-inline">a \ge 5</code>, and take the column <code class="language-math math-inline">a - 1</code> of <code class="language-math math-inline">A'</code>. It is <code class="language-math math-inline">-2</code> in row <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code> elsewhere. The second differences of <code class="language-math math-inline">x</code> are zero, so <code class="language-math math-inline">x</code> is given by <code class="language-math math-inline">r, s, t</code> as above with <code class="language-math math-inline">-as - 2t = -2</code> and <code class="language-math math-inline">-2(a - 1)s - 2t = 0</code>. Hence <code class="language-math math-inline">(a - 2)s = -2</code>. This has no integer solution for <code class="language-math math-inline">a \ge 5</code>.</p>
+<p>Let <code class="language-math math-inline">a = 3</code> or <code class="language-math math-inline">a = 4</code>. All entries of <code class="language-math math-inline">A'</code> are even. Solve first for the second differences, starting with <code class="language-math math-inline">x_0 = x_1 = 0</code> and <code class="language-math math-inline">x_a = 0</code>. This gives even numbers, and what is left is a system</p>
+<pre><code class="language-math math-display">  -r + s + t = c_2, \qquad -as - 2t = c_1, \qquad -2(a - 1)s - 2t = c_0</code></pre>
+<p>with even <code class="language-math math-inline">c_0, c_1, c_2</code>. Then <code class="language-math math-inline">(a - 2)s = c_1 - c_0</code> is even, so <code class="language-math math-inline">s</code> is an integer, and it is even for <code class="language-math math-inline">a = 3</code>. So <code class="language-math math-inline">as</code> is even in both cases, <code class="language-math math-inline">t = -(c_1 + as)/2</code> is an integer, and <code class="language-math math-inline">r = s + t - c_2</code> too.</p>
+<p><em>(c)</em> We give the angles in the unit <code class="language-math math-inline">\pi/M</code> with <code class="language-math math-inline">M = 128(a^2 + 1)</code>. Put</p>
+<pre><code class="language-math math-display">  \alpha_j = 8, \quad \beta_j = 32(a^2 + 1) - 2(2j - a + 2)^2 \qquad (0 \le j \le a - 2),</code></pre>
+<pre><code class="language-math math-display">  \alpha_{a-1} = \alpha_a = 15a^2 - 4a + 24, \qquad \beta_{a-1} = \beta_a = 15a^2 + 4a + 16 .</code></pre>
+<p>For <code class="language-math math-inline">0 \le j \le a - 2</code> we have <code class="language-math math-inline">|2j - a + 2| \le a - 2</code>, so <code class="language-math math-inline">\beta_j > 0</code>, and the other numbers are positive too. Let <code class="language-math math-inline">\gamma_j = \alpha_j + \beta_j</code>. Then</p>
+<pre><code class="language-math math-display">  \gamma_j = 32a^2 + 40 - 2(2j - a + 2)^2 \quad (0 \le j \le a - 1), \qquad \gamma_a = \gamma_{a-1} = 30a^2 + 40 ,</code></pre>
+<p>and <code class="language-math math-inline">\gamma_j &#x3C; M</code>. Since <code class="language-math math-inline">A = A' - B</code>, the equations in (c) are <code class="language-math math-inline">A'\alpha = B\gamma</code>. In the rows <code class="language-math math-inline">m + 2</code> both sides are <code class="language-math math-inline">-16</code>, because the second difference of <code class="language-math math-inline">-2(2j - a + 2)^2</code> is <code class="language-math math-inline">-16</code>. In row <code class="language-math math-inline">2</code> they are</p>
+<pre><code class="language-math math-display">  -2\gamma_0 + \gamma_1 + \gamma_a = 4(a - 2)^2 - 2(a - 4)^2 - 2a^2 = -16 = -2\alpha_0 .</code></pre>
+<p>In rows <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code> the right sides are <code class="language-math math-inline">\gamma_0 + \gamma_{a-2} - 4\gamma_a</code> and <code class="language-math math-inline">2\gamma_0 - 4\gamma_a</code>. These are equal, because <code class="language-math math-inline">\gamma_{a-2} = \gamma_0</code>. Their value is <code class="language-math math-inline">64a^2 + 80 - 4(a - 2)^2 - 120a^2 - 160 = -4(15a^2 - 4a + 24)</code>, which is <code class="language-math math-inline">-4\alpha_a</code>, the left side in both rows.</p>
+<p><em>(d)</em> Let <code class="language-math math-inline">a \ge 2</code>. Write <code class="language-math math-inline">F^\times</code> additively, with <code class="language-math math-inline">e_j</code> for <code class="language-math math-inline">z_j</code> and <code class="language-math math-inline">g_j</code> for <code class="language-math math-inline">(1 - z_j)/z_j</code>. Then <code class="language-math math-inline">z_j\wedge(1 - z_j) = e_j\wedge g_j</code>, because <code class="language-math math-inline">e_j\wedge e_j = 0</code>. Since <code class="language-math math-inline">A = A' - B</code>, the equations are <code class="language-math math-inline">\sum_jB_{kj}\,g_j = -\sum_jA'_{kj}\,e_j</code>. The rows of <code class="language-math math-inline">A'</code> are simple, and this gives</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  4e_a &#x26;= 2g_0 - 2g_{a-1} - 2g_a, &#x26; 2e_{a-1} + 2e_a &#x26;= g_0 + g_{a-2} - 2g_{a-1} - 2g_a, \\
+  2e_0 &#x26;= g_1 + g_a - 2g_0, &#x26; 2e_m &#x26;= g_{m-1} + g_{m+1} - 2g_m \quad (1 \le m \le a - 2).
+\end{aligned}</code></pre>
+<p>The first equation determines <code class="language-math math-inline">2e_a</code> up to an element of order two. Put <code class="language-math math-inline">t = 2e_a - g_0 + g_{a-1} + g_a</code>. Then <code class="language-math math-inline">2t = 0</code>, and</p>
+<pre><code class="language-math math-display">  2e_a = g_0 - g_{a-1} - g_a + t, \qquad 2e_{a-1} = g_{a-2} - g_{a-1} - g_a - t .</code></pre>
+<p>So every <code class="language-math math-inline">2e_j</code> is a combination of the <code class="language-math math-inline">g_i</code>, up to <code class="language-math math-inline">\pm t</code>. The matrix of these combinations is symmetric: <code class="language-math math-inline">g_i</code> occurs in <code class="language-math math-inline">2e_j</code> as often as <code class="language-math math-inline">g_j</code> in <code class="language-math math-inline">2e_i</code>, namely once for <code class="language-math math-inline">|i - j| = 1</code> with <code class="language-math math-inline">i, j \le a - 1</code> and for <code class="language-math math-inline">\{i,j\} = \{0, a\}</code>, and <code class="language-math math-inline">-1</code> times for <code class="language-math math-inline">\{i,j\} = \{a - 1, a\}</code>. Hence the terms <code class="language-math math-inline">g_i\wedge g_j</code> cancel in pairs, and</p>
+<pre><code class="language-math math-display">  2\sum_je_j\wedge g_j = t\wedge g_a - t\wedge g_{a-1} = t\wedge(g_a - g_{a-1}) .</code></pre>
+<p>It remains to see that <code class="language-math math-inline">g_a - g_{a-1}</code> is twice some element <code class="language-math math-inline">h</code>. Then the right side is <code class="language-math math-inline">2t\wedge h = 0</code>. The left sides of the four kinds of equations are divisible by two. So, modulo doubles,</p>
+<pre><code class="language-math math-display">  g_0 \equiv g_{a-2}, \qquad g_1 \equiv g_a, \qquad g_{m-1} \equiv g_{m+1} \quad (1 \le m \le a - 2).</code></pre>
+<p>By the last of these, <code class="language-math math-inline">g_0, \dots, g_{a-1}</code> depend only on the parity of the index. If <code class="language-math math-inline">a</code> is even, <code class="language-math math-inline">g_{a-1} \equiv g_1 \equiv g_a</code>. If <code class="language-math math-inline">a</code> is odd, <code class="language-math math-inline">g_{a-1} \equiv g_0 \equiv g_{a-2} \equiv g_1 \equiv g_a</code>. So <code class="language-math math-inline">2\sum_j[z_j]</code> is in the kernel of <code class="language-math math-inline">\delta</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gluing-matrices-of-punctured-torus-bundles</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The gluing matrices of the punctured-torus bundles of $R^aL$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles</li><li>papers/meqou-geometry-and-mass/blocks/prop-gluing-equations-give-a-bloch-class</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup</dd>
+<dt>text</dt><dd>gluing-matrices-of-punctured-torus-bundles-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

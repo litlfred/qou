@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:q-gl-torus-case</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-q-gl-torus-case",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-gl-torus-case",
+  "kind": "proposition",
+  "title": "The $q$-Langlands statement for a torus",
+  "uses": [
+    "papers/speculative-open-problems/blocks/thm-q-gl-betti-torus",
+    "papers/speculative-open-problems/blocks/prop-dq-module-support",
+    "papers/speculative-open-problems/blocks/def-dq-module-bun-g",
+    "papers/speculative-open-problems/blocks/conj-q-geometric-langlands"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-q-gl-torus-case"
+  ],
+  "cites": [
+    "references/benzvi-nadler2016-betti"
+  ],
+  "tags": [
+    "geometric-langlands",
+    "quantum-torus",
+    "betti",
+    "normalisation"
+  ],
+  "leanRef": "qou:QOU.QGeometricLanglands.TorusCase.char_eq_of_commute",
+  "text": "q-gl-torus-case.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/prop-q-gl-torus-case/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:q-gl-torus-case</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/prop-q-gl-torus-case</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#prop:q-gl-torus-case">en/speculative-open-problems/#prop:q-gl-torus-case</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 7.9</span> <strong>The <code class="language-math math-inline">q</code>-Langlands statement for a torus.</strong> Let <code class="language-math math-inline">X</code> be a smooth projective curve of genus <code class="language-math math-inline">g</code> over <code class="language-math math-inline">\mathbb{C}</code>. Let <code class="language-math math-inline">T</code> be a torus with cocharacter lattice <code class="language-math math-inline">\Lambda</code> and dual torus <code class="language-math math-inline">\check T</code>, and let <code class="language-math math-inline">\kappa</code> be an even level. Let <code class="language-math math-inline">\mathcal{L}</code> be a line bundle of level <code class="language-math math-inline">\kappa</code> on <code class="language-math math-inline">\mathrm{Bun}_T(X)</code> whose Chern class satisfies the assumption of the case of tori in <a href="../../../../../en/speculative-open-problems/#prop:dq-module-support">where a <code class="language-math math-inline">\mathcal{D}_q</code>-module lives</a>. Put <code class="language-math math-inline">L = H_1(X, \mathbb{Z}) \otimes \Lambda</code>, with the form <code class="language-math math-inline">\omega</code> and the quantum torus <code class="language-math math-inline">\mathcal{O}_q</code> of the <a href="../../../../../en/speculative-open-problems/#thm:q-gl-betti-torus">correspondence for a torus</a>, built from a form <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\omega(v, w) = c(v, w) - c(w, v)</code>. Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> a unit.</p>
+<p>Those two results together give an equivalence</p>
+<pre><code class="language-math math-display">  \mathbb{L}_q \colon \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_T(X)) \xrightarrow{\ \sim\ } \mathcal{S}_q</code></pre>
+<p>onto the spectral side <code class="language-math math-inline">\mathcal{S}_q</code> of that correspondence: the <code class="language-math math-inline">\Lambda</code>-graded <code class="language-math math-inline">\mathcal{O}_q</code>-modules on which <code class="language-math math-inline">q^{\kappa(\lambda, \mu)}</code> acts as <code class="language-math math-inline">1</code> in degree <code class="language-math math-inline">\lambda</code>. Its <em>structure sheaf</em> <code class="language-math math-inline">\mathcal{O}</code> is <code class="language-math math-inline">\mathcal{O}_q</code> in degree <code class="language-math math-inline">0</code>. Let <code class="language-math math-inline">P</code> be the <code class="language-math math-inline">\mathcal{D}_q</code>-module that corepresents the stalk at the trivial bundle, a point of degree <code class="language-math math-inline">0</code>. A torus has no unipotent radical, so the Whittaker condition is empty; <code class="language-math math-inline">P</code> takes the place of the Poincaré sheaf.</p>
+<ol>
+<li><em>(Property 1 holds.) For every unit <code class="language-math math-inline">q</code>, and every <code class="language-math math-inline">\lambda_0 \in \Lambda^\sharp(q, \kappa)</code>, <code class="language-math math-inline">\mathbb{L}_q</code> takes the shift of the degree by <code class="language-math math-inline">\lambda_0</code> to the tensor product with the character <code class="language-math math-inline">\lambda_0</code> of <code class="language-math math-inline">\check T</code>, and <code class="language-math math-inline">\mathbb{L}_q(P) \simeq \mathcal{O}</code>.</em></li>
+<li><em>(Other equivalences with the same properties.) Let <code class="language-math math-inline">\chi \colon L \to R^\times</code> be a homomorphism. Then <code class="language-math math-inline">X_v \mapsto \chi(v)\,X_v</code> is an automorphism <code class="language-math math-inline">\varphi_\chi</code> of <code class="language-math math-inline">\mathcal{O}_q</code> that fixes <code class="language-math math-inline">R</code>. Restriction of scalars along <code class="language-math math-inline">\varphi_\chi</code>, in every degree, gives an equivalence <code class="language-math math-inline">\mathbb{L}_q^\chi</code> that has the properties of item 1.</em></li>
+<li><em>(When two of them agree.) Let <code class="language-math math-inline">R</code> be a domain. If <code class="language-math math-inline">\mathbb{L}_q^\chi \simeq \mathbb{L}_q</code>, then there is a <code class="language-math math-inline">w \in L</code> with <code class="language-math math-inline">\chi(v) = q^{\omega(w, v)}</code> for all <code class="language-math math-inline">v</code>. Conversely, for such a <code class="language-math math-inline">\chi</code> they are isomorphic.</em></li>
+<li><em>(The normalisation does not fix <code class="language-math math-inline">\mathbb{L}_q</code>.) Let <code class="language-math math-inline">R</code> be a domain with <code class="language-math math-inline">2 \neq 0</code>, and let <code class="language-math math-inline">g \geq 1</code> and <code class="language-math math-inline">T \neq 1</code>. If <code class="language-math math-inline">q</code> is not a root of unity, then for a linear form <code class="language-math math-inline">f</code> on <code class="language-math math-inline">L</code> with <code class="language-math math-inline">f(v_0) = 1</code> the character <code class="language-math math-inline">v \mapsto (-1)^{f(v)}</code> is not of the form in item 3, so <code class="language-math math-inline">\mathbb{L}_q^\chi \not\simeq \mathbb{L}_q</code> for it. If <code class="language-math math-inline">q = 1</code>, only the trivial character is of that form, so the <code class="language-math math-inline">\mathbb{L}_1^\chi</code> are pairwise non-isomorphic for different <code class="language-math math-inline">\chi</code>.</em></li>
+<li><em>(Roots of unity.) Items 1 to 3 hold for every unit <code class="language-math math-inline">q</code>, roots of unity included. So for a torus <code class="language-math math-inline">\mathbb{L}_q</code> does not degenerate at a root of unity.</em></li>
+</ol>
+<p>At <code class="language-math math-inline">q = 1</code> the characters <code class="language-math math-inline">\chi</code> are the points of <code class="language-math math-inline">\mathrm{Hom}(H_1(X, \mathbb{Z}), \check T)(R)</code>, and <code class="language-math math-inline">\mathbb{L}_1^\chi</code> is <code class="language-math math-inline">\mathbb{L}_1</code> followed by the translation of the <code class="language-math math-inline">\check T</code>-local systems by <code class="language-math math-inline">\chi</code>. In the classical correspondence this ambiguity is removed by Hecke functors at each point <code class="language-math math-inline">x</code> of <code class="language-math math-inline">X</code>, with their dependence on <code class="language-math math-inline">x</code>. At generic <code class="language-math math-inline">q</code> and non-degenerate <code class="language-math math-inline">\kappa</code> no Hecke functor is left, because <code class="language-math math-inline">\Lambda^\sharp(q, \kappa) = 0</code>, so property 1 with its normalisation does not determine <code class="language-math math-inline">\mathbb{L}_q</code>: the twists alone give normalised equivalences with the same Hecke property that are not isomorphic to it. They are not the only ones; restriction along <code class="language-math math-inline">X_v \mapsto X_{-v}</code>, for example, gives another. Item 5 is at odds with property 4 of the <a href="../../../../../en/speculative-open-problems/#conj:q-geometric-langlands">conjecture</a>, which says that <code class="language-math math-inline">\mathbb{L}_q</code> degenerates at roots of unity.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-case.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-case.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:q-gl-torus-case</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $q$-Langlands statement for a torus</dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/thm-q-gl-betti-torus</li><li>papers/speculative-open-problems/blocks/prop-dq-module-support</li><li>papers/speculative-open-problems/blocks/def-dq-module-bun-g</li><li>papers/speculative-open-problems/blocks/conj-q-geometric-langlands</li></ul></dd>
+<dt>proofs</dt><dd>papers/speculative-open-problems/blocks/prf-q-gl-torus-case</dd>
+<dt>cites</dt><dd>references/benzvi-nadler2016-betti</dd>
+<dt>tags</dt><dd><ul><li>geometric-langlands</li><li>quantum-torus</li><li>betti</li><li>normalisation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QGeometricLanglands.TorusCase.char_eq_of_commute</dd>
+<dt>text</dt><dd>q-gl-torus-case.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

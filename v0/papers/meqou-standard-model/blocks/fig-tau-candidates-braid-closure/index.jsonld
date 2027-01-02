@@ -14,6 +14,7 @@
   "kind": "diagram",
   "title": "The two candidate tau braids, K5 and K7, and their closures",
   "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
     "papers/meqou-standard-model/blocks/tbl-knot-particle-dictionary-table1-data",
     "papers/meqou-standard-model/blocks/tbl-knot-particle-dictionary-table2-data"

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-qbeta-cvc-ward-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qbeta-cvc-ward-reading",
+  "kind": "remark",
+  "title": "CVC Ward reading of the nucleon mass split",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-decay-energy-scale",
+  "cites": [
+    "references/gonzalez-alonso-martin-camalich2014",
+    "references/kaiser2001",
+    "references/gasser-rusetsky-scimemi2003",
+    "references/ward1950",
+    "references/takahashi1957"
+  ],
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CVCWard.exists_cvcWardReading_iff",
+  "text": "qbeta-cvc-ward-reading.md",
+  "provenance": "authored"
+}

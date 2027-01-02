@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors",
+      "description": "The block-qa judgements recorded for block folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors (folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:split-bundle-cross-symmetry-single-norm</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-cross-symmetry-single-norm",
+  "kind": "proposition",
+  "title": "One cross-block permutation on a $(3, 2)$ split bundle fixes a single bilinear norm and the $3/8$ split norm ratio",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-split-bundle-cross-symmetry-single-norm"
+  ],
+  "tags": [
+    "split-bundle",
+    "levi-grading",
+    "bilinear-form",
+    "brings-surface",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OneMoreSymmetry.one_more_symmetry",
+  "text": "split-bundle-cross-symmetry-single-norm.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:split-bundle-cross-symmetry-single-norm</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:split-bundle-cross-symmetry-single-norm">en/meqou-foundations/#prop:split-bundle-cross-symmetry-single-norm</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.163</span> <strong>One cross-block permutation on a <code class="language-math math-inline">(3, 2)</code> split bundle fixes a single bilinear norm and the <code class="language-math math-inline">3/8</code> split norm ratio.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and consider the trace-zero grading subspace <code class="language-math math-inline">V_0 = \{y \in R^5 : \sum_{i=0}^4 y_i = 0\}</code> of a <code class="language-math math-inline">(3, 2)</code> split five-strand bundle, where coordinates <code class="language-math math-inline">0, 1, 2</code> belong to the rank-<code class="language-math math-inline">3</code> block and coordinates <code class="language-math math-inline">3, 4</code> belong to the rank-<code class="language-math math-inline">2</code> block. A permutation <code class="language-math math-inline">g \in S_5</code> acts by <code class="language-math math-inline">(g \cdot y)_i = y_{g^{-1}(i)}</code> (any overall sign character on <code class="language-math math-inline">g</code> cancels in a bilinear form). Let <code class="language-math math-inline">B</code> be a symmetric bilinear form on <code class="language-math math-inline">V_0</code>, write <code class="language-math math-inline">\ell_{ij} := B(e_i - e_j, e_i - e_j)</code>, and define the fraction-free root and Levi-grading vectors in <code class="language-math math-inline">V_0</code>:</p>
+<pre><code class="language-math math-display">  C_2 := e_0 - e_1,
+  \qquad
+  T_2 := e_3 - e_4,
+  \qquad
+  Y_6 := (-2, -2, -2, 3, 3).</code></pre>
+<p>Assume <code class="language-math math-inline">B</code> is invariant under the block-preserving Weyl subgroup <code class="language-math math-inline">S_3 \times S_2</code>.</p>
+<ol>
+<li><em>(Three numbers.)</em> <code class="language-math math-inline">\ell_{ij}</code> takes one value <code class="language-math math-inline">a</code> on all distinct rank-<code class="language-math math-inline">3</code> pairs, one value <code class="language-math math-inline">b</code> on the rank-<code class="language-math math-inline">2</code> pair, and one value <code class="language-math math-inline">m</code> on all mixed pairs. They determine <code class="language-math math-inline">2B</code> via <code class="language-math math-inline">2 B(x, y) = -\sum_{i,j} x_i y_j\,\ell_{ij}</code>, and</li>
+</ol>
+<pre><code class="language-math math-display">  B(C_2, C_2) = a,
+  \qquad
+  B(T_2, T_2) = b,
+  \qquad
+  2 B(Y_6, Y_6) = 2(36 m - 12 a - 9 b).</code></pre>
+<ol start="2">
+<li><em>(All three are free.)</em> For all <code class="language-math math-inline">a, b, m \in R</code> there exists an <code class="language-math math-inline">(S_3 \times S_2)</code>-invariant symmetric bilinear form on <code class="language-math math-inline">V_0</code> taking edge-length values <code class="language-math math-inline">2a</code>, <code class="language-math math-inline">2b</code>, and <code class="language-math math-inline">2m</code>.</li>
+<li><em>(One more symmetry leaves one number.)</em> Suppose <code class="language-math math-inline">B</code> is also invariant under at least one permutation <code class="language-math math-inline">g \in S_5</code> sending some rank-<code class="language-math math-inline">3</code> index <code class="language-math math-inline">c \in \{0, 1, 2\}</code> into <code class="language-math math-inline">\{3, 4\}</code>. Then <code class="language-math math-inline">a = b = m</code>, so <code class="language-math math-inline">B(C_2, C_2) = B(T_2, T_2)</code>; if <code class="language-math math-inline">2</code> is not a zero divisor in <code class="language-math math-inline">R</code>, then <code class="language-math math-inline">B(Y_6, Y_6) = 15\,B(T_2, T_2)</code>. In any ring where <code class="language-math math-inline">36</code> is a unit (writing <code class="language-math math-inline">C = C_2/2</code>, <code class="language-math math-inline">T_3 = T_2/2</code>, and <code class="language-math math-inline">Y = Y_6/6</code>), this says <code class="language-math math-inline">B(C, C) = B(T_3, T_3)</code> and <code class="language-math math-inline">3 B(Y, Y) = 5 B(T_3, T_3)</code>.</li>
+<li><em>(Sums over a surface.)</em> Let <code class="language-math math-inline">B = \sum_{c \in S} F_c</code> be a finite sum of forms indexed by the cells <code class="language-math math-inline">c</code> of a surface, and let a bijection <code class="language-math math-inline">e : S \xrightarrow{\sim} S</code> satisfy <code class="language-math math-inline">F_{e(c)}(g \cdot x, g \cdot y) = F_c(x, y)</code> for all <code class="language-math math-inline">c, x, y</code>. Then <code class="language-math math-inline">B</code> is <code class="language-math math-inline">g</code>-invariant; a single cell form <code class="language-math math-inline">F_c</code> may weigh the strands unequally.</li>
+</ol>
+<blockquote>
+<p><strong>Scope.</strong> When the norms are positive real numbers and squared inverse-norm weights (couplings) are read as <code class="language-math math-inline">1/B(\cdot, \cdot)</code>, the vectors <code class="language-math math-inline">T_3</code> and <code class="language-math math-inline">Y</code> are <code class="language-math math-inline">B</code>-orthogonal because swapping coordinates <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code> negates <code class="language-math math-inline">T_3</code> while fixing <code class="language-math math-inline">Y</code>. Items 1 and 2 show that <code class="language-math math-inline">(S_3 \times S_2)</code>-invariance alone leaves all three norms (and hence all three couplings) independent; item 3 shows that a single cross-block permutation reduces them to one scale with <code class="language-math math-inline">B(T_3, T_3)/B(Y, Y) = \tfrac35</code> and split norm ratio <code class="language-math math-inline">B(T_3, T_3)/(B(T_3, T_3) + B(Y, Y)) = \tfrac38</code>. That such a cross-block symmetry acts on the physical norm form is a conditional hypothesis, not derived from <code class="language-math math-inline">(S_3 \times S_2)</code> invariance alone.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/split-bundle-cross-symmetry-single-norm.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/split-bundle-cross-symmetry-single-norm.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:split-bundle-cross-symmetry-single-norm</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One cross-block permutation on a $(3, 2)$ split bundle fixes a single bilinear norm and the $3/8$ split norm ratio</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-split-bundle-five-unique</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-split-bundle-cross-symmetry-single-norm</dd>
+<dt>tags</dt><dd><ul><li>split-bundle</li><li>levi-grading</li><li>bilinear-form</li><li>brings-surface</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.OneMoreSymmetry.one_more_symmetry</dd>
+<dt>text</dt><dd>split-bundle-cross-symmetry-single-norm.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:nearly-kahler-local-to-global</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nearly-kahler-local-to-global",
+  "kind": "proposition",
+  "title": "From infinitesimal automorphisms to a finite covering",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global"
+  ],
+  "cites": [
+    "references/singer1960",
+    "references/butruille2010"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2",
+    "covering-space"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra",
+  "text": "nearly-kahler-local-to-global.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:nearly-kahler-local-to-global</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">en/meqou-standard-model/#prop:nearly-kahler-local-to-global</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 9.27</span> <strong>From infinitesimal automorphisms to a finite covering.</strong> Let a nearly Kähler manifold be homogeneous, in the weak sense that some automorphism carries any given point to any other. This page shows that a Lie algebra belongs to each point, without the theorem that the automorphisms form a Lie group. It then shows that two such manifolds with the same algebra are related by a finite covering, if one of them is compact and simply connected.</p>
+<p><em>Notation.</em> The definitions are those of <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">the page of the four models</a>. A strict nearly Kähler six-manifold <code class="language-math math-inline">X</code> is <em>homogeneous</em> if for all points <code class="language-math math-inline">x, y</code> there is an automorphism that carries <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code>. We say that <code class="language-math math-inline">X</code> is a <em>finite quotient</em> of <code class="language-math math-inline">Y</code>, up to homothety, if there is a surjective map <code class="language-math math-inline">p : Y \to X</code> that is a homothety near each point, always with the same scale and the same sign of <code class="language-math math-inline">J</code>, and a finite set <code class="language-math math-inline">F</code> of automorphisms of <code class="language-math math-inline">Y</code> with <code class="language-math math-inline">p \circ f = p</code> for <code class="language-math math-inline">f \in F</code>, such that any two points of <code class="language-math math-inline">Y</code> with the same image are related by an element of <code class="language-math math-inline">F</code>.</p>
+<p>Let <code class="language-math math-inline">X</code> be homogeneous and <code class="language-math math-inline">x \in X</code>. In a chart around <code class="language-math math-inline">x</code>, let <code class="language-math math-inline">\mathcal{F}</code> be the space of the pairs <code class="language-math math-inline">(y, A)</code> of a point <code class="language-math math-inline">y</code> and an invertible linear map <code class="language-math math-inline">A</code> of the tangent space at <code class="language-math math-inline">x</code> to the tangent space at <code class="language-math math-inline">y</code>. An isometry between open sets that preserves <code class="language-math math-inline">J</code> acts on <code class="language-math math-inline">\mathcal{F}</code>; a smooth function on <code class="language-math math-inline">\mathcal{F}</code> is called <em>invariant</em> if all these local automorphisms preserve it. The Levi-Civita connection identifies the tangent space of <code class="language-math math-inline">\mathcal{F}</code> at <code class="language-math math-inline">(x, 1)</code> with <code class="language-math math-inline">T_x X \oplus \mathrm{End}(T_x X)</code>. Let <code class="language-math math-inline">\mathfrak{a}_x</code> be the space of the vectors <code class="language-math math-inline">(v, B)</code> in it that annihilate all invariant functions. These are the <em>infinitesimal automorphisms</em> at <code class="language-math math-inline">x</code>: <code class="language-math math-inline">v</code> is the value, and <code class="language-math math-inline">B</code> the derivative.</p>
+<ol>
+<li><em>The space <code class="language-math math-inline">\mathfrak{a}_x</code> is a Lie algebra with the bracket</em></li>
+</ol>
+<pre><code class="language-math math-display">  [(v, B), (v', B')] = \big(B v' - B' v ,\; [B, B'] - R(v, v')\big) ,</code></pre>
+<p><em>where <code class="language-math math-inline">R(v, v') = [\nabla_v, \nabla_{v'}] - \nabla_{[v, v']}</code> is the curvature at <code class="language-math math-inline">x</code>. The projection <code class="language-math math-inline">\mathfrak{a}_x \to T_x X</code> is onto.</em></p>
+<ol start="2">
+<li>
+<p><em>Let <code class="language-math math-inline">\mathfrak{g} \subseteq \mathfrak{a}_x</code> be a subalgebra for which <code class="language-math math-inline">\mathfrak{g} \to T_x X</code> is onto, and let <code class="language-math math-inline">\mathfrak{h}</code> be the kernel. Then <code class="language-math math-inline">\mathfrak{h}</code> has a complement <code class="language-math math-inline">\mathfrak{m} \cong T_x X</code> for which <code class="language-math math-inline">(\mathfrak{g}, \mathfrak{h}, \mathfrak{m}, g_x, J_x)</code> is <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">a nearly Kähler pair</a>.</em></p>
+</li>
+<li>
+<p><em>Let <code class="language-math math-inline">Y</code> be a second homogeneous strict nearly Kähler six-manifold, compact and simply connected, and <code class="language-math math-inline">o \in Y</code>. Let <code class="language-math math-inline">\mathfrak{l}</code> be a real Lie algebra of finite dimension with homomorphisms <code class="language-math math-inline">\mathfrak{l} \to \mathfrak{a}_o</code> and <code class="language-math math-inline">\mathfrak{l} \to \mathfrak{a}_x</code>, and let <code class="language-math math-inline">\mathfrak{l} \to T_o Y</code> be onto. Let <code class="language-math math-inline">U : T_o Y \to T_x X</code> be a linear map that carries the value in <code class="language-math math-inline">T_o Y</code> of each element of <code class="language-math math-inline">\mathfrak{l}</code> to its value in <code class="language-math math-inline">T_x X</code>, with</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  g_x(U v, U w) = c\, g_o(v, w) , \quad c > 0 , \qquad U J_o = \pm J_x U .</code></pre>
+<p><em>Then <code class="language-math math-inline">X</code> is a finite quotient of <code class="language-math math-inline">Y</code>, up to homothety. In particular <code class="language-math math-inline">X</code> is compact.</em></p>
+<ol start="4">
+<li><em>Let <code class="language-math math-inline">Y</code> be as in item 3. If the isotropy algebras of <code class="language-math math-inline">\mathfrak{a}_x</code> and <code class="language-math math-inline">\mathfrak{a}_o</code> have the same dimension, and it is at least <code class="language-math math-inline">2</code>, then <code class="language-math math-inline">X</code> is a finite quotient of <code class="language-math math-inline">Y</code>, up to homothety.</em></li>
+</ol>
+<p><strong>Earlier work.</strong> To find the symmetries of a geometric structure from the functions that they preserve on the space of frames is the method of Cartan. That the infinitesimal data at one point determine a homogeneous Riemannian space is a theorem of Singer <span class="cite" data-keys="singer1960">[<a href="../../../../../en/folio-assistant-core/bibliography/references/singer1960/">Singer 1960</a>]</span>. In the work of Butruille <span class="cite" data-keys="butruille2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2010/">Butruille 2010</a>]</span> a homogeneous space is <code class="language-math math-inline">G/H</code> for a Lie group <code class="language-math math-inline">G</code>, and its universal covering is compact by the theorem of Myers. Here neither the group nor the compactness of <code class="language-math math-inline">X</code> is assumed. The compactness of <code class="language-math math-inline">X</code> follows from that of <code class="language-math math-inline">Y</code>. Items 3 and 4 use the theorem of Ado, which is a classical fact that we do not prove.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/nearly-kahler-local-to-global.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:nearly-kahler-local-to-global</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>From infinitesimal automorphisms to a finite covering</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six</li><li>papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-nearly-kahler-local-to-global</dd>
+<dt>cites</dt><dd><ul><li>references/singer1960</li><li>references/butruille2010</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nearly-kahler</li><li>homogeneous-space</li><li>six-sphere</li><li>lie-algebra</li><li>g2</li><li>covering-space</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra</dd>
+<dt>text</dt><dd>nearly-kahler-local-to-global.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

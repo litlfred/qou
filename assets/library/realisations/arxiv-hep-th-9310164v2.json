@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Barrett–Westbury, Example 3.5**, over any commutative ring `F` with `4r ≠ 0`, for a root `s`\nof `Φ_{2r}`, `r > 1`. The algebra `B` on `X`, `K` with `K X = s X K`, `K^{4r} = 1`, `X^r = 0` is a\nfinitely generated module and a Hopf algebra with the stated `Δ`, `ε`, `γ`. The element `w = K²`\nsatisfies conditions (1)–(4) of a spherical Hopf algebra. The trace condition (5) fails."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:hopf-algebra-with-two-different-traces",
+       "title": "Proof: A Hopf algebra with two different traces",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:hopf-algebra-with-two-different-traces"
+      },
+      {
+       "label": "prop:hopf-algebra-with-two-different-traces",
+       "title": "A Hopf algebra with two different traces",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:hopf-algebra-with-two-different-traces"
+      }
+     ]
     }
    ],
    "pages": "12-12",
@@ -175,22 +192,27 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 4,
+   "files": 5,
    "places": [
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-annexes/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-annexes/notation"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-annexes/notation"
+    },
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

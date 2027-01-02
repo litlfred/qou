@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bck2006",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Scalar Correlator at O(αs^4), Higgs Boson Decay into Bottom Quarks, and Bounds on the Light-Quark Masses",
+  "dcterms:creator": [
+    "Baikov, P. A.",
+    "Chetyrkin, K. G.",
+    "Kühn, J. H."
+  ],
+  "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "96",
+  "bibo:issue": "1",
+  "bibo:pages": "012003",
+  "bibo:doi": "10.1103/physrevlett.96.012003"
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:split-bundle-levi-sign-involution</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-levi-sign-involution",
+  "kind": "proposition",
+  "title": "Parity involution and balanced Levi sign asymmetry on a split $(3, 2)$ bundle",
+  "tags": [
+    "algebra",
+    "split-strand-bundle",
+    "balanced-levi-grading",
+    "combinatorics"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign",
+  "text": "split-bundle-levi-sign-involution.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:split-bundle-levi-sign-involution</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:split-bundle-levi-sign-involution">en/meqou-foundations/#prop:split-bundle-levi-sign-involution</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 7.18</span> <strong>Parity involution and balanced Levi sign asymmetry on a split <code class="language-math math-inline">(3, 2)</code> bundle.</strong> <em>On the five-strand index set <code class="language-math math-inline">I = A \sqcup B</code> split into <code class="language-math math-inline">A = \{0, 1, 2\}</code> and <code class="language-math math-inline">B = \{3, 4\}</code>, equip <code class="language-math math-inline">I</code> with the <code class="language-math math-inline">B</code>-difference weight <code class="language-math math-inline">T_3 = (0, 0, 0, \tfrac12, -\tfrac12)</code>, the balanced Levi grading <code class="language-math math-inline">Y_0 = (-2, -2, -2, 3, 3)</code>, and the one-parameter additive subset weight <code class="language-math math-inline">Q(\alpha)_S = \sum_{i \in S} (T_3 + \alpha Y_0)_i</code> over <code class="language-math math-inline">\mathbb{Q}</code> for <code class="language-math math-inline">S \subseteq I</code>:</em></p>
+<ol>
+<li><em>For every <code class="language-math math-inline">\alpha \in \mathbb{Q}</code> and every subset <code class="language-math math-inline">S \subseteq I</code>, <code class="language-math math-inline">Q(-\alpha)_S = -Q(\alpha)_{s(S)}</code>, where <code class="language-math math-inline">s</code> swaps the two <code class="language-math math-inline">B</code>-strands <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code>. Consequently, for every function <code class="language-math math-inline">f \colon \mathbb{Q} \to \mathbb{Q}</code>, the sum of <code class="language-math math-inline">f(Q(-\alpha)_S)</code> over even subsets equals the sum of <code class="language-math math-inline">f(Q(\alpha)_S)</code> over odd subsets: the even-subset spectrum at <code class="language-math math-inline">-\alpha</code> coincides with the odd-subset spectrum at <code class="language-math math-inline">\alpha</code>.</em></li>
+<li><em>At <code class="language-math math-inline">\alpha = \tfrac16</code>, strand <code class="language-math math-inline">4</code> carries weight <code class="language-math math-inline">0</code>, and toggling strand <code class="language-math math-inline">4</code> via <code class="language-math math-inline">S \mapsto S \,\triangle\, \{4\}</code> is an involution exchanging even and odd subsets that preserves <code class="language-math math-inline">Q(\tfrac16)_S</code> and leaves membership on the three <code class="language-math math-inline">A</code>-strands <code class="language-math math-inline">0, 1, 2</code> unchanged.</em></li>
+<li><em>With <code class="language-math math-inline">Y_0 = Q(1) - Q(0)</code>, exactly six even subsets satisfy <code class="language-math math-inline">(Y_0)_S = 1</code> and no odd subset does; hence no bijection between the even subsets and the odd subsets preserves the balanced Levi grading <code class="language-math math-inline">Y_0</code>.</em></li>
+</ol>
+<p><strong>Proof.</strong> Item 1 follows from the single-strand identity <code class="language-math math-inline">(T_3 - \alpha Y_0)_i = -(T_3 + \alpha Y_0)_{s(i)}</code>, summed over <code class="language-math math-inline">S</code> and reindexed by the swap <code class="language-math math-inline">s</code> together with complementation (which exchanges even and odd subsets and negates every zero-sum additive weight). Item 2 follows because toggling a weight-zero strand leaves the subset sum unchanged, flips cardinality parity, and does not touch <code class="language-math math-inline">A = \{0, 1, 2\}</code>. Item 3 is a direct count over the <code class="language-math math-inline">32</code> subsets of <code class="language-math math-inline">I</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/models-of-qous/split-bundle-levi-sign-involution.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/models-of-qous/split-bundle-levi-sign-involution.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:split-bundle-levi-sign-involution</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Parity involution and balanced Levi sign asymmetry on a split $(3, 2)$ bundle</dd>
+<dt>tags</dt><dd><ul><li>algebra</li><li>split-strand-bundle</li><li>balanced-levi-grading</li><li>combinatorics</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign</dd>
+<dt>text</dt><dd>split-bundle-levi-sign-involution.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -15,13 +15,15 @@
   "title": "K-theory $\\leftrightarrow$ depth filtration Rosetta: Beilinson regulator matches iterated-integral grading on $\\mathcal{H}_q$",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-cl3-zeta5-geometric-realization",
-    "papers/meqou-annexes/blocks/thm-borel-regulator-bloch-wigner"
+    "papers/meqou-geometry-and-mass/blocks/thm-borel-regulator-equals-bloch-wigner"
   ],
   "interprets": "papers/meqou-annexes/blocks/rem-transcendental-accounting",
   "cites": [
     "references/bloch2000",
     "references/kontsevich1995",
-    "references/zagier1986"
+    "references/zagier1986",
+    "references/goncharov1995",
+    "references/goncharov-rudenko2018"
   ],
   "tags": [
     "k-theory",

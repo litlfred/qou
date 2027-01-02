@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cocenter-markov-branching-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/cocenter-markov-branching-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "cocenter-markov-branching-intro",
+  "kind": "prose",
+  "title": "Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders",
+  "tags": [
+    "hochschild-homology",
+    "hecke-algebra",
+    "markov-trace",
+    "littlewood-richardson",
+    "q-exponential",
+    "foundations"
+  ],
+  "text": "cocenter-markov-branching-intro.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/cocenter-markov-branching-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>cocenter-markov-branching-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/cocenter-markov-branching-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#cocenter-markov-branching-intro">en/meqou-foundations/#cocenter-markov-branching-intro</a>.</p>
+<section class="fa-node-text">
+<p>This section collects fourteen model-independent structural theorems on associative algebras, Iwahori--Hecke cocenters, branching multiplicities, Markov-trace factorisation and normalisation, stratified idempotent functionals, and formal <code class="language-math math-inline">q</code>-exponential ladders. Twelve of them hold over arbitrary commutative rings or fields of characteristic zero. The Wedderburn--Artin splitting is stated over an algebraically closed field, and the product of the two Markov loop values over an ordered field. All fourteen are independent of any Standard Model realisation:</p>
+<ol>
+<li><strong>Cocenter and branching structure.</strong> Every cyclic linear functional on an associative <code class="language-math math-inline">R</code>-algebra factors through the zeroth Hochschild homology <code class="language-math math-inline">HH_0(A) = A/[A,A]</code>, is invariant under conjugation relabelling on matrix algebras, and annihilates inner derivations. At generic <code class="language-math math-inline">q</code> and over an algebraically closed field <code class="language-math math-inline">k</code>, the algebra <code class="language-math math-inline">H_3(q)</code> splits as <code class="language-math math-inline">M_1(k) \oplus M_2(k) \oplus M_1(k)</code>. For <code class="language-math math-inline">H_3(R,q)</code>, the length filtration yields explicit commutator identities and a three-element cocenter basis; for general semisimple <code class="language-math math-inline">H_{n_1+n_2}(q)</code>, restriction along <code class="language-math math-inline">H_{n_1}(q) \otimes H_{n_2}(q)</code> is governed by non-negative Littlewood--Richardson multiplicities <code class="language-math math-inline">c^\lambda_{\mu\nu}</code>, while each partition <code class="language-math math-inline">\lambda</code> carries an unconditional graded Euler characteristic <code class="language-math math-inline">\Delta_\lambda = (-1)^{n(\lambda)} \dim V_\lambda</code> whose sign agrees with <code class="language-math math-inline">(-1)^{\sum_i \binom{\lambda'_i}{2}}</code>.</li>
+<li><strong>Formal ladders and toroidal change of variables.</strong> Mode-number obstructions rule out single-mode or bar-odd two-mode <code class="language-math math-inline">q</code>-exponential expansions and Hahn--Exton <code class="language-math math-inline">q</code>-Bessel recursions for any formal ladder starting <code class="language-math math-inline">(1, 0, -1)</code>; shifted-ladder sequences obey an exact quadratic cancellation under leading-bias subtraction; the product of the two Markov loop values is bar invariant and equal to <code class="language-math math-inline">[2]_q^{-2}</code>; and the half-integer toroidal Legendre ODE transforms algebraically under <code class="language-math math-inline">x = \tfrac{1}{2w}-1</code> onto a Markov-parameter differential equation.</li>
+<li><strong>Stratified functionals and Markov-trace factorisation.</strong> Over orthogonal idempotents, stratified log-block functionals are distinct from linear traces, uniquely determine their stratum coefficients, and split canonically into zero-content (<code class="language-math math-inline">c_\lambda = 0</code>) and non-zero-content pieces. Finally, single-generator Hecke products reduce division-freely to <code class="language-math math-inline">\alpha \sigma_i + \beta</code>, generator-ordered braid words factor their Markov trace exactly across generators, and every normalised cyclic trace on split <code class="language-math math-inline">H_n(R,q)</code> satisfies <code class="language-math math-inline">\sum_\lambda d_\lambda y_\lambda = 1</code>.</li>
+</ol>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/cocenter-markov-branching-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/cocenter-markov-branching-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>cocenter-markov-branching-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders</dd>
+<dt>tags</dt><dd><ul><li>hochschild-homology</li><li>hecke-algebra</li><li>markov-trace</li><li>littlewood-richardson</li><li>q-exponential</li><li>foundations</li></ul></dd>
+<dt>text</dt><dd>cocenter-markov-branching-intro.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-action-sector-hecke-relations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:action-sector-hecke-relations",
+  "kind": "proof",
+  "title": "One loop value gives the relation on every pair of strands",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-action-sector-hecke-relations",
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value"
+  ],
+  "text": "action-sector-hecke-relations-proof.md",
+  "provenance": "authored"
+}

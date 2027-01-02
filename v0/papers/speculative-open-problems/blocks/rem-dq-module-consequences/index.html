@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:dq-module-consequences</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-dq-module-consequences",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dq-module-consequences",
+  "kind": "remark",
+  "title": "What the definition changes in the conjecture",
+  "uses": [
+    "papers/speculative-open-problems/blocks/def-dq-module-bun-g",
+    "papers/speculative-open-problems/blocks/prop-dq-module-support"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/def-dq-module-bun-g",
+  "cites": [
+    "references/benzvi-nadler2016-betti",
+    "references/bogdanova2026-quantum-betti"
+  ],
+  "tags": [
+    "geometric-langlands",
+    "twisted-sheaves",
+    "scope"
+  ],
+  "text": "dq-module-consequences.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/speculative-open-problems/blocks/rem-dq-module-consequences/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:dq-module-consequences</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/speculative-open-problems/blocks/rem-dq-module-consequences</code></p>
+<p>Read it in context: <a href="../../../../../en/speculative-open-problems/#rem:dq-module-consequences">en/speculative-open-problems/#rem:dq-module-consequences</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 7.8</span> <strong>What the definition changes in the conjecture.</strong> The <a href="../../../../../en/speculative-open-problems/#def:dq-module-bun-g">definition</a> gives the automorphic side of the <a href="../../../../../en/speculative-open-problems/#conj:q-geometric-langlands">conjecture</a> a meaning, once it is taken in its derived form, because the conjecture compares derived categories. It also shows which parts of the conjecture can hold with this meaning.</p>
+<p><strong>The group is classical.</strong> In <code class="language-math math-inline">\mathrm{Bun}_{G_q}(X)</code> the letter <code class="language-math math-inline">q</code> belongs to the sheaves. The stack is <code class="language-math math-inline">\mathrm{Bun}_G(X)</code>.</p>
+<p><strong>The Hecke functors almost disappear.</strong> At <code class="language-math math-inline">q = 1</code> every dominant coweight <code class="language-math math-inline">\lambda</code> gives a Hecke functor. Let the level be non-degenerate and <code class="language-math math-inline">q \in \mathbb{C}</code> generic, that is, not a root of unity. Then the abelian category of sheaves with twist <code class="language-math math-inline">q</code> on the local Hecke stack is the category of vector spaces <span class="cite" data-keys="benzvi-nadler2016-betti bogdanova2026-quantum-betti">[<a href="../../../../../en/folio-assistant-core/bibliography/references/benzvi-nadler2016-betti/">Ben-Zvi and Nadler 2016</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bogdanova2026-quantum-betti/">Bogdanova 2026</a>]</span>, so only <code class="language-math math-inline">\lambda = 0</code> is left. The reason is the one in <a href="../../../../../en/speculative-open-problems/#prop:dq-module-support">item 1</a>: the other strata have automorphisms that act on the line bundle with non-zero weight. So compatibility with Hecke functors, property 1 of the conjecture, says almost nothing for generic <code class="language-math math-inline">q</code>. In the literature it is replaced by a comparison of Whittaker coefficients or Poincaré series <span class="cite" data-keys="benzvi-nadler2016-betti bogdanova2026-quantum-betti">[<a href="../../../../../en/folio-assistant-core/bibliography/references/benzvi-nadler2016-betti/">Ben-Zvi and Nadler 2016</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bogdanova2026-quantum-betti/">Bogdanova 2026</a>]</span>.</p>
+<p><strong>The spectral side is not a category of quasi-coherent sheaves.</strong> For a <a href="../../../../../en/speculative-open-problems/#thm:q-gl-betti-torus">torus</a> it consists of modules over a quantum torus. In general it is glued along <code class="language-math math-inline">X</code> from the representations of the quantum group of <code class="language-math math-inline">\check{G}</code> <span class="cite" data-keys="benzvi-nadler2016-betti bogdanova2026-quantum-betti">[<a href="../../../../../en/folio-assistant-core/bibliography/references/benzvi-nadler2016-betti/">Ben-Zvi and Nadler 2016</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bogdanova2026-quantum-betti/">Bogdanova 2026</a>]</span>. That its derived form is equivalent to the derived category of <code class="language-math math-inline">\mathcal{D}_q</code>-modules is a conjecture. Ben-Zvi and Nadler expect that it needs a correction by a singular support condition on the spectral side, as at <code class="language-math math-inline">q = 1</code>.</p>
+<p><strong>There are two parameters called <code class="language-math math-inline">q</code>.</strong> In the definition <code class="language-math math-inline">q</code> is a twist. In the correspondence for a torus <a href="../../../../../en/speculative-open-problems/#prop:q-gl-torus-line">on the projective line with two marked points</a> it is a shift: the functions are compared at <code class="language-math math-inline">x</code> and at <code class="language-math math-inline">qx</code>. These are different. With trivialisations at <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\infty</code> a <code class="language-math math-inline">T</code>-bundle has no automorphisms, and in each degree the moduli space is <code class="language-math math-inline">T</code>. Every algebraic line bundle on <code class="language-math math-inline">T</code> is trivial, so the analogous sheaves with twist <code class="language-math math-inline">q</code> form equivalent categories for all <code class="language-math math-inline">q</code>. The <code class="language-math math-inline">q</code>-difference operators are different: they shift the coordinates of the moduli space <code class="language-math math-inline">T</code>. On the spectral side they correspond to <code class="language-math math-inline">q</code>-difference equations on the curve, and these need the automorphism <code class="language-math math-inline">z \mapsto qz</code> of the projective line. For <code class="language-math math-inline">q</code> not a root of unity it has infinite order, and a curve of genus at least two has no such automorphism. At the value <code class="language-math math-inline">1</code> both parameters give a version of the classical case, but not the same one: all <code class="language-math math-inline">\mathcal{D}</code>-modules on <code class="language-math math-inline">T</code> for the shift, and only the local systems on <code class="language-math math-inline">T</code> for the twist. The <a href="../../../../../en/speculative-open-problems/#def:q-local-system"><code class="language-math math-inline">q</code>-local systems</a> and <a href="../../../../../en/speculative-open-problems/#def:q-oper"><code class="language-math math-inline">q</code>-opers</a> of this chapter use the shift, and where the chapter keeps the level apart from <code class="language-math math-inline">q</code>, it means the <code class="language-math math-inline">q</code> of the shift.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-consequences.md">https://github.com/litlfred/qou/blob/main/folio/speculative-open-problems/q-geometric-langlands/dq-module-consequences.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:dq-module-consequences</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What the definition changes in the conjecture</dd>
+<dt>uses</dt><dd><ul><li>papers/speculative-open-problems/blocks/def-dq-module-bun-g</li><li>papers/speculative-open-problems/blocks/prop-dq-module-support</li></ul></dd>
+<dt>interprets</dt><dd>papers/speculative-open-problems/blocks/def-dq-module-bun-g</dd>
+<dt>cites</dt><dd><ul><li>references/benzvi-nadler2016-betti</li><li>references/bogdanova2026-quantum-betti</li></ul></dd>
+<dt>tags</dt><dd><ul><li>geometric-langlands</li><li>twisted-sheaves</li><li>scope</li></ul></dd>
+<dt>text</dt><dd>dq-module-consequences.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

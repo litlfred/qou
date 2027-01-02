@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-c2y3",
   "dcterms:title": "Settle conj:edge-share-markov-power-uncapped: Edge share as an uncapped Markov power of completed cells",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:35:33Z",
-  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T17:15:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtg1/",
     "dcterms:identifier": "qou-dtg1",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c2y3--settle-conjedge-share-markov-power-uncapped-edge-s.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.ts` (conj:edge-share-markov-power-uncapped, \"Edge share as an uncapped Markov power of completed cells\"). Lean carrier: `QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.ts` (conj:edge-share-markov-power-uncapped, \"Edge share as an uncapped Markov power of completed cells\"). Lean carrier: `QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n## 2027-01-01 already in hand elsewhere (not claimed by the bond-share thread)\nPR #22468 (owner card \"B Relabel both together\") turns this block into a definition, because it records a choice. Close this bean when #22468 lands.\n\n2027-01-02: completed. PR 22468 (merged) makes the block a definition, def:edge-share-markov-power-uncapped, and its row Selected. EdgeShareRulesClosedQuartet excludes the rule on one closed tetrahedron for q >= 1."
 }

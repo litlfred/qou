@@ -26,7 +26,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-hecke-groebner-shirshov-basis",
     "papers/meqou-foundations/blocks/prop-gs-composition-diamond",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form"
+    "papers/meqou-foundations/blocks/lem-hecke-normal-words-basis"
   ],
   "text": "hecke-groebner-shirshov-basis-proof.md",
   "provenance": "authored"
@@ -68,11 +68,11 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \sigma_i\sigma_{i-1}\sigma_{i-2}\cdots\sigma_j\,\sigma_i
   = \sigma_i\sigma_{i-1}\sigma_i\,\sigma_{i-2}\cdots\sigma_j
   = \sigma_{i-1}\sigma_i\sigma_{i-1}\,\sigma_{i-2}\cdots\sigma_j .</code></pre>
-<p><strong>Part 1.</strong> The words that contain no left-hand side of (a), (b), (c) are the normal words of the <a href="../../../../../en/meqou-standard-model/index.html#prop:shell-closure-normal-form">normal form in the Hecke algebra</a>, so their products are a basis of <code class="language-math math-inline">H'</code> over <code class="language-math math-inline">R'</code>. The polynomial <code class="language-math math-inline">x^2 - s x - t</code> is monic of degree two, so no nonzero constant is a multiple of it and <code class="language-math math-inline">R</code> is a subring of <code class="language-math math-inline">R'</code>. Products that are independent over <code class="language-math math-inline">R'</code> are independent over the subring <code class="language-math math-inline">R</code>. So the criterion of the composition--diamond lemma holds with <code class="language-math math-inline">A = H'</code>: the rules are a Gröbner--Shirshov basis over <code class="language-math math-inline">R</code>. The other two claims of part 1 are the <a href="../../../../../en/meqou-foundations/#prop:gs-diamond-lemma">diamond lemma</a> and the <a href="../../../../../en/meqou-foundations/#prop:gs-normal-form-basis">normal-form basis</a>.</p>
+<p><strong>Part 1.</strong> The words that contain no left-hand side of (a), (b), (c) are the normal words of the <a href="../../../../../en/meqou-foundations/#lem:hecke-normal-words-basis">normal form in the Hecke algebra</a>, so their products are a basis of <code class="language-math math-inline">H'</code> over <code class="language-math math-inline">R'</code>. The polynomial <code class="language-math math-inline">x^2 - s x - t</code> is monic of degree two, so no nonzero constant is a multiple of it and <code class="language-math math-inline">R</code> is a subring of <code class="language-math math-inline">R'</code>. Products that are independent over <code class="language-math math-inline">R'</code> are independent over the subring <code class="language-math math-inline">R</code>. So the criterion of the composition--diamond lemma holds with <code class="language-math math-inline">A = H'</code>: the rules are a Gröbner--Shirshov basis over <code class="language-math math-inline">R</code>. The other two claims of part 1 are the <a href="../../../../../en/meqou-foundations/#prop:gs-diamond-lemma">diamond lemma</a> and the <a href="../../../../../en/meqou-foundations/#prop:gs-normal-form-basis">normal-form basis</a>.</p>
 <p><strong>Part 2.</strong> If <code class="language-math math-inline">n \leq 3</code> the only indices are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2</code>, so the only rule (c) is the one with <code class="language-math math-inline">i = 2</code> and <code class="language-math math-inline">j = 1</code>. Nothing has been left out, and part 1 applies.</p>
 <p>Let <code class="language-math math-inline">n \geq 4</code>. The word <code class="language-math math-inline">\sigma_3\sigma_2\sigma_3\sigma_1</code> can be rewritten in two ways: the Yang--Baxter rule on its first three letters gives <code class="language-math math-inline">\sigma_2\sigma_3\sigma_2\sigma_1</code>, and the rule <code class="language-math math-inline">\sigma_3\sigma_1 \to \sigma_1\sigma_3</code> on its last two gives <code class="language-math math-inline">\sigma_3\sigma_2\sigma_1\sigma_3</code>. So these two words are equal in the algebra. Neither contains a left-hand side of the remaining rules: no letter is repeated at once, no letter is followed by one smaller by two or more, and neither word has a subword <code class="language-math math-inline">\sigma_{i}\sigma_{i-1}\sigma_{i}</code>. They are two different normal-form words with the same class, and since <code class="language-math math-inline">R \neq 0</code> the classes of the normal-form words are linearly dependent. By the composition--diamond lemma the remaining rules are not a Gröbner--Shirshov basis.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-groebner-shirshov-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/hecke-groebner-shirshov-basis-proof.md</a>.</p>
@@ -81,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:hecke-groebner-shirshov-basis</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the Gröbner--Shirshov basis of the Hecke algebra</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-hecke-groebner-shirshov-basis</li><li>papers/meqou-foundations/blocks/prop-gs-composition-diamond</li><li>papers/meqou-standard-model/blocks/prop-shell-closure-normal-form</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-hecke-groebner-shirshov-basis</li><li>papers/meqou-foundations/blocks/prop-gs-composition-diamond</li><li>papers/meqou-foundations/blocks/lem-hecke-normal-words-basis</li></ul></dd>
 <dt>text</dt><dd>hecke-groebner-shirshov-basis-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

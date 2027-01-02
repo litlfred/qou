@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:ariki-koike-simple-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-simple-modules",
+  "kind": "proposition",
+  "title": "The simple modules of the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis",
+    "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/ariki-koike1994",
+    "references/halverson_ram_1998",
+    "references/ariki1994-semisimplicity"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "seminormal-form",
+    "young-tableaux",
+    "simple-module"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_4",
+  "text": "ariki-koike-simple-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:ariki-koike-simple-modules</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-simple-modules">en/meqou-foundations/#prop:ariki-koike-simple-modules</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The simple modules of the Ariki–Koike algebra.</strong> Let <code class="language-math math-inline">H = H_n(q, f)</code> be the <a href="../../../../../en/meqou-foundations/#prop:ariki-koike-algebra-basis">Ariki–Koike algebra</a> over a commutative ring <code class="language-math math-inline">R</code> with <code class="language-math math-inline">f = \prod_{p=1}^{r} (X - u_p)</code>, where <code class="language-math math-inline">q</code> and the <code class="language-math math-inline">u_p</code> are units. Suppose that</p>
+<pre><code class="language-math math-display">  q^{2d} - 1 \ \ (1 \le d \le n) \qquad \text{and} \qquad u_p\,q^{2d} - u_{p'} \ \ (p \ne p',\ \lvert d\rvert &#x3C; n)</code></pre>
+<p>are units of <code class="language-math math-inline">R</code>.</p>
+<p>An <em><code class="language-math math-inline">r</code>-partition</em> <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n</code> is a sequence of <code class="language-math math-inline">r</code> Young diagrams with <code class="language-math math-inline">n</code> boxes in total. The box in row <code class="language-math math-inline">i</code> and column <code class="language-math math-inline">j</code> of the diagram number <code class="language-math math-inline">p</code> has the <em>content</em> <code class="language-math math-inline">u_p\,q^{2(j-i)}</code>. A standard tableau <code class="language-math math-inline">L</code> of shape <code class="language-math math-inline">\lambda</code> adds the boxes <code class="language-math math-inline">L(1), \dots, L(n)</code> one after the other, so that after each step we have an <code class="language-math math-inline">r</code>-partition. Let <code class="language-math math-inline">V_\lambda</code> be the free <code class="language-math math-inline">R</code>-module with the basis <code class="language-math math-inline">v_L</code>, for all standard tableaux <code class="language-math math-inline">L</code> of shape <code class="language-math math-inline">\lambda</code>, with</p>
+<pre><code class="language-math math-display">  \tau\,v_L = c_1\,v_L , \qquad g_i\,v_L = \alpha\,v_L + (q^{-1} + \alpha)\,v_{L'} , \qquad \alpha = \frac{(q - q^{-1})\,c_{i+1}}{c_{i+1} - c_i} ,</code></pre>
+<p>where <code class="language-math math-inline">c_k</code> is the content of <code class="language-math math-inline">L(k)</code>, <code class="language-math math-inline">L'</code> is <code class="language-math math-inline">L</code> with <code class="language-math math-inline">L(i)</code> and <code class="language-math math-inline">L(i+1)</code> exchanged, and <code class="language-math math-inline">v_{L'} = 0</code> if <code class="language-math math-inline">L'</code> is not standard.</p>
+<ol>
+<li><em>The <code class="language-math math-inline">V_\lambda</code> are <code class="language-math math-inline">H</code>-modules, <code class="language-math math-inline">x_k</code> acts on <code class="language-math math-inline">v_L</code> by <code class="language-math math-inline">c_k</code>, and the map <code class="language-math math-inline">H \to \prod_\lambda \mathrm{End}_R(V_\lambda)</code> is an isomorphism of algebras. The product is over all <code class="language-math math-inline">r</code>-partitions of <code class="language-math math-inline">n</code>.</em></li>
+<li><em>If <code class="language-math math-inline">R</code> is a field, the <code class="language-math math-inline">V_\lambda</code> are simple and pairwise not isomorphic, and every simple <code class="language-math math-inline">H</code>-module is isomorphic to one of them.</em></li>
+</ol>
+<p>So every simple module has a basis of common eigenvectors of the <code class="language-math math-inline">x_k</code>. The eigenvalues are the contents, and they determine the tableau.</p>
+<p>For <code class="language-math math-inline">r = 1</code> and <code class="language-math math-inline">u_1 = 1</code> this is the Hecke algebra of the symmetric group, in the seminormal form of Young and Hoefsmit. In that case <a href="../../../../../en/meqou-foundations/#prop:hecke-separable-quantum-integers">the algebra is separable</a> as soon as <code class="language-math math-inline">[2], \dots, [n]</code> are units. This is weaker than the condition here, which excludes <code class="language-math math-inline">q^2 = 1</code>.</p>
+<p>The modules are due to Young for the symmetric group, to Hoefsmit <span class="cite" data-keys="hoefsmit1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span> for <code class="language-math math-inline">r \le 2</code>, and to Ariki and Koike <span class="cite" data-keys="ariki-koike1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ariki-koike1994/">Ariki and Koike 1994</a>]</span> for all <code class="language-math math-inline">r</code>. The formulas above are those of Halverson and Ram <span class="cite" data-keys="halverson_ram_1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/halverson_ram_1998/">Halverson and Ram 1996</a>, (2.3), Thm. 2.4]</span>, over the field of rational functions. Ariki <span class="cite" data-keys="ariki1994-semisimplicity">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ariki1994-semisimplicity/">Ariki 1994</a>]</span> proved that over a field the algebra is semisimple exactly if the product of the elements <code class="language-math math-inline">1 + q^2 + \dots + q^{2(d-1)}</code>, <code class="language-math math-inline">d \le n</code>, and of the elements <code class="language-math math-inline">u_p\,q^{2d} - u_{p'}</code> above is not zero.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/ariki-koike-simple-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:ariki-koike-simple-modules</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The simple modules of the Ariki–Koike algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis</li><li>papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules</dd>
+<dt>cites</dt><dd><ul><li>references/hoefsmit1974</li><li>references/ariki-koike1994</li><li>references/halverson_ram_1998</li><li>references/ariki1994-semisimplicity</li></ul></dd>
+<dt>tags</dt><dd><ul><li>ariki-koike-algebra</li><li>seminormal-form</li><li>young-tableaux</li><li>simple-module</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ArikiKoike.halverson_ram_theorem_2_4</dd>
+<dt>text</dt><dd>ariki-koike-simple-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

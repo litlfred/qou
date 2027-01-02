@@ -25,10 +25,10 @@
   "title": "Q-value derivation chain: $\\beta^-$ $Q$ from the binding difference",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
-    "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "interprets": "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
   "cites": [
     "references/ame2020"
   ],
@@ -84,10 +84,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Step 1.</strong> Evaluate the binding <code class="language-math math-inline">B</code> of parent and daughter with <a href="../../../../../en/meqou-standard-model/index.html#thm:lipkin-nogami-shared-core-qbeta-qalpha">the shared-core binding model</a> at <code class="language-math math-inline">q_0</code>.</p>
 <p><strong>Step 2.</strong> Form the binding difference and add the free-neutron <code class="language-math math-inline">Q</code>-value <code class="language-math math-inline">Q_n = m_n - m_p - m_e</code>:</p>
 <pre><code class="language-math math-display">  Q_{\beta^-} = B(Z+1, N-1) - B(Z, N) + Q_n .</code></pre>
-<p>The decay is allowed when <code class="language-math math-inline">Q_{\beta^-} > 0</code>. Over the <code class="language-math math-inline">1009</code> measured <code class="language-math math-inline">\beta^-</code> transitions of AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> the median relative error is <code class="language-math math-inline">12.0\%</code>.</p>
-<p><strong>Step 3.</strong> For the six benchmark decays the binding difference is split into its three-dimensional parts (<a href="../../../../../en/meqou-standard-model/index.html#conj:composite-beta-fns-and-3d-benchmark-qbeta">composite <code class="language-math math-inline">\beta</code> conjecture</a>):</p>
+<p>The decay is allowed when <code class="language-math math-inline">Q_{\beta^-} > 0</code>. Over the <code class="language-math math-inline">1009</code> measured <code class="language-math math-inline">\beta^-</code> transitions of AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> the median relative error is <code class="language-math math-inline">11.3\%</code>.</p>
+<p><strong>Step 3.</strong> For the six benchmark decays the binding difference is split into its three-dimensional parts (<a href="../../../../../en/meqou-standard-model/index.html#def:composite-beta-fns-and-3d-benchmark-qbeta">composite <code class="language-math math-inline">\beta</code> choice</a>):</p>
 <pre><code class="language-math math-display">  Q_{\beta^-} = Q_n + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C ,</code></pre>
-<p>the symmetry step from the rank-two Fermi hop, the Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> pairing step, the shell step and the change in Watson–FCC Coulomb energy. The median error over the six against the AME2020 ground-to-ground <code class="language-math math-inline">Q</code>-value is <code class="language-math math-inline">16.2\%</code>; the rows are in <a href="../../../../../en/meqou-empirics/index.html#tbl:qvalue-observation-table-data">the observations chapter</a>.</p>
+<p>the symmetry step from the rank-two Fermi hop, the Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> pairing step, the shell step and the change in Watson–FCC Coulomb energy. The median error over the six against the AME2020 ground-to-ground <code class="language-math math-inline">Q</code>-value is <code class="language-math math-inline">24.7\%</code>; the rows are in <a href="../../../../../en/meqou-empirics/index.html#tbl:qvalue-observation-table-data">the observations chapter</a>.</p>
 <p><strong>Error amplification.</strong> Because <code class="language-math math-inline">Q</code> is a small difference of two large binding energies, a <code class="language-math math-inline">Q</code> accurate to <code class="language-math math-inline">1\%</code> needs <code class="language-math math-inline">B</code> accurate to <code class="language-math math-inline">1\% \cdot Q/B</code>. The transfer-matrix term of <a href="../../../../../en/meqou-standard-model/index.html#cor:spectral-decomposition-qvalue">the spectral decomposition</a> is not used here: it does not order the measured decays (<a href="../../../../../en/meqou-empirics/index.html#rem:qvalue-observation">the <code class="language-math math-inline">Q</code>-value comparison</a>).</p>
 </div>
 
@@ -98,8 +98,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:qvalue-derivation-chain</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Q-value derivation chain: $\beta^-$ $Q$ from the binding difference</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha</li><li>papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta</li><li>papers/meqou-geometry-and-mass/blocks/def-mass-identity</li></ul></dd>
-<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha</li><li>papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta</li><li>papers/meqou-geometry-and-mass/blocks/def-mass-identity</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta</dd>
 <dt>cites</dt><dd>references/ame2020</dd>
 <dt>tags</dt><dd><ul><li>q-value</li><li>beta-decay</li><li>binding-difference</li><li>derivation-chain</li><li>zero-parameters</li></ul></dd>
 <dt>text</dt><dd>qvalue-derivation-chain.md</dd>

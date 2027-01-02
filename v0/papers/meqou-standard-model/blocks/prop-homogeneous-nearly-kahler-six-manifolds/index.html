@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:homogeneous-nearly-kahler-six-manifolds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:homogeneous-nearly-kahler-six-manifolds",
+  "kind": "proposition",
+  "title": "The homogeneous nearly Kähler six-manifolds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models",
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/butruille2005",
+    "references/nagy2002"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2",
+    "classification"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+  "text": "homogeneous-nearly-kahler-six-manifolds.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:homogeneous-nearly-kahler-six-manifolds</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:homogeneous-nearly-kahler-six-manifolds">en/meqou-standard-model/#prop:homogeneous-nearly-kahler-six-manifolds</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 9.28</span> <strong>The homogeneous nearly Kähler six-manifolds.</strong> In dimension six there are only four homogeneous nearly Kähler geometries that are not Kähler, up to finite quotients and scale. This is a theorem of Butruille. One of the four is the six-sphere with the vector product of the octonions.</p>
+<p>The definitions are on the pages of <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">the four models</a> and of <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">the passage from local to global</a>. A manifold is homogeneous here if its automorphisms, that is the diffeomorphisms that preserve the metric and the almost complex structure, act transitively. It is not assumed to be compact or complete.</p>
+<p><em>Theorem (Butruille). Every homogeneous strict nearly Kähler six-manifold is a finite quotient, up to homothety, of one of the following spaces with <a href="../../../../../en/meqou-standard-model/#prop:four-homogeneous-nearly-kahler-models">its invariant structure</a>:</em></p>
+<pre><code class="language-math math-display">  S^3 \times S^3 , \qquad S^6 = G_2/\mathrm{SU}(3) , \qquad \mathbb{CP}^3 = \mathrm{Sp}(2)/\mathrm{U}(1)\,\mathrm{Sp}(1) , \qquad \mathrm{SU}(3)/\mathrm{U}(1)^2 .</code></pre>
+<p><em>On each of the four spaces the invariant strict nearly Kähler structure is unique, up to homothety.</em></p>
+<p><em>Let <code class="language-math math-inline">x</code> be a point of the manifold, and let <code class="language-math math-inline">\mathfrak{h}</code> be the isotropy algebra of <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">the infinitesimal automorphisms at <code class="language-math math-inline">x</code></a>. Its dimension decides which space it is:</em></p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">\dim \mathfrak{h}</code></th>
+<th>space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">\mathrm{SU}(3)/\mathrm{U}(1)^2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">3</code></td>
+<td><code class="language-math math-inline">S^3 \times S^3</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4</code></td>
+<td><code class="language-math math-inline">\mathbb{CP}^3</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">8</code></td>
+<td><code class="language-math math-inline">S^6</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Here the dimensions <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>, which <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">the algebra</a> allows, belong to smaller algebras that still act transitively. They also give <code class="language-math math-inline">S^3 \times S^3</code>.</em></p>
+<p><strong>Earlier work.</strong> The theorem is Theorem 1 of Butruille <span class="cite" data-keys="butruille2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2010/">Butruille 2010</a>]</span>, and it was first proved in <span class="cite" data-keys="butruille2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2005/">Butruille 2005</a>]</span>. With the work of Nagy <span class="cite" data-keys="nagy2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nagy2002/">Nagy 2002</a>]</span>, which reduces the general case to dimension six, it proves the conjecture of Gray and Wolf that homogeneous strict nearly Kähler manifolds are <code class="language-math math-inline">3</code>-symmetric. We make two points of the statement explicit. The theorem is about strict structures, as in <span class="cite" data-keys="butruille2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/butruille2005/">Butruille 2005</a>]</span>: with <code class="language-math math-inline">\nabla J = 0</code> there are many more spaces, for example <code class="language-math math-inline">\mathbb{C}^3</code>. And "up to homothety" includes the change of <code class="language-math math-inline">J</code> to <code class="language-math math-inline">-J</code>, as in his Proposition 2.5.</p>
+<p><strong>What is different here.</strong> The result is not new. The proof is different from his in three points. It does not use that the automorphisms form a Lie group. It does not use the theorem of Myers, so the compactness of the manifold is a conclusion. And it does not use the list of the compact Lie algebras. In their place are <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-local-to-global">the Lie algebra of infinitesimal automorphisms at one point</a> and <a href="../../../../../en/meqou-standard-model/#prop:nearly-kahler-pairs-of-dimension-six">the algebra of nearly Kähler pairs</a>. We have not found a proof with these three properties in the literature, but we have not made a complete search.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:homogeneous-nearly-kahler-six-manifolds</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The homogeneous nearly Kähler six-manifolds</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six</li><li>papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models</li><li>papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds</dd>
+<dt>cites</dt><dd><ul><li>references/butruille2010</li><li>references/butruille2005</li><li>references/nagy2002</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nearly-kahler</li><li>homogeneous-space</li><li>six-sphere</li><li>lie-algebra</li><li>g2</li><li>classification</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels</dd>
+<dt>text</dt><dd>homogeneous-nearly-kahler-six-manifolds.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

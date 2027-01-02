@@ -24,8 +24,9 @@
   "kind": "conjecture",
   "title": "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-q-bkm",
-    "papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-bkm",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions",
+    "papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair"
   ],
   "tags": [
     "vorticity",
@@ -72,13 +73,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/conj-vorticity-lower-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#conj:vorticity-lower-bound">en/meqou-geometry-and-mass/#conj:vorticity-lower-bound</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 6.52</span> <strong>Vorticity lower bound for anti-parallel filament collision as <code class="language-math math-inline">q \to 1</code>.</strong> <strong>Conditional on <a href="../../../../../en/meqou-geometry-and-mass/#conj:q-aubin-lions">q-Aubin--Lions</a>.</strong> Let <code class="language-math math-inline">v^*</code> be the weak limit as <code class="language-math math-inline">q \to 1</code> of the q-NS solution for anti-parallel vortex pair initial data. Let <code class="language-math math-inline">\omega^* = \nabla \times v^*</code> and let <code class="language-math math-inline">d(t)</code> be the separation between the two filament cores. There exist constants <code class="language-math math-inline">c_1, c_2 > 0</code> such that for all <code class="language-math math-inline">t &#x3C; T^*</code>:</p>
+<p><span class="fa-block-kind">Conjecture 7.55</span> <strong>Vorticity lower bound for anti-parallel filament collision as <code class="language-math math-inline">q \to 1</code>.</strong> <strong>Conditional on <a href="../../../../../en/meqou-geometry-and-mass/#conj:q-aubin-lions">q-Aubin--Lions</a>.</strong> Take as initial data two anti-parallel vortex tubes with smooth bounded vorticity and a disturbance that varies along the tubes. Let <code class="language-math math-inline">v^*</code> be a weak limit, along a sequence <code class="language-math math-inline">q_n \to 1</code>, of the <code class="language-math math-inline">q</code>-NS solutions with these data, and let <code class="language-math math-inline">\omega^* = \nabla \times v^*</code>. While <code class="language-math math-inline">v^*</code> is smooth, let <code class="language-math math-inline">d(t)</code> be the least distance between the two vortex lines, carried by the flow, that pass at time <code class="language-math math-inline">0</code> through a chosen point of maximal vorticity in each tube. For suitable data of this kind there exist a time <code class="language-math math-inline">T^* > 0</code> and constants <code class="language-math math-inline">c_1, c_2, c_3 > 0</code> such that <code class="language-math math-inline">v^*</code> is smooth on <code class="language-math math-inline">[0, T^*)</code> and, for all <code class="language-math math-inline">t &#x3C; T^*</code>:</p>
 <pre><code class="language-math math-display">  c_1\sqrt{T^* - t} \leq d(t) \leq c_2\sqrt{T^* - t},
   \qquad
-  \lVert \omega^*(t) \rVert_{L^\infty} \geq \frac{c_1}{T^* - t},
+  \lVert \omega^*(t) \rVert_{L^\infty} \geq \frac{c_3}{T^* - t},
   \qquad
   \int_0^{T^*} \lVert \omega^*(t) \rVert_{L^\infty}\,dt = +\infty.</code></pre>
 <p>These give, respectively, (a) separation decay, (b) a vorticity lower bound, and (c) BKM divergence. In particular, the limit solution <code class="language-math math-inline">v^*</code> loses regularity at <code class="language-math math-inline">T^*</code>.</p>
+<p>The disturbance is needed: <a href="../../../../../en/meqou-geometry-and-mass/#prop:straight-vortex-pair">an exactly straight pair</a> keeps its distance for all time. By item 3 of that proposition, (c) follows from (b).</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -89,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:vorticity-lower-bound</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Vorticity lower bound for anti-parallel filament collision as $q \to 1$</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/conj-q-bkm</li><li>papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-q-bkm</li><li>papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions</li><li>papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair</li></ul></dd>
 <dt>tags</dt><dd><ul><li>vorticity</li><li>lower-bound</li><li>biot-savart</li><li>anti-parallel</li><li>blowup</li><li>last-gap</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.FluidDynamics.vorticity_lower_bound_conditional</dd>
 <dt>text</dt><dd>vorticity-lower-bound.md</dd>

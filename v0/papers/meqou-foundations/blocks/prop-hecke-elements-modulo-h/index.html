@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:hecke-elements-modulo-h</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-elements-modulo-h",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-elements-modulo-h",
+  "kind": "proposition",
+  "title": "Elements of the Hecke algebra modulo $h$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis",
+    "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-elements-modulo-h"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "classical-limit",
+    "full-twist"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.HOrder.hasHOrder_mul_iff",
+  "text": "hecke-elements-modulo-h.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-hecke-elements-modulo-h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:hecke-elements-modulo-h</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-hecke-elements-modulo-h</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:hecke-elements-modulo-h">en/meqou-foundations/#prop:hecke-elements-modulo-h</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.36</span> <strong>Elements of the Hecke algebra modulo <code class="language-math math-inline">h</code>.</strong> Let <code class="language-math math-inline">H</code> be the algebra over <code class="language-math math-inline">\mathbb{Z}[h]</code> with generators <code class="language-math math-inline">\sigma_1, \dots, \sigma_{n-1}</code>, the braid relations (with <code class="language-math math-inline">\sigma_i\sigma_j = \sigma_j\sigma_i</code> for <code class="language-math math-inline">|i - j| \ge 2</code>) and <code class="language-math math-inline">\sigma_i^2 = h\,\sigma_i + 1</code>. At <code class="language-math math-inline">h = q - q^{-1}</code> it is the Hecke algebra. Let <code class="language-math math-inline">s_i</code> be the transposition of <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code>, and let <code class="language-math math-inline">\varepsilon \colon H \to \mathbb{Z}[S_n]</code> be the ring map with <code class="language-math math-inline">\sigma_i \mapsto s_i</code> and <code class="language-math math-inline">h \mapsto 0</code>. So <code class="language-math math-inline">\varepsilon(x)</code> is the value of <code class="language-math math-inline">x</code> at <code class="language-math math-inline">h = 0</code>.</p>
+<ol>
+<li><em><code class="language-math math-inline">\varepsilon(x) = 0</code> if and only if <code class="language-math math-inline">x</code> is a multiple of <code class="language-math math-inline">h</code>. So every <code class="language-math math-inline">x \ne 0</code> is <code class="language-math math-inline">h^k E</code> with a unique <code class="language-math math-inline">k \ge 0</code> and a unique <code class="language-math math-inline">E</code> with <code class="language-math math-inline">\varepsilon(E) \ne 0</code>. We call <code class="language-math math-inline">k</code> the order of <code class="language-math math-inline">x</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">x = h^kE</code> and <code class="language-math math-inline">y = h^lF</code> be as in part 1. Then <code class="language-math math-inline">xy</code> is not <code class="language-math math-inline">0</code> and has order <code class="language-math math-inline">k + l</code> if and only if <code class="language-math math-inline">\varepsilon(E)\,\varepsilon(F) \ne 0</code>. Otherwise <code class="language-math math-inline">xy</code> is a multiple of <code class="language-math math-inline">h^{k + l + 1}</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">\Delta = \sigma_1\sigma_2\sigma_1</code>. Then</em></li>
+</ol>
+<pre><code class="language-math math-display">  (1 - \Delta^2)(\sigma_1 - \sigma_2) = 0 .</code></pre>
+<p><em>So <code class="language-math math-inline">(1 - \Delta^2)\,w = (1 - \Delta^2)\,\sigma_1^{\,e}</code> for every word <code class="language-math math-inline">w</code> in <code class="language-math math-inline">\sigma_1^{\pm 1}</code>, <code class="language-math math-inline">\sigma_2^{\pm 1}</code> with exponent sum <code class="language-math math-inline">e</code>.</em></p>
+<p>Part 3 shows that the exception in part 2 happens, and that the product can even be zero. The element <code class="language-math math-inline">1 - \Delta^2</code> has order <code class="language-math math-inline">1</code>, with <code class="language-math math-inline">1 - \Delta^2 = h E</code> and <code class="language-math math-inline">\varepsilon(E) = -(s_1 + s_2 + s_1s_2s_1)</code>. The element <code class="language-math math-inline">\sigma_1 - \sigma_2</code> has order <code class="language-math math-inline">0</code>. In <code class="language-math math-inline">\mathbb{Z}[S_3]</code> the product <code class="language-math math-inline">(s_1 + s_2 + s_1s_2s_1)(s_1 - s_2)</code> is <code class="language-math math-inline">0</code>.</p>
+<p><em>What part 3 says about braids.</em> The full twist <code class="language-math math-inline">\Delta^2</code> is the full turn of three strands. Multiplying by <code class="language-math math-inline">1 - \Delta^2</code> forgets everything about the image in <code class="language-math math-inline">H</code> of a braid on three strands except its exponent sum. When <code class="language-math math-inline">H</code> is semisimple, the reason is visible in the representations. The full twist acts on each of them by a scalar, a classical fact (see <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>). The scalar is <code class="language-math math-inline">1</code> on the <a href="../../../../../en/meqou-foundations/#prop:young-symmetrisers-over-any-ring">representation of the partition <code class="language-math math-inline">(2,1)</code></a>, and <code class="language-math math-inline">\sigma_1 - \sigma_2</code> acts as <code class="language-math math-inline">0</code> on the two of dimension one. The identity holds over <code class="language-math math-inline">\mathbb{Z}[h]</code>, so it holds for every value of <code class="language-math math-inline">q \ne 0</code>, also at roots of unity where <code class="language-math math-inline">H</code> is not semisimple.</p>
+<p>For the algebra and its value at <code class="language-math math-inline">h = 0</code> see <span class="cite" data-keys="humphreys1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>, \S 7.4]</span> and <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-elements-modulo-h.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/hecke-elements-modulo-h.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:hecke-elements-modulo-h</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Elements of the Hecke algebra modulo $h$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-hecke-standard-basis</li><li>papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-hecke-elements-modulo-h</dd>
+<dt>cites</dt><dd><ul><li>references/humphreys1990</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>classical-limit</li><li>full-twist</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.IwahoriHecke.HOrder.hasHOrder_mul_iff</dd>
+<dt>text</dt><dd>hecke-elements-modulo-h.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

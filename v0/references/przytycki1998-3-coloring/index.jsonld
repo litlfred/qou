@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/przytycki1998-3-coloring",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "3-coloring and other elementary invariants of knots",
+  "dcterms:creator": [
+    "Przytycki, Józef H."
+  ],
+  "dcterms:issued": "1998",
+  "dcterms:isPartOf": "Banach Center Publications",
+  "bibo:volume": "42",
+  "bibo:pages": "275-295",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0608172"
+}

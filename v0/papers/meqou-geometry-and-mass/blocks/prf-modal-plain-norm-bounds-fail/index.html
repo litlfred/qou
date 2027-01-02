@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:modal-plain-norm-bounds-fail</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-modal-plain-norm-bounds-fail",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:modal-plain-norm-bounds-fail",
+  "kind": "proof",
+  "title": "Proof that the plain-norm bounds fail",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-modal-plain-norm-bounds-fail",
+    "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model"
+  ],
+  "text": "modal-plain-norm-bounds-fail-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-modal-plain-norm-bounds-fail/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:modal-plain-norm-bounds-fail</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-modal-plain-norm-bounds-fail</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:modal-plain-norm-bounds-fail">en/meqou-geometry-and-mass/#prf:modal-plain-norm-bounds-fail</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the plain-norm bounds fail.</strong> The idea is to put equal amounts of velocity into many neighbouring modes. The energy then counts the modes once, while each mode of the advection collects a contribution from all of them, so its square grows faster.</p>
+<p>Only three properties of <code class="language-math math-inline">w_k = [k]_q</code> are used: <code class="language-math math-inline">w</code> is increasing in <code class="language-math math-inline">k \ge 0</code>, <code class="language-math math-inline">w_0 = 0</code>, and <code class="language-math math-inline">w_1 = 1</code>. Monotonicity follows from <code class="language-math math-inline">[k+1]_q = q\,[k]_q + q^{-k} \ge [k]_q</code> for <code class="language-math math-inline">q \ge 1</code>.</p>
+<p>Fix <code class="language-math math-inline">n \ge 1</code> and put <code class="language-math math-inline">a = w_{2n}</code>, <code class="language-math math-inline">b = w_{3n}</code>. Define the velocity in three blocks:</p>
+<pre><code class="language-math math-display">  \hat v_k = 1 \ (0 \le k &#x3C; 2n), \qquad
+  \hat v_k = \frac{a}{w_k} \ (2n \le k &#x3C; 3n), \qquad
+  \hat v_k = \frac{ab}{w_k^2} \ (3n \le k &#x3C; 4n).</code></pre>
+<p>The blocks are chosen so that no single mode is large in any of the three norms. Since <code class="language-math math-inline">w</code> is increasing, <code class="language-math math-inline">0 \le \hat v_k \le 1</code>, <code class="language-math math-inline">w_k \hat v_k \le a</code> and <code class="language-math math-inline">w_k^2 \hat v_k \le ab</code> for every <code class="language-math math-inline">k</code>. There are <code class="language-math math-inline">4n</code> modes, so</p>
+<pre><code class="language-math math-display">  \lVert v \rVert^2 \le 4n, \qquad \Omega \le 4n\,a^2, \qquad \sum_k (w_k^2 \hat v_k)^2 \le 4n\,a^2b^2 .</code></pre>
+<p>Now let <code class="language-math math-inline">3n \le m &#x3C; 4n</code>. In the sum for <code class="language-math math-inline">\widehat{B(v)}_m</code> keep only the terms with <code class="language-math math-inline">2n \le k &#x3C; 3n</code>. Then <code class="language-math math-inline">m - k &#x3C; 2n</code>, so <code class="language-math math-inline">\hat v_{m-k} = 1</code>, and <code class="language-math math-inline">w_k \hat v_k = a</code>. There are <code class="language-math math-inline">n</code> such terms and every other term is non-negative, hence <code class="language-math math-inline">\widehat{B(v)}_m \ge n a</code>. For the same <code class="language-math math-inline">m</code> one has <code class="language-math math-inline">w_m^2 \hat v_m = ab</code>. Therefore the pairing of the advection with the Laplacian satisfies</p>
+<pre><code class="language-math math-display">  \sum_m w_m^2 \hat v_m \widehat{B(v)}_m \ge n \cdot ab \cdot na = n^2 a^2 b .</code></pre>
+<p><em>Item 1.</em> By Cauchy--Schwarz, <code class="language-math math-inline">n^4 a^4 b^2 \le \lVert B(v) \rVert^2 \cdot 4n\,a^2 b^2</code>, so <code class="language-math math-inline">\lVert B(v) \rVert^2 \ge \tfrac14 n^3 a^2</code>. On the other side <code class="language-math math-inline">C \lVert v \rVert^2 \Omega \le 16\, C n^2 a^2</code>. The left side is larger as soon as <code class="language-math math-inline">n > 64\,C</code>.</p>
+<p><em>Item 2.</em> The cubic stretching term has a sign, and the blocks make it positive for <code class="language-math math-inline">-v</code>. Along the flow,</p>
+<pre><code class="language-math math-display">  \frac{d\Omega}{dt} = -2 \sum_m w_m^2 \hat v_m \widehat{B(v)}_m - 2\nu \sum_m (w_m^2 \hat v_m)^2 .</code></pre>
+<p>Take the velocity <code class="language-math math-inline">-s v</code> with <code class="language-math math-inline">s > 0</code>. The first term becomes <code class="language-math math-inline">2 s^3 \sum_m w_m^2 \hat v_m \widehat{B(v)}_m \ge 2 s^3 n^2 a^2 b</code>, and the viscous term is at most <code class="language-math math-inline">8 \nu s^2 n\, a^2 b^2</code> in size. The claimed upper bound is at most <code class="language-math math-inline">16\, C s^4 n^2 a^2/\nu</code>. The scale <code class="language-math math-inline">s</code> is free, and <code class="language-math math-inline">s</code> proportional to <code class="language-math math-inline">\nu b/(C+1)</code> balances the stretching term against the claimed bound. With <code class="language-math math-inline">s = \nu b / (16 (C+1))</code> the stretching term exceeds <code class="language-math math-inline">16\, C s^4 n^2 a^2 / \nu</code> by at least <code class="language-math math-inline">s^3 n^2 a^2 b</code>. This is larger than the viscous term once <code class="language-math math-inline">n > 128\,(C+1)</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/modal-plain-norm-bounds-fail-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/modal-plain-norm-bounds-fail-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:modal-plain-norm-bounds-fail</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the plain-norm bounds fail</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-modal-plain-norm-bounds-fail</li><li>papers/meqou-geometry-and-mass/blocks/def-q-fourier-model</li></ul></dd>
+<dt>text</dt><dd>modal-plain-norm-bounds-fail-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

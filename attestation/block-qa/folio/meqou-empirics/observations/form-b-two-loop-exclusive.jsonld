@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-empirics/observations/form-b-two-loop-exclusive.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-empirics/observations/form-b-two-loop-exclusive",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-empirics/observations/form-b-two-loop-exclusive",
+      "description": "The block-qa judgements recorded for block folio/meqou-empirics/observations/form-b-two-loop-exclusive (folio/meqou-empirics/observations/form-b-two-loop-exclusive), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-empirics/observations/form-b-two-loop-exclusive.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

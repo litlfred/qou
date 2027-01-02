@@ -4109,7 +4109,7 @@
       "instance": "cat-harness-tools",
       "name": "bioc",
       "graphNode": "schema",
-      "summary": "bpmn.io colors for BPMN metamodel (bpmn-moddle@10.5.0)",
+      "summary": "bpmn.io colors for BPMN metamodel (bpmn-moddle@10.6.0)",
       "isTest": false
     },
     {
@@ -4117,7 +4117,7 @@
       "instance": "cat-harness-tools",
       "name": "bpmn",
       "graphNode": "schema",
-      "summary": "BPMN20 metamodel (bpmn-moddle@10.5.0)",
+      "summary": "BPMN20 metamodel (bpmn-moddle@10.6.0)",
       "isTest": false
     },
     {
@@ -4125,7 +4125,7 @@
       "instance": "cat-harness-tools",
       "name": "bpmndi",
       "graphNode": "schema",
-      "summary": "BPMNDI metamodel (bpmn-moddle@10.5.0)",
+      "summary": "BPMNDI metamodel (bpmn-moddle@10.6.0)",
       "isTest": false
     },
     {
@@ -4133,7 +4133,7 @@
       "instance": "cat-harness-tools",
       "name": "dc",
       "graphNode": "schema",
-      "summary": "DC metamodel (bpmn-moddle@10.5.0)",
+      "summary": "DC metamodel (bpmn-moddle@10.6.0)",
       "isTest": false
     },
     {
@@ -4141,7 +4141,7 @@
       "instance": "cat-harness-tools",
       "name": "di",
       "graphNode": "schema",
-      "summary": "DI metamodel (bpmn-moddle@10.5.0)",
+      "summary": "DI metamodel (bpmn-moddle@10.6.0)",
       "isTest": false
     },
     {
@@ -4149,7 +4149,7 @@
       "instance": "cat-harness-tools",
       "name": "biodi",
       "graphNode": "schema",
-      "summary": "bpmn.io DI for DMN metamodel (dmn-moddle@12.3.0)",
+      "summary": "bpmn.io DI for DMN metamodel (dmn-moddle@12.4.0)",
       "isTest": false
     },
     {
@@ -4157,7 +4157,7 @@
       "instance": "cat-harness-tools",
       "name": "dc",
       "graphNode": "schema",
-      "summary": "DC metamodel (dmn-moddle@12.3.0)",
+      "summary": "DC metamodel (dmn-moddle@12.4.0)",
       "isTest": false
     },
     {
@@ -4165,7 +4165,7 @@
       "instance": "cat-harness-tools",
       "name": "di",
       "graphNode": "schema",
-      "summary": "DI metamodel (dmn-moddle@12.3.0)",
+      "summary": "DI metamodel (dmn-moddle@12.4.0)",
       "isTest": false
     },
     {
@@ -4173,7 +4173,7 @@
       "instance": "cat-harness-tools",
       "name": "dmn",
       "graphNode": "schema",
-      "summary": "DMN metamodel (dmn-moddle@12.3.0)",
+      "summary": "DMN metamodel (dmn-moddle@12.4.0)",
       "isTest": false
     },
     {
@@ -4181,7 +4181,7 @@
       "instance": "cat-harness-tools",
       "name": "dmndi",
       "graphNode": "schema",
-      "summary": "DMNDI metamodel (dmn-moddle@12.3.0)",
+      "summary": "DMNDI metamodel (dmn-moddle@12.4.0)",
       "isTest": false
     },
     {

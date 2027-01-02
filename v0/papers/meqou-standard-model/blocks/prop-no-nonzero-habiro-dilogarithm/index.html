@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:no-nonzero-habiro-dilogarithm</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-nonzero-habiro-dilogarithm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-nonzero-habiro-dilogarithm",
+  "kind": "proposition",
+  "title": "No argument of the quantum dilogarithm puts the graded trace in the Habiro ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring"
+  ],
+  "cites": [
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "gs-filtration",
+    "spectral-sequence",
+    "residue",
+    "cyclotomic",
+    "quantum-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.MassTheory.HabiroDilogarithmNoSpecialisation.no_specialisation",
+  "text": "gs-residue-at-root-existence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-no-nonzero-habiro-dilogarithm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:no-nonzero-habiro-dilogarithm</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-no-nonzero-habiro-dilogarithm</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:no-nonzero-habiro-dilogarithm">en/meqou-standard-model/#prop:no-nonzero-habiro-dilogarithm</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.12</span> <strong>No argument of the quantum dilogarithm puts the graded trace in the Habiro ring.</strong> For an element <code class="language-math math-inline">x</code> of the <a href="../../../../../en/meqou-geometry-and-mass/index.html#def:habiro-ring">Habiro ring</a> <code class="language-math math-inline">\widehat{\mathbb{Z}[q]} = \varprojlim_n \mathbb{Z}[q]/((q;q)_n)</code> and a root of unity <code class="language-math math-inline">\zeta</code> of order <code class="language-math math-inline">\ell</code>, the <strong>Habiro evaluation</strong> <code class="language-math math-inline">\mathrm{ev}_\zeta(x) \in \mathbb{Z}[\zeta]</code> is the image of <code class="language-math math-inline">x</code> under the projection <code class="language-math math-inline">\widehat{\mathbb{Z}[q]} \to \mathbb{Z}[q]/(\Phi^{\mathrm{cyc}}_\ell(q)) \cong \mathbb{Z}[\zeta]</code>, with <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_\ell</code> the <code class="language-math math-inline">\ell</code>-th cyclotomic polynomial. It is defined only for <code class="language-math math-inline">x</code> in the Habiro ring. This block shows that the quantum dilogarithm times the graded trace is not such an element, whatever argument the dilogarithm is given.</p>
+<p><em>Let <code class="language-math math-inline">u \in \widehat{\mathbb{Z}[q]}</code>, and let <code class="language-math math-inline">w_0, w_1, \dots</code> be units of <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code>, for the quantum dilogarithm powers of <code class="language-math math-inline">q</code>.</em></p>
+<ol>
+<li><em>The only idempotents of <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>.</em></li>
+<li><em>If the partial products of <code class="language-math math-inline">\prod_n (1 - u\,w_n)</code> converge in <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code>, the limit <code class="language-math math-inline">L</code> is <code class="language-math math-inline">0</code>, or <code class="language-math math-inline">u = 0</code> and <code class="language-math math-inline">L = 1</code>. The same holds when the partial products have inverses in the ring and these inverses converge.</em></li>
+<li><em>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the Markov weight <code class="language-math math-inline">y</code> of the block <code class="language-math math-inline">(2,1)</code> on three strands satisfies <code class="language-math math-inline">(q^2+1)^2\,y = q^2</code>.</em></li>
+<li><em>If <code class="language-math math-inline">L \ne 0</code> then <code class="language-math math-inline">L \cdot 2y</code>, formed in a commutative ring containing <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> and <code class="language-math math-inline">y</code>, does not lie in <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code>.</em></li>
+</ol>
+<p>The number <code class="language-math math-inline">2y</code> is the value at the identity of the part of the trace carried by the block <code class="language-math math-inline">(2,1)</code>. For the <a href="../../../../../en/meqou-foundations/index.html#prop:block-energy-graded-markov-trace">graded Markov trace on the energy blocks</a> the same follows without knowing the levels. The graded pieces of <code class="language-math math-inline">\mathrm{tr}_M(\sigma_1) = z</code> add up to <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">z</code> is not in the Habiro ring: <code class="language-math math-inline">(q^2+1)\,z = q^3</code> reads <code class="language-math math-inline">0 = -i</code> at <code class="language-math math-inline">q = i</code>. So if <code class="language-math math-inline">\Phi_q(u)</code> converges to a non-zero element, it is <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">\Phi_q(u) \cdot \mathrm{tr}_{M,\ell}(\sigma_1)</code> lies outside the ring for some level <code class="language-math math-inline">\ell</code>. The residue <code class="language-math math-inline">\mathrm{Res}_{q \to \zeta_\ell}[\Phi_q \cdot \mathrm{tr}_{M,\ell}(T_w)]</code>, read as a Habiro evaluation, is therefore not defined for all <code class="language-math math-inline">w</code>.</p>
+<p><em>Proof.</em> (1) Let <code class="language-math math-inline">e^2 = e</code> and let <code class="language-math math-inline">f \in \mathbb{Z}[q]</code> represent <code class="language-math math-inline">e</code> modulo <code class="language-math math-inline">(q;q)_n</code>, <code class="language-math math-inline">n \ge 4</code>. For <code class="language-math math-inline">j \le n</code> the polynomial <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_j</code> divides <code class="language-math math-inline">f(1-f)</code>, so it divides one of the two factors. For a prime <code class="language-math math-inline">p</code>, <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_{mp}</code> is a power of <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_m</code> modulo <code class="language-math math-inline">p</code>, so the two are not comaximal in <code class="language-math math-inline">\mathbb{Z}[q]</code> and must divide the same factor. All <code class="language-math math-inline">j \le n</code> are linked to <code class="language-math math-inline">4</code> in this way, so if <code class="language-math math-inline">e(i) = 0</code> then every <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_j</code> divides <code class="language-math math-inline">f</code>, a power of <code class="language-math math-inline">f</code> is <code class="language-math math-inline">0</code> modulo <code class="language-math math-inline">(q;q)_n</code>, and <code class="language-math math-inline">e = 0</code>. The value <code class="language-math math-inline">e(i)</code> is an idempotent of <code class="language-math math-inline">\mathbb{Z}[i]</code>, so it is <code class="language-math math-inline">0</code> or <code class="language-math math-inline">1</code>; in the second case apply this to <code class="language-math math-inline">1 - e</code>.</p>
+<p>(2) Two successive partial products agree modulo <code class="language-math math-inline">(q;q)_k</code> from some index on, so <code class="language-math math-inline">u\,w_N L = 0</code> there, and <code class="language-math math-inline">uL = 0</code> because <code class="language-math math-inline">w_N</code> is a unit. Then <code class="language-math math-inline">L \prod_{n&#x3C;N} (1 - u\,w_n) = L</code> for every <code class="language-math math-inline">N</code>, so <code class="language-math math-inline">L^2 = L</code>, and (1) applies. If <code class="language-math math-inline">L = 1</code> then <code class="language-math math-inline">u = uL = 0</code>. The reciprocal case is the same.</p>
+<p>(3) With <code class="language-math math-inline">t = q + q^{-1}</code> the weight is <code class="language-math math-inline">y = [2]_q/t^3</code>, <code class="language-math math-inline">[2]_q = t</code> and <code class="language-math math-inline">q\,t = q^2 + 1</code>.</p>
+<p>(4) By (2), <code class="language-math math-inline">L = 1</code>. An element <code class="language-math math-inline">h</code> with <code class="language-math math-inline">h = 2y</code> satisfies <code class="language-math math-inline">(q^2+1)^2 h = 2q^2</code>. At <code class="language-math math-inline">q = i</code> the left side is <code class="language-math math-inline">0</code> and the right side is <code class="language-math math-inline">-2</code>. <code class="language-math math-inline">\square</code></p>
+<p>As a <code class="language-math math-inline">q</code>-series, for a fixed argument <code class="language-math math-inline">z \ne 0</code> with <code class="language-math math-inline">|z| &#x3C; 1</code>, the quantum dilogarithm has the unit circle as a natural boundary, so there is no residue at <code class="language-math math-inline">\zeta_\ell</code> in the sense of complex analysis either.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/gs-residue-at-root-existence.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/gs-residue-at-root-existence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:no-nonzero-habiro-dilogarithm</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>No argument of the quantum dilogarithm puts the graded trace in the Habiro ring</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace</li><li>papers/meqou-geometry-and-mass/blocks/def-habiro-ring</li></ul></dd>
+<dt>cites</dt><dd>references/habiro2004cyclotomic</dd>
+<dt>tags</dt><dd><ul><li>gs-filtration</li><li>spectral-sequence</li><li>residue</li><li>cyclotomic</li><li>quantum-dilogarithm</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.HabiroDilogarithmNoSpecialisation.no_specialisation</dd>
+<dt>text</dt><dd>gs-residue-at-root-existence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

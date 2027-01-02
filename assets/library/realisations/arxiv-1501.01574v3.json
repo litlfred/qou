@@ -19,17 +19,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 2,
+   "files": 3,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+    },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-standard-model/mass-archimedean-realisation"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }

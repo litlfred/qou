@@ -14,8 +14,9 @@
   "kind": "conjecture",
   "title": "Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-cyclotomic-depth3-dimension-synthesis",
-    "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-upper-bound"
+    "papers/meqou-standard-model/blocks/def-two-filtration-bridge-general",
+    "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-upper-bound",
+    "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-equality"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-cyclotomic-dimension-synthesis-all-depths-sketch"
@@ -23,7 +24,8 @@
   "cites": [
     "references/bloch2000",
     "references/zagier1986",
-    "references/kontsevich-zagier2001"
+    "references/kontsevich-zagier2001",
+    "references/calegari-dimitrov-tang2024"
   ],
   "tags": [
     "cyclotomic",

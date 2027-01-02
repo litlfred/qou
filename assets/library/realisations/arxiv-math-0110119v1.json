@@ -26,7 +26,24 @@
       "layer": "L2",
       "text": "**Lukac's lemma on the closed idempotents.** Let `R` be a commutative ring with units `s` and\n`v`, and let `δ` be the value of a loop, so `(s - s⁻¹) δ = v⁻¹ - v`. For a Young diagram `λ` with at\nleast one cell, `Γ(Q_λ) = c_λ Q_λ`, with\n\n`c_λ = δ + v s⁻¹ ∑_{k=1}^{l(λ)} (s^{2(k - λ_k)} - s^{2k})`.\n\nIn the sum below, the row `k` of the source has the index `k - 1`. For the empty diagram `Q_λ` is\nthe empty picture, and `c_λ = δ` is `lukac_empty_meridian`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:closed-young-symmetrisers-in-the-annulus",
+       "title": "Proof: Closed Young symmetrisers are eigenvectors of the meridian map",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/closed-young-symmetrisers-in-the-annulus-proof.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prf:closed-young-symmetrisers-in-the-annulus"
+      },
+      {
+       "label": "prop:closed-young-symmetrisers-in-the-annulus",
+       "title": "Closed Young symmetrisers are eigenvectors of the meridian map",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/braids-and-knots/closed-young-symmetrisers-in-the-annulus.ts",
+       "how": "formalises",
+       "href": "en/meqou-foundations/#prop:closed-young-symmetrisers-in-the-annulus"
+      }
+     ]
     }
    ],
    "pages": "4-6",
@@ -187,22 +204,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 4,
+   "files": 6,
    "places": [
+    {
+     "path": "folio/meqou-foundations/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-foundations/braids-and-knots"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     }
    ]
   }

@@ -24,9 +24,9 @@
   "kind": "conjecture",
   "title": "A complete quartet closes its bonds' cup–caps into loops",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bond-energy-counts-both-ends",
-    "papers/meqou-empirics/blocks/conj-bond-share-is-projector-trace",
-    "papers/meqou-empirics/blocks/prop-quartet-singlet-closure"
+    "papers/meqou-empirics/blocks/def-bond-energy-counts-both-ends",
+    "papers/meqou-empirics/blocks/def-bond-share-is-projector-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-sl4-fundamental-quartet-zero-weight-closure"
   ],
   "tags": [
     "nuclear-binding",
@@ -69,10 +69,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/conj-quartet-bonds-close-loop</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#conj:quartet-bonds-close-loop">en/meqou-empirics/#conj:quartet-bonds-close-loop</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 2.34</span> <strong>A complete quartet closes its bonds' cup–caps into loops.</strong> A bond is the cup–cap <code class="language-math math-inline">e = q - \sigma = [2]_q P_0</code>. In the bulk each end of a bond sees the projector <code class="language-math math-inline">P_0</code>, with occupancy <code class="language-math math-inline">\mathrm{tr}\,P_0 = 1/[2]_q^2</code>, and the bond counts both ends (<a href="../../../../../en/meqou-empirics/#conj:bond-energy-counts-both-ends">two ends</a>), so its share is <code class="language-math math-inline">u_b = 2/[2]_q^2</code>.</p>
+<p><span class="fa-block-kind">Conjecture 2.35</span> <strong>A complete quartet closes its bonds' cup–caps into loops.</strong> A bond is the cup–cap <code class="language-math math-inline">e = q - \sigma = [2]_q P_0</code>. In the bulk each end of a bond sees the projector <code class="language-math math-inline">P_0</code>, with occupancy <code class="language-math math-inline">\mathrm{tr}\,P_0 = 1/[2]_q^2</code>, and the bond counts both ends (<a href="../../../../../en/meqou-empirics/#def:bond-energy-counts-both-ends">two ends</a>), so its share is <code class="language-math math-inline">u_b = 2/[2]_q^2</code>.</p>
 <p>The conjecture is that inside a complete spin–isospin quartet, where all four strands are present, the cup–caps of the six bonds close into loops. An end then sees the whole cup–cap <code class="language-math math-inline">e</code>, with occupancy <code class="language-math math-inline">\mathrm{tr}\,e = 1/[2]_q</code>, and the quartet bond share is</p>
 <pre><code class="language-math math-display">u_Q \;=\; \frac{2}{[2]_q} \;=\; [2]_q\, u_b,</code></pre>
-<p>the bulk share times the loop value <code class="language-math math-inline">[2]_q</code>. The difference <code class="language-math math-inline">u_Q - u_b</code> is the <a href="../../../../../en/meqou-empirics/#conj:quartet-cell-term">quartet cell</a> per unit bond energy, and it is <code class="language-math math-inline">\tfrac12</code> exactly at <code class="language-math math-inline">q = 1</code> (<a href="../../../../../en/meqou-empirics/#prop:quartet-loop-half">the loop bound</a>). Why the loops close only when all four strands are present reduces to <a href="../../../../../en/meqou-empirics/#conj:closes-only-on-zero-weight">the singlet premise</a>: a closed loop needs a zero-weight spin–isospin state, and only a complete quartet has one (<a href="../../../../../en/meqou-empirics/#prop:quartet-singlet-closure">the singlet count</a>).</p>
+<p>the bulk share times the loop value <code class="language-math math-inline">[2]_q</code>. The difference <code class="language-math math-inline">u_Q - u_b</code> is the <a href="../../../../../en/meqou-empirics/#def:quartet-cell-term">quartet cell</a> per unit bond energy, and it is <code class="language-math math-inline">\tfrac12</code> exactly at <code class="language-math math-inline">q = 1</code> (<a href="../../../../../en/meqou-empirics/#prop:quartet-loop-half">the loop bound</a>). That the loops close only when all four strands are present follows from <a href="../../../../../en/meqou-empirics/#def:closes-only-on-zero-weight">the chosen meaning of closing</a>: a closed cell needs an invariant spin–isospin state, and only a complete quartet has one (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:sl4-fundamental-quartet-zero-weight-closure">the singlet count</a>).</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:quartet-bonds-close-loop</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>A complete quartet closes its bonds' cup–caps into loops</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/conj-bond-energy-counts-both-ends</li><li>papers/meqou-empirics/blocks/conj-bond-share-is-projector-trace</li><li>papers/meqou-empirics/blocks/prop-quartet-singlet-closure</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/def-bond-energy-counts-both-ends</li><li>papers/meqou-empirics/blocks/def-bond-share-is-projector-trace</li><li>papers/meqou-geometry-and-mass/blocks/prop-sl4-fundamental-quartet-zero-weight-closure</li></ul></dd>
 <dt>tags</dt><dd><ul><li>nuclear-binding</li><li>edge-share</li><li>wigner-quartet</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop</dd>
 <dt>text</dt><dd>quartet-bonds-close-loop.md</dd>

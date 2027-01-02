@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-torsion-rescaling-24k-denominators",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torsion-rescaling-24k-denominators",
+  "kind": "proof",
+  "title": "Proof of the $4_1$ Reidemeister-torsion $24^k$ denominator law and cumulant bridge",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators"
+  ],
+  "leanVerified": true,
+  "text": "torsion-rescaling-24k-denominators-proof.md",
+  "provenance": "authored"
+}
