@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T11:37:55Z",
- "generatedBy": "preview-index.yml run 53291848482",
+ "generatedAt": "2027-01-02T11:41:00Z",
+ "generatedBy": "preview-index.yml run 53291966659",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,33 +60,84 @@
  },
  "prs": [
   {
-   "number": 22828,
-   "title": "Notes: where the number 9 in the fine-structure formula could come from",
-   "stage": "draft",
+   "number": 22852,
+   "title": "Refute and restate conj:q-redei-triple-symbol with linking-corrected tangles",
+   "stage": "ready",
    "labels": [],
-   "head": "508a55df7eda24b6a8fdcb20dad4559b18f4cee4",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T11:36:38Z",
-   "createdAt": "2027-01-02T10:47:21Z",
+   "head": "b84c79b9ab54717da793fe90471232850dd7affa",
+   "branch": "claude/q-redei-linking-2027-01-02",
+   "updatedAt": "2027-01-02T11:39:47Z",
+   "createdAt": "2027-01-02T11:39:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "dfca13673c105148deb78010985d41b5b68216f0",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T11:39:42Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22845,
+   "title": "A confined body seen from outside: the inside cancels",
+   "stage": "draft",
+   "labels": [],
+   "head": "a79e64635dc707d74b7ed7ad8e86082678c3225c",
+   "branch": "claude/confined-body-from-outside-2027-01-02",
+   "updatedAt": "2027-01-02T11:39:38Z",
+   "createdAt": "2027-01-02T11:32:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22840,
+   "title": "The charge symmetry, its lens, and the charge part of a full turn",
+   "stage": "draft",
+   "labels": [],
+   "head": "c0622a90cfb3283c261e4a4c48a9ce1f861f4aa5",
+   "branch": "claude/photon-stabiliser-2027-01-02",
+   "updatedAt": "2027-01-02T11:38:57Z",
+   "createdAt": "2027-01-02T11:22:31Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22813,
    "title": "Mark seven Habiro and mass-theory conjectures as readings",
    "stage": "ready",
    "labels": [],
-   "head": "393a5f27cccf69c59bab785b6144816beb5464c1",
+   "head": "602f58e37fbe22051300ca1a6c3eff091cdf6d4e",
    "branch": "claude/habiro-mass-theory-readings-2027-01-02",
-   "updatedAt": "2027-01-02T11:36:15Z",
+   "updatedAt": "2027-01-02T11:38:26Z",
    "createdAt": "2027-01-02T10:32:55Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
+   "number": 22828,
+   "title": "Notes: where the number 9 in the fine-structure formula could come from",
+   "stage": "draft",
+   "labels": [],
+   "head": "6c460e49d14eb3616f4370f54f5ccc356c0ee104",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T11:38:16Z",
+   "createdAt": "2027-01-02T10:47:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -144,18 +195,6 @@
    "thread": {}
   },
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1d7e4ee4b6bdf3d1e735c84a47ff6d90805e6c20",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T11:34:24Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22847,
    "title": "Paper pages: Markov traces for the solid torus and for framed braids (bean qou-5dio)",
    "stage": "ready",
@@ -195,18 +234,6 @@
    }
   },
   {
-   "number": 22845,
-   "title": "A confined body seen from outside: the inside cancels",
-   "stage": "draft",
-   "labels": [],
-   "head": "1c240553c384f6060393294a50c931e635406b74",
-   "branch": "claude/confined-body-from-outside-2027-01-02",
-   "updatedAt": "2027-01-02T11:32:20Z",
-   "createdAt": "2027-01-02T11:32:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22842,
    "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
    "stage": "ready",
@@ -220,18 +247,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
-  },
-  {
-   "number": 22844,
-   "title": "N33 is a choice, the electron of beta decay, and averages inside a body",
-   "stage": "ready",
-   "labels": [],
-   "head": "7e43822c92b826ae806271bfe9ee7a3f5f77d21f",
-   "branch": "claude/two-choices-n33-electron-2027-01-02",
-   "updatedAt": "2027-01-02T11:31:42Z",
-   "createdAt": "2027-01-02T11:31:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22843,
@@ -271,18 +286,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
-  },
-  {
-   "number": 22840,
-   "title": "The charge symmetry, its lens, and the charge part of a full turn",
-   "stage": "draft",
-   "labels": [],
-   "head": "0ed966bf9cd3408fc294d71ee935fc2cd2bff4d6",
-   "branch": "claude/photon-stabiliser-2027-01-02",
-   "updatedAt": "2027-01-02T11:22:31Z",
-   "createdAt": "2027-01-02T11:22:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22783,
