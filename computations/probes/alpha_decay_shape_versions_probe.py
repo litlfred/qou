@@ -36,7 +36,7 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
-from q_parameter import q_at  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
     build_polar_valence_fcc_ordering,
@@ -141,7 +141,7 @@ def main() -> int:
                      source="computations/nuclear/alpha-spectrum-preformation.witness.json")
     wb.add_assertion("radial_placement_binds_more", int(radial_binds_more), 1, 0,
                      source="tetrahedral_3d_simplicial_binding.TetrahedralSimplicialEvaluator")
-    print(f"witness -> {wb.save()}")
+    print(f"witness -> {wb.save(extra={'q0Anchor': 'proton', 'q0Value': Q_50_DIGIT_STR})}")
     for k, v in summary.items():
         print(k, mp.nstr(mp.mpf(v["mean_abs_dex"]), 4), mp.nstr(mp.mpf(v["median_abs_dex"]), 4))
     print({k: {v: mp.nstr(mp.mpf(x["binding_MeV"]), 7) for v, x in b.items()} for k, b in binding.items()})

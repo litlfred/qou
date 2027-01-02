@@ -6,6 +6,13 @@ G(omega)/G_0(omega) = < J(omega n) P_zz > / (2/3), with < > the average over the
 lattice momenta K = omega n, J = prod_i (1 - K_i^2/4)^(-1/2) the Jacobian dk/dK, and
 G_0(omega) = (2 alpha / 3 pi) omega the continuum density.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 from pathlib import Path
 
@@ -63,5 +70,5 @@ c2 = sp.Rational(out["main (projector from K)"].get("omega^2", "0"))
 out["P4_relative_correction_coefficient"] = str(c2 / 2)
 out["P4_bound_one_over_a_in_me"] = str(sp.sqrt(c2 / 2 / sp.Rational(1, 10**6)))
 out.update({"q0Anchor": "independent", "q0AnchorReason": "exact sympy series on the Z^3 lattice; no q0"})
-Path(__file__).with_name("mode-density.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+Path(__file__).with_name("mode-density.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1) + "\n")
 print(out)

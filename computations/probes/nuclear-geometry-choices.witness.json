@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T20:27:24.741951+00:00",
-  "commitSha": "110475ead39fb8f979117da256d9d72c4149430b",
+  "computedAt": "2027-01-02T10:21:06.303280+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "assertions": [
     {
       "name": "bound_135_is_production_placement",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 65,
   "computation": "nuclear-geometry-choices",
   "scriptFile": "nuclear_geometry_choices_probe.py",
-  "scriptHash": "6d9a63d150d1",
-  "scriptCommitSha": "110475ead39fb8f979117da256d9d72c4149430b",
+  "scriptHash": "89175154f1e5",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -50,13 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -342,5 +344,7 @@
       ],
       "nine_bonds_one_tetrahedron": 10
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

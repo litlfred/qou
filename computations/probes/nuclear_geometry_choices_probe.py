@@ -36,7 +36,7 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
-from q_parameter import q_at  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
     build_polar_valence_fcc_ordering,
     cluster_inertia_quadrupole_85dps,
@@ -180,7 +180,7 @@ def main() -> int:
     wb.add_assertion("nine_bond_one_tetrahedron_count", len(nine_one), 10, 0, source="enumeration up to symmetry")
     wb.add_assertion("glued_tetrahedra_bind_most", int(ranked[0][2][:2] == (11, 2) and ranked[0][1] > halo_row[0]), 1, 0,
                      source="QOU.Nuclear.LithiumSixGeometryEnergy.halo_lt_bitetra")
-    print(f"witness -> {wb.save()}")
+    print(f"witness -> {wb.save(extra={'q0Anchor': 'proton', 'q0Value': Q_50_DIGIT_STR})}")
     for k, v in table.items():
         print(k, [mp.nstr(mp.mpf(x), 4) for x in v.values()])
     print("halo rank", halo_rank, mp.nstr(halo_row[0], 6), "top", mp.nstr(ranked[0][0], 6))
