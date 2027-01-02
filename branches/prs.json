@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:33:36Z",
- "generatedBy": "preview-index.yml run 53310741122",
+ "generatedAt": "2027-01-02T14:36:41Z",
+ "generatedBy": "preview-index.yml run 53311410434",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,35 +60,48 @@
  },
  "prs": [
   {
+   "number": 22890,
+   "title": "Seventh cut: derived light-atom normal forms",
+   "stage": "draft",
+   "labels": [],
+   "head": "2ecd936dc84c8c15f2e1fca6768c9b99f5610bf4",
+   "branch": "claude/move-light-atoms-2027-01-02",
+   "updatedAt": "2027-01-02T14:36:14Z",
+   "createdAt": "2027-01-02T14:35:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22889,
+   "title": "Peter\u2013Weyl corrected and proved; the Hecke question reduced to one block",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a3ff4b4ab5eca2151ac67ccf81db853296c372c",
+   "branch": "claude/foundations-open-parts-2027-01-02",
+   "updatedAt": "2027-01-02T14:34:40Z",
+   "createdAt": "2027-01-02T14:34:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "43fdb7e5e3579e2d00a075d25b94839922fd6158",
+   "head": "f00baa9a72385629214aff8bdfcefbf46f01b5d4",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T14:32:41Z",
+   "updatedAt": "2027-01-02T14:33:42Z",
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
-   "number": 22865,
-   "title": "Define D_q-modules on Bun_G",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ad20987251aea912bf2ea3f3c64e0232025960d1",
-   "branch": "claude/dq-modules-bun-g-2027-01-02",
-   "updatedAt": "2027-01-02T14:32:17Z",
-   "createdAt": "2027-01-02T12:14:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
    }
   },
   {
