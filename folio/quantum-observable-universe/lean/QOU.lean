@@ -7168,6 +7168,7 @@ import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
 import QOU.Electromagnetism.LastTick
+import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.StartValue
 import QOU.StandardModel.LettersOfADatum
 import QOU.Observations.HydrogenLengthAndClock
