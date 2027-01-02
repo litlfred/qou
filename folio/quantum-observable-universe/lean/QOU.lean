@@ -5816,6 +5816,7 @@ import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
 import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
+import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondShareClosedStrands
 import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
@@ -5841,6 +5842,7 @@ import QOU.Nuclear.CKMWebPortCapAndModeSum
 import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
 import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Nuclear.ChargePlacementMirrorLaw
+import QOU.Nuclear.LateChoicesFree
 import QOU.Nuclear.LevelAverageCharge
 import QOU.Nuclear.ChargePerSiteNumbering
 import QOU.Nuclear.PairChargeForced
@@ -5941,6 +5943,7 @@ import QOU.Nuclear.FccPairGroundState
 import QOU.Nuclear.FoldedSecondMoment
 import QOU.Nuclear.LithiumSixGeometryEnergy
 import QOU.Nuclear.MirrorSplittingExchangeSkin
+import QOU.Nuclear.PolarBoundFree
 import QOU.Nuclear.PolarPlacementNeedsBound
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
@@ -6389,6 +6392,7 @@ import QOU.Nuclear.LayerSpacingShellQuantum
 import QOU.Nuclear.ClockRateReebStep
 import QOU.Nuclear.IsospinChannelGapRate
 import QOU.Nuclear.SmoothingIndependence
+import QOU.Nuclear.SmoothingOrderWidthFree
 import QOU.Nuclear.SmoothPartByLimits
 import QOU.Nuclear.SmoothingWidth
 import QOU.Observations.AngleStructureExistence

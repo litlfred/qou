@@ -150,6 +150,8 @@ export default chapter({
         "coulomb-radius-law-h",
         "coulomb-radius-law-l2",
         "folded-yukawa-shell-term",
+        "shell-average-order-width-free",
+        "shell-average-order-width-free-proof",
         "folded-yukawa-well-volume-and-matching",
         "folded-yukawa-well-volume-and-matching-proof",
         "bond-fall-off-along-a-line",
