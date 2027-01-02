@@ -1,5 +1,4 @@
 {
- "scriptFile": "tl_strand_graph_test.py",
  "T_tree_positive_band": {
   "bonds": [
    [
@@ -172,5 +171,13 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "q0AnchorReason": "evaluates at the saturation probe's Q0 (proton pin)"
+ "q0AnchorReason": "evaluates at the saturation probe's Q0 (proton pin)",
+ "scriptFile": "tl_strand_graph_test.py",
+ "scriptHash": "27f1bff5ee17",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:50:44.111059+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

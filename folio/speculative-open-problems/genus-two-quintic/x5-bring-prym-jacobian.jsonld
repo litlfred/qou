@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-x5-bring-prym-jacobian",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:x5-bring-prym-jacobian",
+  "kind": "remark",
+  "title": "The same $\\mathbb{Z}_5$-characters in the cohomology, without a map",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus",
+    "papers/speculative-open-problems/blocks/rem-bring-z5-descent"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/braden-northover-2012"
+  ],
+  "tags": [
+    "jacobian",
+    "prym",
+    "z5",
+    "bring",
+    "hyperelliptic"
+  ],
+  "text": "x5-bring-prym-jacobian.md",
+  "provenance": "authored"
+}

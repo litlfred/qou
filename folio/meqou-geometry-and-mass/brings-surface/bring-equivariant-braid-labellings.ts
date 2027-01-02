@@ -6,9 +6,12 @@ export default conjecture({
     ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass",
     validation: "leanok",
   },
+  tracking: ["qou-7h4w", "qou-60sp"],
   title: "Symmetric braid labellings of Bring's surface",
   uses: ["meqou-foundations:def:brings-surface", "meqou-foundations:def:braid-group", "prop:bring-braid-labellings-tubes"],
   cites: [
+    "garside1969",
+    "dehornoy2015",
     "ivanov1992",
     "birman-lubotzky-mccarthy1983",
     "paris-rolfsen2000",
@@ -17,6 +20,7 @@ export default conjecture({
   ],
   tags: ["bring-surface", "braid-group", "equivariance", "conjectural-framing"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Part (b) answered by hand in the negative: 30 is the least number of strands for a non-commutative image (bean qou-7h4w). Full argument in docs/audits/2027-01-02-foundations-and-bring-conjectures.md; group theory in MathlibExt/TorusOrbifoldCommute.lean (cone_eq_one, sphere_image, dihedral_cone_eq_one, dihedral_commuting, tube_count). Not in Lean: canonical reduction systems, centralisers and periodic braids." },
     {
       kind: "status",
       date: "2026-12-31",

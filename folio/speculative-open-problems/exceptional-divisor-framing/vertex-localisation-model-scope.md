@@ -1,4 +1,4 @@
-The following small model has two features that [the vertex conjecture](#conj:vertex-is-exceptional-divisor) asks for: a crossing fixes the base, and it obeys the Skein relation on the fibre.
+The following small model has two features that [the vertex conjecture](#rem:vertex-is-exceptional-divisor) asks for: a crossing fixes the base, and it obeys the Skein relation on the fibre.
 
 *A model of localisation.* Let $R$ be a commutative ring with $q$ invertible. On triples $(b, u, v) \in R^3$ put
 

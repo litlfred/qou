@@ -17,6 +17,9 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "CONTACT": ("Bonds", "bond share 1/2 at every contact"),
     "EDGE": ("Bonds", "one-cell edge share"),
     "TURN": ("Bonds", "turnback bulk share"),
+    "CAP": ("Bonds", "port cap $\\min(1, 3/d)$ of a nucleon with $d$ bonds"),
+    "CMEAN": ("Bonds", "a cell weighted by the geometric mean of the caps of its corners"),
+    "CMIN": ("Bonds", "a bond or cell weighted by the smallest cap of its corners"),
     "PROJ": ("Bonds", "bond share read as the trace of the spin-zero projector"),
     "ENDS": ("Bonds", "bond energy counted at both ends"),
     "QCELL": ("Bonds", "quartet cell term, half the pair energy of the six bonds"),
@@ -28,7 +31,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "SKEW": ("Shells and pairing", "shell skewness 4"),
     "STRORD": ("Shells and pairing", "smoothing order 4"),
     "STRWID": ("Shells and pairing", "smoothing width 6/5"),
-    "PAIR": ("Shells and pairing", "pairing strength $3w/\\sqrt A$"),
+    "PAIR": ("Shells and pairing", "pairing strength, a multiple of $w/\\sqrt A$"),
     "WIN": ("Shells and pairing", "pairing window of 10 levels"),
     "LADDER": ("Shells and pairing", "Pauli ladder spacing"),
     "BONUS": ("Shells and pairing", "like-pair bonus"),
@@ -37,9 +40,14 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "FIBRE": ("Shape and charge", "Coulomb cell of two fibre steps, $c = q_0^2$"),
     "BALL": ("Shape and charge", "uniform sphere for the charge"),
     "PROL": ("Shape and charge", "placement rule for the prolate deformation"),
+    "SKINR": ("Shape and charge", "surface ratio $9/(4q_0)$ of the symmetry energy"),
+    "CWIDTH": ("Shape and charge", "surface width of the charge, half the pion length"),
+    "SHDAMP": ("Shape and charge", "damping of the shell energy with deformation, $e^{-\\theta^2}$ or a variant"),
+    "DEFEN": ("Shape and charge", "sign and size of the liquid-drop deformation energy, in the comparison variants only"),
     "LI6": ("Shape and charge", "lithium-6 geometry"),
     "CELL": ("Light nuclei", "two-nucleon start value"),
     "NSPLIT": ("Light nuclei", "decay energy scale of the neutron–proton split"),
+    "WTRACE": ("Light nuclei", "weak amplitude of the neutron decay read as the weight trace"),
     "SINH": ("Light nuclei", "sinh scale of the free neutron"),
     "NINE": ("Light nuclei", "electron anchor of the nine-strand neutron decay"),
     "NSADD": ("Light nuclei", "the nine-strand saddle factorises, with its weights"),
@@ -52,6 +60,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "EM34": ("Quarks, mesons and the strong force", "electromagnetic term in the kaon-to-pion ratio"),
     "A1": ("Quarks, mesons and the strong force", "Pathway A1 for the neutron–proton split"),
     "F19": ("Quarks, mesons and the strong force", "charm and bottom window (F19)"),
+    "QLOCK": ("Quarks, mesons and the strong force", "heavy-quark Yukawa locks: texture and boundaries"),
     "EPSEM": ("Quarks, mesons and the strong force", "light-quark electromagnetic parameter"),
     "ALPHAS": ("Quarks, mesons and the strong force", "strong scale $\\Lambda$ over the proton mass"),
     "CKMFRAME": ("Quarks, mesons and the strong force", "frame of the quark-mixing matrix"),
@@ -80,30 +89,40 @@ RULES: list[tuple[str, str]] = [
     (r"^Triton \$\{\}\^3\\mathrm\{H\}", "TRITMEC AXCAB GENUS4"),
     (r"shared-\$G\$", "GSHARE"),
     (r"^Free-neutron lifetime \$\\tau_n\^|^Nucleon axial coupling|^Superallowed .*comparative half-life|^Cabibbo angle", "AXCAB"),
-    (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS F19 F2"),
+    (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS F19 QLOCK F2"),
     (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime \$\\tau_n\$ |^Two-sector Pathway A1|^Unified free-neutron", "-"),
     (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
     (r"^Higgs boson", "HREAD"),
-    (r"^Neutron \$m_n|^Nucleon split|^Free neutron \$n", "NSPLIT"),
-    (r"^Top-quark", "F2"),
-    (r"^Charm & bottom", "F19 F2"),
+    (r"^Neutron \$m_n|^Nucleon split|^Free neutron \$n", "NSPLIT WTRACE"),
+    (r"^Top-quark", "QLOCK F2"),
+    (r"^Charm & bottom", "F19 QLOCK F2"),
     (r"^Neutrino solar MSW|double-beta", "F2 F3 F10"),
     (r"^Long-baseline|^Bring-curve", "F3 F10"),
     (r"Type-I seesaw|Gamow–Teller Giant", "F2 F10"),
     (r"^Chiral light-quark", "EPSEM"),
-    (r"^Strong coupling", "ALPHAS F19 F2 MUON EQUI"),
-    (r"^Coupled 3-stage", "F19 F2"),
+    (r"^Strong coupling", "ALPHAS F19 QLOCK F2 MUON EQUI"),
+    (r"^Coupled 3-stage", "F19 QLOCK F2"),
     (r"skew-Cayley CKM", "CKMFRAME"),
     (r"magnetic-moment ratio", "-"),
     (r"G_q\^\{\\sinh\}", "SINH"),
     (r"K_3\$ mirror doublet", "SINH LEN"),
-    (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR WIN SKEW"),
-    (r"^Deformed-level pairing arm", "PAIR WIN"),
-    (r"Hellmann–Feynman|Hartree–Thomas|Second-Harmonic", "PAIR WIN SKEW"),
-    (r"^Level-crossing-saturated|Cubic Strutinsky|^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "SKEW"),
-    (r"Davies–Nix", "-"),
+    # Production counts the deformation energy as its proved cost (2027-01-02), so it does not rest on DEFEN.
+    (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"Second-Harmonic", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"^Deformed-level pairing arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"Hellmann–Feynman|Hartree–Thomas", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"^Level-crossing-saturated|^3D Nilsson Quadrupole|Cubic Strutinsky", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"Davies–Nix", "PAIR EDGE EUNIT HOM LEN SPINORB SKINR CWIDTH SHDAMP DEFEN PROL"),
     (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
-    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB LEN"),
+    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB EUNIT CONTACT LEN FIBRE"),
+    # The bulk energy of these mean-field rows is the lattice energy at twelve bonds, where all caps are 1/4.
+    (r"RMF nuclear spin–orbit magic|superheavy island of stability|^unified Boguta|hypernuclei", "HALF LEN CAP"),
+    (r"^giant resonances \(ISGMR", "HALF LEN CAP SKINR CWIDTH"),
+    (r"nuclear charge radii", "LEN SKINR CWIDTH"),
+    # Helium-4 has all caps 1; the bridges between clusters all carry the one value 3/4.
+    (r"charge-symmetric cluster hinges", "EUNIT LEN CAP"),
+    (r"Sylvester–Blob|lattice-Coulomb binding|^3D Strong \+ Pion-Compton", "EUNIT CAP CMEAN"),
     (r"topological regime splice", "TUBE HALF EDGE SPINORB HOM"),
     (r"^Colour-tube arm|^Otsuka", "TUBE EDGE HOM"),
     (r"^Free neutron, 9-strand amplitude", "NINE NSADD"),
@@ -123,11 +142,14 @@ RULES: list[tuple[str, str]] = [
     (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
     (r"TF edges, plus the Pauli", "LADDER LEN"),
     (r"^One density", "LEN"),
-    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT"),
+    (r"min of its vertex caps", "EUNIT CAP CMIN"),
+    (r"^Contact budget", "EUNIT CONTACT"),
+    (r"SU\(4\) Casimir column", "EUNIT CAP CMEAN"),
+    (r"[Ss]tate-keyed", "HALF LEN CAP CMEAN"),
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
-    (r"K_4 \\vee K_3", "LI6"),
+    (r"K_4 \\vee K_3", "LI6 EUNIT CAP CMEAN"),
     (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
     (r"Coulomb|Sylvester|branch split", "LEN"),
@@ -135,6 +157,9 @@ RULES: list[tuple[str, str]] = [
 ]
 
 _MARK = "[Selected]("
+# Bond choices of the nuclear lattice. A row with one of them also weights the lattice's cells by the port
+# caps (`def:three-strand-port-cap`; `_strong_pieces_at` in computations/tetrahedral_3d_simplicial_binding.py).
+_LATTICE_BONDS = {"CONTACT", "EDGE", "TURN", "PROJ", "ENDS", "QCELL", "MARKOV", "HALF", "HOM", "TUBE"}
 _SMOOTHING = "imported Strutinsky smoothing"
 
 
@@ -143,11 +168,15 @@ def codes_of(line: str) -> list[str] | None:
     cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
     head = " | ".join(cells[:2]).replace("*", "")
     if _SMOOTHING in line:
-        found = {"STRORD", "STRWID"}
+        # Every probe behind these rows sums the cells of the same closed lattice as the state-keyed rows
+        # (`_eval_closed_td_fcc_95dps` and its variants).
+        found = {"STRORD", "STRWID", "HALF", "LEN"}
     else:
         found = next((set(c.split()) - {"-"} for rx, c in RULES if re.search(rx, head)), None)
         if found is None:
             return None
+    if "CAP" not in found and (found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head)):
+        found |= {"CAP", "CMEAN"}  # every cell of the lattice carries the geometric mean of its corners' caps
     if "Selected input" in line and "Pathway A1" in line:
         found.add("A1")
     return [c for c in CHOICES if c in found]

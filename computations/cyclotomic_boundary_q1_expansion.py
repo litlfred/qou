@@ -43,11 +43,24 @@ Writes computations/cyclotomic-boundary-q1-expansion.witness.json.
 """
 from __future__ import annotations
 import json
-import math
 import sys
 from collections import defaultdict
 from fractions import Fraction as F
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _prod(xs) -> int:
+    r = 1
+    for x in xs:
+        r *= x
+    return r
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cyclotomic_boundary_certificates as exact  # noqa: E402
@@ -161,7 +174,7 @@ def checks():
         tot = defaultdict(int)
         for lam in exact.partitions(n):
             h = exact.hooks(lam)
-            f = math.factorial(n) // math.prod(h)
+            f = _factorial(n) // _prod(h)
             c = [j - i for i, r in enumerate(lam) for j in range(r)]
             p1, p2, p4 = sum(c), sum(v * v for v in c), sum(v**4 for v in c)
             tot["p2"] += f * p2; tot["p1sq"] += f * p1 * p1

@@ -13,6 +13,13 @@ Functions (exact rational q, fractions.Fraction or flint fmpq):
 Mathematics only; model units.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 from fractions import Fraction
 
 
@@ -102,4 +109,4 @@ if __name__ == "__main__":
     out["q0Anchor"] = "proton"
     out["q0AnchorReason"] = "evaluates at q0 = 1.109978582751380808, the proton pin to 18 digits"
     print(json.dumps(out, indent=1))
-    (Path(__file__).parent / "reading3_closed_form.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (Path(__file__).parent / "reading3_closed_form.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")

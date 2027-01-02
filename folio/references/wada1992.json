@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wada1992",
+  "type": "article-journal",
+  "title": "Group invariants of links",
+  "author": [
+    {
+      "family": "Wada",
+      "given": "Masaaki"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "container-title": "Topology",
+  "volume": "31",
+  "issue": "2",
+  "page": "399-406",
+  "note": "Identifies the core group of a link with the free product of the fundamental group of the double branched cover and the integers. Read through przytycki1998-3-coloring, Theorem 3.6, which attributes it to this paper; the printed paper was not read."
+}

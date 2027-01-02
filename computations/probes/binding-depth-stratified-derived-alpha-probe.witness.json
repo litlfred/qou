@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T11:27:42.302518+00:00",
-  "commitSha": "6395eb2455d1c381e2086d27faa9d5049cb0029e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T10:58:51.509374+00:00",
+  "commitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "assertions": [
     {
       "name": "production_baseline_reproduced_D",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 211,
+  "durationMs": 266,
   "computation": "binding-depth-stratified-derived-alpha-probe",
   "scriptFile": "binding_depth_stratified_derived_alpha_probe.py",
-  "scriptHash": "31843711c17f",
-  "scriptCommitSha": "417fabe672f2690062aceab7826464b0f9b214c9",
+  "scriptHash": "18a72a6b2834",
+  "scriptCommitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -27,15 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -516,5 +516,7 @@
     "derived_improves_variance": false,
     "derived_improves_closure_all_atoms": false,
     "verdict": "SCOPE-LIMITED NEGATIVE — the derived H_3 α_k, extended by partition-depth and inserted into the additive tower alone, does not improve the undershoot. Constrains this combination only; does NOT exclude the derived α_k as an ingredient of a different (multiplicative / A-scaled) assembly."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -175,7 +175,10 @@ def main() -> int:
                     "identity at the vacuum; Gauss-sum extraction agrees to ~1% at accessible N (sanity "
                     "only). Full amplitude A_m(α)=(2/√5)|sin(αmπ/5)| — the exact loc_matches "
                     "precondition. Scope-(a); no fit; no c_k wired."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Exact algebraic Littlewood-Richardson modulus bare-amplitude identity over generic q; no numeric q0 calibration pin enters the computation.",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

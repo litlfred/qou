@@ -225,24 +225,6 @@ export default chapter({
     }),
 
     section({
-      title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
-      label: "sec:kirchhoff-port-few-body-bbn",
-      blocks: [
-        "kirchhoff-port-few-body-bbn-intro",
-        "light-nuclei-v3-bond-deficit",
-        "light-nuclei-v3-bond-deficit-proof",
-        "kirchhoff-tellegen-ckm-light-binding",
-        "kirchhoff-tellegen-ckm-light-binding-proof",
-        "kirchhoff-tellegen-port-reduction-reading",
-        "kirchhoff-tellegen-light-binding-signs",
-        "deuteron-and-hall-post-three-body",
-        "deuteron-and-hall-post-three-body-proof",
-        "fujita-miyazawa-3n-bbn-qvalues",
-        "fujita-miyazawa-3n-bbn-qvalues-proof",
-      ],
-    }),
-
-    section({
       title: "Nuclear Binding Regimes and Magic Numbers",
       label: "sec:nuclear-binding",
       blocks: [
@@ -295,36 +277,7 @@ export default chapter({
       ],
     }),
 
-    section({
-      title: "Derived Light-Atom Normal Forms",
-      label: "sec:derived-atoms",
-      blocks: [
-        "derived-atoms-intro",
-        "hydrogen-derived-nf",
-        "hydrogen-derived-nf-table1-data",
-        "hydrogen-derived-nf-table2-data",
-        "helium-hopf-diagram",
-        "helium4-derived-nf",
-        "li6-derived-nf",
-        "li6-derived-nf-table-data",
-        "o16-derived-nf",
-      ],
-    }),
-
     // ── §4. Transfer matrices and beta-decay transitions ─────────
-    section({
-      title: "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value",
-      label: "sec:garside-gram",
-      blocks: [
-        "garside-gram-intro",
-        "typed-garside-element",
-        "typed-garside-element-adjacent-comparison",
-        "gram-weighted-qvalue",
-        "gram-weight-eigenstructure",
-        "tau-decay-q-value",
-      ],
-    }),
-
     // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1):
     // these blocks use nuclear words, so they stay with the nuclei.
     section({
@@ -338,6 +291,12 @@ export default chapter({
         "three-strand-port-cap",
         "port-cap-network-saturation",
         "port-cap-network-saturation-proof",
+        "port-budget-neutral-nucleons",
+        "port-budget-neutral-nucleons-proof",
+        "neutral-bonds-least-action",
+        "neutral-bonds-least-action-proof",
+        "gain-for-neutral-bonds",
+        "gain-for-neutral-bonds-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",
@@ -401,6 +360,7 @@ export default chapter({
         "transfer-beta-decay-q-beta-spectral-intro",
         "q-beta-form-a-n1-symbolic-table-data",
         "q-value-transition",
+        "tau-decay-q-value",
         "beta-decay-interpretation",
         "nucleon-nf-observability",
         "beta-decay-energy-scale",
@@ -468,41 +428,6 @@ export default chapter({
         "magnetic-term-opposes-coulomb-proof",
         "nucleon-split-one-or-two-scales",
         "nucleon-split-one-or-two-scales-proof",
-      ],
-    }),
-
-    // ── §5. Composite atomic braid and Wedderburn binding ────────
-    section({
-      title: "Composite Atomic Braid and Wedderburn Binding Foundations",
-      label: "sec:atomic-braid-mass-foundations",
-      blocks: [
-        "atomic-braid-mass-intro",
-        "atomic-lp-stability",
-        "atomic-lp-stability-proof",
-        "atomic-lp-stability-dressing",
-        "gram-matrix-h3-symbolic",
-        "gram-matrix-h3-symbolic-proof",
-        "color-pairing-binding",
-        "atomic-nf-witness",
-      ],
-    }),
-
-    section({
-      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
-      label: "sec:atomic-braid-mass-crossing-locality-cpt",
-      blocks: [
-        "atomic-braid-mass-crossing-locality-cpt-intro",
-        "c-from-color-flavor-swap",
-        "type-b-fold-not-parity",
-        "type-b-fold-not-parity-proof",
-        "bar-involution-plancherel",
-        "bar-involution-plancherel-proof",
-        "mirror-baseline-cancellation",
-        "mirror-baseline-cancellation-proof",
-        "isovector-chiral-residue",
-        "isovector-chiral-residue-proof",
-        "soft-confinement-at-q0",
-        "soft-confinement-at-q0-table-data",
       ],
     }),
 
@@ -705,6 +630,8 @@ export default chapter({
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
         "droplet-isobaric-and-davies-nix-slope-laws-proof",
+        "droplet-skin-ratio-free",
+        "droplet-skin-ratio-free-proof",
         "droplet-isobaric-and-davies-nix-slope",
         "binding-per-nucleon-single-maximum",
         "binding-per-nucleon-single-maximum-proof",
@@ -807,23 +734,13 @@ export default chapter({
     }),
 
     section({
-      title: "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality",
-      label: "sec:varying-euler-mirror",
+      title: "Quantum Gluing of a Tetrahedron",
+      label: "sec:tetrahedron-quantum-gluing",
       blocks: [
-        "varying-euler-intro",
-        "hyperelliptic-z5-classification-interpretation",
-        "bring-z5-descent",
-        "x5-bring-prym-jacobian",
-        "u1-phase-tube",
-        "branch-phase-mass-tower-witness",
-        "commutative-crossing-energy-table2-data",
-        "weight-identification-consequences",
-        "e-minus-one",
-        "q-zero-stokes-region-identification",
+        "tetrahedron-quantum-gluing-intro",
         "tetrahedron-edge-q-weyl-bridge",
         "tetrahedron-edge-q-weyl-bridge-proof",
         "tetrahedron-compact-vs-noncompact-duality",
-        "outro-particle-interactions",
       ],
     }),
   ],

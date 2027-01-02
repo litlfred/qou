@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:32:28.883740+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T14:23:57.316284+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "specht_dims_satisfy_schur_weyl_sum",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "mass-side-q1-anchor-hunt-probe",
   "scriptFile": "mass_side_q1_anchor_hunt_probe.py",
   "scriptHash": "50b9a09f55b6",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

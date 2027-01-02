@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:20:57.939046+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T14:18:41.595762+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "hypA_symbolic_and_numeric_verdicts_agree",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 337,
+  "durationMs": 373,
   "computation": "qbeta-rung2-hyp-a-markov-3strand-test",
   "scriptFile": "qbeta_rung2_hypA_markov_3strand_test.py",
   "scriptHash": "5d6d1eb05415",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

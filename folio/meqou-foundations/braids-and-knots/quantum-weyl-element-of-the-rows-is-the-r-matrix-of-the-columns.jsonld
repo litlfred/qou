@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+  "kind": "proposition",
+  "title": "The quantum Weyl element of the rows is the R-matrix of the columns",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-coproduct-of-the-quantum-weyl-element"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns"
+  ],
+  "cites": [
+    "references/toledano-laredo2000",
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "quantum-group",
+    "quantum-weyl-group",
+    "r-matrix",
+    "quantum-matrices",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.weylOp_eq_columnR",
+  "text": "quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns.md",
+  "provenance": "authored"
+}

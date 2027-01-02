@@ -182,7 +182,10 @@ def main() -> int:
                      expected=mp.mpf(1), tolerance=mp.mpf("0.5"),
                      source="(C.9) annihilates delta(e,3m) only for the pinned "
                             "action convention")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact trefoil calibrator annihilator action-convention certification; no numeric q0 calibration pin enters the computation.",
+    })
     return 0 if (pinned and others_fail) else 1
 
 

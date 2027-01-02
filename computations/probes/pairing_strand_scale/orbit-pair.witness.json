@@ -1,5 +1,4 @@
 {
- "scriptFile": "orbit_probe.py",
  "trials": {
   "D1@eps_0.449": {
    "ratio_to_target": [
@@ -82,5 +81,12 @@
  },
  "D1_over_T1_check_0.449": null,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2027-01-02T13:54:50.913805+00:00",
+ "scriptFile": "orbit_probe.py",
+ "scriptHash": "d092349b85d8",
+ "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "durationMs": 0
 }

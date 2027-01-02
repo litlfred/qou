@@ -15,11 +15,12 @@
   "title": "Proof that the canonical closure has bridge number at most $2A+1$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-canonical-closure-bridge-upper-bound",
-    "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain"
+    "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition"
   ],
   "cites": [
-    "references/schubert1954"
+    "references/blair-kjuchukova-velazquez-villanueva2020"
   ],
+  "leanVerified": true,
   "text": "canonical-closure-bridge-upper-bound-proof.md",
   "provenance": "authored"
 }

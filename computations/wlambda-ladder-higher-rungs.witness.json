@@ -105,10 +105,10 @@
   },
   "scriptFile": "keystone_wlambda_ladder_higher_rungs.py",
   "scriptHash": "9d25a8a5182d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "python",
-  "computedAt": "2026-12-22T18:01:03.434795+00:00",
+  "computedAt": "2027-01-02T13:50:51.945434+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

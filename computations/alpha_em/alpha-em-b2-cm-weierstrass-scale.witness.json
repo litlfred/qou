@@ -3,10 +3,10 @@
   "description": "Bean qou-m117: CM/Weierstrass tau-scale route. CM leg refuted honestly (both 50a j-invariants non-integral => no CM); Q-model leg executed: exact Q-rational Weierstrass models from j alone, AGM periods + independent j-inversion recover tau0 = -1/2+i/(4 t_A) (corpus match) and certify the X0(5) 5-isogeny + the (1,5,5,5) gate Im-ratio = 5 exactly, independent of the Braden-Northover normalization. Tau-scale gate narrowed to a DISCRETE set (isogeny-degree pullbacks); the route-C ratio 24.9997 vs 25 = deg(5-isogeny)^2 recorded as a candidate discrete origin \u2014 OPEN, owner-level, double-gated, no identification. Nothing wired; 1/(8pi) stays phase-4.",
   "auditOnly": "docs/audits/2026-07-25-alpha-em-b2-cm-weierstrass-scale.md",
   "tier": "numerical-certified (50 dps, self-certifying j round-trips); the deg^2=25 row is an OBSERVATION (scope-(a), open)",
-  "computedAt": "2026-12-23T15:38:43.550796+00:00",
-  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "computedAt": "2027-01-02T13:28:49.815731+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "alpha_em_b2_cm_weierstrass_scale_probe.py",
   "scriptHash": "9a952866a100",
   "precisionMetadata": {
@@ -116,7 +116,7 @@
     "ruling": "2026-07-19: the per-loop identification is not derived-proved \u2014 respected; nothing asserted",
     "scope_guard": "no fit; no TauRhoHodgeLift instance; nothing wired; 1/(8pi) phase-4"
   },
-  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "scriptCommitSha": "830223af9fa8a766f0a3f3336135b583934cece1",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

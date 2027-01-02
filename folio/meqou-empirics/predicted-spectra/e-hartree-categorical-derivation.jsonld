@@ -22,7 +22,7 @@
     "papers/meqou-standard-model/blocks/prop-lp-dual-stability",
     "papers/meqou-geometry-and-mass/blocks/prop-spectral-sequence-collapse",
     "papers/meqou-standard-model/blocks/cor-commutative-chirality-vanishes",
-    "papers/meqou-empirics/blocks/conj-bohr-radius-categorical"
+    "papers/meqou-empirics/blocks/rem-bohr-radius-categorical"
   ],
   "tags": [
     "tier:E",

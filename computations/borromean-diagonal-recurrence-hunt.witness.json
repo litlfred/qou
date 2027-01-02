@@ -1,9 +1,9 @@
 {
-  "engine": "python 3.11.15 (int mod-p, no floats)",
+  "engine": "python 3.13.12 (int mod-p, no floats)",
   "scriptFile": "computations/borromean_diagonal_recurrence_hunt.py",
-  "commitSha": "56bdcf44c7cc44cde4a79b8d691cfbc1a7f92cf6",
-  "scriptHash": "b26cd1581092",
-  "computedAt": "2026-07-06T21:57:31.785850+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
+  "scriptHash": "91ab4013f96b",
+  "computedAt": "2027-01-02T13:22:30.804523+00:00",
   "description": "Existence hunt for the first Borromean diagonal colored-Jones q-difference recurrence, over the verified Habiro tower (habiro_borromean_colored_jones.py); mod-p nullspace with beyond-fit-range check rows",
   "computation": "borromean-diagonal-recurrence-hunt",
   "audit_only": true,
@@ -237,5 +237,9 @@
     "certificate": "mod-p nullspace on 209 fit rows survives 30 check rows beyond the fit range at every sampled (p, s); accidental-survival probability ~ p^-30 per sample",
     "scope": "EXISTENCE certificate only \u2014 the symbolic operator over Z[q^{\u00b11}] and its exact symbolic annihilation are phase 2"
   },
-  "wall_seconds": 43.3
+  "wall_seconds": "47.5",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic Borromean diagonal recurrence search over Z[q, q^-1]; no numeric q0 calibration pin enters the computation."
 }

@@ -1,5 +1,4 @@
 {
- "scriptFile": "n43_gamma0_grading_probe.py",
  "description": "N43 gamma0 grading: exact sympy, symbolic q; preregistered claims G1-G5",
  "G1": {
   "per_l": {
@@ -72,5 +71,13 @@
  },
  "all_hold": true,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:23:40.328320+00:00",
+ "scriptFile": "n43_gamma0_grading_probe.py",
+ "scriptHash": "5808eef7531d",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

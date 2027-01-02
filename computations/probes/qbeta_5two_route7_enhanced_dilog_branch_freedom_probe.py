@@ -56,7 +56,6 @@ modulus.  Route 6's conclusion stands; its stated reason does not.
 from __future__ import annotations
 
 import json
-import math
 import pathlib
 import sys as _sys
 
@@ -83,12 +82,23 @@ def roots_of(coeffs):
     return [up, up.conjugate(), mpc(real[0].approx())]
 
 
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = den = 1
+    for i in range(k):
+        num *= n - i
+        den *= i + 1
+    return num // den
+
+
 def cubic_pq(p, q):
     """y^p - (1-y)^q as descending integer coefficients of a cubic."""
     c = [0] * 4
     c[3 - p] += 1
     for k in range(q + 1):
-        c[3 - k] -= math.comb(q, k) * (-1) ** k
+        c[3 - k] -= _comb(q, k) * (-1) ** k
     return c
 
 

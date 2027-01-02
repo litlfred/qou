@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "parekh-thompson2021" },
   { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
@@ -659,6 +660,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Vershik-Kerov 1977 (Plancherel asymptotics / limit shape) ──
   { id: "vershik-kerov1977" },
 
+  { id: "kerov1992-q-hook-walk" },
+  { id: "bryson-ono-pitman-rhoades2012" },
+  { id: "hikami-lovejoy2014" },
   { id: "kerov1993" },
 
   { id: "wedderburn1908" },
@@ -815,7 +819,20 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Birman 1974 ───────────────────────────────────────────────
   { id: "bellingeri2004" },
+  { id: "birman-hilden1975" },
   { id: "birman1974" },
+  { id: "garsia-mellit2016" },
+  { id: "grushko1940" },
+  { id: "hu2025-skein-pentagon" },
+  { id: "schiffmann-vasserot2011" },
+  { id: "schiffmann-vasserot2013" },
+  { id: "burban-schiffmann2012" },
+  { id: "morton-samuelson2021" },
+  { id: "bittmann-chandler-mellit-novarini2023" },
+  { id: "stallings1965" },
+  { id: "przytycki1998-3-coloring" },
+  { id: "wada1992" },
+  { id: "zenkevich2023" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
   { id: "kassel1995" },
@@ -980,6 +997,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Aharonov-Jones-Landau 2009: BQP approx of Jones ───────────
   { id: "aharonov2009" },
+  { id: "kuperberg2015-jones-approx" },
+  { id: "aaronson2005-postbqp" },
 
   // ── Geck-Pfeiffer 2000: Schur elements / symmetrizing trace ───
 
@@ -1166,6 +1185,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gaitsgory-raskin2024-glc1" },
   { id: "laumon1996" },
   { id: "benzvi-nadler2016-betti" },
+  { id: "gaitsgory-lysenko2018-metaplectic" },
+  { id: "finkelberg-lysenko2010-twisted-satake" },
   { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
@@ -1191,6 +1212,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "bowman-enyang-goodman2018" },
+  { id: "lambropoulou1994" },
+  { id: "lehrer-zhang2015" },
+  { id: "hu-xiao2010" },
 
   // Orellana (1998/1999) is NOT registered here. It was already registered
   // 2026-06-28 further down this file, under the same id `orellana1998` and
@@ -1438,6 +1463,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // multiple authors (e.g. `kazhdan-lusztig1979`).
 
   // ── Conway 1976 (On Numbers and Games / surreal numbers) ──────
+  { id: "conway1970" },
   { id: "conway1976" },
 
   // ── Gonshor 1986 (sign-sequence construction) ────────────────
@@ -2205,6 +2231,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bigelow 2001 — braid groups are linear (LKB faithful) ─────
   { id: "bigelow2001" },
+  { id: "bigelow2005-iwahori-hecke" },
 
   // ── Baez–Huerta 2010 — algebra of GUTs ────────────────────────
   { id: "baez-huerta2010" },
@@ -2347,8 +2374,12 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
+  { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
+  { id: "gruen2022-symmetric-r-matrix" },
   { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
@@ -2426,6 +2457,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "futer-gueritaud-angled" },
 
+  { id: "marche2024-two-bridge-volume" },
+
   { id: "finkelstein2008" },
 
   { id: "bieliavsky" },
@@ -2499,9 +2532,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "polyak1997" },
   { id: "rayleigh1879" },
   { id: "riley2021-nicer" },
+  { id: "miller2021-nicer" },
   { id: "ring1996" },
   { id: "riska1989" },
   { id: "rocamaza2013" },
+  { id: "rocamaza2015" },
+  { id: "danos1958" },
+  { id: "okamoto1958" },
   { id: "sachs1947" },
   { id: "sagawa2007" },
   { id: "scheerbaum1976" },
@@ -3619,6 +3656,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rivoal2000" },
   { id: "nesterenko1996" },
   { id: "dipper-james1987" },
+  { id: "dipper-james1989" },
+  { id: "dipper-james1991" },
   { id: "murphy1995" },
   { id: "faddeev-reshetikhin-takhtajan1988" },
   { id: "gould-zhang-bracken1991" },
@@ -3806,6 +3845,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "boyer-galicki1999" },
   { id: "sparks2011" },
   { id: "blair2010" },
+  { id: "blair-kjuchukova-velazquez-villanueva2020" },
   { id: "geiges2008" },
   { id: "dragomir-tomassini2006" },
   { id: "boyer-galicki2008" },
@@ -3991,6 +4031,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco1993-iii" },
   { id: "ohtsuki2002problems" },
   { id: "halverson1995" },
+  { id: "dipper-doty-stoll2013" },
+  { id: "dipper-doty-stoll2014" },
+  { id: "halverson1996" },
+  { id: "benkart-et-al1994" },
+  { id: "kosuda-murakami1993" },
   { id: "kim-kusner1993" },
   { id: "pemantle-wilson-melczer2024" },
   { id: "boden-shimoda2023" },
@@ -4121,6 +4166,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "long1986" },
+  { id: "lvovski2019" },
+  { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
   { id: "shum1994" },
   { id: "muger2003" },
@@ -4500,6 +4548,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ramirez-jimenez-etal2026" },
   { id: "zhou-wang-sun2025" },
   { id: "slater1930" },
+  { id: "bach-lieb-loss-solovej1994" },
   { id: "condon-shortley1935" },
   { id: "fock1935" },
   { id: "layzer1959" },
@@ -4670,6 +4719,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "difrancesco-golinelli-guitter1997" },
   { id: "elliott1953" },
   { id: "kauffman-lins1994" },
+  { id: "maria-queffelec2025-hecke" },
   { id: "maria2019" },
   { id: "traldi2005" },
   { id: "makowsky2023" },
@@ -5059,6 +5109,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2021-prex2" },
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
+  { id: "abbott2019-gw170817-properties" },
   { id: "sneden2008-rprocess" },
   { id: "kimura2003" },
   { id: "schur1911" },

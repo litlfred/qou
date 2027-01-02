@@ -91,12 +91,11 @@ is an order on the *index type* `Fin n`, not on the ring `k`, and is necessary (
 "strands below `k`" defining `X_k`).  Most of the layer is stated over generic `[CommRing k]`.  The
 **seminormal-form** results — `seminormalVector_data_exists`, `jucysMurphy_eigenvalue`, the
 `seminormalVectors_span` completeness chain (`exists_indep_seminormal_family` + `seminormalSpan_le` +
-`numSYT_le_finrank_seminormalSpan`), and the punchline `centralC2_acts_by_contentSqSum` — are stated
-over `[Field k] [CharZero k]` instead.  This is a correctness restriction (not an archimedean `ℝ` leak —
-char-0 field, no ordering, no `Real.*`): the seminormal/GZ eigenbasis is genuinely a char-0 fact, and
-over a general commutative ring the relevant claims are *false* — completeness `S^λ ⊆ span` fails over
-`ℤ` (denominators), and simultaneous-eigenvector existence fails over `ℤ/pℤ` (cell-contents collide
-modulo `p`).  See those lemmas' docstrings.
+`numSYT_le_finrank_seminormalSpan`), and the punchline `centralC2_acts_by_contentSqSum` — use
+explicit unit/invertibility hypotheses over `[CommRing k]` (recovering characteristic-0 fields as the
+special case where distinct integer content differences are units; no `ℝ`, no ordering, no `Real.*`):
+over `ℤ` (denominators), and over `ℤ/pℤ` (cell-contents collide modulo `p`), the required difference
+unit hypotheses fail.  See those lemmas' docstrings.
 
 ## References
 - [vershik-kerov1977] Vershik–Okounkov, "A new approach to the representation theory of the
@@ -522,45 +521,42 @@ theorem end_involution_eigenvector_neOf {k : Type} [CommRing k] {V : Type*}
   · exact hrr (sub_eq_zero.mp h)
   · exact hv h
 
-/-! ### Field forms of the 2×2 block
+/-! ### Ring-inverse forms of the 2×2 block
 
-Each declaration here is the field statement of the ring lemma just above, proved from it:
-`end_conj_shift_eigenvector_pair` from `end_conj_shift_eigenvector_pairOf` at
-`r = (cb − ca)⁻¹`, and `end_involution_eigenvector_ne` from `end_involution_eigenvector_neOf`. -/
+Each declaration here instantiates the ring lemma just above at `r = Ring.inverse (cb − ca)`
+whenever `cb − ca` is a unit in a commutative ring `k`. -/
 
-section FieldForms
+section RingInverseForms
 
-variable {k : Type} [Field k]
+variable {k : Type} [CommRing k]
 
 /-- **The 2×2 seminormal block, eigenvalue-swap half.** If `S² = 1`, `S·A·S = B − S`
 (the Jucys–Murphy recursion, abstractly), and `v` is an `A`-eigenvector with value `ca`
-and a `B`-eigenvector with value `cb ≠ ca`, then `w = S v − (cb − ca)⁻¹ • v` is an
-`A`-eigenvector with value `cb` and a `B`-eigenvector with value `ca` (the swapped pair).
-Sorry-free. -/
+and a `B`-eigenvector with value `cb` such that `cb − ca` is a unit, then
+`w = S v − Ring.inverse (cb − ca) • v` is an `A`-eigenvector with value `cb` and a
+`B`-eigenvector with value `ca` (the swapped pair). Sorry-free. -/
 theorem end_conj_shift_eigenvector_pair {V : Type*}
     [AddCommGroup V] [Module k V]
     (S A B : Module.End k V) (hS2 : S * S = 1) (hconj : S * A * S = B - S)
-    {v : V} {ca cb : k} (hA : A v = ca • v) (hB : B v = cb • v) (hne : cb - ca ≠ 0) :
-    A (S v - (cb - ca)⁻¹ • v) = cb • (S v - (cb - ca)⁻¹ • v)
-      ∧ B (S v - (cb - ca)⁻¹ • v) = ca • (S v - (cb - ca)⁻¹ • v) :=
-  end_conj_shift_eigenvector_pairOf S A B hS2 hconj hA hB _ (inv_mul_cancel₀ hne)
+    {v : V} {ca cb : k} (hA : A v = ca • v) (hB : B v = cb • v) (hne : IsUnit (cb - ca)) :
+    A (S v - Ring.inverse (cb - ca) • v) = cb • (S v - Ring.inverse (cb - ca) • v)
+      ∧ B (S v - Ring.inverse (cb - ca) • v) = ca • (S v - Ring.inverse (cb - ca) • v) :=
+  end_conj_shift_eigenvector_pairOf S A B hS2 hconj hA hB _ (Ring.inverse_mul_cancel _ hne)
 
-/-- **The 2×2 seminormal block, non-vanishing half.** If `S² = 1`, `v ≠ 0`, and
-`(cb − ca)² ≠ 1`, then `w = S v − (cb − ca)⁻¹ • v ≠ 0`: from `w = 0` the vector `v`
-would be an `S`-eigenvector with eigenvalue `r = (cb − ca)⁻¹`, forcing `r² = 1` by the
-involution — i.e. `(cb − ca)² = 1` (with the degenerate `cb = ca` giving `r = 0`,
-`r² = 0 ≠ 1`, also excluded).  Sorry-free. -/
+/-- **The 2×2 seminormal block, non-vanishing half.** If `S² = 1`, `v ≠ 0`, `cb − ca` is a unit,
+and `(cb − ca)² ≠ 1`, then `w = S v − Ring.inverse (cb − ca) • v ≠ 0`: from `w = 0` the vector `v`
+would be an `S`-eigenvector with eigenvalue `r = Ring.inverse (cb − ca)`, forcing `r² = 1` by the
+involution — i.e. `(cb − ca)² = 1`. Sorry-free. -/
 theorem end_involution_eigenvector_ne {V : Type*}
-    [AddCommGroup V] [Module k V]
+    [AddCommGroup V] [Module k V] [NoZeroSMulDivisors k V]
     (S : Module.End k V) (hS2 : S * S = 1) {v : V} (hv : v ≠ 0)
-    {ca cb : k} (hsq : (cb - ca) ^ 2 ≠ 1) :
-    S v - (cb - ca)⁻¹ • v ≠ 0 :=
-  end_involution_eigenvector_neOf S hS2 hv (r := (cb - ca)⁻¹) (by
-    rw [← mul_inv, ← sq]
-    intro h
-    exact hsq (inv_eq_one.mp h))
+    {ca cb : k} (hne : IsUnit (cb - ca)) (hsq : (cb - ca) ^ 2 ≠ 1) :
+    S v - Ring.inverse (cb - ca) • v ≠ 0 :=
+  end_involution_eigenvector_neOf S hS2 hv (r := Ring.inverse (cb - ca)) (fun h => hsq (by
+    have hr := Ring.mul_inverse_cancel (cb - ca) hne
+    linear_combination -(cb - ca) ^ 2 * h + ((cb - ca) * Ring.inverse (cb - ca) + 1) * hr))
 
-end FieldForms
+end RingInverseForms
 
 /-! ## 4d. The Specht submodule is a subrepresentation (sorry-free)
 

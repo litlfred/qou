@@ -16,11 +16,14 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
-    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum"
+    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum",
+    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian"
   ],
   "cites": [
     "references/birman1974",
-    "references/baader-blair-kjuchukova2021"
+    "references/baader-blair-kjuchukova2021",
+    "references/grushko1940",
+    "references/stallings1965"
   ],
   "text": "canonical-closure-nucleon-chain-proof.md",
   "provenance": "authored"

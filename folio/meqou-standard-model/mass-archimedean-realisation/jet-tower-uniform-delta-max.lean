@@ -21,7 +21,7 @@ This file axiomatizes the hypothesis as a class per AGENTS.md §3b.
 The conditional geometric-tail bound is then provable from the
 class instance plus standard real analysis.
 
--- Ref: [leitner2026] conj:jet-tower-uniform-delta-max
+-- Ref: [leitner2026] prop:jet-tower-uniform-delta-max
 -- Ref: [leitner2026] prop:jet-tower-convergence
 -- Ref: [yekutieli2010] Yekutieli, "Central Extensions of Gerbes," Adv. Math. 225 (2010), arXiv:0801.0083
 -/
@@ -36,7 +36,7 @@ namespace QOU.BraidKnot
     is the existence of the instance; downstream conditional
     theorems (geometric-tail truncation bounds) are then fully
     verified parametrically. -/
--- Ref: [leitner2026] conj:jet-tower-uniform-delta-max
+-- Ref: [leitner2026] prop:jet-tower-uniform-delta-max
 class JetTowerUniformDeltaMax (ρ : Type*) where
   /-- The per-level binding contribution at level `n`. -/
   delta : ℕ → ℝ
@@ -61,7 +61,7 @@ noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
     style geometric-comparison lemma; we state the abstract
     inequality as the `class` axiom and let downstream callers
     instantiate it on concrete vortices. -/
--- Ref: [leitner2026] conj:jet-tower-uniform-delta-max §"What the conjecture commits to"
+-- Ref: [leitner2026] prop:jet-tower-uniform-delta-max §"What the conjecture commits to"
 -- Ref: [leitner2026] prop:jet-tower-convergence
 theorem geometric_tail_bound_abstract
     {ρ : Type*} [c : JetTowerUniformDeltaMax ρ]
@@ -86,6 +86,6 @@ theorem geometric_tail_bound_abstract
     `docs/audits/2026-12-04-gg-derivation-chain-red-team.md`):
     `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-archimedean-realisation/jet-tower-uniform-delta-max.lean`,
     bin commit `e9772f65b`. The class is now deliberately **uninstantiated** — the honest open
-    state of `conj:jet-tower-uniform-delta-max`. Do not add a trivial instance back. -/
+    state of `prop:jet-tower-uniform-delta-max`. Do not add a trivial instance back. -/
 
 end QOU.BraidKnot

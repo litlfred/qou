@@ -8,6 +8,7 @@ export default conjecture({
   uses: ["prop:shell-filling-rule", "def:electron-shell-braid-capacity"],
   tags: ["hund", "shell-filling", "electron-configuration"],
   authorNotes: [
+    { kind: "note", date: "2027-01-02", body: "Sentence added: Hund's rule follows from a positive repulsion between equivalent orbitals when every two different ones repel alike (prop:hund-from-positive-repulsion). The conjecture itself is unchanged and stays open, because the site costs are not defined as such an energy. Audit docs/audits/2027-01-02-eigenphase-angle-hund-port-budget.md." },
     {
       kind: "status",
       date: "2026-12-15",

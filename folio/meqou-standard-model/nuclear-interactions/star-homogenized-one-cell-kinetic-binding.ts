@@ -8,7 +8,7 @@ export default definition({
   uses: [
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
     "def:one-cell-edge-share-rule",
-    "conj:three-strand-port-cap",
+    "def:three-strand-port-cap",
     "def:linear-spectral-measure",
   ],
   cites: ["wigner1937", "danielewicz-lee2009"],

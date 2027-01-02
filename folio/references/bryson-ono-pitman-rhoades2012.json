@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bryson-ono-pitman-rhoades2012",
+  "type": "article-journal",
+  "title": "Unimodal sequences and quantum and mock modular forms",
+  "author": [
+    {
+      "family": "Bryson",
+      "given": "Jennifer"
+    },
+    {
+      "family": "Ono",
+      "given": "Ken"
+    },
+    {
+      "family": "Pitman",
+      "given": "Sarah"
+    },
+    {
+      "family": "Rhoades",
+      "given": "Robert C."
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences",
+  "volume": "109",
+  "page": "16063-16067",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "note": "Metadata as in the reference list of Hikami and Lovejoy, arXiv:1409.6243v1, entry [6], and a web search. The paper itself was not read; its result is quoted from equation (1.4) there."
+}

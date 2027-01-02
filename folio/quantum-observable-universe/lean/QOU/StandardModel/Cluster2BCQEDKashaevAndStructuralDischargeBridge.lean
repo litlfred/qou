@@ -18,7 +18,7 @@ hypothesis classes / unclassified premises from `ACCURACY.md` §2b purely over `
 `[LinearOrder R] [IsStrictOrderedRing R]`, `ℤ`, and `ℕ` (stage-T2 ring-first, constructive,
 `fake_retirements = 0`):
 
-1. **Item 1 (`CitedClosedFormCoefficients`, `conj:lamb-higher-order-terms`):**
+1. **Item 1 (`CitedClosedFormCoefficients`, `rem:lamb-higher-order-terms`):**
    Unconditionally proves all closed-form CODATA 2010 algebraic identities at `n = 2` (`psi(2) + gamma = 1`),
    including exact Euler-`gamma` cancellation in `B_62(2S)` (`135 B_62(2S) = 419 - 480 l`),
    `180 (A_61(2S) - A_61(2P_{1/2})) = 320 + 960 l`, and `1296 (B_40(2S) - B_40(2P_{1/2}))`,
@@ -48,7 +48,7 @@ hypothesis classes / unclassified premises from `ACCURACY.md` §2b purely over `
 
 namespace QOU.StandardModel.Cluster2BCQEDKashaevAndStructuralDischargeBridge
 
-/-! ## §1. Item 1 — `CitedClosedFormCoefficients` (`conj:lamb-higher-order-terms`) -/
+/-! ## §1. Item 1 — `CitedClosedFormCoefficients` (`rem:lamb-higher-order-terms`) -/
 
 section Item1LambHigherOrder
 
@@ -91,7 +91,7 @@ theorem lamb_higher_order_closed_form_identities
           - 3 * (72 * pi ^ 2 * l - 12 * pi ^ 2 - 197 - 108 * z3) := by rw [hB40S, hB40P]
       _ = 1728 * pi ^ 2 * l - 444 * pi ^ 2 - 3767 - 2592 * z3 := by ring
 
-/-- Minimal irreducible continuum leaf for Item 1 (`conj:lamb-higher-order-terms`, zero instances):
+/-- Minimal irreducible continuum leaf for Item 1 (`rem:lamb-higher-order-terms`, zero instances):
 matching QOU bound-state effective action to perturbative continuum QED at `O(alpha(Z alpha)^6)`
 and `O(alpha^2 (Z alpha)^4)` plus the non-analytic tabulated remainder `G_SE(2S) - G_SE(2P_{1/2})`. -/
 structure LambHigherOrderContinuumQEDLeaf (R : Type*) [CommRing R] where

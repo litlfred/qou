@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:20:53.476943+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T13:41:44.942424+00:00",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "durationMs": 0,
   "computation": "mdl-bit-count",
   "scriptFile": "mdl_bit_count.py",
   "scriptHash": "74ce7fce40a4",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

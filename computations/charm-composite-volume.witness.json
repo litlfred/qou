@@ -61,10 +61,10 @@
   "scope": "(a) scope-limited negative under mass~Vol; SnapPy now available for principled follow-up (variable-density / projection).",
   "scriptFile": "charm_composite_volume_probe.py",
   "scriptHash": "2ad8e5a2d962",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptCommitSha": "6d185c91063e1a892f06029280c8230c6b89fcc3",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "computedAt": "2026-12-16T03:39:20.138475+00:00",
+  "computedAt": "2027-01-02T13:30:24.872114+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T17:44:12.534869+00:00",
-  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "computedAt": "2027-01-02T14:17:14.893030+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 21,
   "computation": "muon-screening-readout-and-tau-koide-seam",
   "scriptFile": "muon_screening_readout_and_tau_koide_seam_probe.py",
   "scriptHash": "c34b466a11fe",
-  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "scriptCommitSha": "61a91ec3e810b2243fce0a9e8f59d8d25ac31075",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,

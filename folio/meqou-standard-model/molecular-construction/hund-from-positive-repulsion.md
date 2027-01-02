@@ -1,0 +1,13 @@
+**Proposition.** *Let $R$ be a linearly ordered commutative ring and $O$ a finite set of orbitals at one level $\varepsilon \in R$. Two electrons in the orbitals $a, b$ repel with energy $J_{ab} = J_{ba} \in R$. Call the repulsion **positive** when $J_{aa} - 2J_{ab} + J_{bb} > 0$ for all $a \ne b$: a charge moved from one orbital to another has positive energy of its own.*
+
+1. *(Two electrons) If $J_{aa} = J_{bb}$, the repulsion of $a$ and $b$ is positive if and only if $J_{ab} < J_{aa}$.*
+2. *(Any number of electrons) Suppose $J_{aa} = J$ for every $a$ and $J_{ab} = J'$ for all $a \ne b$. Let $n_a \in \{0, 1, 2\}$ be the number of electrons in $a$, $Z = \sum_a n_a$, and $p$ the number of orbitals with $n_a = 2$. Twice the energy of the occupation is*
+$$
+  2E(n) = 2\varepsilon Z + J' Z(Z-1) + 2(J - J')\,p .
+$$
+3. *(Hund) If moreover the repulsion is positive, then among occupations with the same $Z$ one has less energy than another exactly when it has fewer paired orbitals. In particular, an occupation that pairs one orbital while another is empty does not have the least energy.*
+4. *(Positivity alone is not enough) Let three orbitals have $J_{aa} = 10$, $J_{12} = 0$ and $J_{13} = J_{23} = 7$. This repulsion is positive, but three electrons repel with energy $14$ in three different orbitals and with energy $10$ when the first orbital is paired and the third is empty.*
+
+So when all orbitals repel alike [the pairing gap](#conj:shell-filling-pairing-gap) needs no separate assumption. Pairing costs $J - J'$ more than using another orbital, and this is positive because the repulsion is. [The equivalent-orbital criterion](#prop:shell-filling-equivalent-orbitals) counts only the repulsion inside one orbital. Here electrons in different orbitals repel too, and only the difference $J - J'$ matters. The Coulomb repulsion is positive in this sense for orbitals with different charge densities. A related theorem uses another positivity: Bach, Lieb, Loss and Solovej prove that unrestricted Hartree–Fock theory has no unfilled shells when the two-body interaction is repulsive, that is, positive as an operator on pairs [@bach-lieb-loss-solovej1994].
+
+*What stays open.* The model does not define its site costs $\Phi_1^{(s)}$ as such an energy, so the conjecture is not settled. Positivity also does not give [cost separation](#conj:shell-filling-cost-separation), which compares two sizes. Take two shells of one orbital each, a distance $1$ apart, with no repulsion between them. A repulsion $\tfrac12$ inside the lower orbital leaves the inner shell to fill first, and a repulsion $2$ does not, although both are positive.

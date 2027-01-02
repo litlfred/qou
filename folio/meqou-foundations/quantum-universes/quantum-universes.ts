@@ -287,6 +287,7 @@ export default chapter({
         "writhe-character",
         "per-strand-framing-datum",
         "framed-braid-levi-grading-invariant",
+        "framed-braid-levi-grading-invariant-proof",
         "per-strand-framing-datum-properties",
         "twisted-koszul-and-parametric-width-pullback",
         "twisted-koszul-and-parametric-width-pullback-proof",

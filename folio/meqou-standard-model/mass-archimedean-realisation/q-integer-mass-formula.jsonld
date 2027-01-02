@@ -5,29 +5,30 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-q-integer-mass-formula",
+  "@id": "papers/meqou-standard-model/blocks/rem-q-integer-mass-formula",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:q-integer-mass-formula",
-  "kind": "conjecture",
-  "title": "Seven-term atomic mass formula with $q$-integer coefficients",
+  "label": "rem:q-integer-mass-formula",
+  "kind": "remark",
+  "title": "Liquid-drop coefficients written with quantum integers (fitted)",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
     "papers/meqou-standard-model/blocks/prop-palindromicity-orbital-type"
   ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
   "tags": [
     "mass-formula",
     "q-integer",
-    "zero-parameters",
+    "fitted",
     "Wedderburn",
     "exchange-coulomb",
     "shell-correction",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.Interactions.binding_energy_bw",
+  "leanRef": "qou:QOU.MassTheory.MassFormulaConjectureTriage.bw_coefficient_ratios",
   "text": "q-integer-mass-formula.md",
   "leanSource": "q-integer-mass-formula.lean",
   "provenance": "authored"

@@ -53,6 +53,7 @@ only inputs are `q₀`, the two convention-D weights, and `ℓ`.
    SegmentCollisionDatum Parts A, B, G. Linking additivity: standard.
 -/
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.MuDerivZeroClassical
+import QOU.MassTheory.BringResidueEnergyWeights
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -71,15 +72,8 @@ namespace QOU.MassTheory.BringResidueEnergy
 
 open Real
 
-/-- **Six fibre pairs make one full negative twist**: `e·ℓ = 6·(−1/6) = −1`, i.e. `6·(2ℓ) = −2`. -/
-theorem six_pairs_full_twist : (6 : ℚ) * (2 * (-1 / 6)) = -2 := by norm_num
+/-! `six_pairs_full_twist` (over `ℚ`) and `chiral_factor_pos_conventionD` (over an ordered
+commutative ring, with an inverse witness for `(q² + 1)²`) are in
+`QOU.MassTheory.BringResidueEnergyWeights` (strangler ratchet `transcendental-per-theorem`). -/
 
-/-- **Under convention D the second factor is positive** for every `c ≤ 1`:
-`w_S − c w_A = (q⁴ + (1 − c) q² + 1)/(q² + 1)²`. -/
-theorem chiral_factor_pos_conventionD (q c : ℝ) (hc : c ≤ 1) :
-    0 < (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 - c * (q ^ 2 / (q ^ 2 + 1) ^ 2) := by
-  have hd : 0 < (q ^ 2 + 1) ^ 2 := by positivity
-  rw [← mul_div_assoc, div_sub_div_same]
-  apply div_pos _ hd
-  nlinarith [sq_nonneg (q ^ 2), sq_nonneg q]
 end QOU.MassTheory.BringResidueEnergy

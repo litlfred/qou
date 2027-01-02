@@ -1,5 +1,4 @@
 {
- "scriptFile": "q_ilp_partition_probe.py",
  "n_states": 1944,
  "n_feasible_q0": 40,
  "n_feasible_germ": 40,
@@ -413,7 +412,15 @@
   0,
   2
  ],
- "seconds": 39.0,
+ "seconds": 43.3,
  "q0Anchor": "proton",
- "q0AnchorReason": "feasibility and weights at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
+ "q0AnchorReason": "feasibility and weights at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)",
+ "scriptFile": "q_ilp_partition_probe.py",
+ "scriptHash": "dda990456f6a",
+ "scriptCommitSha": "8f1f7267383d192b488053602cad837062967f95",
+ "commitSha": "8f1f7267383d192b488053602cad837062967f95",
+ "engine": "python-flint",
+ "computedAt": "2027-01-02T15:26:42.488956+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

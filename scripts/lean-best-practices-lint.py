@@ -107,6 +107,10 @@ APPROVED_OR_LEGACY_QOU_DIRS: frozenset[str] = frozenset({
     "Core", "LiftingDescent", "BraidsAndKnots", "BringsSurface", "Confinement",
     "EightfoldWay", "MassTheory", "Nuclear", "StandardModel", "FluidDynamics",
     "InformationTheory", "Observations", "Contrib", "Transcendental", "PreTranscription",
+    # Electrical: owner volume-structure card, 2026-12-28 option C — the QOU-specific
+    # network modules belong to the paper as QOU.Electrical.<name> (bean qou-en17;
+    # lean-placement-plan.py PAPER_MODULES targets).
+    "Electrical",
     # Existing 83 legacy folders on origin/main (frozen against further sprawl)
     "AlgebraicSubstrate", "AlphaEM", "AppendixQValues", "AppendixSurreals",
     "Archimedean", "ArchimedeanUniverse", "AtomicMass", "BaryonWeight",

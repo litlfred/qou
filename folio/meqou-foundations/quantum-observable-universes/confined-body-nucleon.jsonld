@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-confined-body-nucleon",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confined-body-nucleon",
+  "kind": "remark",
+  "title": "The charge of a nucleon is read from outside",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-confined-body-from-outside",
+    "papers/meqou-standard-model/blocks/def-standard-model"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-confined-body-from-outside",
+  "tags": [
+    "observation",
+    "nucleon",
+    "charge",
+    "interpretation"
+  ],
+  "text": "confined-body-nucleon.md",
+  "provenance": "authored"
+}

@@ -2,23 +2,19 @@
 
 The hypothesis $|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)$,
 uniform boundedness of per-level binding across the :refterm[brane]{#meqou-annexes:brane} tower,
-is the named conjecture
-[uniform per-level binding bound](#conj:jet-tower-uniform-delta-max).
-This proposition therefore
-**reduces the convergence question to a single boundedness
-statement**: once $\Delta^{(n)}$ is shown to be bounded (uniformly
-or with growth slower than $\hbar_q^{-2n}$), the tail decays as a
-geometric series.
+holds when the generator values at level $n$ are $z^{n-1}V_i$: then
+[$\Delta^{(n)}$ decays geometrically](#prop:jet-tower-uniform-delta-max), provided the
+level-one values and their products are below $1$.
+That the values of the tower are these is a choice. For any other choice the
+convergence still needs only one statement: that $\Delta^{(n)}$ is bounded, or grows
+more slowly than $\hbar_q^{-2n}$.
 
 Empirically, the per-level terms for $\mathrm{D}$,
 $\mathrm{T}$, $\mathrm{^{3}He}$ satisfy
 $|\hbar_q^{2n} \Delta^{(n)}| \leq |\hbar_q^{2(n-1)} \Delta^{(n-1)}|
 \cdot \hbar_q^2$ to three significant figures, and the
-uniform bound holds numerically for D, T, ${}^{3}$He across $n = 1, \dots, 7$ — consistent
-with $\Delta^{(n)}$ being bounded (in fact roughly constant).
-Promoting that observation to a theorem closes the open
-subconjecture
-[uniform per-level binding bound](#conj:jet-tower-uniform-delta-max).
+computed values of $|\Delta^{(n)}|$ for D, T, ${}^{3}$He decrease across $n = 1, \dots, 7$,
+as the proposition says they must.
 
 **Engineering consequence**
 

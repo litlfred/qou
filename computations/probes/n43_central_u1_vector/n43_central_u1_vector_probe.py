@@ -7,7 +7,7 @@ Claims U1-U5 are tested exactly; each result records holds / fails.
 import json
 from pathlib import Path
 import sympy as sp
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 r = sp.symbols('r', positive=True)   # r = q^{1/2}
 q = r**2
@@ -124,6 +124,6 @@ res["verdict"] = ("The corpus has the right shape of vector carrier (central gl(
                   "q^(1/2) per crossing = writhe phase, excluded by F3. A vector half needs an added "
                   "field with its own coupling and radial profile. Scope (a).")
 print(json.dumps(res, indent=1))
-(H / "n43-central-u1-vector.witness.json").write_text(json.dumps(q0_stamped(
+(H / "n43-central-u1-vector.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(
     {"description": "N43 central U(1) vector carrier: exact sympy over Q(q^1/2); preregistered claims U1-U5",
-     **res}, 'proton'), indent=1) + "\n")
+     **res}, 'proton'), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1) + "\n")

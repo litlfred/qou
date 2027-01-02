@@ -56,5 +56,7 @@ out["conclusion"] = ("rank-one parts of the nucleon operators are level-independ
                      "mu_p/mu_n and g_A equal probe A at n = 4, 5" if allok else "identity fails; see mismatches")
 out["q0Anchor"] = "independent"
 out["q0AnchorReason"] = "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False)
 atomic_write_json("tower-moment.witness.json", out, indent=1, ensure_ascii=True)
 sys.exit(0 if allok else 1)

@@ -116,19 +116,38 @@ def closed_form_C(n):
 # ── Kerov / Plancherel-moment route to C(n) (the "proof from Identity I" the
 #    file's docstring points to — now a concrete, exact analytic derivation,
 #    cross-checked against the Taylor extraction below) ─────────────────────────
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _prod(xs) -> int:
+    r = 1
+    for x in xs:
+        r *= x
+    return r
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
 def _dim_exact(lam):
-    from math import factorial, prod
-    return Fraction(factorial(sum(lam)), prod(hooks(lam)))
+    return Fraction(_factorial(sum(lam)), _prod(hooks(lam)))
 
 
 def plancherel_hooksq_mean(n):
     """M(n) = Σ_{λ⊢n} (dim(λ)²/n!) · Σ_{c∈λ} h_c²  (Identity I; = n(3n−1)/2). Exact."""
-    from math import factorial
     tot = Fraction(0)
     for lam in partitions(n):
         d = _dim_exact(lam)
         tot += d * d * Fraction(sum(h * h for h in hooks(lam)))
-    return tot / Fraction(factorial(n))
+    return tot / Fraction(_factorial(n))
 
 
 def C_from_moment(n):
@@ -185,7 +204,7 @@ def _scompose(E, T, K):                # E(T(u)), T[0]=0
 
 def exact_ladder(n, K):
     """Return [c_2(n), c_4(n), …, c_{2K}(n)] as EXACT Fractions (no extraction)."""
-    from math import factorial as fct
+    fct = _factorial
     sinhc = [Fraction(1, fct(2 * m + 1)) for m in range(K + 1)]
     b = _slog(sinhc, K)                                  # b_j (t = η²)
     E = [Fraction(0)] * (K + 1)                          # 1 − Z(n) in t = η²
@@ -275,10 +294,9 @@ def analyze(label, k, vals, ns):
         if coeffs is not None:
             held = ns[degree + 1:]
             held_ok = all(poly_eval(coeffs, n) == fracs[n] for n in held)
-            from math import gcd
             L = 1
             for c in coeffs:
-                L = L * c.denominator // gcd(L, c.denominator)
+                L = L * c.denominator // _gcd(L, c.denominator)
             ic = [int(c * L) for c in coeffs]
             closed = {"denominator": L, "int_coeffs_low_to_high": ic,
                       "held_out_n": held, "held_out_validated": bool(held_ok)}

@@ -13,4 +13,4 @@ $$
 
 **Where S0 and S1 enter.** One $q$ for $V$ and $W$ is the [coherence](#meqou-foundations:def:coherent-strands) in axiom **S0**. The charges $-2m$ and $3m$ are those of **S1**. The line can absorb a sixth root of unity because these charges are $\pm 2$ and $3$ modulo $6$ when $m$ is prime to $6$. That is a weaker condition than S1. For example $(x, y) = (2, 3)$ satisfies it, and $3x + 2y = 12$ is not zero.
 
-**One scale.** Item 5 is not a consequence of the axioms. It is the one-scale part of the [one-channel premise](#meqou-annexes:rem:weak-mixing-angle-what-is-missing) for the weak mixing angle, written as one equation.
+**One scale.** Items 1 to 5 do not use the clause of axiom **S1** that binds $V$ and $W$ to $L$. With it, over a field, the two scales are equal, so by item 5 $\kappa^5 = q$, and $\kappa$ is no longer free. [Nothing else in the axioms gives this](#prop:strength-of-the-line). It is the one-scale part of the [one-channel premise](#meqou-annexes:rem:weak-mixing-angle-what-is-missing) for the weak mixing angle, written as one equation.
