@@ -4768,6 +4768,7 @@ import QOU.Electromagnetism.InducedLineStrength
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
+import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
