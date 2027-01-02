@@ -27,6 +27,8 @@ export default chapter({
         "gravity-spacetime-intro",
         "gravity-spacetime-chapter-thread",
         "lqg-entropy-qdim-partition-pole",
+        "lqg-entropy-qdim-partition-pole-proof",
+        "black-hole-seeds-little-red-dots",
         "sym2-adjoint-spin-two-gauge-not-lorentz",
       ],
     }),
@@ -34,6 +36,8 @@ export default chapter({
       title: "Routes to a gravitational coupling",
       label: "sec:gravitational-coupling-routes",
       blocks: [
+        "fibre-source-unconstrained",
+        "fibre-source-unconstrained-proof",
         "gravitational-coupling-conjecture",
         "gravitational-coupling-routes",
         "gabriels-horn-differential-redshift",

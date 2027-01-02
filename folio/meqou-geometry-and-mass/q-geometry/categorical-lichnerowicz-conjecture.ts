@@ -15,6 +15,7 @@ export default conjecture({
     "prop:podles-spinor-curvature-trace",
     "prop:reeb-clifford-weitzenbock",
     "meqou-foundations:def:categorical-module-connection",
+    "prop:suq2-left-laplacian",
   ],
   cites: ["lichnerowicz1963", "mesland-rennie2024"],
   tracking: ["qou-vr0o"],
