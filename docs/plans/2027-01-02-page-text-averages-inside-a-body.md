@@ -25,9 +25,9 @@ Two words are avoided. *Confined* and *level* already have a meaning by energy i
 
 > **Proposition (Averages inside a body).** *Let $\mathbf{C}$ be an $R$-linear braided monoidal category over a commutative ring $R$, with $R$-bilinear tensor product.*
 >
-> 1. *Inside. Let $P = P^2$ be a projection of an object $B$, let $T \colon B \to B$, and suppose $P T P = c\,P$ with $c \in R$. Then $\tau(PT) = c\,\tau(P)$ for every trace $\tau$ on $\mathrm{End}(B)$. So where $\tau(P)$ is a unit, $c$ is the trace average $\tau(PT)/\tau(P)$, the same for all such traces. If the multiples of $P$ are the only maps of the form $P T P$, every $T$ has such a $c$.*
+> 1. *Inside. Let $P = P^2$ be a projection of an object $B$, let $T \colon B \to B$, and suppose $P T P = c\,P$ with $c \in R$. Then $\tau(PT) = c\,\tau(P)$ for every trace $\tau$ on $\mathrm{End}(B)$, that is, every $R$-linear $\tau \colon \mathrm{End}(B) \to R$ with $\tau(fg) = \tau(gf)$. So where $\tau(P)$ is a unit, $c$ is the trace average $\tau(PT)/\tau(P)$, the same for all such traces. If the multiples of $P$ are the only maps of the form $P T P$, every $T$ has such a $c$.*
 > 2. *Over and under. Let $u \colon \emptystrand \to B$ and $v \colon B \to \emptystrand$ with $v u = \mathrm{id}$, and put $P = u v$. Then $P$ is a projection, and $P T P = u\,(v T u)\,v$ for every $T$. For every object $X$, the crossing of $B$ over $X$ and the crossing of $B$ under $X$ agree after $P$.*
-> 3. *All joinings. Let $Y$ be a [Hecke strand](#def:hecke-strand) with $\beta_{Y,Y} = r\,g$ and parameter $q$, and let $[1]_q, \dots, [k]_q$ be units. For a permutation $w$ of $k$ strands let $g_w$ be the product of the crossings $g_i$ along a shortest word for $w$. Then*
+> 3. *All joinings. Let $Y$ be a [Hecke strand](#def:hecke-strand) with $\beta_{Y,Y} = r\,g$, where $r$ and $q$ are units, let $k \ge 1$, and let $[1]_q, \dots, [k]_q$ be units. For a permutation $w$ of $k$ strands let $g_w$ be the product of the crossings $g_i$ along a shortest word for $w$. Then*
 > $$
 >   \sum_{w \in \mathfrak S_k} (-q)^{-\ell(w)}\, g_w \;=\; q^{-k(k-1)/2}\,[k]_q!\; p_k ,
 > $$
@@ -42,7 +42,7 @@ Two words are avoided. *Confined* and *level* already have a meaning by energy i
 >
 > *Item 4.* Compute $S g_i e$ in two ways. It is $-q^{-1} S e$ by item 3, and $q\,S e$ by assumption. So $(q + q^{-1})\,S e = 0$, and $[2]_q$ is a unit. $\square$
 
-> **In words.** Adding up all ways to join the strands, each with its weight, is the same as keeping only the part in which every crossing is a number. For a strand of degree $k$ with trivial determinant this part is a copy of the empty strand, and then it no longer matters whether it passes over or under.
+> **In words.** Adding up all ways to join the strands, each with its weight, is, up to a number, the projection on the part in which every crossing is the number $-q^{-1}$. For a strand of degree $k$ with trivial determinant this part is a copy of the empty strand, and then it no longer matters whether it passes over or under.
 >
 > The sum in item 3 is the quantum antisymmetriser of Jimbo \cite{jimbo1986} and Woronowicz \cite{woronowicz1989}.
 
@@ -55,15 +55,15 @@ Two words are avoided. *Confined* and *level* already have a meaning by energy i
 **Place:** chapter "Knots, particles and confinement", after the remark that the colour factor does not see the nucleon (`colour-factor-nucleon-blind-remark`).
 **Before:** nothing. **After:**
 
-> **Remark (Which averages are automatic for a nucleon).** The [proposition on averages inside a body](#prop:averages-inside-a-body) applies to the colour of a nucleon and not to its flavour label.
+> **Remark (Which averages are automatic for a nucleon).** Assume that colour and flavour label are separate strands, and that the flavour strand $F$ is a [Hecke strand](#def:hecke-strand) of degree two with trivial determinant, with braiding $\beta = r\,g$ and parameter $q$. Spin, place and charge are left out. Then item 2 of the [proposition on averages inside a body](#prop:averages-inside-a-body) applies to the colour of a nucleon and not to its flavour label.
 >
-> *Colour.* Colour is a strand of degree three with trivial determinant, and the three quarks are in its antisymmetric part. That part is a copy of the empty strand. So for colour every process inside the nucleon is a number, and the nucleon passes over and under everything alike.
+> *Colour.* Colour is a strand of degree three with trivial determinant, and the three quarks are in its antisymmetric part. That part is a copy of the empty strand. So for colour the nucleon passes over and under everything alike. If the endomorphisms of the empty strand are numbers, every process inside the nucleon is a number for colour.
 >
-> *Flavour label.* The label of a nucleon is a copy of the flavour strand $F$, with the two states proton and neutron. It is not a copy of the empty strand. When $F$ crosses itself with $(g - q)(g + q^{-1}) = 0$, passing over and passing under differ by $q - q^{-1}$. Here the mean of the two is a third map and not either of them, unless $q - q^{-1}$ acts as zero. Three flavour strands also contain $F$ twice, so an average over the inside needs a choice between these two copies.
+> *Flavour label.* The label of a nucleon is a copy of $F$, with the two states proton and neutron. It is not a copy of the empty strand. Two such labels pass over each other by $r\,g$ and under each other by $r^{-1} g^{-1}$. These agree only if $r^2 g^2 = 1$. Since $g$ takes both values $q$ and $-q^{-1}$ on two labels, this means $r^2 q^2 = r^2 q^{-2} = 1$, which is possible only if $q^4 = 1$. Otherwise the two differ, and their mean is neither of them. Three flavour strands also contain $F$ twice, so an average over the inside needs a choice between these two copies.
 >
-> *Larger nuclei.* The argument for colour applies again to a nucleus whose label is a copy of the empty strand. With spin left out the first example is a proton and a neutron in the antisymmetric state of the label, since $F$ has degree two with trivial determinant. With spin kept the deuteron is not an example, because its spin is one; two protons and two neutrons with total isospin and spin zero are.
+> *Larger nuclei.* The argument for colour applies again to a nucleus whose label is a copy of the empty strand. With spin left out the first example is a proton and a neutron in the antisymmetric state of the label. With spin kept the deuteron is not an example, because its spin is one. Two protons and two neutrons in the state of total isospin and spin zero are, with place left out.
 
-**What the remark assumes.** That colour and label are separate strands, and that $F$ crosses as in the flavour decision (card of 2027-01-01). Spin, place and charge are left out. The remark states no number and does not decide the letter between a proton and a neutron.
+**Where the assumptions come from.** The flavour strand is the one of the decision of 2027-01-01. The remark states no number and does not decide the letter between a proton and a neutron. It is an argument from the proposition and is not itself in Lean.
 
 ## For the owner
 
