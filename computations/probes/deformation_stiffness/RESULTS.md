@@ -127,7 +127,7 @@ median. (b) holds. (c) holds by construction, since C₂ and C₄ are bounded be
 **Reading.**
 - Three rows do not depend on the deformation energy of the binding at all: 3D Landé–Nordheim, Hartree–Thomas–Fermi–Scott Q_β and `c1bP` Q_α.
   The choice should not be listed on them.
-- The energy from the proof is not uniformly better or worse. In F, binding and Q_β improve most for Davies–Nix, and Q_α and the half-lives mostly get worse.
+- The energy from the proof is not uniformly better or worse. In F, binding and Q_β improve most for Davies–Nix, Q_α goes both ways, and every half-life median gets worse.
 - Several producers assert an improvement as a pass condition, such as a Davies–Nix Q_α median below 18 %. In C and F such assertions fail in every calculation
   except `c1bP` (and isobaric in C). They would have to be restated as reported numbers if the rows change.
 - `c1bP` runs on a copy of production from before the pairing at each nucleus's own mass number (2027-01-01). That copy was left as it is.
