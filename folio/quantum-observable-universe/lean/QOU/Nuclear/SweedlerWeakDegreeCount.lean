@@ -141,43 +141,37 @@ end DegreeLadderRing
 
 section DegreeLadder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Single-passage `ChargedCurrentW` amplitude factor `q · (q - q⁻¹) = q² - 1`. -/
-def singlePassageAmp (q : K) : K := q * (q - q⁻¹)
+/-- Single-passage `ChargedCurrentW` amplitude factor `q · (q - q⁻¹) = q² - 1`
+(with `q⁻¹ = Ring.inverse q`). -/
+noncomputable def singlePassageAmp (q : K) : K := q * (q - Ring.inverse q)
 
 /-- `r`-channel tree-level contraction amplitude `(singlePassageAmp q)^r` and rate `|M|²`. -/
-def multiChannelAmp (r : ℕ) (q : K) : K := singlePassageAmp q ^ r
-def multiChannelRate (r : ℕ) (q : K) : K := multiChannelAmp r q ^ 2
+noncomputable def multiChannelAmp (r : ℕ) (q : K) : K := singlePassageAmp q ^ r
+noncomputable def multiChannelRate (r : ℕ) (q : K) : K := multiChannelAmp r q ^ 2
 
-theorem singlePassageAmp_eq_R (q : K) : singlePassageAmp q = singlePassageAmpR q := by
-  rw [singlePassageAmp, singlePassageAmpR, Ring.inverse_eq_inv']
+theorem singlePassageAmp_eq_R (q : K) : singlePassageAmp q = singlePassageAmpR q := rfl
 
-theorem multiChannelAmp_eq_R (r : ℕ) (q : K) : multiChannelAmp r q = multiChannelAmpR r q := by
-  rw [multiChannelAmp, multiChannelAmpR, singlePassageAmp_eq_R]
+theorem multiChannelAmp_eq_R (r : ℕ) (q : K) : multiChannelAmp r q = multiChannelAmpR r q := rfl
 
-theorem multiChannelRate_eq_R (r : ℕ) (q : K) : multiChannelRate r q = multiChannelRateR r q := by
-  rw [multiChannelRate, multiChannelRateR, multiChannelAmp_eq_R]
+theorem multiChannelRate_eq_R (r : ℕ) (q : K) : multiChannelRate r q = multiChannelRateR r q := rfl
 
-theorem singlePassageAmp_eq (q : K) (hq : q ≠ 0) :
-    singlePassageAmp q = q ^ 2 - 1 := by
-  unfold singlePassageAmp
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-1) * (mul_inv_cancel₀ hq)
+theorem singlePassageAmp_eq (q : K) (hq : IsUnit q) :
+    singlePassageAmp q = q ^ 2 - 1 :=
+  singlePassageAmpR_eq q hq
 
 /-- **Exact `(q² - 1)` degree table across `r = 1, 2, 4` independent Sweedler channels:**
 - `r = 1` (single passage): amplitude `(q² - 1)`, squared rate `(q² - 1)²`;
 - `r = 2` (2-vertex `W` exchange): amplitude `(q² - 1)²`, squared rate **`(q² - 1)⁴`**;
 - `r = 4` (4-hop contraction): amplitude `(q² - 1)⁴`, squared rate **`(q² - 1)⁸`**. -/
-theorem sweedler_weak_degree_ladder (q : K) (hq : q ≠ 0) :
+theorem sweedler_weak_degree_ladder (q : K) (hq : IsUnit q) :
     multiChannelRate 1 q = (q ^ 2 - 1) ^ 2 ∧
     multiChannelAmp 2 q = (q ^ 2 - 1) ^ 2 ∧
     multiChannelRate 2 q = (q ^ 2 - 1) ^ 4 ∧
     multiChannelAmp 4 q = (q ^ 2 - 1) ^ 4 ∧
-    multiChannelRate 4 q = (q ^ 2 - 1) ^ 8 := by
-  unfold multiChannelRate multiChannelAmp
-  rw [singlePassageAmp_eq q hq]
-  exact ⟨by ring, rfl, by ring, rfl, by ring⟩
+    multiChannelRate 4 q = (q ^ 2 - 1) ^ 8 :=
+  sweedler_weak_degree_ladderR q hq
 
 end DegreeLadder
 
