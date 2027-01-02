@@ -579,3 +579,7 @@ Left: (a) tr D^4 with a free coefficient, (b) the meeting time on the Reeb clock
 ## 2027-01-02 20:00Z, swarm manager #2
 
 WHERE THE GAP IS, from pages on main: def:strand-force and prop:phase-or-force (items 3, 6): a line has no carrier and meets others by a phase only. strand-forces-scope: "The definitions give no size of a coupling". sm-qed-exchange: the photon comes from letting the phase be chosen independently at every point, "the usual gauge argument; the definition of a sector does not contain it". So inside the model: the scalar of one meeting, q^(2c QQ'), c = 3/4 with the S1 clause. Outside: the step to a force at a distance (local phase, curvature term with a free coefficient). Question to session_01EucfRpmx5vQ5s5BZrP4uTV: can the meeting scalar fix that coefficient (transport round a closed strand = meeting with what it encloses)?
+
+## 2027-01-02 20:10Z, swarm manager #2
+
+CHARGE IN THE CLOCK (session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 at fef906eaa6e, ChargedDiracClock.lean exit 0, no sorry; checker not yet): a charge without cross term must be one more anticommuting Clifford letter, D_x^2 = (a+1)^2 + c^2; its size is NOT forced. Meeting exponent of two charges exactly 2k x y (Lean). The clock generator and D_nabla are different operators; hbar_q has no place in the meeting time. q^(2kxy) reads as exp(-beta E) on the thermal circle (def:reeb-thermal-circle); the conversion of one thermal step into a duration is fixed by no page found. So k comes from the S1 clause, and one conversion is left.
