@@ -47,6 +47,19 @@ export default chapter({
       ],
     }),
 
+    // ── D_q-modules on Bun_G ─────────────────────────────────────────
+    section({
+      title: "$\\mathcal{D}_q$-modules on $\\mathrm{Bun}_G$",
+      label: "sec:dq-modules-bun-g",
+      blocks: [
+        "dq-modules-intro",
+        "dq-module-bun-g",
+        "dq-module-support",
+        "dq-module-support-proof",
+        "dq-module-consequences",
+      ],
+    }),
+
     // ── q-Hecke correspondences ──────────────────────────────────────
     section({
       title: "$q$-Hecke correspondences",
