@@ -46,4 +46,26 @@ theorem kappa_of_closure_factor (T g gA κ : R) (hg : T * (T - 1) * g = T ^ 2 + 
     (T ^ 2 - 1) * κ = T ^ 2 + 1 := by
   linear_combination (T ^ 2 - 1) * h - (T - 1) * T * hc + hg
 
+/-- **One element for two channels.** On the nucleon every (adjoint, adjoint) current is a multiple of
+one operator (`prop:nucleon-q-tensor-element`), so the magnetic and the axial element per unit of
+charge are the one-strand value less their own two-strand strengths. They are equal exactly when the
+two strengths are equal. -/
+theorem shared_iff_equal_strength (T g GM GA κM κA : R) (hT : ∀ c : R, T * c = 0 → c = 0)
+    (hM : T * GM = T * g - κM) (hA : T * GA = T * g - κA) : GM = GA ↔ κM = κA := by
+  constructor
+  · rintro rfl; linear_combination hM - hA
+  · intro hk
+    apply sub_eq_zero.1
+    apply hT
+    rw [hk] at hM
+    linear_combination hM - hA
+
+/-- **The constant `5/3` away from `q² = 1`.** If the coupling per unit of charge is the constant `5/3`
+at every `q`, the two-strand strength is `3 (T - 1) κ = -(2T + 1)(T - 3)`: zero at `T = 3`
+(that is `q² = 1`) and nonzero otherwise when `2T + 1` and `T - 3` are not zero divisors. -/
+theorem kappa_of_constant_five_thirds (T g G κ : R) (hg : T * (T - 1) * g = T ^ 2 + 1)
+    (hG : 3 * G = 5) (h : T * G = T * g - κ) :
+    3 * (T - 1) * κ = -((2 * T + 1) * (T - 3)) := by
+  linear_combination 3 * (T - 1) * h + 3 * hg - T * (T - 1) * hG
+
 end QOU.StandardModel.AxialTwoStrandCurrent
