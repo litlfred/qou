@@ -8,7 +8,7 @@ The section "Derived Light-Atom Normal Forms" of *Nuclear Interactions and Bindi
 
 | Page | Where it goes | Why |
 |---|---|---|
-| `rem:helium-hopf-diagram` | *Molecular Braids*, directly before the computed energy of helium; shortened | it is about electrons, not about nuclei; the page on noble gases uses it |
+| `rem:helium-hopf-diagram` | *Molecular Construction from Nucleon Braids*, directly before the computed energy of helium; shortened | it is about electrons, not about nuclei; the page on noble gases uses it |
 | `ex:hydrogen-derived-nf` with two tables | Recycle Bin | see below. The weights of the trace, the one formula another page linked to, stand in `prop:h3-markov-wenzl-weights` |
 | `ex:helium4-derived-nf`, `ex:li6-derived-nf` with its table, `ex:o16-derived-nf` | Recycle Bin | no result uses them; see below |
 | section opening | Recycle Bin | |
