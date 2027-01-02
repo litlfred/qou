@@ -22,9 +22,9 @@ Known physics (textbook, not derived here): α = (Z₀/2)/(h/e²), the impedance
 
 1. **Z₀ and h/e² in the network of the line (by hand).** The electric cost of an edge in time is a = 1/(2ε), and the magnetic cost of a face in space is a_s = μ/2 (units ħ = 1, one charge = 1). Then Z₀ = √(μ/ε) = 2√(a·a_s), h/e² = 2π, and (Z₀/2)/(h/e²) = √(a·a_s)/2π exactly. That is the α of the network note. Z₀ depends on neither the edge length nor the tick, like a resistance per square. With the page's objects: α = f·c·ln q/(2π·v), where v is the speed in edges per tick.
 2. **Parallel wires (Lean, every n).** The wires q^{n+1−2i} add to [n]. The shares obey 1/(q[n][n+1]) = p₁(n)·p_{n+1}(n+1) = p₁(n) − p₁(n+1). The end response of the chain of n curves is exactly 1 − p₁(n+1): the share of all wires but the strongest among n + 1 parallel wires.
-3. **The chain as a circuit (script; invariant in Lean).** V + t·Vᵀ is a ladder with directed conductances. Rescaling the potentials by q^{−i} turns it into an ordinary reciprocal ladder, and the self responses agree. The transfer responses do not: (A⁻¹)ᵢⱼ/(A⁻¹)ⱼᵢ = q^{2(i−j)}. That needs a non-reciprocal element, a gyrator, which is a Hall element; an ordinary resistor network cannot give it. On a loop, the product of the ratios cannot be rescaled away (`loop_ratio_invariant`).
-4. **A sheet between two vacua (Lean).** An ordinary sheet of conductance 2a/Z₀ reflects −a/(1+a). A Hall sheet of Hall conductance 2a/Z₀ turns the field by θ with tan θ = a, the same for every polarization.
-5. **The forms of 1 and 2 never agree as functions of q.** As q → 1 the first goes to 0 and the second to 1/90. Under q → 1/q the first changes sign and the second does not. At one q they agree only if f is chosen for it. With f, c and v rational and q algebraic, they never agree (Gelfond–Schneider).
+3. **The chain as a circuit (script; invariant in Lean).** V + t·Vᵀ is a ladder with directed conductances. Rescaling the potentials by q^{−i} turns it into an ordinary reciprocal ladder, and the self responses agree. So the end response, and with it 1/(q[9][10]), is the same in an ordinary reciprocal ladder and in plain parallel wires: **the Hall element plays no part in this number**. Only the transfer responses, (A⁻¹)ᵢⱼ/(A⁻¹)ⱼᵢ = q^{2(i−j)}, need a non-reciprocal element, a gyrator (a Hall element). On a loop, the product of the directed ratios cannot be rescaled away (`loop_ratio_invariant`). The divider and gyrator split is also in #23027 (§5), found independently.
+4. **A sheet between two vacua (Lean).** An ordinary sheet of conductance 2a/Z₀ reflects −a/(1+a). A Hall sheet of Hall conductance 2a/Z₀ turns the field by θ with |tan θ| = a, the same for every polarization; the sign (−a in the Lean) is the sense of the turn.
+5. **The forms of 1 and 2 are different functions of q.** As q → 1 the first goes to 0 and the second to 1/90. Under q → 1/q the first changes sign and the second does not. Setting them equal would be an extra condition on q; this work does not use it and does not solve it (owner ruling 2026-08-02: nothing derives q). With f, c and v rational and q algebraic, they are never equal (Gelfond–Schneider).
 
 ## 3. Item 1: Z₀ and h/e² in the objects of the page
 
@@ -36,7 +36,7 @@ Known physics (textbook, not derived here): α = (Z₀/2)/(h/e²), the impedance
 **The two resistances.**
 - Z₀ = √(μ/ε) = 2√(a·a_s). Here Δx and Δt cancel: Z₀ is the same for every edge length and tick. This is the 3 + 1 dimensional analogue of a resistance per square in two dimensions, where a square of any size has the same resistance.
 - h/e² = 2π: one unit of charge carried once round one full turn of phase.
-- So (Z₀/2)/(h/e²) = √(a·a_s)/2π. This is **exactly** the α of `2027-01-02-light-as-a-network-of-the-line.md` §3, and also e²/(4πεħc) (script). The identification is not circular: a comes from the Coulomb law of the page, and a_s from its speed.
+- So (Z₀/2)/(h/e²) = √(a·a_s)/2π. This is **exactly** the α of `2027-01-02-light-as-a-network-of-the-line.md` §3, and also e²/(4πεħc) (script). The identification is not circular: a comes from the Coulomb law of the page, and a_s from its speed. *Limit:* this holds for the costs as they enter, that is for real currents or at long distance. For whole charges the network note (its §3) has corrections to the costs, so "exactly" belongs to the costs and not to the strength measured far away.
 
 **In the page's objects.** With a = f·c·ln q (f inverse turns per face, as in the page's §9) and a_s = a/v² (v edges per tick):
 - Z₀e²/ħ = 2f·c·ln q/v, and α = f·c·ln q/(2π·v).
@@ -66,8 +66,8 @@ So, over a field with the brackets nonzero and for every n: 1/(q[n][n+1]) = p₁
 
 **Directed conductances.**
 - The chain's transfer responses are not reciprocal: (A⁻¹)ᵢⱼ/(A⁻¹)ⱼᵢ = q^{2(i−j)} (script, n ≤ 9). An ordinary resistor network is reciprocal (its matrix is symmetric), so it cannot give this. The rescaling of the previous paragraph changes the transfer responses and is not a passive element.
-- Split each link into symmetric and antisymmetric parts: a resistor of conductance (1 + q²)/2 and a gyrator of strength (q² − 1)/2. A gyrator is the two-port form of a Hall element; a circulator is a three-port built from gyrators. So the chain law is a resistor ladder plus a Hall element on every link.
-- The self responses of A are those of the reciprocal ladder with conductance q = √(1·t) between neighbours, the geometric mean of the two directed values, and not those of its symmetric part (1 + q²)/2 alone. So on a tree the gyrators act only through that mean, and the rescaling removes them. On a network with a loop, the product of the directed ratios round the loop cannot be changed by rescaling (`loop_ratio_invariant`). If it is not 1, no rescaling makes the network reciprocal (the criterion of Kolmogorov for reversible chains, cited, not proved here), and the Hall element is essential.
+- Split each link into symmetric and antisymmetric parts: a resistor of conductance (1 + q²)/2 and a gyrator of strength (q² − 1)/2. In this form there are no shunts at the inner nodes, because the inner rows of V + t·Vᵀ sum to 0; the symmetric part has shunts (1 + q²)/2 at the two ends only, and the gyrators are grounded two-ports. The shunts (q − 1)² and q² − q + 1 belong to the rescaled ladder. A gyrator is the two-port form of a Hall element; a circulator is a three-port built from gyrators. This split is also in #23027 §5.1, found independently; there the gyrator is shown to vanish at q = 1 while the step stays 1/90.
+- The self responses of A are those of the reciprocal ladder with conductance q = √(1·t) between neighbours, the geometric mean of the two directed values, and not those of its symmetric part (1 + q²)/2 alone. So on a tree the gyrators act only through that mean, and the rescaling removes them. On a network with a loop, the product of the directed ratios round the loop cannot be changed by rescaling (`loop_ratio_invariant`). If it is not 1, no rescaling makes the network reciprocal: a symmetric matrix has all ratios 1, so its product is 1, and the Lean says rescaling does not change the product. The converse, that a product 1 round every loop lets a rescaling make the network reciprocal, is the criterion of Kolmogorov for reversible chains (cited, not proved here).
 - This fits `where-a-length-enters` §12: the book's gyrator is the antisymmetric part of a cap on two states, and `L` alone has none (`no_gyrator_of_one_state`).
 
 ## 5. Item 3: a sheet between two vacua
@@ -83,10 +83,11 @@ Normal incidence, the same vacuum on both sides, sheet conductance g in units 1/
 
 Form 1: α₁ = f·c·ln q/(2π·v). Form 2: α₂ = 1/(q[9][10]), or q^{1/5}/([9][10]) at the scale of Z (see #23017 §3(g)).
 - *Never equal as functions of q, for constant f, c, v* (script). As q → 1, α₁ → 0 and α₂ → 1/90. Under q → 1/q, α₁ changes sign and α₂ becomes q²·α₂. The first is a logarithm of q over 2π; the second is a Laurent polynomial of q inverted and has no π.
-- *At one q they agree only by a choice:* f = 2πv/(c·ln q·q[9][10]). Choosing f so is choosing by the target, and is not done here.
-- *With f, c and v rational and q algebraic, q ≠ 1, they never agree* (cited). α₂ is algebraic. If ln q/π were an algebraic β, then q = e^{πβ} = (−1)^{−iβ} with −iβ algebraic and not rational, and Gelfond–Schneider (1934) makes q transcendental. So α₁ is transcendental. Whether the book's q is algebraic is not known here, and nothing here derives q.
-- *Structure.* Form 1 is a geometric mean of two costs: it is symmetric under exchanging the time cost and the space cost at v = 1, a reciprocal and self-dual circuit. Form 2 is a share of discrete parallel wires, and as a network law it comes from a non-reciprocal chain. So one circuit is reciprocal and the other is not.
-- So the circuit does not join the two forms. It replaces "a force with 4π" by "a ratio of two resistances" in the network form, and there the 4π is exactly Z₀/2 over h/e². In the chain form it gives parallel wires and a Hall element, and no Z₀.
+- *Setting them equal is an extra condition.* For fixed f, c and v, equality of the two forms would be a condition on q. This work does not use it and does not solve it: the owner ruled on 2026-08-02 that nothing derives q. Equally, choosing f so that they agree at a given q would be choosing by the target, and is not done.
+- *With f, c and v rational and q algebraic, q ≠ 1, they are never equal* (cited). α₂ is algebraic. If ln q/π were an algebraic β, then q = e^{πβ} = (−1)^{−iβ} with −iβ algebraic and not rational, and Gelfond–Schneider (1934) makes q transcendental. So α₁ is transcendental. Whether the book's q is algebraic is not known here, and nothing here derives q.
+- *Structure.* Form 1 is a geometric mean of two costs, symmetric under exchanging the time cost and the space cost for every v. It is not self-dual: electric–magnetic duality sends the strength α to 1/(4α), and only α = 1/2 is fixed (`where-a-length-enters` §13). Form 2 is a share of discrete parallel wires; as shown in §4 its number is the same in a reciprocal ladder, so the non-reciprocal part of the chain does not enter it.
+- So the circuit does not join the two forms. It replaces "a force with 4π" by "a ratio of two resistances" in the network form, and there the 4π is exactly Z₀/2 over h/e². In the chain form it gives parallel wires, or an ordinary reciprocal ladder, and no Z₀.
+- *What the circuit gives for the gap, in one sentence:* the missing statement is now "the number of the chain is the ratio of half the impedance of the vacuum to one quantum of resistance". It has no length and no 4π, but it is still a statement that no page makes.
 
 ## 7. Verdicts
 
@@ -97,11 +98,11 @@ Form 1: α₁ = f·c·ln q/(2π·v). Form 2: α₂ = 1/(q[9][10]), or q^{1/5}/([
 | parallel-wire shares and 1/(q[n][n+1]), every n | proved |
 | chain end response = 1 − p₁(n+1) | proved |
 | chain = reciprocal ladder after rescaling; transfer ratio q^{2(i−j)} | script, n ≤ 9 |
-| non-reciprocal part is a gyrator (Hall element) on each link | by hand |
+| non-reciprocal part is a gyrator (Hall element) on each link; it does not enter the end response | by hand; also #23027 |
 | loop product of directed ratios is invariant | proved |
-| sheet reflection −a/(1+a); Hall angle tan θ = a | proved |
-| forms 1 and 2 never agree as functions of q | script |
-| with rational f, c, v and algebraic q they never agree | cited (Gelfond–Schneider) |
+| sheet reflection −a/(1+a); Hall angle \|tan θ\| = a, sign = sense of the turn | proved |
+| forms 1 and 2 are different functions of q; equating them would be an extra condition on q, not used | script |
+| with rational f, c, v and algebraic q they are never equal | cited (Gelfond–Schneider) |
 
 ## 8. Files
 
