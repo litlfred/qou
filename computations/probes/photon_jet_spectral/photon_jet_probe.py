@@ -5,6 +5,13 @@ Tests pre-registered predictions P1-P7 in H_3(q) over Q(q), exact sympy arithmet
 (no floats). Photon = def:photon, gamma = 1 + f0*s0 + f1*s1 + f01*s0*s1^{-1}.
 Markov trace: Ocneanu, convention D z = q^3/(q^2+1). Writes a witness JSON.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, itertools, sys
 from pathlib import Path
 import sympy as sp
@@ -143,5 +150,5 @@ res['P7_h_preimages'] = [str(s) for s in sol]
 res['P7_zD_at_minus_qinv_minus_zD'] = str(sp.factor(zD.subs(q, -1/q) - zD))
 
 out = Path(__file__).with_name('photon-jet-probe.witness.json')
-out.write_text(json.dumps({'description': 'photon jet / hearing-the-shape exact probe, H_3(q), convention D', 'q0Anchor': 'independent', 'q0AnchorReason': 'symbolic in q over Q(q) or at rational q; never reads the substrate q0', 'exact': True, 'results': res}, indent=1, ensure_ascii=False))
+out.write_text(json.dumps(_WB.stamp_staleness_metadata({'description': 'photon jet / hearing-the-shape exact probe, H_3(q), convention D', 'q0Anchor': 'independent', 'q0AnchorReason': 'symbolic in q over Q(q) or at rational q; never reads the substrate q0', 'exact': True, 'results': res}, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False))
 for k, val in res.items(): print(k, ':', val)

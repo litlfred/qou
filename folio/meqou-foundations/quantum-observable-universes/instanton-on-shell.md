@@ -4,10 +4,6 @@ $$
   \lVert F_\nabla \rVert^2 = c_2(A) + 2\lVert F_\nabla^- \rVert^2.
 $$
 
-The instanton condition forces $F_\nabla^- = 0$, reducing the gauge sector to the topological term $\mathcal{D}_\nabla^{2} = c_2(A)$. The :refterm[categorical Lagrangian]{#categorical-lagrangian} simplifies on-shell to
+The instanton condition forces $F_\nabla^- = 0$, so the Yang--Mills functional $\lVert F_\nabla \rVert^2$ takes its topological value $c_2(A)$. This functional is a quantity of its own, outside the [canonical action](#prop:qou-canonical-action). The :refterm[categorical Lagrangian]{#categorical-lagrangian} is not changed by it: its summand $\mathcal{D}_\nabla^2$ is not $\lVert F_\nabla \rVert^2$, since the traced square is linear in the curvature.
 
-$$
-  \mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\nabla\psi.
-$$
-
-There are no dynamical gauge degrees of freedom beyond topology, so the dynamics lies in the matter equation $\mathcal{D}_\nabla\psi = 0$. The background topology determines the wavefront and the Green's function of $\mathcal{D}_\nabla$.
+On an instanton the Yang--Mills functional carries no information beyond the topological class. Whether the gauge field has further degrees of freedom is not decided here, because the functional is not part of the canonical action. On a fixed instanton background, a state that is stationary under variations of $\psi^*$ satisfies the matter equation $\mathcal{D}_\nabla\psi = 0$, and the background determines the wavefront and the Green's function of $\mathcal{D}_\nabla$.
