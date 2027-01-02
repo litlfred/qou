@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:44:57Z",
- "generatedBy": "preview-index.yml run 53224700089",
+ "generatedAt": "2027-01-02T00:47:41Z",
+ "generatedBy": "preview-index.yml run 53224907588",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -69,9 +69,9 @@
    "title": "Braids, operators and particles as ribbons on tetrahedra",
    "stage": "draft",
    "labels": [],
-   "head": "d80ce5cf559f6dd7b5ef3bfaa7782a1756e296b1",
+   "head": "113554165a54985536543e1cf5aeaa275c64c4cc",
    "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-02T00:41:32Z",
+   "updatedAt": "2027-01-02T00:46:33Z",
    "createdAt": "2027-01-01T22:29:57Z",
    "author": "litlfred",
    "thread": {
@@ -1404,24 +1404,6 @@
    "branch": "claude/rev-excess-off-triangular-2026-12-19",
    "updatedAt": "2026-12-27T11:26:41Z",
    "createdAt": "2026-12-26T13:05:58Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20549,
-   "title": "Saddle audit: classify 18 non-saddle hits, clear the red paper gate",
-   "stage": "ready",
-   "labels": [],
-   "head": "d46003c07f4d5e10381d28188be52c562265d88f",
-   "branch": "claude/saddle-compute-exclusions-2026-12-27",
-   "updatedAt": "2026-12-27T10:57:30Z",
-   "createdAt": "2026-12-27T10:57:30Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
