@@ -19,7 +19,7 @@ S = E(g₁ ⋯ g_n) · h(time-ordered product), with E the expectation of a clas
 forms is positive. J then takes values in L²(h) ⊗ L²(E), not in L²(h). That field does not cluster, since the quantum part never decays.
 To have it in L²(h) itself, E must be a character, and then space plays no role.
 
-The owner's card of 2027-01-01 18:37Z kept this block a conjecture. Changing it needs a new tap. The rulings of
+The owner's card of 2027-01-01 18:37Z kept this block a conjecture. The owner's card of 2027-01-02 15:28Z changed that ("Open it, all changes"). The rulings of
 2026-12-13 and 2026-12-27 on row N64 rest its reflection on each space axis on this conjecture. **Nothing here supplies that input**: the
 reflection proved is that of thermal time.
 
