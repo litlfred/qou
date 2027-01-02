@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:44:24Z",
- "generatedBy": "preview-index.yml run 53299014889",
+ "generatedAt": "2027-01-02T12:47:29Z",
+ "generatedBy": "preview-index.yml run 53299250515",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22873,
+   "title": "Production counts the deformation energy as the proved cost (quadrupole and hexadecapole)",
+   "stage": "ready",
+   "labels": [],
+   "head": "933181ec53d3b20fb1d81e4a7c85a522fed371ff",
+   "branch": "claude/deformation-cost-sign-2027-01-02",
+   "updatedAt": "2027-01-02T12:44:39Z",
+   "createdAt": "2027-01-02T12:44:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
   {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
