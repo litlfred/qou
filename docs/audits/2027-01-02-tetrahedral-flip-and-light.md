@@ -18,7 +18,7 @@ The rules were committed in c0953844187.
 
 ## 2. Answer
 
-1. **Light as curvature squared, one weight on each face, does not allow the tetrahedral flip.** This holds for every choice of weights, in every dimension from three on, also when the weights depend on `q`.
+1. **Light as curvature squared, one weight on each face, does not allow the tetrahedral flip.** This holds for all positive weights, in every dimension from three on, also when the weights depend on `q`. For general weights it fails as soon as two of the new faces have non-zero weights with a non-zero sum (in a domain with `2 ≠ 0`). The exception is light of strength zero inside: all but one new face with weight zero, and the old inner face too.
 2. **It does allow the other move, one new corner inside a cell,** exactly when the weights of the new faces are products (for positive weights). An overall factor passes through, so no strength is fixed.
 3. **The 6j network allows the flip because it has light of strength zero.** A published result says it: three-dimensional SU(2) gauge theory is the 6j network *with one more term*, and that term breaks the invariance. The strength sits in that term and is put in by hand.
 4. **The flip gives `[n][n+1]` if the outer triangle has the vacuum colour and the spokes have the colours `n-1` and `n`.** In general it gives `[a+1][b+1]`. So the last colour follows from the neighbours, each colour counts once by its own loop, and the neighbours 8 and 9 are still put in by hand.
@@ -42,15 +42,15 @@ Three dimensions have `1 → 4` and `2 → 3`; four have `1 → 5`, `2 → 4` an
 
 > `Σ_{i<j} u_i u_j L_ij² / Σ u`, where `L_ij` is the sum of the phases around `s i t j`.
 
-This contains the product of the phases of the edges `s i` and `t j`. These two edges have four different corners, so no triangle contains both, and no square of a curvature of one triangle gives this product. So `u_i u_j = 0` for all `i ≠ j` (in Lean: `2 (Σu) u_i u_j = 0` in any commutative ring). Nothing was used about the sign or the form of the weights.
+This contains the product of the phases of the edges `s i` and `t j`. These two edges have four different corners, so no triangle contains both, and no square of a curvature of one triangle gives this product. So `2 (Σu) u_i u_j = 0` for all `i ≠ j`, in any commutative ring (Lean). In a domain with `2 ≠ 0` and `Σu ≠ 0`, at most one `u_i` is not zero. Least action then makes that face flat, so nothing is left inside. For positive weights this never happens.
 
-**Why `3 → l` fails.** Two edges with a common corner lie in exactly one triangle. So the product of their phases occurs in one square only, and the squares of the curvatures of different triangles are linearly independent. The weight of an inner face cannot be moved to other faces.
+**Why `3 → l` fails.** Two edges with a common corner lie in exactly one triangle. So the product of their phases occurs in one square only, and the squares of the curvatures of different triangles are linearly independent. The weight of an inner face cannot be moved to other faces: it must be zero.
 
 **Why `1 → l` works.** With `u_ij = c_i c_j` on the face of the new corner and the old edge `i j`, and `C = Σ c`, least action gives
 
 > `Σ_{i<j} c_i c_j (…)² = (1/C) Σ_{i<j<k} c_i c_j c_k F_ijk²`.
 
-Conversely, for `l ≥ 4` and positive weights, the product form is needed: the phases of two edges without a common corner must not meet, which is the balanced bridge `u_ik u_jl = u_il u_jk` (argument by hand). Both sides scale alike, so the strength stays free.
+Conversely, for `l ≥ 4` and positive weights, the product form is needed, by the checker's proof: let `G` be the inverse of the network of the `u`. The product of the phases of `i j` and `k m` has the coefficient `-2 u_ij u_km (G_ik + G_jm - G_im - G_jk)`, and no triangle contains both edges. So `G_ij = f_i + f_j` away from the diagonal, and on vectors with sum zero `G` is a diagonal matrix `d_i`. That is the star with the resistances `d_i`, whose full network has `u_ij = (1/d_i)(1/d_j)/Σ(1/d)`. Both sides scale alike, so the strength stays free.
 
 **As a circuit.** In three dimensions the curvature is a current through the faces, conserved in each tetrahedron, and the weight is a resistance. The move `1 → 4` is the star and its full network of six wires, the star-triangle move with one more lead. The flip would replace two nodes joined by a wire, with three leads each, by a triangle of nodes with two leads each. These have different answers at the six leads.
 
@@ -69,7 +69,7 @@ Conversely, for `l ≥ 4` and positive weights, the product form is needed: the 
 
 On `prop:quantum-six-j-identities` the sum is `Σ_x (-1)^x [x+1]` times three tetrahedra over three face weights, for `x` allowed by the three faces at the new edge. Its colours are given by the neighbours: from the largest difference to the smallest sum.
 
-**The case where the tetrahedra drop out.** Give the triangle `0 2 4` the vacuum colour. Then the three edges from `1` to it have one colour `a`, and the three from `3` one colour `b`. Each tetrahedron cancels one face weight, and the identity becomes
+**The case where the tetrahedra drop out.** Give the triangle `0 2 4` the vacuum colour. Then the three edges from `1` to it have one colour `a`, and the three from `3` one colour `b`. Each tetrahedron cancels one face weight, and the identity becomes (Lean: `vacuum_triangle`, where `[1], …, [a+b+1]` are units; `sum_even` needs no units)
 
 > `Σ_x (-1)^x [x+1] = (-1)^(a+b) [a+1][b+1]`, `x = |a-b|, |a-b|+2, …, a+b`.
 
@@ -77,7 +77,7 @@ On `prop:quantum-six-j-identities` the sum is `Σ_x (-1)^x [x+1]` times three te
 - So the unweighted sum of the `[2k]` is the flip with a vacuum triangle. **Gain:** each colour counts once because the flip gives each edge one loop `[x+1]`, and the sum stops by the triangle rule.
 - `[a+1][b+1] = [n][n+1]` holds only for the neighbours `n-1` and `n` (compare the highest power of `q` and the value at `q = 1`). For `[9][10]` the spokes have the colours 8 and 9.
 - **Still chosen:** the vacuum triangle, the two colours 8 and 9, and that they are neighbours. The factor `q` does not occur. The flip holds for every `a` and `b`, so it cannot select them.
-- **Not shown:** that this loop on an edge of colour `2k-1` is the same object as the linked loops of colours 2 and `k` in the other note. Only the numbers agree.
+- **Which object it is:** two separate loops with `n` and `n+1` states and their splitting; see section 11. The single terms `[2k]` are also values of linked loops of colours 2 and `k`; that is another diagram with the same number.
 - With other colours on the triangle, the tetrahedra stay. I did not search for further coincidences.
 
 ## 6. The flip for general degrees (question c)
@@ -85,7 +85,7 @@ On `prop:quantum-six-j-identities` the sum is `Σ_x (-1)^x [x+1]` times three te
 **True statement.** For `t ≥ 2`, on `N = 2t-1` corners split in `t-1` and `t`, the exchange is a move of a triangulation of dimension `N-2 = 2t-3`, with `t-1` cells before and `t` after. This is the general complement rule (`TetFlipWindow.pachner_complement`, in Lean). The dimension is three only for `t = 3`, that is `N = 5`.
 
 **Two limits.**
-- A new *edge* appears only for `t = 3`. For `t ≥ 4` the `t-1` corners are already joined, and the new inner piece is a cell with `t-1` corners. Light sees a new face for `t = 4` and nothing for `t ≥ 5`.
+- The new inner piece is an edge only for `t = 3`. For `t = 2` it is a corner. For `t ≥ 4` the `t-1` corners are already joined, and the new inner piece is a cell with `t-1` corners. Light sees a new face for `t = 4` and nothing for `t ≥ 5`.
 - The figure "one cell for each tip on a common face" of the earlier note is this move only for two tips. For more tips it is another figure.
 
 I built nothing on letters at the corners. No page says it.
@@ -163,3 +163,25 @@ At `n = 9` this is the form of the bare formula, with its factor `q⁻¹`. The s
 Five choices. The weight of each loop, the last loop, the signs and the neighbours are no longer chosen. This is a count for this reading only. I do not compare it with the count of nine for the chain, which may list finer steps.
 
 **Lean** (compiled directly, standard axioms, no `sorry`), in `VacuumTriangle.lean`: `empty_edge_square`, `shares`, `one_strand`. By hand: the letters and the signs.
+
+## 11. The vacuum triangle is two separate loops (added later the same day)
+
+Asked by the swarm manager: is the flip with an outer triangle of the vacuum colour the same object as two vacuum loops of `n-1` and `n` strands side by side, and does this explain the triangle? By hand, no new Lean.
+
+**Same object: yes.** Draw a line across each of the nine outer edges, with its colour, and a vertex in each of the six outer faces. This is a prism: a triangle of lines with the colours of the spokes from `1`, a triangle for the spokes from `3`, and three lines between them with the colours of the triangle `0 2 4`.
+
+- If these three are empty, the prism falls apart into one closed strand of colour `a` and one of colour `b`. Its value is the product of the two loops, `(-1)^(a+b) [a+1][b+1]`.
+- The new edge fuses the two strands: on `a` and `b` side by side the identity is the sum over `x` of `loop(x)/θ(a,b,x)` times "join to `x` and split again". Closed up, each term gives `θ · loop/θ = loop(x)`. This is the sum of the flip, term by term.
+- It is also the splitting on `products-of-two-quantum-symmetric-powers` at `N = 2`: the part `i` has `a+b+1-2i` states, so `x = a+b-2i`, each once (`2027-01-02-linked-loops-general.md`, section 4). There the sum is proved for the vacuum ring (`LinkedLoops.vacuum_sum`).
+
+So this is one identity seen from two sides, and no new source for 8 and 9.
+
+**Is it a reason for the vacuum triangle? Only half.**
+
+- "An observation closes" is not enough. The prism with three lines between the triangles that are not empty is closed too. Closed means no open ends; the vacuum triangle means two pieces.
+- "An observation is a knot or link, without vertices" gives more. Then at each of the six vertices one line is empty. Up to further empty lines there are two cases:
+  1. the three lines between the triangles are empty. This is the vacuum triangle, with **two loops**;
+  2. one of these three lines and one line in each triangle are empty. This is **one loop** of one colour. The new edge then lies in a face with two empty edges, so `x = 0`, and the flip has a single term.
+- So *if* an observation has no vertices, the vacuum triangle follows as soon as there are two loops and not one. That premise comes to me as a relayed remark of the owner ("knot only observation cap cup"). I did not check it against a page, and I do not use it as proved.
+
+**Effect on the count in section 10.** Choice 1, "two loops beside each other", and "the outer triangle is vacuum" are one choice, not two. With the premise it shrinks to "two loops and not one". The count stays at five, and 8 strands stays open.
