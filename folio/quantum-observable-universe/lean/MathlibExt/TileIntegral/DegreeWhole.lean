@@ -57,12 +57,6 @@ theorem chg_flip (c : Crossing κ) (w : ℕ → Additive Rˣ) {a : ℕ} (h : a <
     rw [← chg_units w]
     simp only [Cell.chg, flip, lab, hs, h3, ite_false, h1, h2, ofMul_div, Units.val_neg, Units.val_one, neg_zsmul, one_zsmul]; abel
 
-theorem units_ends {w : ℕ → Additive Rˣ} (h : ∑ a ∈ range k, w a = 0) (c : Crossing κ) :
-    units w (flip k c 0) = 1 ∧ units w (flip k c k) = 1 := by
-  have h1 : units w k = 1 := Additive.ofMul.injective (by rw [units, ofMul_prod]; exact h)
-  have h0 : units w 0 = 1 := by simp [units]
-  rw [flip, flip]; split_ifs <;> simp [h0, h1]
-
 theorem jj_smul {A : Type*} [AddCommGroup A] (s : ℤ) (x : ℕ → A) (N : ℕ → ℕ → A) (i j : ℕ) :
     jj k (fun a => s • x a) (fun a b => s • N a b) i j = s • jj k x N i j := by
   simp only [jj, zsmul_sub, zsmul_add, smul_sum]
@@ -81,14 +75,6 @@ theorem unit_sign {u : Rˣ} (s : ℤˣ) (h : IsUnit (1 - (u : R))) : IsUnit (1 -
     exact (Units.isUnit _).neg.mul h
 
 variable {c : χ → Crossing κ}
-
-/-- **The conditions on a point**: all tiles are good, the charges of each region add up to zero, and no state of the two strands beside the region on the right
-of a crossing has the value one. -/
-structure Proper (z : States k c (Additive Rˣ)) : Prop where
-  good : GoodPoint z
-  sum : ∀ u, ∑ a ∈ range k, z.1.1 u a = 0
-  arcs : ∀ x, ∀ a < k, IsUnit (1 - ((z.1.1 (c x).top a - z.1.1 (c x).rgt a).toMul : R)) ∧
-    IsUnit (1 - ((z.1.1 (c x).bot a - z.1.1 (c x).rgt a).toMul : R))
 
 variable {z : States k c (Additive Rˣ)}
 
@@ -120,68 +106,52 @@ theorem rr_z (x : χ) {i : ℕ} (j : ℕ) (h : i < k) :
       (quant z x) i j = ((c x).s : ℤ) • rr k (arc k (c x) z.1.1 (c x).bot (c x).rgt) (z.1.2 x) i j := by
   rw [← rr_smul, rr, rr, chg_arc (c x) _ _ _ h]; rfl
 
+/-- What leaves a crossing on the first strand adds up to what enters it. -/
+theorem sum_outX' {A : Type*} [AddCommGroup A] (x : ℕ → A) (N : ℕ → ℕ → A) : ∑ a ∈ range k, outX k x N a = ∑ a ∈ range k, x a := by
+  simp only [outX, sum_sub_distrib, sum_add_distrib]
+  rw [← sum_triangle' k fun i j => N i j, add_sub_cancel_right]
+
+theorem units_zero (w : ℕ → Additive Rˣ) : units w 0 = 1 := by simp [units]
+
+variable (z) in
+/-- The products of all states of opposite regions at a crossing agree. -/
+theorem units_opp (x : χ) : units (z.1.1 (c x).lft) k * units (z.1.1 (c x).rgt) k = units (z.1.1 (c x).bot) k * units (z.1.1 (c x).top) k := by
+  have h1 := sum_outX' (k := k) (arc k (c x) z.1.1 (c x).lft (c x).bot) (z.1.2 x)
+  rw [sum_congr rfl fun a ha => (z.2 x a (mem_range.1 ha)).1] at h1
+  have h2 : ∀ u v, ∑ a ∈ range k, arc k (c x) z.1.1 u v a = Additive.ofMul (units (z.1.1 u) k) - .ofMul (units (z.1.1 v) k) := fun u v =>
+    (sum_lab' (k := k) (c x) fun a => z.1.1 u a - z.1.1 v a).trans (by rw [sum_sub_distrib, units, units, ofMul_prod, ofMul_prod]; rfl)
+  rw [h2, h2, sub_eq_sub_iff_add_eq_add] at h1
+  exact Additive.ofMul.injective (by rw [ofMul_mul, ofMul_mul, ← h1, add_comm])
+
 /-- The values of a point at one crossing. -/
-def Proper.inside (h : Proper z) (x : χ) : Inside R k where
+def inside (h : GoodPoint z) (x : χ) : Inside R k where
   l a := units (z.1.1 (c x).lft) (flip k (c x) a)
   b a := units (z.1.1 (c x).bot) (flip k (c x) a)
   r a := units (z.1.1 (c x).rgt) (flip k (c x) a)
   t a := units (z.1.1 (c x).top) (flip k (c x) a)
   N := quant z x
-  ends u hu := by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
-    rcases hu with rfl | rfl | rfl | rfl <;> exact units_ends (h.sum _) _
+  e₀ := by simp only [flip]; split_ifs <;> simp [units_zero, units_opp]
+  eₖ := by simp only [flip]; split_ifs <;> simp [units_zero, units_opp]
   out a ha := by
     rw [← jj_zero, jj_z z x 0 ha, jj_zero, (z.2 x a ha).1, chg_arc _ _ _ _ ha]
-  uJ i j hij hj := by
+  uJ i j hij h0 hj := by
     rw [jj_z z x i hj]
     rcases hij.lt_or_eq with hlt | rfl
-    · exact h.good.j (x, ⟨(⟨i, hlt.trans hj⟩, ⟨j, hj⟩), hlt⟩)
+    · exact h.j (x, ⟨(⟨i, hlt.trans hj⟩, ⟨j, hj⟩), hlt⟩)
     rcases i with _ | i
-    · rw [jj_zero, (z.2 x 0 hj).1]
-      exact unit_sign _ (h.arcs x _ (lab_lt _ hj)).1
+    · exact absurd h0 (lt_irrefl 0)
     · rw [jj_step k _ _ i.lt_succ_self, zsmul_add, toMul_add, Units.val_mul]
-      exact h.good.jn (x, ⟨(⟨i, by omega⟩, ⟨i + 1, hj⟩), i.lt_succ_self⟩)
-  uQ i j hij hj := by
+      exact h.jn (x, ⟨(⟨i, by omega⟩, ⟨i + 1, hj⟩), i.lt_succ_self⟩)
+  uQ i j hij hi hj := by
     rw [rr_z z x j (by omega)]
     rcases hj.lt_or_eq with hlt | rfl
-    · exact h.good.r (x, ⟨(⟨i, hij.trans hlt⟩, ⟨j, hlt⟩), hij⟩)
+    · exact h.r (x, ⟨(⟨i, hij.trans hlt⟩, ⟨j, hlt⟩), hij⟩)
     obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
     rcases (Nat.le_of_lt_succ hij).lt_or_eq with hlt | rfl
     · rw [rr_step _ _ _ j.lt_succ_self, zsmul_add, toMul_add, Units.val_mul]
-      exact h.good.rn (x, ⟨(⟨i, by omega⟩, ⟨j, by omega⟩), hlt⟩)
-    · rw [rr_end]
-      exact unit_sign _ (h.arcs x _ (lab_lt _ i.lt_succ_self)).2
-  uN i j hij hj := h.good.n (x, ⟨(⟨i, hij.trans hj⟩, ⟨j, hj⟩), hij⟩)
-
-/-- **The points of `DegreeSolution` are proper**, if the units of each region are one at both ends. -/
-theorem Solution.proper (S : Solution k c R) (h0 : ∀ u, S.D u 0 = 1 ∧ S.D u k = 1) : Proper S.states where
-  good := S.good
-  sum u := by
-    have := sum_range_sub (fun a => (Additive.ofMul (S.D u a) : Additive Rˣ)) k
-    rw [(h0 u).1, (h0 u).2, sub_self] at this; exact this
-  arcs x a ha := by
-    have key : ∀ (d d' : ℕ → Rˣ) (u v : κ) (w : Rˣ), (∀ a, d a = S.D u (flip k (c x) a)) → (∀ a, d' a = S.D v (flip k (c x) a)) →
-        (w : R) = d' (lab k (c x) a + 1) * d (lab k (c x) a) - d' (lab k (c x) a) * d (lab k (c x) a + 1) →
-        IsUnit (1 - ((S.w u a - S.w v a).toMul : R)) := fun d d' u v w hd hd' hw => by
-      have h1 := S.chg_sub x (lab_lt (c x) ha) d d' u v hd hd'
-      have h2 : S.w u a - S.w v a = ((c x).s : ℤ) • (Cell.chg d (lab k (c x) a) - Cell.chg d' (lab k (c x) a)) := by
-        rw [h1, Solution.smul_smul', arc, lab_lab _ ha]
-      rw [h2, toMul_zsmul]
-      refine unit_sign _ ?_
-      have h3 : (Cell.chg d (lab k (c x) a) - Cell.chg d' (lab k (c x) a)).toMul =
-          d' (lab k (c x) a) * d (lab k (c x) a + 1) / (d' (lab k (c x) a + 1) * d (lab k (c x) a)) := Additive.ofMul.injective (by
-        simp only [Cell.chg, ofMul_toMul, ofMul_div, ofMul_mul]; abel)
-      generalize hA : d' (lab k (c x) a) * d (lab k (c x) a + 1) = A at h3
-      generalize hB : d' (lab k (c x) a + 1) * d (lab k (c x) a) = B at h3
-      have h4 : (w : R) = B - A := by rw [hw, ← hA, ← hB, Units.val_mul, Units.val_mul]
-      rw [h3, show (1 : R) - ((A / B : Rˣ) : R) = ((w * B⁻¹ : Rˣ) : R) by
-        rw [div_eq_mul_inv, Units.val_mul, Units.val_mul, h4, sub_mul, Units.mul_inv]]
-      exact Units.isUnit _
-    have hl := lab_lt (c x) ha
-    refine ⟨key _ _ _ _ _ (S.t x) (S.r x) ((S.cell x).hW 0 (lab k (c x) a) (Nat.zero_le _) hl |>.trans ?_),
-      key _ _ _ _ _ (S.b x) (S.r x) ((S.cell x).hZ (lab k (c x) a) k hl le_rfl |>.trans ?_)⟩
-    · rw [(S.cell x).Yt _ hl.le, (S.cell x).Yt _ hl]
-    · rw [(S.cell x).Yb _ hl.le, (S.cell x).Yb _ hl]
+      exact h.rn (x, ⟨(⟨i, by omega⟩, ⟨j, by omega⟩), hlt⟩)
+    · exact absurd hi (lt_irrefl _)
+  uN i j hij hj := h.n (x, ⟨(⟨i, hij.trans hj⟩, ⟨j, hj⟩), hij⟩)
 
 end Values
 
@@ -192,25 +162,25 @@ section Peak
 variable {R : Type*} [CommRing R] {k : ℕ} {c : χ → Crossing κ} {z : States k c (Additive Rˣ)}
 
 /-- The equation of a shift, from the values at the crossings. -/
-theorem peak_sum [Fintype χ] (h : Proper z) (m : States k c ℤ) : DegreePeak h.good m ↔
-    ∑ x, ∑ j ∈ range k, ∑ i ∈ range j, (h.inside x).term i j (jj k (arc k (c x) m.1.1 (c x).lft (c x).bot) (m.1.2 x) i j)
+theorem peak_sum [Fintype χ] (h : GoodPoint z) (m : States k c ℤ) : DegreePeak h m ↔
+    ∑ x, ∑ j ∈ range k, ∑ i ∈ range j, (inside h x).term i j (jj k (arc k (c x) m.1.1 (c x).lft (c x).bot) (m.1.2 x) i j)
       (rr k (arc k (c x) m.1.1 (c x).bot (c x).rgt) (m.1.2 x) i j) (m.1.2 x i j) = 0 := by
   rw [degree_peak_iff, ← div_eq_one, ← prod_div_distrib, Fintype.prod_prod_type, ← Additive.ofMul.injective.eq_iff, ofMul_prod, ofMul_one]
   refine iff_of_eq (congrArg (· = 0) (sum_congr rfl fun x _ => ?_))
-  rw [← sum_passes k fun i j => (h.inside x).term i j (jj k (arc k (c x) m.1.1 (c x).lft (c x).bot) (m.1.2 x) i j)
+  rw [← sum_passes k fun i j => (inside h x).term i j (jj k (arc k (c x) m.1.1 (c x).lft (c x).bot) (m.1.2 x) i j)
       (rr k (arc k (c x) m.1.1 (c x).bot (c x).rgt) (m.1.2 x) i j) (m.1.2 x i j), ofMul_prod]
   refine sum_congr rfl fun ij _ => ?_
   have hij : (ij.1.1 : ℕ) < ij.1.2 := ij.2
   have hj : (ij.1.2 : ℕ) < k := ij.1.2.2
-  have e1 : (h.good.pass (x, ij)).j = ((h.inside x).J ij.1.1 ij.1.2).toMul := (congrArg Additive.toMul (jj_z z x ij.1.1 hj)).symm
-  have e2 : (h.good.pass (x, ij)).r = ((h.inside x).Q ij.1.1 ij.1.2).toMul := (congrArg Additive.toMul (rr_z z x ij.1.2 (hij.trans hj))).symm
-  have e3 : (h.good.pass (x, ij)).n = ((h.inside x).N ij.1.1 ij.1.2).toMul := rfl
-  have f1 : (h.inside x).uj ij.1.1 ij.1.2 = (h.good.pass (x, ij)).j' := toU_eq (by rw [Pass.hj, e1])
-  have f2 : (h.inside x).uq ij.1.1 ij.1.2 = (h.good.pass (x, ij)).r' := toU_eq (by rw [Pass.hr, e2])
-  have f3 : (h.inside x).un ij.1.1 ij.1.2 = (h.good.pass (x, ij)).n' := toU_eq (by rw [Pass.hn, e3])
-  have f4 : (h.inside x).uj (ij.1.1 + 1) ij.1.2 = (h.good.pass (x, ij)).jn' :=
+  have e1 : (h.pass (x, ij)).j = ((inside h x).J ij.1.1 ij.1.2).toMul := (congrArg Additive.toMul (jj_z z x ij.1.1 hj)).symm
+  have e2 : (h.pass (x, ij)).r = ((inside h x).Q ij.1.1 ij.1.2).toMul := (congrArg Additive.toMul (rr_z z x ij.1.2 (hij.trans hj))).symm
+  have e3 : (h.pass (x, ij)).n = ((inside h x).N ij.1.1 ij.1.2).toMul := rfl
+  have f1 : (inside h x).uj ij.1.1 ij.1.2 = (h.pass (x, ij)).j' := toU_eq (by rw [Pass.hj, e1])
+  have f2 : (inside h x).uq ij.1.1 ij.1.2 = (h.pass (x, ij)).r' := toU_eq (by rw [Pass.hr, e2])
+  have f3 : (inside h x).un ij.1.1 ij.1.2 = (h.pass (x, ij)).n' := toU_eq (by rw [Pass.hn, e3])
+  have f4 : (inside h x).uj (ij.1.1 + 1) ij.1.2 = (h.pass (x, ij)).jn' :=
     toU_eq (by rw [Pass.hjn, e1, e3, Inside.J_step _ hij, Inside.val_add])
-  have f5 : (h.inside x).uq ij.1.1 (ij.1.2 + 1) = (h.good.pass (x, ij)).rn' :=
+  have f5 : (inside h x).uq ij.1.1 (ij.1.2 + 1) = (h.pass (x, ij)).rn' :=
     toU_eq (by rw [Pass.hrn, e2, e3, Inside.Q_step _ hj, Inside.val_add])
   rw [Inside.term, f1, f2, f3, f4, f5, e1, e2]; rfl
 
@@ -235,7 +205,7 @@ def innerShift [DecidableEq χ] (c : χ → Crossing κ) {i j : ℕ} (hij : i < 
     · simp [hx, outX, outY]⟩
 
 /-- **The shifts inside a crossing give the equations inside the crossing.** -/
-theorem inside_solved [Fintype χ] [DecidableEq χ] (h : Proper z) (hp : ∀ m, KeepsColours m → DegreePeak h.good m) (x : χ) : (h.inside x).Solved := by
+theorem inside_solved [Fintype χ] [DecidableEq χ] (h : GoodPoint z) (hp : ∀ m, KeepsColours m → DegreePeak h m) (x : χ) : (inside h x).Solved := by
   intro i j hij hj
   have h1 := (peak_sum h _).1 (hp (innerShift c hij hj x) fun u => by simp [innerShift])
   have h0 : ∀ y u v, arc k (c y) (innerShift c hij hj x).1.1 u v = 0 := fun y u v => by ext; simp [arc, innerShift]
@@ -243,7 +213,7 @@ theorem inside_solved [Fintype χ] [DecidableEq χ] (h : Proper z) (hp : ∀ m, 
     refine sum_eq_zero fun b _ => sum_eq_zero fun a _ => ?_
     have h2 : (innerShift c hij hj x).1.2 y = 0 := by simp [innerShift, hy]
     simp [h0, h2, jj, rr, Inside.term]] at h1
-  rw [(h.inside x).total, h0, h0] at h1
+  rw [(inside h x).total, h0, h0] at h1
   have hM : (innerShift c hij hj x).1.2 x = fun a b => dd i a * dd j b := by simp [innerShift]
   have o : ∀ a ∈ range k, outX k (0 : ℕ → ℤ) ((innerShift c hij hj x).1.2 x) a = 0 := fun a ha => by
     have := ((innerShift c hij hj x).2 x a (mem_range.1 ha)).1
@@ -253,11 +223,11 @@ theorem inside_solved [Fintype χ] [DecidableEq χ] (h : Proper z) (hp : ∀ m, 
     simp only [hM, jj, rr, Ico_self, sum_empty, ← mul_sum, Pi.zero_apply, dd]
     constructor <;> split_ifs <;> (try simp) <;> (try split_ifs) <;> omega
   rw [sum_congr rfl fun a ha => by rw [o a ha, (d a ha).1, (d a ha).2]] at h1
-  have s2 : ∑ b ∈ range k, ∑ a ∈ range b, (innerShift c hij hj x).1.2 x a b • (h.inside x).L a b =
-      ((h.inside x).L i j - if i + 1 < j then (h.inside x).L (i + 1) j else 0) - ((h.inside x).L i (j + 1) - (h.inside x).L (i + 1) (j + 1)) := by
-    have : ∀ b, ∑ a ∈ range b, (innerShift c hij hj x).1.2 x a b • (h.inside x).L a b =
-        dd j b • ((if i < b then (h.inside x).L i b else 0) - if i + 1 < b then (h.inside x).L (i + 1) b else 0) := fun b => by
-      have e := sum_dd (range b) i fun a => (h.inside x).L a b
+  have s2 : ∑ b ∈ range k, ∑ a ∈ range b, (innerShift c hij hj x).1.2 x a b • (inside h x).L a b =
+      ((inside h x).L i j - if i + 1 < j then (inside h x).L (i + 1) j else 0) - ((inside h x).L i (j + 1) - (inside h x).L (i + 1) (j + 1)) := by
+    have : ∀ b, ∑ a ∈ range b, (innerShift c hij hj x).1.2 x a b • (inside h x).L a b =
+        dd j b • ((if i < b then (inside h x).L i b else 0) - if i + 1 < b then (inside h x).L (i + 1) b else 0) := fun b => by
+      have e := sum_dd (range b) i fun a => (inside h x).L a b
       simp only [mem_range] at e
       rw [← e, ← sum_zsmul]
       exact sum_congr rfl fun a _ => by rw [hM]; rw [← mul_smul, mul_comm]
@@ -267,7 +237,7 @@ theorem inside_solved [Fintype χ] [DecidableEq χ] (h : Proper z) (hp : ∀ m, 
   by_cases hd : j = i + 1
   · subst hd
     rw [sum_eq_single (i + 1) (fun b _ hb => by simp [hb]) fun hb => absurd (mem_range.2 (by omega)) hb] at h1
-    have e : (h.inside x).L (i + 1) (i + 1) = _ := ite_eq_left rfl
+    have e : (inside h x).L (i + 1) (i + 1) = _ := ite_eq_left rfl
     simp only [and_self, ite_true, lt_irrefl, ite_false] at h1
     rw [e, ← sub_eq_zero, ← h1]; simp; abel
   · rw [sum_eq_zero fun b _ => by simp [show ¬ (b = i + 1 ∧ b = j) by omega]] at h1
@@ -302,13 +272,13 @@ theorem sum_arc (c : Crossing κ) (w : κ → ℕ → ℤ) (u v : κ) (g : ℕ �
   exact sum_congr rfl fun a ha => by rw [lab_lab c (mem_range.1 ha), arc]
 
 /-- **The equation of a shift as a sum over the strands that leave and enter the crossings.** -/
-theorem peak_iff_arcs [Fintype χ] (h : Proper z) {e : χ → Cell R k} (he : ∀ x, Fits z x (e x)) (m : States k c ℤ) : DegreePeak h.good m ↔
+theorem peak_iff_arcs [Fintype χ] (h : GoodPoint z) {e : χ → Cell R k} (he : ∀ x, Fits z x (e x)) (m : States k c ℤ) : DegreePeak h m ↔
     ∑ p : χ × Bool, ∑ a ∈ range k, (m.1.1 (outt c p).1 a - m.1.1 (outt c p).2 a) • Additive.ofMul ((e p.1).leaves p.2 (lab k (c p.1) a)) =
       ∑ p : χ × Bool, ∑ a ∈ range k, (m.1.1 (inn c p).1 a - m.1.1 (inn c p).2 a) • Additive.ofMul ((e p.1).enters p.2 (lab k (c p.1) a)) := by
   rw [peak_sum h, ← sub_eq_zero (b := ∑ p : χ × Bool, _), ← sum_sub_distrib, Fintype.sum_prod_type]
   refine iff_of_eq (congrArg (· = 0) (sum_congr rfl fun x _ => ?_))
   have h1 := (e x).total (arc k (c x) m.1.1 (c x).lft (c x).bot) (arc k (c x) m.1.1 (c x).bot (c x).rgt) (m.1.2 x)
-  rw [sum_congr rfl fun j hj => sum_congr rfl fun i hi => (h.inside x).term_eq (e x) (he x).l (he x).b (he x).r (he x).N
+  rw [sum_congr rfl fun j hj => sum_congr rfl fun i hi => (inside h x).term_eq (e x) (he x).l (he x).b (he x).r (he x).N
     (mem_range.1 hi) (mem_range.1 hj) _ _ _] at h1
   rw [h1, Fintype.sum_bool]
   simp only [outt, inn, Cell.enters, Cell.leaves, ite_true, Bool.false_eq_true, ite_false]
@@ -470,11 +440,11 @@ def Cell.twist (e : Cell R k) (τ : ℕ → Rˣ) : Cell R k :=
     Zk := fun j hj => by rw [e.Zk j hj, twist_mul]
     Zd := fun j hj => by rw [e.Zd j hj, twist_mul] }
 
-/-- **All solutions of the equations of degree `k`.** Take a connected diagram with two more regions than crossings, and a proper point. The point
+/-- **All solutions of the equations of degree `k`.** Take a connected diagram with two more regions than crossings, and a good point. The point
 solves the equations of all shifts that keep the colours if and only if it comes from cells at the crossings which agree, up to one unit for each
 arc, along the arcs. -/
-theorem all_solutions [Fintype χ] [Fintype κ] [DecidableEq χ] [DecidableEq κ] (P : Plane c) (h : Proper z) :
-    (∀ m, KeepsColours m → DegreePeak h.good m) ↔
+theorem all_solutions [Fintype χ] [Fintype κ] [DecidableEq χ] [DecidableEq κ] (P : Plane c) (h : GoodPoint z) :
+    (∀ m, KeepsColours m → DegreePeak h m) ↔
       ∃ e : χ → Cell R k, (∀ x, Fits z x (e x)) ∧ ∀ p, ∃ ζ : Rˣ, ∀ a < k,
         (e p.1).leaves p.2 (lab k (c p.1) a) = ζ * (e (P.next p).1).enters (P.next p).2 (lab k (c (P.next p).1) a) := by
   have re : ∀ (e : χ → Cell R k) (m : States k c ℤ),
@@ -484,8 +454,8 @@ theorem all_solutions [Fintype χ] [Fintype κ] [DecidableEq χ] [DecidableEq κ
     (Fintype.sum_equiv P.next _ _ fun p => by rw [P.side]).symm
   constructor
   · intro hp
-    let e : χ → Cell R k := fun x => (h.inside x).toCell (inside_solved h hp x)
-    have he : ∀ x, Fits z x (e x) := fun x => ⟨rfl, rfl, rfl, rfl, fun i j hij _ => (h.inside x).toCell_N _ hij⟩
+    let e : χ → Cell R k := fun x => (inside h x).toCell (inside_solved h hp x)
+    have he : ∀ x, Fits z x (e x) := fun x => ⟨rfl, rfl, rfl, rfl, fun i j hij _ => (inside h x).toCell_N _ hij⟩
     let g : χ × Bool → ℕ → Additive Rˣ := fun p a => .ofMul ((e p.1).leaves p.2 (lab k (c p.1) a)) -
       .ofMul ((e (P.next p).1).enters (P.next p).2 (lab k (c (P.next p).1) a))
     have hg : ∀ w : κ → ℕ → ℤ, (∀ u, ∑ a ∈ range k, w u a = 0) → ∑ p, ∑ a ∈ range k, (w (outt c p).1 a - w (outt c p).2 a) • g p a = 0 := fun w hw => by

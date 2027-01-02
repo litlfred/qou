@@ -2,7 +2,7 @@ import MathlibExt.TileIntegral.DegreeLocal
 import MathlibExt.TileIntegral.Elimination
 
 /-!
-# A crossing of two transvections: elimination gives a chain
+# A crossing of two pseudo-reflections: elimination gives a chain
 
 `l`, `b = l + p ξ`, `t = l + m η` and `r = b + (m + c p) (η + d ξ)` with `c d = 0` are the maps of the four regions. For `c = 0` the first
 strand goes over, and for `d = 0` the second one.
@@ -55,9 +55,6 @@ structure Good : Prop where
   lt : ∀ a < k, IsUnit (cov M.g M.η a)
   br : ∀ a < k, IsUnit (cov M.gb (M.η + M.d • M.ξ) a)
   tr : ∀ a < k, IsUnit (cov M.gt (M.ξ + M.c • M.η) a)
-  p : ∀ a < k, IsUnit (vec M.gb (M.m + M.c • M.p) a)
-  q : ∀ a < k, IsUnit (vec M.gt (M.p + M.d • M.m) a)
-  one : lead M.g k = 1 ∧ lead M.gb k = 1 ∧ lead M.gt k = 1 ∧ lead M.gr k = 1
 
 /-- The first mixed sequence. -/
 noncomputable def μ (a : ℕ) : R := lead M.g a * (pair M.g M.ξ M.m a - M.c)
@@ -82,7 +79,7 @@ theorem lead_gr {a : ℕ} (ha : a ≤ k) : lead M.g a * lead M.gr a = lead M.gb 
   rw [μ, κ, e]
   linear_combination (lead M.g a) ^ 2 * e' + (lead M.g a) ^ 2 * (1 + pair M.g M.ξ M.p a) * M.cd
 
-/-- **The chain of a crossing of two transvections.** -/
+/-- **The chain of a crossing of two maps `1 + v x`.** -/
 noncomputable def chain : Local R k where
   l a := toU (lead M.g a)
   b a := toU (lead M.gb a)
@@ -96,13 +93,8 @@ noncomputable def chain : Local R k where
   lt a := toU (lead M.g a) * toU (cov M.g M.η a)
   br a := toU (lead M.gb a) * toU (cov M.gb (M.η + M.d • M.ξ) a)
   tr a := toU (lead M.gt a) * toU (cov M.gt (M.ξ + M.c • M.η) a)
-  p a := toU (lead M.gb a) * toU (vec M.gb (M.m + M.c • M.p) a)
-  q a := toU (lead M.gt a) * toU (vec M.gt (M.p + M.d • M.m) a)
-  ends u hu := by
-    obtain ⟨h1, h2, h3, h4⟩ := h.one
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
-    rcases hu with rfl | rfl | rfl | rfl <;>
-      exact ⟨toU_eq (by simp), toU_eq (by simp [h1, h2, h3, h4])⟩
+  p a := lead M.gb a * vec M.gb (M.m + M.c • M.p) a
+  q a := lead M.gt a * vec M.gt (M.p + M.d • M.m) a
   lr a ha := by
     rw [toU_val (h.l a ha), toU_val (h.b a ha), toU_val (h.r a ha), toU_val (h.t a ha)]; exact lead_gr h ha
   eb a ha := by
@@ -134,15 +126,13 @@ noncomputable def chain : Local R k where
     rw [gt, lead_add _ _ (h.l a ha.le)]
     linear_combination (lead M.g a) ^ 2 * e
   hp a ha := by
-    simp only [Units.val_mul]
-    rw [toU_val (h.l a ha.le), toU_val (h.b a ha.le), toU_val (h.p a ha), μ]
+    rw [toU_val (h.l a ha.le), toU_val (h.b a ha.le), μ]
     have e := vec_add M.ξ M.p (M.m + M.c • M.p) (h.l a ha.le) (h.b a ha.le)
     rw [vec_add_right _ _ (g := M.g), vec_smul_right, pair_add_right, pair_smul_right] at e
     rw [gb, lead_add _ _ (h.l a ha.le)]
     linear_combination (lead M.g a) ^ 2 * e
   hq a ha := by
-    simp only [Units.val_mul]
-    rw [toU_val (h.l a ha.le), toU_val (h.t a ha.le), toU_val (h.q a ha), κ]
+    rw [toU_val (h.l a ha.le), toU_val (h.t a ha.le), κ]
     have e := vec_add M.η M.m (M.p + M.d • M.m) (h.l a ha.le) (h.t a ha.le)
     rw [vec_add_right _ _ (g := M.g), vec_smul_right, pair_add_right, pair_smul_right] at e
     rw [gt, lead_add _ _ (h.l a ha.le)]
@@ -173,7 +163,7 @@ def ofVec {k : ℕ} (v : Fin k → R) (i : ℕ) : R := if h : i < k then v ⟨i,
 /-- The coefficients of a covector as a function of a natural number, with zeros outside. -/
 def ofDual {k : ℕ} (x : Module.Dual R (Fin k → R)) : ℕ → R := ofVec fun j => x (Pi.single j 1)
 
-/-- The transvection `1 + v x`. -/
+/-- The map `1 + v x`, which is a transvection if `x v = 0` and a pseudo-reflection in general. -/
 abbrev transv {k : ℕ} (v : Fin k → R) (x : Module.Dual R (Fin k → R)) : Module.End R (Fin k → R) := LinearMap.transvection x v
 
 theorem ofEnd_transv {k : ℕ} (g : Module.End R (Fin k → R)) (v : Fin k → R) (x : Module.Dual R (Fin k → R)) :
@@ -203,9 +193,9 @@ theorem lead_ofEnd {k : ℕ} (g : Module.End R (Fin k → R)) : lead (ofEnd g) k
 
 variable {κ χ : Type*} {k : ℕ} {c : χ → Crossing κ}
 
-/-- **A colouring of a diagram by transvections.** Every region has a linear map of determinant one, and every arc a covector. At a crossing the arcs
-act on the right by the transvections `1 + v ξ` and `1 + u η`: the strand that goes over keeps its covector, the first one for the sign `1` and the
-second one for the sign `-1`, and the other covector changes by the transvection. The covector of an arc is known up to a unit. -/
+/-- **A colouring of a diagram by pseudo-reflections.** Every region has an invertible linear map, and every arc a covector. At a crossing the arcs
+act on the right by the maps `1 + v ξ` and `1 + u η`: the strand that goes over keeps its covector, the first one for the sign `1` and the
+second one for the sign `-1`, and the other covector changes by this map. The covector of an arc is known up to a unit. -/
 structure Colouring (k : ℕ) (c : χ → Crossing κ) (R : Type*) [CommRing R] where
   /-- The linear map of a region. -/
   g : κ → Module.End R (Fin k → R)
@@ -215,7 +205,7 @@ structure Colouring (k : ℕ) (c : χ → Crossing κ) (R : Type*) [CommRing R] 
   v : χ → Fin k → R
   /-- The vector of the second strand, after the crossing for the sign `1`. -/
   u : χ → Fin k → R
-  det : ∀ r, LinearMap.det (g r) = 1
+  det : ∀ r, IsUnit (LinearMap.det (g r))
   bot : ∀ y, g (c y).bot = g (c y).lft * transv (v y) (x ((c y).lft, (c y).bot))
   top : ∀ y, g (c y).top = g (c y).lft * transv (u y) (x ((c y).lft, (c y).top))
   /-- The unit between the covectors of the first strand. -/
@@ -277,15 +267,16 @@ noncomputable def minor (r : κ) (a : ℕ) : R := lead (ofEnd (C.g r)) a
 /-- The coordinates of the covector of an arc after elimination, times the leading minor of the region on its left. -/
 noncomputable def coord (e : κ × κ) (a : ℕ) : R := lead (ofEnd (C.g e.1)) a * cov (ofEnd (C.g e.1)) (ofDual (C.x e)) a
 
-/-- **General position**: the leading minors, the coordinates at the arcs, and the values inside the triangle of every crossing are units. -/
+/-- **General position**: the leading minors, the coordinates at the arcs, and the values inside the triangle of every crossing are units. Two of the
+coordinates of the vectors at a crossing, one for each strand, may be anything. -/
 structure General : Prop where
   minor : ∀ r, ∀ a ≤ k, IsUnit (C.minor r a)
   lb : ∀ y, ∀ a < k, IsUnit (C.coord ((c y).lft, (c y).bot) a)
   br : ∀ y, ∀ a < k, IsUnit (C.coord ((c y).bot, (c y).rgt) a)
   lt : ∀ y, ∀ a < k, IsUnit (C.coord ((c y).lft, (c y).top) a)
   tr : ∀ y, ∀ a < k, IsUnit (C.coord ((c y).top, (c y).rgt) a)
-  p : ∀ y, ∀ a < k, IsUnit (vec (C.at' y).gb ((C.at' y).m + (C.at' y).c • (C.at' y).p) a)
-  q : ∀ y, ∀ a < k, IsUnit (vec (C.at' y).gt ((C.at' y).p + (C.at' y).d • (C.at' y).m) a)
+  p : ∀ y, ∀ a < k, (if (c y).s = 1 then a + 1 < k else 0 < a) → IsUnit (vec (C.at' y).gb ((C.at' y).m + (C.at' y).c • (C.at' y).p) a)
+  q : ∀ y, ∀ a < k, (if (c y).s = 1 then 0 < a else a + 1 < k) → IsUnit (vec (C.at' y).gt ((C.at' y).p + (C.at' y).d • (C.at' y).m) a)
   pos : ∀ y, (c y).s = 1 → Generic k (fun a => toU (C.minor (c y).bot a)) (fun a => toU (C.minor (c y).rgt a)) (fun a => toU (C.minor (c y).top a))
     (C.at' y).μ (C.at' y).κ
   neg : ∀ y, (c y).s = -1 → Generic k (rev k fun a => toU (C.minor (c y).bot a)) (rev k fun a => toU (C.minor (c y).rgt a))
@@ -303,10 +294,6 @@ theorem good (y : χ) : (C.at' y).Good where
   lt a ha := isUnit_of_mul_isUnit_right (h.lt y a ha)
   br a ha := by rw [at_br, at_gb, cov_smul_left]; exact (Units.isUnit _).mul (isUnit_of_mul_isUnit_right (h.br y a ha))
   tr a ha := by rw [at_tr, at_gt, cov_smul_left]; exact (Units.isUnit _).mul (isUnit_of_mul_isUnit_right (h.tr y a ha))
-  p := h.p y
-  q := h.q y
-  one := by rw [at_gb, at_gt, at_gr]; exact ⟨(lead_ofEnd _).trans (C.det _), (lead_ofEnd _).trans (C.det _), (lead_ofEnd _).trans (C.det _),
-    (lead_ofEnd _).trans (C.det _)⟩
 
 omit h in
 theorem pair_end (r : κ) (x : Module.Dual R (Fin k → R)) (v : Fin k → R) : pair (ofEnd (C.g r)) (ofDual x) (ofVec (C.g r v)) k = x v := by
@@ -317,7 +304,7 @@ theorem pair_end (r : κ) (x : Module.Dual R (Fin k → R)) (v : Fin k → R) : 
       rw [lin_sum (C.g r) v, Finset.sum_range, Finset.sum_apply]
       exact Finset.sum_congr rfl fun m _ => by simp [ofEnd, hi, mul_comm]
     · simp [ofVec, ofEnd, hi]
-  rw [e, pair_full _ (by rw [lead_ofEnd, C.det]; exact isUnit_one), Finset.sum_range, lin_sum x v]
+  rw [e, pair_full _ (by rw [lead_ofEnd]; exact C.det _), Finset.sum_range, lin_sum x v]
   exact Finset.sum_congr rfl fun m _ => by simp [ofDual, ofVec, mul_comm]
 
 /-- The chain at a crossing of a colouring. -/
@@ -354,11 +341,15 @@ theorem chain_tr (y : χ) {a : ℕ} (ha : a < k) : (local' h y).tr a = C.z₁ y 
 /-- The cell at a crossing of a colouring. -/
 noncomputable def cell (y : χ) : Cell R k :=
   if hs : (c y).s = 1 then
-    (local' h y).cellPos (by simp [local', Matrices.chain, Matrices.μ, at', hs])
+    (local' h y).cellPos (fun a ha => ((good h y).b a (by omega)).mul (h.p y a (by omega) (by rw [ite_eq_left hs]; exact ha)))
+      (fun a h0 ha => ((good h y).t a ha.le).mul (h.q y a ha (by rw [ite_eq_left hs]; exact h0)))
+      (by simp [local', Matrices.chain, Matrices.μ, at', hs])
       (by simp only [local', Matrices.chain, Matrices.κ, at', hs, ite_true, pair_end, sub_self, mul_zero])
       (by rw [chain_b, chain_r, chain_t]; exact h.pos y hs)
   else
-    (local' h y).cellNeg (by simp only [local', Matrices.chain, Matrices.μ, at', hs, ite_false, pair_end, sub_self, mul_zero])
+    (local' h y).cellNeg (fun a h0 ha => ((good h y).b a ha.le).mul (h.p y a ha (by rw [ite_eq_right hs]; exact h0)))
+      (fun a ha => ((good h y).t a (by omega)).mul (h.q y a (by omega) (by rw [ite_eq_right hs]; exact ha)))
+      (by simp only [local', Matrices.chain, Matrices.μ, at', hs, ite_false, pair_end, sub_self, mul_zero])
       (by simp [local', Matrices.chain, Matrices.κ, at', hs])
       (by rw [chain_b, chain_r, chain_t]; exact h.neg y ((Int.units_eq_one_or _).resolve_left hs))
 
@@ -379,16 +370,16 @@ noncomputable def solution : Solution k c R where
     rw [one_mul]; unfold cell lab; split_ifs
     · exact chain_lt h y ha
     · exact chain_lt h y (by omega)⟩
-  br y := ⟨C.z₂ y, fun a ha => by
+  br y := by
     unfold cell lab; split_ifs
-    · exact chain_br h y ha
-    · exact chain_br h y (by omega)⟩
-  tr y := ⟨C.z₁ y, fun a ha => by
+    · exact ⟨_, fun a ha => (congrArg _ (chain_br h y ha)).trans (mul_assoc _ _ _).symm⟩
+    · exact ⟨_, fun a ha => (congrArg _ (chain_br h y (a := k - 1 - a) (by omega))).trans (mul_assoc _ _ _).symm⟩
+  tr y := by
     unfold cell lab; split_ifs
-    · exact chain_tr h y ha
-    · exact chain_tr h y (by omega)⟩
+    · exact ⟨_, fun a ha => (congrArg _ (chain_tr h y ha)).trans (mul_assoc _ _ _).symm⟩
+    · exact ⟨_, fun a ha => (congrArg _ (chain_tr h y (a := k - 1 - a) (by omega))).trans (mul_assoc _ _ _).symm⟩
 
-/-- **Every colouring by transvections solves the equations of degree `k`.** Take a closed diagram and a colouring of it in general position, over
+/-- **Every colouring by pseudo-reflections solves the equations of degree `k`.** Take a closed diagram and a colouring of it in general position, over
 any commutative ring. Then the charges `Δ (a + 1) / Δ a`, for the leading minors `Δ` of the linear maps of the regions, are a point of the diagram, its
 five tiles at every pass are good, and it solves the equation at `q = 1` of every shift that keeps the colours. -/
 theorem colouring_peak [Fintype χ] (hc : Closed c) :

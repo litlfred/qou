@@ -55,7 +55,8 @@ spin and isospin at `q ≠ 1`, the two must cross in opposite ways. That they ar
 whole nucleons then cross with the same opposite signs as their strands is a further step, which is assumed here, and colour was not computed at `q ≠ 1`. Which of the two takes the positive sign is also a choice. It decides whether the deuteron or two neutrons
 are the stronger pair.
 
-**Against this:** the pages on magnetic moments use the same `q` for spin and isospin. They do not say how the two cross. This was not checked further.
+**The paper already uses this nucleon.** `weak-axial-cabibbo-cayley` takes spin and isospin with opposite crossings, and its Lean file `QOU/StandardModel/NucleonCovariantAxial` proves that the nucleon is fixed and is the only such state (`mirror_fixed_one`, `mirror_fixed_two`, `mirror_fixed_unique`). So `nucleon_fixed` is not new. What this note adds is
+`same_not_fixed`, and the use for a bond between nucleons.
 
 ## 3. Three and four nucleons at the same q
 

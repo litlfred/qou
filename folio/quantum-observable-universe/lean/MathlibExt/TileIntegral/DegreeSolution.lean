@@ -92,7 +92,8 @@ end Charges
 variable {R : Type*} [CommRing R]
 
 /-- **The relations at one crossing.** `l`, `b`, `r`, `t` are the units of the four regions, `lb`, `br`, `lt`, `tr` those of the four arcs, each
-named by the two regions beside it. -/
+named by the two regions beside it. The unit `W 0 0` and the unit `Z (k - 1) k` have no value: these two differences are in no equation, and they may
+fail to be units. So `q 0` and `p (k - 1)` are free units. -/
 structure Cell (R : Type*) [CommRing R] (k : ℕ) where
   /-- The units of the region on the left. -/
   l : ℕ → Rˣ
@@ -120,17 +121,15 @@ structure Cell (R : Type*) [CommRing R] (k : ℕ) where
   lt : ℕ → Rˣ
   /-- The outgoing arc of the first strand. -/
   tr : ℕ → Rˣ
-  r0 : r 0 = 1
-  rk : r k = 1
   Yd : ∀ a ≤ k, Y a a = l a * r a
-  Yt : ∀ a ≤ k, Y 0 a = t a
-  Yb : ∀ a ≤ k, Y a k = b a
-  hW : ∀ i j, i ≤ j → j < k → (W i j : R) = r (j + 1) * Y i j - r j * Y i (j + 1)
-  hZ : ∀ i j, i < j → j ≤ k → (Z i j : R) = r (i + 1) * Y i j - r i * Y (i + 1) j
+  Yt : ∀ a ≤ k, Y 0 a = b 0 * t a
+  Yb : ∀ a ≤ k, Y a k = b a * t k
+  hW : ∀ i j, i ≤ j → 0 < j → j < k → (W i j : R) = r (j + 1) * Y i j - r j * Y i (j + 1)
+  hZ : ∀ i j, i < j → i + 1 < k → j ≤ k → (Z i j : R) = r (i + 1) * Y i j - r i * Y (i + 1) j
   hN : ∀ i j, i < j → j < k → ((p i * lb i * (q j * lt j) : Rˣ) : R) = Y (i + 1) j * Y i (j + 1) - Y i j * Y (i + 1) (j + 1)
-  W0 : ∀ j < k, W 0 j = q j * tr j
+  W0 : ∀ j < k, W 0 j = r 0 * (q j * tr j)
   Wd : ∀ j < k, W j j = r j * (q j * lb j)
-  Zk : ∀ i < k, Z i k = p i * br i
+  Zk : ∀ i < k, Z i k = r k * (p i * br i)
   Zd : ∀ i < k, Z i (i + 1) = r (i + 1) * (p i * lt i)
 
 namespace Cell
@@ -200,16 +199,16 @@ theorem shapes (hij : i < j) (h : j < k) :
     (1 - ((e.r i * e.Y (i + 1) j / (e.r (i + 1) * e.Y i j) : Rˣ) : R) * e.n i j = (e.Z i (j + 1) / (e.r (i + 1) * e.Y i (j + 1)) : Rˣ)) := by
   have key : ∀ a b c : Rˣ, (c : R) = b - a → 1 - ((a / b : Rˣ) : R) = (c / b : Rˣ) := fun a b c hc => by
     rw [div_eq_mul_inv, div_eq_mul_inv, Units.val_mul, Units.val_mul, hc, sub_mul, Units.mul_inv]
-  refine ⟨key _ _ _ (by rw [e.hW _ _ hij.le h]; push_cast; ring), key _ _ _ (by rw [e.hZ _ _ hij h.le]; push_cast; ring),
+  refine ⟨key _ _ _ (by rw [e.hW _ _ hij.le (by omega) h]; push_cast; ring), key _ _ _ (by rw [e.hZ _ _ hij (by omega) h.le]; push_cast; ring),
     key _ _ _ (by rw [e.hN _ _ hij h]; push_cast; ring), ?_, ?_⟩
   · rw [← Units.val_mul, show e.r j * e.Y i (j + 1) / (e.r (j + 1) * e.Y i j) * e.n i j =
       e.r j * e.Y (i + 1) (j + 1) / (e.r (j + 1) * e.Y (i + 1) j) from Additive.ofMul.injective (by
         simp only [n, ofMul_div, ofMul_mul]; abel)]
-    exact key _ _ _ (by rw [e.hW _ _ hij h]; push_cast; ring)
+    exact key _ _ _ (by rw [e.hW _ _ hij (by omega) h]; push_cast; ring)
   · rw [← Units.val_mul, show e.r i * e.Y (i + 1) j / (e.r (i + 1) * e.Y i j) * e.n i j =
       e.r i * e.Y (i + 1) (j + 1) / (e.r (i + 1) * e.Y i (j + 1)) from Additive.ofMul.injective (by
         simp only [n, ofMul_div, ofMul_mul]; abel)]
-    exact key _ _ _ (by rw [e.hZ _ _ (hij.trans j.lt_succ_self) h]; push_cast; ring)
+    exact key _ _ _ (by rw [e.hZ _ _ (hij.trans j.lt_succ_self) (by omega) h]; push_cast; ring)
 
 /-- The quotient of the two sides of the equation at one pass, for the shifts `a`, `b`, `c`. -/
 def term (i j : ℕ) (a b c : ℤ) : Additive Rˣ := .ofMul
@@ -230,8 +229,8 @@ theorem total (X X' : ℕ → ℤ) (M : ℕ → ℕ → ℤ) :
   · have hj' := mem_range.1 hj
     have h1 := jj_add_rr k X X' M j
     have h2 : outX k X M j + outY k X' M j = X j + X' j := by simp only [outX, outY]; ring
-    rw [e.W0 _ hj', e.Wd _ hj', e.Zk _ hj', e.Zd _ hj', e.r0, e.rk, jj_zero, rr_end, eq_sub_iff_add_eq'.2 h1, eq_sub_iff_add_eq'.2 h2]
-    simp only [ofMul_div, ofMul_mul, ofMul_one]; module
+    rw [e.W0 _ hj', e.Wd _ hj', e.Zk _ hj', e.Zd _ hj', jj_zero, rr_end, eq_sub_iff_add_eq'.2 h1, eq_sub_iff_add_eq'.2 h2]
+    simp only [ofMul_div, ofMul_mul]; module
 
 end Cell
 
