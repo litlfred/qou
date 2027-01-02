@@ -7193,6 +7193,7 @@ import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
+import QOU.Electromagnetism.VacuumStrip
 import QOU.Electromagnetism.LastTick
 import QOU.Electromagnetism.LightCrossings
 import QOU.Electromagnetism.StartValue
