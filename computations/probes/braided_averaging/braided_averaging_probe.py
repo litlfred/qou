@@ -11,7 +11,11 @@ from pathlib import Path
 import mpmath as mm
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(50)  # raise precision before any mpf is built
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import (
+    WitnessBuilder as _WB_prov,
+    _mpf_strict_json_default as _mpf_json_default,
+    atomic_write_json,
+)
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "a3_connected_channel"), str(HERE.parents[1]),
@@ -101,7 +105,21 @@ if __name__ == "__main__":
                              "B_single_MeV": Ep * s, "B_avg_primary_MeV": Ep * p,
                              "B_avg_uniform_MeV": Ep * u}.items()}
             print(A, name, res[A][name], flush=True)
-    Path(__file__).with_name("braided_averaging_probe.witness.json").write_text(json.dumps(
-        {"schema": "witness/v1", "scriptFile": "computations/probes/braided_averaging/braided_averaging_probe.py",
-         "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
-         "reads_measured_values": False, "result": res}, indent=1, default=_mpf_json_default) + "\n")
+    wit = {
+        "schema": "witness/v1",
+        "scriptFile": "computations/probes/braided_averaging/braided_averaging_probe.py",
+        "audit_only": True,
+        "free_parameters": 0,
+        "q0Anchor": "proton",
+        "convention": "D",
+        "reads_measured_values": False,
+        "result": res,
+    }
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=None)
+    atomic_write_json(
+        Path(__file__).with_name("braided_averaging_probe.witness.json"),
+        wit,
+        indent=1,
+        ensure_ascii=True,
+        default=_mpf_json_default,
+    )
