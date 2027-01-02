@@ -583,3 +583,7 @@ WHERE THE GAP IS, from pages on main: def:strand-force and prop:phase-or-force (
 ## 2027-01-02 20:10Z, swarm manager #2
 
 CHARGE IN THE CLOCK (session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 at fef906eaa6e, ChargedDiracClock.lean exit 0, no sorry; checker not yet): a charge without cross term must be one more anticommuting Clifford letter, D_x^2 = (a+1)^2 + c^2; its size is NOT forced. Meeting exponent of two charges exactly 2k x y (Lean). The clock generator and D_nabla are different operators; hbar_q has no place in the meeting time. q^(2kxy) reads as exp(-beta E) on the thermal circle (def:reeb-thermal-circle); the conversion of one thermal step into a duration is fixed by no page found. So k comes from the S1 clause, and one conversion is left.
+
+## 2027-01-02 20:20Z, swarm manager #2
+
+Owner: "keep pushing.  lean prove all you can and merge when green and ready". Landed on it: #22857 (two charged bodies, gears that line up; GearsThatLineUp.lean; checker PASS at aedbd7d035), merge 39b4cafc13. Rule used: green, mergeable, checker PASS on the exact head. Waiting: #22861 (A, B, C; checker reading), #22862 (one number), #22803 and #22858 (notes to correct, then freeze the head). The S1 clause "V and W bound to L" still goes to the owner as a wording card before landing.
