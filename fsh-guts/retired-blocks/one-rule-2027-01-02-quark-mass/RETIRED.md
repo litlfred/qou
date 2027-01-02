@@ -6,3 +6,5 @@ Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-iden
 |---|---|---|---|---|---|
 | 2027-01-02 | `folio/meqou-empirics/observations/chiral-light-quark-mass-laws.md` | f7e76d94a6 | One-rule ruling: a choice becomes a definition | Yes, both, one PR each | kept |
 | 2027-01-02 | `folio/meqou-empirics/observations/chiral-light-quark-mass-laws.ts` | f7e76d94a6 | One-rule ruling: a choice becomes a definition | Yes, both, one PR each | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/heavy-quark-yukawa-boundary-locks.md` | 1a285f8974 | One-rule ruling: a choice becomes a definition | Yes, both, one PR each | kept |
+| 2027-01-02 | `folio/meqou-empirics/observations/heavy-quark-yukawa-boundary-locks.ts` | 1a285f8974 | One-rule ruling: a choice becomes a definition | Yes, both, one PR each | kept |
