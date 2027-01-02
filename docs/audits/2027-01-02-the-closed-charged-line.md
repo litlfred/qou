@@ -74,6 +74,6 @@ For q → 1 every twist tends to 1. In the finite reading each charged state the
 
 ## 7. Checks
 
-- `docs/audits/scripts/closed_line_check.py`: D² = (a+1)² and K = a(a+2) for a = 0 to 5, exact; the closed expression of section 4, exact; the first two limits of section 4, numerical. The third is the square of the first.
+- `docs/audits/scripts/closed_line_check.py`: D² = (a+1)² and K = a(a+2) for a = 0 to 5, exact; the closed expression of section 4, exact; the first limit of section 4, by exact enclosures at three values of q. The second was checked numerically once, outside the script. The third is the square of the first.
 - By hand: the sign in (c), section 5, and the count of letters for W.
 - Independent: session_01EucfRpmx5vQ5s5BZrP4uTV found the two gears for Λ on the quantum plane separately (`2027-01-02-gears-of-the-matter-space.md` on its branch), and also marked Λ as its own choice.

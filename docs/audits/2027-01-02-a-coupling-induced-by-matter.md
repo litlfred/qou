@@ -38,7 +38,6 @@ The value is reported whatever it is. It is not compared with a measured number.
 
 | q | s(q) | I(q), three generations of the Standard Model |
 |---|---|---|
-| 1.001 | 7.79 | 13.2 |
 | 1.01 | 5.49 | 9.33 |
 | 1.1099785828 (the book's value) | 3.1559 | **5.358** |
 | 1.5 | 1.89 | 3.21 |
@@ -88,6 +87,6 @@ All three variants also grow without bound for q → 1, so T2 fails for them too
 
 ## 5. Checks
 
-- `docs/audits/scripts/induced_coupling_check.py`, 30 digits, tail below 1e-20. T2 is in Lean for the first N turns, and by hand for the limit N → ∞ and for q → 1; the script also checks that s falls and q[a][b] rises for 99 values of q and a, b up to 12.
+- `docs/audits/scripts/induced_coupling_check.py`, in fractions, each sum enclosed to 1e-20. T2 is in Lean for the first N turns, and by hand for the limit N → ∞ and for q → 1; the script also checks that s falls and q[a][b] rises for 20 values of q and a, b up to 12.
 - The matching in C9 is textbook material (one fermion loop), not read again for this note. It is a matching in kind: the number n of turns plays the part of the length scale.
 - The 0.4102 is taken from the earlier note and was not computed again.
