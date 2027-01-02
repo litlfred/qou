@@ -11,7 +11,7 @@ Paused on the word of swarm manager #2. The remaining moves wait until the strea
 | #22602 | two results to Braids and Knots | merged |
 | #22626 | 16 citations corrected, Volume 2 | merged |
 | #22649 | observation chapter to Volume 0, contains #21687 | merged 2027-01-02 |
-| #22734 | wording: the electron's framing-corrected form; one proof title | ready, head `d8c9daaefb`, with the merge steward |
+| #22734 | wording: the electron's framing-corrected form; one proof title | merged 2027-01-02 |
 | #22654 | two small lemmas | merged |
 | #22662 | five chemistry results move | draft, head `7541ac2876`; the owner: wait for the cuts |
 | #22560 | these documents | draft |
@@ -52,4 +52,4 @@ The scripts are copies of working files. Put your own folder in place of `${SCRA
 - No block in *Braids and Knots* shows a number on the published page.
 - Two Annex pages link to `chirality-sign-is-hypercharge-sign.md`, which no longer exists: `linking-does-not-fix-charge.md` and, until main moved it, `strand-charges-are-holomorphic-differentials.md`.
 - Proof of `thm:adiabatic-boundary-observational-uncertainty`, part (4): "Setting $X_2 = 0$" gives only $4E_+E_- = 16$; multiplying $E_+(X)E_-(X)$ out directly gives 4. Older text, found by the checker.
-- `prop:decay-scale-channel-wise` cites the mass identity for $m_e = \kappa[4]q^{-3}$. The checker: that definition gives $[4]q^{-3}/[2]^2$; the cited value is the form before the division. The contradiction holds with either value. `def:decay-energy-scale` has the same phrase. Needs the owner's word.
+- `prop:decay-scale-channel-wise` cites the mass identity for $m_e = \kappa[4]q^{-3}$. The checker: that definition gives $[4]q^{-3}/[2]^2$; the cited value is the form before the division. The contradiction holds with either value. `def:decay-energy-scale` has the same phrase. Settled by #22734; one clause ("taken literally") is with the owner.
