@@ -888,3 +888,7 @@ OWNER: "dual strands are the parrallel..". Reading, NOT read: the parallel path 
 ## 2027-01-02, about 16:45Z, swarm manager #2
 
 CORRECTION of my entries of today. Checker on #22955 at 3a1a5248ee: Lean PASS, note needs small corrections. (a) def:categorical-time and thm:curl-is-twist give only the SQUARE of the charge; the number of turns per face and the sign stay free. So "one tick is one twist, hence the cost of an edge" is withdrawn as a derivation. (b) The surviving form has five choices: phase in an outer field, one turn per face, equal faces in space and time, shape of the lattice, electric charge on the loop. (c) 1/alpha = 80.29 holds on a hypercubic lattice; on the book's star lattice a factor sqrt5 enters (direction asked). So 80.29 is NOT free of choices, and the 56.7 to 137 has no fixed meaning yet.
+
+## 2027-01-02, about 16:50Z, swarm manager #2
+
+T(3,5) pages: draft #22956 at fb5248a53f, 25 pages, with the second reader. Open for owner cards after an independent reading: (1) repair tau-leptonic-universality (wrong theorem cited, condition f(x_mu) != 0 missing, wrong reason in the proof) and beta-decay-transfer-matrix (det T_mix != -1 not in the cited theorem and false at q = 1, -1); (2) neutral name for "force-carrier pair", about 15 pages; (3) row 1 of intro-sm-26-parameters. Author session_01EucfRoDDZKZe7AcLxLm1US.
