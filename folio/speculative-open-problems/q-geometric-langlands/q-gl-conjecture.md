@@ -23,16 +23,19 @@ $$
 
 This equivalence is parametrised by the non-torsion locus $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ and satisfies five properties:
 
-1. **Hecke compatibility**: For every $q$-Hecke operator $\mathbf{T}_{x,\lambda}^{(q)}$ ([q-Hecke operator](#def:q-hecke-operator)), $\mathbb{L}_q$ intertwines the action on the left with the action of $V_\lambda^{(q)}$ on $\mathrm{LocSys}_{\check{G}_q}(X)$:
+1. **Hecke compatibility**: Let $\kappa$ be the level of the [$\mathcal{D}_q$-modules](#def:dq-module-bun-g), $\Lambda$ the cocharacter lattice, and
+   $$
+     \Lambda^\sharp(q, \kappa) = \{\lambda \in \Lambda : q^{\kappa(\lambda, \mu)} = 1 \text{ for all } \mu \in \Lambda\}.
+   $$
+   For every point $x$ and every dominant $\lambda \in \Lambda^\sharp(q, \kappa)$, $\mathbb{L}_q$ intertwines the Hecke functor $\mathbf{T}_{x,\lambda}^{(q)}$ ([q-Hecke operator](#def:q-hecke-operator)), with kernel the twisted intersection complex of the stratum $\lambda$ of the affine Grassmannian, with tensoring by the tautological bundle $V_\lambda^\sharp(-)_x$ of the metaplectic dual group $H$, whose weight lattice is $\Lambda^\sharp(q, \kappa)$ \cite{finkelberg-lysenko2010-twisted-satake, gaitsgory-lysenko2018-metaplectic}:
    $$
      \mathbb{L}_q \circ \mathbf{T}_{x,\lambda}^{(q)}
      \simeq
-     V_\lambda^{(q)}(-)_x \otimes \mathbb{L}_q.
+     V_\lambda^\sharp(-)_x \otimes \mathbb{L}_q.
    $$
-   This is the eigensheaf-matching condition: intertwining the
-   $q$-Hecke action with tensoring by $V_\lambda^{(q)}$ is what makes
-   $\mathbb{L}_q$ a Langlands correspondence rather than an arbitrary
-   equivalence of categories.
+   This presupposes that $\mathrm{Rep}(H)$ acts on the spectral side. Only these $\lambda$ give Hecke functors: twisted intersection complexes exist exactly on the strata with $\lambda \in \Lambda^\sharp(q, \kappa)$ \cite{finkelberg-lysenko2010-twisted-satake}. The same lattice governs the stalks on $\mathrm{Bun}_G(X)$: at a bundle induced from a degree $\lambda$ every $\mathcal{D}_q$-module has stalk zero as soon as $q^{\kappa(\lambda, \mu)} - 1$ is a unit for some $\mu$ ([support](#prop:dq-module-support)), which over a field means $\lambda \notin \Lambda^\sharp(q, \kappa)$. If $q^n - 1$ is a unit for every $n \neq 0$, then $\Lambda^\sharp(q, \kappa)$ is the radical of $\kappa$, so for a non-degenerate level only $\lambda = 0$ is left and the condition is empty. For comparison, outside the locus of the conjecture: if $q$ has finite order $N$, then $\Lambda^\sharp(q, \kappa)$ consists of the $\lambda$ with $N \mid \kappa(\lambda, \mu)$ for all $\mu$.
+
+   **Normalisation.** Where the Hecke condition is empty, it is completed by a Whittaker normalisation: $\mathbb{L}_q$ sends the Poincaré sheaf to the structure sheaf \cite{benzvi-nadler2016-betti, bogdanova2026-quantum-betti}. If, in addition, a monoidal category of spectral origin acts on the automorphic side and $\mathbb{L}_q$ is linear for that action, then an equivalence normalised in this way is unique, by the [uniqueness of a normalised linear equivalence](#prop:normalised-linear-equivalence); at generic $q$ the Hecke functors do not supply such an action, so it is a further presupposition.
 
 2. **Fibre-functor factorisation**: the equivalence factors through
    the fibre functor $\tau$:

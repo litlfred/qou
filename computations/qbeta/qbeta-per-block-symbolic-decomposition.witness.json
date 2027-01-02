@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T22:44:47.216047+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T14:56:29.659424+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "tau_M_via_blocks_matches_target",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 42,
+  "durationMs": 52,
   "computation": "qbeta-per-block-symbolic-decomposition",
   "scriptFile": "qbeta_per_block_symbolic.py",
   "scriptHash": "1d10288bced4",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

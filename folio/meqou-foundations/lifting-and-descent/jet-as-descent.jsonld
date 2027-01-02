@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Jet prolongation as formal descent of information",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid",
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
     "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group",
     "papers/meqou-foundations/blocks/prop-jet-prolongation",
     "papers/meqou-foundations/blocks/def-descent-involution"
   ],
-  "interprets": "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid",
+  "interprets": "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
   "tags": [
     "jet-bundle",
     "descent",
