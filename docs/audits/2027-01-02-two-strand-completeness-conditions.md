@@ -245,7 +245,7 @@
 > - $u^2 = q$ and $\delta = -[2]_q$. This is the usual quantum $\mathrm{SL}(2)$. Its volume pairing is antisymmetric, and $\dim_q A = +[2]_q$ comes from the pivotal structure, not from this cup and cap.
 > - $u^2 = -q$ and $\delta = [2]_q$.
 >
-> In particular the eigenvalues $s$ and $-s^{-1}$ with $s^2 = q$, do not belong to such a braiding unless $q = 1$: for $a = s$ the second eigenvalue is $-s^{-3}$.
+> In particular the eigenvalues $s$ and $-s^{-1}$ with $s^2 = q$ do not belong to such a braiding unless $q = 1$: for $a = s$ the second eigenvalue is $-s^{-3}$.
 >
 > The squared weights $(\dim_q V_\pm)^2 / [2]_q$ do not sum to $1$: with the values above their sum is $([3]_q^{\,2} + 1)/[2]_q$, which is $5$ at $q = 1$.
 
