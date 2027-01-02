@@ -3,12 +3,12 @@
   "description": "T1 (bean 7vfu): bar-parity of the pair-symmetrized 4_1 operator slot alpha_1 over the golden bar-conjugate locus {phi^2, phi^-2}. Kill criteria pre-stated in ledger SS4-ter (commit 44b0b82c).",
   "audit_only": true,
   "tier": "structural-exact (symbolic parity over algebraic locus; no fit, no anchors)",
-  "computedAt": "2026-07-07T03:27:58.018863+00:00",
-  "commitSha": "03c155c7ba72ffab0391c2919ebe366562228d87",
+  "computedAt": "2027-01-02T17:13:37.000480+00:00",
+  "commitSha": "40fc1c9da3b5ee7febd5711b3f66137edc6677fe",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_t1_barpair_symmetrization_probe.py",
-  "scriptHash": "d46bdbeb7ae8",
+  "scriptHash": "7023b024c31d",
   "assertions": [
     {
       "name": "locus_pair_product_one",
@@ -42,5 +42,9 @@
     "axis": "z->c_k f-map keystone, bean 7vfu (T1)",
     "prestatement": "docs/coordination/z-ck-fmap-keystone.md SS4-ter (commit 44b0b82c)",
     "c4qz_kill": "computations/qbeta/qbeta-c4qz-fourone-operator-q1-shadow.witness.json"
-  }
+  },
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

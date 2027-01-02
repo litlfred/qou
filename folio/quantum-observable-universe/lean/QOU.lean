@@ -19223,3 +19223,9 @@ import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
 import QOU.FluidDynamics.TowerPressureEveryItem
 import QOU.MassTheory.DominantBlocksEveryItem
 import QOU.MassTheory.StaircaseShellEveryItem
+
+-- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
+import QOU.StandardModel.SpinOneEmBetaNoGo
+import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
+import QOU.StandardModel.PhotonCurvatureGram
+import QOU.StandardModel.ElectronVertexCollapse

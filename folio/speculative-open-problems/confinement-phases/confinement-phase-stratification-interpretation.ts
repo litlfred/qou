@@ -5,8 +5,8 @@ export default remark({
   label: "rem:confinement-phase-stratification-interpretation",
   renamedFrom: ["meqou-standard-model:rem:confinement-phase-stratification-interpretation"],
   title: "Topology of the confinement locus $\\Omega(P)$",
-  tags: ["confinement", "phase", "topology", "connected-components", "regime-switch"],
-  uses: ["prop:confinement-phase-stratification"],
+  tags: ["confinement", "phase", "topology", "connected-components"],
+  uses: ["prop:confinement-phase-stratification", "meqou-standard-model:prop:confinement-sdp"],
   authorNotes: [
     { kind: "note", date: "2027-01-02", body: "The second paragraph, a count of 49 premises of the model, had no connection with the confinement locus and did not move here (bean qou-tl64). Its record is the audit named in the note below." },
     {
