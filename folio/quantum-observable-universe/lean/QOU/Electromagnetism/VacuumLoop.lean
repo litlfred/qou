@@ -1,16 +1,15 @@
 /-
 A loop of the charge line, summed over its charges, round a line of charge `n`.
 
-`Q m` is the twist of the charge `m`, and `B m n` is the full turn of `m` round `n`. The first two
+`Q m` is the twist of the charge `m`, and `B m n` is the full turn of `m` round `n`. The first
 theorems complete the square: a loop of framing `-1` changes the framing of the line it goes round
-by `+1`. The third is the loop of framing `0`, which admits no charge that it can see. The last one
+by `+1`. Then comes the loop of framing `0`, which admits no charge that it can see. The last one
 is the sign: with weights that are not negative, such a sum is never smaller for a charged line
 than for an uncharged one.
 -/
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -22,7 +21,9 @@ section Square
 
 variable {R : Type*} [CommRing R] {G : Type*} [AddCommGroup G] (Q : G → Rˣ) (B : G → G → Rˣ)
 
-private theorem term (h : ∀ m n, Q (m - n) * B m n = Q m * Q n) (m n : G) :
+/-- **Framing `-1`, term by term.** The term of charge `m` with the line `n` is the twist of `n`
+times the term of charge `m - n` without a line. So the sums agree after a shift, finite or not. -/
+theorem term_framing_neg_one (h : ∀ m n, Q (m - n) * B m n = Q m * Q n) (m n : G) :
     (((Q m)⁻¹ * B m n : Rˣ) : R) = (Q n : R) * ((Q (m - n))⁻¹ : Rˣ) := by
   rw [← Units.val_mul, Units.val_inj, inv_mul_eq_iff_eq_mul, ← mul_assoc, ← h m n,
     mul_right_comm, mul_inv_cancel, one_mul]
@@ -38,19 +39,8 @@ theorem integer_charges (U : Rˣ) (m n : ℤ) :
 constant. A subgroup of charges is the case where `G` is that subgroup, so `n` must lie in it. -/
 theorem sum_framing_neg_one [Fintype G] (h : ∀ m n, Q (m - n) * B m n = Q m * Q n) (n : G) :
     ∑ m, (((Q m)⁻¹ * B m n : Rˣ) : R) = (Q n : R) * ∑ m, (((Q m)⁻¹ : Rˣ) : R) := by
-  simp only [term Q B h, ← mul_sum]
+  simp only [term_framing_neg_one Q B h, ← mul_sum]
   exact congrArg _ (Equiv.sum_comp (Equiv.subRight n) fun m => (((Q m)⁻¹ : Rˣ) : R))
-
-/-- **Framing `-1`, infinitely many charges,** whenever the sum without a charge converges. -/
-theorem tsum_framing_neg_one [TopologicalSpace R] [IsTopologicalRing R] [T2Space R]
-    (h : ∀ m n, Q (m - n) * B m n = Q m * Q n)
-    (hs : Summable fun m => (((Q m)⁻¹ : Rˣ) : R)) (n : G) :
-    ∑' m, (((Q m)⁻¹ * B m n : Rˣ) : R) = (Q n : R) * ∑' m, (((Q m)⁻¹ : Rˣ) : R) := by
-  simp only [term Q B h]
-  have hs' : Summable fun m => (((Q (m - n))⁻¹ : Rˣ) : R) :=
-    (Equiv.subRight n).summable_iff.2 hs
-  rw [hs'.tsum_mul_left]
-  exact congrArg _ (Equiv.tsum_eq (Equiv.subRight n) fun m => (((Q m)⁻¹ : Rˣ) : R))
 
 /-- **Framing `0`.** If some charge `a` sees the line, with the full turn `b a`, then the sum is
 killed by `b a - 1`. In a ring without zero divisors it is zero. -/

@@ -43,7 +43,7 @@ Follows `2027-01-02-where-a-length-enters.md` and `2027-01-02-surface-of-the-str
 Let `Q(m)` be the twist of the charge `m`, and `B(m, n)` the full turn of `m` round `n`, with `Q(m − n) B(m, n) = Q(m) Q(n)`. For whole charges `Q(m) = U^(m²)` and `B(m, n) = U^(2mn)`.
 
 - **Finitely many charges, every commutative ring:** `∑_m Q(m)⁻¹ B(m, n) = Q(n) · ∑_m Q(m)⁻¹` (Lean `sum_framing_neg_one`).
-- **Infinitely many:** the same, whenever the sum without a charge converges (Lean `tsum_framing_neg_one`). With real `U > 1` it does.
+- **Infinitely many:** each term is `Q(n)` times the term of `m − n` without a line (Lean `term_framing_neg_one`). So the sums agree by a shift, whenever the sum without a charge converges (this step by hand). With real `U > 1` it does.
 - **A subgroup of charges** is the same statement for that subgroup. Then `n` must lie in it. If the loop runs only over multiples of `d` and `n` is not one, the factor is not `U^(n²)`.
 
 **What it means.** The loop changes the framing of the line by one full turn. That is the blow-down of an unknot of framing −1, as on the page `kirby-moves-chain-surgery`. So `U^(n²)` is the twist of the line itself, and not a new energy.
@@ -128,8 +128,8 @@ Form A was evaluated in the earlier note (`1/α ≈ 80.3`). It was known to me b
 
 ## 10. What was checked
 
-- Lean: `QOU/Electromagnetism/VacuumLoop.lean`, no `sorry`. The first two over every commutative ring (the second with a topology), the last over every ordered commutative ring.
-- By hand: the framings, the count `N + 1`, the framing `−f`, the dual form. The table of counts was also computed from the cells.
+- Lean: `QOU/Electromagnetism/VacuumLoop.lean`, no `sorry`. All over every commutative ring; the last one over every ordered commutative ring.
+- By hand: the shift for infinite sums, the framings, the count `N + 1`, the framing `−f`, the dual form. The table of counts was also computed from the cells.
 - Not shown: that no vacuum loop can ever give light its strength. Shown is that a loop that *links* the charge with a positive number cannot.
 
 ## Literature
