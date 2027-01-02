@@ -119,23 +119,25 @@ theorem gammaGamma_inH3_eq_vertexPow {w : Word} (hw : GammaGammaWord w) (h3 : In
 
 section TrivChar
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The one-dimensional **trivial** representation `σᵢ ↦ q` (so `σᵢ⁻¹ ↦ q⁻¹`),
 evaluated on a word: the `(3)` block of `H₃(q)`, and the `(n)` block of any
 `Hₙ(q)`. -/
-def trivChar (q : R) (w : Word) : R :=
-  (w.map fun c => if c.pos then q else q⁻¹).prod
+noncomputable def trivChar (q : R) (w : Word) : R :=
+  (w.map fun c => if c.pos then q else Ring.inverse q).prod
 
 theorem trivChar_append (q : R) (u v : Word) :
     trivChar q (u ++ v) = trivChar q u * trivChar q v := by
   simp [trivChar, List.map_append, List.prod_append]
 
-theorem trivChar_vertex {q : R} (hq : q ≠ 0) (i : ℕ) : trivChar q (vertex i) = 1 := by
-  simp [trivChar, vertex, hq]
+theorem trivChar_vertex {q : R} (hq : IsUnit q) (i : ℕ) : trivChar q (vertex i) = 1 := by
+  simp only [trivChar, vertex, List.map_cons, List.map_nil, ↓reduceIte, Bool.false_eq_true,
+    List.prod_cons, List.prod_nil, mul_one]
+  exact Ring.mul_inverse_cancel q hq
 
 /-- **The `(3)`-block image of every γγ-produced word is `1`.** -/
-theorem trivChar_eq_one {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w) :
+theorem trivChar_eq_one {q : R} (hq : IsUnit q) {w : Word} (h : GammaGammaWord w) :
     trivChar q w = 1 := by
   induction h with
   | nil => simp [trivChar]
@@ -152,7 +154,7 @@ end TrivChar
 
 section Std
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Image of one crossing under generator matrices `S 0 = ρ(σ₀)`, `S 1 = ρ(σ₁)`,
 with `σᵢ⁻¹ ↦ ρ(σᵢ) − h·1` (the Hecke relation `σ² = hσ + 1`). -/
@@ -174,21 +176,21 @@ theorem stdImage_vertex_zero (S : ℕ → Matrix (Fin 2) (Fin 2) R) (h : R) :
   simp [stdImage, vertex, crossingImage]
 
 /-- Hoefsmit orthogonal form of `σ₀` on `(2,1)`: `diag(q, −q⁻¹)`. -/
-def hoefsmitSigma0 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -q⁻¹]
+noncomputable def hoefsmitSigma0 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -Ring.inverse q]
 
 /-- Hoefsmit orthogonal form of `σ₁` on `(2,1)`: the symmetric `[[a, b], [b, a']]`. -/
 def hoefsmitSigma1 (a b a' : R) : Matrix (Fin 2) (Fin 2) R := !![a, b; b, a']
 
 /-- The two generator matrices as a function of the generator index (only
 `0` and `1` occur in an `H₃` word). -/
-def hoefsmitGen (q a b a' : R) : ℕ → Matrix (Fin 2) (Fin 2) R
+noncomputable def hoefsmitGen (q a b a' : R) : ℕ → Matrix (Fin 2) (Fin 2) R
   | 0 => hoefsmitSigma0 q
   | _ => hoefsmitSigma1 a b a'
 
 /-- The `(2,1)` image of the pair-production vertex, entrywise. -/
 theorem stdImage_vertex_entries (q a b a' h : R) :
     stdImage (hoefsmitGen q a b a') h (vertex 0) =
-      !![q * (a - h), q * b; -q⁻¹ * b, -q⁻¹ * (a' - h)] := by
+      !![q * (a - h), q * b; -Ring.inverse q * b, -Ring.inverse q * (a' - h)] := by
   rw [stdImage_vertex_zero]
   simp only [hoefsmitGen, hoefsmitSigma0, hoefsmitSigma1]
   ext i j
@@ -236,12 +238,12 @@ theorem psdFeasible_iff_std {q h : ℝ} (hq : 0 < q) (S : ℕ → Matrix (Fin 2)
     cases l with
     | triv =>
       show (Matrix.diagonal fun _ => trivChar q w).PosSemidef
-      rw [trivChar_eq_one hq.ne' hw]
+      rw [trivChar_eq_one hq.ne'.isUnit hw]
       exact Matrix.posSemidef_diagonal_iff.mpr fun _ => zero_le_one
     | std => exact hs
     | sgn =>
       show (Matrix.diagonal fun _ => altChar q w).PosSemidef
-      rw [altChar_eq_one hq.ne' hw]
+      rw [altChar_eq_one hq.ne'.isUnit hw]
       exact Matrix.posSemidef_diagonal_iff.mpr fun _ => zero_le_one
 
 /-- The empty word (the identity of `H₃`) is PSD-feasible. -/
@@ -259,7 +261,7 @@ theorem vertex_std_not_isHermitian {q a b a' h : ℝ} (hq : 0 < q) (hb : b ≠ 0
   have h01 := H.apply 0 1
   rw [stdImage_vertex_entries] at h01
   simp only [star_trivial, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at h01
+    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Ring.inverse_eq_inv'] at h01
   -- h01 : -q⁻¹ * b = q * b
   have hpos : 0 < q + q⁻¹ := by positivity
   have : b * (q + q⁻¹) = 0 := by linear_combination -h01

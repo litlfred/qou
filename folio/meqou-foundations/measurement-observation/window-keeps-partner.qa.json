@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "29e946c1bc49",
+          "ts": "ef02be50f699",
+          "lean": "d84f95d010af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T10:57:09.000Z",
+        "reviewed_sha": "1f8226d300b0e9243182857d12cd2bc71a6bb7cd",
+        "evidence": "Independent reader of the proposition, its proof and MathlibExt/KeptPartner.lean: items 1, 2 and 3 have the hypotheses and conclusions of Window.val_eq, pairState_bijective and eq_of_pairState; the proof is correct and explains the steps. Read only, no Lean build by the reader. The title and uses were changed afterwards as the reader proposed."
+      }
+    ]
+  },
+  "updated_at": "2027-01-02T10:57:09.000Z"
+}

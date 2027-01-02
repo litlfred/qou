@@ -10,7 +10,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 from functools import reduce
 
 s = sp.Rational(21, 20); q = s**2
@@ -69,9 +69,9 @@ for w in words:
 M2 = T['T1']*Gop*Ti['T1'] - Gop
 check("two_body_piece_nonzero_operator", M2 != sp.zeros(64))
 atomic_write_json("two-body-moment.witness.json",
-                  {"preregistration": "PREREGISTRATION_D_two_body.md", "q_half": "21/20",
+                  _WB.stamp_staleness_metadata({"preregistration": "PREREGISTRATION_D_two_body.md", "q_half": "21/20",
                    "S_one_body": str(S0), "G_one_body": str(G0), "conjugations": res, "checks": checks,
                    "q0Anchor": "independent",
-                   "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"},
+                   "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"}, script_path=__file__, engine="sympy", q0_anchor=False),
                   indent=1, ensure_ascii=True)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

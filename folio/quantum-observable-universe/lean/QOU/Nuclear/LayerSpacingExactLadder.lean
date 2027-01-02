@@ -4,11 +4,11 @@ import QOU.Nuclear.FccLayerOscillatorCount
 import QOU.Nuclear.LadderTransferLinear
 
 /-!
-# The exact layer ladder versus the smoothed ladder of `conj:layer-spacing-law`
+# The exact layer ladder versus the smoothed ladder of `def:layer-spacing-law`
 
 Bean `qou-cojh` (thread qou-h1e0). Audit `docs/audits/2026-12-25-layer-spacing-exact-ladder.md`.
 
-`conj:layer-spacing-law` (`LayerSpacingConjectures`) reads the asymmetry coefficient `a = A d / 8` from a ladder whose
+`def:layer-spacing-law` (`LayerSpacingConjectures`) reads the asymmetry coefficient `a = A d / 8` from a ladder whose
 cost is `d (N − Z)² / 8`, with the layer spacing `ω` spread evenly over the layer's states (`IsAsymCoeff`:
 `d · n(n+1) = ω`). This file relates that reading to the exact ladder on the same layers:
 
