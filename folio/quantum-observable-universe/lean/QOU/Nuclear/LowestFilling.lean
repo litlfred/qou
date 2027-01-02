@@ -17,7 +17,7 @@ occupy `n` different states.
   for some `K`.
 * `magic_iff`: for the seven capacities `2, 6, 12, 8, 22, 32, 44` these `n` are `0` and the seven magic numbers.
 
-The sets of least energy are the Schubert cells of the Grassmannian of `r`-dimensional subspaces of the
+The sets of least energy index the Schubert cells of the Grassmannian of `r`-dimensional subspaces of the
 shell that is being filled, where `r` is the number of fermions in it. The Grassmannian is the lowest fixed
 component of the action of the multiplicative group on the Grassmannian of `n`-dimensional subspaces of all
 states, graded by the energy. It has one cell exactly when it has no cohomology above degree `0`. This
