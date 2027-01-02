@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T17:44:05.239242+00:00",
-  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "computedAt": "2027-01-02T14:54:36.964430+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 50,
   "computation": "higgs-top-widths-and-baryon-koszul",
   "scriptFile": "higgs_top_widths_and_baryon_koszul_probe.py",
   "scriptHash": "2ffa93057be5",
-  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "scriptCommitSha": "61a91ec3e810b2243fce0a9e8f59d8d25ac31075",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,

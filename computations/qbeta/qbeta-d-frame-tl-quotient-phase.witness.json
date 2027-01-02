@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:49.219758+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2027-01-02T15:08:41.193505+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "delta_reproduces_the_corpus_NF_vector",
@@ -125,11 +125,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3282,
+  "durationMs": 5217,
   "computation": "qbeta-d-frame-tl-quotient-phase",
   "scriptFile": "qbeta_d_frame_tl_quotient_phase_probe.py",
   "scriptHash": "e3454ab86cd0",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptCommitSha": "6d185c91063e1a892f06029280c8230c6b89fcc3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

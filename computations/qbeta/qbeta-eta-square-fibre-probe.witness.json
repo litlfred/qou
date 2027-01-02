@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:52:27.758099+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
-  "durationMs": 6965,
+  "computedAt": "2027-01-02T14:57:52.354420+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
+  "durationMs": 6993,
   "computation": "qbeta-eta-square-fibre-probe",
   "scriptFile": "qbeta_eta_square_fibre_probe.py",
   "scriptHash": "068f54b7e82e",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

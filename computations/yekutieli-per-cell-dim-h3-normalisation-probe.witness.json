@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T13:52:59.192473+00:00",
-  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2027-01-02T15:02:47.900056+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "h4_self_conj_kashiwara_sum_c2_near_wedderburn_14",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "yekutieli-per-cell-dim-h3-normalisation-probe",
   "scriptFile": "yekutieli_per_cell_dim_h3_normalisation_probe.py",
   "scriptHash": "ec8d02b929d5",
-  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
