@@ -794,3 +794,7 @@ LANDED: cut 10, #22920 at 85dbdb08b4 (owner card "Yes, move it (Recommended)"; s
 ## 2027-01-02, about 21:30Z, swarm manager #2
 
 OWNER CARD, eleventh cut (13 pages, nuclear section "Semidefinite selection, shell closure, and level sufficiency"): "Yes, close it (Recommended)". Reason checked by hand: each step keeps the old constraints and adds new ones, so the maximum cannot grow, and the page proves that it cannot fall; the index is constant and the assumed peak is empty. By session_01EucfRoTHPt78uvVaWdj8Qg, then the second reader.
+
+## 2027-01-02, about 21:35Z, swarm manager #2
+
+Cut 9 (theorem twisted-koszul-and-parametric-width-pullback, options split / move / keep) was carded earlier and the owner moved on: NOT asked again, nothing moves. Full text of the choice: recommended split, photon identity stays in Foundations under the same label (covered by photon_twisted_koszul_charged_doublet_exact and photon_twisted_koszul_neutral_untwisted, read, not compiled); charge rule, Z width and the comparison page to speculations; order of four weights to the Recycle Bin.
