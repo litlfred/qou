@@ -450,3 +450,11 @@ Task with session_01EucfRm6QEdDzqJjxFoTDu5, no comparison with alpha before the 
 
 Owner on the factor [2]^n: "[2]9 is large---> goes away b/c symmetric". Confirmed by exact computation (q = 2, n = 2..6) and a hand argument, NOT yet read by a second session: the closed symmetric state rho = p_n/[n+1] (category's own trace, total weight 1) has the coefficient (-1)^(n-1)/([n][n+1]) at the cap-cup chain e_0 e_1 ... e_(n-2). So the bare pair is a property of the symmetric state; the trace normalisation of the 13:50Z entry does not enter. Order matters: even places first, then odd, gives another number from n = 4 on.
 Open: nine equal strands, why the chain order, which process reads the coefficient, factor q, charges.
+
+## 2027-01-02 14:35Z, swarm manager #2
+
+- #22840 (charge symmetry, two notes, two Lean files) landed on the owner's card "Yes, land it (Recommended)".
+- 2-3 move with the twisted Dirac operator, session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 head 9630c90b3b, U(1) phases, 40 digits: the torsion combination does not change at a flat connection (half log 5 on both), so the tenth edge carries no weight by itself; with a turn phi on the new edge it changes, about 0.18 (2 - 2 cos phi) for small phi, but the coefficient depends on a transport rule for solid cells which the book does not have (0.18 or 0.51).
+- FACTOR q, possible reason found by the checker: with the book's star structure on the dual side (prop:oq-su2-star-bialgebra) E* = q^-1 F K, so E*E on weight 0 is q[k][k+1], one q. Hand check by swarm manager agrees. Independent verification asked of session_01EucfRpmx5vQ5s5BZrP4uTV; open: sign convention (q or 1/q), scale of E, level 9, charge 2. Not to be carded before that.
+- Share of one pair: uses the trace tau(s_w) = delta; with the Markov trace the value is [N+2]/([N][2]^2).
+- Electric charge of a body does not depend on its inside: proved in #22845 head c3e937c2c3, checker asked. Assumption about the probe: at long distance only the charge-symmetry part of a full turn is left.
