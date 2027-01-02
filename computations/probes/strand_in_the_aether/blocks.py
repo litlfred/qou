@@ -61,10 +61,10 @@ def newest():
         for m in range(p + 1, 31):
             if gcd(p, m) > 1:
                 continue
-            l, r, made, self_int = (1, 0), (0, 1), [], {}
+            left, r, made, self_int = (1, 0), (0, 1), [], {}
             while True:
-                v = (l[0] + r[0], l[1] + r[1])
-                for u in (l, r):
+                v = (left[0] + r[0], left[1] + r[1])
+                for u in (left, r):
                     if u in self_int:
                         self_int[u] -= 1
                 self_int[v] = -1
@@ -72,7 +72,7 @@ def newest():
                 d = p*v[0] - m*v[1]
                 if d == 0:
                     break
-                l, r = (v, r) if d > 0 else (l, v)
+                left, r = (v, r) if d > 0 else (left, v)
             assert self_int[made[-2]] == -2
             count += 1
     print("newest neighbour has self-intersection -2:", count, "curves")
@@ -93,7 +93,9 @@ def matrix_sphere(n):
 
 
 if __name__ == "__main__":
-    sums(); strand_w(); newest()
+    sums()
+    strand_w()
+    newest()
     for n in range(2, 8):
         matrix_sphere(n)
     print("matrix quotient exists when the two roots differ by q^(2n); n = 2..7")
