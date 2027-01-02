@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:46:21Z",
- "generatedBy": "preview-index.yml run 53279939239",
+ "generatedAt": "2027-01-02T09:49:23Z",
+ "generatedBy": "preview-index.yml run 53280499189",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,9 +64,9 @@
    "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
    "stage": "draft",
    "labels": [],
-   "head": "dcd1ff7967f454c1427c8b595fce5afdae77198c",
+   "head": "fc6cdc5a9008c11f27315e1f3018f5622eb78f51",
    "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:44:22Z",
+   "updatedAt": "2027-01-02T09:48:57Z",
    "createdAt": "2027-01-02T09:34:51Z",
    "author": "litlfred",
    "thread": {}
@@ -84,53 +84,6 @@
    "thread": {}
   },
   {
-   "number": 22784,
-   "title": "Electroweak premises proved free: cite the Lean, no number change (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "6d8e4de837acde04a2532758aad1219c2252bad3",
-   "branch": "claude/ew-premises-free-cite-2027-01-02",
-   "updatedAt": "2027-01-02T09:43:19Z",
-   "createdAt": "2027-01-02T09:43:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22773,
-   "title": "Axiom N2: the volume form is not zero",
-   "stage": "ready",
-   "labels": [],
-   "head": "5cae0941670d738e04febf00013bda1f6bb3e14a",
-   "branch": "claude/n2-volume-form-nonzero-2027-01-02",
-   "updatedAt": "2027-01-02T09:42:13Z",
-   "createdAt": "2027-01-02T09:24:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22781,
-   "title": "Lean: the Coulomb cell and the decay scale are free choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "a3b41c5aa2e287aa9bc0ffd702e68d22aab4092c",
-   "branch": "claude/coulomb-decay-scale-lean-2027-01-02",
-   "updatedAt": "2027-01-02T09:40:57Z",
-   "createdAt": "2027-01-02T09:40:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 22780,
    "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
    "stage": "ready",
@@ -146,21 +99,6 @@
    }
   },
   {
-   "number": 22772,
-   "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
-   "stage": "draft",
-   "labels": [],
-   "head": "ad9118e6c42ca111a1fcd062e2a8006db99ca835",
-   "branch": "claude/move-primality-and-decay-phase-2027-01-02",
-   "updatedAt": "2027-01-02T09:40:03Z",
-   "createdAt": "2027-01-02T09:21:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22779,
    "title": "Audit: a nucleon's colour Hamiltonian is central (row 19)",
    "stage": "ready",
@@ -171,45 +109,6 @@
    "createdAt": "2027-01-02T09:39:52Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22778,
-   "title": "Six paper pages: skeins of the annulus, the oriented skein category, the Ariki\u2013Koike algebra",
-   "stage": "ready",
-   "labels": [],
-   "head": "8e3e6fe58b8ad7d9e3a66db079588034f4382c24",
-   "branch": "claude/braids-knots-kg-backfill-2-2027-01-02",
-   "updatedAt": "2027-01-02T09:37:34Z",
-   "createdAt": "2027-01-02T09:37:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22777,
-   "title": "lean-axiom-guard: follow the Dec 20-24 Lean moves; shallow checkout",
-   "stage": "ready",
-   "labels": [],
-   "head": "adbac078d7485de8a65696b71b1d63b4dc0dc20e",
-   "branch": "claude/axiom-guard-registry-2027-01-02",
-   "updatedAt": "2027-01-02T09:35:05Z",
-   "createdAt": "2027-01-02T09:35:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22775,
-   "title": "Nuclear: three choices become definitions, three rows Selected",
-   "stage": "ready",
-   "labels": [],
-   "head": "1bc3920c427b22737bcde3409eca46e7c2746e85",
-   "branch": "claude/nuclear-choices-defs-2027-01-02",
-   "updatedAt": "2027-01-02T09:34:30Z",
-   "createdAt": "2027-01-02T09:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
   },
   {
    "number": 22766,
