@@ -15,7 +15,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-golden-ratio-degeneration",
     "papers/meqou-standard-model/blocks/sec-confinement-selection-intro",
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis",
     "papers/meqou-standard-model/blocks/def-borromean-quark",
     "papers/meqou-standard-model/blocks/def-crossing-energy"
   ],

@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "prop:habiro-residue-sum-equivalence",
     "cor:habiro-expansion-atomic",
-    "prop:gb-residue-spectral-sum",
+    "meqou-geometry-and-mass:prop:gb-residue-spectral-sum",
     "prop:full-pole-structure-mass-trace",
   ],
 });

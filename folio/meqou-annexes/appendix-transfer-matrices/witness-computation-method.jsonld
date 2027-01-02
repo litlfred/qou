@@ -17,7 +17,7 @@
     "papers/meqou-annexes/blocks/def-witness-4he",
     "papers/meqou-annexes/blocks/def-witness-8be",
     "papers/meqou-annexes/blocks/def-witness-12c",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
   "tags": [

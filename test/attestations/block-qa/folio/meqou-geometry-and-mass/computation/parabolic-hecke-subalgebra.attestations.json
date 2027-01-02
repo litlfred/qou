@@ -143,7 +143,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No false claims identified in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -212,7 +212,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$'.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -281,7 +281,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$'.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -316,7 +316,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The argument flow in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$' is logically sound, mapping onto the cited dependencies.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -385,7 +385,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No citations are present in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -420,7 +420,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -455,7 +455,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -490,7 +490,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",
@@ -525,7 +525,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The derivation steps and formal definitions in 'Parabolic Hecke subalgebra $H_\\\\lambda(q) \\\\hookrightarrow H_N(q)$' are reproducible.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/parabolic-hecke-subalgebra.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/parabolic-hecke-subalgebra.ts:1"
       },
       {
         "result": "pass",

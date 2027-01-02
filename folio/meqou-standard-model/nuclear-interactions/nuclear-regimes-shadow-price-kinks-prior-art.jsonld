@@ -15,7 +15,7 @@
   "title": "Prior art for toric chamber flips, magic-shell shadow-price kinks, and finite-nucleon phase walls",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes",
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis"
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes",
   "cites": [

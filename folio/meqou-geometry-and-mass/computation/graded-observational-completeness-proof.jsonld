@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-graded-observational-completeness-and-inner-outer-ca",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-graded-observational-completeness-and-inner-outer-ca",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of inner versus outer cellular-automaton decidability and graded Gödel completeness",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+    "papers/meqou-geometry-and-mass/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
     "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
     "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],

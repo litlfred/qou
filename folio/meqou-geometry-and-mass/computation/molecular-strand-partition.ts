@@ -3,12 +3,12 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:molecular-strand-partition",
   defines: ["molecular-strand-partition"],
-  title: "Molecular strand-partition $\\lambda$ of $N$ strands",
+  title: "Strand-partition $\\lambda$ of $N$ strands",
   lean: {
     ref: "qou:QOU.Molecular.StrandPartition",
     validation: "not_checked",
   },
-  uses: ["def:molecular-braid"],
+  uses: ["meqou-foundations:rem:hecke-algebra-from-braiding"],
   tags: [
     "strand-partition",
     "young-subgroup",

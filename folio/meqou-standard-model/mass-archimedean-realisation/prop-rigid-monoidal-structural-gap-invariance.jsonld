@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-spin-involution-lp-dual-invariance",
     "papers/meqou-standard-model/blocks/rem-brane-tower-level-selection-reading",
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp"
   ],
   "tags": [
     "rigid-monoidal",

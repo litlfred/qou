@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "$^4\\mathrm{He}$ operator-selection LP: primal $\\mathrm{T} \\oplus p$, active set $\\{\\mathrm{D} \\oplus \\mathrm{D},\\,{}^3\\mathrm{He} \\oplus n\\}$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp"
   ],
   "tags": [
     "he4",

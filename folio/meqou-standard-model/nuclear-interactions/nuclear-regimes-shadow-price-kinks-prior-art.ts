@@ -7,7 +7,7 @@ export default remark({
   interprets: "rem:nuclear-operator-regimes",
   uses: [
     "rem:nuclear-operator-regimes",
-    "prop:nuclear-chamber-groebner-basis",
+    "meqou-geometry-and-mass:prop:nuclear-chamber-groebner-basis",
   ],
   cites: [
     "bokut2001",

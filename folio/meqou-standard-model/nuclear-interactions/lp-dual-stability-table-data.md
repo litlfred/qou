@@ -1,4 +1,4 @@
-| Element ($z = q^3/(q^2+1)$, $q = q_0$) | $Gx$ components $(\gamma, \sigma_0, \sigma_1, L_+, L_-, e^-)$ | $\min(Gx)$ | $\min(x)$ | :refterm[LP-stable]{#lp-stable}? |
+| Element ($z = q^3/(q^2+1)$, $q = q_0$) | $Gx$ components $(\gamma, \sigma_0, \sigma_1, L_+, L_-, e^-)$ | $\min(Gx)$ | $\min(x)$ | :refterm[LP-stable]{#meqou-geometry-and-mass:lp-stable}? |
 |---------|----------------|----------:|----------:|:----------:|
 | :refterm[Proton]{#categorical-proton} $(\mathcal{B}_3 \cdot \mathfrak{u}\mathfrak{u}\mathfrak{d})$ | $(+0.5444, +0.4064, +1.1304, +0.7057, +0.7735, +0.4930)$ | $+0.4064$ | $-0.0997$ | **Yes** |
 | :refterm[Neutron]{#categorical-neutron} $(\mathcal{B}_3 \cdot \mathfrak{u}\mathfrak{d}\mathfrak{d})$ | $(+0.4153, +0.2862, +1.0095, +0.6263, +0.6121, +0.3462)$ | $+0.2862$ | $-0.2017$ | **Yes** |

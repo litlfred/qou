@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The assembly projector as a q-Young symmetriser",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
     "papers/meqou-standard-model/blocks/ex-benzene-symmetric-projector"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
   "tags": [
     "definition-commentary"
   ],

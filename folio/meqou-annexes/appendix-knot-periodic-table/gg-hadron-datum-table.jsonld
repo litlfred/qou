@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/prop-borromean-two-photon-factorisation",
     "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
     "papers/meqou-annexes/blocks/rem-particle-nf-table",
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-borromean-two-photon-factorisation",
   "cites": [

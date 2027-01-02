@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.LinkCarrier.jones_prime_power_level",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:prop:flw-jones-wenzl-density"],
+  uses: ["prop:flw-jones-wenzl-density"],
   cites: ["jones1985", "mroczkowski2021"],
   tags: ["jones-polynomial", "root-of-unity", "cyclotomic", "braid-closure"],
   authorNotes: [

@@ -5,19 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/alg-hecke-gs-monotone-transfer",
+  "@id": "papers/meqou-geometry-and-mass/blocks/alg-hecke-gs-monotone-transfer",
   "@type": [
     "folio-assistant-core:Algorithm",
     "doco:Section"
   ],
   "label": "alg:hecke-gs-monotone-transfer",
   "kind": "algorithm",
-  "title": "Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\\mathcal{L}_0\\text{--}\\mathcal{L}_2$)",
+  "title": "Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep",
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form",
-    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
-    "papers/meqou-standard-model/blocks/prop-block-multiplicativity-v-free"
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation"
   ],
   "cites": [
     "references/bokut2001",

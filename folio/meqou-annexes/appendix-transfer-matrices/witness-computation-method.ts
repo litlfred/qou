@@ -15,6 +15,6 @@ export default remark({
     "def:witness-4he",
     "def:witness-8be",
     "def:witness-12c",
-    "meqou-standard-model:prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
   ],
 });

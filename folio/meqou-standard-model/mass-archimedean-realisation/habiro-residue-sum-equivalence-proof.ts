@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:habiro-residue-sum-equivalence",
     "prop:full-pole-structure-mass-trace",
-    "prop:gb-residue-spectral-sum",
+    "meqou-geometry-and-mass:prop:gb-residue-spectral-sum",
   ],
   cites: ["habiro2004cyclotomic", "jones1987"],
 });

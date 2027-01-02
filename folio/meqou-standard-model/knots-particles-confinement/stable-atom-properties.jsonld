@@ -15,7 +15,7 @@
   "title": "Properties of ILP stability",
   "uses": [
     "papers/meqou-standard-model/blocks/def-stable-atom",
-    "papers/meqou-standard-model/blocks/def-confinement-level",
+    "papers/meqou-geometry-and-mass/blocks/def-confinement-level",
     "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-stable-atom",

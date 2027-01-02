@@ -27,11 +27,11 @@ $$
 
 The level is read from the trace and not from membership in the filtration, because the image of a braid is invertible and so lies in $J^\ell(q)$ only when $J^\ell(q)$ is the whole algebra ([all braids have the same membership level](#prop:confinement-level-all-braids)).
 
-**Per-atom truncation $k_{\max}(K, q)$.**
-*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the NF $x_K$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
+**Truncation per word: $k_{\max}(K, q)$.**
+*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it for each word $K$ at $q$. It is the smallest $k$ such that the NF $x_K$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
 
 1. *Compute the NF $x_K \in H_{n(K)}(q)$.*
 2. *Determine the maximal $k \leq n(K)$ such that the operator $x_K$ has a nonzero projection on some Wedderburn block $\lambda \vdash k$ with $d_\lambda \geq 2$.*
 3. *Set $k_{\max}(K, q)$ to this value.*
 
-*Non-magic atoms typically have small $k_{\max}$. Magic configurations have larger $k_{\max}$ because shell closure forces additional operator content. One computes this once per atom-word and witnesses it as part of $K$'s NF data.*
+*This is computed once per word and recorded with its normal form.*

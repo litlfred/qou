@@ -11,7 +11,7 @@ export default proposition({
   uses: [
     "prop:spin-involution-lp-dual-invariance",
     "rem:brane-tower-level-selection-reading",
-    "prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
   ],
   computation: {
     engine: "python",

@@ -11,4 +11,4 @@ $$
 1. *$x^*$ is :refterm[LP-stable]{#lp-stable}: $Gx^* \geq 0$ in all six channels (and $G(x^* + c\,v) = Gx^*$ for every $v \in \ker G$ and $c \in \mathbb{R}$).*
 2. *Strong duality holds: there is a dual optimum whose net-constraint shadow price $y_0^*$ satisfies $\mathrm{tr}_M(x^*) = t^\top x^* = y_0^* \cdot n_{\mathrm{target}}$.*
 
-Both parts hold for every Gram matrix $G$ and trace vector $t$. Part 1 is primal feasibility together with linearity along $\ker G$, and part 2 is finite-dimensional linear-programming strong duality. Channel pairings of explicit three-strand elements at the :refterm[aether]{#meqou-annexes:aether} are tabulated in [Table 1](#tbl:lp-dual-stability-table-data).
+Both parts hold for every Gram matrix $G$ and trace vector $t$. Part 1 is primal feasibility together with linearity along $\ker G$, and part 2 is finite-dimensional linear-programming strong duality.

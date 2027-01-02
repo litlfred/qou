@@ -14,8 +14,8 @@
   "kind": "identification",
   "title": "Confinement Frobenius reciprocity: bound-state observables as $G^{-1}$-weighted dual pairings",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-gram-inverse-active-pairing-under-stationarity",
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-gram-inverse-active-pairing-under-stationarity",
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
   "cites": [
     "references/yekutieli2015",

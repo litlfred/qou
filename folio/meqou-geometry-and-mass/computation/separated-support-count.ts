@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 /**
  * Separated supports: the exact number of basis words after one inductive
- * step of the nuclear assembly (bean qou-tn6f).
+ * step of a block-by-block assembly (bean qou-tn6f).
  */
 export default proposition({
   label: "prop:separated-support-count",

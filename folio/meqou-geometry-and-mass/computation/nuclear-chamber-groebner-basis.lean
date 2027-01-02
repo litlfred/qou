@@ -21,7 +21,7 @@ Not proved here: the enumeration counts of part 1 (`28` Graver, `17` circuits,
 the *reduced Gröbner basis* of `I_{A₀}` for chamber costs (so normal forms are
 reduction-order independent), and global confluence of the shell promotions.
 
--- Ref: [leitner2026] meqou-standard-model/nuclear-interactions/nuclear-chamber-groebner-basis.md
+-- Ref: [leitner2026] meqou-geometry-and-mass/computation/nuclear-chamber-groebner-basis.md
 -/
 
 namespace QOU.Nuclear.NuclearChamberGroebnerBasis
@@ -29,7 +29,7 @@ namespace QOU.Nuclear.NuclearChamberGroebnerBasis
 open QOU.MathlibInfra
 
 /-- **Parts 2–4 of `prop:nuclear-chamber-groebner-basis`** (the proved content). -/
--- Ref: [leitner2026] meqou-standard-model/nuclear-interactions/nuclear-chamber-groebner-basis.md
+-- Ref: [leitner2026] meqou-geometry-and-mass/computation/nuclear-chamber-groebner-basis.md
 theorem nuclear_chamber_groebner_basis
     {R : Type*} [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R]
     {Bd Bt Bh Ba : R} (hC : inPhysicalChamber Bd Bt Bh Ba)

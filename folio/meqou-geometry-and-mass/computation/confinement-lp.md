@@ -2,7 +2,7 @@ Recast the confinement operator selection as a linear program over the NF basis 
 
 **Primal program (operator selection)**
 
-*Let $q > 1$, let $z > 0$ be the Markov parameter, and let $b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = L_+, b_5 = L_-, b_6 = e^-$ be the NF basis of $H_3(q)$. For quark types $(f_1, f_2, f_3)$ the confinement program for $\Phi = \sum_{i=1}^{6} x_i b_i$ is:*
+*Let $q > 1$, let $z > 0$ be the Markov parameter, and let $b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = \sigma_0\sigma_1, b_5 = \sigma_1\sigma_0, b_6 = \sigma_0\sigma_1\sigma_0$ be the NF basis of $H_3(q)$. The confinement program for $\Phi = \sum_{i=1}^{6} x_i b_i$ is:*
 
 $$
   \min_x \quad \sum_{i=1}^{6} t_i \cdot x_i
@@ -27,7 +27,7 @@ $$
   \qquad (\text{boundedness})
 $$
 
-*where $t_i = \mathrm{tr}_M(b_i)$ are the Markov traces of the basis elements, $G_{ij} = \mathrm{tr}_M(b_i b_j)$ is the Frobenius Gram matrix, $n_{\mathrm{target}} \ge 0$ is the invariant net demand of the state, and $M \ge 0$ is a constant.*
+*where $t_i = \mathrm{tr}_M(b_i)$ are the Markov traces of the basis elements, $G_{ij} = \mathrm{tr}_M(b_i b_j)$ is the Frobenius Gram matrix, $n_{\mathrm{target}} \ge 0$ is the net demand, and $M \ge 0$ is a constant.*
 
 The objective $\sum t_i x_i = \mathrm{tr}_M(\Phi)$ is the categorical action. The Frobenius positivity constraint $Gx \geq 0$ ensures that $\Phi$ pairs non-negatively with all basis elements.
 

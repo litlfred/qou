@@ -15,7 +15,7 @@
   "title": "Crystal-limit observables transport flatly to the generic fibre",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
-    "papers/meqou-standard-model/blocks/def-cemetery-group",
+    "papers/meqou-geometry-and-mass/blocks/def-cemetery-group",
     "papers/meqou-foundations/blocks/def-exceptional-divisor"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-gs-normal-form-crystal-readings",

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-toffoli-lp-stability",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-toffoli-lp-stability",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of LP-dual stability of the $q$-Toffoli braid and its cone threshold",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability"
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability"
   ],
   "text": "toffoli-lp-stability-proof.md",
   "provenance": "authored"

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-q-game-of-life-aether-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-game-of-life-aether-reading",
+  "kind": "remark",
+  "title": "The $q$-Game of Life on the brane",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
+    "papers/meqou-foundations/blocks/def-information-speed-of-light"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
+  "tags": [
+    "q-GoL",
+    "bandwidth",
+    "brane",
+    "planck-time"
+  ],
+  "text": "q-game-of-life-aether-reading.md",
+  "provenance": "authored"
+}

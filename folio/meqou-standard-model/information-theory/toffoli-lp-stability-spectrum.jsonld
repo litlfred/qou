@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The spectrum of the Toffoli Gram matrix and the numerical cone margins",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
     "papers/meqou-standard-model/blocks/tbl-toffoli-lp-stability-table2-data"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
   "tags": [
     "toffoli",
     "gram-matrix",

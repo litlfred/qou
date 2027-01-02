@@ -23,7 +23,7 @@ export default definition({
   label: "def:delta-q-decoration",
   title:
     "$q$-dimension decoration $\\delta_q : H_n(q) \\to R^{|\\mathrm{Par}(n)|}$ of the NF basis",
-  uses: ["prop:operator-selection-lp"],
+  uses: ["meqou-geometry-and-mass:prop:operator-selection-lp"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): The decoration lands in the $q$-dimension layer $R^{|\\mathrm{Par}(n)|}$ ([$q$-dimension layer](#def:q-dimension-layer)), the per-irrep coordinate structure that the Markov trace normally collapses." },
   ],

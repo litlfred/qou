@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/thm-groebner-shirshov-energy"
   ],
   "text": "shell-closure-normal-form-proof.md",

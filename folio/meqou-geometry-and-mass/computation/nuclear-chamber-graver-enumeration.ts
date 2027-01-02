@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:nuclear-chamber-graver-enumeration",
-  title: "Graver and Gröbner-fan enumeration of the cluster matrix",
+  title: "Graver and Gröbner-fan enumeration of a two-row matrix",
   lean: {
     ref: "qou:QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement",
     validation: "not_checked",

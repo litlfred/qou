@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "SDP feasibility as Hecke spectral-gap condition",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-sdp"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp",
   "tags": [
     "interpretation",
     "sdp-feasibility",

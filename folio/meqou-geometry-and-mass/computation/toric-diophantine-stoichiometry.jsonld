@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/thm-toric-diophantine-stoichiometry",
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-toric-diophantine-stoichiometry",
   "@type": [
     "folio-assistant-sci:Theorem",
     "doco:Section"
@@ -14,8 +14,8 @@
   "kind": "theorem",
   "title": "Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-iterated-confinement-layer",
-    "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability"
+    "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer",
+    "papers/meqou-geometry-and-mass/blocks/thm-adiabatic-confinement-gap-stability"
   ],
   "cites": [
     "references/deloera-hemmecke-koeppe2013",

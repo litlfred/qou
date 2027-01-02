@@ -3,9 +3,9 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:controlled-flip-inactive-pairs",
   title: "Inactive pairs do not turn a braid into a controlled flip",
-  tags: ["toffoli", "strand-types", "isospin", "hecke-algebra", "proton-number"],
+  tags: ["toffoli", "strand-types", "lowering-operator", "hecke-algebra", "conserved-count"],
   lean: { ref: "qou:QOU.InformationTheory.ExtraStrands.no_controlled_flip_inactive" },
-  uses: ["prop:flip-amplitude-and-part", "def:categorical-proton", "def:categorical-neutron"],
+  uses: ["prop:flip-amplitude-and-part"],
   authorNotes: [
     {
       kind: "status",

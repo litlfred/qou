@@ -13,7 +13,7 @@
   "label": "prose:h2o-computation-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
     "papers/meqou-standard-model/blocks/def-ch4-molecular-braid"
   ],
   "text": "h2o-computation-intro.md",

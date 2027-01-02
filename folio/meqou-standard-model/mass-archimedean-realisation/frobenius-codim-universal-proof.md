@@ -73,7 +73,7 @@ self-duality.*
 **GB-filtration (confinement) decomposition.**
 *When $A = H_n(R, q)$ is filtered by the confinement filtration
 $J^\bullet(q)$
-([confinement level](#def:confinement-level)), the partitions
+([confinement level](#meqou-geometry-and-mass:def:confinement-level)), the partitions
 $\lambda$ sort by level
 $\ell(\lambda) = \mathrm{height}(\lambda) - 1$.  The Frobenius
 co-Casimir trace decomposes*

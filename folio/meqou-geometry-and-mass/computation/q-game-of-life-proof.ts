@@ -2,11 +2,11 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:q-game-of-life",
-  title: "Proof of the quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
+  title: "Proof of the properties of the $q$-Game of Life",
   uses: [
     "prop:q-game-of-life",
     "prop:toffoli-circuits-reversible-functions",
-    "meqou-geometry-and-mass:prop:toffoli-hadamard-universality",
+    "prop:toffoli-hadamard-universality",
     "prop:flip-amplitude-and-part",
   ],
   cites: [

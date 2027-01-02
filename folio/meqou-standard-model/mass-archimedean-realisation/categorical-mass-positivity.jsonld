@@ -15,7 +15,7 @@
   "title": "Structural positivity of categorical mass and action",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
-    "papers/meqou-standard-model/blocks/def-cemetery-group",
+    "papers/meqou-geometry-and-mass/blocks/def-cemetery-group",
     "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/def-mass-identity",

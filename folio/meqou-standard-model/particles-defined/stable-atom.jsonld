@@ -15,7 +15,7 @@
   "title": "Stable atom (Frobenius positivity of the normal form)",
   "uses": [
     "papers/meqou-standard-model/blocks/def-atom-word",
-    "papers/meqou-standard-model/blocks/def-lp-stable"
+    "papers/meqou-geometry-and-mass/blocks/def-lp-stable"
   ],
   "tags": [
     "stability",

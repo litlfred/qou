@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Sign regimes and linear-programming cone feasibility of Toffoli amplitudes",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability"
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability"
   ],
   "tags": [
     "extracted-table"

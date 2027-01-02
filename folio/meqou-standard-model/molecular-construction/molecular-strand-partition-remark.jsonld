@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Strand-partitions are fixed by connectivity",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-strand-partition",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-strand-partition",
     "papers/meqou-standard-model/blocks/ex-benzene-symmetric-projector"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-molecular-strand-partition",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-molecular-strand-partition",
   "tags": [
     "definition-commentary"
   ],

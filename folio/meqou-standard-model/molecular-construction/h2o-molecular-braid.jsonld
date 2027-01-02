@@ -14,8 +14,8 @@
   "kind": "definition",
   "title": "Water $H_2O$ as a molecular braid",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
-    "papers/meqou-standard-model/blocks/def-molecular-strand-partition"
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-strand-partition"
   ],
   "tags": [
     "water",

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:toffoli-transfer-matrix",
   lean: { ref: "qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs", validation: "not_checked" },
   title:
-    "The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
+    "The three-strand transfer matrix and the flip amplitude $P_{7,6}(q)$",
   tags: [
     "toffoli",
     "transfer-matrix",
@@ -14,8 +14,6 @@ export default proposition({
     "braiding",
   ],
   uses: [
-    "prop:skein-polynomial-transfer-matrix",
-    "meqou-geometry-and-mass:rem:discrete-planck-step",
   ],
   authorNotes: [
     {

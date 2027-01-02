@@ -14,7 +14,7 @@ export default proposition({
     "operator-selection",
     "beta-decay",
   ],
-  uses: ["meqou-geometry-and-mass:prop:frobenius-gram-matrix"],
+  uses: ["prop:frobenius-gram-matrix"],
   authorNotes: [
     {
       kind: "refined-framing",

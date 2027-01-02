@@ -12,7 +12,7 @@ export default remark({
   lean: { ref: "qou:QOU.MassTheory.MassFormulaConjectureTriage.bw_coefficient_ratios", validation: "not_checked" },
   uses: [
     "rem:wedderburn-functional-atomic-reading",
-    "prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
     "prop:palindromicity-orbital-type",
   ],
   tags: [

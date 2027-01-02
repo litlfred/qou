@@ -9,12 +9,12 @@ export default proposition({
     },
   ],
   label: "prop:confinement-categorical",
-  title: "Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
+  title: "Every trace factors through the centre, block by block",
   lean: {
     ref: "qou:QOU.WedderburnMass.confinement_categorical",
     validation: "not_checked",
   },
-  uses: ["meqou-geometry-and-mass:prop:spectral-sequence-collapse"],
+  uses: ["prop:spectral-sequence-collapse"],
   computation: {
     engine: "python",
     script: "computations/atomic_chirality_residue.py",

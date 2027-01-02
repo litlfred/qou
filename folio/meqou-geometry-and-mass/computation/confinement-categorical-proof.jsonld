@@ -5,18 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-confinement-categorical",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-confinement-categorical",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
   "label": "prf:confinement-categorical",
   "kind": "proof",
-  "title": "Proof of Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
+  "title": "Proof that every trace factors through the centre, block by block",
   "uses": [
-    "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle",
-    "papers/meqou-standard-model/blocks/prop-confinement-categorical",
-    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
+    "papers/meqou-geometry-and-mass/blocks/prop-spectral-sequence-collapse"
   ],
   "text": "confinement-categorical-proof.md",
   "provenance": "authored"

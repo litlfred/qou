@@ -27,7 +27,7 @@ $\Delta_{\text{shell}}(N=2)$. That convention does not respect the
 Hecke-algebra structure of the shell sub-braid; the Markov trace does.
 
 **Operator-level signature.** In the
-[operator-selection linear program](#prop:operator-selection-lp),
+[operator-selection linear program](#meqou-geometry-and-mass:prop:operator-selection-lp),
 $\sigma_{pp}$ and $\sigma_{nn}$ lie in the active set exactly at magic-shell
 atoms: $Z = 2$ activates $\sigma_{pp}$, $N = 2$ activates $\sigma_{nn}$, and the
 doubly magic ${}^{4}\mathrm{He}$ activates both (see

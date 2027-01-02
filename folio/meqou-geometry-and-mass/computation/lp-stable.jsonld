@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/def-lp-stable",
+  "@id": "papers/meqou-geometry-and-mass/blocks/def-lp-stable",
   "@type": [
     "folio-assistant-sci:Definition",
     "doco:Section"

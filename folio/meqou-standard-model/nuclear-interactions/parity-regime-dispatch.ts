@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "thm:parity-regime-selection",
     "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
-    "prop:confinement-lp",
+    "meqou-geometry-and-mass:prop:confinement-lp",
     "def:Q-value-transition",
   ],
   authorNotes: [

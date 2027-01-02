@@ -3,7 +3,7 @@ import { algorithm } from "../../schema/builders";
 export default algorithm({
   label: "alg:hecke-permutahedron-sweep",
   title:
-    "Hecke Right Multiplication as a Permutahedron Edge Sweep ($\\mathcal{L}_0$)",
+    "Hecke Right Multiplication as a Permutahedron Edge Sweep",
   uses: ["meqou-foundations:def:hecke-normal-form", "alg:hecke-gs-monotone-transfer"],
   cites: ["iwahori1964", "bokut2001", "kangleeleeoh2002"],
   lean: {

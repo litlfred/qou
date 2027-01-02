@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
   "label": "prop:nuclear-groebner-reduction",
   "kind": "proposition",
-  "title": "Unique nuclear normal form via Gröbner reduction in $H_n(q)$",
+  "title": "Unique normal form via Gröbner reduction in $H_n(q)$",
   "uses": [
     "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
@@ -30,9 +30,7 @@
     "hecke-algebra",
     "braid-word",
     "normal-form",
-    "nuclear",
     "skein-relation",
-    "temperley-lieb",
     "admissible-system"
   ],
   "leanRef": "qou:QOU.GrobnerShirshov.Hecke.nuclear_groebner_reduction_statement",

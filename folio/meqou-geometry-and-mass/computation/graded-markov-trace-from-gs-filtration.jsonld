@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-graded-markov-trace-from-gs-filtration",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-graded-markov-trace-from-gs-filtration",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -15,7 +15,7 @@
   "title": "Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
-    "papers/meqou-standard-model/blocks/prop-confinement-level-exists"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-level-exists"
   ],
   "cites": [
     "references/kassel1995",

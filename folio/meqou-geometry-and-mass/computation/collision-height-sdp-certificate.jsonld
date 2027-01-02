@@ -5,19 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/alg-collision-height-sdp-certificate",
+  "@id": "papers/meqou-geometry-and-mass/blocks/alg-collision-height-sdp-certificate",
   "@type": [
     "folio-assistant-core:Algorithm",
     "doco:Section"
   ],
   "label": "alg:collision-height-sdp-certificate",
   "kind": "algorithm",
-  "title": "Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut",
+  "title": "Rigorous Bounds for the Matrix-Test Height of a Three-Factor Chain: Factored Word Basis, Chained Relaxation and Exact Rational Cut",
   "uses": [
     "papers/meqou-foundations/blocks/thm-mixture-sdp-weak-duality",
-    "papers/meqou-standard-model/blocks/prop-collision-no-metastability",
-    "papers/meqou-standard-model/blocks/def-collision-transition",
-    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp",
+    "papers/meqou-geometry-and-mass/blocks/alg-rationalized-dual-slack-certificate"
   ],
   "cites": [
     "references/zhao2004",

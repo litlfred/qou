@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,16 +14,14 @@
   "kind": "proposition",
   "title": "LP-dual stability of the $q$-Toffoli braid and its cone threshold",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
-    "papers/meqou-standard-model/blocks/prop-lp-dual-stability",
-    "papers/meqou-standard-model/blocks/def-hecke-mass-element"
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
+    "papers/meqou-geometry-and-mass/blocks/prop-lp-dual-stability"
   ],
   "tags": [
     "toffoli",
     "lp-duality",
     "stability",
     "gram-matrix",
-    "substrate-q",
     "hecke-algebra",
     "q-AND"
   ],

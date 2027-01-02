@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:physics-names-knot-operations",
   title: "Physics names $\\leftrightarrow$ categorical knot operations (table; depends on $q_0$)",
-  interprets: "meqou-standard-model:prop:confinement-categorical",
+  interprets: "meqou-geometry-and-mass:prop:confinement-categorical",
   uses: [
     "meqou-standard-model:rem:borromean-baryon-interpretation",
     "meqou-foundations:prop:partition-content-zero-stratified-split",

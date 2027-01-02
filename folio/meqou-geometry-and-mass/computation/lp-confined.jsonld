@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/def-lp-confined",
+  "@id": "papers/meqou-geometry-and-mass/blocks/def-lp-confined",
   "@type": [
     "folio-assistant-sci:Definition",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "LP-confined element of $H_3(q)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-lp-stable"
+    "papers/meqou-geometry-and-mass/blocks/def-lp-stable"
   ],
   "tags": [
     "lp-stability",

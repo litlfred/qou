@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-adiabatic-confinement-gap-stability",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-adiabatic-confinement-gap-stability",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -15,8 +15,8 @@
   "title": "Proof of Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
   "uses": [
     "papers/meqou-foundations/blocks/prop-lp-weak-duality-ordered-ring",
-    "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability",
-    "papers/meqou-standard-model/blocks/def-iterated-confinement-layer"
+    "papers/meqou-geometry-and-mass/blocks/thm-adiabatic-confinement-gap-stability",
+    "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer"
   ],
   "text": "adiabatic-confinement-gap-stability-proof.md",
   "provenance": "authored"

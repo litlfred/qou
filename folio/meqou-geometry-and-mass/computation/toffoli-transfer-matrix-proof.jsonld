@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-toffoli-transfer-matrix",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-toffoli-transfer-matrix",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of the massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix"
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix"
   ],
   "text": "toffoli-transfer-matrix-proof.md",
   "provenance": "authored"

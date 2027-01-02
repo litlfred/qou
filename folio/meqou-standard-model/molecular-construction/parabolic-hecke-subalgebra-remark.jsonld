@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Generator counts of the parabolic subalgebra",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-parabolic-hecke-subalgebra"
+    "papers/meqou-geometry-and-mass/blocks/def-parabolic-hecke-subalgebra"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-parabolic-hecke-subalgebra",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-parabolic-hecke-subalgebra",
   "tags": [
     "definition-commentary"
   ],

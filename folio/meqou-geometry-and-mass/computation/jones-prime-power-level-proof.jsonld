@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-jones-prime-power-level",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-jones-prime-power-level",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-jones-prime-power-level"
+    "papers/meqou-geometry-and-mass/blocks/prop-jones-prime-power-level"
   ],
   "cites": [
     "references/jones1985",

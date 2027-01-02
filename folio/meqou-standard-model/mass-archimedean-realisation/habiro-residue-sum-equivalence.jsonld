@@ -15,7 +15,7 @@
   "title": "Habiro completion ≡ Gröbner–Shirshov residue spectral sum (equivalence)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace",
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum"
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-habiro-residue-sum-equivalence"

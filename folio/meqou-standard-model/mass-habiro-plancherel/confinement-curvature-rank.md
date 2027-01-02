@@ -1,4 +1,4 @@
-By [confinement-categorical](#prop:confinement-categorical), the collapse of the GB-filtration spectral sequence provides the categorical content of color confinement. Translating this algebraic statement into QCD vocabulary yields the following dictionary.
+By [confinement-categorical](#meqou-geometry-and-mass:prop:confinement-categorical), the collapse of the GB-filtration spectral sequence provides the categorical content of color confinement. Translating this algebraic statement into QCD vocabulary yields the following dictionary.
 
 **Confinement layers.**
 The GB filtration $J^0 \supset J^1 \supset \cdots$ stratifies $A = H_n(R, q)$ by curvature-rank $k = \mathrm{depth}(\lambda) - 1$. Each stratum $J^k / J^{k+1}$ acts as a confinement layer:

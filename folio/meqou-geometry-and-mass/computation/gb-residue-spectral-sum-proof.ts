@@ -5,8 +5,7 @@ export default proof({
   title: "Proof: the residue spectral sum for the mass trace (partial-fraction form)",
   uses: [
     "prop:gb-residue-spectral-sum",
-    "prop:full-pole-structure-mass-trace",
-    "meqou-geometry-and-mass:prop:categorical-mass-markov",
+    "prop:categorical-mass-markov",
   ],
   cites: ["jones1987", "lang2002algebra"],
 });

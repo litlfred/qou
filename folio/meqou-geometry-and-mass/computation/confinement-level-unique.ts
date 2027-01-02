@@ -8,7 +8,7 @@ export default proposition({
   },
   uses: [
     "prop:confinement-level-exists",
-    "meqou-geometry-and-mass:def:local-shadow-ordering",
+    "def:local-shadow-ordering",
   ],
   tags: ["uniqueness", "confinement", "filtration"],
   authorNotes: [

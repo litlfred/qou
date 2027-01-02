@@ -18,12 +18,12 @@ $$
 
 *Here $|f|$ is the number of basis words of $f$. At $q = 1$ the group ring $R[S_n]$ with $T_w = w$ satisfies the hypotheses.*
 
-In the inductive assembly of the nuclear core $\mathcal{B}_K \in H_{3A}(q)$, one step multiplies $\mathcal{N}_{\le k}$, which lives on the first $3k$ strands, by a typed crossing $C$ on the joining generator and by the next nucleon normal form $\mathfrak{N}_{k+1}$ on the next three strands. Over a ring with no zero divisors, item 3 makes the count exact,
+Repeated use counts a word built block by block. Let $N_{\le 1} = B_1$ be supported on the first three strands, and at each step multiply $N_{\le k}$, which lives on the first $3k$ strands, by a crossing $C_k$ on the joining generator and by an element $B_{k+1}$ on the next three strands. Over a ring with no zero divisors, item 3 makes the count exact,
 
 $$
-  |\mathcal{N}_{\le k+1}| = |\mathcal{N}_{\le k}| \cdot |C| \cdot |\mathfrak{N}_{k+1}|,
+  |N_{\le k+1}| = |N_{\le k}| \cdot |C_k| \cdot |B_{k+1}|,
   \qquad
-  |\mathcal{N}_{\le k}| = \prod_{j=1}^{k} |\mathfrak{N}_j| \prod_{j=1}^{k-1} |C_j|,
+  |N_{\le k}| = \prod_{j=1}^{k} |B_j| \prod_{j=1}^{k-1} |C_j|,
 $$
 
 and over any commutative ring both equalities hold with $\le$ in place of $=$. Item 3 is also the no-splitting hypothesis of [inductive Gröbner–Shirshov reduction](#prop:inductive-gb-reduction), derived here from the Hecke basis rule.

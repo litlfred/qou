@@ -5,5 +5,3 @@
 3. *its closure is nontrivial: its Jones polynomial differs from that of the three-component unlink.*
 
 *No three-strand braid word with fewer than six crossings has all three properties.*
-
-In the model, confinement of three quarks, the requirement that no proper subset of them can be isolated, is read as a nontrivial three-component Brunnian closure, and $\mathcal{B}_3$ is the confinement operator this crossing-minimality selects. That reading, its link-theoretic form and its relation to the Frobenius Gram data are in [Topological selection of the confinement operator](#rem:confinement-operator-selection-topological).

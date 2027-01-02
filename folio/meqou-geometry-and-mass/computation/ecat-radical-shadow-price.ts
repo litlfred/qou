@@ -6,8 +6,8 @@ export default algorithm({
   title:
     "Solver-Free $(1^3)$ Radical Shadow-Price Extraction on $H_3(q_0)$ ($\\mathcal{L}_0\\text{--}\\mathcal{L}_1$)",
   uses: [
-    "meqou-geometry-and-mass:prop:markov-gram-star-positive",
-    "meqou-standard-model:prop:operator-selection-lp",
+    "prop:markov-gram-star-positive",
+    "prop:operator-selection-lp",
   ],
   cites: [
     "farkas1902",

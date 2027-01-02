@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:em-spectral-completeness",
   uses: [
     "meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness",
-    "meqou-standard-model:prop:confinement-categorical",
+    "meqou-geometry-and-mass:prop:confinement-categorical",
     "meqou-standard-model:prop:em-coupling-projection",
   ],
   tags: [

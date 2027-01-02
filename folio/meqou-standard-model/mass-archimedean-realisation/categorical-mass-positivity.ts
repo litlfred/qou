@@ -6,7 +6,7 @@ export default remark({
     "Structural positivity of categorical mass and action",
   uses: [
     "meqou-geometry-and-mass:def:mass-identity",
-    "def:cemetery-group",
+    "meqou-geometry-and-mass:def:cemetery-group",
     "meqou-foundations:prop:hecke-simple-modules-restricted",
   ],
   cites: [

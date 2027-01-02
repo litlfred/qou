@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "$\\mathcal{B}_3$ is feasible but not selected by the confinement LP",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-lp"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-lp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-lp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-lp",
   "tags": [
     "b3",
     "local-minimum",

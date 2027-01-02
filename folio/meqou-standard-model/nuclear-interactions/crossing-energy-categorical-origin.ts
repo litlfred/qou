@@ -8,11 +8,11 @@ export default remark({
     "def:crossing-energy",
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:prop:braiding-eigenvalue-extraction",
-    "prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
     "meqou-foundations:rem:r-matrix-braiding",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([nuclear normal form](#prop:nuclear-groebner-reduction))" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([nuclear normal form](#meqou-geometry-and-mass:prop:nuclear-groebner-reduction))" },
   ],
   tags: ["crossing", "energy", "hecke", "eigenvalue", "r-matrix"],
 });

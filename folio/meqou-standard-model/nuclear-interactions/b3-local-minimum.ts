@@ -4,7 +4,7 @@ export default remark({
   label: "rem:b3-local-minimum",
   title:
     "$\\mathcal{B}_3$ is feasible but not selected by the confinement LP",
-  interprets: "prop:confinement-lp",
+  interprets: "meqou-geometry-and-mass:prop:confinement-lp",
   tags: [
     "b3",
     "local-minimum",
@@ -13,6 +13,6 @@ export default remark({
     "confinement",
   ],
   uses: [
-    "prop:confinement-lp",
+    "meqou-geometry-and-mass:prop:confinement-lp",
   ],
 });

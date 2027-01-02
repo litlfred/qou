@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-nuclear-chamber-graver-enumeration",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-graver-enumeration",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
   "label": "prop:nuclear-chamber-graver-enumeration",
   "kind": "proposition",
-  "title": "Graver and Gröbner-fan enumeration of the cluster matrix",
+  "title": "Graver and Gröbner-fan enumeration of a two-row matrix",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis"
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis"
   ],
   "proofs": [
-    "papers/meqou-standard-model/blocks/prf-nuclear-chamber-graver-enumeration"
+    "papers/meqou-geometry-and-mass/blocks/prf-nuclear-chamber-graver-enumeration"
   ],
   "cites": [
     "references/graver1975",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/def-recursive-atom-atlas",
     "papers/meqou-standard-model/blocks/def-confined-particle",
-    "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp",
     "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link"
   ],
   "interprets": "papers/meqou-annexes/blocks/def-recursive-atom-atlas",

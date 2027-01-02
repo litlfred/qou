@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-Q-value-transition",
     "papers/meqou-standard-model/blocks/rem-q-integer-mass-formula",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/def-hadron-q-self-correction",
     "papers/meqou-standard-model/blocks/prop-hadron-q-self-correction-sign",
     "papers/meqou-geometry-and-mass/blocks/def-q-momentum"

@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "tm-interactions",
   title: "Interaction and decay matrices",
-  uses: ["meqou-standard-model:def:transfer-matrix-operator", "meqou-standard-model:def:photon", "meqou-standard-model:def:breit-wheeler-pair-production", "meqou-standard-model:prop:flip-amplitude-and-part"],
+  uses: ["meqou-standard-model:def:transfer-matrix-operator", "meqou-standard-model:def:photon", "meqou-standard-model:def:breit-wheeler-pair-production", "meqou-geometry-and-mass:prop:flip-amplitude-and-part"],
   authorNotes: [
     {
       kind: "note",

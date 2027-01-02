@@ -1,4 +1,4 @@
-The dual-certification procedure in [Solver-external rationalized dual-slack optimality and uniqueness certification](#alg:rationalized-dual-slack-certificate) draws on four established traditions and combines them to solve a finite-dimensional algebraic selection problem.
+The dual-certification procedure in [Solver-external rationalized dual-slack optimality and uniqueness certification](#meqou-geometry-and-mass:alg:rationalized-dual-slack-certificate) draws on four established traditions and combines them to solve a finite-dimensional algebraic selection problem.
 
 **Conformal, sphere-packing, and interior-point bootstraps**
 

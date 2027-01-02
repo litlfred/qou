@@ -11,4 +11,4 @@ $$
   \quad\text{coordinatewise,}
 $$
 
-*that is, if and only if $T_K$ is :refterm[LP-stable]{#lp-stable} ([LP-stable](#def:lp-stable)), with the definition read on $H_{n(K)}(q)$ in place of $H_3(q)$. This is the test that the [categorical proton](#prop:categorical-proton-exists) satisfies for $1 < q \le q^*$.*
+*that is, if and only if $T_K$ is :refterm[LP-stable]{#meqou-geometry-and-mass:lp-stable} ([LP-stable](#meqou-geometry-and-mass:def:lp-stable)), with the definition read on $H_{n(K)}(q)$ in place of $H_3(q)$. This is the test that the [categorical proton](#prop:categorical-proton-exists) satisfies for $1 < q \le q^*$.*

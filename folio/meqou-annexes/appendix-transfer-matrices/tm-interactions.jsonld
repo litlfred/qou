@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator",
     "papers/meqou-standard-model/blocks/def-photon",
     "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production",
-    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part"
+    "papers/meqou-geometry-and-mass/blocks/prop-flip-amplitude-and-part"
   ],
   "tags": [
     "transfer-matrix",

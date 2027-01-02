@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-cemetery-group-emergence",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-cemetery-group-emergence",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The cemetery group is closed under induction",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-cemetery-group"
+    "papers/meqou-geometry-and-mass/blocks/def-cemetery-group"
   ],
   "cites": [
     "references/khovanovlauda2009"

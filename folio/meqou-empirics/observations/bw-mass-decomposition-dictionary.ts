@@ -6,7 +6,7 @@ export default remark({
   uses: [
     "meqou-foundations:def:writhe-character",
     "meqou-standard-model:prop:wigner-2-coefficient",
-    "meqou-standard-model:prop:gb-residue-spectral-sum",
+    "meqou-geometry-and-mass:prop:gb-residue-spectral-sum",
     "meqou-standard-model:prop:markov-pair-z2",
     "meqou-standard-model:prop:shell-schur-weyl-self-duality",
   ],

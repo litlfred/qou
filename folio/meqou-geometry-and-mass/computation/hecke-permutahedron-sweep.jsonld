@@ -5,17 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/alg-hecke-permutahedron-sweep",
+  "@id": "papers/meqou-geometry-and-mass/blocks/alg-hecke-permutahedron-sweep",
   "@type": [
     "folio-assistant-core:Algorithm",
     "doco:Section"
   ],
   "label": "alg:hecke-permutahedron-sweep",
   "kind": "algorithm",
-  "title": "Hecke Right Multiplication as a Permutahedron Edge Sweep ($\\mathcal{L}_0$)",
+  "title": "Hecke Right Multiplication as a Permutahedron Edge Sweep",
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
-    "papers/meqou-annexes/blocks/alg-hecke-gs-monotone-transfer"
+    "papers/meqou-geometry-and-mass/blocks/alg-hecke-gs-monotone-transfer"
   ],
   "cites": [
     "references/iwahori1964",

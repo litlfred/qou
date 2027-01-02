@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Aromaticity, stability, and why breaking a ring releases a lot",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
     "papers/meqou-standard-model/blocks/rem-ring-closure-barrier",
     "papers/meqou-standard-model/blocks/def-threading-link"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-assembly-projector-exists",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-assembly-projector-exists",
   "tags": [
     "aromaticity",
     "stability",

@@ -3,9 +3,9 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:flip-amplitude-and-part",
   title: "What the target flip takes from both controls, and why the braid is not a Toffoli gate",
-  tags: ["toffoli", "transfer-matrix", "hecke-algebra", "strand-types", "proton-number"],
+  tags: ["toffoli", "transfer-matrix", "hecke-algebra", "strand-types", "conserved-count"],
   lean: { ref: "qou:QOU.InformationTheory.FlipAndPart.flip_amplitude_and_part" },
-  uses: ["prop:toffoli-transfer-matrix", "def:categorical-proton", "def:categorical-neutron"],
+  uses: ["prop:toffoli-transfer-matrix"],
   authorNotes: [
     {
       kind: "status",

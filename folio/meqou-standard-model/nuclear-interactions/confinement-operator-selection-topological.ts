@@ -2,10 +2,10 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:confinement-operator-selection-topological",
-  interprets: "prop:confinement-operator-selection",
+  interprets: "meqou-geometry-and-mass:prop:confinement-operator-selection",
   title: "Topological selection of the confinement operator",
   uses: [
-    "prop:confinement-operator-selection",
+    "meqou-geometry-and-mass:prop:confinement-operator-selection",
     "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
     "meqou-geometry-and-mass:prop:frobenius-gram-matrix",
     "rem:confinement-operator-selection-interpretation",

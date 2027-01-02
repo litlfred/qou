@@ -10,12 +10,11 @@ export default algorithm({
     "alg:wedderburn-decomposition",
   ],
   title:
-    "Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\\mathcal{L}_0\\text{--}\\mathcal{L}_2$)",
+    "Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep",
   uses: [
     "meqou-foundations:def:hecke-normal-form",
-    "meqou-geometry-and-mass:prop:markov-trace-axiomatic-closed-form",
+    "prop:markov-trace-axiomatic-closed-form",
     "meqou-foundations:prop:hecke-wedderburn-trace-normalisation",
-    "meqou-standard-model:prop:block-multiplicativity-v-free",
   ],
   cites: [
     "bokut2001",

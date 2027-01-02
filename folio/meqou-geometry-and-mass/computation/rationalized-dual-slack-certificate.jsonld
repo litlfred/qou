@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate",
+  "@id": "papers/meqou-geometry-and-mass/blocks/alg-rationalized-dual-slack-certificate",
   "@type": [
     "folio-assistant-core:Algorithm",
     "doco:Section"
@@ -15,8 +15,7 @@
   "title": "Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\\mathcal{L}_0\\text{--}\\mathcal{L}_4$)",
   "uses": [
     "papers/meqou-foundations/blocks/thm-ordered-field-strict-dual-slack-uniqueness",
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis"
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp"
   ],
   "cites": [
     "references/farkas1902",

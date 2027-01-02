@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/rem-inductive-gb-reduction-separation",
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-inductive-gb-reduction-separation",
   "@type": [
     "folio-assistant-core:Remark",
     "doco:Section"
@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Separated supports do not split",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-inductive-gb-reduction",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
-    "papers/meqou-standard-model/blocks/prop-separated-support-count"
+    "papers/meqou-geometry-and-mass/blocks/prop-inductive-gb-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-separated-support-count"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-inductive-gb-reduction",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-inductive-gb-reduction",
   "cites": [
     "references/humphreys1990"
   ],

@@ -132,6 +132,7 @@ export const QOU_CHAPTER_SUBJECT_AUDIENCES: Readonly<Record<string, readonly Can
   "fluid-dynamics": ["physicist", "mathematician"],
   "stochastic-mechanics": ["physicist", "mathematician"],
   "information": ["mathematician"],
+  "computation": ["mathematician"],
   "information-theory": ["mathematician"],
   "measurement-observation": ["physicist", "mathematician"],
   "q-geometric-langlands": ["mathematician"],

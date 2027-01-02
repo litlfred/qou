@@ -6,4 +6,4 @@ Let $L$ be a link, given as the closure of a braid, let $c$ be the number of its
 
 *The same is true for every primitive $r$-th root of unity $t$ and either choice of $\sqrt t$, in any integral domain of characteristic zero.*
 
-Every odd prime power $r \ge 5$ is a level at which [the unitary braid representations have dense image](#meqou-geometry-and-mass:prop:flw-jones-wenzl-density), since the exceptions $6$ and $10$ are not prime powers. At such a level braid words approximate every quantum circuit, and the Jones polynomial of the closure of each of these braids is not zero.
+Every odd prime power $r \ge 5$ is a level at which [the unitary braid representations have dense image](#prop:flw-jones-wenzl-density), since the exceptions $6$ and $10$ are not prime powers. At such a level braid words approximate every quantum circuit, and the Jones polynomial of the closure of each of these braids is not zero.

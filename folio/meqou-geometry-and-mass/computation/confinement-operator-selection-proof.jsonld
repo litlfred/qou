@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-confinement-operator-selection",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-confinement-operator-selection",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Topological selection of the Borromean confinement operator",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
   "text": "confinement-operator-selection-proof.md",
   "provenance": "authored"

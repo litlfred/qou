@@ -10,7 +10,7 @@ export default remark({
   label: "rem:toric-chemical-groebner-geometry",
   title:
     "Gröbner test sets, Sturmfels–Thomas enthalpy normal forms, and Birch mass-action toric equilibria",
-  interprets: "thm:toric-diophantine-stoichiometry",
+  interprets: "meqou-geometry-and-mass:thm:toric-diophantine-stoichiometry",
   lean: {
     ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.toric_hom_vanishes_on_binomial_of_kernel",
     validation: "not_checked",
@@ -21,8 +21,8 @@ export default remark({
     "def:co2-molecular-braid",
     "def:ch4-molecular-braid",
     "def:h2o-molecular-braid",
-    "def:iterated-confinement-layer",
-    "thm:toric-diophantine-stoichiometry",
+    "meqou-geometry-and-mass:def:iterated-confinement-layer",
+    "meqou-geometry-and-mass:thm:toric-diophantine-stoichiometry",
   ],
   cites: [
     "deloera-hemmecke-koeppe2013",

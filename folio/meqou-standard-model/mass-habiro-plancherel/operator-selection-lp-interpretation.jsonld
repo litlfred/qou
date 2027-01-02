@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Economic reading of the LP dual variables",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp",
   "text": "operator-selection-lp-interpretation.md",
   "provenance": "authored"
 }

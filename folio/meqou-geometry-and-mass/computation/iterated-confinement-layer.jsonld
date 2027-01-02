@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/def-iterated-confinement-layer",
+  "@id": "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer",
   "@type": [
     "folio-assistant-sci:Definition",
     "doco:Section"
@@ -13,10 +13,6 @@
   "label": "def:iterated-confinement-layer",
   "kind": "definition",
   "title": "Confinement layer, confined motif, and functorial column promotion",
-  "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-braid",
-    "papers/meqou-standard-model/blocks/def-electron-shell-braid-capacity"
-  ],
   "cites": [
     "references/dantzig-wolfe1960",
     "references/benders1962",

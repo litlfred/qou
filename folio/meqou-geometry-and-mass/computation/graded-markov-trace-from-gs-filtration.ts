@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:graded-markov-trace-from-gs-filtration",
-  uses: ["meqou-geometry-and-mass:prop:gb-spectral-sequence", "prop:confinement-level-exists"],
+  uses: ["prop:gb-spectral-sequence", "prop:confinement-level-exists"],
   title:
     "Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
   lean: {

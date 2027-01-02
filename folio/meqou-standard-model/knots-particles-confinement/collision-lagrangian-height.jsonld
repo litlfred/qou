@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-collision-gap-threshold",
     "papers/meqou-standard-model/blocks/prop-collision-no-metastability",
     "papers/meqou-standard-model/blocks/def-confined-particle",
-    "papers/meqou-annexes/blocks/alg-collision-height-sdp-certificate",
+    "papers/meqou-geometry-and-mass/blocks/alg-collision-height-sdp-certificate",
     "papers/meqou-standard-model/blocks/prop-live-blocks-audible"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-collision-no-metastability",

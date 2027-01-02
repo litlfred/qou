@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq",
     validation: "not_checked",
   },
-  uses: ["meqou-geometry-and-mass:def:local-shadow-ordering", "meqou-geometry-and-mass:prop:phase-boundary-variety", "def:confinement-level", "meqou-geometry-and-mass:prop:shadow-price-continuity"],
+  uses: ["def:local-shadow-ordering", "prop:phase-boundary-variety", "def:confinement-level", "prop:shadow-price-continuity"],
   proofs: ["prf:confinement-local-constancy"],
   authorNotes: [
     { kind: "status", date: "2026-12-24", body: "Restated for the level read from the block terms of the trace: Z_K is now the set of zeros of the trace terms (owner card 2026-12-24 01:31Z, \"Restate on block energies\", then \"Go ahead, merge on pass\"; bean qou-31mb). Lean: `eventually_levelOf_eq` (the level is locally constant where the energy indices are and no term that is not locally zero vanishes); Step 1 of the proof supplies the first hypothesis." },

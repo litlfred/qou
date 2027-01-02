@@ -8,6 +8,6 @@ $$
   T_u \cdot 1 \cdot T_v = T_{u v},
 $$
 
-each a single basis word. Two choices may give the same basis word, which only lowers the count. The product therefore has at most $|\mathcal{N}_{\le k}| \cdot 2 \cdot 6$ terms, and the division algorithm $r(\cdot, G)$ of the [nuclear Gröbner–Shirshov reduction](#prop:nuclear-groebner-reduction), which only rewrites the result in the normal-form basis, does not increase that number.
+each a single basis word. Two choices may give the same basis word, which only lowers the count. The product therefore has at most $|\mathcal{N}_{\le k}| \cdot 2 \cdot 6$ terms, and the division algorithm $r(\cdot, G)$ of the [Gröbner–Shirshov reduction](#prop:nuclear-groebner-reduction), which only rewrites the result in the normal-form basis, does not increase that number.
 
 This argument is proved in full in [the separated-support count](#prop:separated-support-count), which also shows that the count is exact over a ring with no zero divisors. The separation of supports is what makes the count multiplicative. If a factor reused a generator already present in $\mathcal{N}_{\le k}$, a single product word could split into two under the Hecke relation, and only the dimension bound $n!$ would remain.

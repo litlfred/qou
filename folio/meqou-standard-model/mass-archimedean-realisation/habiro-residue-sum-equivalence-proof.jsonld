@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-habiro-residue-sum-equivalence",
     "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace",
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum"
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum"
   ],
   "cites": [
     "references/habiro2004cyclotomic",

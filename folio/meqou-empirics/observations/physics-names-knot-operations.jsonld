@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-braid-exclusion-symmetric-character-ratio",
     "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-categorical",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
   "text": "physics-names-knot-operations.md",
   "provenance": "authored"
 }

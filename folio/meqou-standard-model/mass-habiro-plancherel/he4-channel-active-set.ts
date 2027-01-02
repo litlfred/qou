@@ -72,7 +72,7 @@ export default remark({
   title:
     "$^4\\mathrm{He}$ operator-selection LP: primal $\\mathrm{T} \\oplus p$, active set $\\{\\mathrm{D} \\oplus \\mathrm{D},\\,{}^3\\mathrm{He} \\oplus n\\}$",
   uses: [
-    "prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
   ],
   lean: { ref: "qou:QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet" },
   tags: [

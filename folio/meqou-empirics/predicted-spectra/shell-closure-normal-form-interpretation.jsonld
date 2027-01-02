@@ -15,7 +15,7 @@
   "title": "Bruhat-symmetric shell filling and the shell-closure permutations",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction"
+    "papers/meqou-standard-model/blocks/rem-nuclear-braid-word-normal-form"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
   "text": "shell-closure-normal-form-interpretation.md",

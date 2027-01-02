@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/prop-wigner-2-coefficient",
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum",
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum",
     "papers/meqou-standard-model/blocks/prop-markov-pair-z2",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],

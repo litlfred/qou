@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Explicit q-AND amplitudes at the aether value $q_0$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
     "papers/meqou-standard-model/blocks/prop-local-aether-q"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
   "text": "toffoli-transfer-matrix-interpretation.md",
   "provenance": "authored"
 }

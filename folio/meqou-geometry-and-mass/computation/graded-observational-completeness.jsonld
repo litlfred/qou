@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
   "@type": [
     "folio-assistant-sci:Theorem",
     "doco:Section"
@@ -18,11 +18,10 @@
     "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
     "papers/meqou-geometry-and-mass/blocks/prop-incompleteness-implies-horizon",
     "papers/meqou-geometry-and-mass/blocks/def-jet-horizon",
-    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
-    "papers/meqou-standard-model/blocks/def-horizon-functor"
+    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory"
   ],
   "proofs": [
-    "papers/meqou-standard-model/blocks/prf-graded-observational-completeness-and-inner-outer-ca"
+    "papers/meqou-geometry-and-mass/blocks/prf-graded-observational-completeness-and-inner-outer-ca"
   ],
   "cites": [
     "references/goedel1930",

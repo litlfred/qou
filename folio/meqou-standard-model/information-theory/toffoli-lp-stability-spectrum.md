@@ -1,4 +1,4 @@
-For [the LP-dual stability of the $q$-Toffoli braid](#prop:toffoli-lp-stability) the following spectral and numerical facts are recorded without a formal proof; only the radical vector itself is proved for every $q$.
+For [the LP-dual stability of the $q$-Toffoli braid](#meqou-geometry-and-mass:prop:toffoli-lp-stability) the following spectral and numerical facts are recorded without a formal proof; only the radical vector itself is proved for every $q$.
 
 Factoring the characteristic polynomial of the six-channel Gram matrix $G(q)$ at $z = q^3/(q^2+1)$ gives the eigenvalues $0$, $-(q^4+q^2+1)/(q^2+1)^2$ (multiplicity $1$), $+(q^4+q^2+1)/(q^2+1)^2$ (multiplicity $3$) and $(q^8+q^6+2q^4+q^2+1)/(q^2+1)$ (multiplicity $1$). So the radical $\ker G(q)$ is one-dimensional, spanned by $v_{\mathrm{rad}}(q)$; the full-space condition number is infinite; and on the five-dimensional Temperley--Lieb quotient $H_3(q)/\ker G(q)$, the radical quotient entering Term 4 of the six-term :refterm[mass identity]{#meqou-geometry-and-mass:mass-identity}, the quotient condition number is
 $$

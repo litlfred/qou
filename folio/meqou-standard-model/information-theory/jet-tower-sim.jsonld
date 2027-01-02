@@ -14,7 +14,7 @@
   "title": "Jet tower of the $q$-exponential",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-q-exponential-taylor",
-    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca"
+    "papers/meqou-geometry-and-mass/blocks/thm-graded-observational-completeness-and-inner-outer-ca"
   ],
   "tags": [
     "jet-tower",

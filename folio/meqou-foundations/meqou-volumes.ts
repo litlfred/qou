@@ -106,6 +106,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "mechanics-of-the-aether",
       "fluid-dynamics",
       "information",
+      "computation",
     ],
   },
   {

@@ -13,10 +13,8 @@ export default proposition({
     "frobenius",
     "gram-matrix",
     "shadow-price",
-    "hadron",
-    "quark",
   ],
-  uses: ["rem:confinement-nucleon-unit", "def:lp-stable", "def:lp-confined"],
+  uses: ["def:lp-stable", "def:lp-confined"],
   computation: {
     engine: "python",
     script: "computations/confinement-operator-selection.py",

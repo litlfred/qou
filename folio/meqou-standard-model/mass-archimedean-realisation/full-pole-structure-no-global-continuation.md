@@ -16,4 +16,4 @@ Two specific obstructions exclude a single meromorphic continuation across $S^1$
  $((q;q)_\bullet)$-topology by construction, and reduces
  modulo $(q;q)_m$ at every truncation order.
 
-The trace itself is a rational function with poles only at $q = \pm i$, and its decomposition into principal parts is the [residue spectral sum](#prop:gb-residue-spectral-sum).
+The trace itself is a rational function with poles only at $q = \pm i$, and its decomposition into principal parts is the [residue spectral sum](#meqou-geometry-and-mass:prop:gb-residue-spectral-sum).

@@ -10,7 +10,7 @@ export default remark({
     "meqou-standard-model:prop:borromean-two-photon-factorisation",
     "meqou-standard-model:rem:knot-particle-dictionary",
     "rem:particle-nf-table",
-    "meqou-standard-model:prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
   ],
   interprets: "meqou-standard-model:prop:borromean-two-photon-factorisation",
   cites: ["codata2022", "ame2020"],

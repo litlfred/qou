@@ -5,4 +5,4 @@
 | 3 | same + Markov factorisation |
 | 4 | Frobenius co-Casimir ([Frobenius universal](#thm:frobenius-codim-universal), proved) |
 | 5 | per-crossing $(1 \pm h)$ via symmetric-channel duality (this proposition) |
-| 6 | cyclotomic residue sum ([GB residue spectral sum](#prop:gb-residue-spectral-sum)) |
+| 6 | cyclotomic residue sum ([GB residue spectral sum](#meqou-geometry-and-mass:prop:gb-residue-spectral-sum)) |

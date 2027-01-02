@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prop-confinement-level-unique",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-confinement-level-unique",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Uniqueness of the confinement level",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-level-exists",
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-level-exists",
     "papers/meqou-geometry-and-mass/blocks/def-local-shadow-ordering"
   ],
   "tags": [

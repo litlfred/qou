@@ -26,8 +26,4 @@ whole algebra, and non-degeneracy forces $x = 0$. Hence $J^{\ell+1} = 0$.
 $\square$
 
 The argument uses only linear algebra and the ideal property, with no
-analytic continuation or evaluation at a root of unity. The companion
-block
-[Cyclotomic residues of $\Phi_q \cdot \mathrm{tr}_{M, \ell}$](#prop:residue-at-root)
-uses it to define the residues entering the
-[length-filtration spectral sequence](#meqou-geometry-and-mass:prop:gb-spectral-sequence).
+analytic continuation or evaluation at a root of unity.

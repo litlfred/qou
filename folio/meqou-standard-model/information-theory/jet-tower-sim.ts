@@ -11,7 +11,7 @@ export default simulator({
   label: "sim:jet-tower",
   title: "Jet tower of the $q$-exponential",
   html: "simulators/jet_tower.html",
-  uses: ["meqou-geometry-and-mass:prop:q-exponential-taylor", "thm:graded-observational-completeness-and-inner-outer-ca"],
+  uses: ["meqou-geometry-and-mass:prop:q-exponential-taylor", "meqou-geometry-and-mass:thm:graded-observational-completeness-and-inner-outer-ca"],
   tags: ["jet-tower", "truncation", "q-exponential", "illustrative-q", "simulation"],
   defaultView: {
     name: "default",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-skein-bar-antisymmetry"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-jones-prime-power-level",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-jones-prime-power-level",
   "tags": [
     "turing-machine",
     "braid",

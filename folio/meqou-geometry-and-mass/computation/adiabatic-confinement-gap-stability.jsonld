@@ -5,16 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability",
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-adiabatic-confinement-gap-stability",
   "@type": [
     "folio-assistant-sci:Theorem",
     "doco:Section"
   ],
   "label": "thm:adiabatic-confinement-gap-stability",
   "kind": "theorem",
-  "title": "Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
+  "title": "Reduced-cost fiber invariance, stability below the gap, and the flip past it",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-iterated-confinement-layer"
+    "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer"
   ],
   "cites": [
     "references/dantzig-wolfe1960",

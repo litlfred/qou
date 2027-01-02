@@ -24,7 +24,7 @@ export default definition({
   title:
     "Finite LP strong-duality and complementary-slackness hypothesis class",
   uses: [
-    "prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
   ],
   lean: {
     ref: "qou:QOU.BraidKnot.HasFiniteLPDuality",

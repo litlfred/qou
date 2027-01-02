@@ -1,6 +1,4 @@
-*The collapse of the GB-filtration spectral sequence operates as the categorical analog of color confinement. Only central elements survive to the $E_\infty$-page. Colored non-central elements vanish cohomologically.*
-
-The Frobenius integral factors through the center via the Wedderburn projection $\pi_Z$ and Plancherel weight $\mu$. Consequently, every physical observable partitions into a sum of discrete Wedderburn residues.
+*A trace on a semisimple Hecke algebra sees only the centre: it factors through the projection $\pi_Z$ onto the centre, so its value on any element is a sum of one term per Wedderburn block, weighted by the Plancherel weights of the trace.*
 
 Precisely, let $A = H_{n+1}(q)$ over a field $K$ with $q \neq 0$ not a root of unity, let $\Phi : A \xrightarrow{\sim} \prod_{\lambda \vdash n+1} \mathrm{Mat}_{f^\lambda}(K)$ be the Wedderburn isomorphism, and assume every $f^\lambda$ is nonzero in $K$. Define $\pi_Z(x) = \Phi^{-1}\bigl(\bigl(\mathrm{tr}(\rho_\lambda x)/f^\lambda\bigr)\cdot 1\bigr)_\lambda$. For every trace $\tau : A \to K$:
 

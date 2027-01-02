@@ -5,7 +5,13 @@ Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ to
 2. No simpler mediator exists.
 3. The box is the minimum-crossing topology for any $\gamma$–$\nu$ interaction.
 
-These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible mediators, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. The weak-mediator reading of $T_{3,5}$ also differs from the [unmapped torus knots](#rem:unmapped-torus-knots) remark, which reads $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.
+These three statements are not derived. Each adds one identification to the crossing number.
+
+- Claim 1 uses two: that the process is realised by a diagram of $T_{3,5}$, and that each crossing of the diagram takes one Planck step. Given both, the process needs at least as many steps as $T_{3,5}$ has crossings, which is $10$ by part 2 of the proposition.
+- Claim 2 uses the classification of the torus-knot generators on Bring's surface in the [unmapped torus knots](#rem:unmapped-torus-knots) remark: it asks that no other admissible knot can connect the photon sector to the neutrino sector. The crossing numbers of the alternatives are then compared with $10$.
+- Claim 3 uses the further identification that every $\gamma$–$\nu$ interaction passes through charged intermediaries, and hence through the mediator of claim 2. The photon $1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$ couples through the antisymmetric part of the crossing energy, which vanishes on objects of charge $0$ such as the neutrino. Under this identification the cheapest route is the one through $T_{3,5}$, and its cost is the crossing number above.
+
+The weak-mediator reading of $T_{3,5}$ also differs from the [unmapped torus knots](#rem:unmapped-torus-knots) remark, which reads $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.
 
 **The box braid: crossing-by-crossing.**
 

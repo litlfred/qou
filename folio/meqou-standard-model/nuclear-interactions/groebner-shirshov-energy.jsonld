@@ -15,7 +15,7 @@
   "title": "Energy as a Gröbner--Shirshov invariant of the nuclear braid",
   "uses": [
     "papers/unital-groebner-bases/blocks/thm-ugb-main",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
     "papers/meqou-standard-model/blocks/def-archimedean-realization-functor"
   ],

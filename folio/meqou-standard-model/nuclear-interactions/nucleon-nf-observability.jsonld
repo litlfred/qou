@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/def-categorical-neutron",
     "papers/meqou-standard-model/blocks/def-categorical-proton"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
   "tags": [
     "normal-form",
     "observable",

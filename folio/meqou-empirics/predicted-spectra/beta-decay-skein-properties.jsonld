@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-standard-model/blocks/def-stable-nucleus",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
     "papers/meqou-standard-model/blocks/def-categorical-neutron",
     "papers/meqou-standard-model/blocks/def-Q-value-transition",

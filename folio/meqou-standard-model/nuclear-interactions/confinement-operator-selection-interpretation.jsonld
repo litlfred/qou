@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Class invariants of the confined nucleons and confinement universality",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-operator-selection",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection",
   "tags": [
     "confinement",
     "beta-decay",

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-assembly-projector-exists",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-assembly-projector-exists",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,9 +14,9 @@
   "kind": "proof",
   "title": "Proof of Existence of the symmetric-block assembly projector",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-assembly-projector-exists",
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
-    "papers/meqou-standard-model/blocks/def-parabolic-hecke-subalgebra",
+    "papers/meqou-geometry-and-mass/blocks/prop-assembly-projector-exists",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-parabolic-hecke-subalgebra",
     "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
   ],
   "text": "assembly-projector-exists-proof.md",

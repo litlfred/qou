@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-confinement-categorical-qcd-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-categorical-qcd-reading",
+  "kind": "remark",
+  "title": "Reading the central projection as confinement",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
+    "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle",
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional",
+    "papers/meqou-geometry-and-mass/blocks/prop-spectral-sequence-collapse"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
+  "tags": [
+    "confinement",
+    "wedderburn",
+    "curvature-rank"
+  ],
+  "text": "confinement-categorical-qcd-reading.md",
+  "provenance": "authored"
+}

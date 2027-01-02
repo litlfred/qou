@@ -1,4 +1,4 @@
-*Let $K$ be a closed braid with :refterm[Hecke normal form]{#meqou-foundations:hecke-normal-form} $x_K \in H_n(R, q)$, and let $\mathcal{B}$ be the [phase-boundary variety](#meqou-geometry-and-mass:prop:phase-boundary-variety) for the partitions $\lambda \vdash k$, $2 \leq k \leq n$, on an open set $Q \subseteq \mathbb{R}$ on which $H_n(q)$ is semisimple and the central idempotents $e_\lambda(q)$ and the shadow prices have no poles. Let*
+*Let $K$ be a closed braid with :refterm[Hecke normal form]{#meqou-foundations:hecke-normal-form} $x_K \in H_n(R, q)$, and let $\mathcal{B}$ be the [phase-boundary variety](#prop:phase-boundary-variety) for the partitions $\lambda \vdash k$, $2 \leq k \leq n$, on an open set $Q \subseteq \mathbb{R}$ on which $H_n(q)$ is semisimple and the central idempotents $e_\lambda(q)$ and the shadow prices have no poles. Let*
 
 $$
   \mathcal{Z}_K

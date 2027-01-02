@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Curvature-rank as confinement layer (categorical reading of confinement)",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-categorical"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-categorical",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
   "text": "confinement-curvature-rank.md",
   "provenance": "authored"
 }

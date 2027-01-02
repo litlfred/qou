@@ -7,7 +7,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:adiabatic-confinement-gap-stability",
   title:
-    "Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
+    "Reduced-cost fiber invariance, stability below the gap, and the flip past it",
   lean: {
     ref: "qou:QOU.Molecular.AdiabaticConfinement.adiabatic_confinement_gap_stability",
     validation: "trivial",

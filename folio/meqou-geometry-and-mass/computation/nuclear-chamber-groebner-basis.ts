@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:nuclear-chamber-groebner-basis",
   title:
-    "Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck",
+    "A chamber of a two-row matrix, its reduced Gröbner basis, and capacitated shells",
   lean: {
     ref: "qou:QOU.MathlibInfra.nuclear_chamber_groebner_basis_full_statement",
     validation: "not_checked",

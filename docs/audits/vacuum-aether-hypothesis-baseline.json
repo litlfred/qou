@@ -2654,7 +2654,7 @@
     "folio/meqou-standard-model/information-theory/braid-rest-energy.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/meqou-standard-model/information-theory/q-game-of-life.md": {
+    "folio/meqou-geometry-and-mass/computation/q-game-of-life.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/meqou-standard-model/information-theory/quantum-ideal-gas-law.md": {
@@ -2702,7 +2702,7 @@
     "folio/meqou-standard-model/mass-habiro-plancherel/cell-depth-truncation.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/meqou-standard-model/mass-habiro-plancherel/confinement-categorical.md": {
+    "folio/meqou-geometry-and-mass/computation/confinement-categorical.md": {
       "field_on_ring_algebra": 1
     },
     "folio/meqou-standard-model/mass-habiro-plancherel/crystal-r-matrix-sub-lemma.md": {

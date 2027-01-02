@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.PauliFactorWedderburn.pauli_factor_wedderburn",
   },
   uses: [
-    "prop:confinement-categorical",
+    "meqou-geometry-and-mass:prop:confinement-categorical",
   ],
   tags: [
     "pauli-factor",

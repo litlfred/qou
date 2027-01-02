@@ -5,7 +5,7 @@ export default introduction({
   uses: [
     "meqou-standard-model:rem:golden-ratio-degeneration",
     "meqou-standard-model:sec:confinement-selection-intro",
-    "meqou-standard-model:prop:nuclear-chamber-groebner-basis",
+    "meqou-geometry-and-mass:prop:nuclear-chamber-groebner-basis",
     "meqou-standard-model:def:borromean-quark",
     "meqou-standard-model:def:crossing-energy",
   ],

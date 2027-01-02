@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:q-game-of-life",
   title:
-    "The quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
+    "The $q$-Game of Life, a reversible automaton built from Toffoli gates and braids",
   tags: [
     "q-GoL",
     "toffoli",
@@ -19,10 +19,9 @@ export default proposition({
   },
   uses: [
     "prop:toffoli-circuits-reversible-functions",
-    "rem:toffoli-q-and",
+    "prop:toffoli-transfer-matrix",
     "prop:toffoli-lp-stability",
     "prop:flip-amplitude-and-part",
-    "meqou-foundations:def:information-speed-of-light",
   ],
   cites: [
     "aharonov2003",

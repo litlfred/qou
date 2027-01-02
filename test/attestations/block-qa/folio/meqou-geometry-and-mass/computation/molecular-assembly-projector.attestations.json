@@ -143,7 +143,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The claim in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:1"
       },
       {
         "result": "pass",
@@ -212,7 +212,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$'.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -282,7 +282,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$'.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -315,9 +315,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.462229Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:1"
       },
       {
         "result": "pass",
@@ -350,9 +350,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.462229Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
@@ -387,7 +387,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No citations are present in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -422,7 +422,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -457,7 +457,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -492,7 +492,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Molecular assembly projector $e_{\\\\lambda,\\\\mu}$' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.ts:1"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.ts:1"
       },
       {
         "result": "pass",
@@ -525,9 +525,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.462229Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:1 — folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:43:60: error: failed to synthesize"
+        "evidence": "folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:1 — folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:43:60: error: failed to synthesize"
       },
       {
         "result": "pass",
@@ -560,11 +560,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.462229Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean fails compilation: folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:43:60: error: failed to synthesize",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean fails compilation: folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:43:60: error: failed to synthesize",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean contains compilation errors: folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:43:60: error: failed to synthesize, invalidating the claimed formalization.",
+        "referee_argument": "The Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean contains compilation errors: folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:43:60: error: failed to synthesize, invalidating the claimed formalization.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean fails compilation: folio/meqou-standard-model/molecular-construction/molecular-assembly-projector.lean:43:60: error: failed to synthesize"
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean fails compilation: folio/meqou-geometry-and-mass/computation/molecular-assembly-projector.lean:43:60: error: failed to synthesize"
       },
       {
         "result": "pass",

@@ -13,10 +13,7 @@ export default definition({
     ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
     validation: "not_checked",
   },
-  uses: [
-    "def:molecular-braid",
-    "def:electron-shell-braid-capacity",
-  ],
+  uses: [],
   cites: [
     "dantzig-wolfe1960",
     "benders1962",

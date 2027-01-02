@@ -6,9 +6,9 @@ export default algorithm({
   title:
     "Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\\mathcal{L}_0\\to\\mathcal{L}_4$)",
   uses: ["meqou-foundations:thm:commutative-ring-reduced-cost-decomposition", 
-    "meqou-standard-model:prop:nuclear-chamber-groebner-basis",
+    "meqou-geometry-and-mass:prop:nuclear-chamber-groebner-basis",
     "meqou-standard-model:prop:tetrahedral-simplicial-network-saturation",
-    "meqou-standard-model:def:iterated-confinement-layer",
+    "meqou-geometry-and-mass:def:iterated-confinement-layer",
     "meqou-standard-model:rem:confinement-layer-operator-selection",
   ],
   cites: [

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the unconfined normal forms at the aether deformation parameter",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-operator-selection",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection",
   "text": "confinement-operator-selection-comparison.md",
   "provenance": "authored"
 }

@@ -10,7 +10,7 @@ export default definition({
     ref: "qou:QOU.MassTheory.JetPrefixBlockIdempotent.sum_idempotent",
   },
   uses: [
-    "def:confinement-level",
+    "meqou-geometry-and-mass:def:confinement-level",
   ],
   tags: [
     "jet-level",

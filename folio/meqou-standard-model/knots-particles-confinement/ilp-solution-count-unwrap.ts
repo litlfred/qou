@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "def:confinement-level",
+  interprets: "meqou-geometry-and-mass:def:confinement-level",
   label: "rem:ilp-solution-count-unwrap",
   title:
     "ILP solution count determines unwrap depth via confinement level",

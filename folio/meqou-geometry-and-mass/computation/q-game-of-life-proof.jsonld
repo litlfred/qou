@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-q-game-of-life",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-game-of-life",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
   "label": "prf:q-game-of-life",
   "kind": "proof",
-  "title": "Proof of the quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
+  "title": "Proof of the properties of the $q$-Game of Life",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-q-game-of-life",
-    "papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-circuits-reversible-functions",
     "papers/meqou-geometry-and-mass/blocks/prop-toffoli-hadamard-universality",
-    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part"
+    "papers/meqou-geometry-and-mass/blocks/prop-flip-amplitude-and-part"
   ],
   "cites": [
     "references/squier1984",

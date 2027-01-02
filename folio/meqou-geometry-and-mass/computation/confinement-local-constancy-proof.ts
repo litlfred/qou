@@ -5,9 +5,9 @@ export default proof({
   title: "Proof of local constancy of confinement level off $\\mathcal{B}$",
   uses: [
     "prop:confinement-local-constancy",
-    "meqou-geometry-and-mass:prop:phase-boundary-variety",
-    "meqou-geometry-and-mass:prop:shadow-price-continuity",
-    "meqou-geometry-and-mass:rem:shadow-price-rationality",
+    "prop:phase-boundary-variety",
+    "prop:shadow-price-continuity",
+    "rem:shadow-price-rationality",
     "def:confinement-level",
   ],
   authorNotes: [
