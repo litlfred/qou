@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:40:07Z
+updated_at: 2027-01-02T15:42:46Z
 parent: qou-x2v3
 ---
 
@@ -776,3 +776,7 @@ OWNER: "or the 9 is the wick/reeb loop count for empty knot to traverse tetrahed
 ## 2027-01-02, about 20:55Z, swarm manager #2
 
 OWNER CARD: N64 also names row 1, the term of light: "Yes, include light (Recommended)"; into #22925. OWNER: "[ ] from association of non-abelan sotkes to volume conjecutre?" and "this is cap and cup applied to vaccum loop/empty loop?". Reading, NOT checked: cap after cup on a strand with N states is [N], consecutive states differ by q^2, so the cost per step has a source; two separate loops multiply, so the product has a possible source; the volume conjecture divides this loop out. Obstacle: n letters have n + 1 states, so [9], [10] need 8 and 9 letters, but the walks have 9 and 10 steps. State or letter per step: open. Also open: why these two colours (the state sum sums over colours), the sign, the factor q, the 0.155 %. With session_01EucfRpmx5vQ5s5BZrP4uTV.
+
+## 2027-01-02 — part 19 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Option P (pressure with two braids), PR #22927 at 28e3cec1ef8, draft, with the checker. The line with its dual has a fusion graph that is a chain over Z with no wall, and its forced shunt is P(d_L), 0 at d_L = 1: nothing grounds the charge ladder of L. No page gives the line a charge-squared term, and binding (S1) cannot change the forced shunt, which uses no crossing. So no forced ratio and no comparison; K (alpha) is still not derived. Stays open. Also landed/ready today: #22869, #22904 merged; #22908 corrected (b9aa6ffe2d4); #22919 bringing job (d12c027abe0).
