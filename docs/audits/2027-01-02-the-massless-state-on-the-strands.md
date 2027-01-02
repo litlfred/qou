@@ -31,7 +31,7 @@ Known before: the factorisation and its massless state (#23027), and that the we
 | M3, part of the book's twisted Dirac operator | **fails**, same shape as the general definition |
 | M4, light | **fails** |
 | M5, a rule for the strength | **no page found**; the known law gives the weight |
-| M6, their obstruction at q = 1 | rests on the clock and a fixed rate of meetings |
+| M6, their obstruction at q = 1 | rests on the clock and on a rate f with f ln q → 0 |
 
 ## 3. All such D (M1)
 
@@ -43,7 +43,7 @@ Let curve j touch the strands j and j+1, and let D² on the curves be A, up to t
 
 So **a_1 is free**, and it fixes all the others (`next_curve`). Each choice gives a D with one massless state for one charge. On the strands each gives crossings that obey the Hecke relations. The weight of the massless state on the end strand is
 
-> 1 − a_1 R, with R the response at the end (exact for n = 2 to 6).
+> 1 − a_1 R, with R the response at the end (for every n: the projection to the massless state is 1 − x₊A^-1x₋, and its first entry is 1 − a_1 R; also exact for n = 2 to 6).
 
 This explains how the share and the response of the earlier notes are related: **the share is a_1 times the response.**
 
@@ -53,7 +53,8 @@ This explains how the share and the response of the earlier notes are related: *
 
 On the strand side, D² = Σ (t − S_i), the sum over the neighbours, with S_i the crossing of the strands i and i+1 (exact). So a state is massless when every crossing gives t on it, and this is the symmetric state. For real q the matrices are symmetric in a fitting basis and t − S_i is never negative. So the symmetric state is **the state of least action** of this D².
 
-- *What is gained.* "The symmetric state" was a choice. It now follows from the owner's principle of least action, if D² is the action on the strands. That is the same form A, seen from the strands.
+- *What is gained.* "The symmetric state" was a choice. It now follows from the owner's principle of least action, if D² is the action on the strands. That is the same form A, seen from the strands. So this is an exchange: a new premise, "the action on the strands is D²", for the choice of the state.
+- *An open point.* On the page `prop:even-strand-generation` the strands of matter are odd. Then the crossing has a further sign, and least action would give the antisymmetric state. So the statement needs the crossing without that sign.
 - *What is not gained.* "One charge" stays a choice. On the full row of N strands with two letters there are N+1 massless states, one for each number of charges (exact for N = 4). They all have action 0. So "exactly one massless state" holds only after the number of charges is set to one. #23027 works in this part from the start.
 
 On the page `prop:colour-ladder-massive-kenyon-chain` the balanced form of A stands as a chain with a mass, [2] − 2 (pointed out by another session). So the *curves* have a mass for q ≠ 1, and only the one state on the strands has none.
@@ -94,13 +95,13 @@ The weights are q^8/[9] and q^9/[10] at one end, or q^-8/[9] and q^-9/[10] at th
 Section 3.2 of #23027 says: the twisted Dirac operator gives α = (q − 1)v, this goes to 0 for q → 1, and the chain gives 1/90.
 
 - α = (q − 1)v by itself excludes nothing. It says v = α c_q with c_q = 1/(q − 1), the speed of light there. Any α that is not 0 at q = 1 then has a v that grows like c_q.
-- The limit 0 needs more: that the energy of a meeting is the charge part of the turn, 2 ln q · Q_A Q_B, **and** that the number f of meetings stays bounded (`2027-01-02-two-dirac-operators-and-the-charge.md`, section 5). Then α = 2f ln q. The Lean theorem `strength_from_rate` is the algebra of this and not a proof of the two premises. No page fixes f.
-- **Without the clock the obstruction is gone.** With the clock it says: the chain needs f = 1/(2 ln q · q[9][10]), which has no bound for q → 1. So the chain and a fixed rate of meetings exclude each other. That is a real tension, but not a proof against the chain.
+- The limit 0 needs more: that the energy of a meeting is the charge part of the turn, 2 ln q · Q_A Q_B, **and** that f ln q goes to 0, with f the number of meetings. A bounded f is enough. f may also grow, but more slowly than 1/ln q (`2027-01-02-two-dirac-operators-and-the-charge.md`, section 5). Then α = 2f ln q. The Lean theorem `strength_from_rate` is the algebra of this and not a proof of the two premises. No page fixes f.
+- **Without the clock the obstruction is gone.** With the clock it says: the chain needs f = 1/(2 ln q · q[9][10]), which grows just like 1/ln q for q → 1. So the chain and a fixed rate of meetings exclude each other. That is a real tension, but not a proof against the chain.
 
 ## 9. Choices
 
-As in `2027-01-02-one-charge-on-a-row-of-strands.md`, section 8. Number 5, the symmetric state, moves to the owner's principles (least action), if the action on the strands is D². Number 7, the direction, is now exactly the choice between the two uniform D. **Nine, or ten with curves between V and W taken literally.**
+As in `2027-01-02-one-charge-on-a-row-of-strands.md`, section 8. Number 5, the symmetric state, is exchanged for the premise "the action on the strands is D²", together with the owner's principle of least action. This is no gain in the count. Number 7, the direction, is now exactly the choice between the two uniform D. **Nine, or ten with curves between V and W taken literally.**
 
 ## 10. Limits
 
-D is assumed to be local: each curve touches two neighbouring strands. Without this there are many more. The formula for the end weight was checked for n = 2 to 6. No measured value was used here. The note #23027 compares with measured values; I did not use these.
+D is assumed to be local: each curve touches two neighbouring strands. Without this there are many more. The independent reader corrected the statement on the number of meetings and the word "gained" for choice 5. No measured value was used here. The note #23027 compares with measured values; I did not use these.

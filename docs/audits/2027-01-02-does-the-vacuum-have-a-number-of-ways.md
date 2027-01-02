@@ -36,7 +36,7 @@ The functions of degree up to n are also the operators on one body with n+1 stat
 
 Exact: `vacuum_trace.py`.
 
-- **Trace of L.** Up to the level N, for q = 1: 2, 8, 20, 40, 70, 112, ... on functions of the height, and 6, 36, 120, ... on the whole sphere. 90 does not occur. So 1/α = q[9][10] is not a trace of L.
+- **Trace of L**, meant as the whole sum up to a level N. For q = 1: 2, 8, 20, 40, 70, 112, ... on functions of the height, and 6, 36, 120, ... on the whole sphere. 90 does not occur, for any N: both lists only grow, and they jump over it (70 to 112, and 36 to 120). A trace that is q[9][10] for all q would be 90 there. So 1/α = q[9][10] is not a trace of L.
 - **A count.** But the level itself is a sum:
 
 > [n][n+1] = [2] + [4] + ... + [2n].

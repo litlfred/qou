@@ -25,7 +25,7 @@ Owner, verbatim, relayed by the swarm manager: "what does electric circuit say".
 | Rule | Result |
 |---|---|
 | H1, which number | the chain gives ν; **restates the gap** |
-| H2, Hall conductance | **holds at q = 1**, fails for other q |
+| H2, Hall conductance | **holds at q = 1** and for whole numbers q; fails when q is not a whole number |
 | H3, the closed surface | ±1 and 0 |
 | H4, handedness | the sign only |
 | H5, vacuum as nine or ten wires | no page found |
@@ -46,7 +46,9 @@ Exact: `hall_sheet.py`. In the usual description a Hall state has a symmetric fo
 
 This is a known state. The form with 2 on the diagonal and 1 elsewhere, with charge 1 everywhere, becomes the chain with the charge at the end, after a change of basis by whole numbers (checked for n = 1 to 10). It is the form of the Jain states of bosons at n/(n+1) (from memory). So **"read at the end" has a reason in this picture**: it is the only curve with charge. The determinant is n+1, which is the number of kinds of quasi-particles: nine for eight curves.
 
-*Limits of the picture.* For q ≠ 1 the form 1 + q² with −q beside it has no whole numbers, and it is not the form of such a state. So the picture has 9 and 10 as numbers and not [9] and [10]. The factor q has no place in it. And it is a picture of the chain as a *state of matter*. The book has no such state on the surface.
+*Other q.* For a whole number q the form with 1 + q² on the diagonal and −q beside it has whole numbers too, for instance 5 and −2 at q = 2. Its entry at the end is exactly [n]/(q[n+1]) (independent reader; n = 1 to 6 at q = 2: 1/5, 5/21, 21/85, ...). So [n] and the factor q do have a place in the picture, at whole q.
+
+*Limits of the picture.* When q is not a whole number the form is not that of such a state, and the book has no reason for a whole q. And it is a picture of the chain as a *state of matter*. The book has no such state on the surface.
 
 *Against #23027.* That note (section 5) says that the step is a divider of ordinary resistances and not a Hall effect. There is no conflict. It uses the form itself as a resistance, and its part that is odd under exchange is 0 at q = 1. In the Hall picture the symmetric form K is not a resistance. It couples fields, and its inverse is a Hall conductance. The same numbers n/(n+1) fit both pictures, and this is one more sign that the numbers alone do not say what they are.
 
