@@ -1248,7 +1248,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.md",
   "chapter": "measurement-observation"
  },
  {
@@ -1257,7 +1257,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.md",
   "chapter": "measurement-observation"
  },
  {
@@ -2618,7 +2618,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md",
   "chapter": "mass-theory"
  },
  {
@@ -5027,7 +5027,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/joint-galois-braid-figure-8-verified-interpretation.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified-interpretation.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -5846,7 +5846,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/markov-closure-map-axiomatic.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/markov-closure-map-axiomatic.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6179,7 +6179,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/observation-braid.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/observation-braid.md",
   "chapter": "measurement-observation"
  },
  {
@@ -6485,7 +6485,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/F3-eps6-leading-eq-neg-2b-cubed.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/F3-eps6-leading-eq-neg-2b-cubed.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6719,7 +6719,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/gravity-spacetime/lqg-adm-ashtekar-comparison.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lqg-adm-ashtekar-comparison.md",
   "chapter": "gravity-spacetime"
  },
  {

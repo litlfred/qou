@@ -27,7 +27,7 @@
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
   "cites": [

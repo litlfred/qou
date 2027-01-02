@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "meqou-standard-model:conj:borromean-bloch-group-element",
+    "meqou-standard-model:rem:borromean-bloch-group-element-significance",
     "meqou-standard-model:conj:kashaev-volume-conjecture",
   ],
   cites: [

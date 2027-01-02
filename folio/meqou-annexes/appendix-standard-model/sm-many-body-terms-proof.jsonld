@@ -15,9 +15,9 @@
   "title": "Proof of the terms of many bodies",
   "uses": [
     "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
-    "papers/meqou-standard-model/blocks/def-cell-term",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-connected",
+    "papers/meqou-foundations/blocks/def-cell-term",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-exhaustive",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-connected",
     "papers/meqou-annexes/blocks/prop-sm-pair-terms"
   ],
   "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_of_many_bodies",

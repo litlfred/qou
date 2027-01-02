@@ -6,7 +6,7 @@ export default example({
   title: "Self-duality of the curvature",
   tags: ["self-duality", "archimedean"],
   lean: { ref: "qou:QOU.self_dual_curvature",
-    validation: "leanok",
+    validation: "not_checked",
   },
   uses: ["prop:categorical-self-duality", "ex:c-quantum-observable-universe"],
   cites: ["blair2010", "dragomir-tomassini2006"],

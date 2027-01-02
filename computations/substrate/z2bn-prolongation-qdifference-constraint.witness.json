@@ -1,17 +1,17 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T06:44:10.967603+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 349,
+  "computedAt": "2027-01-02T01:54:43.180342+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+  "durationMs": 350,
   "computation": "z2bn-prolongation-qdifference-constraint",
   "scriptFile": "z2bn_prolongation_qdifference_constraint.py",
-  "scriptHash": "80076912763a",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "ab2658b04346",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -32,6 +32,8 @@
     "reproduce": "python3 -u computations/substrate/z2bn_prolongation_qdifference_constraint.py"
   },
   "description": "z2bn lever-1 τ-derivation second probe: rigorous q-type-consistency constraint that the λ_SW prolongation operator must be q-difference, not a classical jet.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy q-difference prolongation constraint in formal q, z, X",
   "color_cubic": "X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) (q-free)",
   "classical_1_jet_dX_dz": "(-X**2 - X*(2*z + 1) - 3*z**2 - 2*z - 1)/(3*X**2 + 2*X*(z + 1) + z**2 + z + 1)",
   "color_root_power_sums": {

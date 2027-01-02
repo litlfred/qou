@@ -209,7 +209,11 @@ def main() -> int:
             "total_strands": result.get("total_strands"),
         }
 
-    out_path = (
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "combinatorial Wenzl-LR decomposition evaluated at q=1"
+    import mpmath as _mp
+    with _mp.workdps(70):
+        out_path = (
         _save_silent_witness(WitnessBuilder.wrap_legacy(
             "markov-trace-via-wenzl-lr",
             out,

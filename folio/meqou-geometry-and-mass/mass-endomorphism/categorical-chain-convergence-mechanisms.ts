@@ -2,32 +2,30 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:categorical-chain-convergence-mechanisms",
-  interprets: "meqou-standard-model:conj:archimedean-remainder-exponential-decay",
+  interprets: "prop:markov-trace-recursive-reducer",
   lean: {
     ref: "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
     validation: "not_checked",
   },
   title:
-    "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)",
+    "Inter-knot locality: the Markov trace factorises over split pairs",
   uses: [
-    "meqou-standard-model:conj:archimedean-remainder-exponential-decay",
     "prop:markov-trace-recursive-reducer",
   ],
   cites: [
-    "habiro2002",
     "jones1985",
-    "codata2022",
   ],
   tags: [
-    "habiro-ring",
-    "pre-archimedean",
-    "convergence",
     "linking-number",
     "locality",
-    "asymptotic-freedom",
-    "1ppb-roadmap",
+    "split-link",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Re-scoped after the owner card tap 2027-01-01 (relayed by swarm manager #2), verbatim option: \"A Retire two, restate one (Recommended)\" (\"The per-braid tower and the remainder bound go to the Recycle Bin. The Borromean one becomes a proposition with the exact expansion. I show you the changed sentences before landing.\"). The remainder bound conj:archimedean-remainder-exponential-decay is in the Recycle Bin (fsh-guts/retired-blocks/nuclear-interactions/). Mechanism 1 (per-knot finite truncation), the combined factorisation of the Q_beta infinite product, the asymptotic-freedom reading and the Habiro-ring paragraph on F_k = 1 + c_k b^k hbar_q^{2k} rested on it and on the retired c_k ladder; they are removed, and the block now states only the split-pair factorisation and says what it does not give. Old wording: docs/audits/2027-01-01-backlog-r-card-restatements.md. The sibling Lean is unchanged apart from its docstrings: cKBound_geometric_decay remains true arithmetic; the Lean Mechanism 2 carries a factor z^k that the .md does not, which is a normalisation question left open.",
+    },
     {
       kind: "status",
       date: "2026-12-07",
@@ -43,7 +41,6 @@ export default remark({
     engine: "python+mpmath",
     script: "computations/probe_inter_knot_decoupling.py",
     witness: [
-      "computations/c-k-beta-decay-bound.witness.json",
       "computations/inter-knot-decoupling.witness.json",
     ],
     status: "experimental",

@@ -38,7 +38,7 @@ where the work went; the diagram fact itself is three lines.
    `exists_insertMax_of_cellOf_top` factors both `T` and `S` through `insertMax` and
    the entry *is* an entry of `compress c hc X`.  `isCornerCell_cellOf_card` is what
    makes `c` a corner, so the compression is defined at all.
-3. `seminormalRep_heckeIncl_mem_blockSubalgebra` (already on `main`) — the upstairs
+3. `seminormalRepOf_heckeIncl_mem_blockSubalgebra` (already on `main`) — the upstairs
    matrix of an element **of the image** is block-preserving.  This is the one place
    the image hypothesis is used, and it is why the forward direction holds for
    `heckeIncl a` and not for an arbitrary element.
@@ -117,7 +117,8 @@ theorem twoRow_blocks_vanish_incl {q : ℝ} (hq0 : q ≠ 0)
     seminormalRep q hq0 hq2 (m + 1) hL (heckeIncl ℝ q q⁻¹ m a) = 0 := by
   refine eq_zero_of_blockPreserving_of_compress_eq_zero (by rw [hL]; omega) ?_ ?_
   · rw [hL]
-    exact seminormalRep_heckeIncl_mem_blockSubalgebra hq0 hq2 m hL a
+    exact seminormalRepOf_heckeIncl_mem_blockSubalgebra q⁻¹ (mul_inv_cancel₀ hq0)
+      (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hL a
   · intro c hc
     have hNs : (eraseCorner L c hc).cells.card = m + 1 := by
       have hcard := card_eraseCorner L c hc

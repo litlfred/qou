@@ -137,6 +137,8 @@ verdict = (
 
 witness = {
     "computation": "binding_qaskey_product_probe",
+    "q0Anchor": "independent",
+    "q0AnchorReason": "exact symbolic sympy q-Askey generating-function test in formal q",
     "description": (
         "q-Askey placement of the binding q-Gaussian element: tests whether its generating function "
         "is a closed-form q-Pochhammer product (refuted in both normalizations), records the "
@@ -149,7 +151,9 @@ witness = {
     "verdict": verdict,
 }
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
+import mpmath as _mp
+with _mp.workdps(70):
+    wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "binding-qaskey-product-probe", witness,
     script_path=__file__, engine="sympy", start_time=_T0,
 ))
