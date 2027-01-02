@@ -121,7 +121,7 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 
 A fourth rule is consistent as a braid: `σ` in one order and `σ⁻¹` in the other, whose mean is the present average. It needs proton and neutron to be independent strands, against N71, so it is not offered as an option.
 
-**What depends on it.** Numbers from the flavour audit, with quarks by `σ`. That audit is still [a draft](https://github.com/litlfred/qou/pull/22783) and has no independent check yet. They show the cost and are not a reason.
+**What depends on it.** Quarks cross by `σ`. These numbers come from the flavour audit, still [a draft](https://github.com/litlfred/qou/pull/22783). An independent check confirmed the audit's numbers; the beta numbers were only re-run with the audit's own script. They show the cost and are not a reason.
 
 | Quantity | Average kept (2) | General rule (1) |
 |---|---|---|
