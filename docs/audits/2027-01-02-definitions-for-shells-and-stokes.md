@@ -7,7 +7,7 @@ is changed. The Lean is on this branch.
 | Conjecture | Proposed definition | What the conjecture becomes | Proved in Lean | Still open |
 |---|---|---|---|---|
 | `homological-shell-condensation` | the lowest fixed component of a Grassmannian graded by the shell energies | a definition and a proposition | the lowest filling is unique exactly when the shells close | why the shells have their sizes and group as they do (inputs here) |
-| `stokes-dt-bps-bridge`, DT invariant | none for a single number. The coefficients of the 3D index take its place | Conjecture 4 of Garoufalidis, Gu and Mariño, which replaces their Conjecture 3(d) on the page | for the figure-eight knot, at fugacity 1, `S^+_11` in every degree (already on main) | every knot except `4_1` and `5_2`, where the source proves it |
+| `stokes-dt-bps-bridge`, DT invariant | none for a single number. The coefficients of the 3D index take its place | Conjecture 4 of Garoufalidis, Gu and Mariño, which replaces their Conjecture 3(d) on the page | for the figure-eight knot, at fugacity 1, `S^+_11` in every degree (already on main) | every knot. For `4_1` and `5_2` the source proves the relation for its explicit matrices; that these are the Stokes matrices is its Conjectures 19 and 26, tested numerically |
 | `stokes-dt-bps-bridge`, BPS space | the states of a triangulation, a model and not the physical BPS space | the second equality leaves the conjecture; a proposition on the Euler characteristic stands in its place | for one tetrahedron and for the figure-eight knot | a homology theory that does not depend on the triangulation |
 
 ## 1. Shell condensation
@@ -39,7 +39,7 @@ lies below an occupied one (`lowest_iff`), and this choice is unique exactly whe
   vanishing. The first is met. The second is not: this is a vanishing statement for one component.
 * `n` is the number of nucleons of one kind and not a level of the brane tower. The algebra `A_n` is not used.
 * The vanishing is asked for the lowest component only. For all components together it fails at every
-  closure as soon as one more shell is present, because other components then have cohomology.
+  closure `n > 0` of these capacities as soon as one more shell is present, because other components then have cohomology.
 * **It explains nothing new.** Any increasing list of numbers is the list of partial sums of some capacities. The physics is in the
   capacities and in the grouping into shells: every state of a shell gets one energy. If the subshells are separated, their
   closures are condensed too, for example `n = 6`. So the conjecture was a way of saying "the shell is full", and the proposition makes that exact.
@@ -50,10 +50,13 @@ lies below an occupied one (`lowest_iff`), and this choice is unique exactly whe
 
 **What the source says.** Garoufalidis, Gu and Mariño collect the Stokes constants in two steps. The matrix `S^+(x; q)` is the product of
 elementary factors, and the Stokes constants are the entries of the factors (their Lemma 8 and eq. (35)). Conjecture 3(d) says that
-the constants correspond to DT invariants in the sense of Kontsevich and Soibelman, and gives no theory. They add that the BPS invariants
-of the theory `T_M` "are encoded in the 3D-index", and that this makes the conjecture more precise. The precise form is
+the constants correspond to DT invariants in the sense of Kontsevich and Soibelman, or to the BPS degeneracies of Gaiotto, Moore and
+Neitzke, and gives no theory. They add that the BPS invariants
+of the theory `T_M` "are encoded in the 3D-index", and that this can be made more precise. The precise form is
 Conjecture 4: `S^+(x; q)` is the matrix of rotated indices `Ind_K(j - i, q^{(i+j)/2} x; q)`, up to multiplication on the left and on the
-right by invertible matrices over `Z(x, q)`, and `S^+_11(x; q) = Ind_K(0, x; q)` exactly.
+right by invertible matrices over `Z(x, q)`, and `S^+_11(x; q) = Ind_K(0, x; q)` exactly. A footnote of the source adds that `q^{1/2}` must
+be allowed in the two factors, so the page should say `Z(x, q^{1/2})`. Here `S^+` is the Stokes matrix of eq. (33). That it exists is part of
+Conjecture 3(a) and (b), and the page must say so.
 
 **Proposal.** Conjecture 4 replaces Conjecture 3(d) on the page. The object on its right side, the 3D index (Dimofte, Gaiotto, Gukov), is a
 lattice sum of products of tetrahedron indices and mentions neither Borel summation nor a Stokes constant. To call its
@@ -61,7 +64,8 @@ coefficients "DT invariants" would be a convention of this paper and not of the 
 The two conjectures are not the same. Conjecture 4 is about the matrix `S^+`. For the figure-eight knot the constants in the upper left corner are
 `S^+_11 - 1`, so they are index coefficients. The other constants are not linear in `S^+`: eq. (190) divides by `S^+_11`.
 
-**What is known.** The source proves the relation of Conjecture 4 for `4_1` and `5_2`, for its explicit series `S^+`. In Lean on main, at `x = 1`:
+**What is known.** The source proves the relation of Conjecture 4 for `4_1` and `5_2`, for its explicit series `S^+`,
+using the block form (19) of the index, which it cites from Beem, Dimofte and Pasquetti. In Lean on main, at `x = 1`:
 * figure-eight knot: `S^+_11 = Ind(0, 1; q)` in every degree, and `S^+_12 = 2 L_0 - L_{-1}`, where the `L_i` are shifted
   index sums (`prop:figure-eight-index-stokes-entry`);
 * `5_2`: the constants `4` and `-3` come from index sums, in a normalisation that is an input (`prop:fivetwo-constants-from-index`).
@@ -71,8 +75,8 @@ That these series are the Stokes matrices of the resummed perturbative series is
 **One quiver that was tried.** A symmetric quiver has DT invariants and a canonical BPS space (Kontsevich and Soibelman; Efimov). By
 Euler's identity, `(q)_oo` times `sum (-1)^n q^{n(n+1)/2} y^n/(q)_n^2` is the series of the quiver with two nodes and all four
 entries 1, with the second variable set to `q^{1/2}`. Its numerical invariants (`q = 1`) in the charges of total degree up to 8 are, up to
-sign, `0, 1, 2, 4, 6, 9, 11, 12, 25, 49, 76`. The constant `3` is not among them, and no rule says which charge it should belong
-to. The quivers of knot complements in arXiv 2110.13768 were not tested.
+sign, `0, 1, 2, 4, 6, 9, 11, 12, 25, 49, 76`. The constant `3` is not among these, and no rule says which charge it should belong
+to. The evidence is weak: this series is one block of the index and not `S^+`. The quivers of knot complements in arXiv 2110.13768 were not tested.
 
 ## 3. The states of a triangulation
 
@@ -82,7 +86,8 @@ bosons. The degree in `t = q^{1/2}` is `n(n+1) - (2n + e)m` plus twice the size 
 charges `(e, -e-m)` if `e <= 0`, and `(-e-m, m)` if `e > 0`, with the shift of degree and parity of the triality of the index.
 
 **Definition, the figure-eight knot.** The direct sum over `(a, b)` in `Z^2` of the tensor product of the states with charges `(a, b)` and
-`(b, a)`. For another triangulation the index is a sum over a lattice of charges `l` of a sign times `t^{c(l)}` times a product
+`(b, a)`. For another triangulation the rotated index at flux 0 and fugacity 1 is a sum over a lattice of charges `l` (the internal
+charges and the electric charge) of a sign times `t^{c(l)}` times a product
 of tetrahedron indices. The states are the direct sum over `l` of the tensor products, with degree shifted by `c(l)` and that sign.
 
 **Proposition.** If for every `k` only finitely many `l` have lowest degree at most `k`, then every degree of this space is finite
@@ -100,26 +105,39 @@ and its Euler characteristic is `Ind(0, 1; q)` and the series `S^+_11` (`figureE
 * The space depends on the triangulation and on the choice of frame. A space that
   depends on the knot alone would be the homology of a differential on these states. No such differential is given here, and the search
   found none in the literature.
-* It explains a negative coefficient such as the `-8` in `S^+_11`. The constant `-3` of `5_2` is a combination of several index sums with
+* It is compatible with negative coefficients, as any graded space with signs is. For the `-8` in `S^+_11` there are 8 states, all odd. The constant `-3` of `5_2` is a combination of several index sums with
   rational factors, and no space is built for it.
 
 ## 4. What changes downstream
 
-`prop:aomega-fourone-dt-count` says, if the bridge holds, `A_omega(4_1) = dim H_BPS = 3`. Without the second equality this statement has no
-support. What is proved is another one: `3 = S^+_12(0) = 2 * 1 - (-1)`, from the lowest terms of two index sums. It is already on main,
-without a hypothesis, as `prop:figure-eight-constant-from-index`. So the conditional proposition is not needed.
-`prop:dt-spectrum-bar-eigenspace` cites the bridge in its discussion and would be reworded. The Lean class `StokesDTBPSBridge`, whose
-last two fields were free, would go to the Recycle Bin together with the theorem that uses it.
+`thm:aomega-fourone-dt-count` says, if the bridge holds, `A_omega(4_1) = dim H_BPS = 3`. Without the second equality this statement has no
+support. What is on main without it: `S^+_12(0) = 3` (`prop:figure-eight-stokes-leading`), `S^+_12 = 2 L_0 - L_{-1}`
+(`prop:figure-eight-index-stokes-entry`, part (c)), and the lowest terms 1 and -1 of two index sums, which give `3 = 2 * 1 - (-1)`
+(`prop:figure-eight-constant-from-index`). That these explicit series are the Stokes matrix rests on the source.
+
+`prop:dt-spectrum-bar-eigenspace` reads the `5_2` constants as DT invariants, and derives dimensions of BPS spaces, conditional on the bridge.
+Conjecture 4 does not support that. The paragraph goes, or is stated under Conjecture 3(d), cited directly. The proved statement about the pair
+`(4, 3)` does not change. Its link for the scalar exclusion needs another target.
+
+In the Lean class `StokesDTBPSBridge` the fields `dtInvariant` and `bpsDim` were free. `StokesBridgeSign.lean` imports the class, and two
+theorems use it (`QOU.QBeta.aomega_fourOne_dt_count` and the one in `AomegaFouroneDtCount.lean`), so all of these move together.
 
 ## 5. Proposed page changes
 
-1. `conj:homological-shell-condensation` becomes a definition (Selected: the choice of this reading) and a proposition with proof. The motivation and the
-   interpretation pages are shortened to match. Pages that call the magic numbers `50, 82, 126` conditional on this conjecture say
-   instead that the capacities, and so these numbers, are inputs.
-2. `conj:stokes-dt-bps-bridge` keeps its label and becomes Conjecture 4 of the source. A new definition gives the
-   states of a triangulation, and a new proposition their Euler characteristic.
-3. `prop:aomega-fourone-dt-count`, its proof and the Lean of the old bridge go to the Recycle Bin, and the links go to
-   `prop:figure-eight-constant-from-index`.
+0. Item 1 would change the owner's rulings of 2026-11-21 and 2027-01-01, which keep the shell conjecture open with its page unchanged. It needs
+   a new ruling. The other way keeps both rulings: the definition and the proposition of section 1 become new pages beside the conjecture, and the
+   conjecture and its pages stay as they are. This is the version recommended now, because the proposition does not say why nuclei select these shells.
+1. `conj:homological-shell-condensation` becomes a definition (Selected: the choice of this reading) and a proposition with proof. Its
+   capacities are inputs of the proposition; `prop:shell-transition-knot` has the arithmetic rule that gives them. **Why nuclei select these
+   shells stays open**, and the pages that say so must keep saying so: `magic-numbers-from-q`, `magic-numbers-from-q-computation` and
+   `bw-mass-decomposition-dictionary`. Pages that describe the old version need new wording: `k12-barrier-bypass`, `phi-n-global-section` and
+   `phi-q-markov-residue-habiro-intro`. So do the Lean class `HomologicalConjecture` and the docstring of `BringLatticeRanks.lean`.
+   `hecke-length-limit-page-vanishing` also names the conjecture or the bridge in its source, and is to be read before the edit.
+2. `conj:stokes-dt-bps-bridge` keeps its label, gets a new title, and becomes Conjecture 4 of the source (verified there in sections 5.4 and
+   6.4, not 5.2 and 6.2 as the page says now). A new definition gives the states of a triangulation, and a new proposition their
+   Euler characteristic. The comparison with `det(4_1) = 5` on the old page moves to `prop:figure-eight-constant-from-index`.
+3. `thm:aomega-fourone-dt-count`, its proof and the Lean of the old bridge go to the Recycle Bin. The links go to
+   `prop:figure-eight-stokes-leading` and `prop:figure-eight-constant-from-index`. `phi-q-lepton-mass-tower-intro` is reworded.
 
 No number changes. The row labels that name these conjectures are to be read before the edit.
 
@@ -139,5 +157,7 @@ No number changes. The row labels that name these conjectures are to be read bef
 
 Both Lean files compile with no `sorry`; the axioms are `propext`, `Classical.choice`, `Quot.sound`. The full build was not run.
 
-An independent reviewer read this note and both Lean files. They found the shell part and the Lean right. They found that an earlier version
-mixed up the matrix `S^+` and the Stokes constants, and claimed too much for the states. Both are corrected here.
+Two independent reviewers read this note and the Lean files. The first found the shell part and the Lean right, and found that an earlier version
+mixed up the matrix `S^+` and the Stokes constants and claimed too much for the states. The second read the corrected text. They
+found no false theorem, recomputed the states and the quiver invariants with the same result, and asked for a weaker status of Conjecture 4 for `4_1`
+and `5_2`, the ruling of 2027-01-01, and a complete list of affected pages. All three are in this version.
