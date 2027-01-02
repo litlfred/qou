@@ -21,5 +21,5 @@
   },
   "DOI": "10.1007/BF02399195",
   "URL": "https://arxiv.org/abs/alg-geom/9606006",
-  "note": "Representability: a fully faithful exact functor between bounded derived categories of smooth projective varieties is a Fourier–Mukai transform. Not ingested."
+  "note": "Representability (Thm. 2.2): over a field, a fully faithful exact functor between bounded derived categories of smooth projective varieties admitting right and left adjoints is isomorphic to a Fourier–Mukai transform, with kernel unique up to isomorphism. Not ingested."
 }

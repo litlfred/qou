@@ -344,8 +344,8 @@ def _audit_v3_framing_and_borromean(q0: Any) -> dict[str, Any]:
         ("chiral_neutrino_s1", [1]),
         ("chiral_antineutrino_s1inv", [-1]),
         ("electron_trefoil_braid", [1, 2, 1]),
-        ("muon_braid_word", [1, 1, -2]),
-        ("tau_braid_word", [1, 1, 1, 1, -2]),
+        ("muon_braid_word", [1, 1, 1, 1, -2]),
+        ("tau_braid_word", [1, 1, 1, 1, 1, 1, -2]),
         ("figure_eight_4_1_amphichiral", [1, -2, 1, -2]),
         ("borromean_nucleon_B3", [1, -2, 1, -2, 1, -2]),
     ]

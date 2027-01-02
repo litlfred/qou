@@ -50,11 +50,13 @@ witnesses changed.  Emits
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -62,6 +64,10 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -240,12 +246,12 @@ def main() -> int:
         for k, r in rels.items():
             track(k, label, r)
 
-        print(f"  {label:<4} {float(lam_emp):>9.4f} | "
-              f"{float(L1a_base):>9.4f} {float(rels['L1a_lambdaA']):>+8.2%} | "
-              f"{float(L1a_pk):>9.4f} {float(rels['L1a_perknot']):>+8.2%} | "
-              f"{float(L1b):>9.4f} {float(rels['L1b_phase4']):>+8.2%} | "
-              f"{float(L1c_base):>9.4f} {float(rels['L1c_lambdaA']):>+8.2%} | "
-              f"{float(L1c_pk):>9.4f} {float(rels['L1c_perknot']):>+8.2%}")
+        print(f"  {label:<4} {_d(lam_emp):>9.4f} | "
+              f"{_d(L1a_base):>9.4f} {_d(rels['L1a_lambdaA']):>+8.2%} | "
+              f"{_d(L1a_pk):>9.4f} {_d(rels['L1a_perknot']):>+8.2%} | "
+              f"{_d(L1b):>9.4f} {_d(rels['L1b_phase4']):>+8.2%} | "
+              f"{_d(L1c_base):>9.4f} {_d(rels['L1c_lambdaA']):>+8.2%} | "
+              f"{_d(L1c_pk):>9.4f} {_d(rels['L1c_perknot']):>+8.2%}")
 
         rows.append({
             "label": label, "Z": Z, "N": N,
@@ -272,7 +278,7 @@ def main() -> int:
 
     print("-" * 96)
     for k, (lbl, rel) in worst.items():
-        print(f"  worst-rel {k:<12}: {float(rel):>+9.2%}  at {lbl}")
+        print(f"  worst-rel {k:<12}: {_d(rel):>+9.2%}  at {lbl}")
     w.add_data("worst_relative_error", {
         k: {"atom": lbl, "rel_err": str(rel)} for k, (lbl, rel) in worst.items()
     })
@@ -305,7 +311,7 @@ def main() -> int:
         "L1a_lambdaA_proton_gap_matches_documented",
         computed=proton_rel,
         expected="0.0296",
-        tolerance=2e-3,
+        tolerance="0.002",
         source=(
             "PR #1874 / AGENTS.md documented +2.96% lambda_A proton gap "
             "(lambda_A ~ 2.533 vs CODATA-implied ~ 2.46)."
@@ -315,7 +321,7 @@ def main() -> int:
         "L1a_lambdaA_worst_on_closure_volume",
         computed=worst["L1a_lambdaA"][1],
         expected="0.6356",
-        tolerance=5e-3,
+        tolerance="0.005",
         source="L1a worst rel. error on the closure volume, at T; -55.6% at 4He on the old volumes (bean qou-a3lh).",
     )
 

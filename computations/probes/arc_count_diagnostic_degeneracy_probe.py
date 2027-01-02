@@ -79,7 +79,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import datetime
 import json
 import sys
@@ -201,20 +201,23 @@ def main() -> int:
     keys = sorted(k for k in ame if 2 <= k[0] + k[1] <= 240)
     xs = [Fr(Z + N - 1) for Z, N in keys]
     ys = [ame[k] for k in keys]
+    from decimal import Decimal as _Dec
+    def _df(x):
+        return _Dec(x.numerator) / _Dec(x.denominator)
     ceiling = r2_exact(xs, ys)
-    print(f"  (a) R^2(B_AME ~ arc) = {float(ceiling):.6f} on {len(keys)} nuclei,")
+    print(f"  (a) R^2(B_AME ~ arc) = {_df(ceiling):.6f} on {len(keys)} nuclei,")
     print(f"      exact rational arithmetic, NO MODEL of any kind. R^2 is")
     print(f"      invariant under scaling the response, so a model short by a")
     print(f"      constant fraction reproduces this exactly:")
     for lam in (Fr(1, 3), Fr(1, 2), Fr(9, 10)):
         r = r2_exact(xs, [(1 - lam) * y for y in ys])
-        print(f"        lambda={str(lam):>5} -> R^2(err ~ arc) = {float(r):.10f}"
+        print(f"        lambda={str(lam):>5} -> R^2(err ~ arc) = {_df(r):.10f}"
               f"  {'==' if r == ceiling else '!='} ceiling")
     ident = all(r2_exact(xs, [(1 - l) * y for y in ys]) == ceiling
                 for l in (Fr(1, 3), Fr(1, 2), Fr(9, 10)))
     check("(a) a constant fractional shortfall reproduces the ceiling exactly",
           ident and ceiling > Fr(83, 100),
-          f"R^2(B_AME ~ arc) = {float(ceiling):.6f} > 0.83 with nothing missing, "
+          f"R^2(B_AME ~ arc) = {_df(ceiling):.6f} > 0.83 with nothing missing, "
           f"and equals R^2(err ~ arc) as EXACT rationals for every fraction "
           f"tested. Clearing 0.83 on absolute error requires no additive term.")
 
@@ -225,7 +228,7 @@ def main() -> int:
     vals = {}
     for nm, f in regs:
         vals[nm] = r2_exact([f(Z, N) for Z, N in keys], ys)
-        print(f"  (b) R^2(B_AME ~ {nm:<18}) = {float(vals[nm]):.6f}")
+        print(f"  (b) R^2(B_AME ~ {nm:<18}) = {_df(vals[nm]):.6f}")
     same = len(set(vals.values())) == 1
     check("(b) arc count scores EXACTLY what bare A scores",
           same,
@@ -271,7 +274,7 @@ def main() -> int:
 
   Separately, the claim as WRITTEN in those artifacts -- absolute error ~ arc
   count, 'the extensive ~A signature' -- is degenerate twice over:
-  R^2(B_AME ~ arc) = {float(ceiling):.4f} with no model at all, and arc = A-1
+  R^2(B_AME ~ arc) = {_df(ceiling):.4f} with no model at all, and arc = A-1
   scores exactly what bare A scores.
 
   This does NOT refute conj:inter-nucleon-channel-color-tube. It removes the
@@ -344,7 +347,7 @@ def main() -> int:
     wit["q0Anchor"] = _q0a
     if _q0v:
         wit["q0Value"] = _q0v
-    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, ensure_ascii=True)
     print(f"  witness: {out}")
     return 0 if ok else 1
 

@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.RingSpectrum
 import HeckeTemperleyLieb.HabiroBorromean
 import MathlibExt.RigidTensorDual
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The coloured Borromean rings: closing the third component
 
@@ -188,7 +191,7 @@ theorem exists_dual : ∀ m : ℕ, ∃ m' : ℕ, m' = m ∧ Nonempty (ExactPairi
 theorem aeval_adjT_bend (x y y' : ℕ) (e : obj δ y ⊗ obj δ y' ⟶ 𝟙_ _) (p : K[X])
     (f : obj δ x ⊗ obj δ y ⟶ obj δ x ⊗ obj δ y) :
     bend e (aeval (adjT A hδ x y) p f) =
-      act (Y := obj δ y) (Y' := obj δ y') (aeval (ringE A hδ (y + y')) p : End (obj δ (y + y'))) ≫ bend e f :=
+      act (Y := obj δ y) (Y' := obj δ y') (aeval (ringE A hδ (y + y')) p : End (obj δ (y + y'))).asHom ≫ bend e f :=
   letI := kaufBraided A hδ
   aeval_bend e (adjT A hδ x y) (ringE A hδ (y + y')) (fun f => bend_adj cupU capU f e) p f
 

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:49.752055+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2027-01-01T13:50:30.035028+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "1. det rho(sigma_i) = -1 identically",
@@ -99,8 +99,8 @@
   "durationMs": 5,
   "computation": "qbeta-eigenphase-rationality-quantization",
   "scriptFile": "qbeta_eigenphase_rationality_quantization_probe.py",
-  "scriptHash": "c0cf4883d687",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "eaf2f7547594",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -10,7 +10,7 @@
     "sections": 32,
     "arxiv": "hep-th/0006156v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Strongly coupled quantum discrete Liouville theory I: algebraic approach and duality",
   "author": [
     {
@@ -20,15 +20,24 @@
     {
       "family": "Kashaev",
       "given": "R. M."
+    },
+    {
+      "family": "Volkov",
+      "given": "A. Yu."
     }
   ],
   "issued": {
     "date-parts": [
       [
-        2000
+        2001
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/hep-th/0006156",
-  "note": "PDF library/arxiv-hep-th-0006156v1/ - Author list may be incomplete - read from the head line."
+  "note": "PDF library/arxiv-hep-th-0006156v1/ arXiv:hep-th/0006156 (2000). Bibliographic fields verified 2026-12-29 against Crossref (DOI 10.1007/s002200100412): Commun. Math. Phys. 219(1) 199-219 (2001), authors Faddeev, Kashaev, Volkov.",
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "219",
+  "issue": "1",
+  "page": "199-219",
+  "DOI": "10.1007/s002200100412"
 }

@@ -47,13 +47,18 @@ References:
   - strangelet-crossing-energy.md (s = T_{2,5}^σ)
 """
 
-import json, time, math
+import json, time
+from decimal import Decimal
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
 from mpmath import mp, mpf, fabs, sqrt, log, clsin, pi as mppi  # mpmath required; the float64/Decimal fallback is removed (qou-rlqb)
 set_compute_dps(85)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 HERE = Path(__file__).resolve().parent
 
@@ -62,6 +67,10 @@ HERE = Path(__file__).resolve().parent
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps(85)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # CODATA-2022 / PDG constants — centralised in the registry
 # (computations/substrate/codata_constants.py) per the hidden-codata-
@@ -255,7 +264,7 @@ err_J = fabs(m_K_over_m_pi_J - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 #  RESULTS
 # ══════════════════════════════════════════════════════════════════
 
-actual_ratio = float(actual_ratio_mp)
+actual_ratio = _d(actual_ratio_mp)
 
 print("=" * 76)
 print("MESON MASS PREDICTIONS FROM HECKE H_3(q)")
@@ -266,40 +275,40 @@ print("║  GENERIC STRUCTURE: two calibration instances in QOU               �
 print("║                                                                    ║")
 print("║  Instance 1 (leptonic, CAL-2):                                     ║")
 print(f"║    ℏ_q² = Vol(4_1) / (m_μ/m_e)                                     ║")
-print(f"║    m_μ/m_e = {float(ratio_mu_e_predicted):.4f}  (exact by construction)            ║")
+print(f"║    m_μ/m_e = {_d(ratio_mu_e_predicted):.4f}  (exact by construction)            ║")
 print("║                                                                    ║")
 print("║  Instance 2 (hadronic, derived):                                   ║")
-print(f"║    Q_β = m_e·|q²-2q-1|·(q+1)/(2q³) = {float(Q_beta_pred):.6f} MeV              ║")
-print(f"║    vs CODATA {float(Q_BETA_CODATA):.8f} MeV  (err = {float(err_Qbeta_ppm):.0f} ppm)               ║")
+print(f"║    Q_β = m_e·|q²-2q-1|·(q+1)/(2q³) = {_d(Q_beta_pred):.6f} MeV              ║")
+print(f"║    vs CODATA {_d(Q_BETA_CODATA):.8f} MeV  (err = {_d(err_Qbeta_ppm):.0f} ppm)               ║")
 print("║                                                                    ║")
 print("║  Instance 3 (mesonic, THIS PROBE):                                 ║")
 print("║    m_K/m_π = ???                                                    ║")
 print("╚══════════════════════════════════════════════════════════════════════╝")
 print()
 
-print(f"Substrate: q_0 = {float(q0):.10f}, h_q = {float(h_q):.10f}")
-print(f"Meson NF net(M+) = {float(MESON_NET):.6f}")
-print(f"E_0 = {float(E_0):.6f} MeV")
-print(f"PDG: m_π± = {float(PDG_PI_PM):.5f}, m_K± = {float(PDG_K_PM):.3f}, ratio = {actual_ratio:.6f}")
+print(f"Substrate: q_0 = {_d(q0):.10f}, h_q = {_d(h_q):.10f}")
+print(f"Meson NF net(M+) = {_d(MESON_NET):.6f}")
+print(f"E_0 = {_d(E_0):.6f} MeV")
+print(f"PDG: m_π± = {_d(PDG_PI_PM):.5f}, m_K± = {_d(PDG_K_PM):.3f}, ratio = {actual_ratio:.6f}")
 print()
 
 # Absolute pion mass candidates
 print("── Absolute m_π predictions ──")
-print(f"  A: net·E_0                   = {float(m_pi_A):>10.3f} MeV  (err {float(err_pi_A):>10.0f} ppm)")
-print(f"  B: m_e·net·Vol/ℏ_q           = {float(m_pi_B):>10.3f} MeV  (err {float(err_pi_B):>10.0f} ppm)")
-print(f"  C: m_e·net·(q+1)²/(2q)       = {float(m_pi_C):>10.3f} MeV  (err {float(err_pi_C):>10.0f} ppm)")
-print(f"  D: m_e·|tr_M|·[2]_q²/4       = {float(m_pi_D):>10.3f} MeV  (err {float(err_pi_D):>10.0f} ppm)")
+print(f"  A: net·E_0                   = {_d(m_pi_A):>10.3f} MeV  (err {_d(err_pi_A):>10.0f} ppm)")
+print(f"  B: m_e·net·Vol/ℏ_q           = {_d(m_pi_B):>10.3f} MeV  (err {_d(err_pi_B):>10.0f} ppm)")
+print(f"  C: m_e·net·(q+1)²/(2q)       = {_d(m_pi_C):>10.3f} MeV  (err {_d(err_pi_C):>10.0f} ppm)")
+print(f"  D: m_e·|tr_M|·[2]_q²/4       = {_d(m_pi_D):>10.3f} MeV  (err {_d(err_pi_D):>10.0f} ppm)")
 print()
 
 # Ratio m_K/m_π candidates
 print(f"── m_K/m_π ratio predictions (target = {actual_ratio:.6f}) ──")
-print(f"  E1: Vol(4_1)/ℏ_q³            = {float(m_K_over_m_pi_E1):>10.6f}  (err {float(err_E1):>10.0f} ppm)")
-print(f"  F: (1+h_q)²                  = {float(m_K_over_m_pi_F):>10.6f}  (err {float(err_F):>10.0f} ppm)")
-print(f"  G: q_0²                      = {float(m_K_over_m_pi_G):>10.6f}  (err {float(err_G):>10.0f} ppm)")
-print(f"  H: [2]_q² = (q+q⁻¹)²        = {float(m_K_over_m_pi_H):>10.6f}  (err {float(err_H):>10.0f} ppm)")
-print(f"  H2: [2]_q = q+q⁻¹            = {float(m_K_over_m_pi_H2):>10.6f}  (err {float(err_H2):>10.0f} ppm)")
-print(f"  I: net(K)/net(π) [h→5h/3]    = {float(m_K_over_m_pi_I):>10.6f}  (err {float(err_I):>10.0f} ppm)")
-print(f"  J: (m_μ/m_e)^{1/3}            = {float(m_K_over_m_pi_J):>10.6f}  (err {float(err_J):>10.0f} ppm)")
+print(f"  E1: Vol(4_1)/ℏ_q³            = {_d(m_K_over_m_pi_E1):>10.6f}  (err {_d(err_E1):>10.0f} ppm)")
+print(f"  F: (1+h_q)²                  = {_d(m_K_over_m_pi_F):>10.6f}  (err {_d(err_F):>10.0f} ppm)")
+print(f"  G: q_0²                      = {_d(m_K_over_m_pi_G):>10.6f}  (err {_d(err_G):>10.0f} ppm)")
+print(f"  H: [2]_q² = (q+q⁻¹)²        = {_d(m_K_over_m_pi_H):>10.6f}  (err {_d(err_H):>10.0f} ppm)")
+print(f"  H2: [2]_q = q+q⁻¹            = {_d(m_K_over_m_pi_H2):>10.6f}  (err {_d(err_H2):>10.0f} ppm)")
+print(f"  I: net(K)/net(π) [h→5h/3]    = {_d(m_K_over_m_pi_I):>10.6f}  (err {_d(err_I):>10.0f} ppm)")
+print(f"  J: (m_μ/m_e)^{1/3}            = {_d(m_K_over_m_pi_J):>10.6f}  (err {_d(err_J):>10.0f} ppm)")
 print()
 
 # Find best
@@ -317,7 +326,7 @@ results.sort(key=lambda x: x[2])
 print("── Ranked by closeness ──")
 for name, val, err in results:
     marker = " ← BEST" if err == results[0][2] else ""
-    print(f"  {name:30s}  {float(val):>10.6f}  err = {float(err):>10.0f} ppm{marker}")
+    print(f"  {name:30s}  {_d(val):>10.6f}  err = {_d(err):>10.0f} ppm{marker}")
 
 # ══════════════════════════════════════════════════════════════════
 #  WITNESS
@@ -394,6 +403,9 @@ witness = {
 witness["allPassed"] = all(a["passed"] for a in witness["assertions"])
 
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+_sub_py = str(HERE.parent / "tools" / "qou-substrate" / "python")
+if _sub_py not in _sys.path:
+    _sys.path.insert(0, _sub_py)
 _sys.path.insert(0, str(HERE / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 

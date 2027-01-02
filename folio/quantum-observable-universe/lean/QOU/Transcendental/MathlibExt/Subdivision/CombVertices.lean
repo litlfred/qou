@@ -18,12 +18,12 @@ namespace TopCat
 variable {k : Type u} [Ring k] {X Y : TopCat.{u}} {m n l : ℕ}
 
 /-- The vertices of the simplex. -/
-def vertices (n : ℕ) (j : Fin (n + 1)) : simplex.{u} n :=
-  ⟨⟨Pi.single j 1, show ∑ _, _ = _ by simp⟩⟩
+noncomputable def vertices (n : ℕ) (j : Fin (n + 1)) : simplex.{u} n :=
+  ofCoords (Pi.single j 1) (fun i => by rw [Pi.single_apply]; split <;> norm_num) (by simp)
 
 theorem comb_vertices (t : simplex.{u} n) : comb t (vertices n) = t := by
   refine hom_ext_coord fun i => ?_
   rw [comb_apply]
-  simp [vertices, Pi.single_apply]
+  simp [vertices, ofCoords_apply, Pi.single_apply]
 
 end TopCat

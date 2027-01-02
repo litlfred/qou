@@ -4,7 +4,7 @@ import QOU.BraidsAndKnots.AJTorusAnnihilation
 # QOU.Machinery.AJMinimality — the order-three operator of the figure eight knot
 
 Two facts about the homogenised order-3 operator `ajHomElement` that kills the coloured Jones function
-of `4₁`, over a field `K` with a parameter `q`:
+of `4₁`, over any commutative ring `K` with a unit parameter `q`:
 
 * `hc3_ne_zero`: its `L³` coefficient `hc3 = −feRhs·feCoeff₂` is nonzero wherever `feRhs` and `feCoeff₂`
   are, so it has order exactly 3 at generic `q`.
@@ -30,7 +30,7 @@ open QOU.Machinery.QuantumTorusAJ
 open QOU.Machinery.AJTorusAnnihilation
 open QOU.BraidKnot.AJFigureEight
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### 1. Order-exactness: the `L³` leading coefficient of `Â_hom` is nonzero -/
 
@@ -50,7 +50,7 @@ theorem hc3_eq (q : K) (M : ℕ) :
     its `topDeg` is exactly 3, the reference degree the `minimality` field is
     stated against.  This is a NECESSARY ingredient of minimality, not the whole
     of it. -/
-theorem hc3_ne_zero {q : K} (M : ℕ)
+theorem hc3_ne_zero [IsDomain K] {q : K} (M : ℕ)
     (hb : feRhs q (q ^ M) ≠ 0) (ha2 : feCoeff 2 q (q ^ (M + 1)) ≠ 0) :
     hc3 q (M : ℤ) ≠ 0 := by
   rw [hc3_eq]
@@ -80,7 +80,7 @@ def IsHomogAnnihilator (q : K) (c0 c1 c2 : ℤ → K) : Prop :=
     is `Â_hom` — fails.  All triples with coefficients in `k[t^{±1}][M^{±1}]` are
     ruled out by `FigureEightJones.eq_zero_of_order_two`. -/
 theorem figureEight_not_homogAnnihilator {q : K} {M : ℕ}
-    (hq : q ≠ 0) (hb : feRhs q (q ^ M) ≠ 0) :
+    (hq : IsUnit q) (hb : feRhs q (q ^ M) ≠ 0) :
     ¬ IsHomogAnnihilator q (aFn q 0) (aFn q 1) (aFn q 2) := by
   intro h
   have hM := h (M : ℤ)

@@ -36,6 +36,7 @@ import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
 
 import datetime
+from decimal import Decimal
 import hashlib
 import os
 import subprocess
@@ -46,6 +47,10 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 CODATA_ALPHA_INV = _ALPHA_EM_INV
 SIGMA_ALPHA_INV = mp.mpf("0.000000021")          # CODATA 2018 σ on 1/α
@@ -129,13 +134,13 @@ def main():
     # Verdict: is 8 pinned (neighbours excluded ≫3σ) AND consistent (|D*−8| small)?
     pro = rows["proton"]
     d8 = abs(mp.mpf(pro["D_minus_8"]))
-    sep_nb = min(float(pro["sep_from_7_sigma"]), float(pro["sep_from_9_sigma"]))
-    pinned = sep_nb > 3.0
-    consistent = float(pro["sep_from_8_sigma"]) < sep_nb          # 8 is the closest integer
+    sep_nb = min(mp.mpf(pro["sep_from_7_sigma"]), mp.mpf(pro["sep_from_9_sigma"]))
+    pinned = sep_nb > mp.mpf("3")
+    consistent = mp.mpf(pro["sep_from_8_sigma"]) < sep_nb          # 8 is the closest integer
     verdict = (
         f"The ladder pins the per-loop denominator to D* = {pro['D_star']} "
         f"(proton anchor), with integer neighbours 7 and 9 excluded at "
-        f"≥{sep_nb:.1f}σ. "
+        f"≥{_d(sep_nb):.1f}σ. "
         + ("D=8 is the UNIQUELY data-selected integer and it equals dim H¹(Bring)"
            "=2g=8 exactly — a PRECISE coincidence (not loose numerology), which "
            "sharpens (does not close) the derivation target: the residual "

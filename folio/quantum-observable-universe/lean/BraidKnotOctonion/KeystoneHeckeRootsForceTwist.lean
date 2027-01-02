@@ -51,25 +51,28 @@ namespace QOU.BraidKnot.Keystone
 
 open Finset QOU.MathlibExt.QPartitionCombinatorics QOU.BraidKnot.IdentityI
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## The Hecke relation and its two roots -/
 
 /-- **The corpus's Hecke convention**, as a predicate on a scalar: `s` is a root of
-`(σ − q)(σ + q⁻¹) = 0`.  A one-dimensional representation sends every generator to such an `s`. -/
-def IsHeckeRoot (q s : R) : Prop := (s - q) * (s + q⁻¹) = 0
+`(σ − q)(σ + q⁻¹) = 0` (with `q⁻¹` written `Ring.inverse q` over any commutative ring).
+A one-dimensional representation sends every generator to such an `s`. -/
+noncomputable def IsHeckeRoot (q s : R) : Prop := (s - q) * (s + Ring.inverse q) = 0
 
 /-- The trivial root `s = q` (the symmetric / one-row channel). -/
 theorem isHeckeRoot_triv (q : R) : IsHeckeRoot q q := by
   unfold IsHeckeRoot; simp
 
 /-- The sign root `s = −q⁻¹` (the antisymmetric / one-column channel). -/
-theorem isHeckeRoot_sign (q : R) : IsHeckeRoot q (-q⁻¹) := by
+theorem isHeckeRoot_sign (q : R) : IsHeckeRoot q (-Ring.inverse q) := by
   unfold IsHeckeRoot; simp
 
-/-- **There are exactly two roots.**  Over a field the Hecke relation has no third solution, so a
-one-dimensional block has no freedom in its twist beyond the binary trivial-vs-sign choice. -/
-theorem isHeckeRoot_iff (q s : R) : IsHeckeRoot q s ↔ s = q ∨ s = -q⁻¹ := by
+/-- **There are exactly two roots.** Over any integral domain the Hecke relation has no third
+solution, so a one-dimensional block has no freedom in its twist beyond the binary trivial-vs-sign
+choice. -/
+theorem isHeckeRoot_iff [IsDomain R] (q s : R) :
+    IsHeckeRoot q s ↔ s = q ∨ s = -Ring.inverse q := by
   unfold IsHeckeRoot
   constructor
   · intro h
@@ -93,10 +96,10 @@ theorem fullTwistLength_even (n : ℕ) : Even (fullTwistLength n) := by
   · simp
   · simpa [Nat.succ_sub_one, Nat.mul_comm] using Nat.even_mul_succ_self m
 
-/-- On an even power the sign root's minus sign cancels, leaving an inverse power of `q`.
-Note this needs **no** `q ≠ 0` hypothesis. -/
-theorem neg_inv_pow_even (q : R) {k : ℕ} (hk : Even k) : (-q⁻¹) ^ k = (q ^ k)⁻¹ := by
-  rw [hk.neg_pow, inv_pow]
+/-- On an even power the sign root's minus sign cancels, leaving an inverse power of `q`. -/
+theorem neg_inv_pow_even (q : R) {k : ℕ} (hk : Even k) :
+    (-Ring.inverse q) ^ k = Ring.inverse (q ^ k) := by
+  rw [hk.neg_pow, Ring.inverse_pow]
 
 /-! ## The twist on a one-dimensional block -/
 
@@ -108,10 +111,18 @@ def oneDimFullTwist (s : R) (n : ℕ) : R := s ^ fullTwistLength n
 
 /-- **The sign block's full twist is a negative power of `q`**, with the sign gone. -/
 theorem oneDimFullTwist_sign (q : R) (n : ℕ) :
-    oneDimFullTwist (-q⁻¹) n = (q ^ fullTwistLength n)⁻¹ :=
+    oneDimFullTwist (-Ring.inverse q) n = Ring.inverse (q ^ fullTwistLength n) :=
   neg_inv_pow_even q (fullTwistLength_even n)
 
 /-! ## Matching `θ` — the exponent is the root, not a convention -/
+
+/-- The ribbon twist `θ_λ = q^{c(λ)}` for a unit `q : Rˣ` in any commutative ring `R`. -/
+def thetaU (q : Rˣ) (l : Partition) : R := ((q ^ contentSum l : Rˣ) : R)
+
+/-- Over any `GroupWithZero`, `theta (q : F) l` agrees with `thetaU q l`. -/
+theorem theta_eq_thetaU {F : Type*} [GroupWithZero F] (q : Fˣ) (l : Partition) :
+    theta (q : F) l = ((q ^ contentSum l : Fˣ) : F) := by
+  simp [theta]
 
 /-- `θ_{[n]}² = q^{n(n−1)}`: the square of the one-row twist is the trivial root's full twist.
 Uses the corpus's already-proved `2·c([n]) = n(n−1)`. -/
@@ -125,21 +136,22 @@ theorem contentSum_single_row_mul_two (n : ℕ) :
   · simp
   · push_cast [Nat.succ_sub_one]; ring
 
-theorem theta_single_row_sq (q : R) (n : ℕ) :
-    (theta q [n]) ^ 2 = q ^ fullTwistLength n := by
-  unfold theta
-  rw [← zpow_natCast (q ^ contentSum [n]) 2, ← zpow_mul, contentSum_single_row_mul_two,
-    zpow_natCast]
+theorem theta_single_row_sq (q : Rˣ) (n : ℕ) :
+    (thetaU q [n]) ^ 2 = (q : R) ^ fullTwistLength n := by
+  unfold thetaU
+  rw [← Units.val_pow_eq_pow_val, ← zpow_natCast (q ^ contentSum [n]) 2, ← zpow_mul,
+    contentSum_single_row_mul_two, zpow_natCast, Units.val_pow_eq_pow_val]
 
 /-- `θ_{[n]'}² = (q^{n(n−1)})⁻¹`: the transpose (one-column) block's twist squared is the **sign**
 root's full twist.  Uses the transpose law `c(λ') = −c(λ)`. -/
-theorem theta_single_col_sq (q : R) (n : ℕ) :
-    (theta q (conj [n])) ^ 2 = (q ^ fullTwistLength n)⁻¹ := by
-  have hs : ([n] : List ℕ).Sorted (· ≥ ·) := List.sorted_singleton _
+theorem theta_single_col_sq (q : Rˣ) (n : ℕ) :
+    (thetaU q (conj [n])) ^ 2 = Ring.inverse ((q : R) ^ fullTwistLength n) := by
+  have hs : ([n] : List ℕ).Pairwise (· ≥ ·) := List.pairwise_singleton _ _
   have hcs : contentSum (conj [n]) = - contentSum [n] := contentSum_conj [n] hs
-  unfold theta
-  rw [hcs, ← zpow_natCast (q ^ (-contentSum [n])) 2, ← zpow_mul, neg_mul,
-    contentSum_single_row_mul_two, zpow_neg, zpow_natCast]
+  unfold thetaU
+  rw [hcs, ← Units.val_pow_eq_pow_val, ← zpow_natCast (q ^ (-contentSum [n])) 2, ← zpow_mul,
+    neg_mul, contentSum_single_row_mul_two, zpow_neg, zpow_natCast, ← Units.val_pow_eq_pow_val,
+    ← Ring.inverse_unit]
 
 /-- **Main result — the Hecke root determines the one-dimensional twist.**
 
@@ -149,10 +161,11 @@ sign root.  The content-sum exponent is therefore **derived** on these blocks ra
 which is what the `KeystoneModularTwist` header's *"(up to convention)"* left open.
 
 Scope: one-dimensional blocks only — see the module docstring. -/
-theorem oneDim_twist_forced_by_hecke_root (q s : R) (n : ℕ) (hs : IsHeckeRoot q s) :
-    (s = q ∧ oneDimFullTwist s n = (theta q [n]) ^ 2) ∨
-    (s = -q⁻¹ ∧ oneDimFullTwist s n = (theta q (conj [n])) ^ 2) := by
-  rcases (isHeckeRoot_iff q s).mp hs with rfl | rfl
+theorem oneDim_twist_forced_by_hecke_root [IsDomain R] (q : Rˣ) (s : R) (n : ℕ)
+    (hs : IsHeckeRoot (q : R) s) :
+    (s = (q : R) ∧ oneDimFullTwist s n = (thetaU q [n]) ^ 2) ∨
+    (s = -Ring.inverse (q : R) ∧ oneDimFullTwist s n = (thetaU q (conj [n])) ^ 2) := by
+  rcases (isHeckeRoot_iff (q : R) s).mp hs with rfl | rfl
   · exact Or.inl ⟨rfl, by rw [oneDimFullTwist_triv, theta_single_row_sq]⟩
   · exact Or.inr ⟨rfl, by rw [oneDimFullTwist_sign, theta_single_col_sq]⟩
 
@@ -163,7 +176,8 @@ This is the factor appearing in `F_Bor = |tr_M(β_Bor)| · [3]_q! / q³` (beans 
 `qou-w1j9`).  What this file adds is that the exponent is **forced by the sign root of the Hecke
 relation**, not chosen: `gzs0` had the arithmetic right but could only observe that `q^{−3}` was
 *of framing shape*. -/
-theorem theta_single_col_sq_three (q : R) : (theta q (conj [3])) ^ 2 = (q ^ 6)⁻¹ := by
+theorem theta_single_col_sq_three (q : Rˣ) :
+    (thetaU q (conj [3])) ^ 2 = Ring.inverse ((q : R) ^ 6) := by
   simpa [fullTwistLength] using theta_single_col_sq (R := R) q 3
 
 end QOU.BraidKnot.Keystone

@@ -1,6 +1,9 @@
 import BraidKnotOctonion.SymPowerModel
 import MathlibExt.QuantumWeightIntertwiner
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A finite-dimensional `𝔰𝔩₂`-module as a sum of pieces of tensor powers
 
@@ -88,7 +91,7 @@ theorem exists_pieces_aux [FiniteDimensional K V] : ∀ (n : ℕ) (π : Module.E
     obtain ⟨g, hg0, hg⟩ := hy.highest
     obtain ⟨φ, -⟩ := QWt.iso_all finType_a1 (Or.inl rfl) hhw hg (fun h => hv0 (congrArg Subtype.val h)) hg0
     obtain ⟨C, hC, hNC⟩ := QWt.reducible_all finType_a1 (Or.inl rfl) ρ N hN
-    let p : V →ₗ[K] N := Submodule.linearProjOfIsCompl N C hNC
+    let p : V →ₗ[K] N := Submodule.projectionOnto N C hNC
     have hpN : ∀ x : N, p x = x := Submodule.linearProjOfIsCompl_apply_left hNC
     have hpC : ∀ x ∈ C, p x = 0 := fun x hx => (Submodule.linearProjOfIsCompl_apply_eq_zero_iff hNC).2 hx
     have hpT : ∀ (T : Module.End K V) (hT : ∀ x ∈ N, T x ∈ N), (∀ x ∈ C, T x ∈ C) → ∀ x,

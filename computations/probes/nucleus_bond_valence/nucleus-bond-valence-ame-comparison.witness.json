@@ -285,8 +285,12 @@
    "max_ratio": "53.0647"
   }
  },
- "engine": "python",
- "computedAt": "2026-12-23T06:52:09.583866+00:00",
- "scriptHash": "f52994a59a90",
- "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
+ "scriptHash": "b3e5f1555070",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T02:47:45.290093+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

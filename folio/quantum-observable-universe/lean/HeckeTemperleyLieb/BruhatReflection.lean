@@ -149,7 +149,7 @@ any reduced word for `w` whose product is `v`. Nothing here needs Matsumoto. -/
 theorem bruhatLe_of_reflStep {v w : W} (h : ReflStep cs v w) : BruhatLe cs v w := by
   obtain ⟨t, ht, hw, hlt⟩ := h
   subst hw
-  obtain ⟨ω, hred, hωw⟩ := cs.exists_reduced_word' (v * t)
+  obtain ⟨ω, hred, hωw⟩ := cs.exists_isReduced (v * t)
   have hinv : cs.IsRightInversion (π ω) t := by
     refine ⟨ht, ?_⟩
     rw [← hωw, mul_assoc, ht.mul_self, mul_one]
@@ -210,7 +210,7 @@ theorem reflStep_of_eraseIdx {ω : List B} (hred : cs.IsReduced ω) {j : ℕ} (h
 theorem exists_reduced_concat {w : W} {s : B} (h : cs.IsRightDescent w s) :
     ∃ ω : List B, cs.IsReduced ω ∧ π ω = w * cs.simple s ∧
       cs.IsReduced (ω ++ [s]) ∧ π (ω ++ [s]) = w := by
-  obtain ⟨ω, hred, hω⟩ := cs.exists_reduced_word' (w * cs.simple s)
+  obtain ⟨ω, hred, hω⟩ := cs.exists_isReduced (w * cs.simple s)
   have hprod : π (ω ++ [s]) = w := by
     rw [cs.wordProd_append, cs.wordProd_singleton, ← hω, mul_assoc,
       cs.simple_mul_simple_self, mul_one]
@@ -333,14 +333,14 @@ theorem reflStep_mul_simple {x y : W} (h : ReflStep cs x y) {s : B}
 /-! ## Type `A`: hypothesis-free -/
 
 theorem bruhatLe_of_reflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : ReflLe cs u w) :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : ReflLe cs u w) :
     BruhatLe cs u w :=
   bruhatLe_of_reflLe cs h
 
 /-- **What this buys a Mathas consumer, spelled out.** Given `u ⊵ v ⊵ w` in the reflection sense on
 a type-`A` system, `u` appears as a subword of *every* reduced word for `w`. -/
 theorem subword_property_of_reflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : ReflLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : ReflLe cs u w)
     {ω : List (Fin n)} (hred : cs.IsReduced ω) (hw : cs.wordProd ω = w) :
     ∃ ω' : List (Fin n), ω' <+ ω ∧ cs.wordProd ω' = u :=
   subword_property_An cs (bruhatLe_of_reflLe_An cs h) hred hw
@@ -383,13 +383,13 @@ Proof: transport to the right-handed statement through `⁻¹`, apply
 `bruhatLe_of_reflLe_An`, transport the conclusion back with
 `CoxeterBruhat.bruhatLe_inv_iff`. -/
 theorem bruhatLe_of_leftReflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : LeftReflLe cs u w) :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : LeftReflLe cs u w) :
     BruhatLe cs u w :=
   (bruhatLe_inv_iff cs).mp (bruhatLe_of_reflLe_An cs (reflLe_inv_of_leftReflLe cs h))
 
 /-- The subword corollary in left-handed form. -/
 theorem subword_property_of_leftReflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : LeftReflLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : LeftReflLe cs u w)
     {ω : List (Fin n)} (hred : cs.IsReduced ω) (hw : cs.wordProd ω = w) :
     ∃ ω' : List (Fin n), ω' <+ ω ∧ cs.wordProd ω' = u :=
   subword_property_An cs (bruhatLe_of_leftReflLe_An cs h) hred hw

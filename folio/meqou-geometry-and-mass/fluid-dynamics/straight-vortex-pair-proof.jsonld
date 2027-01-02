@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-straight-vortex-pair",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:straight-vortex-pair",
+  "kind": "proof",
+  "title": "Proof for the straight vortex pair",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-straight-vortex-pair"
+  ],
+  "text": "straight-vortex-pair-proof.md",
+  "provenance": "authored"
+}

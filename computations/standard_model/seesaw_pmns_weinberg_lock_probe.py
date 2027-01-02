@@ -18,6 +18,9 @@ Strict precision and anti-fit invariants (REQ-W6-GLOBAL-01..05, NO FITTING, EXCE
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -558,7 +561,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "computed": fmt(max_pmns_algebraic_defect, 15),
             "expected": "0",
             "passed": max_pmns_algebraic_defect < mp.mpf(10) ** (-88)
-            and abs(sin2_mz_w5_lock - mp.mpf("0.23122")) < one / mp.mpf(2000),
+            and abs(sin2_mz_w5_lock - mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))) < one / mp.mpf(2000),
             "tolerance": "1e-88",
             "source": "MR_Sweedler_k14 = 6.9359e10 GeV simultaneously locks 1-loop sin^2 theta_W(M_Z) = 0.231142 (-336 ppm) and column-3 PMNS unitarity < 1e-88",
         },

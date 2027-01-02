@@ -33,6 +33,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -82,6 +83,10 @@ def _fmt(v) -> str:
     return fmt(v, strip_zeros=True)
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
 def vsepr_angle(wH, wL, theta0, n: int = 1) -> mp.mpf:
     """H–A–H angle (deg) at the minimum of the C2v two-weight energy.
 
@@ -122,7 +127,7 @@ def main() -> None:
     print("=" * 72)
     print("H₂O angle — GB-truncation INVERSE probe (compare, don't wire)")
     print("=" * 72)
-    print(f"  q₀={float(q0):.10f}  z={float(z):.10f}  h={float(h):.10f}")
+    print(f"  q₀={_d(q0):.10f}  z={_d(z):.10f}  h={_d(h):.10f}")
 
     # 1. inverse solves
     f_star = _bisect(
@@ -131,9 +136,9 @@ def main() -> None:
     r_star = (w_eminus + f_star * w_Lplus) / w_sigma
     r_star_direct = _bisect(
         lambda r: vsepr_angle(mp.mpf(1), r, THETA0), 1, 2, THETA_OBS)
-    print(f"\n  f* (fraction of L₊ on the lone) = {float(f_star):.6f}")
-    print(f"  r* = w_L/w_H at 104.5°          = {float(r_star):.6f} "
-          f"(direct: {float(r_star_direct):.6f})")
+    print(f"\n  f* (fraction of L₊ on the lone) = {_d(f_star):.6f}")
+    print(f"  r* = w_L/w_H at 104.5°          = {_d(r_star):.6f} "
+          f"(direct: {_d(r_star_direct):.6f})")
 
     # 2. derived-candidate batteries
     one = mp.mpf(1)
@@ -170,7 +175,7 @@ def main() -> None:
                 "weak" if a < mp.mpf(5) else "no")
 
     def battery(name, val, cands):
-        print(f"\n  {name} = {float(val):.6f} — derived-candidate battery:")
+        print(f"\n  {name} = {_d(val):.6f} — derived-candidate battery:")
         rows = []
         for label, c in sorted(cands.items(), key=lambda kv: abs(kv[1] - val)):
             dev = mp.mpf(100) * (c - val) / val
@@ -178,8 +183,8 @@ def main() -> None:
                          "deviation_pct": _fmt(dev), "tier": tier(dev),
                          "_val": c, "_dev": dev})
         for rrow in rows[:6]:
-            print(f"    {rrow['candidate']:<28}{float(rrow['_val']):>10.6f}"
-                  f"{float(rrow['_dev']):>+9.3f}%   {rrow['tier']}")
+            print(f"    {rrow['candidate']:<28}{_d(rrow['_val']):>10.6f}"
+                  f"{_d(rrow['_dev']):>+9.3f}%   {rrow['tier']}")
         for rrow in rows:
             rrow.pop("_val", None)
             rrow.pop("_dev", None)
@@ -197,8 +202,8 @@ def main() -> None:
         th = vsepr_angle(w_sigma, w_eminus + c * w_Lplus, THETA0)
         fwd[label] = {"fraction": _fmt(c), "theta_deg": _fmt(th),
                       "miss_deg": _fmt(th - THETA_OBS)}
-        print(f"    {label:<12} f={float(c):.6f} → θ = {float(th):8.3f}°  "
-              f"(miss {float(th - THETA_OBS):+.3f}°)")
+        print(f"    {label:<12} f={_d(c):.6f} → θ = {_d(th):8.3f}°  "
+              f"(miss {_d(th - THETA_OBS):+.3f}°)")
 
     # 4. kernel-robustness scan — the tiering gate for the r* candidates
     q2 = q0 ** 2
@@ -216,8 +221,8 @@ def main() -> None:
             "dev_q2_pct": _fmt(dev_q2),
             "dev_1_plus_z_half_pct": _fmt(dev_1zh),
         }
-        print(f"    n={n_k:<4g} r*={float(rs):.6f}  dev(q²)={float(dev_q2):+.3f}%  "
-              f"dev(1+z/2)={float(dev_1zh):+.3f}%")
+        print(f"    n={n_k:<4g} r*={_d(rs):.6f}  dev(q²)={_d(dev_q2):+.3f}%  "
+              f"dev(1+z/2)={_d(dev_1zh):+.3f}%")
     print("    → both candidates are near-matches ONLY at the Coulomb kernel "
           "(n=1); kernel-conditional.")
 
@@ -254,11 +259,11 @@ def main() -> None:
     )
     w.add_data(
         "finding",
-        f"f* = {float(f_star):.6f} (fraction of the L₊ quadratic on the lone pair "
+        f"f* = {_d(f_star):.6f} (fraction of the L₊ quadratic on the lone pair "
         f"that lands exactly on 104.5°); best derived candidate: "
-        f"{best_f['candidate']} = {float(mp.mpf(best_f['value'])):.6f} "
-        f"({float(mp.mpf(best_f['deviation_pct'])):+.3f}%, {best_f['tier']}). r* = "
-        f"{float(r_star):.6f}. Tiered comparison only — no wiring; promoting a "
+        f"{best_f['candidate']} = {_d(mp.mpf(best_f['value'])):.6f} "
+        f"({_d(mp.mpf(best_f['deviation_pct'])):+.3f}%, {best_f['tier']}). r* = "
+        f"{_d(r_star):.6f}. Tiered comparison only — no wiring; promoting a "
         "candidate requires a structural derivation (e.g. sharing of the L₊ "
         "pair between domains, or a quantum-dimension normalisation) plus "
         "stability checks. KERNEL SCAN (demotion): the q² and 1+z/2 "

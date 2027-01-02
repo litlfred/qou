@@ -1,4 +1,5 @@
 {
+ "scriptFile": "heldout_probe.py",
  "bV": "1.1246386",
  "P1": {
   "5/3": {
@@ -106,9 +107,11 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-27T13:41:47.872179+00:00",
- "scriptFile": "heldout_probe.py",
- "scriptHash": "8a95a9dc4e0b",
- "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T13:57:55.501923+00:00",
+ "scriptHash": "a88210e48154",
+ "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+ "scriptCommitSha": "fe9870306934873d24f7293a5e6c621a2c48aa52",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.EventuallyFderivLe
 
 /-!
@@ -40,7 +41,7 @@ theorem isGauge_chart [T2Space M] {k : OpenPartialHomeomorph M R3} (hk : SmoothC
         (k.open_source.mem_nhds hz)] with z h2 h3 v
       have h4 : (mfderiv I 𝓘(ℝ, R3) k (k'.symm z) (mfderiv 𝓘(ℝ, R3) I k'.symm z v) : R3) =
           fderiv ℝ (fun z => k (k'.symm z)) z v := by
-        rw [← mfderiv_eq_fderiv]
+        rw [← mfderiv_eq_fderiv_model]
         exact (congrArg (fun T => T v) (mfderiv_comp z (hk.mdiff h3) (hk'.mdiff_symm z))).symm
       have h5 : nrm (fderiv ℝ (fun z => k (k'.symm z)) z v) ≤ 3 * C * nrm v := by
         refine (nrm_le _).trans ?_

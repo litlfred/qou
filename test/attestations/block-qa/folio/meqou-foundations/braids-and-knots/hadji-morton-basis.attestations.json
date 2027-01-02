@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis",
+    "path": "folio/meqou-foundations/braids-and-knots/hadji-morton-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76775a163a86",
+          "ts": "ba52d93c10c3",
+          "lean": "ae6f9760bd4c",
+          "lean_statement": "3fa1f8ad1a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "35a51575aa4f30f71043bc1949a387d79ed580ec",
+        "evidence": "An independent review agent compared parts 1 and 2 with hadji_morton_basis_every_ring, part 3 with annulus_polynomial_rows and part 4 with hadji_morton_product and found them true. It checked all formulas of the proof by hand and the eigenvalues by computer for 144 pairs. It asked for a full definition of the row idempotent, the directions of the meridian maps, the bound on N, one step in the closure of y_n, the order of the argument between the two pages, and credit to Morton and Hadji (2002). All were corrected. The author checked the determinant identity, the eigenvalues and the non-vanishing by exact computation. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "volkas1995",
+  "type": "article-journal",
+  "title": "Prospects for mass unification at low energy scales",
+  "author": [
+    {
+      "family": "Volkas",
+      "given": "R. R."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "53",
+  "page": "2681-2698",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.53.2681",
+  "URL": "https://doi.org/10.1103/PhysRevD.53.2681",
+  "number": "arXiv:hep-ph/9507215",
+  "note": "Checked against the arXiv API (arXiv:hep-ph/9507215, journal ref Phys. Rev. D 53 (1996) 2681-2698, DOI 10.1103/PhysRevD.53.2681) on 2027-01-01: title, author, journal and year. Preprint 1995; the key keeps the preprint year. Full text not read."
+}

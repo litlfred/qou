@@ -42,7 +42,7 @@ theorem Solves.tFlat {q : ℂˣ} (hq : 1 < ‖(q : ℂ)‖) {Θ : ℂ → ℂ} (
   have hP := spiralProd_pos q z m
   have hle : spiralProd q z m ≤ ρ ^ m := by
     rw [spiralProd_eq]
-    refine (mul_le_of_le_one_right (by positivity) (Finset.prod_le_one (fun _ _ => by positivity)
+    refine (mul_le_of_le_one_right (by positivity) (Finset.prod_le_one₀ (fun _ _ => by positivity)
       fun l _ => pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ hq.le))).trans (by gcongr)
   have hth : ‖Θ ((back q m z : ℂˣ) / c)‖ = ‖(c : ℂ)‖ ^ m * ‖Θ (z / c)‖ / spiralProd q z m := by
     rw [eq_div_iff hP.ne', theta_back hΘ]

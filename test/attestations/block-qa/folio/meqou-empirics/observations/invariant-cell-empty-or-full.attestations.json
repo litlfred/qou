@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/invariant-cell-empty-or-full",
+    "path": "folio/meqou-empirics/observations/invariant-cell-empty-or-full"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "833bb0b51a69",
+          "ts": "d42a7d74c685",
+          "lean": "e72c6c477577",
+          "lean_statement": "a55cac03a48f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-bond-port-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "0057c399d1904a88f65de18c8d080656f0a8cc79",
+        "evidence": "Independent cold review, source read, nothing built by the reviewer. cell_invariant_iff has exactly the page's hypotheses (commutative, nontrivial, 2 regular; any n and S). cell is the product in increasing order; Invariant ranges over all arrays with leibniz g = 1 and all algebra maps e_i -> sum g_ij e_j, which exist by exists_hom, so it is not vacuous. Proof steps match leibniz_flip, map_flip_cell, prod_flipSign, eq_zero_of_smul_cell, map_top, cell_univ. Cases n = 0 and n = 1 hold."
+      }
+    ]
+  }
+}

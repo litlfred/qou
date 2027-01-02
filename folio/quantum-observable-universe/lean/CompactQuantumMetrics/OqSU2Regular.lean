@@ -117,7 +117,7 @@ theorem repr_mul_gamma_zero (y : A) (n : ℤ) (i : ℕ) : (pbwBasis q).repr (y *
 
 theorem mul_gamma_mem_beta {x y : A} (h : x * γ q = y * β q) : ∃ z, x = z * β q := by
   refine exists_mul_beta q fun n j => ?_
-  rw [← Finsupp.mapDomain_apply shiftC_injective ((pbwBasis q).repr x) (n, 0, j), ← repr_mul_gamma, h]
+  rw [← Finsupp.mapDomain_apply_of_injective shiftC_injective ((pbwBasis q).repr x) (n, 0, j), ← repr_mul_gamma, h]
   exact repr_mul_beta_zero q y n (j + 1)
 
 /-- An element is in `A β + A γ` if its coefficients at the powers of `α` and `δ` vanish. -/

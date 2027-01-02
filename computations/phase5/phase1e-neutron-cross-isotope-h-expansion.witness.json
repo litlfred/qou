@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:17.010540+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:13:12.736291+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "m_n_residual_within_5ppm",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 24,
   "computation": "phase1e-neutron-cross-isotope-h-expansion",
   "scriptFile": "phase1e_neutron_and_cross_isotope_h_expansion.py",
-  "scriptHash": "12a3487aad83",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "07721aa9df90",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,15 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -97,5 +97,7 @@
         "A=7"
       ]
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

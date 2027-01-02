@@ -1,4 +1,4 @@
-import MathlibExt.SL2ClebschGordan
+import MathlibExt.SL2GroupClebschGordan
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Group.Integral

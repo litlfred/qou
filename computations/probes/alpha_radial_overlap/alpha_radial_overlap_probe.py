@@ -51,8 +51,10 @@ def main() -> int:
               "K3_touching_rho_larger": rhot > rho0}
     out["checks"] = checks
     print(json.dumps(checks, indent=1))
-    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-overlap",
-        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"id": "alpha-radial-overlap", "prereg": "PREREGISTRATION.md", "data": out}, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")
     return 0
 
 

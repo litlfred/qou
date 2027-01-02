@@ -221,15 +221,15 @@ theorem kn_ratio_ne_rydberg (s : K) (hs : 0 < s) (hs1 : s ≠ 1) (hsu : IsUnit s
 representation by the scalar `q^{2 c}`, and its integer exponent `c` satisfies
 `4c − k² + 4k + 1 = (a − b + 1)²`, `k = a + b`.  No identification is chosen: `n = a − b + 1`
 is the dimension of the `sl₂` irrep, and every `n ≥ 1` occurs. -/
-theorem murphyProd_twoRow_pauli {F : Type*} [Field F] (q : F) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (a b n : ℕ) (hab : b ≤ a)
-    (hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1) :
-    QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
-        (QOU.SchurWeyl.murphyProd F q q⁻¹ n n)
-      = (q ^ (2 * contentSum a b)) • (1 : Matrix _ _ F)
+theorem murphyProd_twoRow_pauli {F : Type*} [CommRing F] (q qi : F) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (a b n : ℕ) (hab : b ≤ a)
+    (hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1) :
+    QOU.SchurWeyl.SeminormalRep.seminormalRepOf q qi hqi hq2 n hN
+        (QOU.SchurWeyl.murphyProd F q qi n n)
+      = (QOU.SchurWeyl.GenericParameter.rzpow q (2 * contentSum a b)) • (1 : Matrix _ _ F)
     ∧ 4 * contentSum a b - ((a : ℤ) + b) ^ 2 + 4 * ((a : ℤ) + b) + 1 = ((a : ℤ) - b + 1) ^ 2 := by
   refine ⟨?_, four_contentSum_two_row a b⟩
-  rw [QOU.SchurWeyl.SeminormalRep.seminormalRep_murphyProd q hq0 hq2 n hN]
+  rw [QOU.SchurWeyl.SeminormalRep.seminormalRep_murphyProd q qi hqi hq2 n hN]
   congr 3
   exact QOU.SchurWeyl.MurphyTwoRow.twoRow_content_sum a b
 

@@ -201,7 +201,7 @@ theorem fixed_sub_mem_iff {x y : Fin 8 → ℚ} {m n : Fin 8 → ℤ}
   · rintro ⟨k, hk⟩
     refine ⟨k, ?_⟩
     rw [← sub_eq_zero]
-    refine op_tA_fixed (R := ℚ) (isRegular_of_ne_zero (by norm_num)).left ?_
+    refine op_tA_fixed (R := ℚ) (isRegular_iff_ne_zero.mpr (by norm_num)).left ?_
     rw [← sub_eq_zero, map_sub, sub_sub_sub_comm, hd, op_cast]
     funext i
     have := congrFun hk i

@@ -24,31 +24,36 @@ open QOU.MassTheory.ProtonQ3Schur QOU.MassTheory.PoincareCentering
 
 section Weights
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- Ocneanu weight of the trivial block. -/
-def yTriv (q z : K) : K := (q * z + 1) * (q ^ 3 * z + q * z + 1) / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
+noncomputable def yTriv (q z : K) : K :=
+  (q * z + 1) * (q ^ 3 * z + q * z + 1) * ri ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
 
 /-- Ocneanu weight of the sign block. -/
-def ySign (q z : K) : K := q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
+noncomputable def ySign (q z : K) : K :=
+  q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) * ri ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
 
 /-- Ocneanu weight of the reflection block. -/
-def yRefl (q z : K) : K := -(q * (z - q) * (q * z + 1)) / (q ^ 4 + q ^ 2 + 1)
+noncomputable def yRefl (q z : K) : K :=
+  -(q * (z - q) * (q * z + 1)) * ri (q ^ 4 + q ^ 2 + 1)
 
-theorem ocneanu_decomposition (q z : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem ocneanu_decomposition (q z : K) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     yTriv q z + ySign q z + 2 * yRefl q z = 1 ∧
-    yTriv q z * q + ySign q z * (-q⁻¹) + yRefl q z * (q - q⁻¹) = z ∧
-    yTriv q z * q ^ 2 + ySign q z * (q⁻¹) ^ 2 + yRefl q z * (-1) = z ^ 2 ∧
-    yTriv q z * q ^ 3 + ySign q z * (-(q⁻¹) ^ 3) = z * (1 + (q - q⁻¹) * z) := by
-  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h1
-  have eb : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h3
+    yTriv q z * q + ySign q z * (-ri q) + yRefl q z * (q - ri q) = z ∧
+    yTriv q z * q ^ 2 + ySign q z * (ri q) ^ 2 + yRefl q z * (-1) = z ^ 2 ∧
+    yTriv q z * q ^ 3 + ySign q z * (-(ri q) ^ 3) = z * (1 + (q - ri q) * z) := by
+  have ev : q * ri q = 1 := Ring.mul_inverse_cancel q hq
+  have ea : (q ^ 2 + 1) * ri (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
+  have eb : (q ^ 4 + q ^ 2 + 1) * ri (q ^ 4 + q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h3
   unfold yTriv ySign yRefl
-  simp only [div_eq_mul_inv, mul_inv]
-  generalize q⁻¹ = v at ev ⊢
-  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
-  generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = b at eb ⊢
+  rw [Ring.mul_inverse_rev]
+  generalize ri q = v at ev ⊢
+  generalize ri (q ^ 2 + 1) = a at ea ⊢
+  generalize ri (q ^ 4 + q ^ 2 + 1) = b at eb ⊢
   refine ⟨?_, ?_, ?_, ?_⟩
   · linear_combination (-2*b*q^3*z + 2*b*q^2*z^2 - 2*b*q^2 + 2*b*q*z + 1) * ea + (a*q^2 + a) * eb
   · linear_combination (-a*b*q^5*z^2 - a*b*q^4*z - a*b*q^3*z^2 - 2*a*b*q^2*z - a*b*q - b*q^4*z + b*q^3*z^2 - b*q^3 + b*q^2*z + z) * ev + (-b*q^5*v*z + b*q^4*v*z^2 - b*q^4*v + 2*b*q^3*v*z - b*q^2*v*z^2 + b*q^2*v - b*q*v*z + q*v*z) * ea + (a*q^3*v*z + a*q*v*z) * eb
@@ -56,55 +61,59 @@ theorem ocneanu_decomposition (q z : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0)
   · linear_combination (-a*b*q^9*v^2*z^2 - a*b*q^8*v^2*z - a*b*q^8*v*z^2 - a*b*q^7*v^2*z^2 - a*b*q^7*v*z - a*b*q^7*z^2 - 2*a*b*q^6*v^2*z - a*b*q^6*v*z^2 - a*b*q^6*z - a*b*q^5*v^2 - 2*a*b*q^5*v*z - a*b*q^5*z^2 - a*b*q^4*v - 2*a*b*q^4*z - a*b*q^3 + q^3*v^2*z^2 + q^2*v^2*z + q^2*v*z^2 - q*v^2*z^2 + q*v*z + q*z^2 - v*z^2 + z) * ev + (q^4*v^3*z^2 + q^3*v^3*z - q^2*v^3*z^2) * ea + (a*q^6*v^3*z^2 + a*q^5*v^3*z + a*q^3*v^3*z - a*q^2*v^3*z^2) * eb
 
 /-- `[3]_q!` in the form used by these weights. -/
-theorem qFact_eq (q : K) (hq : q ≠ 0) :
-    qFactThreeBalanced q = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3 := by
-  unfold qFactThreeBalanced
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^5*q⁻¹^2 - q^4*q⁻¹ - 2*q^3*q⁻¹^2 - q^3 - 2*q^2*q⁻¹ - 2*q*q⁻¹^2 - q
-      - q⁻¹) * (mul_inv_cancel₀ hq)
+theorem qFact_eq (q : K) (hq : IsUnit q) :
+    qFactThreeBalancedR q = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * ri (q ^ 3) := by
+  unfold qFactThreeBalancedR
+  rw [← Ring.inverse_pow]
+  have e := Ring.mul_inverse_cancel q hq
+  generalize ri q = v at e ⊢
+  linear_combination (-q^5*v^2 - q^4*v - 2*q^3*v^2 - q^3 - 2*q^2*v - 2*q*v^2 - q - v) * e
 
 /-- `tr_z(x₋) = c_sign·y₁₃(z)`. -/
-theorem trXMinus_eq_schurSign_mul_ySign (q z : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    trXMinus q z = schurSign q * ySign q z := by
-  have hD : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    rwa [show q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 by ring]
-  rw [trXMinus_factor q z hq, ← fBor_normaliser_eq_schurSign q hq, qFact_eq q hq]
+theorem trXMinus_eq_schurSign_mul_ySign (q z : K) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    trXMinusR q z = schurSignR q * ySign q z := by
+  rw [trXMinus_factorR q z hq, ← fBor_normaliser_eq_schurSignR hq, qFact_eq q hq]
   unfold ySign
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q⁻¹^4*(q - z)*(q*q⁻¹ + 1)*(q^3 - q^2*z - z)*(q^10*q⁻¹^4*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + 2*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^4*q⁻¹^4 + 2*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*q⁻¹^2 - 1)) * (mul_inv_cancel₀ hq)
-      + (-q^6*q⁻¹^10*(q - z)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ h1) + (-q^6*q⁻¹^10*(q ^ 2
-      + 1)⁻¹*(q - z)*(q^2 + 1)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ hD)
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  have ev := Ring.mul_inverse_cancel q hq
+  have ea := Ring.mul_inverse_cancel _ h1
+  have eb := Ring.mul_inverse_cancel _ h3
+  generalize ri q = v at ev ⊢
+  generalize ri (q ^ 2 + 1) = a at ea ⊢
+  generalize ri (q ^ 4 + q ^ 2 + 1) = b at eb ⊢
+  linear_combination (v^4*(q - z)*(q*v + 1)*(q^3 - q^2*z - z)*(q^10*v^4*a*b + 2*q^8*v^4*a*b +
+      q^8*v^2*a*b + 2*q^6*v^4*a*b + 2*q^6*v^2*a*b + q^4*v^4*a*b - q^4*v^4 + 2*q^4*v^2*a*b +
+      q^2*v^2*a*b - q^2*v^2 - 1)) * ev +
+    (-q^6*v^10*(q - z)*(q^3 - q^2*z - z)) * ea +
+    (-q^6*v^10*a*(q - z)*(q^2 + 1)*(q^3 - q^2*z - z)) * eb
 
 /-- `c_triv = q⁶·c_sign`: on the sign character, `bar(x₋)` is `q⁶·x₋`. -/
-theorem schurTriv_eq_q6_mul_schurSign (q : K) (hq : q ≠ 0) :
-    schurTriv q = q ^ 6 * schurSign q := by
-  rw [schurTriv_eq q hq, ← fBor_normaliser_eq_schurSign q hq]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+theorem schurTriv_eq_q6_mul_schurSign (q : K) (hq : IsUnit q) :
+    schurTrivR q = q ^ 6 * schurSignR q := by
+  rw [schurTriv_eqR hq, ← fBor_normaliser_eq_schurSignR hq, ← Ring.inverse_pow]
+  linear_combination (-q^3 * qFactThreeBalancedR q * (q^2 * ri q ^ 2 + q * ri q + 1)) *
+    Ring.mul_inverse_cancel q hq
 
 /-- The bar-invariant generator `q³x₋` squares with constant `q³·c_sign = [3]_q!`,
 which is bar-symmetric (`k = 0`). -/
-theorem q3_mul_schurSign (q : K) (hq : q ≠ 0) :
-    q ^ 3 * schurSign q = qFactThreeBalanced q := by
-  rw [← fBor_normaliser_eq_schurSign q hq]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+theorem q3_mul_schurSign (q : K) (hq : IsUnit q) :
+    q ^ 3 * schurSignR q = qFactThreeBalancedR q := by
+  rw [← fBor_normaliser_eq_schurSignR hq, ← Ring.inverse_pow]
+  linear_combination (qFactThreeBalancedR q * (q^2 * ri q ^ 2 + q * ri q + 1)) *
+    Ring.mul_inverse_cancel q hq
 
 end Weights
 
 section Slopes
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Polynomial in `z` representing the sign Ocneanu weight `ySign q z` over any field `K`. -/
+local notation "ri" => Ring.inverse
+
+/-- Polynomial in `z` representing the sign Ocneanu weight `ySign q z` over any commutative ring `K`. -/
 noncomputable def ySignPoly (q : K) : Polynomial K :=
-  Polynomial.C (q ^ 2 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))) *
+  Polynomial.C (q ^ 2 * ri ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))) *
     ((Polynomial.X - Polynomial.C q) *
       (Polynomial.X * Polynomial.C (q ^ 2 + 1) - Polynomial.C (q ^ 3)))
 
@@ -113,22 +122,27 @@ theorem ySignPoly_eval (q z : K) : (ySignPoly q).eval z = ySign q z := by
   simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
   ring
 
-/-- The sign weight has formal polynomial slope `−1/[3]_q!` at `z_D` over every field `K`. -/
-theorem ySign_slope_zD {q : K} (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) (_h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (Polynomial.derivative (ySignPoly q)).eval (q ^ 3 / (q ^ 2 + 1)) =
-      -(qFactThreeBalanced q)⁻¹ := by
+/-- The sign weight has formal polynomial slope `−1/[3]_q!` at `z_D` over every commutative ring `K`. -/
+theorem ySign_slope_zD {q : K} (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1))
+    (_h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    (Polynomial.derivative (ySignPoly q)).eval (q ^ 3 * ri (q ^ 2 + 1)) =
+      -ri (qFactThreeBalancedR q) := by
   rw [qFact_eq q hq]
   unfold ySignPoly
   simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
     Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
     zero_mul, mul_zero, zero_add, sub_zero, one_mul]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (2*q^5*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ h1)
+  have hri3 : ri (ri (q ^ 3)) = q ^ 3 :=
+    Ring.inverse_unit ⟨ri (q ^ 3), q ^ 3, Ring.inverse_mul_cancel _ (hq.pow 3),
+      Ring.mul_inverse_cancel _ (hq.pow 3)⟩
+  simp only [Ring.mul_inverse_rev, hri3]
+  have e1 := Ring.mul_inverse_cancel _ h1
+  linear_combination (2 * q ^ 5 * ri (q ^ 2 + 1) * ri (q ^ 4 + q ^ 2 + 1)) * e1
 
-/-- Polynomial in `z` representing the trivial Ocneanu weight `yTriv q z` over any field `K`. -/
+/-- Polynomial in `z` representing the trivial Ocneanu weight `yTriv q z` over any commutative ring `K`. -/
 noncomputable def yTrivPoly (q : K) : Polynomial K :=
-  Polynomial.C (((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))⁻¹) *
+  Polynomial.C (ri ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))) *
     ((Polynomial.C q * Polynomial.X + 1) *
       (Polynomial.C (q ^ 3) * Polynomial.X + Polynomial.C q * Polynomial.X + 1))
 
@@ -139,28 +153,37 @@ theorem yTrivPoly_eval (q z : K) : (yTrivPoly q).eval z = yTriv q z := by
   ring
 
 /-- The trivial weight has formal polynomial slope `+1/[3]_q!` at its zero `−1/(q³ + q)`
-over every field `K`. -/
-theorem yTriv_slope_zero {q : K} (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) (_h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (Polynomial.derivative (yTrivPoly q)).eval (-1 / (q ^ 3 + q)) =
-      (qFactThreeBalanced q)⁻¹ := by
-  have h4 : q ^ 3 + q ≠ 0 := by
+over every commutative ring `K`. -/
+theorem yTriv_slope_zero {q : K} (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    (Polynomial.derivative (yTrivPoly q)).eval (-ri (q ^ 3 + q)) =
+      ri (qFactThreeBalancedR q) := by
+  have h4 : IsUnit (q ^ 3 + q) := by
     have e : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [e]; exact mul_ne_zero hq h1
+    rw [e]; exact hq.mul h1
   rw [qFact_eq q hq]
   unfold yTrivPoly
   simp only [Polynomial.derivative_mul, Polynomial.derivative_add, Polynomial.derivative_X,
     Polynomial.derivative_C, Polynomial.derivative_one, Polynomial.eval_add, Polynomial.eval_mul,
     Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
     zero_mul, zero_add, add_zero, mul_one]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (2*q*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^3*(q ^ 3 + q)⁻¹ + q*(q ^ 3
-      + q)⁻¹ - 1)) * (mul_inv_cancel₀ h1) + (2*q*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2
-      + 1)*(q^3*(q ^ 3 + q)⁻¹ + q*(q ^ 3 + q)⁻¹ - 1)) * (mul_inv_cancel₀ _h3) + (-2*q*(q ^ 2
-      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^2 + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ h4)
+  have hri3 : ri (ri (q ^ 3)) = q ^ 3 :=
+    Ring.inverse_unit ⟨ri (q ^ 3), q ^ 3, Ring.inverse_mul_cancel _ (hq.pow 3),
+      Ring.mul_inverse_cancel _ (hq.pow 3)⟩
+  simp only [Ring.mul_inverse_rev, hri3]
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have e4 := Ring.mul_inverse_cancel _ h4
+  generalize ri (q ^ 2 + 1) = a at e1 ⊢
+  generalize ri (q ^ 4 + q ^ 2 + 1) = b at e3 ⊢
+  generalize ri (q ^ 3 + q) = c at e4 ⊢
+  linear_combination (2 * q * a * b * (q ^ 3 * c + q * c - 1)) * e1 +
+    (2 * q * a ^ 2 * b * (q ^ 2 + 1) * (q ^ 3 * c + q * c - 1)) * e3 +
+    (-2 * q * a ^ 2 * b ^ 2 * (q ^ 2 + 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) * e4
 
-/-- Polynomial in `z` representing the reflection Ocneanu weight `yRefl q z` over any field `K`. -/
+/-- Polynomial in `z` representing the reflection Ocneanu weight `yRefl q z` over any commutative ring `K`. -/
 noncomputable def yReflPoly (q : K) : Polynomial K :=
-  Polynomial.C (-q / (q ^ 4 + q ^ 2 + 1)) *
+  Polynomial.C (-q * ri (q ^ 4 + q ^ 2 + 1)) *
     ((Polynomial.X - Polynomial.C q) * (Polynomial.C q * Polynomial.X + 1))
 
 theorem yReflPoly_eval (q z : K) : (yReflPoly q).eval z = yRefl q z := by
@@ -170,10 +193,10 @@ theorem yReflPoly_eval (q z : K) : (yReflPoly q).eval z = yRefl q z := by
   ring
 
 /-- The reflection weight has formal polynomial slope `−q(q²+1)/(q⁴+q²+1)` at `z = q`
-over every field `K`. -/
+over every commutative ring `K`. -/
 theorem yRefl_slope_q (q : K) :
     (Polynomial.derivative (yReflPoly q)).eval q =
-      -(q * (q ^ 2 + 1)) / (q ^ 4 + q ^ 2 + 1) := by
+      -(q * (q ^ 2 + 1)) * ri (q ^ 4 + q ^ 2 + 1) := by
   unfold yReflPoly
   simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_add,
     Polynomial.derivative_X, Polynomial.derivative_C, Polynomial.derivative_one,
@@ -182,36 +205,35 @@ theorem yRefl_slope_q (q : K) :
   ring
 
 /-- Times `[3]_q!`, the reflection slope is `−[2]_q²`, not `±1`. -/
-theorem yRefl_slope_times_fact {q : K} (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (-(q * (q ^ 2 + 1)) / (q ^ 4 + q ^ 2 + 1)) * qFactThreeBalanced q = -(q + q⁻¹) ^ 2 := by
-  have hD : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    rwa [show q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 by ring]
-  rw [qFact_eq q hq]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (2*q^7*q⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^6*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^5*q⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*q⁻¹^2
-      + 3*q^3*q⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^3*q⁻¹^3 - q^3*q⁻¹ + q^2*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^2*q⁻¹^4 - 2*q^2*q⁻¹^2 - q^2 + q*q⁻¹^3*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q*q⁻¹^3 - 2*q*q⁻¹ - q⁻¹^2) * (mul_inv_cancel₀ hq) + (-q^3*q⁻¹^3*(q
-      + q⁻¹)^2) * (mul_inv_cancel₀ hD)
+theorem yRefl_slope_times_fact {q : K} (hq : IsUnit q) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    (-(q * (q ^ 2 + 1)) * ri (q ^ 4 + q ^ 2 + 1)) * qFactThreeBalancedR q = -(q + ri q) ^ 2 := by
+  rw [qFact_eq q hq, ← Ring.inverse_pow]
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e3 := Ring.mul_inverse_cancel _ h3
+  generalize ri q = v at e0 ⊢
+  generalize ri (q ^ 4 + q ^ 2 + 1) = b at e3 ⊢
+  linear_combination (2*q^7*v^3*b + q^6*v^4*b + 3*q^5*v^3*b + q^4*v^4*b - q^4*v^2 +
+      3*q^3*v^3*b - 2*q^3*v^3 - q^3*v + q^2*v^4*b - q^2*v^4 - 2*q^2*v^2 - q^2 +
+      q*v^3*b - q*v^3 - 2*q*v - v^2) * e0 +
+    (-q^3*v^3*(q + v)^2) * e3
 
 /-- Polynomial in `z` representing `tr_z(q³ x₋)` for the bar-invariant generator `q³ x₋`. -/
 noncomputable def klSignPoly (q : K) : Polynomial K :=
-  Polynomial.C (q ^ 3) * trXMinusPoly q
+  Polynomial.C (q ^ 3) * trXMinusPolyR q
 
-theorem klSignPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
-    (klSignPoly q).eval z = q ^ 3 * trXMinus q z := by
+theorem klSignPoly_eval {q : K} (h0 : IsUnit q) (z : K) :
+    (klSignPoly q).eval z = q ^ 3 * trXMinusR q z := by
   unfold klSignPoly
-  rw [Polynomial.eval_mul, Polynomial.eval_C, trXMinusPoly_eval h0 z]
+  rw [Polynomial.eval_mul, Polynomial.eval_C, trXMinusPoly_evalR h0 z]
 
 /-- For the bar-invariant generator `q³x₋`, the formal polynomial derivative at `z_D` is `−1`
-over every field `K`. -/
-theorem klSign_slope_zD {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    (Polynomial.derivative (klSignPoly q)).eval (q ^ 3 / (q ^ 2 + 1)) = -1 := by
+over every commutative ring `K`. -/
+theorem klSign_slope_zD {q : K} (h0 : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    (Polynomial.derivative (klSignPoly q)).eval (q ^ 3 * ri (q ^ 2 + 1)) = -1 := by
   unfold klSignPoly
-  rw [Polynomial.derivative_C_mul, Polynomial.eval_mul, Polynomial.eval_C, trXMinus_slope_zD h0 h1]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^2*q⁻¹^2 - q*q⁻¹ - 1) * (mul_inv_cancel₀ h0)
+  rw [Polynomial.derivative_C_mul, Polynomial.eval_mul, Polynomial.eval_C, trXMinus_slope_zDR h0 h1,
+    ← Ring.inverse_pow]
+  linear_combination (-q ^ 2 * ri q ^ 2 - q * ri q - 1) * Ring.mul_inverse_cancel q h0
 
 end Slopes
 

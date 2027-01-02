@@ -32,6 +32,8 @@ open Set MeasureTheory Finsupp QOU.FluidDynamics GromovNorm MathlibExt.OrbitChai
   MathlibExt.ManifoldLocalHomology MathlibExt.SingularNaturality MathlibExt.RelativeChains
   MathlibExt.CycleClass MathlibExt.FundamentalClass MathlibExt.LimitSection MathlibExt.SingularBaseChange
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **A cycle of ideal tetrahedra with the right volume over every set.** -/
 theorem exists_idealCycle_of_compact {Γ S M : Type} [Group Γ] [MulAction Γ S] [Nonempty S] [MulAction Γ H3] [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [MeasurableSpace M] [BorelSpace M] {φ : Γ → SL2} (act : ∀ γ y, smulH (φ γ) y = γ • y) {pt : S → Option ℂ}

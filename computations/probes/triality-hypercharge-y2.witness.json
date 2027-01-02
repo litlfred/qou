@@ -20,5 +20,12 @@
   "consequence_eps_EM1_asymmetry_2Y": {
     "-1/3": "-2/3",
     "1/3": "2/3"
-  }
+  },
+  "scriptFile": "triality_hypercharge_y2_probe.py",
+  "scriptHash": "5b6de3cdf816",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:50:42.685296+00:00",
+  "durationMs": 0
 }

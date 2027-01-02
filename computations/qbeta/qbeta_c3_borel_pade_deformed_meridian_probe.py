@@ -294,7 +294,13 @@ def main() -> int:
     wb.add_assertion("deformed_action_near_Vol_u_over_pi",
                      computed=1.0 if action_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="|A~| within 35% of Vol(u)/pi (3-ratio large-order estimate; lenient band)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates deformed meridian Borel-Pade resummation at "
+            "t = log(q_at(40)) and proton-meridian tall-ladder rungs"
+        ),
+    })
     print("\n  RESULT: deformed resummed Im 𝔙̃_b + Stokes-safety margin at the meridian recorded.")
     return 0
 

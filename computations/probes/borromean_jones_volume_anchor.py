@@ -107,18 +107,20 @@ def _main() -> int:
     print(f"Vol(𝓑₃) = 8G = {mp.nstr(VOL_BOR, 12)}  (2 ideal octahedra)")
     print(f"{'N':>3} {'|J_{B,N}(ζ)|':>18} {'(2π/N)log|J|':>16} {'rel.err vs Vol':>16}")
     NMAX = 40
+    from decimal import Decimal as _Dec
+    _df = lambda _x: _Dec(mp.nstr(mp.mpf(_x), 18))
     rows = []
     last_est = None
     for n in range(2, NMAX + 1):
         absz = eval_habiro_at_root(n)
         if absz <= 0:
-            print(f"{n:>3} {float(absz):>18.6e}   (|J| = 0 — degenerate at this root)")
+            print(f"{n:>3} {_df(absz):>18.6e}   (|J| = 0 — degenerate at this root)")
             continue
-        est = float((2 * mp.pi / n) * mp.log(absz))
-        rel = abs(est - float(VOL_BOR)) / float(VOL_BOR)
+        est = float((2 * mp.pi / n) * mp.log(absz))  # float64-ok: frozen witness JSON float field
+        rel = abs(est - float(VOL_BOR)) / float(VOL_BOR)  # float64-ok: frozen witness JSON float field
         last_est = est
-        rows.append({"N": n, "absJ": float(absz), "vol_est": est, "rel_err": rel})
-        print(f"{n:>3} {float(absz):>18.8f} {est:>16.8f} {rel:>16.4e}")
+        rows.append({"N": n, "absJ": float(absz), "vol_est": est, "rel_err": rel})  # float64-ok: frozen witness JSON float field
+        print(f"{n:>3} {_df(absz):>18.8f} {est:>16.8f} {rel:>16.4e}")
 
     # ── Log-aware fit.  The volume conjecture's refined asymptotic is
     #   log|J_{K,N}(ζ)| = (N/2π)·Vol + (3/2)·log N + c₀ + O(1/N),
@@ -151,21 +153,21 @@ def _main() -> int:
                     f = M[rr][col] / M[col][col]
                     M[rr] = [M[rr][c] - f * M[col][c] for c in range(4)]
         coef = [M[i][3] / M[i][i] for i in range(3)]
-        fit_vol, fit_A, fit_B = float(coef[0]), float(coef[1]), float(coef[2])
+        fit_vol, fit_A, fit_B = float(coef[0]), float(coef[1]), float(coef[2])  # float64-ok: frozen witness JSON float field
 
     print()
     if last_est is not None:
         print(f"raw  y(N={rows[-1]['N']})               = {last_est:.6f}  "
               f"(still + the (logN)/N tail)")
     if fit_vol is not None:
-        rel_f = abs(fit_vol - float(VOL_BOR)) / float(VOL_BOR)
+        rel_f = _df(abs(mp.mpf(fit_vol) - VOL_BOR) / VOL_BOR)
         print(f"log-aware fit intercept Vol   = {fit_vol:.6f}  (rel {rel_f:.3e})")
-        print(f"  fitted (logN)/N coeff A     = {fit_A:.4f}   (3π = {float(3*mp.pi):.4f})")
+        print(f"  fitted (logN)/N coeff A     = {fit_A:.4f}   (3π = {_df(3*mp.pi):.4f})")
         print(f"  fitted 1/N coeff B          = {fit_B:.4f}")
-    print(f"target Vol(𝓑₃) = 8G           = {float(VOL_BOR):.6f}")
+    print(f"target Vol(𝓑₃) = 8G           = {_df(VOL_BOR):.6f}")
 
     verdict = (fit_vol is not None and
-               abs(fit_vol - float(VOL_BOR)) / float(VOL_BOR) < 0.02)
+               abs(mp.mpf(fit_vol) - VOL_BOR) / VOL_BOR < mp.mpf("0.02"))
     print()
     print("VERDICT:", "log-aware growth-rate fit recovers Vol(𝓑₃) to <2% — "
           "leading bridge term anchored (Jones side)" if verdict
@@ -199,7 +201,7 @@ def _main() -> int:
             "rows": rows,
             "log_aware_fit": {"vol_intercept": fit_vol, "logN_over_N_coeff": fit_A, "one_over_N_coeff": fit_B},
             "verdict_leading_term_matches": verdict,
-            "target_vol_borromean_8G": float(VOL_BOR),
+            "target_vol_borromean_8G": float(VOL_BOR),  # float64-ok: frozen witness JSON float field
         },
     }
     out = script_path.with_name("borromean-jones-volume-anchor.witness.json")

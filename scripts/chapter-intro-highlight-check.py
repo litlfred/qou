@@ -76,7 +76,7 @@ def check(paper: str) -> list[str]:
         intro = intro_of(d)
         md = os.path.join(d, f"{intro}.md") if intro else ""
         text = open(md, encoding="utf-8").read() if md and os.path.exists(md) else ""
-        linked = set(re.findall(r"\]\(#([^)\s]+)\)", text))
+        linked = set(re.findall(r"\]\((?:[a-z0-9-]+:)?#([^)\s]+)\)", text))
         for k, b in sorted(tagged.items()):
             where = f"{ch}/{k}"
             targets = {b["label"]}
@@ -119,17 +119,27 @@ def selftest() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--paper", default=PAPER)
+    ap.add_argument("--all-papers", action="store_true", help="check all MEQOU paper roots (folio/meqou-*)")
     ap.add_argument("--warn", action="store_true", help="report but exit 0")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     root = os.popen("git rev-parse --show-toplevel 2>/dev/null").read().strip() or "."
-    paper = os.path.join(root, a.paper)
-    if not os.path.isdir(paper):
-        print(f"chapter-intro-highlight-check: no paper at {paper}", file=sys.stderr)
-        return 2
-    out = check(paper)
+    if a.all_papers:
+        from pathlib import Path
+        sys.path.insert(0, os.path.join(root, "scripts", "lib"))
+        from paper_roots import paper_roots
+        papers = [str(p) for p in paper_roots(Path(root)) if p.is_dir()]
+    else:
+        paper = os.path.join(root, a.paper)
+        if not os.path.isdir(paper):
+            print(f"chapter-intro-highlight-check: no paper at {paper}", file=sys.stderr)
+            return 2
+        papers = [paper]
+    out = []
+    for p in papers:
+        out.extend(check(p))
     for line in out:
         print(line)
     print(f"chapter-intro-highlight-check: {len(out)} finding(s)")

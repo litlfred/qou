@@ -36,11 +36,12 @@ lemma hasMFDerivAt_line {x₀ : M} {u v : E3} {s : ℝ}
   have hr : range I ∈ 𝓝 (u + s • v) := mem_of_superset h (extChartAt_target_subset_range x₀)
   have h2 := h1.hasMFDerivWithinAt.hasMFDerivAt hr
   have h3 : HasFDerivAt (fun s : ℝ => u + s • v) ((1 : ℝ →L[ℝ] ℝ).smulRight v) s := by
-    have := ((hasDerivAt_id s).smul_const v).const_add u
-    simpa using this.hasFDerivAt
+    have := (((1 : ℝ →L[ℝ] ℝ).smulRight v).hasFDerivAt (x := s)).const_add u
+    exact this
   have h4 := h2.comp s h3.hasMFDerivAt
-  convert h4 using 1
-  ext
+  refine h4.congr_mfderiv ?_
+  symm
+  refine ContinuousLinearMap.ext_ring ?_
   change (1 : ℝ) • chartVec x₀ (u + s • v) v = mfderivWithin 𝓘(ℝ, E3) I
     (extChartAt I x₀).symm (range I) (u + s • v) ((1 : ℝ) • v)
   rw [one_smul, one_smul]

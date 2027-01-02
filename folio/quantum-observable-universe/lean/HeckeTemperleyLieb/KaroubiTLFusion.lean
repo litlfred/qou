@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectCategory
 import HeckeTemperleyLieb.KaroubiTLJW
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The fusion rule `p₁ ⊗ pₙ ≅ pₙ₊₁ ⊕ pₙ₋₁` across strand counts (milestone M5)
 
@@ -61,35 +64,35 @@ the object `n + 1` of `TLCat` through `toEnd`, and a morphism `q f p = f` of the
 Karoubi envelope gives one of `TLCat`'s Karoubi envelope. Functoriality is
 `toEnd (g f) = toEnd f ≫ toEnd g`. -/
 noncomputable def kar (n : ℕ) : Karoubi (SingleObj (TLFin K δ n)) ⥤ Karoubi (TLCat K δ) where
-  obj P := ⟨obj δ (n + 1), toEnd δ n P.p, by
+  obj P := ⟨obj δ (n + 1), (toEnd δ n P.p).asHom, by
     have h := P.idem
     rw [SingleObj.comp_as_mul] at h
-    show toEnd δ n P.p ≫ toEnd δ n P.p = toEnd δ n P.p
+    show (toEnd δ n P.p).asHom ≫ (toEnd δ n P.p).asHom = (toEnd δ n P.p).asHom
     rw [← toEnd_mul, h]⟩
-  map {P Q} f := ⟨toEnd δ n f.f, by
+  map {P Q} f := ⟨(toEnd δ n f.f).asHom, by
     have h := f.comm
     rw [SingleObj.comp_as_mul, SingleObj.comp_as_mul] at h
-    show toEnd δ n P.p ≫ toEnd δ n f.f ≫ toEnd δ n Q.p = toEnd δ n f.f
+    show (toEnd δ n P.p).asHom ≫ (toEnd δ n f.f).asHom ≫ (toEnd δ n Q.p).asHom = (toEnd δ n f.f).asHom
     rw [← toEnd_mul, ← toEnd_mul, h]⟩
   map_id P := Karoubi.hom_ext _ _ rfl
   map_comp f g := Karoubi.hom_ext _ _ (by
-    show toEnd δ n (f.f ≫ g.f) = toEnd δ n f.f ≫ toEnd δ n g.f
+    show (toEnd δ n (f.f ≫ g.f)).asHom = (toEnd δ n f.f).asHom ≫ (toEnd δ n g.f).asHom
     rw [SingleObj.comp_as_mul]
     exact toEnd_mul δ n _ _)
 
 theorem kar_map_f (n : ℕ) {P Q : Karoubi (SingleObj (TLFin K δ n))} (f : P ⟶ Q) :
-    ((kar δ n).map f).f = toEnd δ n f.f := rfl
+    ((kar δ n).map f).f = (toEnd δ n f.f).asHom := rfl
 
 theorem kar_obj_p (n : ℕ) (P : Karoubi (SingleObj (TLFin K δ n))) :
-    ((kar δ n).obj P).p = toEnd δ n P.p := rfl
+    ((kar δ n).obj P).p = (toEnd δ n P.p).asHom := rfl
 
 theorem kar_map_add (n : ℕ) {P Q : Karoubi (SingleObj (TLFin K δ n))} (f g : P ⟶ Q) :
     (kar δ n).map (f + g) = (kar δ n).map f + (kar δ n).map g :=
-  Karoubi.hom_ext _ _ (map_add (toEnd δ n) f.f g.f)
+  Karoubi.hom_ext _ _ (congrArg End.asHom (map_add (toEnd δ n) f.f g.f))
 
 theorem kar_map_zero (n : ℕ) {P Q : Karoubi (SingleObj (TLFin K δ n))} :
     (kar δ n).map (0 : P ⟶ Q) = 0 :=
-  Karoubi.hom_ext _ _ (map_zero (toEnd δ n))
+  Karoubi.hom_ext _ _ (congrArg End.asHom (map_zero (toEnd δ n)))
 
 /-- A binary biproduct bicone of the one-algebra Karoubi envelope, carried into the rectangular
 one. Its maps are the images of the original maps. -/
@@ -138,8 +141,8 @@ noncomputable abbrev jwR (m : ℕ) (hm : ∀ k ≤ m, IsUnit (qint δ (k + 1))) 
   (kar δ m).obj (jwObj δ m hm)
 
 /-- Shorthands: `φ = p_m` on `m + 1` strands, `Φ = ι²(p_m)` on `m + 3` strands. -/
-local notation "φ" => toEnd δ m (jw δ m)
-local notation "Φ" => toEnd δ (m + 2) (incl2 m (jw δ m))
+local notation "φ" => End.asHom (toEnd δ m (jw δ m))
+local notation "Φ" => End.asHom (toEnd δ (m + 2) (incl2 m (jw δ m)))
 local notation "cup" => cupH (δ := δ) (m + 1)
 local notation "cap" => capH (δ := δ) (m + 1)
 
@@ -170,8 +173,8 @@ include hg in
 /-- **The cap idempotent in the rectangular category.** `s_{m+1} = δ⁻¹ ι²(p_m) e_{m+2}` becomes
 `δ⁻¹ • (cap ≫ cup ≫ ι²(p_m))`: the generator `e_{m+2}` is cap-then-cup on the last two strands. -/
 theorem toEnd_capI :
-    toEnd δ (m + 2) (capI (δ := δ) (m + 1)) = Ring.inverse δ • (cap ≫ cup ≫ Φ) := by
-  rw [cap_eq_succ m hg, map_smul, toEnd_mul]
+    (toEnd δ (m + 2) (capI (δ := δ) (m + 1))).asHom = Ring.inverse δ • (cap ≫ cup ≫ Φ) := by
+  rw [cap_eq_succ m hg, map_smul, End.smul_asHom, toEnd_mul]
   congr 1
   rw [show gL (δ := δ) (m + 1) = e K δ adjFin (Fin.last (m + 1)) from rfl, ← capH_cupH,
     Category.assoc]

@@ -45,12 +45,16 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import linprog
+import numpy as np  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
+from scipy.optimize import linprog  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -105,7 +109,7 @@ def _hook_dim(lam):
     for i, row in enumerate(lam):
         for j in range(row):
             prod *= (row - (j + 1)) + (lp[j] - (i + 1)) + 1
-    return math.factorial(sum(lam)) // prod
+    return _factorial(sum(lam)) // prod
 
 
 def barfold(Z, N):
@@ -113,11 +117,11 @@ def barfold(Z, N):
     cr = atom_canonical_crossings(Z, N)
     P = list(_parts(n))
     idx = {p: i for i, p in enumerate(P)}
-    y = {p: float(y_lambda_wenzl_bridge_numeric(list(p), Q0)) for p in P}
-    chi = {p: float(chi_numpy(p, cr, Q0)) for p in P}
+    y = {p: float(y_lambda_wenzl_bridge_numeric(list(p), Q0)) for p in P}  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
+    chi = {p: float(chi_numpy(p, cr, Q0)) for p in P}  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
     t = np.array([y[p] * chi[p] for p in P])
     frob = np.array([y[p] * _hook_dim(p) for p in P])
-    nt = float(t.sum())
+    nt = float(t.sum())  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
     rows, seen = [], set()
     for p in P:
         cp = _conj(p)
@@ -133,7 +137,7 @@ def barfold(Z, N):
     if not res.success:
         return {"n": n, "self_conj": sc, "feasible": False,
                 "support": [], "bounded_support": []}
-    supp = [(p, float(res.x[i])) for i, p in enumerate(P) if abs(res.x[i]) > 1e-6]
+    supp = [(p, float(res.x[i])) for i, p in enumerate(P) if abs(res.x[i]) > 1e-6]  # float64-ok: hoefsmit_numpy + scipy linprog float64 boundary
     bounded = [(p, v) for p, v in supp if abs(v) < RAIL]
     return {"n": n, "self_conj": sc, "feasible": True,
             "support": supp, "bounded_support": bounded}

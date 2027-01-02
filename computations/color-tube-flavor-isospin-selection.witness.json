@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:06:05.541592+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:32:26.181829+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "isospin_pair_decomposition_dims",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 30,
+  "durationMs": 15,
   "computation": "color-tube-flavor-isospin-selection",
   "scriptFile": "color_tube_flavor_isospin_selection.py",
-  "scriptHash": "4e9d1b827c6d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "a185d88b8cbe",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,15 +36,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -94,5 +94,7 @@
       "after_color_side": 2,
       "after_isospin_rule": 1
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact SU(2) isospin I=1/2 tensor I=1/2 selection rule on A_5 color-sheet irreps; never reads q0"
 }

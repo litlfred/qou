@@ -412,7 +412,7 @@ theorem IsUq.flip (hC : Laced C) (H : IsUq C q r g) : IsUq C q⁻¹ (fun i => -r
 
 omit [DecidableEq I] in
 theorem unit_flip {u v c d : K} (h : u * v = 1) (n : ℕ) (hc : IsUnit c) (hd : v ^ n * c = d) : IsUnit d := by
-  rw [← hd]; exact ((isUnit_of_mul_eq_one v u (by rw [mul_comm, h])).pow n).mul hc
+  rw [← hd]; exact ((IsUnit.of_mul_eq_one (a := v) u (by rw [mul_comm, h])).pow n).mul hc
 
 omit [DecidableEq I] in
 theorem Good.flip (G : Good C q r) : Good C q⁻¹ (fun i => -r i) := by

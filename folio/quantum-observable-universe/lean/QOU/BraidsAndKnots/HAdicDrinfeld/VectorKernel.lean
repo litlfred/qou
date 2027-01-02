@@ -71,7 +71,8 @@ theorem ext1_words {V : Type u} [AddCommGroup V] [Module k V] (Q : Module.End k 
   let φ : Module.End k (TPow k V (n + 2)) →ₐ[ℚ] Module.End k (TPow k V (n + 3)) :=
     (ext1 V (TPow k V (n + 2))).toRingHom.toRatAlgHom
   have h1 : φ (c • 1) = c • 1 := by
-    change ext1 V (TPow k V (n + 2)) (c • 1) = _; rw [map_smul, map_one]
+    exact (map_smul (ext1 V (TPow k V (n + 2))) c 1).trans
+      (congrArg (c • ·) (map_one (ext1 V (TPow k V (n + 2)))))
   have hs (P : Module.End k (V ⊗[k] V)) : (fun j => φ (rstrand P n j)) =
       fun j : Fin (n + 1) => rstrand P (n + 1) j.succ := funext fun j => by
     change ext1 V (TPow k V (n + 2)) (strand P n (n - j)) = strand P (n + 1) (n + 1 - (j + 1))

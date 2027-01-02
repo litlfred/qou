@@ -130,8 +130,9 @@ for m in sorted(R):
         "Q_at_ym2_is_zero": bool(endpoint_ym2),
         "R_at_minus1": str(at_minus1),
     }
+    from decimal import Decimal as _Dec
     print(f"    R({m}) deg {poly_deg}: on-circle {on_circle_roots}, off-circle {off_circle_roots} "
-          f"({100*float(frac_on):.0f}% on)", flush=True)
+          f"({100 * _Dec(mp.nstr(mp.mpf(frac_on), 18)):.0f}% on)", flush=True)
 
 print("[3/3] Factoring R_m(1) values ...", flush=True)
 at1_fac = {}

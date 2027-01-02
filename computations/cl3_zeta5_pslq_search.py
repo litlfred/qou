@@ -237,7 +237,10 @@ def main() -> None:
         tolerance=0,
         source="PSLQ search up to integer coefficient norm 1e8 finds zero Q-linear relations for Cl_3(2pi/5) - Cl_3(4pi/5) across all 3 weight-3 candidate bases",
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "70-dps PSLQ linear-independence search on Cl_3(2*pi/5) - Cl_3(4*pi/5); never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

@@ -1015,8 +1015,8 @@ theorem f6_global_twoloop_machacek_vaughn_minimality_of_1110
       have hP0 : (NPhi : R) = 1 := by linarith
       have hD0 : (NDel : R) = 0 := by linarith
       have hCD1 : (Nchi : R) + (NDel : R) = 1 := by linarith
-      have hPnat : NPhi = 1 := Nat.cast_injective (by simpa using hP0)
-      have hDnat : NDel = 0 := Nat.cast_injective (by simpa using hD0)
+      have hPnat : NPhi = 1 := by exact_mod_cast hP0
+      have hDnat : NDel = 0 := by exact_mod_cast hD0
       have hCnat : Nchi = 1 := by
         have : ((Nchi + NDel : ℕ) : R) = (1 : ℕ) := by push_cast; linarith
         have hsum : Nchi + NDel = 1 := Nat.cast_injective this
@@ -1047,8 +1047,8 @@ theorem f6_global_twoloop_machacek_vaughn_minimality_of_1110
       have hP0 : (NPhi : R) = 1 := by linarith
       have hD0 : (NDel : R) = 0 := by linarith
       have hCD1 : (Nchi : R) + (NDel : R) = 1 := by linarith
-      have hPnat : NPhi = 1 := Nat.cast_injective (by simpa using hP0)
-      have hDnat : NDel = 0 := Nat.cast_injective (by simpa using hD0)
+      have hPnat : NPhi = 1 := by exact_mod_cast hP0
+      have hDnat : NDel = 0 := by exact_mod_cast hD0
       have hCnat : Nchi = 1 := by
         have : ((Nchi + NDel : ℕ) : R) = (1 : ℕ) := by push_cast; linarith
         have hsum : Nchi + NDel = 1 := Nat.cast_injective this

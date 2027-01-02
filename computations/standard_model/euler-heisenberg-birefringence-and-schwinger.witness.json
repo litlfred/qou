@@ -1,0 +1,248 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:26:48.499463+00:00",
+  "commitSha": "1dd4b1eda7afcb973ceb6e9fe3f2b4bada433982",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_eh_birefringence_lbl_schwinger_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge (Theorems 1-11)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Dual-engine 128-dps flint.arb + 120-dps mpmath cross-check across all certified quantities"
+    },
+    {
+      "name": "upstream_qou_formC_alpha_witness_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cross-check of merged #21857 and quantum-metrology Form_C alpha_EM^-1 witnesses"
+    },
+    {
+      "name": "schwinger_critical_fields_and_intensity_exact_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.schwinger_critical_field_cleared_identities"
+    },
+    {
+      "name": "eh_cotton_mouton_7to4_and_pvlas_factor_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EulerHeisenbergVacuumBirefringenceAndSchwingerBridge (Theorems 1-3)"
+    },
+    {
+      "name": "eh_lbl_973_over_10125_steep_omega6_suppression",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EulerHeisenbergVacuumBirefringenceAndSchwingerBridge (Theorems 4-6 & 9)"
+    },
+    {
+      "name": "a4star_planck_suppression_exceeds_44_field_and_84_quartic_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.aether_planck_quartic_eh_suppression"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 302,
+  "computation": "euler-heisenberg-birefringence-and-schwinger",
+  "scriptFile": "euler_heisenberg_birefringence_and_schwinger_probe.py",
+  "scriptHash": "d86b53ff98c5",
+  "scriptCommitSha": "1dd4b1eda7afcb973ceb6e9fe3f2b4bada433982",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/euler_heisenberg_birefringence_and_schwinger_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/euler_heisenberg_birefringence_and_schwinger_probe.py"
+  },
+  "description": "Dual 128/120/85-dps certified nonlinear QED closure: exact Euler-Heisenberg 7:4 vacuum magnetic birefringence (PVLAS 2020 k_CM vs QED across Bring-Schwinger Forms A/B/C), exact 973/10125 low-energy light-by-light cross section (1 eV & 0.1 m_e) + LHC ATLAS/CMS Pb-Pb ultra-peripheral benchmark, exact Schwinger critical field (E_cr, B_cr, I_cr), IXPE 2022 magnetar 4U 0142+61 supercriticality, LUXE CDR 2021 chi_e, and 4D A_4* Planck suppression relative to Euler-Heisenberg QED (F26 strictly OPEN).",
+  "auditOnly": "docs/audits/2026-12-30-euler-heisenberg-birefringence-and-schwinger-closure.md",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "f26_status": "OPEN",
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 120,
+    "flint_arb_precision_dps": 128,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "f26_status": "OPEN",
+    "lean_module": "QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge",
+    "sympy_stage_t2_certification": {
+      "total_symbolic_defects": 0,
+      "defects_by_theorem": {
+        "thm1_eh_4dn7_eq_7dn4": 0,
+        "thm1_eh_4dnBiref_eq_3dn4": 0,
+        "thm1_eh_7dnBiref_eq_3dn7": 0,
+        "thm1_eh_cotton_mouton_30pi": 0,
+        "thm3_cotton_mouton_B2_scaling": 0,
+        "thm4_973_factorization": 0,
+        "thm4_10125_factorization": 0,
+        "thm4_lbl_omega6_scaling": 0,
+        "thm6_pb_z4_exact": 0,
+        "thm7_schwinger_Bcr_identity": 0,
+        "thm7_luxe_chi_identity": 0,
+        "thm8_aether_planck_R4_eq_R2sq": 0
+      }
+    },
+    "schwinger_critical_field_and_a4star_hierarchy_85dps": {
+      "m_e_kg_CODATA2022": "9.109383713900000000000000000000000000000000000000000000000000000000000000000000000000e-31",
+      "m_e_MeV": "0.5109989506917531406297012065899345777127342627317332353506286373665838894015477197379",
+      "lambda_C_bar_m": "3.861592674352375476687459559380935984644142926161766419168544728551941721755346276295e-13",
+      "E_cr_V_per_m": "1323285477739964775.809702430137213648548460231586770004045145702976081017071077781606",
+      "B_cr_T": "4414005230.711857253626115004324804090129779821168049544612445530487898454974066697857",
+      "B_cr_G": "44140052307118.57253626115004324804090129779821168049544612445530487898454974066697857",
+      "M_Pl_GeV_F26_quarantined": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "me_over_MPl": "4.185462219147093456592560230429274277330534428730386809280600327325229407729863628800e-23",
+      "A4star_R2_me2_over_MPl2": "1.751809398790771217148219112685967067942608431379486041109810599470580059125968000042e-45",
+      "A4star_R4_me4_over_MPl4": "3.068836169691683304361617119003072169945385489092455217138740443058325744895840619910e-90"
+    },
+    "euler_heisenberg_observables_by_arm_85dps": {
+      "Form_A": {
+        "alpha_em_inv_upstream": "137.0359993131690075022036578649181983715074426855330580319759823680070821810585187441",
+        "I_cr_W_per_cm2": "232405569050240369734763586879.7549809762007406651495094543896260981749316355726631001",
+        "k7_O_mode_T_minus_2": "9.272680581059493960082667562385329078327412908208923407411385515150972680056636543191e-24",
+        "k4_X_mode_T_minus_2": "5.298674617748282262904381464220188044758521661833670518520791722943412960032363738966e-24",
+        "k_CM_biref_T_minus_2": "3.974005963311211697178286098165141033568891246375252888890593792207559720024272804225e-24",
+        "Delta_n_QED_at_PVLAS_2p5T": "2.483753727069507310736428811353213145980557028984533055556621120129724825015170502640e-23",
+        "PVLAS_1sigma_over_QED_ratio": "6.844478908968843462814608330057116403825328676009811223071262650474184402921676941488",
+        "PVLAS_pull_vs_QED_sigma": "0.5597791925253230993684453640380462855305554688832627614378458164629573632344017351388",
+        "Delta_n_EH_weak_scale_at_4U0142_1p3e10T": "0.0006716070077995947768231303505899088346731426206374177382225103508830775926841021039140",
+        "sigma_LbL_1eV_m2": "7.265108838986920241511463500921879237501369752058756598038402729681452360808329501672e-70",
+        "sigma_LbL_1eV_barn": "7.265108838986920241511463500921879237501369752058756598038402729681452360808329501672e-42",
+        "sigma_LbL_0p1me_m2": "1.293487317566844714699938610291359952746289307304719197745669729083911202074820972289e-41",
+        "sigma_LbL_0p1me_barn": "1.293487317566844714699938610291359952746289307304719197745669729083911202074820972289e-13",
+        "sigma_LbL_0p1me_nb": "0.0001293487317566844714699938610291359952746289307304719197745669729083911202074820972289",
+        "A4star_over_EH_dim8_normalized_ratio": "3.241645901350396280342014002790305222206418728066427106999924356382879264709042165453e-85"
+      },
+      "Form_B": {
+        "alpha_em_inv_upstream": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+        "I_cr_W_per_cm2": "232405568734424652901937216365.7418471598626149268155358669124320235712629970112083452",
+        "k7_O_mode_T_minus_2": "9.272680593660131202194329895620179784457481367592926875124236506832019624064955834906e-24",
+        "k4_X_mode_T_minus_2": "5.298674624948646401253902797497245591118560781481672500070992289618296928037117619946e-24",
+        "k_CM_biref_T_minus_2": "3.974005968711484800940427098122934193338920586111254375053244217213722696027838214960e-24",
+        "Delta_n_QED_at_PVLAS_2p5T": "2.483753730444678000587766936326833870836825366319533984408277635758576685017398884350e-23",
+        "PVLAS_1sigma_over_QED_ratio": "6.844478899667887286003401321041247695291841312470644561000659738416472040231337886458",
+        "PVLAS_pull_vs_QED_sigma": "0.5597791923267836470242490037454803605390102725694391773877483743671425479401530068029",
+        "Delta_n_EH_weak_scale_at_4U0142_1p3e10T": "0.0006716070087122409313589321795827758786742775790528019893839982727091191356287046583282",
+        "sigma_LbL_1eV_m2": "7.265108878477119603333513626463065692898560771973326717357671204157303413279786899550e-70",
+        "sigma_LbL_1eV_barn": "7.265108878477119603333513626463065692898560771973326717357671204157303413279786899550e-42",
+        "sigma_LbL_0p1me_m2": "1.293487324597719705669236157227458906325222543243968534783618413616462918144264417376e-41",
+        "sigma_LbL_0p1me_barn": "1.293487324597719705669236157227458906325222543243968534783618413616462918144264417376e-13",
+        "sigma_LbL_0p1me_nb": "0.0001293487324597719705669236157227458906325222543243968534783618413616462918144264417376",
+        "A4star_over_EH_dim8_normalized_ratio": "3.241645892540256940382724890300464100758572860056557422928959127028729833465687209122e-85"
+      },
+      "Form_C": {
+        "alpha_em_inv_upstream": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "I_cr_W_per_cm2": "232405568813701362055546563037.7993108608535892920374231482766275273661848629755303021",
+        "k7_O_mode_T_minus_2": "9.272680590497093387523109556881104035999905694532456815953389855737168156693853135207e-24",
+        "k4_X_mode_T_minus_2": "5.298674623141196221441776889646345163428517539732832466259079917564096089539344648690e-24",
+        "k_CM_biref_T_minus_2": "3.974005967355897166081332667234758872571388154799624349694309938173072067154508486517e-24",
+        "Delta_n_QED_at_PVLAS_2p5T": "2.483753729597435728800832917021724295357117596749765218558943711358170041971567804073e-23",
+        "PVLAS_1sigma_over_QED_ratio": "6.844478902002632386956803903563527347587256340469525076771165698601296228151060165880",
+        "PVLAS_pull_vs_QED_sigma": "0.5597791923766214277175980637046044532142872001911902812612386052142252916487313056427",
+        "Delta_n_EH_weak_scale_at_4U0142_1p3e10T": "0.0006716070084831466210677452207626742494645645981611365150983383795512491793491119342214",
+        "sigma_LbL_1eV_m2": "7.265108868564208717874870528732566082514493433860257335419246429465884939455659473520e-70",
+        "sigma_LbL_1eV_barn": "7.265108868564208717874870528732566082514493433860257335419246429465884939455659473520e-42",
+        "sigma_LbL_0p1me_m2": "1.293487322832815036698156446127876123518405713336669752681779715290954539768272400003e-41",
+        "sigma_LbL_0p1me_barn": "1.293487322832815036698156446127876123518405713336669752681779715290954539768272400003e-13",
+        "sigma_LbL_0p1me_nb": "0.0001293487322832815036698156446127876123518405713336669752681779715290954539768272400003",
+        "A4star_over_EH_dim8_normalized_ratio": "3.241645894751796190884956774926839151136995868315968546789467419329636742900146918959e-85"
+      }
+    },
+    "experimental_strong_field_benchmarks_85dps": {
+      "PVLAS_2020_B_ext_T": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "PVLAS_2020_kCM_mean_T_minus_2": "1.920000000000000000000000000000000000000000000000000000000000000000000000000000000000e-23",
+      "PVLAS_2020_kCM_1sigma_T_minus_2": "2.720000000000000000000000000000000000000000000000000000000000000000000000000000000000e-23",
+      "ATLAS_2021_PbPb_sigma_fid_nb": "120",
+      "ATLAS_2021_PbPb_sigma_tot_nb": "21.77154105707724126514950249869577030398123839860863897913386149519763911120730725964",
+      "ATLAS_2021_PbPb_pull_vs_103pm4_nb": "0.7679817174694635520568741465050887867604633909789812293796797499639157922409578537550",
+      "CMS_2019_PbPb_sigma_fid_nb": "120",
+      "CMS_2019_PbPb_sigma_tot_nb": "55.17245689653488686660239151840957265370703067644177307845062725246517424358282320615",
+      "Pb_Z4_flux_enhancement": "45212176",
+      "IXPE_2022_4U0142_B_T": "13000000000.00000000000000000000000000000000000000000000000000000000000000000000000000",
+      "IXPE_2022_4U0142_B_over_Bcr": "2.945170954839004278349915691430268443011935726139028686946052261363385042739275678223",
+      "IXPE_2022_4U0142_B_over_Bcr_sq": "8.674031953227292178459733664587969477784202067739081108005069307262802690705507096244",
+      "LUXE_2021_gamma_e_16p5GeV": "32289.69448501509138133702234014143893336434516825408616140481166040254672821887743304",
+      "LUXE_2021_laser_photon_800nm_eV": "1.549802480415003277971909306973453215396224533879951715735732044136152343861981449918",
+      "LUXE_2021_chi_e_per_xi": "0.1958620405657387345726234199924124191722696489869429195290130381007022473574810895520",
+      "LUXE_2021_chi_e_at_xi5": "0.9793102028286936728631170999620620958613482449347145976450651905035112367874054477600",
+      "LUXE_2021_chi_e_at_xi15": "2.937930608486081018589351299886186287584044734804143792935195571510533710362216343280"
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 45,
+      "max_rel_diff_flint_vs_mpmath": "2.48675960843e-120",
+      "max_flint_arb_rel_radius": "3.57473550759e-128"
+    },
+    "comparison_boundary_literature": {
+      "Heisenberg_Euler_1936": "Heisenberg & Euler (1936), Z. Phys. 98, 714-732: Effective nonlinear QED Lagrangian L_EH = -F + (2 alpha^2 / (45 m_e^4)) (4 F^2 + 7 G^2).",
+      "Schwinger_1951": "Schwinger (1951), Phys. Rev. 82, 664-679: Gauge-invariant proper-time derivation of Euler-Heisenberg effective action and critical field E_cr = m_e^2 c^3 / (e hbar) = 1.3233e18 V/m.",
+      "Karplus_Neuman_1951": "Karplus & Neuman (1951), Phys. Rev. 83, 776-784: Exact low-energy photon-photon scattering cross section sigma(gamma gamma -> gamma gamma) = (973 / (10125 pi)) alpha^4 w^6 / m_e^8.",
+      "Ejlli_PVLAS_2020": "Ejlli, Della Valle, Gastaldi, Messineo, Pengo, Ruoso, & Zavattini (2020), Phys. Rep. 871, 1-74 (arXiv:2005.12913): Final 25-year PVLAS vacuum magnetic birefringence limit at B_ext = 2.5 T: Delta n^(PVLAS) = (12 +/- 17) x 10^-23 (k_CM = (1.92 +/- 2.72) x 10^-23 T^-2), ~6.8x above QED Delta n^(QED)(2.5 T) = 2.484 x 10^-23 (k_CM = 3.974 x 10^-24 T^-2).",
+      "ATLAS_2017_2021_CMS_2019_LbL": "ATLAS Collaboration: Aaboud et al. (2017), Nature Phys. 13, 852 (70 +/- 24 +/- 17 nb, 4.4 sigma); Aad et al. (2021), JHEP 03 (2021) 243 (arXiv:2008.05355: 2.2 nb^-1 Pb+Pb at 5.02 TeV, sigma_fid = 120 +/- 17(stat) +/- 13(syst) +/- 4(lumi) nb = 120 +/- 21.8 nb vs QED 103 +/- 4 nb, +0.77 sigma); CMS Collaboration: Sirunyan et al. (2019), Phys. Lett. B 797, 134826 (arXiv:1810.04602: 120 +/- 46(stat) +/- 28(syst) +/- 12(theo) nb, 3.7 sigma).",
+      "Taverna_IXPE_2022_Magnetar": "Taverna et al. / IXPE Collaboration (2022), Science 378, 646-650 (arXiv:2205.08898): Polarized 2-8 keV X-rays from magnetar 4U 0142+61 (equatorial B ~ 1.3e14 G = 1.3e10 T ~ 2.95 B_cr) exhibiting a 90-degree polarization swing across 4-5 keV.",
+      "Abramowicz_LUXE_2021": "Abramowicz et al. / LUXE Collaboration (2021), Eur. Phys. J. ST 230, 2445-2560 (arXiv:2102.02032): LUXE CDR using 16.5 GeV European XFEL electrons + 40-350 TW optical laser (800 nm) probing chi_e ~ 1-3 (rest-frame field exceeding Schwinger E_cr)."
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+        "sha256": "582171f33555253f9bc74c8feec5d154df8fbb652d1ab6628b694177db9c1590",
+        "size_bytes": 22872,
+        "commitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+        "scriptCommitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+        "computedAt": "2026-12-30T17:42:15.014423+00:00"
+      },
+      {
+        "path": "quantum-metrology-and-alpha-recoil-bridge.witness.json",
+        "sha256": "9f79b11e84ea94f761535744b0ed8f3d2845854948de4ed8ed5f3a1107bd649c",
+        "size_bytes": 12636,
+        "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+        "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+        "computedAt": "2026-12-26T16:48:47.410624+00:00"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants) and merged QOU alpha witnesses",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

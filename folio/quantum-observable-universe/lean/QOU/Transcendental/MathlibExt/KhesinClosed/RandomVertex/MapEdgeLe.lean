@@ -48,13 +48,13 @@ lemma map_edge_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     _ ≤ C * volume Z := by
         refine (h π hπ ρ le_rfl Z).trans ?_
         rw [Measure.smul_apply, smul_eq_mul]
-        exact mul_le_mul_left' (Measure.restrict_apply_le _ _) _
+        exact mul_le_mul_right (Measure.restrict_apply_le _ _) _
     _ ≤ C * (ENNReal.ofReal ((1 - t) ^ 3)⁻¹ * (D * ν A)) := by
-        refine mul_le_mul_left' (le_trans ?_ (mul_le_mul_left' (h2 A hA) _)) _
+        refine mul_le_mul_right (le_trans ?_ (mul_le_mul_right (h2 A hA) _)) _
         rw [← volume_homothety (by linarith) z₁]
         exact measure_mono fun z hz => ⟨hz.1, nrm_segment_le hz.2 hz₁ ⟨ht.1, by linarith [ht.2]⟩⟩
     _ ≤ C * (ENNReal.ofReal 8 * (D * ν A)) := by
-        refine mul_le_mul_left' (mul_le_mul_right' (ENNReal.ofReal_le_ofReal ?_) _) _
+        refine mul_le_mul_right (mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _) _
         rw [show (8 : ℝ) = ((1 / 2 : ℝ) ^ 3)⁻¹ by norm_num]
         exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by norm_num) ht1 3)
     _ = _ := by ring

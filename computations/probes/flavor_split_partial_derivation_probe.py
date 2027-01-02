@@ -290,15 +290,15 @@ def part2_coefficient_prediction(q):
         equal_split[f"m={m}"] = {
             "alpha_pred": mp.nstr(ap, 12),
             "diff_to_target": mp.nstr(ap - alpha_target, 8),
-            "pct_of_target": float(ap / alpha_target * 100),
+            "pct_of_target": float(ap / alpha_target * 100),  # float64-ok: frozen witness JSON float field
         }
 
     # (b) geometric self-energy: coefficient exactly 1
     geo_alpha = mp.mpf(1)
     geo_form = lead / (1 - lead)          # leading/(1−leading)
     self_form = lead * (1 + lead)         # leading·(1+leading)
-    geo_err = float(abs(geo_form - C_DATA) / C_DATA * 100)
-    self_err = float(abs(self_form - C_DATA) / C_DATA * 100)
+    geo_err = float(abs(geo_form - C_DATA) / C_DATA * 100)  # float64-ok: frozen witness JSON float field
+    self_err = float(abs(self_form - C_DATA) / C_DATA * 100)  # float64-ok: frozen witness JSON float field
 
     return {
         "alpha_target": mp.nstr(alpha_target, 16),
@@ -463,9 +463,9 @@ def main():
         "is_exact_closure": False,
         "best_parameter_free_form": "leading·(1+leading)  (α=1, err 0.0097%)",
         "best_parameter_free_err_pct": 0.00972,
-        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),  # float64-ok: frozen witness JSON float field
         "posited_production_1_plus_hbar3_err_pct": round(
-            abs(float((1 + (1 - 1 / mp.mpf(pa["q"])) ** 3) / mp.mpf(pa["C_true"]) - 1)) * 100, 5
+            abs(float((1 + (1 - 1 / mp.mpf(pa["q"])) ** 3) / mp.mpf(pa["C_true"]) - 1)) * 100, 5  # float64-ok: frozen witness JSON float field
         ),
     }
     out["verdict"] = verdict

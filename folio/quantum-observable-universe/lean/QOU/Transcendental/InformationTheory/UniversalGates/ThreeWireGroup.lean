@@ -32,10 +32,9 @@ theorem full_three_wires {G : Set (RealGate ℝ)} (hG : ∀ g ∈ G, IsOrthogona
     cases g with
     | hadamard i =>
       obtain ⟨u, hu, hu'⟩ := exists_wire_mem hG hh i
-      convert hu using 1
-      refine Subtype.ext ?_
+      refine (congrArg (· ∈ circuitGroup hG 3) (Subtype.ext ?_)).mpr hu
       rw [hu']
-      ext1 v; funext x
+      ext1 v; refine PiLp.ext fun x => ?_
       refine Eq.trans ?_ (applyRealOp_wireKernel _ i _ x).symm
       rw [Fintype.sum_bool]
       change r * (v (Function.update x i false) +
@@ -47,10 +46,10 @@ theorem full_three_wires {G : Set (RealGate ℝ)} (hG : ∀ g ∈ G, IsOrthogona
           if x = 0 then a else if x = 1 then b else t := by
         intro x y h
         fin_cases x <;> fin_cases y <;> simp_all [ha.symm, hb.symm, hab.symm]
-      convert gateU'_mem hG ⟨toffoliGate, ht, ⟨_, hσ⟩⟩ using 1
-      refine Subtype.ext ?_
+      refine (congrArg (· ∈ circuitGroup hG 3) (Subtype.ext ?_)).mpr
+        (gateU'_mem hG ⟨toffoliGate, ht, ⟨_, hσ⟩⟩)
       refine Eq.trans ?_ (congrArg op (place_toffoli hσ)).symm
-      ext1 v; funext x
+      ext1 v; refine PiLp.ext fun x => ?_
       exact (applyRealOp_permKernel _ _ x).symm
   have hw : ∀ i j : BitVec 3, (fun x y => (if x = i ∧ y = j then (1 : ℝ) else 0) -
       if x = j ∧ y = i then 1 else 0) ∈ tangentKernels (circuitGroup hG 3) := by
@@ -61,7 +60,7 @@ theorem full_three_wires {G : Set (RealGate ℝ)} (hG : ∀ g ∈ G, IsOrthogona
     obtain ⟨g, hg, hgt⟩ := h t
     refine ⟨g, hle hg, le_of_eq_of_le ?_ hgt⟩
     congr 3
-    ext1 v; funext x
+    ext1 v; refine PiLp.ext fun x => ?_
     have hin : ∀ i : BitVec 3, inner ℝ (EuclideanSpace.basisFun (BitVec 3) ℝ i) v = v i := by
       intro i
       simp [EuclideanSpace.inner_single_left]
@@ -71,7 +70,7 @@ theorem full_three_wires {G : Set (RealGate ℝ)} (hG : ∀ g ∈ G, IsOrthogona
         EuclideanSpace.basisFun (BitVec 3) ℝ j x
     rw [hin, hin, op_apply]
     simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, ite_and]
-    by_cases h1 : x = i <;> by_cases h2 : x = j <;> simp [h1, h2, EuclideanSpace.single_apply]
+    by_cases h1 : x = i <;> by_cases h2 : x = j <;> simp [h1, h2, PiLp.single_apply]
   have hsum : κ = ∑ p : BitVec 3 × BitVec 3, (1 / 2 * κ p.1 p.2) •
       fun x y => (if x = p.1 ∧ y = p.2 then (1 : ℝ) else 0) -
         if x = p.2 ∧ y = p.1 then 1 else 0 := by

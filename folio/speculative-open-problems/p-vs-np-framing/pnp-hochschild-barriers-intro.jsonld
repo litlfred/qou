@@ -15,8 +15,8 @@
   "title": "Two-axis Hochschild separation, counting-to-decision barriers, and cost-model identifications",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
-    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders"
+    "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
+    "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders"
   ],
   "tags": [
     "P-vs-NP",

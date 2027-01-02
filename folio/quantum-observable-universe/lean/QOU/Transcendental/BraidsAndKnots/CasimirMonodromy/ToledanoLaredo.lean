@@ -30,6 +30,8 @@ namespace KZHolonomy
 open QOU.MathlibExt.Braid QOU.SchurWeyl.MatrixFock QuantumWeight QuantumWeight.QWt QOU.BraidsAndKnots.CasimirFlatness QOU.KZ.AssociatorLaws
 open GenericSolution PowerSeries
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 noncomputable instance : Invertible (Fintype.card (Fin (m + 1)) : ℂ) := invertibleOfNonzero (by rw [Fintype.card_fin]; exact Nat.cast_ne_zero.2 m.succ_ne_zero)

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-jet-tower-uniform-delta-max",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jet-tower-uniform-delta-max",
+  "kind": "proposition",
+  "title": "The binding contribution of a level decays geometrically",
+  "uses": [
+    "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-jet-tower-uniform-delta-max"
+  ],
+  "tags": [
+    "tier:S",
+    "jet-tower",
+    "uniform-bound",
+    "convergence"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Li2qLinearBound.abs_levelBinding_Li2q_le",
+  "text": "jet-tower-uniform-delta-max.md",
+  "leanSource": "jet-tower-uniform-delta-max.lean",
+  "provenance": "authored"
+}

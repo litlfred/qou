@@ -62,11 +62,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route41_ladder_rank_probe.py",
-  "scriptHash": "9a8c3cdab35b",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "357651a31afd",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-16T01:00:51.111811+00:00",
+  "computedAt": "2027-01-02T13:59:53.073527+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

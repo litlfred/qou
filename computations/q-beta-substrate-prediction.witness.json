@@ -1,13 +1,13 @@
 {
   "engine": "q_beta_substrate_prediction.py",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:44:13.455622+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 4,
+  "computedAt": "2027-01-02T15:00:39.493353+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
+  "durationMs": 5,
   "computation": "q-beta-substrate-prediction",
   "scriptFile": "q_beta_substrate_prediction.py",
   "scriptHash": "82379393a2c9",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "144e4cec9a12b22a61a9a1e01bd9e916cf656f38",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

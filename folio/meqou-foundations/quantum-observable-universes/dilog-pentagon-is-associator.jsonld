@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-dilog-pentagon-is-associator",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dilog-pentagon-is-associator",
+  "kind": "remark",
+  "title": "Reading: the pentagon coherence descends to the $q$-dilogarithm five-term relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-dilogarithm",
+    "papers/meqou-foundations/blocks/prop-q-dilogarithm-exists"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-dilogarithm",
+  "cites": [
+    "references/faddeev_kashaev1994",
+    "references/1172-4",
+    "references/mcphail-snyder-reshetikhin2025"
+  ],
+  "tags": [
+    "dilogarithm",
+    "pentagon-identity",
+    "associator",
+    "monoidal",
+    "reading"
+  ],
+  "text": "dilog-pentagon-is-associator.md",
+  "provenance": "authored"
+}

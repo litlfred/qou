@@ -80,11 +80,11 @@ theorem exists_local [SigmaCompactSpace M] (hG : IsTopologicalGroup G) {S : (M �
     exact c2.preimage_mem_nhds (by simpa using hN₁)
   obtain ⟨δ, hδ, hunif⟩ := Metric.eventually_nhds_iff_ball.1 hunif
   -- the smooth approximation
-  obtain ⟨f, hf⟩ := exists_smooth_forall_mem_convex_of_local_const (I := IM) (F := E)
+  obtain ⟨f, hf⟩ := exists_contMDiffMap_forall_mem_convex_of_local_const (n := (⊤ : ℕ∞)) (I := IM) (F := E)
     (t := fun y => {v | y ∈ tsupport b → v ∈ Metric.ball (h y) δ})
     (fun y => by
       by_cases hy : y ∈ tsupport b
-      · simpa [hy] using convex_ball (h y) δ
+      · simp only [hy, forall_const]; exact convex_ball (h y) δ
       · simpa [hy] using convex_univ)
     (fun y => by
       by_cases hy : y ∈ tsupport b

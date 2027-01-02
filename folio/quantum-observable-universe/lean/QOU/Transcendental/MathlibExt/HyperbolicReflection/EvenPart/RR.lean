@@ -21,6 +21,6 @@ noncomputable abbrev IsWallSystem.r (i : B) (z : ℍ) : ℍ := refl (n i) (h.sel
 
 /-- A reflection is an involution. -/
 theorem IsWallSystem.r_r (i : B) (z : ℍ) : h.r i (h.r i z) = z := by
-  rw [IsWallSystem.r, IsWallSystem.r, ← MulAction.mul_smul, refl_mul_self, one_smul]
+  rw [IsWallSystem.r, IsWallSystem.r, ← mul_smul, refl_mul_self, one_smul]
 
 end MathlibExt.UpperHalfPlaneWall

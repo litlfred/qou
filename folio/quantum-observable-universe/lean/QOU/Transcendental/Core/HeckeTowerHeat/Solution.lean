@@ -38,7 +38,7 @@ theorem heat_solution (μ : ι → ℝ) (e : ι → B) (ho : ∀ i j, e i * e j 
         ((exp (-(t * μ i)) * -(1 * μ i)) • (e i * u₀)) t := fun i _ =>
       (((hasDerivAt_id t).mul_const (μ i)).neg.exp).smul_const _
     have s := HasDerivAt.fun_sum d
-    convert s using 1
+    refine s.congr_deriv (Eq.symm ?_)
     rw [heat, mul_sum, ← sum_neg_distrib]
     refine sum_congr rfl fun i _ => ?_
     rw [mul_smul_comm, ← mul_assoc, blockOp_mul_idem μ e ho, smul_mul_assoc, smul_smul, ← neg_smul]

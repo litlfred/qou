@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bouchiat-iliopoulos-meyer1972",
+  "type": "article-journal",
+  "title": "An anomaly-free version of Weinberg's model",
+  "author": [
+    {
+      "family": "Bouchiat",
+      "given": "Claude"
+    },
+    {
+      "family": "Iliopoulos",
+      "given": "John"
+    },
+    {
+      "family": "Meyer",
+      "given": "Philippe"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "volume": "38",
+  "page": "519-523",
+  "DOI": "10.1016/0370-2693(72)90532-1",
+  "URL": "https://doi.org/10.1016/0370-2693(72)90532-1",
+  "note": "Authors, volume, pages, year and DOI checked against the INSPIRE-HEP record 74888, 2026-12-29."
+}

@@ -114,7 +114,7 @@ theorem proposition_2_10_field (hR : IsField R) (hne : Nontrivial (D.Cell l ⧸ 
     (∀ M : Submodule Aᵐᵒᵖ (D.Cell l), M ≠ ⊤ →
       Function.Bijective fun r : R => (r • M.mkQ : D.Cell l →ₗ[Aᵐᵒᵖ] D.Cell l ⧸ M)) := by
   have hne' : D.radMod l ⊥ ≠ ⊤ := fun htop => by
-    haveI := Submodule.subsingleton_quotient_iff_eq_top.2 htop
+    haveI := Submodule.Quotient.subsingleton_iff.2 htop
     exact not_subsingleton _ this
   obtain ⟨x, y, hxy⟩ := D.radMod_ne_top_iff.1 hne'
   obtain ⟨r, hr⟩ := hR.mul_inv_cancel hxy
@@ -201,10 +201,10 @@ theorem corollary_2_11_field (hR : IsField R) (hne : Nontrivial (D.Cell l ⧸ D.
     letI := hR.toField
     exact Ideal.bot_isMaximal
   have h1 : D.radMod l ⊥ ≠ ⊤ := fun h => by
-    haveI := Submodule.subsingleton_quotient_iff_eq_top.2 h
+    haveI := Submodule.Quotient.subsingleton_iff.2 h
     exact not_subsingleton _ this
   have h2 : D.radMod m ⊥ ≠ ⊤ := fun h => by
-    haveI := Submodule.subsingleton_quotient_iff_eq_top.2 h
+    haveI := Submodule.Quotient.subsingleton_iff.2 h
     haveI := e.toEquiv.subsingleton
     exact not_subsingleton _ this
   exact (D.corollary_2_11 hmax hmax h1 h2 e).1

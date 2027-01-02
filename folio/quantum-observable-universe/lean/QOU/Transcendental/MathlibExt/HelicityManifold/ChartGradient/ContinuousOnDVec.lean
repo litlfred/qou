@@ -36,6 +36,7 @@ lemma continuousOn_dVec {α : OneForm I M} (hα : SmoothOne α) (x₀ : M) :
       rw [hT] at hut ⊢
       filter_upwards [ho.mem_nhds hut.1] with w hw
       exact propext ⟨fun h => h.2, fun h => ⟨hw, h⟩⟩
+    beta_reduce
     rw [fderivWithin_congr_set h2]
   refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.2 fun i => ?_)
   fin_cases i

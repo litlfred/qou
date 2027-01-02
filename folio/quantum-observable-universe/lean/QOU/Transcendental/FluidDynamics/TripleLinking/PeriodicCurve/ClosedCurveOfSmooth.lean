@@ -22,6 +22,6 @@ namespace QOU.TripleLinking
 lemma closedCurve_of_smooth {X : ℝ → S3} (h : ContDiff ℝ 1 fun s => (X s).v) (p : ∀ s, X (s + 1) = X s) : S3.ClosedCurve 1 X := by
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1) (h.continuous_deriv le_rfl).continuousOn
   exact ⟨zero_le_one, h.continuous.continuousOn, by simpa using p 0, ∅, countable_empty, B, fun t ht =>
-    ⟨h.differentiable le_rfl t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
+    ⟨h.differentiable one_ne_zero t, hB t (Ioo_subset_Icc_self ht.1)⟩⟩
 
 end QOU.TripleLinking

@@ -66,7 +66,7 @@ theorem exists_overlapCharge_le (h3 : finrank ℂ V = 3) :
     obtain ⟨x, hx⟩ := hsite l.1
     have h1 : ∀ k : Fin 3, (starRingEnd ℂ) (toC (phase k x l.2)) * toC (phase k x l.2) = 1 :=
       fun k => by rw [← toC_conj, ← toC_mul, (hz x l.2).1 k, h1C]
-    refine ⟨⟨⟨D fun k => toC (phase k x l.2), unitary.mem_iff.2 ⟨?_, ?_⟩⟩, hdet _ ?_⟩, x, hx, rfl⟩
+    refine ⟨⟨⟨D fun k => toC (phase k x l.2), Unitary.mem_iff.2 ⟨?_, ?_⟩⟩, hdet _ ?_⟩, x, hx, rfl⟩
     · rw [ContinuousLinearMap.star_eq_adjoint, hadj]; exact hmul _ _ h1
     · rw [ContinuousLinearMap.star_eq_adjoint, hadj]
       exact hmul _ _ fun k => (mul_comm _ _).trans (h1 k)

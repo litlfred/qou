@@ -85,8 +85,7 @@ include hx in
 theorem Geom.degGerm_const {τ : C(Δ (m + 1), Y)}
     (hτ : ∀ j : Fin (m + 2), x ∉ g.hull (vts τ ∘ j.succAbove)) :
     g.degGerm (k := k) l n₀ (sg k τ) = ((fun _ => g.dg (vts τ) x • n₀ : Y → N) : Germ l N) := by
-  rw [Geom.degGerm_single]
-  refine Germ.coe_eq.2 ?_
+  refine (Geom.degGerm_single _ _).trans (Germ.coe_eq.2 ?_)
   by_cases hD : g.ω (g.L ∘ vts τ) = 0
   · exact Eventually.of_forall fun y => by simp [Geom.dg, deg_of_apply_eq_zero hD]
   · filter_upwards [hx _ (Geom.isOpen_dg hD (g.dg (vts τ) x)) ⟨hτ, rfl⟩] with y hy

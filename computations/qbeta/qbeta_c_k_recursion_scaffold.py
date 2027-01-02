@@ -160,7 +160,7 @@ def main() -> int:
         "toy1_geometric_unit_kernel_all_c_k_eq_neg_one",
         computed=max(abs(v - mp.mpf(-1)) for v in seq1),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=("Toy 1: depth-1 geometric kernel g = 1, seed c_2 = -1. "
                 "Recursion produces c_k = -1 for all k. Validates the "
                 "applyRecursion machinery and confirms the 'even rungs "
@@ -175,7 +175,7 @@ def main() -> int:
         "toy2_depth2_c_4_matches_fit",
         computed=c4_residue,
         expected=0.0,
-        tolerance=1e-3,
+        tolerance="0.001",
         source=(f"Toy 2: depth-2 kernel (a=0.5, b={mp.nstr(b, 10)}) "
                 "constructed by inverting the c_4 fit value -0.97157 "
                 "from qbeta-1ppq-achieved. Validates that the depth-2 "
@@ -218,7 +218,10 @@ def main() -> int:
     print("  • Categorical Q_β kernel: open, requires symbolic α(q).")
     print()
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "validates CKRecursion engine against proton-anchored c_4 extraction from qbeta-1ppq-achieved",
+    })
     print("  Witness: qbeta-c-k-recursion-scaffold.witness.json")
     return 0
 

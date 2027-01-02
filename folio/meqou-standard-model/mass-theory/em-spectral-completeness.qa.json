@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "408eeef07c4b",
+          "ts": "551631a1edb8",
+          "lean": "0a3fc3d34225",
+          "proof_md": "c0ebea6ba6bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T01:53:49.000Z",
+        "reviewed_sha": "b4fed3494530f9b0be915a7313a44943a94eca81",
+        "evidence": "PASS. QOU.Archimedean.EmSpectral.em_spectral_completeness_hecke has the hypotheses of the page: an integral domain with q and [2]_q units, E free on 1 and the braiding, a unit u with the Hecke relation for c = u times the braiding. It proves items 1 and 3, the corners of item 2, and item 4 for any linear form with value [2]_q^2 on the identity. Not in Lean, argued on the page: the splitting of A @ A and End(V±) = R in item 2; that the categorical trace is such a form; the eigenvalues of the braiding itself, which follow by dividing by u. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2027-01-02T01:53:49.000Z"
+}

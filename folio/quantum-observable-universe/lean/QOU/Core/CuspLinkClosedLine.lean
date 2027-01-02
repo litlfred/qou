@@ -165,18 +165,18 @@ theorem exists_isSimpleCurve (T : IsTiledLink G pair c₀ W g₀) {t : SL2C} (ht
       exact absurd (L.J_injective T h5) hk.ne
   constructor
   · intro i hi
-    dsimp only
+    try dsimp only
     rw [hlt i hi]
     exact ⟨nn i _ le_rfl (L.lt i).le, (L.entry i).zero, (L.entry i).pos⟩
   · intro i hi
-    dsimp only
+    try dsimp only
     rw [hlt i hi]
     exact ⟨nn i _ (L.lt i).le le_rfl, L.out_zero i, L.out_pos i⟩
   · intro i hi a
-    dsimp only
+    try dsimp only
     rw [hlt i hi, L.hJ]
     exact T.coord_cross (L.kout_ne i) (L.out_zero i) a
-  · dsimp only
+  · try dsimp only
     rw [htN, hJN, lw_smul T ht hs]
   · intro i hi k hk hik h1 h2
     rw [hlt i hi, hlt k hk] at h1 h2

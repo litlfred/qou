@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.PSeries
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Polynomial.Roots

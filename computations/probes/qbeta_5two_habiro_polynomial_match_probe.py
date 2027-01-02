@@ -310,7 +310,7 @@ def main() -> int:
                             "q = a², equals GGMW eq (161) H_n^{5₂}(q) "
                             "term-by-term as integer Laurent polynomials")
     wb.add_assertion("comparison_completed",
-                     computed=float(len(rows)), expected=float(N_MAX + 1),
+                     computed=len(rows) * 1.0, expected=(N_MAX + 1) * 1.0,
                      tolerance=0.5,
                      source="every level 0..N_MAX compared and classified")
     ok = all(a.passed for a in wb.assertions)
@@ -341,7 +341,13 @@ def main() -> int:
                    f"{n_exact}/{len(rows)} exact Laurent ratios, {n_mono} "
                    f"monomial. Check normalization/convention first."))
                  + " auditOnly.") if ok else "A gate failed — inspect.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact integer-Laurent polynomial comparison of Masbaum C52(n) "
+            "against GGMW eq (161) H_n^{5_2}(q); never evaluates a numerical q0"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-habiro-polynomial-match.witness.json")

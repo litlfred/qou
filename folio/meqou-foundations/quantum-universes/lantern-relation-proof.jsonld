@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-lantern-relation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lantern-relation",
+  "kind": "proof",
+  "title": "Proof of the lantern relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-lantern-relation"
+  ],
+  "text": "lantern-relation-proof.md",
+  "provenance": "authored"
+}

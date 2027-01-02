@@ -5,12 +5,12 @@
   "tier": "error propagation on committed values (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-23T06:51:25.584171+00:00",
-  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "computedAt": "2027-01-02T14:12:09.497343+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_h1_significance_against_cal3_band.py",
-  "scriptHash": "ccce2dfa77a8",
+  "scriptHash": "fa43a3e2ea0f",
   "assertions": [
     {
       "name": "sigma_c3_derived_matches_live_helper",
@@ -99,9 +99,9 @@
     "scope": "Scope-(a). Does NOT refute (H1); no invariant is named forbidding a 4_1-volume ingredient in c_3's bar-even part. What it shows is that the EVIDENCE cited for (H1) does not discriminate at present resolution, and that a bare percentage overstates it by omitting the error bar.",
     "sites_to_rescope": [
       "docs/coordination/ck-dk-canonical-registry.md (the surviving-fact line)",
-      "folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md (same phrasing)"
+      "folio/meqou-standard-model/mass-theory/rem-qstar-decay-sector-q0.md (same phrasing)"
     ]
   },
-  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "durationMs": 0
 }

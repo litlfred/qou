@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T19:15:45.861782+00:00",
-  "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
+  "computedAt": "2027-01-02T15:00:06.508132+00:00",
+  "commitSha": "2b51b1ad15ec8db9b77c6a04f902590551c86129",
   "assertions": [
     {
       "name": "discipline_gate_per_block_reproduces_production",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "vol-density-per-block-wiring",
   "scriptFile": "vol_density_per_block_wiring.py",
-  "scriptHash": "d58b5cbd0319",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "62ccbdd43f89",
+  "scriptCommitSha": "2b51b1ad15ec8db9b77c6a04f902590551c86129",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -20,7 +20,7 @@ variable {C c e K M R δ w t : ℝ} {a : ℝ → ℝ}
 variable {S S' : ℝ → ℂ} {ω : ℂ}
 
 theorem Airy.re1 (A : Airy S S' ω) (x : ℝ) : HasDerivAt (fun x => (S' x).re) (-x * (S x).re) x := by
-  simpa using (reCLM.hasFDerivAt.comp_hasDerivAt x (A.d1 x))
+  simpa [Function.comp_def] using (reCLM.hasFDerivAt.comp_hasDerivAt x (A.d1 x))
 
 end
 

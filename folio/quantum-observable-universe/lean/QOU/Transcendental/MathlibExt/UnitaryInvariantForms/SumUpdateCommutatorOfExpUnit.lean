@@ -20,8 +20,9 @@ theorem sum_update_commutator_of_expUnit {α : Herm A [⋀^Fin n]→L[ℝ] F} {x
     (v : Fin n → Herm A)
     (hα : ∀ t, α (fun i => sandwich (expUnit x t : A) (star (expUnit x t : A)) (v i)) = α v) :
     ∑ i, α (Function.update v i (proj A (x * v i - v i * x))) = 0 := by
-  have hs (t : ℝ) : star (expUnit x t : A) = NormedSpace.exp ℝ (t • -x) := by
-    change star (NormedSpace.exp ℝ (t • x)) = _
+  let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℝ A
+  have hs (t : ℝ) : star (expUnit x t : A) = NormedSpace.exp (t • -x) := by
+    change star (NormedSpace.exp (t • x)) = _
     rw [NormedSpace.star_exp, star_smul, star_trivial, hx]
   have h₁ (i : Fin n) : HasDerivAt
       (fun t => sandwich (expUnit x t : A) (star (expUnit x t : A)) (v i))
@@ -47,7 +48,7 @@ theorem sum_update_commutator_of_expUnit {α : Herm A [⋀^Fin n]→L[ℝ] F} {x
   have h₅ : (fun i => sandwich (expUnit x 0 : A) (star (expUnit x 0 : A)) (v i)) = v := by
     funext i
     rw [hs, zero_smul, NormedSpace.exp_zero, show (expUnit x 0 : A) = 1 from by
-      change NormedSpace.exp ℝ ((0 : ℝ) • x) = 1
+      change NormedSpace.exp ((0 : ℝ) • x) = 1
       rw [zero_smul, NormedSpace.exp_zero]]
     exact (congrArg (fun a => sandwich (1 : A) a (v i)) (star_one A).symm).trans
       (sandwich_one_one (v i))

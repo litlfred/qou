@@ -36,10 +36,16 @@ L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -84,7 +90,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _fact(sum(l)) // d
 
 
 def C2(l):
@@ -110,7 +116,7 @@ def main() -> int:
     mom_ok = True
     for n in range(4, 9):
         Ck2 = n * (n - 1) // 2
-        fact = math.factorial(n)
+        fact = _fact(n)
         m2 = Fr(0)
         var = Fr(0)
         for l in partitions_of(n):
@@ -128,7 +134,7 @@ def main() -> int:
     recon_ok = True
     for n in range(4, 11):
         Ck2 = n * (n - 1) // 2
-        fact = math.factorial(n)
+        fact = _fact(n)
         # Exact rational hook-count covariances ν_h = Cov(N_h, ω₃)
         nu_h: dict[int, Fr] = {}
         for l in partitions_of(n):
@@ -138,14 +144,14 @@ def main() -> int:
         # Exact Frullani convergence condition: Σ_h ν_h = n · E[ω₃] == 0
         frullani_zero = sum(nu_h.values(), Fr(0)) == 0
         # Exact Frullani closed form: ∫_0^∞ (1/s) Σ_h ν_h e^{-s h} ds = −Σ_h ν_h ln h
-        integ = float(-sum((mpf(v.numerator) / mpf(v.denominator)) * log(mpf(h))
-                           for h, v in nu_h.items()))
-        direct = sum((dim(l) ** 2 / fact) * math.log(dim(l)) * (C2(l) - Ck2)
+        integ = -sum((mpf(v.numerator) / mpf(v.denominator)) * log(mpf(h))
+                     for h, v in nu_h.items())
+        direct = sum((mpf(dim(l) ** 2) / mpf(fact)) * log(mpf(dim(l))) * mpf(C2(l) - Ck2)
                      for l in partitions_of(n))
-        ok = frullani_zero and abs(integ - direct) < 1e-12
+        ok = frullani_zero and abs(integ - direct) < mpf("1e-12")
         recon_ok &= ok
         if n <= 7:
-            print(f"     n={n}: ∫ = {integ:+.5f}  vs Cov(ln f,ω₃) = {direct:+.5f}  ({ok})")
+            print(f"     n={n}: ∫ = {mp.nstr(integ, 6)}  vs Cov(ln f,ω₃) = {mp.nstr(direct, 6)}  ({ok})")
     print(f"   integral reconstructs Cov(ln f,ω₃) all n≤10: {recon_ok}")
 
     # REDUCTION: Cov(H_s, ω₃) ≤ 0 strictly on interior, fine grid.
@@ -153,7 +159,7 @@ def main() -> int:
     sign_ok = True
     for n in range(4, NMAX_SIGN + 1):
         Ck2 = n * (n - 1) // 2
-        fact = math.factorial(n)
+        fact = _fact(n)
         nu_h: dict[int, Fr] = {}
         for l in partitions_of(n):
             wt = Fr(dim(l) ** 2, fact) * (C2(l) - Ck2)
@@ -163,11 +169,11 @@ def main() -> int:
                     for h, v in nu_h.items() if v != 0]
         vals = [sum(wv * exp(-(mpf(x) / 40) * hv) for hv, wv in nu_items)
                 for x in range(1, 600)]
-        mx = float(max(vals))
-        ok = mx < 0
+        mx = max(vals)
+        ok = bool(mx < 0)
         sign_ok &= ok
         if n <= 7 or n == NMAX_SIGN:
-            print(f"     n={n}: max_s Cov(H_s,ω₃) = {mx:+.2e}  (strictly<0: {ok})")
+            print(f"     n={n}: max_s Cov(H_s,ω₃) = {mp.nstr(mx, 3)}  (strictly<0: {ok})")
     print(f"   Cov(H_s,ω₃)<0 on interior all n≤{NMAX_SIGN}: {sign_ok}")
 
     ok = id_ok and mom_ok and recon_ok and sign_ok
@@ -203,7 +209,14 @@ def main() -> int:
             source=("A2 (Cov(ln f,ω₃)≤0) reduced to Cov(H_s,ω₃)≤0 ∀s>0 via the hook identity "
                     "Σh²=Σc²+n² and Frullani; integral rep verified n≤10, the reduced sign verified "
                     "strictly<0 on the interior n≤13. Sharpening, not a proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact S_n Plancherel hook-stratification and Frullani log-covariance reduction; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-17 (Section 0.3 Chapter overview conditional two-loop Bring-Schwinger fine-structure fixed-point equation and four-term evaluation at proton-pinned local ambient patch q_0 in chapter-overview.md, 2 segments). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 46,
    "segment": "S01",
    "locale": "es",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 57,
    "segment": "S02",
    "locale": "es",

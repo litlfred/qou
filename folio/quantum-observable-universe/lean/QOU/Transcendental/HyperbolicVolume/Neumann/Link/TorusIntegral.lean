@@ -56,7 +56,7 @@ theorem exists_torus_integral {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd
   have hM : ∀ {z : ℝ → ℂ} {p q s : ℝ}, HasDerivAt (fun s => (z s).re) p s → HasDerivAt (fun s => (z s).im) q s →
       HasDerivAt (fun s => M (z s)) ((deriv ψ (z s).re * (1 - (z s).re ^ 2) - 2 * (z s).re * ψ (z s).re) * p * (z s).im +
         ψ (z s).re * (1 - (z s).re ^ 2) * q) s := fun {z p q s} h1 h2 => by
-    have h3 : HasDerivAt (fun s => ψ (z s).re) (deriv ψ (z s).re * p) s := ((hψ.differentiable le_rfl _).hasDerivAt.comp s h1)
+    have h3 : HasDerivAt (fun s => ψ (z s).re) (deriv ψ (z s).re * p) s := ((hψ.differentiable one_ne_zero _).hasDerivAt.comp s h1)
     refine ((h3.mul ((h1.fun_pow 2).const_sub 1)).mul h2).congr_deriv ?_
     simp only [Pi.mul_apply]; push_cast; ring
   have hMneg : ∀ z, M (-z) = M z := fun z => by simp only [M, Complex.neg_re, Complex.neg_im, hodd]; ring
@@ -127,7 +127,8 @@ theorem exists_torus_integral {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd
     rw [hin, ← hη x]
     linear_combination 2 * Real.pi * η x * hn x
   simp only [h1]
-  rw [intervalIntegral.integral_sub ((continuous_const.mul hηc).intervalIntegrable _ _) ((continuous_const.mul hI₀c).intervalIntegrable _ _),
+  rw [intervalIntegral.integral_sub (f := fun x => 2 * Real.pi * η x) (g := fun x => 2 * I₀ x)
+      ((continuous_const.mul hηc).intervalIntegrable _ _) ((continuous_const.mul hI₀c).intervalIntegrable _ _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hI₀, hm]
   ring
 

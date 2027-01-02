@@ -33,6 +33,6 @@ theorem cocycleScalar_mero {τ : ℂ} (h : τ ∈ slitPlane) {p : Param n} (hp :
   have h1 : ∀ x, MeromorphicAt (fun y => nodeWeight (b τ p) 0 / poleResidue y (shiftA (dualParam τ p)) (shiftB τ (dualParam τ p)) τ 0 * stateIntegral (integralPoint y (dualParam τ p) τ)) x := fun x =>
     ((MeromorphicAt.const _ x).div (an_poleResidue_z _ _ (slitPlane_ne_zero h) x 0).meromorphicAt).mul (stateIntegral_mero (x := (x, shiftA (dualParam τ p), shiftB τ (dualParam τ p))) h (RegularStrip.abok (z := x) hp.dual))
   have h2 := mero_shift (x := x) (c := ∑ i, (shiftA p i - shiftB τ p i) + (n + 1) * (1 + τ)) one_ne_zero (h1 _)
-  simpa only [div_one, ← add_assoc] using h2
+  simpa only [div_one, ← add_assoc] using! h2
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

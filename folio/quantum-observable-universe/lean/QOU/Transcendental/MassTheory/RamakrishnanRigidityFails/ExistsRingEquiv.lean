@@ -45,8 +45,8 @@ theorem exists_ringEquiv_ofReal_eq_fiveTwoShape {r : ℝ}
   have hb : aeval fiveTwoShape fiveTwoCubic = 0 := by
     rw [aeval_fiveTwoCubic]; exact fiveTwoShape_cubic
   let R := AdjoinRoot fiveTwoCubic
-  let f : R →+* ℂ := (AdjoinRoot.liftHom fiveTwoCubic (r : ℂ) ha).toRingHom
-  let g : R →+* ℂ := (AdjoinRoot.liftHom fiveTwoCubic fiveTwoShape hb).toRingHom
+  let f : R →+* ℂ := AdjoinRoot.lift (algebraMap _ ℂ) (r : ℂ) (by rwa [aeval_def] at ha)
+  let g : R →+* ℂ := AdjoinRoot.lift (algebraMap _ ℂ) fiveTwoShape (by rwa [aeval_def] at hb)
   letI : Algebra R ℂ := f.toAlgebra
   letI : Algebra R ComplexCopy := (show R →+* ℂ from g).toAlgebra
   haveI : FaithfulSMul R ℂ :=
@@ -77,8 +77,8 @@ theorem exists_ringEquiv_ofReal_eq_fiveTwoShape {r : ℝ}
     congr 1
     exact E.commutes x
   refine ⟨σ, ?_⟩
-  have hf : f (AdjoinRoot.root fiveTwoCubic) = (r : ℂ) := AdjoinRoot.liftHom_root fiveTwoCubic ha
-  have hg : g (AdjoinRoot.root fiveTwoCubic) = fiveTwoShape := AdjoinRoot.liftHom_root fiveTwoCubic hb
+  have hf : f (AdjoinRoot.root fiveTwoCubic) = (r : ℂ) := AdjoinRoot.lift_root _
+  have hg : g (AdjoinRoot.root fiveTwoCubic) = fiveTwoShape := AdjoinRoot.lift_root _
   have := hσ (AdjoinRoot.root fiveTwoCubic)
   rw [hf, hg] at this
   exact this

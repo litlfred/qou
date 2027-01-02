@@ -32,7 +32,7 @@ open QOU.BraidKnot.Keystone
 /-- **`contentSum λ = n(λ') − n(λ)`** (the conjugate/`n`-statistic form of the content sum), for a
 weakly-decreasing partition `λ`. The content of a cell `(i,j)` is `j − i`; summing the `j`-part by
 columns gives `n(λ') = nLambda (conj λ)` and the `i`-part by rows gives `n(λ) = nLambda λ`. -/
-theorem contentSum_eq_nLambda_conj_sub (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem contentSum_eq_nLambda_conj_sub (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     contentSum l = (nLambda (conj l) : ℤ) - (nLambda l : ℤ) := by
   -- row part: Σ_{cells} i = n(λ)
   have hrow : (∑ i ∈ Finset.range l.length,
@@ -90,7 +90,7 @@ theorem colSum_headD_eq_nLambda_conj (l : List ℕ) :
 `colLen`-hook), cell by cell (`IdentityI.hookLength_eq` + the arm/leg `≥ 1` bounds from
 `colLen_duality`, and the `colLen` bridge). Bridges the `Partition.hookLength` encoding (used by
 `hookProd`/`schurElement`) to the register in which the hook-sum identity is proved. -/
-theorem partitionHookSum_eq_hookSum (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem partitionHookSum_eq_hookSum (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     (∑ i ∈ Finset.range l.length, ∑ j ∈ Finset.range (l.getD i 0),
         Partition.hookLength l i j) = QOU.HookSumComplete.hookSum l := by
   rw [QOU.HookSumComplete.hookSum]
@@ -107,7 +107,7 @@ encoding used by `hookProd`/`schurElement` — the exponent identity the telesco
 bridge `hconv` turns on (audit `docs/audits/2026-08-29-normalizedsum-closes-via-telescope.md`).
 Combines `contentSum_eq_nLambda_conj_sub` (`κ = n(λ') − n(λ)`) with the hook-sum identity
 `Σ_x h_x = n(λ') + n(λ) + |λ|` (`HookSumComplete.hookSum_eq`). -/
-theorem contentSum_eq_hookSum_sub (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem contentSum_eq_hookSum_sub (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     contentSum l
       = ((∑ i ∈ Finset.range l.length, ∑ j ∈ Finset.range (l.getD i 0),
           Partition.hookLength l i j : ℕ) : ℤ) - (l.sum : ℤ) - 2 * (nLambda l : ℤ) := by

@@ -116,13 +116,13 @@ theorem both_close_iff (d r a : R) (h6 : IsUnit (6 : R)) (hr : IsUnit (r + 1)) :
     have hmul : (1 - 3 * ((r - 1) * Ring.inverse (3 * (r + 1)))) * ((r + 1) * Ring.inverse 2) = 1 := by
       rw [Ring.mul_inverse_rev]
       linear_combination e2 - (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 - (r - 1) * Ring.inverse (2 : R) * ev
-    refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), isUnit_of_mul_eq_one _ _ hmul, ?_, ?_⟩
+    refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), IsUnit.of_mul_eq_one _ hmul, ?_, ?_⟩
     · unfold ratioOf
       rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hmul, Ring.mul_inverse_rev]
       linear_combination r * e2 + (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 + (r - 1) * Ring.inverse (2 : R) * ev
     · unfold gA; rw [ha]; ring
 
-/-- **Conjecture (open, no instance).** The magnetic and axial channels read one
+/-- **A choice of the model (no instance).** The magnetic and axial channels read one
 spin-isospin matrix element: the isovector parts of both are the `(adjoint, adjoint)`
 components of `q`-tensor operators with one reduced element `G`, the spin-up proton element.
 By `QOU.StandardModel.NucleonQTensorElement.neutron_up_eq` the spin-up neutron element of
@@ -204,7 +204,7 @@ section LargeNcBand
 
 variable (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Conjecture (open, no instance).** The two spin-isospin elements used in the corpus,
+/-- **A choice of the model (no instance).** The two spin-isospin elements used in the corpus,
 `G_mag` (the magnetic row) and `G_ax` (the axial row), agree within the large-`N_c`
 relative correction `ε = 1/N_c²` (Dashen–Jenkins–Manohar, hep-ph/9405431): the ratio of
 isovector moments to axial couplings is `N_c`-exact only up to `O(1/N_c²)`. This is weaker

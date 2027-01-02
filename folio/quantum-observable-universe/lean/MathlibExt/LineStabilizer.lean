@@ -235,7 +235,7 @@ theorem inr_bijective [ManyUnits R] [DecidableEq R] [DecidableEq (E' →ₗ[R] (
   obtain ⟨a, ha⟩ := ManyUnits.exists_units R (q + 1)
   let V := E' →ₗ[R] (Fin n → R)
   let f (i : Fin (q + 1)) : Multiplicative V →* Multiplicative V :=
-    AddMonoidHom.toMultiplicative (DistribMulAction.toAddMonoidHom V (a i))
+    AddMonoidHom.toMultiplicative (DistribSMul.toAddMonoidHom V (a i))
   let l (ε : Fin (q + 1) → Bool) : (Fin n → Rˣ) × GL R E' :=
     if h : ∃ i, ε i = true then (fun _ => (ha ε h).unit, 1) else 1
   have hl (ε) (h : ∃ i, ε i = true) : l ε = (fun _ => (ha ε h).unit, 1) := dif_pos h

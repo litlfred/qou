@@ -9,6 +9,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
 /-!
 # Tier-1 SM Wall 5: `B_3` Garside-Conjugation Amphichirality of `(σ₀ σ₁⁻¹)^k` & Tree-Level Strong-CP Vanishing (`θ_QCD^tree = 0`)
 
@@ -1177,15 +1178,15 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => ocneanuTrace2Cleared q qi ((h3BraidPresentation (q - qi)).gluonUnit ^ m).val)
       (fun m => (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb, H3Elem.one]
       linear_combination 2 * hq
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hg1]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination (q * qi + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hg2]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination
@@ -1204,15 +1205,15 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => ocneanuTrace2Cleared q qi ((h3BraidPresentation (q - qi)).gluonUnitInv ^ m).val)
       (fun m => (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb, H3Elem.one]
       linear_combination 2 * hq
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hgi1]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination (q * qi + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hgi2]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination
@@ -1233,16 +1234,16 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => (q ^ 2 + 1 + qi ^ 2) ^ 2 -
         (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * hookChebQuot (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot, H3Elem.one]
       ring
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hg1]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
         (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + q ^ 2 - q * qi + qi ^ 2 + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hg2]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
@@ -1265,16 +1266,16 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => (q ^ 2 + 1 + qi ^ 2) ^ 2 -
         (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * hookChebQuot (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot, H3Elem.one]
       ring
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hgi1]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
         (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + q ^ 2 - q * qi + qi ^ 2 + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hgi2]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination

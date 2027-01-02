@@ -1,0 +1,60 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/s5-twisted-bilinear-form-lengths",
+    "path": "folio/meqou-foundations/models-of-qous/s5-twisted-bilinear-form-lengths"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80cdef5a2054",
+          "ts": "6d74fa9217ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:s5-twisted-bilinear-form-lengths against QOU.StandardModel.BringAreaWeakAngle.weak_charge_lengths: items 1-6 match all conjuncts over [CommRing R] (2B(x,y)=(sum x_i y_i)B(r,r), 18/30/0 lengths, 5B(T,T)=3B(Y,Y) & 8g'^2=3(g^2+g'^2), dotForm existence, equal-weight iff under IsRegular 36, and fixed vectors under (3 4) and (0 1)(1 2),(0 1)(3 4))."
+      },
+      {
+        "field_hash": {
+          "md": "aaf387d824bf",
+          "ts": "e9f9415a008b",
+          "lean": "1b2db53c2c35",
+          "lean_statement": "952f6b4d8f79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "f6734a2e3965a9b1539e9f914d7ac71b9db1f49a",
+        "evidence": "All six items are conjuncts of BringAreaWeakAngle.weak_charge_lengths with the same regularity hypotheses; Lean asks invariance under swaps only, which generate S5. Steps redone by hand: 2B(x,y) = (sum x_i y_i) B(r,r), values 18, 30, 0. Not vacuous: dotForm.",
+        "notes": "Blind review in three rounds; faults of the first two rounds fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "80cdef5a2054",
+          "ts": "a944b22e4d14",
+          "lean": "1b2db53c2c35",
+          "lean_statement": "952f6b4d8f79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a7-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
+        "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
+      }
+    ]
+  }
+}

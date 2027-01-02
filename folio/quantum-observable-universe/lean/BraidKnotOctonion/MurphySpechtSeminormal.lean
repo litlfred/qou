@@ -2,6 +2,9 @@ import BraidKnotOctonion.MurphyBlockSum
 import BraidKnotOctonion.MurphyCellularSimple
 import BraidKnotOctonion.HeckeSimpleModules
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Murphy cell module `S^λ` is the seminormal module `S(λ')`
 

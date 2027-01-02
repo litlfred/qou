@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-content-sums-over-partitions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:content-sums-over-partitions",
+  "kind": "proof",
+  "title": "Proof: Sums of contents over all partitions of a number",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions",
+    "papers/meqou-geometry-and-mass/blocks/lem-piece-a-hook-content-identity"
+  ],
+  "cites": [
+    "references/frobenius-schur1906",
+    "references/jucys1974"
+  ],
+  "leanRef": "qou:QOU.Mass.JMClassSums.jm_class_sums",
+  "text": "content-sums-over-partitions-proof.md",
+  "provenance": "authored"
+}

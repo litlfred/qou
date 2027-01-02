@@ -1,45 +1,9 @@
-import Mathlib.Topology.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.CategoryTheory.Category.Basic
-import Mathlib.CategoryTheory.Functor.Basic
-import Mathlib.CategoryTheory.NatTrans
-import Mathlib.CategoryTheory.Monoidal.Category
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Nat.Basic
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+import MathlibContrib.CategoryTheory.Basic
 
 /-!
-# QOU.Basic — Shared Foundations
+# `QOU.Core.Basic` (import shim)
 
-Common imports, notation, and base structures used throughout the
-Quantum Observable Universe formalization.
+This module moved to `MathlibContrib.CategoryTheory.Basic` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.Basic` lines keep working.
 -/
-
-
-open scoped Topology Manifold
-
-/-! ## Core structures -/
-
-/-- A quantum observable universe configuration. -/
-structure QOUConfig where
-  /-- The underlying topological space. -/
-  carrier : Type*
-  [topSpace : TopologicalSpace carrier]
-  /-- Dimension of the manifold. -/
-  dim : ℕ
-
-/-- Formalization status marker — used only in comments/docstrings.
-    Actual status tracked in `proof-objects.json`. -/
-inductive FormalizationStatus where
-  | notStarted
-  | stated
-  | hasSorry
-  | proved
-  | mathlibOk

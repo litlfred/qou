@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-confinement-ilp-transcription",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-ilp-transcription",
+  "kind": "remark",
+  "title": "What the confinement ILP needs from transcription",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-confinement-ilp",
+    "papers/meqou-foundations/blocks/prop-confinement-ilp-cone",
+    "papers/meqou-foundations/blocks/prop-q-ilp-crystal-limit",
+    "papers/meqou-standard-model/blocks/rem-ilp-solution-count-unwrap",
+    "papers/meqou-standard-model/blocks/rem-photon-pair-polygon",
+    "papers/meqou-standard-model/blocks/rem-ilp-covalent-bond",
+    "papers/meqou-standard-model/blocks/rem-shell-filling-electronegativity-ilp"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-confinement-ilp",
+  "tags": [
+    "ilp",
+    "confinement",
+    "pre-transcription",
+    "transcription-functor",
+    "ground-state"
+  ],
+  "text": "confinement-ilp-transcription-remark.md",
+  "provenance": "authored"
+}

@@ -303,6 +303,8 @@ def main():
         ],
     }
     from witness_base import WitnessBuilder
+    witness["q0Anchor"] = "independent"
+    witness["q0AnchorReason"] = "symbolic SymPy H_n(q) bowtie channel projection over indeterminate q; never reads q0"
     out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "bowtie-q-channel-projection-probe", witness,
         script_path=__file__, engine="sympy",

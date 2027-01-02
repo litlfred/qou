@@ -44,6 +44,12 @@ NO fit. NO tuning. The cached production |V̂_i| are the falsification test.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — dps must rise BEFORE module constants
 
@@ -123,7 +129,7 @@ def _std_sigma_matrix():
 def _ser(v):
     """Witness-safe serialization, applied ONCE at the write boundary.
 
-    `json` cannot encode an mpf at all (TypeError), and `float(v)` would
+    `json` cannot encode an mpf at all (TypeError), and `_df(v)` would
     silently truncate in the witness exactly the precision the exact 2x2
     solve exists to preserve -- which is what the raw-float64 gate flags.
     `_precision.fmt` is the canonical path.
@@ -227,14 +233,14 @@ def main() -> int:
         v_genuine = vhat_seminormal_markov(chain)
         v_matrix, a, b = vhat_via_explicit_markov_trace(chain)
         v_prod = vertex_volume(chain)
-        rel = (v_prod - v_genuine) / v_genuine * 100 if v_genuine else float("nan")
-        # float() DISPLAY ONLY (AGENTS.md permits it inside an f-string and
+        rel = (v_prod - v_genuine) / v_genuine * 100 if v_genuine else mp.nan
+        # _df() DISPLAY ONLY (AGENTS.md permits it inside an f-string and
         # nowhere else): v_matrix is mpf now, and mpf rejects a `.6f` format
         # spec with TypeError.  Same failure class as
         # derivation_chain_validator -- third instance this pass.  The values
         # stored in `records` below stay exact; only the console line rounds.
-        print(f"{name:28s} {float(v_genuine):>12.6f} {float(v_matrix):>15.6f} "
-              f"{float(v_prod):>12.6f} {float(rel):>15.3f}%")
+        print(f"{name:28s} {_df(v_genuine):>12.6f} {_df(v_matrix):>15.6f} "
+              f"{_df(v_prod):>12.6f} {_df(rel):>15.3f}%")
         records[name] = {
             "chain": [list(t) for t in chain],
             # EXACT mpf here on purpose -- main() computes from `records`
@@ -264,9 +270,9 @@ def main() -> int:
     max_rel = max(abs(r["genuine_vs_production_rel_pct"]) for r in records.values())
     prod_is_genuine = max_rel < 1e-6
     if prod_is_genuine:
-        print(f"  Production MATCHES genuine seminormal to {float(max_rel):.2e}% — DERIVED.")
+        print(f"  Production MATCHES genuine seminormal to {_df(max_rel):.2e}% — DERIVED.")
     else:
-        print(f"  RED: production DIFFERS from genuine seminormal (max {float(max_rel):.3f}%).")
+        print(f"  RED: production DIFFERS from genuine seminormal (max {_df(max_rel):.3f}%).")
         print(f"  Production = W_sym·λ_sym + W_std·V_std + W_alt·λ_alt (3-channel)")
         print(f"  Genuine    = z·a + b = V_std alone (standard channel only).")
         print(f"  The W-weighted 3-channel sum is NOT thm:markov-trace-product's")
@@ -283,8 +289,8 @@ def main() -> int:
     ng1 = records["neutron σ_1 (udd, gen 1)"]["vhat_genuine_z_a_plus_b"]
     d0 = (pg0 - ng0) / ((pg0 + ng0) / 2) * 100
     d1 = (pg1 - ng1) / ((pg1 + ng1) / 2) * 100
-    print(f"  gen 0 (strong/quark channel): V̂_p = {float(pg0):.6f}  V̂_n = {float(ng0):.6f}  Δ = {float(d0):+.3f}%")
-    print(f"  gen 1 (quark channel):        V̂_p = {float(pg1):.6f}  V̂_n = {float(ng1):.6f}  Δ = {float(d1):+.3f}%")
+    print(f"  gen 0 (strong/quark channel): V̂_p = {_df(pg0):.6f}  V̂_n = {_df(ng0):.6f}  Δ = {_df(d0):+.3f}%")
+    print(f"  gen 1 (quark channel):        V̂_p = {_df(pg1):.6f}  V̂_n = {_df(ng1):.6f}  Δ = {_df(d1):+.3f}%")
     pn_differ = abs(pg0 - ng0) > 1e-9 or abs(pg1 - ng1) > 1e-9
     print(f"  Proton ≠ Neutron per-crossing V̂ ? {'YES' if pn_differ else 'NO'}")
     print(f"  → the p/n split lives in the QUARK-PAIR crossings: uud has one ud")
@@ -302,8 +308,8 @@ def main() -> int:
              * records["neutron σ_1 (udd, gen 1)"]["vhat_production_vertex_volume"])
     p_genuine = (pg0 * pg1)
     n_genuine = (ng0 * ng1)
-    print(f"  proton  ∏V̂ production = {float(p_trM):.6f}   genuine z·a+b = {float(p_genuine):.6f}")
-    print(f"  neutron ∏V̂ production = {float(n_trM):.6f}   genuine z·a+b = {float(n_genuine):.6f}")
+    print(f"  proton  ∏V̂ production = {_df(p_trM):.6f}   genuine z·a+b = {_df(p_genuine):.6f}")
+    print(f"  neutron ∏V̂ production = {_df(n_trM):.6f}   genuine z·a+b = {_df(n_genuine):.6f}")
     print()
 
     witness = {

@@ -530,7 +530,8 @@ theorem isUnit_tUnit (n : ℕ) : ∀ m, 1 ≤ m → m ≤ n + 1 →
   rw [map_prod, IsUnit.prod_iff] at h
   have h3 := h (m - 1) (mem_range.2 (by omega))
   rw [Nat.sub_add_cancel h1, map_sum] at h3
-  simpa only [map_pow] using h3
+  simp only [map_pow] at h3
+  exact h3
 
 /-- The unit `t` of the fractions is not a root of unity. -/
 theorem genericUnits_tUnit (n : ℕ) :
@@ -542,7 +543,7 @@ theorem genericUnits_tUnit (n : ℕ) :
   rw [← map_pow, LaurentPolynomial.T_pow, ← map_one (algebraMap (LaurentPolynomial ℤ) (Univ n))] at h1
   have h2 : (LaurentPolynomial.T (↑m * 1) : LaurentPolynomial ℤ) = LaurentPolynomial.T 0 :=
     IsLocalization.injective _ (powers_le n) h1
-  have h3 := (Finsupp.single_left_injective (one_ne_zero (α := ℤ))) h2
+  have h3 := (AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ))) h2
   omega
 
 instance (n : ℕ) : CharZero (FractionRing (Univ n)) := by
@@ -608,7 +609,11 @@ theorem exists_split_quantum_integers {R : Type*} [CommRing R] (q qi : R) (hqi :
     rw [denom, map_prod]
     refine IsUnit.prod_iff.2 fun m hm => ?_
     have h := hN (m + 1) (by omega) (by have := mem_range.1 hm; omega)
-    simpa [evalAt, u] using h
+    convert h using 2
+    simp only [evalAt, u, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [map_pow]
+    rw [LaurentPolynomial.eval₂_T, zpow_one]
   let ψ : Univ n →+* R := IsLocalization.Away.lift (denom n) hd
   obtain ⟨E, hE⟩ := exists_family_univ n
   have h1 : ψ (tUnit n) = q := (IsLocalization.Away.lift_eq (denom n) hd _).trans (by simp [evalAt, u])

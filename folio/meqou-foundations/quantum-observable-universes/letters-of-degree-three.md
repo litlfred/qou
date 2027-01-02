@@ -1,0 +1,3 @@
+*Let $R$ be a nonzero commutative ring, let $\mathbf{C}$ be a :refterm[monoidal category]{#meqou-annexes:monoidal-category} with unit $\emptystrand$, and let $F \colon \mathbf{C} \to \mathrm{Mod}_R$ be a strong monoidal functor. Let $Y$ be an object of $\mathbf{C}$ whose fibre $F(Y)$ is free of finite rank $n$ over $R$, and let $Y$ carry a [volume form](#def:fundamental-object) of degree three that satisfies axioms N0 and N2 with respect to $F$. Then $n = 3$, and no pairing $Y \otimes Y \to \emptystrand$ and coform $\emptystrand \to Y \otimes Y$ satisfy the [snake identities](#def:snake-identity).*
+
+In particular, three letters and non-self-duality follow from degree three under N0 and N2 alone, without braiding, time, N1, W2 or W3.

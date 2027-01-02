@@ -4,6 +4,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import MathlibExt.BorelRank
 import MathlibExt.RationalKGroup
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # From Borel's stable generators to the ranks of the K-groups
 

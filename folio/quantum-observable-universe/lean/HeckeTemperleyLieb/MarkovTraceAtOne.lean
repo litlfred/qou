@@ -155,7 +155,7 @@ noncomputable def wt (n : ℕ) (π : Perm (Fin (n + 1))) : K := z ^ ((n + 1) - c
 
 /-- The linear functional `∑ x̂(π) z ^ ((n+1) − c(π))` on the group algebra. -/
 noncomputable def tf (n : ℕ) : MonoidAlgebra K (Perm (Fin (n + 1))) →ₗ[K] K :=
-  Finsupp.linearCombination K (wt z n)
+  (Finsupp.linearCombination K (wt z n)).comp (MonoidAlgebra.coeffLinearEquiv K).toLinearMap
 
 theorem tf_single (n : ℕ) (π : Perm (Fin (n + 1))) (r : K) :
     tf z n (MonoidAlgebra.single π r) = r * wt z n π := by
@@ -164,11 +164,11 @@ theorem tf_single (n : ℕ) (π : Perm (Fin (n + 1))) (r : K) :
 
 theorem tf_mul_comm (n : ℕ) (a b : MonoidAlgebra K (Perm (Fin (n + 1)))) :
     tf z n (a * b) = tf z n (b * a) := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp
   | add a a' ha ha' => rw [add_mul, mul_add, map_add, map_add, ha, ha']
   | single π r =>
-    induction b using Finsupp.induction_linear with
+    induction b using MonoidAlgebra.induction_linear with
     | zero => simp
     | add b b' hb hb' => rw [mul_add, add_mul, map_add, map_add, hb, hb']
     | single ρ s =>
@@ -182,13 +182,13 @@ theorem tf_mul_comm (n : ℕ) (a b : MonoidAlgebra K (Perm (Fin (n + 1)))) :
 
 theorem tf_mapDomain_ext (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
     tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) f) = tf z n f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f f' hf hf' => rw [map_add, map_add, map_add, hf, hf']
   | single π r =>
     change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r))
       = tf z n (MonoidAlgebra.single π r)
-    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single, tf_single, tf_single]
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single, tf_single, tf_single]
     congr 1
     simp only [wt, cycleCount_extHom]
     congr 1
@@ -200,20 +200,20 @@ theorem toPerm_heckeIncl (n : ℕ) :
   apply Hecke.hom_ext
   intro i
   simp only [AlgHom.comp_apply, heckeIncl_σ, toPerm_σ, MonoidAlgebra.mapDomainAlgHom_apply,
-    MonoidAlgebra.of_apply, Finsupp.mapDomain_single]
+    MonoidAlgebra.of_apply, MonoidAlgebra.mapDomain_single]
   rw [extHom_genPerm]
 
 theorem tf_mul_top (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
     tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) f
         * MonoidAlgebra.of K _ (genPerm (Fin.last n)))
       = z * tf z n f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f f' hf hf' => rw [map_add, add_mul, map_add, hf, hf', map_add, mul_add]
   | single π r =>
     change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r)
         * MonoidAlgebra.of K _ (genPerm (Fin.last n))) = z * tf z n (MonoidAlgebra.single π r)
-    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single,
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single,
       MonoidAlgebra.of_apply, MonoidAlgebra.single_mul_single, mul_one, tf_single, tf_single]
     simp only [wt, cycleCount_extHom_mul_top]
     have hle : cycleCount π ≤ n + 1 := by
@@ -267,5 +267,13 @@ theorem jones_value_at_one (hz : (-2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 
   have hpow : (-2 : K) ^ n = (-2) ^ (c - 1) * (-2) ^ m := by
     rw [← pow_add]; congr 1; omega
   rw [hpow, mul_assoc, ← mul_pow, hz, one_pow, mul_one]
+
+/-- **The classical limit of the Markov trace, in the normalisation `z = 1/2`.**  If `2 z = 1`,
+every Markov trace at `q = 1` of a braid word on `n + 1` strands whose permutation has `c` cycles
+is `2 ^ (-(n + 1 - c))`: cleared of the fraction, `2 ^ (n + 1 - c) · tr = 1`. -/
+theorem two_pow_mul_tr_word (hz : (2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 z) (n : ℕ)
+    (ω : List (Fin n)) :
+    (2 : K) ^ ((n + 1) - cycleCount (ω.map genPerm).prod) * U.tr n (ω.map (σ K 1 1 n)).prod = 1 := by
+  rw [tr_word, ← mul_pow, hz, one_pow]
 
 end QOU.SchurWeyl.MarkovTraceAtOne

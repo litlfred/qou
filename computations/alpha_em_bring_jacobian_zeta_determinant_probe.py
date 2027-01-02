@@ -140,7 +140,7 @@ def main():
         "ζ_Λ(0) at rank 2/4/8 + Gaussian-moduli bookkeeping.")
     wb.set_audit_only("docs/audits/2026-07-17-alpha-em-bring-jacobian-zeta-determinant.md")
     for n in results:
-        wb.add_assertion(f"zeta0_rank{n}_is_minus1", mp.nstr(results[n], 12), "-1", tolerance=1e-25)
+        wb.add_assertion(f"zeta0_rank{n}_is_minus1", mp.nstr(results[n], 12), "-1", tolerance="1e-25")
     wb.add_data("zeta0_is_minus1", zeta0_is_minus1)
     wb.add_data("zeta0_is_minus_n", zeta0_is_minus_n)
     wb.add_data("recon_lead_zeta0_eq_minus_b1", "REFUTED")

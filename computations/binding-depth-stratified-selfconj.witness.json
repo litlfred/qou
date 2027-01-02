@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:18.927881+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2027-01-01T03:42:14.561025+00:00",
+  "commitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "assertions": [
     {
       "name": "data_loaded",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 275,
+  "durationMs": 301,
   "computation": "binding-depth-stratified-selfconj",
   "scriptFile": "binding_depth_stratified_selfconj.py",
-  "scriptHash": "55814a654afb",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "a4b9adabe9b5",
+  "scriptCommitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -427,5 +427,8 @@
         "all_signs_correct": false
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates self-conjugate low-k Wedderburn binding weights at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

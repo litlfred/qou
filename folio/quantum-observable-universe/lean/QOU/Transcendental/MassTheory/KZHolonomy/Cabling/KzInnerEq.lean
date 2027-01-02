@@ -2,6 +2,9 @@ import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepOfMem
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
 import BraidKnotOctonion.BlockSites
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The monodromy of the strands of one block is the monodromy on `(ℂ^d)^{⊗(k+1)}`, acting on that block
 

@@ -43,7 +43,7 @@ theorem right_half {z : ℂ} {p c : ℝ} (h : IsCrit z p c) (hv : (expo z).re < 
     have : ‖csq τ‖ ^ 2 = ‖τ‖ := by rw [← norm_pow, s]
     nlinarith [norm_nonneg (csq τ)]
   have d : ∀ m : ℤ, DifferentiableAt ℂ (fun τ => st G m (csq τ)) τ := fun m =>
-    ((st_conj (by norm_num) two_ne_zero one_ne_zero hG hG' m p b1).1.comp' an).differentiableAt
+    ((st_conj (by norm_num) two_ne_zero one_ne_zero hG hG' m p b1).1.fun_comp an).differentiableAt
   have d2 : DifferentiableAt ℂ (fun σ : ℂ => expo z / σ) τ := (differentiableAt_const _).div differentiableAt_id h0
   refine ⟨(((d 0).const_mul 3).sub (d 1)).mul d2.cexp, ((d 0).add (d 1)).neg.mul d2.cexp, fun hi => ?_, fun hi => ?_⟩
   · obtain ⟨-, h2, -, -, -, h6⟩ := hC τ h0 hr hi hn

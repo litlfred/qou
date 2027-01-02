@@ -12,7 +12,9 @@ import Mathlib.Data.Fintype.Pigeonhole
 This file is split into a chain under `PLScaling/` (strangler ratchet
 `transcendental-per-theorem`): each chain module carries one archimedean step. This root
 holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
-Names and namespaces are unchanged.
+Names and namespaces are unchanged. The algebraic lemmas on the scaling family
+(`scalFun_zero`, `scalFun_one`, `scalFun_of_ne`) and `clamp01_zero` live in
+`QOU.Core.PLScalingPieces`.
 
 Archimedean step: T3 linear_eq_of_rcone
 -/
@@ -112,13 +114,6 @@ theorem coneMap_eq {f : E → E} (hfA : ∀ j, EqOn f (A j) (piece φ r j)) {C :
   linear_eq_of_rcone A hfA hC (rcone_cover hcov x).choose_spec.1 hj
     (rcone_cover hcov x).choose_spec.2 hx
 end pres
-
-lemma scalFun_zero (f G : E → E) (x : E) : scalFun f G 0 x = G x := by simp [scalFun]
-
-lemma scalFun_of_ne (f G : E → E) {s : ℝ} (hs : s ≠ 0) (x : E) :
-    scalFun f G s x = s • f (s⁻¹ • x) := by simp [scalFun, hs]
-
-lemma scalFun_one (f G : E → E) (x : E) : scalFun f G 1 x = f x := by simp [scalFun]
 
 section track
 
@@ -221,6 +216,5 @@ lemma IsPL.exists_pres {f : E → E} (hf : IsPL ℝ f) :
   · have := hfA j
     rwa [hKeq j] at this
 
-lemma clamp01_zero : (clamp01 0 : ℝ) = 0 := clamp01_of_nonpos le_rfl
 end main
 end QOU.MathlibExt.PL

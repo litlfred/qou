@@ -39,8 +39,18 @@ Workplan: docs/workplans/2026-07-11-mnk-derivation-gaps.md (GAP-1)
 """
 from __future__ import annotations
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 HERE = Path(__file__).resolve().parent
 for p in (str(HERE / "substrate"), str(HERE)):
@@ -95,7 +105,7 @@ def main() -> int:
     rows_mp = {}
     for K, (B, Z, A) in ISO.items():
         mc = max_contacts(A)
-        c2 = comb(A, 2)
+        c2 = _comb(A, 2)
         bs = b_strong(B, Z, A)
         bpred = bstar * mc
         ratio = bpred / bs
@@ -110,8 +120,8 @@ def main() -> int:
             residual_manybody=mp.nstr(resid, 30),
             residual_per_nucleon=mp.nstr(resid_pn_val, 30),
         )
-        print(f"  {K:<5}{A:>2}{mc:>10}{c2:>8}{float(bpred):>15.3f}{float(bs):>10.3f}"
-              f"{float(ratio):>12.3f}{float(resid):>10.3f}")
+        print(f"  {K:<5}{A:>2}{mc:>10}{c2:>8}{Decimal(mp.nstr(bpred, 20)):>15.3f}{Decimal(mp.nstr(bs, 20)):>10.3f}"
+              f"{Decimal(mp.nstr(ratio, 20)):>12.3f}{Decimal(mp.nstr(resid, 20)):>10.3f}")
 
     # the three edge-set models at A≥5, side by side
     print(f"\n### Edge-set model comparison at A≥5 (B_pred/B_strong)")
@@ -122,22 +132,22 @@ def main() -> int:
         B, Z, A = ISO[K]
         bs = b_strong(B, Z, A)
         r_mc = bstar * max_contacts(A) / bs
-        r_cx = bstar * comb(A, 2) / bs
+        r_cx = bstar * _comb(A, 2) / bs
         if r_cx > 1:
             simplex_overshoots = True
-        print(f"  {K:<5}{float(r_mc):>11.3f}{float(r_cx):>16.3f}")
+        print(f"  {K:<5}{Decimal(mp.nstr(r_mc, 20)):>11.3f}{Decimal(mp.nstr(r_cx, 20)):>16.3f}")
 
     # the two structural facts this probe establishes
     ratios_mc = [rows_mp[K]["pred_over_strong"] for K in a5plus]
     max_contact_bounded = all(mp.mpf("0.5") <= r <= 1 for r in ratios_mc)  # bounded, no blow-up
     print(f"\n### Findings (scope-(a))")
     print(f"  • Max-contact (3A−6, LINEAR in A) ratio at A=5,6,7 = "
-          f"{', '.join(f'{float(r):.3f}' for r in ratios_mc)} — BOUNDED in [0.5,1], no blow-up.")
+          f"{', '.join(f'{Decimal(mp.nstr(r, 20)):.3f}' for r in ratios_mc)} — BOUNDED in [0.5,1], no blow-up.")
     print(f"  • Simplex C(A,2) (QUADRATIC) overshoots by A=7: {'YES' if simplex_overshoots else 'no'} "
           f"(C(7,2)=21 > maxC 15). Full a_D^(n)·C(A,n) tower blows up +920% @⁶Li (#3585).")
     print(f"  ⇒ the max-contact restriction (3A−6 < C(A,2) for A≥5) is what tames the pairwise")
     print(f"    backbone at A≥5. Confirms GAP-1's premise: max-contact is the correct edge set.")
-    resid_pn = ', '.join(f"{K} {float(rows_mp[K]['residual_per_nucleon']):.2f}" for K in a5plus)
+    resid_pn = ', '.join(f"{K} {Decimal(mp.nstr(rows_mp[K]['residual_per_nucleon'], 20)):.2f}" for K in a5plus)
     print(f"  • Residual/nucleon B_strong−B_pred (many-body/cluster term, GAP-2/GAP-4): "
           f"{resid_pn} MeV/nucleon —")
     print(f"    bounded and roughly per-nucleon-constant (NOT fitted; reported).")
@@ -167,8 +177,11 @@ def main() -> int:
                         "(convex deltahedra), B_pred/B_strong is bounded in [0.5,1] at A=5,6,7 "
                         "(%s) — no blow-up — while simplex C(A,2) overshoots by A=7 (C(7,2)=21). "
                         "The max-contact restriction tames the A≥5 pairwise backbone; residual is "
-                        "the reported many-body/cluster term." % ", ".join(f"{float(r):.3f}" for r in ratios_mc)))
-            out = wb.save()
+                        "the reported many-body/cluster term." % ", ".join(f"{Decimal(mp.nstr(r, 20)):.3f}" for r in ratios_mc)))
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "pure deltahedral contact-count (3A-6) forward prediction anchored on AME2020 deuteron binding, independent of q0",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

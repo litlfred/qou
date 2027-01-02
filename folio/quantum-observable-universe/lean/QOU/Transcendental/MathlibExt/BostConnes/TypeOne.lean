@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5CStar
 import QOU.Transcendental.MathlibExt.BostConnes.VectorState
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The factors of the extreme KMS states for `β > 1` are of type I
 

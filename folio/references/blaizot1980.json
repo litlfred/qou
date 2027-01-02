@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blaizot1980",
+  "type": "article-journal",
+  "title": "Nuclear compressibilities",
+  "author": [
+    {
+      "family": "Blaizot",
+      "given": "J.P."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "64",
+  "issue": "4",
+  "page": "171-248",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-1573(80)90001-0",
+  "note": "Checked against Crossref (doi:10.1016/0370-1573(80)90001-0) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

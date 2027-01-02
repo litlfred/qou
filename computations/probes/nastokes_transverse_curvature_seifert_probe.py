@@ -55,8 +55,18 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
 import _path_bridge  # noqa: E402,F401
 
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -118,15 +128,15 @@ def main() -> None:
         links = A - 1                            # spanning-tree inter-nucleon links
         b1 = b1_link * links                     # = 2(A−1)  (pure geometry)
         m_diag = b1                              # ∝ b₁            (additive env.)
-        m_off = comb(b1, 2) if b1 >= 2 else 0    # ∝ C(b₁,2)       (upper env.)
+        m_off = _comb(b1, 2) if b1 >= 2 else 0    # ∝ C(b₁,2)       (upper env.)
         # diag/off are INTEGER over INTEGER — pure combinatorics, exact.
         rows[iso] = {
             "A": A, "links": links, "betti_one": b1,
             "ame_MeV": B,
             "ratio_ame_to_D": B / B_D,
             "ratio_diag_to_D": Fraction(m_diag, b1_link),   # M_diag(A)/M_diag(D)
-            "ratio_off_to_D": (Fraction(m_off, comb(b1_link, 2))
-                               if comb(b1_link, 2) else Fraction(0)),
+            "ratio_off_to_D": (Fraction(m_off, _comb(b1_link, 2))
+                               if _comb(b1_link, 2) else Fraction(0)),
         }
 
     # normalize both envelopes so D = 1, compare to AME ratio
@@ -142,7 +152,7 @@ def main() -> None:
         dia_m, off_m, ame_m = _mpf(dia), _mpf(off), _mpf(ame)
         bracketed = dia_m <= ame_m <= off_m or off_m <= ame_m <= dia_m
         print(f"  {iso:4s}{r['A']:>3d}{r['links']:>7d}{r['betti_one']:>7d}"
-              f"{float(ame_m):>9.3f}{float(dia_m):>9.3f}{float(off_m):>9.3f}   "
+              f"{Decimal(mp.nstr(ame_m, 20)):>9.3f}{Decimal(mp.nstr(dia_m, 20)):>9.3f}{Decimal(mp.nstr(off_m, 20)):>9.3f}   "
               f"{'AME bracketed [diag,off]' if bracketed else 'NOT bracketed'}")
 
     # ---- forward structural findings (facts, not fits) ------------------------
@@ -171,12 +181,12 @@ def main() -> None:
     print()
     print("  FINDINGS (forward, no fit):")
     print(f"   1. additive (diagonal) envelope undershoots 4He: "
-          f"{float(_mpf(he4['ratio_diag_to_D'])):.2f} < "
-          f"{float(_mpf(he4['ratio_ame_to_D'])):.2f}  "
+          f"{Decimal(mp.nstr(_mpf(he4['ratio_diag_to_D']), 20)):.2f} < "
+          f"{Decimal(mp.nstr(_mpf(he4['ratio_ame_to_D']), 20)):.2f}  "
           f"= {additive_undershoots_he4}")
     print(f"   2. off-diagonal envelope overshoots 4He: "
-          f"{float(_mpf(he4['ratio_off_to_D'])):.2f} > "
-          f"{float(_mpf(he4['ratio_ame_to_D'])):.2f}  "
+          f"{Decimal(mp.nstr(_mpf(he4['ratio_off_to_D']), 20)):.2f} > "
+          f"{Decimal(mp.nstr(_mpf(he4['ratio_ame_to_D']), 20)):.2f}  "
           f"= {offdiag_overshoots_he4}")
     print(f"   3. AME magnitude BRACKETED between the two envelopes at 4He: "
           f"{ame_bracketed_he4}")
@@ -248,7 +258,10 @@ def main() -> None:
     wb.add_assertion("t_vs_he3_isospin_blind",
                      computed=str(t_he3_same_geometry and t_he3_ame_differ),
                      expected="True")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure Seifert-surface Betti combinatorics vs AME2020 binding ratios independent of substrate q0",
+    })
     print(f"\n  witness → {out}")
 
 

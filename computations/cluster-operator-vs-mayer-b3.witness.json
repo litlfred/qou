@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:11.208395+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 141,
+  "computedAt": "2027-01-01T23:13:56.432818+00:00",
+  "commitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
+  "durationMs": 192,
   "computation": "cluster-operator-vs-mayer-b3",
   "scriptFile": "binding_cluster_operator_vs_mayer_probe.py",
-  "scriptHash": "db7dc7af94b5",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "a15fbf3f7c06",
+  "scriptCommitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,5 +47,8 @@
   "parameters": {
     "free_parameters": 0,
     "b2_source": "deuteron"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "compares proton-pinned joint-tower correlation c_3 against AME Mayer b_3",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

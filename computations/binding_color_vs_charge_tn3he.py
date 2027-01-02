@@ -74,8 +74,8 @@ def _per_block(Z, N, inter):
 
 def main() -> int:
     delta = flavor_split_leading(q0)
-    print(f"E_0 = {float(E0):.4f} MeV   δ = {float(delta):.4e}   "
-          f"α_EM = {float(ALPHA_EM):.4e}\n")
+    print(f"E_0 = {E0:.4f} MeV   δ = {delta:.4e}   "
+          f"α_EM = {ALPHA_EM:.4e}\n")
 
     # Base (color-blind) per-block bonds at H_6.
     B0 = {xy: E0 * (_per_block(Z, N, False) - _per_block(Z, N, True))
@@ -91,20 +91,20 @@ def main() -> int:
     w = {xy: color_weight_factor(Z, N)
          for xy, (Z, N) in {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}.items()}
     for xy in ("pp", "pn", "nn"):
-        print(f"  bond {xy}: B0 = {float(B0[xy]):+.4f} MeV   "
-              f"color weight = {float(w[xy]):.8f}  ({float((w[xy]-1)*100):+.4f} %)")
+        print(f"  bond {xy}: B0 = {B0[xy]:+.4f} MeV   "
+              f"color weight = {w[xy]:.8f}  ({(w[xy]-1)*100:+.4f} %)")
 
     AME_T, AME_He = AME_B_TRITIUM_MEV_VALIDATION, mp.mpf("7.7180")
     need = AME_T - AME_He
     T_cw = 2 * B0["pn"] * w["pn"] + B0["nn"] * w["nn"]
     He_cw = B0["pp"] * w["pp"] + 2 * B0["pn"] * w["pn"]
     split_color = T_cw - He_cw
-    print(f"\n  needed T−³He split          = {float(need):+.5f} MeV  (9.5 % of B)")
-    print(f"  color-weighted T−³He split  = {float(split_color):+.5f} MeV")
-    print(f"  color supplies              = {float(split_color/need*100):+.2f} % of needed")
-    print(f"  color per-bond shift scale  = {float(delta/4):.2e}  vs needed ~0.095")
-    print(f"  → color is ~{float(mp.fabs(need/(split_color if split_color else 1e-30))):.0f}× "
-          f"too small; T−³He is CHARGE/Coulomb (α_EM≈{float(ALPHA_EM):.2e}), not color.")
+    print(f"\n  needed T−³He split          = {need:+.5f} MeV  (9.5 % of B)")
+    print(f"  color-weighted T−³He split  = {split_color:+.5f} MeV")
+    print(f"  color supplies              = {split_color/need*100:+.2f} % of needed")
+    print(f"  color per-bond shift scale  = {delta/4:.2e}  vs needed ~0.095")
+    print(f"  → color is ~{mp.fabs(need/(split_color if split_color else mp.mpf('1e-30'))):.0f}× "
+          f"too small; T−³He is CHARGE/Coulomb (α_EM≈{ALPHA_EM:.2e}), not color.")
 
     wb = WitnessBuilder("binding-color-vs-charge-tn3he", engine="mpmath")
     wb.data["q_0"] = str(Q0)

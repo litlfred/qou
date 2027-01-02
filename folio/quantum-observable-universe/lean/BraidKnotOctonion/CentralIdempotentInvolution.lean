@@ -123,7 +123,8 @@ noncomputable def gInv (d : ℤ) : K := q ^ (-(2 * d))
 include hq0 hq2 in
 theorem gInv_injective : Function.Injective (gInv q) := by
   intro a b h
-  have := zpow_injective_of_not_root_of_unity hq0 hq2 h
+  have := rzpow_injective_of_genericUnits (a := -(2 * a)) (b := -(2 * b)) (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) (by rw [GenericParameter.rzpow_eq_zpow, GenericParameter.rzpow_eq_zpow]; exact h)
   omega
 
 include hq0 hq2 in

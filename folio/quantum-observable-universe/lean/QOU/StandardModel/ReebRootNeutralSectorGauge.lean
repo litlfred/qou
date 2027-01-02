@@ -49,7 +49,7 @@ theorem chargeStep_fixed_iff [NoZeroSMulDivisors R A] {Ω : ℕ} {ζ : Rˣ}
   constructor
   · intro h
     have h' : (((ζ ^ n : Rˣ) : R) - 1) • a = 0 := by rw [sub_smul, one_smul, h, sub_self]
-    rcases smul_eq_zero.mp h' with h'' | h''
+    rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h' with h'' | h''
     · exact Units.val_eq_one.mp (sub_eq_zero.mp h'')
     · exact absurd h'' ha0
   · intro h

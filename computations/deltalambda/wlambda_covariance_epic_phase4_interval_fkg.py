@@ -38,9 +38,15 @@ remains an honest §3b conjecture — this SHARPENS the open target, it does not
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -90,7 +96,7 @@ def hook_dim(l):
     d = 1
     for h in hook_lengths(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def C2(l):
@@ -135,7 +141,7 @@ def main() -> int:
         cov2_pos = all(c >= -TOL for c in c2s)
         all_mono &= mono; all_cov1 &= cov1_neg; all_cov2 &= cov2_pos
         print(f"k={k:2d}: E_β[C₂]↓on[2,3]={mono}  Cov_β(C₂,lnf)≤0={cov1_neg}  "
-              f"Cov_β(Σc²,Σlnh)≥0={cov2_pos}  [E₂={float(ECs[0]):.3f}→E₃={float(ECs[-1]):.3f}]")
+              f"Cov_β(Σc²,Σlnh)≥0={cov2_pos}  [E₂={mp.nstr(ECs[0], 5)}→E₃={mp.nstr(ECs[-1], 5)}]")
 
     ok = all_mono and all_cov1 and all_cov2
     print(f"\nAll k≤{NMAX}, β∈[2,3] (step 1/{GRID}): interval-monotone={all_mono}, "

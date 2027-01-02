@@ -18,7 +18,7 @@ open Complex
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡] [FiniteDimensional ℝ 𝓡] {K : Subgroup (unitary 𝓡)}
 
 /-- The complex span of the brackets of the complex span of the tangent directions. -/
-def bspan (K : Subgroup (unitary 𝓡)) : Submodule ℂ 𝓡 :=
+noncomputable def bspan (K : Subgroup (unitary 𝓡)) : Submodule ℂ 𝓡 :=
   Submodule.span ℂ {Z | ∃ X ∈ cspan K, ∃ Y ∈ cspan K, Z = X * Y - Y * X}
 
 /-- Finitely many pairs of tangent directions, and bounded coordinates in their brackets. -/

@@ -54,9 +54,13 @@
     }
   ],
   "allPassed": true,
-  "engine": "python",
-  "computedAt": "2026-12-23T06:37:49.435525+00:00",
   "scriptFile": "qbeta_ck_c5_slot_and_size_mismatch_probe.py",
-  "scriptHash": "6ef4a9f89e72",
-  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb"
+  "scriptHash": "edc5eb18a5f3",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:30.770682+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

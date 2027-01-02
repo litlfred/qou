@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.RTL.LoopsAssoc
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Diagram calculus for the rectangular Temperley–Lieb category (milestones M4a, M4c, M5)
 

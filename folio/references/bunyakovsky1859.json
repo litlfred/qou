@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bunyakovsky1859",
+  "type": "article-journal",
+  "title": "Sur quelques inégalités concernant les intégrales ordinaires et les intégrales aux différences finies",
+  "author": [
+    {
+      "family": "Bouniakowsky",
+      "given": "Victor"
+    }
+  ],
+  "container-title": "Mémoires de l'Académie impériale des sciences de St.-Pétersbourg (7)",
+  "volume": "1",
+  "issue": "9",
+  "page": "1-18",
+  "issued": {
+    "date-parts": [
+      [
+        1859
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2504.19543",
+  "note": "Checked 2026-12-29 against arXiv:2504.19543, which describes the integral inequality on p. 4; 18 pages."
+}

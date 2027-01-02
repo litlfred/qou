@@ -27,7 +27,8 @@ noncomputable def extR (n : ℕ) : Lev D n →⋆ₐ[ℂ] Lev D (n + 1) :=
       rw [inner_eq, inner_eq, sum_st, sum_st]
       refine sum_congr rfl fun a _ => ?_
       have h := (ContinuousLinearMap.adjoint_inner_left (f a)
-        (fun p => w (st D a.2 p) : EuclideanSpace ℂ (P D n a)) (fun p => v (st D a.2 p)))
+        (WithLp.toLp 2 fun p => w (st D a.2 p) : EuclideanSpace ℂ (P D n a))
+          (WithLp.toLp 2 fun p => v (st D a.2 p)))
       rw [inner_eq, inner_eq] at h
       exact h }
 

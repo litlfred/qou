@@ -188,10 +188,10 @@ def main() -> int:
     out = b.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Option B test: χ_(2,1)(β) = {float(chi_21_beta_mp):.6f}")
-    print(f"               χ_(2,1)(β*) = {float(chi_21_beta_star_mp):.6f}")
+    print(f"Option B test: χ_(2,1)(β) = {mp.nstr(chi_21_beta_mp, 8)}")
+    print(f"               χ_(2,1)(β*) = {mp.nstr(chi_21_beta_star_mp, 8)}")
     print(f"               Markov-amphicheiral? {markov_amph}")
-    print(f"Option D test: χ_(2,1)(β·β*) = {float(chi_21_prod_mp):.6f}")
+    print(f"Option D test: χ_(2,1)(β·β*) = {mp.nstr(chi_21_prod_mp, 8)}")
     return 0
 
 

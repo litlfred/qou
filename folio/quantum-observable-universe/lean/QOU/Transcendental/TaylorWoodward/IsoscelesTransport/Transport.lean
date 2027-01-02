@@ -114,7 +114,7 @@ theorem transport (hK : IsCompact K) (hKU : K ⊆ isoDom)
       √(wt (pt h p (M + n))) * U (M + n)| ≤ r n * (|√(wt (pt h p (M + n + 2))) * U (M + n + 2)| +
         |√(wt (pt h p (M + n + 1))) * U (M + n + 1)| + |√(wt (pt h p (M + n))) * U (M + n)|)
     rw [show M + (n + 1) = M + n + 1 by ring, ← pt_succ, ← pt_pred] at q
-    have q' := q.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add_left e (h ^ 2)) hC₁)
+    have q' := q.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add_right e (h ^ 2)) hC₁)
       (by positivity))
     refine (le_of_eq ?_).trans (q'.trans (le_of_eq ?_))
     · congr 1; ring

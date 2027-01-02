@@ -1,4 +1,5 @@
 import MathlibExt.ModularBranching.AffineAction
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # The additive Jucys–Murphy elements give an action of the affine Hecke algebra

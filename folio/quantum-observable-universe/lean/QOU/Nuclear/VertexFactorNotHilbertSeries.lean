@@ -67,9 +67,9 @@ theorem coeff_one_vertexFactor (u d : ℕ) (w : PowerSeries R)
   obtain ⟨b0, b1⟩ := coeff_one_add_pow (-1 : R) d
   have h0 := congrArg (coeff 0) hw
   have h1 := congrArg (coeff 1) hw
-  rw [coeff_mul, Finset.antidiagonal_zero, Finset.sum_singleton] at h0
+  rw [coeff_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton] at h0
   have p0 : coeff 0 ((1 + C (1 : R) * X) ^ u * (1 + C (-1) * X) ^ d) = 1 := by
-    rw [coeff_mul, Finset.antidiagonal_zero, Finset.sum_singleton, a0, b0, one_mul]
+    rw [coeff_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, a0, b0, one_mul]
   have hs : Finset.antidiagonal 1 = {((0 : ℕ), 1), (1, 0)} := rfl
   have p1 : coeff 1 ((1 + C (1 : R) * X) ^ u * (1 + C (-1) * X) ^ d) = (u : R) - d := by
     rw [coeff_mul, hs, Finset.sum_pair (by simp), a0, a1, b0, b1]; ring

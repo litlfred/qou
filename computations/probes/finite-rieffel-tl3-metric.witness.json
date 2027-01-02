@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T00:45:13.664917+00:00",
-  "commitSha": "9f4ec266a1ebe4134525dfc7e975e73a539faa23",
+  "computedAt": "2027-01-02T14:25:54.357876+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "layer1_convex_and_circuit_identities_exact",
@@ -44,11 +44,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "finite-rieffel-tl3-metric",
   "scriptFile": "finite_rieffel_tl3_metric_probe.py",
   "scriptHash": "cc71742599b6",
-  "scriptCommitSha": "a62506a5c91c21c997c6b47e3619321ce4e955a3",
+  "scriptCommitSha": "0691151c6a99a053e0ebba6c52763d599022205e",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 70,
@@ -60,10 +60,11 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -123,6 +124,6 @@
     }
   },
   "q0Anchor": "proton",
-  "workdps": 80,
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "workdps": 80
 }

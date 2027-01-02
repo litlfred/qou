@@ -27,7 +27,7 @@ theorem rectInt_eq_parallelogram (f : ℂ → ℂ) {a b c d : ℝ} (hab : a < b)
     rw [← this, intervalIntegral.integral_const_mul, Complex.real_smul]
     congr 1
     refine intervalIntegral.integral_congr fun t _ => ?_
-    dsimp only; congr 1; push_cast; ring
+    (try dsimp only); congr 1; push_cast; ring
   have B : ∀ e : ℝ, I * ∫ y : ℝ in c..d, f (e + y * I) =
       ∫ t in (0:ℝ)..1, (((d - c : ℝ) : ℂ) * I) * f (e + c * I + t * (((d - c : ℝ) : ℂ) * I)) :=
           fun e => by
@@ -37,7 +37,7 @@ theorem rectInt_eq_parallelogram (f : ℂ → ℂ) {a b c d : ℝ} (hab : a < b)
     rw [← this, intervalIntegral.integral_const_mul, Complex.real_smul, ← mul_assoc, mul_comm I]
     congr 1
     refine intervalIntegral.integral_congr fun t _ => ?_
-    dsimp only; congr 1; push_cast; ring
+    (try dsimp only); congr 1; push_cast; ring
   unfold rectInt parallelogramIntegral
   rw [A c, A d, B b, B a]
   have e1 : (a : ℂ) + c * I + ((b - a : ℝ) : ℂ) = b + c * I := by push_cast; ring

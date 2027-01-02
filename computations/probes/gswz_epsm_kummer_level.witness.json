@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_kummer_level_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_kummer_level_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
  "beans": [
   "qou-9p9y"
  ],
@@ -382,5 +382,11 @@
   },
   "m24_caveat": "xi at m=24 equals (-1)^{c1}; parity of the 5-adic c1 undetermined by printed digits \u2014 OPEN"
  },
- "scope": "scope-(a): the c-weighted xi-class of the 5_2 Bloch element computed at the mu_{24m} Kummer level for every m | 24 (t=0 root convention; dependence quantified by the verified root-difference law); no printed target exists \u2014 candidate eps_m(xi) data for the harness"
+ "scope": "scope-(a): the c-weighted xi-class of the 5_2 Bloch element computed at the mu_{24m} Kummer level for every m | 24 (t=0 root convention; dependence quantified by the verified root-difference law); no printed target exists \u2014 candidate eps_m(xi) data for the harness",
+ "scriptHash": "f8d7692a6292",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "computedAt": "2027-01-02T02:37:51.454987+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

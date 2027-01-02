@@ -1,5 +1,8 @@
 import MathlibExt.FibredGerbe.Defs
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The gerbe of torsors under a sheaf of groups
 
@@ -224,7 +227,7 @@ def restrict {S : C} (f : S ⟶ T) : Torsor.{t} J 𝒩 S where
   glue s R hR b hb := by
     obtain ⟨a, ha, hu⟩ := P.glue (s ≫ f) R hR
       (fun V g hg => P.res (𝟙 V) (by simp) (b g hg)) (fun V V' g hg k hk => by
-        dsimp only
+        try dsimp only
         rw [← hb g hg k hk, P.res_res, P.res_res]; exact P.res_congr (by simp) _ _ _)
     refine ⟨a, fun V g hg => ?_, fun a' ha' => hu a' fun V g hg => ?_⟩
     · show P.res g _ a = b g hg
@@ -304,7 +307,7 @@ theorem b_map_eq {V W : C} (g : V ⟶ S) (hg : R g) (u : Torsor.{t} J 𝒩 V) (a
     apply a.map_injective
     have h1 := congrArg (fun m : Hom (t' ≫ g) (x.restrict (t' ≫ g)) x =>
       m.map (𝟙 W) (x.res (𝟙 W) rfl (a.map t' c))) hc₁
-    simp only [Hom.comp_map] at h1
+    try simp only [Hom.comp_map] at h1
     rw [a.map_res (𝟙 W) t' (𝟙 W ≫ t') rfl c]
     have h2 := congrArg (x.res (𝟙 W) (by simp : 𝟙 W ≫ 𝟙 W ≫ t' ≫ g = (𝟙 W ≫ t') ≫ g)) h1
     rw [x.res_one_one, x.res_id' _ rfl] at h2

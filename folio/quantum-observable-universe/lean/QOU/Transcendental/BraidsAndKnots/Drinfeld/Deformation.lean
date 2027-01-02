@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Plain
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braided
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Twist
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `D_ℏ` is a case of the general deformation theorem
 
@@ -38,7 +41,7 @@ theorem eq_deformed :
       @BraidedCategory.braiding (Deformed (family Ψ c)) _ _ _ X Y) ∧
     ∀ X : Obj, (AssociatorLaws.twist (Ψ := ofFinite Plain (toFinite (ofNormed Ψ)))
         (Plain.infTwist.scale c) (fun Y => (toFinite (ofNormed Ψ)).mem_dom (X := endAlg Plain Y) _) X).hom.1 =
-      NormedSpace.exp ℂ (((Real.pi : ℂ) * Complex.I) •
+      NormedSpace.exp (((Real.pi : ℂ) * Complex.I) •
         (c • tsl (univ : Finset (Leaves X)) univ)) := by
   have hom : ∀ X : Plain, (normedClass.{0}).Hom (X := (endAlg Plain X).toNormed)
       (Y := ⟨EndL (Leaves X)⟩) (Plain.val X : End X →+* EndL (Leaves X)) := fun X =>
@@ -69,9 +72,12 @@ theorem eq_deformed :
       refine congrArg (reidx (assocLegs X Y Z) * ·) (val_Φ _ _ _ _ _ _ _ _ _ ?_ ?_).symm
       · change kron (c • tsl (bL X Y) (bR X Y)) (1 : EndL (Leaves Z)) = _
         rw [kron_smul_left, kron_tsl_one, bL, bR, Finset.map_map, Finset.map_map]; rfl
-      · refine congrArg Subtype.val ((conj_eq_iff (@MonoidalCategoryStruct.associator Plain _ _ X Y Z)
-          (c • Plain.cas _ _ _ (disj_blkYZ X Y Z)) (MonoidalCategoryStruct.whiskerLeft (C := Plain) X
-            (c • Plain.cas _ _ _ (disj_bLR Y Z)))).2 ?_).symm
+      · refine congrArg (fun f => f.asHom.1) ((conj_eq_iff (@MonoidalCategoryStruct.associator Plain _ _ X Y Z)
+          (End.of (c • Plain.cas _ _ _ (disj_blkYZ X Y Z)))
+          (End.of (MonoidalCategoryStruct.whiskerLeft (C := Plain) X
+            (c • Plain.cas _ _ _ (disj_bLR Y Z))))).2 ?_).symm
+        change (c • Plain.cas _ _ _ (disj_blkYZ X Y Z)) ≫ _ = _ ≫ MonoidalCategoryStruct.whiskerLeft
+          (C := Plain) X (c • Plain.cas _ _ _ (disj_bLR Y Z))
         rw [Linear.smul_comp, MonoidalLinear.whiskerLeft_smul, Linear.comp_smul]
         refine congrArg (c • ·) (hom_ext ?_)
         change reidx (assocLegs X Y Z) * tsl (blkY X Y Z) (blkZ X Y Z) =

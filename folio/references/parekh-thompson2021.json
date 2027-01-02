@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "parekh-thompson2021",
+  "type": "article",
+  "title": "Application of the Level-2 Quantum Lasserre Hierarchy in Quantum Approximation Algorithms",
+  "author": [
+    {
+      "family": "Parekh",
+      "given": "Ojas"
+    },
+    {
+      "family": "Thompson",
+      "given": "Kevin"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2105.05698",
+  "DOI": "10.4230/LIPIcs.ICALP.2021.102",
+  "URL": "https://arxiv.org/abs/2105.05698",
+  "note": "Title, authors, DOI and arXiv id read from the arXiv abstract page on 2027-01-02. Theorem 8 (star bound) read in the arXiv PDF, which credits Lieb and Mattis and Anshu, Gosset and Morenz."
+}

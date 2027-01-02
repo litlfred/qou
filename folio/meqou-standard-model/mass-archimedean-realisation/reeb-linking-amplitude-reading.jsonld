@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-reeb-linking-amplitude-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-linking-amplitude-reading",
+  "kind": "remark",
+  "title": "Reading the normalised amplitude as the linking amplitude of the pn bond",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-reeb-linking-cwf-normalization",
+    "papers/meqou-standard-model/blocks/prop-reeb-pn-magnitude-criticality"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-reeb-linking-cwf-normalization",
+  "tags": [
+    "exchange-sector",
+    "pn-bond",
+    "cwf",
+    "reeb-flow",
+    "gap-a4"
+  ],
+  "text": "reeb-linking-amplitude-reading.md",
+  "provenance": "authored"
+}

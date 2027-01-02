@@ -28,6 +28,7 @@ theorem hasDerivAt_line {p x : Pt} (hp : GA p) (hx : GA x) (hp' : Positive p)
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have := hasDerivAt_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t)
     (segment_subset hp' hx' t h0)
-  simpa [lineTerm] using this
+  convert this using 1
+  all_goals first | rfl | simp
 
 end QOU.Knot.L6a4VolumeMaximum

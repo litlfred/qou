@@ -26,8 +26,9 @@ def canonK (x : List (Fin 3)) : List (Fin 3) :=
 theorem canonK_eq (x : List (Fin 3)) : canonK x = canonT x := by
   unfold canonK canonT
   congr 1
-  · congr 1; funext g; fin_cases g <;> rfl
-  · congr 1; rw [List.count]; congr 1; funext g; fin_cases g <;> rfl
+  all_goals first
+    | (congr 1; funext g; fin_cases g <;> rfl)
+    | (congr 1; rw [List.count]; congr 1; funext g; fin_cases g <;> rfl)
 
 /-- A word as a number in base 4 (letters are the digits `1, 2, 3`). -/
 def keyW (w : List (Fin 3)) : ℕ := w.foldl (fun a i => 4 * a + i.val + 1) 0

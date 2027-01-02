@@ -10,7 +10,7 @@
     "sections": 12,
     "arxiv": "math/0006111v2"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Approximate factorization and concentration for characters of symmetric groups",
   "author": [
     {
@@ -21,10 +21,16 @@
   "issued": {
     "date-parts": [
       [
-        2000
+        2001
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/math/0006111",
-  "note": "PDF library/arxiv-math-0006111v2/"
+  "URL": "https://doi.org/10.1155/S1073792801000113",
+  "note": "PDF library/arxiv-math-0006111v2/",
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2001",
+  "issue": "4",
+  "page": "179-192",
+  "publisher": "Oxford University Press",
+  "DOI": "10.1155/S1073792801000113"
 }

@@ -41,7 +41,8 @@ theorem exists_norm_iteratedFDeriv_coordAt_le {k l : ℕ} (hk : k < N) (hl : l <
   have hc₁ : Ring.inverse ((1 : Herm A) : A) = 1 := by rw [coe_one, Ring.inverse_one]
   have hc : ContDiffAt ℝ ∞ (fun x : Herm A => Ring.inverse (x : A)) 1 := by
     have h₁ : ContDiffAt ℝ ∞ (fun y : A => Ring.inverse y) ((1 : Herm A) : A) := by
-      simpa using contDiffAt_ringInverse ℝ (1 : Aˣ)
+      rw [coe_one]
+      exact contDiffAt_ringInverse ℝ (1 : Aˣ)
     exact h₁.comp (1 : Herm A) (selfAdjoint.submodule ℝ A).subtypeL.contDiff.contDiffAt
   let g (m : ℕ) (y : ℕ → ℕ → 𝕜) : 𝕜 := (gramRow y k k)⁻¹ * gramRow y k m
   have hg (m : ℕ) (hm : m < N) := exists_norm_iteratedFDeriv_gram_le π hπ

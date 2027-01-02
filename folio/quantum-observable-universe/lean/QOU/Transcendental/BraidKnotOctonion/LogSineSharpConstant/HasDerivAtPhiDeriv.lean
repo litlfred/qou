@@ -32,7 +32,10 @@ theorem hasDerivAt_phiDeriv {x : ℝ} (h0 : 0 < x) (hπ : x < π) :
     hasDerivAt_inv h0.ne'
   have hcomb := hdiv.sub hinv
   convert hcomb using 1
+  · funext t; simp only [phiDeriv, Pi.div_apply, Pi.sub_apply]
   have hpy : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := Real.sin_sq_add_cos_sq x
+  rw [show 2 * -Real.sin x * (2 * Real.sin x) - 2 * Real.cos x * (2 * Real.cos x) = -4 by
+    linear_combination -4 * hpy]
   field_simp
-  nlinarith [hpy]
+  ring
 end QOU.Knot.FigureEightVolume

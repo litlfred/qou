@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-klein-bring-icosahedral-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:klein-bring-icosahedral-reading",
+  "kind": "remark",
+  "title": "Reading the icosahedral symmetries of Bring's curve as force symmetries",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
+    "papers/meqou-geometry-and-mass/blocks/rem-braid-group-action"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
+  "tags": [
+    "bring-curve",
+    "icosahedral",
+    "identification",
+    "s5-so3-keystone"
+  ],
+  "text": "klein-bring-icosahedral-reading.md",
+  "provenance": "authored"
+}

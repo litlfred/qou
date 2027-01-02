@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/two-strand-singlet-unit-trace",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/two-strand-singlet-unit-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62c4d22863af",
+          "ts": "1a9e7e618075"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one: matches tr_q(e_-) = 1 identifying exclusion singlet summand with monoidal unit over an integral domain."
+      },
+      {
+        "field_hash": {
+          "md": "93bbb1f20b52",
+          "ts": "c26ae0c58856",
+          "lean": "650625764fac",
+          "lean_statement": "0df17fe1b5f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

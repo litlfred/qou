@@ -111,10 +111,10 @@ def main():
     w.add_data("ratio_over_qfact5", str(mp.nstr(ratio/qf5, 15)))
     w.add_data("status", "open — bridge is braid-specific, not algebraically clean")
     w.add_assertion("ratio_near_qfact5",
-                     computed=1 if abs(float(ratio/qf5 - 1)) < 0.03 else 0,
+                     computed=1 if abs(ratio/qf5 - 1) < mp.mpf("0.03") else 0,
                      expected=1, tolerance=0,
                      source="ratio/[5]_q! within 3% of 1")
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save({'q0Anchor': 'proton', 'q0Value': Q_50_DIGIT_STR})}")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 
@@ -769,5 +770,126 @@ class QExplicitFormulaSeqQ (D : QZetaDatumSeq) : Prop where
   formula : ∀ X : ℝ, 1 < X →
     Filter.Tendsto (fun N => D.partialSideQ N X) Filter.atTop
       (nhds ((QChebyshevFunction D.hbar_q D.hbar_pos D.ideals X : ℝ) : ℂ))
+
+/-! ### The satisfiable form admits no geometry
+
+`qExplicitFormulaQ_witness` shows that the form with the trivial zeros inside a finite spectrum is
+satisfiable, by a datum with no ideals. The next result shows that this is forced: a datum that
+satisfies it has no fundamental defect of norm greater than `1`. The geometric side jumps at the
+norm of such a defect, and the spectral side, a finite sum of powers `X ^ ρ`, is continuous there. -/
+
+/-- The weight of a fundamental defect of norm greater than `1` is positive. -/
+theorem qVonMangoldt_pos {hbar : ℝ} (hpos : 0 < hbar) {m : MaxIdeal} (hf : m.isFundamental = true)
+    (hn : 1 < m.norm) : 0 < QVonMangoldtFunction hbar hpos m := by
+  unfold QVonMangoldtFunction
+  rw [if_pos hf]
+  exact div_pos (by linarith [Real.one_lt_rpow hn hpos]) hpos
+
+/-- The weight of an ideal of norm at least `1` is nonnegative. -/
+theorem qVonMangoldt_nonneg {hbar : ℝ} (hpos : 0 < hbar) {m : MaxIdeal} (hn : 1 ≤ m.norm) :
+    0 ≤ QVonMangoldtFunction hbar hpos m := by
+  unfold QVonMangoldtFunction
+  split_ifs
+  · exact div_nonneg (by linarith [Real.one_le_rpow hn hpos.le]) hpos.le
+  · exact le_rfl
+
+/-- **The jump.** For a fundamental defect `m₀` of norm `N₀ > 1` and every `X` with
+`1 < X < N₀`, the geometric side grows by at least the weight of `m₀` from `X` to `N₀`. -/
+theorem qChebyshev_jump (hbar : ℝ) (hpos : 0 < hbar) (ideals : List MaxIdeal) {m₀ : MaxIdeal}
+    (hm : m₀ ∈ ideals) (hf : m₀.isFundamental = true) (hn : 1 < m₀.norm) {X : ℝ} (hX : 1 < X)
+    (hXN : X < m₀.norm) :
+    QVonMangoldtFunction hbar hpos m₀ ≤
+      QChebyshevFunction hbar hpos ideals m₀.norm - QChebyshevFunction hbar hpos ideals X := by
+  classical
+  let g : MaxIdeal → ℝ := fun m =>
+    (if m.norm ≤ m₀.norm then QVonMangoldtFunction hbar hpos m else 0) -
+      (if m.norm ≤ X then QVonMangoldtFunction hbar hpos m else 0)
+  have hsum : QChebyshevFunction hbar hpos ideals m₀.norm - QChebyshevFunction hbar hpos ideals X =
+      (ideals.map g).sum := by
+    unfold QChebyshevFunction
+    clear hm
+    induction ideals with
+    | nil => simp
+    | cons a t ih =>
+      simp only [List.map_cons, List.sum_cons] at ih ⊢
+      rw [← ih]
+      simp only [g]
+      ring
+  have hg : ∀ m, 0 ≤ g m := fun m => by
+    simp only [g]
+    by_cases h1 : m.norm ≤ X
+    · rw [if_pos (h1.trans hXN.le), if_pos h1, sub_self]
+    · rw [if_neg h1, sub_zero]
+      split_ifs
+      · exact qVonMangoldt_nonneg hpos (by linarith [not_le.1 h1])
+      · exact le_rfl
+  have hg0 : g m₀ = QVonMangoldtFunction hbar hpos m₀ := by
+    simp only [g]
+    rw [if_pos le_rfl, if_neg (not_le.2 hXN), sub_zero]
+  rw [hsum, ← hg0]
+  refine List.single_le_sum (fun x hx => ?_) (g m₀) (List.mem_map_of_mem hm)
+  obtain ⟨m, _, rfl⟩ := List.mem_map.1 hx
+  exact hg m
+
+/-- The spectral side with the trivial zeros inside is continuous at every `X > 0`. -/
+theorem spectralSideQ_continuousAt (q : ℝ) (hq : 1 < q) (spectrum : List ReebEigenvalue)
+    (Omega_q : ℝ) {X : ℝ} (hX : 0 < X) :
+    ContinuousAt (spectralSideQ q hq spectrum Omega_q) X := by
+  unfold spectralSideQ
+  have hslit : (X : ℂ) ∈ Complex.slitPlane := Complex.ofReal_mem_slitPlane.2 hX
+  have hterm : ∀ ρ : ReebEigenvalue, ContinuousAt
+      (fun Y : ℝ => (Y : ℂ) ^ ρ.val / qInteger q hq ρ.val) X := fun ρ =>
+    ((continuousAt_cpow_const hslit).comp
+      Complex.continuous_ofReal.continuousAt).div_const _
+  have hsum : ContinuousAt (fun Y : ℝ =>
+      (spectrum.map fun ρ => (Y : ℂ) ^ ρ.val / qInteger q hq ρ.val).sum) X := by
+    induction spectrum with
+    | nil => simpa using continuousAt_const
+    | cons a t ih =>
+      simp only [List.map_cons, List.sum_cons]
+      exact (hterm a).add ih
+  exact ((Complex.continuous_ofReal.continuousAt.sub hsum).sub continuousAt_const)
+
+/-- **No geometry satisfies the finite form.** If a datum satisfies the explicit formula with the
+trivial zeros inside a finite spectrum, then it has no fundamental defect of norm greater than `1`.
+So on `(1, ∞)` its geometric side is constant: other satisfying data than the witness
+`qExplicitFormulaQ_witness` exist (non-fundamental ideals, defects of norm at most `1`), but none has
+a defect of norm greater than `1`. -/
+theorem no_defect_of_qExplicitFormulaQ (D : QZetaDatum) [h : QExplicitFormulaQ D] :
+    ∀ m ∈ D.ideals, m.isFundamental = true → m.norm ≤ 1 := by
+  intro m₀ hm hf
+  by_contra hn
+  push Not at hn
+  set N₀ := m₀.norm
+  set ψ := fun X => QChebyshevFunction D.hbar_q D.hbar_pos D.ideals X
+  set c := QVonMangoldtFunction D.hbar_q D.hbar_pos m₀
+  have hc : 0 < c := qVonMangoldt_pos D.hbar_pos hf hn
+  have hcont := spectralSideQ_continuousAt D.q D.hq D.spectrum D.Omega_q
+    (show (0 : ℝ) < N₀ by linarith)
+  -- `ψ` agrees with the spectral side on `(1, ∞)`, a neighbourhood of `N₀`
+  have hev : ∀ᶠ X in nhds N₀, ((ψ X : ℝ) : ℂ) = spectralSideQ D.q D.hq D.spectrum D.Omega_q X :=
+    (lt_mem_nhds hn).mono fun X hX => h.formula X hX
+  have hψ : Filter.Tendsto (fun X => ((ψ X : ℝ) : ℂ)) (nhds N₀)
+      (nhds (spectralSideQ D.q D.hq D.spectrum D.Omega_q N₀)) :=
+    hcont.tendsto.congr' (hev.mono fun X hX => hX.symm)
+  have hψN : ((ψ N₀ : ℝ) : ℂ) = spectralSideQ D.q D.hq D.spectrum D.Omega_q N₀ :=
+    h.formula N₀ hn
+  rw [← hψN] at hψ
+  have hre : Filter.Tendsto ψ (nhds N₀) (nhds (ψ N₀)) := by
+    have := (Complex.continuous_re.tendsto _).comp hψ
+    simpa [Function.comp_def] using this
+  -- but just below `N₀` the geometric side is at most `ψ N₀ - c`
+  have hleft : Filter.Tendsto ψ (nhdsWithin N₀ (Set.Ioo 1 N₀)) (nhds (ψ N₀)) :=
+    hre.mono_left nhdsWithin_le_nhds
+  have hbound : ∀ᶠ X in nhdsWithin N₀ (Set.Ioo 1 N₀), ψ X ≤ ψ N₀ - c :=
+    eventually_nhdsWithin_of_forall fun X hX => by
+      have := qChebyshev_jump D.hbar_q D.hbar_pos D.ideals hm hf hn hX.1 hX.2
+      linarith
+  have hne : (nhdsWithin N₀ (Set.Ioo 1 N₀)).NeBot := by
+    apply mem_closure_iff_nhdsWithin_neBot.1
+    rw [closure_Ioo (by linarith)]
+    exact ⟨by linarith, le_rfl⟩
+  have hlim : ψ N₀ ≤ ψ N₀ - c := le_of_tendsto hleft hbound
+  linarith
 
 end QOU.AlgebraicSubstrate

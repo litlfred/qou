@@ -553,7 +553,10 @@ def main() -> int:
                    "prop:per-nucleon-shift-additive-linearity",
         )
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "classifies canonical atomic braid crossing signs using proton-anchored q_parameter.HA_MP",
+    })
     print(f"  Witness: {out}")
     return 0
 

@@ -47,7 +47,7 @@ theorem quadrant_bound {G : ℂ → ℂ → ℂ} (hG : IsState G) : ∃ C : ℝ,
       DifferentiableAt ℂ (fun σ => σ ^ 2 * (H (csq σ) * exp (c / σ))) σ := by
     intro H hH c σ s0 sr
     obtain ⟨-, -, p, -, -, an, -⟩ := csq_spec s0 sr
-    have h1 : DifferentiableAt ℂ (fun σ => H (csq σ)) σ := ((hH _ p).comp' an).differentiableAt
+    have h1 : DifferentiableAt ℂ (fun σ => H (csq σ)) σ := ((hH _ p).fun_comp an).differentiableAt
     have h2 : DifferentiableAt ℂ (fun σ : ℂ => c / σ) σ := (differentiableAt_const _).div differentiableAt_id s0
     exact (differentiableAt_id.pow 2).mul (h1.mul h2.cexp)
   -- real axis

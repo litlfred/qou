@@ -1,0 +1,1 @@
+:refterm[Bundle initial conditions]{#bundle-initial-conditions} fix the observable's pre-state, the observation braid sorts colour by energy, and the bundle-category-level isotopy equivalence pins the measurement classes. Together, these constitute the bundle-structure picture: a state bundle $\mathcal{S}$ on which the torsion-driven knot flow acts between observations.

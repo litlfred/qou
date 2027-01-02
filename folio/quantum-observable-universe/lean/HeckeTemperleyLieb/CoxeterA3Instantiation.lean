@@ -2,7 +2,7 @@
 # The A₃ instantiation — faithfulness residues killed, braid + far-commutation unconditional
 
 The concrete payoff of the transversal bricks: at the type-A₃ Coxeter
-system (`CoxeterMatrix.Aₙ 3`, the S₄ tower rung), the Tits-faithfulness
+system (`CoxeterMatrix.A 3`, the S₄ tower rung), the Tits-faithfulness
 residues `IsReduced [i,j,i]` / `IsReduced [i,j]` are PROVED, so the
 dihedral and commuting coset structures — and with them the braid and
 far-commutation relations on the length-rule module — hold with NO
@@ -43,8 +43,8 @@ namespace QOU.Machinery.CoxeterParabolic
 open CoxeterSystem List CoxeterMatrix
 
 /-- The A₃ Coxeter system on its presented group (the S₄ rung). -/
-noncomputable def csA3 : CoxeterSystem (Aₙ 3) (Aₙ 3).Group :=
-  (Aₙ 3).toCoxeterSystem
+noncomputable def csA3 : CoxeterSystem (CoxeterMatrix.A 3) (CoxeterMatrix.A 3).Group :=
+  (CoxeterMatrix.A 3).toCoxeterSystem
 
 local prefix:100 "ℓ" => csA3.length
 local prefix:100 "π" => csA3.wordProd
@@ -54,12 +54,12 @@ local prefix:100 "σ" => csA3.simple
 def fA3 : Fin 3 → Equiv.Perm (Fin 4) := fun k => Equiv.swap k.castSucc k.succ
 
 /-- The transpositions satisfy the A₃ Coxeter relations (finite check). -/
-lemma fA3_liftable : (Aₙ 3).IsLiftable fA3 := by
+lemma fA3_liftable : (CoxeterMatrix.A 3).IsLiftable fA3 := by
   intro i i'
   fin_cases i <;> fin_cases i' <;> decide
 
 /-- The permutation representation of the A₃ Coxeter group. -/
-noncomputable def φA3 : (Aₙ 3).Group →* Equiv.Perm (Fin 4) :=
+noncomputable def φA3 : (CoxeterMatrix.A 3).Group →* Equiv.Perm (Fin 4) :=
   csA3.lift ⟨fA3, fA3_liftable⟩
 
 @[simp] lemma φA3_simple (k : Fin 3) : φA3 (σ k) = fA3 k :=
@@ -130,22 +130,22 @@ theorem isReduced_02 : csA3.IsReduced [(0 : Fin 3), 2] := by
 open QOU.Machinery.HeckeGeneral
 
 /-- The dihedral coset structure of the A₃ pair `(0, 1)` — no hypothesis. -/
-noncomputable def transversalA3_01 : DihedralCosetStructure (Aₙ 3).Group :=
+noncomputable def transversalA3_01 : DihedralCosetStructure (CoxeterMatrix.A 3).Group :=
   dihedralTransversal csA3 0 1 (by decide) isReduced_010
 
 /-- The dihedral coset structure of the A₃ pair `(1, 2)` — no hypothesis. -/
-noncomputable def transversalA3_12 : DihedralCosetStructure (Aₙ 3).Group :=
+noncomputable def transversalA3_12 : DihedralCosetStructure (CoxeterMatrix.A 3).Group :=
   dihedralTransversal csA3 1 2 (by decide) isReduced_121
 
 /-- The commuting coset structure of the A₃ far pair `(0, 2)` — no
 hypothesis. -/
-noncomputable def commutingA3_02 : CommutingCosetStructure (Aₙ 3).Group :=
+noncomputable def commutingA3_02 : CommutingCosetStructure (CoxeterMatrix.A 3).Group :=
   commutingTransversal csA3 0 2 (by decide) isReduced_02
 
 variable {R : Type*} [CommRing R]
 
 /-- **The braid relation at the A₃ pair `(0,1)`, UNCONDITIONAL.** -/
-theorem braid_A3_01 (h : R) (v : (Aₙ 3).Group → R) :
+theorem braid_A3_01 (h : R) (v : (CoxeterMatrix.A 3).Group → R) :
     mulStep transversalA3_01.Di h
         (mulStep transversalA3_01.Dj h (mulStep transversalA3_01.Di h v))
       = mulStep transversalA3_01.Dj h
@@ -153,7 +153,7 @@ theorem braid_A3_01 (h : R) (v : (Aₙ 3).Group → R) :
   DihedralCosetStructure.braid_of_dihedral _ h v
 
 /-- **The braid relation at the A₃ pair `(1,2)`, UNCONDITIONAL.** -/
-theorem braid_A3_12 (h : R) (v : (Aₙ 3).Group → R) :
+theorem braid_A3_12 (h : R) (v : (CoxeterMatrix.A 3).Group → R) :
     mulStep transversalA3_12.Di h
         (mulStep transversalA3_12.Dj h (mulStep transversalA3_12.Di h v))
       = mulStep transversalA3_12.Dj h
@@ -161,7 +161,7 @@ theorem braid_A3_12 (h : R) (v : (Aₙ 3).Group → R) :
   DihedralCosetStructure.braid_of_dihedral _ h v
 
 /-- **Far commutation at the A₃ pair `(0,2)`, UNCONDITIONAL.** -/
-theorem far_commute_A3_02 (h : R) (v : (Aₙ 3).Group → R) :
+theorem far_commute_A3_02 (h : R) (v : (CoxeterMatrix.A 3).Group → R) :
     mulStep commutingA3_02.Di h (mulStep commutingA3_02.Dj h v)
       = mulStep commutingA3_02.Dj h (mulStep commutingA3_02.Di h v) :=
   CommutingCosetStructure.far_commute_of_commuting _ h v

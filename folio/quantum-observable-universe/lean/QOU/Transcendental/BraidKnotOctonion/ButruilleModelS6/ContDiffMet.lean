@@ -14,6 +14,8 @@ open scoped ContDiff Topology
 
 open MathlibExt.CrossSeven
 
+-- Lean v4.35 port: Mathlib's own value; `IsBoundedSMul ℝ (E6 →L[ℝ] E6 →L[ℝ] ℝ)` needs it.
+set_option maxSynthPendingDepth 3 in
 theorem contDiff_met : ContDiff ℝ ∞ metE := by
   have h := contDiff_fac.mul contDiff_fac
   exact (h.smul contDiff_const).sub ((h.mul h).smul

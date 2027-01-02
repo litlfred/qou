@@ -16,7 +16,15 @@ from __future__ import annotations
 import json
 import sys
 from fractions import Fraction
-from math import isqrt
+def isqrt(n: int) -> int:
+    if n <= 0:
+        return 0
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,7 +35,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB  # mpf-safe json default (qou-rlqb)
 
 set_compute_dps()  # display-only mpf below, but keep the module off the dps=15 default
 
@@ -168,8 +176,8 @@ def main():
     out["checks"] = checks
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     (HERE / "hahn-exton-zero-ratio.witness.json").write_text(json.dumps(
-        {"id": "hahn-exton-zero-ratio", "prereg": "PREREGISTRATION.md", "q0Anchor": "proton",
-         "q0Value": nstr(q0, 50), "mpmath": mp.__version__, "data": out}, indent=1, default=_mpf_strict_json_default) + "\n")
+        _WB.stamp_staleness_metadata({"id": "hahn-exton-zero-ratio", "prereg": "PREREGISTRATION.md", "q0Anchor": "proton",
+         "q0Value": nstr(q0, 50), "mpmath": mp.__version__, "data": out}, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

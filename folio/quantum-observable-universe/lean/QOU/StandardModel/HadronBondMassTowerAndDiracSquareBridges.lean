@@ -595,7 +595,7 @@ theorem block_sum_fn {d : ℕ} {R : Type*} [CommRing R]
     {ι : Type*} (s : Finset ι) (f : ι → BlockEnd d R) [DecidableEq ι] :
     φ (fun a b => ∑ x ∈ s, f x a b) = ∑ x ∈ s, φ (f x) := by
   induction s using Finset.cons_induction with
-  | empty => simpa [blockZero] using h0
+  | empty => simpa using (show φ (fun _ _ => 0) = 0 from h0)
   | cons x s hxs ih =>
       have hsplit : (fun a b => ∑ y ∈ Finset.cons x s hxs, f y a b) =
           blockAdd (f x) (fun a b => ∑ y ∈ s, f y a b) := by

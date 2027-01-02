@@ -119,8 +119,8 @@ theorem leibD_mem_FF (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (hd : ∀ i, d i �
       refine add_mem ?_ ?_
       · have := mul_mem_FF (word_mem_FF (m := 1) [i] (by simp)) ih
         simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one] at this
-        exact FF_anti (by simp; omega) this
-      · exact FF_anti (by simp; omega) (mul_mem_FF (hd i) (word_mem_FF w le_rfl))
+        exact FF_anti (by simp <;> omega) this
+      · exact FF_anti (by simp <;> omega) (mul_mem_FF (hd i) (word_mem_FF w le_rfl))
   induction hp using Submodule.span_induction with
   | mem p h =>
     obtain ⟨w, hw', rfl⟩ := h
@@ -238,9 +238,11 @@ theorem commute_inl_xiD (x : ℚ) (a : R) : Commute (inl a : DualNumber R) (xiD 
 def evD (x : ℚ) : R[X] →+* DualNumber R :=
   eval₂RingHom' (inlHom R R) (xiD x) (commute_inl_xiD x)
 
-@[simp] theorem evD_C (x : ℚ) (a : R) : evD x (C a) = inl a := by simp [evD]
+@[simp] theorem evD_C (x : ℚ) (a : R) : evD x (C a) = inl a :=
+  eval₂_C _ _
 
-@[simp] theorem evD_X (x : ℚ) : evD x (X : R[X]) = xiD x := by simp [evD]
+@[simp] theorem evD_X (x : ℚ) : evD x (X : R[X]) = xiD x :=
+  eval₂_X _ _
 
 theorem fst_xiD_pow (x : ℚ) (j : ℕ) : ((xiD x : DualNumber R) ^ j).fst = algebraMap ℚ R (x ^ j) := by
   rw [fst_pow]; simp [xiD]
@@ -464,10 +466,12 @@ theorem commProp_gamD (y : FreeAlgebra ℚ (Fin 2)) : CommProp (gamD (N := N) y)
   intro p q z hp hq
   have hp' : Commute p.fst z.fst := by
     have := congrArg TrivSqZeroExt.fst hp.eq
-    simpa [fst_mul] using this
+    simp only [TrivSqZeroExt.fst_mul] at this
+    exact this
   have hq' : Commute q.fst z.fst := by
     have := congrArg TrivSqZeroExt.fst hq.eq
-    simpa [fst_mul] using this
+    simp only [TrivSqZeroExt.fst_mul] at this
+    exact this
   have hY := (commute_eval hp' hq' y).eq
   show gam y p.fst q.fst * z = z * gam y p.fst q.fst
   ext
@@ -655,8 +659,8 @@ theorem goodAt_inv {d : ℕ}
   have h3' : GoodAt 1 (τ 3) := goodAt_inl h3
   have hDK : DK3 s0 (-s0 - τ 3) (τ 3) :=
     ⟨by rw [show -s0 - (τ 3) + (τ 3) = -s0 by abel]; exact (Commute.refl s0).neg_right,
-      by rw [show -s0 - (τ 3) = -(s0 + τ 3) by abel]; exact (Commute.refl _).neg_left,
-      by rw [show s0 + (-s0 - (τ 3)) = -(τ 3) by abel]; exact (Commute.refl _).neg_right⟩
+      by rw [show -s0 - (τ 3) = -(s0 + τ 3) by abel]; exact (Commute.refl (s0 + τ 3)).neg_left,
+      by rw [show s0 + (-s0 - (τ 3)) = -(τ 3) by abel]; exact (Commute.refl (τ 3)).neg_right⟩
   have key := goodAt_liftD3 s0 (-s0 - τ 3) (τ 3) hDK hs0 (hs0.neg.sub h3') h3' hz
   simp only [evq_EP, map_sub, map_mul, map_one, map_eval, liftD3_t0, liftD3_t3] at key
   exact key
@@ -801,7 +805,8 @@ theorem goodAt_pent {d : ℕ} (hz : evq x (defectPoly (N := N) y K .pent) ∈ Fi
     fin_cases i
     exacts [gs.1, gs.2.1, g14, gs.2.2.1, gs.2.2.2.1, gs.2.2.2.2]
   have key := goodAt_liftD _ hdk4 hsg hz
-  simp only [evq_EP, map_sub, map_mul, map_add, map_eval, liftD_t] at key
+  simp only [evq_EP, map_sub, map_mul, map_add, map_eval] at key
+  repeat erw [liftD_t] at key
   have := gCB.mul (zero_add d) key
   simpa [pentDefect] using this
 

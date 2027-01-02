@@ -355,7 +355,7 @@ theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
       linear_combination (-Ring.inverse ((1 - x) ^ 3)) * hcub + casimirGeneratingTrunc x N * eJ
   · intro K _ q hq h1 hm h2
     have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
-    have huU : IsUnit (Ring.inverse q) := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    have huU : IsUnit (Ring.inverse q) := IsUnit.of_mul_eq_one q (by rw [mul_comm]; exact hu)
     set u := Ring.inverse q with hu_def
     have hA : IsUnit (1 - u) := by
       have e : 1 - u = -u * (1 - q) := by linear_combination (-1 : K) * hu
@@ -391,7 +391,7 @@ theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
     have hu0 : 0 < Ring.inverse q := pos_of_mul_eq_one hq0 hu
     have hu1 : Ring.inverse q < 1 := by nlinarith
     set u := Ring.inverse q with hu_def
-    have huU : IsUnit u := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    have huU : IsUnit u := IsUnit.of_mul_eq_one q (by rw [mul_comm]; exact hu)
     have hA : IsUnit (1 - u) := by
       have e : 1 - u = u * (q - 1) := by linear_combination -hu
       rw [e]; exact huU.mul h1
@@ -502,7 +502,7 @@ theorem spectral_current_rerouting_binding.{u} :
     have hu1 : Ring.inverse q < 1 := by nlinarith
     rw [← Ring.inverse_pow]
     set u := Ring.inverse q with hu_def
-    have huU : IsUnit u := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    have huU : IsUnit u := IsUnit.of_mul_eq_one q (by rw [mul_comm]; exact hu)
     have hA : IsUnit (1 - u) := by
       have e : 1 - u = u * (q - 1) := by linear_combination -hu
       rw [e]; exact huU.mul h1

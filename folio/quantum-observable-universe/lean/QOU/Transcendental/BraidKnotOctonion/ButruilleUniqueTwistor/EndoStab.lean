@@ -69,7 +69,8 @@ theorem endo_stab {A : E6 →L[ℝ] E6}
       change toCL _ 2 = _
       rw [map_add, map_add]; rfl
     rw [toC_inC, toC_inC, toC_inC] at k1
-    simpa using k1
+    have k2 : toC (A (inC 2 z)) 2 = toC (A (inC 1 z)) 1 := by simpa using k1
+    exact k2
   refine ⟨c 0 0 1, c 1 1 1, fun x y v => toC_inj ?_⟩
   have e (j : Fin 3) : toC (A v) j = c 0 j (toC v 0) + c 1 j (toC v 1) + c 2 j (toC v 2) := by
     conv_lhs => rw [sum_inC v]

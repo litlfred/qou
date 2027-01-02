@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mcphail-snyder2022",
+  "type": "article",
+  "title": "Hyperbolic structures on link complements, octahedral decompositions, and quantum sl_2",
+  "author": [
+    {
+      "family": "McPhail-Snyder",
+      "given": "Calvin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2203.06042",
+  "note": "arXiv:2203.06042v3. Proposition 2.7: the groupoid of the regions of a diagram is equivalent to the fundamental group of the link complement; Theorem 4.8: the holonomy of a coloured diagram agrees with the one that the face maps of the octahedra generate, in SL(2,C). Title, author and statements read in the arXiv version; journal data not checked."
+}

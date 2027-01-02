@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-witness-computation-method",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:witness-computation-method",
+  "kind": "remark",
+  "title": "Witness computation method: inductive Gröbner--Shirshov reduction",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-witness-4he",
+    "papers/meqou-annexes/blocks/def-witness-8be",
+    "papers/meqou-annexes/blocks/def-witness-12c",
+    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
+  "tags": [
+    "hecke-engine",
+    "groebner-shirshov",
+    "symbolic-computation",
+    "crossing-convention",
+    "unimodular"
+  ],
+  "text": "witness-computation-method.md",
+  "provenance": "authored"
+}

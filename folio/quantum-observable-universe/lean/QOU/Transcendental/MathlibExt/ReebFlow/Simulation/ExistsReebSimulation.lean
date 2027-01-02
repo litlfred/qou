@@ -38,7 +38,7 @@ theorem exists_reeb_simulation [Finite Γ] [Finite Λ] (M : TM0.Machine Γ Λ) :
       IsReeb α R ∧ IsOpen U ∧ Function.Injective place ∧ (∀ x, place x ∈ disc) ∧
       (∀ (x : Conf Γ Λ) (φ : ℝ → E), φ 0 = place x → (∀ t, HasDerivAt φ (R (φ t)) t) →
         (∀ x', step M x = some x' → ∃ T, 0 < T ∧ φ T = place x' ∧ ∀ t ∈ Ioo 0 T, φ t ∉ disc) ∧
-        ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (Turing.eval (step M) x).Dom)) ∧
+        ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (StateTransition.eval (step M) x).Dom)) ∧
       (∀ (l : List Γ) (φ : ℝ → E), φ 0 = place (start l) → (∀ t, HasDerivAt φ (R (φ t)) t) →
         ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (TM0.eval M l).Dom)) ∧
       ∃ (N κ₀ m : ℕ) (d : Cell Γ Λ → ℕ) (c : ℚ), 0 < N ∧ 0 < m ∧

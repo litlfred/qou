@@ -6,7 +6,7 @@ import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 
 Bean `qou-z5xp` / `qou-d0qq`, task (b) of the 2026-12-04 red-team item 3. The only framework
 connection tried on the colour-cubic family, `A⁰ = X dz`, has trivial holonomy
-(`conj:hecke-monodromy-step-two`, measured). This file records the sharp consequence for the
+(`prop:hecke-monodromy-step-two`, measured). This file records the sharp consequence for the
 `n = 3` hypothesis `KZPullbackKZ.KZPullbackGeneratorsKZ`:
 
 * `coupling_eq_zero_of_image_one` — if `φ` sends **any one** of the two tower generators to the

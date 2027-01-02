@@ -60,7 +60,8 @@ theorem mdifferentiable_of_ord : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ := fun p
     rw [← h4] at h5
     exact (h5.comp _ hSa.differentiableAt).congr_of_eventuallyEq ((hsymm.eventually h2).mono fun z hz => hz.symm)
   refine (mdifferentiableAt_iff _ _).2 ⟨hcont, ?_⟩
-  simpa only [mfld_simps, differentiableWithinAt_univ] using h3
+  simp only [mfld_simps, differentiableWithinAt_univ]
+  exact h3
 
 end maps
 

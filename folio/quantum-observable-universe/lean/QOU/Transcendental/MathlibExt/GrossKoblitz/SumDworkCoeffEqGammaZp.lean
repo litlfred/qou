@@ -30,7 +30,7 @@ theorem sum_dworkCoeff_eq_gammaZp (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) {t : �
   have hpt : (p : ℤ_[p]) * t - a = t := by
     rw [← ht, Nat.cast_sub hp.out.one_lt.le, Nat.cast_one]; ring
   have h2 := (hasSum_rising hp2 ha t).tendsto_sum_nat.comp
-    (Nat.tendsto_pow_atTop_atTop_of_one_lt hp.out.one_lt)
+    (tendsto_pow_atTop_atTop_of_one_lt hp.out.one_lt)
   rw [hpt] at h2
   have h3 := h2.const_add (tele p (fun k x => ∑' j, teleTerm p a k x j) 0 t)
   have h4 := tendsto_nhds_unique (h3.congr fun e => (tele_eq_sum hp2 ha ht (p ^ e)).symm)

@@ -28,6 +28,8 @@ theorem continuous_symmM : Continuous fun u : E6 => point (sectM (toC u)) := by
     h1.mul (contDiff_ptZ i).continuous
   refine ((h2 i).mul (continuous_star.comp (h2 j))).congr fun u => ?_
   change _ = sepM (point (sectM (toC u))) i j
-  rw [sepM_point, sectM, col4_sect]; rfl
+  rw [sepM_point]
+  exact congrArg₂ (fun a b : ℂ => a * star b) (congrFun (col4_sect _ _ _).symm i)
+    (congrFun (col4_sect _ _ _).symm j)
 
 end QOU.Eightfold.ButruilleNK.Twistor

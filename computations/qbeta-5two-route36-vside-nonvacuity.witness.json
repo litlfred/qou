@@ -240,10 +240,10 @@
   },
   "scriptFile": "qbeta_5two_route36_vside_nonvacuity_probe.py",
   "scriptHash": "66ccf19585b7",
-  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "python",
-  "computedAt": "2026-12-22T17:56:38.345714+00:00",
+  "computedAt": "2027-01-02T15:24:22.394135+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

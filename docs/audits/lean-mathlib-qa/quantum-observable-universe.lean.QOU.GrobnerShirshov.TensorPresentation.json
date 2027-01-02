@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/TensorPresentation.lean",
+  "verdicts": {
+    "lt_of_le_of_lt": {
+      "hash": "6d029c207965",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `lt_of_le_of_lt` (Mathlib/Order/Defs/PartialOrder.lean:98); the statements differ: local `theorem lt_of_le_of_lt {u w z : Monomial (G₁ ⊕ G₂)} (h : u = w ∨ (tensorOrder o₁ o₂).lt u w) (h' : (tensorOrder o₁ o₂).l`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

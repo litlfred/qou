@@ -28,7 +28,7 @@ lemma vel_cseg {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (p q : R3
     vel (I := I) (cseg k p q) t =
       mfderiv 𝓘(ℝ, R3) I k.symm (p + t • (q - p)) (q - p) := by
   have h1 : HasFDerivAt (fun t : ℝ => p + t • (q - p)) ((1 : ℝ →L[ℝ] ℝ).smulRight (q - p)) t := by
-    simpa using (((hasDerivAt_id t).smul_const (q - p)).const_add p).hasFDerivAt
+    exact (((1 : ℝ →L[ℝ] ℝ).smulRight (q - p)).hasFDerivAt (x := t)).const_add p
   have h2 := (hk.mdiff_symm (p + t • (q - p))).hasMFDerivAt.comp t h1.hasMFDerivAt
   unfold vel
   change mfderiv 𝓘(ℝ, ℝ) I (k.symm ∘ fun t => p + t • (q - p)) t (1 : ℝ) = _

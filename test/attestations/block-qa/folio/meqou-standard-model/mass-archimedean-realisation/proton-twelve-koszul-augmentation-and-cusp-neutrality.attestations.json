@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "222b41d7665e",
+          "ts": "56b40f54063b",
+          "lean": "b3fee633ffec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b07ca5332a2fe1eef436f0f88d950c4acee59e9",
+        "evidence": "Cold-reviewed by subagent 0b4ef62b-4ae6-4bc3-b83c-12ae737e68fe: verified exact 1-to-1 equivalence across all 6 conjuncts of QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package and Items 1-4 of thm/prf:proton-twelve-koszul-augmentation-and-cusp-neutrality (0 omitted conjuncts, 0 extra Lean hypotheses, 0 sorry/custom axioms, 0 vacuity/RT-3, Milnor H4 symbol glosses, distinct bound-state glyph b_0 vs letter weight p, and REQ-NPE-1 mechanism opening present)."
+      },
+      {
+        "field_hash": {
+          "md": "8dd11d827872",
+          "ts": "56b40f54063b",
+          "lean": "b3fee633ffec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x78p-dangling-refs-w1-link-only",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Link/ref-only re-attestation (qou-x78p Wave 1): fixed broken relative .md link(s) or unqualified/dangling cross-volume :refterm anchor(s) only; mathematical statement, proof, and Lean theorem unchanged from prior verified PASS."
+      }
+    ]
+  }
+}

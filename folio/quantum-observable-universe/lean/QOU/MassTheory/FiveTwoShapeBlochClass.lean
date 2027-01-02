@@ -45,9 +45,10 @@ shapes solve the two rows (`layered_rows`), so `2[θ] + 2[ε] ∈ B(F)`
 ## Scope
 
 Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator. The regulator is applied in
-`QOU.Transcendental.MassTheory.FiveTwoShapeRegulator`, as the last step. That the three
-tetrahedra of shape `y` and the layered four form ideal triangulations of `S³ ∖ 5₂` is
-cited (Thurston; the probe behind `FiveTwoGluingFromFareyWord`), not formalised.
+`QOU.Transcendental.MassTheory.FiveTwoShapeRegulator`, as the last step. That three
+tetrahedra of shape `y` form the complement `S³ ∖ 5₂`, and that every complete structure on them
+has this shape, is proved in `QOU/Transcendental/FiveTwoComplement/BlochClass.lean`
+(`fiveTwo_blochClass`).
 How `2[θ] + 2[ε]` and `3[y]` compare in `P(F)` (both are Bloch classes of `S³ ∖ 5₂`) is not
 decided here.
 
@@ -342,10 +343,10 @@ theorem layered_rows :
 theorem layeredClass_mem_blochGroup_of_gluing : layeredClass ε ∈ BlochGroup F := by
   obtain ⟨hm, h3⟩ := layered_rows h
   refine shapeClass_mem_blochGroup_of_rows
-    (isUnit_of_mul_eq_one _ (-ε) (by linear_combination h))
-    (isUnit_of_mul_eq_one _ (1 - ε ^ 2) (by linear_combination (-ε) * h))
+    (IsUnit.of_mul_eq_one (-ε) (by linear_combination h))
+    (IsUnit.of_mul_eq_one (1 - ε ^ 2) (by linear_combination (-ε) * h))
     (Units.isUnit (epsUnit h))
-    (isUnit_of_mul_eq_one _ (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
+    (IsUnit.of_mul_eq_one (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
 
 end Layered
 

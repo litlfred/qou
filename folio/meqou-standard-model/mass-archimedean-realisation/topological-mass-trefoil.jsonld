@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-topological-mass-trefoil",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:topological-mass-trefoil",
+  "kind": "example",
+  "title": "Topological mass of the trefoil knot (backup electron reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+    "papers/meqou-geometry-and-mass/blocks/rem-torus-knot-zero-volume-via-reeb",
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+  "cites": [
+    "references/murakami2004a"
+  ],
+  "tags": [
+    "mass",
+    "trefoil",
+    "electron",
+    "example"
+  ],
+  "text": "topological-mass-trefoil.md",
+  "provenance": "authored"
+}

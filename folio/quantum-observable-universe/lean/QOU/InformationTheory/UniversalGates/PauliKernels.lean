@@ -2,6 +2,9 @@ import QOU.InformationTheory.ToffoliHadamardUniversality
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Pi
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Pauli strings on `n` wires
 

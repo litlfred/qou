@@ -20,9 +20,15 @@ Checks (`0` float64, 80-dps mpmath + exact SymPy rationals, proton-pinned q_0):
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _igcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
@@ -121,13 +127,13 @@ def main() -> int:
     dens_24k = [int(sp.denom(sp.Integer(24) ** k * Z41[k])) for k in range(1, 10)]
     check(
         "denom(24^k * z_k) = [1, 1, 5, 1, 35, 5, 25, 35, 385], all coprime to 6",
-        dens_24k == EXPECTED_24K_DENS and all(math.gcd(d, 6) == 1 for d in dens_24k),
+        dens_24k == EXPECTED_24K_DENS and all(_igcd(d, 6) == 1 for d in dens_24k),
     )
 
     # 4. Even-rung factorial integrality & 3-freeness of denom(k! * z_k) for k != 1, 3
     even_facts = {k: sp.factorial(k) * Z41[k] for k in (2, 4, 6, 8)}
     fact_3free = all(
-        math.gcd(int(sp.denom(sp.factorial(k) * Z41[k])), 3) == 1
+        _igcd(int(sp.denom(sp.factorial(k) * Z41[k])), 3) == 1
         for k in (2, 4, 5, 6, 7, 8, 9)
     )
     check(

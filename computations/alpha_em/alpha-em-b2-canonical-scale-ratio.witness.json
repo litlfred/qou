@@ -3,12 +3,12 @@
   "description": "Normalization-independent restatement attempt for the B2 tau-scale '25 = deg(5-isogeny)^2' observation. OUTCOME (iii): the gauge group has three scales (Markov, Hodge, intertwiner s^2), so two canonical pins cannot make the ratio convention-free; the surviving conditional restatement is theta_5 = frac(log_5(c*8pi)) = 0 under the 5-power-grading hypothesis H5, whose Markov leg fails for the declared intrinsic pins (y_lambda, Wedderburn w_lambda, cellular anchor \u2014 mutually inequivalent mod 5^Z; trace pins are module-scale-blind). Exact matching condition for a future tau-derivation stated. Hodge canonical pin blocked on absent Riera-Rodriguez Z + non-CM periods. Observation stays open/double-gated; nothing wired; 1/(8pi) phase-4.",
   "auditOnly": "docs/audits/2026-07-25-alpha-em-b2-canonical-scale-ratio.md",
   "tier": "numerical-certified structure rows (50 dps); the theta_5 restatement is CONDITIONAL (hypothesis H5); K4 rows are scope-(a) per-pin negatives",
-  "computedAt": "2026-12-23T06:26:45.594596+00:00",
-  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "computedAt": "2027-01-01T04:38:11.900735+00:00",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "alpha_em_b2_canonical_scale_ratio_probe.py",
-  "scriptHash": "041b953747fb",
+  "scriptHash": "79019f8092ee",
   "precisionMetadata": {
     "compute_dps": 60,
     "target_dps": 50,
@@ -145,7 +145,7 @@
     "ruling": "2026-07-19: the per-loop identification is not derived-proved \u2014 respected; nothing asserted",
     "scope_guard": "no fit; no TauRhoHodgeLift instance; nothing wired; 1/(8pi) phase-4; conditional language throughout"
   },
-  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

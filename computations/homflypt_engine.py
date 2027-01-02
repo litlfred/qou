@@ -667,8 +667,8 @@ def _homflypt_nstrand_numerical(braid_word, n_strands, v, z, q):
 
     # Detect N from v and q: v = q^{(N-1)/2}
     # log_q(v) = (N-1)/2 → N = 2 log_q(v) + 1
-    log_q_v = float(mp.log(v) / mp.log(q))
-    N_detected = round(2 * log_q_v + 1)
+    log_q_v = mp.log(v) / mp.log(q)
+    N_detected = int(mp.nint(2 * log_q_v + 1))
 
     if N_detected == 2:
         # SU(2) path: Markov trace (= Jones polynomial up to an
@@ -1051,7 +1051,10 @@ def _self_test():
         computed=1.0 if (p_ltref == expected_ltref) else 0.0,
         expected=1.0,
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates HOMFLY-PT engine cross-checks at proton-pinned Q_MP.",
+    })
     print(f"\nWitness: {out.name}")
 
 

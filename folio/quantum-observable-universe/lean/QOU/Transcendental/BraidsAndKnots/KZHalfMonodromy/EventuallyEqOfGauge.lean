@@ -59,6 +59,8 @@ theorem eventuallyEq_of_gauge {A : R}
     have := ((hasDerivAt_pow (m + 1) z).smul hgz.differentiableAt.hasDerivAt)
     simp only [sub_zero]
     convert this.deriv using 2
+    all_goals try (funext y; simp; done)
+    all_goals try rw [Nat.add_sub_cancel]
   -- the reduced equation, off 0
   set E : ℂ → R := fun z =>
     ((m + 1 : ℕ) : ℂ) • g z + z • deriv g z + g z * A - M z * g z with hEdef
@@ -75,7 +77,7 @@ theorem eventuallyEq_of_gauge {A : R}
       rw [show z ^ (m + 1) * ((m + 1 : ℕ) : ℂ) = z * (((m + 1 : ℕ) : ℂ) * z ^ m) by ring,
         show z ^ (m + 1) * z = z * z ^ (m + 1) by ring]
       abel
-    exact (smul_eq_zero.mp key).resolve_left (pow_ne_zero _ hz')
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero key).resolve_left (pow_ne_zero _ hz')
   have hEc : ContinuousAt E 0 := by
     have hg' : ContinuousAt (deriv g) 0 := hg.deriv.continuousAt
     exact ((continuousAt_const.smul hg.continuousAt).add

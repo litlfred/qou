@@ -134,13 +134,21 @@ def main() -> None:
     }
 
     out = (
-        _save_silent_witness(WitnessBuilder.wrap_legacy(
-            "tier-2-higher-bridge-pslq",
-            payload,
-            script_path=__file__,
-            engine="mpmath",
+        _save_silent_witness(
+            WitnessBuilder.wrap_legacy(
+                "tier-2-higher-bridge-pslq",
+                payload,
+                script_path=__file__,
+                engine="mpmath",
+            ).set_audit_only("docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md"),
+            extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "pure SnapPy high-precision hyperbolic-volume PSLQ test "
+                    "over 13 knot/link volumes vs 2/(3*pi); never evaluates q0"
+                ),
+            },
         )
-        .set_audit_only("docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md"))
     )
 
     print(f"Result: {payload['interpretation']}")
@@ -152,12 +160,14 @@ def main() -> None:
     print(f"Witness written to {out}")
 
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

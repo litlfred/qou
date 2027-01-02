@@ -317,7 +317,7 @@ theorem qJM_comm_sigma (m : Fin n) :
     intro hm
     by_cases hk : k < n
     · rw [qJM_succ K q qi n hk]
-      have hfar : (⟨k, hk⟩ : Fin n).val + 2 ≤ (m : ℕ) := by simpa using hm
+      have hfar : (⟨k, hk⟩ : Fin n).val + 2 ≤ (m : ℕ) := by simp only [Fin.val_mk]; omega
       have h1 : σ K q qi n m * σ K q qi n ⟨k, hk⟩
               = σ K q qi n ⟨k, hk⟩ * σ K q qi n m := σ_commute K q qi n m ⟨k, hk⟩ hfar
       have h2 := ih (by omega)
@@ -1012,32 +1012,48 @@ theorem barSym_block_sum_eq {R : Type*} [CommRing R] {ι : Type*} (s : Finset ι
   rw [Finset.sum_congr rfl h, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
   ring
 
-variable {R : Type*} [Field R] {N : ℕ}
+variable {R : Type*} [CommRing R] {N : ℕ}
+
+/-- Ring-level integer power of `q` using `Ring.inverse` for negative exponents (equals `q ^ m`
+over every field). -/
+noncomputable def rzp (q : R) : ℤ → R
+  | Int.ofNat n => q ^ n
+  | Int.negSucc n => Ring.inverse q ^ (n + 1)
+
+private lemma rzp_add {q : R} (hq : IsUnit q) (a b : ℤ) :
+    rzp q (a + b) = rzp q a * rzp q b := by
+  have hval : ∀ m : ℤ, rzp q m = ((hq.unit ^ m : Rˣ) : R) := by
+    intro m
+    cases m with
+    | ofNat n => simp [rzp, hq.unit_spec]
+    | negSucc n =>
+      simp only [rzp, zpow_negSucc, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
+      rw [← inv_pow]
+      congr 1
+      conv_lhs => rw [← hq.unit_spec, Ring.inverse_unit]
+  rw [hval, hval, hval, zpow_add, Units.val_mul]
 
 /-- **The cosh sum over the cells of `λ`** — the block eigenvalue candidate for `barSymJMSum` on the
-irreducible `ρ_λ`: `Σ_{c∈λ}(q^{2c} + q^{−2c})`, `c = cellContent` the content of each cell (a
-`ℤ`-power, so the base ring is a `Field` — §7c: this is the archimedean/observation side, `q ≠ 0`). -/
+irreducible `ρ_λ`: `Σ_{c∈λ}(q^{2c} + q^{−2c})`, `c = cellContent` the content of each cell,
+defined over any commutative ring via `rzp` (equals the `zpow` sum over every field). -/
 noncomputable def cellContentCoshSum (lam : Partition N) (q : R) : R :=
-  ∑ c ∈ (shape lam).cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c)))
+  ∑ c ∈ (shape lam).cells, (rzp q (2 * cellContent c) + rzp q (-(2 * cellContent c)))
 
-/-- **`cellContentCoshSum` in bracket form** (sorry-free): with `q ≠ 0`,
-  `Σ_{c∈λ}(q^{2c}+q^{−2c}) = Σ_{c∈λ}(q^{c}−q^{−c})² + 2·|λ|`.
-After factoring `[c]_q = (q^{c}−q^{−c})/(q−q⁻¹)` this is `(q−q⁻¹)²·Σ_c[c]_q² + 2n`: the two bar-even
-brackets coincide up to the bar-even scalar `(q−q⁻¹)²` and the λ-independent shift `2n = 2|λ|`, so
-**neither is a spectral degree of freedom** (bean `qou-ck0g` / `qou-8vt2`). -/
-theorem cellContentCoshSum_eq_bracket (lam : Partition N) (q : R) (hq : q ≠ 0) :
+/-- **`cellContentCoshSum` in bracket form** (sorry-free, over any `[CommRing R]` with `IsUnit q`):
+  `Σ_{c∈λ}(q^{2c}+q^{−2c}) = Σ_{c∈λ}(q^{c}−q^{−c})² + 2·|λ|`. -/
+theorem cellContentCoshSum_eq_bracket (lam : Partition N) (q : R) (hq : IsUnit q) :
     cellContentCoshSum lam q
-      = (∑ c ∈ (shape lam).cells, (q ^ (cellContent c) - q ^ (-(cellContent c))) ^ 2)
+      = (∑ c ∈ (shape lam).cells, (rzp q (cellContent c) - rzp q (-(cellContent c))) ^ 2)
         + 2 * ((shape lam).cells.card : R) := by
-  have hsq : ∀ m : ℤ, q ^ (2 * m) = (q ^ m) ^ 2 := fun m => by
-    rw [two_mul, zpow_add₀ hq, pow_two]
+  have hsq : ∀ m : ℤ, rzp q (2 * m) = (rzp q m) ^ 2 := fun m => by
+    rw [two_mul, rzp_add hq, pow_two]
   have hab : ∀ c ∈ (shape lam).cells,
-      q ^ (cellContent c) * q ^ (-(cellContent c)) = 1 :=
-    fun c _ => by rw [← zpow_add₀ hq, add_neg_cancel, zpow_zero]
+      rzp q (cellContent c) * rzp q (-(cellContent c)) = 1 :=
+    fun c _ => by rw [← rzp_add hq, add_neg_cancel]; simp [rzp]
   have key := barSym_block_sum_eq (shape lam).cells
-    (fun c => q ^ (cellContent c)) (fun c => q ^ (-(cellContent c))) hab
+    (fun c => rzp q (cellContent c)) (fun c => rzp q (-(cellContent c))) hab
   have hL : cellContentCoshSum lam q
-      = ∑ c ∈ (shape lam).cells, ((q ^ (cellContent c)) ^ 2 + (q ^ (-(cellContent c))) ^ 2) := by
+      = ∑ c ∈ (shape lam).cells, ((rzp q (cellContent c)) ^ 2 + (rzp q (-(cellContent c))) ^ 2) := by
     rw [cellContentCoshSum]
     refine Finset.sum_congr rfl (fun c _ => ?_)
     rw [hsq (cellContent c),

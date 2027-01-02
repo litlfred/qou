@@ -1,7 +1,7 @@
 {
   "computation": "multi-level-jet-sum",
   "description": "Multi-level jet sum of mass tower — CURRENT IMPL is a single-level flat sum with all-pairs quadratic term (matching rem:mass-endomorphism-jet-tower's single-level form).  A genuine multi-level version requires jet-lifted V̂ at each level n; per-level lift not yet implemented.  This module is a stub that documents the interface and provides the single-level flat sum for callers migrating from tower_binding_full.",
-  "timestamp": "2026-12-24T15:17:41.553468+00:00",
+  "timestamp": "2027-01-02T13:41:58.383927+00:00",
   "parameters": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "z_markov_sq": "0.37538663086238838399937230337900991145330721988030",
@@ -102,12 +102,12 @@
   ],
   "scriptFile": "multi_level_jet_sum.py",
   "scriptHash": "7f37863772d4",
-  "scriptCommitSha": "a0c7e093f21bec2a1c72c05be80708431cb9f597",
-  "commitSha": "a0c7e093f21bec2a1c72c05be80708431cb9f597",
+  "scriptCommitSha": "e5f2156b12778f75f4a627fe9e904e527dddd9c6",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "engine": "mpmath",
-  "computedAt": "2026-12-24T15:17:41.658782+00:00",
+  "computedAt": "2027-01-02T13:42:01.516176+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

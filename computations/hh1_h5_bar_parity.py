@@ -34,7 +34,7 @@ No fit, no free parameter, nothing wired. Exact modular arithmetic only.
 """
 import os
 
-import numpy as np
+import numpy as np  # float64-ok: exact int64 modular linear algebra over F_p
 
 from hh1_hecke_h5_bring_root import find_prime_and_root, hecke_matrices, rank_mod
 from hh1_h5_cocenter_action import nullspace_mod, reduced_word

@@ -1,6 +1,7 @@
 import QOU.Observations.StandardPart
 import QOU.Core.CutLimit
 
+
 /-!
 # QOU.AppendixSurreals.SurrealLimitTransfer — limits as surreal equalities
 
@@ -12,13 +13,16 @@ limit statement `aₙ → L` becomes the surreal proximity *equality*
 `IsClose (evalOmega a) (ofReal L)` — equality up to an infinitesimal —
 and on the nose `standardPart (evalOmega a) = L`.
 
-**Epistemic status (primary conjecture, class-axiomatised).**  For the
-concrete surreals such an evaluation exists model-theoretically
-(Robinson ultrapower; Berarducci–Mantova germ evaluation at `ω`), but
-it is not constructible from the abstract `SurrealField` interface
-alone, so it is carried as a content-bearing class with **no
-instance** — the honest open state per AGENTS.md §3b-tax.  No instance
-is fabricated.
+**Epistemic status (interface hypothesis; cited at `𝐍𝐨`).**  For the
+concrete surreals such an evaluation exists: the ultrapower
+`ℝ^ℕ/U` (Łoś) embeds over `ℝ` into `𝐍𝐨` (Conway; Ehrlich), and the
+block `prop:surreal-limit-transfer` cites this (relabelled from a
+conjecture 2027-01-01).  It is not constructible from the abstract
+`SurrealField` interface alone, so here it is carried as a
+content-bearing class.  The instance at `ℝ*` is built
+(`HyperrealTransfer.surrealLimitTransferHyperreal`); the instance at
+`𝐍𝐨` is cited, not built, since `𝐍𝐨` has no field structure in
+Mathlib.  No instance is fabricated.
 
 The payoff is the two *derived* theorems (fully proved from the class
 fields):
@@ -35,7 +39,7 @@ transferred to a single surreal inequality at `ω`, and the archimedean
 inequality between the limits is recovered by the (proved)
 monotonicity of the standard part.
 
-LaTeX label: `conj:surreal-limit-transfer`
+LaTeX label: `prop:surreal-limit-transfer` (formerly `conj:surreal-limit-transfer`)
 
 ## References
 
@@ -75,7 +79,7 @@ class SurrealLimitTransfer (K : Type u) [SurrealBase K] where
   /-- Evaluation of a real sequence at the surreal `ω`. -/
   evalOmega : (ℕ → ℝ) → K
   /-- Constant sequences evaluate to the embedded real. -/
-  evalOmega_const : ∀ r : ℝ, evalOmega (fun _ => r) = ofReal r
+  evalOmega_const : ∀ r : ℝ, evalOmega (fun _ => r) = ofReal (K := K) r
   /-- Additivity. -/
   evalOmega_add : ∀ a b : ℕ → ℝ,
     evalOmega (fun n => a n + b n) = evalOmega a + evalOmega b
@@ -88,7 +92,7 @@ class SurrealLimitTransfer (K : Type u) [SurrealBase K] where
   /-- A convergent sequence evaluates infinitesimally close to its
       limit: the limit statement as a surreal equality-up-to-ε. -/
   evalOmega_isClose_of_tendstoReal : ∀ (a : ℕ → ℝ) (L : ℝ),
-    TendstoReal a L → IsClose (evalOmega a) (ofReal L)
+    TendstoReal a L → IsClose (evalOmega a) (ofReal (K := K) L)
 
 namespace SurrealLimitTransfer
 
@@ -98,12 +102,12 @@ variable [SurrealLimitTransfer K]
 theorem evalOmega_isFinite_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
     (h : TendstoReal a L) :
     IsFinite (evalOmega (K := K) a) := by
-  have hc : IsClose (evalOmega (K := K) a) (ofReal L) :=
+  have hc : IsClose (evalOmega (K := K) a) (ofReal (K := K) L) :=
     evalOmega_isClose_of_tendstoReal a L h
-  have hinf : IsInfinitesimal (evalOmega (K := K) a - ofReal L) := hc
-  have hfin : IsFinite (evalOmega (K := K) a - ofReal L) := hinf.isFinite
+  have hinf : IsInfinitesimal (evalOmega (K := K) a - ofReal (K := K) L) := hc
+  have hfin : IsFinite (evalOmega (K := K) a - ofReal (K := K) L) := hinf.isFinite
   have heq : evalOmega (K := K) a
-      = (evalOmega (K := K) a - ofReal L) + ofReal L := by ring
+      = (evalOmega (K := K) a - ofReal (K := K) L) + ofReal (K := K) L := by ring
   rw [heq]
   exact hfin.add (ofReal_isFinite L)
 
@@ -112,7 +116,7 @@ theorem evalOmega_isFinite_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
 theorem standardPart_evalOmega_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
     (h : TendstoReal a L) :
     standardPart (evalOmega (K := K) a) = L := by
-  have hc : IsClose (evalOmega (K := K) a) (ofReal L) :=
+  have hc : IsClose (evalOmega (K := K) a) (ofReal (K := K) L) :=
     evalOmega_isClose_of_tendstoReal a L h
   have hfin := evalOmega_isFinite_of_tendstoReal (K := K) a L h
   have hst := standardPart_eq_of_isClose hfin (ofReal_isFinite L) hc
@@ -157,15 +161,16 @@ fails it in every `K` (`not_isLimitTransfer_zero`), and Robinson's
 (`surrealLimitTransferStatement_of_class` applied to
 `HyperrealTransfer.surrealLimitTransferHyperreal`). The
 intended model is Conway's `𝐍𝐨`, which has no field structure in Mathlib
-yet, so at `𝐍𝐨` the statement stays a conjecture. -/
+yet, so at `𝐍𝐨` the statement is cited (`prop:surreal-limit-transfer`),
+not proved here. -/
 
 /-- The six transfer properties of one ω-evaluation map `ev`. -/
 def IsLimitTransfer (ev : (ℕ → ℝ) → K) : Prop :=
-  (∀ r : ℝ, ev (fun _ => r) = ofReal r) ∧
+  (∀ r : ℝ, ev (fun _ => r) = ofReal (K := K) r) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n + b n) = ev a + ev b) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n * b n) = ev a * ev b) ∧
   (∀ a b : ℕ → ℝ, EventuallyLE a b → ev a ≤ ev b) ∧
-  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal L))
+  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal (K := K) L))
 
 /-- **Conjecture (surreal limit transfer), typed.** Some ω-evaluation of
     real sequences into `K` has the transfer properties. -/

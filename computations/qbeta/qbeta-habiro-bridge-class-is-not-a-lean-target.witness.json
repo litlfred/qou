@@ -45,5 +45,13 @@
       "detail": "term-by-term dtr/dnet = k=1: 5/8, k=2: -1/8, k=3: 1/48, k=4: 5/112, k=5: 17/256. Not constant, and it CHANGES SIGN at k=2 (5/8 -> -1/8). So 'leading orders differ therefore structurally distinct' is not resting on a leading-order coincidence \u2014 a mere normalisation would have shown a constant ratio. Independent verification of an existing corpus negative, not a new claim."
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "scriptFile": "qbeta_habiro_bridge_class_is_not_a_lean_target_probe.py",
+  "scriptHash": "243474ab1887",
+  "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T11:49:04.953618+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

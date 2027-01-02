@@ -18,14 +18,14 @@ open Finset Function
 theorem act_move {m : ℕ} {i j k : Fin m} (hij : i ≠ j) (hik : i ≠ k) (hkj : k ≠ j)
     (U : unitary (Two →L[ℂ] Two)) (ψ : Reg m) :
     act k j exch (act i k U (act k j exch ψ)) = act i j U ψ := by
-  funext x
+  ext x
   rw [act_exch hkj]
   show U.1 _ ((x ∘ Equiv.swap k j) i, (x ∘ Equiv.swap k j) k) = U.1 _ (x i, x j)
   rw [comp_apply, comp_apply, Equiv.swap_apply_of_ne_of_ne hik hij, Equiv.swap_apply_left]
-  refine congrArg (fun φ : Two => U.1 φ (x i, x j)) (funext fun b => ?_)
+  refine congrArg (fun φ : Two => U.1 φ (x i, x j)) (PiLp.ext fun b => ?_)
   show act k j exch ψ _ = ψ _
   rw [act_exch hkj]
-  congr 1
+  refine congrArg ψ.ofLp ?_
   funext l
   show update (update (x ∘ Equiv.swap k j) i b.1) k b.2 (Equiv.swap k j l) =
     update (update x i b.1) j b.2 l

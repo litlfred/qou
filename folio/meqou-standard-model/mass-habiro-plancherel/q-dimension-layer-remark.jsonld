@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-q-dimension-layer-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-dimension-layer-remark",
+  "kind": "remark",
+  "title": "Invariants retained at the $q$-dimension layer",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-q-dimension-layer",
+    "papers/meqou-standard-model/blocks/def-delta-q-decoration"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-q-dimension-layer",
+  "text": "q-dimension-layer-remark.md",
+  "provenance": "authored"
+}

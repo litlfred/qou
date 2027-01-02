@@ -24,7 +24,7 @@ theorem norm_ell_sub_le {y : ℂ} (hy : ‖y‖ ≤ 1 / 4) :
     have hc : HasDerivAt (fun u : ℂ => ell (u * y)) (I * sch ((t : ℂ) * y) * y) (t : ℂ) := by
       have := (hasDerivAt_ell (im_abs_lt_of_norm_le (hty.trans hy))).comp (t : ℂ)
         ((hasDerivAt_id (t : ℂ)).mul_const y)
-      simpa using this
+      simpa [Function.comp_def] using this
     have h1 := hc.comp_ofReal
     have h2 : HasDerivAt (fun s : ℝ => I * ((s : ℂ) * y)) (I * y) t := by
       have := ((hasDerivAt_id (t : ℂ)).mul_const y).const_mul I

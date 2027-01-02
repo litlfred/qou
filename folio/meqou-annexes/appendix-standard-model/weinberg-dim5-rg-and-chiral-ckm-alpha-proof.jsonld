@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-weinberg-dim5-rg-and-chiral-ckm-alpha",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weinberg-dim5-rg-and-chiral-ckm-alpha",
+  "kind": "proof",
+  "title": "Linear elimination of the cleared one-loop coefficients and ordered-ring positivity",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_coefficient_identities_statement",
+  "leanVerified": true,
+  "text": "weinberg-dim5-rg-and-chiral-ckm-alpha-proof.md",
+  "provenance": "authored"
+}

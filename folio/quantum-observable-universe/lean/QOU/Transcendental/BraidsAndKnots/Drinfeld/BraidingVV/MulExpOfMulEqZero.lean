@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BraidingVV`, step 1 of 17: `mul_exp_of_mul_eq_zero`
 
@@ -25,7 +28,7 @@ variable {m L : Type*} [Fintype L] [DecidableEq L]
 
 /-- If `A * D = 0` then `A * exp D = A`. -/
 theorem mul_exp_of_mul_eq_zero (A : Matrix m (L → Fin 2) ℂ) (D : EndL L) (h : A * D = 0) :
-    A * NormedSpace.exp ℂ D = A := by
+    A * NormedSpace.exp D = A := by
   have hpow : ∀ n : ℕ, A * D ^ (n + 1) = 0 := fun n => by
     rw [pow_succ', ← Matrix.mul_assoc, h, Matrix.zero_mul]
   let g : EndL L →+ Matrix m (L → Fin 2) ℂ :=

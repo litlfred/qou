@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.JimboComparison
 import HeckeTemperleyLieb.StrandTangle
 import BraidKnotOctonion.BMWTensorPositivity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tensor powers in the Drinfeld category and as modules
 
@@ -103,8 +106,8 @@ variable (X) in
 /-- The endomorphisms of `X^{⊗n}` as operators on the left-nested tensor power. -/
 noncomputable def revEnd (n : ℕ) :
     End (strandPow X n) →ₐ[k] Module.End k (TPow k X.V n) :=
-  ((revEquiv X n).algConj k).toAlgHom.comp
-    { toFun := fun φ => (Hom.f φ : strandV X n →ₗ[k] strandV X n)
+  ((revEquiv X n).conjAlgEquiv k).toAlgHom.comp
+    { toFun := fun φ => (Hom.f φ.asHom : strandV X n →ₗ[k] strandV X n)
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -112,10 +115,10 @@ noncomputable def revEnd (n : ℕ) :
       commutes' := fun _ => rfl }
 
 theorem revEnd_apply (n : ℕ) (φ : End (strandPow X n)) (u : TPow k X.V n) :
-    revEnd X n φ u = revEquiv X n (Hom.f φ ((revEquiv X n).symm u)) := rfl
+    revEnd X n φ u = revEquiv X n (Hom.f φ.asHom ((revEquiv X n).symm u)) := rfl
 
 theorem revEnd_strand (f : X ⊗ X ⟶ X ⊗ X) (n : ℕ) (i : Fin (n + 1)) :
-    revEnd X (n + 2) (strand f (n + 1) i) =
+    revEnd X (n + 2) (End.of (strand f (n + 1) i)) =
       HeckeTemperleyLieb.YangBaxterBraidAction.strand (flipEnd f) n (n - i) := by
   refine LinearMap.ext fun u => ?_
   rw [revEnd_apply, rev_strand, LinearEquiv.apply_symm_apply]

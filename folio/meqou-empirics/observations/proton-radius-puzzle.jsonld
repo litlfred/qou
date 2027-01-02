@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-proton-radius-puzzle",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:proton-radius-puzzle",
+  "kind": "remark",
+  "title": "The Proton Radius Puzzle",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+  "tags": [
+    "proton-radius",
+    "generation",
+    "observation"
+  ],
+  "text": "proton-radius-puzzle.md",
+  "provenance": "authored"
+}

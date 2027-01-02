@@ -1,7 +1,7 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T06:26:14.282685+00:00",
+  "computedAt": "2027-01-01T03:16:09.326244+00:00",
   "computation": "qbeta-c3-hopf-habiro-profile",
   "scriptFile": "qbeta_c3_hopf_habiro_profile_probe.py",
   "tier": "NEGATIVE/exploratory",
@@ -45,7 +45,7 @@
       "computed": "103385526.267053639242616401027",
       "expected": ">1e6 (rigid)",
       "passed": true,
-      "source": "Bare real-q Hopf framing J_Hopf(q\u2080) swings 9.67e-09 of the empirical proton-vs-muon residue spread \u2192 residue A is fibre-level, not real-q. Re-confirms docs/audits/2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md."
+      "source": "Bare real-q Hopf framing J_Hopf(q\u2080) swings 9.67e-9 of the empirical proton-vs-muon residue spread \u2192 residue A is fibre-level, not real-q. Re-confirms docs/audits/2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md."
     }
   ],
   "data": {
@@ -142,9 +142,9 @@
     "productionC3": "c_3 = -2 (proven J_Hopf(1), 112\u00d7 tightening)"
   },
   "allPassed": true,
-  "scriptHash": "04699b56b307",
-  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
-  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "scriptHash": "1e9a3b1e5e54",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
