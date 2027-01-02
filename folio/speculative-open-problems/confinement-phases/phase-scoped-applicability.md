@@ -8,8 +8,6 @@ $$
 
 **Conjecturally phase-scoped results (conjectured to hold only within a single $\Omega_\alpha$):**
 
-- *Level sufficiency: preservation of Markov trace under unfolding.*
-- *Shell-closure stability: monotonicity of $\sigma_F$ along the dressing chain and local maxima at noble-gas $Z$.*
 - *Functoriality of $\mathrm{tr}_M: \mathbf{Conf} \to \mathbb{C}(q)$.*
 - *Multi-operator binding structure: constancy of the active support.*
 

@@ -81,25 +81,6 @@ export default chapter({
           ],
         }),
         section({
-          title: "Semidefinite selection, shell closure, and level sufficiency",
-          label: "sec:confinement-selection-confinement-sdp-vs",
-          blocks: [
-            "confinement-selection-confinement-sdp-vs-intro",
-            "confinement-sdp-vs-lp",
-            "confinement-misdp",
-            "confinement-topological",
-            "confinement-topological-proof",
-            "confinement-topological-interpretation",
-            "shell-closure-stability",
-            "shell-closure-stability-proof",
-            "shell-closure-tight-blocks",
-            "shell-closure-stability-interprets",
-            "level-sufficiency",
-            "level-sufficiency-proof",
-            "level-sufficiency-interprets",
-          ],
-        }),
-        section({
           title: "Physical cluster chambers and LP duality",
           label: "sec:confinement-phase-chamber-duality",
           blocks: [
