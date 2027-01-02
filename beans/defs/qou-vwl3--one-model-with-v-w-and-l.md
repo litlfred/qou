@@ -740,3 +740,7 @@ LANDED: #22896, merge 71b9021c04 at 7c9fe9473f (checker PASS for the whole reque
 STRANDS V_i AND LINES L_i: already on main since 2027-01-01 through #22551 (UniverseDatum; exists_bound_model with #22870); the six drafts are leftovers, their author closes them (branches stay). three_bound, on the page bound-to-a-line: three strands with trivial volumes and total charge zero are never bound to one line, two can be.
 QUESTIONS A to G answered (#22905 head c6feb844d8, second reader reads): the ordinary conductance is not a property of L; L gives the unit e^2/hbar, the vacuum how many; no network law fixes the scale (Lean); as an ADDED axiom two forms, 1/alpha = 80.3 or 0.05, neither is 137, nothing chosen; with edge lengths 1/(4 pi eps r) follows and the edge drops out, eps stays.
 #22919 waits for two corrected sentences from #22783 at 7587aab7f3.
+
+## 2027-01-02, about 19:45Z, swarm manager #2
+
+LANDED: #22919 (three notes on averages of a crossing, from #22783) at d12c027abe; PASS by checker and second reader; the older flavour audit stays in draft #22783. #22905 (lengths, network): second reader NOT YET at c6feb844d8, five sentences; main ones: "no network law fixes the scale" claims more than the Lean proves (duality is an exception), and one functional of the book needs contact dimension 5, where the coefficient does carry a length. Cut 10 is #22920 (head b90b680b64), with the second reader.
