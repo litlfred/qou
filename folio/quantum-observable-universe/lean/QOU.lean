@@ -6224,6 +6224,8 @@ import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
 import QOU.Nuclear.OrientedCyclePortUse
 import QOU.Nuclear.OtsukaMonopoleTensor
+import QOU.Nuclear.PackedHopBound
+import QOU.Nuclear.PackedNoFermiLadder
 import QOU.Nuclear.PairActivation
 import QOU.Nuclear.PairClassEnergyRing
 import QOU.Nuclear.PairClosure27
@@ -19018,6 +19020,7 @@ import QOU.Nuclear.UniformSphereEveryItem
 import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
+import QOU.Observations.VevNoPowerLaw
 import QOU.StandardModel.MixedCableEveryItem
 
 -- Stale Lean Cleanup Train 21 (#20480 + #21540)
