@@ -19,7 +19,7 @@ The rules were committed in d2f4615a5d before the script was run. One correction
 
 ## 2. Answer in short
 
-1. **Does the surface destroy the block?** On a surface with a handle, yes. On a ring, no. And the divisor with orders 9 and 10, without the two points where it meets its neighbours, *is* a ring. So the aether fits this divisor, and not a handle.
+1. **Does the surface destroy the block?** On a surface with a handle the block is not kept; at real `q` the handle's second move does not even act on the states. On a ring the block is kept. And the divisor with orders 9 and 10, without the two points where it meets its neighbours, *is* a ring. So the aether fits this divisor, and not a handle.
 2. **The layers are the block, as more than a list.** A sphere of self-intersection −2, thickened to order `n`, has as its functions the block `End(X_n)` with its products replaced by their leading parts.
 3. **With one unit of charge the same sphere gives `[n][n+1]`.** With one unit of the opposite charge it gives `[n][n−1]`. Nothing found here chooses the sign.
 4. **The aether alone never gives the product.** Its pieces all have an odd number of states, and the pieces of `[n][n+1]` all have an even number. One strand `V` must be added from outside. Then both neighbours appear together: `V` beside the block gives `[n][n+1] + [n][n−1]`.
@@ -70,7 +70,11 @@ The null cone is on the page `def:exceptional-divisor`, item 1, as the image of 
 
 ## 6. Handles or a ring
 
-- **Handle.** The states of a surface with one hole and `g` handles are made from `A^{⊗g}`. The turn along one loop of a handle keeps each block. The turn along the other loop mixes all blocks (Lyubashenko; from general knowledge, not read). So the part with one chosen `X` is not kept by the moves of the surface. **The objection is right**, for `V` and for the strand of nine states alike.
+- **Handle.** The states of a surface with one hole and `g` handles are made from `A^{⊗g}`. The turn along one loop of a handle keeps each block. For the turn along the other loop there are two cases (Lyubashenko; Ben-Zvi, Brochier and Jordan; from general knowledge, not read):
+  - *Finitely many strands.* It acts on the states and mixes all blocks.
+  - *Real `q ≠ 1`, infinitely many strands.* On a state it would be an infinite sum, and the unfinished aether has only finite ones. So **the surface does not act on these states**. It still acts on the *operators*, `A` for each of the two loops. There it exchanges the loops. A chosen block is one value of the Casimir of the first loop, and the exchange turns it into a value for the second loop.
+  - In both cases the block is not kept by the handle. At real `q` the reason is not mixing: there is no action on the states that could keep it. **The objection stands, in this changed form**, for `V` and for the strand of nine states alike.
+  - W-FSC's remark that `V` is not mixed into `W` is right when `V` and `W` are independent, with every strand a product of a strand of each: then the move is a product too. It exchanges the blocks `Sym^k V` among themselves, so it does not save a cut at `k = 8`.
 - **Ring.** Ben-Zvi, Brochier and Jordan make the same object `A` the algebra of the *annulus* (quoted on the page). The moves of a ring that fix its edges are the powers of one turn. This turn is the clock, and on the block `X_n` it is one number. **So a ring keeps every block.**
 - **Which one is the divisor?** The divisor (3,2) meets two others. Without these two points it is a sphere with two holes, a ring. That is why it has Euler number 0. So the aether sits on this divisor without any handle.
 
