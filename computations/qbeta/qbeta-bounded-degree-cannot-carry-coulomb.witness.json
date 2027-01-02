@@ -181,16 +181,16 @@
     "pb208_coulomb_over_binding": "0.4774703182"
   },
   "provenance": {
-    "headSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+    "headSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
     "producer": "computations/qbeta/qbeta_bounded_degree_cannot_carry_coulomb_probe.py",
-    "elapsed_s": "0.170"
+    "elapsed_s": "0.197"
   },
   "scriptFile": "qbeta_bounded_degree_cannot_carry_coulomb_probe.py",
   "scriptHash": "8932ad05066d",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "mpmath",
-  "computedAt": "2026-12-16T02:36:24.622262+00:00",
+  "computedAt": "2027-01-02T21:45:45.332321+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1"
 }

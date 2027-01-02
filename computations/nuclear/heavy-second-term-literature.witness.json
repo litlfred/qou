@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T04:49:44.609991+00:00",
-  "commitSha": "108a2f7d1c176c5ec57385ad68ca2b697babea99",
+  "computedAt": "2027-01-02T21:24:40.620414+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "H1_E1_worsens_heavy",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 9,
   "computation": "heavy-second-term-literature",
   "scriptFile": "heavy_second_term_literature_probe.py",
   "scriptHash": "73aea436ac01",
-  "scriptCommitSha": "108a2f7d1c176c5ec57385ad68ca2b697babea99",
+  "scriptCommitSha": "f71eb9c419af932faabb6e0d2549d3031a160e44",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -94,7 +94,7 @@
   "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
   "parameters": {
     "work_dps": 60,
-    "duration_ms": 18456
+    "duration_ms": 23660
   },
   "data": {
     "preregistration": "computations/nuclear/PREREGISTRATION_heavy_second_term_literature.md",
