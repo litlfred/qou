@@ -21,7 +21,8 @@ total label 1, with value `[1][2] = d`.
 * `total_label_is_not_additive`: an energy that depends on the total label only is not the sum of the two
   energies for nucleons that are apart.
 * `highest_label_costs`: with the highest label of `n` strands, joining always costs (at `q = 1`).
-* `neutral_letters_cost`: in the crossing energy, as many positive as negative letters cost.
+* `neutral_letters_cost`: for words with one sign at each place, where the crossing energy is a count, as
+  many positive as negative letters never lower it. Words with both signs at one place are not covered.
 * `clasps_have_no_floor`: clasps of negative letters lower it without limit.
 -/
 
