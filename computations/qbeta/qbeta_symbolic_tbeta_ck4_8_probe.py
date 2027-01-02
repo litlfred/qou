@@ -299,6 +299,7 @@ def main() -> int:
 
     builder.save(extra={
         "q0Anchor": "comparison",
+        "q0Values": {"proton": mp.nstr(Q_PROTON, 50), "muon": mp.nstr(Q_MUON, 50)},
         "q0AnchorReason": "evaluates symbolic T_beta operator candidates and cross-anchor swing at both q_at(85) and q_muon_at(85)",
     })
     print(f"  Witness: qbeta-symbolic-tbeta-ck4-8-probe.witness.json")

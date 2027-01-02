@@ -395,6 +395,7 @@ def main() -> None:
     )
     out = wn.save({
         "q0Anchor": "comparison",
+        "q0Values": {"proton": Q_50_DIGIT_STR, "muon": str(q_muon_at(50))},
         "q0AnchorReason": (
             "compares multiblock Delta_tau_M across both canonical proton "
             "Q_50_DIGIT_STR and muon q_muon_at(50) pins to measure cross-anchor swing"
