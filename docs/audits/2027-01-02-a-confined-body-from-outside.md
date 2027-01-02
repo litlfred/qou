@@ -9,10 +9,10 @@ Lean: [`ConfinedFromOutside.lean`](../../folio/quantum-observable-universe/lean/
 ## Answer
 
 1. **Yes, it all cancels, and it is a theorem.** Let a probe go around a whole confined body, as often as you like, with anything happening inside in between. The diagram is a number that belongs to the inside, times the diagram of the body as one strand. The same number appears without the probe. So the ratio of the two does not see the inside, and nothing below the confinement level has to be calculated.
-2. **For charge even less is needed.** If the probe goes around the whole by a number, the inside drops out whether the body is confined or not. Confinement is what makes the probe go around the whole.
-3. **It fails for a probe that goes around a part.** Used once, such a probe sees a mean. Used twice, it sees what happened in between.
+2. **For a charge even less is needed.** If the probe reads one number on the body, the inside drops out whether the body is confined or not. This is proved for the line charge (hypercharge), read by carrying the line around. It is also proved for the electric charge, read by its symmetry. That a charged particle going around the body reads the electric charge alone needs one more assumption (section 3).
+3. **It fails for a probe that goes around a part.** What such a probe reads is a mean whose weights are made by the inside.
 4. **It is not why the sum for 1/α is finite.** It is why no cut-off on the inside matters. The two sums the book has for 1/α are finite for other reasons (section 4).
-5. **What the fine-structure constant is for:** the strength with which bodies of unit charge act on each other, seen from outside. The theorem says that what a charge probe reads depends on a body only through its total charge. It does not give the value, and the step from this reading to the constant is open.
+5. **What the fine-structure constant is for:** the strength with which bodies of unit charge act on each other, seen from outside. The theorem says that the electric charge read from a body does not depend on its inside. It gives no value, and the step from this reading to the constant is open.
 6. **The photon is an operator, of a different kind from a charge.** A charge is one map on every object and commutes with everything. The photon rearranges strands. Between whole bodies the inside drops out as above. Inside one body, or beside it, conjugating by a photon changes nothing that is read from outside (section 5).
 
 ## 1. Going around the whole
@@ -37,24 +37,38 @@ The body `B` enters its strands by `i : B → X` and leaves by `p : X → B`. *C
 
 This is `body_from_outside`. For a finite weighted sum over insides, all with the same `n`, both lines carry the same factor `Σ w c` (`sum_over_insides`). When it is a unit, the ratio does not contain it.
 
-**This is the averaging, and it does cancel.** It cancels for every finite set of insides. So there is no cut-off to remove, and a sum over ever finer insides never has to be shown to converge: the ratio is the same at every stage.
+**This is the averaging, and it does cancel.** It cancels for every finite set of insides. So there is no cut-off to remove, and a sum over ever finer insides does not have to be shown to converge: the ratio is the same at every stage where the factor is a unit.
 
-**For a charge.** If the probe goes around `X` by the number `a`, then `n` turns give `aⁿ` times the inside (`charge_from_outside`). Neither `B` nor `c` is used. The line `L` of the book is such a probe: it goes around the strands `V` and `W` by numbers. What it reads is the hypercharge. The electric charge also has a weak part, which is not one number on `V`. It is read by the charge symmetry of [#22840](https://github.com/litlfred/qou/pull/22840), which commutes with every process too. So the inside drops out again, and the reading is a number when all states of the body have the same electric charge.
+**For a number.** If the probe goes around `X` by the number `a`, then `n` turns give `aⁿ` times the inside (`charge_from_outside`). Neither `B` nor `c` is used. The line `L` of the book is such a probe: it goes around the strands `V` and `W` by numbers. What it reads is the line charge, the hypercharge. Electric charge is section 3.
 
 **Hypotheses, openly.**
 
-- The probe goes around all strands of the body, each time.
-- The inside comes to a number on `B`. The book does not prove this for a nucleon; on the flavour label alone a nucleon has two inner states ([note](https://github.com/litlfred/qou/pull/22783)). For the charge it is not needed.
-- The factor of the inside is a unit, if one wants the ratio.
+- The probe goes around all strands of the body, each time. Between the turns it does not touch the inside: every process acts on `X` alone.
+- In a sum over insides the weights do not depend on the probe or on the number of turns, and all terms have the same number of turns.
+- The inside comes to a number on `B`. The book does not prove this for a nucleon; on the flavour label alone a nucleon has two inner states ([note](https://github.com/litlfred/qou/pull/22783)). Where the probe reads a number it is not needed.
+- The factor of the inside is a unit, if one wants the ratio. For the ratio to be the same at every stage of a sum, it must be a unit at every stage.
 - No strand that leaves the inside winds around the probe. A loop of charged strands out of the vacuum that encircles the probe is not inside the body.
 
-## 3. Where it fails
+## 3. Electric charge, and where it fails
 
-- **Two charges in one body.** If the inside gives weight `x` to the charge `a` and `y` to `b`, the weights drop out for all `x` and `y` only if `a = b` (`mixed_charge_iff`). A state mixed from proton and neutron is not one body for the charge. Processes cannot cause this: they commute with the charge.
-- **A probe of one part, used once.** It sees the mean of the charge turn over the body. An exchange of two places before or after changes nothing (`part_once`).
-- **A probe of one part, used twice.** In the smallest model, two places with the values `g₁`, `g₂`, an exchange in between changes the sum by `(g₁ − g₂)²` (`part_twice`). So the inside is seen, to second order in the difference of the charges. In a proton the quarks have charges 2/3 and −1/3, so they differ.
+**No line of the book reads the electric charge.** A line goes around `V` by one number, and the two members of a weak pair have different electric charges (`FullTurnReadsCharge.doublet_one_value`). The electric charge is read by the charge symmetry `g` of [#22840](https://github.com/litlfred/qou/pull/22840): a state of charge `Q` is multiplied by `s^Q`.
 
-This is the line between long and short waves. A long wave cannot be put around one quark. A short one can.
+| Statement | Lean |
+|---|---|
+| If all inner processes commute with `g`, and `g` is the number `a` on the body, then `n` readings give `aⁿ` times the inside | `electric_from_outside` |
+| The inside may use the vacuum: putting in a vector that `g` fixes commutes with `g` | `vacuum_insertion` |
+
+- **The weak part does not spoil it.** `g` contains the weight inside `V`, but it still commutes with every process of the book, and with the vacuum, because it is the symmetry that fixes the vacuum. So below the weak scale nothing is added to the inside that `g` does not commute with.
+- **The direction in `V` is needed for the body.** Proton and neutron have different charges. Before the vacuum has chosen a direction they are two states of one body, and `g` is not a number on it. The theorem is for a body taken after that choice, with one electric charge.
+- **The assumption that remains.** The theorem is about the symmetry, not about a particle. When a charged body goes around another one, the full turn has the electric part, and also weak parts that exchange the members of a pair. To read the electric charge alone one must assume: *at long distance only the part of the turn that belongs to the charge symmetry is left.* In physics this is so because the W and the Z are heavy. The book does not derive it.
+
+**Where it fails.**
+
+- **Two charges in one body.** If the inside gives weight `x` to the charge `a` and `y` to `b`, the weights drop out for all `x` and `y` only if `a = b` (`mixed_charge_iff`). A state mixed from proton and neutron is of this kind for the electric charge, not for the line charge. Processes that commute with the charge cannot cause such a mixture.
+- **A probe of one part.** Its reading is `i T₁ g T₂ p`, with `g` acting on that part only. This is a mean of the charges in the part, and its weights depend on the inside: if the inside always puts the charge `a` there, it reads `a`.
+- **A small model:** two places, equally weighted. Used once, the probe sees the plain mean, with or without an exchange of the places (`part_once`). Used twice, an exchange in between changes the sum by `(g₁ − g₂)²` (`part_twice`). In a proton the quarks have the electric charges 2/3 and −1/3, so they differ.
+
+*A reading, not a result:* this is the line between long and short waves. A long wave cannot be put around one quark, and a short one can.
 
 ## 4. Is this why the sum for 1/α is finite?
 
@@ -62,10 +76,10 @@ No. There are two sums, and each is finite for its own reason.
 
 | Sum | Why it is finite | Does the theorem enter? |
 |---|---|---|
-| the chosen formula `q[9][10]` of the [two-loop conjecture](../../folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md), with its three further terms | `[9]` and `[10]` are finite sums of powers of `q` by definition. The further terms are three in number, as the conjecture states it. Whether more terms would follow is a separate question | no |
+| the chosen formula of the [two-loop conjecture](../../folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md) | it is an equation for α with four terms on the right, not a series. `q[9][10]` is a finite sum of powers of `q`, the second term is a number, and `H_q` is `[2]` times a number. The last term contains `ζ(3) − Li₃(q⁻²)`, an infinite sum that converges for `q ≥ 1`. That it has no further terms is part of the conjecture | no |
 | the response of a charged strand, `Σ (n+1) aₙ xⁿ⁺²` ([note of 2026-12-29](2026-12-29-charged-strand-response.md)) | the strand has a rest term `2(q + q⁻¹ − 2)`, which is positive for `q > 1`, so `x < 1/10`. As `q → 1` it grows without bound, like a logarithm | no: these loops are in the vacuum, not inside a body |
 
-What the theorem does give: **the number a probe reads does not change when more of the inside is taken into account.** In particular two bodies with the same total charge turn in the same way, whatever they are made of. That is the sense in which the coupling belongs to the charge and not to the body.
+What the theorem does give: **the charge that is read does not change when more of the inside is taken into account.** Two bodies with the same line charge are read alike by the line, and two with the same electric charge are read alike by the charge symmetry, whatever they are made of.
 
 Open: whether the vacuum loops of confined strands can be grouped into bodies, so that the theorem applies to them. And still open from before: the step from a turn to a coupling.
 
@@ -114,7 +128,8 @@ The low-energy theorem for the scattering of light (Low; Gell-Mann and Goldberge
 
 ## Checks
 
-- The statements were fixed in the request for this note, before the proofs. That charge needs no confinement, and that a part is seen only from the second use on, came out during the work.
+- The statements were fixed in the request for this note, before the proofs. That a charge needs no confinement came out during the work.
+- A second session read an earlier version. Its corrections are in: which charge is read, the weights of a probe of one part, the hypotheses, and the finiteness of the conjectured formula.
 - Lean: compiled directly, no `sorry`, standard axioms only.
 - By hand: section 5 from "The proposed theorem" on, apart from `choice_of_insertion`; the trace on (2,1) was also computed exactly at `q = 3/2`.
 - Also by hand: that the line `L` goes around `V` and `W` by numbers is taken from the earlier notes of this bean.

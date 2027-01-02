@@ -28,10 +28,14 @@ times, and processes `T : X ⟶ X` happen in between. Nothing is assumed about w
   on three equal bodies is such a probe, so it sees of a body only how the whole body crosses.
 * `conj_outside_blind`, `conj_beside`: conjugating inside a body, or beside it, changes nothing that
   an outside probe reads.
+* `electric_from_outside`: a symmetry `g` of the states, for example the electric charge symmetry. If all
+  inner processes commute with `g`, and `g` is the number `a` on `B`, then `n` readings give `a ^ n`.
+* `vacuum_insertion`: taking a vector out of the vacuum that `g` fixes commutes with `g`. So the inside
+  may use the vacuum.
 * `choice_of_insertion`: a process inside two strands gives one of two numbers, according to the way
   the body is inserted, so the number is not fixed by the label alone.
-* `part_once`, `part_twice`: a probe of one part sees a mean the first time. The second time it sees
-  whether the parts were exchanged, by the square of the difference.
+* `part_once`, `part_twice`: two equally weighted places. A probe of one place sees the mean the first
+  time. The second time it sees whether the places were exchanged, by the square of the difference.
 -/
 
 namespace QOU.Electromagnetism.ConfinedFromOutside
@@ -243,6 +247,48 @@ theorem photon_on_bodies (φ₀ φ₁ φ₂ : R) {X B : C} (i : B ⟶ X) (p : X 
 
 end Photon
 
+section Electric
+
+universe v₃ u₃
+
+variable {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+
+/-- A process happens, then the symmetry is read, and so on. -/
+def readings {E : 𝒮} (g : E ⟶ E) : List (E ⟶ E) → (E ⟶ E)
+  | [] => 𝟙 _
+  | T :: l => T ≫ g ≫ readings g l
+
+/-- The same processes without the readings. -/
+def during {E : 𝒮} : List (E ⟶ E) → (E ⟶ E)
+  | [] => 𝟙 _
+  | T :: l => T ≫ during l
+
+/-- **Reading a symmetry from outside.** `B` is put into `E` by `i`. The processes in `l` and `i`
+commute with the symmetry, which is the number `a` on `B`. The way out `p` is not restricted. -/
+theorem electric_from_outside {𝒮 : Type u₃} [Category.{v₃} 𝒮] [Preadditive 𝒮] {R : Type w}
+    [CommRing R] [Linear R 𝒮] {B E Z : 𝒮} (g : E ⟶ E) {a : R} (l : List (E ⟶ E))
+    (hl : ∀ T ∈ l, T ≫ g = g ≫ T) (i : B ⟶ E) (hi : i ≫ g = a • i) (p : E ⟶ Z) :
+    i ≫ readings g l ≫ p = a ^ l.length • (i ≫ during l ≫ p) := by
+  induction l generalizing i with
+  | nil => simp [readings, during]
+  | cons T l ih =>
+    have h : (i ≫ T) ≫ g = a • (i ≫ T) := by
+      rw [Category.assoc, hl T (by simp), ← Category.assoc, hi, Linear.smul_comp]
+    have e : i ≫ readings g (T :: l) ≫ p = a • ((i ≫ T) ≫ readings g l ≫ p) := by
+      rw [← Linear.smul_comp, ← h]; simp [readings]
+    rw [e, ih (fun S hS => hl S (by simp [hS])) (i ≫ T) h, smul_smul, List.length_cons, pow_succ']
+    simp [during]
+
+/-- **The inside may use the vacuum.** `v` is a vector of `V` that the symmetry fixes. Putting it
+next to `E` commutes with the symmetry, which acts on `V ⊗ E` by `gV ⊗ gE`. -/
+theorem vacuum_insertion {𝒮 : Type u₃} [Category.{v₃} 𝒮] [MonoidalCategory 𝒮] {V E : 𝒮}
+    (gV : V ⟶ V) (gE : E ⟶ E) (v : 𝟙_ 𝒮 ⟶ V) (hv : v ≫ gV = v) :
+    ((λ_ E).inv ≫ v ▷ E) ≫ (gV ⊗ₘ gE) = gE ≫ (λ_ E).inv ≫ v ▷ E := by
+  rw [Category.assoc, tensorHom_def, ← comp_whiskerRight_assoc, hv, ← whisker_exchange,
+    leftUnitor_inv_naturality_assoc]
+
+end Electric
+
 /-- **The number of an inner process depends on how the body is inserted.** For a crossing `s` with
 `(s - a) (s - b) = 0`, the two ways in `s - b` and `s - a` give the numbers `a` and `b`. -/
 theorem choice_of_insertion {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {s : A} {a b : R}
@@ -258,12 +304,12 @@ theorem mixed_charge_iff {R : Type*} [CommRing R] (a b t : R) :
   rintro ⟨rfl, rfl⟩ x y
   ring
 
-/-- **A probe of one part, used once.** Two places, each found in the part that is probed in one of
-two states, with values `g true`, `g false`. An exchange of the places changes nothing. -/
+/-- **A probe of one part, used once, in a model with two equally weighted places.** The probe reads
+`g true` or `g false`. An exchange of the places changes nothing. -/
 theorem part_once {R : Type*} [CommRing R] (g : Bool → R) : ∑ x, g (!x) = ∑ x, g x := by
   simp [add_comm]
 
-/-- **Used twice, it sees what happened in between**: the exchange changes the sum by the square of
+/-- **Used twice in this model, it sees what happened in between**: the exchange changes the sum by the square of
 the difference of the two values. -/
 theorem part_twice {R : Type*} [CommRing R] (g : Bool → R) :
     ∑ x, g x * g x - ∑ x, g x * g (!x) = (g true - g false) ^ 2 := by
