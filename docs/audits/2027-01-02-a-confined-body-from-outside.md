@@ -61,7 +61,7 @@ No. There are two sums, and each is finite for its own reason.
 
 | Sum | Why it is finite | Does the theorem enter? |
 |---|---|---|
-| the chosen formula `q[9][10]` of the [two-loop conjecture](../../folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md), with its three further terms | `[9]` and `[10]` are finite sums of powers of `q` by definition. The further terms are three chosen terms; the book says nothing about a next one | no |
+| the chosen formula `q[9][10]` of the [two-loop conjecture](../../folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md), with its three further terms | `[9]` and `[10]` are finite sums of powers of `q` by definition. The further terms are three in number, as the conjecture states it. Whether more terms would follow is a separate question | no |
 | the response of a charged strand, `Σ (n+1) aₙ xⁿ⁺²` ([note of 2026-12-29](2026-12-29-charged-strand-response.md)) | the strand has a rest term `2(q + q⁻¹ − 2)`, which is positive for `q > 1`, so `x < 1/10`. As `q → 1` it grows without bound, like a logarithm | no: these loops are in the vacuum, not inside a body |
 
 What the theorem does give: **the number a probe reads does not change when more of the inside is taken into account.** In particular two bodies with the same total charge turn in the same way, whatever they are made of. That is the sense in which the coupling belongs to the charge and not to the body.
@@ -79,6 +79,7 @@ The low-energy theorem for the scattering of light (Low; Gell-Mann and Goldberge
 
 ## Checks
 
+- The statements were fixed in the request for this note, before the proofs. That charge needs no confinement, and that a part is seen only from the second use on, came out during the work.
 - Lean: compiled directly, no `sorry`, standard axioms only.
 - By hand: that the line `L` goes around `V` and `W` by numbers is taken from the earlier notes of this bean.
 - Searched first: `ChargeLine`, `ForceOfAStrand`, the averaging note of #22783, the response note, the pages on the coupling. The separation itself is ordinary naturality of the braiding. New is the statement for a confined body and for sums of insides.
