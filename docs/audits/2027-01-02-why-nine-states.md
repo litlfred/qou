@@ -125,9 +125,9 @@ Take `n` strands `V`, sorted (least cost), and close them with the trace, the la
 > if the different letter stands at the end that is closed first, the share is (its weight)/([n][n+1]).
 
   The same word `u…ud` closed from the left has `q^(3-2n)/([n][n+1])`.
-- *One sign is left of it, if rows nest* (the manager). Ask that a sorted row of `n` strands, with its last strand closed, is the sorted row of `n-1`. This fixes the weights once the order is given, for every `n`: with the weights exchanged, the words `u…u` and `d…d` of `n-1` letters get different factors unless `q^(2n-2) = 1`. Two mirror images remain. Read the row in the order in which it nests. Then the change at the last strand has `1/(q[n][n+1])` if the equal letters have the larger weight, and `q/([n][n+1])` if they have the smaller. So side, order and factor are *one* yes/no: which letter is the equal one.
+- *One sign is left of it, if rows nest* (the manager). Ask that a sorted row of `n` strands, with its last strand closed, is the sorted row of `n-1`. This fixes the weights once the order is given, for every `n`: with the weights exchanged, the words `u…u` and `d…d` of `n-1` letters get different factors unless `q^(2n-2) = 1` or `[2] = 0`. Two mirror images remain. Read the row in the order in which it nests. Then the change at the last strand has `1/(q[n][n+1])` if the equal letters have the larger weight, and `q/([n][n+1])` if they have the smaller. So side, order and factor are *one* yes/no: which letter is the equal one.
 - *The word as an event* (the manager). Read strand by strand: after `m` letters `u` the next one is `d` with the share `q^(-(m+1))/[m+2]`. So the word is "**the first change comes at strand `n`**". The shares for `n = 2, 3, …, M` add up to `q/[2] - q^M/[M+1]`. This describes the word well. It does not pick `n`, since the change can come at every strand, and I found no page that reads a row in this way.
-- *Free: the word, or that the change comes at the last strand.* It is one of `2ⁿ`, found with the target known, and for `n > 2` the word `d…dud` has the same share. If only the end letter is read and the rest is left open, `[n][n+1]` does not appear (the manager). The whole row has to be read.
+- *Free: the word, or that the change comes at the last strand.* It is one of `2ⁿ`, found with the target known, and for `n > 2` the word `d…dud` has the same share. If only the last letter is read, the share is another number, a sum over all words that end in `d`. If only the first is read, it is `1/(q[2])` (the manager; corrected by the checker). The whole row has to be read.
 - *Only for `V`.* For three letters the whole is `[n+1][n+2]/[2]`.
 
 **One closed diagram with the value `[n][n+1]`?** Any map on the sorted strand that respects `V` is a number (`q` generic). So its closure is this number times `[n+1]`, and the question is only where the number `[n]` comes from.
@@ -152,7 +152,7 @@ Take `n` strands `V`, sorted (least cost), and close them with the trace, the la
 
 The manager's answer: genus 4 is the least genus of a surface on which all permutations of five letters act, keeping the orientation. So nine is `2g+1` for five letters.
 
-*This is on the pages and on main already.* `intro-key-results` and `brings-surface-example` say: genus 4 comes from two choices, the symmetry `S₅` and the least genus that allows it. (Lean: `s5_least_genus_four`.) For other numbers of letters `2027-01-02-genus-from-the-braid-clock.md` has the table:
+*This is on the pages and on main already.* `intro-key-results` and `brings-surface-example` say: genus 4 comes from two choices, the symmetry `S₅` and the least genus that allows it. (Lean: `s5_free_hypermap_least_genus_four`, in `S5MapLeastGenus.lean`: at least 4, for a free action on a connected map that keeps the orientation.) For other numbers of letters `2027-01-02-genus-from-the-braid-clock.md` has the table:
 
 | Letters `N` | Least genus | Power sums | `2g+1` of the least |
 |---|---|---|---|
@@ -166,6 +166,8 @@ The manager's answer: genus 4 is the least genus of a surface on which all permu
 So for the strength of light, genus 4 is **not a new choice**. It is taken over from the book, with its two choices.
 
 **The decisive point stays open.** The symmetry exchanges *all five* letters. The page `brings-surface-example` speaks of the five coordinates of the curve and of a rank-2 bundle over it, not of the letters of V and W. If the letters are those of V and W, a symmetry that turns a letter of V into one of W is against what independent strands allow. With the moves inside V and W alone, each strand on its own gives a sphere, genus 0. This too is in the note on main. I found no page that allows the exchange before the vacuum is chosen. On `joined-strands-su5` the five letters belong to *one* strand, and the page treats this as another theory.
+
+**Later the same day:** `2027-01-02-what-brings-five-are.md` finds a way without the exchange. Read the five as *values* of an operator that keeps V and W, with an order inside each strand. Genus 4, and so nine, then needs one joint condition each of degree 1, 2 and 3, and not the symmetry of five letters.
 
 ## 4. Is a configuration a state? (S4)
 
