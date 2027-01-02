@@ -1,8 +1,14 @@
 """Arms S, S' of PREREGISTRATION-drip-symmetry.md (mpmath 30 digits). Base: QL-L2."""
 import json, os
-from statistics import median
 import mpmath as mp
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
 def main():
     with mp.workdps(30):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -24,8 +30,8 @@ def main():
             vals = {"QL-L2": B0, "S": B0 - ak["S"] * d * d / A, "S'": B0 - ak["S'"] * d * d / A}
             for g, fn in groups.items():
                 if fn(A, d):
-                    for a, Bv in vals.items(): E[g][a].append(float(100 * (Bv - Ba) / Ba))
-        out = {g: {a: {"n": len(v), "mean_abs_pct": sum(abs(x) for x in v) / len(v), "median_signed_pct": median(v)} for a, v in E[g].items()} for g in groups}
+                    for a, Bv in vals.items(): E[g][a].append(100 * (Bv - Ba) / Ba)
+        out = {g: {a: {"n": len(v), "mean_abs_pct": sum(abs(x) for x in v) / len(v), "median_signed_pct": _median(v)} for a, v in E[g].items()} for g in groups}
         out["pred1"] = out["light |N-Z|>=5"]["S"]["median_signed_pct"] < 10
         out["pred2"] = out["151-300"]["S"]["median_signed_pct"] < -4
         from qou_substrate.constants import q_at as _q_at_stamp
@@ -37,8 +43,8 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "drip-symmetry.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
-        for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
+        atomic_write_json(os.path.join(H, "drip-symmetry.witness.json"), _str_f64(out), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)
+        for g in groups: print(g, {a: (mp.nstr(v["mean_abs_pct"], 4), mp.nstr(v["median_signed_pct"], 4)) for a, v in out[g].items()})
         print("pred1", out["pred1"], "pred2", out["pred2"])
 
 

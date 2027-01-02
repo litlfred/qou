@@ -409,19 +409,20 @@ theorem fmaj_mul_qHook (μ : YoungDiagram) :
   linear_combination h
 
 open QOU.SchurWeyl.HookDivisibility in
-/-- **`[n]_Q! / c_λ(Q)` is the `maj` generating function.**  For `Q ≠ 0, 1` in a field,
-`[n]_Q! = c_λ(Q) · ∑_{S ∈ SYT(λ)} Q^{maj S}`.  So `[n]_Q!/c_λ` is a polynomial in `Q` with
-nonnegative integer coefficients (`coeff_fmaj`). -/
-theorem qFactorial_eq_schurElt_mul_fmaj {F : Type*} [Field F] (μ : YoungDiagram) (Q : F)
-    (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) :
-    ∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) / (1 - Q)
+/-- **`[n]_Q! / c_λ(Q)` is the `maj` generating function.**  In any commutative ring where `Q`,
+`1 - Q`, and each `1 - Q^{h(x)}` are units, `[n]_Q! = c_λ(Q) · ∑_{S ∈ SYT(λ)} Q^{maj S}`.
+So `[n]_Q!/c_λ` is a polynomial in `Q` with nonnegative integer coefficients (`coeff_fmaj`). -/
+theorem qFactorial_eq_schurElt_mul_fmaj {F : Type*} [CommRing F] (μ : YoungDiagram) (Q : F)
+    (hQ0 : IsUnit Q) (hQ1 : IsUnit (1 - Q))
+    (hh : ∀ x ∈ μ.cells, IsUnit (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ x)) :
+    ∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) * Ring.inverse (1 - Q)
       = QOU.SchurWeyl.schurElt Q μ * aeval Q (fmaj μ) := by
   have h := congrArg (aeval Q) (fmaj_mul_qHook μ)
   simp only [map_mul, map_prod, aeval_qIntPoly hQ1, map_pow, aeval_X] at h
-  rw [QOU.SchurWeyl.schurElt_eq]
-  have hQn : Q ^ QOU.QBeta.WenzlWeight.nPart μ ≠ 0 := pow_ne_zero _ hQ0
-  linear_combination (-(Q ^ QOU.QBeta.WenzlWeight.nPart μ)⁻¹) * h
-    - (∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) / (1 - Q)) * mul_inv_cancel₀ hQn
+  rw [QOU.SchurWeyl.schurElt_eq Q μ hh]
+  have hQn := Ring.mul_inverse_cancel _ (hQ0.pow (QOU.QBeta.WenzlWeight.nPart μ))
+  linear_combination (-Ring.inverse (Q ^ QOU.QBeta.WenzlWeight.nPart μ)) * h
+    - (∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) * Ring.inverse (1 - Q)) * hQn
 
 /-- The coefficients of `f_μ` count standard tableaux by `maj`; in particular they are `≥ 0`. -/
 theorem coeff_fmaj (μ : YoungDiagram) (d : ℕ) :

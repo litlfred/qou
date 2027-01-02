@@ -1,8 +1,8 @@
 {
   "engine": "fraction+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:01:34.232243+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2027-01-02T19:07:13.995444+00:00",
+  "commitSha": "0036bcd169bffcae8c00e494c13912d4ebd0f9ec",
   "assertions": [
     {
       "name": "live_interleaved_word_matches_pyhecke_nucleon_word_letters_a1_to_a6",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 48515,
+  "durationMs": 44134,
   "computation": "interleaved-c2-c3-and-a5-a6-insertion-probe",
   "scriptFile": "interleaved_c2_c3_and_a5_a6_insertion_probe.py",
   "scriptHash": "4b770232c43d",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "7ac60c7a3b7a3453e4882e91b72ca8c9c4eda1ce",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -106,7 +106,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -86,10 +86,10 @@ include hq0
 /-- The algebra map from the presented tower to the colimit, `σ_m ↦ σ_m`: the existing
 `towerToColimit` of `HeckeTowerWitnessStrict`, at `K = ℝ`. -/
 noncomputable abbrev toLim : QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹) →ₐ[ℝ] HeckeLim ℝ q q⁻¹ :=
-  towerToColimit (K := ℝ) (q := q) hq0
+  towerToColimit q q⁻¹ (mul_inv_cancel₀ hq0)
 
 theorem toLim_twGen (m : ℕ) : toLim q hq0 (twGen (q - q⁻¹) m) = gLim ℝ q q⁻¹ m :=
-  towerToColimit_twGen hq0 m
+  towerToColimit_twGen q q⁻¹ (mul_inv_cancel₀ hq0) m
 
 theorem toLim_twGenInv (m : ℕ) :
     toLim q hq0 (twGenInv (q - q⁻¹) m) = ginvLim ℝ q q⁻¹ m := by
@@ -173,7 +173,7 @@ theorem toLim_injective (hq2 : GenericParameter.NotRootOfUnity q) :
   obtain ⟨y, rfl⟩ := mem_range_toTower q hq0 N hN
   have h0 : ofLimₐ ℝ q q⁻¹ N y = 0 := by
     rw [← toLim_comp_toTower q hq0 N, AlgHom.comp_apply, hx]
-  have hy : y = 0 := ofLimₐ_injective hq0 hq2 N (by rw [h0, map_zero])
+  have hy : y = 0 := ofLimₐ_injective q q⁻¹ N (by rw [h0, map_zero])
   rw [hy, map_zero]
 
 variable (hq2 : GenericParameter.NotRootOfUnity q)
