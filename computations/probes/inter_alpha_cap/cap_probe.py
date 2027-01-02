@@ -47,4 +47,7 @@ for K in ("K0", "K1", "K2", "K3"):
 deg = {a: sorted(weights(a, "K2")[1], reverse=True)[:6] for a in (4, 8, 12, 16, 20)}
 print("top degrees", deg)
 res["top_degrees"] = deg
-_awj(HERE / "cap-probe.witness.json", q0_stamped(res, "proton"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(res, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+_awj(HERE / "cap-probe.witness.json", _payload, indent=1)

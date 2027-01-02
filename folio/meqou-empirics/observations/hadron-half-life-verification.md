@@ -13,7 +13,7 @@ From $q$ and $\mu_0$, the following are determined:
 3. **Trace ratio**: $\prod_i |\hat{V}_i^{\mathrm{par}} / \hat{V}_i^{\mathrm{dau}}|^2$, which is not the matrix element.
 4. **Sensitivity**: $\partial \ln \Gamma / \partial \ln q \approx 48$.
 5. **Self-deformation**: $\Delta q_{\mathrm{eff}} = (A-1)/A^2 \cdot \hbar_q^2$.
-6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#conj:deuteron-counit-skein-binding).
+6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#def:deuteron-counit-skein-binding).
 7. **Parity violation**: Automatic for $q \neq 1$.
 
 **Open computations**

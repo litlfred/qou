@@ -19,7 +19,8 @@ of `MathlibExt.TileIntegral.IsTile` with `f 0 = 1`, so nothing is asked of `p` e
   balanced brackets `{k} = q ^ k - q ^ (-k)`, is the product of the five tiles for `p = q ^ (-2)`, up to a power of `q`.
 * `crossing_step`: the difference equation of the entry for every shift of `(j, r, n)`.
 * `braiding_entry`: so the braiding of `U_q(sl₂)` is the entry, after a diagonal change of basis and up to a character of
-  the charges. This split is what a generic braiding need not have, and it is a hypothesis where it is used.
+  the charges. A generic braiding need not have this split; `MathlibExt.TileIntegral.Exchange` derives it
+  from two properties.
 -/
 
 set_option autoImplicit false

@@ -167,44 +167,54 @@ open QOU.QuarkState.Helicity
 
 open QOU.QuarkState.LeftLine QOU.QuarkState.WeakVertexLeftProjector
 
-variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
+
+local notation "ri" => Ring.inverse
+
+private theorem not_one_lt_abs_ri {a : K} (hu : IsUnit a) (h1 : 1 < |a|) : ¬ 1 < |ri a| := by
+  have hm : |a| * |ri a| = 1 := by rw [← abs_mul, Ring.mul_inverse_cancel _ hu, abs_one]
+  intro hgt
+  have : 1 < |a| * |ri a| := by nlinarith
+  rw [hm] at this
+  exact lt_irrefl _ this
 
 /-- **`ι` exchanges the lines:** the left line of `ι σ` is the right line of `σ`. -/
 theorem iota_leftLine (h1 : 1 < |q|) : leftLine q (swap q s) = rightLine q s := by
   rw [leftLine_of_one_lt h1, rightLine_of_one_lt h1, swap_Pp]
 
 /-- **Bar exchanges the lines:** the left line of `σ⁻¹` at `q⁻¹` is the right line of `σ`. -/
-theorem bar_leftLine (h1 : 1 < |q|) : leftLine q⁻¹ (flip q s) = rightLine q s := by
-  have hn : ¬ 1 < |q⁻¹| := by
-    rw [abs_inv]
-    exact not_lt.mpr (inv_le_one_of_one_le₀ h1.le)
-  rw [leftLine_of_not_one_lt hn, rightLine_of_one_lt h1, flip_Pm]
+theorem bar_leftLine (hq : IsUnit q) (h1 : 1 < |q|) :
+    leftLine (ri q) (flip q s) = rightLine q s := by
+  have hn : ¬ 1 < |ri q| := not_one_lt_abs_ri hq h1
+  rw [leftLine_of_not_one_lt hn, rightLine_of_one_lt h1, flip_PmR (Or.inl hq)]
 
 /-- The weak-vertex insertion of the `ι`-image letter is `−h·P_R` of the original letter. -/
-theorem iota_insertion (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (h1 : 1 < |q|) :
-    weakVertex q (swap q s) - swap q s = -((q - q⁻¹) • rightLine q s) := by
-  rw [weakVertex_sub_letter hq hq2 (swap_hecke hs), iota_leftLine h1]
+theorem iota_insertion (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s)
+    (h1 : 1 < |q|) :
+    weakVertex q (swap q s) - swap q s = -((q - ri q) • rightLine q s) := by
+  rw [weakVertex_sub_letterR hq hq2 (swap_hecke hs), iota_leftLine h1]
 
 /-- The weak-vertex insertion of the bar-image letter is `+h·P_R` of the original letter. -/
-theorem bar_insertion (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (h1 : 1 < |q|) :
-    weakVertex q⁻¹ (flip q s) - flip q s = (q - q⁻¹) • rightLine q s := by
-  have hq2' : q⁻¹ + q⁻¹⁻¹ ≠ 0 := by rwa [inv_inv, add_comm]
-  rw [weakVertex_sub_letter (inv_ne_zero hq) hq2' (flip_hecke hs), bar_leftLine h1, inv_inv,
-    ← neg_smul, neg_sub]
+theorem bar_insertion (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s)
+    (h1 : 1 < |q|) :
+    weakVertex (ri q) (flip q s) - flip q s = (q - ri q) • rightLine q s := by
+  have hq2' : IsUnit (ri q + ri (ri q)) := by
+    rw [inverse_inverse_of (Or.inl hq), add_comm]; exact hq2
+  rw [weakVertex_sub_letterR hq.ringInverse hq2' (flip_heckeR (Or.inl hq) hs), bar_leftLine hq h1,
+    inverse_inverse_of (Or.inl hq), ← neg_smul, neg_sub]
 
 /-- **`neg` (`σ ↦ −σ`, `q ↦ q⁻¹`) keeps the ruled left line.** The eigenvalue of `−σ` on the
 `q`-line of `σ` is `−q`, still of modulus `> 1`, so under the modulus definition of the left
 line (owner ruling 2026-11-15) `neg` does NOT exchange the lines, although it exchanges the
 eigenvalue-labelled projectors (`neg_Pp`). -/
-theorem neg_leftLine (h1 : 1 < |q|) : leftLine q⁻¹ (-s) = leftLine q s := by
-  have hn : ¬ 1 < |q⁻¹| := by
-    rw [abs_inv]
-    exact not_lt.mpr (inv_le_one_of_one_le₀ h1.le)
+theorem neg_leftLine (hq : IsUnit q) (h1 : 1 < |q|) :
+    leftLine (ri q) (-s) = leftLine q s := by
+  have hn : ¬ 1 < |ri q| := not_one_lt_abs_ri hq h1
   rw [leftLine_of_not_one_lt hn, leftLine_of_one_lt h1]
   unfold Pm Pp
-  simp only [Ring.inverse_eq_inv']
-  rw [inv_inv, add_comm q⁻¹ q, sub_neg_eq_add, add_comm (q⁻¹ • (1 : A)) s]
+  rw [inverse_inverse_of (Or.inl hq), add_comm (ri q) q, sub_neg_eq_add,
+    add_comm (ri q • (1 : A)) s]
 
 end Lines
 
@@ -319,10 +329,9 @@ theorem iota_not_descendR [IsDomain K] {M : Type*} [AddCommGroup M] [Module K M]
 
 end Iota
 
-/-! ## Field forms
+/-! ## Ring-form aliases (matching the historical names)
 
-The field statements of §1 and §3, each a corollary of the ring statement with suffix `R`
-(over a field `Ring.inverse q = q⁻¹`). -/
+The statements of §1 and §3, each directly aliasing the ring statement with suffix `R`. -/
 
 section FieldForms
 
@@ -331,94 +340,83 @@ open QOU.QuarkState.Helicity
 open QOU.Photon (photon Colour)
 open QOU.Mass.BorromeanPhotonFactorisation (HeckeH3Rel)
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] {q : K} {s a b : A}
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {q : K} {s a b : A}
 
 /-- A trace with `τ 1 = 1`, `τ σ = z` gives `τ(σ⁻¹) = z − h` (the braid mirror). -/
 theorem trace_flip (τ : A →ₗ[K] K) {z : K} (h1 : τ 1 = 1) (hz : τ s = z) :
-    τ (flip q s) = z - (q - q⁻¹) := by
-  simpa only [Ring.inverse_eq_inv'] using trace_flipR (q := q) τ h1 hz
+    τ (flip q s) = z - (q - Ring.inverse q) :=
+  trace_flipR τ h1 hz
 
 /-- ... and `τ(ι σ) = h − z` (the eigenline swap). -/
 theorem trace_swap (τ : A →ₗ[K] K) {z : K} (h1 : τ 1 = 1) (hz : τ s = z) :
-    τ (swap q s) = (q - q⁻¹) - z := by
-  simpa only [Ring.inverse_eq_inv'] using trace_swapR (q := q) τ h1 hz
+    τ (swap q s) = (q - Ring.inverse q) - z :=
+  trace_swapR τ h1 hz
 
 /-- **Jones mirror:** `z_D(q) − h = z_D(q⁻¹)`. The braid mirror at `q` equals the unmirrored
 letter at `q⁻¹`, at the level of the Markov parameter. -/
-theorem zD_sub_h (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : zD q - (q - q⁻¹) = zD q⁻¹ := by
-  simpa only [Ring.inverse_eq_inv'] using zD_sub_hR hq.isUnit hq2.isUnit
+theorem zD_sub_h (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD q - (q - Ring.inverse q) = zD (Ring.inverse q) :=
+  zD_sub_hR hq hq2
 
 /-- `h − z_D = −z_D(q⁻¹)`: the eigenline swap moves the Markov parameter off `z_D`. -/
-theorem h_sub_zD (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : (q - q⁻¹) - zD q = -zD q⁻¹ := by
-  simpa only [Ring.inverse_eq_inv'] using h_sub_zDR hq.isUnit hq2.isUnit
+theorem h_sub_zD (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q - Ring.inverse q) - zD q = -zD (Ring.inverse q) :=
+  h_sub_zDR hq hq2
 
 /-- The braid mirror moves the trace of a letter whenever `h ≠ 0`. -/
-theorem zD_sub_h_ne (hh : q - q⁻¹ ≠ 0) : zD q - (q - q⁻¹) ≠ zD q := by
-  simpa only [Ring.inverse_eq_inv'] using zD_sub_h_neR (q := q) (by rwa [Ring.inverse_eq_inv'])
+theorem zD_sub_h_ne (hh : q - Ring.inverse q ≠ 0) :
+    zD q - (q - Ring.inverse q) ≠ zD q :=
+  zD_sub_h_neR hh
 
-/-- The eigenline swap moves the trace of a letter whenever `q⁴ + 1 ≠ 0`. -/
-theorem h_sub_zD_ne (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) :
-    (q - q⁻¹) - zD q ≠ zD q := by
-  simpa only [Ring.inverse_eq_inv'] using h_sub_zD_neR hq.isUnit hq2.isUnit h4.isUnit
+/-- The eigenline swap moves the trace of a letter whenever `q⁴ + 1` is a unit. -/
+theorem h_sub_zD_ne [Nontrivial K] (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + 1)) :
+    (q - Ring.inverse q) - zD q ≠ zD q :=
+  h_sub_zD_neR hq hq2 h4
 
 /-- **`ι` preserves the `H₃` relations** (an algebra automorphism of `H₃(q)`, `q` fixed). -/
-theorem iota_heckeH3Rel (H : HeckeH3Rel (q - q⁻¹) a b) :
-    HeckeH3Rel (q - q⁻¹) (swap q a) (swap q b) := by
-  have H' : HeckeH3Rel (q - Ring.inverse q) a b := by rwa [Ring.inverse_eq_inv']
-  have h := iota_heckeH3RelR H'
-  rwa [Ring.inverse_eq_inv'] at h
+theorem iota_heckeH3Rel (H : HeckeH3Rel (q - Ring.inverse q) a b) :
+    HeckeH3Rel (q - Ring.inverse q) (swap q a) (swap q b) :=
+  iota_heckeH3RelR H
 
 /-- **`ι` maps the photon family into itself, up to the scalar `1 + h(φ₀ + φ₁)`:**
 `ι(γ(φ₀, φ₁, φ₀₁)) − (1 + h(φ₀+φ₁))·1 = γ(hφ₀₁ − φ₀, −φ₁ − hφ₀₁, φ₀₁) − 1`. -/
-theorem iota_photon (H : HeckeH3Rel (q - q⁻¹) a b) (φ : Colour K) :
+theorem iota_photon (H : HeckeH3Rel (q - Ring.inverse q) a b) (φ : Colour K) :
     photon (swap q a) (iota_heckeH3Rel H).unitB φ =
-      (1 + (q - q⁻¹) * (φ.phi0 + φ.phi1)) • (1 : A) +
-        (photon a H.unitB (⟨(q - q⁻¹) * φ.phi01 - φ.phi0, -φ.phi1 - (q - q⁻¹) * φ.phi01,
-          φ.phi01⟩ : Colour K) - 1) := by
-  have H' : HeckeH3Rel (q - Ring.inverse q) a b := by rwa [Ring.inverse_eq_inv']
-  have h := iota_photonR H' φ
-  simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv,
-    Ring.inverse_eq_inv'] at h ⊢
-  exact h
+      (1 + (q - Ring.inverse q) * (φ.phi0 + φ.phi1)) • (1 : A) +
+        (photon a H.unitB (⟨(q - Ring.inverse q) * φ.phi01 - φ.phi0,
+          -φ.phi1 - (q - Ring.inverse q) * φ.phi01, φ.phi01⟩ : Colour K) - 1) :=
+  iota_photonR H φ
 
 /-- **Bar maps the photon family into itself, up to the scalar `1 − h(φ₀ + φ₁)`** (the letters
 `σ⁻¹` at `q⁻¹`; the colour weights are free). -/
-theorem bar_photon (H : HeckeH3Rel (q - q⁻¹) a b) (φ : Colour K) :
-    photon (flip q a) (⟨flip q b, b, (inv_letter (isLetter_iff_inv.mpr H.quad_b)).2,
-      (inv_letter (isLetter_iff_inv.mpr H.quad_b)).1⟩ : Aˣ) φ =
-      (1 - (q - q⁻¹) * (φ.phi0 + φ.phi1)) • (1 : A) +
-        (photon a H.unitB (⟨φ.phi0 + (q - q⁻¹) * φ.phi01, φ.phi1 - (q - q⁻¹) * φ.phi01,
-          φ.phi01⟩ : Colour K) - 1) := by
-  have H' : HeckeH3Rel (q - Ring.inverse q) a b := by rwa [Ring.inverse_eq_inv']
-  have h := bar_photonR H' φ
-  simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv,
-    Units.inv_mk, QOU.QuarkState.Helicity.flip, Ring.inverse_eq_inv'] at h ⊢
-  exact h
+theorem bar_photon (H : HeckeH3Rel (q - Ring.inverse q) a b) (φ : Colour K) :
+    photon (flip q a) (⟨flip q b, b, (inv_letter H.quad_b).2,
+      (inv_letter H.quad_b).1⟩ : Aˣ) φ =
+      (1 - (q - Ring.inverse q) * (φ.phi0 + φ.phi1)) • (1 : A) +
+        (photon a H.unitB (⟨φ.phi0 + (q - Ring.inverse q) * φ.phi01,
+          φ.phi1 - (q - Ring.inverse q) * φ.phi01, φ.phi01⟩ : Colour K) - 1) :=
+  bar_photonR H φ
 
 /-- **`neg` maps the photon family to itself by `(φ₀, φ₁, φ₀₁) ↦ (−φ₀, −φ₁, φ₀₁)`** (letters
 `−σ` at `q⁻¹`; no scalar factor). -/
-theorem neg_photon (H : HeckeH3Rel (q - q⁻¹) a b) (φ : Colour K) :
-    photon (-a) (⟨-b, -(b - (q - q⁻¹) • 1), by rw [neg_mul_neg]; exact H.mul_inv,
+theorem neg_photon (H : HeckeH3Rel (q - Ring.inverse q) a b) (φ : Colour K) :
+    photon (-a) (⟨-b, -(b - (q - Ring.inverse q) • 1), by rw [neg_mul_neg]; exact H.mul_inv,
       by rw [neg_mul_neg]; exact H.inv_mul⟩ : Aˣ) φ =
-      photon a H.unitB (⟨-φ.phi0, -φ.phi1, φ.phi01⟩ : Colour K) := by
-  have H' : HeckeH3Rel (q - Ring.inverse q) a b := by rwa [Ring.inverse_eq_inv']
-  have h := neg_photonR H' φ
-  simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv,
-    Units.inv_mk, Ring.inverse_eq_inv'] at h ⊢
-  exact h
+      photon a H.unitB (⟨-φ.phi0, -φ.phi1, φ.phi01⟩ : Colour K) :=
+  neg_photonR H φ
 
 /-- **`ι` does not descend to the Jimbo image.** Let `ρ : A → End(M)` be a representation in
 which a nonzero `v` is a common `q`-eigenvector of `ρ σ₀`, `ρ σ₁` and the Temperley–Lieb relation
 `E₀E₁E₀ = E₀` (`E = q − σ`) holds in `A` (e.g. `A` = the Jimbo image). Then no `K`-algebra
 endomorphism of `A` sends `σᵢ ↦ ι σᵢ`: it would send the TL relation to `F₀F₁F₀ = F₀`
 (`F = σ + q⁻¹`), which is false on `v` unless `[2]² = 1`. -/
-theorem iota_not_descend {M : Type*} [AddCommGroup M] [Module K M]
-    (ρ : A →ₐ[K] Module.End K M) {v : M} (hv : v ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
-    (h3 : (q + q⁻¹) ^ 2 ≠ 1) (hav : ρ a v = q • v) (hbv : ρ b v = q • v)
+theorem iota_not_descend [IsDomain K] {M : Type*} [AddCommGroup M] [Module K M]
+    [NoZeroSMulDivisors K M]
+    (ρ : A →ₐ[K] Module.End K M) {v : M} (hv : v ≠ 0) (hq2 : q + Ring.inverse q ≠ 0)
+    (h3 : (q + Ring.inverse q) ^ 2 ≠ 1) (hav : ρ a v = q • v) (hbv : ρ b v = q • v)
     (hTL : (q • (1 : A) - a) * (q • (1 : A) - b) * (q • (1 : A) - a) = q • (1 : A) - a) :
     ¬ ∃ φ : A →ₐ[K] A, φ a = swap q a ∧ φ b = swap q b :=
-  iota_not_descendR ρ hv (by rwa [Ring.inverse_eq_inv']) (by rwa [Ring.inverse_eq_inv']) hav hbv
-    hTL
+  iota_not_descendR ρ hv hq2 h3 hav hbv hTL
 
 end FieldForms
 
