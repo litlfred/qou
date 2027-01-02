@@ -96,7 +96,15 @@ def free_cumulants(atoms, kmax):
     Mc[0] = F(1)
     for k in range(1, kmax + 1):
         # E[(X - M1)^k] = sum_j C(k,j) E[X^j] (-M1)^(k-j)
-        from math import comb
+        def comb(n: int, k: int) -> int:
+            if k < 0 or k > n:
+                return 0
+            k = min(k, n - k)
+            num = den = 1
+            for i in range(1, k + 1):
+                num *= n - k + i
+                den *= i
+            return num // den
         s = F(0)
         for j in range(0, k + 1):
             s += comb(k, j) * raw_moment(j) * ((-M1) ** (k - j))
