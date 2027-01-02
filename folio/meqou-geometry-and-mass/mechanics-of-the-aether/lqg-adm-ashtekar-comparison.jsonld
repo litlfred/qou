@@ -25,7 +25,7 @@
     "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
     "papers/meqou-foundations/blocks/def-adelic-base-ring",
     "papers/meqou-foundations/blocks/prop-crossing-energy-gap",
-    "papers/meqou-annexes/blocks/conj-os-reflection-positivity-from-reeb"
+    "papers/meqou-annexes/blocks/rem-thermal-field-on-space"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
   "cites": [

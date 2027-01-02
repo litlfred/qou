@@ -13,7 +13,7 @@ export default remark({
     "brane-tower",
     "algebraic-independence",
   ],
-  uses: ["meqou-foundations:conj:cosimplicial-crossed-groupoid", "meqou-geometry-and-mass:rem:tangent-tower-evaluation"],
+  uses: ["meqou-foundations:prop:cosimplicial-crossed-groupoid", "meqou-geometry-and-mass:rem:tangent-tower-evaluation"],
   cites: ["yekutieli2010"],
   authorNotes: [
     {

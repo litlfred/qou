@@ -20,7 +20,6 @@ export default chapter({
         "sm-intro",
         "appendix-standard-model-chapter-thread",
         "sm-lagrangian-selection-rules",
-        "generic-qou-supertrace-diophantine-and-veltman-comparison",
       ],
     }),
     section({

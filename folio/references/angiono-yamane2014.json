@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "angiono-yamane2014",
+  "type": "article",
+  "title": "The R-matrix of quantum doubles of Nichols algebras of diagonal type",
+  "author": [
+    {
+      "family": "Angiono",
+      "given": "Iván"
+    },
+    {
+      "family": "Yamane",
+      "given": "Hiroyuki"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1304.5752",
+  "note": "arXiv:1304.5752v2. Lemma 4.10: the coproduct of a root vector has, besides its two main terms, only earlier root vectors on one side and later ones on the other; Theorem 4.9: the R-matrix is an ordered product of q-exponentials. Title, authors and statements read in the arXiv version; journal data not checked."
+}
