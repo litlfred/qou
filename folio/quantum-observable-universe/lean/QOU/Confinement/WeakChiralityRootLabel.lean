@@ -295,7 +295,8 @@ theorem modLine_neg_inv (hq : q ≠ 0) (h1 : |q| ≠ 1) : modLine (-q⁻¹) s = 
 /-- **The sign selector is flavour-invariant**: the inverse letter `s⁻¹` (a letter at
 `q⁻¹`) has the same positive line. -/
 theorem signLine_flip (hq : 0 < q) : signLine q⁻¹ (flip q s) = signLine q s := by
-  rw [signLine_of_pos (inv_pos.mpr hq), signLine_of_pos hq, flip_Pp]
+  rw [signLine_of_pos (inv_pos.mpr hq), signLine_of_pos hq, ← Ring.inverse_eq_inv',
+    flip_Pp (Or.inl hq.ne'.isUnit)]
 
 /-- **The modulus selector is flavour-covariant**: for `s⁻¹` it is the other line. -/
 theorem modLine_flip (h : 1 < |q|) : modLine q⁻¹ (flip q s) = Pm q s := by
@@ -304,7 +305,7 @@ theorem modLine_flip (h : 1 < |q|) : modLine q⁻¹ (flip q s) = Pm q s := by
   unfold modLine
   have : ¬ 1 < |q⁻¹| := by
     rw [abs_inv]; exact not_lt.mpr (inv_lt_one_of_one_lt₀ h).le
-  rw [if_neg this, flip_Pm]
+  rw [if_neg this, ← Ring.inverse_eq_inv', flip_Pm (Or.inl hq.isUnit)]
 
 /-- **The two selectors agree on a letter with positive parameter iff `q > 1`**
 (given the lines are distinct). -/

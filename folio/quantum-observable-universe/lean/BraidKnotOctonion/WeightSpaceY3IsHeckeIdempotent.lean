@@ -21,19 +21,39 @@ namespace QOU.IwahoriHecke.WeightSpaceY3IsHeckeIdempotent
 open QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion QOU.SchurWeyl.JimboActionKernel
 open QOU.IwahoriHecke.TLKernelRootOfUnity QOU.IwahoriHecke.HeckeTrivialBlockWeight
 
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
+variable {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
 
-theorem y3_closed (hq21 : q ^ 2 + 1 ≠ 0) :
-    QOU.QBeta.WeightSpaceMarkov.y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-  unfold QOU.QBeta.WeightSpaceMarkov.y3
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    linear_combination (-1 : K) * mul_self_mul_inv q
-  rw [e]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * (mul_inv_cancel₀ hq21)
+include hqi in
+theorem y3_closed (hq21 : IsUnit (q ^ 2 + 1)) :
+    QOU.QBeta.WeightSpaceMarkov.y3R q = (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have hqu : IsUnit q := IsUnit.of_mul_eq_one qi hqi
+  have hri : Ring.inverse q = qi :=
+    hqu.mul_left_cancel ((Ring.mul_inverse_cancel q hqu).trans hqi.symm)
+  have h21sq : IsUnit ((q ^ 2 + 1) ^ 2) := hq21.pow 2
+  have hq2sq : IsUnit ((q + qi) ^ 2) := by
+    have hq_add : IsUnit (q + qi) :=
+      IsUnit.of_mul_eq_one (q * Ring.inverse (q ^ 2 + 1)) (by
+        linear_combination Ring.mul_inverse_cancel (q ^ 2 + 1) hq21
+          + Ring.inverse (q ^ 2 + 1) * hqi)
+    exact hq_add.pow 2
+  unfold QOU.QBeta.WeightSpaceMarkov.y3R
+  rw [hri]
+  apply h21sq.mul_right_cancel
+  have e1 := Ring.inverse_mul_cancel _ h21sq
+  have e2 := Ring.inverse_mul_cancel _ hq2sq
+  have hrel : (q ^ 2 + 1) ^ 2 = q ^ 2 * (q + qi) ^ 2 := by
+    linear_combination -(2 * q ^ 2 + 1 + q * qi) * hqi
+  calc (1 - 2 * Ring.inverse ((q + qi) ^ 2)) * (q ^ 2 + 1) ^ 2
+      = (q ^ 2 + 1) ^ 2 - 2 * q ^ 2 * (Ring.inverse ((q + qi) ^ 2) * (q + qi) ^ 2) := by
+        rw [hrel]; ring
+    _ = (q ^ 2 + 1) ^ 2 - 2 * q ^ 2 := by rw [e2, mul_one]
+    _ = q ^ 4 + 1 := by ring
+    _ = (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) * (q ^ 2 + 1) ^ 2 := by
+        rw [mul_assoc, e1, mul_one]
 
-theorem jimboTrace_p3_eq_y3 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    jimboTrace q hq 2 (p3 q hq) = QOU.QBeta.WeightSpaceMarkov.y3 q := by
-  rw [jimboTrace_p3 q hq hq21 h3, y3_closed q hq21]
+include hqi in
+theorem jimboTrace_p3_eq_y3 (hq21 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    jimboTraceOf q qi hqi 2 (p3 q qi) = QOU.QBeta.WeightSpaceMarkov.y3R q := by
+  rw [jimboTrace_p3 q qi hqi hq21 h3, y3_closed q qi hqi hq21]
 
 end QOU.IwahoriHecke.WeightSpaceY3IsHeckeIdempotent

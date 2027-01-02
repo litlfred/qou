@@ -66,8 +66,9 @@ theorem character_closure {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
       ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1
         * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
             (seminormalRepEnd q hq0 hq2 n ν.2 x) := by
-  simp only [trace_seminormalRepEnd]
+  simp only [seminormalRepEnd, trace_seminormalRepEnd]
   rw [eq_wtrace_of_markov q hq0 hq2 hq21 hgen T n x, wtrace_apply]
+  rfl
 
 /-! ### The weight is Wenzl's `y_λ`
 

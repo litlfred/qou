@@ -218,7 +218,7 @@ theorem finrank_eq_genMult (hq : Regular q) {V : Type u} [AddCommGroup V] [Modul
     {ρ : QWt q a d (Module.End L V)} {lam : I → ℤ} {v : V} (hv : ρ.IsHighest lam v) (hv0 : v ≠ 0)
     (μ : I → ℤ) : Module.finrank L (LinearMap.range (ρ.P μ)) = genMult a d lam μ := by
   obtain ⟨ht, hht⟩ := h.exists_ht
-  have hdom := dominant_of_generic hht h.diag (fun i _ hm => qIntZ_ne_zero_all h hq i hm) hv.P_v hv.E_v hv0
+  have hdom := dominant_of_generic hht h.diag (fun i _ hm => (qIntZ_ne_zero_all h hq i hm).isUnit) hv.P_v hv.E_v hv0
   obtain ⟨W, _, _, σ, w, hw0, hw, -, hm⟩ := exists_specialisation h hoff q hdom
   obtain ⟨e, -⟩ := iso_all h hq hv hw hv0 hw0
   rw [e.finrank_eq, hm]
@@ -239,7 +239,7 @@ theorem classification_all (hq : Regular q) :
     exact ⟨V, i1, i2, i3, ρ, v, hv0, hv, isSimple_all h hq hv⟩
   · obtain ⟨x, hx⟩ := exists_ne (0 : V)
     obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple hht h.diag
-      (fun i _ hm => qIntZ_ne_zero_all h hq i hm) hs hx
+      (fun i _ hm => (qIntZ_ne_zero_all h hq i hm).isUnit) hs hx
     refine ⟨lam, ⟨v, hv0, hv⟩, ?_⟩
     rintro lam' ⟨v', hv0', hv'⟩
     have h1 := finrank_prim_highest hht hv hv0 hs (fun i => (lam' i : ℤ))

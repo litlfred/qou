@@ -161,45 +161,44 @@ end Character
 
 section Block
 
-variable {K : Type*} [Field K] {μ : YoungDiagram}
+variable {K : Type*} [CommRing K] {μ : YoungDiagram}
 
 /-- The block determinant as a multiplicative map. -/
-noncomputable def blockDet (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (n : ℕ) (hN : μ.cells.card = n + 1) : Hecke K q q⁻¹ n →* K :=
-  (Matrix.detMonoidHom).comp (seminormalRep q hq0 hq2 n hN).toMonoidHom
+noncomputable def blockDet (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (n : ℕ) (hN : μ.cells.card = n + 1) : Hecke K q qi n →* K :=
+  (Matrix.detMonoidHom).comp (seminormalRepOf q qi hqi hq2 n hN).toMonoidHom
 
-theorem blockDet_apply (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (n : ℕ) (hN : μ.cells.card = n + 1) (x : Hecke K q q⁻¹ n) :
-    blockDet q hq0 hq2 n hN x = (seminormalRep q hq0 hq2 n hN x).det := rfl
+theorem blockDet_apply (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (n : ℕ) (hN : μ.cells.card = n + 1) (x : Hecke K q qi n) :
+    blockDet q qi hqi hq2 n hN x = (seminormalRepOf q qi hqi hq2 n hN x).det := rfl
 
 /-- **Per-letter block determinant.**  `det ρ_μ(σ_i)^{n(n+1)} = (q^{2c(μ)})^{d}`,
 `d = #SYT(μ)`: the `N(N−1)` letters of `Φ` share its block scalar equally. -/
-theorem seminormal_det_σ_pow (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+theorem seminormal_det_σ_pow (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (n : ℕ) (hN : μ.cells.card = n + 1) (i : Fin n) :
-    (seminormalRep q hq0 hq2 n hN (σ K q q⁻¹ n i)).det ^ (n * (n + 1))
-      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c)) ^ Fintype.card (StandardYoungTableau μ) := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+    (seminormalRepOf q qi hqi hq2 n hN (σ K q qi n i)).det ^ (n * (n + 1))
+      = GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c) ^
+          Fintype.card (StandardYoungTableau μ) := by
   have h0 : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt
-  have h := chi_murphyProd_full (blockDet q hq0 hq2 n hN) hqi h0
-  rw [blockDet_apply, seminormalRep_murphyProd_scalar q hq0 hq2 n hN, Matrix.det_smul,
+  have h := chi_murphyProd_full (blockDet q qi hqi hq2 n hN) hqi h0
+  rw [blockDet_apply, seminormalRep_murphyProd_scalar q qi hqi hq2 n hN, Matrix.det_smul,
     Matrix.det_one, mul_one] at h
-  rw [← blockDet_apply, chi_σ_eq (blockDet q hq0 hq2 n hN) hqi i ⟨0, h0⟩, ← h]
+  rw [← blockDet_apply, chi_σ_eq (blockDet q qi hqi hq2 n hN) hqi i ⟨0, h0⟩, ← h]
 
 /-- **A word of writhe `e ≥ 0` on a block:** `det ρ_μ(w)^{N(N−1)} = (q^{2c})^{d·e}`. -/
-theorem seminormal_det_word_pow (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) (h0 : 0 < n)
+theorem seminormal_det_word_pow (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) (h0 : 0 < n)
     (w : FreeGroup (Fin n)) (e : ℕ) (he : Multiplicative.toAdd (writhe w) = (e : ℤ)) :
-    (seminormalRep q hq0 hq2 n hN (heckeWord (mul_inv_cancel₀ hq0) w : Hecke K q q⁻¹ n)).det
+    (seminormalRepOf q qi hqi hq2 n hN (heckeWord hqi w : Hecke K q qi n)).det
         ^ (n * (n + 1))
-      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c))
+      = GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c)
           ^ (Fintype.card (StandardYoungTableau μ) * e) := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
-  have h := congrArg Units.val (chi_word (blockDet q hq0 hq2 n hN) hqi ⟨0, h0⟩ w)
+  have h := congrArg Units.val (chi_word (blockDet q qi hqi hq2 n hN) hqi ⟨0, h0⟩ w)
   rw [he, zpow_natCast, Units.val_pow_eq_pow_val, IsUnit.unit_spec, Units.coe_map] at h
-  have h' : (blockDet q hq0 hq2 n hN) (heckeWord hqi w : Hecke K q q⁻¹ n)
-      = (blockDet q hq0 hq2 n hN (σ K q q⁻¹ n ⟨0, h0⟩)) ^ e := h
+  have h' : (blockDet q qi hqi hq2 n hN) (heckeWord hqi w : Hecke K q qi n)
+      = (blockDet q qi hqi hq2 n hN (σ K q qi n ⟨0, h0⟩)) ^ e := h
   rw [← blockDet_apply, h', ← pow_mul, mul_comm e, pow_mul, blockDet_apply,
-    seminormal_det_σ_pow q hq0 hq2 n hN ⟨0, h0⟩, ← pow_mul]
+    seminormal_det_σ_pow q qi hqi hq2 n hN ⟨0, h0⟩, ← pow_mul]
 
 end Block
 
@@ -352,15 +351,15 @@ theorem writhe_wordOf_eq_zero_of_gammaGamma {n : ℕ} (l : List (Fin n × Bool))
 
 /-- **On every block, a γγ-selected word has `det ρ_μ(w)^{N(N−1)} = 1`**: its block
 log-determinant has no Casimir part, so no `T(T+1)` term. -/
-theorem seminormal_det_gammaGamma_pow {K : Type*} [Field K] {μ : YoungDiagram}
-    (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem seminormal_det_gammaGamma_pow {K : Type*} [CommRing K] {μ : YoungDiagram}
+    (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (h0 : 0 < n) (l : List (Fin n × Bool))
     (h : QOU.Mass.GammaGammaWordSelection.GammaGammaWord (toCrossings l)) :
-    (seminormalRep q hq0 hq2 n hN (heckeWord (mul_inv_cancel₀ hq0) (wordOf l) : Hecke K q q⁻¹ n)).det
+    (seminormalRepOf q qi hqi hq2 n hN (heckeWord hqi (wordOf l) : Hecke K q qi n)).det
         ^ (n * (n + 1)) = 1 := by
   have he : Multiplicative.toAdd (writhe (wordOf l)) = ((0 : ℕ) : ℤ) := by
     rw [writhe_wordOf_eq_zero_of_gammaGamma l h]; rfl
-  rw [seminormal_det_word_pow q hq0 hq2 n hN h0 (wordOf l) 0 he, mul_zero, pow_zero]
+  rw [seminormal_det_word_pow q qi hqi hq2 n hN h0 (wordOf l) 0 he, mul_zero, pow_zero]
 
 /-- The coefficient of a writhe-`0` word is `0`. -/
 theorem ttCoeff_zero (N : ℚ) : ttCoeff N 0 = 0 := by simp [ttCoeff]
