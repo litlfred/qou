@@ -113,7 +113,7 @@ theorem spherical [DecidableEq F] : D.Spherical G := by
   intro o ho
   rcases isEmpty_or_nonempty χ with h | h
   · exact ⟨fun k => h.elim k.1, fun p => h.elim p.1, fun p => h.elim p.1⟩
-  have : Nonempty F := ⟨S.reg (Classical.arbitrary χ, true, true)⟩
+  have : Nonempty F := Nonempty.map (fun x : χ => S.reg (x, true, true)) inferInstance
   obtain ⟨z, hz⟩ := S.graph.trivial_of_ends o (by
     intro z e u he hu
     by_contra hcon

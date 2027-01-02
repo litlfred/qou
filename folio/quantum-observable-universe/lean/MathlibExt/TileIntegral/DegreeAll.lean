@@ -28,7 +28,7 @@ theorem vertex_closed (o : χ × Bool → G)
     ∃ z : κ → G, ∀ p, o p = (z (outt c p).1)⁻¹ * z (outt c p).2 := by
   rcases isEmpty_or_nonempty χ with h | h
   · exact ⟨fun _ => 1, fun p => h.elim p.1⟩
-  have : Nonempty κ := ⟨(c (Classical.arbitrary χ)).lft⟩
+  have : Nonempty κ := Nonempty.map (fun x : χ => (c x).lft) inferInstance
   obtain ⟨z, hz⟩ := P.graph.trivial_of_ends o (by
     intro z e u he hu
     by_contra hcon

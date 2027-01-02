@@ -404,7 +404,7 @@ theorem sum_quotient (τ : χ → A) (u : κ) : ∑ p : χ × Bool, sgn (outt c 
 theorem face_closed (f : χ × Bool → A) (hf : ∀ u, ∑ p, sgn (outt c p) u • f p = 0) : ∃ τ : χ → A, ∀ p, f p = τ (P.next p).1 - τ p.1 := by
   rcases isEmpty_or_nonempty χ with h | h
   · exact ⟨fun x => h.elim x, fun p => h.elim p.1⟩
-  have : Nonempty κ := ⟨(c (Classical.arbitrary χ)).lft⟩
+  have : Nonempty κ := Nonempty.map (fun x : χ => (c x).lft) inferInstance
   obtain ⟨τ, hτ⟩ := P.graph.dual.trivial_of_ends (G := Multiplicative A) (fun p => .ofAdd (f p)) (by
     intro τ e u he hu
     by_contra hcon
