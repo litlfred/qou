@@ -1679,3 +1679,7 @@ _2027-01-02T22:10:56Z_ — #23066 merged. Draft note circle-and-real-line (head 
 ## 2027-01-03, about 14:10 UTC by these headings, swarm manager #2
 
 OWNER: "keep pushing on why light reads in whole steps". Mine, computed, NOT read. (1) Whole steps follow by COUNTING: a yes/no question about letters by place is a set of places, its chance is a 0/1 sum of q^(n-1-2k)/[n]. Needs only that the reading is diagonal in the letters (asks for charge). (2) EVERY PLACE PAYS ONE MARK when strand ten joins: old place k loses q^(-2k)/(q[9][10]); the nine losses add up to the new place's share q^(-9)/[10]. Light's share = what the first place pays; extra q fixed by place 0. (3) CORRECTION: one mark is the generator, NOT the smallest number; differences between general yes/no questions go down to 1.5e-5 of a mark. PAGE: sm-fc-groups, hypercharge a whole number of units. OPEN: why place 0, why nine, why strength = what one place pays. With session_01EucfRm6QEdDzqJjxFoTDu5.
+
+## 2027-01-03, about 14:20 UTC by these headings, swarm manager #2
+
+RELAY (owner, from another agent): pages for whole units on L (pieces-phase-force, prop:elementary-strand-force; to be checked); the factor question (alpha, not 2 pi alpha or 4 pi alpha) remains. ANSWER TO TEST: alpha = (Z0/2)(e^2/h) exactly; the mark is a share of a turn, not an angle, so no 2 pi; but the unit Z0/2 is put in (Z0 would give 2 alpha). Open: does a page give the half? With session_01EucfRm6QEdDzqJjxFoTDu5.
