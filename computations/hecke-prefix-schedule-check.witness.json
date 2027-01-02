@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:50.976438+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T16:12:56.344815+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "chains_where_the_dead_pair_is_later_rewritten",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 74,
+  "durationMs": 118,
   "computation": "hecke-prefix-schedule-check",
   "scriptFile": "hecke_prefix_schedule_check.py",
   "scriptHash": "e8f91c026761",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
