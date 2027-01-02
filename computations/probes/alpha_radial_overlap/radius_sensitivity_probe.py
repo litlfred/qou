@@ -3,7 +3,7 @@
 Half-lives are comparison data only (sources: rn_ra_probe.py, th_probe.py; 210Po/212Po NUBASE2020)."""
 from __future__ import annotations
 import json
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -55,8 +55,8 @@ def main() -> int:
         print(lab, out[lab])
     checks = {"H1_q0sq_spread_halved": mp.mpf(out["q0sq"]["spread"]) <= mp.mpf("0.118")}
     print(json.dumps(checks))
-    (_HERE / "radius-sensitivity.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-qs-radius-sensitivity",
-        "prereg": "PREREGISTRATION-radius-sensitivity.md", "data": out, "checks": checks}, "proton"), indent=1) + "\n")
+    (_HERE / "radius-sensitivity.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({"id": "alpha-qs-radius-sensitivity",
+        "prereg": "PREREGISTRATION-radius-sensitivity.md", "data": out, "checks": checks}, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")
     return 0
 
 
