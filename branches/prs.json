@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:37:40Z",
- "generatedBy": "preview-index.yml run 53285496458",
+ "generatedAt": "2027-01-02T10:40:49Z",
+ "generatedBy": "preview-index.yml run 53285653162",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,82 @@
  },
  "prs": [
   {
+   "number": 22820,
+   "title": "Rank of kappa on the Bruhat cells of Sp(4) for conj:fl-leaves-in-cells",
+   "stage": "draft",
+   "labels": [],
+   "head": "a960c000480a62507f16d135287af864f3082f0b",
+   "branch": "claude/fl-leaves-n4-rank-2027-01-02",
+   "updatedAt": "2027-01-02T10:40:10Z",
+   "createdAt": "2027-01-02T10:37:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22821,
+   "title": "Quantum Langlands dual proved; exceptional-divisor statement a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "4783d7a7d250865e58088ce06e62cb0d53a76506",
+   "branch": "claude/six-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:39:54Z",
+   "createdAt": "2027-01-02T10:39:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22807,
+   "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
+   "stage": "ready",
+   "labels": [],
+   "head": "5257078addf9e4d9197a0329387cea44faadbafa",
+   "branch": "claude/habiro-mass-theory-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:39:39Z",
+   "createdAt": "2027-01-02T10:23:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0b3c0f448f4acf193f2929cd6e5da91101503452",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T10:39:11Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22811,
+   "title": "One photon loop on every strand: which charge it sees and what stays free",
+   "stage": "draft",
+   "labels": [],
+   "head": "37a8cd47bf911687627477b84384cc74ac6f408b",
+   "branch": "claude/all-strands-fsc-2027-01-02",
+   "updatedAt": "2027-01-02T10:38:50Z",
+   "createdAt": "2027-01-02T10:28:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
    "number": 22795,
    "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
    "stage": "ready",
    "labels": [],
-   "head": "6261f329d09b123e3f0a877b44deeb157b7ee5f7",
+   "head": "3cfecd12b9cfc3d43c9a140d9785588dbc7f5f5c",
    "branch": "claude/chiral-mass-laws-definition-2027-01-02",
-   "updatedAt": "2027-01-02T10:37:11Z",
+   "updatedAt": "2027-01-02T10:38:43Z",
    "createdAt": "2027-01-02T10:04:18Z",
    "author": "litlfred",
    "thread": {
@@ -75,16 +144,49 @@
    }
   },
   {
+   "number": 22804,
+   "title": "Rank two from the degree bound, and the scale over any commutative ring",
+   "stage": "ready",
+   "labels": [],
+   "head": "c954132204576e4d524ef62bb7d0167102af69d7",
+   "branch": "claude/strand-rank-citations-2027-01-02",
+   "updatedAt": "2027-01-02T10:38:36Z",
+   "createdAt": "2027-01-02T10:19:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22791,
-   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
+   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
    "stage": "draft",
    "labels": [],
-   "head": "56b5448a0aa02f25c52ab58534289394a2899b8c",
+   "head": "7e475a522e835e230e70d743e38eb0e49a879684",
    "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:36:58Z",
+   "updatedAt": "2027-01-02T10:37:49Z",
    "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22813,
+   "title": "Mark seven Habiro and mass-theory conjectures as readings",
+   "stage": "ready",
+   "labels": [],
+   "head": "c895478a5f31f10810a15ffa05fb91a3ec13d46e",
+   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
+   "updatedAt": "2027-01-02T10:37:45Z",
+   "createdAt": "2027-01-02T10:32:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
+   }
   },
   {
    "number": 22816,
@@ -149,48 +251,6 @@
    }
   },
   {
-   "number": 22804,
-   "title": "Rank two from the degree bound, and the scale over any commutative ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "22aadf28ac518914b33b5d28ff822e71ff297f42",
-   "branch": "claude/strand-rank-citations-2027-01-02",
-   "updatedAt": "2027-01-02T10:35:02Z",
-   "createdAt": "2027-01-02T10:19:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22807,
-   "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
-   "stage": "ready",
-   "labels": [],
-   "head": "c9828b2dd1760854f47cdb3f470ba876f07660da",
-   "branch": "claude/habiro-mass-theory-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:34:27Z",
-   "createdAt": "2027-01-02T10:23:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9734dc9ea2c8ce6dd6d2840fee011112b3f65684",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:34:18Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22815,
    "title": "Fourth cut: the section on the composite atomic braid",
    "stage": "draft",
@@ -213,21 +273,6 @@
    "createdAt": "2027-01-02T10:33:01Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22813,
-   "title": "Mark seven Habiro and mass-theory conjectures as readings",
-   "stage": "ready",
-   "labels": [],
-   "head": "833bba5e2a9ad9c3dbf6f5215dac06cd46029dca",
-   "branch": "claude/habiro-mass-theory-readings-2027-01-02",
-   "updatedAt": "2027-01-02T10:32:55Z",
-   "createdAt": "2027-01-02T10:32:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
-   }
   },
   {
    "number": 22812,
@@ -255,18 +300,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
    }
-  },
-  {
-   "number": 22811,
-   "title": "One photon loop on every strand: which charge it sees and what stays free",
-   "stage": "draft",
-   "labels": [],
-   "head": "c4e10231089a4798c071a5e53a9caac0c15576e7",
-   "branch": "claude/all-strands-fsc-2027-01-02",
-   "updatedAt": "2027-01-02T10:28:32Z",
-   "createdAt": "2027-01-02T10:28:32Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22805,
