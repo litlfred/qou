@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T02:09:54Z",
- "generatedBy": "preview-index.yml run 53233516572",
+ "generatedAt": "2027-01-02T02:22:03Z",
+ "generatedBy": "preview-index.yml run 53235096493",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,52 @@
  },
  "prs": [
   {
-   "number": 22664,
-   "title": "One wording for four points the paper told two ways (text for the owner)",
+   "number": 22748,
+   "title": "The Chern\u2013Simons integral of the figure-eight knot and its constant, on Lean 4.35",
    "stage": "ready",
    "labels": [],
-   "head": "638b20cd8c943b7840e287c09b84bf44b0be0c4a",
-   "branch": "claude/two-ways-one-wording-2027-01-01",
-   "updatedAt": "2027-01-02T02:07:33Z",
-   "createdAt": "2027-01-01T22:22:36Z",
+   "head": "84403668757ac2a355e4c6545714994e35b4e828",
+   "branch": "claude/cs-constant-lean435-2027-01-02",
+   "updatedAt": "2027-01-02T02:20:34Z",
+   "createdAt": "2027-01-02T02:19:41Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
    }
+  },
+  {
+   "number": 21506,
+   "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
+   "stage": "ready",
+   "labels": [],
+   "head": "aee9c9b17d7594ce6ef57ac2762ac80445485079",
+   "branch": "claude/project-thread-l8hf08",
+   "updatedAt": "2027-01-02T02:19:46Z",
+   "createdAt": "2026-12-29T08:44:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22747,
+   "title": "Paper blocks: the Temperley-Lieb crossing is the R-matrix, tensor powers split into spins, Hecke elements modulo h",
+   "stage": "ready",
+   "labels": [],
+   "head": "35c0dd1b3d171f203b6c7de9fcdec03133d13ade",
+   "branch": "claude/hecke-kg-backfill-5-2027-01-02",
+   "updatedAt": "2027-01-02T02:18:32Z",
+   "createdAt": "2027-01-02T02:18:32Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22744,
@@ -87,21 +120,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22746,
-   "title": "Paper blocks: Hecke basis for every Coxeter group, where the Markov trace is positive, dominance is the Bruhat order",
-   "stage": "ready",
-   "labels": [],
-   "head": "ad8d31b4c366c7dda72d013f74860c0a7eee0527",
-   "branch": "claude/hecke-kg-backfill-4-2027-01-02",
-   "updatedAt": "2027-01-02T02:06:14Z",
-   "createdAt": "2027-01-02T02:06:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPc7TnPtXDfXE9toebM"
    }
   },
   {
@@ -187,27 +205,6 @@
    "createdAt": "2027-01-02T01:30:58Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21506,
-   "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
-   "stage": "ready",
-   "labels": [],
-   "head": "aee9c9b17d7594ce6ef57ac2762ac80445485079",
-   "branch": "claude/project-thread-l8hf08",
-   "updatedAt": "2027-01-02T01:24:58Z",
-   "createdAt": "2026-12-29T08:44:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20817,
