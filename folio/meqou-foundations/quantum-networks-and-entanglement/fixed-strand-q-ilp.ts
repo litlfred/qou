@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:fixed-strand-q-ilp",
-  defines: ["fixed-strand-q-ilp", "inactive-pair"],
+  defines: ["fixed-strand-q-ilp", "inactive-pair", "bound-piece"],
   lean: { ref: "qou:QOU.StandardModel.FixedStrandQILP.cost" },
   title: "The q-ILP with a fixed number of strands",
   uses: ["def:confinement-ilp", "meqou-standard-model:def:confined-particle", "meqou-standard-model:def:labelled-mass-trace"],
@@ -12,7 +12,13 @@ export default definition({
       kind: "status",
       date: "2026-12-27",
       body:
-        "Owner, 2026-12-27 12:04Z, 12:18Z and card tap 12:30Z (\"Yes, both changes\"): the number of strands is conserved, some strands may be inactive, and the updated q-ILP is used. The label sentence (quark or lepton pairs) follows def:labelled-mass-trace, which lists no colour-only strand. Results and open points: docs/audits/2026-12-27-q-ilp-with-a-fixed-number-of-strands.md. The confined-link condition and the same-generation sentence were added on the owner card tap of 14:01Z (\"Add both, then merge\"): without the first the empty braid is the minimum. The Lean file counts strands and orders the cost; the constraints are not encoded there. Two nucleons do not bind in this problem: side by side costs 12 crossings, a joined neutral state at least 16 (hand proof in the audit).",
+        "Owner, 2026-12-27 12:04Z, 12:18Z and card tap 12:30Z (\"Yes, both changes\"): the number of strands is conserved, some strands may be inactive, and the updated q-ILP is used. The label sentence (quark or lepton pairs) follows def:labelled-mass-trace, which lists no colour-only strand. Results and open points: docs/audits/2026-12-27-q-ilp-with-a-fixed-number-of-strands.md. The confined-link condition and the same-generation sentence were added on the owner card tap of 14:01Z (\"Add both, then merge\"): without the first the empty braid is the minimum. The Lean file counts strands and orders the cost; the constraints are not encoded there. Two nucleons do not bind in this problem: side by side costs 12 crossings, a joined neutral state at least 16 with zero linking (hand proof in the audit).",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body:
+        "Owner card tap 2027-01-02 15:48:20Z (\"Yes, change it and open\"): the third constraint now allows strands to be exchanged between particles in a bound piece; before, every particle had to close on its own. The new rule is a choice, as the old one was. Lean QOU/Nuclear/ExchangeQILP.lean: the cheapest states are exactly those of the old problem (`least_iff`), a state with no bound piece exchanges no strand (`separate_pieces_exchange_nothing`), and the condition on whole particles is needed (`stray_unbound`). Two nucleons still cost least side by side. Audit: docs/audits/2027-01-02-q-ilp-with-exchanges.md. Old wording: fsh-guts retired-blocks/q-ilp-exchanges-2027-01-02.",
     },
   ],
 });
