@@ -1063,3 +1063,9 @@ CHECKER: #22997 (V and W name the chain of eight) confirmed on an own model, sma
 ## 2027-01-03, about 00:40Z, swarm manager #2
 
 OWNER: "keep pushing put what you can in paper". Page request (curves on Bring's surface; response of a chain; remark at N76 with the open choices, no derivation claimed) with session_01EucfRoDDZKZe7AcLxLm1US, from read results only; the axioms on clock and light keep their own card. NEW, exact, NOT read: curves between V and W (12): 354 connected sets of eight, 120 reach every loop, least action leaves 12 chains and 24 E8; all 14 charged curves: 12 chains, 48 E8. So charge + full exchange + least action leave the two kinds only. Candidate: only a chain gives strands, E8 does not.
+
+## 2027-01-03, about 01:10Z, swarm manager #2
+
+LANDED, all with the checker's PASS and green: #22997 (letters, networks; V and W name the chain) at f8a5b36b12, merge b9ed91a242; #23001 (dual networks, follow-up) at b87f18f22e, merge a62bf2bfbe; #23002 (response of a chain, Lean for every n) at d1f852c481. Counts of the charged curves (354/120/12+24; 2498/1362/12+48) confirmed by session_01EucfRqUgHj8WssG2gQj3in. NEW there, NOT read: a flat field gives the loop a->b the charge of a minus that of b, unique up to a sign; neutral curves get phase 1, so "light sees only charged curves" follows from it. E8 is not excluded by "strands" alone (T(3,5) is a word on three strands). Ninth curve: both letters of V against two of W, electric 5/3, charged. Choices: still EIGHT, plus the phase of the tenth branch point.
+PAGES: #23004 (two propositions with proofs and Lean, two remarks, no derivation claimed) waits for two corrections and the second reader.
+CARD on the clock condition was closed by a restart, no answer: to be asked again. #22996 PASS at 5a26086f72.
