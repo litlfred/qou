@@ -18732,3 +18732,4 @@ import QOU.StandardModel.PhotonNatural
 import QOU.StandardModel.PhotonPassage
 import QOU.StandardModel.PhotonScale
 import QOU.StandardModel.PhotonVolume
+import QOU.Nuclear.PolarCapEveryItem
