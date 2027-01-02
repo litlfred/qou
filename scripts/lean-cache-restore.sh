@@ -184,7 +184,9 @@ fi
 #     `content/<paper>/lean/...` (or `folio/<paper>/lean/...`) and mathlib at
 #     root `.lake/packages/mathlib`; extract into `$REPO_ROOT` transforming
 #     `content/` -> `folio/`.
-if tar tzf "$tgz" 2>/dev/null | grep -qE '^(\./)?\.lake/build/lib/lean/QOU/'; then
+# Not `grep -q`: it stops at the first match, tar then dies of SIGPIPE, and under
+# `pipefail` a match on a large archive reads as "no match".
+if tar tzf "$tgz" 2>/dev/null | grep -E '^(\./)?\.lake/build/lib/lean/QOU/' >/dev/null; then
   echo "lean-cache-restore: detected per-package lake-root archive — extracting into folio/quantum-observable-universe/lean."
   tar xzf "$tgz" -C "$REPO_ROOT/folio/quantum-observable-universe/lean" || {
     echo "lean-cache-restore: tar extraction failed (exit $?)." >&2
