@@ -211,6 +211,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "826a2a94da94",
+          "ts": "c8045ed10157",
+          "lean": "a2878306306e",
+          "lean_statement": "879d5280aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a415922fe4d565ba3d81d7dbe5c3ce9dd6678c0",
+        "evidence": "Independent review 2027-01-02: the three Lean claims (contraction, half the trace for any operator with the eigenvalues, bar defect) are unchanged; the sentence on the chosen angle is worded as a choice outside the theorem."
       }
     ],
     "voice-branch-jargon": [

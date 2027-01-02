@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/three-strands-turn-by-every-angle-proof",
+    "path": "folio/meqou-standard-model/nuclear-interactions/three-strands-turn-by-every-angle-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a8f472878a1a",
+          "ts": "bf4747ab844b",
+          "lean": "4ec3fd01f680",
+          "lean_statement": "a1094d44a59c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a415922fe4d565ba3d81d7dbe5c3ce9dd6678c0",
+        "evidence": "Independent review 2027-01-02, two rounds: every step right; round 1 asked for the determinant and for closure of the conic, both added in Lean and text and confirmed in round 2."
+      }
+    ]
+  }
+}

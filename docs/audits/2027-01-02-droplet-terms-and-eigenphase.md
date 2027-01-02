@@ -18,7 +18,7 @@ The conjecture listed terms the model puts into the binding energy. That is a ch
 | the value κ = 9/(4 q₀) | free: every κ > 0 is a ratio of two positive stiffnesses, and the energy depends on it (`skin_ratio_free`) |
 | the charge width, half the pion length | chosen; the Davies–Nix form holds for every width |
 | the damping exp(−θ²) | chosen; the model itself uses two other versions elsewhere |
-| the deformation term counted as a gain | chosen; other computations of the model subtract it |
+| the sign and size of the deformation term | chosen; other computations of the model subtract it |
 | the polar placement | chosen already (`def:prolate-fcc-quadrupole-wkb`) |
 
 The split is the droplet model of Myers and Świątecki (1969) in the form of Danielewicz (2003); only the ring form of the proof is ours.
@@ -27,20 +27,22 @@ The split is the droplet model of Myers and Świątecki (1969) in the form of Da
 in the repository takes it to 9/(4 q₀). In the droplet model κ = 9J/(4Q), so the value amounts to Q = q₀ J. A table row also said
 9J/(4Q) = [3] κ/4, which is not what the code computes; it now says κ = 9J/(4Q) = 9/(4 q₀).
 
-**Four choices that were not on the list.** The ratio, the charge width, the damping and the gain are built into the heavy-nucleus
+**Four choices that were not on the list.** The ratio, the charge width, the damping and the deformation energy are built into the heavy-nucleus
 calculations that the production arm belongs to (`kappa_ss`, `a_diff_fm`, `exp(-theta^2)` and `db_def` in the probes). They were named on no
 row. The count of choices goes from 50 to 54. Four rows move from Conditional to Selected: the three rows of this definition, and the
 row "3D Nilsson Quadrupole Shell Attenuation", whose probe uses the same terms. 23 rows that were Selected already now name the ratio, the
-width and the damping; they also name the polar placement, which their probes use and the rows did not say.
+width, the damping and the deformation energy; they also name the polar placement, which their probes use and the rows did not say.
 
-**The gain.** With C₂ = max(0, (2/5) a_s A^(2/3) − (1/5) E_C) the liquid drop makes deformation cost energy. The droplet, production and atlas
-calculations add ½ C₂ β₂² (or (5/8π) C₂ β₂²) to the binding energy; `nilsson_oddodd_qbeta_and_translead_qalpha_probe.py` and
-`isobaric_qbeta_wigner_tfs_probe.py` subtract (5/4π) C₂ β₂² in some versions and leave it out in others. A gain of half that size would
-follow for a β₂ that is the stationary point of an energy with a linear driving term; here β₂ comes from the placement.
+**The deformation energy.** With C₂ = max(0, (2/5) a_s A^(2/3) − (1/5) E_C) the liquid drop makes deformation cost (5/4π) C₂ β₂². The
+calculations treat this term in three ways. The droplet probe adds ½ C₂ β₂² to the binding energy. The production and atlas probes add
+(5/8π) C₂ β₂² in their binding energies and Q_α, but subtract (5/4π) C₂ β₂² in the composite Q_β step of bulk nuclei. The Nilsson and
+isobaric probes subtract (5/4π) C₂ β₂² in some versions and leave it out in others. If β₂ were the stationary point of an energy with a
+linear driving term, the gain would be (5/4π) C₂ β₂²; here β₂ comes from the placement. The rows name this choice as "sign and size of the
+liquid-drop deformation energy".
 
 **Left as it is.** The probe `davies_nix_droplet_qalpha_slope_probe.py` still calls the ratio a broken-bond ratio in a comment and in the name of a witness
 entry (`kappa_SS_fcc_111`); changing it would touch the witness. The droplet rows also use a pairing term 3w/(2√A), which is not the
-listed 3w/√A and is named on no row. Whether the 23 rows also rest on choices about the bond shares and the shell scale that their code
+listed 3w/√A and is named on no row; the Nilsson, shared-cluster and atlas rows use 3w/√A without naming it. Whether the 23 rows also rest on choices about the bond shares and the shell scale that their code
 inherits was not checked.
 
 ## 2. `conj:q-beta-transfer-eigenphase`
