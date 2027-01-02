@@ -1157,3 +1157,7 @@ OWNER: "keep pushing on the electric circuit for FSC". Exact, NOT read, target k
 
 #23024 (quark curves; probability) at 919223ce1a, with the checker. THE GAP, by session_01EucfRqUgHj8WssG2gQj3in, NOT read: no page connects the chain to a distance. Inside the chain the response falls in a straight line (q = 1) or like q^-j, never 1/r. If the chain's number were the resistance of one edge of space, the strength would be that number over 4 pi (cubic) or 8 pi (face-centred cubic), so never factor 1. Factor 1 needs: the number is the ratio itself. The circuit form (Z0/2)/(h/e^2) is such a ratio without 4 pi; under test. NINE choices.
 #23012 at 98e3d6a516 waits for the second reader's own agreement record; the author rightly does not commit it.
+
+## 2027-01-03, about 06:40Z, swarm manager #2
+
+HALL SHEET by session_01EucfRqUgHj8WssG2gQj3in, NOT read: restates the gap, sharper. A sheet shows alpha and cannot fix it. At q = 1 the chain's response is a Hall conductance n/(n+1); 8 to 9 curves is a step of 1/90 quantum, light would turn by alpha/90. Handedness fixes a sign, not q against 1/q. THE MISSING STATEMENT: why does the VACUUM, on its two sides together, have the admittance q[9][10] in units of the quantum of conductance? Next: the operator L = X+X- of the photon note with levels q[n][n+1]. NINE choices.
