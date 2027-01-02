@@ -21,8 +21,6 @@ export default chapter({
       blocks: [
         "organic-chemistry-chapter-thread",
         "covalent-bonding-intro",
-        "metallic-character-knot",
-        "covalent-bond-types",
         "covalent-bond-types-remark",
         "carbon-valence",
       ],
@@ -58,6 +56,8 @@ export default chapter({
         "carbon-chains-benzene-intro",
         "carbon-chain-c6",
         "benzene-ring",
+        "benzene-threading-emergence",
+        "benzene-threading-emergence-proof",
         "chain-ring-energy",
         "chain-ring-comparison",
         "chain-ring-comparison-table3-data",

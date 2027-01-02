@@ -176,7 +176,6 @@ export default chapter({
             "framed-q-integer-torus-alexander",
             "framed-q-integer-torus-alexander-proof",
             "lepton-ladder-burau-alexander",
-            "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",
             "torus-knot-generators-interpretation",
             "weak-vertex-left-projector",

@@ -391,8 +391,6 @@ export default chapter({
       renamedFrom: ["sec:substrate-binding-setup"],
       blocks: [
         "nuclear-binding-beta-stability-intro",
-        "molecular-bond-binding-from-trefoil-insertion",
-        "molecular-bond-binding-from-trefoil-insertion-proof",
         "canonical-nuclear-word-components",
         "canonical-nuclear-word-components-proof",
         "canonical-closure-nucleon-chain",
