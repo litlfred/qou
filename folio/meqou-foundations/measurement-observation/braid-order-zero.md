@@ -2,4 +2,4 @@ Let the crossings of equal strands satisfy $\sigma_i - \sigma_i^{-1} = h$ with $
 
 So at order zero in the Planck factor only the permutation is left, and which strand passed over the other is visible from the first order on.
 
-*Reading:* a description that keeps only order zero has no place for the braid. We take this as the reason why the Copenhagen interpretation does not distinguish the observable from the braid behind it. This is a reading and not a result.
+*Reading:* a description that keeps only order zero has no place for the braid. This is taken as the reason why the Copenhagen interpretation does not distinguish the observable from the braid behind it. This is a reading and not a result.
