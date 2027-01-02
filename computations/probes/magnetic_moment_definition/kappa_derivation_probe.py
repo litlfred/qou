@@ -4,6 +4,13 @@
 Proton p, R-check as in braid_mixing_probe.py. log R = ln q Pi_S + (-ln q + i pi eps) Pi_A,
 Pi_A = (q - R)/(q + 1/q). No measured value enters; 0.08805 (FINDINGS §15) only reports the miss.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json, sys, os
 import sympy as sp
 import mpmath as mp
@@ -144,9 +151,9 @@ def main():
         check("prediction 1: Re<E_L> != 0 at q = 1", abs(c.real) > mp.mpf(10)**-30, c)
         hit = abs(raw[("q0 proton", "chiral", 1)].real/NEEDED - 1) < mp.mpf("0.01")
         check("prediction 2: Re<E_L> at q0 not within 1 % of 0.08805", not hit, out["q0 proton"]["chiral eps=1"]["rel_miss_vs_needed"])
-        json.dump({"q0Anchor": "proton", "q0AnchorReason": "evaluates the crossing logarithm at the proton pin Q_50_DIGIT_STR",
+        json.dump(_WB.stamp_staleness_metadata({"q0Anchor": "proton", "q0AnchorReason": "evaluates the crossing logarithm at the proton pin Q_50_DIGIT_STR",
                    "preregistration": "PREREGISTRATION_I_kappa_derivation.md", "needed_shift": mp.nstr(NEEDED, 25),
-                   "results": out, "checks": checks}, open(os.path.join(here, "kappa-derivation.witness.json"), "w"), indent=1, default=str)
+                   "results": out, "checks": checks}, script_path=__file__, engine="mpmath", q0_anchor="proton"), open(os.path.join(here, "kappa-derivation.witness.json"), "w"), indent=1, default=str)
         print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
 
 
