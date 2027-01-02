@@ -375,3 +375,12 @@ Checker on #22828 at 4aa6d38c12: q[9][10] is level 9 of L = X_+ X_- (Lean passes
 #22803: the pointwise D^4 route to 9 of 10 falls: the book's photon is edge transport, a flat twist is invisible to tr D^4 (measured exactly). No non-local route.
 Next there: the Dirac operator on the sphere twisted by charge N, at q = 1 D^2 = (m - N/2)(m + N/2), neighbours for N = 1 (classical, checked by sympy); the q version, the factor, and the test with charge 2 are open.
 Explained so far: the pair [n][n+1]. Open: factor q, level 9, which process the coupling is.
+
+## 2027-01-02 12:10Z, swarm manager #2
+
+Owner: the photon operator is in Volume 0 (def:observation, rem:observation-photon-probe: probes s_0, s_1, s_0 s_1^-1 on H_3, conjugation). Owner: "and we need 9 strnads for the SM..."; card answer on which nine: V, W and L together, "but can we dervie from QOU model general?".
+- prop photons-cannot-hear-tl-kernel: three-strand photons hear TL_3 iff [3], [4] are not zero divisors. Manager's computation: common denominator of the inverse trace form of TL_n is [2][3], [3][4] for n = 2, 3, and divisible by [n][n+1] for n = 4, 5. So n is a number of strands. NOT CHECKED.
+- [N][N+1] is the index of H_(N-1) in H_(N+1) (q-parabolic-pair-family), ordered pairs among N+1 strands. So a plain count of 10 strands would do.
+- Count of strands from the axioms asked (rule first) from session_01EucfRqUgHj8WssG2gQj3in. Two formulas giving 10 at d = 2, e = 3 are known in advance: C(d+e,2) and 2(d+e); neither is forced so far.
+- Scale: the correction 2/(3 pi) equals the one-loop QED coefficient of one unit charge, so q[9][10] would hold at 60 to 140 fm, far outside a nucleon. Observation only.
+- #22828 head fa4b8e6f7a: top level of a body with n+1 states is q[n][n+1], but it is the shortest distance and its share is another number; "selected". The factor q remains unexplained.
