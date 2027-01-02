@@ -23,6 +23,38 @@
         },
         "reviewed_tree": "042d0e9a55a6ebaef745bad0faf83685c1dea888",
         "evidence": "An independent review agent compared the statement with oriented_skein_presentation and its definitions and found it the same: units z and t, the sign of T, the order of composition, relation (4) as a two-sided inverse. It checked every identity of the written proof by hand and some by exact matrices. The theorem of Reshetikhin and Turaev is cited, and that strings of diagrams modulo moves are tangles up to isotopy is not in Lean. It asked for clearer wording in seven places, among them the direction of the strand in T, the normalisation in the example and the link invariant; all were corrected. The written proof differs from the one in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      },
+      {
+        "field_hash": {
+          "md": "86aeb5848935",
+          "ts": "cf2340319f27",
+          "lean": "9f24e8b412e9",
+          "lean_statement": "25798e68a091"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80fb57d042d4e72ab8c474ce64f586c2b901df22",
+        "evidence": "An independent review agent compared the statement with oriented_skein_presentation and its definitions and found it the same: units z and t, the sign of T, the order of composition, relation (4) as a two-sided inverse. It checked every identity of the written proof by hand and some by exact matrices. The theorem of Reshetikhin and Turaev is cited, and that strings of diagrams modulo moves are tangles up to isotopy is not in Lean. It asked for clearer wording in seven places, among them the direction of the strand in T, the normalisation in the example and the link invariant; all were corrected. The written proof differs from the one in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      },
+      {
+        "field_hash": {
+          "md": "86aeb5848935",
+          "ts": "cf2340319f27",
+          "lean": "9f24e8b412e9",
+          "lean_statement": "25798e68a091"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80fb57d042d4e72ab8c474ce64f586c2b901df22",
+        "evidence": "An independent review agent compared the statement with oriented_skein_presentation and its definitions and found it the same: units z and t, the sign of T, the order of composition, relation (4) as a two-sided inverse. It checked every identity of the written proof by hand and some by exact matrices. The theorem of Reshetikhin and Turaev is cited, and that strings of diagrams modulo moves are tangles up to isotopy is not in Lean. It asked for clearer wording in seven places, among them the direction of the strand in T, the normalisation in the example and the link invariant; all were corrected. The written proof differs from the one in Lean. After that the empty word was renamed from 1 to the symbol of the empty strand, a change of notation only. These corrections were not re-reviewed. The Lean was read, not rebuilt."
       }
     ]
   }
