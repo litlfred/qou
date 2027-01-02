@@ -204,6 +204,10 @@ import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.TorusOrbifoldCommute
 import MathlibExt.EquivariantNormaliser
 import MathlibExt.TriangleSmallRank
+import MathlibExt.NormalKernels
+import MathlibExt.PeriodicElements
+import MathlibExt.PeterWeylCounterexample
+import MathlibExt.PeterWeylSchurFamily
 import MathlibExt.CyclotomicTwoRigid
 import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
@@ -6046,6 +6050,7 @@ import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge
+import QOU.Nuclear.HexadecapoleShapeCost
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge

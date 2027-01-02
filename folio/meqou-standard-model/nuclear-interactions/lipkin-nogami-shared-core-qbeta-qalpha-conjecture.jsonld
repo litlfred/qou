@@ -17,7 +17,9 @@
     "papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
     "papers/meqou-standard-model/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
-    "papers/meqou-standard-model/blocks/prop-cottingham-np-split"
+    "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors",
+    "papers/meqou-foundations/blocks/prop-hexadecapole-axisymmetric-jet-shape-factors"
   ],
   "cites": [
     "references/bardeen-cooper-schrieffer1957",
