@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2378,13 +2378,13 @@ and cancelling $2$ gives $u$. For the third, use $x_2^3 +\allowbreak{} x_3^3 +\a
 \label{chap:confinement-phases}
 
 \chapterannot{speculative-open-problems/confinement-phases}{chap:confinement-phases}
-\section{The set of values, and its boundary}
+\section{The set of values}
 \label{sec:confinement-phases}
 \sectionannot{sec:confinement-phases}
 \phantomsection\label{sec:confinement-phases-intro}
 This section uses the chapters \emph{Knots, Particles, and Confinement} and \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
 
-The confinement results of the monograph are stated at a fixed value of $q$. This chapter asks what happens to a bound particle when $q$ changes. It proves two things. The set of values at which the particle is bound is open, and the blocks that hold it together do not change along a connected piece of that set, as long as the optimum is strictly complementary. What happens at the edge of the set is a conjecture, and open. No result of the monograph depends on this chapter.
+The confinement results of the monograph are stated at a fixed value of $q$. This chapter asks what happens to a bound particle when $q$ changes. It proves two things. The set of values at which the particle is bound is open, and the blocks that hold it together do not change along a connected piece of that set, as long as the optimum is strictly complementary. Whether the set has an edge depends on the program. The confinement semidefinite program as it stands is strictly feasible at every $q > 1$ at which its blocks are defined, because a positive multiple of the identity satisfies all its constraints strictly. For it the set has no edge. An edge needs a further constraint on the unknown operator, and the monograph does not fix one. No result of the monograph depends on this chapter.
 
 \begin{proposition}[{The confinement locus is open, and the active support is constant on a strictly complementary phase}]
   \label{prop:confinement-phase-stratification}
@@ -2402,8 +2402,6 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
   \item \emph{\textbf{Constancy on a phase.} Let $C \subseteq \Omega(P)$ be connected. Suppose $u^*_\lambda$ and $s_\lambda$ are continuous in $q$, complementary ($u^*_\lambda s_\lambda = 0$) and strictly complementary ($u^*_\lambda > 0$ or $s_\lambda > 0$) at every $q \in C$. Then $\mathcal{S}^*(P, q)$ and $\mu(P, q)$ are constant on $C$.}
 \end{enumerate}
 
-\emph{The remaining structure of the phases (the boundary stratification, analyticity of the Frobenius stability index, scope and phase transitions) is stated separately in the phase-boundary conjecture below.}
-
 \textbf{Archimedean specialisation.} Both parts sit on the archimedean side of the algebraic→archimedean wall: the locus is a subset of $\mathbb{R}$, and openness and connectedness are statements about the real topology.
 \end{proposition}
 
@@ -2418,23 +2416,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \emph{Fix $\lambda$. Let $U := \{q : u^*_\lambda(q) > 0\}$ and $V := \{q : s_\lambda(q) > 0\}$; both are open by continuity. Strict complementarity gives $C \subseteq U \cup V$. If $C$ met both $U$ and $V$, then, $C$ being connected, it would meet $U \cap V$ at some $q$; there $u^*_\lambda(q)\, s_\lambda(q) > 0$, contradicting complementarity. So either $u^*_\lambda > 0$ on all of $C$, or $u^*_\lambda > 0$ nowhere on $C$. This holds for every $\lambda$, so $\mathcal{S}^*(P, q)$ is the same set for every $q \in C$, and so is its size $\mu(P, q)$.}
 \end{proof}
 
-\phantomsection\label{rem:confinement-phase-stratification-interpretation}\begin{conjecture}[{Phase boundaries of the confinement locus}]
-  \label{conj:confinement-phase-boundaries}
-  \blockannot[drafted]{conj:confinement-phase-boundaries}{}{speculative-open-problems/confinement-phases/confinement-phase-boundaries.md}
-  \uses{meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci, meqou-standard-model:prop:confinement-sdp, prop:confinement-phase-stratification, meqou-standard-model:thm:parity-regime-selection, meqou-standard-model:rem:deconfinement-golden-threshold}
-\emph{Let $P$ be a confined particle, with confinement locus $\Omega(P)$, active support $\mathcal{S}^*(P, q)$ and binding multiplicity $\mu(P, q)$ as in \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}, and let the Frobenius stability index $\sigma_F(P, q)$ be the optimal value of the dual confinement semidefinite program at $P$. Let $\mathcal{G} \subset \mathbb{R}_{>1}$ be the generic locus of $q$, and call a connected component $\Omega_\alpha$ of $\Omega(P)$ a \textbf{confinement phase}. Then:}
-
-\begin{enumerate}
-  \item \emph{\textbf{Stratification} (now proved on pinned data: finitely many boundaries; the form below, with one principal minor per stratum, is not claimed). The complement $\mathcal{G} \setminus \Omega(P)$ is a real-algebraic stratification with strata of codimension $\ge 1$, the \textbf{phase boundaries} of $P$. Each stratum is the zero locus of a principal minor of the SDP Gram matrix.}
-  \item \emph{\textbf{Strict complementarity on phases.} For generic $q$ in each phase $\Omega_\alpha$ the SDP dual pair is continuous and strictly complementary, so the active support and $\mu$ are constant on $\Omega_\alpha$ away from the exceptional values, by \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}.} Strict complementarity and non-degeneracy are generic properties of semidefinite programs, not universal ones \cite{alizadeh-haeberly-overton-1997}: they hold off a lower-dimensional set of data, but a one-parameter family in $q$ can meet that set, so the item cannot be claimed at every $q$. That the exceptional values of $q$ are isolated in each phase is part of the conjecture.
-  \item \emph{\textbf{Analyticity.} $\sigma_F(P, q)$ is real-analytic on each $\Omega_\alpha$.} Under primal and dual non-degeneracy this is proved; what stays open is that non-degeneracy holds at the aether deformation parameters.
-  \item \emph{\textbf{Phase transitions.} If a continuous path $q: [0, 1] \to \mathcal{G}$ crosses a phase boundary at $q_0 \in \partial\Omega(P)$, then at $q_0$ either $P$ is not realisable as a closed-braid bound state (\textbf{deconfinement}), or $\mu$ jumps, the active support gains or loses a Wedderburn block, and $\sigma_F$ has a non-smooth point (\textbf{regime switch}), or both.}
-\end{enumerate}
-
-\textbf{Supporting argument (not a proof).} \emph{For (1): the entries of the Gram matrix are Laurent polynomials in $q$, so each principal minor that is not identically zero has finitely many real zeros in $\mathcal{G}$; what is not shown is that loss of strict feasibility happens exactly on these zero sets. For (2): strict complementarity holds for generic SDP data (Alizadeh–Haeberly–Overton), but genericity at the aether parameters is not established. For (4): a boundary crossing is either a loss of strict primal feasibility or a dual variable $u^*_\lambda$ passing through zero.}
-\end{conjecture}
-
-\phantomsection\label{rem:phase-scoped-applicability}%
+\phantomsection\label{rem:confinement-phase-stratification-interpretation}%
  \clearpage
 \chapter{Open Questions on Nuclei}
 \label{chap:nuclear-questions}
@@ -3171,11 +3153,6 @@ D.~Aharonov, V.~Jones, and Z.~Landau.
 \newblock {A Polynomial Quantum Algorithm for Approximating the Jones
   Polynomial}.
 \newblock {\em Algorithmica}, 55(3):395--421, 2009.
-
-\bibitem{alizadeh-haeberly-overton-1997}
-Farid Alizadeh, Jean-Pierre~A. Haeberly, and Michael~L. Overton.
-\newblock {Complementarity and nondegeneracy in semidefinite programming}.
-\newblock {\em Mathematical Programming}, 77(1):111--128, 1997.
 
 \bibitem{andersen-hansen2006}
 Jørgen~Ellegaard Andersen and Søren~Kold Hansen.

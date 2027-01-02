@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5353,7 +5353,7 @@ $T_{2,3}$ & Trefoil $3_1$ & $1$ & $3$ & Gen. 1 winding partner of $\mathfrak{u}$
 $T_{2,5}$ & Cinquefoil $5_1$ & $2$ & $5$ & Gen. 2 winding partner of $\mathfrak{c}$, $\mathfrak{s}$; two-strand backup $\mu^-$ (primary $\mu^-\allowbreak{}: \sigma_0^4\sigma_1^{-1} \to\allowbreak{} 4^2_1$) \\
 $T_{2,7}$ & Septafoil $7_1$ & $3$ & $7$ & Gen. 3 winding partner of $\mathfrak{t}$, $\mathfrak{b}$; two-strand backup $\tau^-$ (primary $\tau^-\allowbreak{}: \sigma_0^6\sigma_1^{-1} \to\allowbreak{} T(2,6)$) \\
 $T_{3,4}$ & $8_{19}$ & $3$ & $8$ & Force carrier (Hopf\allowbreak{}${}^2$ color binding) \\
-$T_{3,5}$ & $10_{124}$ & $4$ & $10$ & Weak force ($\beta$-decay) \\
+$T_{3,5}$ & $10_{124}$ & $4$ & $10$ & Vertex inserted in $\beta$-decay (an assumption); not a carrier \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -5463,7 +5463,7 @@ Open chiral step (cube $\mathcal{B}_3$) & $V_i$ & $V_i = \sigma_i\sigma_{i+1}^{-
 Unknot closure & $L_+,\ L_-$ & $L_+\allowbreak{} = \sigma_0\sigma_1,\ L_-\allowbreak{} = \sigma_1\sigma_0 \in H_3(q)$ & \defterm{coxeter-step}{Coxeter step} & $0$ & $2$ & Unconfined cyclic permutation basis ($\chi_{(2,1)}(L_\pm) = -1 < 0$); clockwise/counter-clockwise intra-baryon Gröbner--Shirshov colour circulation \\
 $T_{2,9}$ & $T_{2,9}$ ($9_1$) & $\sigma_0^9 \in B_2$ & Strong-binding knot & $4$ & $9$ & Strong binding; saturating genus \\
 $T_{3,4}$ & $T_{3,4}$ ($8_{19}$) & $(\sigma_0\sigma_1)^4 \in B_3$ & Hopf\allowbreak{}${}^2$ color binding & $3$ & $8$ & Force carrier sector $H^{0,1}$ \\
-$T_{3,5}$ & $T_{3,5}$ ($10_{124}$) & $(\sigma_0\sigma_1)^5 \in B_3$ & Weak force ($\beta$-decay) & $4$ & $10$ & Mediates $\beta$-decay vertex \\
+$T_{3,5}$ & $T_{3,5}$ ($10_{124}$) & $(\sigma_0\sigma_1)^5 \in B_3$ & Vertex inserted in $\beta$-decay (an assumption); not a carrier & $4$ & $10$ & Inserted at the $\beta$-decay vertex \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -6865,7 +6865,7 @@ Each even-twist carrier $T(2,2k)$ acts on a single strand-pair. Three mutually n
 
 \textbf{Enumeration}
 
-The genus filtration places the trivial Hopf link $T(2,2)$ at $g=0$ and the force-carrier saturation $\{T(2,9), T(3,5)\}$ at $g=4 = g(\Sigma_4)$. The open window $0 < g < 4$ contains exactly the genera $1,2,3$ ($k \in \{2,3,4\}$).
+The genus filtration places the trivial Hopf link $T(2,2)$ at $g=0$ and the genus-four pair $\{T(2,9), T(3,5)\}$ at $g=4 = g(\Sigma_4)$. The open window $0 < g < 4$ contains exactly the genera $1,2,3$ ($k \in \{2,3,4\}$).
 \end{proof}
 
 \phantomsection\label{rem:ew-triplet-far-commuting-minimal-scope}\begin{proposition}[{The trace of an even twist is convex in the twist}]
@@ -6918,20 +6918,20 @@ For item 7, $g_3 \le 3$ and the total $6$ force $g_1 + g_2 \ge 3$; with $1 \le g
   \label{prop:force-carrier-bring-uniqueness}
   \blockannot[drafted]{prop:force-carrier-bring-uniqueness}{QOU.Archimedean.force_carrier_bring_uniqueness_statement}{meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness.md}
   \uses{meqou-geometry-and-mass:prop:torus-knot-generators}
-\emph{Bring's surface $\Sigma_4$ has genus $4$. Call a torus knot $K$ saturating on $\Sigma_4$ when its genus equals that of the surface, $g(K) = g(\Sigma_4) = 4$, so that a Seifert surface of $K$ has first homology of rank $8$, the rank of $H_1(\Sigma_4, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}^{2g} =\allowbreak{} \mathbb{Z}^8$ with its intersection form. By the genus-$4$ classification, the saturating torus knots are exactly $T_{2,9}$ and $T_{3,5}$, and these form the force-carrier sector of any QOU built on $\Sigma_4$.}
+\emph{Bring's surface $\Sigma_4$ has genus $4$. Call a torus knot $K = T_{m,n}$, with $2 \leq m \leq n$ and $\gcd(m,n) = 1$, saturating on $\Sigma_4$ when its genus equals that of the surface, $g(K) = g(\Sigma_4) = 4$, so that a Seifert surface of smallest genus of $K$ has first homology of rank $8$, the rank of $H_1(\Sigma_4, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}^{2g} =\allowbreak{} \mathbb{Z}^8$ with its intersection form. By the genus-$4$ classification, the saturating torus knots are, up to mirror image, exactly $T_{2,9}$ and $T_{3,5}$, and they are called the genus-four pair. The name does not say that either knot carries a force.}
 \end{proposition}
 
 \begin{proof}[{Proof of $(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots}]
   \label{prf:force-carrier-bring-uniqueness}
   \blockannot[drafted]{prf:force-carrier-bring-uniqueness}{}{meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness-proof.md}
   \uses{prop:force-carrier-bring-uniqueness, meqou-geometry-and-mass:prop:torus-knot-generators}
-The content of the proposition is arithmetic once the selection rule is fixed. The rule asks a force-carrier knot to use the whole genus of Bring's surface, so its Seifert genus must be $4$. Torus knots of genus $4$ are few because the genus of $T_{m,n}$ is a product formula, and a product equal to $8$ has only two factorisations that give a knot.
+The content of the proposition is arithmetic once the selection rule is fixed. The rule asks for torus knots that use the whole genus of Bring's surface, so the Seifert genus must be $4$. Torus knots of genus $4$ are few because the genus of $T_{m,n}$ is a product formula, and a product equal to $8$ has only two factorisations that give a knot.
 
-\textbf{The selection rule is a hypothesis.} The statement requires $g(K) = g(\Sigma_4) = 4$ for a torus knot to saturate $H_1(\Sigma_4, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}^8$. This equality serves as the definition of a saturating force carrier and is not derived from the geometry of $\Sigma_4$. What follows is the classification of the knots that meet it.
+\textbf{The selection rule is a hypothesis.} The statement requires $g(K) = g(\Sigma_4) = 4$ for a torus knot to saturate $H_1(\Sigma_4, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}^8$. This equality serves as the definition of a saturating knot and is not derived from the geometry of $\Sigma_4$. A Seifert surface of genus $g$ with one boundary circle has first homology of rank $2g$, which is $8$ here. What follows is the classification of the knots that meet the rule.
 
-\textbf{Solving the genus equation.} For $2 \leq m \leq n$ with $\gcd(m, n) = 1$ the torus knot $T_{m,n}$ has genus $(m-1)(n-1)/2$ (genus-$4$ classification). Genus $4$ means $(m-1)(n-1) = 8$. With $m - 1 \leq n - 1$ the factorisations of $8$ are $1 \cdot 8$ and $2 \cdot 4$, giving $(m, n) = (2, 9)$ and $(3, 5)$. Both pairs are coprime, so both are knots. No other factorisation exists, so the force-carrier sector is exactly $\{T_{2,9}, T_{3,5}\}$.
+\textbf{Solving the genus equation.} For $2 \leq m \leq n$ with $\gcd(m, n) = 1$ the torus knot $T_{m,n}$ has genus $(m-1)(n-1)/2$ (genus-$4$ classification). Genus $4$ means $(m-1)(n-1) = 8$. With $m - 1 \leq n - 1$ the factorisations of $8$ are $1 \cdot 8$ and $2 \cdot 4$, giving $(m, n) = (2, 9)$ and $(3, 5)$. Both pairs are coprime, so both are knots. No other factorisation exists, so the genus-four pair is exactly $\{T_{2,9}, T_{3,5}\}$, up to mirror image.
 
-\textbf{Crossing numbers.} The crossing number of $T_{m,n}$ is $\min\bigl(m(n-1),\, n(m-1)\bigr)$, which is $n(m-1)$ when $m \leq n$. This gives $9$ for $T_{2,9}$ and $10$ for $T_{3,5}$, so the two force carriers are told apart by their crossing numbers.
+\textbf{Crossing numbers.} This paragraph adds to the statement (genus-$4$ classification, part 4). The crossing number of $T_{m,n}$ is $\min\bigl(m(n-1),\, n(m-1)\bigr)$, which is $n(m-1)$ when $m \leq n$. This gives $9$ for $T_{2,9}$ and $10$ for $T_{3,5}$, so the two knots are told apart by their crossing numbers.
 \end{proof}
 
 \begin{proposition}[{Symmetric groups act on $H_n(q)$ and fix the Markov trace}]
@@ -7191,7 +7191,7 @@ With the triplet $T(2,4), T(2,6), T(2,8)$ selected, the spin involution of the p
 
 \hyperref[thm:ew-triplet-charge-spin-from-involution]{The charge–spin theorem} computes, conditional on the electroweak sector-selection postulate, the sector label and charge of each carrier from the action of the involution: the Higgs is neutral and scalar, $W^\pm$ and $Z$ are vector, and $W^-$ carries the opposite charge of $W^+$. \hyperref[rem:ew-triplet-charge-spin-slot-assignment]{The slot remark} records that which vector slot hosts $W$ and which hosts $Z$ is not forced. \hyperref[prop:ew-slot-far-commutation-obstruction]{The obstruction proposition} then proves that far-commuting slots generate a commutative algebra, so a non-abelian $\mathfrak{su}(2)_L$ relation cannot live on the slots alone; \hyperref[rem:ew-slot-far-commutation-obstruction-constraints]{the constraints remark} locates the missing structure on the adjacent generators that link the slots.
 
-The scalar side is algebraic. \hyperref[prop:higgs-vacuum-residual-idempotent]{The vacuum idempotent proposition} builds the idempotent $e$ from a point and copoint and splits the two-vacuum residual into symmetric and antisymmetric parts. \hyperref[prop:higgs-doublet-one-strand]{The strand proposition} shows that weak isospin acts on one strand of the bidoublet, and that no power of the crossing of the two strands commutes with it. On $V \otimes V^{*}$ the section proves \hyperref[prop:higgs-singlet-adjoint-channels]{the singlet and adjoint channels}, \hyperref[prop:higgs-frobenius-nakayama]{the Frobenius structure with its Nakayama twist}, \hyperref[prop:higgs-chiral-difference]{the factorisation of chiral differences} through $q - q^{-1}$, and \hyperref[prop:ew-trace-ladder-order]{the strict order of the bare trace ladder}; \hyperref[rem:higgs-field-boson-frobenius-reading]{the reading remark} matches these channels to the Higgs field and boson as an interpretation. \hyperref[rem:g-action-on-aether]{The gauge-action remark} records a proposal for an $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ structure on the aether, and \hyperref[rem:unmapped-torus-knots]{the closing remark} records that the genus-four generators $T_{2,9}$ and $T_{3,5}$ remain unassigned.
+The scalar side is algebraic. \hyperref[prop:higgs-vacuum-residual-idempotent]{The vacuum idempotent proposition} builds the idempotent $e$ from a point and copoint and splits the two-vacuum residual into symmetric and antisymmetric parts. \hyperref[prop:higgs-doublet-one-strand]{The strand proposition} shows that weak isospin acts on one strand of the bidoublet, and that no power of the crossing of the two strands commutes with it. On $V \otimes V^{*}$ the section proves \hyperref[prop:higgs-singlet-adjoint-channels]{the singlet and adjoint channels}, \hyperref[prop:higgs-frobenius-nakayama]{the Frobenius structure with its Nakayama twist}, \hyperref[prop:higgs-chiral-difference]{the factorisation of chiral differences} through $q - q^{-1}$, and \hyperref[prop:ew-trace-ladder-order]{the strict order of the bare trace ladder}; \hyperref[rem:higgs-field-boson-frobenius-reading]{the reading remark} matches these channels to the Higgs field and boson as an interpretation. \hyperref[rem:g-action-on-aether]{The gauge-action remark} records a proposal for an $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ structure on the aether, and \hyperref[rem:unmapped-torus-knots]{the closing remark} lists candidate readings of the genus-four generators $T_{2,9}$ and $T_{3,5}$; none is derived.
 
 Two blocks look toward gravity. On the representation side, the traceless part of $\mathrm{Sym}^2$ of the adjoint is the spin-two object $V_2$ (Proposition); \hyperref[rem:higgs-vacuum-residual-graviton]{a remark} reads the symmetric square of the Higgs-vacuum residual as a graviton candidate, as an interpretation only.
 
@@ -7297,7 +7297,7 @@ If both $J_1, J_2 \in \mathcal{A}_{\mathrm{slot}}$, then $\lbrack J_1, J_2 \rbra
 
 \phantomsection\label{rem:ew-slot-far-commutation-obstruction-constraints}\begin{table}[htbp]
   \centering
-  \caption{Structural dictionary between electromagnetic and electroweak–Higgs force-carrier sectors}
+  \caption{Structural dictionary between the electromagnetic and the electroweak–Higgs formulas}
   \label{tbl:electroweak-higgs-torus-link-triplet-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
@@ -7305,7 +7305,7 @@ If both $J_1, J_2 \in \mathcal{A}_{\mathrm{slot}}$, then $\lbrack J_1, J_2 \rbra
 Step in the parallel pipeline & EM analog & EW/Higgs analog \\
 \midrule
 Strand count & 10 (Bring exterior square $\Lambda^2 V^{10}$) & 2 (each $T(2, 2k)$ is in $B_2$) \\
-Force-carrier sector & $\{T_{2,9}, T_{3,5}\}$ & $\{T(2,4), T(2,6), T(2,8)\}$ \\
+Torus knots or links used & $\{T_{2,9}, T_{3,5}\}$ & $\{T(2,4), T(2,6), T(2,8)\}$ \\
 Categorical complexity & $q\,[9]_q \cdot [10]_q$ & $q\,\tfrac{[2]_q}{2}\,[4]_q \cdot [6]_q \cdot [8]_q$ \\
 Bring Seifert–Hodge zero-mode & $\dfrac{2g}{4\pi(g-1)}\Big\vert _{g=4} =\allowbreak{} \dfrac{2}{3\pi}$ & $\dfrac{2(g_W + g_Z + g_H)}{4\pi(g-1)}\Big\vert _{g=4} =\allowbreak{} \dfrac{1}{\pi}$ \\
 1-loop Schwinger fixed point & $\alpha^{-1} =\allowbreak{} T_{\mathrm{EM}} +\allowbreak{} \alpha H(1 -\allowbreak{} h^2 \alpha)$, $h = q - q^{-1}$ & $N_v =\allowbreak{} T_{\mathrm{EW}} -\allowbreak{} N_v^{-1} H(1 -\allowbreak{} h^2 N_v^{-1})$ \\
@@ -7969,7 +7969,7 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 
 Confined particles and collision transitions describe states one at a time. The passage from quarks to molecules is a sequence of foldings and dressings, and this section organises those operations into a category, then studies the elementary vertex from which the first rung of that sequence is built.
 
-The \hyperref[def:confinement-category]{confinement category} $\mathbf{Conf}$ has confined particles as objects and unfolding, folding and dressing maps as morphisms. Unfolding and folding are mutually inverse on particles whose coarse form keeps the full partition content, while dressing generally is not, as \hyperref[rem:confinement-category-invertibility]{the invertibility remark} records. \hyperref[rem:confinement-category-markov-functor]{The functoriality remark} shows that the Markov trace is unchanged by folding and unfolding and is multiplied by a binding weight under dressing, and \hyperref[ex:confinement-category-atomic-chain]{the atomic chain} runs from quarks to a bonded molecule. A \hyperref[def:dressed-particle]{dressed particle} attaches an electron shell to a bare core; \hyperref[rem:dressed-particle-properties]{its properties} include composition of dressings and the description of ions as partial dressings.
+The \hyperref[def:confinement-category]{confinement category} $\mathbf{Conf}$ has confined particles as objects and unfolding, folding and dressing maps as morphisms. Unfolding and folding are mutually inverse on particles whose coarse form keeps the full partition content, while dressing generally is not, as \hyperref[rem:confinement-category-invertibility]{the invertibility remark} records. \hyperref[rem:confinement-category-markov-functor]{The remark on the trace} shows that the Markov trace is unchanged by idle strands but in general not by folding and unfolding, and says when dressing multiplies it by a factor of its own. \hyperref[ex:confinement-category-atomic-chain]{The atomic chain} runs from quarks to a bonded molecule. A \hyperref[def:dressed-particle]{dressed particle} attaches an electron shell to a bare core; \hyperref[rem:dressed-particle-properties]{its properties} include composition of dressings and the description of ions as partial dressings.
 
 The second half is computational and concerns the photon vertex $V = \sigma_0\sigma_1^{-1}$. The \hyperref[def:photon-pair-transfer]{coefficient triple and transfer matrix} encode powers of an element obeying a cubic. \hyperref[prop:photon-pair-cubic]{The photon-pair cubic} proves that $V$ obeys one, and hence that every three-particle state word reduces to $27$ basis words with coefficients in $\mathbb{Z}[h^2]$. The \hyperref[def:q-normal]{q-normal} $N(V) = V - V^{-1}$ is then shown, in \hyperref[prop:q-normal-perpendicular]{the quarter-turn proposition}, to be orthogonal to every vector in any form $V$ preserves. \hyperref[rem:photon-pair-polygon]{The polygon remark} reads $V$ as a rotation that turns a triangle slightly on each lap.
 
@@ -10467,6 +10467,289 @@ on $\mathbf{3}$ is a rational bilinear form compatible with that structure;
 two explicit elements of the $\mathfrak{su}(3)$ stabiliser already force any
 invariant such form to vanish. So the triple passes the gate. The bridge
 from octonionic $G_2$ to the colour group $\mathrm{PSL}(2,7)$ remains an external algebraic input.
+\end{proof}
+
+\begin{proposition}[{Nearly Kähler pairs of dimension six}]
+  \label{prop:nearly-kahler-pairs-of-dimension-six}
+  \blockannot[drafted]{prop:nearly-kahler-pairs-of-dimension-six}{MathlibExt.ThreeSymmetric.IsNearlyKahlerPair.classification}{meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six.md}
+A nearly Kähler space is an almost Hermitian space whose complex structure is not parallel, but changes in the most symmetric way. In dimension six a homogeneous space of this kind is known from very little: from the dimension of the group that fixes a point. This page proves the algebraic part of that statement. It is about a Lie algebra with a complement of a subalgebra, and no manifold or group occurs.
+
+\emph{Definition.} Let $\mathfrak{g}$ be a real Lie algebra of finite dimension, $\mathfrak{h}$ a subalgebra, and $\mathfrak{m}$ a linear complement of $\mathfrak{h}$ with $[\mathfrak{h}, \mathfrak{m}] \subseteq \mathfrak{m}$. Let $\dim \mathfrak{m} = 6$, and let only $0$ in $\mathfrak{h}$ act as zero on $\mathfrak{m}$. Let $g$ be a scalar product on $\mathfrak{m}$ and $J$ a linear map of $\mathfrak{m}$ with $J^2 = -1$ and $g(Jx, y) = -g(x, Jy)$, and let $\mathfrak{h}$ act by skew maps that commute with $J$. Write $[x, y]_{\mathfrak{m}}$ for the part of $[x, y]$ in $\mathfrak{m}$. There is exactly one bilinear map $(x, y) \mapsto \Lambda_x y$ on $\mathfrak{m}$ with
+\[
+  g(\Lambda_x y, z) = -g(y, \Lambda_x z) , \qquad \Lambda_x y - \Lambda_y x = [x, y]_{\mathfrak{m}} .
+\]
+Let $P(x, y) =\allowbreak{} \Lambda_x(Jy) -\allowbreak{} J(\Lambda_x y)$. We say that $(\mathfrak{g}, \mathfrak{h}, \mathfrak{m}, g, J)$ is a \emph{nearly Kähler pair} if $P(x, x) = 0$ for all $x$, and $P \ne 0$.
+
+For a homogeneous space $G/H$ with an invariant metric and an invariant almost complex structure, $\mathfrak{m}$ is the tangent space at the base point, $\Lambda$ gives the Levi-Civita connection, and $P(x, y) = (\nabla_x J) y$. The condition $P \ne 0$ says that the space is not Kähler. Two pairs are \emph{isomorphic up to scale} if there is an isomorphism $\mathfrak{g} \to \mathfrak{g}'$ of Lie algebras that maps $\mathfrak{h}$ to $\mathfrak{h}'$, and for which the induced map $\mathfrak{g}/\mathfrak{h} \to\allowbreak{} \mathfrak{g}'/\mathfrak{h}'$, that is $\mathfrak{m} \to \mathfrak{m}'$, commutes with the complex structures and multiplies the scalar product by a positive number. (The isomorphism need not map $\mathfrak{m}$ to $\mathfrak{m}'$ inside the Lie algebras.)
+
+\emph{For every nearly Kähler pair of dimension six:}
+
+\begin{enumerate}
+  \item \emph{The dimension of $\mathfrak{h}$ is $0$, $1$, $2$, $3$, $4$ or $8$.}
+  \item \emph{If $\dim \mathfrak{h} \le 1$, then $\mathfrak{h}$ has a complement $\mathfrak{m}'$ that is a subalgebra, and there is an isomorphism $\mathfrak{m}' \cong\allowbreak{} \mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3)$, with $\mathfrak{so}(3) = \mathbb{R}^3$ and the vector product as bracket, in which}
+\end{enumerate}
+\[
+  J(x, y) = \tfrac{1}{\sqrt{3}} (x - 2y,\; 2x - y) , \qquad
+  g\big((x, y), (x', y')\big) = m\, (2\, x \cdot x' - x \cdot y' - y \cdot x' + 2\, y \cdot y')
+\]
+\emph{for a number $m > 0$. Here $J$ and $g$ are carried to $\mathfrak{m}'$ by $\mathfrak{m} \cong\allowbreak{} \mathfrak{g}/\mathfrak{h} \cong\allowbreak{} \mathfrak{m}'$.}
+
+\begin{enumerate}
+  \item \emph{If $\dim \mathfrak{h} \ge 2$, then every other nearly Kähler pair of dimension six with an isotropy algebra of the same dimension is isomorphic to the given one, up to scale.}
+  \item \emph{If $\dim \mathfrak{h} \ge 2$, then $\mathfrak{g}$ is given by the table, and each row occurs. The second column says how $\mathfrak{h}$ acts on $\mathfrak{m} \cong \mathbb{C}^3$ in a suitable unitary basis.}
+\end{enumerate}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.622\linewidth}>{\raggedright\arraybackslash}p{0.258\linewidth}}
+\toprule
+$\dim \mathfrak{h}$ & action of $\mathfrak{h}$ on $\mathbb{C}^3$ & $\mathfrak{g}$ \\
+\midrule
+$2$ & diagonal matrices in $\mathfrak{su}(3)$ & $\mathfrak{su}(3)$ \\
+$3$ & real matrices in $\mathfrak{su}(3)$, that is $\mathfrak{so}(3)$ & $\mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3)$ \\
+$4$ & matrices in $\mathfrak{su}(3)$ that preserve the third coordinate line & $\mathfrak{sp}(2)$ \\
+$8$ & $\mathfrak{su}(3)$ & $\mathfrak{g}_2$, the compact form \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\textbf{Earlier work.} This is the algebraic content of Lemma 5.1 of Butruille \cite{butruille2010}, and the uniqueness in it is part of his Theorem 1; the first proof is in \cite{butruille2005}. The four pairs of the table are the compact examples of dimension six that are not Kähler among the $3$-symmetric spaces of Wolf and Gray \cite{wolf-gray1968}. Butruille starts from a homogeneous space. He uses that a nearly Kähler space of dimension six is an Einstein space of positive curvature, by Gray \cite{gray1976}. So it is compact with a finite fundamental group, by the theorem of Myers, and then the list of the compact Lie algebras and the homotopy sequence of $G/H$ leave few cases. The proof here does not assume that a group is compact and does not use that list. It works with the pair only.
+
+The table in his lemma lists candidates, and it has two more rows, both for $S^3 \times S^3$: $\mathbb{R}^2 \oplus\allowbreak{} \mathfrak{su}(2)^2$ with $\dim \mathfrak{h} = 2$, and $\mathbb{R} \oplus\allowbreak{} \mathfrak{su}(2)^3$ with $\dim \mathfrak{h} = 4$. By items 3 and 4 they do not occur if $\mathfrak{h}$ acts faithfully. This does not change his theorem.
+\end{proposition}
+
+\begin{proof}[{Proof: Nearly Kähler pairs of dimension six}]
+  \label{prf:nearly-kahler-pairs-of-dimension-six}
+  \blockannot[drafted]{prf:nearly-kahler-pairs-of-dimension-six}{MathlibExt.ThreeSymmetric.IsNearlyKahlerPair.classification}{meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six-proof.md}
+  \uses{prop:nearly-kahler-pairs-of-dimension-six}
+\textbf{The tensor $P$.} The conditions give $P(x, y) = -P(y, x)$, $P(x, Jy) = -J P(x, y)$ and $g(P(x, y), z) = -g(P(x, z), y)$. So $g(P(x, y), z)$ is an alternating form, and it is the real part of a complex trilinear form on $\mathfrak{m} \cong \mathbb{C}^3$. Such a form is a multiple of the determinant. Hence there is a unitary basis $e_0, e_1, e_2$ with $P(e_0, e_1) = \mu e_2$, $P(e_1, e_2) = \mu e_0$, $P(e_2, e_0) = \mu e_1$ and $\mu > 0$. We multiply $g$ by $\mu^2$ and the $e_i$ by $\mu^{-1}$, and have $\mu = 1$.
+
+As $\Lambda$ is unique, $\mathfrak{h}$ preserves it, and so it preserves $P$. A skew map that commutes with $J$ and preserves the determinant has the complex trace $0$. So $\mathfrak{h}$ is a subalgebra of $\mathfrak{su}(3)$.
+
+\textbf{The subalgebras of $\mathfrak{su}(3)$.} On $\mathfrak{su}(3)$ there is an invariant scalar product. What commutes with an element other than $0$ has at most dimension four, and what commutes with a subspace of dimension three has at most dimension one. From these three facts a subalgebra that is not $\mathfrak{su}(3)$ has at most dimension $4$. It is commutative for dimension at most $2$. In dimension $3$ two elements commute only if they are dependent. In dimension $4$ it is the sum of a central line and such an algebra of dimension $3$. We diagonalise. In dimension $2$ the algebra is the set of all diagonal matrices of trace zero. In dimension $3$ we diagonalise one element; the other two raise and lower its weights, and the trace is $0$. So the algebra is the real algebra $\mathfrak{so}(3)$, or the algebra $\mathfrak{su}(2)$ that acts on two coordinates and kills $e_2$. In dimension $4$ the algebra preserves one coordinate line, and it is the algebra of all such matrices. In each case the basis can be chosen so that the formulas for $P$ stay true.
+
+\textbf{The algebra $\mathfrak{su}(2)$ does not occur.} Let
+\[
+  S(x, y) = 2 \Lambda_x y - J P(x, y) .
+\]
+The map $S_x$ is skew and commutes with $J$, and $S$ is equivariant under $\mathfrak{h}$. The Jacobi identity gives a formula for the covariant derivative of $P$, and it follows that $S_x$ has the complex trace $0$. So $S$ has values in $\mathfrak{su}(3)$. For $\mathfrak{h} = \mathfrak{su}(2)$ six real parameters are then left for $S$. The brackets of $\mathfrak{m}$ are given by $S$ and $P$, up to elements of $\mathfrak{h}$. The elements of $\mathfrak{h}$ kill $e_2$, so some components of the Jacobi identity contain only $S$ and $P$. They give $p^2 + q^2 + \mu^2 = 0$ for two of the parameters $p$, $q$, and this is impossible. This proves item 1.
+
+\textbf{Item 3.} Let two pairs have isotropy algebras of the same dimension $d \ge 2$, and let $\mu = 1$ for both. We identify $\mathfrak{m}$ with $\mathfrak{m}'$ by the unitary bases that we found. Then $g$, $J$ and $P$ agree, and $\mathfrak{h}$ and $\mathfrak{h}'$ act by the same matrices.
+
+\emph{Dimensions $2$, $4$ and $8$.} Each algebra contains $c = \mathrm{diag}(i, i, -2i)$. If $S \ne 0$, then a weight $\pm 1$, $\pm 2$ of $c$ on $\mathfrak{m}$ is a weight of $c$ on the maps of $\mathfrak{m}$ that commute with $J$. These are $0$ and $\pm 3$, so $S = 0$. This means $2 \Lambda_x y = J P(x, y)$, and the two connections agree. Now let $W(x, y)$ be the action on $\mathfrak{m}$ of the part of $[x, y]$ in $\mathfrak{h}$. The Bianchi identity expresses the cyclic sum of $W(x, y) z$ by $\Lambda$. So the difference $D$ of the two maps $W$ has all symmetries of the curvature of a Kähler manifold, it has complex trace $0$, and it is invariant under $\mathfrak{h}$. Under a generic diagonal element only the coefficients of weight $0$ are left. For each pair $i \ne j$, either no element of $\mathfrak{h}$ mixes the lines of $e_i$ and $e_j$, or the rotation of $e_i$ to $e_j$ is in $\mathfrak{h}$. In both cases we get enough linear equations for $D = 0$. So the brackets $[x, y]$ with $x, y \in \mathfrak{m}$ agree in both parts, because $\mathfrak{h}$ acts faithfully. The brackets with elements of $\mathfrak{h}$ are given by the action. Hence the linear bijection $\mathfrak{g} \to \mathfrak{g}'$ is an isomorphism.
+
+\emph{Dimension $3$.} Here $\mathfrak{m} =\allowbreak{} \mathbb{R}^3 \otimes \mathbb{C}$ is the sum of two copies of the representation $\mathfrak{h}$, and $S$ need not be $0$. But $S$ is then given by maps $\mathfrak{m} \to \mathfrak{h}$, and we can change the complement $\mathfrak{m}$ by such a map, so that $S = 0$ for the new complement. Again the connections agree. The map $W$ has values in the real matrices, and the Bianchi identity determines it. We finish as before.
+
+\textbf{Item 2, dimension $0$.} Now $\mathfrak{g} = \mathfrak{m}$. The formula for the derivative of $P$ gives the Ricci tensor $5 \mu^2 g$. The same computation shows that there is no linear form on $\mathfrak{m}$, other than $0$, that is zero on all brackets. So $\mathfrak{g} =\allowbreak{} [\mathfrak{g}, \mathfrak{g}]$. From the alternating form $g(J P(x, y), z)$ we get that every derivation of $\mathfrak{g}$ has trace $0$. A complex Lie algebra of dimension $6$ that is equal to its commutator algebra, and whose derivations all have trace $0$, is $\mathfrak{so}(3, \mathbb{C}) \oplus\allowbreak{} \mathfrak{so}(3, \mathbb{C})$. So this is the complexification of $\mathfrak{g}$. The metric $g$ excludes the real forms that are not compact, so $\mathfrak{g}$ has an invariant scalar product, and it is $\mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3)$.
+
+It remains to find $J$ and $g$. The form $\omega(x, y) = g(Jx, y)$ pairs the two summands with each other, because the inverse of $\omega$ has trace $0$ against all inner derivations. After an automorphism of one summand, the nearly Kähler equation is a quadratic equation for symmetric maps of $\mathbb{R}^3$, and by the Cayley–Hamilton theorem its solutions are $\pm 1$. This gives the formulas, up to the sign of $J$. The exchange of the two summands changes that sign.
+
+\textbf{Item 2, dimension $1$.} As above there is no invariant closed form, so $\mathfrak{g} =\allowbreak{} \mathfrak{h} +\allowbreak{} [\mathfrak{g}, \mathfrak{g}]$. If $[\mathfrak{g}, \mathfrak{g}] \ne \mathfrak{g}$, then $[\mathfrak{g}, \mathfrak{g}]$ is a complement of $\mathfrak{h}$ and a subalgebra. It carries the structure of $\mathfrak{g}/\mathfrak{h}$, and we are in dimension $0$. If $[\mathfrak{g}, \mathfrak{g}] =\allowbreak{} \mathfrak{g}$, then the Lie algebra $\mathfrak{g}$ of dimension $7$ has a derivation that is $0$ on $\mathfrak{h}$ and has trace $4$, because the Killing form of $\mathfrak{g}$ is negative on $\mathfrak{h}$. For the pair, the form $g(J P(x, y), z)$ shows that the trace is $0$. This is a contradiction.
+
+\textbf{Item 4.} Let $\sigma$ be an automorphism of order three of a compact Lie algebra $\mathfrak{g}$ with a scalar product that is invariant under $\mathfrak{g}$ and under $\sigma$, let $\mathfrak{h}$ be the algebra of its fixed points and $\mathfrak{m}$ the orthogonal complement of $\mathfrak{h}$. Then $J = (2 \sigma + 1)/\sqrt{3}$ on $\mathfrak{m}$. We take
+
+\begin{itemize}
+  \item $\mathfrak{su}(3)$ and the conjugation with $\mathrm{diag}(1, \omega, \omega^2)$, where $\omega$ is a primitive cube root of unity,
+  \item $\mathfrak{so}(3)^3$ and the cyclic exchange of the summands,
+  \item $\mathfrak{sp}(2)$ and the conjugation with $\mathrm{diag}(\omega, 1)$,
+  \item $\mathfrak{g}_2$ and the automorphism that fixes $\mathfrak{su}(3)$ and is $\omega$ on the complement $\mathbb{C}^3$.
+\end{itemize}
+
+These are nearly Kähler pairs with $\dim \mathfrak{h} = 2, 3, 4, 8$. By item 3 each pair with $\dim \mathfrak{h} \ge 2$ is one of them, up to scale.
+\end{proof}
+
+\begin{proposition}[{The four homogeneous nearly Kähler models}]
+  \label{prop:four-homogeneous-nearly-kahler-models}
+  \blockannot[drafted]{prop:four-homogeneous-nearly-kahler-models}{QOU.Eightfold.ButruilleNK.butruilleThm1_iff}{meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models.md}
+  \uses{prop:nearly-kahler-pairs-of-dimension-six}
+Four compact, simply connected spaces of dimension six carry a homogeneous strict nearly Kähler structure: the product of two three-spheres, the six-sphere, the complex projective space $\mathbb{CP}^3$ and the space of flags in $\mathbb{C}^3$. This page gives the structures. On each space the invariant structure is unique up to homothety.
+
+\emph{Definitions.} A \emph{strict nearly Kähler six-manifold} $X$ is a connected smooth Hausdorff manifold of dimension six with a Riemannian metric $g$ and a smooth field $J$ of linear maps of the tangent spaces, with $J^2 = -1$, $g(Jv, Jw) = g(v, w)$ and
+\[
+  (\nabla_v J)\, v = 0 \quad \text{for all tangent vectors } v ,
+\]
+where $\nabla$ is the Levi-Civita connection, and with $\nabla J \ne 0$ at some point. An \emph{automorphism} is a diffeomorphism that preserves $g$ and $J$. A \emph{homothety} multiplies $g$ by a positive constant and carries $J$ to $J$, or to $-J$ everywhere.
+
+Let $G_2$ be the group of the linear maps of $\mathbb{R}^7$ that preserve the $3$-form
+\[
+  \varphi = e^{123} + e^{145} + e^{167} + e^{246} - e^{257} - e^{347} - e^{356} ,
+\]
+and let $u \times v$ be the vector product with $(u \times v) \cdot w =\allowbreak{} \varphi(u, v, w)$. The stabiliser of $e_1$ in $G_2$ is called $\mathrm{SU}(3)$.
+
+\begin{enumerate}
+  \item \emph{Each row of the table is a strict nearly Kähler six-manifold on which $G$ acts transitively by automorphisms, with stabiliser $H$ at a base point.}
+\end{enumerate}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+space & $G$ & $H$ \\
+\midrule
+$S^3 \times S^3$ & $\mathrm{SU}(2) \times \mathrm{SU}(2)$ & $1$ \\
+$S^6$ & $G_2$ & $\mathrm{SU}(3)$ \\
+$\mathbb{CP}^3$ & $\mathrm{Sp}(2)$ & $\mathrm{U}(1)\,\mathrm{Sp}(1)$ \\
+flags in $\mathbb{C}^3$ & $\mathrm{SU}(3)$ & $\mathrm{U}(1)^2$, the diagonal matrices \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{The structures are as follows.}
+
+\begin{itemize}
+  \item \emph{On $S^3 \times S^3$, at the unit element, with the tangent space $\mathbb{R}^3 \oplus \mathbb{R}^3$:} $J(x, y) = (x - 2y, 2x - y)/\sqrt{3}$ \emph{and} $g((x, y), (x', y')) =\allowbreak{} 2\, x \cdot x' -\allowbreak{} x \cdot y' -\allowbreak{} y \cdot x' +\allowbreak{} 2\, y \cdot y'$.
+  \item \emph{On the unit sphere $S^6 \subset \mathbb{R}^7$: the round metric, and $J v = x \times v$ for $v$ tangent at $x$.}
+  \item \emph{On $\mathbb{CP}^3$, the space of the complex lines in $\mathbb{H}^2 = \mathbb{C}^4$: the tangent space at the line of the first basis vector is $\mathbb{C} \oplus \mathbb{C}^2$, where the first summand is the direction of the lines in the same quaternionic line. The metric is $\vert v_0\vert ^2 +\allowbreak{} 2 (\vert v_1\vert ^2 +\allowbreak{} \vert v_2\vert ^2)$, and $J$ is $i$ on the first summand and $-i$ on the second.}
+  \item \emph{On the flags: the tangent space at the base point is given by the entries $X_{21}$, $X_{31}$, $X_{32}$ below the diagonal of a matrix in $\mathfrak{su}(3)$. The metric is $\vert X_{21}\vert ^2 +\allowbreak{} \vert X_{31}\vert ^2 +\allowbreak{} \vert X_{32}\vert ^2$, and $J$ is $i$, $-i$, $i$ on the three entries.}
+\end{itemize}
+
+\begin{enumerate}
+  \item \emph{Every strict nearly Kähler structure on one of these spaces that $G$ preserves is the image of the given one under a homothety of the space to itself.}
+\end{enumerate}
+
+In item 2 the homothety is not always the identity map. On $S^3 \times S^3$ a right multiplication by an element of the second factor can carry one left-invariant structure to another.
+
+\textbf{Earlier work.} The four spaces and their structures are classical; they are $3$-symmetric spaces of Wolf and Gray \cite{wolf-gray1968}. The structure of $S^6$ is due to Fukami and Ishihara \cite{fukami-ishihara1955}; see also Gray \cite{gray1970}. Item 2 is due to Butruille \cite{butruille2010}: Proposition 2.5 for $S^3 \times S^3$, Propositions 3.2 and 3.3 for $\mathbb{CP}^3$, where he uses work of Muškarov, and for the flags, and the beginning of his Section 4 for $S^6$. For $S^3 \times S^3$ his proof uses differential forms and a basis in which a symmetric matrix is diagonal. The proof here uses polynomial identities.
+\end{proposition}
+
+\begin{proof}[{Proof: The four homogeneous nearly Kähler models}]
+  \label{prf:four-homogeneous-nearly-kahler-models}
+  \blockannot[drafted]{prf:four-homogeneous-nearly-kahler-models}{QOU.Eightfold.ButruilleNK.butruilleThm1_iff}{meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models-proof.md}
+  \uses{prop:four-homogeneous-nearly-kahler-models}
+\textbf{Item 1.} In each case $G$ acts transitively, and the tensors at the base point are invariant under $H$. So they give invariant tensors on the whole space. It is enough to prove $(\nabla_v J) v = 0$ and $\nabla J \ne 0$ at the base point. We do this with Koszul's formula in a chart.
+
+\emph{$S^3 \times S^3$.} The stabiliser is trivial. Let $[\cdot, \cdot]$ be the bracket of $\mathfrak{su}(2) \oplus\allowbreak{} \mathfrak{su}(2)$. The scalar product of $\mathbb{R}^3$ is invariant under it. The identities follow from this and from the formulas for $g$ and $J$, by a direct computation.
+
+\emph{$S^6$.} The group $G_2$ preserves the scalar product and the vector product, because $\varphi$ determines both. It acts transitively on the unit vectors: let $p$, $q$ be unit vectors with $1 + 2\, p \cdot q \ge 0$. Then a conjugation $v \mapsto a v a^{-1}$ with an octonion $a$ for which $a^3$ is real is in $G_2$, and for a suitable such $a$ it moves $p$ to $q$. Any two unit vectors are joined by two such steps. In the central projection $(t, v) \mapsto v/t$ of the half sphere around $e_1$, the first derivatives of the metric are zero at the centre. The derivative of $J$ in the direction $X$ is $v \mapsto X \times v$, without the component along $e_1$. It is alternating in $X$ and $v$, and it is not $0$.
+
+\emph{$\mathbb{CP}^3$ and the flags.} Let the weights of an invariant metric and the factors $\pm i$ of an invariant $J$ on the summands be free. Koszul's formula gives $\nabla J$ as a function of them. For the values in the statement, $(\nabla_X J) v$ is an alternating expression in $X$ and $v$, and it is not $0$. For $\mathbb{CP}^3$ its components are
+\[
+  2i (X_1 v_2 - X_2 v_1) , \qquad i (X_0 \bar v_2 - v_0 \bar X_2) , \qquad i (v_0 \bar X_1 - X_0 \bar v_1) .
+\]
+
+\textbf{Item 2.} An invariant structure is known from its tensors at the base point, and these are invariant under $H$.
+
+\emph{$S^6$.} The group $\mathrm{SU}(3)$ acts on the tangent space $\mathbb{C}^3$. The invariant scalar products are the multiples of the standard one, and the invariant maps $J$ with $J^2 = -1$ that preserve it are $\pm i$. So the structure is the given one, up to scale and sign.
+
+\emph{The flags.} The diagonal matrices act on the three entries by three different characters. So an invariant metric has three weights $x, y, z > 0$, and an invariant $J$ has three factors $a i, b i, c i$ with $a, b, c = \pm 1$. The equation $(\nabla_v J) v = 0$ gives
+\[
+  (b - c)(x - y - z) = (a + c)(x - y + z) = (a - b)(x + y - z) ,
+\]
+and strictness says that this number is not $0$. If $b = c$ or $a = -c$ or $a = b$, it would be $0$. So $b = -a$ and $c = a$. Then $-(x -\allowbreak{} y -\allowbreak{} z) =\allowbreak{} x -\allowbreak{} y +\allowbreak{} z =\allowbreak{} x +\allowbreak{} y -\allowbreak{} z$, and this gives $x = y = z$.
+
+\emph{$\mathbb{CP}^3$.} The stabiliser acts on $\mathbb{C} \oplus \mathbb{C}^2$ with two irreducible summands that are not isomorphic. On $\mathbb{C}^2$ the factor $\mathrm{U}(1)$ acts as well, so an invariant $J$ is $\pm i$ there. So there are two weights $x, y > 0$ and two factors $ai$, $bi$. The equation is $2b(x - y) = x(a - b)$, and strictness is $x(a - b) \ne 0$. So $b = -a$ and $y = 2x$.
+
+\emph{$S^3 \times S^3$.} By \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{the algebra of the pair}, item 2 in dimension $0$, the tensors are the standard ones up to a scale, a sign and an automorphism $\rho$ of the Lie algebra of the second factor. Every such $\rho$ is a rotation of $\mathbb{R}^3$, so it is the conjugation by an element $u$ of $\mathrm{SU}(2)$. The map $(p, q) \mapsto (p, u q u^{-1})$ is then the homothety that we need.
+\end{proof}
+
+\begin{proposition}[{From infinitesimal automorphisms to a finite covering}]
+  \label{prop:nearly-kahler-local-to-global}
+  \blockannot[drafted]{prop:nearly-kahler-local-to-global}{QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra}{meqou-standard-model/eightfold-way/nearly-kahler-local-to-global.md}
+  \uses{prop:nearly-kahler-pairs-of-dimension-six, prop:four-homogeneous-nearly-kahler-models}
+Let a nearly Kähler manifold be homogeneous, in the weak sense that some automorphism carries any given point to any other. This page shows that a Lie algebra belongs to each point, without the theorem that the automorphisms form a Lie group. It then shows that two such manifolds with the same algebra are related by a finite covering, if one of them is compact and simply connected.
+
+\emph{Notation.} The definitions are those of \hyperref[prop:four-homogeneous-nearly-kahler-models]{the page of the four models}. A strict nearly Kähler six-manifold $X$ is \emph{homogeneous} if for all points $x, y$ there is an automorphism that carries $x$ to $y$. We say that $X$ is a \emph{finite quotient} of $Y$, up to homothety, if there is a surjective map $p : Y \to X$ that is a homothety near each point, always with the same scale and the same sign of $J$, and a finite set $F$ of automorphisms of $Y$ with $p \circ f = p$ for $f \in F$, such that any two points of $Y$ with the same image are related by an element of $F$.
+
+Let $X$ be homogeneous and $x \in X$. In a chart around $x$, let $\mathcal{F}$ be the space of the pairs $(y, A)$ of a point $y$ and an invertible linear map $A$ of the tangent space at $x$ to the tangent space at $y$. An isometry between open sets that preserves $J$ acts on $\mathcal{F}$; a smooth function on $\mathcal{F}$ is called \emph{invariant} if all these local automorphisms preserve it. The Levi-Civita connection identifies the tangent space of $\mathcal{F}$ at $(x, 1)$ with $T_x X \oplus \mathrm{End}(T_x X)$. Let $\mathfrak{a}_x$ be the space of the vectors $(v, B)$ in it that annihilate all invariant functions. These are the \emph{infinitesimal automorphisms} at $x$: $v$ is the value, and $B$ the derivative.
+
+\begin{enumerate}
+  \item \emph{The space $\mathfrak{a}_x$ is a Lie algebra with the bracket}
+\end{enumerate}
+\[
+  [(v, B), (v', B')] = \big(B v' - B' v ,\; [B, B'] - R(v, v')\big) ,
+\]
+\emph{where $R(v, v') =\allowbreak{} [\nabla_v, \nabla_{v'}] -\allowbreak{} \nabla_{[v, v']}$ is the curvature at $x$. The projection $\mathfrak{a}_x \to T_x X$ is onto.}
+
+\begin{enumerate}
+  \item \emph{Let $\mathfrak{g} \subseteq \mathfrak{a}_x$ be a subalgebra for which $\mathfrak{g} \to T_x X$ is onto, and let $\mathfrak{h}$ be the kernel. Then $\mathfrak{h}$ has a complement $\mathfrak{m} \cong T_x X$ for which $(\mathfrak{g}, \mathfrak{h}, \mathfrak{m}, g_x, J_x)$ is \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{a nearly Kähler pair}.}
+  \item \emph{Let $Y$ be a second homogeneous strict nearly Kähler six-manifold, compact and simply connected, and $o \in Y$. Let $\mathfrak{l}$ be a real Lie algebra of finite dimension with homomorphisms $\mathfrak{l} \to \mathfrak{a}_o$ and $\mathfrak{l} \to \mathfrak{a}_x$, and let $\mathfrak{l} \to T_o Y$ be onto. Let $U : T_o Y \to T_x X$ be a linear map that carries the value in $T_o Y$ of each element of $\mathfrak{l}$ to its value in $T_x X$, with}
+\end{enumerate}
+\[
+  g_x(U v, U w) = c\, g_o(v, w) , \quad c > 0 , \qquad U J_o = \pm J_x U .
+\]
+\emph{Then $X$ is a finite quotient of $Y$, up to homothety. In particular $X$ is compact.}
+
+\begin{enumerate}
+  \item \emph{Let $Y$ be as in item 3. If the isotropy algebras of $\mathfrak{a}_x$ and $\mathfrak{a}_o$ have the same dimension, and it is at least $2$, then $X$ is a finite quotient of $Y$, up to homothety.}
+\end{enumerate}
+
+\textbf{Earlier work.} To find the symmetries of a geometric structure from the functions that they preserve on the space of frames is the method of Cartan. That the infinitesimal data at one point determine a homogeneous Riemannian space is a theorem of Singer \cite{singer1960}. In the work of Butruille \cite{butruille2010} a homogeneous space is $G/H$ for a Lie group $G$, and its universal covering is compact by the theorem of Myers. Here neither the group nor the compactness of $X$ is assumed. The compactness of $X$ follows from that of $Y$. Items 3 and 4 use the theorem of Ado, which is a classical fact that we do not prove.
+\end{proposition}
+
+\begin{proof}[{Proof: From infinitesimal automorphisms to a finite covering}]
+  \label{prf:nearly-kahler-local-to-global}
+  \blockannot[drafted]{prf:nearly-kahler-local-to-global}{QOU.Eightfold.ButruilleNK.isFiniteQuotientOf_of_algebra}{meqou-standard-model/eightfold-way/nearly-kahler-local-to-global-proof.md}
+  \uses{prop:nearly-kahler-local-to-global}
+\textbf{Item 1.} The Levi-Civita connection gives a basis of the tangent space at each point of $\mathcal{F}$, and local automorphisms preserve it. So the derivative of an invariant function along this basis is an invariant function, and the coefficients of the brackets of these vector fields are invariant functions.
+
+The dimension of the space of the vectors that annihilate the invariant functions is the same at all frames: a local automorphism moves $(y, A)$ to a frame over $x$, and a change of the basis of $T_x X$ moves that one to $(x, 1)$; the change maps invariant functions to invariant functions. So near $(x, 1)$ the common level set of the invariant functions is a submanifold $\mathcal{L}$, with these spaces as tangent spaces. Hence $\mathfrak{a}_x$ is closed under the bracket that the structure coefficients give. The formula in the statement is this bracket; it is the negative of the bracket of vector fields, as usual for an action from the left. As the structure coefficients are invariant functions, they are constant on $\mathcal{L}$, and this gives the Jacobi identity.
+
+To see that the projection to $T_x X$ is onto, let $y$ be near $x$. An automorphism that carries $x$ to $y$ carries $(x, 1)$ to a frame over $y$ with the same invariants. The length of a vector of the frame is an invariant function, so the frames over points near $x$ with the invariants of $(x, 1)$ are bounded. Let $y \to x$. A subsequence of these frames $(y, A_y)$ converges to a frame $(x, A)$, and it has the same invariants. A change of the basis of $T_x X$ maps invariant functions to invariant functions. So the frames $(y, A_y A^{-1})$ also have the invariants of $(x, 1)$, and they converge to $(x, 1)$. Hence they lie in $\mathcal{L}$. So the projection $\mathcal{L} \to X$ covers a neighbourhood of $x$. Its rank is constant, so its derivative at $(x, 1)$ is onto.
+
+\textbf{Item 2.} The elements of $\mathfrak{h}$ have the form $(0, B)$, where $B$ is skew and commutes with $J_x$. Let $a \in \mathfrak{h}$, $a \ne 0$. The trace of $(\mathrm{ad}\, a)^2$ is the sum of the traces on $\mathfrak{h}$ and on $T_x X$. Both are traces of squares of skew maps, for the form $-\mathrm{tr}(B B')$ on $\mathfrak{h}$ and for $g_x$. So the trace is negative. The Killing form of $\mathfrak{g}$ is therefore negative on $\mathfrak{h}$, and the orthogonal complement $\mathfrak{m}$ of $\mathfrak{h}$ for the Killing form is a complement with $[\mathfrak{h}, \mathfrak{m}] \subseteq \mathfrak{m}$. This step replaces the average over a compact isotropy group. The value and the derivative of each element, with Koszul's formula, give the connection $\Lambda$ on $\mathfrak{m}$ and $P = \nabla J$ at $x$. By homogeneity $\nabla J \ne 0$ at $x$. So we have a nearly Kähler pair.
+
+\textbf{Item 3.} \emph{A local homothety.} The Lie algebra $\mathfrak{l}$ has an injective representation of finite dimension by the theorem of Ado. So there is a group of matrices with this Lie algebra, at least near the unit element, and its Maurer–Cartan form has values in $\mathfrak{l}$. We map it to $\mathfrak{a}_o$ and to $\mathfrak{a}_x$. The structure equations are the same as for the frames of $Y$ and $X$. By the theorem of Frobenius there are maps of a neighbourhood of the unit element to the frames of $Y$ and of $X$ with these forms. The first one covers a neighbourhood of $o$. The second one is constant where the first one does not change the base point, because $U$ maps $0$ to $0$. So we get a map $f_0$ from a neighbourhood of $o$ to $X$, whose derivative at $o$ is $U$. In the frames its derivative is $U$ everywhere. So $f_0$ is a homothety with the scale $c$ and the given sign.
+
+\emph{Extension over $Y$.} The same construction can start from any frame over $x$ that has the invariants of $(x, 1)$. These frames form a compact set. Two homotheties $f$ near $y$ with $f(y) = x$, the scale $c$ and the given sign differ by a local automorphism of $X$ that fixes $x$. So each of them belongs to a frame over $x$ with the invariants of $(x, 1)$. Hence there is one neighbourhood $V$ of $o$, such that the germ of each homothety $f$ with the scale $c$ and the given sign, at each point $y \in V$ with $f(y) = x$, extends to $V$. By homogeneity of $Y$ and $X$ each point of $Y$ has such a neighbourhood. An isometry that is known near one point is known on a connected set, so the extensions are unique. As $Y$ is simply connected, $f_0$ extends to a map $p : Y \to X$ that is a homothety near each point.
+
+\emph{The covering.} The map $p$ is open, and $Y$ is compact, so $p(Y)$ is open and closed. As $X$ is connected and Hausdorff, $p$ is onto and is a covering map with finite fibres. As $Y$ is simply connected, the group of the maps $f : Y \to Y$ with $p \circ f = p$ is finite, and it acts transitively on each fibre. Each $f$ is an automorphism of $Y$, because $p$ is a homothety near each point, with one scale and one sign.
+
+\textbf{Item 4.} By item 2 both algebras are nearly Kähler pairs. By \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{item 3 of the algebraic page} there is an isomorphism $\mathfrak{a}_o \to \mathfrak{a}_x$ that induces a complex linear homothety $U$. We apply item 3 with $\mathfrak{l} = \mathfrak{a}_o$.
+\end{proof}
+
+\begin{proposition}[{The homogeneous nearly Kähler six-manifolds}]
+  \label{prop:homogeneous-nearly-kahler-six-manifolds}
+  \blockannot[drafted]{prop:homogeneous-nearly-kahler-six-manifolds}{QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels}{meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds.md}
+  \uses{prop:nearly-kahler-pairs-of-dimension-six, prop:four-homogeneous-nearly-kahler-models, prop:nearly-kahler-local-to-global}
+In dimension six there are only four homogeneous nearly Kähler geometries that are not Kähler, up to finite quotients and scale. This is a theorem of Butruille. One of the four is the six-sphere with the vector product of the octonions.
+
+The definitions are on the pages of \hyperref[prop:four-homogeneous-nearly-kahler-models]{the four models} and of \hyperref[prop:nearly-kahler-local-to-global]{the passage from local to global}. A manifold is homogeneous here if its automorphisms, that is the diffeomorphisms that preserve the metric and the almost complex structure, act transitively. It is not assumed to be compact or complete.
+
+\emph{Theorem (Butruille). Every homogeneous strict nearly Kähler six-manifold is a finite quotient, up to homothety, of one of the following spaces with \hyperref[prop:four-homogeneous-nearly-kahler-models]{its invariant structure}:}
+\[
+  S^3 \times S^3 , \qquad S^6 = G_2/\mathrm{SU}(3) , \qquad \mathbb{CP}^3 = \mathrm{Sp}(2)/\mathrm{U}(1)\,\mathrm{Sp}(1) , \qquad \mathrm{SU}(3)/\mathrm{U}(1)^2 .
+\]
+\emph{On each of the four spaces the invariant strict nearly Kähler structure is unique, up to homothety.}
+
+\emph{Let $x$ be a point of the manifold, and let $\mathfrak{h}$ be the isotropy algebra of \hyperref[prop:nearly-kahler-local-to-global]{the infinitesimal automorphisms at $x$}. Its dimension decides which space it is:}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l}
+\toprule
+$\dim \mathfrak{h}$ & space \\
+\midrule
+$2$ & $\mathrm{SU}(3)/\mathrm{U}(1)^2$ \\
+$3$ & $S^3 \times S^3$ \\
+$4$ & $\mathbb{CP}^3$ \\
+$8$ & $S^6$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{Here the dimensions $0$ and $1$, which \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{the algebra} allows, belong to smaller algebras that still act transitively. They also give $S^3 \times S^3$.}
+
+\textbf{Earlier work.} The theorem is Theorem 1 of Butruille \cite{butruille2010}, and it was first proved in \cite{butruille2005}. With the work of Nagy \cite{nagy2002}, which reduces the general case to dimension six, it proves the conjecture of Gray and Wolf that homogeneous strict nearly Kähler manifolds are $3$-symmetric. We make two points of the statement explicit. The theorem is about strict structures, as in \cite{butruille2005}: with $\nabla J = 0$ there are many more spaces, for example $\mathbb{C}^3$. And "up to homothety" includes the change of $J$ to $-J$, as in his Proposition 2.5.
+
+\textbf{What is different here.} The result is not new. The proof is different from his in three points. It does not use that the automorphisms form a Lie group. It does not use the theorem of Myers, so the compactness of the manifold is a conclusion. And it does not use the list of the compact Lie algebras. In their place are \hyperref[prop:nearly-kahler-local-to-global]{the Lie algebra of infinitesimal automorphisms at one point} and \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{the algebra of nearly Kähler pairs}. We have not found a proof with these three properties in the literature, but we have not made a complete search.
+\end{proposition}
+
+\begin{proof}[{Proof: The homogeneous nearly Kähler six-manifolds}]
+  \label{prf:homogeneous-nearly-kahler-six-manifolds}
+  \blockannot[drafted]{prf:homogeneous-nearly-kahler-six-manifolds}{QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels}{meqou-standard-model/eightfold-way/homogeneous-nearly-kahler-six-manifolds-proof.md}
+  \uses{prop:homogeneous-nearly-kahler-six-manifolds}
+Let $X$ be a homogeneous strict nearly Kähler six-manifold, and let $x$ be a point with $\nabla J \ne 0$ at $x$.
+
+\textbf{The pair of $X$.} By \hyperref[prop:nearly-kahler-local-to-global]{items 1 and 2 of the page on infinitesimal automorphisms}, the infinitesimal automorphisms at $x$ form a Lie algebra $\mathfrak{g}$ of finite dimension that maps onto $T_x X$, and it is a nearly Kähler pair. By \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{item 1 of the algebraic page} the isotropy algebra $\mathfrak{h}$ has the dimension $0$, $1$, $2$, $3$, $4$ or $8$.
+
+\textbf{The pairs of the models.} The four models are compact and simply connected. Their groups act on them, and so the Lie algebra of each group maps to the algebra of infinitesimal automorphisms at the base point. For the flags, $\mathbb{CP}^3$ and $S^6$ the image is a nearly Kähler pair with an isotropy algebra of dimension $2$, $4$ and $8$. For $S^3 \times S^3$ and the group $\mathrm{SU}(2) \times \mathrm{SU}(2)$ it has the dimension $0$.
+
+\textbf{Dimensions $2$, $4$ and $8$.} Let $Y$ be the model with this dimension and $\mathfrak{l}$ the Lie algebra of its group. It is simple, so it maps injectively, and it is the pair of the model. By \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{item 3 of the algebraic page} there is an isomorphism $\mathfrak{l} \to \mathfrak{g}$ that induces a complex linear homothety of the tangent spaces. By \hyperref[prop:nearly-kahler-local-to-global]{item 3 of the page on infinitesimal automorphisms}, $X$ is a finite quotient of $Y$.
+
+\textbf{Dimensions $0$ and $1$.} By \hyperref[prop:nearly-kahler-pairs-of-dimension-six]{item 2 of the algebraic page}, $\mathfrak{g}$ contains a subalgebra $\mathfrak{l} \cong\allowbreak{} \mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3)$ that maps bijectively to $T_x X$, with the standard structure. The Lie algebra of $\mathrm{SU}(2) \times \mathrm{SU}(2)$ with the structure of the model has the same form. So $X$ is a finite quotient of $S^3 \times S^3$.
+
+\textbf{Dimension $3$.} By the algebraic page, $\mathfrak{g} \cong\allowbreak{} \mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3) \oplus\allowbreak{} \mathfrak{so}(3)$, and $\mathfrak{h}$ is the diagonal. The elements with last component $0$ form a subalgebra that meets $\mathfrak{h}$ only in $0$. It has dimension six, so it maps bijectively to $T_x X$, and it is a nearly Kähler pair with isotropy algebra $0$. We continue as in dimension $0$.
+
+\textbf{Dimensions $0$ and $1$ do not occur for the full algebra.} In these cases $X$ is a finite quotient of $S^3 \times S^3$, so the algebras of infinitesimal automorphisms at a point of $X$ and of $S^3 \times S^3$ agree. That of $S^3 \times S^3$ has an isotropy algebra of dimension at least $3$: the structure of the model is also preserved by the maps $(p, q) \mapsto (p u^{-1}, q u^{-1})$ with $u \in \mathrm{SU}(2)$, because the formulas for $g$ and $J$ are invariant under simultaneous rotations of $x$ and $y$. This justifies the table.
+
+\textbf{Uniqueness.} This is \hyperref[prop:four-homogeneous-nearly-kahler-models]{item 2 of the page of the models}.
 \end{proof}
 
 \begin{proposition}[{Ladder operators and colour singlets in the complexified octonions}]
@@ -15274,7 +15557,7 @@ because $[3]_q\,q -\allowbreak{} q^{-1} =\allowbreak{} q^3 +\allowbreak{} q =\al
   \label{prop:beta-decay-transfer-matrix}
   \blockannot[compiled]{prop:beta-decay-transfer-matrix}{QOU.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix}{meqou-standard-model/mass-theory/beta-decay-transfer-matrix.md}
   \uses{prop:skein-polynomial-transfer-matrix, def:beta-decay-skein}
-\refterm{beta-decay-skein}{Beta decay} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The difference of the crossing transfer matrices before and after a neutron becomes a proton is a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every \refterm{stable-nucleus}{nucleus}. The \refterm{transfer-matrix-operator}{transfer matrix} records the crossing weight of each nucleon pair. The matrix $\Delta_\beta$ is computed from these weights alone; no relation between it and the $T_{3,5}$ insertion is proved.
+\refterm{beta-decay-skein}{Beta decay} is modelled by inserting the $T_{3,5}$ torus knot with $10$ crossings. When a neutron of a pair becomes a proton, the crossing transfer matrix of the pair changes by a 2$\times$2 matrix $\Delta_\beta(q)$ of Laurent polynomials in $q$. It is the same matrix for the step from nn to mixed and for the step from mixed to pp. The \refterm{transfer-matrix-operator}{transfer matrix} records the crossing weight of each nucleon pair. The matrix $\Delta_\beta$ is computed from these weights alone; no relation between it and the $T_{3,5}$ insertion is proved.
 
 \textbf{The three crossing transfer matrices}
 
@@ -15320,7 +15603,8 @@ holds for $\Delta_\beta$ below.  The pp and nn transfer matrices
 are unimodular: $\det T_{pp} = \det T_{nn} = -1$ (forced by the
 Hecke eigenvalues $q \cdot (-q^{-1}) = -1$).  The mixed weight
 $\frac{1}{2}(\sigma + \sigma^{-1})$ is the trace average of one crossing
-$\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$.
+$\sigma^{\pm 1}$, not itself a group element for $q \neq \pm 1$, and its determinant is
+$\det T_{\mathrm{mix}} =\allowbreak{} -1 -\allowbreak{} \tfrac{1}{4}(q -\allowbreak{} q^{-1})^2$.
 
 \textbf{The universal beta decay matrix}
 
@@ -15343,8 +15627,8 @@ and $\Delta_\beta^{\mathrm{mix} \to pp}$ are identical:}
 \]
 
 \emph{where $\mathbb{I}$ is the $2 \times 2$ identity.
-The decay matrix is a scalar multiple of the identity — beta decay
-uniformly scales all channels by $\frac{1}{2}(q - q^{-1})$.}
+The decay matrix is a scalar multiple of the identity: each of the two
+steps adds $\frac{1}{2}(q - q^{-1})\,\mathbb{I}$ to the transfer matrix of the pair.}
 \end{proposition}
 
 \begin{proof}[{Proof of Beta decay as a universal matrix-valued polynomial in $q$}]
@@ -15356,19 +15640,21 @@ The crossing matrix $T(c, d)$ depends on $d$ only through the term $d\,\mathbb{I
   T(c, d) = c\begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix} + d\,\mathbb{I}.
 \]
 
-All three crossing types have $c = 1$, so any two of them differ by $(d - d')\,\mathbb{I}$, a scalar matrix. Writing $h = q - q^{-1}$, the three $d$-values are $d_{nn} = -h$, $d_{\mathrm{mix}} = -h/2$ and $d_{pp} = 0$. They are equally spaced, because the mixed weight $\tfrac12(\sigma + \sigma^{-1})$, the trace average of one crossing $\sigma^{\pm 1}$, is the average of the other two and $T$ is affine in the crossing element. Hence
+The matrix $T(1, 0)$ stands for the crossing $\sigma$. Its inverse is $T(1, 0) - h\,\mathbb{I} = T(1, -h)$ with $h = q - q^{-1}$, because $T(1,0)^2 = h\,T(1,0) + \mathbb{I}$. Since $T(1,0)$ and $\mathbb{I}$ are linearly independent, $(1, -h)$ is the only pair $(c, d)$ that gives $\sigma^{-1}$.
+
+All three crossing types have $c = 1$, so any two of them differ by $(d - d')\,\mathbb{I}$, a scalar matrix. The three $d$-values are $d_{nn} = -h$, $d_{\mathrm{mix}} = -h/2$ and $d_{pp} = 0$. They are equally spaced, because the mixed weight $\tfrac12(\sigma + \sigma^{-1})$, the trace average of one crossing $\sigma^{\pm 1}$, is the average of the other two and $T$ is affine in the crossing element. Hence
 \[
   T_{\mathrm{mix}} - T_{nn} = \bigl(-\tfrac{h}{2} + h\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},
   \qquad
   T_{pp} - T_{\mathrm{mix}} = \bigl(0 + \tfrac{h}{2}\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},
 \]
-and the two elementary decay matrices coincide with $\Delta_\beta =\allowbreak{} \tfrac12(q -\allowbreak{} q^{-1})\,\mathbb{I}$. The coefficient $\tfrac12$ is why $\Delta_\beta$ lies in $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$ rather than over $\mathbb{Z}[q^{\pm1}]$.
+and the two elementary decay matrices coincide with $\Delta_\beta =\allowbreak{} \tfrac12(q -\allowbreak{} q^{-1})\,\mathbb{I}$. The determinant of $T(c, d)$ is $cdh + d^2 - c^2$. At $c = 1$ it is $-1$ for $d = 0$ and for $d = -h$, and $-1 - \tfrac{h^2}{4}$ for $d = -\tfrac{h}{2}$. The coefficient $\tfrac12$ is why $\Delta_\beta$ lies in $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$ rather than over $\mathbb{Z}[q^{\pm1}]$.
 
-The word \emph{universal} in the statement refers to what a scalar insertion does inside a chain. If a converting crossing sits between a left product $L_i$ and a right product $R_i$, replacing $T_{\mathrm{par}}$ by $T_{\mathrm{par}} + \Delta_\beta$ changes the chain by
+The word \emph{universal} in the statement refers to what a scalar insertion does inside a chain. If a converting crossing sits between a left product $L_i$ and a right product $R_i$, replacing its transfer matrix $T$ by $T + \Delta_\beta$, where $T$ is $T_{nn}$ or $T_{\mathrm{mix}}$, changes the chain by
 \[
   L_i\,\Delta_\beta\,R_i = \tfrac{h}{2}\,L_i R_i ,
 \]
-since a scalar matrix commutes with everything. The change therefore depends on the surrounding nucleus only through the product of the other crossings, and not on which of the two elementary conversions ($nn \to \mathrm{mix}$ or $\mathrm{mix} \to pp$) takes place.
+since a scalar matrix commutes with everything. The change from one crossing therefore depends on the surrounding nucleus only through the product of the other crossings, and not on which of the two elementary conversions ($nn \to \mathrm{mix}$ or $\mathrm{mix} \to pp$) takes place.
 \end{proof}
 
 \begin{proposition}[{On the two-dimensional Hecke block the photon vertex lies in SL2}]
@@ -22320,9 +22606,9 @@ For the Borromean complement, which is \hyperref[thm:borromean-complement]{the u
 \phantomsection\label{prose:intro-spectral-sequence-chirality-confinement}
 This section uses \emph{Braids and Knots} and \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}}.
 
-The \hyperref[def:bring-resolvent]{Bring resolvent} and the meson ratios attach a shift exponent to each force-carrying torus knot. This section gives that exponent and its companion invariants an exact algebraic definition.
+The \hyperref[def:bring-resolvent]{Bring resolvent} and the meson ratios attach a shift exponent to each torus knot that they use. This section gives that exponent and its companion invariants an exact algebraic definition.
 
-The \hyperref[def:delta-q-decoration]{$\delta_q$-decoration} records an element of $H_n(q)$ by its characters, with values in the \hyperref[def:q-dimension-layer]{$q$-dimension layer}, and the \hyperref[def:torus-knot-top-channel-decoration]{top-channel decoration} of a torus knot is the difference $q^{w} - q^{-w}$ between its value on the trivial representation and the bar conjugate. For $T_{2,k}$ this decoration is \hyperref[prop:alpha-basis-knot-delta-q]{$h\,[k]_q$}, and for any torus knot on its braid index it is \hyperref[prop:torus-knot-delta-q-writhe]{$h\,[w]_q$ at the writhe}. A remark shows that on four strands a force carrier does not select a single Wedderburn channel.
+The \hyperref[def:delta-q-decoration]{$\delta_q$-decoration} records an element of $H_n(q)$ by its characters, with values in the \hyperref[def:q-dimension-layer]{$q$-dimension layer}, and the \hyperref[def:torus-knot-top-channel-decoration]{top-channel decoration} of a torus knot is the difference $q^{w} - q^{-w}$ between its value on the trivial representation and the bar conjugate. For $T_{2,k}$ this decoration is \hyperref[prop:alpha-basis-knot-delta-q]{$h\,[k]_q$}, and for any torus knot on its braid index it is \hyperref[prop:torus-knot-delta-q-writhe]{$h\,[w]_q$ at the writhe}. A remark shows that on four strands neither knot of the genus-four pair selects a single Wedderburn channel.
 
 The \hyperref[prop:alpha-shift-torus-knot]{shift exponent} is the maximal pole order at $q = 0$ over the irreducible characters of the torus braid. It equals $k(p-1)$, attained uniquely on the sign channel, and it is an invariant of the braid rather than of the knot. The \hyperref[prop:crystal-r-matrix-sub-lemma]{crystal $R$-matrix sub-lemma} explains pole orders at $q = 0$ for a boundary generator: a diagonal entry has a simple pole exactly when its axial distance is negative. The closing \hyperref[prop:operator-valued-combiner-convergence]{combiner recursion} shows that the Markov trace of the nuclear core peels one nucleon at a time: each new nucleon multiplies it by its bond factor $z + d$ times its own trace.
 
@@ -22415,9 +22701,9 @@ The second sum is the first sum shifted by one index, $j \mapsto j+1$. Every ter
 
 \emph{In particular, for the torus knot $T_{m,p}$ presented on the minimal number of strands — that is, with $m \leq p$, so that $m$ is the braid index (Morton–Williams) — the \hyperref[def:torus-knot-top-channel-decoration]{top-channel decoration}, which is $q^{w} - q^{-w}$ at the writhe $w = (m-1)p$ by definition, is $\delta^{\mathrm{top}}_q(T_{m,p}) =\allowbreak{} h\,[(m-\allowbreak{}1)p]_q$.}
 
-The identity is the factorisation of a difference of bar-conjugate powers and holds at every exponent; the torus knots are the motivating case, where the exponent is the writhe of the standard torus braid. There it gives the $h\,[w]_q$ form across all torus knots, matching the $10_{124} = T_{3,5}$ and $8_{19} = T_{3,4}$ force-carrier evaluations.
+The identity is the factorisation of a difference of bar-conjugate powers and holds at every exponent; the torus knots are the motivating case, where the exponent is the writhe of the standard torus braid. There it gives the $h\,[w]_q$ form across all torus knots, matching the $10_{124} = T_{3,5}$ and $8_{19} = T_{3,4}$ evaluations.
 
-\textbf{The minimal-strand condition is not cosmetic.} $T_{m,p} \cong T_{p,m}$ as knots, but $(m-1)p \neq (p-1)m$ whenever $m \neq p$: the trefoil read as $T_{2,3}$ gives $w = 3$ and read as $T_{3,2}$ gives $w = 4$; $10_{124}$ gives $10$ or $12$. Without the condition the statement would assign two different $\delta_q$ to the same knot. This is the general fact that the writhe is not a link invariant, specialised to the torus family. Fixing the braid index is exactly the framework's "evaluate at the lowest level of the tower", and the compute already presents every force carrier with $m < p$, so no evaluated number changes. As a consistency check, $(w - m) \bmod 2$ — the level-pair invariant — agrees across both presentations of each carrier, while $w$ alone does not.
+\textbf{The minimal-strand condition is not cosmetic.} $T_{m,p} \cong T_{p,m}$ as knots, but $(m-1)p \neq (p-1)m$ whenever $m \neq p$: the trefoil read as $T_{2,3}$ gives $w = 3$ and read as $T_{3,2}$ gives $w = 4$; $10_{124}$ gives $10$ or $12$. Without the condition the statement would assign two different $\delta_q$ to the same knot. This is the general fact that the writhe is not a link invariant, specialised to the torus family. Fixing the braid index is exactly the framework's "evaluate at the lowest level of the tower", and the compute already presents every torus knot it evaluates with $m < p$, so no evaluated number changes. As a consistency check, $(w - m) \bmod 2$ — the level-pair invariant — agrees across both presentations of each knot, while $w$ alone does not.
 \end{proposition}
 
 \begin{proof}[{Proof of the writhe form of the torus-knot $\delta_q$ decoration}]
@@ -35049,7 +35335,7 @@ The first form of the selection problem is linear. On the six-element normal-for
 
 The program alone does not select the Borromean braid, so a topological input is needed. \hyperref[prop:confinement-operator-selection]{The selection proposition} proves that $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is pure, Brunnian and non-trivially closed, and that no three-strand word with fewer than six crossings has all three properties. Remarks record how the model uses this, evaluate the candidate operators at the aether deformation parameter (illustration, not input), read $\beta$ decay as the residual deficit of the confined proton, and tabulate the candidates.
 
-The last part turns the optimum into observables. \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{The stationarity proposition} proves that, under stationarity, the primal pairing equals the Gram-inverse pairing of the active shadow prices, which is the content of \hyperref[ident:confinement-frobenius-reciprocity]{confinement Frobenius reciprocity}: bound-state observables are $G^{-1}$-weighted dual pairings on the active support. Two closing remarks concern \hyperref[prop:confinement-sdp]{the confinement semidefinite program}: its feasibility is a Hecke spectral-gap condition, and its active dual support gives multi-operator binding.
+The last part turns the optimum into observables. \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{The stationarity proposition} proves that, under stationarity, the primal pairing equals the Gram-inverse pairing of the active shadow prices, which is the content of \hyperref[ident:confinement-frobenius-reciprocity]{confinement Frobenius reciprocity}: bound-state observables are $G^{-1}$-weighted dual pairings on the active support. Two closing remarks concern \hyperref[prop:confinement-sdp]{the confinement semidefinite program}: it is feasible at every $q$ at which its blocks are defined, whatever the eigenvalues of a crossing do; and, when the cost operator respects the blocks, its optimum lies in the blocks where that operator has its least eigenvalue.
 
 \begin{proposition}[{Confinement as linear program over the Hecke normal form basis}]
   \label{prop:confinement-lp}
@@ -38872,7 +39158,7 @@ Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with aether deformation pa
    \cdot 
   f(Q),
 \]
-where $\mathcal{W}_2(q) =\allowbreak{} t_1 +\allowbreak{} c_{\mathrm{em}}\,t_2$ is the weak vertex form factor of the mediating torus knot $T_{3,5}$ (\hyperref[def:beta-decay-skein]{beta decay as crossing change}) under the two-term Lagrangian trace: $t_1 =\allowbreak{} \mathrm{tr}_{\mathrm{Markov}}((\sigma_1\sigma_2)^5)$ in $H_3(q)$, and $t_2$ is the trace of the same braid against the connected all-pairs charge insertion with coefficient $c_{\mathrm{em}}$; $[2]_q = q + q^{-1}$ is the $\mathrm{SU}_q(2)$ fundamental dimension; $\vert \mathcal{M}_q\vert ^2$ is the squared nuclear matrix element of the transition, taken as an input; and $f(Q)$ is the phase-space integral in the $Q$-value (\hyperref[def:Q-value-transition]{transition energy}), taken as an input; its classical form $f(Q) \propto Q^5$ is the empirical Sargent law, an input. The coefficient $c_{\mathrm{em}}$, the strand charges and the projection $E$ entering $t_2$ are likewise inputs, so the display defines $\Gamma_\beta$ in terms of these data rather than deriving it from the categorical action. The decay rate depends on $q$, the dimensional scale $\mu_0$, the inputs $\vert \mathcal{M}_q\vert ^2$ and $f(Q)$, and, through $c_{\mathrm{em}}\,t_2$, on the coefficient $c_{\mathrm{em}}$ and the charges on the three vertex strands. When the three vertex strands carry one charge type, $t_2 = 0$ and, for given $\vert \mathcal{M}_q\vert ^2$ and $f(Q)$, the rate depends only on $q$ and $\mu_0$.
+where $\mathcal{W}_2(q) =\allowbreak{} t_1 +\allowbreak{} c_{\mathrm{em}}\,t_2$ is the weak vertex form factor of the inserted torus knot $T_{3,5}$ (\hyperref[def:beta-decay-skein]{beta decay as crossing change}) under the two-term Lagrangian trace: $t_1 =\allowbreak{} \mathrm{tr}_{\mathrm{Markov}}((\sigma_1\sigma_2)^5)$ in $H_3(q)$, and $t_2$ is the trace of the same braid against the connected all-pairs charge insertion with coefficient $c_{\mathrm{em}}$; $[2]_q = q + q^{-1}$ is the $\mathrm{SU}_q(2)$ fundamental dimension; $\vert \mathcal{M}_q\vert ^2$ is the squared nuclear matrix element of the transition, taken as an input; and $f(Q)$ is the phase-space integral in the $Q$-value (\hyperref[def:Q-value-transition]{transition energy}), taken as an input; its classical form $f(Q) \propto Q^5$ is the empirical Sargent law, an input. The coefficient $c_{\mathrm{em}}$, the strand charges and the projection $E$ entering $t_2$ are likewise inputs, so the display defines $\Gamma_\beta$ in terms of these data rather than deriving it from the categorical action. The decay rate depends on $q$, the dimensional scale $\mu_0$, the inputs $\vert \mathcal{M}_q\vert ^2$ and $f(Q)$, and, through $c_{\mathrm{em}}\,t_2$, on the coefficient $c_{\mathrm{em}}$ and the charges on the three vertex strands. When the three vertex strands carry one charge type, $t_2 = 0$ and, for given $\vert \mathcal{M}_q\vert ^2$ and $f(Q)$, the rate depends only on $q$ and $\mu_0$.
 \end{definition}
 
 \begin{definition}[{Effective aether deformation parameter: hadron self-deformation of $q$}]
@@ -39851,7 +40137,7 @@ Interactive visualization of \refterm{beta-decay-skein}{beta decay} as a $T_{3,5
 
 \textbf{The $T_{3,5}$ weak vertex}
 
-The weak interaction is carried by the torus knot $T_{3,5}$. Its braid word has $10$ crossings. This simulator draws the full braid left-to-right. It shows strands flowing from the parent nucleon through the $T_{3,5}$ insertion to the daughter nucleon plus lepton pair.
+The vertex of beta decay is assumed to be the torus knot $T_{3,5}$. Its braid word has $10$ crossings. This simulator draws the full braid left-to-right. It shows strands flowing from the parent nucleon through the $T_{3,5}$ insertion to the daughter nucleon plus lepton pair.
 
 \textbf{Panels}
 
@@ -48834,6 +49120,19 @@ Igor Burban and Olivier Schiffmann.
 \newblock {On the Hall algebra of an elliptic curve, I}.
 \newblock {\em Duke Mathematical Journal}, 161(7):1171--1231, 2012.
 
+\bibitem{butruille2005}
+Jean-Baptiste Butruille.
+\newblock {Classification des vari{\'{e}}t{\'{e}}s approximativement
+  k{\"a}hleriennes homog{\`{e}}nes}.
+\newblock {\em Annals of Global Analysis and Geometry}, 27(3):201--225, 2005.
+
+\bibitem{butruille2010}
+Jean-Baptiste Butruille.
+\newblock {Homogeneous nearly K{\"a}hler manifolds}.
+\newblock In {\em Handbook of Pseudo-Riemannian Geometry and Supersymmetry},
+  volume~16 of {\em IRMA Lectures in Mathematics and Theoretical Physics},
+  pages 399--423. European Mathematical Society, 2010.
+
 \bibitem{cabibbo1963}
 Nicola Cabibbo.
 \newblock {Unitary Symmetry and Leptonic Decays}.
@@ -49196,6 +49495,11 @@ J{\"u}rgen Fuchs, A.~N. Schellekens, and Christoph Schweigert.
 \newblock {A matrix $S$ for all simple current extensions}.
 \newblock {\em Nuclear Physics B}, 473:323--366, 1996.
 
+\bibitem{fukami-ishihara1955}
+T.~Fukami and S.~Ishihara.
+\newblock {Almost Hermitian structure on S^6}.
+\newblock {\em Tohoku Mathematical Journal}, 7:151--156, 1955.
+
 \bibitem{fukui1952}
 Kenichi Fukui, Teijiro Yonezawa, and Haruo Shingu.
 \newblock {A Molecular Orbital Theory of Reactivity in Aromatic Hydrocarbons}.
@@ -49427,6 +49731,16 @@ C.~Robin Graham.
 Jack~E. Graver.
 \newblock {On the foundations of linear and integer linear programming I}.
 \newblock {\em Mathematical Programming}, 9(1):207--226, 1975.
+
+\bibitem{gray1970}
+Alfred Gray.
+\newblock {Nearly K{\"a}hler manifolds}.
+\newblock {\em Journal of Differential Geometry}, 4(3):283--309, 1970.
+
+\bibitem{gray1976}
+Alfred Gray.
+\newblock {The structure of nearly K{\"a}hler manifolds}.
+\newblock {\em Mathematische Annalen}, 223(3):233--248, 1976.
 
 \bibitem{greenberg1964}
 O.~W. Greenberg.
@@ -50176,6 +50490,11 @@ W.~D. Myers and W.~J. Swiatecki.
 \newblock {Average Nuclear Properties}.
 \newblock {\em Annals of Physics}, 55(3):395--505, 1969.
 
+\bibitem{nagy2002}
+Paul-Andi Nagy.
+\newblock {Nearly K{\"a}hler geometry and Riemannian foliations}.
+\newblock {\em Asian Journal of Mathematics}, 6:481--504, 2002.
+
 \bibitem{nakano-nishijima1953}
 Tadao Nakano and Kazuhiko Nishijima.
 \newblock {Charge Independence for V-particles}.
@@ -50555,6 +50874,12 @@ Daniel~S. Silver.
 \newblock {Knot Theory's Odd Origins}.
 \newblock {\em American Scientist}, 94(2):158--165, 2006.
 
+\bibitem{singer1960}
+Isadore~M. Singer.
+\newblock {Infinitesimally homogeneous spaces}.
+\newblock {\em Communications on Pure and Applied Mathematics}, 13:685--697,
+  1960.
+
 \bibitem{singh1985}
 Parmanand Singh.
 \newblock {The so-called Fibonacci numbers in ancient and medieval India}.
@@ -50850,6 +51175,11 @@ Edward Witten.
 \newblock In {\em Chern-Simons Gauge Theory: 20 Years After}, volume~50 of {\em
   AMS/IP Studies in Advanced Mathematics}, pages 347--446. American
   Mathematical Society, 2011.
+
+\bibitem{wolf-gray1968}
+Joseph~A. Wolf and Alfred Gray.
+\newblock {Homogeneous spaces defined by Lie group automorphisms. I}.
+\newblock {\em Journal of Differential Geometry}, 2(1):77--114, 1968.
 
 \bibitem{woodward-hoffmann1969}
 R.~B. Woodward and Roald Hoffmann.

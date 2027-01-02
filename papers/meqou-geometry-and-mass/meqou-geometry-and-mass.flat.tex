@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5490,6 +5490,193 @@ This is Masbaum's coefficient; his $a$ is $q$ here. For $p = 0$ the sum over $n$
 
 \textbf{Examples.} For the figure-eight knot all $f_{-1,i} = 1$, and for the left-handed trefoil $f_{1,i} = (-1)^i q^{i(i+3)}$. For $6_1 = K_{-2}$ and $5_2 = K_2$ the coefficients are the sums $C_{2,i}(x) =\allowbreak{} \sum_j x^{j^2+j} \binom{i}{j}_x$ at $x = q^{-2}$ and, up to the factor $(-1)^i q^{i(i+3)}$, at $x = q^2$.
 \end{theorem}
+
+\begin{proposition}[{Recursions for the coloured Jones polynomials of the first four twist knots}]
+  \label{prop:recursions-for-the-first-twist-knots}
+  \blockannot[drafted]{prop:recursions-for-the-first-twist-knots}{QOU.BraidKnot.AJSixOne.coloredJones61_recursion}{meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.md}
+  \uses{thm:coloured-jones-twist-knots, prop:coloured-jones-q-holonomic, prop:a-polynomial-of-figure-eight-from-gluing}
+\hyperref[prop:coloured-jones-q-holonomic]{The coloured Jones polynomials of a knot satisfy a linear recursion} in the colour. This page gives explicit recursions for the knots $3_1$, $4_1$, $5_2$ and $6_1$. They are for the normalised polynomials, and they have a right side that is not $0$. The recursions hold for every invertible $q$ in every commutative ring, so also at roots of unity.
+
+\emph{Notation.} The $q$ of this page is the square of the $q$ on \hyperref[thm:coloured-jones-twist-knots]{the page of the twist knots}. Let $q$ be a unit of a commutative ring. For $n \ge 0$ let
+\[
+  U_n(q) = \sum_{k=0}^{n} q^{k^2 + k} \binom{n}{k}_{\!q} , \qquad
+  P_n(N) = \prod_{j=1}^{n} \bigl( q^{N} + q^{-N} - q^{j} - q^{-j} \bigr) , \qquad
+  J(N) = \sum_{n=0}^{N-1} c_n\, P_n(N) .
+\]
+By \hyperref[thm:coloured-jones-twist-knots]{the formula for the twist knots}, $J(N)$ is the Jones polynomial with the colour of dimension $N$, divided in $\mathbb{Z}[q^{\pm 1}]$ by its value at the unknot, for
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l}
+\toprule
+knot & $c_n$ \\
+\midrule
+$3_1 = K_1$ (left-handed trefoil) & $(-1)^n q^{n(n+3)/2}$ \\
+$4_1 = K_{-1}$ (figure-eight knot) & $1$ \\
+$5_2 = K_2$ & $(-1)^n q^{n(n+3)/2}\, U_n(q)$ \\
+$6_1 = K_{-2}$ & $U_n(q^{-1})$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+So $J(0) = 0$ and $J(1) = 1$.
+
+\begin{enumerate}
+  \item \emph{For every $N \ge 0$ and with $m = q^N$ the following equations hold.}
+\end{enumerate}
+
+\emph{For $3_1$:}
+\[
+  q^2 m^3 (1 - m)\, J(N) + (1 - q m)\, J(N+1) = m\,(1 - q m^2) .
+\]
+
+\emph{For $4_1$:}
+\[
+\begin{aligned}
+  & q^2 m^2 (m - 1)(q^3 m^2 - 1)\, J(N) \\
+  &\; - (q m - 1)^2 (q m + 1) \bigl( q^4 m^4 - q^3 m^3 - (q^3 + q)\, m^2 - q m + 1 \bigr)\, J(N+1) \\
+  &\; + q^2 m^2 (q^2 m - 1)(q m^2 - 1)\, J(N+2) \\
+  &= q m\, (q m + 1)(q m^2 - 1)(q^3 m^2 - 1) .
+\end{aligned}
+\]
+
+\emph{For $5_2$:}
+\[
+\begin{aligned}
+  & q^9 m^7 (m - 1)(q^2 m - 1)(q^2 m + 1)(q^5 m^2 - 1)\, J(N) \\
+  &\; - q^5 m^2 (q m - 1)^2 (q m + 1)(q^5 m^2 - 1)\, f_1\, J(N+1) \\
+  &\; + q\, (q^2 m - 1)^2 (q^2 m + 1)(q m^2 - 1)\, f_2\, J(N+2) \\
+  &\; + (q m - 1)(q m + 1)(q^3 m - 1)(q m^2 - 1)\, J(N+3) \\
+  &= q^4 m^2 (q m + 1)(q^2 m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^5 m^2 - 1) ,
+\end{aligned}
+\]
+\emph{where}
+\[
+\begin{aligned}
+  f_1 &= q^6 m^5 - 2 q^5 m^4 - (q^5 + q^2)\, m^3 + (q^4 - q^3 - q^2 + q)\, m^2 + q m - 1 , \\
+  f_2 &= q^9 m^5 - q^7 m^4 - (q^7 - q^6 - q^5 + q^4)\, m^3 + (q^5 + q^2)\, m^2 + 2 q^2 m - 1 .
+\end{aligned}
+\]
+
+\emph{For $6_1$:}
+\[
+\begin{aligned}
+  & q^8 m^4 (m - 1)(q^3 m - 1)(q^3 m + 1)(q^5 m^2 - 1)(q^7 m^2 - 1)\, J(N) \\
+  &\; - q^5 m^2 (q m - 1)^2 (q m + 1)(q^3 m - 1)(q^3 m + 1)(q^7 m^2 - 1)\, g_1\, J(N+1) \\
+  &\; + q\, (q m^2 - 1)(q^2 m - 1)^2 (q^2 m + 1)(q^7 m^2 - 1)\, g_2\, J(N+2) \\
+  &\; - (q m - 1)(q m + 1)(q m^2 - 1)(q^3 m - 1)^2 (q^3 m + 1)\, g_3\, J(N+3) \\
+  &\; + q^{12} m^4 (q m - 1)(q m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^4 m - 1)\, J(N+4) \\
+  &= q^6 m^2 (q m + 1)(q^2 m + 1)(q^3 m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^5 m^2 - 1)(q^7 m^2 - 1) ,
+\end{aligned}
+\]
+\emph{where}
+\[
+\begin{aligned}
+  g_1 &= (1 +q)\, - (2q^{2} +q^{3})\,m - (q +q^{2} -q^{3} +q^{5} +q^{6})\,m^{2} \\
+  &\qquad + (q^{3} -q^{5} -q^{6} +q^{7})\,m^{3} - (q^{4} -q^{6} -q^{7} +q^{8})\,m^{4} - q^{8} m^{5} \\
+  &\qquad + q^{9} m^{6} , \\
+  g_2 &= 1 - (2q^{2} +q^{3})\,m - (q^{2} +q^{3} -q^{4} -q^{5} +q^{6})\,m^{2} \\
+  &\qquad + (2q^{4} +q^{5} -2q^{6} -q^{7} +2q^{8} +q^{9})\,m^{3} + (q^{5} -q^{6} +3q^{8} +3q^{9})\,m^{4} \\
+  &\qquad + (2q^{8} +q^{9} -2q^{10} -q^{11} +2q^{12} +q^{13})\,m^{5} \\
+  &\qquad - (q^{10} +q^{11} -q^{12} -q^{13} +q^{14})\,m^{6} - (2q^{14} +q^{15})\,m^{7} + q^{16} m^{8} , \\
+  g_3 &= 1 - q^{3} m - (q^{3} -q^{5} -q^{6} +q^{7})\,m^{2} + (q^{6} -q^{8} -q^{9} +q^{10})\,m^{3} \\
+  &\qquad - (q^{8} +q^{9} -q^{10} +q^{12} +q^{13})\,m^{4} - (2q^{13} +q^{14})\,m^{5} \\
+  &\qquad + (q^{15} +q^{16})\,m^{6} .
+\end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{Let $E$ be the left side of one of these equations with $L^j$ in place of $J(N + j)$. At $q = 1$ and $m = M^2$ we get}
+\end{enumerate}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l}
+\toprule
+knot & $E$ at $q = 1$, $m = M^2$ \\
+\midrule
+$3_1$ & $-(M^2 - 1)\, (L + M^6)$ \\
+$4_1$ & $(M^2 - 1)^2 (M^2 + 1)\, A_{4_1}$ \\
+$5_2$ & $(M^2 - 1)^3 (M^2 + 1)^2\, A_{5_2}$ \\
+$6_1$ & $(M^2 - 1)^4 (M^2 + 1)^3\, A_{6_1}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{with $A_{4_1} =\allowbreak{} M^4 L^2 -\allowbreak{} (M^8 -\allowbreak{} M^6 -\allowbreak{} 2M^4 -\allowbreak{} M^2 +\allowbreak{} 1)\, L +\allowbreak{} M^4$, and}
+\[
+\begin{aligned}
+  A_{5_2} &= L^3 + (M^{10} - M^8 + 2M^4 + 2M^2 - 1)\, L^2 \\
+  &\qquad - (M^{14} - 2M^{12} - 2M^{10} + M^6 - M^4)\, L + M^{14} , \\
+  A_{6_1} &= M^8 L^4 - (2M^{12} - 3M^{10} - 3M^8 - M^2 + 1)\, L^3 \\
+  &\qquad + (M^{16} - 3M^{14} - M^{12} + 3M^{10} + 6M^8 + 3M^6 - M^4 - 3M^2 + 1)\, L^2 \\
+  &\qquad - (M^{16} - M^{14} - 3M^8 - 3M^6 + 2M^4)\, L + M^8 .
+\end{aligned}
+\]
+
+The polynomials in item 2 are the A-polynomials of the four knots as printed in the tables of Garoufalidis and Sun \cite{garoufalidis-sun2010}, without the factor $L - 1$. Other tables use $L^{-1}$ in place of $L$. We do not prove here that they are the A-polynomials. For $4_1$ see \hyperref[prop:a-polynomial-of-figure-eight-from-gluing]{the A-polynomial from the gluing equations}. That the recursion of minimal order gives the A-polynomial at $q = 1$ is the AJ conjecture of Garoufalidis \cite{garoufalidis2004}.
+
+The coefficient of the highest term contains the factor $q^d m - 1$, where $d$ is the order of the recursion. It is $0$ if $q^{N+d} = 1$. So at a root of unity the recursion is true, but it does not determine every $J(N)$ from the earlier ones.
+
+\emph{Example.} For $3_1$ and $N = 1$ we have $m = q$, and the equation is $q^5 (1 -\allowbreak{} q) +\allowbreak{} (1 -\allowbreak{} q^2)\, J(2) =\allowbreak{} q\,(1 -\allowbreak{} q^3)$. So $J(2) = q + q^3 - q^4$, the Jones polynomial of the left-handed trefoil in the variable $t = q^{-1}$.
+
+\textbf{Earlier work.} Garoufalidis found recursions for $3_1$ and $4_1$ with a computer and checked his conjecture for them \cite{garoufalidis2004}. Takata obtained the A-polynomial of twist knots from recurrences for the summand \cite{takata2004}. Garoufalidis and Sun computed the recursions of the twist knots $K_p$ for $-8 \le p \le 11$ \cite{garoufalidis-sun2010}. The four recursions above are the ones in their Theorem 1, the first one with the opposite sign. They also prove that the order is minimal, and deduce the conjecture for these knots. Lê proved the conjecture for a large class of two-bridge knots \cite{le2006}.
+
+What we add is a formal proof for $4_1$, $5_2$ and $6_1$, at every unit of every commutative ring. For $3_1$ the formal proof is over a field, and the proof over every ring is only on paper. We do not prove that the order is minimal.
+\end{proposition}
+
+\begin{proof}[{Proof: Recursions for the coloured Jones polynomials of the first four twist knots}]
+  \label{prf:recursions-for-the-first-twist-knots}
+  \blockannot[drafted]{prf:recursions-for-the-first-twist-knots}{QOU.BraidKnot.AJSixOne.coloredJones61_recursion}{meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.md}
+  \uses{prop:recursions-for-the-first-twist-knots}
+\textbf{Item 1, the method.} This is creative telescoping. Let $m = q^N$ and
+\[
+  T_n(m) = \prod_{j=1}^{n} (1 - m q^j)(1 - m^{-1} q^j) = (-1)^n q^{n(n+1)/2}\, P_n(N) .
+\]
+For $N \ge 1$ and $n \ge N$ this is $0$, because of the factor with $j = N$. So we can extend the sum for $J(N)$ to any upper bound that is at least $N - 1$. For $N = 0$ we do not need this, because the coefficient of $J(0)$ has the factor $m - 1 = 0$. Let $a_j$ be the coefficients of the recursion and $d$ its order. It is enough to find $G_n$ with
+\[
+  \sum_{j=0}^{d} a_j\, c_n\, P_n(N + j) = G_{n+1} - G_n \qquad (0 \le n < N + d) , \tag{1}
+\]
+with $G_{N + d} = 0$ and $-G_0$ equal to the right side of the recursion. Then we sum over $n$.
+
+\textbf{The trefoil.} Here $c_n P_n(N) = q^n T_n(m)$. Put $G_0 = -m\,(1 - q m^2)$ and, for $n \ge 1$,
+\[
+  G_n = (m - 1)(q m^2 - 1)\,(1 - m q^n)\, T_{n-1}(m) .
+\]
+To check (1), let $X = q^n$. We have
+\[
+  (1 - q m)\, T_n(q m) = (1 - q m X)\,(1 - m^{-1})\,(1 - m X)\, T_{n-1}(m) \qquad (n \ge 1) ,
+\]
+since both sides are products of the same factors. We divide (1) by $(m - 1)(1 - m X)\, T_{n-1}(m)$, and use $T_n(m) =\allowbreak{} T_{n-1}(m)(1 -\allowbreak{} mX)(1 -\allowbreak{} m^{-1}X)$. What is left is
+\[
+  -q^2 m^3 X (1 - m^{-1} X) + m^{-1} X (1 - q m X)
+  = (q m^2 - 1)\bigl( (1 - q m X)(1 - m^{-1} X) - 1 \bigr) ,
+\]
+an identity of polynomials. (Nothing is divided in the proof: we multiply the last identity by the common factor.) For $n = 0$ equation (1) is $q^2m^3(1 -\allowbreak{} m) +\allowbreak{} (1 -\allowbreak{} qm) =\allowbreak{} G_1 -\allowbreak{} G_0$, which is checked directly. At the top, $G_{N+1}$ has the factor $T_N(m)$, which is $0$ for $N \ge 1$, and for $N = 0$ it has the factor $m - 1 = 0$.
+
+\textbf{The figure-eight knot.} Here the function is, as a rational function of $X = q^n$ and $m$,
+\[
+  G_n = - \frac{q m X\,(q m + 1)(q m^2 - 1)(q^3 m^2 - 1)(1 - m)(1 - q m)}{(X - m)(X - q m)}\; P_n(N) .
+\]
+At $n = 0$ it is $-q m (q m +\allowbreak{} 1)(q m^2 -\allowbreak{} 1)(q^3 m^2 -\allowbreak{} 1)$. Equation (1) becomes an identity of rational functions when we divide it by $P_n(N)$ and use
+\[
+  \frac{T_n(q m)}{T_n(m)} = \frac{(1 - q m X)(m - 1)}{(1 - q m)(m - X)} , \qquad
+  \frac{P_{n+1}(N)}{P_n(N)} = m + m^{-1} - q X - q^{-1} X^{-1} .
+\]
+The factors $X - m$ and $X - q m$ can be $0$ at $m = q^N$. For $n \ge 2$ they cancel against factors of $P_n(N)$, because the factor with $j = n$ is $-X^{-1}(X - m)(X - m^{-1})$ and the one with $j = n - 1$ is a unit times $(X - qm)(X - q m^{-1})$. So $G_n$ is a Laurent polynomial in $q$ and $m$, and it has no denominator except powers of $q$ and $m$. The cases $n = 0$ and $n = 1$ are checked directly. At $n = N + 2$ the product that is left still contains the factor with $j = N$ if $N \ge 1$, so $G_{N+2} = 0$. For $N = 0$ it contains $1 - m = 0$.
+
+\textbf{The knots $5_2$ and $6_1$.} The coefficient $c_n$ is now itself a sum. By Pascal's two rules for the $q$-binomial coefficients, it has a recursion without denominators:
+\[
+  U_{n+2} = (1 + q - q^{n+2} + q^{2n+4})\, U_{n+1} - q\,(1 - q^{n+1})\, U_n .
+\]
+So we look for $G_n$ of the form
+\[
+  G_n = (\alpha_n\, c'_n + \beta_n\, c'_{n+1}) \prod_{j=1}^{n} (1 - m q^j)(1 - m^{-1} q^{j-d}) ,
+\]
+where $c'_n$ is the coefficient of $T_n(m)$ in the sum for $J(N)$ and $d$ is the order, $3$ or $4$. With the recursion for $U$, equation (1) splits into two identities of polynomials in $q$, $q^n$, $m$ and their inverses, one for $c'_n$ and one for $c'_{n+1}$. The functions $\alpha_n$ and $\beta_n$ were found by a computer. They are long, so we do not print them. The function $G_n$ is \texttt{cert\allowbreak{}G} in the Lean files \texttt{AJFive\allowbreak{}Two\allowbreak{}Annihilation} and \texttt{AJSix\allowbreak{}One\allowbreak{}Annihilation}. There it is checked that (1) holds (for small $n$ separately), that $-G_0$ is the right side of the recursion, and that $G_{N+d} = 0$, because the factor with $j = N + d$ is $1 - q^{-N} q^{N}$. For $6_1$ the recursion for $U$ is used with $q^{-1}$ in place of $q$.
+
+\textbf{Every ring.} All the identities are identities of Laurent polynomials in $q$ with integer coefficients, for each $N$ and $n$. So they hold for every unit $q$ of every commutative ring.
+
+\textbf{Item 2.} We put $q = 1$ and $m = M^2$ in the coefficients and multiply out.
+\end{proof}
 
 \begin{proposition}[{Bloch classes from the state sum of a twist knot}]
   \label{prop:bloch-class-of-twist-knots}
@@ -11164,40 +11351,77 @@ Its exponent sum is $0$, and in $B_3$ this means that $g \in C$. The loops $(xy^
 \emph{The surface group.} It remains to see that the choice of the map $\Delta \to S_5$ does not matter. If the image is not commutative, then $x$ and $y$ both have non-trivial images, of orders $2$ and $5$. After a conjugation $y$ goes to $i \mapsto i + 1$. There are exactly five elements of order two whose product with this five-cycle has order five, and its powers permute them by conjugation. So every such map is conjugate to the one of Step 3 and has the same kernel.
 \end{proof}
 
-\begin{conjecture}[{Symmetric braid labellings of Bring's surface}]
-  \label{conj:bring-equivariant-braid-labellings}
-  \blockannot[spec]{conj:bring-equivariant-braid-labellings}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass}{meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md}
+\begin{proposition}[{Ten and thirty strands for Bring's surface, from three facts about braids}]
+  \label{prop:bring-equivariant-braid-labellings}
+  \blockannot[drafted]{prop:bring-equivariant-braid-labellings}{QOU.BringsSurface.ThirtyStrands.ten_and_thirty}{meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md}
   \uses{meqou-foundations:def:brings-surface, meqou-foundations:def:braid-group, prop:bring-braid-labellings-tubes}
-\emph{Conjecture.} Let $K = \pi_1(\mathcal{B})$ be the fundamental group of Bring's surface $\mathcal{B}$, with the action of $A_5 \le \mathrm{Aut}^+(\mathcal{B})$ by outer automorphisms. Call a homomorphism $f : K \to B_n$ to the braid group \emph{$A_5$-equivariant} if for every $\delta$ in the orbifold group $\Delta = \Delta(2,5,5)$ of $\mathcal{B} \to \mathcal{B}/A_5$ there is $b_\delta \in B_n$ with $f(\delta k \delta^{-1}) =\allowbreak{} b_\delta\, f(k)\, b_\delta^{-1}$ for all $k \in K$.
+Let $K = \pi_1(\mathcal{B})$ be the fundamental group of Bring's surface $\mathcal{B}$, a normal subgroup of the orbifold group $\Delta = \Delta(2,5,5)$ of $\mathcal{B} \to \mathcal{B}/A_5$. Call a homomorphism $f : K \to B_n$ to the braid group \emph{$A_5$-equivariant} if for every $\delta \in \Delta$ there is $b_\delta \in B_n$ with $f(\delta k \delta^{-1}) =\allowbreak{} b_\delta\, f(k)\, b_\delta^{-1}$ for all $k \in K$.
+
+Assume the following facts about the braid groups.
 
 \begin{itemize}
-  \item (a) For $n \le 9$, every $A_5$-equivariant homomorphism $K \to B_n$ is trivial.
-  \item (b) For $n \le 29$, every $A_5$-equivariant homomorphism $K \to B_n$ has commutative image.
+  \item \textbf{(T)} $B_n$ has no element of finite order other than $1$.
+  \item \textbf{(Z)} For $n \ge 3$ the centre $Z(B_n)$ is generated by the full twist, which has exponent sum $n(n-1)$.
+  \item \textbf{(R)} Let $n \ge 3$ and let $G \le B_n$ be a subgroup. Then $G$ embeds in $\mathbb{Z}^2$, or its centraliser is contained in $Z(B_n)$, or $G$ \emph{reduces to tubes}. The last means that the normaliser $N(G)$ has a homomorphism $\pi : N(G) \to B_m$ with $m < n$ and permutes a finite, possibly empty, set of tubes, each with at least two and fewer than $n$ strands, together at most $n$, such that:
+\begin{itemize}
+  \item if $\pi(G)$ is commutative, it embeds in $\mathbb{Z}^2$;
+  \item the braid inside a tube $t$ is a homomorphism to $B_s$ on the stabiliser of $t$ in $N(G)$, where $s$ is the number of strands in $t$, and conjugation by $g \in N(G)$ carries the one for $t$ to the one for $g t$, up to conjugation in $B_s$;
+  \item a braid in the kernel of $\pi$ keeps every tube, and it is trivial if all the braids inside the tubes are.
+\end{itemize}
 \end{itemize}
 
-Both bounds are sharp. From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are \hyperref[prop:bring-braid-labellings-tubes]{proved here}. So thirty would be the least number, three strands for each pair of the five points on which $A_5$ acts.
-
-\textbf{Why (a) is expected.} Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$. These cases are taken in this order.
+Then the following hold.
 
 \begin{itemize}
-  \item \emph{Finite image.} Let $e : B_n \to \mathbb{Z}$ be the exponent sum. For $n \le 2$ the group $B_n$ is cyclic. For $n \ge 3$ the centre is generated by the full twist, so $e$ is injective on it, and $B_n$ has no torsion \cite{garside1969,dehornoy2015}. If $g \in G$ has $e(g) = 0$, a power of $g$ is central with exponent sum $0$, so it is $1$, and $g = 1$. So $e$ is injective on $G$, and $G$ is cyclic. Its rank is at most one, and $f$ is trivial because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$, twice the irreducible representation of dimension four, has no non-zero quotient of dimension one.
-  \item \emph{Pseudo-Anosov in the image, $G$ irreducible.} If $G$ is commutative, its rank is at most two, because the centraliser of a pseudo-Anosov braid is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}. But $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the irreducible representation of dimension four, so it has no non-zero quotient of dimension at most two, and $f$ is trivial. If $G$ is not commutative, $C(G)$ is cyclic and contains the centre. When $C(G)$ is the centre, $\Delta$ maps to $B_n/Z(B_n)$. The abelianisation of $\Delta$ is $\mathbb{Z}/5$, so its element of order two has exponent sum $0$ there and dies, and $\Delta$ acts through a cyclic group: $G$ is commutative after all. When $C(G)$ is larger, the exponent sum forces every $b_\delta$ to commute with a periodic braid that is not central. The problem moves into its centraliser, an annular braid group on $d \le n/2$ strands inside $B_{d+1}$ \cite{gonzalez-meneses-wiest2004}.
-  \item \emph{Reducible image.} The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them with two strands or more, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. The braids $b_\delta$ are determined up to $C(G)$, so $\Delta$ acts on the blocks of these tubes that $C(G)$ exchanges. It acts trivially, and every $b_\delta$ can be chosen to fix any one of these tubes. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
+  \item (a) A non-trivial $A_5$-equivariant homomorphism $K \to B_n$ exists if and only if $n \ge 10$.
+  \item (b) An $A_5$-equivariant homomorphism $K \to B_n$ with non-commutative image exists if and only if $n \ge 30$.
 \end{itemize}
 
-\textbf{Why (b) is expected.} The same three cases, with induction on $n$. Suppose $G$ is not commutative and $n \le 29$.
+\textbf{The three facts are known.} For (T) and (Z) see \cite{garside1969,dehornoy2015}. Fact (R) collects what the theory of Nielsen and Thurston says about subgroups \cite{ivanov1992,birman-lubotzky-mccarthy1983}.
 
 \begin{itemize}
-  \item \emph{Finite image, or a pseudo-Anosov in the image.} As in (a), the image is commutative or the $b_\delta$ commute with a periodic braid that is not central. Such a braid moves the problem to at most $n/2 + 1$ strands, fewer than $n$.
-  \item \emph{Reducible image.} The braid of the outermost tubes is again equivariant. By the first two cases its image is commutative of rank at most two. It is then trivial, because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice an irreducible representation of dimension four. So $K$ keeps every tube. The braids $b_\delta$ are determined up to $C(G)$, so $\Delta$ permutes the blocks of tubes that $C(G)$ exchanges, and it does so through $A_5$. An orbit of $s$ blocks, with $k$ strands in each tube, has $sk \le 29$, and $A_5$ has no subgroup of index $2$, $3$ or $4$. So either $s = 1$, and induction applies, or $k \le 2$, where $B_k$ is commutative, or $s = 5$ and $k \le 5$, or $s = 6$ and $k \le 4$.
-  \item \emph{Five blocks.} The subgroup of $\Delta$ that keeps one block is the group of a torus with one cone point of order two, $\langle s, g, c \mid [s,g]\,c =\allowbreak{} c^2 =\allowbreak{} 1\rangle$. The cone element $c$ is a commutator, so its exponent sum is $0$. In $B_k$ modulo its centre an element of finite order with exponent sum $0$ is trivial. So $c$ acts trivially, and $s$ and $g$ commute modulo the centre. Commutators in the image are then central with exponent sum $0$, hence trivial, and the image is commutative.
-  \item \emph{Six blocks.} The subgroup is the group of a sphere with cone points $2, 2, 5, 5$. For $k \le 4$ the group $B_k$ modulo its centre has no element of order five, so the image modulo the centre has at most two elements, and the component of $G$ in $B_k$ is commutative.
+  \item \emph{$G$ finite modulo the centre.} By (T) and (Z) the exponent sum is injective on $G$, so $G$ embeds in $\mathbb{Z}$.
+  \item \emph{$G$ irreducible and not finite modulo the centre.} Then $G$ contains a pseudo-Anosov braid. If $G$ is commutative, it lies in the centraliser of that braid, which is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}. If $G$ is not commutative and its centraliser is not central, the centraliser is generated by a periodic braid, and the exponent sum shows that $N(G)$ commutes with it. The centraliser of a periodic braid that is not central is an annular braid group on $d \le n/2$ strands, inside $B_{d+1}$ \cite{gonzalez-meneses-wiest2004}. This embedding is $\pi$, with $m = d + 1$, and there are no tubes.
+  \item \emph{$G$ reducible and not finite modulo the centre.} Its canonical reduction system is not empty and is invariant under $N(G)$ \cite{birman-gebhardt-gonzalez-meneses2007}. The tubes are bounded by the outermost curves, and $\pi$ replaces each of them by one strand. The braid inside a tube is found by forgetting all other strands.
 \end{itemize}
 
-The last two items assume that the image in $B_k$ has only the centre as its centraliser. If the centraliser is larger, the problem moves to fewer strands as before. If the tube itself splits into smaller tubes, the same argument runs once more, with the infinite dihedral group in place of $B_k$ when two tubes of two strands are exchanged. The group theory of the last two items is in Lean.
+In Lean the three facts are hypotheses, and everything else is proved.
+\end{proposition}
 
-The braid-group facts in this argument are taken from the literature, and the argument as a whole is not in Lean. That is why the statement is called a conjecture here.
-\end{conjecture}
+\begin{proof}[{Proof of the bounds of ten and thirty strands}]
+  \label{prf:bring-equivariant-braid-labellings}
+  \blockannot[drafted]{prf:bring-equivariant-braid-labellings}{}{meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings-proof.md}
+  \uses{prop:bring-equivariant-braid-labellings, prop:bring-braid-labellings-tubes}
+The labellings for $n \ge 10$ and for $n \ge 30$ are those of the \hyperref[prop:bring-braid-labellings-tubes]{proposition on tubes}. It remains to show that there are none below. Let $f$ be equivariant, $G = f(K)$, and $C(G)$ its centraliser. Each $b_\delta$ normalises $G$ and is determined up to $C(G)$. Write $e : B_n \to \mathbb{Z}$ for the exponent sum. It is injective on the centre by (Z), and on all of $B_n$ for $n \le 2$.
+
+\textbf{Two tools.} First, \emph{an element $b$ with a central power and with $e(b) = e(z)$ for a central $z$ equals $z$}: a power of $bz^{-1}$ is central of exponent sum $0$, so it is $1$, and (T) applies. Second, \emph{an equivariant $f$ whose image embeds in $\mathbb{Z}^2$ is trivial}. Conjugation makes $\Delta$ act on the rational span of the image, of dimension at most two. The generators $y$ and $xy$ of order five act with order dividing five. The fifth cyclotomic polynomial has degree four and is irreducible over $\mathbb{Q}$, so they act trivially, and since they generate $\Delta$, the map $f$ is invariant. The transfer extends a multiple of it to $\Delta$, which has only the trivial homomorphism to $\mathbb{Z}$.
+
+\textbf{Part (b), by induction on $n \le 29$.} We show that $G$ is commutative. For $n \le 2$ the group $B_n$ is commutative. For $n \ge 3$ use (R).
+
+\emph{$G$ embeds in $\mathbb{Z}^2$.} Then it is commutative.
+
+\emph{$C(G)$ is central.} Then $\delta \mapsto b_\delta$ is a homomorphism $\Delta \to B_n / Z(B_n)$. In the abelianisation of $\Delta$ the element $x = (xy)\,y^{-1}$ has order dividing two and dividing five, so it is trivial. So $b_x$ has the exponent sum of a central element, and by the first tool it is central. The image of $\Delta$ is now generated by $b_y$ and is cyclic. So commutators in $G$ are central of exponent sum $0$, hence trivial.
+
+\emph{$G$ reduces to tubes.} The map $\pi \circ f$ is equivariant on $m < n$ strands. By induction its image is commutative, so it embeds in $\mathbb{Z}^2$, and it is trivial by the second tool. So $K$ keeps every tube, and $f$ is determined by its components $f_t : K \to B_s$, one for each tube $t$ with $s$ strands. Let $H \le \Delta$ consist of the $\delta$ that some $b_\delta$ realises while keeping $t$. It contains $K$, and $f_t$ is equivariant for $H$. Different cosets of $H$ move $t$ to different tubes, so
+$[\Delta : H] \cdot s \le n \le 29.$
+If $s \le 2$, then $B_s$ is commutative. If $s \ge 3$, the index is at most nine. It divides $\vert A_5\vert  = 60$, and it is not $2$, $3$ or $4$: elements of order five act trivially on fewer than five points, and they generate $\Delta$. So it is $1$, $5$ or $6$. For index one $f_t$ is equivariant for $\Delta$ on $s < n$ strands, and induction applies.
+
+\emph{Index five, $s \le 5$.} On the five cosets $y$ acts as a five-cycle and $x$ as a double transposition; $x$ does not act trivially, because $y$ is a product of conjugates of $x$ up to an element of $K$. Up to conjugation $H$ fixes the first of the cosets $H, yH, \dots, y^4H$, and reading off the action on them gives generators
+$a =\allowbreak{} y^{-4} x y^2, \quad b =\allowbreak{} y^{-1} x y^3, \quad c =\allowbreak{} x, \qquad a b a^{-1} b^{-1} c =\allowbreak{} c^2 =\allowbreak{} 1.$
+These are the relations of a torus with one cone point of order two.
+
+\emph{Index six, $s \le 4$.} Here $y$ fixes one coset and permutes the other five in a cycle, and $x$ has three possible forms. In each of them $H$ has, up to conjugation, generators with $a^2 = c^5 = d^5 = abcd = 1$, relations of a sphere with cone points of orders $2, 2, 5, 5$.
+
+\textbf{At most five strands.} In the last two cases we show by induction on $s$ that an $H$-equivariant $f_t$ has commutative image $G'$. Use (R) again.
+
+\begin{itemize}
+  \item If $C(G')$ is central, $H$ maps to $B_s / Z(B_s)$. For index five, $c$ is a commutator, so its exponent sum is $0$ and it goes to $1$ by the first tool; then $a$ and $b$ commute there. For index six, $B_3$ and $B_4$ modulo the centre have no element of order five, since the full twist has exponent sum $6$ or $12$, prime to five. So $c$ and $d$ go to $1$, and the image has at most two elements. In both cases commutators in $G'$ are central of exponent sum $0$, hence trivial.
+  \item If $G'$ reduces to tubes and every element of $N(G')$ keeps every tube, then $\pi \circ f_t$ and the components in the tubes are $H$-equivariant on fewer strands. They have commutative image by induction, so a commutator of $G'$ has trivial outer and inner braids and is $1$.
+  \item Otherwise two tubes are exchanged. Since $s \le 5$, they have two strands each and there is no other tube. On the braids in $N(G')$ that keep the tubes, let $u$ and $v$ be the exponent sums inside them. Fix a braid $g$ in $N(G')$ that exchanges the tubes; conjugation by $g$ exchanges $u$ and $v$. Let $p$ send a braid $b$ that keeps the tubes to the rotation by $(u - v)(b)$, and a braid $b$ that exchanges them to a reflection, labelled by $(v - u)(b g^{-1})$. This is a homomorphism to the infinite dihedral group $D_\infty$. The sum $u + v$ does not change under conjugation, so it vanishes on commutators. If $p(G')$ is commutative, then $u - v$ vanishes on commutators of $G'$ as well, both inner braids of a commutator are trivial. So is its image under $\pi$, by induction as in the previous item, and $G'$ is commutative. If it is not, only $1$ commutes with $p(G')$ in $D_\infty$, and $H$ maps to $D_\infty$. But there the element $c$ of index five goes to $1$, and so do the elements $c, d$ of order five for index six. So the image of $H$ is commutative, a contradiction.
+\end{itemize}
+
+\textbf{Part (a), by induction on $n \le 9$.} By part (b) $G$ is commutative. The composite $e \circ f$ is invariant under $\Delta$, so by the transfer it is trivial. For $n \le 2$ this gives $f = 1$. If $G$ embeds in $\mathbb{Z}^2$, the second tool applies. If $C(G)$ is central, then $G$ is central, and $e \circ f = 1$ gives $f = 1$. If $G$ reduces to tubes, $\pi \circ f$ is trivial as before, and $[\Delta : H] \cdot s \le 9$ with $s \ge 2$ gives $[\Delta : H] \le 4$, so $H = \Delta$. By induction every component is trivial, and $f = 1$.
+\end{proof}
 
 \begin{proposition}[{The harmonics of Bring's surface by S5 type, exhaustively}]
   \label{prop:bring-harmonic-types}
@@ -12259,6 +12483,71 @@ The unbranched torus ($h = 1$, no branching). For an unbranched voltage hypermap
 The Euclidean patterns ($h = 0$). Over a planar base, going around the branch cycles in order gives a list of elements of $S_5$ with product $1$ that generates $S_5$, read directly off the hypermap. Each Euclidean pattern forces a law that $S_5$ breaks. In a $(2,2,2,2)$ group all squares commute, which fails for two $3$-cycles. In a $(2,4,4)$ group every square lies in a subgroup generated by four involutions with product $1$, so by the $(2,2,2,2)$ law all fourth powers commute, which fails for two $3$-cycles. In a $(2,3,6)$ group every cube lies in such a subgroup, so all sixth powers commute, which fails for two $5$-cycles. The pattern $(3,3,3)$ is excluded by parity: three $3$-cycles are even and cannot generate $S_5$.
 
 Every case with $g \le 3$ is impossible, so $g \ge 4$.
+\end{proof}
+
+\begin{proposition}[{Surfaces with icosahedral symmetry}]
+  \label{prop:surfaces-with-icosahedral-symmetry}
+  \blockannot[drafted]{prop:surfaces-with-icosahedral-symmetry}{QOU.BringsSurface.A5LeastHyperbolicChi.chi_le_neg_six_of_A5_map}{meqou-geometry-and-mass/brings-surface/surfaces-with-icosahedral-symmetry.md}
+  \uses{prop:hurwitz-bound-combinatorial-surface, prop:s5-free-hypermap-least-genus-four, thm:hurwitz-dart-walk-and-chevalley-weil-a5}
+The icosahedral group $A_5$ acts on the sphere. This page asks for the next surface on which it can act. The answer is genus $4$, the genus of Bring's surface, and the full group $S_5$ is not needed for it. (Genus $1$ is excluded by a classical remark: the automorphism group of an elliptic curve, translations included, is solvable, so every finite group that acts on it is solvable, and $A_5$ is not.)
+
+\emph{Notation.} A \emph{map} is a connected orientable combinatorial surface as on \hyperref[prop:hurwitz-bound-combinatorial-surface]{the page of the Hurwitz bound}: a finite set of darts with a permutation $\sigma$ and a fixed-point-free involution $\alpha$. Its Euler characteristic is $\chi = V - E + F = 2 - 2g$. We say that a group acts on the map \emph{with branching at vertices only} if it acts on the darts, commutes with $\sigma$ and $\alpha$, the stabiliser of each vertex is cyclic, and no element other than $1$ maps an edge or a face to itself. Every faithful action of a finite group on a compact Riemann surface by biholomorphic maps has this form for a suitable triangulation. That is a classical fact which we do not prove.
+
+\begin{enumerate}
+  \item \emph{Let $A_5$ act on a map with branching at vertices only, and let $\chi < 0$. Then $\chi \le -6$, that is $g \ge 4$.}
+  \item \emph{Let $g, h \ge 0$ and $m_1, \dots, m_k \in \{2, 3, 5\}$ with}
+\end{enumerate}
+\[
+  2g - 2 = 60\,(2h - 2) + \sum_{i=1}^{k} \Bigl(60 - \frac{60}{m_i}\Bigr) , \qquad 2 \le g \le 8 .
+\]
+\emph{Then $g$ is $4$, $5$ or $6$. All three occur: $A_5$ acts faithfully on a compact Riemann surface of genus $4$, $5$ and $6$ with $h = 0$ and the branching orders}
+\[
+  (2, 5, 5) , \qquad (3, 3, 5) , \qquad (2, 2, 2, 3) .
+\]
+
+\begin{enumerate}
+  \item \emph{Let $A_5$ act faithfully by biholomorphic maps on a compact Riemann surface $X$ of genus $g \ge 2$, and let $g$ be the dimension of an irreducible complex representation of $A_5$. This is so if $H^1(X, \mathbb{C}) \cong W \oplus W$ with $W$ irreducible. Then $g$ is $4$ or $5$. If $S_5$ acts faithfully by biholomorphic maps on $X$ as well, then $g = 4$.}
+  \item \emph{For the surfaces of genus $4$ and $5$ in item 2, $H^1(X, \mathbb{C}) \cong W \oplus W$, where $W$ is the irreducible representation of dimension $4$ and $5$. So the condition on $H^1$ alone does not decide between the two.} The case of genus $4$ is also on \hyperref[thm:hurwitz-dart-walk-and-chevalley-weil-a5]{the page of the Chevalley–Weil count}, which gets it from the formula of Chevalley and Weil \cite{chevalley-weil1934}.
+\end{enumerate}
+
+Item 1 is sharp, by item 2. It says less than \hyperref[prop:s5-free-hypermap-least-genus-four]{the bound for $S_5$} about small surfaces, because $A_5$ acts on the sphere and $S_5$ does not. It says more about surfaces of negative Euler characteristic, because the smaller group is enough, but it needs the stronger assumption that the branching is at vertices only.
+
+\textbf{Earlier work.} The tool is the Riemann–Hurwitz formula \cite{farkas-kra1992}, and the facts are classical. The finite groups that act in genus $2$ and $3$ are listed by Broughton \cite{broughton1991}, and $A_5$ is not in the list. For genus $4$ see Kimura \cite{kimura2003}.
+\end{proposition}
+
+\begin{proof}[{Proof: Surfaces with icosahedral symmetry}]
+  \label{prf:surfaces-with-icosahedral-symmetry}
+  \blockannot[drafted]{prf:surfaces-with-icosahedral-symmetry}{QOU.BringsSurface.A5LeastHyperbolicChi.chi_le_neg_six_of_A5_map}{meqou-geometry-and-mass/brings-surface/surfaces-with-icosahedral-symmetry-proof.md}
+  \uses{prop:surfaces-with-icosahedral-symmetry}
+\textbf{Item 1.} The quotient of the map by $A_5$ is again a connected map, because no edge is mapped to itself. Let $h$ be its genus. The faces and edges lie in orbits of length $60$. The orbit of a vertex whose stabiliser has order $m$ has length $60/m$. The stabiliser is cyclic, so $m$ is the order of an element of $A_5$, and $m \in \{1, 2, 3, 5\}$. We count the cells of the map and of the quotient and get the formula of item 2, where the $m_i$ are the orders $m > 1$ for the vertices of the quotient. So the claim follows from item 2: the values $g = 2, 3$ do not occur.
+
+\textbf{Item 2, the arithmetic.} Let $a$, $b$, $c$ be the numbers of the $m_i$ that are $2$, $3$ and $5$. We divide by $2$:
+\[
+  g - 1 = 60\,(h - 1) + 15 a + 20 b + 24 c .
+\]
+The left side is at most $7$. If $h \ge 2$, the right side is at least $60$. If $h = 1$, then it is $0$ or at least $15$, and $g - 1$ is from $1$ to $7$. So $h = 0$, and we look for the numbers $15a + 20b + 24c$ from $61$ to $67$. For $c = 0$ the number is divisible by $5$, and it is $65 = 15 \cdot 3 + 20$. For $c = 1$ the remaining $15a + 20b$ is from $37$ to $43$, and it is $40 = 20 \cdot 2$. For $c = 2$ it is from $13$ to $19$, and it is $15$. For $c \ge 3$ the number is at least $72$. So $g - 1$ is $5$, $4$ or $3$, with the branching orders in the statement.
+
+\textbf{Item 2, existence.} By Riemann's existence theorem it is enough to find elements of $A_5$ with these orders that generate $A_5$ and have the product $1$. With $(x y)(j) = x(y(j))$ we can take
+\[
+\begin{aligned}
+(2, 5, 5):&\quad (2\,3)(4\,5) ,\; (1\,2\,4\,3\,5) ,\; (1\,5\,2\,4\,3) \\
+(3, 3, 5):&\quad (3\,4\,5) ,\; (1\,2\,3) ,\; (1\,3\,5\,4\,2) \\
+(2, 2, 2, 3):&\quad (2\,3)(4\,5) ,\; (2\,4)(3\,5) ,\; (1\,2)(3\,4) ,\; (1\,2\,5) .
+\end{aligned}
+\]
+Let $x, y, z, \dots$ be the elements of a row. In each case they generate a group with elements of order $2$, $3$ and $5$. The order that is not in the row comes from $x y^2 = (1\,5\,3)$ in the first case, from $x z y^{-1} = (1\,3)(2\,4)$ in the second, and from $x z = (1\,3\,5\,4\,2)$ in the third. So the order of the group is divisible by $30$. As $A_5$ is simple, it has no subgroup of order $30$, so the group is $A_5$.
+
+\textbf{Item 3.} The irreducible representations of $A_5$ have the dimensions $1, 3, 3, 4, 5$. By item 2, $g \ne 3$. So $g$ is $4$ or $5$. Let $S_5$ act on a surface of genus $5$. Every cyclic subgroup of $S_5$ has an order $m \le 6$, and the formula for a group of order $120$ is
+\[
+  4 = 120\,(h - 1) + 30 a + 40 b + 45 c + 48 d + 50 e ,
+\]
+where $a, \dots, e$ are now the numbers of the branching orders $2, \dots, 6$. So $h = 0$, and $30a + 40b + 45c + 48d + 50e = 124$. Modulo $5$ this gives $3d \equiv 4$, so $d \equiv 3$, and $48 \cdot 3 = 144 > 124$. This is a contradiction, so $g = 4$.
+
+\textbf{Item 4.} By the Lefschetz formula the trace of an element $x \ne 1$ on $H^1(X, \mathbb{C})$ is $2$ minus the number of its fixed points. We count the fixed points from the orbits of the branch points. An orbit with stabiliser of order $m$ gives $2$ fixed points for an element of order $m$, if $m$ is $2$, $3$ or $5$: the cyclic subgroups of the same order are conjugate, and the normaliser of each has the order $4$, $6$ and $10$, so there are $4/2$, $6/3$ and $10/5$ fixed points. The traces on elements of order $1$, $2$, $3$ and $5$ are therefore
+\[
+  8, 0, 2, -2 \quad (g = 4) , \qquad 10, 2, -2, 0 \quad (g = 5) .
+\]
+These are twice the characters $4, 0, 1, -1$ and $5, 1, -1, 0$ of the irreducible representations of dimension $4$ and $5$.
 \end{proof}
 
 \begin{proposition}[{Genus four forces the signature (0; 2, 4, 5) and the Chevalley-Weil character}]
@@ -13441,7 +13730,7 @@ Bring's surface $\Sigma_4$ possesses an $S_5$ automorphism group. This $5$-fold 
 
 See \hyperref[tbl:fivefold-symmetry-table2-data]{Table 2}.
 
-\textbf{Reading.} The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) are the symmetries of odd prime order of Bring's surface, which is itself irreducible. Mediated by $T_{3,5}$, the strong force binds periodically, the weak force transforms aperiodically, and the electromagnetic force measures the interface.
+\textbf{Reading.} The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) are the symmetries of odd prime order of Bring's surface, which is itself irreducible. In this reading the strong force binds periodically, the weak force, whose vertex is read as $T_{3,5}$, transforms aperiodically, and the electromagnetic force measures the interface.
 \end{remark}
 
 \begin{table}[htbp]
@@ -16902,6 +17191,114 @@ Why only an inequality: orthogonality of the splitting with respect to the Frobe
 
 \emph{Every module.} By complete reducibility $V$ is a sum of simple modules, and each of them is the image of an idempotent $y$ in the group algebra of a symmetric group acting on a tensor power of $\mathbb{C}^2$: a symmetriser, or the antisymmetriser of two factors for the trivial module. For large $r$ all these powers are summands of $M$. The monodromy inside one cluster generates this group algebra, and $U$ takes it to Jimbo's matrices. Hence $U$ takes $y$, placed at any point, to a conjugate $y'$ of $y$ at the same point, and $y'$ is a polynomial in Jimbo's matrices. These commute with $\mathcal{U}_q(\mathfrak{sl}_2)$, so the image of $y'$ is a submodule of $M$. The sum of these images is $V_q$, and it has the weights of $V$, because the conjugation preserves weights. A map of $\mathfrak{g}$-modules intertwines the connections, and a map of $\mathcal{U}_q(\mathfrak{sl}_2)$-modules intertwines the $R$-matrices. So the restrictions of $U$ to $V^{\otimes n}$, for all choices of a simple summand at each point, add up to an invertible map $V^{\otimes n} \to V_q^{\otimes n}$ that takes the monodromy to the $R$-matrix representation. $\square$
 \end{proposition}
+
+\begin{proposition}[{The Knizhnik–Zamolodchikov monodromy of the orthogonal and symplectic vector representations}]
+  \label{prop:kz-monodromy-orthogonal-symplectic}
+  \blockannot[drafted]{prop:kz-monodromy-orthogonal-symplectic}{QOU.Mass.KohnoThm128.kohnoSo}{meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic.md}
+  \uses{prop:drinfeld-kohno-theorem, meqou-foundations:prop:orthogonal-symplectic-bmw-kernel, meqou-foundations:prop:birman-murakami-wenzl-relations-on-a-self-dual-strand}
+\hyperref[prop:drinfeld-kohno-theorem]{The theorem of Kohno and Drinfeld} compares the monodromy of the Knizhnik–Zamolodchikov connection with the $R$-matrices of a quantum group. That page is about $\mathfrak{sl}_2$. Here we take the vector representation $V = \mathbb{C}^N$ of $\mathfrak{so}(N)$ and of $\mathfrak{sp}(N)$, with $N$ even in the second case. The parameter of the connection is near $0$.
+
+\emph{The connection.} Put $i' = N + 1 - i$ and let $v_1, \dots, v_N$ be the basis of $V$. Let $\mathfrak{g}$ be the Lie algebra of the form on $V$ with $(v_i, v_{i'}) = 1$ for all $i$, or of the form with $(v_i, v_{i'}) = 1 = -(v_{i'}, v_i)$ for $i < i'$, and all other values $0$. The first is $\mathfrak{so}(N)$ and the second $\mathfrak{sp}(N)$. Put $\varepsilon = 1$ for $\mathfrak{so}(N)$ and $\varepsilon = -1$ for $\mathfrak{sp}(N)$. Let $X_c$ be a basis of $\mathfrak{g}$ and $Y_c$ the dual basis for the form $\operatorname{tr}_V(XY)$. Let $n \ge 2$ and $\lambda \in \mathbb{C}$, and let $\Omega_{\alpha\beta}$ be $\sum_c X_c \otimes Y_c$ on the factors $\alpha$ and $\beta$ of $V^{\otimes n}$. As on the page for $\mathfrak{sl}_2$, the form
+\[
+  \omega = \lambda \sum_{\alpha < \beta} \Omega_{\alpha\beta}\; d\log(z_\alpha - z_\beta)
+\]
+defines a flat connection $d - \omega$, and its monodromy is a representation $\theta_\lambda$ of the braid group $B_n$ on $V^{\otimes n}$.
+
+\emph{The R-matrix.} Let $T(q)$ be the R-matrix of $\mathfrak{so}(N)$ or $\mathfrak{sp}(N)$ on $V \otimes V$, written out on the page of the kernel theorem with $q = s^2$. It depends on the choice of $s$, which we fix below. Let $T_j(q)$ be $T(q)$ on the factors $j$, $j + 1$. It commutes with the quantum group, by the same page.
+
+\emph{Put $s = e^{\pi i \lambda / 4}$, so that $q = e^{\pi i \lambda / 2}$.} (For $\mathfrak{sp}(2) = \mathfrak{sl}_2$ the tensor $\Omega$ is the one of the page for $\mathfrak{sl}_2$, and the $q$ there is $q^2$ here.)
+
+\begin{enumerate}
+  \item \emph{There are a number $\rho > 0$ and an analytic function $U$ on the disc $\lvert\lambda\rvert < \rho$ with values in the invertible operators on $V^{\otimes n}$, such that}
+\end{enumerate}
+\[
+  T_j(q)\; U(\lambda) = U(\lambda)\; \theta_\lambda(\sigma_j) \qquad \text{for } 1 \le j \le n - 1 .
+\]
+\emph{No scalar factor is needed.}
+
+\begin{enumerate}
+  \item \emph{Let $N \ge 1$, $z = q - q^{-1}$ and $r =\allowbreak{} \varepsilon\, q^{\varepsilon - N}$. For all $\lambda \ne 0$ in a neighbourhood of $0$ the operators}
+\end{enumerate}
+\[
+  t_j = \theta_\lambda(\sigma_j) , \qquad e_j = (z r)^{-1} \bigl( 1 + z\,t_j - t_j^2 \bigr)
+\]
+\emph{satisfy the relations of Birman, Murakami and Wenzl with the parameters $z$, $r$ and $\delta = 1 + (r^{-1} - r)/z$.}
+
+The neighbourhood depends on $N$ and $n$, and we give no bound for it. The proof does not use a list of the irreducible representations of the algebra, and it does not use that the algebra is semisimple for generic parameters.
+
+\emph{Example.} Let $n = 2$. Then $\theta_\lambda(\sigma_1) =\allowbreak{} P\, e^{\pi i \lambda \Omega}$, where $P$ exchanges the factors. It has the eigenvalues $q$ and $-q^{-1}$ on the symmetric and the antisymmetric tensors that the form sends to $0$, and $r$ on the invariant vector. These are the eigenvalues of $T(q)$. For $\mathfrak{so}(3)$ they are $q$, $-q^{-1}$ and $q^{-2}$, with multiplicities $5$, $3$ and $1$.
+
+\textbf{Earlier work.} The theorem is Kohno's \cite{kohno1987}, who states it for the vector representations of the classical Lie algebras. Drinfeld proved the general theorem for deformations of a Lie algebra, where $\lambda$ is a formal parameter \cite{drinfeld1990}. That the R-matrices give representations of the algebra of Birman, Murakami and Wenzl is due to Turaev \cite{turaev1988} and Wenzl \cite{wenzl1990}. We do not know a reference for the proof below, in which the two sides are compared through their kernels. Item 1 is checked in Lean, and item 2 for $n \ge 3$. For $n = 2$ item 2 is equation (1) of the proof.
+\end{proposition}
+
+\begin{proof}[{Proof: The Knizhnik–Zamolodchikov monodromy of the orthogonal and symplectic vector representations}]
+  \label{prf:kz-monodromy-orthogonal-symplectic}
+  \blockannot[drafted]{prf:kz-monodromy-orthogonal-symplectic}{QOU.Mass.KohnoThm128.kohnoSo}{meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic-proof.md}
+  \uses{prop:kz-monodromy-orthogonal-symplectic, meqou-foundations:prop:orthogonal-symplectic-bmw-kernel, meqou-foundations:prop:birman-murakami-wenzl-relations-on-a-self-dual-strand}
+For $N = 0$ there is nothing to show, so let $N \ge 1$. We write $P_{\alpha\beta}$ for the exchange of two factors and $E_{\alpha\beta}$ for the operator $E$ of the page of the kernel theorem at $s = 1$. Let $K_{\alpha\beta} =\allowbreak{} \varepsilon\,E_{\alpha\beta}$. Then $K^2 = N K$ and $P K = K P = \varepsilon K$ on two factors. Let $\mathcal{B}_n$ be the algebra generated by all $P_{\alpha\beta}$ and $K_{\alpha\beta}$ on $V^{\otimes n}$. It is the image of the Brauer algebra.
+
+\textbf{The residues.} For the trace form we have $\Omega = \tfrac12 (P - K)$. Indeed, $\tfrac12(P - K)$ is the element of $\mathfrak{g} \otimes \mathfrak{g}$ that corresponds to the projection of $\operatorname{End}(V)$ to $\mathfrak{g}$ along its orthogonal complement. So all residues are in $\mathcal{B}_n$. The monodromy is a convergent series in products of them, followed by an exchange of factors. Hence $\theta_\lambda(\sigma_j) \in \mathcal{B}_n$ for all $\lambda$, it is analytic in $\lambda$, and $\theta_0(\sigma_j) = P_{j,j+1}$.
+
+\textbf{Collisions.} Let some of the points come close to each other, in separate clusters. If the differences of the eigenvalues of the residues of the clusters are not non-zero integers, then the solutions have a normal form there, and the braids inside one cluster act, up to one common conjugation, by the monodromy of the points of this cluster alone. The residues have the factor $\lambda$. So the condition holds for all $\lambda$ near $0$.
+
+\textbf{One generator.} Let the points $j$ and $j + 1$ collide. We get $\theta_\lambda(\sigma_j) =\allowbreak{} g\,P_{j,j+1}\, e^{\pi i \lambda \Omega_{j,j+1}}\, g^{-1}$ with an invertible $g \in \mathcal{B}_n$ that is analytic in $\lambda$ near $0$, with $g = 1$ at $\lambda = 0$. The operators $P$ and $K$ commute. On the image of $K$ we have $\Omega = \tfrac12(\varepsilon - N)$ and $P = \varepsilon$, and on its complement $\Omega = \tfrac12 P$. So $P e^{\pi i \lambda \Omega}$ is $r = \varepsilon q^{\varepsilon - N}$ on the image of $K$, and it is $q$ or $-q^{-1}$ on the complement. We put this in the formula for $e_j$, and get
+\[
+  e_j = g\,\bigl( \delta\,N^{-1} K_{j,j+1} \bigr)\, g^{-1} , \qquad t_j e_j = e_j t_j = r\,e_j , \qquad e_j^2 = \delta\,e_j . \tag{1}
+\]
+For $\lambda \to 0$ we have $z \to 0$, $r \to \varepsilon$, $\delta \to \varepsilon N$ and $e_j \to\allowbreak{} \varepsilon K_{j,j+1} =\allowbreak{} E_{j,j+1}$. So $e_j$ is analytic at $\lambda = 0$, if we give it this value there.
+
+\textbf{Two neighbours on three strands.} Let $n = 3$. For every $x \in \mathcal{B}_3$ the operator $K_{12}\,x\,K_{12}$ is a multiple of $K_{12}$, because closing two of three strands leaves a scalar on one strand. By (1), and because $g$ and $t_2$, $e_2$ are in $\mathcal{B}_3$, there are numbers $c$ and $c'$ with
+\[
+  e_1 t_2 e_1 = c\,e_1 , \qquad e_1 e_2 e_1 = c'\,e_1 .
+\]
+We show that $c = r^{-1}$ and $c' = 1$ for $\lambda \neq 0$ near $0$. From the definition of $e_i$ and (1) we get $t_i^{-1} = t_i - z + z e_i$. The braid relation gives $e_2 =\allowbreak{} (t_1 t_2)\, e_1\, (t_1 t_2)^{-1}$. Let $b = c - z\delta + z c'$, so that $e_1 t_2^{-1} e_1 = b\,e_1$. We put the formula for $e_2$ into $e_1 e_2 e_1$, and find
+\[
+  c' = c\,b . \tag{2}
+\]
+Now we compute $e_1\, t_2 t_1^{-1} t_2\, e_1$ in two ways. We use $e_1 t_2^2 e_1 = y\,e_1$ with $y = \delta + z c - z r c'$.
+
+\begin{itemize}
+  \item We put $t_1^{-1} = t_1 - z + z e_1$ and $t_2 t_1 t_2 = t_1 t_2 t_1$. The result is $(r^2 c - z y + z c^2)\, e_1$.
+  \item We put $t_2 = t_2^{-1} + z - z e_2$ for the second $t_2$. Here $t_1^{-1} t_2^{-1} e_1 =\allowbreak{} e_2\, t_1^{-1} t_2^{-1}$, $\,t_2 e_2 = r e_2$ and $t_1^{-1} e_2 e_1 =\allowbreak{} r^{-1} b\; t_2 e_1$. With $e_1 e_2\, t_1^{-1} t_2^{-1} =\allowbreak{} e_1\, t_1^{-1} t_2^{-1} e_1 =\allowbreak{} r^{-1} b\, e_1$ the result is $(b +\allowbreak{} z r^{-1} c -\allowbreak{} z r^{-1} b\, y)\, e_1$.
+\end{itemize}
+
+The two results are equal. We eliminate $c'$ with (2), which is possible because $1 - c z \neq 0$ near $0$, and use $z \delta = z + r^{-1} - r$. What is left is
+\[
+  \frac{z^2}{r^2 (1 - c z)^2}\; (c\,r - 1)\,(r\,\delta - c)\,\bigl( \delta + 2 c r + c z + c r z^2 - c^2 r z \bigr) = 0 . \tag{3}
+\]
+For $\lambda \to 0$ the number $c$ tends to the one with $E_{12} P_{23} E_{12} = c\,E_{12}$, which is $\varepsilon$. The second factor tends to $N - \varepsilon$ and the third to $\varepsilon N + 2$. So if $N \neq \varepsilon$ and $N \ne -2\varepsilon$, we have $c = r^{-1}$ near $0$. Then (2) is $c'\,(1 -\allowbreak{} z r^{-1}) =\allowbreak{} r^{-1} (r^{-1} -\allowbreak{} z \delta) =\allowbreak{} 1 -\allowbreak{} z r^{-1}$, so $c' = 1$.
+
+Two cases are left. For $\mathfrak{so}(1)$ all operators are $1$. For $\mathfrak{sp}(2) = \mathfrak{sl}_2$ we have $K = 1 - P$, and $t_i$ has only the eigenvalues $q$ and $r = -q^{-3}$. So $t_i = q + q^{-1} e_i$ with $\delta = -q^2 - q^{-2}$, and the braid relation becomes $e_1 e_2 e_1 -\allowbreak{} e_1 =\allowbreak{} e_2 e_1 e_2 -\allowbreak{} e_2$. The left side is $(c' - 1)\, e_1$ and the right side is a multiple of $e_2$. Near $\lambda = 0$ the operators $e_1$ and $e_2$ are linearly independent, as $K_{12}$ and $K_{23}$ are. So $c' = 1$, and $c =\allowbreak{} q \delta +\allowbreak{} q^{-1} =\allowbreak{} -q^3 =\allowbreak{} r^{-1}$.
+
+\textbf{Item 2.} The other relations for two neighbours follow. For example,
+\[
+  e_2 e_1 = t_1 t_2\, e_1\, t_2^{-1} t_1^{-1} e_1 = r^{-1}\, t_1 t_2\,( e_1 t_2^{-1} e_1 ) = r^{-1} b\; t_1 t_2 e_1 = t_1 t_2 e_1 ,
+\]
+because $b = c'/c = r$. The relations with $1$ and $2$ exchanged hold by the same argument, with the points $2$ and $3$ colliding first. Now let $n$ be arbitrary. We let the points $j$, $j+1$, $j+2$ collide. Then $t_j$ and $t_{j+1}$ are conjugate, by one operator, to $t_1$ and $t_2$ for three strands on these three factors. So the relations for neighbours hold on $n$ strands. Generators that are not neighbours commute by the braid relations. This proves item 2.
+
+\textbf{The kernel.} Let $F$ be the free algebra on the letters $\mathsf{t}_j$, $\mathsf{e}_j$ with $1 \le j \le n - 1$. For $\lambda$ near $0$ we have two homomorphisms from $F$ to $\operatorname{End}(V^{\otimes n})$:
+
+\begin{itemize}
+  \item $\theta_\lambda$ sends the letters to $t_j$ and $e_j$, with $e_j = E_{j,j+1}$ at $\lambda = 0$;
+  \item $\rho_\lambda$ sends them to $T_j(q)$ and to the operators $E$ for this $s$.
+\end{itemize}
+
+Both are analytic in $\lambda$, and $\theta_0 = \rho_0$. The image of $\theta_0$ is $\mathcal{B}_n$, and $\theta_\lambda(F) \subseteq \mathcal{B}_n$ for all $\lambda$.
+
+\emph{For $\lambda \ne 0$ near $0$ on the imaginary axis, $\theta_\lambda(x) = 0$ implies $\rho_\lambda(x) = 0$.} On this axis $s$ and $q$ are real. We take $3n$ strands. By item 2 their monodromy is a representation $\theta'$ of the algebra of Birman, Murakami and Wenzl over $\mathbb{C}$. For $\lambda \to 0$ the product $e_1 e_3 \cdots e_{2n-1}$ tends to $E_{12} E_{34} \cdots E_{2n-1,2n} \ne 0$. So it is not $0$ near $0$, and $\theta'$ satisfies condition (1) of the kernel theorem. If $\theta_\lambda(x) = 0$, then $\theta'(x) = 0$, by a collision of the first $n$ points. By item 3 of the kernel theorem, with $\mathbb{R} \subset \mathbb{C}$, we get $\rho_\lambda(x) = 0$.
+
+\textbf{The conjugation.} The operators $P$ and $K$ are real symmetric matrices. So $\mathcal{B}_n$ is closed under adjoints, it is a semisimple algebra, and the form $\operatorname{tr}(xy)$ on it is non-degenerate. Let $w_1, \dots, w_m \in F$ be such that the $\theta_0(w_i)$ are a basis of $\mathcal{B}_n$. Near $\lambda = 0$ the $\theta_\lambda(w_i)$ are a basis of $\mathcal{B}_n$ too. So there are $w'_i(\lambda) \in F$, linear combinations of fixed elements with coefficients that are analytic in $\lambda$, such that $\operatorname{tr}\bigl( \theta_\lambda(w'_i)\, \theta_\lambda(w_j) \bigr) =\allowbreak{} [i =\allowbreak{} j]$. Put
+\[
+  U(\lambda) = \sum_{i} \rho_\lambda(w_i)\; \theta_\lambda(w'_i) .
+\]
+Let $x \in F$ and $\theta_\lambda(x w_j) =\allowbreak{} \sum_i a_{ij}\, \theta_\lambda(w_i)$. Then $a_{ij} =\allowbreak{} \operatorname{tr}\bigl( \theta_\lambda(w'_i x w_j) \bigr)$, and therefore $\theta_\lambda(w'_i x) =\allowbreak{} \sum_j a_{ij}\, \theta_\lambda(w'_j)$. If $\lambda \neq 0$ is near $0$ on the imaginary axis, the statement on the kernel gives $\rho_\lambda(x w_j) =\allowbreak{} \sum_i a_{ij}\, \rho_\lambda(w_i)$. Hence
+\[
+  \rho_\lambda(x)\, U(\lambda) = \sum_{i,j} a_{ij}\; \rho_\lambda(w_i)\, \theta_\lambda(w'_j) = U(\lambda)\, \theta_\lambda(x) . \tag{4}
+\]
+Both sides of (4) are analytic in $\lambda$ near $0$. They agree on the imaginary axis, so they agree in a disc around $0$. For $x = \mathsf{t}_j$ this is the equation of item 1. We can take one disc for all $j$.
+
+\emph{$U(\lambda)$ is invertible.} At $\lambda = 0$ it is $\sum_i b_i b'_i$ for dual bases $b_i$, $b'_i$ of $\mathcal{B}_n$. This element does not depend on the basis. On a simple factor of $\mathcal{B}_n$, the $d \times d$ matrices, which occur $h \geq 1$ times in $V^{\otimes n}$, we can take the matrix units $m_{ab}$ and get $\sum_{a,b} h^{-1}\, m_{ab}\, m_{ba} =\allowbreak{} (d/h) \cdot 1$. So $U(0)$ is invertible, and then $U(\lambda)$ is invertible near $0$.
+\end{proof}
 
 \phantomsection\label{rem:pentagon-pachner-moebius}\begin{proposition}[{Pentagon and orthogonality of the quantum $6j$ symbols}]
   \label{prop:quantum-six-j-identities}
@@ -21980,6 +22377,69 @@ and $i + j - 1$ is called the level of the cell.
 
 \emph{Staircase and small $n$.} For $n = T_k$ the diagram above is the staircase ($r = 0$), whose $d$ cells of level $d$ contribute $d^2$, and $\sum_{d \le k} d^2 = k(k+1)(2k+1)/6$. Finally $H_{\min}(2), \dots, H_{\min}(5) =\allowbreak{} 3, 5, 8, 11$, so $n^2 - H_{\min}(n) = 1, 4, 8, 14$. $\square$
 \end{proposition}
+
+\begin{proposition}[{The total hook length near the staircase}]
+  \label{prop:total-hook-length-near-the-staircase}
+  \blockannot[drafted]{prop:total-hook-length-near-the-staircase}{QOU.BraidKnot.HookSum.two_mul_sum_hookZ_sub_hminClosed_ge}{meqou-geometry-and-mass/mass-endomorphism/total-hook-length-near-the-staircase.md}
+  \uses{prop:binding-period-involution-statistic-hook-minimum}
+\hyperref[prop:binding-period-involution-statistic-hook-minimum]{The least total hook length} $H_{\min}(n)$ of a partition of $n$ is attained by a staircase, or a staircase with some cells added on its outer diagonal. This page bounds from below how much larger the total hook length is for other partitions. The excess is at least about half the square of the difference in the number of rows, or of columns.
+
+\emph{Notation.} For a partition $\lambda =\allowbreak{} (\lambda_1 \ge\allowbreak{} \lambda_2 \ge\allowbreak{} \dots)$ let $H(\lambda) =\allowbreak{} \sum_{c \in \lambda} h(c)$ be the sum of its hook lengths, and $\ell(\lambda)$ the number of its rows. Let $\delta_k = (k, k-1, \dots, 1)$ and $T_k = k(k+1)/2$.
+
+\begin{enumerate}
+  \item \emph{Let $\lambda$ be a partition of $n = T_k + r$ with $0 \le r \le k$. Then}
+\end{enumerate}
+\[
+  H(\lambda) \;\ge\; H_{\min}(n) + \tfrac{1}{2} \bigl( (\ell(\lambda) - k)^2 - r \bigr) .
+\]
+\emph{The same is true with the number of columns $\lambda_1$ in place of $\ell(\lambda)$.}
+
+\begin{enumerate}
+  \item \emph{Let $\lambda$ be a partition of $T_k$, and let $u_i = \lambda_i - (\delta_k)_i$, where missing rows count as $0$. Then}
+\end{enumerate}
+\[
+  H(\lambda) - H(\delta_k) \;=\; \tfrac{1}{2} \sum_{i \ge 1} u_i^2 \;+\; \sum_{i \ge k+2} (i - k - 1)\, \lambda_i .
+\]
+\emph{So $\delta_k$ is the only partition of $T_k$ with the least total hook length.}
+
+By item 1, a partition with the least total hook length has $(\ell(\lambda) - k)^2 \le r \le k$. So its number of rows differs from $k$ by at most $\sqrt{k}$.
+
+\emph{Example.} For $n = 6$, $k = 3$, the staircase $(3, 2, 1)$ has $H = 14$. For $(2, 2, 2)$ we have $u = (-1, 0, 1)$ and $H = 15$. For one row, $H = 21$. For one row, item 1 gives at least $16$ from the number of rows and $19$ from the number of columns, and item 2 gives $14 + \tfrac{1}{2}(9 + 4 + 1) = 21$.
+
+\textbf{Earlier work.} The formula $H(\lambda) =\allowbreak{} \sum_i (i -\allowbreak{} 1) \lambda_i +\allowbreak{} \sum_j (j -\allowbreak{} 1) \lambda'_j +\allowbreak{} n$, from which all this follows, is standard; see Macdonald \cite{macdonald1995}. We know no source for the two items, but they are elementary.
+\end{proposition}
+
+\begin{proof}[{Proof: The total hook length near the staircase}]
+  \label{prf:total-hook-length-near-the-staircase}
+  \blockannot[drafted]{prf:total-hook-length-near-the-staircase}{QOU.BraidKnot.HookSum.two_mul_sum_hookZ_sub_hminClosed_ge}{meqou-geometry-and-mass/mass-endomorphism/total-hook-length-near-the-staircase-proof.md}
+  \uses{prop:total-hook-length-near-the-staircase}
+\textbf{The sum over the rows.} The total hook length is the sum of $i + j - 1$ over the cells $(i, j)$, as on \hyperref[prop:binding-period-involution-statistic-hook-minimum]{the page of the minimum}. In row $i$ the sum of $j$ is $\lambda_i (\lambda_i + 1)/2$. So
+\[
+  2 H(\lambda) = \sum_{i} \lambda_i\, (\lambda_i + 2i - 1) .
+\]
+
+\textbf{Item 1.} We subtract $(2k +\allowbreak{} 1)\, n =\allowbreak{} (2k+\allowbreak{}1) \sum_i \lambda_i$. With $d_i = k + 1 - i$,
+\[
+  2 H(\lambda) - (2k + 1)\, n = \sum_{i=1}^{\ell} \bigl( (\lambda_i - d_i)^2 - d_i^2 \bigr) , \qquad \ell = \ell(\lambda) .
+\]
+Let $S = \sum_{j=1}^{k} j^2$.
+
+\emph{Let $\ell \ge k$.} The terms with $i \le k$ are at least $-d_i^2$, and their sum is at least $-S$. For $k < i \le \ell$ we have $d_i \le 0$ and $\lambda_i \ge 1$, so the term $\lambda_i^2 - 2 d_i \lambda_i$ is at least $1 - 2 d_i = 2(i - k) - 1$. These numbers are $1, 3, 5, \dots$, and their sum is $(\ell - k)^2$.
+
+\emph{Let $\ell < k$.} The sum is at least $-\sum_{i \le \ell} d_i^2 =\allowbreak{} -S +\allowbreak{} \sum_{j=1}^{k - \ell} j^2 \ge\allowbreak{} -S +\allowbreak{} (k -\allowbreak{} \ell)^2$.
+
+In both cases $2 H(\lambda) \ge\allowbreak{} (2k +\allowbreak{} 1)\, n -\allowbreak{} S +\allowbreak{} (\ell -\allowbreak{} k)^2$. Now $(2k + 1)\, T_k = 3 S$, so $(2k+1)\, n = 3S + (2k + 1) r$. By the page of the minimum, $H_{\min}(n) = S + r (k + 1)$, since there are $r$ cells of level $k + 1$. Hence
+\[
+  2 H(\lambda) - 2 H_{\min}(n) \ge (2k + 1) r - 2 r (k + 1) + (\ell - k)^2 = (\ell - k)^2 - r .
+\]
+The conjugate partition has the same total hook length, and its number of rows is $\lambda_1$. This gives the statement on columns.
+
+\textbf{Item 2.} Let $\delta = \delta_k$. Then
+\[
+  \lambda_i (\lambda_i + 2i - 1) - \delta_i (\delta_i + 2i - 1) = u_i\, (u_i + 2 \delta_i + 2i - 1) .
+\]
+For $i \le k + 1$ we have $\delta_i = k + 1 - i$, and the number $2 \delta_i + 2i - 1$ is $2k + 1$. For $i \ge k + 2$ we have $\delta_i = 0$ and $u_i = \lambda_i$, and it is $2i - 1 = (2k + 1) + 2(i - k - 1)$. As $\lambda$ and $\delta$ have the same size, $\sum_i u_i = 0$, and the part with $2k + 1$ drops out. We divide by $2$ and get the formula. Both sums on the right are at least $0$. If $H(\lambda) = H(\delta)$, then all $u_i$ are $0$.
+\end{proof}
 
 \begin{proposition}[{The content generating function $C_n(q) = \sum_\lambda f^\lambda q^{\mathrm{content}(\lambda)}$ is palindromic and bar-even}]
   \label{prop:content-genfun-palindromic}
@@ -33008,6 +33468,11 @@ Norman Biggs.
 \newblock Cambridge Mathematical Library. Cambridge University Press, 2nd
   edition, 1993.
 
+\bibitem{birman-gebhardt-gonzalez-meneses2007}
+Joan~S. Birman, Volker Gebhardt, and Juan Gonz{\'{a}}lez-Meneses.
+\newblock {Conjugacy in Garside groups III: periodic braids}.
+\newblock {\em Journal of Algebra}, 316(2):746--776, 2007.
+
 \bibitem{birman-lubotzky-mccarthy1983}
 Joan~S. Birman, Alex Lubotzky, and John McCarthy.
 \newblock {Abelian and solvable subgroups of the mapping class groups}.
@@ -33544,6 +34009,11 @@ P.~Garbaczewski, G.~Kondrat, and R.~Olkiewicz.
 \newblock {Burgers' Flows as Markovian Diffusion Processes}.
 \newblock {\em Physical Review E}, 55:1401--1412, 1997.
 
+\bibitem{garoufalidis2004}
+Stavros Garoufalidis.
+\newblock {On the characteristic and deformation varieties of a knot}.
+\newblock {\em Geometry and Topology Monographs}, 7:291--309, 2004.
+
 \bibitem{garoufalidis2012}
 Stavros Garoufalidis.
 \newblock {The 3D index of an ideal triangulation and angle structures}.
@@ -33584,6 +34054,12 @@ Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
 Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
 \newblock {Asymptotics of the colored Jones function of a knot}.
 \newblock {\em Geometry \& Topology}, 15(4):2135--2180, 2011.
+
+\bibitem{garoufalidis-sun2010}
+Stavros Garoufalidis and Xinyu Sun.
+\newblock {The non-commutative A-polynomial of twist knots}.
+\newblock {\em Journal of Knot Theory and Its Ramifications}, 19:1571--1595,
+  2010.
 
 \bibitem{garoufalidis-wheeler-modular}
 Stavros Garoufalidis and Campbell Wheeler.
@@ -34014,6 +34490,12 @@ Sungsoon Kim and Dong-il Lee.
 \newblock {\em Palestine Journal of Mathematics}, 7(Special Issue: I):11--17,
   2018.
 
+\bibitem{kimura2003}
+Hideyuki Kimura.
+\newblock {Classification of automorphism groups, up to topological
+  equivalence, of compact Riemann surfaces of genus 4}.
+\newblock {\em Journal of Algebra}, 2003.
+
 \bibitem{kirbymelvin1991}
 Robion Kirby and Paul Melvin.
 \newblock {The 3-manifold invariants of Witten and Reshetikhin-Turaev for
@@ -34138,6 +34620,11 @@ F.~William Lawvere.
 \newblock {Metric spaces, generalized logic, and closed categories}.
 \newblock {\em Rendiconti del Seminario Matematico e Fisico di Milano},
   43(1):135--166, 1973.
+
+\bibitem{le2006}
+Thang T.~Q. L{\^{e}}.
+\newblock {The colored Jones polynomial and the A-polynomial of knots}.
+\newblock {\em Advances in Mathematics}, 207:782--804, 2006.
 
 \bibitem{lee1986}
 John~M. Lee.
@@ -34494,12 +34981,6 @@ Konrad Osterwalder and Robert Schrader.
 \newblock {Axioms for Euclidean Green's functions. II}.
 \newblock {\em Communications in Mathematical Physics}, 42(3):281--305, 1975.
 
-\bibitem{paris-rolfsen2000}
-Luis Paris and Dale Rolfsen.
-\newblock {Geometric subgroups of mapping class groups}.
-\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
-  521:47--83, 2000.
-
 \bibitem{paulhus-wootton2025}
 Jennifer Paulhus and Aaron Wootton.
 \newblock {Signatures of alternating group actions with non-zero quotient
@@ -34751,6 +35232,11 @@ A.~A. Suslin.
 \newblock {\em Proceedings of the Steklov Institute of Mathematics},
   183:217--239, 1991.
 
+\bibitem{takata2004}
+Toshie Takata.
+\newblock {The colored Jones polynomial and the A-polynomial for twist knots}.
+\newblock 2004.
+
 \bibitem{tao2016}
 Terence Tao.
 \newblock {Finite time blowup for an averaged three-dimensional Navier-Stokes
@@ -34810,6 +35296,11 @@ Tai-Peng Tsai.
   satisfying local energy estimates}.
 \newblock {\em Archive for Rational Mechanics and Analysis}, 143(1):29--51,
   1998.
+
+\bibitem{turaev1988}
+V.~G. Turaev.
+\newblock {The Yang-Baxter equation and invariants of links}.
+\newblock {\em Inventiones Mathematicae}, 92(3):527--553, 1988.
 
 \bibitem{turaev1994}
 Vladimir~G. Turaev.
