@@ -1,0 +1,1 @@
+An [interactive page](https://litlfred.github.io/qou/simulators/folded_ribbons.html) folds the links of the neutrino, the electron, the muon and the proton as closed strips of triangles on regular tetrahedra. Each strip has the link type of its braid word. The fold angles and the distance cost that select a strip are choices, and the definitions do not use them.

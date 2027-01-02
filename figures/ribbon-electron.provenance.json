@@ -30,8 +30,8 @@
     "uncommittedChanges": [],
     "files": {
       "simulators/braid_ribbons.html": "6aa6d000feaf49efaa2a585f64137ff0976d99c8e95332beb9521673345a5c40",
-      "simulators/lib/braid-ribbons-cards.js": "65980bebede82fbd4f1a350df7c825e1a985bfdabc2c00f60626183b0d47b4fc",
-      "simulators/lib/braid-ribbons.js": "c6ca5ddc891aabd5e10daeb40be958eaf3aedef8fc7e0bc65e71569b44bbdec7",
+      "simulators/lib/braid-ribbons-cards.js": "1c2581a12abed942874c6bca731160618c0a03f5dccd0bfb28194cf115b3e09d",
+      "simulators/lib/braid-ribbons.js": "35a8056dab6ae57e662ddd474db04fe780a9f47c32dfecc8b4d2d46c9825d46c",
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
       "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
       "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
@@ -60,7 +60,7 @@
     "sha256": "131865462982eb6117465e69218e6006a3133dbdaa5f595ad3ca793a7b7065a3"
   },
   "sceneUrl": "simulators/braid_ribbons.html?card=electron",
-  "generatedAt": "2027-01-02T00:30:51Z",
+  "generatedAt": "2027-01-02T01:05:23Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
   "generatedWith": "Generated with: Braids as woven ribbons (sim:braid-ribbons), view electron, card = electron; simulators/braid_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 131865462982; 2027-01-02."
 }

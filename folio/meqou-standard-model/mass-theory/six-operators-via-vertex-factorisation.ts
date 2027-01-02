@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "meqou-foundations:conj:vertex-is-exceptional-divisor",
+  interprets: "meqou-geometry-and-mass:prop:six-canonical-knot-operators",
   label: "rem:six-operators-via-vertex-factorisation",
   title:
     "Six canonical knot operators are the named vertex-factorisation instances",

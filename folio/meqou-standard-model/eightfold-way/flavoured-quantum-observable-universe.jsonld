@@ -18,7 +18,7 @@
     "papers/meqou-foundations/blocks/def-fundamental-object",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
     "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "cites": [
     "references/zhang1998",
