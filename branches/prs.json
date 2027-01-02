@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:50:00Z",
- "generatedBy": "preview-index.yml run 53286723512",
+ "generatedAt": "2027-01-02T10:53:03Z",
+ "generatedBy": "preview-index.yml run 53287103751",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,62 @@
  },
  "prs": [
   {
-   "number": 22791,
-   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
+   "number": 22831,
+   "title": "Instanton pages: the Yang-Mills functional is its own quantity, outside the canonical action (owner card 2027-01-02)",
    "stage": "draft",
    "labels": [],
-   "head": "efaff81f39f0c82fa76b09178e54536b36916f64",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:49:49Z",
-   "createdAt": "2027-01-02T10:00:22Z",
+   "head": "16282c294600ec9d9a3541eb52cc32dc0c981d38",
+   "branch": "claude/instanton-functional-outside-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:52:50Z",
+   "createdAt": "2027-01-02T10:51:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22828,
+   "title": "Notes: where the number 9 in the fine-structure formula could come from",
+   "stage": "draft",
+   "labels": [],
+   "head": "ee42ed2fe7bad9b4d6f6a53c9babd13892c21849",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T10:52:45Z",
+   "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22809,
+   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "stage": "ready",
+   "labels": [],
+   "head": "f97a94f83253241b1df85d1f103337b792f5261a",
+   "branch": "claude/observation-spectra-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:52:12Z",
+   "createdAt": "2027-01-02T10:25:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+   }
+  },
+  {
+   "number": 22832,
+   "title": "Precision Wave 84: 32 bit-exact witness drains (+32 full WitnessBuilder provenance, 1,538 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0e5774614e415dfe6a79e8cef2fc495002beeadb",
+   "branch": "claude/precision-wave-84-2027-01-02",
+   "updatedAt": "2027-01-02T10:52:11Z",
+   "createdAt": "2027-01-02T10:52:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -81,9 +125,9 @@
    "labels": [
     "preview"
    ],
-   "head": "ba4f310e2b09b330a429e860d043670de599d052",
+   "head": "44651c8f6249bf9fc0e2c10b82e259ba30ee76f9",
    "branch": "claude/fluid-gravity-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:49:38Z",
+   "updatedAt": "2027-01-02T10:51:41Z",
    "createdAt": "2027-01-02T10:36:05Z",
    "author": "litlfred",
    "thread": {
@@ -92,19 +136,78 @@
    }
   },
   {
-   "number": 22822,
-   "title": "Dense matter: claim the speed of sound only where it was computed",
-   "stage": "ready",
+   "number": 22791,
+   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
+   "stage": "draft",
    "labels": [],
-   "head": "4c716c05b4706d27da9c5a0ff1876b86bf6bcaa2",
-   "branch": "claude/sound-speed-wording-2027-01-02",
-   "updatedAt": "2027-01-02T10:49:19Z",
-   "createdAt": "2027-01-02T10:41:02Z",
+   "head": "efaff81f39f0c82fa76b09178e54536b36916f64",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:51:17Z",
+   "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
    }
+  },
+  {
+   "number": 22804,
+   "title": "Rank two from the degree bound, and the scale over any commutative ring",
+   "stage": "ready",
+   "labels": [],
+   "head": "d2d4cdb248a66e03854f40a890b05271f530ac8b",
+   "branch": "claude/strand-rank-citations-2027-01-02",
+   "updatedAt": "2027-01-02T10:51:02Z",
+   "createdAt": "2027-01-02T10:19:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22830,
+   "title": "lean(base-ring): Wave 19 \u2014 generalize 12 core QOU modules to [CommRing R] (-18 -> 0 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4e69aab85bb64fd3aeed96621dba8f84db288c4a",
+   "branch": "claude/base-ring-wave-19-2027-01-02",
+   "updatedAt": "2027-01-02T10:50:44Z",
+   "createdAt": "2027-01-02T10:50:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "55166b11859ae382024b40cad2a3491b9e9af73b",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:50:27Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22805,
+   "title": "Audit: where \"knot\" should say \"braid\"",
+   "stage": "draft",
+   "labels": [],
+   "head": "f799a447563d6d80ca4370db2a07ea4028c1a2be",
+   "branch": "claude/knot-wording-audit-2027-01-02",
+   "updatedAt": "2027-01-02T10:50:02Z",
+   "createdAt": "2027-01-02T10:19:40Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22815,
@@ -122,21 +225,6 @@
    }
   },
   {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
-   "stage": "ready",
-   "labels": [],
-   "head": "75c5f1af35297c5e2e3dcb79bb5a1de53f08b775",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:48:33Z",
-   "createdAt": "2027-01-02T10:25:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
-   }
-  },
-  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
@@ -145,18 +233,6 @@
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
    "updatedAt": "2027-01-02T10:48:33Z",
    "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22828,
-   "title": "Note: four leads on the number 9 in the fine-structure formula",
-   "stage": "draft",
-   "labels": [],
-   "head": "7a7c51e48c847557a4ca2cfa066201544a42ba07",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T10:47:21Z",
-   "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -175,21 +251,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c9ed2a35b483321a18363faaee9c227dcb16a0e0",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:44:53Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -292,21 +353,6 @@
    }
   },
   {
-   "number": 22804,
-   "title": "Rank two from the degree bound, and the scale over any commutative ring",
-   "stage": "ready",
-   "labels": [],
-   "head": "c954132204576e4d524ef62bb7d0167102af69d7",
-   "branch": "claude/strand-rank-citations-2027-01-02",
-   "updatedAt": "2027-01-02T10:38:36Z",
-   "createdAt": "2027-01-02T10:19:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22818,
    "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
    "stage": "ready",
@@ -342,18 +388,6 @@
    "branch": "claude/causal-past-partners-2027-01-02",
    "updatedAt": "2027-01-02T10:32:00Z",
    "createdAt": "2027-01-02T10:32:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22805,
-   "title": "Audit: where \"knot\" should say \"braid\"",
-   "stage": "draft",
-   "labels": [],
-   "head": "831ed64cae4f7d4d1fe71116bdf8fbab9b0769d4",
-   "branch": "claude/knot-wording-audit-2027-01-02",
-   "updatedAt": "2027-01-02T10:21:02Z",
-   "createdAt": "2027-01-02T10:19:40Z",
    "author": "litlfred",
    "thread": {}
   },
