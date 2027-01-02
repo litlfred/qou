@@ -134,4 +134,53 @@ theorem aux_field_identity {A R : Type*} [Ring A] [AddCommGroup R] (τ : A →+ 
   simp only [map_add, map_sub]
   abel
 
+section FourthPower
+variable {A R : Type*} [Ring A] [AddCommGroup R] (τ : A →+ R)
+  (hc : ∀ x y : A, τ (x * y) = τ (y * x))
+
+include hc in
+theorem rot4 (a b c d : A) : τ (a * b * c * d) = τ (b * c * d * a) := by
+  rw [show a * b * c * d = a * (b * c * d) by noncomm_ring, hc]
+
+include hc in
+/-- **The fourth power of a sum, under a cyclic trace** (no commutativity, no grading):
+`τ((x + y)⁴) = τ(x⁴) + τ(y⁴) + 4 τ(x³y) + 4 τ(x y³) + 4 τ(x² y²) + 2 τ(x y x y)`. -/
+theorem trace_sum_fourth (x y : A) :
+    τ ((x + y) * (x + y) * (x + y) * (x + y))
+      = τ (x * x * x * x) + τ (y * y * y * y) + 4 • τ (x * x * x * y) + 4 • τ (x * y * y * y)
+        + 4 • τ (x * x * y * y) + 2 • τ (x * y * x * y) := by
+  have r := rot4 τ hc
+  have expand : (x + y) * (x + y) * (x + y) * (x + y)
+      = x*x*x*x + x*x*x*y + x*x*y*x + x*x*y*y + x*y*x*x + x*y*x*y + x*y*y*x + x*y*y*y
+        + (y*x*x*x + y*x*x*y + y*x*y*x + y*x*y*y + y*y*x*x + y*y*x*y + y*y*y*x + y*y*y*y) := by
+    noncomm_ring
+  have a1 : τ (x*x*y*x) = τ (x*x*x*y) := (r _ _ _ _).trans ((r _ _ _ _).trans (r _ _ _ _))
+  have a2 : τ (x*y*x*x) = τ (x*x*x*y) := (r _ _ _ _).trans (r _ _ _ _)
+  have a3 : τ (y*x*x*x) = τ (x*x*x*y) := r _ _ _ _
+  have b1 : τ (x*y*y*x) = τ (x*x*y*y) := (r _ _ _ _).trans ((r _ _ _ _).trans (r _ _ _ _))
+  have b2 : τ (y*x*x*y) = τ (x*x*y*y) := r _ _ _ _
+  have b3 : τ (y*y*x*x) = τ (x*x*y*y) := (r _ _ _ _).trans (r _ _ _ _)
+  have c1 : τ (y*x*y*x) = τ (x*y*x*y) := r _ _ _ _
+  have d1 : τ (y*x*y*y) = τ (x*y*y*y) := r _ _ _ _
+  have d2 : τ (y*y*x*y) = τ (x*y*y*y) := (r _ _ _ _).trans (r _ _ _ _)
+  have d3 : τ (y*y*y*x) = τ (x*y*y*y) := (r _ _ _ _).trans ((r _ _ _ _).trans (r _ _ _ _))
+  rw [expand]
+  simp only [map_add, a1, a2, a3, b1, b2, b3, c1, d1, d2, d3]
+  abel
+
+include hc in
+/-- **The law behind the factor 4.** If `d` raises a degree and `d'` lowers it, the words with
+unequal numbers of `d` and `d'` have trace zero. Then
+`τ((d + d')⁴) = 4 τ(d² d'²) + 2 τ((d d')²)`. The first term carries the curvature `d²` of every
+degree (faces, and 3-cells if present); `d² = 0` is not assumed. -/
+theorem trace_dirac_fourth (d d' : A)
+    (h1 : τ (d * d * d * d) = 0) (h2 : τ (d' * d' * d' * d') = 0)
+    (h3 : τ (d * d * d * d') = 0) (h4 : τ (d * d' * d' * d') = 0) :
+    τ ((d + d') * (d + d') * (d + d') * (d + d'))
+      = 4 • τ (d * d * (d' * d')) + 2 • τ (d * d' * (d * d')) := by
+  rw [trace_sum_fourth τ hc, h1, h2, h3, h4]
+  simp only [mul_assoc, smul_zero, add_zero, zero_add]
+
+end FourthPower
+
 end QOU.BraidsAndKnots.TwistedDiracPlaquette

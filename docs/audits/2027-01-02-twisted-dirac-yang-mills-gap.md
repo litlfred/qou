@@ -23,15 +23,16 @@ Owner, 2027-01-02, relayed by swarm manager #2: *"keep working the D^4 and twist
 The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac operator of the Hodge pair on (X₀ ⊕ X₂) ⊕ X₁, with no condition on d₁d₀. Its square has the even part L = Δ₀ ⊕ Δ₂ + F + F′, with the curvature F = d₁d₀ : X₀ → X₂ and the cocurvature F′ = δ₀δ₁ : X₂ → X₀. The page itself calls the curvature block "the cellular form of Clifford multiplication by the curvature 2-form".
 
 - **Order two: no curvature in the trace.** F and F′ are off-diagonal blocks, so τ(F) = τ(F′) = 0 under any cyclic trace (`trace_offdiag_zero`). tr 𝒟² is the trace of the Hodge Laplacians alone.
-- **Order four: the curvature enters exactly once.** τ(L²) = τ(Δ₀²) + τ(Δ₂²) + 2τ(F′F) (`trace_even_sq`, Lean, in any ring with two orthogonal idempotents). No other product of the blocks contributes, and the odd Laplacian d₀δ₀ + δ₁d₁ contains no F.
+- **Order four, even part.** τ(L²) = τ(Δ₀²) + τ(Δ₂²) + 2τ(F′F) (`trace_even_sq`, Lean, in any ring with two orthogonal idempotents).
+- **Order four, odd part: CORRECTED.** The first version said "the odd Laplacian d₀δ₀ + δ₁d₁ contains no F" and drew the conclusion that no other term contributes. The operator indeed contains no F, but **the trace of its square does**: τ((d₀δ₀ + δ₁d₁)²) contains 2τ(δ₁d₁d₀δ₀) = 2τ(FF′) by cyclicity. So the full fourth power carries **4τ(F′F)**, as swarm manager #2 found by exact computation for n = 3, 4, 5 and on a tetrahedron. The general law (`trace_dirac_fourth`, Lean, any ring, any cyclic trace, no d² = 0 assumed): if d raises a degree and d′ lowers it, then τ((d + d′)⁴) = 4τ(d²d′²) + 2τ((dd′)²). The first term carries the curvature of every degree. With a solid 3-cell it includes the edges-to-3-cell part of d², which explains why the ratio to the faces alone is then no longer 4. `trace_sum_fourth` is the underlying identity for any x, y.
 - **The plaquette.**
   - `twisted-plaquette-curvature` shows that for phases u_i on the edges of a face, the face map of the twisted coboundary is (H − 1)φ(v₀), with H the holonomy round the face.
   - With the codifferential taken as the adjoint (δ = d̄ᵗ) and unit phases (ū u = 1), F′ = F̄ᵗ. Then τ(F′F) = Σ_faces (H − 1)‾(H − 1) = Σ_faces (2 − H − H̄) (`wilson_face`).
-  - **So tr 𝒟⁴ contains 2·Σ_faces(2 − 2 Re H_face), the Wilson plaquette action of U(1) lattice gauge theory, with coefficient 2, fixed.**
+  - **So tr 𝒟⁴ contains 4·Σ_faces(2 − 2 Re H_face), the Wilson plaquette action of U(1) lattice gauge theory, with coefficient 4, fixed** (2 from the even part, 2 from the odd part). The first version said 2; that counted the even part only.
   - The page is stated over a commutative ring, i.e. for abelian phases. The non-abelian case needs matrix phases and is not covered.
 - **Triangles.** The walk behind τ(F′F) is vertex → edge → face → edge → vertex, four steps of d and δ, whatever the number of edges of the face. So a triangulation has its first face term at order four, not six.
 - **Consequence for the gap.** Lead C answers *where* a term quadratic in the curvature sits: exactly in tr 𝒟⁴, as the Wilson action, with nothing at order two. It does not put tr 𝒟⁴ into the action. The question of bean qou-nt09, "F∧⋆F at order two", therefore has the answer **no at order two, yes at order four** for this operator.
-- **Not shown.** The rest of τ(L²) (τ(Δ₀²), τ(Δ₂²), and the odd Laplacian) is independent of the holonomies only when no two vertices are joined by two edges and no two faces share two edges. That is a remark, not proved here.
+- **Not shown.** The remaining term 2τ((dd′)²) is independent of the holonomies only when no two vertices are joined by two edges and no two faces share two edges. That is a remark, not proved here. The exact computations of swarm manager #2 on one face and on a tetrahedron are consistent with it.
 
 ## 5. A fourth lead, from the state coupling (not in the coordinator's list; to pursue)
 
@@ -48,5 +49,23 @@ The book already has the operator: `curved-hodge-dirac-square`, the odd Dirac op
 
 - **Lead A.** Refuted as composition, because the book's step is exponential. It survives only as a change of action to the heat-kernel trace.
 - **Lead B.** Refuted at scope (a): it needs new terms.
-- **Lead C.** Proved. The curvature is absent from tr 𝒟² and appears in tr 𝒟⁴ exactly as the Wilson plaquette action, with a fixed coefficient, for abelian phases. It locates the Yang–Mills term but does not derive tr 𝒟⁴ in the action.
+- **Lead C.** Proved. The curvature is absent from tr 𝒟² and appears in tr 𝒟⁴ exactly as 4 × the Wilson plaquette action, for abelian phases. It locates the Yang–Mills term but does not derive tr 𝒟⁴ in the action.
 - **Lead D.** The induced term from the state coupling would give a Wilson-type term with coefficients fixed by the Laplacians and without changing the action. It is the one lead that could meet all of §1, pending an owner ruling on whether integrating out the state is admissible. **No coupling was evaluated.**
+
+
+## 7. Lead D: rule (committed before any number)
+
+Swarm manager #2: research on lead D needs no owner card, because no page and no definition changes.
+
+**Language.** Owner ruling 2026-11-29: there are no virtual particles. So lead D is not "integrating out virtual pairs". It is **the response of the state**: for a fixed connection, take the trace over all states and read how it depends on the connection (backscatter).
+- The stationary value over ψ of the bilinear state term is 0, so it carries no effect.
+- The effect is the trace over all states: a determinant of the twisted operator for an exterior (fermionic) object, an inverse determinant for a symmetric one.
+
+**What is computed.**
+- W(a) = log det of the twisted operator on a finite closed complex, as an exact function of the holonomies, and its second-order coefficient K per face. If K is not local, the full kernel is reported, together with when it is local.
+- The charge dependence through tr r².
+- The zero modes: flat directions and constant states make the determinant vanish. How they are removed is stated, together with whether that removal is a free number.
+
+**Test complexes.** The boundary of a tetrahedron, and two tetrahedra glued along their faces (cup and cap). Nothing else is chosen by its result.
+
+**Forbidden.** No comparison with a measured coupling. The result is reported together with what it depends on: the complex, the zero-mode treatment, and the exterior or symmetric reading.
