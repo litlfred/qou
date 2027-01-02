@@ -135,7 +135,7 @@ def main() -> int:
     print("GAP-A-4 T2 — PER-KNOT-DENSITY RE-RUN (canonical tr_M(K), chi caches)")
     print("=" * 78)
     print(f"  q₀   = {Q_0_50DPS[:18]}...")
-    print(f"  ℏ_q² = {float(hbar2):.10f}")
+    print(f"  ℏ_q² = {hbar2:.10f}")
 
     conventions = ["A_phase4_jsj", "B_model_b_small_knot", "C_uniform_borromean"]
 
@@ -155,7 +155,7 @@ def main() -> int:
             "tr_M_chi_cache": str(tr_M_K),
             "chi_cache_convention": conv_tag,
         }
-        print(f"  {label:<4} {Z:>2} {N:>2} {float(tr_M_K):>14.10f} ", end="")
+        print(f"  {label:<4} {Z:>2} {N:>2} {tr_M_K:>14.10f} ", end="")
         for c in conventions:
             vol = conv_vols[c]
             lam = lambda_empirical(m_K, vol, q_0)
@@ -171,7 +171,7 @@ def main() -> int:
             per_atom[f"lambda_emp_{c}"] = str(lam)
             per_atom[f"m_pred_perknot_MeV_{c}"] = str(m_pred)
             per_atom[f"ratio_m_over_m_pred_{c}"] = str(ratio)
-            print(f"{float(vol):>12.4f} {float(ratio):>12.6f} ", end="")
+            print(f"{vol:>12.4f} {ratio:>12.6f} ", end="")
         print()
         rows.append(per_atom)
 
@@ -210,8 +210,8 @@ def main() -> int:
             "swing": str(swing),
             "verdict": verdict,
         })
-        print(f"  {c:<26s} {float(min(vals)):>10.4f} {float(max(vals)):>10.4f} "
-              f"{float(swing):>+12.2%} {verdict:>20s}")
+        print(f"  {c:<26s} {min(vals):>10.4f} {max(vals):>10.4f} "
+              f"{swing * 100:>+11.2f}% {verdict:>20s}")
     w.add_data("convention_verdicts", convention_verdicts)
 
     # Nucleon-level report: does the per-knot density land absolute mass?
@@ -220,10 +220,10 @@ def main() -> int:
     ratio_n = mp.mpf(n_row["ratio_m_over_m_pred_C_uniform_borromean"])
     print()
     print(f"  nucleon absolute-mass check (Vol = 8·G Borromean):")
-    print(f"    m_p / m_pred(p) = {float(ratio_p):.6f}  "
-          f"(m_pred = {float(mp.mpf(p_row['m_pred_perknot_MeV_C_uniform_borromean'])):.3f} MeV)")
-    print(f"    m_n / m_pred(n) = {float(ratio_n):.6f}  "
-          f"(m_pred = {float(mp.mpf(n_row['m_pred_perknot_MeV_C_uniform_borromean'])):.3f} MeV)")
+    print(f"    m_p / m_pred(p) = {ratio_p:.6f}  "
+          f"(m_pred = {mp.mpf(p_row['m_pred_perknot_MeV_C_uniform_borromean']):.3f} MeV)")
+    print(f"    m_n / m_pred(n) = {ratio_n:.6f}  "
+          f"(m_pred = {mp.mpf(n_row['m_pred_perknot_MeV_C_uniform_borromean']):.3f} MeV)")
     w.add_data("nucleon_absolute_mass_check", {
         "ratio_p": str(ratio_p),
         "ratio_n": str(ratio_n),
@@ -232,17 +232,17 @@ def main() -> int:
     })
 
     # Synthesis — scope-limited (a) phrasing only.
-    swings = {v["convention"]: float(mp.mpf(v["swing"])) for v in convention_verdicts}
+    swings = {v["convention"]: mp.mpf(v["swing"]) for v in convention_verdicts}
     tight = [v for v in convention_verdicts if v["verdict"].startswith("TIGHT")]
     near = [v for v in convention_verdicts if v["verdict"].startswith("NEAR")]
-    swing_summary = ", ".join(f"{k}: {s:.2%}" for k, s in swings.items())
+    swing_summary = ", ".join(f"{k}: {s * 100:.2f}%" for k, s in swings.items())
     if tight:
         synthesis = (
             f"Per-knot re-run: convention(s) "
             f"{[v['convention'] for v in tight]} give a TIGHT swing (<5 %) "
             f"of m(K)/(m_e·Vol(K)/ℏ_q²·tr_M(K)) across the light series — "
             f"λ_emp ∝ tr_M(K) up to a single residual factor "
-            f"(ratio_p ≈ {float(ratio_p):.4f}).  The original T2 negative "
+            f"(ratio_p ≈ {ratio_p:.4f}).  The original T2 negative "
             f"was a λ_A-anchoring artifact in the tested sense; whether "
             f"the residual factor is categorically derivable remains open "
             f"(do NOT fit it — three-calibration discipline)."
@@ -282,7 +282,7 @@ def main() -> int:
         "proton_chi_cache_tr_M_matches_documented",
         computed=tr_p,
         expected="1.0653062380758782",
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="chi-proton-h3-at-q0-50dps.witness.json tr_M_at_q0 "
                "(canonical per-knot proton trace, audit doc value 1.0653).",
     )
@@ -290,7 +290,7 @@ def main() -> int:
         "neutron_chi_cache_tr_M_matches_documented",
         computed=tr_n,
         expected="0.9232333051498377",
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="chi-neutron-h3-at-q0-50dps.witness.json tr_M_at_q0 "
                "(canonical per-knot neutron trace, audit doc value 0.9232).",
     )
