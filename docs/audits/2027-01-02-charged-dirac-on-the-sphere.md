@@ -125,3 +125,21 @@ I found nothing in the book that ties the two together.
 | Zero modes | Index N; no role in 1/α. |
 
 Lean: `QOU/BraidsAndKnots/ChargedSphereLevels.lean`, lean-direct, `-DautoImplicit=false`, exit 0.
+
+## 9. Addendum: correction from the checker, and the factor a self-adjoint D would fix
+
+- **Compare with the Casimir, not with L.** The distinguished Casimir `prop:q-casimir-unique`
+  (normalised by the value 0 on V₀) has levels [n][n+1] with no factor q. §3 already compares against
+  it: FE on weight 0 equals C_q there. L = X_+X_- is q·C_q only through the scale and order of X_±.
+- **Self-adjointness fixes no factor here, because the book gives no ∗-structure on U_q(su(2)) on
+  these pages** (searched: q-casimir pages, `uq-sl2-bialgebra`). Without one, "self-adjoint D" has no
+  meaning in the book. From memory and not from a page: under the compact ∗-structure E∗ = F, a
+  self-adjoint D = [[0, E], [E∗, 0]] squares to FE and EF, with no q. Under twisted conventions such as
+  E∗ = FK, powers q^(±(2μ+1)) appear in the levels. So the factor is fixed by the choice of
+  ∗-structure, not by D. The book has made no such choice. **Verdict: no reason for the factor q comes
+  from a self-adjoint D of the book.**
+- **The charge N.** The height-only algebra of L does not cover the charged case; that needs
+  sections of the line over the whole sphere, as the corrector says. The degree N of the line is the
+  U(1) charge of the Hopf fibration. I have not found a page that says whether the book reads it as
+  hypercharge or as electric charge, so I do not name it. §5 holds either way: it is about a charge
+  entering as a shift.
