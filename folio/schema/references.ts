@@ -2482,6 +2482,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "turaev1988" },
   { id: "turaev1988-solid-torus" },
   { id: "hoste-kidwell1990" },
+  { id: "turaev1990-operator-invariants" },
+  { id: "ariki1994-semisimplicity" },
+  { id: "ariki-koike1994" },
   { id: "morton-hadji2002" },
 
   { id: "faddeev-kashaev-volkov2000" },
