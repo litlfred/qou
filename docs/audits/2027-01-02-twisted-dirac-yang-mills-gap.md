@@ -121,3 +121,10 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 **The coordinator's question: is the exterior determinant minus the log of the symmetric one?**
 - As generating functions in a degree variable t, yes: exactness gives λ₋ₜ(V)·σₜ(V) = 1. For the q-doublet this is (1 − [2]t + t²)·Σ_N [N+1]tᴺ = 1, whose coefficient form is the recursion [n+1] − [2][n] + [n−1] = 0 (`koszul_doublet_recursion`, Lean, over any commutative ring). So log λ₋ₜ = −log σₜ.
 - **Convergence.** The symmetric series Σ_N [N+1]tᴺ = 1/((1 − qt)(1 − q⁻¹t)) converges for |t| < q⁻¹ when q > 1. So q does not regulate the series by itself: a degree weight t with t < q⁻¹ is needed, and choosing t is a further datum. If the book fixes a degree weight (for instance a Planck factor), the response would become a definite function of q. I found no page that does. The book's weighting "𝒟² = r^{N−1}[N]" was not located, so it is not used here.
+
+**Is there a degree weight t in the book with |t| < 1/q? No; searched 2027-01-02.**
+- The book's Hilbert series use t as a formal variable, with no value: the scalar series (1 − t²)⁻¹ of `thm:generic-qou-completeness`, and Bring's complete intersection (1 − t)(1 − t²)(1 − t³)/(1 − t)⁵ in `hecke-normal-form-completion`.
+- The weights f, g of the ordered wave step are free; the page says "This definition is a choice".
+- The heat time of `q-heat-kernel-spectral-decomposition` is a free parameter, and that page is not about 𝒟 (§2).
+- The weighting "𝒟² = r^{N−1}[N]" was not found on a page, and the coordinator withdrew it.
+- **So the Koszul reading of lead D needs one further datum, a degree weight t with |t| < 1/q.** This is stated as the outcome of a search, not as a proof that no such weight exists.
