@@ -7107,6 +7107,7 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DurationOfMeeting
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
