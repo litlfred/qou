@@ -6676,6 +6676,7 @@ import QOU.Photon
 import QOU.PreTranscription.BarInvolutionCosymmetryFolding
 import QOU.PreTranscription.FoldedWalkJetCutoff
 import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
+import QOU.PreTranscription.T0BlowUpTurn
 import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
