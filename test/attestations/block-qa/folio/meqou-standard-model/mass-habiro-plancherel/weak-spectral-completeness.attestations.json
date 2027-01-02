@@ -1162,6 +1162,20 @@
         },
         "reviewed_tree": "2c040a8cc22b2d2a591c30e1b85f931ed7fa4a4a",
         "notes": "Not independent: recorded by the author of the changed wording in #22704. An independent verdict is still to come."
+      },
+      {
+        "field_hash": {
+          "md": "c82c0953630b",
+          "ts": "133342472580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "d361e20f9b298e669775f8a12f23344b26eea96a",
+        "notes": "Items 1 and 2 are proved for any algebra A in carrierAlgebra_le_adjoin and weak_spectral_completeness; weak_spectral_completeness_full proves items 1 to 3 for commutative A. Item 3 for commuting generators in a general A follows by working in the commutative algebra they generate, a step the proof page states and Lean does not contain. The Lean module was compiled from its mathlibContrib source: exit 0, axioms propext, Classical.choice, Quot.sound. Limit: source at bee7336f; main pins b6cc0016."
       }
     ],
     "proof-statement-integrity": [
