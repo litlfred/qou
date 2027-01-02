@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "35e2144168e6051569e05b07b918af49783b4613",
         "evidence": "Compared 2027-01-02 by a second reader (a fresh agent that did not write the page) with two_smul_moves and its definitions: units, regions and their order, words, signs and the factor 2 agree; the table of six pairs was recomputed by exact factorisation. Item 1 and the paragraph on the other signs were compared by the same reader in later passes; the hypotheses for the other signs were checked symbolically against the region equations."
+      },
+      {
+        "field_hash": {
+          "md": "3859be7935f5",
+          "ts": "3b24aa6d877e",
+          "lean": "de47dfe09701",
+          "lean_statement": "a05180087e5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "19d2c4f9c5d01202d7a9d42e2d7258591b71b8b5",
+        "evidence": "Exact version (no factor 2): a second reader (a fresh agent that did not write it) compared statement, proof and docstring with the Lean, recomputed each step, and tested the equalities in the pre-Bloch groups of Z/n for 14 values of n and over Q with the symbol z ⊗ (1-z). One sentence and three wordings were repaired after that; the repairs were not read again."
       }
     ]
   }

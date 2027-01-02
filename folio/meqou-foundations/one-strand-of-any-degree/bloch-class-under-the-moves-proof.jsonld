@@ -12,7 +12,7 @@
   ],
   "label": "prf:bloch-class-under-the-moves",
   "kind": "proof",
-  "title": "Proof that the Bloch class of a diagram is kept by the Reidemeister moves, up to 2",
+  "title": "Proof that the Bloch class of a diagram is kept by the Reidemeister moves",
   "uses": [
     "papers/meqou-foundations/blocks/prop-bloch-class-under-the-moves"
   ],

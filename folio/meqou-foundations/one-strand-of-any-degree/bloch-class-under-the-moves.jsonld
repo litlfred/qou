@@ -12,7 +12,7 @@
   ],
   "label": "prop:bloch-class-under-the-moves",
   "kind": "proposition",
-  "title": "The Bloch class of a diagram is kept by the Reidemeister moves, up to 2",
+  "title": "The Bloch class of a diagram is kept by the Reidemeister moves",
   "uses": [
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
     "papers/meqou-foundations/blocks/thm-links-from-braid-words"
@@ -29,7 +29,7 @@
     "link-diagram",
     "five-term-relation"
   ],
-  "leanRef": "qou:QOU.Archimedean.DiagramBlochClass.two_smul_moves",
+  "leanRef": "qou:QOU.Archimedean.DiagramBlochClass.diagramClass_moves",
   "text": "bloch-class-under-the-moves.md",
   "provenance": "authored"
 }

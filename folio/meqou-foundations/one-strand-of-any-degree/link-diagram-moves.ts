@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 /**
  * Lean behind this text, in MathlibExt/TileIntegral: Moves (kink, kink_unique, bigon_iff, bigon_side, bigon_ends, triangle,
- * kink_shape); two_smul_bigon in QOU/MassTheory/DiagramBlochClass; two_smul_moves in
+ * kink_shape); two_smul_bigon in QOU/MassTheory/DiagramBlochClass; diagramClass_moves in
  * QOU/MassTheory/DiagramBlochClassMoves; IndependentStrands (fullTurn_eq_phase); Basic
  * (exponents_eq_zero). Regions.regNum_turn for the direction of time.
  */
