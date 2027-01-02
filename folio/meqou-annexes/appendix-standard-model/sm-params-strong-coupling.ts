@@ -32,6 +32,7 @@ export default prose({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ), option \"Show the P2 arms, list every rung\": the corpus charm and bottom thresholds of the published strong coupling are read at the P2 boundary M_U (m_c 1.3381, m_b 5.5479 GeV), not at the retired window point k = 7 (F19, a selection by miss); alpha_s(M_Z) 0.11824 -> 0.11749 at four loops. Old text in fsh-guts/retired-blocks/charm-bottom-window-2027-01-02/." },
     {
       kind: "status",
       date: "2026-12-29",

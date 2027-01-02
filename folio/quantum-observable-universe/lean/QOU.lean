@@ -1451,6 +1451,7 @@ import MathlibExt.DualizableFibre
 import MathlibExt.Electrical.AlternatingContraction
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
+import MathlibExt.Electrical.CurvatureFlip
 import MathlibExt.Electrical.EfficientPerm
 import MathlibExt.Electrical.ElectricalBigCell
 import MathlibExt.Electrical.ElectricalCellRegular
@@ -1895,6 +1896,7 @@ import MathlibExt.QuantumSixJ.Tetrahedron
 import MathlibExt.QuantumSixJ.TetrahedronLabels
 import MathlibExt.QuantumSixJ.TetrahedronSymmetry
 import MathlibExt.QuantumSixJ.TwoColour
+import MathlibExt.QuantumSixJ.VacuumTriangle
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
@@ -4778,6 +4780,7 @@ import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.Electromagnetism.ZigzagLetters
 import QOU.Electromagnetism.ChargeOnLoops
+import QOU.Electromagnetism.ChargedStatesOfMatter
 import QOU.Electromagnetism.ChainShare
 import QOU.Electromagnetism.CircuitShares
 import QOU.Electromagnetism.CoherentCrossings
@@ -6804,6 +6807,8 @@ import QOU.StandardModel.CharacterAverageOfCrossing
 import QOU.StandardModel.CrossingRuleForComposites
 import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.TorusKnotOperators
+import QOU.StandardModel.EveryPairMeetsOnce
+import QOU.StandardModel.HeightsOnACircle
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
@@ -6970,6 +6975,7 @@ import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWChoicesOverSMModel
 import QOU.StandardModel.QuarkLocksAndWeakAmplitudeOverSMModel
+import QOU.StandardModel.CharmBottomWindowOverSMModel
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 import QOU.StandardModel.EWQuotientFibreTilingN12
@@ -19257,6 +19263,7 @@ import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
 import QOU.FluidDynamics.TowerPressureEveryItem
 import QOU.MassTheory.DominantBlocksEveryItem
 import QOU.MassTheory.StaircaseShellEveryItem
+import QOU.MassTheory.ClosingArcEnergy
 
 -- FSC Lean 4 No-Go Theorems (Leads D1, A3, A2, B1 — pure [CommRing R] / Z / N)
 import QOU.StandardModel.SpinOneEmBetaNoGo

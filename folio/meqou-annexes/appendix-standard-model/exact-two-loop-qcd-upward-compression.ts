@@ -42,6 +42,7 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ), option \"Show the P2 arms, list every rung\": the corpus charm and bottom thresholds of the published strong coupling are read at the P2 boundary M_U (m_c 1.3381, m_b 5.5479 GeV), not at the retired window point k = 7 (F19, a selection by miss); alpha_s(M_Z) 0.11824 -> 0.11749 at four loops. Old text in fsh-guts/retired-blocks/charm-bottom-window-2027-01-02/." },
     { kind: "caveat", date: "2026-12-23", body: "RT-3 pass 32 (owner card 2026-12-23, \"Fix all 43, one PR\"): the two-loop upward step is corrected to $-11$ (RunDec hep-ph/0004189 eqs. 19-20: $\\alpha_s^{(N_f-1)} = \\alpha_s^{(N_f)}(1 + \\tfrac{11}{72}(\\alpha_s/\\pi)^2)$) in the statement, the proof and the Lean. The producer `computations/standard_model/strong_coupling_upward_rg_probe.py` still applies the decoupling factor upward with the old sign (2-loop and 3-loop terms), so the empirical numbers in this block were computed with the wrong sign. Owner card 2026-12-23, \"Fix both, report the miss\": the producer now applies the corrected step (2-loop and 3-loop terms) and the numbers here are recomputed from its witness. The dressed two-loop $\\alpha_s(M_Z) = 0.11707$ lies $1.03\\sigma$ below $0.1180 \\pm 0.0009$; the producer reports this comparison and no longer asserts agreement within $1\\sigma$." },
     {
       kind: "status",

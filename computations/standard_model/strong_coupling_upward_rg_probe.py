@@ -553,17 +553,20 @@ def _evaluate_upward_flow_arms(
 
 # Owner, 2026-12-29 ("go" on the alpha_s card, option 1 "Corpus thresholds, 4 loops"): the published
 # alpha_s(M_Z) is the 4-loop run from the dressed Lambda_MSbar^(3)(q_0) anchor with the charm and bottom
-# thresholds set to the corpus's own MS-bar masses m_c(m_c), m_b(m_b), read from the witnesses that
-# carry the value points of those two scorecard rows (both Selected). Paths below are those rows' sources.
+# thresholds set to the corpus's own MS-bar masses m_c(m_c), m_b(m_b), read from the witness that carries the
+# value point of the charm and bottom scorecard row (Selected). Owner tap 2027-01-02 19:00:57Z (decision
+# cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ, "Show the P2 arms, list every rung"): that value point is
+# the rung premise P2 gives, y_b = y_tau at M_U = Lambda_EWB(q_0), not the retired k = 7 point of the window
+# k in [6, 8] (F19, a selection by miss). Both thresholds are read from that one P2 rung.
 CORPUS_MC_WITNESS = "computations/standard_model/heavy-quark-unification-rg.witness.json"
 CORPUS_MC_PATH = (
     "bottom_charm_georgi_jarlskog_arms", "type_b_alpha_s_mid__type_b_leptons__NH2", "thresholds",
-    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR", "charm_arms", "c10_eq_qDim3_sq", "mc_msbar_mc_gev",
+    "MU_Lambda_EWB_cubic", "charm_arms", "c10_eq_qDim3_sq", "mc_msbar_mc_gev",
 )
-CORPUS_MB_WITNESS = "computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json"
+CORPUS_MB_WITNESS = "computations/standard_model/heavy-quark-unification-rg.witness.json"
 CORPUS_MB_PATH = (
-    "target_d1_twostage_heavy_doublet_mb_typeb", "unification_thresholds",
-    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR", "rungs", "kH_2_Sweedler", "mb_msbar_mb_gev",
+    "bottom_charm_georgi_jarlskog_arms", "type_b_alpha_s_mid__type_b_leptons__NH2", "thresholds",
+    "MU_Lambda_EWB_cubic", "mb_msbar_mb_gev",
 )
 UPSTREAM_RECORDS: list[dict[str, Any]] = []
 
@@ -831,7 +834,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "m_c_source": CORPUS_MC_WITNESS + " data/" + "/".join(CORPUS_MC_PATH),
                 "m_b_msbar_mb_mev": fmt(corpus_mb, 30),
                 "m_b_source": CORPUS_MB_WITNESS + " data/" + "/".join(CORPUS_MB_PATH),
-                "status": "both are Selected scorecard rows, so this arm is Selected, not Derived",
+                "status": "both from the P2 rung of the Selected charm and bottom row, so this arm is Selected, not Derived",
             },
             "measured_inputs": "none (no PDG m_c, m_b)",
             "published_order": "4-loop RunDec running, CKS 3-loop decoupling",

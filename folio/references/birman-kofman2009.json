@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birman-kofman2009",
+  "type": "article-journal",
+  "title": "A new twist on Lorenz links",
+  "author": [
+    {
+      "family": "Birman",
+      "given": "Joan"
+    },
+    {
+      "family": "Kofman",
+      "given": "Ilya"
+    }
+  ],
+  "container-title": "Journal of Topology",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "2",
+  "page": "227-248",
+  "DOI": "10.1112/jtopol/jtp007",
+  "URL": "https://arxiv.org/abs/0707.4331",
+  "number": "arXiv:0707.4331",
+  "note": "ACCESS: arXiv version (0707.4331) read 2027-01-02; Corollary 4 and Example 3. Corollary numbers refer to the arXiv version. The journal version was not seen; its data are from the arXiv record."
+}

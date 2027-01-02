@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-torus-links-by-markov-moves",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-links-by-markov-moves",
+  "kind": "proposition",
+  "title": "The torus links T(r, s) and T(s, r) by Markov moves",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-link-jones-polynomial",
+    "papers/meqou-foundations/blocks/prop-markov-theorem"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-torus-links-by-markov-moves"
+  ],
+  "cites": [
+    "references/birman-kofman2009"
+  ],
+  "tags": [
+    "torus-link",
+    "braid-group",
+    "markov-moves",
+    "full-twist",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.torusBraid_markov",
+  "text": "torus-links-by-markov-moves.md",
+  "provenance": "authored"
+}

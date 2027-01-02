@@ -156,7 +156,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_corpus_quark_thresholds: alpha_s(M_Z) = 0.11824 at 4 loops with the corpus m_c(m_c), m_b(m_b) thresholds & alpha_s(m_tau) = 0.3230, no measured threshold, selected)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass, tree reading 124.90 GeV -2.70 sigma (owner tap 2027-01-01, midpoint dropped) / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
-    ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
+    ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog at the P2 rung M_U: m_c = 1.3381 GeV +5.11%, m_b = 5.5479 GeV +32.6%, all five boundary rungs listed, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
     ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw, excluded: -19 % on the mass with running, +0.80 % without & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
     ("computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json", "§3.1a, §3.4a, §4 (chiral Kaplan-Manohar m_u/m_d +0.07 sigma / -0.23 sigma, Bring-Z_5 CKM alpha 84.60 deg -0.13 sigma, & 1L dim-5 Weinberg RG, conditional)"),
@@ -3107,12 +3107,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mt_pull = _m(top_arm["mt_pole_1loop_pull_sigma_vs_pdg"])
     mt_exp = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mt_pole_gev"])
     mt_unc = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mt_pole_unc_gev"])
-    gj_k7 = hqur["bottom_charm_georgi_jarlskog_arms"]["type_b_alpha_s_mid__type_b_leptons__NH2"]["thresholds"]["M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"]
+    # Owner tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ, "Show the P2 arms,
+    # list every rung"): the window k in [6, 8] (F19) was a selection by miss and is no longer used; the value point
+    # is the rung premise P2 gives (y_b = y_tau at M_U = Lambda_EWB), and all five computed rungs are listed.
+    gj_p2 = hqur["bottom_charm_georgi_jarlskog_arms"]["type_b_alpha_s_mid__type_b_leptons__NH2"]["thresholds"]["MU_Lambda_EWB_cubic"]
     # Owner card 2026-12-18 ("Fixes, citations and restatements"): selected = none on the quark rows;
     # list the full k in [6, 8] window and every computed top boundary arm instead of the closest one.
     gj_thr = hqur["bottom_charm_georgi_jarlskog_arms"]["type_b_alpha_s_mid__type_b_leptons__NH2"]["thresholds"]
-    gj_k6 = gj_thr["M4C_PatiSalam_Sweedler_k6_3hop"]
-    gj_k8 = gj_thr["M4C_PatiSalam_Sweedler_k8_4hop"]
+    _gj_rungs = (
+        ("$k = 6$", "M4C_PatiSalam_Sweedler_k6_3hop"),
+        ("$k = 7$", "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"),
+        ("$k = 8$", "M4C_PatiSalam_Sweedler_k8_4hop"),
+        ("$M_R$ ($k_R = 14$)", "MR_LeftRight_Sweedler_k14"),
+        ("$M_U = \\Lambda_{\\mathrm{EWB}}$ (P2)", "MU_Lambda_EWB_cubic"),
+    )
+
+    def _gj_rung_list(get: Any, places: int, unit: str) -> str:
+        return ", ".join(f"{lab} `{_fmt_fixed(_m(get(gj_thr[key])), places)}`" for lab, key in _gj_rungs) + f" {unit}"
     top_arms_all = hqur["top_sector_arms"]["type_b_alpha_s_mid__NH2"]["arms"]
     top_arm_list = (
         f"$y_t(M_R)=g_1(M_R)$ `{_fmt_fixed(_m(top_arms_all['yt_MR_eq_g1_MR']['mt_pole_1loop_yuk_gbgs2_gev']), 2)}`, "
@@ -3165,19 +3176,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${_lr_union('', ('GJ_norm_qdim3',), 'ms_msbar_2gev_mev', 1)}$, ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'ms_msbar_2gev_mev', 1)}$, "
         f"${_lr_union('', ('GJ_minus_q_plus4_qdim3',), 'ms_msbar_2gev_mev', 1)}\\;\\mathrm{{MeV}}$; "
         f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all admissible fixed-point arms; "
-        "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage) shown at the retired "
-        "$\\alpha_s$ threshold seeds $(3/4, 12/5)\\,m_\\tau(q_0)$, kept for downstream witnesses"
+        "the five rungs earlier in this cell run the Standard Model only below the boundary, with no left–right stage, at the retired "
+        "$\\alpha_s$ threshold seeds $(3/4, 12/5)\\,m_\\tau(q_0)$"
     )
-    mc_arm = gj_k7["charm_arms"]["c10_eq_qDim3_sq"]
+    mc_arm = gj_p2["charm_arms"]["c10_eq_qDim3_sq"]
     mc_pred = _m(mc_arm["mc_msbar_mc_gev"])
     mc_rel = _m(mc_arm["mc_rel_pct_vs_pdg"]) / HUNDRED
     mc_pull = _m(mc_arm["mc_pull_sigma_vs_pdg"])
     mc_exp = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mc_msbar_gev"])
     mc_unc = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mc_msbar_unc_gev"])
-    mb_pred = _m(gj_k7["mb_msbar_mb_gev"])
-    mb_rel_pct = _m(gj_k7["mb_rel_pct_vs_pdg"])
-    ms_pred = _m(gj_k7["ms_msbar_2gev_mev"])
-    ms_rel_pct = _m(gj_k7["ms_rel_pct_vs_pdg"])
+    mb_pred = _m(gj_p2["mb_msbar_mb_gev"])
+    mb_rel_pct = _m(gj_p2["mb_rel_pct_vs_pdg"])
+    ms_pred = _m(gj_p2["ms_msbar_2gev_mev"])
+    ms_rel_pct = _m(gj_p2["ms_rel_pct_vs_pdg"])
     ss_s1 = spwl["weinberg_locked_type_i_seesaw_spectrum"]["arms"]["Arm_S1_MR_k14_q0_framed_tau_Hecke4h2"]
     pm_c3 = spwl["bring_a4_tbm_and_charged_lepton_pmns"]["arms"]["PMNS_C3_reciprocal_3x_GJ_Clebsch"]
     pm_c4 = spwl["bring_a4_tbm_and_charged_lepton_pmns"]["arms"]["PMNS_C4_hecke_skein_h0"]
@@ -3247,12 +3258,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(mc_exp, 4)} ± {_fmt_fixed(mc_unc, 4)} GeV` | "
             f"`—` | `{_fmt_rel_human(mc_rel)}` | `{_fmt_ppq(mc_rel)}` | "
             f"**`{_fmt_fixed(mc_pull, 2, signed=True)}σ`** | No | "
-            f"**[Selected]({gl_rel})** (`selected = none`: no threshold is chosen in this table; the full window $k \\in [6, 8]$ is listed and the value column is its geometric-mean point $k = 7$; the row stays Selected because the window is named choice F19 and $k_R = 14$ is F2, both Fit): [`prop:heavy-quark-pendleton-ross-georgi-jarlskog`](folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.md) "
-            f"(quark–lepton threshold $M_Z(q_0^2-1)^{{-k}}$, $k \\in [6, 8]$: $\\overline{{m}}_c \\in [{_fmt_fixed(_m(gj_k6['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev']), 4)},\\;{_fmt_fixed(_m(gj_k8['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev']), 4)}]\\;\\mathrm{{GeV}}$, "
-            f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in [{_fmt_fixed(_m(gj_k6['mb_msbar_mb_gev']), 4)},\\;{_fmt_fixed(_m(gj_k8['mb_msbar_mb_gev']), 4)}]\\;\\mathrm{{GeV}}$, "
-            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) \\in [{_fmt_fixed(_m(gj_k6['ms_msbar_2gev_mev']), 2)},\\;{_fmt_fixed(_m(gj_k8['ms_msbar_2gev_mev']), 2)}]\\;\\mathrm{{MeV}}$, "
-            f"$\\overline{{m}}_d(2\\;\\mathrm{{GeV}}) \\in [{_fmt_fixed(_m(gj_k6['md_msbar_2gev_mev']), 3)},\\;{_fmt_fixed(_m(gj_k8['md_msbar_2gev_mev']), 3)}]\\;\\mathrm{{MeV}}$; "
-            f"at $k = 7$ with the $[3]_{{q_0}}^2$ $\\mathbf{{10}}\\times\\mathbf{{10}}$ lock: $\\overline{{m}}_c = {_fmt_fixed(mc_pred, 4)}\\;\\mathrm{{GeV}}$, **`+0.59σ`**; "
+            f"**[Selected]({gl_rel})** (`selected = none`: the value column is the rung premise P2 gives, $y_b = y_\\tau$ at $M_U = \\Lambda_{{\\mathrm{{EWB}}}}(q_0)$, and every computed rung is listed; "
+            "the former window $k \\in [6, 8]$ (F19) kept the rungs whose readouts lay near the measured masses, a selection by miss, and is no longer used: it is free over a model of S0–S2 "
+            "(`QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model`; owner tap 2027-01-02, \"Show the P2 arms, list every rung\"); the row stays Selected because the Yukawa locks are a choice of the model and the top boundary uses $k_R = 14$, F2): "
+            f"[`prop:heavy-quark-pendleton-ross-georgi-jarlskog`](folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.md) "
+            f"(boundary $\\mu_{{b\\tau}}$ at each computed rung, $M_Z(q_0^2-1)^{{-k}}$ with $k = 6, 7, 8$, $M_R$ and $M_U$, Standard-Model running below it: "
+            f"$\\overline{{m}}_c$ with the $[3]_{{q_0}}^2$ lock {_gj_rung_list(lambda t: t['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'], 4, 'GeV')}; "
+            f"$\\overline{{m}}_b(\\overline{{m}}_b)$ {_gj_rung_list(lambda t: t['mb_msbar_mb_gev'], 4, 'GeV')}; "
+            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ {_gj_rung_list(lambda t: t['ms_msbar_2gev_mev'], 2, 'MeV')}; "
+            f"$\\overline{{m}}_d(2\\;\\mathrm{{GeV}})$ {_gj_rung_list(lambda t: t['md_msbar_2gev_mev'], 3, 'MeV')}; "
+            f"at the P2 rung: $\\overline{{m}}_c = {_fmt_fixed(mc_pred, 4)}\\;\\mathrm{{GeV}}$, **`{_fmt_fixed(mc_pull, 2, signed=True)}σ`**; "
             f"$\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(mb_pred, 4)}\\;\\mathrm{{GeV}}$, `{_fmt_fixed(mb_rel_pct, 2, signed=True)}%` vs `4.183 GeV`; "
             f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) = {_fmt_fixed(ms_pred, 2)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(ms_rel_pct, 2, signed=True)}%`; "
             f"{lr_clause}); "
@@ -4426,7 +4441,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG, 4 loops) | `{_fmt_fixed(as_pub, 6)}` | "
             f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_pub_rel)}` | "
             f"`{_fmt_ppq(as_pub_rel)}` | **`{_fmt_fixed(as_pub_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (SM axiom S0 fixes the three colours; the free choices that remain are (a) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (b) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (c) $n_f = 3$ at the anchor and (d) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both Selected rows, so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/meqou-annexes/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"**[Selected]({gl_rel})** (SM axiom S0 fixes the three colours; the free choices that remain are (a) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (b) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (c) $n_f = 3$ at the anchor and (d) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both at the P2 rung ($y_b = y_\\tau$ at $M_U$) of the Selected charm and bottom row, which no longer uses the window $k \\in [6, 8]$ (F19, a selection by miss; `QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model`), so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/meqou-annexes/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
             f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression; two loops on the same thresholds give `{_fmt_fixed(as_2l, 5)}` ({_fmt_fixed(as_2l_pull, 2, signed=True)}σ); $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`; the earlier thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, which with these decoupling constants assert $\\overline{{m}}_c = 1.777$ and $\\overline{{m}}_b = 5.409\\;\\mathrm{{GeV}}$, give `{_fmt_fixed(as_q0_2l, 5)}–{_fmt_fixed(as_q0_4l, 5)}` (2L–4L) and are kept as a comparison arm) |"
         ),
         (
@@ -4462,11 +4477,39 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cb_mb_pull = _m(cb_k2["mb_pull_sigma_vs_pdg"])
     cb_dm = _m(cb_k2["sqrt_dm31_seesaw_arms_meV"]["SO10_LambdaEWB_over_q3_2stage_Weinberg_RG_meV"])
     cb_dm_rel = _m(cb_k2["sqrt_dm31_seesaw_arms_meV"]["SO10_2stage_rel_pct_vs_nufit60"])
+    # Owner tap 2027-01-02 19:00:57Z ("Show the P2 arms, list every rung"): k_U = 7 (the F19 window's centre) is no
+    # longer used. The quark masses shown are the P2 rung (y_b = y_tau at M_U, left-right stage M_U -> M_R, then
+    # M_R -> M_H2 -> M_Z) of heavy-quark-unification-rg at the same k_R = 14, k_H = 2, gauge content (Delta triplets,
+    # f = 0, slopes (7/5, -7/3) as in this chain) and Clebsch (classical 3, charm lock [3]_q^2 / 9) as the coupled
+    # chain; the four rungs below M_R that the coupled chain carries are listed.
+    cb_p2 = hqur["lr_three_stage_bidoublet_family"]["table_by_arm"]["BD3stage__delta_triplets_1_0_1_f_zero"]["rows_by_k_R"]["14"]["rows_by_k_H"]["2"]["gj_arms"]["GJ_classical_3"]["outputs_at_fixed_point"]
+    _cb_mb_exp = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mb_msbar_gev"])
+    _cb_mb_unc = _m(hqur["comparison_boundary_pdg2024"]["pdg2024_mb_msbar_unc_gev"])
+    cb_p2_mb = _m(cb_p2["mb_msbar_mb_gev"])
+    cb_p2_mc = _m(cb_p2["mc_msbar_mc_gev"])
+    cb_p2_ms = _m(cb_p2["ms_msbar_2gev_mev"])
+    cb_p2_mb_pull = (cb_p2_mb - _cb_mb_exp) / _cb_mb_unc
+    cb_p2_mc_pull = (cb_p2_mc - mc_exp) / mc_unc
+    _cb_bnd = cbsp["coupled_beyond_sm_system"]["quark_lepton_boundary_rungs"]["rungs"]
+    cb_rung_list = "; ".join(
+        f"{lab}: $\\overline{{m}}_b$ `{_fmt_fixed(_m(_cb_bnd[key]['kH_2_active_Sweedler_tower']['mb_msbar_mb_GeV']), 4)}`, "
+        f"$\\overline{{m}}_c$ `{_fmt_fixed(_m(_cb_bnd[key]['kH_2_active_Sweedler_tower']['mc_msbar_mc_GeV']), 4)}` GeV, "
+        f"$m_s$ `{_fmt_fixed(_m(_cb_bnd[key]['kH_2_active_Sweedler_tower']['ms_2GeV_MeV']), 2)}` MeV"
+        for lab, key in (("$k = 6$", "k_6"), ("$k = 7$", "k_7"), ("$k = 8$", "k_8"), ("$M_R$", "M_R_k_R_14"))
+    ) + (
+        f"; $M_U$ (P2): $\\overline{{m}}_b$ `{_fmt_fixed(cb_p2_mb, 4)}`, $\\overline{{m}}_c$ `{_fmt_fixed(cb_p2_mc, 4)}` GeV, "
+        f"$m_s$ `{_fmt_fixed(cb_p2_ms, 2)}` MeV"
+    )
     charge_rows.append(
-        f"| Coupled 3-stage $M_{{H_2}}^{{(k_H)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ | `{_fmt_fixed(s2w_khs_lo, 6)}–{_fmt_fixed(s2w_khs_hi, 6)}` | "
+        f"| Coupled 3-stage $M_{{H_2}}^{{(k_H)}} + M_R^{{(k_R=14)}}$, $y_b = y_\\tau$ at $M_U$ (P2), $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ | `{_fmt_fixed(s2w_khs_lo, 6)}–{_fmt_fixed(s2w_khs_hi, 6)}` | "
         f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | — | — | — | "
-        f"**[Selected]({gl_rel})** (`selected = none`: $k_H$ is free, proved independent of every premise the row uses (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent`), so no rung is chosen; the value column is the range of the $k_H = 1..k_R$ family ($k_R = {_khs['k_R']}$, one-loop three-stage scan over every rung, whose endpoints equal the coupled $k_H = 1$ and $k_H = 14$ members) and the computed family is listed ({cb_family}); the row stays Selected because $k_U = 7$, $k_R = 14$ rest on named choices F19 and F2, both Fit); stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), with the rung a free integer of the model, [`def:second-doublet-threshold`](folio/meqou-empirics/observations/second-doublet-threshold.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) "
-        f"(simultaneous 3-stage gauge + Bernoulli Yukawa + $\\mathrm{{SU}}(2)_L$-eliminated dim-5 Weinberg RG at the $k_H = 2$ display row ({_fmt_fixed(cb_s2w_rel * HUNDRED, 2, signed=True)} %, {_fmt_fixed(cb_s2w_pull, 2, signed=True)}σ for $\\sin^2\\theta_W$, not a prediction): $\\overline{{m}}_b = {_fmt_fixed(cb_mb, 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(cb_mb_rel, 3, signed=True)}%` **`{_fmt_fixed(cb_mb_pull, 2, signed=True)}σ`**, $\\overline{{m}}_c = {_fmt_fixed(_m(cb_k2['mc_msbar_mc_GeV']), 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(_m(cb_k2['mc_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $m_s = {_fmt_fixed(_m(cb_k2['ms_2GeV_MeV']), 2)}\\;\\mathrm{{MeV}}$ `{_fmt_fixed(_m(cb_k2['ms_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $\\sqrt{{\\Delta m_{{31}}^2}} = {_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ `{_fmt_fixed(cb_dm_rel, 2, signed=True)}%` / LR tree `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_meV']), 2)}\\;\\mathrm{{meV}}` `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_rel_pct_vs_nufit60']), 2, signed=True)}%`, `0` fit) |"
+        f"**[Selected]({gl_rel})** (`selected = none`: $k_H$ is free, proved independent of every premise the row uses (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent`), so no rung is chosen; the value column is the range of the $k_H = 1..k_R$ family ($k_R = {_khs['k_R']}$, one-loop three-stage scan over every rung, whose endpoints equal the coupled $k_H = 1$ and $k_H = 14$ members) and the computed family is listed ({cb_family}); "
+        "the value column does not depend on the quark–lepton boundary; the former $k_U = 7$, the centre of the window $k \\in [6, 8]$ (F19, a selection by miss, free over a model of S0–S2: `QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model`), is no longer used, and the quark masses below are read at the P2 boundary $M_U$; "
+        "the row stays Selected because the Yukawa locks are a choice of the model and $k_R = 14$ is F2); stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), with the rung a free integer of the model, [`def:second-doublet-threshold`](folio/meqou-empirics/observations/second-doublet-threshold.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) "
+        f"(simultaneous 3-stage gauge + Bernoulli Yukawa + $\\mathrm{{SU}}(2)_L$-eliminated dim-5 Weinberg RG at the $k_H = 2$ display row ({_fmt_fixed(cb_s2w_rel * HUNDRED, 2, signed=True)} %, {_fmt_fixed(cb_s2w_pull, 2, signed=True)}σ for $\\sin^2\\theta_W$, not a prediction); "
+        f"at the P2 boundary $M_U$ with the Left–Right stage ($\\Delta$ triplets, $f = 0$, Clebsch $3$, own $\\alpha_s$ fixed point, `heavy-quark-unification-rg`): $\\overline{{m}}_b = {_fmt_fixed(cb_p2_mb, 5)}\\;\\mathrm{{GeV}}$ **`{_fmt_fixed(cb_p2_mb_pull, 2, signed=True)}σ`**, $\\overline{{m}}_c = {_fmt_fixed(cb_p2_mc, 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(cb_p2_mc_pull, 2, signed=True)}σ`, $m_s = {_fmt_fixed(cb_p2_ms, 2)}\\;\\mathrm{{MeV}}$; "
+        f"every computed boundary rung at $k_H = 2$: {cb_rung_list}; "
+        f"$\\sqrt{{\\Delta m_{{31}}^2}} = {_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ `{_fmt_fixed(cb_dm_rel, 2, signed=True)}%` / LR tree `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_meV']), 2)}\\;\\mathrm{{meV}}` `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_rel_pct_vs_nufit60']), 2, signed=True)}%`, `0` fit) |"
     )
     _f5_p31 = ewf145["f5_weinberg_period_5_partitions_85dps"]["p31_bosonic_Phi_c1_tF"]
     _f5_s2w_mes = _m(_f5_p31["sin2_W_A_mesonic_ref"])
