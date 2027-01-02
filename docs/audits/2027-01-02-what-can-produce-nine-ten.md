@@ -98,7 +98,18 @@ The factor q has none: it is copied from `prop:em-coupling-projection`. The page
   The share of step n in that sum is q/([n][n+1]); its inverse at n = 9 is q^-1 [9][10], not q [9][10]. It is not adjusted.
 - Genus 4: a second session finds that the quantum integers [9] and [10] are not graded characters of Bring's degree-two sequence (#22776). Read as reported, not checked here.
 
-## 9. What would close the gap
+## 9. A determinant that counts each channel once
+
+Question: V passed once round S^n V acts as q^n and q^-(n+2) on the two channels, with product q^-2 for every n (as reported in #22776, where it is in Lean). Can the Koszul complex supply this product as the numerator?
+
+Apply Hom(S, -), S simple, to the complex of degree t, S^(t-2) ⊗ Λ² -> S^(t-1) ⊗ V -> S^t. Each of the two channels then counts once. The determinants of the differentials are
+[t] on the channel S^t and 1 on the channel S^(t-2), up to units. So the answer is no, for two reasons (hand):
+
+1. A torsion is fixed only up to a unit ±q^m, and q^-2 is such a unit.
+2. The double crossing is an automorphism of the middle term. It is 1 on the outer terms, so it does not extend to the complex. An automorphism that does extend has alternating determinant 1, because
+   the complex is exact.
+
+## 10. What would close the gap
 
 One condition that is met at internal degree 8 and nowhere else, and a framing rule that fixes a power of q. The constructions of this note are uniform in n, so they cannot supply the first.
 The conjecture stays open.
