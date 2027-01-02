@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T21:53:03Z
-updated_at: 2027-01-01T23:16:37Z
+updated_at: 2027-01-02T02:10:00Z
 ---
 Owner, 2027-01-01: is it a core point of the narrative? does it have broad reuse? assess existing content to streamline and move to MathlibContrib or speculations. Assessment only; no page moves before an owner card. Document: docs/audits/2027-01-01-streamline-core/core-narrative.md. Steps: (1) list of core claims, to the owner first; (2) support and reuse, with text links and Lean imports; (3) read the rest by chapter, one proposal and one reason per block; (4) blocks and words per chapter. Order: nuclear-interactions, mass-habiro-plancherel, mass-archimedean-realisation, knots-particles-confinement.
 
@@ -38,3 +38,8 @@ _2027-01-01T21:54:16Z_ — Step 1 done: 35 claims and five themes for the owner,
 - Fifth proposal, Observations: 430 blocks to 56, for the owner to read. 32 conjectures would go to the speculations and stay open; their beans are not checked.
 - Finding: the paper has no single model of nuclear binding. Proposal: the baseline of `ACCURACY.md` (`tetrahedral_3d_simplicial`) with its premises on one page; the other rules for the share of a bond to the speculations.
 - Paused here. Next, after the owner's answer: one small section as the first moving draft, read in full, so that the owner sees what a cut looks like.
+
+## 2027-01-02
+Owner, relayed by swarm manager #2: "yes to all recommnded". Observations accepted (430 to 56); binding model A (the accuracy table's baseline, on one page); def:inter-nucleon-channel-color-tube to speculations with a note; #22664: kaon ratio "selected, which is also a fit", no page says the algebra forbids a fourth generation. Both are in #22664; four result pages wait for a fresh reading by session_01EucfRo1d3Tbd3Qt1AzUh2p.
+First moving draft: branch claude/move-confinement-phases-2027-01-02, five pages on the values of q at which a particle is bound; waits for the owner.
+Conjectures leaving without an open bean (script, beans named on the page): nuclear 3, habiro 1, archimedean 8, observations 1. Each gets one when it moves.
