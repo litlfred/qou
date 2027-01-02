@@ -107,6 +107,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT review PASS after prose qualifier cleanup: cyclotomic projection pi_{n_ell} : widehat{Z[q]} -> Z[q]/Phi_{n_ell}(q) and ring-homomorphism properties match QOU.BraidKnot.residue_at_root."
+      },
+      {
+        "field_hash": {
+          "md": "ef4fceec1320",
+          "ts": "e4389650bb6d",
+          "lean": "1c2dd86645b0",
+          "lean_statement": "0682669bc124"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "003e817a9acbe8caf1ac48b6692494f4ac888ac4",
+        "evidence": "Renewed 2027-01-02: one sentence of a remark after the statement changed (the Habiro evaluation does not exist for all braids, prop:no-nonzero-habiro-dilogarithm). Statement, proof and Lean are unchanged since the previous pass and were not reviewed again in full; the changed sentence was read by an independent review agent."
       }
     ],
     "milnor-amalgamated-flow": [
