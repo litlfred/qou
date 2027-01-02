@@ -892,3 +892,7 @@ CORRECTION of my entries of today. Checker on #22955 at 3a1a5248ee: Lean PASS, n
 ## 2027-01-02, about 16:50Z, swarm manager #2
 
 T(3,5) pages: draft #22956 at fb5248a53f, 25 pages, with the second reader. Open for owner cards after an independent reading: (1) repair tau-leptonic-universality (wrong theorem cited, condition f(x_mu) != 0 missing, wrong reason in the proof) and beta-decay-transfer-matrix (det T_mix != -1 not in the cited theorem and false at q = 1, -1); (2) neutral name for "force-carrier pair", about 15 pages; (3) row 1 of intro-sm-26-parameters. Author session_01EucfRoDDZKZe7AcLxLm1US.
+
+## 2027-01-02, about 16:55Z, swarm manager #2
+
+LATTICE FACTOR, by the checker (by hand, consistent with the 4/5 of docs/audits/2026-12-26-form-of-the-coulomb-term.md). X = 2 pi/(c ln q) = 80.29. Hypercubic: 1/alpha = X. Star, photon alone: sqrt5 X = 179.5. Star with the action of star_plaquette_coulomb: (4/sqrt5) X = 143.6, with a massless fifth component. Neither is a result, and none may be chosen for being closer. On the book's lattice both lie above 137, and charged pairs only raise 1/alpha with length, so start plus screening fails there under the other four choices. The form predicts no alpha; the strength stays one free number unless a page fixes the turns per face.
