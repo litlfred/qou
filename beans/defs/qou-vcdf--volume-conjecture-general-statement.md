@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T21:43:42Z
-updated_at: 2027-01-02T16:42:28Z
+updated_at: 2027-01-02T17:30:47Z
 parent: qou-rtxm
 ---
 
@@ -36,3 +36,5 @@ Better plan for (4), started 2026-12-28 22:40Z. Work with Word.drawnLink. (a) Ex
 
 ## 2027-01-02 16:42Z
 Part 4 (4₁, 5₂ and their mirror images) is proved and waits on the owner's card in 'Clear stalled milestone items, part 1'. It is being checked under Lean 4.35.
+
+2027-01-02: branch claude/volume-conjecture-figure-eight-five-two on main 19f87e320b; all 32 files compile under Lean 4.35.0, ratchets, KG and preflight pass. Waits only for the owner card of 2026-12-28.
