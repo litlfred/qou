@@ -104,10 +104,22 @@
 #              QA pages report the published results instead of "QA: not
 #              published ... was not fetched" (owner, 2026-11-28: "no QA??????").
 #              Never overwrites a committed file; a miss is said, not fatal.
+#              As the first step, it also frees disk on a GitHub-hosted runner.
 set -euo pipefail
 STEP=${1:?step}
 if [ "$STEP" = qa-fetch ]; then
   ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  # Room for the publish, on a GitHub-hosted runner only. The publisher holds
+  # three copies of a 2.7 GB site at once. With the disk full its `git add`
+  # fails, and it then reports "branch already current" and a green run that
+  # published nothing (four main runs, 2027-01-01 to 01-02). These are image
+  # toolchains that no site step uses; the runner is thrown away afterwards.
+  if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+    before=$(df -Pm / | awk 'NR==2 {print $4}')
+    sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift \
+      || echo "::warning::site-step qa-fetch: some image toolchains could not be removed"
+    echo "== site-step qa-fetch: free disk ${before} MB -> $(df -Pm / | awk 'NR==2 {print $4}') MB"
+  fi
   # publish-main-local.sh fetches once BEFORE it starts the QA writers beside
   # the site build, so the fetch never races the writers over test/results.
   if [ "${QOU_QA_FETCHED:-0}" = 1 ]; then echo "== site-step qa-fetch: already fetched before the QA writers started"; exit 0; fi
