@@ -88,11 +88,12 @@ Added after the rules; the target was known. The vacuum leaves one letter of V n
 
 | Meaning | Result |
 |---|---|
-| average of the trace over the charge turn | keeps only neutral states. On the levels 2 and 3 it is zero for *every* `F`. **No condition on `F`**, and no surface |
+| average over the charge turn of the trace of `turn · F` | keeps only neutral states. On the levels 2 and 3 it is zero for *every* `F`. **No condition on `F`**, and no surface |
 | the trace itself shows nothing charged, on every level | the charged parts vanish on all levels. Then `x₁, …, x₄` are a clock of *four*, and `x₀` is free. **Six spheres through one point, not genus 4.** With `tr F = 0` also `x₀ = 0`, and six points are left |
+| the same, but for each charge by itself (the checker) | then `F` is zero on all charged letters. **One point** |
 | a level without a neutral state has trace zero, the other levels are free | `e₂ = e₃ = 0`, and with S1 Bring's surface |
 
-So the first meaning gives the equation in another sense, as the manager suspected. The second one is the consistent principle, and it gives the *wrong* surface. Only the third one works. But it lets the charged states in the levels 1 and 4 be seen and forbids those in 2 and 3. This is a rule for picking levels, not a statement that the vacuum keeps the charge symmetry.
+So the first meaning gives the equation in another sense, as the manager suspected. The second one is the consistent principle, and it gives the *wrong* surface. Its strict form, for each charge by itself, is further still from genus 4. Only the last one works. But it lets the charged states in the levels 1 and 4 be seen and forbids those in 2 and 3. This is a rule for picking levels, not a statement that the vacuum keeps the charge symmetry.
 
 **S1 is still needed** to remove level 1. Level 4 is the one that stays.
 
