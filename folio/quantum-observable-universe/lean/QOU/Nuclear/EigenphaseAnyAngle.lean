@@ -4,6 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import QOU.Confinement.NucleonPhotonColourWeights
 
 /-!
@@ -18,8 +19,9 @@ Let `a, b` satisfy the Hecke relations `a² = h a + 1`, `b² = h b + 1`, `a b a 
 * `turn_mul_inv`: if `c² + m s² = 1` in the form `s² = 2 t − m t²`, then `T(s, t) T(−s, t) = 1`.
 * `turn_quadratic`: on the same conic `(T² − 2 c T + 1) K = 0`, the equation of a rotation with cosine
   `c`. `conic_point` lists the rational points of the conic.
-* `trace_turn`: on the two-dimensional representation `rho` of `H₃(q)` the turn has trace `2 c`, and
-  `K² = −m` there.
+* `conic_mul`: the product of two turns is a turn.
+* `trace_turn`, `det_turn`: on the two-dimensional representation `rho` of `H₃(q)` the turn has trace `2 c` and
+  determinant `1`, and `K² = −m` there.
 
 Nothing here selects an angle. Bean qou-pdix.
 
@@ -149,6 +151,26 @@ theorem turn_quadratic {h : R} {a b : A} (ha : a * a = h • a + 1) (hb : b * b 
   · linear_combination (-(h ^ 2 + 3)) * hc
   · ring
 
+/-- The same equation before `K` is cancelled: `T² − 2 c T + 1 = 2 t (K² + m)` on the conic. So the
+equation holds wherever `K² = −m`. -/
+theorem turn_quadratic_eq {h : R} {a b : A} (ha : a * a = h • a + 1) (hb : b * b = h • b + 1)
+    (hab : a * b * a = b * a * b) {s t : R} (hc : s ^ 2 = 2 * t - (h ^ 2 + 3) * t ^ 2) :
+    turn a b s t * turn a b s t - (2 * (1 - (h ^ 2 + 3) * t)) • turn a b s t + 1 =
+      (2 * t) • (comm a b * comm a b + (h ^ 2 + 3) • (1 : A)) := by
+  rw [turn_mul ha hb hab]
+  unfold turn
+  match_scalars
+  · ring
+  · ring
+  · linear_combination hc
+
+/-- **The product of two turns is a turn**: the conic is closed under the addition law. -/
+theorem conic_mul {m s t s' t' : R} (hc : s ^ 2 = 2 * t - m * t ^ 2)
+    (hc' : s' ^ 2 = 2 * t' - m * t' ^ 2) :
+    (s * (1 - m * t') + (1 - m * t) * s') ^ 2 =
+      2 * (t + t' + s * s' - m * t * t') - m * (t + t' + s * s' - m * t * t') ^ 2 := by
+  linear_combination (1 - m * (2 * t' - m * t' ^ 2) + m * s' ^ 2) * hc + hc'
+
 /-- The turn in the normal-form basis `1, σ₀, σ₁, σ₁σ₀, σ₀σ₁, σ₀σ₁σ₀`. -/
 theorem turn_normal_form {h : R} {a b : A} (ha : a * a = h • a + 1) (hb : b * b = h • b + 1)
     (hab : a * b * a = b * a * b) (s t : R) :
@@ -173,7 +195,7 @@ end Algebra
 
 section TwoDim
 
-open QOU.QuarkState QOU.QuarkState.NucleonPhotonColourWeights
+open QOU.QuarkState QOU.QuarkState.NucleonPhotonColourWeights Matrix
 
 /-- The coordinates of the turn in the basis `1, σ₀, σ₁, σ₁σ₀, σ₀σ₁, σ₀σ₁σ₀`
 (`turn_normal_form`). -/
@@ -197,6 +219,16 @@ theorem trace_turn {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (s t : K) :
   have e := mul_inv_cancel₀ hq
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rho, rA, rB, Ring.inverse_eq_inv'] <;> grind
+
+/-- **A turn has determinant `1` on the two-dimensional representation**, so with `trace_turn` its
+characteristic polynomial there is `x² − 2 c x + 1`. -/
+theorem det_turn {K : Type*} [Field K] {q : K} (hq : q ≠ 0) {s t : K}
+    (hc : s ^ 2 = 2 * t - ((q - q⁻¹) ^ 2 + 3) * t ^ 2) :
+    (rho q (turnNF (q - q⁻¹) s t)).det = 1 := by
+  have e := mul_inv_cancel₀ hq
+  rw [det_fin_two]
+  simp [rho, rA, rB, turnNF, Ring.inverse_eq_inv']
+  grind
 
 end TwoDim
 

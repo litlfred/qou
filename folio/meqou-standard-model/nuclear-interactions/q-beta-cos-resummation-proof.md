@@ -8,7 +8,7 @@ $$
   \tfrac12\,\mathrm{tr}\bigl(M|_{V_{(2,1)}}\bigr) = \tfrac12\bigl(e^{i\alpha} + e^{-i\alpha}\bigr) = \cos\alpha .
 $$
 
-Equivalently, the characteristic polynomial is $t^2 - 2\cos\alpha\,t + 1$, so trace $2\cos\alpha$ and determinant $1$ characterise the posited spectrum. So multiplying any base by half this trace therefore multiplies it by $\cos\alpha$. The cosine is even in $\alpha$, so the two eigenphases enter symmetrically and the sign convention for $\alpha$ is invisible.
+Equivalently, the characteristic polynomial is $t^2 - 2\cos\alpha\,t + 1$, so trace $2\cos\alpha$ and determinant $1$ characterise the posited spectrum. Multiplying any base by half this trace therefore multiplies it by $\cos\alpha$. The cosine is even in $\alpha$, so the two eigenphases enter symmetrically and the sign convention for $\alpha$ is invisible.
 
 **The bar involution does not negate $\alpha$.** An even factor would follow from bar symmetry if $q \mapsto q^{-1}$ sent $\alpha$ to $-\alpha$. Since $h(q^{-1}) = -h(q)$, that would need $z(q^{-1}) = z(q)$. Directly,
 

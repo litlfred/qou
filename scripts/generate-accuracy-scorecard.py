@@ -2533,7 +2533,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`thm:nilsson-deformed-shell-and-oddodd-pairing`](folio/meqou-standard-model/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.md)"
     )
     nq_thm_link = (
-        f"**[Conditional]({gl_rel})**: "
+        f"**[Selected]({gl_rel})** (rests on choices of the model): "
         "[`thm:nilsson-deformed-shell-and-oddodd-pairing`](folio/meqou-standard-model/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.md)"
     )
     binding_3d_band_rows.append(

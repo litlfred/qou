@@ -21,28 +21,33 @@ namespace QOU.Transcendental.EigenphaseEveryAngle
 open QOU.QBeta.EigenphaseAnyAngle QOU.QuarkState
 
 /-- **Every real angle occurs.** For real `q ≠ 0` and every real `θ` there are `s, t` on the conic
-`s² = 2 t − (h² + 3) t²` with `1 − (h² + 3) t = cos θ`, and the turn `(s, t)` has trace `2 cos θ` on the
-two-dimensional representation. -/
+`s² = 2 t − (h² + 3) t²` with `1 − (h² + 3) t = cos θ`, and the turn `(s, t)` has trace `2 cos θ` and
+determinant `1` on the two-dimensional representation, hence eigenvalues `e^{± i θ}` there. -/
 theorem exists_turn_trace_eq {q : ℝ} (hq : q ≠ 0) (θ : ℝ) :
     ∃ s t : ℝ, s ^ 2 = 2 * t - ((q - q⁻¹) ^ 2 + 3) * t ^ 2 ∧
       1 - ((q - q⁻¹) ^ 2 + 3) * t = Real.cos θ ∧
-      (rho q (turnNF (q - q⁻¹) s t)).trace = 2 * Real.cos θ := by
+      (rho q (turnNF (q - q⁻¹) s t)).trace = 2 * Real.cos θ ∧
+      (rho q (turnNF (q - q⁻¹) s t)).det = 1 := by
   have hm : 0 < (q - q⁻¹) ^ 2 + 3 := by positivity
-  generalize hmd : (q - q⁻¹) ^ 2 + 3 = m at hm ⊢
-  have hc : 1 - m * ((1 - Real.cos θ) / m) = Real.cos θ := by
+  have hc : 1 - ((q - q⁻¹) ^ 2 + 3) * ((1 - Real.cos θ) / ((q - q⁻¹) ^ 2 + 3)) = Real.cos θ := by
     rw [mul_div_cancel₀ _ hm.ne']; ring
-  refine ⟨Real.sin θ / √m, (1 - Real.cos θ) / m, ?_, hc, ?_⟩
-  · rw [div_pow, Real.sq_sqrt hm.le, Real.sin_sq]
+  have hs : (Real.sin θ / √((q - q⁻¹) ^ 2 + 3)) ^ 2 =
+      2 * ((1 - Real.cos θ) / ((q - q⁻¹) ^ 2 + 3)) -
+        ((q - q⁻¹) ^ 2 + 3) * ((1 - Real.cos θ) / ((q - q⁻¹) ^ 2 + 3)) ^ 2 := by
+    rw [div_pow, Real.sq_sqrt hm.le, Real.sin_sq]
+    generalize (q - q⁻¹) ^ 2 + 3 = m at hm
     field_simp
     ring
-  · rw [(trace_turn hq _ _).1, hmd, hc]
+  refine ⟨_, _, hs, hc, ?_, det_turn hq hs⟩
+  rw [(trace_turn hq _ _).1, hc]
 
 /-- **The angle `α(q) = (z − 1) h / 2` occurs**, like every other. -/
 theorem exists_turn_trace_eq_alpha {q : ℝ} (hq : q ≠ 0) :
     ∃ s t : ℝ, s ^ 2 = 2 * t - ((q - q⁻¹) ^ 2 + 3) * t ^ 2 ∧
       1 - ((q - q⁻¹) ^ 2 + 3) * t = Real.cos (QOU.Transcendental.CosResummationNoGo.alpha q) ∧
       (rho q (turnNF (q - q⁻¹) s t)).trace =
-        2 * Real.cos (QOU.Transcendental.CosResummationNoGo.alpha q) :=
+        2 * Real.cos (QOU.Transcendental.CosResummationNoGo.alpha q) ∧
+      (rho q (turnNF (q - q⁻¹) s t)).det = 1 :=
   exists_turn_trace_eq hq _
 
 end QOU.Transcendental.EigenphaseEveryAngle
