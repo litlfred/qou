@@ -336,3 +336,46 @@ split the form. That is the next step; it is not done here.
 
 (e) Question 3 stays "no" for this operator (§16(c)). There is no q in the U(1)-twisted Hodge–Dirac
 operator, so nothing can grade 10 and 9 into [10] and [9].
+
+## 18. The pointwise quartic term meets the photon zero modes: checked against the book's operator
+
+The swarm manager proposed an argument (2027-01-02) in two parts. First, S₅ symmetry settles second order:
+Sym²H⁰(K) = 1 + 4 + 5, and the invariant vector is the quadric. Second, a pointwise quartic term
+∫|A|⁴, with A = w + w̄ harmonic, equals 4∫|w²|²/ρ. That term polarises to H(w₁w₂, w₃w₄) =
+∫ w₁w₂ \overline{w₃w₄}/ρ, which kills the quadric and has rank 3g − 3 = 9. The question put to me:
+does the book's photon give that pointwise term?
+
+**Checks of the two algebraic steps.**
+- Second order. A real quadratic form on H¹ has a (2,0) part, which is a functional on Sym²H^{1,0}. If the
+  form is S₅-invariant, that functional vanishes off the trivial summand. The trivial summand is the
+  kernel of Sym²H⁰(K) → H⁰(2K). So the functional factors through H⁰(2K) only if it is zero. This is
+  correct.
+- Fourth order, pointwise. g(A,A) = 2|f|²/ρ has type (1,1) only, so ∫g(A,A)² has type (2,2) only, and
+  the Hermitian form is the Petersson pairing pulled back along multiplication. Its kernel is the
+  quadric: rank 9 on Bring's curve, and 3g − 3 on any non-hyperelliptic curve. This is correct too.
+
+**The decisive point: the book's photon is the edge transport.** On twisted-plaquette-curvature it
+enters D through the twisted coboundaries: holonomies on edges, and the face map (H − 1)φ(v₀). For that
+operator the Lean law of §7 gives
+
+  tr D⁴ = (terms with no holonomy) + 4Σ_f (2 − 2 Re H_f).
+
+H_f is the face holonomy. For a flat twist H_f = 1 on every face, so tr D⁴ does not depend on the
+harmonic background at all. This holds at every order, not only at fourth. Measured on the 3×3 torus at
+the finite twists t·(A + 2B), t = 0, 0.3, 1.1: tr D² = 216 and tr D⁴ = 1188 exactly in all three cases.
+So the pointwise term ∫|A|⁴ cancels for the book's operator, as gauge covariance requires: ∫|A|⁴
+is not gauge invariant, and a flat connection carries no curvature.
+
+**The exterior leg is not one-form valued.** The Koszul leg λ₋ₜ of §§9 and 11 carries a scalar charge
+t = ±1 on the fermion charge space. No one-form enters it, so it cannot carry A algebraically either.
+
+**What survives, and what does not.**
+- The pointwise route to "9 out of 10" fails for the book's operator. The quartic trace does not see
+  harmonic one-forms.
+- The response W = ½ log det′ D² does see flat twists (§17), but it does so non-locally, through
+  holonomies around cycles. Its fourth-order (2,2) part is an S₅-invariant Hermitian form on
+  Sym²H^{1,0} = 1 + 4 + 5. Such forms have three free parameters, one for each irreducible part.
+  Killing the quadric is one condition on them. Symmetry does not force it; only a computation on
+  Bring's curve could show it. It has not been computed.
+- The q-grading: none (§16(c)). The book supplies no grading of the canonical ring by q-integers on
+  these pages.
