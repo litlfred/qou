@@ -18,8 +18,10 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: exact Coulomb dipole radial integrals in closed form, rationals only",
   "engine": "python",
-  "computedAt": "2027-01-01T23:58:33.255732+00:00",
+  "computedAt": "2027-01-02T10:23:14.105202+00:00",
   "scriptFile": "balmer_a_ratio_zf1b.py",
-  "scriptHash": "a5626608de1b",
-  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+  "scriptHash": "ef62705204d7",
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "durationMs": 0
 }

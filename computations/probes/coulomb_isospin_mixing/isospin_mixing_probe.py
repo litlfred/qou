@@ -56,7 +56,10 @@ def main():
     print(chk)
     res = {"id": "coulomb-isospin-mixing", "delta_mev": n(DELTA, 8), "checks": chk,
            "rows": [{k: (n(v, 12) if k not in ("pair", "A") else v) for k, v in r.items()} for r in rows]}
-    (_HERE / "isospin-mixing.witness.json").write_text(json.dumps(q0_stamped(res, "proton"), indent=1, ensure_ascii=False) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(res, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "isospin-mixing.witness.json").write_text(json.dumps(_payload, indent=1, ensure_ascii=False) + "\n")
 
 
 main()

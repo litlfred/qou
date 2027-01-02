@@ -84,6 +84,8 @@ export default chapter({
         "quark-antiquark-production",
         "nucleon-word-characters",
         "nucleon-word-characters-proof",
+        "nucleon-word-two-dim-character",
+        "nucleon-word-two-dim-character-proof",
         "four-term-pair-nucleon",
         "four-term-pair-nucleon-table2-data",
         "four-term-pair-nucleon-table3-data",

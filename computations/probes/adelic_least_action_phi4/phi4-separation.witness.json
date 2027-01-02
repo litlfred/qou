@@ -1121,11 +1121,13 @@
   "T2": "no test available"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-29T23:53:37.402609+00:00",
+ "computedAt": "2027-01-02T10:10:42.861919+00:00",
  "scriptFile": "phi4_separation_probe.py",
- "scriptHash": "a842dd08b085",
- "commitSha": "356121098a64bca2881fdf3a043984ed0366884a",
+ "scriptHash": "e995652d2ca8",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
  "q0AnchorReason": "q symbolic; no q0 evaluation"
 }

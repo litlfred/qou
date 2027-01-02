@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-quotient-atom-almost-every-power",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quotient-atom-almost-every-power",
+  "kind": "proposition",
+  "title": "Term count of the quotient atom for almost every crossing power",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-quotient-atom-almost-every-power"
+  ],
+  "tags": [
+    "normal-form",
+    "hecke-algebra",
+    "quotient-ideal"
+  ],
+  "leanRef": "qou:QOU.Molecular.QuotientAtom.finite_exceptional_powers",
+  "text": "quotient-atom-almost-every-power.md",
+  "provenance": "authored"
+}

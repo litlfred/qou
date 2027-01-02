@@ -5,16 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon",
+  "@id": "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:four-term-pair-nucleon",
-  "kind": "conjecture",
-  "title": "Nucleon derivation from 4-term photon pair production",
+  "label": "def:four-term-pair-nucleon",
+  "kind": "definition",
+  "title": "Proton and neutron words from three photon pairs",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-nucleon-word-characters",
+    "papers/meqou-standard-model/blocks/prop-nucleon-word-two-dim-character",
     "papers/meqou-standard-model/blocks/def-quark-antiquark-production",
     "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
   ],
@@ -28,6 +29,7 @@
     "borromean",
     "derivation"
   ],
+  "leanRef": "qou:QOU.FourTermPairNucleon",
   "text": "four-term-pair-nucleon.md",
   "provenance": "authored"
 }

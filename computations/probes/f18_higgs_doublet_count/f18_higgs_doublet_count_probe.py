@@ -13,7 +13,7 @@ def _gcd(a: int, b: int) -> int:
 import os
 from collections import Counter
 
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 OUT = {}
 FAIL = []
@@ -98,6 +98,6 @@ check("P5 6Y=+3 doublet is colour singlet",
 
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "f18-higgs-doublet-count.witness.json"), "w") as fh:
-    json.dump(q0_stamped({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL},
-                         "independent", "exact integer counts over the SU(5) states; reads no q0"), fh, indent=2)
+    json.dump(_WB.stamp_staleness_metadata(q0_stamped({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL},
+                         "independent", "exact integer counts over the SU(5) states; reads no q0"), script_path=__file__, engine=None, q0_anchor=False), fh, indent=2)
 print(f"{len(OUT) - len(FAIL)} / {len(OUT)} as preregistered")
