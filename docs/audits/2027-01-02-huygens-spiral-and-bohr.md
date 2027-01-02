@@ -60,7 +60,7 @@ r_n = a₀ 𝒟² = a₀ (1 + 2k), where T = q^k on level n
 | The growth in one turn is the exponent of the meeting | **no**; the Lean comment has q and not q^(3/2) |
 
 P would give 2π alpha = (3/2) λ: while light goes once round, the electron on the lowest orbit moves by 2π alpha times the radius. This is a clear picture, but **P is an added premise**. Its value, 1/alpha = 40.1, was known before.
-As P names no length, it also meets the obstacle of the note before: it can hold at one length only.
+As P names no length, it also meets the obstacle of the note before: as long as charged matter still contributes, it can hold at one length only.
 
 ## 5. Verdict
 

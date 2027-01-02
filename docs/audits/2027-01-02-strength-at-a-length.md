@@ -49,7 +49,7 @@ S holds the masses. It needs the mass ratios, so it is an input here. Light quar
 ## 4. Three conditions at the short end (L3)
 
 **(i) A meeting takes the light time of r, f = 1.** Then 1/alpha = 1/(2cλ) = 2/(3λ).
-- *First problem:* the premise has no length in it. Read as written, it holds at every r. But with charged matter 1/alpha changes with r, so f = 1 can hold at one length only (Lean, `light_time_at_one_length`). **The premise and the running exclude each other** unless a further premise names the length.
+- *First problem:* the premise has no length in it. Read as written, it holds at every r. But as long as charged matter still contributes, 1/alpha changes with r, so f = 1 can hold at one length only (Lean, `light_time_at_one_length`). **The premise and the running exclude each other** there, unless a further premise names the length. Beyond the electron's length nothing changes any more, and f = 1 can hold at all those lengths; that is case (i-b).
 - (i-a) *At the short end* (added premise): 1/alpha(λ_e) = 2/(3λ) + (2/(3π)) (8 ln Λ − S).
 - (i-b) *At long distance,* beyond λ_e, where nothing runs any more and where a page that names no length is most directly read: 1/alpha = 2/(3λ), **with no free number**.
 
@@ -73,7 +73,9 @@ S holds the masses. It needs the mass ratios, so it is an input here. Light quar
 | (ii) | (2/(3π))(8 ln Λ − S) | ln Λ = (3π/16)(1/alpha) + S/8 |
 | (iii) | no value | — |
 
-The second column of (i-a) and (ii) is in Lean with the logarithms as letters (`ratio_of_lengths`). In variant S the formula for (i-a) has the slope 16/(3π) below the weak scale and 11/(6π) above it.
+The second column of (i-a) and (ii) is in Lean with the logarithms as letters (`ratio_of_lengths`). These formulas hold only if l₀ is shorter than the Compton length of every particle counted. For a longer l₀ only the particles with a Compton length above l₀ count: 8 ln Λ − S becomes the sum of N Q² ln(Λ m_e/m) over the particles with m < Λ m_e.
+
+In variant S the formula for (i-a) has the slope 16/(3π) below the weak scale and 11/(6π) above it.
 
 **Fixed now for the comparison (L5).** q = q₀ of the book, alpha at long distance from CODATA. S with the measured masses: charged leptons and heavy quarks (c, b, t) at their masses, and u, d, s once at 2 to 95 MeV (masses of the Lagrangian) and once all at 300 MeV (confined). The spread of the two is given. The Λ found is compared with the two ratios in section 2, 1/ln q and the measured Newton–Planck ratio. For variant S the switch is at the mass of Z.
 
@@ -90,6 +92,7 @@ Measured: 1/alpha = 137.036 at long distance. S = 48.3 with the light quark mass
 | (ii), variant S | excluded | — |
 | (iii) fixed point | no value | — |
 
+- At Λ = 1/ln q, about 9.6, the short end is longer than most Compton lengths, so the closed formula of section 5 does not apply. The values 7 and 0.5 to 0.7 count only the particles that are light enough there.
 - **No Λ in the last column is on a page.** In variant F it is 10^14 to 10^16 times the Newton–Planck ratio, which is 10^22.4. So the short end would lie far below the Newton–Planck length. Each such Λ is **fitted** and is not a result.
 - No condition gives the measured value at either of the two ratios of section 2.
 - As a check of the running itself: variant S gives 1/alpha = 126.6 to 128.4 at the mass of Z. This is the known range. So the running is about right, and the trouble lies at the short end.
@@ -102,15 +105,15 @@ Measured: 1/alpha = 137.036 at long distance. S = 48.3 with the light quark mass
 |---|---|
 | The book gives the ratio of the short end to the electron's length | **missing** |
 | Running between two lengths | textbook, with measured masses as input |
-| f = 1 at every length | **refuted** by the running itself |
+| f = 1 at every length | **refuted** by the running itself, as long as charged matter still contributes |
 | f = 1 at long distance | **refuted** by the measured value |
-| f = 1 at the short end | open, needs an added premise **and** Λ. Every value below the bare one is out of reach, every one above it can be fitted |
+| f = 1 at the short end | open, needs an added premise **and** Λ. Every 1/alpha below the one at the short end is out of reach, every 1/alpha above it can be fitted |
 | K = 0 at the short end | excluded with the full Standard Model; open for charged fermions alone, needs Λ |
 | A fixed point | gives alpha = 0 only, to the orders treated |
 
 **Option R does not give alpha.** It exchanges one missing number, f, for another, Λ. It becomes a prediction only if the book gets a page that fixes the spacing of its lattice in units of the electron's length.
 
-**What is useful in it.** The two tests without a free number have both failed, so they need not be tried again: f = 1 at long distance, and a fixed point. And the premise "a meeting takes the light time of r" cannot stand in the book without a length.
+**What is useful in it.** The two tests without a free number have both failed, so they need not be tried again: f = 1 at long distance, and a fixed point. And the premise "a meeting takes the light time of r" cannot stand in the book without a length, as long as charged matter still contributes.
 
 ## 8. Scope and checks
 

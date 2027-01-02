@@ -33,9 +33,9 @@ Place: `rem:alpha-em-derivation-open-problems`. It is true only once the clause 
 
 *One sentence on what was tried*, to be added at the end. Each part only when its source has been checked and is in:
 
-> Three attempts to fix f do not fix it: the duration of a meeting stays free under these assumptions; [a change of the tetrahedra that leaves an action with a turn unchanged does so only without the term of light; refining a lattice in four dimensions selects no strength]. Other principles are not excluded.
+> Three attempts to fix f do not fix it: the duration of a meeting stays free under these assumptions; [for the action built from the second and fourth powers of the twisted operator, invariance under the 2–3 move removes the term of light; refining a lattice in four dimensions classically selects no strength]. Other principles are not excluded.
 
-The part in brackets rests on #22869, which is open and not yet checked. I have not read it. If it does not pass, "three attempts" has to be changed.
+The part in brackets rests on #22869, which is open. The checker finds its result right, but its note still needs changes; the wording in brackets follows the checker. I have not read it myself. If it does not pass, "three attempts" has to be changed.
 
 | Statement in text A | Status |
 |---|---|

@@ -13,8 +13,8 @@ Exact steps behind a running strength. Logarithms of lengths are written as elem
 ring, and `x` stands for the inverse strength. No measured value and no logarithm appears.
 
 * `ratio_of_lengths`: the ratio of the lengths that a given inverse strength needs.
-* `light_time_at_one_length`: if charged matter is present, a meeting can take exactly the light time
-  at one length only.
+* `light_time_at_one_length`: as long as charged matter still contributes (`b ≠ 0`), a meeting can take
+  exactly the light time at one length only.
 * `no_own_term_excluded`: if the part of a field from matter has the sign of self-coupling, the field
   cannot start without a term of its own.
 * `no_fixed_strength`: two positive terms of the running leave only strength zero fixed.
@@ -29,7 +29,8 @@ theorem ratio_of_lengths {R : Type*} [CommRing R] (x x₀ b N L s : R) :
   constructor <;> intro h <;> linear_combination -h
 
 /-- With `k = 2 c ln q` and `x` the inverse strength, a meeting takes exactly the light time when
-`k x = 1`. If `x` changes with the length, this holds at one length only. -/
+`k x = 1`. As long as charged
+matter still contributes, so that `x` changes with the length (`b ≠ 0`), this holds at one length only. -/
 theorem light_time_at_one_length {R : Type*} [CommRing R] [IsDomain R] {k x₀ b l₀ l l' : R}
     (hb : b ≠ 0) (hk : k ≠ 0) (h : k * (x₀ + b * (l - l₀)) = 1)
     (h' : k * (x₀ + b * (l' - l₀)) = 1) : l = l' := by
