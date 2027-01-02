@@ -117,7 +117,7 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:qou-sw31-verifier",
+          "id": "agent:qou-vwl3-reader",
           "version": "v1"
         },
         "reviewed_at": "2027-01-02T11:45:32.000Z",
@@ -133,7 +133,7 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:qou-sw31-verifier",
+          "id": "agent:qou-vwl3-reader",
           "version": "v1"
         },
         "reviewed_at": "2027-01-02T11:57:57.000Z",
