@@ -1,8 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:six-term-per-derivation-weights",
-  title: "Per-derivation weights for the six-term mass formula",
+export default definition({
+  label: "def:six-term-per-derivation-weights",
+  renamedFrom: ["conj:six-term-per-derivation-weights"],
+  title: "The six-term assembly of the binding energy",
   lean: {
     ref: "qou:QOU.BraidKnot.SixTermPerDerivationWeights.binding_assembly",
     validation: "not_checked",
@@ -23,6 +24,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to definition: the assembly and its scales are chosen (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     {
       kind: "deprecated",
       date: "2026-11-28",

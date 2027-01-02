@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-08T23:14:33.376731+00:00",
-  "commitSha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+  "computedAt": "2027-01-02T20:09:06.542587+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "stage_t0_artin_b3_n5_conjugation_and_sl2z_cat_map_exact",
@@ -46,15 +46,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 8,
   "computation": "muon-n5-connector-and-frechet-probe",
   "scriptFile": "muon_n5_connector_and_frechet_probe.py",
   "scriptHash": "277d4dd64874",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "690e213467017300730bdbf5bb4a613e83736163",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

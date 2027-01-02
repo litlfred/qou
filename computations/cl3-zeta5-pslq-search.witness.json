@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:34.361055+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:27:40.257980+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "pslq_no_q_linear_relation_across_3_weight3_bases",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 64,
   "computation": "cl3-zeta5-pslq-search",
   "scriptFile": "cl3_zeta5_pslq_search.py",
   "scriptHash": "ac7709ddcb75",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,7 +43,7 @@
     "reproduce": "python3 -u computations/cl3_zeta5_pslq_search.py"
   },
   "description": "PSLQ relation search at 70 decimal digits of mpmath precision for the antisymmetric depth-3 generator X = Cl_3(2π/5) - Cl_3(4π/5) against three candidate bases of weight-3 periods. PSLQ tolerance 1e-65, max integer coefficient norm 1e8. No relation found in any basis — certifies X is INDEPENDENT of standard depth-3 constants (ζ(3), π³, π·log²(φ), log³(φ), etc.) up to the search bound. Strong evidence that X is the genuinely-new depth-3 generator at ζ_5 over Q(ζ_5).",
-  "timestamp": "2026-12-30T20:04:34.312265+00:00",
+  "timestamp": "2027-01-02T16:27:39.396388+00:00",
   "precision_decimal_digits": 70,
   "pslq_tolerance": "1e-65",
   "max_coefficient_norm": "1e8",

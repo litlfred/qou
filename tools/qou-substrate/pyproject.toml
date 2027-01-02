@@ -32,6 +32,11 @@ dependencies = [
 test = [
   "pytest>=7",
 ]
+# mpmath picks up gmpy2 on import and uses it as its integer backend; results are
+# the same, arithmetic is faster (lipkin_nogami probe 122 s -> 82 s, qou-z7oh).
+fast = [
+  "gmpy2>=2.1",
+]
 
 [project.urls]
 Homepage = "https://github.com/litlfred/qou"

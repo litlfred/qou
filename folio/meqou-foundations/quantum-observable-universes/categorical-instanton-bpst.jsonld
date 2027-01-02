@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/prop-categorical-instanton-exists"
   ],
   "cites": [
+    "references/landi-pagani-reina2006",
     "references/belavin-polyakov-schwartz-tyupkin1975"
   ],
   "tags": [

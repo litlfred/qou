@@ -3,9 +3,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:nuclear-cell-catalogue",
   title: "The cell catalogue of nuclear binding: where the light-nucleus gap sits",
-  interprets: "thm:cell-expansion-connected",
+  interprets: "meqou-foundations:thm:cell-expansion-connected",
   tags: ["cell-expansion", "nuclear-binding", "cup-cap", "tetrahedron", "comparison"],
-  uses: ["thm:cell-expansion-exhaustive", "thm:cell-expansion-connected", "rem:cell-expansion-catalogue"],
+  uses: ["meqou-foundations:thm:cell-expansion-exhaustive", "meqou-foundations:thm:cell-expansion-connected", "meqou-foundations:rem:cell-expansion-catalogue"],
   authorNotes: [
     {
       kind: "note",

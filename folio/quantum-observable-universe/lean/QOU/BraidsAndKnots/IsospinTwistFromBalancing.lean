@@ -123,24 +123,26 @@ end Balanced
 
 section Hecke
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `θ_{(4,2)}² = x¹⁰`: the full-twist scalar on `(4,2)` under the JM spectrum. -/
-theorem theta_four_two_sq (x : R) : theta x [4, 2] ^ 2 = x ^ 10 := by
-  unfold theta
-  rw [contentSum_four_two, ← zpow_natCast, ← zpow_mul,
-    show (5 : ℤ) * ((2 : ℕ) : ℤ) = ((10 : ℕ) : ℤ) by norm_num, zpow_natCast]
+theorem theta_four_two_sq (x : Rˣ) : thetaU x [4, 2] ^ 2 = (x : R) ^ 10 := by
+  unfold thetaU
+  rw [contentSum_four_two, ← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul,
+    show (5 : ℤ) * ((2 : ℕ) : ℤ) = ((10 : ℕ) : ℤ) by norm_num, zpow_natCast,
+    Units.val_pow_eq_pow_val]
 
 /-- `θ_{(3,3)}² = x⁶`. -/
-theorem theta_three_three_sq (x : R) : theta x [3, 3] ^ 2 = x ^ 6 := by
-  unfold theta
-  rw [contentSum_three_three, ← zpow_natCast, ← zpow_mul,
-    show (3 : ℤ) * ((2 : ℕ) : ℤ) = ((6 : ℕ) : ℤ) by norm_num, zpow_natCast]
+theorem theta_three_three_sq (x : Rˣ) : thetaU x [3, 3] ^ 2 = (x : R) ^ 6 := by
+  unfold thetaU
+  rw [contentSum_three_three, ← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul,
+    show (3 : ℤ) * ((2 : ℕ) : ℤ) = ((6 : ℕ) : ℤ) by norm_num, zpow_natCast,
+    Units.val_pow_eq_pow_val]
 
 /-- **The balancing ratio is `q⁴`, not `q²`.**  With the corpus identification
 `Δ²|_λ = θ_λ²`, the full-twist scalar on `(4,2)` is `q⁴` times that on `(3,3)`. -/
-theorem theta_four_two_sq_ratio (x : R) :
-    theta x [4, 2] ^ 2 = x ^ 4 * theta x [3, 3] ^ 2 := by
+theorem theta_four_two_sq_ratio (x : Rˣ) :
+    thetaU x [4, 2] ^ 2 = (x : R) ^ 4 * thetaU x [3, 3] ^ 2 := by
   rw [theta_four_two_sq, theta_three_three_sq]
   ring
 
@@ -149,81 +151,80 @@ variable {A : Type*} [Ring A] [Algebra R A]
 /-- **Both factors braided by the Hecke relation, at parameters `q` (spin) and `t` (isospin).**
 Given the Jucys–Murphy spectrum on each block (the corpus's named, cited open input), balancing
 gives `D − S = σ⁶ τ⁶ q⁶ t⁶ (q⁴ − t⁴) tr p tr p'`. -/
-theorem hecke_balanced_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q t σ τ g g' f f' : R)
-    (hq : q ≠ 0) (ht : t ≠ 0)
+theorem hecke_balanced_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q t : Rˣ) (σ τ g g' f f' : R)
     [JucysMurphySpectrum R q [4, 2] 6 g] [JucysMurphySpectrum R q [3, 3] 6 g']
     [JucysMurphySpectrum R t [4, 2] 6 f] [JucysMurphySpectrum R t [3, 3] 6 f']
     (hS : θS * p = (σ ^ 6 * g) • p) (hS' : θS * p' = (σ ^ 6 * g') • p')
     (hI : θI * p = (τ ^ 6 * f) • p) (hI' : θI * p' = (τ ^ 6 * f') • p') :
     tr (θS * p) * tr (θI * p') - tr (θS * p') * tr (θI * p)
-      = σ ^ 6 * τ ^ 6 * (q ^ 6 * t ^ 6 * (q ^ 4 - t ^ 4)) * (tr p * tr p') := by
+      = σ ^ 6 * τ ^ 6 * ((q : R) ^ 6 * (t : R) ^ 6 * ((q : R) ^ 4 - (t : R) ^ 4)) *
+          (tr p * tr p') := by
   rw [balanced_split tr θS θI p p' σ τ g g' f f' hS hS' hI hI',
-    fullTwist_eq_theta_sq q hq [4, 2] 6 g, fullTwist_eq_theta_sq q hq [3, 3] 6 g',
-    fullTwist_eq_theta_sq t ht [4, 2] 6 f, fullTwist_eq_theta_sq t ht [3, 3] 6 f',
+    fullTwist_eq_theta_sq q [4, 2] 6 g, fullTwist_eq_theta_sq q [3, 3] 6 g',
+    fullTwist_eq_theta_sq t [4, 2] 6 f, fullTwist_eq_theta_sq t [3, 3] 6 f',
     theta_four_two_sq, theta_three_three_sq, theta_four_two_sq, theta_three_three_sq]
   ring
 
 /-- **One Hecke braiding on both factors forces `D = S`.**  The corpus grades isospin by the
 Hecke projectors of the same `H_n(q)` that carry spin; with `t = q`, balancing kills the split
 whatever the strand scalars.  So `θ_iso = 1` is inconsistent with the ribbon axioms there. -/
-theorem hecke_same_parameter_no_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q σ τ g g' f f' : R)
-    (hq : q ≠ 0)
+theorem hecke_same_parameter_no_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q : Rˣ)
+    (σ τ g g' f f' : R)
     [JucysMurphySpectrum R q [4, 2] 6 g] [JucysMurphySpectrum R q [3, 3] 6 g']
     [JucysMurphySpectrum R q [4, 2] 6 f] [JucysMurphySpectrum R q [3, 3] 6 f']
     (hS : θS * p = (σ ^ 6 * g) • p) (hS' : θS * p' = (σ ^ 6 * g') • p')
     (hI : θI * p = (τ ^ 6 * f) • p) (hI' : θI * p' = (τ ^ 6 * f') • p') :
     tr (θS * p) * tr (θI * p') - tr (θS * p') * tr (θI * p) = 0 := by
-  rw [hecke_balanced_split tr θS θI p p' q q σ τ g g' f f' hq hq hS hS' hI hI']
+  rw [hecke_balanced_split tr θS θI p p' q q σ τ g g' f f' hS hS' hI hI']
   ring
 
 /-- **The isospin twist is channel-blind iff `t⁴ = 1`.**  Under the Hecke braiding at `t` and the
 JM spectrum, `i = i'` (for a non-zero strand scalar) holds exactly when `t⁴ = 1`. -/
-theorem hecke_iso_eq_iff (t τ f f' : R) (ht : t ≠ 0) (hτ : τ ≠ 0)
+theorem hecke_iso_eq_iff [IsDomain R] (t : Rˣ) (τ f f' : R) (hτ : τ ≠ 0)
     [JucysMurphySpectrum R t [4, 2] 6 f] [JucysMurphySpectrum R t [3, 3] 6 f'] :
-    τ ^ 6 * f = τ ^ 6 * f' ↔ t ^ 4 = 1 := by
-  rw [balanced_iso_eq_iff τ f f' hτ, fullTwist_eq_theta_sq t ht [4, 2] 6 f,
-    fullTwist_eq_theta_sq t ht [3, 3] 6 f', theta_four_two_sq, theta_three_three_sq]
-  have h6 : t ^ 6 ≠ 0 := pow_ne_zero 6 ht
+    τ ^ 6 * f = τ ^ 6 * f' ↔ (t : R) ^ 4 = 1 := by
+  rw [balanced_iso_eq_iff τ f f' hτ, fullTwist_eq_theta_sq t [4, 2] 6 f,
+    fullTwist_eq_theta_sq t [3, 3] 6 f', theta_four_two_sq, theta_three_three_sq]
   constructor
   · intro h
-    have : t ^ 6 * t ^ 4 = t ^ 6 * 1 := by rw [mul_one, ← pow_add]; exact h
-    exact mul_left_cancel₀ h6 this
+    have : (t : R) ^ 6 * (t : R) ^ 4 = (t : R) ^ 6 * 1 := by rw [mul_one, ← pow_add]; exact h
+    exact (t.isUnit.pow 6).mul_left_cancel this
   · intro h
-    rw [show t ^ 10 = t ^ 6 * t ^ 4 by ring, h, mul_one]
+    rw [show (t : R) ^ 10 = (t : R) ^ 6 * (t : R) ^ 4 by ring, h, mul_one]
 
 /-- **Transparency under the Hecke braiding is the classical point.**  The isospin full twist acts
 trivially on both `(4,2)` and `(3,3)` iff `t² = 1`. -/
-theorem hecke_transparent_iff (t f f' : R) (ht : t ≠ 0)
+theorem hecke_transparent_iff (t : Rˣ) (f f' : R)
     [JucysMurphySpectrum R t [4, 2] 6 f] [JucysMurphySpectrum R t [3, 3] 6 f'] :
-    (f = 1 ∧ f' = 1) ↔ t ^ 2 = 1 := by
-  rw [fullTwist_eq_theta_sq t ht [4, 2] 6 f, fullTwist_eq_theta_sq t ht [3, 3] 6 f',
+    (f = 1 ∧ f' = 1) ↔ (t : R) ^ 2 = 1 := by
+  rw [fullTwist_eq_theta_sq t [4, 2] 6 f, fullTwist_eq_theta_sq t [3, 3] 6 f',
     theta_four_two_sq, theta_three_three_sq]
   constructor
   · rintro ⟨h10, h6⟩
-    have h4 : t ^ 4 = 1 := by
-      have : t ^ 6 * t ^ 4 = t ^ 6 * 1 := by
+    have h4 : (t : R) ^ 4 = 1 := by
+      have : (t : R) ^ 6 * (t : R) ^ 4 = (t : R) ^ 6 * 1 := by
         rw [mul_one, ← pow_add]; norm_num [h10, h6]
-      exact mul_left_cancel₀ (pow_ne_zero 6 ht) this
-    have : t ^ 4 * t ^ 2 = t ^ 4 * 1 := by
+      exact (t.isUnit.pow 6).mul_left_cancel this
+    have : (t : R) ^ 4 * (t : R) ^ 2 = (t : R) ^ 4 * 1 := by
       rw [mul_one, ← pow_add]; norm_num [h6, h4]
-    exact mul_left_cancel₀ (pow_ne_zero 4 ht) this
+    exact (t.isUnit.pow 4).mul_left_cancel this
   · intro h
     constructor
-    · rw [show t ^ 10 = (t ^ 2) ^ 5 by ring, h, one_pow]
-    · rw [show t ^ 6 = (t ^ 2) ^ 3 by ring, h, one_pow]
+    · rw [show (t : R) ^ 10 = ((t : R) ^ 2) ^ 5 by ring, h, one_pow]
+    · rw [show (t : R) ^ 6 = ((t : R) ^ 2) ^ 3 by ring, h, one_pow]
 
 /-- **Spin-only, under balancing.**  Spin braided by the Hecke relation at `q`, isospin at the
 classical point `t = 1`: the split is `σ⁶ τ⁶ (q¹⁰ − q⁶) tr p tr p'`, i.e. `D/S = q⁴` — not the
 `q⁵ − q³` (`D/S = q²`) of the half-twist convention `θ_λ = q^{c(λ)}`. -/
-theorem hecke_spin_only_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q σ τ g g' f f' : R)
-    (hq : q ≠ 0)
+theorem hecke_spin_only_split (tr : A →ₗ[R] R) (θS θI p p' : A) (q : Rˣ) (σ τ g g' f f' : R)
     [JucysMurphySpectrum R q [4, 2] 6 g] [JucysMurphySpectrum R q [3, 3] 6 g']
     [JucysMurphySpectrum R 1 [4, 2] 6 f] [JucysMurphySpectrum R 1 [3, 3] 6 f']
     (hS : θS * p = (σ ^ 6 * g) • p) (hS' : θS * p' = (σ ^ 6 * g') • p')
     (hI : θI * p = (τ ^ 6 * f) • p) (hI' : θI * p' = (τ ^ 6 * f') • p') :
     tr (θS * p) * tr (θI * p') - tr (θS * p') * tr (θI * p)
-      = σ ^ 6 * τ ^ 6 * (q ^ 10 - q ^ 6) * (tr p * tr p') := by
-  rw [hecke_balanced_split tr θS θI p p' q 1 σ τ g g' f f' hq one_ne_zero hS hS' hI hI']
+      = σ ^ 6 * τ ^ 6 * ((q : R) ^ 10 - (q : R) ^ 6) * (tr p * tr p') := by
+  rw [hecke_balanced_split tr θS θI p p' q 1 σ τ g g' f f' hS hS' hI hI']
+  simp only [Units.val_one, one_pow]
   ring
 
 end Hecke

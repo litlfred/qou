@@ -20,6 +20,12 @@ Audit-only; no wiring.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -228,10 +234,10 @@ def main() -> int:
     Nf = [6, 8, 10, 12, 14]
     logf = [fig8_exact_logJ(N) for N in Nf]
     for N, lg in zip(Nf, logf):
-        print(f"    N={N:>3}  log|J|={float(lg):.6f}")
+        print(f"    N={N:>3}  log|J|={_df(lg):.6f}")
     for nt in (1, 2):
         c0f = fit_c0(Nf, logf, VOL_4_1, nterms=nt)
-        print(f"    fit c₀ [{nt}-term] = {float(c0f):+.4f}  (−¼ln3 = {float(-mp.log(3)/4):+.4f})")
+        print(f"    fit c₀ [{nt}-term] = {_df(c0f):+.4f}  (−¼ln3 = {_df(-mp.log(3)/4):+.4f})")
 
     # Whitehead exact anchors: harvest from hi-tower witness, else compute
     wit = Path(__file__).resolve().parent / "whitehead-c0-tower-hi.witness.json"
@@ -252,7 +258,7 @@ def main() -> int:
     logw = [mp.log(vals[N]) for N in Nw]
     print("\n  Whitehead exact anchors (mpmath / certified flint.acb):")
     for N in Nw:
-        print(f"    N={N:>3}  |J_red|={float(vals[N]):.8e}  log={float(mp.log(vals[N])):.6f}")
+        print(f"    N={N:>3}  |J_red|={_df(vals[N]):.8e}  log={_df(mp.log(vals[N])):.6f}")
 
     print("\n  Whitehead c₀ fits (p=3/2, mpmath-only):")
     c0s = []
@@ -261,19 +267,19 @@ def main() -> int:
             c0 = fit_c0(Nw, logw, VOL_WHITEHEAD, nterms=nt)
             c0s.append(c0)
             factor_i = mp.e ** (2 * (c0 + mp.mpf("0.87")))
-            print(f"    [{nt}-term, N={Nw}]  c₀={float(c0):+.4f}  factor={float(factor_i):.2f}")
+            print(f"    [{nt}-term, N={Nw}]  c₀={_df(c0):+.4f}  factor={_df(factor_i):.2f}")
     # window: drop lowest N
     if len(Nw) >= 3:
         c0hi = fit_c0(Nw[1:], logw[1:], VOL_WHITEHEAD, nterms=1)
         c0s.append(c0hi)
-        print(f"    [1-term, N={Nw[1:]}]  c₀={float(c0hi):+.4f}  factor={float(mp.e**(2*(c0hi+mp.mpf('0.87')))):.2f}")
+        print(f"    [1-term, N={Nw[1:]}]  c₀={_df(c0hi):+.4f}  factor={_df(mp.e**(2*(c0hi+mp.mpf('0.87')))):.2f}")
 
     c0_mean = mp.fsum(c0s) / len(c0s)
     c0_spread = (max(c0s) - min(c0s)) / 2
     factor = mp.e ** (2 * (c0_mean + mp.mpf("0.87")))
     nearest = min([1, 2, 4], key=lambda f: abs(factor - f))
     excl = abs(c0_mean + mp.mpf("0.87")) > 3 * c0_spread and abs(c0_mean + mp.mpf("0.17")) > 3 * c0_spread
-    print(f"\n  ⇒ Whitehead c₀ = {float(c0_mean):+.3f} ± {float(c0_spread):.3f} (mpmath-only)  →  factor = {float(factor):.2f}")
+    print(f"\n  ⇒ Whitehead c₀ = {_df(c0_mean):+.3f} ± {_df(c0_spread):.3f} (mpmath-only)  →  factor = {_df(factor):.2f}")
     print(f"    nearest prediction: FACTOR {nearest}; excludes factor 1 & 4: {'YES' if excl else 'marginal'}")
 
     fig8_c0_2term = fit_c0(Nf, logf, VOL_4_1, nterms=2)
@@ -295,7 +301,7 @@ def main() -> int:
         "factor": mp.nstr(factor, 25),
         "nearest_factor": nearest,
         "excludes_factor_1_and_4": bool(excl),
-        "verdict": f"FACTOR {nearest}: c0={float(c0_mean):.3f}±{float(c0_spread):.3f} (mpmath-only)",
+        "verdict": f"FACTOR {nearest}: c0={_df(c0_mean):.3f}±{_df(c0_spread):.3f} (mpmath-only)",
         "wall_seconds": f"{time.monotonic() - t0:.3f}",
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }

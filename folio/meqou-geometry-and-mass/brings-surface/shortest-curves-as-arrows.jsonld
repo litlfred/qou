@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-shortest-curves-as-arrows",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:shortest-curves-as-arrows",
+  "kind": "remark",
+  "title": "The shortest curves of Bring's surface as arrows",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/prop-arrow-chains-five-letters",
+    "papers/meqou-geometry-and-mass/blocks/prop-chain-free-end-response",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-length-spectrum-traces",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
+  ],
+  "cites": [
+    "references/birman1974",
+    "references/stallings1978"
+  ],
+  "tags": [
+    "brings-surface",
+    "systole",
+    "chain",
+    "torus-knot",
+    "genus-four"
+  ],
+  "text": "shortest-curves-as-arrows.md",
+  "provenance": "authored"
+}

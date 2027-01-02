@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:q-bessel-c-k-recurrence-cfinite",
   title: "Evidence for the $c_k$ recursion: the Hahn–Exton $q$-Bessel coefficients",
-  uses: ["conj:q-beta-c-k-recursion-from-habiro-q-difference"],
+  uses: ["rem:q-beta-c-k-recursion-from-habiro-q-difference"],
   lean: {
     ref: "qou:QBesselContiguityRecurrence.qbessel_coeff_closed_form",
     validation: "validated",

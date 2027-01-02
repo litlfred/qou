@@ -167,10 +167,20 @@ def main() -> int:
             "free_lr_matches_witnesses_machine_eps",
             computed=max_rel_overall,
             expected=0.0,
-            tolerance=1e-12,
+            tolerance="1e-12",
             source="chi_free_lr vs chi-*-free witnesses",
         )
-    w.save()
+    from qou_substrate.witness import q0_stamped
+    _q0_meta = q0_stamped(
+        {
+            "q0AnchorReason": (
+                "Reads nucleon cache from chi-{proton,neutron}-h3-at-q0-50dps and "
+                "validates against chi-*-free-h*-at-q0-50dps (all proton-pin q0 witnesses)"
+            ),
+        },
+        "proton",
+    )
+    w.save(extra=_q0_meta)
     return 0
 
 

@@ -15,7 +15,7 @@
   "title": "The three Euler characteristics, and the trace that is not one",
   "uses": [
     "papers/meqou-foundations/blocks/thm-channel-ranks",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
     "papers/meqou-geometry-and-mass/blocks/lem-brings-euler-characteristic",
     "papers/meqou-foundations/blocks/rem-hkr-theorem",
     "papers/meqou-geometry-and-mass/blocks/conj-wigner-axiom",

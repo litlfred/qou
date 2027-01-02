@@ -26,7 +26,7 @@ export default remark({
     "meqou-geometry-and-mass:rem:madelung-acoustic-metric",
     "meqou-geometry-and-mass:rem:q-metric-contact-deformation",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
-    "meqou-standard-model:rem:lqg-adm-ashtekar-comparison",
+    "meqou-geometry-and-mass:rem:lqg-adm-ashtekar-comparison",
   ],
   cites: [
     "einstein1925",

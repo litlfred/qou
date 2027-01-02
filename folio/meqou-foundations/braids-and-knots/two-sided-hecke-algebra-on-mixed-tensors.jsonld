@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-sided-hecke-algebra-on-mixed-tensors",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-sided-hecke-algebra-on-mixed-tensors",
+  "kind": "proposition",
+  "title": "Strands in both directions: the two-sided Hecke algebra on mixed tensor space",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-sided-hecke-algebra-on-mixed-tensors"
+  ],
+  "cites": [
+    "references/kosuda-murakami1993",
+    "references/benkart-et-al1994",
+    "references/halverson1996",
+    "references/dipper-doty-stoll2014",
+    "references/dipper-doty-stoll2013"
+  ],
+  "tags": [
+    "two-sided-hecke-algebra",
+    "mixed-tensor-space",
+    "walled-brauer-algebra",
+    "schur-weyl-duality"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MixedTensor.act_surjective",
+  "text": "two-sided-hecke-algebra-on-mixed-tensors.md",
+  "provenance": "authored"
+}

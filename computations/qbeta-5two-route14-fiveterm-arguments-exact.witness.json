@@ -115,10 +115,10 @@
   },
   "scriptFile": "qbeta_5two_route14_fiveterm_arguments_exact_probe.py",
   "scriptHash": "144c00d67be5",
-  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
-  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "scriptCommitSha": "87860d25182807727c4eec532287be397b7999d0",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python-fractions",
-  "computedAt": "2026-12-30T17:29:25.078896+00:00",
+  "computedAt": "2027-01-02T13:58:05.439687+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

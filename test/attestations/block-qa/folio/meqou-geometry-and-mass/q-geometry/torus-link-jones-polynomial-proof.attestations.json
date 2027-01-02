@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/torus-link-jones-polynomial-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/torus-link-jones-polynomial-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1803b7d4f842",
+          "ts": "181c9811df37",
+          "lean": "a626a28c9195",
+          "lean_statement": "7d91cb18ddca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e439f611cfd22ac02fba3c1853f53d12d169345",
+        "evidence": "Independent review agent checked equations (2) to (4), the stabilisations, the skein sign and the remarks by hand, and the formula by its own script for r up to 6, also at roots of unity. The proof follows the Lean steps rhoTr_mul, rho'Tr_mul, geo_sub, double_sum. Its two gaps (the algebra that acts on the tensor power, and why the part taken from the earlier page holds for every unit q) were closed in the text and not reviewed again."
+      }
+    ]
+  }
+}

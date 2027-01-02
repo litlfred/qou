@@ -1,28 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-/**
- * The categorical Bohr radius a_0^cat = ℏ/(m_e c α_EM).
- *
- * DERIVATION STATUS — partial. The dimensional formula is asserted by
- * direct transport from the standard QED virial-balance argument
- * (kinetic ℏ²/(m_e ℓ²) = Coulomb α ℏ c/ℓ at ℓ = ℏ/(m_e c α)). This
- * proposition does NOT yet derive the kinetic and Coulomb Markov-trace
- * components Φ_1^kin and Φ_1^Coul from Hecke-algebraic structure;
- * those components are postulated by analogy with QED, not constructed
- * as Hecke quantities.
- *
- * The proposition is recorded with this caveat (not as a closed theorem)
- * to preserve the structural mapping between QOU and standard physics
- * while being honest that genuine categorical closure remains open.
- *
- * Five candidate closure routes are explored in the .md (Option 4a-4e),
- * pointing to concrete next investigations.
- */
-export default conjecture({
-  label: "conj:bohr-radius-categorical",
-  lean: { ref: "qou:QOU.Archimedean.bohr_radius_categorical", validation: "leanok" },
-  title:
-    "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
+export default remark({
+  label: "rem:bohr-radius-categorical",
+  renamedFrom: ["conj:bohr-radius-categorical"],
+  title: "The Bohr radius $a_0 = \\hbar/(m_e c\\,\\alpha_{EM})$ and what a Hecke derivation would need",
   tags: [
     "bohr-radius",
     "virial-theorem",
@@ -33,8 +14,9 @@ export default conjecture({
     "transport-sketch",
     "derivation-open",
   ],
-  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", "prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "conj:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
+  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", "prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "rem:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:58:00Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMJp6JHeuBVshZ4dqPV1qFFy), option \"Yes, all nine pages\". Kind conjecture -> remark: the balance it asked for is proved in cor:bohr-model-physical-scale under two scale hypotheses. Bean qou-x0k9. The former text is in the Recycle Bin (fsh-guts/retired-blocks/one-rule-2027-01-02-observations-spectra/)." },
     {
       kind: "status",
       date: "2026-12-21",

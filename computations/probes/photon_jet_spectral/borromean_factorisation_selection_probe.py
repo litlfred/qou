@@ -19,7 +19,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json, itertools
 from pathlib import Path
 import mpmath as mp, sympy as sp
@@ -84,6 +84,6 @@ with mp.workdps(max(60, mp.mp.dps)):
                               'nonneutral_terms': nonneutral, 'P3_passes': bool(P3),
                               'chi': [mp.nstr(v, 8) for v in (chi3(p), chi21(p), chi3(s), chi21(s))],
                               'R7c_weights_in_Zq': R7c}
-    atomic_write_json(here/'borromean-factorisation-selection.witness.json', out, indent=1, ensure_ascii=True)
+    atomic_write_json(here/'borromean-factorisation-selection.witness.json', _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=True)
     for k, v in out['rules'].items():
         print(k, '| N-term:', v['N_term_passes'], v['max_nonneutral_coef'], '| P3:', v['P3_passes'], v['chi'], '| R7c:', v['R7c_weights_in_Zq'])

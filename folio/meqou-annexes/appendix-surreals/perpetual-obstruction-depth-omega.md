@@ -1,6 +1,5 @@
-The [motivic perpetual obstruction conjecture, Euler form](#meqou-foundations:conj:motivic-perpetual-obstruction-euler)
-asserts that the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#meqou-foundations:motivic-galois-character} is non-trivial at
-every finite place $p \nmid \chi(A)$, so the obstruction $\kappa_n$ is
+When the Reeb bundle is the unit tangent bundle of the base, the obstruction of the :refterm[aether]{#aether} satisfies $\kappa_n \ne 0$ exactly when $n \nmid \chi(A)$
+([structural properties of a QOU](#meqou-foundations:thm:qu-to-qou), item 3). So the obstruction $\kappa_n$ is
 non-trivial at every Kummer level $n \nmid \chi(A)$, an infinite
 (cofinite-density) set of levels; it vanishes at the finitely many $n \mid \chi(A)$. Under the surreal lift, this infinite
 family of non-vanishing statements is the shadow of a single graded

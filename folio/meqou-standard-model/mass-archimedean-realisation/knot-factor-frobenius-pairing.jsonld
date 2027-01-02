@@ -5,16 +5,15 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing",
+  "@id": "papers/meqou-standard-model/blocks/def-knot-factor-frobenius-pairing",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:knot-factor-frobenius-pairing",
-  "kind": "conjecture",
-  "title": "Knot factor as Frobenius self-pairing ratio",
+  "label": "def:knot-factor-frobenius-pairing",
+  "kind": "definition",
+  "title": "The bulk binding term as a difference of Markov traces",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-nuclear-word-classification",
     "papers/meqou-foundations/blocks/rem-fibre-functor-rigidity",
     "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
     "papers/meqou-foundations/blocks/def-q-casimir",
@@ -22,11 +21,9 @@
     "papers/meqou-foundations/blocks/def-q-heat-equation"
   ],
   "cites": [
-    "references/yekutieli2015",
     "references/kassel1995"
   ],
   "tags": [
-    "tier:keystone",
     "frobenius-pairing",
     "self-duality",
     "knot-factor",
@@ -34,7 +31,7 @@
     "categorical-binding",
     "reciprocity"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markovKnotFactorC",
+  "leanRef": "qou:QOU.Conjectures.bindingDefect",
   "text": "knot-factor-frobenius-pairing.md",
   "provenance": "authored"
 }

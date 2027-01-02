@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:torus-knot-prime-powers",
   title: "Prime-power structure of $T_{3,p^k}$ generators",
-  interprets: "meqou-geometry-and-mass:prop:torus-embeddable-complete",
+  interprets: "meqou-geometry-and-mass:prop:torus-knot-generators",
   tags: [
     "torus-knot",
     "prime-power",

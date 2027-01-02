@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:unified-2548-nuclide-topological-atlas-weld",
+export default definition({
+  label: "def:unified-2548-nuclide-topological-atlas-weld",
+  renamedFrom: ["conj:unified-2548-nuclide-topological-atlas-weld"],
   title:
-    "Conditional scale realization of the unified $A = 2\\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\\mathrm{Be}$ touching-$2\\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\\Lambda_{\\mathrm{FCC}}$ ${}^3\\mathrm{He}$ splitting",
+    "The model's choice of the unified $A = 2\\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\\mathrm{Be}$ touching-$2\\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\\Lambda_{\\mathrm{FCC}}$ ${}^3\\mathrm{He}$ splitting",
   lean: {
     ref: "qou:QOU.Nuclear.UnifiedTopologicalAtlasWeld.UnifiedTopologicalAtlasWeldClass",
   },
@@ -38,6 +39,7 @@ export default conjecture({
     "beta-decay",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-09",

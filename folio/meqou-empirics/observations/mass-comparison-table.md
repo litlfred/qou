@@ -42,7 +42,7 @@ The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)
 
 *Light nuclei (from multi-body Skein).* 
 
-All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The full multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
+All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The full multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](recomputed-low-isotope-mass-table.md)).
 
 See [Table 3](#tbl:mass-comparison-table-table3-data).
 
@@ -50,7 +50,7 @@ See [Table 3](#tbl:mass-comparison-table-table3-data).
 
 **Notes.** The proton--electron mass ratio fixes the aether deformation parameter $q_0$. Hadronic masses follow from the pair Skein formula once the two dressed quark masses are given; that map is invertible, so the formula alone does not predict them ([nucleon masses under the pair Skein formula](#meqou-standard-model:prop:terminal-resolution)). Nuclear binding follows from the Hopf-junction Skein change $\Delta E = \Delta\mathcal{S}$. The multi-body Skein polynomials are evaluated up to ${}^4\mathrm{He}$. Polynomials beyond $A = 4$ are computable in principle ([embeddability closure](#meqou-geometry-and-mass:thm:embeddability-closure)) but remain unevaluated.
 
-**Sources and scope.** The proton and neutron entries use CODATA 2022 values directly. The nuclear entries use AME2020 \cite{ame2020} binding energies. These entries recombine observed constants. The parameter $q$ gives mass ratios ($m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation)), Q-values ($\Delta\mathrm{net} \times E_0$), and half-life ratios via $\log_q(ft)$ spectroscopy. The single external scaling ruler is $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$ (CODATA 2022 input). This ruler converts dimensionless $q$-ratios to physical MeV. 
+**Sources and scope.** The proton and neutron entries use CODATA 2022 values directly. The nuclear entries use AME2020 \cite{ame2020} binding energies. These entries recombine observed constants. The parameter $q$ gives mass ratios ($m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, :refterm[selected]{#meqou-annexes:estimate-status-selected}, by the choice in the [lepton relation](#def:muon-lepton-relation)), Q-values ($\Delta\mathrm{net} \times E_0$), and half-life ratios via $\log_q(ft)$ spectroscopy. The single external scaling ruler is $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$ (CODATA 2022 input). This ruler converts dimensionless $q$-ratios to physical MeV. 
 
 *Isotope-level data (hecke-engine certificates, $A \leq 14$).*
 

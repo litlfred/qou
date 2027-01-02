@@ -5,17 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-ring-closure-barrier",
+  "@id": "papers/meqou-standard-model/blocks/rem-ring-closure-barrier",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:ring-closure-barrier",
-  "kind": "conjecture",
-  "title": "Ring-closure energy barrier from braid rearrangement",
+  "label": "rem:ring-closure-barrier",
+  "kind": "remark",
+  "title": "Reading: the ring-closure energy barrier as braid rearrangement",
   "uses": [
+    "papers/meqou-standard-model/blocks/prop-chain-ring-linking-weights",
     "papers/meqou-standard-model/blocks/def-molecular-hopf-ring"
   ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-chain-ring-linking-weights",
   "tags": [
     "ring-closure",
     "energy-barrier",

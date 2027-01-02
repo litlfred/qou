@@ -15,7 +15,11 @@
   "title": "Open problems: deriving the $1.55 \\times 10^{-3}$ correction to the bare $1/\\alpha_{EM} = q[9]_q[10]_q$",
   "uses": [
     "papers/meqou-empirics/blocks/rem-em-coupling-chern-simons",
-    "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode"
+    "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode",
+    "papers/meqou-foundations/blocks/def-bound-to-a-line",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
   "tags": [

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-orientation-twist-flips-levi-grading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-orientation-twist-flips-levi-grading",
+  "kind": "proposition",
+  "title": "Bring's orientation twist flips the (3, 2) Levi grading",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-five-strand-count",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-orientation-twist-flips-levi-grading"
+  ],
+  "tags": [
+    "brings-surface",
+    "levi-grading",
+    "orientation-twist",
+    "representation-theory"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge",
+  "text": "bring-orientation-twist-flips-levi-grading.md",
+  "provenance": "authored"
+}

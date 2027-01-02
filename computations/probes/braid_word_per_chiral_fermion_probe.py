@@ -15,7 +15,7 @@ import itertools
 import json
 from fractions import Fraction as F
 from pathlib import Path
-from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 YV, YW = F(1, 2), F(-1, 3)
 LINES = ["V+", "V-", "W1", "W2", "W3"]  # two V lines (T3 = +-1/2), three W* lines
@@ -143,7 +143,7 @@ def main() -> None:
     res["allPassed"] = all(res["claims"].values())
     res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact Fraction and integer-permutation arithmetic; no q, no q_0 is read'})
     out = Path(__file__).with_name("braid-word-per-chiral-fermion.witness.json")
-    atomic_write_json(out, res, indent=1, ensure_ascii=False)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(res, script_path=__file__, engine=None, q0_anchor=False), indent=1, ensure_ascii=False)
     print(json.dumps({"claims": res["claims"], "halfTwistSectors": res["halfTwistSectors"],
                       "evenCarried": res["evenCarried"], "evenMissing": res["evenMissing"],
                       "neutrinoWordY": nu_Y, "allPassed": res["allPassed"]}, indent=1))

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T00:19:01.849818+00:00",
-  "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T13:21:39.635416+00:00",
+  "commitSha": "6c18d5da4e6549365c10582d8b0d78c5640998fc",
   "assertions": [
     {
       "name": "flavor_split_pair_product_half_ceiling",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 2,
   "computation": "flavor-split-pair-product-half-ceiling",
   "scriptFile": "flavor_split_pair_product_half_ceiling_probe.py",
   "scriptHash": "e4121ba2259e",
-  "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
-    "sympy": "1.14.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [

@@ -9,6 +9,13 @@ Measures, for N = 2, 3:
       must satisfy to reproduce (A) and (B): only c·a^2 is constrained.
 Then reports δε/ε of ε-EM1 at the a = 1/N reading, as a consequence only.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, pathlib
 import sympy as sp
 
@@ -112,5 +119,5 @@ out["consequence_at_Y=B=1/3"] = {
     "note": "requires Y = B - L with L = 0 for quarks; the identification Y <-> B is NOT derived here",
 }
 p = pathlib.Path(__file__).with_name("colour-hypercharge-y1.witness.json")
-p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+p.write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=2, ensure_ascii=False) + "\n")
 print(json.dumps(out, indent=2, ensure_ascii=False))

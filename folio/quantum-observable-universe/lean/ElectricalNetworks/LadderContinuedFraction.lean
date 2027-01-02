@@ -89,10 +89,11 @@ theorem ladder_mobius (s p R : K) (hpR : IsUnit (p + R)) :
 noncomputable def qIntBal (q : K) (n : ℕ) : K :=
   (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q)
 
-/-- Over a field, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-theorem qIntBal_eq_div {F : Type*} [Field F] (q : F) (n : ℕ) :
+/-- Over any commutative ring with compatible division and inverse, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
+theorem qIntBal_eq_div {F : Type*} [CommRing F] [Div F] [Inv F]
+    (hinv : ∀ a : F, Ring.inverse a = a⁻¹) (hdiv : ∀ a b : F, a / b = a * b⁻¹) (q : F) (n : ℕ) :
     qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := by
-  simp only [qIntBal, Ring.inverse_eq_inv', div_eq_mul_inv]
+  simp only [qIntBal, hinv, hdiv]
 
 /-- **The Jones–Wenzl / unknot recurrence** `[k+2] = [2]·[k+1] − [k]`. -/
 theorem qIntBal_three_term (q : K) (hq : IsUnit q) (k : ℕ) :
@@ -108,14 +109,12 @@ theorem qIntBal_two (q : K) (hq1 : IsUnit (q - Ring.inverse q)) :
   linear_combination (q + Ring.inverse q) * Ring.mul_inverse_cancel _ hq1
 
 /-- **The unknot ladder is passive:** `p = 1`, `s = [2] − 2 = (q − 1)²/q ≥ 0` for `q > 0`
-over any strict ordered field `K` (zero `ℝ` dependency). -/
-theorem unknot_series_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) : 0 ≤ q + q⁻¹ - 2 := by
-  have h : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (2 - q) * (mul_inv_cancel₀ hq.ne')
-  rw [h]
-  positivity
+over any strictly ordered commutative ring `K` with `q` a unit (zero `ℝ` dependency). -/
+theorem unknot_series_nonneg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) (hu : IsUnit q) : 0 ≤ q + Ring.inverse q - 2 := by
+  have h : (q + Ring.inverse q - 2) * q = (q - 1) ^ 2 := by
+    linear_combination Ring.inverse_mul_cancel q hu
+  exact nonneg_of_mul_nonneg_left (h ▸ sq_nonneg (q - 1)) hq
 
 /-- The unknot ladder parameters reproduce the recurrence coefficients: `A = s + 2p = [2]`,
 `B = p² = 1`. -/

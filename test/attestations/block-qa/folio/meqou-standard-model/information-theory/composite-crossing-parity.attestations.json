@@ -212,6 +212,38 @@
         "reviewed_at": "2026-11-15T23:30:08.082Z",
         "reviewed_sha": "c87aa9c757e841db81341bde59da76b34fd2ece6",
         "evidence": "Re-review after #8075: the block is now conj:composite-crossing-parity, so statement-vs-Lean equivalence no longer applies. Its Lean proves only the parity sub-claim crossing_parity_eq_Z, which the author note says honestly. Supersedes the earlier fail."
+      },
+      {
+        "field_hash": {
+          "md": "f402eb3cd931",
+          "ts": "7fe98442eebf",
+          "lean": "a97cc66d9a54"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2027-01-01-crossing-parity",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T04:21:00.000Z",
+        "evidence": "FAIL on one sentence; the mathematics and the proof route pass. Definition compositeCrossingNumber Z N = A*A + 7*A + 5*Z over N with A = Z + N matches. Congruence rederived (A^2 = A mod 2, so A^2 + 7A = 8A = 0, n_K = 5Z = Z mod 2); crossing_parity_eq_Z uses the same route. crossingBudget uses truncated Z+N-1; at A = 0 both sides agree, no discrepancy. 'Does not depend on the model' accurate. BLOCKING: 'The number n_K is the crossing count of the atom A(Z,N) in the Borromean quark model: 8A crossings inside the nucleons, ...' asserts the count as fact; the Lean has it only in docstrings, and def:borromean-quark defines neither the atom nor the four counts.",
+        "notes": "Independent adversarial review, not the author; Lean read, not built. Replacement text for the final paragraph supplied by the reviewer (the budget as a reading, not proved). Non-blocking: Lean docstrings describe an A(A+1) route while the tactic proof and narrative use A^2 = A; the proof .ts lists its own proposition in uses."
+      },
+      {
+        "field_hash": {
+          "md": "017ffe8dc5b7",
+          "ts": "7fe98442eebf",
+          "lean": "a97cc66d9a54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2027-01-01-crossing-parity",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T04:26:00.000Z",
+        "evidence": "PASS on re-review. The final paragraph of the statement is now the reviewer's replacement: the crossing budget is marked as a reading, not proved; the statement claims only the arithmetic identity and the congruence, which is what crossingBudget and crossing_parity_eq_Z prove. Rederived: A^2 = A mod 2 gives A^2 + 7A = 8A = 0, so n_K = 5Z = Z mod 2; the budget identity holds over N including A = 0. No blocking sentence remains.",
+        "notes": "Same independent reviewer as the 2027-01-01 fail entry, not the author; Lean read, not built by the reviewer (the author compiled the file standalone, v4.35.0, exit 0). Proof .md sha12 d2e1b5def605, proof .ts e84c8117e6da. Earlier non-blocking nits stand."
       }
     ],
     "proof-rater-strategy-clarity": [

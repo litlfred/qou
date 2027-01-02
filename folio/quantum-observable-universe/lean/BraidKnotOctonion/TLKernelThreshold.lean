@@ -50,7 +50,7 @@ variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
 
 /-- `π ∘ θ`, `σ_i ↦ q − e_i`. -/
 noncomputable def P (n : ℕ) : Hecke K q q⁻¹ n →ₐ[K] TLFin K (q + q⁻¹) n :=
-  (skeinToTL hq n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq n)
+  (skeinToTL (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq n)
 
 theorem P_σ (n : ℕ) (i : Fin n) :
     P q hq n (Hecke.σ K q q⁻¹ n i) = algebraMap K _ q - e K (q + q⁻¹) adjFin i :=
@@ -75,7 +75,7 @@ theorem P_incl (n : ℕ) (y : Hecke K q q⁻¹ n) :
   exact AlgHom.congr_fun this y
 
 theorem mem_tlKernelPulled_iff_P (n : ℕ) (x : Hecke K q q⁻¹ n) :
-    theta q hq n x ∈ tlKernelPulled hq n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) ↔ P q hq n x = 0 := by
+    theta q hq n x ∈ tlKernelPulled (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) ↔ P q hq n x = 0 := by
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker]; rfl
 
 /-- The trace on `TL_{n+1}`: normalised `q`-trace of `tlRep`. -/
@@ -85,7 +85,7 @@ noncomputable def tv (n : ℕ) : TLFin K (q + q⁻¹) n →ₗ[K] K :=
 
 theorem tv_P (n : ℕ) (y : Hecke K q q⁻¹ n) : tv q hq n (P q hq n y) = jimboTrace q hq n y := by
   show _ = ((1 + q ^ 2) ^ (n + 1))⁻¹ • qtrLin q (n + 1) (jimbo q hq n y)
-  rw [jimbo_eq_tlRep_comp q hq n]; rfl
+  rw [jimbo, jimbo_eq_tlRep_comp q q⁻¹ (mul_inv_cancel₀ hq) n]; rfl
 
 /-- **The Jimbo trace descends to a Markov trace on the Temperley–Lieb tower**, with
 parameter `ε = q/(q² + 1)`. -/
@@ -107,7 +107,7 @@ noncomputable def markovTower (hq21 : q ^ 2 + 1 ≠ 0) : MarkovTower (q + q⁻¹
       rw [Algebra.algebraMap_eq_smul_one, map_smul, T.tr_one, smul_eq_mul, mul_one]
     rw [← P_incl, ← P_tlE q hq (n + 1) (Fin.last n), ← map_mul, tv_P, tv_P, hT, hT, tlE,
       mul_sub, map_sub, T.tr_markov, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one,
-      map_smul, T.tr_incl, smul_eq_mul, eps]
+      map_smul, T.tr_incl, smul_eq_mul, eps, Ring.inverse_eq_inv']
     simp only [div_eq_mul_inv]
     linear_combination (-(q * T.tr n y)) * mul_inv_cancel₀ hq21
 
@@ -116,7 +116,7 @@ noncomputable def markovTower (hq21 : q ^ 2 + 1 ≠ 0) : MarkovTower (q + q⁻¹
 /-- `rad = θ(ker π)` on `H_{n+1}` iff the descended trace is nondegenerate on `TL_{n+1}`. -/
 theorem rad_eq_tlKernel_iff_nondegenerate (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
     (∀ x : Hecke K q q⁻¹ n, (∀ y, jimboTrace q hq n (x * y) = 0) ↔
-        theta q hq n x ∈ tlKernelPulled hq n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
+        theta q hq n x ∈ tlKernelPulled (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       Nondegenerate (markovTower q hq hq21) n := by
   have hτ : ∀ y, (markovTower q hq hq21).τ n (P q hq n y) = jimboTrace q hq n y :=
     tv_P q hq n
@@ -140,10 +140,10 @@ the Jimbo trace form on `H_{n+1}` equals `θ(ker π)` iff `[k] ≠ 0` for `3 ≤
 (Chebyshev numbers at `δ = q + q⁻¹`). -/
 theorem rad_eq_tlKernel_iff (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
     (∀ x : Hecke K q q⁻¹ n, (∀ y, jimboTrace q hq n (x * y) = 0) ↔
-        theta q hq n x ∈ tlKernelPulled hq n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
+        theta q hq n x ∈ tlKernelPulled (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       ∀ k, 3 ≤ k → k ≤ n + 2 → qint (q + q⁻¹) k ≠ 0 := by
   rw [rad_eq_tlKernel_iff_nondegenerate q hq hq21 n,
-    nondegenerate_iff _ (delta_mul_eps q hq hq21) n]
+    nondegenerate_iff _ (delta_mul_eps q q⁻¹ (mul_inv_cancel₀ hq) hq21.isUnit) n]
 
 /-! ## In terms of `q` -/
 
@@ -184,7 +184,7 @@ theorem qint_ne_zero_iff (k : ℕ) :
 `1 + q² + ⋯ + q^{2(k−1)} ≠ 0` for every `3 ≤ k ≤ n + 2`. -/
 theorem rad_eq_tlKernel_iff_sum (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
     (∀ x : Hecke K q q⁻¹ n, (∀ y, jimboTrace q hq n (x * y) = 0) ↔
-        theta q hq n x ∈ tlKernelPulled hq n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
+        theta q hq n x ∈ tlKernelPulled (mul_inv_cancel₀ hq) n (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       ∀ k, 3 ≤ k → k ≤ n + 2 → ∑ j ∈ Finset.range k, q ^ (2 * j) ≠ 0 := by
   rw [rad_eq_tlKernel_iff q hq hq21 n]
   refine forall_congr' fun k => imp_congr_right fun hk => imp_congr_right fun _ => ?_
@@ -195,7 +195,7 @@ theorem rad_eq_tlKernel_iff_sum (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
 `[3] ≠ 0 ∧ [4] ≠ 0`, i.e. `q⁴ + q² + 1 ≠ 0 ∧ q⁴ + 1 ≠ 0`. -/
 theorem rad_eq_tlKernel_iff_two (hq21 : q ^ 2 + 1 ≠ 0) :
     (∀ x : Hecke K q q⁻¹ 2, (∀ y, jimboTrace q hq 2 (x * y) = 0) ↔
-        theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
+        theta q hq 2 x ∈ tlKernelPulled (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       (q ^ 4 + q ^ 2 + 1 ≠ 0 ∧ q ^ 4 + 1 ≠ 0) := by
   rw [rad_eq_tlKernel_iff_sum q hq hq21 2]
   have h3 : ∑ j ∈ Finset.range 3, q ^ (2 * j) = q ^ 4 + q ^ 2 + 1 := by

@@ -279,9 +279,11 @@
  "preregistered_all_claims_held": false,
  "q0Anchor": "independent",
  "q0AnchorReason": "exact integer/Fraction braid-word combinatorics; no q, no q_0 is read",
- "engine": "python",
- "computedAt": "2026-12-30T11:52:01.098366+00:00",
  "scriptFile": "braid_word_doublet_words_probe.py",
- "scriptHash": "fa0db688e71b",
- "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
+ "scriptHash": "1b8171247ea1",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:32:54.003802+00:00",
+ "durationMs": 0
 }

@@ -1,0 +1,45 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+
+/-!
+# One exchange factor for every antisymmetric pair, and the braid relation
+
+Thread "Derive the 12 in the proton mass formula", 2027-01-02. Audit:
+`docs/audits/2027-01-02-one-factor-exchange.md`.
+
+The reason the paper gives for N71 (`def:nuclear-isospin`) and for one `q` in S0 (`rem:sm-axioms-account`) is
+that a pair antisymmetric as a whole picks up one factor in an exchange. With the product of the label crossings,
+`SpinCrossingRatio.three_labels` shows that for colour, isospin and spin this fails unless `q⁴ = 1`. Here the
+product is dropped. An exchange that commutes with the quantum symmetry of each label separately acts on a pair of
+strands by one number on each of the eight sectors (antisymmetric `A` or symmetric `S` in each label), because those
+sectors are simple and pairwise distinct. The rule fixes the number on the four sectors antisymmetric as a whole
+(`AAA, ASS, SAS, SSA`), normalised to `1`. It leaves the numbers `bSSS, bAAS, bASA, bSAA` on the other four free.
+
+Three strands decompose, for each label, into the irreducible modules of `H₃`: trivial (the generator acts by the
+antisymmetric factor), sign, and the two-dimensional reduced Burau module. A block is a product of one module per
+label. The sector projectors are cleared of their denominators `1 + q^{±2}`, and spin's generator is scaled by `q²`.
+The braid relation is homogeneous, so scaling does not affect it. Colour and isospin have ratio `q²`, spin `q⁻²`.
+
+* `b1_values` … `b4_values`: on a block with one two-dimensional label, each free number is `1`, `-q²` or `-q⁻²`.
+* `p1_*` … `p4_*`: on blocks with two two-dimensional labels, two free numbers cannot be `1` and not `1`, nor
+  both `-q²`, nor both `-q⁻²`.
+* `only_scalar`: so all four are `1` and the exchange is the identity, when `q`, `q² + 1`, `q⁴ + q² + 1` and `q² - 1`
+  are not zero in a domain, for example for real `q > 0`, `q ≠ 1`. No exchange that keeps each label's symmetry
+  gives one factor to every pair antisymmetric as a whole and satisfies the braid relation, other than a scalar.
+
+With two labels the same question has the product crossing as an answer, with spin of the inverse ratio
+(`SpinCrossingRatio.singlet_pair`). It is the third label that leaves only the scalar.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.Nuclear.OneFactorExchange
+
+variable {R : Type*} [CommRing R]
+
+/-- Composition of operators given by their entries. -/
+def comp {n : ℕ} (A B : Fin n → Fin n → R) : Fin n → Fin n → R := fun i j => ∑ k, A i k * B k j
+

@@ -39,6 +39,21 @@
         },
         "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
         "notes": "Cold 3-round-trip verification of moved Volume 0 proposition, full Annex C scope caveats, and linked Lean theorem: pass."
+      },
+      {
+        "field_hash": {
+          "md": "d2d2df4a7854",
+          "ts": "3bf8b82bd2f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd1b228f1ba777acc95d048a2dc1d8844ae17243",
+        "evidence": "colour_strand_count_every_item states the page item by item: for every k >= 1 the complements of the single strands are the (k-1)-strand states, and they are the single strands exactly for k = 2; conditions (C) and (W) on k + m = 5 hold exactly for (3, 2); the rank-2 layer is self-conjugate. The last sentence of the scope, on axiom S0, is a remark and not in Lean. Small: the list of failing splits omits 0 + 5, which the Lean equivalence covers.",
+        "notes": "Read by the session that wrote neither page nor Lean (reviewer of #22664). Statement, proof and Lean source read whole; nothing compiled; the request changes no Lean file."
       }
     ],
     "voice-status-leak": [

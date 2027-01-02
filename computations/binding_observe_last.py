@@ -71,8 +71,8 @@ def main() -> int:
     from binding_canonical import _Q_BETA_N     # CAL-3 β-decay scale (NOT E_0)
     alpha = mp.mpf(str(_Q_BETA_N))              # Q_β(n) ≈ 0.78233 MeV  # noqa: P31 — comment; value from binding_canonical._Q_BETA_N
     lnq = mp.log(q0)
-    print(f"\n  OBSERVE-EARLY vs OBSERVE-LAST   q₀={float(q0):.6f}  "
-          f"Q_β={float(alpha):.5f} MeV  (canonical binding scale)\n")
+    print(f"\n  OBSERVE-EARLY vs OBSERVE-LAST   q₀={q0:.6f}  "
+          f"Q_β={alpha:.5f} MeV  (canonical binding scale)\n")
 
     ame = json.loads((HERE / "data" / "ame2020.json").read_text())
     ae = ame.get("entries", ame)
@@ -129,9 +129,9 @@ def main() -> int:
                   else mp.nan)
         e_lateG = (mp.log(bame / B_lateG) / lnq if B_lateG > 0 else mp.nan)
 
-        print(f"  {name:4s} {A} {float(B_pred):7.4f}  {float(e_pred):8.2f} "
-              f"(={10*A-5:>2d})  {float(B_late):11.4f}  {float(e_late):6.2f} "
-              f"{float(g_late):6.2f}  {float(B_lateG):11.4f}  {float(e_lateG):6.2f}")
+        print(f"  {name:4s} {A} {B_pred:7.4f}  {e_pred:8.2f} "
+              f"(={10*A-5:>2d})  {B_late:11.4f}  {e_late:6.2f} "
+              f"{g_late:6.2f}  {B_lateG:11.4f}  {e_lateG:6.2f}")
         rows.append({
             "atom": name, "Z": Z, "N": N, "A": A,
             "B_pred": str(B_pred), "B_AME": str(bame),
@@ -146,9 +146,9 @@ def main() -> int:
 
     pref_ok = maxpref < mp.mpf("1e-3")
     print(f"\n  PREFLIGHT (B_pred ≡ residual-audit table): max|Δ|="
-          f"{float(maxpref):.2e} → {'PASS' if pref_ok else 'CHECK'}")
+          f"{maxpref:.2e} → {'PASS' if pref_ok else 'CHECK'}")
     w.add_assertion("B_pred_matches_residual_audit_table",
-                    computed=maxpref, expected=0.0, tolerance=1e-3,
+                    computed=maxpref, expected=0.0, tolerance="0.001",
                     source="E₀·(|tr_free|−|tr_atom|) vs 2026-06-09 residual audit")
     # is e_pred ≈ 10A−5 (preflight on the residual law itself)?
     print("  READ: e_pred≈10A−5 confirms the residual law. If e_late≈0 (or "

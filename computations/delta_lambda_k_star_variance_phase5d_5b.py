@@ -43,7 +43,7 @@ This script:
   4. Measure max/min variance across (D, T, ³He, ⁴He).
   5. Report the (K_1*, K_2*) pair minimising variance.
 
-  Ref: [manuscript] prop:depth-stratified-frobenius-reciprocity
+  Ref: [manuscript] `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
   Ref: [manuscript] def:knot-particle-correspondence
 """
 from __future__ import annotations
@@ -329,7 +329,7 @@ def main() -> int:
     print(f"  {'K_1*':<8} {'K_2*':<8} {'variance':>10} {'K_1 particle':<25} {'K_2 particle':<25}")
     for r in results[:15]:
         v = r["variance_max_min"]
-        v_str = f"{float(v):.4f}" if v != "inf" else "INF"
+        v_str = mp.nstr(mp.mpf(v), 6) if v != "inf" else "INF"
         print(f"  {r['K_1_star']:<8} {r['K_2_star']:<8} {v_str:>10}  "
               f"{r['K_1_particle']:<25} {r['K_2_particle']:<25}")
 
@@ -341,14 +341,14 @@ def main() -> int:
     )
     if lepton_assignment:
         print(f"\n  ⭐ Lepton-generation assignment (K_1*=3_1=e, K_2*=5_1=μ, K_3*=6_1):")
-        print(f"     variance = {float(lepton_assignment['variance_max_min']):.4f}")
+        print(f"     variance = {mp.nstr(mp.mpf(lepton_assignment['variance_max_min']), 6)}")
         for atom, d in lepton_assignment['per_atom'].items():
             # float() for the console only: these three are stored as strings so
             # the mpf precision survives into the witness, and `.4f` cannot
             # format a str.  The record keeps the full-width values.
-            print(f"       {atom}: B_pred = {float(d['B_pred_MeV']):.4f} MeV, "
-                  f"B_AME = {float(d['B_AME']):.4f} MeV, "
-                  f"ratio = {float(d['ratio']):.4f}")
+            print(f"       {atom}: B_pred = {mp.nstr(mp.mpf(d['B_pred_MeV']), 6)} MeV, "
+                  f"B_AME = {mp.nstr(mp.mpf(d['B_AME']), 6)} MeV, "
+                  f"ratio = {mp.nstr(mp.mpf(d['ratio']), 6)}")
         builder.add_data("lepton_generation_assignment", lepton_assignment)
         # Rank the hypothesis under test against the sweep it sits in. The
         # docstring's hypothesis is that the lepton-generation assignment
@@ -390,7 +390,7 @@ def main() -> int:
             f"is |K_candidates|² from the declared candidate list, independent "
             f"of the sweep's own output. Goes red if an atom χ-witness is "
             f"missing (WARN + continue above) or a pair degenerates to inf. "
-            f"Best variance: {float(results[0]['variance_max_min']):.4f} at "
+            f"Best variance: {mp.nstr(mp.mpf(results[0]['variance_max_min']), 6)} at "
             f"K_1* = {results[0]['K_1_star']}, K_2* = {results[0]['K_2_star']}. "
             f"Baseline (uniform Plancherel): 1.82. NOTE the hypothesis under "
             f"test is NOT confirmed — the lepton-generation assignment "

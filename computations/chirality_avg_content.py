@@ -279,7 +279,7 @@ def avg_content_for_braid(name: str, n: int, word: list[tuple[int, int]],
         # Rust kernel installed can re-run at 50 dps.
         chi = chi_lambda_braid(
             shape, word_canon,
-            q_value=float(q_val),
+            q_value=float(q_val),  # float64-ok: precision="f64" chi_lambda_braid boundary
             precision="f64",
         )
         chi_val = mpf(repr(chi))

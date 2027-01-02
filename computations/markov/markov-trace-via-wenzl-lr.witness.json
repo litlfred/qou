@@ -1,17 +1,17 @@
 {
   "engine": "rust",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:43:53.322809+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T01:54:06.502928+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "durationMs": 0,
   "computation": "markov-trace-via-wenzl-lr",
   "scriptFile": "markov_trace_via_wenzl_lr.py",
-  "scriptHash": "ef0830c972b9",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "90798b6ece9c",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -235,5 +235,7 @@
         ]
       ]
     }
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "combinatorial Wenzl-LR decomposition evaluated at q=1"
 }

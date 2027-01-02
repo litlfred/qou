@@ -75,11 +75,9 @@ sectors: they change the basis, and they do not change the volume. The
 condition $\det S^{\pm}(q) = 1$ is the algebraic form of this fact.
 
 **The inversion relation.** $(S^{+})^{\mathsf T} S^{-} = I$ says that the two
-chirality blocks are not independent: one is determined by the other,
-transposed. Transposition is not the chirality involution. It relates the
-blocks while leaving the ordered pair of off-diagonal constants $(4, 3)$
-genuinely ordered, which is why the split recorded in
-[The $5_2$ DT spectrum $\{3,4\}$ splits across chirality](#prop:fivetwo-dt-spectrum-split) survives.
+matrices are not independent: one is determined by the other. The mirror image
+of the knot gives a second relation between them,
+[with the exchange of two branches](#prop:fivetwo-mirror-stokes).
 
 **Integrality.** The formulas for the $H^{\pm}$ contain the fractions $\tfrac12$,
 $\tfrac16$ and $\tfrac1{12}$, and the matrices $W_m$ are not integral. The
@@ -93,7 +91,7 @@ in the source. With the columns in the order $2, 1, 0$ the determinant is $-2$.
 **Non-claims**
 
 That these $q$-series are the Stokes matrices of the resummed perturbative
-series of $5_2$ is an analytic statement, a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}, for which Fantini and Wheeler give a proof \cite{fantini-wheeler2024}.
+series of $5_2$ is an analytic statement, a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}. Fantini and Wheeler prove Borel summability for $4_1$ and $5_2$ and compute the Stokes matrices of $4_1$ \cite{fantini-wheeler2024}.
 The proposition does not contain it. Two analytic statements are proved elsewhere in this chapter: $S^{+}$ is the
 [matrix that connects the state integral of $5_2$ with that of its mirror image](#thm:fivetwo-stokes-connection), and
 quotients of the entries of $S^{\pm}$ are the

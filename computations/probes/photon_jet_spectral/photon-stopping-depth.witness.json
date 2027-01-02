@@ -1,5 +1,4 @@
 {
- "scriptFile": "photon_stopping_depth_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "modular exact arithmetic at random q; never reads q0",
  "runs": [
@@ -133,5 +132,12 @@
    "lower_ceil_N_over_2": 8,
    "upper_floor_n2_over_4": 9
   }
- ]
+ ],
+ "scriptFile": "photon_stopping_depth_probe.py",
+ "scriptHash": "fd055aff0ac0",
+ "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "engine": "python",
+ "computedAt": "2027-01-02T13:54:33.412872+00:00",
+ "durationMs": 0
 }

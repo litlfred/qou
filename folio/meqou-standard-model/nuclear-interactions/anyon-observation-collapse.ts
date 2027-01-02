@@ -6,7 +6,8 @@ export default remark({
   title:
     "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",
   uses: [
-    "conj:root-of-unity-mtc-truncation",
+    "prop:root-of-unity-mtc-truncation",
+    "rem:root-of-unity-anyon-reading",
     "meqou-foundations:prop:hecke-one-dimensional-exchange-channels",
   ],
   tags: [

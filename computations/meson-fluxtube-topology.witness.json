@@ -5,7 +5,7 @@
   "witness": {
     "engine": "snappy-3.3.2",
     "scriptHash": "fcca20fecf24",
-    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+    "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
     "producer": "computations/meson_fluxtube_topology_probe.py"
   },
   "results": [
@@ -185,10 +185,10 @@
   ],
   "scriptFile": "meson_fluxtube_topology_probe.py",
   "scriptHash": "fcca20fecf24",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "engine": "python",
-  "computedAt": "2026-12-22T18:54:54.211764+00:00",
+  "computedAt": "2027-01-02T13:41:54.448103+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

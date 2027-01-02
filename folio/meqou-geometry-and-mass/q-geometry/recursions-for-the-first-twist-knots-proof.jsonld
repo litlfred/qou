@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:recursions-for-the-first-twist-knots",
+  "kind": "proof",
+  "title": "Proof: Recursions for the coloured Jones polynomials of the first four twist knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion",
+  "text": "recursions-for-the-first-twist-knots-proof.md",
+  "provenance": "authored"
+}

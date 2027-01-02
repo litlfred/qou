@@ -12,17 +12,19 @@
   ],
   "label": "prf:canonical-closure-torus-chain",
   "kind": "proof",
-  "title": "Argument that the canonical closure is a chain of $A$ three-bridge nucleon links",
+  "title": "The bridge number of the canonical closure, by counting meridians",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
     "papers/meqou-standard-model/blocks/def-atomic-braid",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-bridge-upper-bound",
     "papers/meqou-geometry-and-mass/blocks/prop-milnor-total-curvature-bridge-number"
   ],
   "cites": [
     "references/milnor1950",
-    "references/schubert1954"
+    "references/birman1974",
+    "references/blair-kjuchukova-velazquez-villanueva2020"
   ],
   "text": "canonical-closure-torus-chain-proof.md",
   "provenance": "authored"

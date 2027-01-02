@@ -81,7 +81,7 @@ theorem sum_addable_eq_sum_range {M : Type*} [AddCommMonoid M] (μ : YoungDiagra
 
 /-! ## Branching in the exchange's own indexing -/
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **Branching over the addable cells.**
 
@@ -97,9 +97,9 @@ The two row ranges are reconciled by cases, and **both directions carry a real f
   `isAddableCell_rowEnd_iff` refuses them and the guard is `0`;
 * `colLen 0 = r` — row `r` *is* addable, and its term vanishes only because the resulting diagram
   has `r+1` rows (`wenzlWeight_addCell_beyond_eq_zero`). -/
-theorem sum_addable_wenzlWeight (Q : F) (hQ0 : Q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} {μ : YoungDiagram}
-    (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1) (hrμ : μ.colLen 0 ≤ r) :
+theorem sum_addable_wenzlWeight (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ} {μ : YoungDiagram}
+    (hbr : IsUnit (levelBracket r Q)) (hrμ : μ.colLen 0 ≤ r) :
     (∑ s : {s : ℕ × ℕ // IsAddableCell μ s}, wenzlWeight r Q (addCellOrSelf μ s.1))
       = wenzlWeight r Q μ := by
   rw [sum_addable_eq_sum_range μ (fun c => wenzlWeight r Q (addCellOrSelf μ c))]
@@ -137,8 +137,8 @@ theorem sum_addable_wenzlWeight (Q : F) (hQ0 : Q ≠ 0)
       subst hare
       by_cases hadd : IsAddableCell μ (a, μ.rowLen a)
       · rw [if_pos hadd, addCellOrSelf_of hadd]
-        exact wenzlWeight_addCell_beyond_eq_zero hQ0 hgen hbr (le_refl a) hadd
+        exact wenzlWeight_addCell_beyond_eq_zero (le_refl a) hadd
       · rw [if_neg hadd]
-  rw [hrange, sum_wenzlWeight_addCellOrSelf Q hQ0 hQ1 hgen hrμ hbr]
+  rw [hrange, sum_wenzlWeight_addCellOrSelf Q hQ0 hgen hrμ hbr]
 
 end QOU.SchurWeyl

@@ -109,7 +109,7 @@ theorem genericUnits_xK : GenericUnits xK :=
 
 theorem eval_weightPoly_level {r : ℕ} (hr : r ≠ 0) (μ : YoungDiagram) :
     (weightPoly xK μ).eval (wenzlZ xK r) = wenzlWeightR r (xK ^ 2) μ := by
-  rw [eval_weightPoly, ocneanuWeight_wenzlZ xK xK_ne_zero (levelBracket_ne_zero hgenK hr),
+  rw [eval_weightPoly, ocneanuWeight_wenzlZ xK xK_ne_zero (isUnit_levelBracket genericUnits_xK hr).ne_zero,
     wenzlWeight_eq_wenzlWeightR]
 
 theorem cornerPoly_xK (ν : YoungDiagram) {c : ℕ × ℕ} (hc : IsCornerCell ν c) :

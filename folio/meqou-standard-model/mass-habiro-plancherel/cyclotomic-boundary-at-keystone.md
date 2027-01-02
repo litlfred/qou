@@ -1,4 +1,4 @@
-The binding $q$-deformation of the na-Stokes period
+*The first part of this remark is a reading, not a theorem; the arguments under "Proved statements" and after it are proofs.* The binding $q$-deformation of the na-Stokes period
 $S(n) = \sum_{\lambda \vdash n} \dim_q(\lambda)$ satisfies the recurrence
 
 $$
@@ -6,10 +6,11 @@ S(n) \;=\; S(n-1) \;+\; [n-1]_q\,S(n-2) \;+\; D(n),
 $$
 
 whose deviation term $D(n)$ (the **Habiro tail**) carries a universal
-$(q-1)^2$ double root at $q=1$ and is bar-even ($D(1/q)=D(q)$). The
-conjecture asserts that $D(n)$ is **cyclotomic** (a product of cyclotomic
+$(q-1)^2$ double root at $q=1$ and is bar-even ($D(1/q)=D(q)$). It is
+[proved](#prop:habiro-tail-cyclotomic-iff-n-le-5) that $D(n)$ is **cyclotomic** (a product of cyclotomic
 polynomials times the $(q-1)^2$ factor and a $q$-monomial) **if and
-only if $n \leq 5$**, where $5$ is the quintic order $S_5 \supset A_5$.
+only if $n \leq 5$**, where $5$ is the quintic order $S_5 \supset A_5$. The reading is
+that this boundary has to do with the quintic order.
 
 **The alignment.** The cyclotomic-pure regime $n \leq 5$ coincides exactly
 with the framework's calibration orders and the quintic order:
@@ -327,5 +328,5 @@ $9 \le n \le 3000$, so the test excludes all of these.
 Hence $12\kappa_2 \notin \mathbb Z$ and $D(n)$ is not cyclotomic for every $n \ge 9$. With the
 certificates for $6 \le n \le 8$, $D(n)$ is cyclotomic exactly for $n \le 5$. Independent recomputation of $d_2$ and $d_4$ from the exact polynomials $D(n)$ at
 $n = 9, 12, 17, 25, \dots, 28$ confirms these closed forms. The arithmetic statement is
-the proposition that $D(n)$ is a cyclotomic product exactly for $n \le 5$; what stays
-conjectural here is the alignment and its cause.
+the proposition that $D(n)$ is a cyclotomic product exactly for $n \le 5$; the alignment
+and its cause are the reading.

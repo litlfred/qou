@@ -20,6 +20,6 @@ export default example({
   ],
   uses: [
     "ex:carbon-chain-c6",
-    "conj:ring-closure-barrier",
+    "rem:ring-closure-barrier",
   ],
 });

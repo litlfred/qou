@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Reduced Alexander weights and chain-to-ring energy ratios for even-$N$ rings",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison"
+    "papers/meqou-standard-model/blocks/rem-chain-ring-comparison"
   ],
   "tags": [
     "extracted-table"

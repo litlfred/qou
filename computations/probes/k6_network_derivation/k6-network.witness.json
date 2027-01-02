@@ -1,5 +1,4 @@
 {
- "scriptFile": "k6_network_probe.py",
  "n_words_weights": 54,
  "n_values": 144,
  "n_comparisons": 288,
@@ -22,5 +21,13 @@
   ]
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:40.460795+00:00",
+ "scriptFile": "k6_network_probe.py",
+ "scriptHash": "4c23c05aff35",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

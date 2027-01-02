@@ -21,9 +21,22 @@ weight).  Output: binding-multibody-scaling.witness.json.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -145,19 +158,21 @@ def main() -> int:
     built = w.build()
     built.pop("allPassed", None)
     built.pop("assertions", None)
+    built["q0Anchor"] = "independent"
+    built["q0AnchorReason"] = "compares AME2020 nuclear binding energies against combinatorial counts A, C(A,2), C(A,3); no q_0 dependence"
     atomic_write_json(HERE / "binding-multibody-scaling.witness.json", built)
 
     print(f"{'iso':<5}{'A':>3}{'B(MeV)':>10}{'B/A':>8}{'B/C(A,2)':>10}"
           f"{'B/C(A,3)':>10}{'B/B2':>8}{'C(A,2)':>8}  cap?")
     for r in rows:
-        pp = f"{float(r['B_per_pair']):.2f}" if r['B_per_pair'] is not None else "—"
-        pt = f"{float(r['B_per_triple']):.2f}" if r['B_per_triple'] is not None else "—"
-        print(f"{r['iso']:<5}{r['A']:>3}{float(r['B_MeV']):>10.3f}{float(r['B_per_A']):>8.2f}"
-              f"{pp:>10}{pt:>10}{float(r['cap_ratio_B_over_B2']):>8.2f}"
+        pp = f"{_df(r['B_per_pair']):.2f}" if r['B_per_pair'] is not None else "—"
+        pt = f"{_df(r['B_per_triple']):.2f}" if r['B_per_triple'] is not None else "—"
+        print(f"{r['iso']:<5}{r['A']:>3}{_df(r['B_MeV']):>10.3f}{_df(r['B_per_A']):>8.2f}"
+              f"{pp:>10}{pt:>10}{_df(r['cap_ratio_B_over_B2']):>8.2f}"
               f"{r['pairwise_cap_C_A_2']:>8}  {'EXCEEDS' if r['exceeds_pairwise_cap'] else 'within'}")
     print()
-    print(f"  CV (A≥4, smaller=more constant): B/A={float(cv_perA):.3f}  "
-          f"B/C(A,2)={float(cv_perpair):.3f}  B/C(A,3)={float(cv_pertriple):.3f}")
+    print(f"  CV (A≥4, smaller=more constant): B/A={_df(cv_perA):.3f}  "
+          f"B/C(A,2)={_df(cv_perpair):.3f}  B/C(A,3)={_df(cv_pertriple):.3f}")
     print(f"  most-constant scaling (A≥4): {best[0]}")
     return 0
 

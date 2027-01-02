@@ -15,7 +15,7 @@
   "title": "Zero-fit gas-phase thermochemical, conformational, spectroscopic, and Chinese-Remainder scaling evaluation across organic benchmark tracks B1--B8",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-organic-gb-confinement-toolbox",
-    "papers/meqou-standard-model/blocks/conj-organic-gb-confinement-toolbox-hypothesis",
+    "papers/meqou-standard-model/blocks/def-organic-gb-confinement-toolbox-hypothesis",
     "papers/meqou-standard-model/blocks/ex-benzene-ring"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-organic-gb-confinement-toolbox",

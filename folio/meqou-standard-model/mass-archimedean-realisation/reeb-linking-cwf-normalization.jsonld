@@ -5,29 +5,28 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-reeb-linking-cwf-normalization",
+  "@id": "papers/meqou-standard-model/blocks/prop-reeb-linking-cwf-normalization",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:reeb-linking-cwf-normalization",
-  "kind": "conjecture",
-  "title": "CWF linking normalization: the pn-bond amplitude is the unit-normalized exchange-channel component, $\\ell(z)^2\\,(1+z^2)=z^2$",
+  "label": "prop:reeb-linking-cwf-normalization",
+  "kind": "proposition",
+  "title": "The normalisation $\\ell(z)^2(1+z^2) = z^2$ has a solution over $\\mathbb{R}$, none over $\\mathbb{Q}$, and forces criticality",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-reeb-pn-magnitude-criticality"
   ],
-  "cites": [
-    "references/jones1987"
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-reeb-linking-cwf-normalization"
   ],
   "tags": [
     "exchange-sector",
     "pn-bond",
     "cwf",
     "reeb-flow",
-    "open-postulate",
     "gap-a4"
   ],
-  "leanRef": "qou:QOU.MassTheory.ReebLinkingCWF",
+  "leanRef": "qou:QOU.MassTheory.linking_normalization",
   "text": "reeb-linking-cwf-normalization.md",
   "leanSource": "reeb-linking-cwf-normalization.lean",
   "provenance": "authored"

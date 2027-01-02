@@ -5,7 +5,7 @@ export default remark({
   title: "The figure-8 row of the depth correspondence as a class in $K_3^{\\mathrm{ind}}$",
   uses: [
     "meqou-geometry-and-mass:prop:b1-figure-eight-row",
-    "meqou-standard-model:conj:gb-depth-period-correspondence",
+    "meqou-standard-model:def:depth-dictionary",
     "meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models",
     "def:weight-two-dilogarithm-model",
     "meqou-geometry-and-mass:prop:bring-natural-field-k-ranks",

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/when-the-markov-trace-is-multiplicative",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/when-the-markov-trace-is-multiplicative"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "05aa80e53b8e",
+          "ts": "b88c2bc51e4d",
+          "lean": "a443eef43ce3",
+          "lean_statement": "39711557807f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5cfad5dade2d90afdcc843040c23586633a152f9",
+        "evidence": "An independent review agent compared part 1 with cyclicSquare_cross_term and part 2 with oneStepRevisit_eq_monotone and twoStepClimbRevisit_eq_monotone, and recomputed the algebra and the example; all parts are true. It asked for the condition on two strands, links to the earlier pages, and the hypotheses of the Lean lemmas in the note. All were made. The author checked parts 1 to 3 by exact computation on up to five strands. Part 3 is not in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

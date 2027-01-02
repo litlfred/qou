@@ -2,7 +2,7 @@ Let $R$ be a commutative ring, and let
 $$
 C^0(V) \xrightarrow{\;d_0\;} C^1(E) \xrightarrow{\;d_1\;} C^2(F) \xrightarrow{\;d_2\;} C^3(C)
 $$
-be a finite three-dimensional cochain complex of free $R$-modules with $d_1 d_0 = 0$ and $d_2 d_1 = 0$, equipped with primal-to-dual constitutive operators $\star_1 \in M_E(R)$ (edge capacitance) and $\star_2 \in M_F(R)$ (face reluctance, $\star_2^{\mathsf{T}} = \star_2$) and the standard Euclidean pairings $\langle u, v \rangle_E = \sum_{e \in E} u_e v_e$ and $\langle G, H \rangle_F = \sum_{f \in F} G_f H_f$; for the graph case $C^0(V) \to C^1(E)$ see \cite{weyl1923,dorfler-bullo2013}.
+be a finite three-dimensional cochain complex of free $R$-modules with $d_1 d_0 = 0$ and $d_2 d_1 = 0$, equipped with primal-to-dual constitutive matrices $\star_1 \in M_E(R)$ (edge capacitance) and $\star_2 \in M_F(R)$ (face reluctance, $\star_2^{\mathsf{T}} = \star_2$) and the standard Euclidean pairings $\langle u, v \rangle_E = \sum_{e \in E} u_e v_e$ and $\langle G, H \rangle_F = \sum_{f \in F} G_f H_f$; for the graph case $C^0(V) \to C^1(E)$ see \cite{weyl1923,dorfler-bullo2013}.
 
 1. *Discrete Bianchi laws and gauge invariance.* For any vertex potential $\varphi \in C^0(V)$ and edge potential $A \in C^1(E)$ with rate $\dot{A} \in C^1(E)$, put $B := d_1 A$, $E_{\mathrm{field}} := -d_0\varphi - \dot{A}$, and $\dot{B} := d_1\dot{A}$. Then
 $$

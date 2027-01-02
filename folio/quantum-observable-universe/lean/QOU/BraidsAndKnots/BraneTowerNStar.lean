@@ -56,7 +56,7 @@ LEAVES OPEN (gap remains conjectural):
 - [leitner2026] conj:brane-tower-z-habiro §"Status of n_⋆"
 - [leitner2026] prop:habiro-expansion-atomic (proven `m_max` bound)
 - [leitner2026] prop:neutron-qvalue-symbolic (β-decay operator)
-- [leitner2026] per-braid-mass-tower.md (remainder bound at level N)
+- [leitner2026] per-braid-mass-tower.md (Recycle Bin since 2027-01-01) (remainder bound at level N)
 
 ## Cross-PR context (cycles 4 + 5, 2026-05-11)
 
@@ -177,7 +177,7 @@ def betaDecayRecoveryTarget (phiProj : ℝ) : Prop :=
     closure (1.31 keV residual). 1 ppb closure requires the open
     lift formula. -/
 -- Ref: [leitner2026] prop:neutron-qvalue-symbolic
--- Ref: [leitner2026] per-braid-mass-tower.md §"remainder bound at level N"
+-- Ref: [leitner2026] per-braid-mass-tower.md (Recycle Bin since 2027-01-01) §"remainder bound at level N"
 theorem betaDecayRecovery_at_N0_within_0_2_percent :
     RecoversWithRelativeError 2 0.7836 0.78233341 0.002 := by
   refine ⟨?_, ?_, ?_⟩

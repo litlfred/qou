@@ -5,23 +5,30 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-dim-master-pentagon",
+  "@id": "papers/meqou-standard-model/blocks/prop-dim-master-pentagon",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:dim-master-pentagon",
-  "kind": "conjecture",
-  "title": "Ding–Iohara–Miki master Pentagon as unified ancestor of Macdonald + $q$-dilog Pentagons",
+  "label": "prop:dim-master-pentagon",
+  "kind": "proposition",
+  "title": "The master pentagon in the Ding–Iohara–Miki algebra",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
-    "papers/meqou-standard-model/blocks/conj-pachner-pentagon-borromean",
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element"
+    "papers/meqou-foundations/blocks/def-q-dilogarithm"
   ],
   "cites": [
+    "references/hu2025-skein-pentagon",
+    "references/zenkevich2023",
+    "references/garsia-mellit2016",
     "references/ding-iohara1997",
     "references/miki2007",
-    "references/feigin-hashizume2009"
+    "references/feigin-hashizume2009",
+    "references/schiffmann-vasserot2011",
+    "references/schiffmann-vasserot2013",
+    "references/burban-schiffmann2012",
+    "references/morton-samuelson2021",
+    "references/bittmann-chandler-mellit-novarini2023",
+    "references/faddeev-kashaev1994"
   ],
   "tags": [
     "tier:S",
@@ -29,12 +36,9 @@
     "master-pentagon",
     "duality-d17",
     "macdonald",
-    "q-dilogarithm",
-    "research-grade",
-    "axiom-class",
-    "open-problem"
+    "q-dilogarithm"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.DimMasterPentagon",
+  "leanRef": "qou:QOU.BraidsAndKnots.EllipticHallFromSpherical.pentagon",
   "text": "dim-master-pentagon.md",
   "leanSource": "dim-master-pentagon.lean",
   "provenance": "authored"

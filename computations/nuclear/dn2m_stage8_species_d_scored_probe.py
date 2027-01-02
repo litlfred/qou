@@ -1088,10 +1088,11 @@ def main() -> int:
             sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-            db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+            # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02).
+            db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-            db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
             # main's spherical variational floor (owner ruling 2026-12-15, betastar_min):
             tot_def_sh = max(sh_sph, sh_d + db_def) if use_hf_relax else (sh_d + db_def)
             b_oct_v = octupole_binding_zn(zi, ni)

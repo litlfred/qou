@@ -1,14 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:knot-factor-frobenius-pairing",
-  title:
-    "Knot factor as Frobenius self-pairing ratio",
-  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markovKnotFactorC",
-    validation: "not_checked",
-  },
+export default definition({
+  label: "def:knot-factor-frobenius-pairing",
+  renamedFrom: ["conj:knot-factor-frobenius-pairing"],
+  title: "The bulk binding term as a difference of Markov traces",
+  lean: { ref: "qou:QOU.Conjectures.bindingDefect", validation: "not_checked" },
   uses: [
-    "conj:nuclear-word-classification",
     "meqou-foundations:rem:fibre-functor-rigidity",
     "ident:confinement-frobenius-reciprocity",
     "meqou-foundations:def:q-casimir",
@@ -16,6 +13,7 @@ export default conjecture({
     "meqou-foundations:def:q-heat-equation",
       ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to definition: the formula is a chosen model term and made no claim that could be proved. Lean: QOU.Conjectures.bindingDefect is this term. The braid half, the trace as a pairing with a central knot factor, is proved in prop:markov-trace-hecke-functional (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     {
       kind: "note",
       date: "2026-11-28",
@@ -32,9 +30,8 @@ export default conjecture({
       body: "The braid-level half is now a theorem: for every cyclic trace t on H_n(q), q ≠ 0, and every splitting, t(x) = τ(x·κ) with the unique central knot factor κ = Σ_λ y_λ s_λ e_λ (`QOU.Hecke.KnotFactor`, sorry-free; the Lean carrier `QOU.BraidKnot.KnotFactorFrobeniusPairing` was retyped to an algebra element on owner approval). The Markov instance has since been proved (see the 2026-11-22 status note). The binding half is a definition (`QOU.Conjectures.bindingDefect`) plus a comparison point against AME2020 (dashboard `B_can⁰`); the statement still open here is that comparison. With the γγ-selected interface bond the difference form gives ⁴He ≈ −1.6 keV (`computations/probes/he4_gg_all_pairs/`).",
     },
   ],
-  cites: ["yekutieli2015", "kassel1995"],
+  cites: ["kassel1995"],
   tags: [
-    "tier:keystone",
     "frobenius-pairing",
     "self-duality",
     "knot-factor",

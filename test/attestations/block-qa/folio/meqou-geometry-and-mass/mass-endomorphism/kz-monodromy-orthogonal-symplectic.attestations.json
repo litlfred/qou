@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a5653759905",
+          "ts": "df0f871803d1",
+          "lean": "6d12f538c957",
+          "lean_statement": "df48cdac2f9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "91a3a5ba97f86ee7a9fab21319ac90933202817f",
+        "evidence": "An independent review agent compared item 1 with kohnoSo and kohnoSp and item 2 with eventually_isBMWRep_kzVec, and found the parameters, the range of N, the number of strands and the neighbourhood the same; item 2 for two strands is on the page only, and the page says so. It checked every step of the written proof, recomputed equation (3) with sympy, and checked the residues and the eigenvalues for so(1) to so(5), sp(2) and sp(4). A second script computes the monodromy on three strands numerically for so(1), so(2), so(3), sp(2) and sp(4) and finds the relations of item 2 and the same traces as the R-matrices. The agent found no wrong statement. It asked for a narrower sentence on what Lean checks, a corrected credit, a remark on the q of the sl_2 page and clearer notation. These were applied and were not re-reviewed. Kohno, Drinfeld, Turaev and Wenzl were not read again for this page. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}

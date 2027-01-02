@@ -7,7 +7,7 @@ export default remark({
   interprets: "prop:cyclotomic-l-value-decomposition",
   uses: [
     "prop:cyclotomic-l-value-decomposition",
-    "meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality",
+    "meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality",
     "meqou-standard-model:conj:cyclotomic-dimension-synthesis-all-depths",
   ],
   cites: ["bloch2000", "zagier1986"],

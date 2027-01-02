@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+
 target5_n48_wigner_k4_dripline_probe.py — Mission 3: Residual-Budget Decomposition,
 Pure Tier-1 N48 FCC K_4 Quartet Pairing & U_q(sl_2) Quantum-Dimension Wigner Cusp,
 Native HVH Spin-Orbit (#21816), 2pi-Diffuseness <r^2>_QOU Oscillator Scale, and
@@ -489,14 +500,17 @@ def _run_main(t0_ns: int) -> int:
                     needed_zn_hvh.add((zi, ni))
 
     # Build PN3 + Strutinsky tables (HVH up to 295 for full Z=2..118 driplines; C_K and RMF up to 185)
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_hvh, str_hvh_resid = _build_hermite4_strutinsky_95dps(c_so_hvh, d_thomas, gamma_str, 295)
     tabs_hvh, e0_hvh, eig_rad_hvh = _build_pn3_deformed_tables_flint(c_so_hvh, d_thomas, 296)
     print(f"[{(time.monotonic_ns() - t0_ns) // 1_000_000} ms] Built PN3 table 1/3 (HVH native, max=295)", flush=True)
 
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_ck, str_ck_resid = _build_hermite4_strutinsky_95dps(c_kenyon, d_thomas, gamma_str, 185)
     tabs_ck, e0_ck, eig_rad_ck = _build_pn3_deformed_tables_flint(c_kenyon, d_thomas, 186)
     print(f"[{(time.monotonic_ns() - t0_ns) // 1_000_000} ms] Built PN3 table 2/3 (Kenyon-Reeb C_K)", flush=True)
 
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_rmf, str_rmf_resid = _build_hermite4_strutinsky_95dps(c_so_rmf, d_thomas, gamma_str, 185)
     tabs_rmf, e0_rmf, eig_rad_rmf = _build_pn3_deformed_tables_flint(c_so_rmf, d_thomas, 186)
     print(f"[{(time.monotonic_ns() - t0_ns) // 1_000_000} ms] Built PN3 table 3/3 (RMF ref)", flush=True)

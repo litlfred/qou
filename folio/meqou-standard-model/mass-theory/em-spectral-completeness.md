@@ -1,24 +1,20 @@
-**Setup (commutative ring of coefficients).**
-Throughout, the categorical structure is $R$-enriched over
-
-$$
-  R \;=\; \mathbb{Z}\bigl[q^{\pm 1/2},\, (q - q^{-1})^{-1}\bigr].
-$$
-
-Let $(\mathbf{C}, A, \tau)$ be a rigid :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category}
-$R$-enriched with self-dual :refterm[fundamental object]{#meqou-foundations:fundamental-object} $A$ of categorical
-dimension $\dim_q A = [2]_q \in R$, and $\tau \colon \mathbf{C} \to
-R\text{-mod}$ the fibre functor.
+**Setup.**
+Let $R$ be an integral domain in which $q$ and $[2]_q = q + q^{-1}$ are units. Let
+$\mathbf{C}$ be an $R$-linear
+:refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} and $A$ an
+object of $\mathbf{C}$ with braiding $c_{A,A}$. For item 4, assume also that $\mathbf{C}$
+is pivotal with $\mathrm{End}_{\mathbf{C}}(\emptystrand) = R$, so that the categorical
+trace $\mathrm{tr}_q$ has values in $R$, and that $\dim_q A = [2]_q$.
 
 **Theorem (two-strand spectral completeness).**
-*Assume that the Frobenius $R$-algebra $E := \mathrm{End}_{\mathbf{C}}(A \otimes A)$
-is freely generated as a rank-$2$ $R$-module by $\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}$, and that the
-braiding satisfies the unimodular square-root Hecke relation
-$(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0$. Put*
+*Assume that $E := \mathrm{End}_{\mathbf{C}}(A \otimes A)$ is a free $R$-module with basis
+$\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}$, and that there is a unit $u$ of $R$ such that the
+rescaled braiding $c := u\,c_{A,A}$ satisfies the Hecke relation
+$(c - q)(c + q^{-1}) = 0$. Put*
 $$
-  e_+ \;:=\; \frac{c_{A,A} + q^{-1/2}\,\mathrm{id}}{q^{1/2} + q^{-1/2}},
+  e_+ \;:=\; \frac{c + q^{-1}\,\mathrm{id}}{[2]_q},
   \qquad
-  e_- \;:=\; \frac{q^{1/2}\,\mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}} .
+  e_- \;:=\; \frac{q\,\mathrm{id} - c}{[2]_q} .
 $$
 *Then:*
 
@@ -29,19 +25,19 @@ $$
 2. *Each corner is of rank one: $e_\pm\, E\, e_\pm = R\, e_\pm$. Where $\mathbf{C}$
    splits idempotents, $A \otimes A \cong V_+ \oplus V_-$ with $V_\pm$ the image of
    $e_\pm$, and $\mathrm{End}_{\mathbf{C}}(V_\pm) \cong R$.*
-3. *The braiding decomposes as*
+3. *The rescaled braiding decomposes as*
    $$
-     c_{A,A} \;=\; q^{1/2}\, e_+ \;-\; q^{-1/2}\, e_-,
+     c \;=\; q\, e_+ \;-\; q^{-1}\, e_-,
    $$
-   *and $\{q^{1/2},\, -q^{-1/2}\}$ are exactly the eigenvalues of $c_{A,A}$ on $E$:
-   for $\mu \in R$ there is a non-zero $x \in E$ with $c_{A,A}\, x = \mu\, x$ if and
-   only if $\mu = q^{1/2}$ or $\mu = -q^{-1/2}$.*
+   *and $\{q,\, -q^{-1}\}$ are exactly the eigenvalues of $c$ on $E$:
+   for $\mu \in R$ there is a non-zero $x \in E$ with $c\, x = \mu\, x$ if and
+   only if $\mu = q$ or $\mu = -q^{-1}$. The eigenvalues of the braiding $c_{A,A}$ itself
+   are $u^{-1} q$ and $-u^{-1} q^{-1}$.*
 4. *(Trace completeness.) The categorical trace adds over the splitting,
    $\mathrm{tr}_q(e_+) + \mathrm{tr}_q(e_-) = \mathrm{tr}_q(\mathrm{id}_{A \otimes A})
    = [2]_q^{\,2}$, and $[3]_q + 1 = [2]_q^{\,2}$. Hence the normalised traces
-   $w_\pm := \mathrm{tr}_q(e_\pm) / [2]_q^{\,2}$ (in the fraction field of $R$) satisfy $w_+ + w_- = 1$, and
+   $w_\pm := \mathrm{tr}_q(e_\pm) / [2]_q^{\,2}$ satisfy $w_+ + w_- = 1$, and
    $\mathrm{tr}_q(e_-) = 1$ holds exactly when $\mathrm{tr}_q(e_+) = [3]_q$.*
 
-The identification of $V_-$ with the unit object, and the integer-power Hecke
-normalisation, are discussed in
+Which of the two summands is the unit object, and which units $u$ occur, is discussed in
 [the singlet remark](#meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace).

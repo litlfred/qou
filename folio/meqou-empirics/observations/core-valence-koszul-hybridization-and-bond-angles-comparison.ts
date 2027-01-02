@@ -6,6 +6,10 @@ export default remark({
     "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps",
   interprets:
     "meqou-standard-model:thm:core-valence-koszul-hybridization-and-bond-angles",
+  lean: {
+    ref: "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
+    validation: "not_checked",
+  },
   computation: {
     engine: "python",
     status: "verified",

@@ -51,10 +51,10 @@
   },
   "scriptFile": "qbeta_5two_route19_transport_repaired_probe.py",
   "scriptHash": "e1f1d6ec5bd6",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "33f63df4d35932b36468df476bd8bb3247db1763",
   "engine": "python",
-  "computedAt": "2026-12-22T17:53:48.723656+00:00",
+  "computedAt": "2027-01-02T16:52:17.522842+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

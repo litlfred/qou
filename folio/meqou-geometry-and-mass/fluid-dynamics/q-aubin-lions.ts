@@ -9,6 +9,7 @@ export default conjecture({
     "prop:quantum-peter-weyl",
     "prop:quantum-peter-weyl-casimir",
     "conj:ns-counterexample",
+    "prop:rough-shear-flow",
   ],
   tags: [
     "aubin-lions",
@@ -18,6 +19,7 @@ export default conjecture({
     "counter-example",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02 10:12Z, option \"Correct all ten, open the PR\". Removed the clause that the limit is smooth off a set of dimension at most one (prop:rough-shear-flow), and the summary now says weak convergence, as the statement does. Old wording: fsh-guts/retired-blocks/fluid-gravity-2027-01-02." },
     {
       kind: "refined-framing",
       date: "2026-11-28",

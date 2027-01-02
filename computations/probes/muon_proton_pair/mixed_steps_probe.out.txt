@@ -1,0 +1,10 @@
+turn last g = 0 trace/separate = 1 terms 20 {'own': 37, 'mixed': 180}
+turn last g = 1 trace/separate = -152582.73485937325 terms 405 {'own': 311, 'mixed': 566}
+turn last g = 1/2 trace/separate = -23415.071944693675 terms 405 {'own': 311, 'mixed': 566}
+turn first g = 0 trace/separate = 1 terms 20 {'mixed': 9, 'own': 37}
+turn first g = 1 trace/separate = -152582.73485937325 terms 405 {'mixed': 576, 'own': 407}
+turn first g = 1/2 trace/separate = -21045.68162570508 terms 405 {'mixed': 576, 'own': 407}
+turn between g = 0 trace/separate = 1 terms 20 {'own': 37, 'mixed': 36}
+turn between g = 1 trace/separate = -152582.73485937325 terms 405 {'own': 368, 'mixed': 582}
+turn between g = 1/2 trace/separate = -21933.0740744236 terms 405 {'own': 368, 'mixed': 582}
+g=0: normal form equals the separate one: True

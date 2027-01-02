@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/rem-hausdorff-dimension-recurrence",
     "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
     "papers/meqou-standard-model/blocks/rem-dsr-planck-scale-phenomenology",
-    "papers/meqou-standard-model/blocks/conj-dispersion-suppression-scale"
+    "papers/meqou-standard-model/blocks/rem-dispersion-suppression-scale"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
   "cites": [

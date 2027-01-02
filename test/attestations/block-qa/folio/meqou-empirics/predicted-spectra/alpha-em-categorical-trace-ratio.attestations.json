@@ -368,6 +368,38 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "fb649c58f1f4",
+          "ts": "1cad0e1d8eec",
+          "lean": "8c53fc383b1c",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "70aaecf18a07c07612aa08a0c2671073fd0b6d62",
+        "notes": "Only the target or the wording of one cross-reference changed (the cited block was merged into prop:torus-knot-generators, or prop:em-coupling-projection was retitled). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
+      },
+      {
+        "field_hash": {
+          "md": "992155a60c3b",
+          "ts": "1cad0e1d8eec",
+          "lean": "8c53fc383b1c",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "21fc40b3048cee770b77e5741e401b5d09e7124c",
+        "evidence": "Read at ae789dccc5: narrative and Lean both take 1/(q [9][10]) as the definition of the bare value, use q^9 - q^-9 = h [9] and q^10 - q^-10 = h [10], and substitute; both say the value for T(3,5) is the top-channel one. The theorem in lean.ref is over a field with the two decorations nonzero; the page's form for every invertible q with h invertible is the division-free alpha_em_relation_iff. Lean file read, not rebuilt."
       }
     ],
     "proof-rater-strategy-clarity": [

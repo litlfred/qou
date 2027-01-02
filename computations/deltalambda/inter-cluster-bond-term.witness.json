@@ -2,7 +2,7 @@
  "computation": "inter-cluster-bond-term-derive-or-refute",
  "description": "R5-a derive-or-refute of the inter-cluster bond term (the alpha-cluster additivity deficit). Pre-registered q-rotational tests deficit = sum_bonds mu0*hbar_q*J_q^2(j) with j from measured cluster spins (H1), the fixed deuteron channel j=3 (H2), and the strand-count rule j=3*A_light/2 (H3); CAL-3 m_pi-scale quantum family; structural characterization (spin non-function, ~linear in light-cluster size, many-body-activated alpha-alpha pair term). All inputs from the committed alpha-cluster-volume-additivity witness; nothing recomputed, nothing tuned.",
  "audit_only": true,
- "computedAt": "2027-01-01T02:17:04.263390+00:00",
+ "computedAt": "2027-01-02T13:32:29.607132+00:00",
  "engine": "mpmath",
  "inputs": {
   "deficit_source": "alpha-cluster-volume-additivity.witness.json (committed; consistency-checked to 1e-9 MeV)",
@@ -448,7 +448,7 @@
  "scriptFile": "inter_cluster_bond_term_probe.py",
  "scriptHash": "06330cde46c9",
  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
- "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
+ "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
  "durationMs": 0,
  "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "proton",

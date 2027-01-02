@@ -56,7 +56,6 @@ import mpmath  # display-only: mpmath.nstr in f-strings (mpf has no float __form
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
-import math
 import sys
 import time
 from datetime import datetime, timezone

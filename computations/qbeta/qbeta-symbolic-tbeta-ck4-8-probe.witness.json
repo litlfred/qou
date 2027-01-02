@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T02:01:25.456633+00:00",
-  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+  "computedAt": "2027-01-02T19:13:59.796559+00:00",
+  "commitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "assertions": [
     {
       "name": "at_least_one_candidate_respects_c2_structural",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 411,
+  "durationMs": 524,
   "computation": "qbeta-symbolic-tbeta-ck4-8-probe",
   "scriptFile": "qbeta_symbolic_tbeta_ck4_8_probe.py",
-  "scriptHash": "f0d7ca03ec8d",
-  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+  "scriptHash": "00f912d39be4",
+  "scriptCommitSha": "2626975541b20362f28602e6faba06e23e5a1e56",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -162,5 +162,9 @@
     }
   },
   "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "q0AnchorReason": "evaluates symbolic T_beta operator candidates and cross-anchor swing at both q_at(85) and q_muon_at(85)"
 }

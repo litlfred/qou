@@ -19,7 +19,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import os
 import sys
@@ -172,7 +172,7 @@ def main():
          "q0AnchorReason": "exact rational q; q = 111/100 is a stand-in near the pin, not the pin",
          "rows": rows, "checks": {"block_sum_equals_sweep_trace_exact": True},
          "note": "PROBE. Block contributions are fractions of tr_free; exact rationals shown to 15 digits."}
-    atomic_write_json(os.path.join(HERE, "deuteron-block-breakdown.witness.json"), w, indent=1, ensure_ascii=False)
+    atomic_write_json(os.path.join(HERE, "deuteron-block-breakdown.witness.json"), _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, ensure_ascii=False)
 
 
 if __name__ == "__main__":

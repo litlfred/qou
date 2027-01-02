@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:16:35.365264+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T14:23:32.196711+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "twisted_framings_match_closed_form",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 36,
   "computation": "one-loop-twisted-framing",
   "scriptFile": "one_loop_twisted_framing_probe.py",
   "scriptHash": "df6e6d29b753",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

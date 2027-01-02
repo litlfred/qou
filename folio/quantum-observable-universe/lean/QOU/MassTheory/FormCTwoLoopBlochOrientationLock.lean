@@ -6,7 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Form C Two-Loop Bloch-`B₃(ℂ)` Orientation & Sign Lock (`conj:alpha-em-two-loop-bloch-schwinger`)
+# Form C Two-Loop Bloch-`B₃(ℂ)` Orientation & Sign Lock (`def:alpha-em-two-loop-bloch-schwinger`)
 
 Pure Stage-`T2` algebraic formalization over `[Ring A]` and
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (ring-only carrier, zero archimedean reals,
@@ -44,7 +44,7 @@ zero unfinished proofs, purely kernel-checked).
      (ii) Form C uplift `0 < c_2 ↔ 0 < deltaB3`, and
      (iii) net two-loop screening sign `c_2 - H * h^2 < 0 ↔ deltaB3 < 8 * pi * h^2`.
    - `formC_bloch_b3_analytic_bridge_quarantine`: Isolates the single remaining open analytic
-     hypothesis of `conj:alpha-em-two-loop-bloch-schwinger` — namely that once `barOdd_eq` locks
+     hypothesis of `def:alpha-em-two-loop-bloch-schwinger` — namely that once `barOdd_eq` locks
      the algebraic `-H * h^2` slot, the Form C cubic residual vanishes iff the two-loop
      Bring-surface period measure satisfies `64 * pi^2 * c_2 = (q + u) * deltaB3`
      (`fake_retirements = 0`).

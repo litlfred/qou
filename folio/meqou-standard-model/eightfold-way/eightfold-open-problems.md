@@ -30,13 +30,13 @@ the list cannot silently break the pointers.
 | Bring $\to$ Klein-quartic genus degeneration | **excluded** under its own three premises (a structural exclusion): the pinch supplies an $S_4$-stable pair of marked points, and $S_4$ has *no orbit of size $\le 2$* on $\mathbb{P}^2$, since the $3$-dimensional representation and its restriction to $A_4$ are both absolutely irreducible ([**proved**](#prop:octahedral-quartic-pencil)). No smooth plane quartic carries such a pair, and Klein is not :refterm[hyperelliptic]{#meqou-geometry-and-mass:hyperelliptic-quintic}. Rescue requires explicitly dropping one premise: hyperelliptic target, multi-node/separating pinch, or non-faithful $S_4$ | [colour from $G_2$](#prop:color-su3-from-g2) |
 | Octonionic $\mathbf{3}$ passes the $\mathrm{Sym}^2$ gate | **proved**: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every $J_6$-compatible $\mathfrak{su}(3)$-invariant bilinear form on the colour triplet vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and $\mathbf{3} \not\cong \bar{\mathbf{3}}$ | [Schur–Weyl](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels) |
 | The octonion algebra $\mathbb{O}$ and $G_2 = \mathrm{Aut}(\mathbb{O})$ | **established**: [definition](#def:octonion-algebra) in [the colour-algebra section](#sec:color-algebra), with $\mathrm{Der}(\mathbb{O}) = \mathfrak{g}_2$ (\cite{baez2002}) and the Baez-convention multiplication | [definition](#def:octonion-algebra) |
-| Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Open**: the continuous Lie group $G_2$ and the coset $S^6$ themselves — an infrastructure gap, not a structural one | item *Continuous $G_2$ completion* |
+| Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Proved** for the group: [the stabiliser $G_2$ of the $3$-form of the vector product acts transitively on $S^6$](#prop:four-homogeneous-nearly-kahler-models), and the stabiliser of a point is the group called $\mathrm{SU}(3)$ there. That these are $\mathrm{Aut}(\mathbb{O})$ and the unitary group $\mathrm{SU}(3)$ is classical \cite{baez2002} | item *Continuous $G_2$ completion* |
 | Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) \cite{greenberg1964} | **shared**: one $W$ serves both roles; $\mathrm{SU}(3)_{\mathrm{f}}$ is approximate and an exact flavour object is Open | item *Flavour versus colour separation* |
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
 | Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, at $N_c = 3$ the colour singlet is unique up to scale, and symmetry of the spin $\otimes$ flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with the octet (**proved**). **Open**: deriving either input from the braid structure | item *Spin--flavour--colour selection rule* |
 | Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
-| Three generations | **superseded as the generation assignment** ([named choice](#meqou-foundations:sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is proved on that ladder (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
+| Three generations | **axiom** (S2 of [the Standard Model](#def:standard-model)), with a reason: on the ladder $T(2,2g)$ the count of three is proved ([three generations](#prop:three-generations-even-ladder)), *conditional* on null-homologous components; why a generation should be such a link is open | item *Three generations* |
 
 The chapter cannot do without **$N = 3$**: the meson octet, the baryon
 multiplets, and every quark row of the dictionary are conditional on a
@@ -222,10 +222,14 @@ Gell-Mann--Nishijima relation.
    ($\mathrm{GL}(3, \mathbb{F}_2) \cong \mathrm{PSL}(2,7)$ Fano
    symmetry of the associator), and so is the Lie-algebra level:
    $\mathrm{Der}(\mathbb{O})$ has dimension $14$ and the stabilizer of
-   $e_1$ has dimension $8$, matching $\dim S^6 = 14 - 8$.  The continuous Lie-group completion
-   --- specifically the coset $S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$ --- not
-   constructed here: the continuous Lie group $G_2$ is not available.
-   This is an infrastructure obstruction, not a structural one.
+   $e_1$ has dimension $8$, matching $\dim S^6 = 14 - 8$.  The coset $S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$ is constructed for the
+   continuous group: with $G_2$ defined as the group of the linear maps of
+   $\mathbb{R}^7$ that preserve the $3$-form of the vector product,
+   [it acts transitively on $S^6$, and it preserves there a nearly Kähler
+   structure that is unique up to scale and sign](#prop:four-homogeneous-nearly-kahler-models).
+   That this group is $\mathrm{Aut}(\mathbb{O})$ \cite{baez2002}, and that the
+   stabiliser of a point is the unitary group $\mathrm{SU}(3)$, are classical
+   facts that are cited and not proved here.
 
 4. **Flavour versus colour separation.**
    The two are distinct. One object $W$
@@ -313,37 +317,14 @@ Gell-Mann--Nishijima relation.
    larger Lie group from $V$ alone.
 
 6. **Three generations.**
-   *Superseded as the generation assignment by the even lepton ladder
-   $T(2,2g)$ (named choice N5); the odd-winding
-   reduction below is kept as the record of the earlier route, and former
-   N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
-   generation-independent.  Why there are exactly three generations
-   of fermions is a separate open problem, not addressed here.
-
-   **Reduction to one premise.**  The Seifert-genus filter
-   $g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4$ admits $n \in \{3,5,7,9\}$.
-   Refine its own premise rather than adding a filter: the minimal Seifert
-   surface $F$ of the lepton sits in the aether surface $\Sigma_4$, so
-   $\partial F$ is a separating curve with sides of genus $k = g(K)$ and
-   $4 - k$.  *Premise (labelled, not derived):* a lepton is stable on the
-   aether only if $\partial F$ is essential (not null-homotopic).  By the
-   cited classification (a separating curve is null-homotopic iff it bounds a
-   disk; Epstein 1966, Farb--Margalit §1.3), this means $0 < k < 4$, so
-   $n \in \{3, 5, 7\}$, and for a genus-$g$ aether there are exactly $g - 1$
-   generations.  The single criterion removes both ends: $n = 1$ (the
-   Seifert side is a disk) and $n = 9$ (the complement is a disk).  Among all
-   torus knots the essential ones are $T(2,3), T(2,5), T(2,7), T(3,4)$.
-   All of this is proved, with no empirical input.
-
-   *What stays open.*  (i) The essentiality premise itself.  (ii) The count
-   is of curves with a chosen side; the complement involution $k \mapsto 4-k$
-   pairs $n = 3 \leftrightarrow 7$ and fixes $n = 5$, so up to that
-   involution there are only $2$ curve types.  Whether the electron and the
-   tau are distinct or complementary views of one curve type is not settled,
-   and this is the same three-versus-two tension that the $S_5$-equivariant
-   filter exhibits.  (iii) Why leptons are the two-strand
-   ladder is the dictionary's premise; $T(3,4)$ also passes.
+   generation-independent.  That there are three generations is the third
+   axiom of [the Standard Model](#def:standard-model).  Bring's surface
+   offers a reason for the number.  Suppose a generation is a link
+   $T(2,2k)$, and its Seifert surface is drawn on Bring's surface so that
+   each boundary curve bounds but cannot be shrunk.  Then $k$ is $1$, $2$
+   or $3$ ([three generations](#prop:three-generations-even-ladder)).
+   *Open:* why a generation should be such a link, drawn in this way.
 
 7. **Spin--flavour--colour selection rule.**
    The identification $\lambda = (3) \leftrightarrow$ decuplet,

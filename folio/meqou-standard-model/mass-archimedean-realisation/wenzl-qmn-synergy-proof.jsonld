@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wenzl-qmn-synergy",
     "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-recipe-from-partition"
+    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula"
   ],
   "cites": [
     "references/wenzl1988",

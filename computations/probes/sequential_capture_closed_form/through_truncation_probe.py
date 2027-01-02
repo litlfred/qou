@@ -16,7 +16,7 @@ import flint  # noqa: E402
 
 import hecke_tl as T  # noqa: E402
 import hecke_flint as F  # noqa: E402  (atom_word for the free nucleon)
-from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 
 def through(t, m):
@@ -98,7 +98,7 @@ def main():
     out = {"q0Anchor": "independent", "description": "Through-strand (defect <= 2s) truncation of the sequential-capture TL sweep vs the full sweep, exact fmpq. Preregistered T1/T2 in PREREGISTRATION.md addendum.",
            "q_note": "111/100 is a rational near q0, not the pin; used for error size only",
            "T1_exact_reduction": t1, "T2_controlled_s2_below_1e-3": t2, "rows": rows}
-    atomic_write_json(os.path.join(HERE, "through-truncation.witness.json"), out, indent=1, ensure_ascii=True)
+    atomic_write_json(os.path.join(HERE, "through-truncation.witness.json"), _WB.stamp_staleness_metadata(out, script_path=__file__, engine="flint", q0_anchor=False, q0_anchor_reason='exact fmpq TL through-strand truncation at rational q values (111/100 is a test rational near q0, not the pin)'), indent=1, ensure_ascii=True)
     print("T1", t1, "T2", t2)
 
 

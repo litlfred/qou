@@ -71,8 +71,10 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: certified H2+ IMS operator localisation cut bounds in atomic units",
   "engine": "python",
-  "computedAt": "2027-01-01T16:37:10.991943+00:00",
+  "computedAt": "2027-01-02T12:19:56.423980+00:00",
   "scriptFile": "certify_hcut_ims.py",
-  "scriptHash": "d7b83c660682",
-  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95"
+  "scriptHash": "5a6d33fd46f4",
+  "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "durationMs": 0
 }

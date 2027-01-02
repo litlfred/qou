@@ -1,4 +1,4 @@
-*The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ (the chosen [Borromean energy scale](#def:binding-scale-catalan)) and $m_e$:*
+The *six-term assembly* of the binding energy of an atom adds the bound-minus-free differences of the six terms of the [mass expression](#def:six-term-mass-expression), with the energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ (the chosen [Borromean energy scale](#def:binding-scale-catalan)) and $m_e$:
 
 $$
 \begin{aligned}
@@ -16,7 +16,7 @@ $$
 \end{aligned}
 $$
 
-The scale difference separating $T_1$ from $T_2+T_3$ isolates the weak scale from the hadronic core.
+The assembly is a choice: which scale multiplies which term is set here and is not derived. The different scales of $T_1$ and of $T_2+T_3$ keep the weak scale apart from the hadronic core.
 
 **Comparison boundary.** No derived value of $E_{0,\beta}$ is on record.
 The numerical evaluation sets it to the measured free-neutron β-decay

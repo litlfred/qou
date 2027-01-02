@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter 7 — Bring's Surface (deep).
+ * Chapter 7  --  Bring's Surface (deep).
  *
  * The canonical archimedean model: the genus-4 surface $\Sigma_4$ with
  * $\chi = -6$, on which an $S_5$ action exchanges the five
@@ -16,10 +16,10 @@ import { chapter, section } from "../../schema/builders";
  * -6$ Descartes condition (statement, leptons, genus completeness),
  * cohomological defect, Descartes theorem, orbital symmetry embedding.
  *
- * Story-arc placement: Part II "Structural Mechanics" Ch 7 — the
+ * Story-arc placement: Part II "Structural Mechanics" Ch 7  --  the
  * geometric step's canonical surface. Consumes the Hecke algebra (Ch 5)
  * and the climax volume identity (Ch 6); hands off to Statistics &
- * Symmetrisation (Ch 8), Particles (Ch 9), and Mass — Theory (Ch 10).
+ * Symmetrisation (Ch 8), Particles (Ch 9), and Mass  --  Theory (Ch 10).
  */
 export default chapter({
   title: "Bring's Surface",
@@ -47,6 +47,8 @@ export default chapter({
         "color-elliptic-proof",
         "colour-cubic-inversion-symmetry",
         "colour-cubic-inversion-symmetry-proof",
+        "branch-points-have-one-symmetry",
+        "branch-points-have-one-symmetry-proof",
         "color-elliptic-monodromy",
         "t-duality-elliptic",
         "color-tube-cubic",
@@ -73,6 +75,7 @@ export default chapter({
         "knot-in-exceptional-divisor-figure",
         "knot-exceptional-divisor-sim",
         "thurston-relaxation",
+        "reeb-exceptional-divisor",
       ],
     }),
     section({
@@ -94,8 +97,6 @@ export default chapter({
         "bring-round-one-corner-figure",
         "bring-closed-surface-braid-figure",
         "bring-braids-3d-sim",
-        "tetraplectic-askey-localisation",
-        "tetraplectic-sw-localisation-bridge",
         "mi-sw-abelianisation",
         "principal-bundle-smooth-section",
         "principal-bundle-smooth-section-proof",
@@ -185,6 +186,7 @@ export default chapter({
         "bring-braid-labellings-tubes",
         "bring-braid-labellings-tubes-proof",
         "bring-equivariant-braid-labellings",
+        "bring-equivariant-braid-labellings-proof",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
         "hopf-trace-formula",
@@ -244,6 +246,8 @@ export default chapter({
         "bring-selberg-zeta-formal-proof",
         "s5-free-hypermap-least-genus-four",
         "s5-free-hypermap-least-genus-four-proof",
+        "surfaces-with-icosahedral-symmetry",
+        "surfaces-with-icosahedral-symmetry-proof",
         "s5-genus-four-signature",
         "s5-genus-four-signature-proof",
         "triangle-signature-defect",
@@ -287,8 +291,6 @@ export default chapter({
         "genus-filtration-ideal-table1-data",
         "genus-filtration-ideal-table2-data",
         "genus-filtration-ideal-proof",
-        "torus-embeddable-complete",
-        "torus-embeddable-complete-proof",
         "bring-trefoil-cinquefoil-channel",
         "bring-trefoil-cinquefoil-channel-proof",
         "quintic-gauss-sum-sqrt5",
@@ -349,6 +351,10 @@ export default chapter({
         "klein-icosahedral-quotient",
         "klein-icosahedral-quotient-proof",
         "klein-bring-icosahedral-bridge",
+        "klein-bring-icosahedral-bridge-proof",
+        "klein-bring-icosahedral-reading",
+        "loop-value-at-a-level-is-rigid",
+        "loop-value-at-a-level-is-rigid-proof",
         "separable-algebras-level-k",
         "separable-algebras-level-k-proof",
         "type-d-algebra-level-k",
@@ -377,6 +383,39 @@ export default chapter({
         "colour-weighted-channel-collapse",
         "colour-weighted-channel-collapse-proof",
         "outro-brings-surface",
+      ],
+    }),
+    section({
+      title: "Bring and Klein elliptic quotients, Rosso--Jones forms, and recoupling algebra",
+      label: "sec:bring-klein-rosso-jones-and-recoupling",
+      blocks: [
+        "bring-klein-rosso-jones-recoupling-intro",
+        "rosso-jones-hecke-canonical-bilinear-form",
+        "rosso-jones-hecke-canonical-bilinear-form-proof",
+        "sl2-adjoint-symmetric-square-decomposition",
+        "sl2-adjoint-symmetric-square-decomposition-proof",
+        "oriented-closed-braid-winding-form",
+        "oriented-closed-braid-winding-form-proof",
+        "bring-zeta5-ring-and-skew-plaquette-invariant",
+        "bring-zeta5-ring-and-skew-plaquette-invariant-proof",
+        "klein-and-bring-elliptic-quotient-j-invariants",
+        "klein-and-bring-elliptic-quotient-j-invariants-proof",
+        "quartic-family-through-brings-curve",
+        "quartic-family-through-brings-curve-proof",
+        "brings-curve-modulo-primes",
+        "brings-curve-modulo-primes-proof",
+        "hecke-h3-explicit-stratum-prefactors",
+        "hecke-h3-explicit-stratum-prefactors-proof",
+        "braid-jones-ratio-writhe-and-gram-invariance",
+        "braid-jones-ratio-writhe-and-gram-invariance-proof",
+        "three-strand-mixed-cable-recoupling-defect",
+        "three-strand-mixed-cable-recoupling-defect-proof",
+        "cut-of-markov-trace-through-cable",
+        "cut-of-markov-trace-through-cable-proof",
+        "gluing-defect-of-a-sum-cable",
+        "gluing-defect-of-a-sum-cable-proof",
+        "two-channel-symmetric-vanishing-functional-uniqueness",
+        "two-channel-symmetric-vanishing-functional-uniqueness-proof",
       ],
     }),
     section({
@@ -479,6 +518,11 @@ export default chapter({
         "fivefold-affine-charts-generations",
         "bring-kepler-small-stellated",
         "bring-systole-torus-skein",
+        "arrow-chains-five-letters",
+        "arrow-chains-five-letters-proof",
+        "chain-free-end-response",
+        "chain-free-end-response-proof",
+        "shortest-curves-as-arrows",
         "torus-at-q-sim",
         "h2-wire-field-remark",
         "poincare-sphere-ohtsuki-slope-prior-art",
@@ -486,6 +530,35 @@ export default chapter({
         "bring-s5-isotropy-and-lattice-greens-pole-proof",
         "lattice-weight-cut",
         "lattice-weight-cut-proof",
+      ],
+    }),
+    section({
+      title: "Levi gradings, elliptic strand quotients, Witt glue, and flat Stokes pairings",
+      label: "sec:bring-levi-grading-witt-stokes",
+      blocks: [
+        "bring-levi-grading-witt-stokes-intro",
+        "bring-five-strand-count",
+        "bring-five-strand-count-proof",
+        "bring-orientation-twist-flips-levi-grading",
+        "bring-orientation-twist-flips-levi-grading-proof",
+        "s5-unit-characters-factor-through-sign",
+        "s5-unit-characters-factor-through-sign-proof",
+        "levi-grading-sign-is-bring-orientation",
+        "levi-grading-sign-is-bring-orientation-proof",
+        "strands-as-bring-elliptic-quotients",
+        "strands-as-bring-elliptic-quotients-proof",
+        "s5-index-five-subgroups-are-point-stabilisers",
+        "s5-index-five-subgroups-are-point-stabilisers-proof",
+        "bring-conjugation-on-multiplicative-group",
+        "bring-conjugation-on-multiplicative-group-proof",
+        "complex-volume-levi-sign-placement",
+        "complex-volume-levi-sign-placement-proof",
+        "pointed-witt-glue-sign-blindness",
+        "pointed-witt-glue-sign-blindness-proof",
+        "pointed-witt-glue-aligns-orientations",
+        "pointed-witt-glue-aligns-orientations-proof",
+        "flat-nonabelian-stokes-on-bring",
+        "flat-nonabelian-stokes-on-bring-proof",
       ],
     }),
   ],

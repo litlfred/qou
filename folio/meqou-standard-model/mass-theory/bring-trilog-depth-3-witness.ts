@@ -1,10 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-trilog-depth-3-witness",
-  title:
-    "Bring trilog at $\\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)",
-  lean: { ref: "qou:QOU.BraidKnot.BringTrilogDepth3Witness", validation: "stub" },
+export default remark({
+  label: "rem:bring-trilog-depth-3-witness",
+  renamedFrom: ["conj:bring-trilog-depth-3-witness"],
+  title: "The trilogarithm at $\\zeta_5$ as a depth-3 value (a reading)",
   computation: {
     engine: "mpmath",
     script:
@@ -13,13 +12,14 @@ export default conjecture({
       "computations/bring-trilog-zeta5-depth-3.witness.json",
     status: "verified",
   },
-  uses: ["conj:two-filtration-bridge-general"],
+  uses: ["def:two-filtration-bridge-general", "prop:bring-trilog-imaginary-tate-rational"],
   cites: [
     "bloch2000",
     "kontsevich1995",
     "zagier1986",
   ],
   tags: [
+    "reading",
     "depth-3",
     "trilogarithm",
     "zeta-5",
@@ -31,6 +31,7 @@ export default conjecture({
     "numerical-witness",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 10:12Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-readings-2027-01-02): conjecture to remark, marked as a reading. The displayed formula is the definition of the real and the imaginary part; the value of the imaginary part is prop:bring-trilog-imaginary-tate-rational. The Lean ref was a stub and is dropped." },
     {
       kind: "status",
       body: "**Numerically discharged at 50 digits via functional-equation\ncross-validation.** Depth correspondence verified by construction\n(single $\\mathrm{Li}_3$ factor $\\Rightarrow$ depth 3 on both sides).\nGeometric realisation as a hyperbolic 4-manifold volume is **open**.",

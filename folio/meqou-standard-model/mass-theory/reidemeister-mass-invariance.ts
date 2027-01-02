@@ -1,10 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:reidemeister-mass-invariance",
-  title:
-    "Reidemeister invariance of mass and binding energy",
+export default remark({
+  label: "rem:reidemeister-mass-invariance",
+  renamedFrom: ["conj:reidemeister-mass-invariance"],
+  title: "Reidemeister moves, mass and binding energy (a reading)",
   tags: [
+    "reading",
     "reidemeister",
     "mass",
     "binding-energy",
@@ -13,11 +14,9 @@ export default conjecture({
     "shell-transition",
     "writhe",
   ],
-  lean: { ref: "qou:identity_preserved_by_shell_transition",
-    validation: "not_checked",
-  },
-  uses: ["def:borromean-quark", "def:vacuum-volume-scale", "def:crossing-energy", "meqou-geometry-and-mass:def:mass-identity"],
+  uses: ["prop:writhe-normalised-markov-invariance", "def:borromean-quark", "def:vacuum-volume-scale", "def:crossing-energy", "meqou-geometry-and-mass:def:mass-identity"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 10:12Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-readings-2027-01-02): conjecture to remark, marked as a reading. Invariance of the writhe-normalised trace is prop:writhe-normalised-markov-invariance, now cited. Shell transitions as R-I moves are the reading. The Lean ref, a class on a record of two numbers, is dropped." },
     {
       kind: "note",
       date: "2026-11-28",

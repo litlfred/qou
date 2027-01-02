@@ -85,14 +85,14 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "qbeta_h4_midword_criterion_screen.py",
   "scriptHash": "e736910f321d",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "sympy",
-  "computedAt": "2026-08-23T09:54:53.292181+00:00",
-  "durationMs": 40517,
+  "computedAt": "2027-01-02T15:35:41.804483+00:00",
+  "durationMs": 20619,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_h4_midword_criterion_screen.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

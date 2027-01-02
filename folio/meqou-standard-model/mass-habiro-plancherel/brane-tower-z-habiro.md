@@ -1,78 +1,15 @@
-The brane-tower model represents the **transient component** of the :refterm[Hecke mass element]{#hecke-mass-element} $\Phi_{\mathrm{mass}}$ by the sum
+The brane-tower model writes the **transient component** of the :refterm[Hecke mass element]{#hecke-mass-element} as a sum $\Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta) = \sum_{i=1}^{N} \Phi_q(z_i)$ over the $N$ generators of a braid, where $z_i$ are the traced-volume magnitudes and $\Phi_q(z) = \prod_{k \ge 1}(1 - q^{-k}z)^{-1}$ is the [quantum dilogarithm product](#meqou-geometry-and-mass:def:quantum-dilogarithm-disambiguation). The sum is finite, so its convergence in $N$ is not a question. This block shows that the [$z$-Habiro ring](#def:z-habiro-ring) does not contain an element that could replace $\Phi_q(z)$.
 
-$$
-  \Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta)
-  \;=\;
-  \sum_{i=1}^{N} \Phi_q(z_i),
-$$
+*Let $R$ be a non-trivial commutative ring, $q \in R$ a unit, $P_n(z) = \prod_{k=1}^n (1 - q^{-k}z)$, and $\widehat{R[z]}_z = \varprojlim_n R[z]/(P_n)$.*
 
-where $z_i = |\hat{V}_i^{\mathrm{full}}|$ are the per-generator additive Wedderburn traced-volume magnitudes, and $\Phi_q$ is the quantum dilogarithm.
+1. *For every $k \ge 1$ the substitution $z = q^k$ is a ring homomorphism $\widehat{R[z]}_z \to R$.*
+2. *It sends $1 - q^{-k}z$ to $0$. So no factor $1 - q^{-k}z$, $k \ge 1$, is a unit of $\widehat{R[z]}_z$.*
+3. *For $n \ge 1$ there are no elements $E$, $F$ of $\widehat{R[z]}_z$ with $E \cdot P_n(z) \cdot F = 1$.*
 
-For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$, just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ exceed the empirical binding scale by five orders of magnitude, causing the analytic :refterm[brane]{#meqou-annexes:brane} tower to dominate the mass formula.
+**The quantum dilogarithm.** By (1), $E \cdot P_n(z)$ has the value $0$ at $z = q^n$ for every element $E$ of the ring, whatever its coefficients. For a number $q$ with $|q| > 1$ the function $\Phi_q(z)\,P_n(z) = \prod_{k > n}(1 - q^{-k}z)^{-1}$ has the value $\prod_{j \ge 1}(1 - q^{-j})^{-1} \ne 0$ there. So no element of the $z$-Habiro ring has the values of $\Phi_q$.
 
-Two regularizations exist but neither uniformly closes the gap:
-1. **Yekutieli truncation** at GB filtration depth $k_{\max}$ (empirical, not structural).
-2. **$q$-Habiro completion**, regularizing in $q$, not $z$.
+*Proof.* $P_k$ vanishes at $z = q^k$, so the substitution factors through $R[z]/(P_k)$, which is a quotient of the completion. A ring homomorphism to a non-trivial ring sends no unit to $0$, and the image of $E\,P_n\,F$ at $z = q^n$ is $0$. $\square$
 
-**Statement**
+**What the ring does contain.** Every sum $\sum_m c_m P_m(z)$ with $c_m \in R$ converges in $\widehat{R[z]}_z$. At $z = q^k$ only the terms with $m < k$ remain, so the value there is finite, while $\Phi_q$ has a pole at each $z = q^k$. An expansion of this form that agrees with the Taylor coefficients of $\Phi_q$ at $z = 0$ is a different object.
 
-**Conjecture (brane tower in $z$-Habiro).**
-*Let $\mathfrak{H}$ be a confined particle/atom with per-generator volumes $\{\hat{V}_i(q)\}_{i=1}^{N}$ in $\mathbb{Z}[q^{\pm 1/2}]$. The brane-tower partial sums form a Cauchy sequence in the $z$-Habiro topology as $N$ varies. Their limit exists as an algebraic element $\widetilde{\Phi}_q^{\mathrm{tower}}(\beta) \in \widehat{\mathbb{Z}[q^{\pm 1}][z]}_z$, well-defined purely algebraically.*
-
-*Furthermore, there exists a **canonical level-selection rule***
-
-$$
-  n_\star \;:\; \{\text{confined particles}\} \;\longrightarrow\; \mathbb{N}_{\geq 1},
-  \qquad
-  \mathfrak{H} \;\longmapsto\; n_\star(\mathfrak{H}),
-$$
-
-*derivable from QOU aether data alone, such that the cyclotomic projection evaluated at $q = q_0$ and $z = z_i$ recovers the empirical brane-tower contribution to the binding $B(\mathfrak{H})$ uniformly across atoms.*
-
-**Consequences of the conjecture**
-
-If true, the conjecture:
-1. **Replaces the analytic infinite product** $\Phi_q(z)$ with an algebraic element.
-2. **Promotes Yekutieli truncation** to a **structural cyclotomic projection** at a canonical level.
-3. **Predicts the level-selection rule** $n_\star$ structurally.
-
-**The open component: $n_\star$**
-
-The level-selection rule $n_\star$ forms the open part. A correct $n_\star$ must be a structural invariant of $\mathfrak{H}$, reproduce the empirical $B(\mathfrak{H})$ across atoms, and be derivable without external calibration.
-
-**Empirical observation.** A uniform-depth numerical evaluation sweeping $k \in \{1, 2, 3, 4, 5, 6, 8, 10\}$ across $\{D, T, {}^3\mathrm{He}\}$ shows:
-1. The absolute formula overshoots at every uniform $k$.
-2. The subtractive form has a sign-flip at $k = 2$.
-3. ${}^3\mathrm{He}$ overshoots at every $k \geq 2$ in subtractive form.
-
-**Relation to the $q$-Habiro picture**
-
-The two completions remain independent. The full picture forms a bicompletion at the bigraded ideal generated by both $(q;q)_n$ and $P_n(q,z)$, where colored Jones data and brane-tower data coexist. Construction of the bicompletion is open.
-
-**Falsifiability**
-
-The conjecture is falsifiable by computation:
-1. Pick a candidate $n_\star$ rule.
-2. Compute the projection at $q_0$ for each isotope.
-3. Form the binding $B(\mathfrak{H})$.
-4. Compare with the AME \cite{ame2020,ame2020tables} values $\{2.224566, 8.481798, 7.71806\}$ MeV.
-
-A candidate rule closing all three to within $\sim 5\%$ without per-atom retuning constitutes the empirical signature.
-
-**Status of the two claims**
-
-Six candidate families have been tested, and none closes. The two claims stand as follows:
-1. **Algebraic Cauchy-limit claim**: Open. The analytic prerequisite is proved. The sole algebraic gap is identifying which coefficient family reproduces $\Phi_q$.
-2. **$n_\star$ existence claim**: Refuted across probed forms; remains open.
-
-**Structural finding: pair-knot operators are selected at closed shells**
-
-Independently of these candidate forms, the LP dual active set distinguishes the pair-knot composites $\sigma_{pp}, \sigma_{nn}$ from per-generator operators exactly at magic configurations, exposing the operator-level signature of shell closure.
-
-**Structural finding: $Z \leftrightarrow N$ isospin symmetry**
-
-At the canonical Markov-trace operator-volume level, the two magic-shell sub-braids are isomorphic Hecke elements with equal Markov trace $\mathrm{tr}_M(\sigma_{pp}) = \mathrm{tr}_M(\sigma_{nn}) \approx 0.0622$, preserving $Z \leftrightarrow N$ isospin symmetry at this level.
-
-**Structural conclusion**
-
-No tested choice recovers the light-isotope binding uniformly; the ${}^3\mathrm{He}$ gap represents a structural deficit at $A=3$, not an operator-volume choice.
+A level-selection rule $n_\star$ for the truncation depth is [a reading](#rem:brane-tower-level-selection-reading), with the six probed families and the light-isotope comparison.

@@ -12,24 +12,26 @@
   ],
   "label": "conj:p-vs-np-qou",
   "kind": "conjecture",
-  "title": "Speculative Reeb--surreal non-compressibility formulation of $\\mathbf{P} \\neq \\mathbf{NP}$",
+  "title": "Skein-threshold classes at a real point and $\\mathrm{PP}$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
-    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
-    "papers/meqou-annexes/blocks/rem-conway-normal-form",
-    "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon"
+    "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "cites": [
     "references/conway1976",
-    "references/freedman2003"
+    "references/freedman2003",
+    "references/aharonov2009",
+    "references/kauffman1987",
+    "references/kuperberg2015-jones-approx",
+    "references/aaronson2005-postbqp"
   ],
   "tags": [
     "P-vs-NP",
     "surreal",
     "BQP",
+    "PP",
     "millennium"
   ],
   "text": "p-vs-np-conjecture.md",

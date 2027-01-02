@@ -189,7 +189,7 @@ def main() -> int:
         dets[combo] = d
         print(f"  {combo}: |det J_NZ| = {mp.nstr(d, 8) if d else 'degenerate'}")
     d_meridian = dets[(0, 0, 0)]
-    min_det = min(float(v) for v in dets.values() if v)
+    min_det = min(float(v) for v in dets.values() if v)  # float64-ok: frozen witness JSON float field
     print(f"\n  all-meridian |det| = {mp.nstr(d_meridian, 8)}  (minimum over framings: {min_det})")
     print(f"  → 16 is NOT achieved by any framing; the factor 4 is not a framing choice.")
 
@@ -203,7 +203,7 @@ def main() -> int:
     print(f"  measured exp(2c₀)·|det| = {mp.nstr(factor, 6)}  (c₀ = −ln4 gives exactly 4)")
     print(f"  Whitehead c = 2 prediction: factor 2^1 = 2  (decisive next test)")
 
-    ok = (float(d_meridian) == 64.0 and min_det == 64.0)
+    ok = (float(d_meridian) == 64.0 and min_det == 64.0)  # float64-ok: exact integer-value determinant check
     print(f"\nVERDICT: {'CONFIRMED' if ok else 'CHECK'} — meridian framing (64) is the unique "
           f"minimum; no framing gives 16; factor 4 = 2^(c−1) is the reduced-vs-Kashaev "
           f"normalization, not a framing artifact.")

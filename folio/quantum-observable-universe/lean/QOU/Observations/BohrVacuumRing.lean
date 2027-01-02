@@ -29,7 +29,7 @@ set_option autoImplicit false
 
 namespace QOU.Observations.BohrVacuumRing
 
-open CategoryTheory MonoidalCategory MathlibExt QOU.PreTranscription.T0VacuumScalars
+open CategoryTheory MonoidalCategory _root_.MathlibExt QOU.PreTranscription.T0VacuumScalars
 
 universe v u
 

@@ -535,3 +535,185 @@ mod word_tests {
         assert_eq!(chi_word_exact(&[2, 2], &[2, -2, 3, -3], &q), ratio(2, 1));
     }
 }
+
+/// Dense `dim × dim` exact matrix of `σ_g` (`sign = +1`) or `σ_g^{-1} = σ_g - h` (`sign = -1`).
+fn generator_matrix_exact(
+    dim: usize,
+    blocks: &[ExactBlock],
+    sign: i32,
+    h: &BigRational,
+) -> Vec<Vec<BigRational>> {
+    let mut m = vec![vec![BigRational::zero(); dim]; dim];
+    for b in blocks {
+        match b {
+            ExactBlock::One { i, a } => m[*i][*i] = a.clone(),
+            ExactBlock::Two { i, j, a, ap, b2 } => {
+                m[*i][*i] = a.clone();
+                m[*i][*j] = b2.clone();
+                m[*j][*i] = BigRational::one();
+                m[*j][*j] = ap.clone();
+            }
+        }
+    }
+    if sign < 0 {
+        for (k, row) in m.iter_mut().enumerate() {
+            row[k] -= h;
+        }
+    }
+    m
+}
+
+fn mat_mul_exact(a: &[Vec<BigRational>], b: &[Vec<BigRational>]) -> Vec<Vec<BigRational>> {
+    let n = a.len();
+    let mut out = vec![vec![BigRational::zero(); n]; n];
+    for i in 0..n {
+        for (k, aik) in a[i].iter().enumerate() {
+            if aik.is_zero() {
+                continue;
+            }
+            for j in 0..n {
+                if !b[k][j].is_zero() {
+                    out[i][j] += aik * &b[k][j];
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Row counts of the sub-tableau holding entries `1..=k` (the shape `μ_p` of `T|_{1..k}`).
+fn first_k_shape(syt: &[(usize, usize)], k: usize) -> Vec<usize> {
+    let mut rows: Vec<usize> = Vec::new();
+    for &(r, _c) in &syt[..k] {
+        if rows.len() <= r {
+            rows.resize(r + 1, 0);
+        }
+        rows[r] += 1;
+    }
+    rows
+}
+
+/// Per-`μ_p` contributions to `χ^λ(β_left · σ_k^{±1} · β_right)` exactly, at rational `q`.
+///
+/// For `β = β_left · σ_{k}^{bridge_sign} · β_right` with `β_left` inside `H_k`
+/// (generators `1..k-1`) and `β_right` inside `H_{n-k}` (generators `k+1..n-1`),
+/// returns, for each shape `μ_p ⊢ k` occurring as `T|_{1..k}` of a standard tableau `T`
+/// of shape `λ`, the trace `Tr[ B_p[μ_p] · M[μ_p] · B_n[μ_p] ]` of the diagonal
+/// `μ_p`-blocks. The contributions sum to the full character. Sub-block traces are
+/// invariant under the global diagonal rescaling that relates the natural seminormal
+/// forms, so they agree with the sympy reference in
+/// `computations/derived_chi_catalogue_matrix_m.py::chi_lambda_mu_p_contributions`.
+///
+/// Words are `(sign, generator_1based)`. Output is ordered by first appearance of `μ_p`
+/// in the standard-tableau order. Exact `BigRational`; no float, no square root.
+///
+/// # Panics
+/// On a generator outside its half, `bridge_sign ∉ {±1}`, or `k_split ∉ [1, n-1]`.
+pub fn chi_mu_p_contributions_exact(
+    shape: &[usize],
+    word_left: &[(i32, u32)],
+    bridge_sign: i32,
+    word_right: &[(i32, u32)],
+    k_split: usize,
+    q: &BigRational,
+) -> Vec<(Vec<usize>, BigRational)> {
+    let n: usize = shape.iter().sum();
+    assert!(k_split >= 1 && k_split < n, "k_split={k_split} outside [1, {}]", n - 1);
+    assert!(bridge_sign == 1 || bridge_sign == -1, "bridge_sign must be ±1");
+    for &(_, g) in word_left {
+        assert!(g >= 1 && (g as usize) < k_split, "left generator σ_{g} not in H_{k_split}");
+    }
+    for &(_, g) in word_right {
+        assert!((g as usize) > k_split && (g as usize) < n, "right generator σ_{g} not in H_(n-k)");
+    }
+    let (dim, all_blocks) = seminormal_blocks_exact(shape, q);
+    let h = q - q.recip();
+    let eye: Vec<Vec<BigRational>> = (0..dim)
+        .map(|i| {
+            (0..dim)
+                .map(|j| if i == j { BigRational::one() } else { BigRational::zero() })
+                .collect()
+        })
+        .collect();
+    let gen = |g: u32, s: i32| generator_matrix_exact(dim, &all_blocks[g as usize - 1], s, &h);
+    let word_matrix = |w: &[(i32, u32)]| {
+        w.iter()
+            .fold(eye.clone(), |acc, &(s, g)| mat_mul_exact(&acc, &gen(g, s)))
+    };
+    let bp = word_matrix(word_left);
+    let m = gen(k_split as u32, bridge_sign);
+    let bn = word_matrix(word_right);
+
+    let syts = standard_young_tableaux(shape);
+    let mut order: Vec<Vec<usize>> = Vec::new();
+    let mut groups: std::collections::HashMap<Vec<usize>, Vec<usize>> =
+        std::collections::HashMap::new();
+    for (i, t) in syts.iter().enumerate() {
+        let mu = first_k_shape(t, k_split);
+        if !groups.contains_key(&mu) {
+            order.push(mu.clone());
+        }
+        groups.entry(mu).or_default().push(i);
+    }
+    order
+        .into_iter()
+        .map(|mu| {
+            let idx = &groups[&mu];
+            // Tr[A B C] over the index set, with A, B, C restricted to it.
+            let mut tr = BigRational::zero();
+            for &a in idx {
+                for &b in idx {
+                    if bp[a][b].is_zero() {
+                        continue;
+                    }
+                    for &c in idx {
+                        if !m[b][c].is_zero() && !bn[c][a].is_zero() {
+                            tr += &bp[a][b] * &m[b][c] * &bn[c][a];
+                        }
+                    }
+                }
+            }
+            (mu, tr)
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod mu_p_tests {
+    use super::*;
+
+    fn to_word(w: &[(i32, u32)]) -> Vec<i32> {
+        w.iter().map(|&(s, g)| s * g as i32).collect()
+    }
+
+    /// The μ_p contributions sum to the full character, for every shape of H_6, split 3.
+    #[test]
+    fn contributions_sum_to_character_h6() {
+        let q = ratio(11, 7);
+        let left = [(1, 1u32), (-1, 2), (1, 1)];
+        let right = [(1, 4u32), (1, 5), (-1, 4)];
+        for shape in [
+            vec![6], vec![5, 1], vec![4, 2], vec![4, 1, 1], vec![3, 3], vec![3, 2, 1],
+            vec![3, 1, 1, 1], vec![2, 2, 2], vec![2, 2, 1, 1], vec![2, 1, 1, 1, 1], vec![1; 6],
+        ] {
+            for bridge in [1, -1] {
+                let parts = chi_mu_p_contributions_exact(&shape, &left, bridge, &right, 3, &q);
+                let total: BigRational = parts.iter().map(|(_, v)| v.clone()).sum();
+                let mut full = to_word(&left);
+                full.push(bridge * 3);
+                full.extend(to_word(&right));
+                assert_eq!(total, chi_word_exact(&shape, &full, &q), "shape {shape:?} bridge {bridge}");
+            }
+        }
+    }
+
+    /// Every μ_p ⊢ k that fits inside λ appears exactly once.
+    #[test]
+    fn mu_p_keys_are_partitions_of_k() {
+        let q = ratio(3, 2);
+        let parts = chi_mu_p_contributions_exact(&[3, 2, 1], &[(1, 1)], 1, &[(1, 4), (1, 5)], 3, &q);
+        let mut keys: Vec<Vec<usize>> = parts.iter().map(|(m, _)| m.clone()).collect();
+        keys.sort();
+        assert_eq!(keys, vec![vec![1, 1, 1], vec![2, 1], vec![3]]);
+    }
+}

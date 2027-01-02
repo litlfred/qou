@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-shell-space-is-self-square",
+  "@id": "papers/meqou-standard-model/blocks/def-shell-space-is-self-square",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:shell-space-is-self-square",
-  "kind": "conjecture",
-  "title": "The shell state space is the self-square of the angular object",
+  "label": "def:shell-space-is-self-square",
+  "kind": "definition",
+  "title": "The orbital object of a shell: the self-square of the angular object",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-shell-capacity-self-square"
   ],
@@ -21,8 +21,7 @@
     "self-square",
     "q-clebsch-gordan",
     "coproduct",
-    "no-second-su2",
-    "open-problem"
+    "no-second-su2"
   ],
   "leanRef": "qou:QOU.Molecular.ShellSpaceIsSelfSquare",
   "text": "shell-space-is-self-square.md",

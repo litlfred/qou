@@ -3,9 +3,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:vc-as-depth-2-instance",
   title:
-    "Volume Conjecture as the depth-2 instance of GS $\\leftrightarrow$ period correspondence",
+    "The volume conjecture is about values of step two",
   interprets: "conj:kashaev-volume-conjecture",
-  uses: ["conj:gb-depth-period-correspondence"],
+  uses: ["def:depth-dictionary"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([The algebraic core of QOU lifts to any real-closed field](#rem:algebraic-core-survives))" },
   ],

@@ -137,7 +137,13 @@ if __name__ == "__main__":
             r.pop("ns_current", None)
             r.pop("ns_exact", None)
         out = Path(__file__).resolve().parent / "hecke-h3-exact-fingerprint.witness.json"
-        out.write_text(json.dumps({
+        for _anc in Path(__file__).resolve().parents:
+            if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+                if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                    sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+                break
+        from qou_substrate.witness import WitnessBuilder as _WB
+        _payload = {
             "module": "computations/hecke_h3_exact_fingerprint.py",
             "compares": "computations/r5_full_canonical_knot_solver.chi_fingerprint (q0, 8 decimals)",
             "arithmetic": "exact integers (Laurent coefficients)",
@@ -145,5 +151,8 @@ if __name__ == "__main__":
             # filter at r5's q0 (proton anchor), so the witness carries that anchor
             "q0Anchor": "proton",
             "q0Value": __import__("mpmath").nstr(__import__("r5_full_canonical_knot_solver").Q0, 50),
-            "results": res}, indent=1) + "\n")
+            "results": res,
+        }
+        _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
+        out.write_text(json.dumps(_payload, indent=1) + "\n")
         print("wrote", out)

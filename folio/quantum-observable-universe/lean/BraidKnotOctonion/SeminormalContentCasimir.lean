@@ -99,53 +99,69 @@ theorem heckeWedderburnOf_contentCasimir (q qi : R) (hqi : q * qi = 1)
 
 end Ring
 
-section FieldForm
+section CommRingForm
 
-variable {K : Type*} [Field K] {μ : YoungDiagram}
+variable {K : Type*} [CommRing K] {μ : YoungDiagram}
 
 /-- The per-cell eigenvalue, denominators cleared: `(q^c − q^{−c})(q·q^c − q⁻¹·q^{−c})`, which is
 `(q − q⁻¹)² [c]_q [c+1]_q` with symmetric quantum integers. -/
 noncomputable def cellCasimirVal (q : K) (c : ℕ × ℕ) : K :=
-  (q ^ cellContent c - q ^ (-cellContent c)) * (q * q ^ cellContent c - q⁻¹ * q ^ (-cellContent c))
+  (GenericParameter.rzpow q (cellContent c) - GenericParameter.rzpow q (-cellContent c)) *
+    (q * GenericParameter.rzpow q (cellContent c) -
+      Ring.inverse q * GenericParameter.rzpow q (-cellContent c))
 
 /-- The same value written as a Laurent polynomial in the Murphy eigenvalue `q^{2c}`. -/
-theorem cellCasimirVal_eq (q : K) (hq0 : q ≠ 0) (c : ℕ × ℕ) :
+theorem cellCasimirVal_eq (q : K) (hq0 : IsUnit q) (c : ℕ × ℕ) :
     cellCasimirVal q c
-      = q * q ^ (2 * cellContent c) + q⁻¹ * q ^ (-(2 * cellContent c)) - (q + q⁻¹) := by
-  have hab : q ^ cellContent c * q ^ (-cellContent c) = 1 := by
-    rw [← zpow_add₀ hq0, add_neg_cancel, zpow_zero]
-  have h := cell_identity K q q⁻¹ (q ^ cellContent c) (q ^ (-cellContent c)) hab
-  rw [cellCasimirVal, h, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul]
-  push_cast
-  ring_nf
+      = q * GenericParameter.rzpow q (2 * cellContent c) +
+          Ring.inverse q * GenericParameter.rzpow q (-(2 * cellContent c)) -
+          (q + Ring.inverse q) := by
+  have hab : GenericParameter.rzpow q (cellContent c) *
+      GenericParameter.rzpow q (-cellContent c) = 1 := by
+    rw [← GenericParameter.rzpow_add hq0, add_neg_cancel, GenericParameter.rzpow_zero]
+  have h := cell_identity K q (Ring.inverse q) (GenericParameter.rzpow q (cellContent c))
+    (GenericParameter.rzpow q (-cellContent c)) hab
+  have hsq : GenericParameter.rzpow q (cellContent c) ^ 2 =
+      GenericParameter.rzpow q (2 * cellContent c) := by
+    rw [sq, ← GenericParameter.rzpow_add hq0, two_mul]
+  have hnsq : GenericParameter.rzpow q (-cellContent c) ^ 2 =
+      GenericParameter.rzpow q (-(2 * cellContent c)) := by
+    rw [sq, ← GenericParameter.rzpow_add hq0]
+    congr 1; ring
+  rw [cellCasimirVal, h, hsq, hnsq]
 
-/-- Over a field, the cleared symmetric value is the ring value at `qi = q⁻¹`. -/
-theorem cellCasimirVal_eq_Of (q : K) (hq0 : q ≠ 0) (c : ℕ × ℕ) :
-    cellCasimirVal q c = cellCasimirValOf q q⁻¹ c := by
-  rw [cellCasimirVal_eq q hq0, cellCasimirValOf, GenericParameter.rzpow_eq_zpow,
-    GenericParameter.rzpow_eq_zpow]
+/-- Over a commutative ring, the cleared symmetric value is the ring value at `qi = Ring.inverse q`. -/
+theorem cellCasimirVal_eq_Of (q : K) (hq0 : IsUnit q) (c : ℕ × ℕ) :
+    cellCasimirVal q c = cellCasimirValOf q (Ring.inverse q) c := by
+  rw [cellCasimirVal_eq q hq0, cellCasimirValOf]
 
 /-- **Ram 4.1 applied to the content Casimir, on every seminormal block.**  `ρ_μ(C_n)` is the
 scalar `Σ_{c ∈ μ} (q − q⁻¹)² [c][c+1]` (cleared form). -/
-theorem seminormalRep_contentCasimir (q : K) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (contentCasimir K q q⁻¹ n)
+theorem seminormalRep_contentCasimir (q : K) (hq0 : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    seminormalRepOf q (Ring.inverse q) (Ring.mul_inverse_cancel q hq0) hq2 n hN
+        (contentCasimir K q (Ring.inverse q) n)
       = (∑ c ∈ μ.cells, cellCasimirVal q c)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   simp only [cellCasimirVal_eq_Of q hq0]
-  exact seminormalRepOf_contentCasimir q q⁻¹ _ _ n hN
+  exact seminormalRepOf_contentCasimir q (Ring.inverse q) (Ring.mul_inverse_cancel q hq0) hq2 n hN
 
 /-- **The content Casimir on the Wedderburn decomposition of `H_{n+1}(q)`.**  Under
-`heckeWedderburn : H_{n+1}(q) ≃ ∏_{λ ⊢ n+1} M_{d_λ}(K)`, `C_n` is the tuple of block scalars
+`heckeWedderburnOf : H_{n+1}(q) ≃ ∏_{λ ⊢ n+1} M_{d_λ}(K)`, `C_n` is the tuple of block scalars
 `Σ_{c ∈ λ} (q − q⁻¹)² [c][c+1]`.  Every block is covered, and no weight vector is assumed. -/
-theorem heckeWedderburn_contentCasimir [CharZero K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : Partition (n + 1)) :
-    heckeWedderburn q hq0 hq2 n (contentCasimir K q q⁻¹ n) lam
+theorem heckeWedderburn_contentCasimir (q : K) (hq0 : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+    (lam : Partition (n + 1)) :
+    heckeWedderburnOf q (Ring.inverse q) (Ring.mul_inverse_cancel q hq0) hq2 n hsep
+        (contentCasimir K q (Ring.inverse q) n) lam
       = (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellCasimirVal q c) • 1 := by
-  show heckeProduct q hq0 hq2 n (contentCasimir K q q⁻¹ n) lam = _
-  rw [heckeProduct_apply]
+  show heckeProductOf q (Ring.inverse q) (Ring.mul_inverse_cancel q hq0) hq2 n
+      (contentCasimir K q (Ring.inverse q) n) lam = _
+  rw [heckeProductOf_apply]
   exact seminormalRep_contentCasimir q hq0 hq2 n (partitionShape_card_succ lam)
 
-end FieldForm
+end CommRingForm
 
 end QOU.SchurWeyl

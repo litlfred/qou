@@ -37,12 +37,12 @@ open QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **The shapes of a complete metric solve the completeness equations.** -/
 theorem completenessEquations_of_cover {n : ℕ} {G : Gluing n} (h : G.WellFormed)
-    {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p)
+    {p : Fin n × Fin 3 → ℝ} (hp : ∀ i c, 0 < p (i, c)) (ht : ∀ i, ∑ c, p (i, c) = Real.pi)
     {q : H3 → Glue.Space (Glue.ofGluing G) ℝ 2} (hq : IsHyperbolicCover q)
     {φ : Fin n → Point (Fin 4) ℝ 2 → H3} (hφ : ∀ i, IsIdealTet (fun j => p (i, j)) (φ i))
     (hqφ : ∀ i x, q (φ i x) = Glue.pt _ i x) : CompletenessEquations G (shape p) := by
   obtain ⟨act_i, act_mul, act_one, -⟩ := act_props
-  obtain ⟨D, rfl, rfl, hC, T, hTv, hT, hTs⟩ := exists_angleFrames h hp
+  obtain ⟨D, rfl, rfl, hC, T, hTv, hT, hTs⟩ := exists_angleFrames h hp ht
   choose F e he using hφ
   have hin : ∀ i (y : H3), (∀ k, 0 ≤ tetFace (fun j => D.angleOf (i, j)) k y) ↔
       ∀ k, 0 ≤ (T i).l k (HermitianCone.lift (vecHomeo y).1) := fun i y => forall_congr' fun k => by

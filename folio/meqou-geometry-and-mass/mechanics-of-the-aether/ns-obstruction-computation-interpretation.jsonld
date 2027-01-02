@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Scope of the local Euler-index and jet-scaling decomposition",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation"
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation",
   "text": "ns-obstruction-computation-interpretation.md",
   "provenance": "authored"
 }

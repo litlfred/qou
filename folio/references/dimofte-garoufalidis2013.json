@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dimofte-garoufalidis2013",
+  "type": "article-journal",
+  "title": "The quantum content of the gluing equations",
+  "author": [
+    {
+      "family": "Dimofte",
+      "given": "Tudor"
+    },
+    {
+      "family": "Garoufalidis",
+      "given": "Stavros"
+    }
+  ],
+  "container-title": "Geometry & Topology",
+  "volume": "17",
+  "issue": "3",
+  "page": "1253-1315",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.2140/gt.2013.17.1253",
+  "note": "Checked against Crossref (doi:10.2140/gt.2013.17.1253) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

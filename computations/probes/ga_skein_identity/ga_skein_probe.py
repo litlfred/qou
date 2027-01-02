@@ -31,5 +31,8 @@ for name, k, ref in (("53", sp.Rational(5, 12), "1.254504"), ("sG", sp.Rational(
 out["I3_pass"] = bool(all(mp.mpf(out[f"I3_{x}_rel_vs_recorded"]) < mp.mpf("1e-6") for x in ("53", "sG")))
 out["seen_after_the_fact_k_for_PDG_1.2754"] = mp.nstr((mp.mpf("1.2754") - mp.mpf(5)/4)/((1/V2n - 1)/4), 6)
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / "ga_skein.witness.json").open("w", encoding="utf-8") as _wf:
-    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)

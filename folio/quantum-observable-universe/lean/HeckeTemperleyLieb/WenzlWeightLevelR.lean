@@ -54,7 +54,9 @@ the telescoping with the β-factor identity rather than recovering it.
 
 ## Base ring (§7c)
 
-Generic `[Field R]` throughout — a rational function of `Q`.  No ordering, no `Real.sqrt`, no `ℝ`.
+Generic `[CommRing R]` throughout (with `[IsDomain R]` only for the `= 0 ↔ r < colLen 0` converse
+and level uniqueness) — using `Ring.inverse` and explicit `IsUnit` hypotheses. No ordering, no
+`Real.sqrt`, no `ℝ`.
 
 LaTeX label: `thm:wenzl-weight-level-r`
 -/
@@ -97,114 +99,166 @@ noncomputable def wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
 
 end LevelBracket
 
-variable {R : Type*} [Field R] {r : ℕ}
+variable {R : Type*} [CommRing R] {r : ℕ}
 
-/-- A `Q` that is not a root of unity is not `1`. -/
-theorem ne_one_of_gen {Q : R} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) : Q ≠ 1 :=
-  fun h => hgen 1 one_ne_zero (by rw [h]; simp)
+/-- Over any nontrivial commutative ring, if `1 - Q ^ n` is a unit for every `n > 0` and `Q` is a
+unit, then `ringZpow Q k ≠ 1` for every `k ≠ 0`. -/
+theorem ringZpow_ne_one_of_isUnit_one_sub_pow [Nontrivial R] {Q : R} (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) :
+    ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1 := by
+  intro k hk heq
+  cases k with
+  | ofNat n =>
+    have hn : 0 < n := Nat.pos_of_ne_zero (fun h => hk (by rw [h]; rfl))
+    change QOU.QInteger.ringZpow Q (n : ℤ) = 1 at heq
+    rw [QOU.QInteger.ringZpow_natCast] at heq
+    have h0 : (1 : R) - Q ^ n = 0 := by rw [heq, sub_self]
+    exact (hgen n hn).ne_zero h0
+  | negSucc n =>
+    have hn : 0 < n + 1 := Nat.succ_pos n
+    have hmul : Q ^ (n + 1) * QOU.QInteger.ringZpow Q (Int.negSucc n) = 1 := by
+      rw [QOU.QInteger.ringZpow, Int.negSucc_eq]
+      simp only [show ¬(-(↑n + 1 : ℤ) ≥ 0) by omega, ↓reduceIte]
+      have htn : (-(-(↑n + 1 : ℤ))).toNat = n + 1 := by omega
+      rw [htn, ← mul_pow, Ring.mul_inverse_cancel _ hQ0, one_pow]
+    rw [heq, mul_one] at hmul
+    have h0 : (1 : R) - Q ^ (n + 1) = 0 := by rw [hmul, sub_self]
+    exact (hgen (n + 1) hn).ne_zero h0
 
-/-- **The level bracket is nonzero under genericity.**
+/-- If `1 - Q^n` is a unit for every `n > 0`, then `1 - Q` is a unit. -/
+theorem isUnit_one_sub_of_gen {Q : R} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) :
+    IsUnit ((1 : R) - Q) := by
+  simpa only [pow_one] using hgen 1 one_pos
 
-`[r]_Q = 0` would make `1 − Q^r = (1 − Q)·[r]_Q` vanish, i.e. `Q^r = 1` with `r ≠ 0`.  So the `hbr`
-side condition carried separately through the level-`r` chain is *implied* by `hgen`, and the chain
-runs on one genericity assumption rather than two. -/
-theorem levelBracket_ne_zero_of_gen {Q : R} {r : ℕ}
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hr : r ≠ 0) : levelBracket r Q ≠ 0 := by
+/-- If `1 - Q^n` is a unit for every `n > 0`, then `Q - 1` is a unit. -/
+theorem isUnit_sub_one_of_gen {Q : R} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) :
+    IsUnit (Q - (1 : R)) := by
+  have h := (isUnit_one_sub_of_gen hgen).neg
+  rwa [neg_sub] at h
+
+/-- A `Q` with `1 - Q` a unit in a nontrivial ring is not `1`. -/
+theorem ne_one_of_gen [Nontrivial R] {Q : R} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) :
+    Q ≠ 1 := by
   intro h
-  have h1 : (1 : R) - Q ^ r = (1 - Q) * levelBracket r Q :=
-    one_sub_pow_eq_mul_levelBracket r Q
-  rw [h, mul_zero, sub_eq_zero] at h1
-  exact hgen (r : ℤ) (by exact_mod_cast hr) (by rw [zpow_natCast, ← h1])
+  have h0 : (1 : R) - Q = 0 := by rw [h, sub_self]
+  exact (isUnit_one_sub_of_gen hgen).ne_zero h0
+
+/-- **The level bracket is a unit under genericity.**
+
+`1 − Q^r = (1 − Q)·[r]_Q`, so `IsUnit (1 − Q^r)` immediately gives `IsUnit [r]_Q` over any
+commutative ring. -/
+theorem isUnit_levelBracket_of_gen {Q : R} {r : ℕ}
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (hr : r ≠ 0) : IsUnit (levelBracket r Q) := by
+  have h1 : IsUnit ((1 - Q) * levelBracket r Q) := by
+    rw [← one_sub_pow_eq_mul_levelBracket r Q]
+    exact hgen r (Nat.pos_of_ne_zero hr)
+  exact isUnit_of_mul_isUnit_right h1
+
+/-- **The level bracket is nonzero under genericity** (in a nontrivial ring). -/
+theorem levelBracket_ne_zero_of_gen [Nontrivial R] {Q : R} {r : ℕ}
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (hr : r ≠ 0) : levelBracket r Q ≠ 0 :=
+  (isUnit_levelBracket_of_gen hgen hr).ne_zero
 
 /-! ## The normalised weight -/
 
 /-- **The normalised Wenzl weight at level `r`.**
 
-`w_μ^{(r)}(Q) = s_μ(1, Q, …, Q^{r−1}) / [r]_Q^{|μ|}`.
+`w_μ^{(r)}(Q) = s_μ(1, Q, …, Q^{r−1}) · ([r]_Q^{|μ|})⁻¹` (with `Ring.inverse`; over a field this is
+`s_μ(1, Q, …, Q^{r−1}) / [r]_Q^{|μ|}`).
 
 The normalisation is the one that makes `∑_{μ ⊢ n} f^μ w_μ = tr(1) = 1`: each of the `n` cells
 contributes one factor of `[r]_Q`, which is exactly what the branching identity consumes. -/
 noncomputable def wenzlWeight (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
-  schurPrincipal r Q mu / levelBracket r Q ^ mu.cells.card
+  schurPrincipal r Q mu * Ring.inverse (levelBracket r Q ^ mu.cells.card)
 
-/-- Over a field the ring form of the weight is the displayed quotient. -/
+/-- `wenzlWeight` and `wenzlWeightR` are definitionally equal over every commutative ring. -/
 theorem wenzlWeight_eq_wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) :
-    wenzlWeight r Q mu = wenzlWeightR r Q mu := by
-  rw [wenzlWeight, wenzlWeightR, Ring.inverse_eq_inv', div_eq_mul_inv]
+    wenzlWeight r Q mu = wenzlWeightR r Q mu := rfl
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
-  simp [wenzlWeight, schurPrincipal_def, nPart]
+  simp [wenzlWeight, schurPrincipal, nPart]
+
+/-- **Above `r` rows the normalised weight vanishes over any commutative ring** (no domain
+hypothesis needed): cell `(r, 0)` contributes the factor `1 - Q^{r + (-r)} = 1 - 1 = 0`. -/
+theorem wenzlWeight_eq_zero_of_lt_colLen (Q : R) {mu : YoungDiagram} (h : r < mu.colLen 0) :
+    wenzlWeight r Q mu = 0 := by
+  have hmem : (r, 0) ∈ mu.cells := (YoungDiagram.mem_cells _).mpr (YoungDiagram.mem_iff_lt_colLen.mpr h)
+  have hsch : schurPrincipal r Q mu = 0 := by
+    unfold schurPrincipal
+    rw [Finset.prod_eq_zero hmem]
+    · exact mul_zero _
+    · have hc : (r : ℤ) + content (r, 0) = 0 := by unfold content; omega
+      rw [hc, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, QOU.QInteger.ringZpow_natCast, pow_zero,
+        sub_self, zero_mul]
+  rw [wenzlWeight, hsch, zero_mul]
 
 /-- **The vanishing criterion at a general level.**
 
 `w_μ^{(r)}(Q) = 0 ⟺ μ has more than `r` rows.`
 
 At `r = 2` this is the Temperley–Lieb row cap; at general `r` it is the `SU(r)` level-`r` cap, and
-it is the reason the level-`r` trace factors through the quotient by the `≥ (r+1)`-row blocks.
-
-The root-of-unity hypothesis `hQ` is doing real work — without it a *hook length* can kill a
-denominator and the `iff` fails — and so is `hbr`: at `[r]_Q = 0` the normalisation is undefined and
-every weight would read as `0/0`. -/
-theorem wenzlWeight_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hbr : levelBracket r Q ≠ 0) (mu : YoungDiagram) :
+it is the reason the level-`r` trace factors through the quotient by the `≥ (r+1)`-row blocks. -/
+theorem wenzlWeight_eq_zero_iff [IsDomain R] {Q : R} (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (hbr : IsUnit (levelBracket r Q))
+    (mu : YoungDiagram) :
     wenzlWeight r Q mu = 0 ↔ r < mu.colLen 0 := by
-  have hden : (levelBracket r Q) ^ mu.cells.card ≠ 0 := pow_ne_zero _ hbr
-  rw [wenzlWeight, div_eq_zero_iff]
+  have hden : Ring.inverse (levelBracket r Q ^ mu.cells.card) ≠ 0 :=
+    (hbr.pow _).ringInverse.ne_zero
+  rw [wenzlWeight, mul_eq_zero]
   simp only [hden, or_false]
-  exact schurPrincipal_eq_zero_iff hQ0 hQ r mu
+  exact schurPrincipal_eq_zero_iff hQ0 (ringZpow_ne_one_of_isUnit_one_sub_pow hQ0 hgen) hgen r mu
 
 /-- The surviving side, stated positively: at most `r` rows ⇒ nonzero weight. -/
-theorem wenzlWeight_ne_zero_of_le_rows {Q : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hbr : levelBracket r Q ≠ 0) (mu : YoungDiagram)
-    (h : mu.colLen 0 ≤ r) : wenzlWeight r Q mu ≠ 0 := by
-  rw [Ne, wenzlWeight_eq_zero_iff hQ0 hQ hbr]
+theorem wenzlWeight_ne_zero_of_le_rows [IsDomain R] {Q : R} (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) (hbr : IsUnit (levelBracket r Q))
+    (mu : YoungDiagram) (h : mu.colLen 0 ≤ r) : wenzlWeight r Q mu ≠ 0 := by
+  rw [Ne, wenzlWeight_eq_zero_iff hQ0 hgen hbr]
   omega
 
 /-! ## Wenzl's Markov parameter at level `r` -/
 
 /-- **Wenzl's level-`r` Markov parameter, in bracket form.**
 
-`z_W = Q^r(1−Q)/(1−Q^r) = Q^r / [r]_Q`.
-
-The `(1−Q)/(1−Q^r)` of the literature is `1/[r]_Q` once the geometric factor is cancelled; the
-bracket form is the one that survives `Q = 1`, and the one the normalisation of `wenzlWeight` is
-stated in. -/
-theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ1 : (1 : R) - Q ≠ 0) :
-    Q ^ r * (1 - Q) / (1 - Q ^ r) = Q ^ r / levelBracket r Q := by
-  rw [one_sub_pow_eq_mul_levelBracket r Q]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (Q^r*(levelBracket r Q)⁻¹*(Q*(1 - Q)⁻¹ - (1 - Q)⁻¹
-      + 1)) * (mul_inv_cancel₀ hbr)
-      + ((levelBracket r Q)*Q^r*(levelBracket r Q)⁻¹^2) * (mul_inv_cancel₀ hQ1)
+`z_W = Q^r(1−Q)(1−Q^r)⁻¹ = Q^r · [r]_Q⁻¹`. -/
+theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (_hbr : IsUnit (levelBracket r Q))
+    (hQ1 : IsUnit ((1 : R) - Q)) :
+    Q ^ r * (1 - Q) * Ring.inverse (1 - Q ^ r) = Q ^ r * Ring.inverse (levelBracket r Q) := by
+  rw [one_sub_pow_eq_mul_levelBracket r Q, Ring.mul_inverse_rev]
+  have e1 := Ring.mul_inverse_cancel _ hQ1
+  linear_combination Q ^ r * Ring.inverse (levelBracket r Q) * e1
 
 /-! ## Recovering the level from the parameter -/
 
-/-- Wenzl's parameter relation holds at `z_W = Q^r / [r]_Q`, in the denominator-cleared form
+/-- Wenzl's parameter relation holds at `z_W = Q^r · [r]_Q⁻¹`, in the denominator-cleared form
 `QBeta.WenzlWeight.level_unique_of_markovParameter` consumes. -/
-theorem wenzlMarkovParam_spec {Q : R} {r : ℕ} (hbr : levelBracket r Q ≠ 0) :
-    Q ^ r / levelBracket r Q * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
+theorem wenzlMarkovParam_spec {Q : R} {r : ℕ} (hbr : IsUnit (levelBracket r Q)) :
+    Q ^ r * Ring.inverse (levelBracket r Q) * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-Q^r*(Q - 1)) * (mul_inv_cancel₀ hbr)
+  calc Q ^ r * Ring.inverse (levelBracket r Q) * ((1 - Q) * levelBracket r Q)
+      = Q ^ r * (1 - Q) * (Ring.inverse (levelBracket r Q) * levelBracket r Q) := by ring
+    _ = Q ^ r * (1 - Q) := by rw [Ring.inverse_mul_cancel _ hbr, mul_one]
 
 /-- **Equal level-`r` Markov parameters force equal levels.**
 
-The `q` of `z_r = Q^r/(q·[r]_Q)` is the Hecke-normalisation shift; clearing it lands on Wenzl's
-`Q^r/[r]_Q`, where `level_unique_of_markovParameter` applies. -/
-theorem level_unique_of_wenzlMarkovParam_eq {q : R} (hq0 : q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) {r s : ℕ} (hr : r ≠ 0) (hs : s ≠ 0)
-    (h : (q ^ 2) ^ r / (q * levelBracket r (q ^ 2))
-        = (q ^ 2) ^ s / (q * levelBracket s (q ^ 2))) : r = s := by
-  have hbr : levelBracket r (q ^ 2) ≠ 0 := levelBracket_ne_zero_of_gen hgen hr
-  have hbs : levelBracket s (q ^ 2) ≠ 0 := levelBracket_ne_zero_of_gen hgen hs
-  have e : ∀ t : ℕ, (q ^ 2) ^ t / (q * levelBracket t (q ^ 2))
-      = (q ^ 2) ^ t / levelBracket t (q ^ 2) / q := fun t => by rw [mul_comm, div_div]
-  rw [e r, e s] at h
-  have key : (q ^ 2) ^ r / levelBracket r (q ^ 2) = (q ^ 2) ^ s / levelBracket s (q ^ 2) := by
+The `q` of `z_r = Q^r · (q·[r]_Q)⁻¹` is the Hecke-normalisation shift; clearing it lands on Wenzl's
+`Q^r · [r]_Q⁻¹`, where `level_unique_of_markovParameter` applies. -/
+theorem level_unique_of_wenzlMarkovParam_eq [IsDomain R] {q : R} (hq0 : IsUnit q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - (q ^ 2 : R) ^ n)) {r s : ℕ} (hr : r ≠ 0) (hs : s ≠ 0)
+    (h : (q ^ 2) ^ r * Ring.inverse (q * levelBracket r (q ^ 2))
+        = (q ^ 2) ^ s * Ring.inverse (q * levelBracket s (q ^ 2))) : r = s := by
+  have hbr : IsUnit (levelBracket r (q ^ 2)) := isUnit_levelBracket_of_gen hgen hr
+  have hbs : IsUnit (levelBracket s (q ^ 2)) := isUnit_levelBracket_of_gen hgen hs
+  have key : (q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2))
+      = (q ^ 2) ^ s * Ring.inverse (levelBracket s (q ^ 2)) := by
     have h2 := congrArg (fun x : R => x * q) h
     beta_reduce at h2
-    rwa [div_mul_cancel₀ _ hq0, div_mul_cancel₀ _ hq0] at h2
-  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0) hgen
+    rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev] at h2
+    have eqq := Ring.inverse_mul_cancel q hq0
+    linear_combination h2
+      - ((q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2))) * eqq
+      + ((q ^ 2) ^ s * Ring.inverse (levelBracket s (q ^ 2))) * eqq
+  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (hq0.pow 2)
+    (ringZpow_ne_one_of_isUnit_one_sub_pow (hq0.pow 2) hgen)
     (wenzlMarkovParam_spec hbr) ?_
   rw [key]
   exact wenzlMarkovParam_spec hbs
@@ -213,28 +267,31 @@ theorem level_unique_of_wenzlMarkovParam_eq {q : R} (hq0 : q ≠ 0)
 
 /-- **The level-2 weight is the convention-D Ocneanu weight**, on the nose.
 
-`wenzlWeight 2 (q²) μ = ocneanuWeight q (q³/(q²+1)) μ` — so every general-`r` statement above
+`wenzlWeight 2 (q²) μ = ocneanuWeight q (q³ · (q²+1)⁻¹) μ` — so every general-`r` statement above
 specialises back to a statement about the weight the merged convention-D chain works with. -/
-theorem wenzlWeight_two_eq_ocneanuWeight (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+theorem wenzlWeight_two_eq_ocneanuWeight (q : R) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
     (mu : YoungDiagram) :
-    wenzlWeight 2 (q ^ 2) mu = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu := by
-  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit hq21.isUnit mu
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+    wenzlWeight 2 (q ^ 2) mu = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu := by
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21 mu
   rw [hbr, wenzlWeight, levelBracket_two, add_comm (1 : R) (q ^ 2)]
 
 /-- **The level-2 Markov parameter is `q · z_D`.**
 
 The factor `q` is the Hecke-normalisation shift between `g² = (Q−1)g + Q` and `σ² = (q − q⁻¹)σ + 1`,
 under which `σ = g/q` and `Q = q²` — the same shift `wenzlLevel_conventionD` inverts through. -/
-theorem wenzlMarkovParam_conventionD (q : R) (hq21 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 2) ^ 2 / levelBracket 2 (q ^ 2) = q * (q ^ 3 / (q ^ 2 + 1)) := by
-  have h1 : (1 : R) + q ^ 2 ≠ 0 := by rwa [add_comm]
-  rw [levelBracket_two]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+theorem wenzlMarkovParam_conventionD (q : R) :
+    (q ^ 2) ^ 2 * Ring.inverse (levelBracket 2 (q ^ 2))
+      = q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) := by
+  rw [levelBracket_two, add_comm (1 : R) (q ^ 2)]
+  ring
 
-/-- The level-2 bracket is nonzero exactly under the hypothesis the convention-D chain already
-carries, so `wenzlWeight_eq_zero_iff` at `r = 2` needs nothing new. -/
+/-- The level-2 bracket is a unit under the hypothesis the convention-D chain already carries. -/
+theorem isUnit_levelBracket_two {q : R} (hq21 : IsUnit (q ^ 2 + 1)) :
+    IsUnit (levelBracket 2 (q ^ 2)) := by
+  rw [levelBracket_two, add_comm]
+  exact hq21
+
+/-- The level-2 bracket is nonzero under the hypothesis the convention-D chain already carries. -/
 theorem levelBracket_two_ne_zero {q : R} (hq21 : q ^ 2 + 1 ≠ 0) :
     levelBracket 2 (q ^ 2) ≠ 0 := by
   rw [levelBracket_two, add_comm]

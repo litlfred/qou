@@ -1,5 +1,4 @@
 import HeckeTemperleyLieb.GroundRing
-import QOU.MassTheory.EmSpectralCompleteness
 import BraidKnotOctonion.TorusKnotGenusFourUnique
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Localization.FractionRing
@@ -8,14 +7,11 @@ import Mathlib.RingTheory.Localization.FractionRing
 # `prop:em-coupling-projection` — the statement, bundled
 
 The proposition defines `α_EM` by the quotient `q⁻¹ / ([9]_q [10]_q)` and claims
-four things about its ingredients. This file proves each of them, division-free
+three things about it. This file proves each of them, division-free
 wherever the claim lives in a ring:
 
-1. **Numerator.** In `End(A ⊗ A)`, with `e₋` idempotent, `e₊ e₋ = 0`, and the
-   braiding `c = q^{1/2} e₊ − q^{-1/2} e₋`, one has `c² e₋ = q⁻¹ e₋`
-   (`singlet_double_crossing`); in the rank-2 model of
-   `em_spectral_completeness` the trace of `c² e₋` is `q⁻¹`
-   (`singlet_trace`).
+1. **Numerator.** `q⁻¹` is an assumption of the proposition; nothing is claimed about it. The algebra
+   lemma `singlet_double_crossing` (`c = s e₊ − s⁻¹ e₋` gives `c² e₋ = s⁻² e₋`) is not part of the statement.
 2. **Denominator indices.** `c(T_{2,9}) = 9`, `c(T_{3,5}) = 10`, both via
    `TorusKnot.crossingNumber` and via the formula
    `min (m(p−1)) (p(m−1))`; `[9]_q [10]_q` specialises to `90` at `q = 1`.
@@ -35,11 +31,11 @@ namespace QOU.Archimedean.EmCouplingProjectionStatement
 
 open LaurentPolynomial QOU.Archimedean
 
-/-! ## 1. The numerator: a double crossing acts on the singlet by `q⁻¹` -/
+/-! ## 1. An algebra lemma on half-step eigenvalues (not part of the statement) -/
 
 /-- **Singlet scalar.** In any `k`-algebra `E`, if `e₋² = e₋` and `e₊ e₋ = 0`,
     then `c = s e₊ − s⁻¹ e₋` satisfies `c² e₋ = s⁻² e₋`. With `s = q^{1/2}`
-    this is `c_{A,A}² e₋ = q⁻¹ e₋`. -/
+    the scalar is `q⁻¹`. -/
 theorem singlet_double_crossing {k E : Type*} [CommRing k] [Ring E] [Algebra k E]
     (ep em : E) (hpm : ep * em = 0) (hmm : em * em = em) (s : kˣ) :
     ((s : k) • ep - ((s⁻¹ : kˣ) : k) • em) * ((s : k) • ep - ((s⁻¹ : kˣ) : k) • em) * em
@@ -49,32 +45,6 @@ theorem singlet_double_crossing {k E : Type*} [CommRing k] [Ring E] [Algebra k E
   rw [mul_assoc, h1, mul_neg, mul_smul_comm, h1, smul_neg, neg_neg, smul_smul, mul_inv,
     Units.val_mul]
 
-/-- **Singlet trace.** In the rank-2 model of `End(A ⊗ A)` used by
-    `em_spectral_completeness` (braiding `diagonal ![λ₊, λ₋]`, singlet
-    idempotent `diagonal ![0, 1]`, of rank one), `c² e₋ = q⁻¹ e₋` and
-    `tr(c² e₋) = q⁻¹`. -/
-theorem singlet_trace (S : SpectralRing) :
-    (Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] *
-        Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] * Matrix.diagonal ![0, 1]
-      = (((S.q⁻¹ : S.Rˣ) : S.R)) • (Matrix.diagonal ![0, 1] : Matrix (Fin 2) (Fin 2) S.R)) ∧
-    Matrix.trace (Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] *
-        Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] * Matrix.diagonal ![0, 1])
-      = ((S.q⁻¹ : S.Rˣ) : S.R) := by
-  have hqh : S.qHalf * S.qHalf = S.q :=
-    Units.ext (by rw [Units.val_mul]; exact S.qHalf_sq)
-  have hm : S.lambdaMinus * S.lambdaMinus = ((S.q⁻¹ : S.Rˣ) : S.R) := by
-    rw [SpectralRing.lambdaMinus, neg_mul_neg, ← Units.val_mul, ← mul_inv, hqh]
-  have hM : Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] *
-        Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] * Matrix.diagonal ![0, 1]
-      = (((S.q⁻¹ : S.Rˣ) : S.R)) • (Matrix.diagonal ![0, 1] : Matrix (Fin 2) (Fin 2) S.R) := by
-    rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_smul]
-    congr 1
-    funext i
-    fin_cases i <;> simp [hm]
-  refine ⟨hM, ?_⟩
-  rw [hM, Matrix.trace_smul, Matrix.trace_diagonal]
-  simp
-
 /-! ## 2. The denominator indices -/
 
 /-- `T_{2,9}` as a `TorusKnot`. -/
@@ -83,7 +53,7 @@ def T29 : TorusKnot := ⟨2, 9, le_refl _, by decide, by decide⟩
 /-- `T_{3,5}` as a `TorusKnot`. -/
 def T35 : TorusKnot := ⟨3, 5, by decide, by decide, by decide⟩
 
-/-- The crossing numbers of the force carriers: `9` and `10`, both from
+/-- The crossing numbers of the two torus knots of genus `4`: `9` and `10`, both from
     `TorusKnot.crossingNumber` and from `c(T_{m,p}) = min (m(p−1)) (p(m−1))`. -/
 theorem force_carrier_crossing_numbers :
     T29.crossingNumber = 9 ∧ T35.crossingNumber = 10 ∧
@@ -215,23 +185,14 @@ theorem qInt9_mul_qInt10_not_isUnit_R :
 
 /-- **`prop:em-coupling-projection`, bundled.**
 
-    1. the singlet scalar `c² e₋ = q⁻¹ e₋` (any `k`-algebra), and its trace
-       `q⁻¹` in the rank-2 model of `End(A ⊗ A)`;
-    2. the crossing numbers `c(T_{2,9}) = 9`, `c(T_{3,5}) = 10`;
-    3. `[9]_q [10]_q` is a nonzero non-unit of `ℤ[q, q⁻¹]` and of
+    1. the crossing numbers `c(T_{2,9}) = 9`, `c(T_{3,5}) = 10`;
+    2. `[9]_q [10]_q` is a nonzero non-unit of `ℤ[q, q⁻¹]` and of
        `R = ℤ[q^{±1/2}, (q − q⁻¹)⁻¹]`, so `α_EM` lies in the fraction field,
        where the cleared relation `[9]_q [10]_q α = q⁻¹` has exactly one
        solution;
-    4. the cleared relation survives every ring map, and fixes the coupling
+    3. the cleared relation survives every ring map, and fixes the coupling
        uniquely wherever `[9][10]` is invertible. -/
-theorem em_coupling_projection_statement (S : SpectralRing) :
-    (∀ (ep em : Matrix (Fin 2) (Fin 2) S.R), ep * em = 0 → em * em = em →
-      ((S.qHalf : S.R) • ep - ((S.qHalf⁻¹ : S.Rˣ) : S.R) • em) *
-        ((S.qHalf : S.R) • ep - ((S.qHalf⁻¹ : S.Rˣ) : S.R) • em) * em
-        = ((S.q⁻¹ : S.Rˣ) : S.R) • em) ∧
-    Matrix.trace (Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] *
-        Matrix.diagonal ![S.lambdaPlus, S.lambdaMinus] * Matrix.diagonal ![0, 1])
-      = ((S.q⁻¹ : S.Rˣ) : S.R) ∧
+theorem em_coupling_projection_statement :
     (T29.crossingNumber = 9 ∧ T35.crossingNumber = 10) ∧
     (qInt 9 * qInt 10 : R_q) ≠ 0 ∧
     ¬ IsUnit (qInt 9 * qInt 10 : R_q) ∧
@@ -246,12 +207,9 @@ theorem em_coupling_projection_statement (S : SpectralRing) :
         = φ (algebraMap R_q B q_inv)) ∧
     (∀ {k : Type} [CommRing k] (ι : R_q →+* k), IsUnit (ι (qInt 9 * qInt 10)) →
       ∃! a : k, ι (qInt 9) * ι (qInt 10) * a = ι q_inv) := by
-  have hqh : S.qHalf * S.qHalf = S.q :=
-    Units.ext (by rw [Units.val_mul]; exact S.qHalf_sq)
-  refine ⟨fun ep em hpm hmm => ?_, (singlet_trace S).2,
+  refine ⟨
     ⟨(force_carrier_crossing_numbers).1, (force_carrier_crossing_numbers).2.1⟩,
     qInt9_mul_qInt10_ne_zero, qInt9_mul_qInt10_not_isUnit, qInt9_mul_qInt10_not_isUnit_R,
     existsUnique_coupling_frac, cleared_relation_specialises.1, cleared_relation_specialises.2⟩
-  rw [singlet_double_crossing ep em hpm hmm S.qHalf, hqh]
 
 end QOU.Archimedean.EmCouplingProjectionStatement

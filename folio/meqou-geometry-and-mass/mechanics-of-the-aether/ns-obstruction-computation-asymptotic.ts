@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:ns-obstruction-computation-asymptotic",
   title: "Formal asymptotic content of the jet divergence",
-  interprets: "conj:ns-obstruction-computation",
+  interprets: "rem:ns-obstruction-computation",
   uses: [
     "meqou-foundations:def:surreal-named-blowup-calculus",
     "meqou-foundations:def:surreal-standard-part-functor",

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/strong-scale-one-free-number",
+    "path": "folio/meqou-annexes/appendix-standard-model/strong-scale-one-free-number"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7205c02eae93",
+          "ts": "0fd98ed643cc",
+          "lean": "261b8935052d",
+          "lean_statement": "eae15f50d219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "984c57f23dbf46f03f5ff1e6cbd474f3f86728e3",
+        "evidence": "Checked by the author session against the .lean statements, 2027-01-01 (no independent reviewer). Items 1-4 are clauses (1)-(4) of anchor_and_reading_one_free_number; the proof follows same_coupling_iff, exists_model, two_models/bare_lt_dressed, bare_reversal and dressed_not_reversal. The two-loop instance is real_two_models; the value s = 6k/(33-2Nf) is cited, not proved."
+      }
+    ]
+  }
+}

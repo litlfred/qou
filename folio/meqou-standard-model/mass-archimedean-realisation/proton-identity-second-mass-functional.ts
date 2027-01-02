@@ -5,7 +5,7 @@ export default proposition({
   title: "The proton identity is not a binding cost",
   lean: { ref: "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional" },
   uses: [
-    "conj:proton-borromean-assembly",
+    "def:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",
     "rem:calibration-inputs",
   ],

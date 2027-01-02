@@ -519,30 +519,41 @@ theorem minimal_pure_zeroLinking :
 
 section Trace
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The trivial one-dimensional character `σᵢ^{±1} ↦ q^{±1}`. -/
-def trivChar (q : R) (w : Word) : R :=
-  (w.map fun c => if c.pos then q else q⁻¹).prod
+noncomputable def trivChar (q : R) (w : Word) : R :=
+  (w.map fun c => if c.pos then q else Ring.inverse q).prod
 
-theorem trivChar_eq_zpow {q : R} (hq : q ≠ 0) (w : Word) : trivChar q w = q ^ writhe w := by
+theorem trivChar_eq_zpow {q : R} (hq : IsUnit q) (w : Word) :
+    trivChar q w = ((hq.unit ^ writhe w : Rˣ) : R) := by
+  have hinv : Ring.inverse q = ((hq.unit⁻¹ : Rˣ) : R) := by
+    conv_lhs => rw [← hq.unit_spec]
+    exact Ring.inverse_unit hq.unit
   induction w with
   | nil => simp [trivChar, writhe]
   | cons c w ih =>
     have hw : writhe (c :: w) = sign c + writhe w := by simp [writhe]
-    rw [show trivChar q (c :: w) = (if c.pos then q else q⁻¹) * trivChar q w by
-      simp [trivChar], ih, hw, zpow_add₀ hq]
-    rcases c with ⟨g, _ | _⟩ <;> simp [sign]
+    rw [show trivChar q (c :: w) = (if c.pos then q else Ring.inverse q) * trivChar q w by
+      simp [trivChar], ih, hw, zpow_add, Units.val_mul]
+    rcases c with ⟨g, _ | _⟩
+    · simp [sign, hinv]
+    · simp [sign, hq.unit_spec]
 
-theorem altChar_eq_zpow {q : R} (hq : q ≠ 0) (w : Word) :
-    altChar q w = (-1) ^ w.length * q ^ (-writhe w) := by
+theorem altChar_eq_zpow {q : R} (hq : IsUnit q) (w : Word) :
+    altChar q w = (-1) ^ w.length * ((hq.unit ^ (-writhe w) : Rˣ) : R) := by
+  have hinv : Ring.inverse q = ((hq.unit⁻¹ : Rˣ) : R) := by
+    conv_lhs => rw [← hq.unit_spec]
+    exact Ring.inverse_unit hq.unit
   induction w with
   | nil => simp [altChar, writhe]
   | cons c w ih =>
     have hw : writhe (c :: w) = sign c + writhe w := by simp [writhe]
-    rw [show altChar q (c :: w) = (if c.pos then -q⁻¹ else -q) * altChar q w by
-      simp [altChar], ih, hw, neg_add, zpow_add₀ hq, List.length_cons, pow_succ]
-    rcases c with ⟨g, _ | _⟩ <;> simp [sign] <;> ring
+    rw [show altChar q (c :: w) = (if c.pos then -Ring.inverse q else -q) * altChar q w by
+      simp [altChar], ih, hw, neg_add, zpow_add, Units.val_mul, List.length_cons, pow_succ]
+    rcases c with ⟨g, _ | _⟩
+    · simp [sign, hq.unit_spec]; ring
+    · simp [sign, hinv]; ring
 
 theorem length_even_of_writhe_zero (w : Word) (h : writhe w = 0) : Even w.length := by
   have key : ∀ w : Word, Even ((w.length : ℤ) - writhe w) := by
@@ -563,18 +574,18 @@ theorem length_even_of_writhe_zero (w : Word) (h : writhe w = 0) : Even w.length
 
 /-- The Wedderburn form of the `H₃` Markov trace on a word: weights `y₍₃₎, y₍₂,₁₎,
 y₍₁³₎` on the blocks `(3), (2,1), (1³)`, and `χ` the `(2,1)` character of the word. -/
-def markovTraceH3 (q y3 y21 y111 χ : R) (w : Word) : R :=
+noncomputable def markovTraceH3 (q y3 y21 y111 χ : R) (w : Word) : R :=
   y3 * trivChar q w + y111 * altChar q w + y21 * χ
 
 /-- **At writhe 0 the trace depends on the word only through `χ`:**
 `tr = 1 + y₍₂,₁₎·(χ − 2)` whenever `y₍₃₎ + 2y₍₂,₁₎ + y₍₁³₎ = 1`. Two writhe-0 words with
 the same `(2,1)` character therefore have the same `tr_M`, and the same `F_Bor`. -/
-theorem markovTrace_writhe_zero {q : R} (hq : q ≠ 0) (y3 y21 y111 χ : R)
+theorem markovTrace_writhe_zero {q : R} (hq : IsUnit q) (y3 y21 y111 χ : R)
     (hsum : y3 + 2 * y21 + y111 = 1) (w : Word) (hw : writhe w = 0) :
     markovTraceH3 q y3 y21 y111 χ w = 1 + y21 * (χ - 2) := by
   have he := length_even_of_writhe_zero w hw
   simp only [markovTraceH3, trivChar_eq_zpow hq, altChar_eq_zpow hq, hw, neg_zero,
-    zpow_zero, he.neg_one_pow, mul_one]
+    zpow_zero, Units.val_one, he.neg_one_pow, mul_one]
   linear_combination hsum
 
 /-! ### The `(2,1)` character, concretely
@@ -587,58 +598,68 @@ of `tr_M` used here; it is not derived from a trace axiom in this file. -/
 
 /-- The `(2,1)` Hecke matrix of a letter (generators `0` and `1`; any other index is
 sent to `T₁`, and no `B₃` word uses one). -/
-def heckeMat (q : R) (c : Crossing) : Matrix (Fin 2) (Fin 2) R :=
+noncomputable def heckeMat (q : R) (c : Crossing) : Matrix (Fin 2) (Fin 2) R :=
   match c.gen, c.pos with
-  | 0, true => !![-q⁻¹, q; 0, q]
-  | 0, false => !![-q, q; 0, q⁻¹]
-  | _, true => !![q, 0; q⁻¹, -q⁻¹]
-  | _, false => !![q⁻¹, 0; q⁻¹, -q]
+  | 0, true => !![-Ring.inverse q, q; 0, q]
+  | 0, false => !![-q, q; 0, Ring.inverse q]
+  | _, true => !![q, 0; Ring.inverse q, -Ring.inverse q]
+  | _, false => !![Ring.inverse q, 0; Ring.inverse q, -q]
 
 /-- The `(2,1)` representation of a word, and its character. -/
-def rep21 (q : R) (w : Word) : Matrix (Fin 2) (Fin 2) R := (w.map (heckeMat q)).prod
+noncomputable def rep21 (q : R) (w : Word) : Matrix (Fin 2) (Fin 2) R := (w.map (heckeMat q)).prod
 
-def chi21 (q : R) (w : Word) : R := (rep21 q w).trace
+noncomputable def chi21 (q : R) (w : Word) : R := (rep21 q w).trace
 
-theorem heckeMat_inv (q : R) (hq : q ≠ 0) (i : ℕ) (hi : i < 2) (s : Bool) :
+theorem heckeMat_inv (q : R) (hq : IsUnit q) (i : ℕ) (hi : i < 2) (s : Bool) :
     heckeMat q ⟨i, s⟩ * heckeMat q ⟨i, !s⟩ = 1 := by
+  have hinv := Ring.mul_inverse_cancel q hq
   interval_cases i <;> cases s <;>
     (ext j k; fin_cases j <;> fin_cases k <;>
       simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first | ring1 | linear_combination (norm := ring1) mul_inv_cancel₀ hq)
+      first | ring1 | linear_combination (norm := ring1) hinv)
 
-theorem heckeMat_quadratic (q : R) (hq : q ≠ 0) (i : ℕ) (hi : i < 2) :
+theorem heckeMat_quadratic (q : R) (hq : IsUnit q) (i : ℕ) (hi : i < 2) :
     heckeMat q ⟨i, true⟩ * heckeMat q ⟨i, true⟩
-      = (q - q⁻¹) • heckeMat q ⟨i, true⟩ + 1 := by
+      = (q - Ring.inverse q) • heckeMat q ⟨i, true⟩ + 1 := by
+  have hinv := Ring.mul_inverse_cancel q hq
   interval_cases i <;>
     (ext j k; fin_cases j <;> fin_cases k <;>
       simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first | ring1 | linear_combination (norm := ring1) mul_inv_cancel₀ hq)
+      first | ring1 | linear_combination (norm := ring1) hinv)
 
-theorem heckeMat_braid (q : R) (hq : q ≠ 0) :
+theorem heckeMat_braid (q : R) (hq : IsUnit q) :
     heckeMat q ⟨0, true⟩ * heckeMat q ⟨1, true⟩ * heckeMat q ⟨0, true⟩
       = heckeMat q ⟨1, true⟩ * heckeMat q ⟨0, true⟩ * heckeMat q ⟨1, true⟩ := by
+  have hinv := Ring.mul_inverse_cancel q hq
   ext j k; fin_cases j <;> fin_cases k <;>
-    simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) q * hinv
+    | linear_combination (norm := ring1) (-q) * hinv
+    | linear_combination (norm := ring1) Ring.inverse q * hinv
+    | linear_combination (norm := ring1) (-Ring.inverse q) * hinv
 
 /-- `χ₍₂,₁₎(β_Bor) = 4 − 3(q² + q⁻²) + 3(q⁴ + q⁻⁴) − (q⁶ + q⁻⁶)`, the value the probe
 records. -/
-theorem chi21_borromean (q : R) (hq : q ≠ 0) :
+theorem chi21_borromean (q : R) (hq : IsUnit q) :
     chi21 q [a, b', a, b', a, b'] =
-      4 - 3 * (q ^ 2 + q⁻¹ ^ 2) + 3 * (q ^ 4 + q⁻¹ ^ 4) - (q ^ 6 + q⁻¹ ^ 6) := by
+      4 - 3 * (q ^ 2 + Ring.inverse q ^ 2) + 3 * (q ^ 4 + Ring.inverse q ^ 4)
+        - (q ^ 6 + Ring.inverse q ^ 6) := by
   simp [chi21, rep21, heckeMat, a, b', Matrix.trace_fin_two]
-  simp only [← inv_pow]
-  linear_combination (3*q^4 - 3*q^3*q⁻¹ + 4*q^2*q⁻¹^2 - 3*q^2 - 3*q*q⁻¹^3 + 4*q*q⁻¹ + 3*q⁻¹^4
-    - 3*q⁻¹^2 + 4) * mul_inv_cancel₀ hq
+  linear_combination (3*q^4 - 3*q^3*Ring.inverse q + 4*q^2*Ring.inverse q^2 - 3*q^2
+    - 3*q*Ring.inverse q^3 + 4*q*Ring.inverse q + 3*Ring.inverse q^4
+    - 3*Ring.inverse q^2 + 4) * Ring.mul_inverse_cancel q hq
 
 /-- **At writhe 0 the trace depends on the word only through its `(2,1)` character**,
 now with `χ = chi21 q w` computed from the word. -/
-theorem markovTrace21_writhe_zero {q : R} (hq : q ≠ 0) (y3 y21 y111 : R)
+theorem markovTrace21_writhe_zero {q : R} (hq : IsUnit q) (y3 y21 y111 : R)
     (hsum : y3 + 2 * y21 + y111 = 1) (w : Word) (hw : writhe w = 0) :
     markovTraceH3 q y3 y21 y111 (chi21 q w) w = 1 + y21 * (chi21 q w - 2) :=
   markovTrace_writhe_zero hq y3 y21 y111 _ hsum w hw
 
 /-- Hence two writhe-0 words with equal `(2,1)` character have equal trace. -/
-theorem markovTrace21_eq_of_chi {q : R} (hq : q ≠ 0) (y3 y21 y111 : R)
+theorem markovTrace21_eq_of_chi {q : R} (hq : IsUnit q) (y3 y21 y111 : R)
     (hsum : y3 + 2 * y21 + y111 = 1) (u v : Word) (hu : writhe u = 0) (hv : writhe v = 0)
     (hχ : chi21 q u = chi21 q v) :
     markovTraceH3 q y3 y21 y111 (chi21 q u) u = markovTraceH3 q y3 y21 y111 (chi21 q v) v := by

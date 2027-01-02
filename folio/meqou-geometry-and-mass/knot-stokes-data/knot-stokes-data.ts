@@ -8,7 +8,7 @@ export default chapter({
   label: "chap:knot-stokes-data",
   sections: [
     section({
-      title: "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum",
+      title: "Exact $5_2$ trace-field, saddle sum rule, and the bar-odd channel",
       label: "sec:fivetwo-habiro-identities",
       blocks: [
         "intro-fivetwo-habiro-identities",
@@ -24,8 +24,6 @@ export default chapter({
         "fivetwo-saddle-integral",
         "fivetwo-saddle-integral-proof",
         "fivetwo-bar-odd-arithmetic-home",
-        "fivetwo-dt-spectrum-split",
-        "fivetwo-dt-spectrum-split-proof",
       ],
     }),
     section({
@@ -38,6 +36,8 @@ export default chapter({
         "fivetwo-stokes-unimodular-proof",
         "figure-eight-stokes-leading",
         "figure-eight-stokes-leading-proof",
+        "fivetwo-mirror-stokes",
+        "fivetwo-mirror-stokes-proof",
         "figure-eight-borel-singularity",
         "figure-eight-borel-singularity-proof",
         "figure-eight-borel-all-singularities",
@@ -50,6 +50,8 @@ export default chapter({
         "ggm-figure-eight-wronskian-all-indices-proof",
         "garoufalidis-wheeler-modularity-on-generators",
         "garoufalidis-wheeler-modularity-on-generators-proof",
+        "finite-bilateral-rothe",
+        "finite-bilateral-rothe-proof",
         "garoufalidis-wheeler-pochhammer-monodromy",
         "garoufalidis-wheeler-pochhammer-monodromy-proof",
         "fivetwo-level-seven-ladder",
@@ -74,6 +76,9 @@ export default chapter({
         "tetrahedron-index-block-product-proof",
         "figure-eight-index-stokes-entry",
         "figure-eight-index-stokes-entry-proof",
+        "triangulation-index-states",
+        "triangulation-states-euler",
+        "triangulation-states-euler-proof",
         "figure-eight-constant-from-index",
         "figure-eight-constant-from-index-proof",
         "fivetwo-constants-from-index",

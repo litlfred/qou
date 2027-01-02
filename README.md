@@ -74,11 +74,13 @@ and shows `—` for a chapter that has not been published.
 | 2 | Quantum Universes | [`quantum-universes/`](folio/meqou-foundations/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-universes.pdf) |
 | 3 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/meqou-foundations/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/dynamics-of-the-vacuum.pdf) |
 | 4 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/meqou-foundations/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-observable-universes.pdf) |
-| 5 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
-| 6 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
-| 7 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
-| 8 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
-| 9 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
+| 5 | One Strand of Any Degree | [`one-strand-of-any-degree/`](folio/meqou-foundations/one-strand-of-any-degree/) | — |
+| 6 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
+| 7 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
+| 8 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
+| 9 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 10 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
+| 11 | Measurement and Observation | [`measurement-observation/`](folio/meqou-foundations/measurement-observation/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass
 
@@ -106,18 +108,18 @@ and shows `—` for a chapter that has not been published.
 | 3 | QCD | [`sm-qcd/`](folio/meqou-standard-model/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-qcd.pdf) |
 | 4 | The Weak Force | [`sm-weak-force/`](folio/meqou-standard-model/sm-weak-force/) | [sm-weak-force.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-weak-force.pdf) |
 | 5 | One Generation | [`sm-one-generation/`](folio/meqou-standard-model/sm-one-generation/) | [sm-one-generation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-one-generation.pdf) |
-| 6 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/meqou-standard-model/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/knots-particles-confinement.pdf) |
-| 7 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/meqou-standard-model/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/eightfold-way.pdf) |
-| 8 | Mass Analysis | [`mass-theory/`](folio/meqou-standard-model/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-theory.pdf) |
-| 9 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/meqou-standard-model/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-habiro-plancherel.pdf) |
-| 10 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/meqou-standard-model/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-archimedean-realisation.pdf) |
-| 11 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/meqou-standard-model/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/nuclear-interactions.pdf) |
-| 12 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/meqou-standard-model/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/molecular-construction.pdf) |
-| 13 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/meqou-standard-model/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/organic-chemistry.pdf) |
-| 14 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/gravity-spacetime.pdf) |
-| 15 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/stochastic-mechanics.pdf) |
-| 16 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/information-theory.pdf) |
-| 17 | Measurement and Observation | [`measurement-observation/`](folio/meqou-standard-model/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/measurement-observation.pdf) |
+| 6 | The Pieces, for V, W and L | [`sm-pieces/`](folio/meqou-standard-model/sm-pieces/) | — |
+| 7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/meqou-standard-model/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/knots-particles-confinement.pdf) |
+| 8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/meqou-standard-model/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/eightfold-way.pdf) |
+| 9 | Mass Analysis | [`mass-theory/`](folio/meqou-standard-model/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-theory.pdf) |
+| 10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/meqou-standard-model/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-habiro-plancherel.pdf) |
+| 11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/meqou-standard-model/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-archimedean-realisation.pdf) |
+| 12 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/meqou-standard-model/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/nuclear-interactions.pdf) |
+| 13 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/meqou-standard-model/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/molecular-construction.pdf) |
+| 14 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/meqou-standard-model/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/organic-chemistry.pdf) |
+| 15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/gravity-spacetime.pdf) |
+| 16 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/stochastic-mechanics.pdf) |
+| 17 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/information-theory.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 3: Empirics
 
@@ -127,7 +129,8 @@ and shows `—` for a chapter that has not been published.
 |---|---------|--------|-----|
 | 0 | Predicted Particle Spectra | [`predicted-spectra/`](folio/meqou-empirics/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predicted-spectra.pdf) |
 | 1 | Physical Observations | [`observations/`](folio/meqou-empirics/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/observations.pdf) |
-| 2 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/meqou-empirics/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predictions-and-falsifiers.pdf) |
+| 2 | Standard Model Comparisons | [`standard-model-comparisons/`](folio/meqou-empirics/standard-model-comparisons/) | — |
+| 3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/meqou-empirics/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predictions-and-falsifiers.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Annexes
 
@@ -160,8 +163,14 @@ and shows `—` for a chapter that has not been published.
 | 4 | Birch and Swinnerton-Dyer Framing (Rung 2b) | [`birch-swinnerton-dyer-framing/`](folio/speculative-open-problems/birch-swinnerton-dyer-framing/) | [birch-swinnerton-dyer-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/birch-swinnerton-dyer-framing.pdf) |
 | 5 | Transcendence of the Figure-Eight Volume | [`vol41-transcendence-framing/`](folio/speculative-open-problems/vol41-transcendence-framing/) | [vol41-transcendence-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/vol41-transcendence-framing.pdf) |
 | 6 | $q$-Geometric Langlands Correspondence | [`q-geometric-langlands/`](folio/speculative-open-problems/q-geometric-langlands/) | [q-geometric-langlands.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/q-geometric-langlands.pdf) |
-| 7 | Yang--Mills Mass Gap Framing (Rung 3a) | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
-| 8 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
+| 7 | Interactions on the Exceptional Divisor | [`exceptional-divisor-framing/`](folio/speculative-open-problems/exceptional-divisor-framing/) | — |
+| 8 | Yang--Mills Mass Gap Framing (Rung 3a) | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
+| 9 | Solitons on the Cone over Bring's Surface | [`solitons-framing/`](folio/speculative-open-problems/solitons-framing/) | — |
+| 10 | For Which Values of $q$ a Particle Stays Bound | [`confinement-phases/`](folio/speculative-open-problems/confinement-phases/) | — |
+| 11 | Open Questions on Nuclei | [`nuclear-questions/`](folio/speculative-open-problems/nuclear-questions/) | — |
+| 12 | Open Questions on a Dark Sector | [`dark-sector-questions/`](folio/speculative-open-problems/dark-sector-questions/) | — |
+| 13 | Bring's Surface and the Curve $y^2 = x^5 - 1$ | [`genus-two-quintic/`](folio/speculative-open-problems/genus-two-quintic/) | — |
+| 14 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
 
 ### Unital Gröbner Bases over Arbitrary Commutative Ground Rings
 
@@ -387,11 +396,13 @@ To build on the simulators (embed them, drive them from Node or a shell, read th
 | Beta Decay Braid | [`simulators/beta_decay_braid.html`](simulators/beta_decay_braid.html) |
 | Beta Decay Halflife | [`simulators/beta_decay_halflife.html`](simulators/beta_decay_halflife.html) |
 | Braid Closure | [`simulators/braid_closure.html`](simulators/braid_closure.html) |
+| Braid Ribbons | [`simulators/braid_ribbons.html`](simulators/braid_ribbons.html) |
 | Bring Braids 3d | [`simulators/bring_braids_3d.html`](simulators/bring_braids_3d.html) |
 | Bring Branch Point | [`simulators/bring_branch_point.html`](simulators/bring_branch_point.html) |
 | Brings Surface | [`simulators/brings_surface.html`](simulators/brings_surface.html) |
 | Double Slit Simulator | [`simulators/double_slit_simulator.html`](simulators/double_slit_simulator.html) |
 | Facet Split Net | [`simulators/facet_split_net.html`](simulators/facet_split_net.html) |
+| Folded Ribbons | [`simulators/folded_ribbons.html`](simulators/folded_ribbons.html) |
 | Gs Graph Moves | [`simulators/gs_graph_moves.html`](simulators/gs_graph_moves.html) |
 | Hadron Fold Stepper | [`simulators/hadron_fold_stepper.html`](simulators/hadron_fold_stepper.html) |
 | Jet Tower | [`simulators/jet_tower.html`](simulators/jet_tower.html) |
@@ -518,6 +529,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `lean-orphan-gate.yml` | lean-orphan-gate |
 | `lint-report.yml` | lint-report |
 | `lp-dual-gate.yml` | lp-dual-gate |
+| `notation-index-sync.yml` | Notation index sync |
 | `paper-builder-image.yml` | Build paper-builder Docker image |
 | `paper-pdf.yml` | Paper PDF |
 | `paper-preflight.yml` | Paper preflight |

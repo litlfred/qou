@@ -2,11 +2,11 @@
  "schema": "witness/v1",
  "engine": "mpmath",
  "scriptFile": "c3_w2_c1_qborel_singularity.py",
- "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+ "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
  "description": "C1 infinity step 2 (bean qou-odh5). q-Gevrey order of the C1 solutions is 1/2, matching the Newton-polygon slope 1/2 found independently in step 1. The level-1/2 q-Borel transform has finite radius ~ q^8.2526. The ratio estimator below differs between branches at 3.7e-4. RE-SCOPED 2026-08-07 (bean qou-64jx): that spread is an ARTIFACT of sampling at a single parity, NOT two singularities. The estimator 1/(c[901]/c[900]) is a single-point ratio and 1/(c_{m+1}/c_m) is exactly 2-periodic in m; the stability check compares m=400 with m=900, both even. The parity-free estimator gives xi_s = 2.3651035824525764564 for ALL branches, agreeing to 3.1e-25. See computations/qbeta/c3_w2_c1_parity_artifact.py. The q-Gevrey and radius results here are UNAFFECTED. Stokes multipliers NOT extracted.",
  "computation": {
   "script": "computations/qbeta/c3_w2_c1_qborel_singularity.py",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "scriptHash": "b966853c30a1"
  },
  "results": {
@@ -59,8 +59,8 @@
  "scope": "Singularity structure only. Does NOT extract the Stokes multipliers. Numerical, no fit, nothing wired.",
  "durationMs": 0,
  "scriptHash": "b966853c30a1",
- "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
- "computedAt": "2026-12-16T02:08:37.749722+00:00",
+ "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
+ "computedAt": "2027-01-02T14:04:18.732847+00:00",
  "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -5,17 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/speculative-open-problems/blocks/conj-quantum-langlands-dual",
+  "@id": "papers/speculative-open-problems/blocks/prop-quantum-langlands-dual",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:quantum-langlands-dual",
-  "kind": "conjecture",
-  "title": "Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\\!A_{n-1}$)",
+  "label": "prop:quantum-langlands-dual",
+  "kind": "proposition",
+  "title": "Quantum Langlands duality on Hecke algebras: $H_n(q)$ ↔ $H_n(q^{-1})$ and the exchange of root lengths",
   "uses": [
     "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup",
-    "papers/meqou-standard-model/blocks/prop-reverse-crystal-bar-image"
+    "papers/meqou-geometry-and-mass/blocks/prop-reverse-crystal-bar-image"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-quantum-langlands-dual"
   ],
   "cites": [
     "references/macdonald1971",
@@ -27,11 +30,9 @@
     "duality-d19",
     "quantum-langlands",
     "cartan-folding",
-    "research-grade",
-    "axiom-class",
-    "open-problem"
+    "research-grade"
   ],
-  "leanRef": "qou:QOU.Core.QuantumLanglandsDual",
+  "leanRef": "qou:QOU.Conjectures.quantumLanglandsDualItem1Statement_holds",
   "text": "quantum-langlands-dual.md",
   "provenance": "authored"
 }

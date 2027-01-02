@@ -48,6 +48,8 @@ def main():
          "q0Anchor": "proton", "fitted_parameters": 0, "selected": "none",
          "T7": res, "O1_passes": passes["O1"], "O3_passes": passes["O3"],
          "predictions": {"O1_pass": False, "O3_pass": False}, "scope": "a: readings O1, O3 only"}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton")
     P.atomic_write_json(str(OUT), w)
     print(json.dumps(w, indent=1, default=str))
 

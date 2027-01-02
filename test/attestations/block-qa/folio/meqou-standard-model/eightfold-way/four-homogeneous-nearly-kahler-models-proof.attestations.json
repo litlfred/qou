@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models-proof",
+    "path": "folio/meqou-standard-model/eightfold-way/four-homogeneous-nearly-kahler-models-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "909de43cee99",
+          "ts": "441fceca7dc1",
+          "lean": "e51eb118d308",
+          "lean_statement": "f31bc21ce43a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5595103df0f1c7825019b42e1854b54d80330ab",
+        "evidence": "An independent review agent compared the structures with fourModels and item 2 with the four theorems uniqueInvariant_model*, which butruilleThm1_iff uses, and found them the same. It checked every step of the written proof. It corrected two sentences of the introduction (simply connected; unique up to homothety) and the credit for the six-sphere. A script checks the tensors, and the parameter equations for the flags and CP^3 in all sign cases. That the stabiliser in G_2 is the unitary group SU(3) is classical and not in Lean; the note says so. It read the statements and headers of the Lean and selected proofs, not all long proofs. Its corrections were applied and were not re-reviewed. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}
