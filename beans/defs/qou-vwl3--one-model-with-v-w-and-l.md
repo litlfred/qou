@@ -1405,3 +1405,7 @@ FIT, by hand, NOT read, all coprime p, m: the last divisor of the blow-up of x^p
 ## 2027-01-02, about 22:10 UTC, swarm manager #2
 
 #23039 at cd29c3b5e0 (sections 10, 11 and new Lean with the checker, NOT read). The flip with an outer triangle of the vacuum colour and the two vacuum loops side by side (#23038) are ONE object: same identity from two sides, no new source for 8 and 9. Why a vacuum triangle: half a reason; if an observation has only closed strands and no vertices, two cases remain, two loops or one. OPEN FOR THE OWNER LATER, in one card with the observer on P(V), not now: may an observation have vertices, or only closed strands? Correction: the flip is excluded for positive weights; an exception exists when light inside has strength zero.
+
+## 2027-01-02, about 22:25 UTC, swarm manager #2
+
+LANDED: #23041 at d207bb97fc, whole request PASS, tests green: charged states of matter, every pair meets once, heights as Wick time (notes, scripts, Lean) and three rulings rows of 2027-01-02. Merged today since the last list: #23033, #23035, #23038, #23040, #23041. Open: #23039 (flip; Lean PASS, note back with its author), the blow-up note of session_01EucfRoTHPt78uvVaWdj8Qg.
