@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T17:30:12Z
+updated_at: 2027-01-02T18:08:09Z
 parent: qou-x2v3
 ---
 
@@ -1069,3 +1069,7 @@ OWNER: "keep pushing put what you can in paper". Page request (curves on Bring's
 LANDED, all with the checker's PASS and green: #22997 (letters, networks; V and W name the chain) at f8a5b36b12, merge b9ed91a242; #23001 (dual networks, follow-up) at b87f18f22e, merge a62bf2bfbe; #23002 (response of a chain, Lean for every n) at d1f852c481. Counts of the charged curves (354/120/12+24; 2498/1362/12+48) confirmed by session_01EucfRqUgHj8WssG2gQj3in. NEW there, NOT read: a flat field gives the loop a->b the charge of a minus that of b, unique up to a sign; neutral curves get phase 1, so "light sees only charged curves" follows from it. E8 is not excluded by "strands" alone (T(3,5) is a word on three strands). Ninth curve: both letters of V against two of W, electric 5/3, charged. Choices: still EIGHT, plus the phase of the tenth branch point.
 PAGES: #23004 (two propositions with proofs and Lean, two remarks, no derivation claimed) waits for two corrections and the second reader.
 CARD on the clock condition was closed by a restart, no answer: to be asked again. #22996 PASS at 5a26086f72.
+
+## 2027-01-02 — part 21 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Merged: #22973 and #23001 (dual networks: t(n) = t(1)^(n^2), so charge n costs n^2 times the time of L; Thomson; exact resistances with duality; far field r/(4 pi |x|); even states carry half; time on bound strands T^5 = q^0,16,21,9,6,14; weights that see the charge are constant under the 2-3 move on faces); #22989 (genus note, brought from #22783); #23002 (chain response: step 1/(q[n+1][n+2]); the factor q is a choice of scale, the free end is a choice, not a prediction). No step derives alpha. Stays open.
