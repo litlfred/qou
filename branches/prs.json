@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:41:45Z",
- "generatedBy": "preview-index.yml run 53230842365",
+ "generatedAt": "2027-01-02T01:48:23Z",
+ "generatedBy": "preview-index.yml run 53231549580",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,60 @@
  },
  "prs": [
   {
+   "number": 22734,
+   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
+   "stage": "ready",
+   "labels": [],
+   "head": "11880d1f961b1a605ff30c988b784b90f30ddb69",
+   "branch": "claude/decay-form-name-2027-01-02",
+   "updatedAt": "2027-01-02T01:45:15Z",
+   "createdAt": "2027-01-02T01:28:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22740,
+   "title": "Close the two bond-share beans settled by #22468",
+   "stage": "ready",
+   "labels": [],
+   "head": "8343e501acfa7c9795aac1c95c3db02f860835a4",
+   "branch": "claude/beans-close-bond-relabels-2027-01-02",
+   "updatedAt": "2027-01-02T01:44:50Z",
+   "createdAt": "2027-01-02T01:44:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22738,
+   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
+   "stage": "draft",
+   "labels": [],
+   "head": "e198db807e73dfb680b4ae65d3592514f5b117eb",
+   "branch": "claude/su2-from-strand-axioms-2027-01-02",
+   "updatedAt": "2027-01-02T01:42:40Z",
+   "createdAt": "2027-01-02T01:39:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22739,
+   "title": "Row 45 page: charge grading conflicts with one K",
+   "stage": "ready",
+   "labels": [],
+   "head": "130c7dd1756aa895421e420577f577d94f069145",
+   "branch": "claude/nine-strand-grading-premise-2027-01-02",
+   "updatedAt": "2027-01-02T01:42:22Z",
+   "createdAt": "2027-01-02T01:42:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22649,
    "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
    "stage": "ready",
@@ -75,18 +129,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
-  },
-  {
-   "number": 22738,
-   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
-   "stage": "draft",
-   "labels": [],
-   "head": "efdc4bcd17079257d5e1d8a4b95a0dd9d9220ff6",
-   "branch": "claude/su2-from-strand-axioms-2027-01-02",
-   "updatedAt": "2027-01-02T01:39:27Z",
-   "createdAt": "2027-01-02T01:39:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22704,
@@ -166,18 +208,6 @@
    "branch": "claude/folded-strips-five-lines-2027-01-02",
    "updatedAt": "2027-01-02T01:30:58Z",
    "createdAt": "2027-01-02T01:30:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22734,
-   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "079b8ee169c5b196023585474b6e84052499cf26",
-   "branch": "claude/decay-form-name-2027-01-02",
-   "updatedAt": "2027-01-02T01:28:37Z",
-   "createdAt": "2027-01-02T01:28:37Z",
    "author": "litlfred",
    "thread": {}
   },
