@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+    "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "proofs": [

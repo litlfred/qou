@@ -19,5 +19,10 @@ export default prose({
       date: "2026-12-30",
       body: "Integrated PR #21867 (QOU.StandardModel.NeutrinoMSWDuneHyperKAndJunoBridge; witness computations/standard_model/neutrino-msw-dune-hyperk-juno.witness.json): JUNO effective dm2_ee identity and exact linear-cancellation O(Delta_21^3) normal-vs-inverted ordering phase discriminator.",
     },
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Bean qou-nurv: added the sentence on the two versions of the seesaw scale (43.56 meV and 40.61 meV with running), both excluded. Values from the f3-f6-neutrino-mass-scale-triad and neutrino-juno-comparison witnesses.",
+    },
   ],
 });

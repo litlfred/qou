@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lascoux-thibon2001",
+  "type": "article-journal",
+  "title": "Vertex operators and the class algebras of symmetric groups",
+  "author": [
+    {
+      "family": "Lascoux",
+      "given": "Alain"
+    },
+    {
+      "family": "Thibon",
+      "given": "Jean-Yves"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1023/B:JOTH.0000024619.77778.3d",
+  "URL": "https://arxiv.org/abs/math/0102041",
+  "note": "arXiv:math/0102041. Metadata checked against the arXiv API, 2027-01-02. Zero mode of the vertex operator V(z;q): section 3, Proposition 3.3."
+}

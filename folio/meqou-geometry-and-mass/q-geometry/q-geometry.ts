@@ -190,6 +190,8 @@ export default chapter({
         "q-dimension-with-a-long-first-row-proof",
         "content-sums-over-partitions",
         "content-sums-over-partitions-proof",
+        "hook-sum-and-squared-contents",
+        "hook-sum-and-squared-contents-proof",
         "q-plancherel-row-column-concentration",
         "q-plancherel-row-column-concentration-proof",
         "sl4-fundamental-quartet-zero-weight-closure",
