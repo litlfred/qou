@@ -23,9 +23,10 @@ Two readings of the manager are tested. **Shapes:** a surface of genus `g` has `
 
 1. **Nine is the number of places.** Take the owner's rule that strands are a *row* of loops (*"only a chain gives strands that can be braided"*). To reach every loop of a surface of genus `g`, a row needs `2g` loops. These are the crossings of `2g+1` strands. The bracket `[2g+1]` is the weighted count of the `2g+1` places at which one different letter can stand, and this is a true map (section 3a). For genus 4: eight loops, nine strands, nine places.
 2. So "nine states" are nine *places in a row of nine strands*. They are not the nine states of one strand made of eight `V`. That strand has the same value `[9]`, but the map does not lead to it.
-3. **Nothing here needs two sheets or a held point.** It works on Bring's surface, where the page `arrow-chains-five-letters` already has the rows of eight.
-4. **Still put in:** genus 4, and everything that makes a strength out of it (section 7). One more loop gives ten places. That both lengths are compared is a choice.
-5. **Other sources give only the number, or need more:** the shapes `3g-3` (section 6), points on two sheets (sections 3 and 5), least cost (section 5a). For `x³ = y⁵` the dilation of the cone gives eight uneven steps and no `[9]`.
+3. **Both lengths come together.** If a surface is a row of loops closed by discs, the row has `2g` loops (one disc) or `2g+1` (two discs), and no other number. This gives `[2g+1]` and `[2g+2]` for every genus.
+4. **Nothing here needs two sheets or a held point.** It works on Bring's surface, where the page `arrow-chains-five-letters` already has the rows of eight.
+5. **Still put in:** the two conditions above, genus 4, and everything that makes a strength out of the two numbers (section 7).
+6. **Other sources give only the number, or need more:** the shapes `3g-3` (section 6), points on two sheets (sections 3 and 5), least cost (section 5a). For `x³ = y⁵` the dilation of the cone gives eight uneven steps and no `[9]`.
 
 This is the known reading by the chain (`coupling-as-chain-response`) with a better reason for its nine. It is not a new derivation.
 
@@ -44,9 +45,19 @@ This is the known reading by the chain (`coupling-as-chain-response`) with a bet
 
 ## 3a. Why the row gives nine (added after the rules; the manager's fifth part)
 
-**The count of loops.** A row of `k` loops, each meeting only the next, and once, has a neighbourhood of genus `k/2` with one hole for even `k`, and of genus `(k-1)/2` with two holes for odd `k` (standard). So on a surface of genus `g` no row has more than `2g+1` loops.
-- "Longest" need not be assumed. The condition *every loop of the surface is reached* asks for `2g` independent loops, and a row of `2g` reaches all (its form without phase has determinant 1). Fewer do not.
-- Least action alone would prefer no loop at all. So "every loop is reached" is a condition put in. It is the principle of full exchange.
+**Exactly two rows fill the surface** (counted by W-FSC and the manager, checked here). Let `k` loops stand in a row, each meeting only the next, and once. Their neighbourhood has Euler number `1-k`, with one hole for even `k` and two for odd `k`. The closed surface has `2-2g`, so the rest has `1-2g+k`.
+
+| Row | Rest |
+|---|---|
+| `k = 2g` | Euler number 1, one hole: one disc |
+| `k = 2g+1` | Euler number 2, two holes: two discs |
+| `k > 2g+1` | does not fit: the neighbourhood has genus above `g` |
+| `k < 2g` | more than discs is left |
+
+So "the surface is a row of loops closed by discs" leaves `2g` and `2g+1`, for every genus, and nothing else. One disc is one cap, two discs are a cap and a cup.
+- This replaces "longest", and it gives both lengths at once. It also says "every loop is reached".
+- It is a condition put in. The pages read a result on a closed diagram (`observation-closure-reading`). I found no page that says the observer sees only discs.
+- Least action alone would prefer no loop at all.
 
 **The places.** Let `n` strands stand in a row, with one letter different from the rest. That letter has `n` places. A crossing between the strands `i` and `i+1` singles out the pair `p_i = a·(place i) - b·(place i+1)`. These `n-1` pairs are the loops (`2027-01-02-coherently-bound-strands-and-the-chain.md`, section 3). Their table of products has `a² + b²` on the diagonal and `-ab` beside it. With `a² = q`, `b² = 1/q` this is the balanced form of the chain. By the formula of Cauchy and Binet
 
@@ -101,7 +112,11 @@ W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; amo
 - *Loops and strands.* In the usual dictionary a turn along a loop is a crossing *between* two strands, so eight loops in a row belong to nine strands. Least cost of nine strands gives `[10]`. "One `V` for each loop" is another dictionary, and no page that I know gives it.
 - *Letters in a word.* The manager notes that `n` letters of the quantum plane with the one rule `yx → q xy` have `n+1` normal forms (`gs-normal-form-basis`), and that `V ⊗ Symⁿ⁻¹ → Symⁿ` is one step of the Koszul complex. Right, and there the row comes for free. But nothing stops at eight letters. As loops, 8 = `2g` comes for free and the row is the owner's rule. As letters, the row is free and 8 is not explained. I found no page map that keeps both.
 - *The two counts disagree for the tree.* The determinant of the loops is 1 at `q = 1`, and the states of least cost are nine. For the row both are nine.
-- *The cost.* For real `q > 0` a cap with a cup is a non-negative operator, so zero is least if it *costs*. If it gains, the answer is another one. A note of today finds no energy of caps and cups in the formula for one nucleon (`2027-01-02-cap-cup-energy-one-nucleon.md`). So the cost is a premise.
+- *The cost.* For real `q > 0` a cap with a cup is a non-negative operator, so zero is least if it *costs*. The page `sorting-color-energy` supports this sign: the ordered pair (`Sym²`) has energy 0, and a disordered pair costs `q + 1/q`. The operator `q - σ` has exactly these two values, and it is the cap with the cup (found by the manager). Three limits:
+  - The page gives a price for a *swap*, `inv(π)(q + 1/q)`, which counts all pairs out of order. The sum over neighbours is another quantity. Both are zero only on what is ordered.
+  - It is a statement about observation. No page says that the vacuum has this energy. The turn of a strand orders the parts the other way and is least where everything is closed (the manager's count, not checked here). I found nothing on the pages that decides between the two, so this stays open.
+  - No element of the algebra turns a disordered pair into an ordered one (item 2 of the page). One can only select the ordered part. So "each outcome once" follows if one selects it, and not from the trace, which counts all parts.
+- *One `V` for each loop, from the handles.* The manager's proposal: the frame `A` of `universal-frame` belongs to one handle, its part on the fundamental strand is `V ⊗ V*`, so `g` handles give `2g` strands in a row. The count is right. But the loops do not act on it as crossings. Of the two loops of a handle one acts on each part `X ⊗ X*` by a number, and the other mixes the parts (Lyubashenko, from memory). So the part with `X = V` is not kept. Also `2g` loops in a row give the braid group of `2g+1` strands, and `V` to the power `2g` carries that of `2g`. It is not the same row, and "only the part `V`" is a choice.
 - *The product* again needs two separate loops, or the comparison of `2g` with `2g+1`.
 
 **Points, loops or least cost?** Keep the loops of section 3a. No point has to be held, no dictionary "one `V` for each loop" is needed, and it is already on a page. I would not use "the observer holds two points": it is fitted to the numbers.
@@ -123,15 +138,14 @@ W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; amo
 For the loops in a row, in the order of the steps:
 
 1. Strands are a row of loops (the owner's rule).
-2. Every loop of the surface is reached (full exchange). With 1 this gives `2g`.
+2. The surface is such a row, closed by discs. With 1 this gives `2g` and `2g+1`.
 3. Genus 4, from Bring's surface.
-4. One letter is different from the rest, with the phase `q²` at each place.
-5. `2g` and `2g+1` loops are compared. This needs the ninth loop and its phase.
-6. The answer is read at the free end.
-7. The factor in front, `q` or `1/q`.
-8. This number is the strength of light.
+4. One letter is different from the rest, with the phase `q²` at each place. The ninth loop has the same phase.
+5. The answer is read at the free end, as the change from one row to the other.
+6. The factor in front, `q` or `1/q`.
+7. This number is the strength of light.
 
-Eight here. The page `coupling-as-chain-response` lists seven and counts 1 and 2 as one. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops and nine places follow from 1 to 3, and no longer from "the longest chain of shortest loops". What is not touched: 5 to 8.
+Seven. The page `coupling-as-chain-response` also lists seven. The flip note has five, where "8 strands" is one entry and covers 1 to 3. The lists are not cut equally fine, so the numbers say little. What is gained: eight loops, nine places and the second length follow from 1 to 3, and no longer from "a longest chain of shortest loops" and "add one loop". What is not touched: 4 to 7.
 
 ## 8. Checks and limits
 
