@@ -875,3 +875,8 @@ OWNER: "and check whats on diaganoal/LCM for V W characacters... back to the gea
 
 VACUUM LOOP, #22955 at 3a1a5248ee, NOT yet read by the checker. As a cost of light refuted: a loop with weights >= 0 and a positive full turn always favours the charge (Lean); the cells give framing 0, not -1; a three-sphere of N tetrahedra has N + 1 independent loops for 2N faces. What survives: a loop round a face that measures the field, weight U^(-m^2), gives alpha = c ln q/(2 pi), with three choices named: (i) a phase in an outer field, (ii) one self-crossing per face, (iii) equal faces in space and time. By T = twist (ii) shrinks to one turn per face; in the network (i) may be only the Fourier form of Kirchhoff's law. Second part asked. 
 Reader: conj:confinement-phase-boundaries names a program that is strictly feasible at every q, so it has one phase and no boundary; card with the complete draft later (withdraw or restate).
+
+## 2027-01-02, about 16:35Z, swarm manager #2
+
+OWNER: "\1/alphua. = 1/80 + 1/some other loop terms ?". Answer, NOT read: in the form 1/alpha = 80.29 + sum 1/r_i, the parallel law with the edge as one path and each charged pair loop as another. The sign found in #22955 (a loop favours the charge) is the one screening needs. Needed sum 56.7, for comparison only. Missing: r per step from the model, the sign of the carriers of V, the length of an edge. With session_01EucfRm6QEdDzqJjxFoTDu5.
+Volume II: BEFORE/AFTER for three remarks is at 1852548ed0 on claude/streamline-core-2027-01-01; second reader checks the final file, then two cards (corrections; conj:confinement-phase-boundaries).
