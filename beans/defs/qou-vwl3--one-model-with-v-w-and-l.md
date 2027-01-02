@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T16:49:47Z
+updated_at: 2027-01-02T16:53:48Z
 parent: qou-x2v3
 ---
 
@@ -959,3 +959,5 @@ OWNER: "resolve -- The book reads T(2,9) as the strong side and T(3,5) as the we
 ## 2027-01-02, about 19:25Z, swarm manager #2
 
 LEAST ACTION, draft #22972 at bdb525ed56, by hand and script, NOT yet read. Theorem for every datum with N >= 3: no neutral line sees all pairs of strands alike (equal nonzero products force equal charges, and their sum is 0). All diagonal parts of V, W and L together see every pair alike IF AND ONLY IF there is one scale; weight -1/(d+e) per pair, -1/5 here. So "all pairs alike" is the owner's clause on L. It is not light alone. prop:least-action-principle fits only in part: it needs equal strands (V and W apart give 1 + 3 = 4), and "all pairs cross" is put in by hand. No reason for the product or the factor q; under one scale the base is q^(1/5). Better than the knots (no surface, genus, knot), stops at the same place. Tetrahedron index: V, W and L do not give its charges. Lean asked for the two theorems. So N76 stays a choice.
+
+_2027-01-02T16:53:48Z_ — Draft #22972, waits for a second reader: least action gives N(N-1)/2 crossings for any datum if all pairs must cross (10 for five, 9 with one adjacent pair left out); that condition is a choice. No neutral line sees all pairs alike; all diagonal parts together do, exactly under one scale. Base q, product and factor q not derived. Conjecture stays open.
