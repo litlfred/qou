@@ -1055,3 +1055,7 @@ ATTACK on A = V + tV^T by session_01EucfRqUgHj8WssG2gQj3in, exact, NOT read: the
 
 LANDED, pages from five owner cards: #22985 at ab0eab1fc4, merge eb373165c2 (genus-four pair, choices behind 9 and 10, hydrogen row, two introduction pages); #22986 at 09c22d8c9b (tau and beta decay pages, three Lean theorems). Second reader PASS on both, preflight green, no fenced file, no file in common. Three small additions beyond the cards were told to the owner in chat before landing. The site and the PDF need a rebuild to show them: merge manager.
 OPEN QUESTION for the pages: the chain route to 9 and 10 (#22997) does not use T(3,5); if it stays, the genus-four pair is a second, separate reading.
+
+## 2027-01-03, about 00:25Z, swarm manager #2
+
+CHECKER: #22997 (V and W name the chain of eight) confirmed on an own model, small corrections open; with -1 for each meeting least action is NOT automatic: it selects exactly the 3240 trees. #22996 (clock and light) main results hold, small corrections open; impact list misses intro-named-choices. RETURNS, by session_01EucfRqUgHj8WssG2gQj3in, NOT read: the manager's idea FAILS in the form given: the least number of returns cancels in R_9 - R_8. What counts is how a history begins: first history that counts has 8 returns, +q/([9][10]), or 9 returns, -1/(q[9][10]). Two open points: one inverse turn per return; whether the way in counts. Choices stay EIGHT.
