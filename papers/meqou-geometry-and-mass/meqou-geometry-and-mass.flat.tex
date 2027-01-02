@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f03e974b12dd3e4bd94f5907c9e064ea4a054f0f}{\texttt{f03e974b1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/208dc2d79df08ad54fe816d299fbfb9cce81b3c0}{\texttt{208dc2d79}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f03e974b12dd3e4bd94f5907c9e064ea4a054f0f}{\texttt{f03e974b1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -15060,11 +15060,11 @@ This is item 1.
 \phantomsection\label{prose:brings-complements-filtration-intro}
 This section uses \emph{Lifting and Descent} and \hyperref[chap:q-geometry]{\emph{$q$-Geometry}}.
 
-These notes support the later sections of the chapter, from the harmonic analysis of Bring's surface through the genus filtration, the cohomological defect and the five-fold symmetry. Most are physical readings or derivation sketches placed beside the results they interpret; two are results with their proofs.
+These notes support the later sections of the chapter, from the harmonic analysis of Bring's surface through the genus filtration, the cohomological defect and the five-fold symmetry. Most are physical readings or derivation sketches placed beside the results they interpret; some are results with their proofs.
 
 The first group surrounds the genus cutoff. It starts from \hyperref[rem:bring-heat-trace]{the heat trace of the Bring map graph}, comments on the completeness of the \hyperref[prop:cohomological-embedding]{embeddable torus knots}, and explains how \hyperref[thm:embeddability-closure]{embeddability closure} acts as a genus-four spectral filter. It then rederives \hyperref[prop:genus-filtration-ideal]{the genus-filtration ideal} from Hecke completeness and Chebyshev degree and follows \hyperref[rem:genus-filtration-derivation-chain]{the derivation chain} from $H_n(q)$ to Bring's surface to the step where it breaks, which is why genus four enters that section as an input. The second group comments on \hyperref[def:levi-form-defect]{the cohomological defect}: matter as Frobenius failure (the points where the Levi form is nonzero), the unit coordinate as an antipode fixed point, local cohomology as an extension obstruction, the classical limit of \hyperref[def:unit-particle-state]{the unit state}, and descent to dimension zero.
 
-The third group places Bring's surface in a wider setting: universality at a given Euler characteristic, lattice gauge theory as a proposed $q \to 1$ shadow, with a proof that \hyperref[prop:surface-state-sum-depends-on-genus]{a simple channel sum over a cell decomposition} depends only on the genus, the crystallographic and golden-ratio aspects of five-fold symmetry, Kepler's small stellated dodecahedron, the skein algebra of the systole torus, and prior art for \hyperref[thm:hurwitz-dart-walk-and-chevalley-weil-a5]{the Hurwitz dart-walk theorem}. It ends with \hyperref[thm:bring-s5-isotropy-and-lattice-greens-pole]{a theorem on $S_5$ isotropy}, which proves that every transposition-invariant quadratic form on the zero-sum hyperplane is a multiple of the squared norm and computes the pole of a discrete Helmholtz Green's function, followed by a comparison remark.
+The third group places Bring's surface in a wider setting: universality at a given Euler characteristic, lattice gauge theory as a proposed $q \to 1$ shadow, with a proof that \hyperref[prop:surface-state-sum-depends-on-genus]{a simple channel sum over a cell decomposition} depends only on the genus, the crystallographic and golden-ratio aspects of five-fold symmetry, Kepler's small stellated dodecahedron, the skein algebra of the systole torus, \hyperref[prop:arrow-chains-five-letters]{chains of shortest curves} with \hyperref[prop:chain-free-end-response]{the response at the end of a chain}, and prior art for \hyperref[thm:hurwitz-dart-walk-and-chevalley-weil-a5]{the Hurwitz dart-walk theorem}. It ends with \hyperref[thm:bring-s5-isotropy-and-lattice-greens-pole]{a theorem on $S_5$ isotropy}, which proves that every transposition-invariant quadratic form on the zero-sum hyperplane is a multiple of the squared norm and computes the pole of a discrete Helmholtz Green's function, followed by a comparison remark.
 
 \phantomsection\label{rem:bring-heat-trace}\phantomsection\label{rem:embeddability-closure-spectral-filter}\phantomsection\label{rem:embeddability-closure-interpretation}\phantomsection\label{rem:genus-filtration-ideal-derivation}\phantomsection\label{rem:genus-filtration-interpretation}\phantomsection\label{rem:genus-filtration-derivation-chain}\phantomsection\label{rem:torus-embeddable-completeness-remark}\phantomsection\label{rem:generation-completeness-interpretation}\phantomsection\label{rem:levi-form-defect-remark}\phantomsection\label{rem:maximal-ideal-defect-remark}\phantomsection\label{rem:local-cohomology-group-remark}\phantomsection\label{rem:unit-particle-state-remark}\phantomsection\label{rem:descent-to-zero}\phantomsection\label{rem:universality-general}\phantomsection\label{rem:lattice-qcd-from-qou}\begin{proposition}[{A channel sum over a cell decomposition of a surface depends only on the genus}]
   \label{prop:surface-state-sum-depends-on-genus}
@@ -15098,7 +15098,106 @@ In each channel the vertices, edges and faces contribute powers of the same unit
 \emph{Item 2.} The gluing along one diagonal is the left side of the assumed identity. For the other diagonal the second triangle carries the indices in the order $C_{b'li}$. Cyclic invariance rewrites this as $C_{ib'l}$, and the sum becomes the right side.
 \end{proof}
 
-\phantomsection\label{rem:observation-brings}\phantomsection\label{rem:fivefold-crystallographic-obstruction}\phantomsection\label{rem:fivefold-sheets-golden-ratio}\phantomsection\label{rem:fivefold-affine-charts-generations}\phantomsection\label{rem:bring-kepler-small-stellated}\phantomsection\label{rem:bring-systole-torus-skein}\begin{remark}[{Torus at $q$: shears, traces and quantum traces of Bring's systole torus}]
+\phantomsection\label{rem:observation-brings}\phantomsection\label{rem:fivefold-crystallographic-obstruction}\phantomsection\label{rem:fivefold-sheets-golden-ratio}\phantomsection\label{rem:fivefold-affine-charts-generations}\phantomsection\label{rem:bring-kepler-small-stellated}\phantomsection\label{rem:bring-systole-torus-skein}\begin{proposition}[{Chains of arrows between five letters}]
+  \label{prop:arrow-chains-five-letters}
+  \blockannot[drafted]{prop:arrow-chains-five-letters}{QOU.BringsSurface.ArrowChains.arrow_chains_statement}{meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters.md}
+Take five letters. An \emph{arrow} $a \to b$ is an ordered pair of different letters. Two arrows \emph{meet} when one ends where the other starts and they are not reverse to each other: $a \to b$ meets $b \to c$ and $c \to a$ for every letter $c$ other than $a$ and $b$. A \emph{chain} is a list of different arrows in which neighbours meet and no other two do.
+
+\begin{enumerate}
+  \item There are $20$ arrows, and each meets exactly $6$ others.
+  \item The longest chains have $8$ arrows.
+  \item Split the letters into two parts, $\{1, 2\}$ and $\{3, 4, 5\}$, and use only the arrows that go from one part to the other. The longest chains still have $8$ arrows, for example
+\end{enumerate}
+\[
+  1 \to 3,\quad 3 \to 2,\quad 2 \to 4,\quad 5 \to 2,\quad 1 \to 5,\quad 3 \to 1,\quad 1 \to 4,\quad 4 \to 2 .
+\]
+Every chain of $8$ such arrows is this one, read in one of its two directions, after the letters are permuted inside each part.
+\end{proposition}
+
+\begin{proof}[{Proof of the length and the uniqueness of the longest chains}]
+  \label{prf:arrow-chains-five-letters}
+  \blockannot[drafted]{prf:arrow-chains-five-letters}{}{meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters-proof.md}
+  \uses{prop:arrow-chains-five-letters}
+\textbf{Part 1.} There are $5 \cdot 4 = 20$ ordered pairs. The arrow $a \to b$ meets $b \to c$ and $c \to a$ for the three letters $c$ other than $a$ and $b$. These six arrows are different, and by definition there are no others.
+
+\textbf{Part 2, no chain of nine.} The reason is a quadratic form modulo $2$ that is $1$ on every arrow. Write the arrow $a \to b$ as the pair $(e_a, f_b)$ of basis vectors of $\mathbb{F}_2^5 \oplus\allowbreak{} \mathbb{F}_2^5$, and put
+\[
+  B\bigl((x, y), (x', y')\bigr) = x \cdot y' + y \cdot x',
+  \qquad
+  Q(x, y) = x \cdot y + \textstyle\sum_i x_i .
+\]
+For two arrows, $B$ counts modulo $2$ the places where one ends and the other starts. For an arrow and its reverse there are two such places, so $B = 0$. Hence two arrows meet exactly when $B = 1$. Further $Q(u + v) = Q(u) + Q(v) + B(u, v)$, and $Q = 1$ on every arrow, because its two letters differ.
+
+Let $U$ be the span of the arrows. It lies in the space of pairs $(x, y)$ with $\sum x_i = \sum y_i$, of dimension $9$. The vector $r = (1 \ldots 1,\, 1 \ldots 1)$ satisfies $B(r, u) = 0$ for every $u$ in that space, and $Q(r) = 5 + 5 = 0$.
+
+Suppose $c_1, \ldots, c_9$ is a chain. The matrix of $B$ on $c_1, \ldots, c_8$ is the one of a path with $8$ vertices. Its determinant is $1$, since a path with an even number of vertices has exactly one perfect matching. So these eight vectors span a space $P$ of dimension $8$ on which $B$ is non-degenerate. It does not contain $r$, and therefore every vector of $U$ is the sum of one in $P$ and a multiple of $r$. Now put $v = c_1 + c_3 + c_5 + c_7 + c_9$. Each $c_i$ with $i$ even meets exactly two of these five arrows, and each $c_i$ with $i$ odd meets none of them. So $B(v, c_i) = 0$ for all $i$, and $v$ is $0$ or $r$. In both cases $Q(v) = 0$. But the five arrows do not meet each other, so $Q(v) = 1 + 1 + 1 + 1 + 1 = 1$. This is a contradiction. A longer chain contains a chain of nine, so none exists.
+
+\textbf{Part 3.} The eight arrows in the statement form a chain, as one checks from the meeting rule, and this also completes part 2. For the uniqueness, give an arrow between the parts the \emph{cell} $(v, w)$, where $v \in \{1, 2\}$ and $w \in \{3, 4, 5\}$ are its two letters, and its direction. Two such arrows meet exactly when their directions are opposite and their cells differ in exactly one of the two letters. So along a chain the directions alternate, and each step changes either the letter $v$ (a step $S$) or the letter $w$ (a step $T$).
+
+Two steps $S$ in a row come back to the same arrow. The steps $S\,T\,S$ lead to an arrow that meets the first one. So between two steps $S$ there are at least two steps $T$. Five steps $T$ in a row also lead to an arrow that meets the first one. A chain of eight arrows has seven steps. Going through the sequences of seven steps that these three rules leave, and comparing each new arrow with all earlier ones, one finds that only
+\[
+  S\;T\;T\;S\;T\;T\;S
+\]
+gives a chain, and that the second pair of steps $T$ is then fixed by the first. This check is finite, and the formal proof runs through all cases.
+
+The chain is therefore fixed by its first arrow and by the first step $T$. There are $12$ arrows and $2$ such steps, which gives $24$ lists. Reading a list backwards exchanges the two directions of the first arrow, because a chain of even length starts and ends with opposite directions. So each chain can be read such that it starts with an arrow from $\{1, 2\}$ to $\{3, 4, 5\}$, and $12$ lists remain. The $2! \cdot 3! = 12$ permutations inside the parts send the chain in the statement to such lists. Different permutations give different lists, because the chain uses all five letters. So all $12$ lists are images of the one in the statement.
+\end{proof}
+
+\begin{proposition}[{The response at the free end of a chain of curves}]
+  \label{prop:chain-free-end-response}
+  \blockannot[drafted]{prop:chain-free-end-response}{QOU.BringsSurface.ChainFreeEnd.chain_response_statement}{meqou-geometry-and-mass/brings-surface/chain-free-end-response.md}
+Let $R$ be a commutative ring and $a, b \in R$. Take a chain of $n \geq 1$ curves $c_1, \ldots, c_n$ with a bilinear form $B$ that has the value $a + b$ on each curve and the value $0$ on two curves that are not neighbours. On neighbours it has two values, one for each order, whose product is $ab$. Push at the last curve with strength $1$: let $x_1, \ldots, x_n$ in $R$ solve the equations
+\[
+  \sum_j B(c_k, c_j)\, x_j = 0 \quad (k < n), \qquad \sum_j B(c_n, c_j)\, x_j = 1 .
+\]
+The number $x_n$ is the \emph{response at the free end}. Put $h_n =\allowbreak{} a^n +\allowbreak{} a^{n-1} b +\allowbreak{} \cdots +\allowbreak{} b^n$.
+
+\begin{enumerate}
+  \item $h_n\, x_n = h_{n-1}$.
+  \item Add one curve at the free end, and let $x_{n+1}$ be the response of a solution for the longer chain. Then
+\end{enumerate}
+\[
+  h_n\, h_{n+1}\, (x_{n+1} - x_n) = (ab)^n .
+\]
+
+\begin{enumerate}
+  \item Let $q$ be a unit of $R$ and $[n] =\allowbreak{} q^{n-1} +\allowbreak{} q^{n-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-n}$. For $a = t = q^2$ and $b = 1$, so that $h_n = 1 + t + \cdots + t^n$,
+\end{enumerate}
+\[
+  q\,[n+1]\, x_n = [n], \qquad q\,[n+1][n+2]\,(x_{n+1} - x_n) = 1 .
+\]
+For $t = q^{-2}$ the second equation becomes $[n+1][n+2]\,(x_{n+1} - x_n) = q$. For the balanced form $a = q$, $b = q^{-1}$ it is $[n+1][n+2]\,(x_{n+1} - x_n) = 1$.
+
+If the quantum numbers are units, the change is therefore $1/(q[n+1][n+2])$, $q/([n+1][n+2])$ and $1/([n+1][n+2])$ in the three cases.
+\end{proposition}
+
+\begin{proof}[{Proof of the response at the free end of a chain}]
+  \label{prf:chain-free-end-response}
+  \blockannot[drafted]{prf:chain-free-end-response}{}{meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.md}
+  \uses{prop:chain-free-end-response}
+The idea is to go along the chain from the first curve to the free end. Each curve only sees its two neighbours, so one relation between neighbours carries the solution along.
+
+\textbf{The numbers $h_n$.} Put $h_{-1} = 0$. From the sum one reads off $h_{n+1} = a\,h_n + b^{n+1}$ and hence
+\[
+  h_{n+1} = (a+b)\,h_n - ab\,h_{n-1} .
+\]
+
+\textbf{Part 1.} Let $u_k$ and $v_k$ be the negatives of the two values of the form on the curves $k$ and $k+1$, so $u_k v_k = ab$, and put $u_0 = ab$, $v_0 = 1$. The equation at an inner curve is
+\[
+  (a+b)\,x_k = u_k\, x_{k+1} + v_{k-1}\, x_{k-1}, \qquad x_0 = 0,
+\]
+and at the last curve it is $(a+b)\,x_n = 1 + v_{n-1}\,x_{n-1}$. We claim $h_k\,x_k = h_{k-1}\,u_k\,x_{k+1}$ for $k < n$. For $k = 0$ both sides vanish. Suppose it holds for $k - 1$. Multiply the equation at curve $k$ by $h_{k-1}$. The last term is $v_{k-1} h_{k-1} x_{k-1} =\allowbreak{} v_{k-1} u_{k-1} h_{k-2}\, x_k =\allowbreak{} ab\,h_{k-2}\,x_k$. Bring it to the left. By the rule for the $h_n$ the factor of $x_k$ there is $(a+b)h_{k-1} - ab\,h_{k-2} = h_k$, which is the claim. At the last curve the same step works with $1$ in place of $u_n x_{n+1}$ and gives $h_n\,x_n = h_{n-1}$. Only the products $u_k v_k$ enter, and so neither the signs matter nor which of the two values belongs to which order of two neighbours.
+
+\textbf{Part 2.} Here $x_n$ and $x_{n+1}$ are the responses of two chains. By part 1 for each of them,
+\[
+  h_n\,h_{n+1}\,(x_{n+1} - x_n) = h_n^2 - h_{n-1}\,h_{n+1} .
+\]
+The right side is multiplied by $ab$ when $n$ grows by one. Indeed, replace one factor $h_{n+1}$ in $h_{n+1}^2$ and the factor $h_{n+2}$ in $h_n h_{n+2}$ by the rule: the terms with $a + b$ cancel, and $ab\,(h_n^2 - h_{n-1}h_{n+1})$ remains. For $n = 0$ it is $h_0^2 = 1$. So it is $(ab)^n$.
+
+\textbf{Part 3.} For $a = q^2$ and $b = 1$ the sum is $h_n =\allowbreak{} 1 +\allowbreak{} q^2 +\allowbreak{} \cdots +\allowbreak{} q^{2n} =\allowbreak{} q^n\,[n+\allowbreak{}1]$. Put this into part 1 and cancel $q^{n-1}$. In part 2 the left side is $q^{2n+1}[n+1][n+2](x_{n+1} - x_n)$ and the right side is $q^{2n}$; cancel $q^{2n}$. For $t = q^{-2}$ replace $q$ by $q^{-1}$, which does not change $[n]$. For the balanced form $h_n = [n+1]$ and $ab = 1$, so there is no factor to cancel.
+\end{proof}
+
+\phantomsection\label{rem:shortest-curves-as-arrows}\begin{remark}[{Torus at $q$: shears, traces and quantum traces of Bring's systole torus}]
   \label{sim:torus-at-q}
   \blockannot{sim:torus-at-q}{}{meqou-geometry-and-mass/brings-surface/torus-at-q-sim.md}
   \uses{rem:bring-systole-torus-skein}
