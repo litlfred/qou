@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:18:16Z",
- "generatedBy": "preview-index.yml run 53277278113",
+ "generatedAt": "2027-01-02T09:21:23Z",
+ "generatedBy": "preview-index.yml run 53277555836",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,21 +60,84 @@
  },
  "prs": [
   {
-   "number": 22767,
-   "title": "Precision Wave 78: 23 bit-exact witness drains (-23 Q0_VALUE_MISSING, +21 provenance)",
+   "number": 22772,
+   "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
+   "stage": "draft",
+   "labels": [],
+   "head": "db014d0fea157b4170e51561166f60e03dc2ca36",
+   "branch": "claude/move-primality-and-decay-phase-2027-01-02",
+   "updatedAt": "2027-01-02T09:21:08Z",
+   "createdAt": "2027-01-02T09:21:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "221819885b78c6ff3ba3d91d3dba0ba3ebfdd491",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-02T09:20:42Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22771,
+   "title": "Non-Lean Cleanup Train 18n: salvage 12 more #20017 atomic_write_json ports (75/91 total)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "25cafc4e8351b583a232d92b926f0e3e96117c99",
-   "branch": "claude/precision-wave-78-2027-01-02",
-   "updatedAt": "2027-01-02T09:17:49Z",
-   "createdAt": "2027-01-02T09:17:47Z",
+   "head": "07aba84d6432212eef976686477941c2e0e59e12",
+   "branch": "claude/non-lean-cleanup-train-18n-2027-01-02",
+   "updatedAt": "2027-01-02T09:20:33Z",
+   "createdAt": "2027-01-02T09:20:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
+  },
+  {
+   "number": 22770,
+   "title": "Polar placement: no distance bound is singled out; alpha rows list both shapes",
+   "stage": "ready",
+   "labels": [],
+   "head": "bfd298ee909d9fb0983f3c74353f68addafaf798",
+   "branch": "claude/prolate-lithium-choices-2027-01-02",
+   "updatedAt": "2027-01-02T09:20:30Z",
+   "createdAt": "2027-01-02T09:20:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22769,
+   "title": "Quartet cell: its size follows once a complete quartet is read closed",
+   "stage": "ready",
+   "labels": [],
+   "head": "784d220b8d03e749bfb2f2500e9f5b92a863633c",
+   "branch": "claude/quartet-cell-page-2027-01-02",
+   "updatedAt": "2027-01-02T09:20:28Z",
+   "createdAt": "2027-01-02T09:20:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22768,
+   "title": "Lean: three late choices are free; nine-strand row lists both weightings",
+   "stage": "ready",
+   "labels": [],
+   "head": "a15fc8e77d649f36f0cf711f7b8c31a15d52f058",
+   "branch": "claude/three-late-choices-free-2027-01-02",
+   "updatedAt": "2027-01-02T09:20:27Z",
+   "createdAt": "2027-01-02T09:20:27Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22766,
@@ -117,18 +180,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
-  },
-  {
-   "number": 22764,
-   "title": "Decay energy scale: say how premise H is applied (wording only)",
-   "stage": "ready",
-   "labels": [],
-   "head": "add9f415a5e354773bf5a96bd40f0e89797011b9",
-   "branch": "claude/decay-literal-h-2027-01-02",
-   "updatedAt": "2027-01-02T09:14:20Z",
-   "createdAt": "2027-01-02T09:14:18Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22763,
@@ -275,21 +326,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "39df26d39f66ae897419aafeb2f01924f5ba7ce4",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-02T02:05:36Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
   },
   {
