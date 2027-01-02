@@ -18,3 +18,5 @@ Library modules in topic `HeckeTemperleyLieb` with no block in the paper: 520 ne
 Group 2 (2027-01-02, PR 22737, on top of PR 22730): jones-value-of-a-link-at-i, jones-test-against-the-mirror-image, jones-relation-for-closed-four-braids, loop-value-at-a-level-is-rigid. 204 supporting files labelled internal, about 200 of them in bulk by title and imports.
 
 Group 3 (2027-01-02, PR 22743, on top of PR 22737; PR 22730 merged): young-symmetrisers-over-any-ring, bruhat-order-by-ranks, hecke-families-are-rigid, hook-sum-and-squared-contents. 19 supporting files labelled internal.
+
+2027-01-02, group 4: PR #22746 (ready), 3 results: prop:hecke-basis-for-every-coxeter-group, prop:markov-trace-positive-window, prop:dominance-is-the-bruhat-order. 13 internal labels, 133 stale lines of import shims refreshed. Groups 2 and 3 (#22737, #22743) are merged. About 290 files of this topic still have no label.
