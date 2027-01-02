@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:11:50Z",
- "generatedBy": "preview-index.yml run 53315506953",
+ "generatedAt": "2027-01-02T15:14:52Z",
+ "generatedBy": "preview-index.yml run 53315671578",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,33 +60,92 @@
  },
  "prs": [
   {
-   "number": 22912,
-   "title": "Several kinds of quanta split into factors, and glued octahedra have the link group",
+   "number": 22902,
+   "title": "q-Langlands: property 1 over \u039b\u266f with Whittaker normalisation; classical limit; Tannaka\u2013Krein premises",
    "stage": "ready",
    "labels": [],
-   "head": "97ebfa6fffc71ff5bc74a95fa90add3c48ef1717",
-   "branch": "claude/several-quanta-and-gluing-2027-01-02",
-   "updatedAt": "2027-01-02T15:11:40Z",
-   "createdAt": "2027-01-02T15:11:39Z",
+   "head": "15fe7501743fbfdb4346a4c1e1477b4f7692202a",
+   "branch": "claude/q-langlands-twist-property-2027-01-02",
+   "updatedAt": "2027-01-02T15:14:39Z",
+   "createdAt": "2027-01-02T14:51:03Z",
    "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
+   "thread": {}
   },
   {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "a1bed555bf4d7a193ac59f16d8f109d15b6b6093",
+   "head": "97b2d48f9077d01119e199795ef72fd3f91d5f08",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T15:11:31Z",
+   "updatedAt": "2027-01-02T15:14:21Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22906,
+   "title": "Few-body nuclei move to the speculations (eighth cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "060aa7b5292efefdba9b6583d8ba9bf1f3e1e0cc",
+   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
+   "updatedAt": "2027-01-02T15:14:13Z",
+   "createdAt": "2027-01-02T15:00:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22905,
+   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
+   "stage": "draft",
+   "labels": [],
+   "head": "5abf692518d5a250955ad41d7f705d6b394671df",
+   "branch": "claude/where-a-length-enters-2027-01-02",
+   "updatedAt": "2027-01-02T15:14:05Z",
+   "createdAt": "2027-01-02T14:59:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22913,
+   "title": "lean: Stale Lean Cleanup Train 22 (#21501 Wave 5 \u2014 22 clean modules + BohrVacuumRing fix)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7153a8d76b0d257d2f62a82a7853695a2c4fa9a6",
+   "branch": "claude/stale-lean-train-22-2027-01-02",
+   "updatedAt": "2027-01-02T15:13:46Z",
+   "createdAt": "2027-01-02T15:13:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22912,
+   "title": "Several kinds of quanta split into factors, and glued octahedra have the link group",
+   "stage": "ready",
+   "labels": [],
+   "head": "6ac3bf56edde4c49d300596fa05111de006d6908",
+   "branch": "claude/several-quanta-and-gluing-2027-01-02",
+   "updatedAt": "2027-01-02T15:11:43Z",
+   "createdAt": "2027-01-02T15:11:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -98,21 +157,6 @@
    "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
    "updatedAt": "2027-01-02T15:10:22Z",
    "createdAt": "2027-01-02T15:04:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22895,
-   "title": "The port cap becomes a definition; rows that use it name it",
-   "stage": "ready",
-   "labels": [],
-   "head": "b83e778c88f1cad1a709ddb26628c9d1ec6a66cf",
-   "branch": "claude/port-cap-definition-2027-01-02",
-   "updatedAt": "2027-01-02T15:10:21Z",
-   "createdAt": "2027-01-02T14:40:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -186,18 +230,6 @@
    }
   },
   {
-   "number": 22906,
-   "title": "Few-body nuclei move to the speculations (eighth cut)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b78b61774002a12d779fca4436aa4450f00e156e",
-   "branch": "claude/move-kirchhoff-few-body-2027-01-02",
-   "updatedAt": "2027-01-02T15:02:08Z",
-   "createdAt": "2027-01-02T15:00:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22907,
    "title": "Pages: plane partitions in a box, two-row characters, a Hopf algebra with two traces (qou-5dio)",
    "stage": "ready",
@@ -206,18 +238,6 @@
    "branch": "claude/braids-knots-kg-backfill-11-2027-01-02",
    "updatedAt": "2027-01-02T15:01:00Z",
    "createdAt": "2027-01-02T15:01:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22905,
-   "title": "Note: where a length enters the book, and why no ratio of lengths gives the strength of a charge",
-   "stage": "draft",
-   "labels": [],
-   "head": "213bb5f270e8a6c9c92d0bc84700567e40bfa058",
-   "branch": "claude/where-a-length-enters-2027-01-02",
-   "updatedAt": "2027-01-02T14:59:57Z",
-   "createdAt": "2027-01-02T14:59:57Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -247,18 +267,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
-  },
-  {
-   "number": 22902,
-   "title": "q-Langlands: property 1 over \u039b\u266f with Whittaker normalisation; classical limit; Tannaka\u2013Krein premises",
-   "stage": "ready",
-   "labels": [],
-   "head": "9cf7393dc2efdc666fb2f1b222f20a04f55d5cf9",
-   "branch": "claude/q-langlands-twist-property-2027-01-02",
-   "updatedAt": "2027-01-02T14:51:03Z",
-   "createdAt": "2027-01-02T14:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22805,
