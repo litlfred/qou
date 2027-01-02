@@ -15,7 +15,7 @@
   "title": "Proof: the Markov trace and the interface coupling sit at depth 0",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-knot-indexed-convolution-grid",
-    "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+    "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
     "papers/meqou-foundations/blocks/thm-markov-trace-ring-level",
     "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace"

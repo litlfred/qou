@@ -43,6 +43,22 @@
       },
       {
         "field_hash": {
+          "md": "f620c8abe6a3",
+          "ts": "0978f04976eb"
+        },
+        "result": "pass",
+        "evidence": "Text agrees with Lean: c3_contradicts_literal_H has the page's hypotheses one for one and the proof follows it step by step. The sentence 'So the decay scale uses H channel-wise' is a reading, not in Lean. OPEN: the citation of the mass identity for m_e = kappa [4] q^-3 is wrong; that definition gives [4] q^-3 / [2]^2. The contradiction holds with either value (the second by hand, not in Lean).",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T23:06:38.000Z",
+        "reviewed_sha": "b0ef68108abadcaa9a4678c9c498d78166f16881",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
           "md": "a80872fd5630",
           "ts": "7ecd218dceea"
         },
