@@ -7041,6 +7041,8 @@ import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.FreeLineCrossing
+import QOU.StandardModel.LineAroundStrands
+import MathlibExt.ChargeLine
 import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
 import QOU.StandardModel.MajoranaFromAxioms

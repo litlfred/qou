@@ -66,8 +66,10 @@ pair is neutral. Which loops are meant has to be said; the ratio `Q²` belongs t
 | Any model can be rescaled: `u` becomes `u v`, nothing of charge 0 changes | on main, `MathlibExt.LineCrossing` |
 
 - **May `L` share `q`?** Yes. `u = s`, `u = s⁶` or any other power is allowed. It is a choice, not a consequence.
-- **What "independent" asks:** every process from `L`-strands to `V`- or `W`-strands passes through the vacuum. It then follows
-  that `L` goes around `V` and `W` trivially (main). It says nothing about `L` with itself.
+- **What "independent" asks:** every process from `L`-strands to `V`- or `W`-strands passes through the vacuum. It then follows that `L` goes
+  around `V` by a sign and around `W` by a cube root of 1 (Lean, `line_around_strands`). *Correction: an earlier version said that `L`
+  goes around both trivially. That holds in the explicit model and for independent sectors, but S0 asks for less.* See "A charge line and any
+  strand". It says nothing about `L` with itself.
 - **What "line" asks:** the pair of `L` with its dual is the vacuum. This holds for every `u`.
 - **What this excludes:** any coupling read from the line alone. A formula in `q` alone, such as `q [9][10]`, can speak of
   `V` and `W`, but the electric charge contains `Y`, hence `u`. Such a formula needs one more premise that ties `u` to `q`.
@@ -79,7 +81,7 @@ pair is neutral. Which loops are meant has to be said; the ratio `Q²` belongs t
 ## Step 2: each particle
 
 **The Koszul direction does not see the charge.** Attaching `L^m` multiplies the crossing and its two eigenvalues by the same
-unit `u^(m²)`, so the kernels, and with them the symmetric and exterior powers and the row, are unchanged (by hand; the
+unit `u^(m²)` (times `r^m`, if `L` goes around the strand by a root `r`), so the kernels, and with them the symmetric and exterior powers and the row, are unchanged (by hand; the
 exterior powers are in Lean on main, `chargedExterior`). On a row of `n` copies of a
 single state a one-photon vertex is the number `n Q`. On a doublet it differs from state to state, but the Koszul maps keep the charge, so it
 commutes with them. In both cases the second direction adds no condition and fixes no factor.
@@ -120,6 +122,46 @@ That a crossing is an exchange to first order, and that the vacuum has the charg
 **No exact version.** One might ask for a universe after the breaking, with one line of charge `Q`. The crossings of `T` and `Y` pass to that
 quotient only if the charge of the vacuum goes around everything trivially, and this forces `p = 1`, where `p` is the crossing factor of
 `T`, and `c³ = 1` for that of `Y` (Lean, `no_charge_quotient`). Both are excluded by S0. So rule C is first order only.
+
+## A charge line and any strand
+
+Owner, 2027-01-02: "see if you can make general stmt on fundamental strnads interacting w/ a charge line..." and "what do you need to make it hold
+for given degrees/(order of character?)". Let `L` be a line with crossing `u` with itself, so that its full turn around itself is `u²`.
+
+| Statement | Needs | Status |
+|---|---|---|
+| The turn of `L` around any `X` is a process `χ_X` of `X` alone, exactly one | `L` is a line | existence on main (`line_meets_by_phase`), uniqueness new, `existsUnique_charge` |
+| `χ` commutes with every process, and `χ` of `X ⊗ Y` is `χ_X ⊗ χ_Y` | the same | new, `charge_natural`, `charge_tensor` |
+| The dual has the inverse value | `χ_X` a number | main, `turn_dual` |
+| `L` goes around every channel of `X ⊗ Y` by `l_X l_Y`, so it sees no channel | `End X`, `End Y` are numbers | new, `charge_channel` |
+| `l^d` is the value of `L` on the determinant; `l^d = 1` if that is trivial | the top exterior power of degree `d` | main, `meet_det`, `meet_pow`, and `prop:strand-degree-properties`, item 5 |
+| If `N` copies of `L` are the vacuum, `l^gcd(N, d) = 1`; if `N` is prime to `d`, `L` does not see the strand | trivial determinant | gcd rule on main (`meet_gcd`), this case new, `finite_line`, `finite_line_blind` |
+| `X L^x` around `Y L^y` is `[X around Y] l_X^y l_Y^x u^(2xy)` | `X` and `Y` meet by a number; else by hand | main, `meet_with_lines` |
+
+**Which of the six needs are axioms.**
+
+| Need | In the axioms? |
+|---|---|
+| N1, only numbers as processes | Yes for `V`, `W`, `L` (elementary). That multiplying by a number is faithful is not an axiom; it holds over a field |
+| N2, a degree and a top power | Yes, S0 |
+| N3, the determinant | Trivial for `V` and `W`, by the volume form. For the charged strands it is a line: `L^(6k)` for `V ⊗ L^(3k)` and `L^(-6k)` for `W ⊗ L^(-2k)` |
+| N4, the order of `L` | Infinite (elementary). A line of finite order is not the `L` of the Standard Model |
+| N5, enough roots in the ring | Not an axiom. Over a domain there are at most `d` values, so `L` leaves at most two choices for `V` and three for `W` |
+| N6, every such root occurs | Main has it for two lines (`every_root_occurs`) and for the general step (`CentralTwist`). New: two braidings that agree on the crossings of `V`, `W` and `L` with themselves satisfy the same `Axioms` (`axioms_of_self_crossings`). The twist changes none of these, leaves the associator alone, and agrees on duals, since both degrees change sign. So `l_V = -1` and `l_W` a cube root of 1 are allowed by `Axioms`. The twist on the explicit model itself is by hand |
+
+For a line of finite order `N` the self-crossing satisfies `u^(2N) = 1` and `u^(N²) = 1`. So `u^N = 1` for odd `N`, and `u = i` at `N = 2` needs a
+nontrivial associator (by hand; known from pointed braided categories).
+
+**The roots do not reach matter.** In the smallest charges (`k = 1`) a state with `i` strands `W` and `j` strands `V` has line charge `3j - 2i`. The factors
+from `l_V` and `l_W`, in the turn of one state around another and in the crossing of a state with itself, are exactly those of a line with `u` replaced by
+`u l_V l_W` (Lean, `matter_turn`, `matter_self`). Since `u` is free, they add no new datum. For `k` with a common factor with 6 this was not shown.
+
+**What this says about the photon.**
+- `L` gives one power, and all structure of channels comes from `X` with `Y`.
+- With `u = e^h`, the turn of `L` around a state of line charge `c` is `e^(2hc)`: the sum of the charges at first order in `h`, its square at second order.
+  The part of `L` in the crossing of a state with itself is `u^(c²)`, which has the square at first order.
+- **The determinant rule does not follow from a turn of `L`.** The vacuum direction has one `V` and line charge 3, so `L` goes around it by `l_V u^6`, which is not 1. No power
+  of `L` is neutral on it. The photon `det(h, x)` also uses the weight inside `V`, which `L` cannot see. It is a direction in the transcription, not an object that goes around.
 
 ## States of one object
 
