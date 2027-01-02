@@ -29,7 +29,7 @@ The rules were committed in dc98084b9d.
 (The independent checker corrected E1; a first version said that it holds.)
 
 The gear is the 1/d turn of d strands of degree d, and the second gear is the set of channels on which that turn has a nonzero trace. There are exactly d of them, and the values of the full turn on them differ by q^(2d) from one to the next.
-Nothing moves a state from one channel to the next: the braid commutes with its full turn and keeps every channel.
+Nothing moves a state from one channel to the next: the braid commutes with its full turn and keeps every channel. (Ticks of the clock do lead from one value to the next, for one object: `2027-01-02-nine-as-ticks-of-the-clock.md`.)
 So [d] and [d]_(q^d) both come from the values of one braid, without a new number. For colour, d = 3, this gives [3][3]_(q^3) = [9], up to a power of q that depends on the normalisation.
 What the axioms do not say is that the three channels are the three generations.
 
