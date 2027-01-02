@@ -1,6 +1,15 @@
 The Borromean observable takes the word $\beta_{\mathrm{Bor}}$ as input. The results
 below fix it.
 
+**It builds the others.** By [the generation proposition](#prop:neutral-braids-from-borromean), every pure three-braid
+with zero pairwise linking is a product of conjugates of $\beta_{\mathrm{Bor}}$ and its inverse by pure braids.
+No other class has this property. Modulo its centre the group of pure three-braids is free on
+$\sigma_0^2$ and $\sigma_1^2$ \cite{kassel2008}, and by a theorem of Magnus two elements of a free group with the
+same normal closure are conjugate up to inversion \cite{bogopolski-sviridov2008}. The half twist $\sigma_0\sigma_1\sigma_0$ conjugates
+$\beta_{\mathrm{Bor}}$ to its inverse, so up to conjugacy in $B_3$ the choice is unique. This criterion
+uses neither length nor energy. It does assume that the word is pure, has zero pairwise linking,
+and generates all such words.
+
 **It costs least.** Zero pairwise linking forces writhe $0$. At writhe $0$ the :refterm[crossing energy]{#meqou-standard-model:crossing-energy} of a word is
 its length times $(q - q^{-1})/2$, so for $q > 1$ minimising the crossing energy is
 minimising length. By [the minimality theorem](#thm:borromean-word-minimal), the

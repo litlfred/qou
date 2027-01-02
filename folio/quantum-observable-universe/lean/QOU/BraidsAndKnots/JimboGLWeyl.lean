@@ -70,7 +70,9 @@ theorem qtr_jimbo_blockIdempotent (q : K) (hq : q ≠ 0) (hq2 : GenericParameter
     · subst h; simp
     · simp [Function.update_of_ne h]
   · have hL : levelBracket d (q ^ 2) ≠ 0 :=
-      levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)
+      levelBracket_ne_zero_of_gen
+        (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2))
+        (NeZero.ne d)
     have htr := jimboTrace_eq_wenzl (d := d) q hq hq2 m E
     rw [jimboTrace_apply, wtraceW_apply] at htr
     rw [← Equiv.sum_comp (partitionShapeEquiv (m + 1))
@@ -89,7 +91,7 @@ theorem qtr_jimbo_blockIdempotent (q : K) (hq : q ≠ 0) (hq2 : GenericParameter
     rw [h1, Function.update_self] at htr
     erw [Matrix.trace_single_eq_same] at htr
     rw [mul_one] at htr
-    rw [wenzlWeight, partitionShape_card_succ] at htr
+    rw [wenzlWeight, Ring.inverse_eq_inv', ← div_eq_mul_inv, partitionShape_card_succ] at htr
     have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
     rw [div_eq_inv_mul] at htr
     exact mul_left_cancel₀ (inv_ne_zero hp) htr
@@ -200,7 +202,9 @@ theorem markov_tr_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootO
       = QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam)
           / levelBracket d (q ^ 2) ^ (m + 1) := by
   have hL : levelBracket d (q ^ 2) ≠ 0 :=
-    levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)
+    levelBracket_ne_zero_of_gen
+      (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2))
+      (NeZero.ne d)
   rw [HeckeCoset.markovTrace_unique T (jimboMarkov q hq hL) m, jimboMarkov]
   show jimboTrace d q hq m _ = _
   rw [jimboTrace_apply, qtr_jimbo_blockE, inv_mul_eq_div]

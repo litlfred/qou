@@ -197,12 +197,17 @@ theorem ocneanuCell_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r
     linear_combination (-a*b*iL*ia*iy + a*iL*iz*q*v - b*iL*iz*q*v) * hlev
       + (-L*a*b*iL*ia*iy*q^2 + L*a*b*iL*ia*iy - a*b*iL*ia*iy + a*iL*iy - a*iz*q^2 + a*iz) * ev + (-a*iz*q^3*v + a*iz*q*v) * eL + (-L*b*iL*iz*q^3*v + L*b*iL*iz*q*v + a*iL*iy*q*v + a*iL*iz*q*v - b*iL*iz*q*v) * ea + (-L*a*b*iL*ia*iy*q^3*v + L*a*b*iL*ia*iy*q*v + a^2*iL*ia*iy*q*v - a*b*iL*ia*iy*q*v) * ez + (-L*a*b*iL*ia*iz*q^3*v + L*a*b*iL*ia*iz*q*v + a^2*iL*ia*iz*q*v - a*b*iL*ia*iz*q*v) * ey
 
+private theorem isUnit_gen_of_hgen {Q : K} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) :
+    ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n) := fun n hn =>
+  isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun heq => hgen n (by omega) (by simpa [zpow_natCast] using heq.symm))
+
 /-- **The bridge, off convention D.** At `z = z_r` the Ocneanu weight is the level-`r` Wenzl
 weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanuWeight`. -/
 theorem ocneanuWeight_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0)
     (mu : YoungDiagram) :
     ocneanuWeight q (wenzlZ q r) mu = wenzlWeight r (q ^ 2) mu := by
-  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, Ring.inverse_eq_inv',
+    ← div_eq_mul_inv,
     schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]), nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
@@ -216,8 +221,11 @@ theorem eq_zero_of_eval_wenzlZ {q : K} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (P : Polynomial K)
     (h : ∀ r : ℕ, r ≠ 0 → P.eval (wenzlZ q r) = 0) : P = 0 := by
   have hinj : Function.Injective (fun r : ℕ => wenzlZ q (r + 1)) := fun a b hab => by
-    have := level_unique_of_wenzlMarkovParam_eq hq0 hgen (Nat.succ_ne_zero a)
-      (Nat.succ_ne_zero b) hab
+    have hab' : (q ^ 2) ^ (a + 1) * Ring.inverse (q * levelBracket (a + 1) (q ^ 2))
+        = (q ^ 2) ^ (b + 1) * Ring.inverse (q * levelBracket (b + 1) (q ^ 2)) := by
+      simpa only [wenzlZ, Ring.inverse_eq_inv', div_eq_mul_inv] using hab
+    have := level_unique_of_wenzlMarkovParam_eq (isUnit_iff_ne_zero.mpr hq0)
+      (isUnit_gen_of_hgen hgen) (Nat.succ_ne_zero a) (Nat.succ_ne_zero b) hab'
     omega
   exact Polynomial.eq_zero_of_infinite_isRoot P
     (Set.infinite_of_injective_forall_mem hinj (fun r => h (r + 1) (Nat.succ_ne_zero r)))
@@ -232,10 +240,12 @@ theorem sum_dim_ocneanuWeight_eq_one {q : K} (hq0 : q ≠ 0)
   set P : Polynomial K := (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
       C (QOU.Mathlib.numStandardYoungTableaux ν.1 : K) * wPoly q ν.1) - 1 with hPdef
   have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
-    have hB := levelBracket_ne_zero_of_gen hgen hr
+    have hgu := isUnit_gen_of_hgen hgen
+    have hBu := isUnit_levelBracket_of_gen hgu hr
+    have hB : levelBracket r (q ^ 2) ≠ 0 := hBu.ne_zero
     simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
       wPoly_eval, Polynomial.eval_one, ocneanuWeight_wenzlZ q hq0 hB]
-    rw [sum_dim_wenzlWeight_eq_one (q ^ 2) (pow_ne_zero 2 hq0) hgen hB (ne_one_of_gen hgen) n,
+    rw [sum_dim_wenzlWeight_eq_one (q ^ 2) (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 hq0)) hgu hBu n,
       sub_self]
   have h := congrArg (Polynomial.eval z) hP
   simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
@@ -250,10 +260,12 @@ theorem sum_addable_ocneanuWeight {q : K} (hq0 : q ≠ 0)
   set P : Polynomial K := (∑ s : {s : ℕ × ℕ // IsAddableCell ν s},
       wPoly q (addCellOrSelf ν s.1)) - wPoly q ν with hPdef
   have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
-    have hB := levelBracket_ne_zero_of_gen hgen hr
+    have hgu := isUnit_gen_of_hgen hgen
+    have hBu := isUnit_levelBracket_of_gen hgu hr
+    have hB : levelBracket r (q ^ 2) ≠ 0 := hBu.ne_zero
     simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, wPoly_eval,
       ocneanuWeight_wenzlZ q hq0 hB]
-    rw [sum_addable_wenzlWeight_all (q ^ 2) (pow_ne_zero 2 hq0) hgen hB (ne_one_of_gen hgen) ν,
+    rw [sum_addable_wenzlWeight_all (q ^ 2) (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 hq0)) hgu hBu ν,
       sub_self]
   have h := congrArg (Polynomial.eval z) hP
   simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, wPoly_eval,
@@ -272,10 +284,12 @@ theorem ocneanuWeight_markov_corner {q : K} (hq0 : q ≠ 0)
   set P : Polynomial K := (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, wPoly q (addCell ν s.1 s.2)
       * C (Seminormal.seminormalParam q (axialDistance c s.1))) - X * wPoly q ν with hPdef
   have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
-    have hB := levelBracket_ne_zero_of_gen hgen hr
+    have hgu := isUnit_gen_of_hgen hgen
+    have hB := levelBracket_ne_zero_of_gen hgu hr
     simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
       Polynomial.eval_X, wPoly_eval, ocneanuWeight_wenzlZ q hq0 hB]
-    rw [wenzlWeight_markov_corner q hq0 hgen hr ν hc, wenzlZ, sub_self]
+    rw [wenzlWeight_markov_corner q (isUnit_iff_ne_zero.mpr hq0) hgu hr ν hc, wenzlZ,
+      Ring.inverse_eq_inv', ← div_eq_mul_inv, sub_self]
   have h := congrArg (Polynomial.eval z) hP
   simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
     Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
@@ -300,10 +314,14 @@ private theorem markov_ocneanuWeight_entries (q : K) (hq0 : q ≠ 0) (hq2 : Gene
       - X * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
           wPoly q ν.1 * C ((seminormalRep q hq0 hq2 m ν.2 y).trace) with hPdef
   have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
-    have hB := levelBracket_ne_zero_of_gen hgen hr
+    have hgu := isUnit_gen_of_hgen hgen
+    have hB := levelBracket_ne_zero_of_gen hgu hr
+    have hgu' := (GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2
     simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
       Polynomial.eval_X, wPoly_eval, ocneanuWeight_wenzlZ q hq0 hB]
-    rw [markov_wenzlWeight q hq0 hq2 hgen hr y, wenzlZ, sub_self]
+    have hm := markov_wenzlWeight q q⁻¹ (mul_inv_cancel₀ hq0) hgu' hr y
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hm
+    exact sub_eq_zero.mpr hm
   have h := congrArg (Polynomial.eval z) hP
   simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
     Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h

@@ -2,46 +2,40 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:stokes-dt-bps-bridge",
-  title:
-    "Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)",
-  lean: {
-    ref: "qou:QOU.QBeta.StokesDTBPSBridge",
-    validation: "leanok",
-  },
+  title: "The Stokes matrix of a hyperbolic knot is, up to invertible factors, the matrix of its rotated 3D indices",
   computation: {
     engine: "python",
     script: "computations/probes/aomega_bps_sector_nondegeneracy.py",
     witness: "computations/probes/aomega-bps-sector-nondegeneracy.witness.json",
     status: "verified",
   },
-  uses: ["rem:im-q-physical-role"],
+  uses: [
+    "meqou-geometry-and-mass:prop:figure-eight-index-stokes-entry",
+    "meqou-geometry-and-mass:prop:fivetwo-constants-from-index",
+    "meqou-geometry-and-mass:prop:triangulation-states-euler",
+  ],
   cites: [
-    "garoufalidis-kashaev2017",
-    "bridgeland2016",
     "garoufalidis-gu-marino2023peacock",
+    "dimofte-gaiotto-gukov2014",
+    "garoufalidis-hodgson-rubinstein-segerman2015",
+    "beem-dimofte-pasquetti2014",
+    "fantini-wheeler2024",
     "gukov-pei-putrov-vafa2017",
-    "dimofte-gaiotto-gukov2013",
-    "dimofte-gaiotto2011",
-    "murakami-y2022",
     "gukov-stosic2012",
     "kucharski-reineke-stosic-sulkowski2017",
     "singh-physrevd108106023",
-    "garoufalidis-kashaev2015",
-    "garoufalidis-zagier2023",
-    "mario2023",
   ],
   tags: [
     "tier:famous",
     "stokes-constant",
+    "3d-index",
     "donaldson-thomas",
     "bps-states",
     "3d-3d-correspondence",
-    "a-omega",
-    "conditional-adoption",
-    "axiom-class",
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "**Restated.** The page was Conjecture 3(d) of GGM with a GPPV reading; neither side was defined. It is now their Conjecture 4, which names both sides (owner card tap 2027-01-02 16:57:35Z, \"Yes, and keep shells open\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMTELzqGBvJNypVAHimUfHuz; docs/audits/2027-01-02-definitions-for-shells-and-stokes.md). The attached computation concerns only the count of five quiver nodes in the last paragraph, not the conjecture. No Lean: the Stokes matrix of a general knot has no formal definition here. The class StokesDTBPSBridge, the theorem thm:aomega-fourone-dt-count and the old text are in fsh-guts/retired-blocks/stokes-bridge-2027-01-02/. The notes below describe the old statement. No number changed." },
     { kind: "status", date: "2027-01-02", body: "The page now says that the dimension is a graded one (an Euler characteristic) and what is not defined. Lean: QOU.QBeta.StokesBridgeSign (not_dimension, eulerCharacteristic, bridge_of_any: the class StokesDTBPSBridge has an instance for every assignment of integers). (owner card tap 2027-01-02 15:48:21Z, \"Yes, all four and the pull request\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM5aHWVJ8GyTSqefnXKmRzDP; verdicts in docs/audits/2027-01-02-six-open-archimedean-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/open-mass-conjectures-2027-01-02/." },
     {
       kind: "note",

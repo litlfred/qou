@@ -190,7 +190,7 @@ theorem ocneanuTrace_faithful_off_finite (q : K) (hq0 : q ≠ 0)
   classical
   set P : Polynomial K := ∏ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
     ocneanuNumPoly q ν.1 with hPdef
-  have hq21 : (q : K) ^ 2 ≠ 1 := ne_one_of_gen hgen
+  have hq21 : (q : K) ^ 2 ≠ 1 := by simpa [zpow_one] using hgen 1 one_ne_zero
   have hP : P ≠ 0 := by
     rw [hPdef, Finset.prod_ne_zero_iff]
     exact fun ν _ => ocneanuNumPoly_ne_zero hq0 hq21 ν.1
@@ -277,7 +277,7 @@ theorem ocneanuTrace_faithful_iff_params (q : K) (hq0 : q ≠ 0)
           q * (q ^ (2 * m) - 1) * z ≠ q ^ (2 * m) * (q ^ 2 - 1) ∧
           q * (q ^ (2 * m) - 1) * z ≠ -(q ^ 2 - 1) := by
   rw [ocneanuTrace_faithful_iff q hq0 hq2 hgen z n]
-  have hq21 : (q : K) ^ 2 ≠ 1 := ne_one_of_gen hgen
+  have hq21 : (q : K) ^ 2 ≠ 1 := by simpa [zpow_one] using hgen 1 one_ne_zero
   have key : ∀ ν : YoungDiagram, ocneanuWeight q z ν ≠ 0 ↔
       ∏ c ∈ ν.cells, cellFactor q z c.1 c.2 ≠ 0 := fun ν => by
     rw [ocneanuWeight_ne_zero_iff hgen, ocneanuNumPoly_eval]; rfl

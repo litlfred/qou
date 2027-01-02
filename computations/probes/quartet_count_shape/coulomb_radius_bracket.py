@@ -1,8 +1,14 @@
 """Coulomb radius endpoint bracket of PREREGISTRATION-coulomb-radius.md (mpmath 50 digits)."""
 import json, os
-from statistics import median
 import mpmath as mp
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
 def main():
     with mp.workdps(50):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -19,8 +25,8 @@ def main():
                 if not (lo <= A <= hi) or nq == 0: continue
                 e, f, t, h, C, sh, B = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
                 R = B - (e / 2 + f + t + h - C + sh)
-                P.append(float(R / nq)); F.append(float((R + C * k) / nq))
-            out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P_median": median(P), "F_median": median(F)}
+                P.append(R / nq); F.append((R + C * k) / nq)
+            out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P_median": _median(P), "F_median": _median(F)}
         Pm = [b["P_median"] for b in out["bands"].values()]; Fm = [b["F_median"] for b in out["bands"].values()]
         out["pred1_F_rises"] = out["bands"]["151-300"]["F_median"] > out["bands"]["41-60"]["F_median"]
         out["pred2_flat_level_admitted"] = max(Pm) <= min(Fm)
@@ -34,7 +40,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+        atomic_write_json(os.path.join(H, "coulomb-radius-bracket.witness.json"), _str_f64(out), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)
         print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 

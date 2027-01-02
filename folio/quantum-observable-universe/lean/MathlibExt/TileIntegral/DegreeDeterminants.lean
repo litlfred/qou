@@ -55,7 +55,7 @@ theorem TriP.generic {k : ℕ} {b r t μ κ : ℕ → R} (h : TriP k b r t μ κ
   W i j hij hj := by
     have := h.2.1 j hj i hij
     rw [tri, tri, hb i (by omega), ht j hj.le, hμ i (by omega), hκ j hj.le, ht _ hj, hκ _ hj, hr _ hj, hr _ hj.le]; simpa using this
-  Z i j hij hj := by
+  Z i j hij _ hj := by
     have := h.2.2 j hj i hij
     rw [tri, tri, hb i (by omega), ht j hj, hμ i (by omega), hκ j hj, hb (i + 1) (by omega), hμ (i + 1) (by omega), hr _ (by omega), hr _ (by omega)]
     simpa using this
@@ -143,7 +143,7 @@ def map : Colouring k c S where
   x e := mapDual φ (C.x e)
   v y := φ ∘ C.v y
   u y := φ ∘ C.u y
-  det r := by rw [← lead_ofEnd, ofEnd_map, lead_map, lead_ofEnd, C.det, map_one]
+  det r := by rw [← lead_ofEnd, ofEnd_map, lead_map, lead_ofEnd]; exact (C.det r).map φ
   bot y := by rw [C.bot, mapEnd_transv]
   top y := by rw [C.top, mapEnd_transv]
   z₁ y := Units.map (φ : R →* S) (C.z₁ y)
@@ -197,10 +197,10 @@ theorem Dets.general {C : Colouring k c R} (h : C.Dets fun x => IsUnit (φ x)) :
       br := fun y a ha => by rw [hc _ a ha]; exact (h2 y a ha).2.1
       lt := fun y a ha => by rw [hc _ a ha]; exact (h2 y a ha).2.2.1
       tr := fun y a ha => by rw [hc _ a ha]; exact (h2 y a ha).2.2.2.1
-      p := fun y a ha => by
+      p := fun y a ha _ => by
         rw [at_gb, at_map]
         exact (comp_add_smul φ _ _ _).symm ▸ hv _ a ha _ (h2 y a ha).2.2.2.2.1
-      q := fun y a ha => by
+      q := fun y a ha _ => by
         rw [at_gt, at_map]
         exact (comp_add_smul φ _ _ _).symm ▸ hv _ a ha _ (h2 y a ha).2.2.2.2.2
       pos := fun y hs => (h3 y hs).generic φ (tv _) (tv _) (tv _) (hμ y) (hκ y)

@@ -220,6 +220,10 @@ noncomputable def markovTraceOfWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericPara
 
 /-! ## The level-`r` instance, and uniqueness at every level -/
 
+private theorem isUnit_gen_of_hgen {Q : K} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) :
+    ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n) := fun n hn =>
+  (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (n : ℤ) (by exact_mod_cast hn.ne')))).isUnit
+
 /-- **The level-`r` Markov trace.**
 
 `w = wenzlWeight r (q²)` at `z_r = Q^r / (q · [r]_Q)`, `Q = q²`.  The three weight inputs are
@@ -230,11 +234,14 @@ noncomputable def wenzlMarkovTrace (q : K) (hq0 : q ≠ 0) (hq2 : GenericParamet
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) {r : ℕ} (hr : r ≠ 0) :
     HeckeCoset.MarkovTraceFamily K q q⁻¹ ((q ^ 2) ^ r / (q * levelBracket r (q ^ 2))) :=
   markovTraceOfWeight q hq0 hq2 (wenzlWeight r (q ^ 2)) _
-    (fun n => sum_dim_wenzlWeight_eq_one (q ^ 2) (pow_ne_zero 2 hq0) hgen
-      (levelBracket_ne_zero_of_gen hgen hr) (ne_one_of_gen hgen) n)
-    (fun ν => sum_addable_wenzlWeight_all (q ^ 2) (pow_ne_zero 2 hq0) hgen
-      (levelBracket_ne_zero_of_gen hgen hr) (ne_one_of_gen hgen) ν)
-    (fun _ y => markov_wenzlWeight q hq0 hq2 hgen hr y)
+    (fun n => sum_dim_wenzlWeight_eq_one (q ^ 2) (pow_ne_zero 2 hq0).isUnit
+      (isUnit_gen_of_hgen hgen) (isUnit_levelBracket_of_gen (isUnit_gen_of_hgen hgen) hr) n)
+    (fun ν => sum_addable_wenzlWeight_all (q ^ 2) (pow_ne_zero 2 hq0).isUnit
+      (isUnit_gen_of_hgen hgen) (isUnit_levelBracket_of_gen (isUnit_gen_of_hgen hgen) hr) ν)
+    (fun _ y => by
+      have h := markov_wenzlWeight q q⁻¹ (mul_inv_cancel₀ hq0)
+        (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) hr y
+      simpa only [seminormalRep, Ring.inverse_eq_inv', div_eq_mul_inv] using h)
 
 theorem wenzlMarkovTrace_tr (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) {r : ℕ} (hr : r ≠ 0) :
@@ -264,7 +271,8 @@ theorem wenzlMarkovTrace_two_tr (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.
     wtraceW q hq0 hq2 (wenzlWeight 2 (q ^ 2)) n x = wtrace q hq0 hq2 n x := by
   rw [wtraceW_apply, wtrace_apply]
   exact Finset.sum_congr rfl fun ν _ =>
-    by rw [wenzlWeight_two_eq_ocneanuWeight q hq0 hq21]
+    by rw [wenzlWeight_two_eq_ocneanuWeight q hq0.isUnit hq21.isUnit, Ring.inverse_eq_inv',
+      ← div_eq_mul_inv]
 
 end SeminormalRep
 
@@ -289,7 +297,8 @@ theorem level_unique_of_wenzlMarkovTrace_eq (q : K) (hq0 : q ≠ 0) (hq2 : Gener
   have hps := (SeminormalRep.wenzlMarkovTrace q hq0 hq2 hgen hs).param_eq
   rw [SeminormalRep.wenzlMarkovTrace_tr q hq0 hq2 hgen hr] at hpr
   rw [SeminormalRep.wenzlMarkovTrace_tr q hq0 hq2 hgen hs] at hps
-  exact level_unique_of_wenzlMarkovParam_eq hq0 hgen hr hs (by rw [← hpr, ← hps]; exact h)
+  exact level_unique_of_wenzlMarkovParam_eq hq0.isUnit (SeminormalRep.isUnit_gen_of_hgen hgen) hr hs
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using (hpr.symm.trans (h.trans hps)))
 
 /-! ## The genericity hypothesis follows from `NotRootOfUnity` -/
 

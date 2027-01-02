@@ -12,18 +12,17 @@
   ],
   "label": "prop:bring-equivariant-braid-labellings",
   "kind": "proposition",
-  "title": "Ten and thirty strands for Bring's surface, from three facts about braids",
+  "title": "Ten and thirty strands for Bring's surface, from one fact about braids",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-surface",
     "papers/meqou-foundations/blocks/def-braid-group",
+    "papers/meqou-foundations/blocks/prop-braid-group-torsion-centre",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-bring-equivariant-braid-labellings"
   ],
   "cites": [
-    "references/garside1969",
-    "references/dehornoy2015",
     "references/ivanov1992",
     "references/birman-lubotzky-mccarthy1983",
     "references/gonzalez-meneses-wiest2004",
@@ -34,7 +33,7 @@
     "braid-group",
     "equivariance"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ThirtyStrands.ten_and_thirty",
+  "leanRef": "qou:QOU.BringsSurface.ThirtyStrands.braid_labellings",
   "text": "bring-equivariant-braid-labellings.md",
   "provenance": "authored"
 }

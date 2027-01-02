@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-lowest-filling-unique-at-closures",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lowest-filling-unique-at-closures",
+  "kind": "proposition",
+  "title": "The lowest filling is unique exactly when the shells are full",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-lowest-shell-filling",
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-lowest-filling-unique-at-closures"
+  ],
+  "cites": [
+    "references/bialynicki1973"
+  ],
+  "tags": [
+    "shell-closure",
+    "magic-numbers",
+    "BB-stratification"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LowestFilling.lowest_filling",
+  "text": "lowest-filling-unique-at-closures.md",
+  "provenance": "authored"
+}
