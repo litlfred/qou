@@ -1,15 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:terms-2-6-higher-operations",
+export default remark({
+  label: "rem:terms-2-6-higher-operations",
+  renamedFrom: ["conj:terms-2-6-higher-operations"],
   title:
-    "Terms 2 and 6: infinite Wedderburn / Habiro-cyclotomic sum and GB root-of-unity residue sum",
+    "Reading: Terms 2 and 6 as an infinite Wedderburn / Habiro-cyclotomic sum and a GB root-of-unity residue sum",
   lean: {
     ref: "qou:QOU.BraidKnot.Terms26HigherOperations",
     validation: "not_checked",
   },
   uses: ["meqou-foundations:prop:hecke-h3-cocenter-length-filtration"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to remark under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu). The statement proposes readings of Terms 2 and 6 and writes Term 6 formally, so it is a reading. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     {
       kind: "note",
       date: "2026-11-28",

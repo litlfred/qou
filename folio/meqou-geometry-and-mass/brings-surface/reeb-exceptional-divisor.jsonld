@@ -18,8 +18,7 @@
     "papers/meqou-foundations/blocks/def-categorical-time",
     "papers/meqou-foundations/blocks/ex-q-reeb-flow",
     "papers/meqou-geometry-and-mass/blocks/rem-brings-smoothness",
-    "papers/meqou-foundations/blocks/rem-heisenberg-commutator",
-    "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor"
+    "papers/meqou-foundations/blocks/rem-heisenberg-commutator"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-exceptional-divisor",
   "text": "reeb-exceptional-divisor.md",

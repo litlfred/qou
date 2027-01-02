@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "b32a1e9a80aa9544255a9e702483fc2c33025ab0",
         "notes": "Hypotheses over a commutative ring and all seven parts match the Lean; the field reading is correct. Reviewer wording for e_lambda and for the parts that need no condition applied."
+      },
+      {
+        "field_hash": {
+          "md": "ac7c07ad1e36",
+          "ts": "7d9150bfa356"
+        },
+        "result": "pass",
+        "evidence": "Agreement. Lean `QOU.BringsSurface.JointGaloisBraidCells.joint_galois_braid_cells` states parts 1 to 7 in the page's order under the page's hypotheses: nonzero commutative ring, involution tau with tau(q) = q^{-1}, q - q^{-1} not a zero divisor, the sums 1 + q^2 + ... + q^{2(k-1)} units for 1 <= k <= n+1. The cell e_lambda H appears as the x with e x e = x, the same set because e is central. The narrative proof follows the Lean route: bar as a ring homomorphism for 1, 2 and 6; centrality for 7; cancelling q - q^{-1} on a free module for 3 and 4; scalar matrices and the count of standard tableaux for 4 and 5. Parts 1, 2, 6 and 7 are also separate lemmas without the two extra conditions, as the page says. Compiled with the repair of main (#22667) merged in; standard axioms only.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T23:57:40.000Z",
+        "reviewed_sha": "2c818d8b91ea65fb69cfe4a312b395a79903e0fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

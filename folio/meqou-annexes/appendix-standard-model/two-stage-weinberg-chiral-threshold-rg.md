@@ -4,7 +4,7 @@ Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#meqou-
 $$
 8\,\mathcal{N}_W - 3\,\mathcal{D}_W = -15\Bigl((b_{1,\mathrm{UV}} - b_{2,\mathrm{UV}}) L_{\mathrm{UV}} + (b_{1,\mathrm{IR}} - b_{2,\mathrm{IR}}) L_{\mathrm{IR}}\Bigr),
 $$
-cancelling $u_U$ identically over $R$ and superseding the single-projector form of [the categorical Weinberg-angle conjecture](#meqou-standard-model:conj:weinberg-angle-categorical).
+cancelling $u_U$ identically over $R$ and superseding the single-projector form of [the categorical Weinberg-angle reading](#meqou-standard-model:rem:weinberg-angle-categorical).
 2. *Left--Right braided parity hypercharge embedding and thirty-fold cleared beta polynomials.* Under the $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L}$ hypercharge embedding \cite{pati-salam1974,senjanovic-mohapatra1975,mohapatra-senjanovic1980} with $q \leftrightarrow q^{-1}$ bar-parity ($B_{2R} = B_{2L}$), define for any $N_g, N_H, N_\Phi, N_\chi, N_\Delta \in R$ the integer-coefficient polynomials
 $$
 \begin{aligned}

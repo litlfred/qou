@@ -18,7 +18,7 @@ export default proposition({
     ],
   },
   uses: [
-    "prop:torus-embeddable-complete",
+    "prop:torus-knot-generators",
     "prop:genus-maximal-descent",
   ],
   cites: [

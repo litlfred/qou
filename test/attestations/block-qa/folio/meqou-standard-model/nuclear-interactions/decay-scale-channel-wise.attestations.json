@@ -28,6 +28,22 @@
       {
         "field_hash": {
           "md": "f620c8abe6a3",
+          "ts": "0978f04976eb",
+          "lean": "bc5b32078cbf",
+          "lean_statement": "705b86bda822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3b1e5f247464adfe6c2ab4626d9733562cb35706",
+        "evidence": "Hotfix: repointed dead label links (meqou-geometry-and-mass:def:mass-identity, prop:alpha-cluster-dumbbell-and-halo-geometry); mathematical statement unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f620c8abe6a3",
           "ts": "0978f04976eb"
         },
         "result": "pass",

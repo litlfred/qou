@@ -10,6 +10,5 @@ export default remark({
     "meqou-foundations:ex:q-reeb-flow",
     "rem:brings-smoothness",
     "meqou-foundations:rem:heisenberg-commutator",
-    "meqou-foundations:conj:vertex-is-exceptional-divisor",
   ],
 });

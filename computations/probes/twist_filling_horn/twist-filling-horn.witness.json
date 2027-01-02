@@ -454,7 +454,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor",
  "engine": "python",
- "computedAt": "2026-12-22T16:41:44.639448+00:00",
- "scriptHash": "f49085ee7f65",
- "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf"
+ "computedAt": "2027-01-01T23:58:38.442252+00:00",
+ "scriptHash": "69cd3fba77bd",
+ "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
 }

@@ -67,11 +67,11 @@
    "AME": "12.7196315398480836398575146920779431063908100374805658739218"
   }
  },
- "scriptHash": "93401cc7d9b8",
- "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
- "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+ "scriptHash": "ab68c44faaae",
+ "scriptCommitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
+ "commitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
  "engine": "mpmath",
- "computedAt": "2026-12-16T02:08:22.613671+00:00",
+ "computedAt": "2027-01-01T23:14:00.773241+00:00",
  "durationMs": 0,
  "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "proton",

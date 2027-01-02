@@ -106,7 +106,11 @@ from __future__ import annotations
 
 import itertools
 import json
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 import os
 import sys
 from pathlib import Path
@@ -311,7 +315,7 @@ def analyse(word):
     rec["brunnian"] = all(v == 0 for v in lk.values())
     indet = 0
     for v in lk.values():
-        indet = math.gcd(indet, abs(v))
+        indet = _gcd(indet, abs(v))
     rec["mu_bar_indeterminacy"] = indet
     val, trio, welldef = mu_bar_cyclic(ws, indet)
     rec["mu_bar_123"] = val

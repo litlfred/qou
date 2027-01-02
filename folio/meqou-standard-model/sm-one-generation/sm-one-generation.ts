@@ -44,6 +44,18 @@ export default chapter({
       ],
     }),
     section({
+      title: "The neutrino",
+      label: "sec:sm-og-neutrino",
+      blocks: [
+        "sm-neutrino",
+        "sm-neutrino-self-dual",
+        "sm-neutrino-self-dual-proof",
+        "sm-no-hidden-label",
+        "sm-no-hidden-label-proof",
+        "sm-neutrino-scope",
+      ],
+    }),
+    section({
       title: "In this paper",
       label: "sec:sm-og-this-paper",
       blocks: ["sm-og-this-paper"],

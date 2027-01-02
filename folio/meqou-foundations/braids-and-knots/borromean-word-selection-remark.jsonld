@@ -15,6 +15,8 @@
   "title": "Selection criteria for the Borromean braid word",
   "uses": [
     "papers/meqou-foundations/blocks/thm-borromean-word-minimal",
+    "papers/meqou-foundations/blocks/thm-borromean-core-least-action",
+    "papers/meqou-standard-model/blocks/thm-photon-vertex-least-action",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-borromean-character-fibre",

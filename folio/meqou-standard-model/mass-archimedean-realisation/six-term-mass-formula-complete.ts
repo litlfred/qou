@@ -10,7 +10,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
-    "conj:terms-2-6-higher-operations",
+    "rem:terms-2-6-higher-operations",
     "meqou-geometry-and-mass:prop:chirality-writhe-ribbon-derivation",
   ],
   computation: {

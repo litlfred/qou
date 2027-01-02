@@ -2,24 +2,9 @@
  "$comment": "Ratchet baseline for scripts/saddle-exactness-audit.py --check (milestone qou-sdx0). Per scope, files with non-exact saddle-location markers and their hit counts. Drains only; never add a file here to make the gate pass.",
  "compute": {
   "computations/borromean_kashaev_positive_sum_probe.py": 6,
-  "computations/citation_anchored_literal_validator.py": 1,
-  "computations/probes/canonical_ordering_dof_probe.py": 3,
-  "computations/probes/collision_open_issues_canonical_rho_gamow_probe.py": 1,
-  "computations/probes/fivetwo_saddle_values.py": 1,
-  "computations/probes/kashaev_argmax_probe.py": 9,
-  "computations/probes/kashaev_log_asymptotic_probe.py": 9,
   "computations/probes/koide_topological_protection_whitehead_probe.py": 1,
-  "computations/probes/qbeta_5two_route36_vside_nonvacuity_probe.py": 12,
-  "computations/probes/qbeta_5two_route38_hej_pair_wrap_probe.py": 2,
-  "computations/probes/qbeta_5two_route40_distribution_factors_probe.py": 1,
   "computations/probes/qbeta_5two_v3_from_borel_poles_probe.py": 1,
-  "computations/probes/qbeta_phib_saddle_fluctuation_complex_meridian_probe.py": 2,
-  "computations/qbeta/qbeta_c3_phib_quantum_saddle_probe.py": 1,
-  "computations/qbeta/qbeta_c3_phib_saddle_state_integral_probe.py": 2,
-  "computations/qbeta/qbeta_dladder_ecalle_phib_resummation.py": 1,
-  "computations/qbeta/qbeta_phib_2loop_deformed_gluing_and_f1_feed.py": 1,
-  "computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py": 1,
-  "computations/qbeta/qbeta_sp2_diagonal_crossing_probe.py": 1
+  "computations/qbeta/qbeta_dladder_ecalle_phib_resummation.py": 1
  },
  "lean": {
   "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HabiroAdicCutAndHahnTransseriesError.lean": 1,

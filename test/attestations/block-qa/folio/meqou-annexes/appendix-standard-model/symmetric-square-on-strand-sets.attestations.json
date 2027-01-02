@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/symmetric-square-on-strand-sets",
+    "path": "folio/meqou-annexes/appendix-standard-model/symmetric-square-on-strand-sets"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a45e49d31dbb",
+          "ts": "47aaead9ed6e",
+          "lean": "937c091eb379",
+          "lean_statement": "38e15b38e5e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b4377886b859837b7362fcf8e3807b6f73cdbf0",
+        "evidence": "Independent reviewer compared statement, narrative proof and Lean item by item: items 1-4 agree; charge 1 - n(s) - n(t) for bilinear forms in both; same argument in each step (square has charge 2, then y wedge x* applied to a zero).",
+        "notes": "Lean fixes only the charge part of the action and is more general; non-vacuity shown for operators. The identification with the 54 is prose."
+      },
+      {
+        "field_hash": {
+          "md": "a45e49d31dbb",
+          "ts": "47aaead9ed6e",
+          "lean": "00fe2990e371",
+          "lean_statement": "33d760c4ae4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "ac3af70fda231533643540853e68d3bed01bcadd",
+        "evidence": "Independent reviewer compared statement, narrative proof and Lean item by item: items 1-4 agree; charge 1 - n(s) - n(t) for bilinear forms in both; same argument in each step (square has charge 2, then y wedge x* applied to a zero).",
+        "notes": "After that review the Lean type Matrix Sets Sets R was replaced by Sets -> Sets -> R, which is its definition; the statements are otherwise unchanged and it compiles with standard axioms. Lean fixes only the charge part of the action. The identification with the 54 is prose."
+      },
+      {
+        "field_hash": {
+          "md": "a45e49d31dbb",
+          "ts": "2c11f2e70ce7",
+          "lean": "d955adc0d5fb",
+          "lean_statement": "33d760c4ae4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9b8da3d05f9ed390122f882c44f0447af136bef",
+        "evidence": "Train 7 salvage of #21376 verified cold on Lean v4.35.0: QOU.StandardModel.SymmetricSquareOnStrandSets compiles EXIT 0 (0 warnings after Lean v4.35 ite_true/ite_eq_right cleanup; 15 decls, Lean.collectAxioms bad=0, only propext/Classical.choice/Quot.sound). Statement items 1-4 (square_eq_zero, eq_zero_of_ne_dual, dual_pair_const, traceless_eq_zero) and trace_acts match the prose over any integral domain of char 0."
+      }
+    ]
+  }
+}

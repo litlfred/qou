@@ -5,12 +5,16 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 **Proposition** ([`prop:skein-crossing-asymmetry`](../../../quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md)).
 
-The `R`-matrix braiding weights positive crossings by `q` and negative
-crossings by `q⁻¹`, so the Skein relation
+In the Skein relation
 
-    q · L₊ − q⁻¹ · L₋ = (q^{1/2} − q^{-1/2}) · L₀
+    L₊ − L₋ = (q − q⁻¹) · L₀,    L₊ = σᵢ,  L₋ = σᵢ⁻¹,
 
-is **asymmetric** between `L₊` and `L₋`.  The physical content the
+the coefficients of `L₊` and `L₋` are `1` and `−1`; the asymmetry comes
+from the `R`-matrix braiding.  On the symmetric channel `σᵢ` acts by its
+eigenvalue `q` and `σᵢ⁻¹` by `q⁻¹`, so a positive crossing carries the
+weight `q` and a negative crossing the weight `q⁻¹`, and the relation,
+read on that channel, says that the two weights differ by the bridge
+`q − q⁻¹`.  The physical content the
 manuscript extracts is the *per-crossing Coulomb correction*
 
     δ_Coulomb = q − ½(q + q⁻¹) = ½(q − q⁻¹),
@@ -19,11 +23,11 @@ which is `> 0` for `q > 1` (repulsion) and vanishes at `q = 1`.  Both
 the correction identity and its positivity are **derived sorry-free**.
 
 The development is over `ℝ` (the correction is a physical real quantity
-and the positivity is archimedean — uses `1 < q`; §7c).  The Skein
-relation is carried as an explicit **hypothesis** (`h_skein`) encoding
-the `R`-matrix eigenvalue structure; the asymmetry/positivity is
-*derived* from it together with `q > 1` — no hypothesis field is the
-conclusion.
+and the positivity is archimedean — uses `1 < q`; §7c).  The
+development takes the two crossing weights `q` and `q⁻¹` (the
+symmetric-channel eigenvalues of `σᵢ` and `σᵢ⁻¹`) as its input and
+carries no hypothesis besides `1 < q`; the asymmetry and the positivity
+are *derived* from that single premise.
 
 NOTE: the content block `prop:skein-crossing-asymmetry` resolves to its
 sibling `knots-particles-confinement/skein-crossing-asymmetry-prop.lean`, which

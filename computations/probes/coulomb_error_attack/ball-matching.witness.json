@@ -451,7 +451,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "ball-radius geometry; reads no q0 anchor",
  "engine": "python",
- "computedAt": "2026-12-20T22:16:48.014254+00:00",
- "scriptHash": "26441f74388c",
- "commitSha": "89e41621c09243b86d9ea3754d24e0433ae4acb1"
+ "computedAt": "2027-01-02T01:05:33.310287+00:00",
+ "scriptHash": "1bbf0a1ac4b0",
+ "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009"
 }

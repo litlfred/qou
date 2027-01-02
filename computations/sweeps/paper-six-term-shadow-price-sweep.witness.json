@@ -8,7 +8,7 @@
     "prop:content-scaling-correspondence",
     "conj:shell-correction-term-seven"
   ],
-  "timestamp": "2026-12-23T07:38:05.831066+00:00",
+  "timestamp": "2027-01-02T01:05:45.477387+00:00",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "tau_lambda_implementation": "Wigner-2 closed form (h/2) for self-conjugate \u03bb; approximate q^{c\u0304} \u2212 q^{\u2212c\u0304} for non-self-conjugate (coarse \u2014 exact via Hoefsmit available in pyhecke)."
@@ -57,7 +57,7 @@
           "contribution": "-0.0385137169942771422558667732354070186369494248419353285691138"
         }
       ],
-      "walltime_sec": 0.0013260841369628906
+      "walltime_sec": 0.0007088184356689453
     },
     "n   (Z=0, N=1)": {
       "Z": 0,
@@ -102,7 +102,7 @@
           "contribution": "-0.0385137169942771422558667732354070186369494248419353285691138"
         }
       ],
-      "walltime_sec": 0.0010700225830078125
+      "walltime_sec": 0.00047588348388671875
     },
     "D   (Z=1, N=1)": {
       "Z": 1,
@@ -124,7 +124,7 @@
           "contribution": "0.0749764744407808885900999363752658344202292331567271804517808"
         }
       ],
-      "walltime_sec": 0.023398160934448242
+      "walltime_sec": 0.002942323684692383
     },
     "T   (Z=1, N=2)": {
       "Z": 1,
@@ -204,7 +204,7 @@
           "contribution": "0.00277349064812576480125200372608614790201636328969680465199062"
         }
       ],
-      "walltime_sec": 0.06472086906433105
+      "walltime_sec": 0.01220703125
     },
     "\u00b3He (Z=2, N=1)": {
       "Z": 2,
@@ -284,7 +284,7 @@
           "contribution": "0.00277349064812576480125200372608614790201636328969680465199062"
         }
       ],
-      "walltime_sec": 0.08110642433166504
+      "walltime_sec": 0.012120723724365234
     },
     "\u2074He (Z=2, N=2)": {
       "Z": 2,
@@ -367,15 +367,15 @@
           "contribution": "-0.00399253728677509658365169506629313388057817537061250169538631"
         }
       ],
-      "walltime_sec": 0.2329244613647461
+      "walltime_sec": 0.04054617881774902
     }
   },
   "scriptFile": "paper_six_term_shadow_price_sweep.py",
-  "scriptHash": "2f3b22e33ff9",
-  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
-  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
+  "scriptHash": "332d2d75e95e",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "python",
-  "computedAt": "2026-12-23T07:38:05.886723+00:00",
+  "computedAt": "2027-01-02T01:05:45.507734+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

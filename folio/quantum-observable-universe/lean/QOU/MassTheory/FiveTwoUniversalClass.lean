@@ -25,8 +25,9 @@ homomorphism `fiveTwo : ℤ⁴ → ExpVec (Fin 3)`: two edges, the meridian and 
 * `point`, `mirror_ordered`: a homomorphism `R → S` and one logarithm of `ε` carry the class to `S`. The
   mirror image is the same class over `R`, with the opposite sign, at the conjugate point.
 
-That the equations are those of `5₂` is a computation with SnapPy (`Manifold('5_2')`) and is not proved
-here.
+The equations come from SnapPy (`Manifold('5_2')`). They have the same solutions, over every commutative ring, as
+the gluing that is proved to be the complement of `5₂` (`exists_solution_iff` in
+`QOU/MassTheory/FiveTwoGluingSolutions.lean`).
 
 -- Ref: [neumann-zagier1985] Neumann, Zagier, Volumes of hyperbolic three-manifolds, Topology 24 (1985) 307-332.
 -- Ref: [neumann2004] Neumann, Extended Bloch group and the Cheeger-Chern-Simons class, Geom. Topol. 8 (2004) 413-474, §4.

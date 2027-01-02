@@ -4,7 +4,13 @@ See PREREGISTRATION.md. Scope (b) no-go for the bulk edge share 1/2; nothing wir
 Criterion (Gauss lemma): write v = N/D with N, D in Z[q], gcd over Q[q] equal to 1 and no common integer content.
 Then v is in R iff content(D) = 1 and the leading coefficient of D is +-1.
 """
-import os, json, math
+import os, json
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import sympy as sp
 
@@ -19,7 +25,7 @@ def normal_form(v):
     # clear rational denominators
     L = sp.ilcm(*[sp.Rational(c).q for c in N.coeffs() + D.coeffs()])
     N, D = (N * L).set_domain("ZZ"), (D * L).set_domain("ZZ")
-    g = math.gcd(int(N.content()), int(D.content()))
+    g = _gcd(int(N.content()), int(D.content()))
     N, D = N.quo_ground(g), D.quo_ground(g)
     if D.LC() < 0:
         N, D = -N, -D

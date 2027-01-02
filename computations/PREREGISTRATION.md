@@ -29,3 +29,4 @@ All pre-registered candidates are evaluated at `workdps = 80` and reported witho
 - **Classes fixed in advance:** C1, m_g = L(σ^{2g}) for one g-independent linear functional L (formal, Lean, no numerics, no value of q); C2, −log of the rank-two Markov trace (listed, not run).
 - **Lean companion (to be written after this entry):** `QOU/StandardModel/N5SingleTraceRuleKoideObstruction.lean`.
 - **Class C2 (2026-12-31):** [`probes/n5_single_trace_rule/PREREGISTRATION-C2.md`](probes/n5_single_trace_rule/PREREGISTRATION-C2.md): logarithm of the parameter-free rank-two Markov trace; proof attempt first (t₃ ≤ t₂³), one 85-digit evaluation only if the proof fails. Lean companion (after this entry): `QOU/StandardModel/N5LogTraceRuleKoideObstruction.lean`.
+- `computations/probes/palindromicity_orbital_type/PREREGISTRATION.md` — word-length histogram of the quotient atom, Z = 1..6 (2027-01-01)

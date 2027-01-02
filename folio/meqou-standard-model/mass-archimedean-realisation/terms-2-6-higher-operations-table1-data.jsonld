@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Excluded cohomological and finite-dimensional candidates for Terms 2 and 6",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-terms-2-6-higher-operations"
+    "papers/meqou-standard-model/blocks/rem-terms-2-6-higher-operations"
   ],
   "tags": [
     "extracted-table"
