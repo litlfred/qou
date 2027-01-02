@@ -2,7 +2,7 @@
 # qou-cjs1
 $schema: bean/1.0.0
 title: 'Conjecture backlog, solitons lot: triage and settle twelve conjectures'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
