@@ -14,7 +14,7 @@ export default definition({
     "def:pauli-ladder-fermi-spacing",
     "def:one-nuclear-density",
     "def:t1-interface-pairing",
-    "conj:three-strand-port-cap",
+    "def:three-strand-port-cap",
     "def:linear-spectral-measure",
   ],
   cites: ["turaev-viro1992", "jones1987", "wigner1937", "danielewicz-lee2009"],
