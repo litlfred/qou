@@ -1547,3 +1547,7 @@ ONE ROW GIVES THE PRODUCT. Formula proposed by W-FSC (owner's relay), checked by
 ## 2027-01-03, about 05:50 UTC by these headings, swarm manager #2
 
 ONE ROW, every n, by session_01EucfRnEmnZw1188mv9C5Em (section 3c of the note, head 8e46f0c484, with the checker, NOT read; the carry uses the passed 9a3c7337ef). Short proof: first n-1 letters all alike q^(n-1)/[n]; all n alike q^n/[n+1]; the share is the DIFFERENCE, 1/(q[n][n+1]): "eight alike and the ninth different". SIX choices instead of seven: gone are the comparison of two rows, the free end, q or 1/q; new are "nine V, sorted and closed by the trace" and the word. The word is one of 2^n, found with the target known. With the neutral letter as the different one the word has eight charged letters and one neutral. No V-respecting closed diagram gives the product without a normalisation. For W: [n+1][n+2]/[2]. Genus four and the strength stay open.
+
+## 2027-01-03, about 05:55 UTC by these headings, swarm manager #2
+
+CHECKER on section 3c (8e46f0c484): the claim is right for every n; not yet a PASS. The side on which the row is closed is still a choice: on the other side the same word has q^(-15)/([9][10]). So "q or 1/q" is not gone, and the count six is to be corrected by the author. The algebra is already share_difference in CircuitShares.lean. PASS at 9a3c7337ef stands for the version being carried.
