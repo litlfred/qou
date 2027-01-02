@@ -67,7 +67,7 @@ logs = [mp.log(abs(v)) for v in basis_vals]
 # Which means Ratio = C1^(-a1/a0) * C2^(-a2/a0) ...
 
 try:
-    rel = mp.pslq(logs, tol=1e-15, maxcoeff=100)
+    rel = mp.pslq(logs, tol=mp.mpf("1e-15"), maxcoeff=100)
     if rel:
         print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel}")
@@ -87,7 +87,7 @@ except Exception as e:
 # Let's also check additive PSLQ
 print("\nRunning Additive PSLQ search...")
 try:
-    rel2 = mp.pslq(basis_vals, tol=1e-15, maxcoeff=100)
+    rel2 = mp.pslq(basis_vals, tol=mp.mpf("1e-15"), maxcoeff=100)
     if rel2:
         print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel2}")

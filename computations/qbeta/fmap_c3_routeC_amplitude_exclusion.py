@@ -85,9 +85,9 @@ def main() -> int:
     }
     for name, ok in checks.items():
         print(f"  {'PASS' if ok else 'FAIL':4s}  {name}")
-    print(f"\n  λ₂ = {sp.nsimplify(lam[2])} ~ {float(lam[2]):.6f}")
-    print(f"  λ₃ = {sp.nsimplify(lam[3])} ~ {float(lam[3]):.6f}")
-    print(f"  4λ₂³ + λ₃² = {float(consistency):.6f}  (==0 iff single-scale forced; it is NOT)")
+    print(f"\n  λ₂ = {sp.nsimplify(lam[2])} ~ {sp.N(lam[2], 7)}")
+    print(f"  λ₃ = {sp.nsimplify(lam[3])} ~ {sp.N(lam[3], 7)}")
+    print(f"  4λ₂³ + λ₃² = {sp.N(consistency, 7)}  (==0 iff single-scale forced; it is NOT)")
     allok = all(bool(v) for v in checks.values())
     print(f"\nVERDICT: Route C (Φ_b amplitude) single-scale REFUTED — no single substrate "
           f"scale forces c₂=−1 AND c₃=−2 (4λ₂³+λ₃²>0 structurally). The MULTI-scale/"

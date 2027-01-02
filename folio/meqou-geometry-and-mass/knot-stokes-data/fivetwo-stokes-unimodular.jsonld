@@ -13,9 +13,6 @@
   "label": "prop:fivetwo-stokes-unimodular",
   "kind": "proposition",
   "title": "The $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition, and $\\det W_m(q) = 2$",
-  "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-dt-spectrum-split"
-  ],
   "cites": [
     "references/garoufalidis-gu-marino2023peacock",
     "references/fantini-wheeler2024",

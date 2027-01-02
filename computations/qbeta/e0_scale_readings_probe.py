@@ -73,7 +73,7 @@ eig = {"sigma:q": q, "sigma:-1/q": -1 / q, "sigma^-1:1/q": 1 / q, "sigma^-1:-q":
 q0 = sp.Rational(C.Q_50_DIGIT_STR)
 t2 = []
 for name, lam in eig.items():
-    converges = abs(float(lam.subs(q, q0))) < 1
+    converges = bool(abs(sp.N(lam.subs(q, q0), 30)) < 1)
     for k0 in (0, 1, 2):
         val = sp.simplify(lam**k0 / (1 - lam)) if converges else None
         match = converges and sp.simplify(val - target) == 0

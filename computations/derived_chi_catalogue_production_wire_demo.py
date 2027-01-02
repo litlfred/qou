@@ -145,8 +145,8 @@ def main() -> int:
     print(f"  timing:")
     print(f"    catalogue lookups:    {1000 * timings['catalogue_lookup_total']:.2f} ms")
     print(f"    direct compute:       {1000 * timings['direct_compute_total']:.2f} ms")
-    speedup = (timings["direct_compute_total"]
-               / max(timings["catalogue_lookup_total"], 1e-9))
+    denom = timings["catalogue_lookup_total"]
+    speedup = timings["direct_compute_total"] / (denom if denom > 0 else 1)
     print(f"    speedup (wire vs raw): {speedup:.1f}×")
     print()
 
@@ -193,7 +193,14 @@ def main() -> int:
         print(f"  UNSAFE — {compute_mismatches} mismatches, {catalogue_misses} misses.")
         print(f"    Wire-up NOT ready; investigate before adopting in production.")
 
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Exact symbolic q-Laurent polynomial identity between catalogue "
+            "lookup and direct Geck-Pfeiffer compute for Tritium (A=3, n=9); "
+            "independent of q_0."
+        ),
+    })
     print()
     print(f"  ✓ Witness: {out.name}")
     return 0 if safe_to_wire else 1

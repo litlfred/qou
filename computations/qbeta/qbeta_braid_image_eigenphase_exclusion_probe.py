@@ -259,7 +259,7 @@ def main() -> int:
     check(
         "9. alpha_C(s=10) < -4*pi  (so cos(alpha_C) attains +1 and -1 on [1,10])",
         bool(below),
-        f"alpha_C(10) = {aC10} = {float(aC10):.4f}",
+        f"alpha_C(10) = {aC10} = {sp.N(aC10, 6)}",
     )
 
     # ---- 10. α_D passes above +4π by s = 10 (unbounded ABOVE). ----
@@ -268,7 +268,7 @@ def main() -> int:
     check(
         "10. alpha_D(s=10) > 4*pi  (unbounded ABOVE; -alpha_D is unbounded below)",
         bool(above),
-        f"alpha_D(10) = {aD10} = {float(aD10):.4f}",
+        f"alpha_D(10) = {aD10} = {sp.N(aD10, 6)}",
     )
 
     # ---- 11. The rational-normalisation loophole is closed by det M = 1. ------

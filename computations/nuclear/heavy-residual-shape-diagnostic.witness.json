@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T00:12:37.434279+00:00",
-  "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "computedAt": "2027-01-02T21:24:14.524300+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "residual_rows_present",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "heavy-residual-shape-diagnostic",
   "scriptFile": "heavy_residual_shape_diagnostic.py",
   "scriptHash": "e1eac74da662",
-  "scriptCommitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "scriptCommitSha": "165bdff6e5286bb604ee388a004f9d1ab9d78458",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -46,7 +46,7 @@
   "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
   "parameters": {
     "work_dps": 95,
-    "duration_ms": 25316
+    "duration_ms": 21258
   },
   "data": {
     "anti_fit_protocol": {

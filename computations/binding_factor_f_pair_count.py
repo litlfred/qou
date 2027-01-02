@@ -196,16 +196,16 @@ def main() -> int:
     max_dev = max(abs(f_D / 1 - 1), abs(f_6Li / 9 - 1), abs(f_7Li / 12 - 1))
     wb.add_assertion(
         "non_magic_atoms_match_ZN_within_1pct",
-        computed=fmt(max_dev), expected="0", tolerance=0.01,
+        computed=fmt(max_dev), expected="0", tolerance=mpf("0.01"),
         source="|f/(Z·N) − 1| < 1% for D, 6Li, 7Li (zero-free-parameter fit "
                "to the structural integer Z·N)")
     # Strict assertion: the A=3 mirror split reproduces the Coulomb κ
     wb.add_assertion(
         "a3_mirror_split_matches_kappa_independently",
-        computed=fmt(kappa), expected="0.367209", tolerance=1e-4,
+        computed=fmt(kappa), expected="0.367209", tolerance=mpf("1e-4"),
         source="κ = T_excess − ³He_excess matches the binding-factor-f-"
                "decomposition κ=0.367 to 1e-4 (independent extraction)")
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton"})
     print("\n  Witness: binding-factor-f-pair-count.witness.json")
     return 0
 

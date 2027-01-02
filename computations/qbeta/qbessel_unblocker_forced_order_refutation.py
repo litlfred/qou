@@ -46,7 +46,12 @@ No fit; nothing wired; derive-or-refute.
 from __future__ import annotations
 
 import json
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import pathlib
 
 from mpmath import mp, mpf, fabs
@@ -74,7 +79,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _int_factorial(n) // den
 
 
 def g2_powerseries_singular_at(nu, q, K=30):
@@ -92,7 +97,7 @@ def main():
 
     print("Unblocker refutation — the forced q-Bessel order is the Neumann log-resonance")
     print("=" * 78)
-    print(f"deuteron n=6, {len(free)} blocks; q_0={float(Q0)}\n")
+    print(f"deuteron n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 15)}\n")
 
     # (R1) the representation-theoretic forced order nu = dim-1 is integer -> resonance
     print("(R1) forced order candidate nu_lambda = dim_lambda - 1  (angular/Chebyshev label)")
@@ -102,7 +107,7 @@ def main():
     for lam in sorted(free, key=lambda L: dim_sn(list(L)), reverse=True):
         d_ = dim_sn(list(lam))
         nu = d_ - 1
-        is_int = float(nu).is_integer()
+        is_int = (nu == int(nu))
         sing, k = g2_powerseries_singular_at(mpf(nu), Q0)
         all_integer = all_integer and is_int
         all_resonant = all_resonant and (sing or nu == 0)

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:30:31.163412+00:00",
-  "commitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T20:37:56.200219+00:00",
+  "commitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "assertions": [
     {
       "name": "cut_entropy_nonnegative_on_every_block",
@@ -69,7 +69,7 @@
     },
     {
       "name": "control_free_state_is_the_induced_product",
-      "computed": "1.983373293071141182e-70",
+      "computed": "3.7615847021572281156e-70",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-60",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 40,
+  "durationMs": 6,
   "computation": "binding-cut-entropy-sign-is-forced",
   "scriptFile": "binding_cut_entropy_sign_is_forced_probe.py",
-  "scriptHash": "74354e2017ca",
-  "scriptCommitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
+  "scriptHash": "ad798338fc0b",
+  "scriptCommitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -90,12 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -184,5 +187,7 @@
     "Scope (a). Establishes that dS >= 0 is forced across any bipartition, hence that the committed probe's quantity is not an entanglement entropy -- it is a Shannon entropy over Wedderburn blocks of the whole algebra. That probe's arithmetic is not disputed and is not re-run; only its LABEL is refuted, and I relayed that label without checking it.",
     "NOT claimed: that E_0 * S_cut is the binding energy, or that this cut entropy appears in any binding formula. The value AME would require lies inside the measured range [0, 1.4708], and that is a GENERICITY observation rather than evidence -- a weighting over eleven blocks spanning that interval can be made to hit almost anything in it. No weighting is chosen and no binding contribution is computed.",
     "Entanglement cost is NOT excluded as an ingredient. The earlier probe refutes one prescription; this one refutes that prescription's label. Neither bears on whether a correctly-defined cut entropy plays a role."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact integer Littlewood-Richardson dimension and cut-entropy sign theorem on H_3 x H_3 < H_6; no q_0 enters the computation."
 }

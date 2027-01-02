@@ -238,7 +238,7 @@ def _selftest_h3() -> None:
     print("  Delta(net)  matches:", ok_d)
     print("  Delta(net)(q) =", dnet)
     q0 = sp.Rational(110998, 100000)
-    print("  delta_net @ q0~1.10998 =", float(dnet.subs(q, q0)), " (witness -0.18829062)")
+    print("  delta_net @ q0~1.10998 =", sp.N(dnet.subs(q, q0), 15), " (witness -0.18829062)")
     assert ok_n and ok_p and ok_d, "H3 reproduction FAILED — headless port drifted"
     print("  PASS — headless assembly reproduces the H3 augmentation exactly.")
 

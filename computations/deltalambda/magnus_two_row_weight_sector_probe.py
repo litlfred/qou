@@ -28,7 +28,18 @@ scope-(a); NO-FLOAT64 (mpf). No fit, no witness, nothing wired.
 from __future__ import annotations
 
 import argparse
-import math
+
+def _int_comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
 import os
 import sys
 from itertools import combinations
@@ -119,7 +130,7 @@ def analyze(A):
         two_plain = mp.re(sp) - mp.re(prev_plain)
         two_curv = mp.re(sc) - mp.re(prev_curv)
         prev_plain, prev_curv = sp, sc
-        dim_formula = math.comb(n, k) - (math.comb(n, k - 1) if k > 0 else 0)
+        dim_formula = _int_comb(n, k) - (_int_comb(n, k - 1) if k > 0 else 0)
         trp, _ = word_trace(lam, gens)
         trc, _ = projector_curvature_trace(lam, gens, q)
         trp, trc = mp.re(trp), mp.re(trc)

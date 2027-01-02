@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:59:47.443093+00:00",
-  "commitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T20:52:46.459976+00:00",
+  "commitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "assertions": [
     {
       "name": "L6a4_is_borromean",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 1307,
+  "durationMs": 185,
   "computation": "binding-link-volumes",
   "scriptFile": "binding_link_volumes.py",
-  "scriptHash": "ee81724f1d18",
-  "scriptCommitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
+  "scriptHash": "2698fe1520e3",
+  "scriptCommitSha": "4511816b6b41a874b86a0b0fc1336bb8670a5ecd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -64,7 +66,7 @@
         "vol_eff": "7.327724753417752",
         "B_pred_MeV": "2.083959029840322",
         "B_AME_MeV": "2.2245662",
-        "err_pct": -6.320655692767349
+        "err_pct": "-6.320655692767349"
       },
       "3H": {
         "link": "8_11",
@@ -72,7 +74,7 @@
         "vol_eff": "8.286316817806593",
         "B_pred_MeV": "3.762327810289588",
         "B_AME_MeV": "8.4817962",
-        "err_pct": -55.64232243295839
+        "err_pct": "-55.64232243295839"
       },
       "3He": {
         "link": "L6a4",
@@ -80,8 +82,10 @@
         "vol_eff": "7.327724753417752",
         "B_pred_MeV": "3.343460140576952",
         "B_AME_MeV": "7.71804132",
-        "err_pct": -56.679939871364255
+        "err_pct": "-56.67993987136425"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

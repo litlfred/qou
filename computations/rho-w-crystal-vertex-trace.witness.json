@@ -189,13 +189,13 @@
       "signed_contribution": "0.0"
     }
   ],
-  "compute_time_sec": "0.34",
+  "compute_time_sec": "0.19",
   "design_note": "docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md",
   "scriptFile": "rho_w_crystal_vertex_trace.py",
   "scriptHash": "6e12801daae6",
-  "scriptCommitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
-  "commitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
+  "scriptCommitSha": "709ec68ebd0e3c1fc781b4d669041150a7662a21",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "python",
-  "computedAt": "2026-12-16T00:07:46.559819+00:00",
+  "computedAt": "2027-01-02T21:42:57.565780+00:00",
   "durationMs": 0
 }

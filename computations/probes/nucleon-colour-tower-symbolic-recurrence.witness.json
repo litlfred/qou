@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T20:16:36.666113+00:00",
-  "commitSha": "c0938f53b8c7d714220f096c5878db5a8e4a5acc",
+  "computedAt": "2027-01-02T20:09:27.929233+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "symbolic_jk_dual_prime_fraction_and_degree_laws_exact",
@@ -30,15 +30,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 10,
   "computation": "nucleon-colour-tower-symbolic-recurrence",
   "scriptFile": "nucleon_colour_tower_symbolic_recurrence_probe.py",
   "scriptHash": "c208ff0fbca2",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "ef0d0df7276d9d006ae13200314d00af9c5a5630",
   "precisionMetadata": {
-    "compute_dps": 85,
+    "compute_dps": 95,
     "output_dps": 65,
-    "guard_digits": 20,
+    "guard_digits": 30,
     "truncation_bound": "1e-65"
   },
   "environment": {
@@ -50,7 +50,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

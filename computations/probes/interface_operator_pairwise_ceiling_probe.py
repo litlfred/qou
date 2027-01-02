@@ -185,17 +185,17 @@ def main() -> int:
           f"{'aC':>7}{'aK':>7}{'ceil':>7}{'super×':>8}")
     for d in res["rows"]:
         pr = d["pairwise_ratios_over_D"]
-        print(f"  {d['atom']:>4}{d['A']:>3}{float(d['B_AME_MeV']):>9.3f}"
-              f"{float(d['ame_ratio_over_D']):>8.2f}"
-              f"{float(pr['mult_chain']):>7.2f}{float(pr['mult_complete']):>7.2f}"
-              f"{float(pr['add_chain']):>7.2f}{float(pr['add_complete']):>7.2f}"
-              f"{float(d['pairwise_ceiling_over_D']):>7.2f}"
-              f"{float(d['super_pairwise_enhancement']):>8.2f}")
+        print(f"  {d['atom']:>4}{d['A']:>3}{mpf(d['B_AME_MeV']):>9.3f}"
+              f"{mpf(d['ame_ratio_over_D']):>8.2f}"
+              f"{mpf(pr['mult_chain']):>7.2f}{mpf(pr['mult_complete']):>7.2f}"
+              f"{mpf(pr['add_chain']):>7.2f}{mpf(pr['add_complete']):>7.2f}"
+              f"{mpf(d['pairwise_ceiling_over_D']):>7.2f}"
+              f"{mpf(d['super_pairwise_enhancement']):>8.2f}")
     print("\n  cols: mC=mult-chain mK=mult-complete aC=add-chain aK=add-complete")
     print("        ceil=max pairwise ratio  super×=R_AME/ceil (≥3-body factor)")
 
     he4 = next(r for r in res["rows"] if r["atom"] == "4He")
-    super_he4 = float(he4["super_pairwise_enhancement"])
+    super_he4 = mpf(he4["super_pairwise_enhancement"])
     print(f"\n  ⁴He super-pairwise enhancement: {super_he4:.2f}×  "
           f"(best pairwise = {he4['ceiling_model']})")
     print("  VERDICT: no 2-body bond assembly (mult/add × chain/complete) with")

@@ -8,7 +8,15 @@ READ-ONLY. Computes e(x)=E_Planch[omega3 | ln f = x] binned by dimension, showin
   delicate intermediate imbalance (=> SD fails, conjecture holds).
 Companion to docs/audits/2026-07-25-covariance-kernel-laplace-moment-reduction.md.
 """
-import math
+import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 def partitions(n, mx=None):
     if mx is None: mx=n
     if n==0:
@@ -21,31 +29,31 @@ def hook_dim(lam):
     p=1
     for i,row in enumerate(lam):
         for j in range(row): p*=(row-1-j)+(conj[j]-1-i)+1
-    return math.factorial(n)//p
+    return _int_factorial(n)//p
 def om3(lam,C2): return sum((j-i)**2 for i,row in enumerate(lam) for j in range(row))-C2
 
 # regression e(x)=E_Planch[omega3 | ln f in bin x]; Plancherel weight f^2/k!.
 # Show: e<0 in the top-dimension tail; positive region (if any) confined to mid/low x.
 for k in [16,20]:
-    C2=k*(k-1)//2; kf=math.factorial(k)
+    C2=k*(k-1)//2; kf=_int_factorial(k)
     rows=[(hook_dim(l), om3(l,C2)) for l in partitions(k)]
     rows.sort(key=lambda r:r[0])  # ascending dim
-    lo=math.log(rows[0][0]); hi=math.log(rows[-1][0]); NB=10
-    bins=[[0.0,0.0] for _ in range(NB)]  # [sum w, sum w*omega3]
+    lo=mp.log(rows[0][0]); hi=mp.log(rows[-1][0]); NB=10
+    bins=[[mp.mpf(0),mp.mpf(0)] for _ in range(NB)]  # [sum w, sum w*omega3]
     for f,o in rows:
-        x=math.log(f); b=min(NB-1,int((x-lo)/(hi-lo+1e-12)*NB)); w=f*f/kf
+        x=mp.log(f); b=min(NB-1,int((x-lo)/(hi-lo+mp.mpf("1e-12"))*NB)); w=mp.mpf(f*f)/kf
         bins[b][0]+=w; bins[b][1]+=w*o
     print(f"=== k={k}: regression e(x)=E[omega3 | ln f bin], low dim -> high dim ===")
     print("  bin  x_center   Planch-mass   e(x)=E[omega3|bin]")
     for b in range(NB):
-        xc=lo+(b+0.5)*(hi-lo)/NB; m=bins[b][0]; e=bins[b][1]/m if m>0 else 0
+        xc=lo+(b+0.5)*(hi-lo)/NB; m=bins[b][0]; e=bins[b][1]/m if m>0 else mp.mpf(0)
         bar = ('#' if e<0 else '+')*max(1,min(40,int(abs(e)*2)))
-        print(f"  {b:2d}  {xc:7.2f}   {m:9.2e}   {e:+8.3f}  {bar}")
+        print(f"  {b:2d}  {mp.nstr(xc, 5):>7}   {mp.nstr(m, 3):>9}   {mp.nstr(e, 5):>8}  {bar}")
     # top-decile (highest dim) average omega3:
     tot=sum(r[0]**2 for r in rows)/kf
-    topmass=0.0; tope=0.0
+    topmass=mp.mpf(0); tope=mp.mpf(0)
     for f,o in rows[::-1]:
-        w=f*f/kf; 
-        if topmass<0.10: topmass+=w; tope+=w*o
-    print(f"  --> top ~10% dimension mass: E[omega3] = {tope/topmass:+.3f}  (want <0)")
+        w=mp.mpf(f*f)/kf; 
+        if topmass<mp.mpf("0.10"): topmass+=w; tope+=w*o
+    print(f"  --> top ~10% dimension mass: E[omega3] = {mp.nstr(tope/topmass, 5)}  (want <0)")
     print()

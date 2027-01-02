@@ -44,7 +44,12 @@ blocks, refining (not erasing) #2536/#2538.
 from __future__ import annotations
 
 import json
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import pathlib
 
 from mpmath import mp, mpf, fabs, acos, acosh, besselj, bessely, pi
@@ -73,7 +78,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _int_factorial(n) // den
 
 
 def reeb_flow_length(r):
@@ -98,8 +103,8 @@ def main():
     free, atom = load("free"), load("atom")
     print("Reeb-flow radial argument — FORCED (x=theta, nu=dim-1), classical first pass")
     print("=" * 78)
-    print(f"deuteron n=6, {len(free)} blocks; q_0={float(Q0)}; "
-          f"B(D)/m_e={float(B_DEU_OVER_ME):.4f}\n")
+    print(f"deuteron n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 15)}; "
+          f"B(D)/m_e={mp.nstr(B_DEU_OVER_ME, 5)}\n")
 
     print(f"{'lambda':<15}{'dim':>5}{'nu':>4}{'chan':>8}{'x_free':>11}{'x_atom':>11}"
           f"{'P_free':>12}{'P_atom':>12}{'dP':>12}")
@@ -124,7 +129,7 @@ def main():
     print(f"\n  (S) delta = Sum [P_atom - P_free]   = {mp.nstr(delta, 8)}")
     print(f"      growth-sector part of delta     = {mp.nstr(growth_delta, 8)} "
           f"({mp.nstr(100*growth_delta/delta,4) if delta!=0 else 'n/a'}%)")
-    print(f"  (C) vs B(D)/m_e = {float(B_DEU_OVER_ME):.4f}: "
+    print(f"  (C) vs B(D)/m_e = {mp.nstr(B_DEU_OVER_ME, 5)}: "
           f"raw delta is {mp.nstr(delta/B_DEU_OVER_ME, 5)}x the target "
           f"(order-of-magnitude check, unfitted)")
 

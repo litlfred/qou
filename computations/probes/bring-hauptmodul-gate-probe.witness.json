@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:28:00.274079+00:00",
-  "commitSha": "f827bd67d6ef392f264c6d201ecfe7ef72aa0b2e",
+  "computedAt": "2027-01-02T20:37:55.364674+00:00",
+  "commitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "assertions": [
     {
       "name": "sextic_root_exact",
@@ -22,19 +22,19 @@
     },
     {
       "name": "eta_quotient_lands_on_minus_10",
-      "computed": "0.00001684575448358053589530158667906255226137415335032576977242117399578368",
+      "computed": "0.0000168457544835805358953015866790625522613741533503257697724212",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "0.00100000000000000000000000000000000000000000000000000000000000",
       "source": "|(η(τ₀)/η(5τ₀))⁶ + 10| at the 6-d.p. BDH22 τ₀; residual is τ₀-truncation-limited (~2e-5 observed)."
     }
   ],
   "allPassed": true,
-  "durationMs": 81,
+  "durationMs": 64,
   "computation": "bring-hauptmodul-gate-probe",
   "scriptFile": "bring_hauptmodul_gate_probe.py",
-  "scriptHash": "407a36981a00",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "1bd8526bf895",
+  "scriptCommitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -76,5 +77,7 @@
   },
   "caveats": [
     "tau0 itself is transcendental (Schneider); only its Γ₀(5)-invariants (t₅ = −10, the j-pair) are exact. The numeric leg is truncation-limited by the 6-d.p. published tau0, not by compute precision."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure Gamma_0(5) modular-form hauptmodul gate t_5(tau_0) = -10 at Bring's modulus tau_0; independent of q_0."
 }

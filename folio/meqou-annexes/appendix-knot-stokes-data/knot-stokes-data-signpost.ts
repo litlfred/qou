@@ -18,7 +18,7 @@ export default prose({
     "meqou-geometry-and-mass:prop:fivetwo-constants-from-index",
     "meqou-geometry-and-mass:prop:fivetwo-cubic-field",
     "meqou-geometry-and-mass:prop:fivetwo-discriminant-vanishes",
-    "meqou-geometry-and-mass:prop:fivetwo-dt-spectrum-split",
+    "meqou-geometry-and-mass:prop:fivetwo-mirror-stokes",
     "meqou-geometry-and-mass:prop:fivetwo-envelope-transport",
     "meqou-geometry-and-mass:prop:fivetwo-level-seven-ladder",
     "meqou-geometry-and-mass:prop:fivetwo-saddle-integral",
