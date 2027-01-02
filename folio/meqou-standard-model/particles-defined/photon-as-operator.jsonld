@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-photon-as-operator",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-as-operator",
+  "kind": "remark",
+  "title": "The photon as a passing pair",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/prop-photon-steps"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-photon",
+  "tags": [
+    "photon",
+    "gamma-gamma"
+  ],
+  "text": "photon-as-operator.md",
+  "provenance": "authored"
+}

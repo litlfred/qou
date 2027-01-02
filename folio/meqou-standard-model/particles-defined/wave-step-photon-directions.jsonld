@@ -15,7 +15,8 @@
   "title": "The ordered wave steps span the photon directions, and the vertex enters at second order",
   "uses": [
     "papers/meqou-standard-model/blocks/def-wave-step",
-    "papers/meqou-standard-model/blocks/def-photon"
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-photon-chart"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-wave-step-photon-directions"

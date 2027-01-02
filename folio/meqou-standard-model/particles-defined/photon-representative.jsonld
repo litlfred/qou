@@ -14,9 +14,11 @@
   "kind": "remark",
   "title": "The standard representative of a photon",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-photon"
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-photon-chart",
+    "papers/meqou-standard-model/blocks/prop-photon-chart-coordinates"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-photon",
+  "interprets": "papers/meqou-standard-model/blocks/def-photon-chart",
   "tags": [
     "photon",
     "hecke-algebra",

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:wave-step-photon-directions",
   title: "The ordered wave steps span the photon directions, and the vertex enters at second order",
   lean: { ref: "qou:QOU.StandardModel.PhotonWaveTangent.wave_step_photon_directions" },
-  uses: ["def:wave-step", "def:photon"],
+  uses: ["def:wave-step", "def:photon", "def:photon-chart"],
   tags: ["photon", "pilot-wave", "hecke-algebra", "tangent-space"],
   authorNotes: [
     {

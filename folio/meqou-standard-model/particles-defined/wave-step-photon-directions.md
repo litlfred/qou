@@ -1,4 +1,4 @@
-*Let $R$ be a nontrivial commutative ring with a unit $q$, let $h = q - q^{-1}$, and work in $H_3(R, q)$. Let $V = \sigma_0\sigma_1^{-1}$, let $W = \operatorname{span}\{\sigma_0, \sigma_1, V\}$ be the directions of the [photon](#def:photon) $\gamma$, and let $S(f, g)$ be the [ordered wave step](#def:wave-step). Then:*
+*Let $R$ be a nontrivial commutative ring with a unit $q$, let $h = q - q^{-1}$, and work in $H_3(R, q)$. Let $V = \sigma_0\sigma_1^{-1}$, let $W = \operatorname{span}\{\sigma_0, \sigma_1, V\}$ be the directions of the [photon on its chart](#def:photon-chart) $\gamma$, and let $S(f, g)$ be the [ordered wave step](#def:wave-step). Then:*
 
 1. *Every ordered wave step is a photon in its standard representative:*
 $$
