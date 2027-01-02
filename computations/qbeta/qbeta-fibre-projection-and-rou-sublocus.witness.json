@@ -8,7 +8,7 @@
   "written_vs_definition_gap": {
     "real q=1.1": "0.0",
     "q=e^(i/3)": "2.4072132337744674",
-    "q=e^(i pi/3)": "1.1860578654784908"
+    "q=e^(i pi/3)": "1.186057865478491"
   },
   "partial_projection_zero_set": "phi in {pi/3, pi, 5pi/3} (sixth roots)",
   "degeneracy": {
@@ -32,7 +32,7 @@
     {
       "name": "written_form_is_archimedean_only",
       "passed": true,
-      "detail": "the written |q^2-2q-1|(q+1)/(2q^3) matches the block's |Delta(net)|*E_0 on the real axis (gap 0) and NOT off it (gap 2.407 at q = e^(i/3)) -- it follows only via |q^2-1| = (q-1)(q+1), which needs q real > 1. #6875's N = 5 / N = 4 are artifacts of that simplification."
+      "detail": "the written |q^2-2q-1|(q+1)/(2q^3) matches the block's |Delta(net)|*E_0 on the real axis (gap 0.0) and NOT off it (gap 2.407 at q = e^(i/3)) -- it follows only via |q^2-1| = (q-1)(q+1), which needs q real > 1. #6875's N = 5 / N = 4 are artifacts of that simplification."
     },
     {
       "name": "partial_projection_selects_sixth_roots",
@@ -57,8 +57,8 @@
   ],
   "allPassed": true,
   "engine": "python",
-  "computedAt": "2026-12-23T06:37:52.945093+00:00",
+  "computedAt": "2027-01-02T22:03:35.869962+00:00",
   "scriptFile": "qbeta_fibre_projection_and_rou_sublocus_probe.py",
-  "scriptHash": "9678a248853c",
-  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb"
+  "scriptHash": "22878bd15e57",
+  "commitSha": "48fe95bd2f755fa0bb55384e52f4ec0433bba302"
 }

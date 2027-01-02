@@ -1,10 +1,10 @@
 {
   "engine": "python-int-exact",
   "engineVersion": "3",
-  "computedAt": "2026-08-08T19:13:58.364545+00:00",
+  "computedAt": "2027-01-02T22:03:33.874725+00:00",
   "scriptFile": "computations/deltalambda/emit_delta_lambda_value_witness.py",
-  "scriptHash": "6cb97ae213db",
-  "scriptCommitSha": "uncommitted",
+  "scriptHash": "4c6a44ab50c0",
+  "scriptCommitSha": "48fe95bd2f755fa0bb55384e52f4ec0433bba302",
   "description": "Proved per-partition \u0394_\u03bb = (-1)^{n(\u03bb)}\u00b7dim V_\u03bb (signed Springer dimension, general-n, sorry-free #4580). VALUE only \u2014 NOT a binding prediction: needs y_\u03bb\u00b7\u03c7^\u03bb weighting + the separate open extensive magnitude term.",
   "contentBlock": "conj:binding-manybody-eq-jet-filtration",
   "tier": "proved-value emission (Lean sorry-free general-n); derivation-legal; value_only; magnitude/concentration kept OPEN; nothing binding wired.",
