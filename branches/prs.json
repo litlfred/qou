@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:36:44Z",
- "generatedBy": "preview-index.yml run 53325611929",
+ "generatedAt": "2027-01-02T16:39:51Z",
+ "generatedBy": "preview-index.yml run 53325965448",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,43 +60,88 @@
  },
  "prs": [
   {
-   "number": 22960,
-   "title": "Draft texts: two result pages, the genus-four pair, row 1 of the 26 parameters",
-   "stage": "draft",
+   "number": 22950,
+   "title": "Research notes and Lean: a bond of spin and isospin between nucleons",
+   "stage": "ready",
    "labels": [],
-   "head": "e122117a3f674c73a056937e21cf3d461bbe52f5",
-   "branch": "claude/torus-pair-repairs-note-2027-01-02",
-   "updatedAt": "2027-01-02T16:36:07Z",
-   "createdAt": "2027-01-02T16:36:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22955,
-   "title": "Vacuum loop round the charge line: the square is right, the cost is refuted (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2c3436a45db778d745b3745e9c62f404a22affb4",
-   "branch": "claude/vacuum-loop-on-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T16:35:43Z",
-   "createdAt": "2027-01-02T16:25:51Z",
+   "head": "58175ffc60f90b02e6ea3987409f9c64f298ba37",
+   "branch": "claude/spin-isospin-at-one-q-2027-01-02",
+   "updatedAt": "2027-01-02T16:39:06Z",
+   "createdAt": "2027-01-02T16:23:14Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
-   "number": 22944,
-   "title": "Reeb spectrum ordering: with the lattice of logarithms the q-weighted infinite explicit formula diverges in every order (Lean, audit)",
+   "number": 22960,
+   "title": "Draft texts: pages on the weak vertex, the genus-four pair and the denominator [9][10]",
+   "stage": "draft",
+   "labels": [],
+   "head": "dc0a2043a9c5159b4a4d4f5e919c2f9892ff2a43",
+   "branch": "claude/torus-pair-repairs-note-2027-01-02",
+   "updatedAt": "2027-01-02T16:38:35Z",
+   "createdAt": "2027-01-02T16:36:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22962,
+   "title": "super time: derive the third relation of the q-Kostant operator from the quantum group",
+   "stage": "draft",
+   "labels": [],
+   "head": "5d33d12ae9b379a9e33495e42a4eb75a28af32c8",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2027-01-02T16:37:48Z",
+   "createdAt": "2027-01-02T16:37:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
+   }
+  },
+  {
+   "number": 22964,
+   "title": "Paper pages: surfaces with icosahedral symmetry, hook lengths near the staircase",
    "stage": "ready",
    "labels": [],
-   "head": "bd4cc5cd2b300e6bebba97be96abdc140292a6ae",
-   "branch": "claude/reeb-spectrum-ordering-2027-01-02",
-   "updatedAt": "2027-01-02T16:34:15Z",
-   "createdAt": "2027-01-02T16:15:34Z",
+   "head": "6ff3f4e833507a9db22ef87689b1ad3c660cb5a7",
+   "branch": "claude/a5-surfaces-hook-lengths-2027-01-02",
+   "updatedAt": "2027-01-02T16:37:27Z",
+   "createdAt": "2027-01-02T16:37:27Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22963,
+   "title": "Paper pages: the homogeneous nearly K\u00e4hler six-manifolds (Butruille's classification)",
+   "stage": "ready",
+   "labels": [],
+   "head": "330cf0a4e7432f3f00e5a869466a0c128b8679b0",
+   "branch": "claude/braids-knots-kg-backfill-13-2027-01-02",
+   "updatedAt": "2027-01-02T16:37:26Z",
+   "createdAt": "2027-01-02T16:37:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22961,
+   "title": "Neutrino octant sign named free, both branches shown (owner tap)",
+   "stage": "ready",
+   "labels": [],
+   "head": "202e685f6b05e053ef661d6e0e6dd6cfd05b0ada",
+   "branch": "claude/octant-sign-free-2027-01-02",
+   "updatedAt": "2027-01-02T16:36:55Z",
+   "createdAt": "2027-01-02T16:36:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
   },
   {
    "number": 22957,
@@ -222,21 +267,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
    },
    "preview": "claude-project-thread-kgqssd"
-  },
-  {
-   "number": 22950,
-   "title": "Research notes and Lean: a bond of spin and isospin between nucleons",
-   "stage": "ready",
-   "labels": [],
-   "head": "ee5c84256e87e10cf130512bfda19c70c17416d8",
-   "branch": "claude/spin-isospin-at-one-q-2027-01-02",
-   "updatedAt": "2027-01-02T16:23:14Z",
-   "createdAt": "2027-01-02T16:23:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 21444,
