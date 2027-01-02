@@ -14,8 +14,8 @@ total weight at most `n`. `weight_of_values`:
 * every logarithm `λ ≠ 0` of an algebraic number lies in step `1` and not in step `0`;
 * `e^α` does not lie in step `0` for algebraic `α ≠ 0`.
 
-So the filtration grows at `n = 1`. Whether it grows at each `n ≥ 2` is open
-(`GrowsAtEveryStep`).
+So the filtration grows at `n = 1`. It grows at `n = 2` by a theorem of Roy
+(`exists_weight_two`, in the file `PolylogWeightTwo`). Whether it grows at each `n ≥ 3` is open (`GrowsAtEveryStep`).
 
 Archimedean step: T3 `weight_of_values`
 
@@ -39,8 +39,8 @@ def value (k : ℕ) : Set ℂ :=
 /-- Step `n` of the filtration by weight. -/
 noncomputable def periods (n : ℕ) : Submodule Alg ℂ := weight Alg value n
 
-/-- The open part: every step from `2` on contains a number that is not in the step before. -/
-def GrowsAtEveryStep : Prop := ∀ n, 2 ≤ n → ∃ y ∈ periods n, y ∉ periods (n - 1)
+/-- The open part: every step from `3` on contains a number that is not in the step before. -/
+def GrowsAtEveryStep : Prop := ∀ n, 3 ≤ n → ∃ y ∈ periods n, y ∉ periods (n - 1)
 
 theorem weight_of_values :
     (∀ k α, 1 ≤ k → IsAlgebraic ℚ α → (‖α‖ < 1 ∨ 2 ≤ k ∧ ‖α‖ ≤ 1) →

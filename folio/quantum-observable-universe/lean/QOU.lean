@@ -5432,6 +5432,7 @@ import QOU.MassTheory.GrushkoFolding
 import QOU.MassTheory.BridgeATensorPowerSector
 import QOU.Nuclear.StokesBridgeSign
 import QOU.Transcendental.MathlibExt.PolylogWeight
+import QOU.Transcendental.MathlibExt.PolylogWeightTwo
 import MathlibExt.CyclotomicDimensionOnePair
 import MathlibExt.WeightFiltration
 import QOU.MassTheory.NuclearWordColourRank
