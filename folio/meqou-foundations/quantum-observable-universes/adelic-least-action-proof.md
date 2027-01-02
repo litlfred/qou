@@ -15,7 +15,9 @@ G_3 &= q^8+q^4+2, & G_4 &= q^{10}+q^6-q^4+q^2-1 .
 $$
 For example $\sigma_0$ has trace $q^3/(q^2+1)$, the square $\sigma_0^2$ has $(q^4+1)/(q^2+1)$, the cube $\sigma_0^3$ has $q^{-1}G_1/(q^2+1)$, and $\sigma_0^2\sigma_1$ has $q^3(q^4+1)/(q^2+1)^2$.
 
-*No root of unity is a zero of $G_i$.* Suppose $\Phi_n$ divides $G_i$, and let $\zeta$ be a primitive $n$-th root of unity. Its inverse is also one, so $G_i(\zeta) = G_i(\zeta^{-1}) = 0$. Then $\zeta$ is a common zero of $G_i$ and of the reversed polynomial $q^{\deg G_i}G_i(q^{-1})$. But for each $i$ an integer combination of these two polynomials, with polynomial coefficients, is a non-zero integer: $3, 8, 8, 5$ for $i = 1, 2, 3, 4$. This is impossible in characteristic zero.
+*No root of unity is a zero of $G_i$.* Suppose $\Phi_n$ divides $G_i$, and let $\zeta$ be a primitive $n$-th root of unity. Its inverse is also one, so $G_i(\zeta) = G_i(\zeta^{-1}) = 0$. Then $\zeta$ is a common zero of $G_i$ and of the reversed polynomial $q^{\deg G_i}G_i(q^{-1})$. But for each $i$ a combination of these two polynomials, with integer polynomials as coefficients, is a non-zero integer: $3, 8, 8, 5$ for $i = 1, 2, 3, 4$. This is impossible in characteristic zero.
+
+*Places.* The argument uses only two facts about a place at $\Phi_n$: an integer polynomial in $q$ has valuation at least $0$, and it has valuation $0$ exactly when $\Phi_n$ does not divide it. Gauss's lemma gives both for the $\Phi_n$-adic valuation of $\mathbb{Q}(q)$. At $\infty$ the valuation of a polynomial is minus its degree.
 
 *Item 1.* At $\infty$ the valuation is minus the degree. Reading the degrees off the factorisation gives the number of crossings for each word, and the least number is attained exactly by the selected words.
 

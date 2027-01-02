@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
     "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
-    "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant",
+    "papers/meqou-foundations/blocks/prop-framed-braid-levi-grading-invariant",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-a2-from-three-strands",

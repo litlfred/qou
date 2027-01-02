@@ -9,7 +9,7 @@ On the :refterm[thermal circle]{#meqou-foundations:reeb-thermal-circle} the Haar
 
 Condition 2 makes the $S_n$ reflection positive, so the inequality is not what is missing.
 
-**Conditions 1 to 3 alone are met by a free field.** Let $K$ be a positive definite kernel on $\mathbb{R}^3$ invariant under Euclidean motions, such as a Gaussian in the distance. Let $S_2(\tau,x;\tau',x') = \cosh\bigl(\tfrac{\beta}{2} - |\tau-\tau'|\bigr)\,K(x-x')$ for $|\tau - \tau'| \le \beta$, let the odd functions vanish, and let the higher ones be sums over pairings. For $0 < \tau, \tau' < \beta/2$ the reflected two-point function is
+**Conditions 1 to 3 alone are met by a free field.** Let $K$ be a Gaussian in the distance on $\mathbb{R}^3$, or another continuous, non-constant positive definite kernel invariant under Euclidean motions. Let $S_2(\tau,x;\tau',x') = \cosh\bigl(\tfrac{\beta}{2} - |\tau-\tau'|\bigr)\,K(x-x')$ for $|\tau - \tau'| \le \beta$, let the odd functions vanish, and let the higher ones be sums over pairings. For $0 < \tau, \tau' < \beta/2$ the reflected two-point function is
 $$
   \cosh\bigl(\tfrac{\beta}{2}-\tau-\tau'\bigr)\,K = \tfrac12\bigl(e^{\beta/4-\tau}e^{\beta/4-\tau'} + e^{\tau-\beta/4}e^{\tau'-\beta/4}\bigr)\,K ,
 $$

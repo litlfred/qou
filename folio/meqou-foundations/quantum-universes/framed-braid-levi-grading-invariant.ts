@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:framed-braid-levi-grading-invariant",
   renamedFrom: ["conj:sm-hypercharge-invariant", "conj:framed-braid-levi-grading-invariant"],
-    lean: { ref: "qou:QOU.StandardModel.hypercharge_exists_iff" },
+  lean: { ref: "qou:QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff" },
   title: "A second charge beside the writhe exists exactly when two orbits share a writhe",
   proofs: ["prf:framed-braid-levi-grading-invariant"],
   uses: [
@@ -23,7 +23,7 @@ export default proposition({
   },
   tags: ["levi-grading", "writhe-character", "framing", "proved"],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Proved; was conj:framed-braid-levi-grading-invariant (bean qou-q377). The old statement assumed condition 2 and asked for condition 1; the equivalence is QOU.StandardModel.hypercharge_exists_iff. The open part, a charge with I_3 fixed independently and the observed spectrum, is in the text and is not claimed." },
+    { kind: "status", date: "2027-01-02", body: "Proved; was conj:framed-braid-levi-grading-invariant (bean qou-q377). The old statement assumed condition 2 and asked for condition 1; the equivalence is QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff. The open part, a charge with I_3 fixed independently and the observed spectrum, is in the text and is not claimed." },
     {
       kind: "status",
       date: "2026-12-31",
