@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T02:06:44Z",
- "generatedBy": "preview-index.yml run 53233457289",
+ "generatedAt": "2027-01-02T02:09:54Z",
+ "generatedBy": "preview-index.yml run 53233516572",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,36 @@
  },
  "prs": [
   {
+   "number": 22664,
+   "title": "One wording for four points the paper told two ways (text for the owner)",
+   "stage": "ready",
+   "labels": [],
+   "head": "638b20cd8c943b7840e287c09b84bf44b0be0c4a",
+   "branch": "claude/two-ways-one-wording-2027-01-01",
+   "updatedAt": "2027-01-02T02:07:33Z",
+   "createdAt": "2027-01-01T22:22:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22744,
+   "title": "First move: the values of q at which a particle stays bound go to the speculations",
+   "stage": "draft",
+   "labels": [],
+   "head": "637adb3d9d16e0aac3380738fcf0c0f82834ea00",
+   "branch": "claude/move-confinement-phases-2027-01-02",
+   "updatedAt": "2027-01-02T02:07:32Z",
+   "createdAt": "2027-01-02T01:54:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
    "number": 22746,
    "title": "Paper blocks: Hecke basis for every Coxeter group, where the Markov trace is positive, dominance is the Bruhat order",
    "stage": "ready",
@@ -105,18 +135,6 @@
    }
   },
   {
-   "number": 22744,
-   "title": "First move: the values of q at which a particle stays bound go to the speculations",
-   "stage": "draft",
-   "labels": [],
-   "head": "637adb3d9d16e0aac3380738fcf0c0f82834ea00",
-   "branch": "claude/move-confinement-phases-2027-01-02",
-   "updatedAt": "2027-01-02T02:04:55Z",
-   "createdAt": "2027-01-02T01:54:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22742,
    "title": "Two-strand completeness: conditions that a braiding can meet",
    "stage": "draft",
@@ -144,21 +162,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22664,
-   "title": "One wording for four points the paper told two ways (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "638b20cd8c943b7840e287c09b84bf44b0be0c4a",
-   "branch": "claude/two-ways-one-wording-2027-01-01",
-   "updatedAt": "2027-01-02T02:01:07Z",
-   "createdAt": "2027-01-01T22:22:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
