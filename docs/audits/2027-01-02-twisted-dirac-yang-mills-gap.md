@@ -249,3 +249,26 @@ Probe mode `--smooth` (40 digits, t = 10⁻¹⁰). Face orientation is taken fro
 - level 2: (0.0654/0.0185)/(0.1561/0.1140) = 3.54/1.37 = 2.58.
 
 The ratio moves towards 3, as the discrete face Laplacian should for correctly oriented smooth patterns. A sign error would have turned them into alternating, high-frequency patterns, which do not behave this way. So the test passes its control, and **the §14 verdict is about the response, not about the test**.
+
+## 15. Lead D: the 3-cell transport choice (coordinator's step on 3-cell paths)
+
+**Set-up.** Probe mode `--paths` (40 digits). On cup and cap (two 3-cells glued along the tetrahedron boundary), each face value is carried to the base vertex of the 3-cell along a chosen path. The non-zero eigenvalues of the second-order kernel of W = log|det′ 𝒟| in the six edge phases:
+
+| 3-cell transport | Non-zero eigenvalues |
+|---|---|
+| base vertex 0, direct edges | −3/4, −9/16, −1/4 |
+| base vertex 1, direct edges | −3/4, −9/16, −1/4 |
+| base vertex 2, direct edges | −0.9452, −0.4298, −1/4 |
+| base vertex 3, direct edges | −1.1355, −0.6516, −0.3379 |
+| base vertex 0, two-edge paths via vertex 1 | −3/4, −9/16, −1/4 |
+
+**Finding: the response depends on the transport choice for the 3-cells.** With curvature, transport is path-dependent, and the choice changes the state's response, not only the bookkeeping. Some choices coincide (base vertices 0 and 1, and the two-edge path via 1): for this labelling those reach the faces' own base vertices by the same holonomies.
+
+**Does the book fix it?** `twisted-plaquette-curvature` fixes a base vertex for each **face** (the face map carries edge values back to v₀). A search for pages on 3-cells together with transport, holonomy or twisting found none. So the book does not fix the choice for 3-cells. This is the outcome of a search, not a proof of absence.
+
+**Path-independent options.** Each would be a new rule, not a derivation:
+- (a) average over base vertices or paths;
+- (b) keep only 2-cells curved, i.e. use complexes without 3-cells, such as the surfaces of §10–§14, where the face rule of the book applies;
+- (c) a gauge-covariant 3-cell map with a fixed rule for the transport path.
+
+**Consequence for lead D.** On complexes with 3-cells the response is not determined by the book's data, because a transport choice enters. On surfaces it is determined, but it is non-local and depends on the subdivision (§12–§14). No comparison with a measured value.
