@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Quantum Langlands duality: items 2 and 3 of `conj:quantum-langlands-dual`
+# Quantum Langlands duality: items 2 and 3 of `prop:quantum-langlands-dual`
 
 Item 1 (the duality is linear over the ground ring, the bar involution is not) is proved on main.
 

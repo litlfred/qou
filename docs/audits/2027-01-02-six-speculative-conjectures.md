@@ -19,3 +19,12 @@ Bourbaki, Lie groups ch. VI §1 (Coxeter number from a_st a_ts); Weil (1952) exp
 
 Proposed card: quantum-langlands-dual to a proposition with the new Lean; vertex-is-exceptional-divisor
 to a remark (reading); the other four keep their wording.
+
+## What this PR does (owner card 2027-01-02 10:33Z, "PR: dual proved, divisor a reading")
+
+- `conj:quantum-langlands-dual` becomes `prop:quantum-langlands-dual` with `prf:quantum-langlands-dual`. Lean:
+  item 1 on main (`quantumLanglandsDualItem1Statement_holds`), items 2 and 3 in `QOU/Audit/QuantumLanglandsDual.lean`.
+- `conj:vertex-is-exceptional-divisor` becomes `rem:vertex-is-exceptional-divisor`, marked as a reading; Lean
+  `QOU/Audit/VertexDivisor.lean`. Bean qou-qb7u closes once this merges.
+- References updated; old wording in fsh-guts `retired-blocks/six-conjectures-2027-01-02`. The other four keep
+  their wording. No number or accuracy row moves.
