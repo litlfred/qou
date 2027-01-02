@@ -21,7 +21,7 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import (  # noqa: E402
     TABS, content, qn, sigma, reduced_word, order3)
-from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB  # mpf-safe json default (qou-rlqb)
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
@@ -127,7 +127,7 @@ def run():
         },
     }
     with open(_HERE / "pmns-theta13-rmatrix-lift.witness.json", "w") as f:
-        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     print("VERDICT", json.dumps(out["verdict"], default=_mpf_strict_json_default))
     for arm, d in out["arms"].items():
