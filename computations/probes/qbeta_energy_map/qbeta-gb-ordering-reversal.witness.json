@@ -269,9 +269,12 @@
   "ok": true,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-23T11:51:39.811990+00:00",
   "scriptFile": "qbeta_gb_ordering_reversal_probe.py",
-  "scriptHash": "7517da4562d2",
-  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb"
+  "scriptHash": "ef03cba16086",
+  "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:33:14.526531+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

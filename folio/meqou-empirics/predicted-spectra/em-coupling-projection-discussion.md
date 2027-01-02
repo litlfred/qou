@@ -2,14 +2,14 @@
 Two structural results and, among other assumptions, the one in item 3 enter the electromagnetic fine structure constant:
 
 1. *Two-strand spectral completeness* ([completeness theorem](#meqou-standard-model:thm:em-spectral-completeness)). The algebra $\mathrm{End}_{\mathbf{C}}(A \otimes A)$ has $R$-rank $2$. Exactly two central idempotents $e_+, e_-$ sum to $\mathrm{id}$. Their normalised traces $w_\pm = \dim_q V_\pm/[2]_q^2$ sum to $1$, since $[3]_q + 1 = [2]_q^2$. No third channel exists.
-2. *Uniqueness of the gauge coupling* (corollary, *ibid.*). The singlet idempotent $e_-$ is the unique scalar exchange channel. Assuming $V_- \cong \emptystrand$, any $R$-linear scalar coupling $A \otimes A \to \emptystrand$ that vanishes on $V_+$ (automatic when $\mathrm{Hom}(V_+, \emptystrand) = 0$) is a multiple of $\mathrm{tr}_\tau(e_-) \cdot e_-$. The constant $\alpha_{\mathrm{EM}}$ exists and is unique up to global normalisation. The antisymmetric eigenvalue captures the entirety of the electromagnetic coupling.
+2. *Uniqueness of the gauge coupling* (corollary, *ibid.*). The singlet idempotent $e_-$ is the unique scalar exchange channel. Assuming $V_- \cong \emptystrand$, any $R$-linear scalar coupling $A \otimes A \to \emptystrand$ that vanishes on $V_+$ (automatic when $\mathrm{Hom}(V_+, \emptystrand) = 0$) is a multiple of $\mathrm{tr}_\tau(e_-) \cdot e_-$. The coupling map is therefore unique up to a scalar. This fixes the channel, not the value: the numerator $q^{-1}$ and the integers $9$ and $10$ in the formula for $\alpha_{\mathrm{EM}}$ are assumptions.
 3. *The two torus knots of genus $4$* ([list](#meqou-geometry-and-mass:prop:torus-knot-generators)). The set $\{T_{2,9}, T_{3,5}\}$ exhausts genus-$4$ torus knots. This is a Diophantine fact: the equation $(m-1)(n-1)=8$ with $\gcd(m,n)=1$ and $m \leq n$ has only the solutions $(2,9)$ and $(3,5)$. That these two knots set the coupling, through $[9]_q \cdot [10]_q \in R$, is an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}).
 
 Under these assumptions $\alpha_{\mathrm{EM}}$ is evaluated algebraically at tree level without continuum loop integrals or renormalisation-group running.
 
 **:refterm[Descent]{#meqou-foundations:descent} decomposition: Chern-Simons correction.**
 
-The bare formula $\alpha^{-1} = q \cdot [9]_q \cdot [10]_q$ gives the base holonomy of the electromagnetic endomorphism. This is the bulk coupling from the $R$-matrix eigenvalue multiplied by the $q$-deformed crossing complexities. It is the analogue of the volume term $\lambda_V \cdot A$ in the mass formula.
+The bare formula is $\alpha^{-1} = q \cdot [9]_q \cdot [10]_q$. Its factor $q$ is an assumption, and $[9]_q$, $[10]_q$ are the $q$-deformed crossing numbers. It is the analogue of the volume term $\lambda_V \cdot A$ in the mass formula.
 
 The full coupling receives an :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} correction from the Chern-Simons invariants of the force-carrier torus knots $T_{2,9}$ and $T_{3,5}$ ([EM coupling Chern-Simons](#rem:em-coupling-chern-simons)):
 
