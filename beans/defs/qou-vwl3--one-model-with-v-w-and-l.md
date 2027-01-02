@@ -1442,3 +1442,7 @@ EQUAL SHARING of the vacuum over its joint states gives 1/([n][n+1]) without q; 
 WHY 9 STATES. W-FSC (owner's relay): only Sym^8 V has loop value [9], only Sym^9 V has [10]; so 3g-3 shapes, W x W*, and the 12-3 free swap points give a count and no bracket. Route: one V per handle loop, 2g = 8, top part Sym^2g V: [2g+1][2g+2], every genus.
 TESTS, computed, NOT read: (A) YES, least cost picks the top part: with a non-negative cost for every cap and cup between neighbours the states of cost zero in n strands V are Sym^n V, n+1 states (n = 2..6 computed, in general the Jones-Wenzl projector). Choice left: that closing neighbours costs. (B) NO for handle loops as such: q S + q^-1 S^T has determinant [9] for the eight curves of T(2,9) in a row, [10] for nine, but about 2.10 (1 at q = 1) for the eight curves of T(3,5), the three-sheeted surface that fits Bring. So genus alone is no reason; the loops must lie in a ROW.
 OPEN SENTENCE: why a row (two sheets) and not the tree of T(3,5). With session_01EucfRnEmnZw1188mv9C5Em; W-FSC plans it as Phase 7.
+
+## 2027-01-02, about 23:55 UTC, swarm manager #2
+
+#23043 at cf23c49fe1, corrections in, with the checker. Count in the loop reading: FOUR choices AND ONE convention. The letter q^-1 rests on the sign of T3 in Q = T3 + Y and the side of the trace; with the Higgs value in the upper letter it would be q. The state of the divider (top letter of one loop, bottom letter of the other) is one of n neutral product states and is not the Higgs state with one V; same share, two different states.
