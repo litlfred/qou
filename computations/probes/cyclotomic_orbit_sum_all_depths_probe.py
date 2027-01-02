@@ -135,7 +135,7 @@ def main() -> int:
             name="clausen_orbit_sum_closed_form_all_N_n",
             computed=max_residue,
             expected=0.0,
-            tolerance=1e-40,
+            tolerance=mpf("1e-40"),
             unit=(
                 "max over (N ∈ 2..8, n ∈ 2..5) of |orbit_sum − "
                 "((N^{1-n}-1)ζ(n) [odd] or 0 [even])|"
@@ -150,7 +150,13 @@ def main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Pure polylogarithm / Glaisher Clausen orbit-sum identity at roots "
+            "of unity; independent of q_0."
+        ),
+    })
     print(f"\nWitness: {out}")
     print()
     print(f"{'N':<3} {'n':<3} {'parity':<6} {'orbit sum':<22} {'closed form':<22} {'residue':<10}")
@@ -160,7 +166,7 @@ def main() -> int:
               f"{r['closed_form_value']:<22.16f} "
               f"{r['residue']:<10.2e}")
     print()
-    print(f"max residue across all (N, n): {float(max_residue):.2e}")
+    print(f"max residue across all (N, n): {max_residue:.2e}")
     return 0
 
 

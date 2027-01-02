@@ -19299,3 +19299,5 @@ import QOU.Core.FigureEightHolonomy
 import QOU.Core.IdealShapeOrientation
 import QOU.Core.SurfaceCurveReverse
 import QOU.Core.SurfaceSideValues
+import BraidKnotOctonion.CupCapJones
+import BraidKnotOctonion.PLImageStraight

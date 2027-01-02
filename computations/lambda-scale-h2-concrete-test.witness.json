@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:52:39.118745+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T20:37:54.325239+00:00",
+  "commitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "assertions": [
     {
       "name": "h2_concrete_test_completed",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 19,
+  "durationMs": 22,
   "computation": "lambda-scale-h2-concrete-test",
   "scriptFile": "lambda_scale_h2_concrete_test.py",
-  "scriptHash": "9148006677c8",
-  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+  "scriptHash": "71a009e535ca",
+  "scriptCommitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -82,13 +82,15 @@
     ],
     "bring_h2_coeff_symbolic": "6",
     "bring_h2_coeff_numeric": "6.00000000000000000000",
-    "canonical_plus_yek_h2_numeric": "-0.16596559417721901131",
+    "canonical_plus_yek_h2_numeric": "-0.16596559417721901505",
     "h2_match_canonical_plus_yek": false,
     "h2_match_family_a_only": false,
-    "h2_difference_bring_minus_canonical_yek": "6.16596559417721934437",
+    "h2_difference_bring_minus_canonical_yek": "6.16596559417721901505",
     "bring_h4_coeff_symbolic": "693/8",
     "bring_h4_coeff_numeric": "86.62500000000000000000",
     "empirical_residual_alpha_at_h4": "1.011",
     "conclusion": "PATH C and PATH B are CATEGORICALLY DISTINCT mechanisms at leading h² order. The Bring color-tube h² coefficient does NOT equal (3/4 − G); the two mechanisms cannot be unified by the simple 'resummed Yekutieli' hypothesis."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Symbolic Taylor expansion in h around h = 0 (q_0 is printed to stdout only; all witness data and assertions are q_0-independent)."
 }

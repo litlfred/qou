@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:09:36.876457+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2027-01-02T20:37:53.214594+00:00",
+  "commitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "assertions": [
     {
       "name": "sign_flip_structural_and_robust",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "qbeta-c3-imq-linear-response",
   "scriptFile": "qbeta_c3_imq_linear_response_probe.py",
-  "scriptHash": "560cafeaa79a",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "f5891207892a",
+  "scriptCommitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -77,5 +77,11 @@
       "both_small": false,
       "residue": "eps(q0) itself = arg(u(q0)); one open real function; Subgoal-2 open"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.10997859564274",
+    "proton": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "q0AnchorReason": "Deliberate two-anchor comparison between live CODATA-2022 muon pin and canonical proton pin for the c_3 bar-odd linear response."
 }
