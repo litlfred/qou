@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
-updated_at: 2027-01-01T17:20:00Z
+updated_at: 2027-01-02T14:49:52Z
 parent: qou-dtg3
 targets:
     - 'conj:pauli-ladder-fermi-spacing'
@@ -68,3 +68,8 @@ Claimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk9
 ## 2027-01-01 relabelled (owner card tap 17:48:30Z, "Yes, sort all three")
 
 PR https://github.com/litlfred/qou/pull/22527 relabels the block under the 2027-01-01 rule (5zjp: remark marked as a reading; v0gn: definition, spacing named as a choice; w9n2: definition of the q0 calibration). No number changes. Close this bean when the PR lands: with the block no longer a conjecture, its goal (settle it) is met.
+
+## 2027-01-02 the Fermi-gas spacing does not follow from motion on packed sites (litlfred/qou#22892 merged 14:49Z)
+
+Lean `QOU/Nuclear/PackedNoFermiLadder.lean` (`packed_not_fermi_ladder`), note `docs/audits/2027-01-02-packed-sites-no-fermi-ladder.md`. With as many nucleons as sites and a cost of sharing a site of at least 72 hops, a ladder from motion has Fermi energy at most 12 t, and the Fermi gas on the same sites has more.
+Still open: a spacing from more sites than nucleons, from a cheaper shared site, or from the isospin part of the bonds (its sign needs the clock momentum of a nucleus).
