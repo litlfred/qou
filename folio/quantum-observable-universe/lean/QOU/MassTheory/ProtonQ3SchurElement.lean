@@ -329,8 +329,9 @@ theorem schur_inverse_unique {q a b c : K} (hq : q ≠ 0)
 
 /-- **The factor in `F_Bor` is the sign Schur element.** -/
 theorem fBor_normaliser_eq_schurSign (q : K) (hq : q ≠ 0) :
-    qFactThreeBalanced q / q ^ 3 = schurSign q :=
-  code_form_eq_poincare_bar q hq
+    qFactThreeBalanced q / q ^ 3 = schurSign q := by
+  simpa only [schurSign, div_eq_mul_inv, ← Ring.inverse_eq_inv'] using
+    code_form_eq_poincare_bar q hq.isUnit
 
 /-- The trivial Schur element is `q³·[3]_q!`. -/
 theorem schurTriv_eq (q : K) (hq : q ≠ 0) :
@@ -356,7 +357,8 @@ at `q = 1`; the reflection one equals `3`. -/
 theorem classical_limits :
     schurTriv (1 : K) = 6 ∧ schurSign (1 : K) = 6 ∧
       qFactThreeBalanced (1 : K) = 6 ∧ schurRefl (1 : K) = 3 := by
-  unfold schurTriv schurSign qFactThreeBalanced schurRefl poincareS3
+  unfold schurTriv schurSign qFactThreeBalanced qFactThreeBalancedR schurRefl poincareS3 poincareS3R
+  simp only [Ring.inverse_eq_inv']
   norm_num
 
 
@@ -496,7 +498,9 @@ section Ordered
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem qFact_pos {q : K} (hq : 0 < q) : 0 < qFactThreeBalanced q := by
-  unfold qFactThreeBalanced; positivity
+  unfold qFactThreeBalanced qFactThreeBalancedR
+  simp only [Ring.inverse_eq_inv']
+  positivity
 
 /-- **Existence:** the three named Schur elements do solve the trace conditions. -/
 theorem isSchurInverse_schur {q : K} (hq : 0 < q) :
@@ -509,7 +513,7 @@ theorem isSchurInverse_schur {q : K} (hq : 0 < q) :
   have eS := mul_inv_cancel₀ hS
   have eR := mul_inv_cancel₀ hR
   have e0 := mul_inv_cancel₀ h0
-  unfold schurTriv schurSign schurRefl poincareS3
+  unfold schurTriv schurSign schurRefl poincareS3 poincareS3R
   refine ⟨?_, ?_, ?_⟩ <;>
   · generalize (1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6)⁻¹ = B at *
     generalize (q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ = C at *
@@ -572,7 +576,9 @@ theorem qpow_fact_bar_symmetric_iff {q : K} (hq : 1 < q) (k : ℤ) :
     q⁻¹ ^ k * qFactThreeBalanced q⁻¹ = q ^ k * qFactThreeBalanced q ↔ k = 0 := by
   have h0 : 0 < q := lt_trans zero_lt_one hq
   have hf := (qFact_pos h0).ne'
-  rw [← balanced_is_bar_symmetric q h0.ne', mul_left_inj' hf, inv_zpow',
+  have hbar : qFactThreeBalanced q = qFactThreeBalanced q⁻¹ := by
+    simpa only [Ring.inverse_eq_inv'] using balanced_is_bar_symmetric q h0.ne'.isUnit
+  rw [← hbar, mul_left_inj' hf, inv_zpow',
     (zpow_right_injective₀ h0 hq.ne').eq_iff]
   omega
 
@@ -582,7 +588,7 @@ theorem schurSign_eq_schurRefl_iff {q : K} (hq : 0 < q) :
     schurSign q = schurRefl q ↔ q ^ 4 = q ^ 2 + 1 := by
   have h0 : q ≠ 0 := hq.ne'
   have hR : (q ^ 4 + q ^ 2 + 1 : K) ≠ 0 := by positivity
-  unfold schurSign schurRefl poincareS3
+  unfold schurSign schurRefl poincareS3 poincareS3R
   constructor
   · intro h
     have key : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 - 1) = 0 := by
@@ -758,7 +764,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The relabelling `q ↦ −q⁻¹` swaps the two linear Schur elements. -/
 theorem schurSign_relabel (q : K) :
     schurSign (-q⁻¹) = schurTriv q := by
-  unfold schurSign schurTriv poincareS3
+  unfold schurSign schurTriv poincareS3 poincareS3R
   rw [inv_neg, inv_inv]
   ring
 

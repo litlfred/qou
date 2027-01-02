@@ -15,7 +15,8 @@
   "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-three-strand-port-cap",
-    "papers/meqou-standard-model/blocks/prop-bond-share-closed-strands"
+    "papers/meqou-standard-model/blocks/prop-bond-share-closed-strands",
+    "papers/meqou-standard-model/blocks/prop-bond-share-largest-group"
   ],
   "tags": [
     "nuclear-binding"

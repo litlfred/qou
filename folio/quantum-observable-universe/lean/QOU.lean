@@ -2932,6 +2932,7 @@ import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.Audit.NineStrandChoices
+import QOU.Audit.NucleonColourCentre
 import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
@@ -5817,6 +5818,7 @@ import QOU.Nuclear.BondMovesProton
 import QOU.Nuclear.BondNetworkCellTrace
 import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
+import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondShareClosedStrands
