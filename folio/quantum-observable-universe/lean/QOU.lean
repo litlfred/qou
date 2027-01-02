@@ -3395,6 +3395,7 @@ import QOU.BringsSurface.ChartNeutralityOtherReps
 import QOU.BringsSurface.ChiralProjectorsMirror
 import QOU.BringsSurface.ColourCubicIso50a1
 import QOU.BringsSurface.ColourCubicCurve
+import QOU.BringsSurface.ColorEllipticDiscriminant
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.ColourSingletSignTwisted
@@ -7342,6 +7343,7 @@ import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.VevResolventContraction
+import QOU.StandardModel.WZFibreSurfaceChoiceIndependence
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakMixingBidoublet
 import QOU.StandardModel.WeakTripletVertex
@@ -18708,3 +18710,9 @@ import QOU.StandardModel.SymmetricSquareOnStrandSets
 import QOU.Core.QKostantSquare
 import QOU.MassTheory.MTower.NucleonColouredJones
 import QOU.StandardModel.Particles.SectorTwists
+import QOU.Core.QSpiralClock
+import QOU.BringsSurface.BringModTwo
+import QOU.BringsSurface.TileHolonomy
+import QOU.BringsSurface.PentagonTiles
+import QOU.BringsSurface.NeutralTiles
+import QOU.BringsSurface.TwistedTile

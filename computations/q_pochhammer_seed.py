@@ -206,7 +206,7 @@ def _serialise(obj):
 
     Single point at which a number becomes text, and it becomes text via
     `_precision.fmt`.  Every numeric field in this witness used to be
-    `float(...)`, which threw ~50 of the available digits away at the record
+    `_df(...)`, which threw ~50 of the available digits away at the record
     boundary — and, worse, was read back to decide convergence.
     """
     if isinstance(obj, dict):
@@ -477,6 +477,11 @@ def newton_deep_convergence(seed) -> dict:
 
 # ── Main ────────────────────────────────────────────────────────
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def main() -> None:
     q0 = q_at()
     print(f"q_0 = {mp.nstr(q0, 30)}   (mp.dps: {mp.dps})")
@@ -488,9 +493,9 @@ def main() -> None:
     print(f"PL discriminant: {len(crit_pts)} critical points")
     for i, zc in enumerate(crit_pts):
         sgn = "+" if zc.imag >= 0 else "-"
-        # float() inside an f-string is display, not computation.
-        print(f"  z_c[{i}] = {float(zc.real):+.8f} {sgn} "
-              f"{float(abs(zc.imag)):.8f}i")
+        # _df() inside an f-string is display, not computation.
+        print(f"  z_c[{i}] = {_df(zc.real):+.8f} {sgn} "
+              f"{_df(abs(zc.imag)):.8f}i")
     print()
 
     # Algebraic seeds at depths n = 1, ..., MAX_DEPTH (smallest non-
@@ -503,11 +508,11 @@ def main() -> None:
         print(f"depth n = {n}: {len(seeds)} algebraic seeds")
         for p in pairs:
             print(
-                f"  k={p['k']} seed={float(p['seed_real']):+.8f} "
+                f"  k={p['k']} seed={_df(p['seed_real']):+.8f} "
                 f"-> z_c[{p['matched_zc_index']}] "
-                f"({float(p['matched_zc_real']):+.8f}, "
-                f"{float(p['matched_zc_imag']):+.8f}i)"
-                f" |Δ| = {float(p['pairing_distance']):.6f}"
+                f"({_df(p['matched_zc_real']):+.8f}, "
+                f"{_df(p['matched_zc_imag']):+.8f}i)"
+                f" |Δ| = {_df(p['pairing_distance']):.6f}"
             )
         print()
 
@@ -525,8 +530,8 @@ def main() -> None:
             newton_runs.append(run)
             print(
                 f"  k={k} Newton: "
-                f"|Δ_0|={float(run['initial_residual']):.4e} "
-                f"-> |Δ_*|={float(run['final_residual']):.4e} "
+                f"|Δ_0|={_df(run['initial_residual']):.4e} "
+                f"-> |Δ_*|={_df(run['final_residual']):.4e} "
                 f"in {run['iterations']} iter "
                 f"(converged@{run['converged_at']})"
             )
@@ -634,7 +639,7 @@ def main() -> None:
         deep.append(r)
         print(f"  k={k} reached_tight@{r['reached_tight_at']} "
               f"in {r['iterations']} iter, "
-              f"|Δ_*|={float(r['final_residual']):.4e}")
+              f"|Δ_*|={_df(r['final_residual']):.4e}")
     w.add_data("newton_deep_convergence", _serialise(deep))
 
     w.add_caveat(

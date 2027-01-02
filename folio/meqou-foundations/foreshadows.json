@@ -1487,7 +1487,7 @@
     },
     "prose:intro-model-and-measurement": {
       "derived": [
-        "conj:calibration-cohomology-alignment",
+        "rem:calibration-cohomology-alignment",
         "conj:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
@@ -1496,7 +1496,7 @@
       ],
       "declared": [],
       "effective": [
-        "conj:calibration-cohomology-alignment",
+        "rem:calibration-cohomology-alignment",
         "conj:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
