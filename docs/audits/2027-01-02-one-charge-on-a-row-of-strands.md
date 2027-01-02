@@ -45,13 +45,13 @@ A later question of the manager, without a rule before the check: does the step 
 
 *What the sectors are.* In the first one the colours of nine quarks are all symmetric. This is not a state without colour. So these nine quarks are not a free body.
 
-*Mixed chains.* Each sector has one copy of the representation (n−1, 1), and both copies are the same. Let the state of link i be a_i times the V state plus b_i times the W state. The crossing at a neighbouring link must give back a multiple of its own state. This forces a_i b_j = a_j b_i (exact; **Lean** `same_mixture`). So all links have the same mixture, and "a common V letter here, a common W letter there" is not one chain. Together with the note on quark curves this closes the way from the eight quark curves to H_9(q²).
+*Mixed chains.* Each sector has one copy of the representation (n−1, 1), and both copies are the same. Let the state of link i be a_i times the V state plus b_i times the W state. The crossing at a neighbouring link must give back a multiple of its own state. This forces a_i b_j = a_j b_i (exact; **Lean** `same_mixture`). So all links have the same mixture, and "a common V letter here, a common W letter there" is not one chain. This closes the way from the eight quark curves to H_9(q²) for links from these two symmetric sectors. (Nine quarks with one common letter of V do carry H_9(q²), on their colours.)
 
 ## 4. The probabilities (T2, T3, T4)
 
 Exact: `charge_on_strands.py`. **Lean**: `QOU/Electromagnetism/ChargeOnStrands.lean`.
 
-In a fitting basis the crossing of like strands is a symmetric matrix. For real q its two parts are then orthogonal. The symmetric state of n strands with one charge has the amplitudes q^(1−i), and the charge is on strand i with the probability
+In a fitting basis the crossing of like strands is a symmetric matrix. For real q its two parts are then orthogonal. The symmetric state of n strands with one charge has the amplitudes q^(1−i) for one of the two choices of the odd letter (for the other see section 6), and the charge is on strand i with the probability
 
 > p_i(n) = q^(n+1−2i)/[n].
 
@@ -61,7 +61,7 @@ For q on the unit circle these are not positive numbers, and the picture is lost
 
 > charge was on strand 1, and passes: p_1(n) p_(n+1)(n+1) = 1/(q[n][n+1]) (`first_passes`),
 
-and this is what strand 1 loses (`first_loses`). So it is both the product and the difference.
+and this is what strand 1 loses (`first_loses`). So it is both the product and the difference. The process is the only one of its kind, since the two symmetric states fix its rate for every old strand. There is also a reading without a process: the row with an uncharged strand added is found *not* in the new symmetric state with exactly the probability q^-n/[n+1] (independent reader, n = 2, 5, 9).
 
 *Without the first strand.* The probability that the charge passes at all is q^-n/[n+1], for n = 9 it is **1/(q^9 [10])**. From strand i it is q^(1−2i)/([n][n+1]). So [9] comes in only because one strand is singled out, and the factor q^-1 only because it is the first one, farthest from the new strand.
 
@@ -106,21 +106,21 @@ The ordinary coupling is defined by the force: two unit charges at distance r ha
 | cubic, unit = edge | ρ/(4π) |
 | face-centred cubic, unit = the lattice unit of the page | ρ/(8π) |
 
-(By hand, from the law at long distance; for the second row 12 edges meet at each place, and (ρ/12) · 3/(2π|v|) = ρ/(8π|v|).) So the factor is not 1, and it depends on the lattice and on the unit of length. To get the factor 1 one must say instead: **the response of the chain is the coefficient of ħc/r itself, for two unit charges far apart.** This is the definition of the coupling put on the chain. No page says it or gives a reason for it.
+(By hand, from the law at long distance; for the second row 12 edges meet at each place, and (ρ/12) · 3/(2π|v|) = ρ/(8π|v|).) So the factor is not 1, and it depends on the lattice and on how far light goes in one tick. In a network this speed follows from its electric and magnetic costs, so it is not free once these are given. To get the factor 1 one must say instead: **the response of the chain is the coefficient of ħc/r itself, for two unit charges far apart.** This is the definition of the coupling put on the chain. No page says it or gives a reason for it.
 
 **The one missing statement in short:** why is the number read from the chain the coefficient of ħc/r between two unit charges, and not, for instance, the resistance of an edge, which brings 1/(4π) or 1/(8π)?
 
 ## 7. N letters
 
-The arrows of N letters span 2(N−1) dimensions. Is there a chain of 2N−2 of them, which would give 2N−1 strands and the step 1/(q[2N−1][2N])? Exact search, complete for each N (`letters_chain.py`, `letters_arf.py`):
+The arrows of N ≥ 3 letters span 2(N−1) dimensions. Is there a chain of 2N−2 of them, which would give 2N−1 strands and the step 1/(q[2N−1][2N])? Exact search, complete for each N (`letters_chain.py`, `letters_arf.py`):
 
 | N | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|
 | chain of 2N−2 arrows | no | no | yes | **yes** | no | no | yes |
 
-*Why.* Modulo 2 there is a quadratic form that is 1 on every arrow: Q = Σ x_a y_a + Σ x_a, for tails x and heads y. Its Arf invariant is 0 for every N. A chain of 2N−2 curves with Q = 1 on each has Arf invariant 0 only if 2N−1 is 1 or 7 modulo 8, that is **N = 0 or 1 modulo 4**. So for other N there is no such chain (the criterion of Levine for the chain from memory; both invariants counted for N = 2 to 8). That a chain exists for every N = 0 or 1 modulo 4 is not shown.
+*Why.* Modulo 2 there is a quadratic form that is 1 on every arrow: Q = Σ x_a y_a + Σ x_a, for tails x and heads y. On the part with y = 0 and Σx = 0 the form is zero. This part has the dimension N−1, half of the whole, so the Arf invariant is 0 for every N ≥ 3 (independent reader). A chain of 2N−2 curves has determinant 1, so it spans everything. With Q = 1 on each curve it has Arf invariant 0 only if 2N−1 is 1 or 7 modulo 8, that is **N = 0 or 1 modulo 4** (criterion of Levine, from memory; counted for N = 2 to 8). So for N = 2 or 3 modulo 4 there is no such chain. For N = 2 the two arrows do not meet. That a chain exists for every N = 0 or 1 modulo 4 is not shown.
 
-*What it means.* The formula does not give [3][4] for V alone and [5][6] for W alone. For two letters the two arrows do not meet at all. For five letters it holds. "Five letters in all" then gives genus 4, eight curves and nine strands, **if** the loops are given by the arrows and there is a chain that reaches all loops. So the first choice can be weaker: not "Bring's surface", but "a surface whose loops are the arrows of the five letters". It is still one choice. Why there should be 2N−1 *like strands* I do not see. It is the number of curves in the chain plus one and nothing more.
+*What it means.* The formula does not give [3][4] for V alone and [5][6] for W alone. For two letters the two arrows do not meet at all. For five letters it holds, and no longer chain of arrows exists. (For four letters there is one of seven arrows, so there the number of curves is not fixed by the letters.) "Five letters in all" then gives genus 4, eight curves and nine strands, **if** the loops are given by the arrows and there is a chain that reaches all loops. So the first choice can be weaker: not "Bring's surface", but "a surface whose loops are the arrows of the five letters". It is still one choice. Why there should be 2N−1 *like strands* I do not see. It is the number of curves in the chain plus one and nothing more.
 
 ## 8. Choices (T8)
 
@@ -132,9 +132,9 @@ The arrows of N letters span 2(N−1) dimensions. Is there a chain of 2N−2 of 
 6. The charge is at first on the strand farthest from the new one.
 7. Which end, or which of the two letters is the charge.
 8. The step adds a tenth strand.
-9. This probability is the coupling.
+9. This probability, and not the amplitude, is the coefficient of ħc/r. (The amplitudes of section 5 give 1/([9][10]) without q.)
 
-**Nine**, as in the note before. The scale of the crossing is gone, and the symmetric state has come. Number 9 is the large one, and it has now a clear form: show that the force between two charges is this probability, with the factor 1.
+**Nine**, and **ten** if the curves are taken literally as curves between V and W: these are crossings of like strands only if Z replaces S0. This is the same count as in the note before. The scale of the crossing is gone, and the symmetric state has come. Number 9 is the large one, and it has now a clear form: show that the force between two charges is this probability, with the factor 1.
 
 ## 9. Literature
 

@@ -38,7 +38,7 @@ Owner, verbatim, relayed by the swarm manager: "V+W*?  keep going", "keep pushin
 
 Exact: `states_on_curves.py`. **Lean**: `QOU/Electromagnetism/StatesOnCurves.lean`.
 
-*Direction.* A curve can be passed in two directions, and a charge on it changes its sign. Turn each curve a → b so that the difference field has the value e_a − e_b. Then the sum field has the value e_a + e_b − 2/5, and two curves cross by δ_ad − δ_bc (`natural_cross`). Even permutations of the letters keep these directions, and odd ones turn *all* curves round. So the directions are natural up to one common sign.
+*Direction.* A curve can be passed in two directions, and a charge on it changes its sign. Turn each curve a → b so that the difference field has the value e_a − e_b. Then the sum field has the value e_a + e_b − 2/5, and two curves cross by δ_ad − δ_bc (`natural_cross`). Even permutations of the letters keep these directions, and odd ones turn *all* curves round. So the directions are natural up to one common sign, and only under even permutations. An exchange of two colours is odd, so they are not natural under all permutations of the colours.
 
 *The states.* With the charges 1, 0 on V and −1/3 on W (`sum_charge`):
 
@@ -48,9 +48,9 @@ Exact: `states_on_curves.py`. **Lean**: `QOU/Electromagnetism/StatesOnCurves.lea
 | one of V, one of W | 12 | 2/3 and −1/3 | quark doublet |
 | two of W | 6 | −2/3 | up antiquark |
 
-Each state has two curves, a → b and b → a. Passed the other way a curve is the antiparticle. **The mirror image** sends a → b to the curve b → a, passed the other way (all 20, computed on the surface). So it changes the sign of the sum charge and keeps the difference. In this reading the chain of eight is quark, quark, quark, ..., and not quark and antiquark in turn. An alternation appears only if the directions follow the numbering of the letters.
+Each state has two curves, a → b and b → a. Passed the other way a curve is the antiparticle. **The mirror image** sends a → b to the curve b → a, passed the other way (all 20, computed on the surface). So it changes the sign of the sum charge and keeps the difference. This statement is about the two fields and needs no directions. The mirror image is not the only such map: every odd permutation of the letters, for instance the exchange of two colours, also takes the states to antiparticles, and it keeps the sense of the surface. In this reading the chain of eight is quark, quark, quark, ..., and not quark and antiquark in turn. An alternation appears only if the directions follow the numbering of the letters.
 
-*The next curves.* The 30 curves of the next length have the values ±(e_m − 1/5), **six curves for each letter m**, with the difference value e_a + e_b − e_c − e_d for the other four letters. So they carry the single letters: lepton doublet and down antiquark, with their antiparticles. The ninth curve of the chain is one of them. Its letter is the one of W that is missing in its difference value, with charge ±1/3 (`ninth_state`). Together: 10 and 5*, one generation without the neutrino ν^c, which has no letter. That curve length orders them is an observation and not a mass.
+*The next curves.* The 30 curves of the next length have the values ±(e_m − 1/5), **six curves for each letter m** (the two-letter states have two curves each), with the difference value e_a + e_b − e_c − e_d for the other four letters. So they carry the single letters: lepton doublet and down antiquark, with their antiparticles. The ninth curve of the chain is one of them. Its letter is the one of W that is missing in its difference value, with charge ±1/3 (`ninth_state`). Together: 10 and 5*, one generation without the neutrino ν^c, which has no letter. That curve length orders them is an observation and not a mass.
 
 *E8.* The sum field is not zero on any of the 20 curves, so it excludes nothing. *The constant field* of nine curves is a flux through the hole. Both charge fields live on the closed surface and do not see it.
 
@@ -60,7 +60,7 @@ Each state has two curves, a → b and b → a. Passed the other way a curve is 
 
 Exact: `quark_links.py`. Two quarks cross by the product of the crossing of their V letters and of their W letters, up to one number for the unlike strands. The factors are q², −1, −1 and q^-2. If the two quarks have a letter in common, its part is symmetric, and only **q² and −1** are left (**Lean** `link_ratio`). That the same number comes for a common letter of V and of W is the coherence of axiom S0 (`sm-axioms-account`, "Why one q"). In the chain all seven links have a common letter, and the relation (x − q²)(x + 1) = 0 holds at each.
 
-*Why this is not enough.*
+*Why this is not enough.* Quarks always carry H_n(q²) twice, once for V and once for W. What fails is the single relation for the product.
 
 - **It is not stable.** Let the first two quarks of the chain cross. Then the second and the third have no letter in common, and the relation fails at their link. An algebra H_m(q²) on the chain would need all links at all times.
 - **Where it is stable:** quarks that all have the same letter of V, or all the same letter of W. Checked for three quarks with one V letter and three colours. This is the case of like strands of the note before.
@@ -71,13 +71,13 @@ Exact: `quark_links.py`. Two quarks cross by the product of the crossing of thei
 
 *Signs.* In the natural directions the seven meetings have the signs − − + + + − −. They do not depend on the numbering of the letters. They say whether the two arrows stand head to tail or the other way. They do not say whether a crossing is over or under. In the surface of the chain all twists have the same sense, otherwise the action is not V + tV^T.
 
-*The process.* The chain is 13 | 32 24 52 | 15 31 14 | 42, and each triple has one letter of V and all three colours. On three quarks with one V letter H_3(q²) acts, so the Borromean word exists as an operator on their colours. But three curves are not three strands with two crossings, if curves are crossings. And as twists along two neighbouring curves of a triple, the word s_1 s_2^-1 and its cube send only 9 of the 20 arrows to arrows. So they do not take the chain to another such chain.
+*The process.* The chain is 13 | 32 24 52 | 15 31 14 | 42, and each triple has one letter of V and all three colours. On three quarks with one V letter H_3(q²) acts, so the Borromean word exists as an operator on their colours. But three curves are not three strands with two crossings, if curves are crossings. And as twists along two neighbouring curves, for all seven links, both signs, the word and its cube: only 4 or 5 of the eight curves of the chain go to arrows (test proposed and run by the independent reader, repeated in the script; homology is enough for this "no"). So they do not take the chain to another chain of shortest curves.
 
 *If only the triples have q²:* three strands, and for one more strand the change 1/(q[3][4]). Two triples give this twice. There is no [9] and no [10].
 
 ## 6. The ends, and matter against antimatter
 
-The note `2027-01-02-charge-field-and-chain-response.md`, section 13, says: if the order follows the charge, the two charges see different strengths. This objection falls. To go to the antiparticles means to turn all curves round. Then V does not change, and neither does the share. So matter and antimatter see the same at the same end.
+The note `2027-01-02-charge-field-and-chain-response.md`, section 13, says: if the order follows the charge, the two charges see different strengths. This depends on what "antiparticle" means. *Turning all curves round on the same surface*, or exchanging two colours, leaves V as it is, and so the share. Then matter and antimatter see the same at the same end, and the objection falls. *The mirror image* of section 3 exchanges V and V^T. Then the share at the same end changes by −q/([9][10]) and not by 1/(q[9][10]), and the objection stays. Both maps change the sign of the charge. No page says which one is the charge conjugation of the model.
 
 With this the ends have another meaning. They are 13 and 42: a quark with charge 2/3 and one with charge −1/3. Which of them is the source stays a choice. Chirality (W3) is asked of one strand at a time and names no end.
 
@@ -89,4 +89,4 @@ The list of the note before, with nine entries, does not change. What is new is 
 
 ## 8. Limits
 
-The crossing of two quarks is taken with one scalar for the unlike strands, scaled to q² on equal quarks. The values on the 30 curves are in homology. The Borromean test uses twists on homology. The target was known. No measured value was used.
+The crossing of two quarks is taken with one scalar for the unlike strands, scaled to q² on equal quarks. The values on the 30 curves are in homology. That these are 30 curves of one family, and that the ninth curve is one of them, was confirmed geometrically by the independent reader. The Borromean test uses twists on homology. The independent reader found that "antiparticle" has two meanings here and that the first Borromean test was not the right one; the text is corrected. The target was known. No measured value was used.

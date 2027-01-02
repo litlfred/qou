@@ -69,13 +69,15 @@ if __name__ == "__main__":
     print("signs along the chain:", [J[ch[i]][ch[i+1]] for i in range(7)])
     # Borromean word of two neighbouring twists on homology: does it send arrows to arrows?
     tw = lambda c, k: (lambda x: [a+k*z.pair(c, x)*b for a, b in zip(x, c)])
-    for tr in ((1, 2, 3), (4, 5, 6)):
-        for p, r_ in ((0, 1), (1, 2)):
-            A, B = tw(F[ch[tr[p]]], 1), tw(F[ch[tr[r_]]], -1)
-            for name, m in (("word", 1), ("word^3", 3)):
-                k = 0
-                for i in range(n):
+    for k in range(7):
+        r = []
+        for sign in (1, -1):
+            A, B = tw(F[ch[k]], sign), tw(F[ch[k+1]], -sign)
+            for m in (1, 3):
+                c = 0
+                for i in ch:
                     x = F[i]
                     for _ in range(m): x = A(B(x))
-                    k += any(same(x, F[j]) or same(x, neg(F[j])) for j in range(n))
-                print("triple", [lab[ch[a]] for a in tr], "curves", p, r_, name, ": arrows sent to arrows:", k)
+                    c += any(same(x, F[j]) or same(x, neg(F[j])) for j in range(n))
+                r.append(c)
+        print("link", k+1, ": of the eight curves go to arrows (word, cube; both signs):", r)
