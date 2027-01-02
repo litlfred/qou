@@ -130,6 +130,8 @@ export default chapter({
         "topological-mass-cat-descended-mass-reading",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
+        "kz-monodromy-orthogonal-symplectic",
+        "kz-monodromy-orthogonal-symplectic-proof",
         "pentagon-pachner-moebius",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",
