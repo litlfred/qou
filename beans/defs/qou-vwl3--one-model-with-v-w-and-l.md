@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T14:51:37Z
+updated_at: 2027-01-02T15:07:59Z
 parent: qou-x2v3
 ---
 
@@ -666,3 +666,7 @@ OPTION K, neutral light (#22908 head 090100e9b1): the book does not give it, and
 ## 2027-01-02, about 16:05Z, swarm manager #2
 
 OPTION K CLOSED for K (checker on #22908 at 090100e9b1; note passes after three corrections). Reason, replacing the one in my entries above: the complex exchanges one letter for one letter, so light and matter carry the same charge in it; at q = 1 pairs with neutral letters exist, but then the matter letters are neutral too. Rescaling the light letter is a change of basis, so its size is not seen. The page twisted-koszul-and-parametric-width-pullback has no error; "contradicts itself" was too strong, only the audit note of 2026-12-30 over-reads item 2. Owner answered "y" and "both" in the swarm manager's session to the line about the checker's records; relayed verbatim, the checker decides.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 18. #22803 MERGED (776c6b445b7, with the owner-admitted probe rows). Option M (#22904): integer conditions can't fix K; graded moments vanish below order N (Lean to order 2); the plain sum needs a log of a scale ratio. Option K (#22908): equal light/matter weight only within one strand (book's pair, <N> of total degree); no star on the pair; neutral V*xV is outside the two-eigenvalue theorem; not K; the twisted-koszul page gives [3]p (item 1) against h^2 p (item 2) at unit charge. Checker corrections applied to #22869 (the summed 2-3 case is a no for turned old edges) and #22904. No principle found that derives K.
