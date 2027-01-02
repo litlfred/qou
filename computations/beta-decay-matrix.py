@@ -19,6 +19,12 @@ Single crossing: V̂(pp) = z, V̂(nn) = z − h = 1/(q(q²+1)), V̂(mix) = z −
 Output: computations/beta-decay-matrix.witness.json
 """
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 from datetime import datetime, timezone
@@ -280,14 +286,14 @@ print(f"P_³He(q) = V̂₀^dau · V̂₁^dau = {V0_dau:.10f} × {V1_dau:.10f} = 
 print()
 ratio = P_dau / P_par
 print(f"P_³He / P_³H = {ratio:.10f}")
-print(f"ln(P_³He / P_³H) = {float(mp.log(abs(ratio))):+.10f}")
+print(f"ln(P_³He / P_³H) = {_df(mp.log(abs(ratio))):+.10f}")
 print()
 
 # Q_q from the polynomial ratio
 HBAR_Q2 = (1 - Q_INV)**2
 Q_q = mp.log(abs(P_dau / P_par)) / HBAR_Q2
 print(f"ℏ_q² = {HBAR_Q2:.10f}")
-print(f"𝒬_q = ln|P_dau/P_par| / ℏ_q² = {float(Q_q):+.6f}  (Hecke units)")
+print(f"𝒬_q = ln|P_dau/P_par| / ℏ_q² = {_df(Q_q):+.6f}  (Hecke units)")
 print(f"𝒬_q^exp = 0.01861 MeV")
 print()
 
@@ -295,9 +301,9 @@ print()
 print("Per-generator log-ratio:")
 lr0 = mp.log(abs(V0_dau / V0_par))
 lr1 = mp.log(abs(V1_dau / V1_par))
-print(f"  σ_0: ln(V̂₀^dau/V̂₀^par) = {float(lr0):+.10f}")
-print(f"  σ_1: ln(V̂₁^dau/V̂₁^par) = {float(lr1):+.10f}")
-print(f"  sum: {float(lr0 + lr1):+.10f}")
+print(f"  σ_0: ln(V̂₀^dau/V̂₀^par) = {_df(lr0):+.10f}")
+print(f"  σ_1: ln(V̂₁^dau/V̂₁^par) = {_df(lr1):+.10f}")
+print(f"  sum: {_df(lr0 + lr1):+.10f}")
 print()
 
 # ── Write witness ────────────────────────────────────────────────
