@@ -1,4 +1,4 @@
-Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring}. Enter as counting definitions for elements $r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}} \in R$ (or in $\mathbb{Z}$) the on-shell visible bosonic formula $\mathrm{visibleBosonDof}(r_V, N_H) := 2(r_V^2 - 1) + 2 + 9 + (4 N_H - 3)$, the visible fermionic formulas $\mathrm{visibleFermionDofNoNuR}(r_V, N_g) := 2 N_g(4 r_V + 3)$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) := 2 N_g(4 r_V + 4)$, the dark bosonic and fermionic formulas $\mathrm{darkBosonDof}(r_D) := 2(r_D^2 - 1)$ and $\mathrm{darkFermionDof}(r_D, n_f^{\mathrm{dark}}) := 4 r_D n_f^{\mathrm{dark}}$, and the total vacuum-energy supertrace
+Let $R$ be a strictly ordered :refterm[commutative ring]{#meqou-annexes:commutative-ring}. Enter as counting definitions for elements $r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}} \in R$ (or in $\mathbb{Z}$) the on-shell visible bosonic formula $\mathrm{visibleBosonDof}(r_V, N_H) := 2(r_V^2 - 1) + 2 + 9 + (4 N_H - 3)$, the visible fermionic formulas $\mathrm{visibleFermionDofNoNuR}(r_V, N_g) := 2 N_g(4 r_V + 3)$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) := 2 N_g(4 r_V + 4)$, the dark bosonic and fermionic formulas $\mathrm{darkBosonDof}(r_D) := 2(r_D^2 - 1)$ and $\mathrm{darkFermionDof}(r_D, n_f^{\mathrm{dark}}) := 4 r_D n_f^{\mathrm{dark}}$, and the total vacuum-energy supertrace
 
 $$
 \mathrm{totalSupertrace1}(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}})
@@ -8,11 +8,11 @@ $$
 
 Enter also the generic-$r_V$ one-loop Veltman mass sum $\mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2) := 3 m_H^2 + 6 m_W^2 + 3 m_Z^2 - 4 r_V m_t^2$ and cleared coupling sum $\mathrm{veltmanCouplingSum4}(r_V, \lambda, g_2^2, g_1^2, y_t^2) := 24 \lambda + 9 g_2^2 + 3 g_1^2 - 8 r_V y_t^2$ \cite{veltman1977,coleman-weinberg1973,weinberg1972}. Then the following algebraic, Diophantine, and sum-rule identities hold over $R$ and $\mathbb{Z}$:
 
-1. *Visible degree-of-freedom identities and :refterm[Standard Model]{#standard-model} non-cancellation.*
+1. *Visible degree-of-freedom identities and :refterm[Standard Model]{#meqou-standard-model:standard-model} non-cancellation.*
    - For all $r_V, N_g, N_H \in R$, $\mathrm{visibleBosonDof}(r_V, N_H) = 2 r_V^2 + 4 N_H + 6$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) - \mathrm{visibleFermionDofNoNuR}(r_V, N_g) = 2 N_g$.
-   - Over $\mathbb{Z}$ at $(r_V, N_g, N_H) = (3, 3, 1)$ with trivial dark sector $(r_D = 1, n_f^{\mathrm{dark}} = 0)$, $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) = 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) = 96$, and the four $(n_{\nu_R}, n_{\mathrm{grav}}) \in \{0, 1\} \times \{0, 2\}$ supertraces equal $-68$, $-62$, $-66$, and $-60$, respectively.
+   - Over $\mathbb{Z}$ at $(r_V, N_g, N_H) = (3, 3, 1)$ with trivial dark sector $(r_D = 1, n_f^{\mathrm{dark}} = 0)$, $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) = 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) = 96$, and the supertraces at $(n_{\nu_R}, n_{\mathrm{grav}}) = (1, 0), (0, 0), (1, 2), (0, 2)$ equal $-68$, $-62$, $-66$, and $-60$, respectively.
 
-2. *Diophantine factorization, $\mathrm{SU}(7)_{\mathrm{dark}}$ / $\mathrm{SU}(35)_{\mathrm{dark}}$ integer solutions, parity-mod-$4$ :refterm[graviton]{#graviton} obstruction, and odd-rank exclusions.*
+2. *Diophantine factorization, $\mathrm{SU}(7)_{\mathrm{dark}}$ / $\mathrm{SU}(35)_{\mathrm{dark}}$ integer solutions, parity-mod-$4$ graviton obstruction, and odd-rank exclusions.*
    - For all $r_D, n_f^{\mathrm{dark}} \in R$,
 
      $$

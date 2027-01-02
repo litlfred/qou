@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/taylor-series-from-values-at-roots-of-unity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c865a53a7e8e",
+          "ts": "d0065a29d308",
+          "lean": "2e9af57c0e49",
+          "lean_statement": "56170045a118"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "97d633bdfbacf16fc49757cda4285e6898cfe575",
+        "evidence": "An independent review agent compared item 1 with jet_eq_of_values and cyclotomic_dvd_of_root, item 2 with zagierElement_values and the remark on torus knots with toExp_jet_torus, and found them the same; item 3 is not in Lean and the note says so. It checked every step of the written proof by hand, and recomputed items 2 and 3 in small cases. It found no mathematical error. It found that item 3 is known (Bryson, Ono, Pitman, Rhoades; Hikami and Lovejoy) and holds in the whole Habiro ring, and asked for this credit and for clearer definitions. The corrections, with the stronger item 3, were applied and were not re-reviewed; a script confirms the stronger item 3 modulo (q;q)_N for N up to 6. Zagier 2001 and the paper of Bryson and others were not read. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}

@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "parekh-thompson2021" },
   { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
@@ -659,6 +660,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Vershik-Kerov 1977 (Plancherel asymptotics / limit shape) ──
   { id: "vershik-kerov1977" },
 
+  { id: "kerov1992-q-hook-walk" },
+  { id: "bryson-ono-pitman-rhoades2012" },
+  { id: "hikami-lovejoy2014" },
   { id: "kerov1993" },
 
   { id: "wedderburn1908" },
@@ -2372,6 +2376,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
   { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },

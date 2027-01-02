@@ -4,6 +4,8 @@ Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page te
 Owner, 2027-01-02, relayed by the swarm manager: *"keep pushing on FSC with full twisted dirac. resolve time"*.
 Follows `2027-01-02-what-one-over-alpha-consists-of.md`.
 
+**Correction, added later.** Where this note speaks of the duration of one *turn of the pair*, it must be the duration of one *meeting*. The whole turn also contains the own turns of both bodies. If it had a duration proportional to r, the energies would not add. See `2027-01-02-how-long-a-meeting-takes.md`, section 4.
+
 ## 1. Rules, fixed before the derivation
 
 The book has the categorical operator D = q⁻¹N + (1 − q⁻¹)P, and the Dirac clock generator 𝒟 with T = q^((𝒟² − 1)/2).
