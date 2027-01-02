@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T17:58:47Z",
- "generatedBy": "preview-index.yml run 53335490189",
+ "generatedAt": "2027-01-02T18:01:44Z",
+ "generatedBy": "preview-index.yml run 53335521227",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,25 @@
  },
  "prs": [
   {
+   "number": 23004,
+   "title": "Chains of shortest curves on Bring's surface, and the response at the end of a chain",
+   "stage": "draft",
+   "labels": [],
+   "head": "3235ccbcd2437c2d515cf4609df3ada6674b5da1",
+   "branch": "claude/shortest-curves-pages-2027-01-02",
+   "updatedAt": "2027-01-02T18:01:08Z",
+   "createdAt": "2027-01-02T17:59:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 23002,
    "title": "Chain response: determinant, response, step 1/(q[n+1][n+2]) (note, check, Lean)",
    "stage": "draft",
    "labels": [],
-   "head": "9ece08c7751d1ccc05ac1332e244851ba2006524",
+   "head": "d1f852c481f0eacf20c827808bc01830f07cd223",
    "branch": "claude/chain-response-lean-2027-01-02",
-   "updatedAt": "2027-01-02T17:56:58Z",
+   "updatedAt": "2027-01-02T18:00:22Z",
    "createdAt": "2027-01-02T17:51:26Z",
    "author": "litlfred",
    "thread": {
