@@ -43,8 +43,8 @@ Proof in words: send q to a primitive root of unity of order 2(N+1). Every allow
 For N = 9: a coupling (unit)/([9][10]) is never the value of an unnormalised closed diagram whose projections need only the divisions by [2], ..., [9]. Strands that all run in one direction, at most nine, are such a case.
 Two limits of this (found by the independent check):
 
-- **Normalised 6j symbols are not covered.** They divide by theta values, and these can contain [10] on nine strands. Example: a = b = 4, c = 1 in section 6 gives [8]/([2][3][9][10]), which is
-  a unit divided by [9][10], and no edge has more than nine strands. So the theorem does not exclude 1/([9][10]) from a normalised symbol. It does not select it either.
+- **Normalised 6j symbols are not covered.** They divide by theta values, and these can contain [10] on nine strands. Example: the symbol with one trivial edge and edges of 8 and 9 strands has
+  square exactly 1/([9][10]) (see `2027-01-02-cup-cap-and-the-number-eight.md`, section 6), and no edge has more than nine strands. So the theorem does not exclude 1/([9][10]) from a normalised symbol. It does not select it either.
 - **Dual strands are not covered.** The top projection of r strands and s dual strands of degree k divides by [k+r+s-2] (hand): at degree 3, r + s = 9 already gives [10].
 
 

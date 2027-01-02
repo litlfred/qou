@@ -20,7 +20,7 @@ The rules were committed in 10541b5385, before the checks below.
 
 ## 2. Answer
 
-**8 is a true count for this picture, and not the reason for [9][10].** R1, R2, R3 and R4 fail. R5 holds, but says nothing about 8.
+**8 is a true count for this picture, and not the reason for [9][10].** R1, R3 and R4 fail. R2 fails for a simple fibre; for the algebra A of the book there is a map, but it does not select V. R5 is shown only for its analogue with the ordinary 6j symbol.
 What the cup and the cap do give is the division, more simply than in the earlier note (section 6).
 
 ## 3. R1, the count: fails
@@ -32,23 +32,29 @@ The same holds for the figure-eight: its 8 is a property of the cut, here the ca
 
 The gluing used in the orthogonality of the 6j symbols is another one: two faces are glued, the edge between them is summed over, and 2 x 2 = 4 sides stay outside. They fold onto two triangles.
 
-## 4. R2, one V on each side: fails
+## 4. R2, one V on each side: not selected
 
 *State sum.* A face carries the space Hom(V_i x V_j, V_k). For V this is 0 or one-dimensional. It is a number space, not a strand.
 
 *Curvature.* The curvature on a face is an endomorphism of a fibre E. For a simple E, End E contains only strands of even degree: End V = 1 + V_2, and in general V_0 + V_2 + ... . So there is no nonzero natural map from V to End E.
-Reason: the sign -1 acts on V as -1 and on End E trivially. This excludes one V for each side, for every simple E. It does not exclude a mixed E, with even and odd degrees together; nothing in the picture asks for one.
+Reason: the sign -1 acts on V as -1 and on End E trivially. This excludes one V for each side, for every simple E.
 
-*A near miss.* End V = V x V* is two strands. With one curvature for each of the 4 faces this is again 8 strands. That is a second way to read 8 into the picture, found after the fact. It fails at R3 in the same way.
+*The book's fibre is not simple.* There the Dirac operator lies in End(A), and A contains V: multiplication gives a nonzero natural map V -> End(A). The same holds for a sum of strands of even and odd degree.
+But such a map exists for every strand that A contains. So R2 does not fail there; it leaves the strand on a side free, and does not select exactly one V. (Found by the independent check.)
+
+*A near miss.* End V = V x V* is two strands. With one curvature for each of the 4 faces this is again 8 strands. That is a second way to read 8 into the picture, found after the fact. It meets the same problem at R3.
 With a curvature on each of the 8 sides the count would be 16.
 
 The two countings in the lead also differ: 8 = one tetrahedron, 4 faces, each with F and F'; and 8 = two tetrahedra with 4 faces each.
 
 ## 5. R3, the symmetric part: fails
 
-V^(x8) contains V_8 once and the unit 14 times. A closed evaluation, and so a trace such as tr D^4, is a map from the unit: it sees only the 14 invariant parts.
+V^(x8) contains V_8 once and the unit 14 times. Suppose the eight strands are the eight legs of one invariant vector, one leg for each side. That is a map from the unit: it sees only the 14 invariant parts.
 At generic q there is no nonzero map from the unit to V_8, so the symmetric part contributes exactly 0. In diagrams: a symmetriser kills every cup.
-One gets [9] only by putting a symmetriser on an edge by hand, and then 8 is its colour, chosen again.
+In this case one gets [9] only by putting a symmetriser on an edge by hand, and then 8 is its colour, chosen again.
+
+*Eight parallel strands, closed up,* are another case. The trace is [2]^8, and it sees every part: [9] occurs in it once, from V_8, together with all the other parts.
+The closure of n strands contains [n+1] in the same way for every n. So R3 fails as a selection here too. (Found by the independent check.)
 
 ## 6. R4, the division: holds for every n
 
@@ -57,13 +63,15 @@ A cup or a cap is a tetrahedron with one trivial edge. Its symbol is, with b and
 > symbol^2 = 1 / ([b+1][c+1])
 
 One V joins b and c, so c = b + 1. With n = b + 1 strands the value is **1/([n][n+1])**. This is the division in the formula, from a cup and a cap, with V opposite the trivial edge.
-It holds for every n. If only V and the trivial edge are allowed, the possible values are 1/[2] (n = 1) and 1/[2]^2. So the cup and cap of the strand V alone give n = 1, not n = 9.
+It holds for every n. If only V and the trivial edge are allowed, the possible values are 1, 1/[2] (n = 1) and 1/[2]^2. So the cup and cap of the strand V alone give n = 1, not n = 9.
 
 The square is unchanged by q -> 1/q, so it supplies no factor q.
 
-## 7. R5, Kashaev: holds, without the 8
+## 7. R5, Kashaev: only the analogue is shown
 
-|(q)_k|^2 = (q)_k (1/q)_k is a symbol times its mirror. For a tetrahedron and its mirror this structure is general: it is the orthogonality relation (158 exact cases), and its value is 1. So the pair of a cup and a cap gives the normalisation, with volume v - v = 0.
+|(q)_k|^2 = (q)_k (1/q)_k has the form of a symbol times its mirror. For the ordinary 6j symbol this form is general: it is the orthogonality relation (158 exact cases), and its value is 1.
+For Kashaev's own symbol, at a root of unity, this was not checked.
+Geometrically, a tetrahedron and its mirror, glued along all faces, have signed volume v - v = 0.
 The figure-eight also has two tetrahedra, but its faces are glued in another way. Its volume is 2v, and its sum grows. So the volume comes from the gluing, and the figure-eight is not an instance of cup and cap glued along all faces.
 In ordered triangulations the two tetrahedra of the figure-eight carry opposite signs. That sign belongs to the ordering, not to the volume. (By hand; the growth is in Lean in the corpus, `tendsto_kashaev_constant`.)
 
@@ -79,7 +87,7 @@ What would reopen it: a rule that puts a colour on an edge, and not on a face, a
 
 ## 9. Checks and literature
 
-Script: `scripts/cup_cap_eight_check.py`, exact. By hand, not in Lean: sections 3 to 5 in general, the formula of section 6 beyond the cases, section 7.
+Script: `scripts/cup_cap_eight_check.py`, exact. Sections 4, 5 and 7 were corrected after an independent reading. By hand, not in Lean: sections 3 to 5 in general, the formula of section 6 beyond the cases, section 7.
 
 - V. Turaev, O. Viro, *State sum invariants of 3-manifolds and quantum 6j-symbols*, Topology 31 (1992): state sum, colours on edges. In the corpus as `turaev-viro1992`; not reread.
 - L. Faddeev, R. Kashaev, *Quantum dilogarithm*, and R. Kashaev, *Quantum dilogarithm as a 6j-symbol*, arXiv:hep-th/9411147: the sum |(q)_k|^2. Seen in a search result only.
