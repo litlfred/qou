@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:43:43Z
+updated_at: 2027-01-02T11:05:49Z
 parent: qou-x2v3
 ---
 
@@ -331,3 +331,5 @@ Merged on the owner's word: #22811 (charge line), #22791 (action pages, 618fe4a9
 - Other formulation, NOT CHECKED (manager's sympy, with session_01EucfRm6QEdDzqJjxFoTDu5): photon part of a full turn of charges a, b is q^(2ab/(Q,Q)) under the one-scale premise, (Q,Q) = 1 + 1/r, so q^(3/2) for r = 3. Line part of the photon = e_V/[2] - e_W/[3], quantum norm 1/[2] + 1/[3]; which trace applies decides the exponent. The identification turn = e^(2 pi alpha) is an assumption, not in the book as far as known; it gives 1/alpha about 40, not 137. Open: why one scale; from turn to alpha.
 - Response of matter on the tetrahedron boundary (#22803, draft, section 12): subdivision levels 0, 1, 2 give mean -0.0625, -0.0844, -0.0940; steps shrink by about 0.44; kernel non-local; a limit is suggested, not shown. Asked: level 3, a fixed smooth flux, comparison with sum F (Laplacian)^-1 F.
 - Still waiting for the owner: wording on force-carrier-spectral-interpretation, hydrogen-knot-structure, one link label in notation-collisions.
+
+_2027-01-02T11:05:49Z_ — 2027-01-02: #22811 merged (owner card, 'Yes, land it'). New branch claude/photon-stabiliser-2027-01-02, no PR yet: the photon of a general QOU is the group of tensor automorphisms of the transcription that fix the vacuum; one parameter for one weight, one line, one vacuum, acting by det(h,x) (Lean PhotonStabiliser). So additivity and the neutral neutrino are derived. Q = m - i/3 (upper V letters minus a third of the W strands). Observation is conjugation: no process changed, no strand cut, commutator to first order. Not the photon of def:photon, which is made of processes; the two commute. No coupling follows. Not shown: independence of the automorphisms of V, W, L from the axioms. Stays open.
