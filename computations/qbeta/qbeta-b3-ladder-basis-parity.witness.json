@@ -3,8 +3,8 @@
   "description": "B3 slice (bean ciei): Kashaev shadow of the 4_1 cyclotomic basis at x=1 + index-alternating bar-parity of the one-sided Habiro basis (q;q)_k. Pre-stated in ledger SS4-sexies (commit d193553c).",
   "audit_only": true,
   "tier": "structural-exact (symbolic identities; no fit, no anchors)",
-  "computedAt": "2026-12-22T16:45:38.420690+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:04:57.674713+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_b3_ladder_basis_parity_probe.py",
@@ -42,7 +42,7 @@
     "lean_certificate": "QOU.QBeta.pochFactor_bar_twist / pochNum_bar_twist (ZBarParity SS7)",
     "stage_b_parity_remix": "1ppq-qbeta.md cont. 19 (level bar-parity ladder)"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
