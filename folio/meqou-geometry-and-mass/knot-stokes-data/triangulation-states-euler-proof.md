@@ -1,7 +1,7 @@
 **Idea.** A factor $1/(q)_n$ counts partitions, and the sign $(-1)^n$ is a parity. So each term of the index is an Euler characteristic. Then only the order of summation is left, and this is a question of lowest degrees.
 
 **Step 1: two rules.** The Euler characteristic of a tensor product is the product of the two series, because degrees add and signs multiply, and in each degree only finitely many pairs of degrees contribute. The Euler characteristic of a direct
-sum is the sum of the series, if for every $k$ only finitely many summands have a state of degree at most $k$. This is also the condition for the direct sum to have finitely many states in each degree.
+sum is the sum of the series, if for every $k$ only finitely many summands have a state of degree at most $k$. Under this condition the degrees of the direct sum are bounded below, and each degree holds finitely many states.
 
 **Step 2: one tetrahedron, $m \le 0$.** The number of partitions of $j$ into parts of size at most $n$ is the coefficient of $q^j$ in $1/(q)_n$. By the first rule, the triples with a fixed $n$ have the Euler characteristic
 $$
@@ -25,5 +25,5 @@ $$
 $$
 So if $d(a,b) + d(b,a) \le k$, then $(a,b)$ lies in a square of side $2k$, and (F) holds. By (b) the Euler characteristic is $\sum_{a,b} I(a,b) I(b,a)$, which is [the series $S^+_{11}$](#prop:figure-eight-index-stokes-entry). $\blacksquare$
 
-**Where the change of charges is used.** If the formula for $m \le 0$ were also used for $m > 0$, the charges $(a,0)$ with $a > 0$ would have states of negative degree, and infinitely many pairs $(a,b)$ would contribute a state to one degree. The Euler characteristic of
+**Where the change of charges is used.** If the formula for $m \le 0$ were also used for $m > 0$, the charges $(a,0)$ with $a > 1$ would have states of negative degree. Also, for every $a > 0$ the pair $(a,0)$, $(0,a)$ would have a state of degree $0$, so this degree would be infinite. The Euler characteristic of
 that sum is not defined.

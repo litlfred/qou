@@ -17,10 +17,7 @@ $$
 the ordered datum; for the amphichiral $4_1$ the bar-odd part vanishes and the
 spectrum degenerates to a single constant.*
 
-**Reading.** No number that is symmetric in the two constants, such as their sum, determines the ordered pair. The pair is therefore a $\mathbb{Z}/2$-graded object with a bar-even and a bar-odd part, and a symmetric number sees only the first. That the bar-odd part is nonzero holds for
-the chiral knot $5_2$, where it is $1$, and fails for the amphichiral knot $4_1$, where it is $0$.
-
-The grading belongs to the :refterm[bar-involution]{#meqou-foundations:bar-involution} $q \mapsto q^{-1}$.
+**Reading.** No number that is symmetric in the two constants, such as their sum, determines the ordered pair. A symmetric number sees only the even part. The odd part is $1$ for the pair of $5_2$. For $4_1$ both members of the pair are the same constant $3$, and the odd part is $0$.
 
 **What this does not say.** The constants $4$ and $3$ are taken from the source and not derived here. That they are Donaldson--Thomas invariants is [a conjecture of the source](#conj:stokes-dt-bps-bridge), and the proposition does not use it. No space of BPS states and no
 quiver with potential is constructed, and no statement about dimensions of such spaces is made.

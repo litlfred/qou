@@ -16,5 +16,5 @@ The series in (c) has [the coefficient $-8$ at $q$](#prop:figure-eight-index-sto
 states, and all of them are odd.
 
 **What this does not say.** The states are read off the series that defines the index, so the equality in (a) is expected. What has to be proved is that the spaces are finite in each degree, and that the sums over
-the charges may be taken. The space depends on the triangulation and on the choice made for $m > 0$; only the Euler characteristic is an invariant of the knot. A space that depends on the knot alone could be the homology of a
+the charges may be taken. The space depends on the triangulation and on the choice made for $m > 0$; its Euler characteristic is the index, which is a topological invariant for a suitable class of triangulations \cite{garoufalidis-hodgson-rubinstein-segerman2015}. A space that depends on the knot alone could be the homology of a
 differential on these states. No such differential is given here. In particular the space is not claimed to be the space of BPS states of the three-dimensional theory of the knot complement.

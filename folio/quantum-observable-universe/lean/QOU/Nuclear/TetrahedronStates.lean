@@ -487,7 +487,8 @@ theorem triangulation_states :
       (glue c ε p hf).euler k = ∑ᶠ i, ε i * idx (p i) (k - c i)) ∧
     (∀ k : ℤ, {a : ℤ × ℤ | deg2 a.1 a.2 + deg2 a.2 a.1 ≤ k}.Finite) ∧
     (∀ k, figureEight.euler k = FourOneIndex.rotIndex k) ∧
-      ∀ j, figureEight.euler (2 * j) = cz (QCalculus.FigureEightStokesQSeries.stokesPlus ℤ).m00 j :=
+      (∀ j, figureEight.euler (2 * j) = cz (QCalculus.FigureEightStokesQSeries.stokesPlus ℤ).m00 j) ∧
+      ∀ j, figureEight.euler (2 * j + 1) = 0 :=
   ⟨fun m e => ⟨fun x => tet_low m e ▸ (tet m e).low_le x, tet_euler m e⟩,
     fun c ε p hf k => glue_euler c ε p hf k,
     fun k => by
@@ -496,6 +497,7 @@ theorem triangulation_states :
         deg2 a.1 a.2 + deg2 a.2 a.1 from fun a => by
           change (tet a.1 a.2).low + (tet a.2 a.1).low = _; rw [tet_low, tet_low]] at h
       exact h,
-    figureEight_euler⟩
+    figureEight_euler.1, figureEight_euler.2,
+    fun j => (figureEight_euler.1 _).trans (FourOneIndex.rotIndex_odd (by simp))⟩
 
 end QOU.QBeta.TetrahedronStates
