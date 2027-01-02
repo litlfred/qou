@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis",
+    "path": "folio/meqou-foundations/braids-and-knots/temperley-lieb-groebner-shirshov-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bc9d36679dc0",
+          "ts": "339e33e8ef17",
+          "lean": "86311643823f",
+          "lean_statement": "6e96a49b94c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5cfad5dade2d90afdcc843040c23586633a152f9",
+        "evidence": "An independent review agent compared the statement with all clauses of kim_lee_proposition_3_1, and checked by computer for two to six strands that the rules hold, lower the order and resolve all overlaps, and the number of words; the statement is true. It corrected the credit (Kang, Lee, Lee and Oh, Prop. 6.2; the author confirmed this in the text of Kim and Lee) and found that the basis part is also in the proof for the Markov trace of Jones, which is now linked and used. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

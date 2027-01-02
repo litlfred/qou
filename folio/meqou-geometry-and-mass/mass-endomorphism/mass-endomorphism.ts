@@ -220,6 +220,8 @@ export default chapter({
         "twisted-star-gram-radical-quotient",
         "markov-trace-product",
         "markov-trace-product-proof",
+        "when-the-markov-trace-is-multiplicative",
+        "when-the-markov-trace-is-multiplicative-proof",
         "figure-eight-branching-rule",
         "figure-eight-branching-rule-table1-data",
         "figure-eight-branching-rule-table2-data",
