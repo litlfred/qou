@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Algebraic independence as the transcendence shadow of non-vanishing obstructions",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid",
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
     "papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-hyperbolic-volume-transcendence",

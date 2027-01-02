@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "10f9d34e418a6b3cbd655b4ba0be9dceef7fd703",
         "evidence": "Independent text-against-Lean review 2027-01-02, two passes (seven findings fixed, then ready). Item 1 is NeutralBondBudget.card_occupied_le_three, item 2 is six_bonds_with_neutral_nucleons."
+      },
+      {
+        "field_hash": {
+          "md": "ae30e5933147",
+          "ts": "c779d6fd064a",
+          "lean": "23e5b6a06138",
+          "lean_statement": "99e9ef9f2256"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "50fdb5be0920bd0cb35c0f2538764abb7515c2a0",
+        "evidence": "Only the label in one link changed (conj to def of the port cap) since the two-pass independent review of 2027-01-02. Item 1 is NeutralBondBudget.card_occupied_le_three, item 2 is six_bonds_with_neutral_nucleons."
       }
     ]
   }

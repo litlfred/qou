@@ -17,6 +17,9 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "CONTACT": ("Bonds", "bond share 1/2 at every contact"),
     "EDGE": ("Bonds", "one-cell edge share"),
     "TURN": ("Bonds", "turnback bulk share"),
+    "CAP": ("Bonds", "port cap $\\min(1, 3/d)$ of a nucleon with $d$ bonds"),
+    "CMEAN": ("Bonds", "a cell weighted by the geometric mean of the caps of its corners"),
+    "CMIN": ("Bonds", "a bond or cell weighted by the smallest cap of its corners"),
     "PROJ": ("Bonds", "bond share read as the trace of the spin-zero projector"),
     "ENDS": ("Bonds", "bond energy counted at both ends"),
     "QCELL": ("Bonds", "quartet cell term, half the pair energy of the six bonds"),
@@ -40,7 +43,6 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "SKINR": ("Shape and charge", "surface ratio $9/(4q_0)$ of the symmetry energy"),
     "CWIDTH": ("Shape and charge", "surface width of the charge, half the pion length"),
     "SHDAMP": ("Shape and charge", "damping of the shell energy with deformation, $e^{-\\theta^2}$ or a variant"),
-    "DEFEN": ("Shape and charge", "sign and size of the liquid-drop deformation energy, in the comparison variants only"),
     "LI6": ("Shape and charge", "lithium-6 geometry"),
     "CELL": ("Light nuclei", "two-nucleon start value"),
     "NSPLIT": ("Light nuclei", "decay energy scale of the neutron–proton split"),
@@ -103,16 +105,23 @@ RULES: list[tuple[str, str]] = [
     (r"magnetic-moment ratio", "-"),
     (r"G_q\^\{\\sinh\}", "SINH"),
     (r"K_3\$ mirror doublet", "SINH LEN"),
-    # Production counts the deformation energy as its proved cost (2027-01-02), so it does not rest on DEFEN.
+    # Every row counts the deformation energy as its proved cost (2027-01-02), so the deformation term is no longer a choice.
     (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
-    (r"Second-Harmonic", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"^Deformed-level pairing arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"Hellmann–Feynman|Hartree–Thomas", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"^Level-crossing-saturated|^3D Nilsson Quadrupole|Cubic Strutinsky", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP DEFEN PROL"),
-    (r"Davies–Nix", "PAIR EDGE EUNIT HOM LEN SPINORB SKINR CWIDTH SHDAMP DEFEN PROL"),
+    (r"Second-Harmonic", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"^Deformed-level pairing arm", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"Hellmann–Feynman|Hartree–Thomas", "PAIR WIN SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"^Level-crossing-saturated|^3D Nilsson Quadrupole|Cubic Strutinsky", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "PAIR SKEW HALF EUNIT HOM LEN SKINR CWIDTH SHDAMP PROL"),
+    (r"Davies–Nix", "PAIR EDGE EUNIT HOM LEN SPINORB SKINR CWIDTH SHDAMP PROL"),
     (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
-    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB LEN"),
+    (r"^Framing Thomas–Dirac spin–orbit", "SPINORB EUNIT CONTACT LEN FIBRE"),
+    # The bulk energy of these mean-field rows is the lattice energy at twelve bonds, where all caps are 1/4.
+    (r"RMF nuclear spin–orbit magic|superheavy island of stability|^unified Boguta|hypernuclei", "HALF LEN CAP"),
+    (r"^giant resonances \(ISGMR", "HALF LEN CAP SKINR CWIDTH"),
+    (r"nuclear charge radii", "LEN SKINR CWIDTH"),
+    # Helium-4 has all caps 1; the bridges between clusters all carry the one value 3/4.
+    (r"charge-symmetric cluster hinges", "EUNIT LEN CAP"),
+    (r"Sylvester–Blob|lattice-Coulomb binding|^3D Strong \+ Pion-Compton", "EUNIT CAP CMEAN"),
     (r"topological regime splice", "TUBE HALF EDGE SPINORB HOM"),
     (r"^Colour-tube arm|^Otsuka", "TUBE EDGE HOM"),
     (r"^Free neutron, 9-strand amplitude", "NINE NSADD"),
@@ -132,11 +141,14 @@ RULES: list[tuple[str, str]] = [
     (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
     (r"TF edges, plus the Pauli", "LADDER LEN"),
     (r"^One density", "LEN"),
-    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT"),
+    (r"min of its vertex caps", "EUNIT CAP CMIN"),
+    (r"^Contact budget", "EUNIT CONTACT"),
+    (r"SU\(4\) Casimir column", "EUNIT CAP CMEAN"),
+    (r"[Ss]tate-keyed", "HALF LEN CAP CMEAN"),
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
-    (r"K_4 \\vee K_3", "LI6"),
+    (r"K_4 \\vee K_3", "LI6 EUNIT CAP CMEAN"),
     (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
     (r"Coulomb|Sylvester|branch split", "LEN"),
@@ -144,6 +156,9 @@ RULES: list[tuple[str, str]] = [
 ]
 
 _MARK = "[Selected]("
+# Bond choices of the nuclear lattice. A row with one of them also weights the lattice's cells by the port
+# caps (`def:three-strand-port-cap`; `_strong_pieces_at` in computations/tetrahedral_3d_simplicial_binding.py).
+_LATTICE_BONDS = {"CONTACT", "EDGE", "TURN", "PROJ", "ENDS", "QCELL", "MARKOV", "HALF", "HOM", "TUBE"}
 _SMOOTHING = "imported Strutinsky smoothing"
 
 
@@ -152,11 +167,15 @@ def codes_of(line: str) -> list[str] | None:
     cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
     head = " | ".join(cells[:2]).replace("*", "")
     if _SMOOTHING in line:
-        found = {"STRORD", "STRWID"}
+        # Every probe behind these rows sums the cells of the same closed lattice as the state-keyed rows
+        # (`_eval_closed_td_fcc_95dps` and its variants).
+        found = {"STRORD", "STRWID", "HALF", "LEN"}
     else:
         found = next((set(c.split()) - {"-"} for rx, c in RULES if re.search(rx, head)), None)
         if found is None:
             return None
+    if "CAP" not in found and (found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head)):
+        found |= {"CAP", "CMEAN"}  # every cell of the lattice carries the geometric mean of its corners' caps
     if "Selected input" in line and "Pathway A1" in line:
         found.add("A1")
     return [c for c in CHOICES if c in found]

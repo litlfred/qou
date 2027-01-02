@@ -105,8 +105,18 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import json  # noqa: E402
-import math  # noqa: E402
 import mpmath as mp  # noqa: E402
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = den = 1
+    for i in range(k):
+        num *= n - i
+        den *= i + 1
+    return num // den
 import sympy as sp  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -142,7 +152,7 @@ def _fast_mapped_series(b, A0, T):
             four_n = 1 << (2 * n)
             row = table[n]
             for k in range(n, T + 1):
-                c = math.comb(k + n - 1, 2 * n - 1) * four_n
+                c = _comb(k + n - 1, 2 * n - 1) * four_n
                 if (k - n) & 1:
                     c = -c
                 row.append((k, c))
@@ -454,7 +464,7 @@ def _run_main() -> int:
             arm1_pass.append((s, g))
         el = time.monotonic() - t0
         eta = el / (i + 1) * (len(S_GRID) - i - 1)
-        print(f"  s={float(s):.2f}: slope={mp.nstr(slope, 4):>10}  "
+        print(f"  s={s:.2f}: slope={mp.nstr(slope, 4):>10}  "
               f"rho_rt={mp.nstr(g['rho_rt'], 6):>9}  "
               f"rho_dlog={mp.nstr(g['rho_dlog'], 6) if g['rho_dlog'] else 'none':>9}  "
               f"gap={mp.nstr(g['gap'], 3) if g['gap'] is not None else 'n/a':>6}  "
@@ -489,7 +499,7 @@ def _run_main() -> int:
         if g["gate"]:
             arm2_pass.append((t, g))
         el = time.monotonic() - t0
-        print(f"  t={float(t):.2f}: slope={mp.nstr(slope, 4):>10}  "
+        print(f"  t={t:.2f}: slope={mp.nstr(slope, 4):>10}  "
               f"rho_rt={mp.nstr(g['rho_rt'], 6):>9}  "
               f"rho_dlog={mp.nstr(g['rho_dlog'], 6) if g['rho_dlog'] else 'none':>9}  "
               f"gap={mp.nstr(g['gap'], 3) if g['gap'] is not None else 'n/a':>6}  "

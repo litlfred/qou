@@ -210,6 +210,8 @@ export default chapter({
         "q-beta-over-e0-classical-vanishing-proof",
         "habiro-cyclotomic-series",
         "habiro-cyclotomic-series-proof",
+        "taylor-series-from-values-at-roots-of-unity",
+        "taylor-series-from-values-at-roots-of-unity-proof",
         "habiro-bar-involution",
         "habiro-bar-involution-proof",
         "habiro-ohtsuki-expansion",

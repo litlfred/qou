@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid"
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-archimedean-functor-uniqueness"
