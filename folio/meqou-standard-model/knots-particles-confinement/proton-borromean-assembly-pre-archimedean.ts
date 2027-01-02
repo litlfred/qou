@@ -11,7 +11,7 @@ export default proposition({
     "meqou-foundations:def:f-bor-borromean-observable",
     "rem:calibration-inputs",
   ],
-  cites: ["neumann-zagier1985", "thurston1978", "zagier-dilogarithm"],
+  cites: ["gueritaud2006", "neumann-zagier1985", "thurston1978", "zagier-dilogarithm"],
   tags: ["proton-mass", "muon-mass", "bloch-group", "pre-archimedean", "ring-first"],
   proofs: ["prf:proton-borromean-assembly-pre-archimedean"],
   authorNotes: [
