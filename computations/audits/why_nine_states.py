@@ -157,4 +157,62 @@ a8 = tree_det({(i, i + 1) for i in range(7)}, 8)
 e8 = tree_det({(i, i + 1) for i in range(6)} | {(2, 7)}, 8)
 print("chain of eight:", a8, " E8:", e8, " at t = 1:", sum(a8), sum(e8))
 assert a8 == [1] * 9 and e8 == [1, 1, 0, -1, -1, -1, 0, 1, 1]
+# 7. Least cost: states killed by the cap-cup on every edge of a tree of strands, at q = 3/2 mod a prime
+PRIME = 1000003
+
+
+def least_cost(n, edges, q=3 * pow(2, -1, PRIME) % PRIME):
+    """Dimension of the common kernel. An edge (i, j) passes the strands between on one side."""
+    size, qi = 1 << n, pow(q, -1, PRIME)
+
+    def cap_cup(v, i):
+        out, a, b = [0] * size, 1 << i, 1 << (i + 1)
+        for s in range(size):
+            if bool(s & a) != bool(s & b):
+                out[s] = ((qi if s & b else q) * v[s] - v[s ^ a ^ b]) % PRIME
+        return out
+
+    def crossing(v, i, c):                  # c = q: a crossing; c = 1/q: its inverse
+        return [(c * a - b) % PRIME for a, b in zip(v, cap_cup(v, i))]
+
+    def edge(v, i, j):
+        for k in range(j - 1, i, -1):
+            v = crossing(v, k, qi)
+        v = cap_cup(v, i)
+        for k in range(i + 1, j):
+            v = crossing(v, k, q)
+        return v
+
+    total = 0
+    for up in range(n + 1):
+        states = [s for s in range(size) if s.bit_count() == up]
+        m = []
+        for s in states:
+            v = [0] * size
+            v[s] = 1
+            m.append([w[t] for i, j in edges for w in [edge(v, i, j)] for t in states])
+        rank = 0
+        for c in range(len(m[0])):
+            x = next((x for x in range(rank, len(m)) if m[x][c]), None)
+            if x is None:
+                continue
+            m[rank], m[x] = m[x], m[rank]
+            inv = pow(m[rank][c], -1, PRIME)
+            for x in range(rank + 1, len(m)):
+                if m[x][c]:
+                    u = m[x][c] * inv % PRIME
+                    m[x] = [(a - u * b) % PRIME for a, b in zip(m[x], m[rank])]
+            rank += 1
+            if rank == len(m):
+                break
+        total += len(states) - rank
+    return total
+
+
+row = lambda n: [(i, i + 1) for i in range(n - 1)]
+assert [least_cost(n, row(n)) for n in range(2, 9)] == list(range(3, 10))
+assert least_cost(6, row(5) + [(2, 5)]) == 7 and least_cost(4, [(0, 1), (2, 3)]) == 9
+tree = least_cost(8, row(7) + [(2, 7)])
+print("states of least cost of eight strands: row", least_cost(8, row(8)), " tree E8", tree)
+assert tree == 9
 print("all checks pass")

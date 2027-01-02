@@ -25,7 +25,8 @@ Two readings of the manager are tested. **Shapes:** a surface of genus `g` has `
 2. **With three or more sheets there is none.** For `x³ = y⁵`, the cone of `T(3,5)`, the weights 1, 4, 6, 7, 9, 10, 12, 15 are eight and no ladder. So the page-made Wick step does not give `[9]` there.
 3. **The shapes of a surface, `3g-3`, give the number only.** On Bring's surface there is a true map to the strand of nine states, but only for the icosahedral group and not for the cap weight.
 4. **The product `[9][10]` does not come from nine points of which one is held.** It comes, as on the chain of earlier notes, from comparing nine points with ten.
-5. What is still chosen: two sheets, genus 4, and the choices of the chain. So "8 strands" is replaced by "two sheets and genus 4". It is not derived.
+5. **Least action gives nine states without two sheets** (section 5a): eight strands of `V`, one for each of the `2g` loops, have `2g+1` states of least cost, for *every* connected arrangement, the branched tree of `T(3,5)` included. That each loop carries one `V`, and that neighbours pay for a cap and cup, are put in.
+6. So "8 strands" is traced back to genus 4 and one of these two sets of premises. It is not derived.
 
 ## 3. Points (S1 to S3)
 
@@ -65,6 +66,23 @@ The product does come from a comparison: with one point more, the answer at the 
 
 This is the known chain, now with a meaning for 9 and 10 as numbers of points. It is not a new derivation.
 
+## 5a. Least cost (added after the rules; lead shared with the swarm W-FSC)
+
+W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; among whole strands only the one with `2g+1` states has the loop value `[2g+1]`. Why this part? The manager: because it costs least, if a cap with a cup between neighbours costs. The manager also found that the determinant of section 3 is not `[9]` for the tree of `T(3,5)`, and asked what least cost gives there.
+
+**Result: the same nine states, for a row or a tree.** Let the strands stand at the corners of a tree drawn in the plane, and let each edge carry a cap with a cup. The states on which all of them vanish are `n+1`, those of the one strand `Symⁿ V`.
+- *Proof.* Where the cap-cup of an edge is zero, its crossing acts by the one number `q`. The crossings along the edges of a plane tree generate the braid group, and all are conjugate to each other. So every crossing acts by `q` on such a state (Lean `least_cost_eq`, over every commutative ring), also those of a row. For a row the count `n+1` is standard: the states are fixed by their value on ordered words. ∎
+- *Check:* eight strands at `q = 3/2` (mod a prime): 9 for the row and 9 for `E8`. Two separate pieces give more: two pairs have 9 instead of 5.
+- So the manager's remark that "neighbours in a row" is used also here is not needed. Only *connected* is used. For every genus: `2g` loops give `[2g+1]`, one loop more gives `[2g+2]`.
+
+**What it does not explain.**
+- *Loops and strands.* In the usual dictionary a turn along a loop is a crossing *between* two strands, so eight loops in a row belong to nine strands. Least cost of nine strands gives `[10]`. "One `V` for each loop" is another dictionary, and no page that I know gives it.
+- *The two counts disagree for the tree.* The determinant of the loops is 1 at `q = 1`, and the states of least cost are nine. For the row both are nine.
+- *The cost.* For real `q > 0` a cap with a cup is a non-negative operator, so zero is least if it *costs*. If it gains, the answer is another one. A note of today finds no energy of caps and cups in the formula for one nucleon (`2027-01-02-cap-cup-energy-one-nucleon.md`). So the cost is a premise.
+- *The product* again needs two separate loops, or the comparison of `2g` with `2g+1`.
+
+**Points or loops?** The manager asked which to keep. Keep the loops: no point has to be held, `[2g+1][2g+2]` follows from `2g` and `2g+1` loops, and no second point for a cap and cup has to be assumed. I would not use "the observer holds two points": it is fitted to the numbers.
+
 ## 6. Shapes (S5)
 
 **The number.** `3g-3 = 2g+1` only for `g = 4`. So shapes and points agree there by chance of the two formulas.
@@ -79,20 +97,23 @@ This is the known chain, now with a meaning for 9 and 10 as numbers of points. I
 
 ## 7. What is still chosen (S7)
 
-1. Two sheets. Bring's surface has no map to the sphere with two sheets, so this is not Bring.
-2. Genus 4.
-3. The comparison of `2g+1` with `2g+2` points.
-4. The answer is read at the free end of the chain.
-5. The factor in front, `q` or `1/q`.
-6. This number is the strength of light.
+| | Points, or the chain (sections 3, 5) | Least cost (section 5a) |
+|---|---|---|
+| 1 | two sheets. Bring's surface has no such map (`quantum-gap-collapse-serre-remark`: not hyperelliptic) | one `V` for each loop |
+| 2 | the answer is read at the free end | neighbours pay for a cap and cup |
+| 3 | genus 4 | genus 4 |
+| 4 | `2g` and `2g+1` loops are compared | two separate strands, from `2g` and from `2g+1` loops |
+| 5 | the factor in front, `q` or `1/q` | one letter of `V`, and its direction |
+| 6 | the number is the strength of light | the same |
 
-Six, against the five of the flip note. There "8 strands" is one choice; here it is two, but each has a meaning, and "joined by one `V`" is no longer needed. This count is not finer or coarser in a tested way, so I draw no conclusion from six against five.
+Six on both sides, against five in the flip note, where "8 strands" is one entry. I draw no conclusion from six against five, since the lists are not cut equally fine. The right-hand side fits surfaces with three sheets too, so it does not contradict Bring. Neither is a derivation.
 
-**What would help most:** a reason for two sheets. A cap and a cup have two ends, and a crossing exchanges two strands. But I know no page that makes the vacuum a surface with two sheets.
+**What would help most:** a page reason that a loop of the surface carries one strand `V`.
 
 ## 8. Checks and limits
 
-- Script: `computations/audits/why_nine_states.py`, whole numbers and fractions only. No new Lean; the theorems named are on main.
+- Script: `computations/audits/why_nine_states.py`, whole numbers and fractions only. Lean: [`QOU/StandardModel/LeastCostStates.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/LeastCostStates.lean), three theorems, no `sorry`. The theorems of the chain are on main.
 - By hand: the argument on the constant step, sections 4 and 5, the cutting loops.
 - The map in section 6 uses Klein's form `xy(x¹⁰ + 11x⁵y⁵ - y¹⁰)`. It splits the forms of degree 6 into 3 + 4. That the 3 is the second one and not `Sym² V` is standard (spin 3 under the icosahedral group is `3' + 4`).
-- **Literature**, from memory: deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.
+- The note was first written before the manager's third message. Sections 5a and 7 and answers 5 and 6 are from after it.
+- **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.
