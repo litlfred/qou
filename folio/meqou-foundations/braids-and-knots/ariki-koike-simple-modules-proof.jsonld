@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ariki-koike-simple-modules",
+  "kind": "proof",
+  "title": "Proof: The simple modules of the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules",
+    "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_4",
+  "text": "ariki-koike-simple-modules-proof.md",
+  "provenance": "authored"
+}
