@@ -50,6 +50,7 @@ export default chapter({
         "polylog-weight-second-step",
         "polylog-weight-second-step-proof",
         "gb-depth-period-correspondence",
+        "depth-dictionary",
         "cl3-zeta5-geometric-realization",
         "bring-figure-eight-depth-2-witness",
         "crossed-module-euler-characteristic",

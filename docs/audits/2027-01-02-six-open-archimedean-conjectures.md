@@ -50,7 +50,8 @@ weight at most `n`, of logarithms of algebraic numbers (weight 1) and values `Li
 For products of logarithms alone, Schanuel's conjecture would give it, because logarithms that are independent over
 the rationals are then algebraically independent. With polylogarithms in the steps the period conjecture is needed.
 
-The page's dictionary between knots and weight 2 is not affected.
+The table that sorts quantum polylogarithms by the same index is now a definition of its own, `def:depth-dictionary`. Pages
+that spoke of a correspondence, or of its predictions, now link to the dictionary.
 
 ## 2. Cyclotomic dimensions
 

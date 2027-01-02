@@ -2,8 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:gb-depth-period-correspondence",
-  title:
-    "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
+  title: "The filtration of values by weight grows at every step",
   lean: {
     ref: "qou:PolylogWeight.GrowsAtEveryStep",
     validation: "not_checked",
@@ -11,15 +10,8 @@ export default conjecture({
   uses: [
     "prop:polylog-weight-filtration",
     "prop:polylog-weight-second-step",
-    "rem:figure-8-archimedean-illustration",
   ],
-  cites: [
-    "kontsevich-zagier2001",
-    "deligne-goncharov2005",
-    "gangl2016-weight4",
-    "lewin1981",
-    "goncharov1995",
-  ],
+  cites: ["kontsevich-zagier2001"],
   tags: [
     "tier:keystone",
     "graded-mikusinski",

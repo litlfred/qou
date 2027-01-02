@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/prop-cl3-zeta5-orbit-sum-identity",
     "papers/meqou-standard-model/blocks/rem-jones-faithfulness-crossing-8"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
+  "interprets": "papers/meqou-standard-model/blocks/def-depth-dictionary",
   "cites": [
     "references/murakami-murakami2001",
     "references/bloch2000",

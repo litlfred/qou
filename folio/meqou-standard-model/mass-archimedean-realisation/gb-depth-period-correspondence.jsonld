@@ -12,18 +12,13 @@
   ],
   "label": "conj:gb-depth-period-correspondence",
   "kind": "conjecture",
-  "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
+  "title": "The filtration of values by weight grows at every step",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-polylog-weight-filtration",
-    "papers/meqou-standard-model/blocks/prop-polylog-weight-second-step",
-    "papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration"
+    "papers/meqou-standard-model/blocks/prop-polylog-weight-second-step"
   ],
   "cites": [
-    "references/kontsevich-zagier2001",
-    "references/deligne-goncharov2005",
-    "references/gangl2016-weight4",
-    "references/lewin1981",
-    "references/goncharov1995"
+    "references/kontsevich-zagier2001"
   ],
   "tags": [
     "tier:keystone",

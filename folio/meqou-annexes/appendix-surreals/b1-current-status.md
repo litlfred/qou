@@ -1,8 +1,8 @@
-The current status of the depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#meqou-standard-model:conj:gb-depth-period-correspondence)) is collected here in one place.
+This remark collects what is known about the values in the [depth dictionary](#meqou-standard-model:def:depth-dictionary), row by row. The [conjecture](#meqou-standard-model:conj:gb-depth-period-correspondence) that the filtration grows at every step $n \geq 3$ is a separate statement about values alone, and no knot bears on it.
 
-**Summary:** the correspondence is theorem-level at depth 1; at the 7 torus-knot rows the volume and the Chern–Simons values are proved, from cited theorems, to lie in the predicted step; at depth 2 over every Bring-natural number field and at the figure-8 / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
+**Summary:** growth of the filtration is proved [at step 1](#meqou-standard-model:prop:polylog-weight-filtration) and, from a theorem of Roy, [at step 2](#meqou-standard-model:prop:polylog-weight-second-step); at the 7 torus-knot rows the volume and the Chern–Simons values are proved, from cited theorems, to lie in the predicted step; at depth 2 over every Bring-natural number field and at the figure-8 / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
 
-Its open content reduces to:
+What is open about the rows:
 
 1. **Per-knot VC discharges** for chiral hyperbolic Bring-embeddable knots ($5_2$, $6_*$, $7_*$, $8_*$). This is active classical knot-theory research, not paper-internal.
 2. **One specific real number** at depth 3 over $\mathbb{Q}(\zeta_5)$:
@@ -19,7 +19,7 @@ See [Table 2](#tbl:b1-current-status-table2-data) for numerical witnesses (50-dp
 The graded-Mikusiński / Goncharov-period-correspondence framework is substantially established:
 - **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#meqou-geometry-and-mass:hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
 - **Numerical witnesses** at depths 2 and 3 are verified to 50 dps.
-- **The depth correspondence** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
+- **The depth dictionary** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
 - **The depth-3 unproved surface** is a single specific real number plus standard external conjectures.
 
 The remaining work is outsourced to established research areas (Volume Conjecture, Beilinson, motivic cohomology) rather than residing as paper-internal conjectural content.

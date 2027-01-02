@@ -1,5 +1,5 @@
 Let $(\mathbf{C}, A, \tau)$ be a two-strand chiral [quantum observable universe](#meqou-foundations:def:quantum-observable-universe)
-with fundamental object $V$ and braiding $\beta$. The *$n$-body sector of the action* is the object $V^{\otimes n}$. The half-twist
+with fundamental object $V$ of rank two and braiding $\beta$. We work in the transcribed category $\mathcal{D}_R$. The *$n$-body sector of the action* is the object $V^{\otimes n}$. The half-twist
 $\sigma_i$ of the points $i$ and $i+1$ acts on it by the braiding of the factors $i$ and $i+1$,
 $$
   \rho(\sigma_i) \;=\; \mathrm{id}_{V^{\otimes (i-1)}} \otimes \beta_{V,V} \otimes \mathrm{id}_{V^{\otimes (n-i-1)}} .

@@ -1,5 +1,6 @@
 Let $(\mathbf{C}, A, \tau)$ be a two-strand chiral [quantum observable universe](#meqou-foundations:def:quantum-observable-universe) over a
-commutative ring $R$ whose fundamental object $V$ has a free fibre of finite rank. Let $\delta$ be the value of its loop, and
+commutative ring $R$, whose transcribed category $\mathcal{D}_R$ has a faithful $R$-linear monoidal functor to the $R$-modules. Let the fibre of the
+fundamental object $V$ be free of rank two, and work in $\mathcal{D}_R$. Let $\delta$ be the value of its loop, and
 suppose that $\delta^2 - 4$ is not a zero divisor in $R$. Then there is a unit $a \in R$ with $\delta = -(a^2 + a^{-2})$ such that for
 every $n \geq 2$ the normalised half-twists $T_i = a\,\rho(\sigma_i)$, $1 \leq i \leq n-1$, on the
 [$n$-body sector](#def:bridge-a-factorizable-action) $V^{\otimes n}$ satisfy, with $q = a^2$,
