@@ -1079,3 +1079,7 @@ Merged: #22973 and #23001 (dual networks: t(n) = t(1)^(n^2), so charge n costs n
 LANDED: #23002 merge 5914d4a3ce; #23004 (pages, owner: "keep pushing put what you can in paper") at bb130b4027, second reader PASS, preflight green: two propositions with proofs and Lean (chains of arrows between five letters; response at the free end of a chain), a remark on Bring's surface, a remark at N76 with seven open choices and no derivation claimed.
 NEW, #23008 at db558579b9 with the checker, NOT read: the SHARE (A^-1 aV)_11 for A = aV + bV^T, b/a = q^2, is [n]/(q[n+1]) in every scale and changes by 1/(q[9][10]) from eight to nine curves: the scale is no longer a choice. Left for q: the direction only (q^-2 gives q/([9][10])). The charge field does not give the strength. SEVEN choices. Manager, NOT read: the two shares add to 1, so closing the hole moves 1/(q[9][10]) from "without a turn" to "with a turn" or back; the minus sign is that.
 CARD on the clock condition: closed twice by a restart, no answer.
+
+## 2027-01-03, about 02:10Z, swarm manager #2
+
+OWNER CARD: where should the clock condition go? "Further assumption (Recommended)": the one-clock theorem and the definition of the field of light go into the book; the clock condition stands beside the axioms as a further assumption with its conflicts named; no S3. Page request with session_01EucfRm6QEdDzqJjxFoTDu5, then second reader, then manager.
