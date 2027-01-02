@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-02T16:14:32Z",
+  "prov:generatedAtTime": "2027-01-02T16:17:29Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -102,7 +102,7 @@
       "builtAt": "2026-12-28T22:34:17Z",
       "newPages": 84,
       "pr": 20052,
-      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+      "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation"
     },
     {
       "@id": "./claude-project-thread-5nyo59/",

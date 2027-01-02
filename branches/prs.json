@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:14:32Z",
- "generatedBy": "preview-index.yml run 53322845026",
+ "generatedAt": "2027-01-02T16:17:29Z",
+ "generatedBy": "preview-index.yml run 53323267471",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,31 +60,99 @@
  },
  "prs": [
   {
-   "number": 22941,
-   "title": "Start-value note: corrected start values from the surface of the strands",
-   "stage": "ready",
+   "number": 20474,
+   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
+   "stage": "draft",
    "labels": [],
-   "head": "eeda1acb9c0c29a7c73240e88ece2a019f7dabe5",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T16:14:15Z",
-   "createdAt": "2027-01-02T16:12:13Z",
+   "head": "11b70256df7b325bcea8f2a0c7c0288ba5e22657",
+   "branch": "claude/project-thread-mdeuy4",
+   "updatedAt": "2027-01-02T16:17:02Z",
+   "createdAt": "2026-12-27T05:36:39Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
    }
+  },
+  {
+   "number": 20445,
+   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "18dd2e22e367451d50d0fad5873b6826e547b19a",
+   "branch": "claude/project-thread-rordpb",
+   "updatedAt": "2027-01-02T16:17:02Z",
+   "createdAt": "2026-12-27T04:35:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
+   },
+   "preview": "claude-project-thread-rordpb"
+  },
+  {
+   "number": 20052,
+   "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "5894f9aa36e28f8038e1ebd6d26f3efb12a2df51",
+   "branch": "claude/project-thread-l02lr3",
+   "updatedAt": "2027-01-02T16:17:00Z",
+   "createdAt": "2026-12-26T16:29:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
+   },
+   "preview": "claude-project-thread-l02lr3"
   },
   {
    "number": 22924,
    "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
-   "stage": "draft",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "0ed9da7f170c2c661037bceb604dd4204799ea36",
    "branch": "claude/fsc-derivation-leads-2027-01-02",
-   "updatedAt": "2027-01-02T16:14:03Z",
+   "updatedAt": "2027-01-02T16:15:38Z",
    "createdAt": "2027-01-02T15:38:06Z",
    "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_8d4da1e710f04d6aa86f7642bad78313"
+   }
+  },
+  {
+   "number": 22944,
+   "title": "Reeb spectrum ordering: with the lattice of logarithms the q-weighted infinite explicit formula diverges in every order (Lean, audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "023f6ef1b67a8793d25172ca881e0ba8c61af62c",
+   "branch": "claude/reeb-spectrum-ordering-2027-01-02",
+   "updatedAt": "2027-01-02T16:15:34Z",
+   "createdAt": "2027-01-02T16:15:34Z",
+   "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22943,
+   "title": "Proper solutions of degree k come from representations, and the sphere condition from a count",
+   "stage": "ready",
+   "labels": [],
+   "head": "cb2774a3f8c85fc2ac1607b258a25a35af2292c6",
+   "branch": "claude/all-solutions-degree-k-2027-01-02",
+   "updatedAt": "2027-01-02T16:15:08Z",
+   "createdAt": "2027-01-02T16:15:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
   },
   {
    "number": 22936,
@@ -156,21 +224,6 @@
    }
   },
   {
-   "number": 22930,
-   "title": "Shell energy between closures from the levels, without smoothing (Lean and results)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a3721d2ac924ae62980650808ceb5dfd15209ffd",
-   "branch": "claude/shell-profile-from-levels-2027-01-02",
-   "updatedAt": "2027-01-02T15:57:49Z",
-   "createdAt": "2027-01-02T15:51:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22935,
    "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
    "stage": "ready",
@@ -193,48 +246,6 @@
    "createdAt": "2027-01-02T15:55:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22932,
-   "title": "Allow exchanges between nucleons in the q-ILP, in a bound piece",
-   "stage": "ready",
-   "labels": [],
-   "head": "53debfd4efc7986af5883de2575804c04eeeeda6",
-   "branch": "claude/q-ilp-exchange-proposal-2027-01-02",
-   "updatedAt": "2027-01-02T15:53:36Z",
-   "createdAt": "2027-01-02T15:53:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22931,
-   "title": "Explicit formula: the finite form admits no defect of norm > 1 (Lean); Weil form cited; infinite form open",
-   "stage": "ready",
-   "labels": [],
-   "head": "d025e19c587a4dafe0abdb1424bbdab666caa397",
-   "branch": "claude/explicit-formula-no-geometry-2027-01-02",
-   "updatedAt": "2027-01-02T15:52:44Z",
-   "createdAt": "2027-01-02T15:52:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22928,
-   "title": "An electrical network of strands prefers swaps to a one-way loop",
-   "stage": "ready",
-   "labels": [],
-   "head": "51d2ab16a1c311f89315bde13607eabc02733a4f",
-   "branch": "claude/strands-as-conductors-2027-01-02",
-   "updatedAt": "2027-01-02T15:44:51Z",
-   "createdAt": "2027-01-02T15:44:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 22776,
@@ -342,24 +353,6 @@
    }
   },
   {
-   "number": 20052,
-   "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
-   "branch": "claude/project-thread-l02lr3",
-   "updatedAt": "2027-01-02T01:10:38Z",
-   "createdAt": "2026-12-26T16:29:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
-   },
-   "preview": "claude-project-thread-l02lr3"
-  },
-  {
    "number": 21378,
    "title": "Define the photon as a natural operator, with chart forms in one section",
    "stage": "draft",
@@ -460,39 +453,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
-  },
-  {
-   "number": 20474,
-   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
-   "stage": "draft",
-   "labels": [],
-   "head": "4544b2327581215bb0d87d6893850f52d2c19e4d",
-   "branch": "claude/project-thread-mdeuy4",
-   "updatedAt": "2027-01-02T00:28:56Z",
-   "createdAt": "2026-12-27T05:36:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
-   }
-  },
-  {
-   "number": 20445,
-   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
-   "branch": "claude/project-thread-rordpb",
-   "updatedAt": "2027-01-02T00:28:55Z",
-   "createdAt": "2026-12-27T04:35:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
-   },
-   "preview": "claude-project-thread-rordpb"
   },
   {
    "number": 22582,
