@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/a85069166b4881c52955fd229ed9859149fe1fc7}{\texttt{a85069166}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/a85069166b4881c52955fd229ed9859149fe1fc7}{\texttt{a85069166}})}
 \end{center}
 
 \vspace{0.8em}
@@ -998,7 +998,7 @@ This section uses \emph{The Mass Endomorphism} and \emph{Mass Analysis}.
 
 With $\alpha_{\mathrm{EM}}$ and the electron mass unit $m_e$ fixed, atomic physics has its natural scales: the Hartree energy $E_h =\allowbreak{} \alpha_{\mathrm{EM}}^2 m_e c^2$ and the Bohr radius $a_0 =\allowbreak{} \hbar/(\alpha_{\mathrm{EM}} m_e c)$. This section asks whether both follow from the Hecke data without further input.
 
-Neither answer is proved, and the section says so. The \hyperref[rem:e-hartree-categorical-derivation]{Hartree reading} reads $E_h$ off the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ Wedderburn blocks with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the reading to the \hyperref[conj:bohr-radius-categorical]{Bohr-radius conjecture}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
+Neither answer is proved, and the section says so. The \hyperref[rem:e-hartree-categorical-derivation]{Hartree reading} reads $E_h$ off the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ Wedderburn blocks with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the reading to the \hyperref[rem:bohr-radius-categorical]{Bohr-radius remark}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
 
 \phantomsection\label{rem:e-hartree-categorical-derivation}\begin{table}[htbp]
   \centering
@@ -1234,43 +1234,7 @@ $(1,1,1,1)$ & $-0.010$ & $-0.006$ \\
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Categorical Bohr radius $a_0^{\mathrm{cat}} = \hbar/(m_e c\,\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)}]
-  \label{conj:bohr-radius-categorical}
-  \blockannot[spec]{conj:bohr-radius-categorical}{QOU.Archimedean.bohr_radius_categorical}{meqou-empirics/predicted-spectra/bohr-radius-categorical.md}
-  \uses{meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank, prop:bohr-model-from-scale-balance, cor:bohr-model-physical-scale, rem:bohr-model-closure, cor:bohr-kinetic-scale-from-dirac}
-\textbf{Proposition.} The dressed atomic transfer matrix $T^{\mathrm{dressed}} \in H_n(q)$ with eigenvalues $(q^{2k+1}, -q^{-(2k+1)})$ at electronic shell $k$ admits a candidate categorical length scale
-\[
-  a_{0}^{\mathrm{cat}}
-  \;=\;
-  \frac{\hbar}{m_{e}\,c\,\alpha_{EM}}
-\]
-at which a postulated kinetic Markov-trace contribution $\Phi_{1}^{\mathrm{kin}}$ and a postulated EM-coupling Coulomb contribution $\Phi_{1}^{\mathrm{Coul}}$ are equal:
-\[
-  \Phi_{1}^{\mathrm{kin}}(a_{0}^{\mathrm{cat}})
-  \;=\;
-  \Phi_{1}^{\mathrm{Coul}}(a_{0}^{\mathrm{cat}}).
-\]
-
-Evaluating this candidate uses $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ as the operator-selection LP weight of the EM force-carrier (The bare electromagnetic coupling and the torus knots of genus $4$). The dressed transfer matrix eigenvalues derive from the $B_3$ dressing of the bare $pe$ crossing. Evaluating $a_{0}^{\mathrm{cat}}$ at $q_0 \approx 1.11$ yields $5.29 \times 10^{-11}$ m.
-
-This formulation identifies the structural layer of Bohr-virial physics. It establishes the relationship between the dressed transfer matrix eigenvalue structure and the archimedean energy scale. The absence of a per-generator additive decomposition into kinetic and Coulomb components constitutes a Hecke-algebraic gap. This obstructs immediate categorical closure.
-
-A full categorical derivation requires defining $\Phi_{1}^{\mathrm{kin}}$ and $\Phi_{1}^{\mathrm{Coul}}$ as Hecke-algebraic objects. Five algebraic strategies exist:
-
-\begin{enumerate}
-  \item \textbf{Symbolic crossing-type tracking.} Compute $V_i$ symbolically in $q$. Track the contributions of intra-atomic dressed versus inter-atomic bare crossings as distinct monomials.
-  \item \textbf{Spectral-gap matching.} Define purely Hecke-algebraic spectral gaps $\Delta_{\mathrm{kin}}(k) :=\allowbreak{} \log\vert q^{2k+1}/q^{-(2k+1)}\vert  =\allowbreak{} (4k+\allowbreak{}2)\log q$ and $\Delta_{\mathrm{Coul}} :=\allowbreak{} \log\vert q/q^{-1}\vert  =\allowbreak{} 2\log q$.
-  \item \textbf{Length-grading of the Hecke algebra.} Introduce an axiomatic length grading on $H_n(q)$. Assign length $\ell_b$ to bare generators $\sigma_{i,\mathrm{bare}}$ and $\ell_d \cdot (2k+1)$ to dressed generators $\sigma_{i,\mathrm{dressed},k}$.
-  \item \textbf{Gröbner–Shirshov spectral sequence decomposition.} Decompose the molecular Markov trace via the spectral sequence (collapse of the Gröbner–Shirshov spectral sequence). The curvature-rank does not split it further, since every standard basis word has rank $\infty$, so the kinetic and Coulomb contributions are not separated by curvature rank.
-  \item \textbf{Functorial uniqueness from $q \to 1$ smoothness.} Demand the archimedean realization functor commutes smoothly with the $q \to 1$ limit. This recovers the standard Hartree formula $E_h = m_e c^2 \alpha_{EM}^2$.
-\end{enumerate}
-
-The Gröbner–Shirshov spectral sequence and symbolic crossing-type tracking are the primary paths to resolving the multiplicative mixing of the transfer-matrix update.
-
-\textbf{Reduction to the scale balance.} The balance above holds once the two components are read off \hyperref[prop:bohr-model-from-scale-balance]{the Bohr model from the scale balance}: take $\Phi_{1}^{\mathrm{kin}}(s) =\allowbreak{} 2\tau/s^{2}$, twice the kinetic term, and $\Phi_{1}^{\mathrm{Coul}}(s) =\allowbreak{} \kappa/s$, minus the Coulomb term. At the minimising radius $r_1$, with $\kappa r_1 = 2\tau$, the virial identity $2T + V = 0$ of that proposition is the equality $\Phi_{1}^{\mathrm{kin}}(r_1) =\allowbreak{} \Phi_{1}^{\mathrm{Coul}}(r_1)$. Under the two scale hypotheses $2 m_e \tau = \hbar^{2}$ and $\kappa = \alpha_{EM}\,\hbar c$, \hyperref[cor:bohr-model-physical-scale]{the physical reading} gives $m_e\,\alpha_{EM}\,c\,r_1 = \hbar$, so $r_1 = a_{0}^{\mathrm{cat}}$. These components come from the scale balance, not from the dressed transfer matrix. The first scale hypothesis follows from the Dirac operator, whose mass for the electron is the calibration unit $\mathrm{Cal}_e = m_e$ (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). What stays open is the rest of the list of premises in \hyperref[rem:bohr-model-closure]{the closure of the Bohr model}: the form of the balance and the kinetic coefficient $\tau n^{2}$; the Coulomb scale $\kappa = \alpha_{EM}\hbar c$ is not derived either.
-\end{conjecture}
-
-\phantomsection\label{rem:bohr-radius-categorical-interpretation}\section{Bloch group and the Faddeev–Kashaev pentagon}
+\phantomsection\label{rem:bohr-radius-categorical}\phantomsection\label{rem:bohr-radius-categorical-interpretation}\section{Bloch group and the Faddeev–Kashaev pentagon}
 \label{sec:archimedean-hartree-crystal-mass-tower-deeper}
 \sectionannot{sec:archimedean-hartree-crystal-mass-tower-deeper}
 \phantomsection\label{sec:archimedean-hartree-crystal-mass-tower-deeper-preamble}
@@ -2469,7 +2433,7 @@ This section uses \emph{Habiro Completion, Plancherel–Wenzl Measure and the Cr
 
 The shell-closure normal form of Volume II shows palindromic Coxeter-length histograms at closed shells. This section explains why, through two quotient ideals of the Hecke algebra.
 
-The two ideals are defined in one block: $I_8$ absorbs adjacent pairs $\sigma_i\sigma_{i+1}$, and $I_9$ absorbs words of length at least $2$ whose prefix is present. The main theorem is the \hyperref[thm:optimal-normal-form-valley]{valley collapse}. Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The \hyperref[conj:optimal-normal-form-valley-coefficients]{coefficient conjecture} proposes that nuclear normal forms in the valley have such a support, apart from two small exceptions. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.
+The two ideals are defined in one block: $I_8$ absorbs adjacent pairs $\sigma_i\sigma_{i+1}$, and $I_9$ absorbs words of length at least $2$ whose prefix is present. The main theorem is the \hyperref[thm:optimal-normal-form-valley]{valley collapse}. Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The \hyperref[conj:optimal-normal-form-valley-coefficients]{coefficient conjecture} proposes that nuclear normal forms in the valley have such a support, apart from two small exceptions, and \hyperref[prop:neutron-normal-form-support]{the case without protons} is proved. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.
 
 \phantomsection\label{rem:gs-quotient-ideals-i8-i9-remark}\begin{theorem}[{A prefix-closed normal-form support collapses to exactly $A$ terms under $I_8 + I_9$}]
   \label{thm:optimal-normal-form-valley}
@@ -2523,11 +2487,39 @@ Recall the two absorption rules of the quotient ideals, both relative to the sup
 \begin{conjecture}[{The nuclear normal form has a prefix-closed support}]
   \label{conj:optimal-normal-form-valley-coefficients}
   \blockannot[drafted]{conj:optimal-normal-form-valley-coefficients}{QOU.Molecular.NormalFormConjectures.NucleusPrefixClosedSupport}{meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md}
-  \uses{thm:optimal-normal-form-valley, meqou-standard-model:prop:shell-closure-normal-form}
+  \uses{prop:neutron-normal-form-support, thm:optimal-normal-form-valley, meqou-standard-model:prop:shell-closure-normal-form}
 \emph{Let $(Z, N)$ satisfy $N \ge Z - 1$ and $A = Z + N \ge 2$, and be neither $(1, 2)$ nor $(2, 3)$. Order the nucleons with the protons first and add them one at a time, nucleon $j$ contributing one crossing factor for each earlier nucleon $i = 0, \dots, j - 1$ in increasing order, on the generator $\sigma_i$: $\sigma_i$ for two protons, $\sigma_i - h$ for two neutrons and $\sigma_i - h/2$ for a mixed pair, with $h = q - q^{-1}$. For generic $q$ the Gröbner–Shirshov normal form of the product has a prefix-closed support that contains the empty word and every generator $\sigma_0, \dots, \sigma_{A-2}$. So \hyperref[thm:optimal-normal-form-valley]{the optimal normal form theorem} applies and leaves exactly $A$ terms.}
 
-\textbf{Status.} That the empty word and every generator occur is proved for $Z = 0$, and for $Z = 1$ with $N$ odd. The whole statement is computed for $A \le 8$ and open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
+\textbf{Status.} The whole statement is proved for $Z = 0$: \hyperref[prop:neutron-normal-form-support]{the support of neutron matter} is known exactly. For $Z = 1$ with $N$ odd it is proved that the empty word and every generator occur. With protons the argument for $Z = 0$ still shows that the support lies below the crossing word, but the coefficients at $q^{-2} = 0$ can cancel, and the statement is open. It is computed for $A \le 8$. For $A = 9, 10, 11$ it is computed at one random value of $h$ modulo a $61$-bit prime. There, and for all smaller $A$, the only exceptions with $N \ge Z - 1$ are the two named above.
+
+The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
 \end{conjecture}
+
+\begin{proposition}[{The normal form of neutron matter has a prefix-closed support}]
+  \label{prop:neutron-normal-form-support}
+  \blockannot[compiled]{prop:neutron-normal-form-support}{QOU.Molecular.NeutronSupport.neutron_normal_form_support}{meqou-empirics/predicted-spectra/neutron-normal-form-support.md}
+  \uses{meqou-standard-model:prop:shell-closure-normal-form}
+Build a nucleus of $N \ge 1$ neutrons and no proton as in \hyperref[conj:optimal-normal-form-valley-coefficients]{the conjecture on the nuclear normal form}. Neutron $j$ contributes the factors $\sigma_0 -\allowbreak{} h,\ \sigma_1 -\allowbreak{} h,\ \dots,\ \sigma_{j-1} -\allowbreak{} h$ for $j = 1, \dots, N-1$, with $h = q - q^{-1}$. The \emph{crossing word} is the word of its generators, $0,\ 01,\ 012,\ \dots$. A permutation is \emph{below} the crossing word if it is reached from the identity by going through the letters in order and, at each letter $i$, either multiplying by the transposition $s_i$ or skipping it.
+
+\textbf{Proposition.} \emph{For every $N \ge 1$ and generic $q$, the normal words with non-zero coefficient are exactly those whose permutation is below the crossing word. This support is prefix-closed and contains the empty word and every generator $\sigma_0, \dots, \sigma_{N-2}$.}
+
+So \hyperref[thm:optimal-normal-form-valley]{the optimal normal form theorem} applies to neutron matter of every size $N \ge 2$ and leaves exactly $N$ terms.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the neutron normal form}]
+  \label{prf:neutron-normal-form-support}
+  \blockannot[drafted]{prf:neutron-normal-form-support}{QOU.Molecular.NeutronSupport.neutron_normal_form_support}{meqou-empirics/predicted-spectra/neutron-normal-form-support-proof.md}
+  \uses{prop:neutron-normal-form-support, conj:optimal-normal-form-valley-coefficients}
+A normal word with permutation $v$ is the standard basis element $T_v$ of the Hecke algebra, so the normal form is the expansion in that basis.
+
+\textbf{The set below a word is closed under undoing inversions.} Suppose $v$ is below a word and $v(j) < v(i)$ for some $i < j$. Then $v$ followed by the exchange of $i$ and $j$ is again below the word. This goes by induction on the word. Let its last letter be $a$. If $v$ is already below the shorter word, the claim is the induction hypothesis. Otherwise $vs_a$ is. If the exchange is $s_a$ itself, the result is $vs_a$. If not, $s_a$ keeps the order of $i$ and $j$, so the same inversion is present in $vs_a$, moved by $s_a$. Undoing it there and multiplying by $s_a$ gives the claim.
+
+\textbf{Nothing occurs outside the set.} Multiplying $T_v$ by $\sigma_a - k$ gives a combination of $T_v$ and $T_{vs_a}$. So each factor enlarges the support at most by the step that defines "below".
+
+\textbf{Nothing vanishes inside the set.} Write $\sigma_a = qS_a$ and let $u = q^{-2}$. Then $S_a^2 = (1-u)S_a + u$, and every factor is $q\,(S_a - 1 + u)$. Put $u = 0$, so that $S_a^2 = S_a$ and the factors are $S_a - 1$. At this value the coefficient of every $v$ below the word is $\pm\operatorname{sgn}(v)$, with one overall sign. To see this, multiply such a sum by $S_a - 1$. If $v$ has a descent at $a$, then $S_vS_a = S_v$ and its term is killed. If $v$ has an ascent at $a$, its term becomes $S_{vs_a} - S_v$, and $vs_a$ has the opposite sign of $v$. By the first step, the new set is exactly the pairs $v, vs_a$ with $v$ an ascent in the old set, so each of its elements gets one contribution and nothing cancels. A coefficient that is non-zero at $u = 0$ is a non-zero Laurent polynomial in $q$.
+
+\textbf{Prefixes.} Let $w = v\,a$ be a normal word with last letter $a$. Then the permutation of $v$ has an ascent at $a$, and that of $w$ is $vs_a$. Dropping the letter undoes an inversion, so by the first step $v$ is in the support if $w$ is. The empty word is below every word. The generator $\sigma_i$ occurs because every letter from $0$ to $N-2$ occurs in the crossing word.
+\end{proof}
 
 \begin{table}[htbp]
   \centering
@@ -4782,9 +4774,9 @@ This section uses \emph{Braids and Knots}, \emph{Particles}, \emph{Knots, Partic
 
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 
-\textbf{Bonds.} \hyperref[def:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[def:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
+\textbf{Bonds.} \hyperref[def:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[def:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[prop:hbar-slope-limit]{The $\hbar$-slope of Kashaev's sequence} tends to the volume, and \hyperref[conj:hbar-derivative-reading]{its reading as the muon mass relation} is stated with them; the mass of a fixed braid does not have it.
 
-\textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
+\textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two choices of the model follow: \hyperref[def:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[def:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
 
 \textbf{Masses.} \hyperref[def:muon-lepton-relation]{The muon relation} is a choice of the model, and \hyperref[prop:muon-law-and-its-unit]{what is proved about it} is that it amounts to a choice of unit. The choice consists of six assumptions: \hyperref[prop:muon-dressing-not-fixed]{the dressing} fixes neither its letters nor their weight, and \hyperref[prop:muon-word-and-step-independent]{the muon's word and its step from the electron} are independent, while \hyperref[prop:muon-law-form-fixes-letters]{the form of the law} fixes the letters. \hyperref[def:lepton-equipartition]{Lepton equipartition}, which chooses the tau mass, \hyperref[prop:equipartition-not-from-symmetry]{does not follow from the symmetry of the generations}. The muon relation's ring form, the proton assembly, the cone sum and four related identities are proved over a commutative ring. Two remarks explain the factor $1/\hbar_q^2$ through \hyperref[rem:hbar-square-cone-jackson]{a Jackson cone} and \hyperref[rem:cone-nonabelian-stokes]{non-abelian Stokes}.
 
@@ -4831,38 +4823,70 @@ The rule is not derived. In the whole lattice the largest group of a bond is a t
 \textbf{Port budgets.} In the FCC bulk a nucleon has twelve contacts, so the share $\tfrac12$ hands out six bonds' worth. Premises (P1) and (P2) of the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} force three instead: a saturated placement with equal shares has $12\,s = 3$, so $s = \tfrac14$, and no such placement realises $s = \tfrac12$. The row's edges (six) and its capped cells (three) therefore hand out different totals.
 \end{definition}
 
-\begin{conjecture}[{The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared}]
+\begin{proposition}[{The slope in $\hbar$ of Kashaev's sequence tends to the volume, and is not exact}]
+  \label{prop:hbar-slope-limit}
+  \blockannot[compiled]{prop:hbar-slope-limit}{QOU.Observations.HbarSlope.hbar_slope_statement}{meqou-empirics/observations/hbar-slope-limit.md}
+Place the terms of a sequence $L_N$ at the points $\hbar = 2\pi/N$. The slope of $L$ in $\hbar$ at $N$ is the slope of the chord from $2\pi/N$ to $2\pi/(N+1)$.
+
+\textbf{Proposition.}
+
+\begin{enumerate}
+  \item \emph{If $L_N - \dfrac{NV}{2\pi}$ converges, then $-\hbar^2$ times the slope at $\hbar = 2\pi/N$ tends to $V$ as $N \to \infty$.}
+  \item \emph{For the figure-eight knot, with $L_N =\allowbreak{} \log\langle 4_1\rangle_N -\allowbreak{} \tfrac32\log N$, the limit is the volume $\mathrm{Vol}(4_1)$.}
+  \item \emph{The relation is not exact. Kashaev's invariant of the figure-eight knot is $1, 5, 13$ at $N = 1, 2, 3$. For no $V$ is there a function of $\hbar$ that takes the stripped values $L_1, L_2, L_3$ at $2\pi, \pi, 2\pi/3$ and has derivative $-V/\hbar^2$ on the whole interval $[2\pi/3, 2\pi]$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the slope in $\hbar$}]
+  \label{prf:hbar-slope-limit}
+  \blockannot[drafted]{prf:hbar-slope-limit}{QOU.Observations.HbarSlope.hbar_slope_statement}{meqou-empirics/observations/hbar-slope-limit-proof.md}
+  \uses{prop:hbar-slope-limit}
+\textbf{1.} The differences $L_{N+1} - L_N$ tend to $V/2\pi$, because the convergent part of $L_N$ cancels in the difference. The step in $\hbar$ is $\frac{2\pi}{N+1} -\allowbreak{} \frac{2\pi}{N} =\allowbreak{} -\frac{2\pi}{N(N+1)}$. So $-\hbar^2$ times the slope is
+$\frac{4\pi^2}{N^2}\cdot\frac{N(N+1)}{2\pi}\,(L_{N+1} -\allowbreak{} L_N) =\allowbreak{} 2\pi\Bigl(1 +\allowbreak{} \frac1N\Bigr)(L_{N+1} -\allowbreak{} L_N) \longrightarrow V .$
+
+\textbf{2.} The proved asymptotic $\log\langle 4_1\rangle_N =\allowbreak{} \frac{N\,\mathrm{Vol}(4_1)}{2\pi} +\allowbreak{} \frac32\log N -\allowbreak{} \frac14\log 3 +\allowbreak{} o(1)$ is the hypothesis of part 1, once $\tfrac32\log N$ is subtracted.
+
+\textbf{3.} The invariant is $\sum_{k<N}\prod_{j=1}^{k}\bigl(2 -\allowbreak{} 2\cos(2\pi j/N)\bigr)$. This gives $1$, then $1 + 4 = 5$, then $1 + 3 + 9 = 13$. If the derivative is $-V/\hbar^2$ on the interval, then $L - V/\hbar$ has derivative zero there and is constant. At $\hbar = 2\pi/N$ the term $V/\hbar$ is $NV/2\pi$, so $L_1, L_2, L_3$ would be in arithmetic progression, whatever $V$ is. That is $2L_2 = L_1 + L_3$, or $2\log 5 -\allowbreak{} 3\log 2 =\allowbreak{} \log 13 -\allowbreak{} \tfrac32\log 3$. Doubling and exponentiating gives $5^4\cdot 3^3 = 13^2\cdot 2^6$, which is $16875 = 10816$ and false.
+\end{proof}
+
+\begin{conjecture}[{The muon mass relation reads the limiting hbar-slope of Kashaev's sequence}]
   \label{conj:hbar-derivative-reading}
   \blockannot[drafted]{conj:hbar-derivative-reading}{QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier}{meqou-empirics/observations/hbar-derivative-reading.md}
-  \uses{def:muon-lepton-relation, meqou-geometry-and-mass:prop:log-mass-slope-not-volume}
-Let $L(\hbar)$ be the log-mass of Kashaev's sequence of a hyperbolic knot, with the logarithmic prefactor stripped, at $\hbar = 2\pi/N$, and let $V$ be the volume of the knot. The conjecture is that $L$ is differentiable at $\hbar$ and $-L'(\hbar) = V/\hbar^2$.
+  \uses{prop:hbar-slope-limit, def:muon-lepton-relation, meqou-geometry-and-mass:prop:log-mass-slope-not-volume}
+\hyperref[prop:hbar-slope-limit]{The slope in $\hbar$ of Kashaev's sequence}, with the logarithmic prefactor stripped, tends to $V/\hbar^2$ in the sense that $-\hbar^2$ times the slope tends to the volume $V$. It is not equal to $V/\hbar^2$ at finite $N$.
 
-For the mass of a fixed braid this holds only if $V = 0$. In Kashaev's sequence the number of colours $N$ grows as $\hbar$ goes to zero, so that proposition does not apply to it.
+\textbf{Conjecture.} \emph{The log-mass behind the mass relation $m_\mu/m_e = V/\hbar_q^2$ is the limiting slope of such a sequence, with the variable $\hbar_q = 1 - q^{-1}$ in the place of $\hbar$.}
 
-For the figure-eight knot, Kashaev's invariant at $N = 2\pi/\hbar$ has $\log\langle 4_1\rangle_N =\allowbreak{} V N/2\pi +\allowbreak{} \tfrac32\log N +\allowbreak{} c +\allowbreak{} o(1)$ with $V = \mathrm{Vol}(4_1)$, a proved asymptotic. The value itself grows exponentially and cannot carry $V/\hbar^2$; the log carries $V/\hbar$; only the $\hbar$-derivative of the stripped log carries $V/\hbar^2$, and only as a limit. The central difference converges to $V$ with error of order $\hbar^2$ (probe: $-0.07\%$ at $N = 63$). With the prefactor the reading is $V/\hbar^2 + 3/(2\hbar)$, strictly larger.
+The mass of a fixed braid cannot be that log-mass: it has such a slope only if $V = 0$. In Kashaev's sequence the number of colours $N$ grows as $\hbar$ goes to zero, so that proposition does not apply to it.
 
-Assumed, not derived: that the log-mass of the mass relation $m_\mu/m_e = V/\hbar_q^2$ is read from such a sequence, and that the variable is $\hbar_q = 1 - q^{-1}$ rather than $\log q$ (the two differ by the factor $(\hbar_q/\log q)^2 < 1$, $-9.8\%$ at $q_0$). The two normalisations select different $q$ and no root of unity $e^{2\pi i/N}$ equals a real $q_0 > 1$, so no numerical identity follows: the central reading misses $m_\mu/m_e$ by $-1.4\%$ at $N = 63$ and $+1.8\%$ at $N = 64$. This is a Conditional reading only. The mass-identity definition is unchanged.
+Two things are assumed and not derived. The first is that the mass relation is read from a sequence of this kind at all. The second is that the variable is $\hbar_q = 1 - q^{-1}$ rather than $\log q$; the two differ by the factor $(\hbar_q/\log q)^2 < 1$, which is $-9.8\%$ at $q_0$. The prefactor has to be stripped: with it the slope carries $V/\hbar^2 + 3/(2\hbar)$, which is strictly larger.
+
+No root of unity $e^{2\pi i/N}$ equals a real $q_0 > 1$, so no numerical identity follows. The central difference of the figure-eight sequence misses $m_\mu/m_e$ by $-1.4\%$ at $N = 63$ and by $+1.8\%$ at $N = 64$. This is a Conditional reading only, and the mass-identity definition does not depend on it.
 \end{conjecture}
 
-\phantomsection\label{rem:np-split-galois-pairing}\phantomsection\label{rem:np-bound-electron-linking}\begin{conjecture}[{The weak amplitude is the weight-trace functional on the selected $V^3$ elements}]
-  \label{conj:weak-amplitude-weight-trace}
-  \blockannot[drafted]{conj:weak-amplitude-weight-trace}{QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace}{meqou-empirics/observations/weak-amplitude-weight-trace.md}
+\phantomsection\label{rem:np-split-galois-pairing}\phantomsection\label{rem:np-bound-electron-linking}\begin{definition}[{The weak amplitude is the weight-trace functional on the selected $V^3$ elements}]
+  \label{def:weak-amplitude-weight-trace}
+  \blockannot[drafted]{def:weak-amplitude-weight-trace}{QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace}{meqou-empirics/observations/weak-amplitude-weight-trace.md}
   \uses{meqou-standard-model:def:decay-functional-weight-trace, meqou-standard-model:def:nucleon-elements-gamma-gamma-base, meqou-standard-model:def:sector-labelled-mass}
-Let $V = \sigma_1\sigma_2^{-1}$, and let $M_p$ and $M_n$ be $V^3$ acting on the proton weight space $W_p$ and on the neutron weight space $W_n$ of the three-strand representation, as in the γγ base. The Cartan weight $K^{\otimes 3}$ acts as $q^{-1}$ on $W_p$ and as $q$ on $W_n$. The weak amplitude of free-neutron decay is the difference of the sector readings,
+\emph{This definition records a choice of the model, not a derived statement.}
+
+Let $V = \sigma_1\sigma_2^{-1}$, and let $M_p$ and $M_n$ be $V^3$ acting on the proton weight space $W_p$ and on the neutron weight space $W_n$ of the three-strand representation, as in the γγ base. The Cartan weight $K^{\otimes 3}$ acts as $q^{-1}$ on $W_p$ and as $q$ on $W_n$. The \emph{weak amplitude} of free-neutron decay is the difference of the sector readings,
 $\varepsilon =\allowbreak{} \varphi\bigl(K^{\otimes 3} M_n\bigr) -\allowbreak{} \varphi\bigl(K^{\otimes 3} M_p\bigr),$
 where $\varphi$ is a state on the sector algebra $\operatorname{End}(W)$: linear, tracial and unital.
 
-The conjecture fixes no normaliser, no energy unit and no vertex factor; each of these follows or is excluded. On $\operatorname{End}(W)$ with $\dim W = 3$, a tracial unital state is $\operatorname{tr}/3$, so the normalisation is forced. Since $\operatorname{tr} V^3 =\allowbreak{} -P(q)\,q^{-6}$ on both weight spaces, with $P(q) =\allowbreak{} q^{12} -\allowbreak{} 3q^{10} +\allowbreak{} 3q^8 -\allowbreak{} 5q^6 +\allowbreak{} 3q^4 -\allowbreak{} 3q^2 +\allowbreak{} 1$, it follows that
+The choice fixes no normaliser, no energy unit and no vertex factor; each of these follows or is excluded. On $\operatorname{End}(W)$ with $\dim W = 3$, a tracial unital state is $\operatorname{tr}/3$, so the normalisation is forced. Since $\operatorname{tr} V^3 =\allowbreak{} -P(q)\,q^{-6}$ on both weight spaces, with $P(q) =\allowbreak{} q^{12} -\allowbreak{} 3q^{10} +\allowbreak{} 3q^8 -\allowbreak{} 5q^6 +\allowbreak{} 3q^4 -\allowbreak{} 3q^2 +\allowbreak{} 1$, it follows that
 $\varepsilon =\allowbreak{} -\frac{(q - q^{-1})\,P(q)}{3\,q^{6}}.$
 This vanishes at $q = 1$ and changes sign under $q \mapsto q^{-1}$. For $q > 1$, a handed factor $(1+o)^{-k}$ on $\varepsilon$, with $o\,(q + q^{-1}) = q - q^{-1}$, keeps that sign change only for $k = 0$, so no such factor enters. With the nucleon mass-split scale of C3, the β-decay $Q$-value is $Q_\beta =\allowbreak{} \vert \varepsilon\vert \,\Lambda -\allowbreak{} m_e$.
 
-The conjecture is the identification of the weak amplitude with this functional. That $\varepsilon$ is a difference of sector readings is the content of the decay functional; that the readings are states, with the selected elements $V^3$, is what is assumed.
-\end{conjecture}
+The choice is the identification of the weak amplitude with this functional. That $\varepsilon$ is a difference of sector readings is the content of the decay functional; that the readings are states, with the selected elements $V^3$, is what is chosen.
+\end{definition}
 
-\begin{conjecture}[{The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs (conditional)}]
-  \label{conj:gibbs-vertex-state}
-  \blockannot[drafted]{conj:gibbs-vertex-state}{QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs}{meqou-empirics/observations/gibbs-vertex-state.md}
-Take the doublet $V=\mathbb{C}^2$ with $K=\mathrm{diag}(q,q^{-1})$. Assume (i) the vertex state is the Gibbs state $\omega(x)=\mathrm{tr}(Kx)/[2]$, and (ii) the weak vertex is a two-dimensional representation, so it sits on two doublet legs. The vertex factor of a process is then the uniform-state weight divided by the Gibbs weight of the leg states the vertex occupies. Neither the conjecture nor the two-leg premise (ii) is proved.
+\begin{definition}[{The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs}]
+  \label{def:gibbs-vertex-state}
+  \blockannot[drafted]{def:gibbs-vertex-state}{QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs}{meqou-empirics/observations/gibbs-vertex-state.md}
+\emph{This definition records two choices of the model, not a derived statement.}
+
+Take the doublet $V=\mathbb{C}^2$ with $K=\mathrm{diag}(q,q^{-1})$. The model chooses that (i) the vertex state is the Gibbs state $\omega(x)=\mathrm{tr}(Kx)/[2]$, and (ii) the weak vertex is a two-dimensional representation, so it sits on two doublet legs. The vertex factor of a process is then the uniform-state weight divided by the Gibbs weight of the leg states the vertex occupies. Neither choice is derived. What follows from them is proved.
 
 \textbf{What the state does and does not change.} The Gibbs weights of the two states of a doublet are $p_+=q/(q+q^{-1})$ and $p_-=q^{-1}/(q+q^{-1})$, so $p_+/p_-=q^2$. This is the Boltzmann factor of a two-level system: at $q=1$ both weights are $1/2$ and the classical counting is recovered. The braiding eigenvalues ($q$ three times, $-q^{-1}$ once), the Casimir and Jucys–Murphy spectra and the singlet invariant vector do not depend on the state. What changes are expectation values: the singlet carries $1/[2]^2$ and the triplet $[3]/[2]^2$ instead of $1/4$ and $3/4$, and in general a block of spin $j$ with multiplicity $m_j$ in $V^{\otimes n}$ carries $m_j[2j+1]/[2]^n$, which sums to $1$ exactly.
 
@@ -4878,10 +4902,10 @@ which are the Gibbs weights $p_+$ and $p_-$ at the inverse parameter $q = Q^{-1}
 
 \textbf{Why highest weight.} In $V\otimes V$ the only basis vectors of non-zero weight are both-up and both-down. So if the weak vertex carries charge, that is, has non-zero weight, it is automatically extremal, and the exponent $2$ is the leg count. A neutral vertex (photon, $Z$) has weight $0$ and gets $1/(1-o^2)$, with no handed factor. That a weak vertex is charged is part of the dictionary, not proved. The sign of the weight is the charge of the process: the both-down value $(1-o)^{-2}$ belongs to the conjugate process, not to the same one.
 
-\textbf{Singlet projected out.} The $q$-antisymmetriser annihilates both-up, so no $q$-antisymmetric vector of weight $2$ exists; the only $q$-antisymmetric highest-weight vector is the singlet. A variant of the conjecture removes the singlet and takes the uniform reference over the three-dimensional $q$-symmetric block: the factor is then $[3]/(3q^2)$, which equals the product reading times the bar-even correction $4[3]/(3[2]^2)=1+\tfrac13 o^2$, exactly, with $o=\tanh\ln q$ as above (a hypothesis, not proved). It is one of several readings examined and is not selected.
+\textbf{Singlet projected out.} The $q$-antisymmetriser annihilates both-up, so no $q$-antisymmetric vector of weight $2$ exists; the only $q$-antisymmetric highest-weight vector is the singlet. A variant of the definition removes the singlet and takes the uniform reference over the three-dimensional $q$-symmetric block: the factor is then $[3]/(3q^2)$, which equals the product reading times the bar-even correction $4[3]/(3[2]^2)=1+\tfrac13 o^2$, exactly, with $o=\tanh\ln q$ as above (a reading, not derived). It is one of several readings examined and is not selected.
 
-The two-leg premise itself rests on a flat classical limit of the weak fibre: the categorical axioms alone allow a three-dimensional fibre with a rank-one antisymmetric channel, whose pivotal element has three eigenvalues and so different Gibbs weights. This input is a hypothesis, not proved; it forces fibre dimension two.
-\end{conjecture}
+The two-leg premise itself rests on a flat classical limit of the weak fibre: the categorical axioms alone allow a three-dimensional fibre with a rank-one antisymmetric channel, whose pivotal element has three eigenvalues and so different Gibbs weights. This input is assumed, not proved; it forces fibre dimension two.
+\end{definition}
 
 \begin{definition}[{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}]
   \label{def:em-coupling-form-b-additive}
@@ -5384,7 +5408,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Nuclear Int
 
 The last group of conditional hypotheses concerns small effects: the neutron–proton mass split, the binding of the deuteron, and radiative corrections to decay rates.
 
-Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[def:cottingham-np-split]{The Cottingham split} is a definition on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[def:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[def:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
+Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[def:cottingham-np-split]{The Cottingham split} is a definition on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[def:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[def:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[prop:seifert-gram-jacobian]{The Seifert ratio}, proved to be a ratio of Gram determinants, and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
 
 The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[def:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[rem:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[rem:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
 
@@ -5485,15 +5509,36 @@ Everything after the choice is proved. In the Hecke algebra $\sigma^2 = h\sigma 
 \emph{Two-row Markov trace.} Under the two-row Markov trace ($\operatorname{tr}1 = 1$, $\operatorname{tr}\sigma =\allowbreak{} z =\allowbreak{} q^3/(q^2+\allowbreak{}1)$) the skein gives $\operatorname{tr}(\sigma^3)/\operatorname{tr}\sigma =\allowbreak{} h\,\delta_M +\allowbreak{} \nabla_{3_1}(h)$, where $h\cdot 1$ closes to the split two-component unlink (two unbound nucleons) with loop value $\delta_M = 1/z$, and $\nabla_{3_1}(h)\,\sigma$ closes to the connected one-crossing channel. The binding is the connected part: removing the split channel leaves $\nabla_{3_1}(h)$, for every Markov parameter, $z = q^3/(q^2+1)$ included. The choice made here is that binding counts the connected channel only. With the Markov framing factor $\lambda_M = q^{-4}$ the full framed link invariant is the Jones polynomial $q^{-2} + q^{-6} - q^{-8}$; $\nabla_{3_1}$ is the same HOMFLY-PT polynomial at $a = 1$.
 \end{definition}
 
-\begin{conjecture}[{Seifert pairing as the Chern–Simons Gram Jacobian}]
-  \label{conj:seifert-gram-jacobian}
-  \blockannot[drafted]{conj:seifert-gram-jacobian}{QOU.Observations.ConditionalRowConjectures.SeifertIsGramJacobian}{meqou-empirics/observations/seifert-gram-jacobian.md}
-The factor $\kappa_{\mathrm{Seifert}}(q) =\allowbreak{} q^8 / \bigl(\Delta_{T(2,9)}(q)\,\Delta_{T(3,5)}(q)\bigr)$ is the Jacobian of the Chern–Simons Gram form on $H^1$ of the genus-4 Bring surface ($b_1 = 8$), computed by the $8 \times 8$ Seifert pairing.
+\begin{proposition}[{The Seifert ratio of $T(2,9)$ and $T(3,5)$ is a ratio of Gram determinants}]
+  \label{prop:seifert-gram-jacobian}
+  \blockannot[compiled]{prop:seifert-gram-jacobian}{QOU.Observations.SeifertGramRatio.seifert_gram_jacobian}{meqou-empirics/observations/seifert-gram-jacobian.md}
+Let $V_1$ and $V_2$ be Seifert pairings of rank $8$ of the torus knots $T(2,9)$ and $T(3,5)$, both of genus $4$, so that $\det(qV_1 -\allowbreak{} V_1^{\mathsf T}) =\allowbreak{} \Delta_{T(2,9)}(q)$ and $\det(qV_2 -\allowbreak{} V_2^{\mathsf T}) =\allowbreak{} \Delta_{T(3,5)}(q)$, where
+$\Delta_{T(2,9)}(q) =\allowbreak{} \sum_{i=0}^{8}(-q)^i, \qquad \Delta_{T(3,5)}(q) =\allowbreak{} 1 -\allowbreak{} q +\allowbreak{} q^3 -\allowbreak{} q^4 +\allowbreak{} q^5 -\allowbreak{} q^7 +\allowbreak{} q^8 .$
+For a unit $s$ put $G_i(s) =\allowbreak{} sV_i -\allowbreak{} s^{-1}V_i^{\mathsf T}$. At $s = 1$ this is the intersection form of the Seifert surface.
 
-The determinant ratio is exact (proved symbolically); its reading as the Chern–Simons Gram Jacobian is the open step. Each factor $1/\Delta_K$ is a standard one-loop object: the leading term of the coloured Jones polynomial at large colour (Melvin–Morton–Rozansky, proved by Bar-Natan and Garoufalidis) and, up to $t - 1$, the Reidemeister torsion of the knot complement (Milnor, Turaev), which is the one-loop Chern–Simons term of the abelian flat connection. The prefactor $q^8$ and the orientation are not fixed by that literature.
+\textbf{Proposition.} \emph{Let $q = s^2$.}
 
-The fine-structure value built on $\kappa_{\mathrm{Seifert}}$ is parameter-free and misses by about 160 standard deviations as an exact formula, so it is kept only as a labelled backup, not as a conditional prediction. This conjecture stays as mathematics.
-\end{conjecture}
+\begin{enumerate}
+  \item \emph{$q^8\,\det G_1(s)\,\det G_2(s) =\allowbreak{} \Delta_{T(2,9)}(q)\,\Delta_{T(3,5)}(q)$, and $\det G_1(1)\,\det G_2(1) = 1$. So where the determinants are units,}
+$\kappa_{\mathrm{Seifert}}(q) :=\allowbreak{} \frac{q^8}{\Delta_{T(2,9)}(q)\,\Delta_{T(3,5)}(q)} =\allowbreak{} \frac{\det G_1(1)\,\det G_2(1)}{\det G_1(s)\,\det G_2(s)} .$
+  \item \emph{The power $q^8$ is forced: $q^k/(\Delta_{T(2,9)}\,\Delta_{T(3,5)})$ is unchanged by $q \mapsto q^{-1}$ exactly when $q^{2k} = q^{16}$. If $q$ is not a root of unity, this is $k = 8$.}
+\end{enumerate}
+
+Two pairings are needed. A single pairing of rank $8$ has a determinant of degree at most $8$ in $q$, and the product of the two Alexander polynomials has degree $16$.
+
+Each factor $1/\Delta_K$ is a standard one-loop object. It is the leading term of the coloured Jones polynomial at large colour (Melvin–Morton–Rozansky, proved by Bar-Natan and Garoufalidis) and, up to $t - 1$, the Reidemeister torsion of the knot complement (Milnor, Turaev), which is the one-loop Chern–Simons term of the abelian flat connection. To call $G$ the Chern–Simons Gram form of the two surfaces is a reading of the proposition, not part of it.
+
+The fine-structure value built on $\kappa_{\mathrm{Seifert}}$ is parameter-free and misses by about 160 standard deviations as an exact formula. It is kept only as a labelled backup, not as a conditional prediction.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the Gram determinant ratio}]
+  \label{prf:seifert-gram-jacobian}
+  \blockannot[drafted]{prf:seifert-gram-jacobian}{QOU.Observations.SeifertGramRatio.seifert_gram_jacobian}{meqou-empirics/observations/seifert-gram-jacobian-proof.md}
+  \uses{prop:seifert-gram-jacobian}
+\textbf{1.} Multiplying $G_i(s)$ by $s$ gives $s^2V_i -\allowbreak{} V_i^{\mathsf T} =\allowbreak{} qV_i -\allowbreak{} V_i^{\mathsf T}$. The determinant is multiplicative, and on a free module of rank $8$ the scalar $s$ has determinant $s^8$. Nothing else about it is used. So $s^8\det G_i(s)$ is the Alexander polynomial of the $i$-th knot at $q$. Multiplying the two identities gives $s^{16} = q^8$ in front, which is the first claim. At $s = 1$ the right side is $\Delta_{T(2,9)}(1)\,\Delta_{T(3,5)}(1) =\allowbreak{} 1 \cdot 1$. Geometrically this says that the intersection form of a surface with one boundary circle is unimodular.
+
+\textbf{2.} Both polynomials are palindromic of degree $8$: $q^8\Delta(q^{-1}) = \Delta(q)$. So replacing $q$ by $q^{-1}$ turns the product of the two into itself divided by $q^{16}$, and turns $q^k/(\Delta\Delta)$ into $q^{16-k}/(\Delta\Delta)$. Since the product is a unit, the two agree exactly when $q^k = q^{16-k}$, that is $q^{2k} = q^{16}$. If $q$ is not a root of unity, its powers are distinct, so $k = 8$. The form $G$ explains the symmetry: $s \mapsto s^{-1}$ sends $G(s)$ to minus its transpose, and a determinant of even rank does not see the sign.
+\end{proof}
 
 \begin{definition}[{Formation probability of an α cluster, taken to be one}]
   \label{def:alpha-preformation-unity}
@@ -5633,10 +5678,73 @@ On $[0, \tfrac\pi2]$ the last term gives $-\tfrac{27\pi}{128}$. Next, $\int_0^{\
 Adding the two, $K_{\mathrm{lit}} =\allowbreak{} \tfrac{7\pi}{24} -\allowbreak{} \tfrac{43\pi}{256} +\allowbreak{} \tfrac\pi4\ln 2 =\allowbreak{} \tfrac{\pi(95 + 192\ln 2)}{768}$. The last step, $768(I_1 + I_2) = \pi(95 + 192\ln 2)$ from the two finite parts, is the ring identity \texttt{literature\allowbreak{}Cut\allowbreak{}Moment\_\allowbreak{}assembly}.
 \end{proof}
 
+\begin{theorem}[{The real states give the literature cut of the electron factor}]
+  \label{thm:lamb-real-state-cut}
+  \blockannot[compiled]{thm:lamb-real-state-cut}{QOU.StandardModel.LambRealStateCut.realStateCut_eq_litCut}{meqou-empirics/observations/lamb-real-state-cut.md}
+  \uses{prop:lamb-literature-cut-moment}
+Let $L(x)$ be the electron factor of the $\alpha(Z\alpha)^5$ self-energy term, in units $m_e = 1$, and let $g(t)$ be the jump of $x\,L(x)$ at $x = -t$ built from its real intermediate states:
+
+\begin{itemize}
+  \item an electron and a photon on their mass shells, for every $t > 0$;
+  \item an electron–positron pair on its mass shell, for $t > 4$.
+\end{itemize}
+
+Three diagrams enter: the self-energy on the inner electron line, the correction of one Coulomb vertex, counted twice, and the photon that spans both vertices.
+
+\textbf{The traces.} Let $a$ be the exchanged momentum, $(l_0, \cdot, \cdot, l_3)$ the photon momentum and $P = l_1^2 + l_2^2$. The Dirac traces of the vertex correction, of the spanning photon, and of a self-energy $A\,\gamma\!\cdot\!p + B$ on the inner line are
+\[
+\begin{aligned}
+N_v &= -4\bigl(a^2l_0 - a^2 - 2al_0l_3 + 2l_0^2 + 4l_0 + 2P + 2l_3^2 - 4\bigr),\\
+N_s &= 4\bigl(-2al_0l_3 - 2al_3 + l_0^3 + 3l_0^2 + 3l_0P + 3l_0l_3^2 - 6l_0 - P - l_3^2 + 4\bigr),\\
+N_\Sigma(A, B) &= -2\bigl(3a^2A + a^2B - 4A - 4B\bigr).
+\end{aligned}
+\]
+They are evaluated exactly by computer algebra, and the theorem starts from them. On the cut, $a = iw$ with $w = \sqrt t$. Write $\langle f\rangle =\allowbreak{} \tfrac12\int_{-1}^1 f\,dc$ for the average over the cosine $c$ of the angle between the two particles and the exchanged momentum.
+
+\textbf{Electron and photon.} Here $l_0 = \frac{t}{2(1+t)}(1 + iwc)$, $l_3 = \frac{t}{2(1+t)}(iw + c)$ and $P = \frac{t^2}{4(1+t)}(1 - c^2)$. With the two-body phase space $t/(1+t)$ in front, the vertex and spanning diagrams give
+\[
+g_{e\gamma} = \frac{t}{1+t}\Bigl\langle -\frac{N_v}{t\,l_0} + \frac{N_s}{4\,l_0^2}\Bigr\rangle ,
+\]
+and the self-energy diagram gives $g_\Sigma =\allowbreak{} \frac1{t^2}\,N_\Sigma\bigl(-\frac{t(2+t)}{4(1+t)^2},\ \frac{t}{1+t}\bigr)$.
+
+\textbf{Electron and positron.} Give one line of the pair the squared mass $M$. The pair has momentum $r = \sqrt{k^2 - M}$ with $k = \frac{1-M-t}{2w}$, and $l_0 = 1 - irc$, $l_3 = -ik$, $P = r^2(1 - c^2)$. For $N = N_v$ or $N_s$ put
+\[
+A_N(M) = \frac{2r}{w}\Bigl\langle \frac{N}{1 + M - 2irc}\Bigr\rangle .
+\]
+In the vertex diagrams the remaining propagator is off its mass shell, and $M = 1$. The spanning photon meets the same electron propagator on both sides, so that propagator is on its mass shell twice. This double pole is not an average: it is the derivative in $M$. Together
+\[
+g_{e\bar e} = \frac{2A_{N_v}(1)}{t} + A_{N_s}'(1).
+\]
+
+\textbf{The jump.} The jump from real states is
+\[
+g(t) = \frac t4\Bigl[\frac14\bigl(g_{e\gamma} + g_{e\bar e}\,[t>4]\bigr) + g_\Sigma\Bigr].
+\]
+
+\textbf{Theorem.} \emph{$g(t) = g_{\mathrm{lit}}(t)$ for every $t > 0$, where $g_{\mathrm{lit}}$ is \hyperref[prop:lamb-literature-cut-moment]{the cut of the published electron factor}.}
+
+That the jump of the electron factor is the one built from real states is a physical premise. It belongs to \hyperref[conj:lamb-self-energy-real-state]{the Lamb self-energy term from real states}.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) that the real states give the literature cut}]
+  \label{prf:lamb-real-state-cut}
+  \blockannot[drafted]{prf:lamb-real-state-cut}{QOU.StandardModel.LambRealStateCut.realStateCut_eq_litCut}{meqou-empirics/observations/lamb-real-state-cut-proof.md}
+  \uses{thm:lamb-real-state-cut, prop:lamb-literature-cut-moment}
+Each average is an integral over $c$ of a rational function. The interval is symmetric, so the part that is odd in $c$ drops out. This is also why the sum is real, although the momenta on the cut are imaginary.
+
+\textbf{Electron and photon.} The off-shell propagators depend on $c$ only through the photon energy, which is a constant times $1 + iwc$. So the even part of the integrand is a polynomial in $c$ plus multiples of $1/(1 + w^2c^2)$ and of its square. Their integrals over $[-1,1]$ are rational in $w$, apart from $2\arctan(w)/w$. The self-energy diagram has no angle left to integrate and adds a rational term. Collecting the three diagrams, the coefficient of $\arctan(\sqrt t)/\sqrt t$ is $-t\,c(t)$ with $c(t) =\allowbreak{} \tfrac12 -\allowbreak{} \tfrac t8 +\allowbreak{} \tfrac2t$, and the rational part is $t\bigl(\tfrac12 -\allowbreak{} \tfrac{t}{8(1+t)} +\allowbreak{} \tfrac2t\bigr)$. This is the bracket of $g_{\mathrm{lit}}$ that is present for all $t$.
+
+\textbf{Electron and positron.} The propagator is $1/(1 + M - 2irc)$, so the even part of the integrand integrates to a rational function of $r$ and a multiple of $\arctan\bigl(2r/(1+M)\bigr)$. This gives both $A_{N_v}$ and $A_{N_s}$ in closed form.
+
+The closed form of $A_{N_s}$ holds for all $M$ near $1$, so it can be differentiated there, with $r'(1) = -1/(4r(1))$. This is the contribution of the double pole.
+
+At $M = 1$ the momentum is $r = \tfrac12\sqrt{t-4}$, and $2r/(1+M) = r$. So the arctangent is the one in the second bracket of $g_{\mathrm{lit}}$, and its coefficient adds up to $t\,c(t)/\sqrt t$. The terms without an arctangent are all multiples of $r$, hence of $\sqrt{(t-4)/t}$. Their sum is $t\bigl(-\tfrac12 +\allowbreak{} \tfrac{1}{4-t} -\allowbreak{} \tfrac{3}{2t}\bigr)\sqrt{(t-4)/t}$; the pole at $t = 4$ comes from $1/r$ in the derivative. For $t \le 4$ there is no pair, and both sides have no second bracket.
+\end{proof}
+
 \begin{conjecture}[{The Lamb self-energy term from real states}]
   \label{conj:lamb-self-energy-real-state}
   \blockannot[drafted]{conj:lamb-self-energy-real-state}{QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity}{meqou-empirics/observations/lamb-self-energy-real-state.md}
-  \uses{prop:lamb-literature-cut-moment}
+  \uses{thm:lamb-real-state-cut, prop:lamb-literature-cut-moment}
 In the hydrogen Lamb shift, the next order after Bethe's term is $\alpha(Z\alpha)^5$. There the electron's self-energy contributes $A_{50}^{\mathrm{SE}} =\allowbreak{} \bigl(\tfrac{139}{32} -\allowbreak{} 2\ln 2\bigr)\pi$ in units of $\alpha(Z\alpha)^5 m_e c^2/(\pi n^3)$ for an $S$ state \cite{eides-grotch-shelyuto2001-light-hydrogenlike, codata2022}. In the standard calculation this coefficient is an integral over the momentum $k$ exchanged with the nucleus, in units $m_e = 1$:
 \[
 \frac{A_{50}^{\mathrm{SE}}}{\pi} = -\frac{16}{\pi^2}\int_0^\infty \frac{L(k) - \bigl(\tfrac23 \ln k^2 - \tfrac59\bigr)}{k^2}\,dk .
@@ -5644,11 +5752,11 @@ In the hydrogen Lamb shift, the next order after Bethe's term is $\alpha(Z\alpha
 
 Here $L$ is the electron factor and $\tfrac23\ln k^2 - \tfrac59$ is its low-momentum part.
 
-The conjecture concerns $L$ as a function of the virtuality $x = k^2$. Apart from one subtraction fixed by the charge,
+The argument reads $L$ as a function of the virtuality $x = k^2$. Apart from one subtraction fixed by the charge,
 \[
 L(x) = -\int_0^\infty \frac{g(t)}{t\,(t + x)}\,dt ,
 \]
-where $g$ is the jump of $L$ across its cut. On that cut every intermediate particle is real:
+where $g$ is the jump of $x\,L(x)$ across its cut. On that cut every intermediate particle is real:
 
 \begin{itemize}
   \item an electron and a photon on their mass shells for every $t > 0$;
@@ -5668,69 +5776,24 @@ They reduce the coefficient to a single moment of the real-state weight:
 K = \int_0^\infty \frac{g(t) - g_{\mathrm{base}}(t)}{t^{5/2}}\,dt .
 \]
 
-For the cut $g_{\mathrm{lit}}$ of the electron factor in its literature form, this moment is known exactly: $768\,K_{\mathrm{lit}} =\allowbreak{} \pi\,(95 +\allowbreak{} 192\ln 2)$ (\hyperref[prop:lamb-literature-cut-moment]{the moment of the literature cut}). What is open is whether the real states give that same cut.
+\textbf{Conjecture.} \emph{The electron factor $L$ is the subtracted integral of its real-state cut $g$, and the self-energy coefficient is the skeleton integral of $L$.}
 
-\textbf{Conjecture.} \emph{The cut built from the real states equals the literature cut: $g(t) = g_{\mathrm{lit}}(t)$ for every $t > 0$.}
-
-Given the reduction and the proposition, the conjecture implies $768\,K = \pi\,(95 + 192\ln 2)$ and so $A_{50}^{\mathrm{SE}} =\allowbreak{} \bigl(\tfrac{139}{32} -\allowbreak{} 2\ln 2\bigr)\pi$. With the vacuum-polarisation term $\tfrac{5\pi}{48}$ it gives the whole $\alpha(Z\alpha)^5$ coefficient $\bigl(\tfrac{427}{96} -\allowbreak{} 2\ln 2\bigr)\pi$. These algebraic steps are proved over any commutative ring, with $\pi$ and $\ln 2$ as ring elements.
-
-The weight $g$ was built from the two real-state channels alone, with no input from the literature value. It matches $g_{\mathrm{lit}}$ at 4814 values of $t$ to between $10^{-19}$ and $10^{-28}$. Its moment reproduces $139/32 - 2\ln 2$ to a relative $2.5\times10^{-22}$, and at five sample momenta it reproduces the electron factor $L(k)$ to $10^{-21}$. This is numerical agreement, not a proof. Each real-state contribution is an angular integral of a rational function over a two-body phase space, and arctangents and square roots are the expected outcome, which is the form of $g_{\mathrm{lit}}$.
-
-The reduction rests on premises that are named, not derived:
+The conjecture collects physical premises, none of them derived here:
 
 \begin{enumerate}
-  \item on-shell intermediate states with their phase space;
-  \item the cut rule;
-  \item analyticity of $L$ in $x$ off the cut;
-  \item the skeleton integral above;
-  \item the reduction to $S$ states at $n = 2$.
+  \item the intermediate states are on their mass shells, with two-body phase space;
+  \item the jump of $x\,L(x)$ is given by the cut rule;
+  \item $L$ is analytic in $x$ off the cut;
+  \item the coefficient is the skeleton integral above;
+  \item only $S$ states contribute, at $n = 2$.
 \end{enumerate}
+
+The value needs no further assumption. \hyperref[thm:lamb-real-state-cut]{The real-state cut equals the cut of the published electron factor} for every $t > 0$, and \hyperref[prop:lamb-literature-cut-moment]{its moment} is $768\,K = \pi\,(95 + 192\ln 2)$. So the premises give $A_{50}^{\mathrm{SE}} =\allowbreak{} \bigl(\tfrac{139}{32} -\allowbreak{} 2\ln 2\bigr)\pi$. With the vacuum-polarisation term $\tfrac{5\pi}{48}$ the whole $\alpha(Z\alpha)^5$ coefficient is $\bigl(\tfrac{427}{96} -\allowbreak{} 2\ln 2\bigr)\pi$. These last steps hold over any commutative ring, with $\pi$ and $\ln 2$ as ring elements.
 
 The two $\alpha(Z\alpha)^5$ terms carry the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval from $1050.559\;\mathrm{MHz}$ at leading order to $1057.688\;\mathrm{MHz}$. The measured value is $1057.845(9)\;\mathrm{MHz}$. The remaining $-0.157\;\mathrm{MHz}$ is the next orders: recoil, $(Z\alpha)^6$ self-energy, two-loop terms and proton size.
 \end{conjecture}
 
-\begin{conjecture}[{The higher-order terms of the hydrogen Lamb shift}]
-  \label{conj:lamb-higher-order-terms}
-  \blockannot[drafted]{conj:lamb-higher-order-terms}{QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients}{meqou-empirics/observations/lamb-higher-order-terms.md}
-  \uses{conj:lamb-self-energy-real-state}
-\textbf{Conjecture.} \emph{Beyond order $\alpha(Z\alpha)^5$, the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval receives the recoil, self-energy, vacuum-polarisation, two-loop and finite-size contributions of the standard bound-state theory, with the coefficients published in the CODATA 2010 evaluation \cite{codata2010}. These coefficients fall into two kinds:}
-
-\begin{enumerate}
-  \item \emph{closed-form coefficients, built from rational numbers, $\pi$, $\ln 2$, $\zeta(3)$ and the digamma function;}
-  \item \emph{tabulated coefficients, known only as numbers from all-order or numerical calculations, for example}
-\end{enumerate}
-\[
-G_{\mathrm{SE}}(2S) - G_{\mathrm{SE}}(2P_{1/2}) \approx -30.21165 .
-\]
-
-The conjecture does not derive these coefficients from the model. It names them, so that any comparison built on them says what it rests on. Here $l = \ln 2$ and $\gamma$ is Euler's constant. The closed-form coefficients are stated at $n = 2$, together with the relation $\psi(2) + \gamma = 1$. From them it follows that
-\[
-180\,(A_{61}(2S) - A_{61}(2P_{1/2})) = 320 + 960\,l ,
-\qquad
-135\,B_{62}(2S) = 419 - 480\,l .
-\]
-
-The second identity shows that Euler's constant cancels from the two-loop coefficient $B_{62}(2S)$.
-
-The sizes of the contributions follow. The \emph{leading} term is the order $\alpha(Z\alpha)^4$ term with its Bethe logarithms. It is followed by the two $\alpha(Z\alpha)^5$ terms of \hyperref[conj:lamb-self-energy-real-state]{the Lamb self-energy term from real states}, and the three together give $1057.688\;\mathrm{MHz}$. On top of that:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.803\linewidth}l}
-\toprule
-Source & Contribution \\
-\midrule
-closed-form coefficients (Salpeter recoil $+0.358$, self-energy logarithms $-0.232$, two-loop $B_{40}$ $+0.101$) & $+0.212\;\mathrm{MHz}$ \\
-tabulated coefficients & $-0.200\;\mathrm{MHz}$ \\
-proton size, with the model's charge radius $r_E^p \approx 0.8414\;\mathrm{fm}$ & $+0.138\;\mathrm{MHz}$ \\
-measured inputs (hadronic vacuum polarisation, polarisability) & $-0.0004\;\mathrm{MHz}$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-The total is $1057.838\;\mathrm{MHz}$, against the measured $1057.845(9)\;\mathrm{MHz}$. That is $0.77$ standard deviations below.
-\end{conjecture}
-
-\begin{conjecture}[{The aether deformation parameter is a local value, and the constants it fixes drift together}]
+\phantomsection\label{rem:lamb-higher-order-terms}\begin{conjecture}[{The aether deformation parameter is a local value, and the constants it fixes drift together}]
   \label{conj:substrate-parameter-locality}
   \blockannot[drafted]{conj:substrate-parameter-locality}{}{meqou-empirics/observations/substrate-parameter-locality.md}
 \textbf{Conjecture.} The aether deformation parameter $q_0$ is not a universal constant but the local value of a parameter $q$ that may vary slowly in space and in cosmic time. Every dimensionless observable of the model is a function $O_i(q)$ of that one parameter.
@@ -7108,7 +7171,7 @@ The rest of the section is data and proposals: \hyperref[rem:magnetic-friction]{
 \emph{the square of $n\lambda = 2d\sin\theta$ \cite{bragg-bragg1913}.}
 4. \emph{(Plane spacing.) The planes $(h, k, l)$ of a cubic lattice of edge $A$ have spacing $d$ with $d^2 (h^2 + k^2 + l^2) = A^2$. On the FCC reciprocal lattice $h^2 + k^2 + l^2$ is $3 \bmod 8$ or a multiple of $4$, so the reflections occur at $h^2 +\allowbreak{} k^2 +\allowbreak{} l^2 =\allowbreak{} 3, 4, 8, 11, 12, 16, \ldots$, and the widest planes are $(111)$, with $d_{111}^2 = A^2/3$.}
 
-The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A$ enter only through $\lambda^2 K = 1$, $d^2\vert \mathbf{G}\vert ^2 = 1$ and $A g = 1$, and no measured value enters. The edge $A$ is a free symbol. A value for it would need an atomic length scale and the equilibrium of the solid. The atomic scale is \hyperref[conj:bohr-radius-categorical]{the categorical Bohr radius}, which is still a conjecture, and the equilibrium is not treated here. The result is the classical diffraction theory of Laue and the Braggs \cite{friedrich-knipping-laue1912, bragg-bragg1913} in the form of \cite{ashcroft-mermin1976} (Chapters 5 and 6). It identifies the reciprocal vectors $\mathbf{G}$ of \hyperref[rem:lattice-layout]{the lattice-layout remark} for an FCC crystal.
+The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A$ enter only through $\lambda^2 K = 1$, $d^2\vert \mathbf{G}\vert ^2 = 1$ and $A g = 1$, and no measured value enters. The edge $A$ is a free symbol. A value for it would need an atomic length scale and the equilibrium of the solid. The atomic scale is \hyperref[rem:bohr-radius-categorical]{the Bohr radius}, which rests on two scale hypotheses, and the equilibrium is not treated here. The result is the classical diffraction theory of Laue and the Braggs \cite{friedrich-knipping-laue1912, bragg-bragg1913} in the form of \cite{ashcroft-mermin1976} (Chapters 5 and 6). It identifies the reciprocal vectors $\mathbf{G}$ of \hyperref[rem:lattice-layout]{the lattice-layout remark} for an FCC crystal.
 \end{proposition}
 
 \begin{proof}[{Proof of Bragg reflection from the face-centred cubic lattice}]
@@ -7261,7 +7324,7 @@ The Hecke tower with its Markov trace is a non-commutative probability space. Th
 
 The algebraic GNS embedding is proved: a positive trace turns $H_\infty(q)$ into a pre-Hilbert space on which the algebra acts. \hyperref[rem:algebraic-gns-completion]{The completion remark} states what the proposition does not prove, namely the von Neumann completion. \hyperref[rem:algebraic-gns-embedding-interpretation]{Its interpretation} identifies the expected type II$_1$ factor with the Jones–Wenzl subfactor (the inclusion of operator algebras completed from the braid algebras). \hyperref[tbl:non-commutative-probability-dictionary-table-data]{The dictionary} translates classical probability into these terms, and the $q$-Plancherel measure is the corresponding probability measure on partitions.
 
-The law of large numbers is the key result about that measure: for $q < 1$ the $i$-th row of a random partition of $n$ has length close to $n(1-q)q^{i-1}$, with an explicit bound on the error. It recovers the first theorem of Féray and Méliot. It rests on three identities for the measure, one of which turns the statement about rows into one about columns when $q > 1$. \hyperref[conj:q-plancherel-asymptotic-skeleton]{The $q$-Plancherel conjecture} asks for a limit of the whole measure.
+The law of large numbers is the key result about that measure: for $q < 1$ the $i$-th row of a random partition of $n$ has length close to $n(1-q)q^{i-1}$, with an explicit bound on the error. It recovers the first theorem of Féray and Méliot. It rests on three identities for the measure, one of which turns the statement about rows into one about columns when $q > 1$. \hyperref[thm:q-plancherel-asymptotic-skeleton]{The limit shape theorem} gives the limit of all rows together: for $q \neq 1$ it is a single geometric sequence.
 
 The central computation is the centred Hecke variance. It is positive for every real $q > 0$ at $z = q^3/(q^2+1)$, by the quadratic relation and the Markov property. Positivity is what makes a central limit theorem possible. \hyperref[rem:centered-hecke-variance-positive-comparison]{The comparison} evaluates the variance at $q_0$.
 
@@ -7290,10 +7353,10 @@ Free entropy $\chi$ (Voiculescu) & $\log$-asymptotic of moments — same form as
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Asymptotic skeleton of the q-Plancherel measure $\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space}]
-  \label{conj:q-plancherel-asymptotic-skeleton}
-  \blockannot[drafted]{conj:q-plancherel-asymptotic-skeleton}{}{meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md}
-  \uses{meqou-standard-model:prop:wedderburn-weight-canonical, meqou-standard-model:prop:algebraic-gns-embedding, meqou-standard-model:prop:molien-weight-probability, meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities, meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration}
+\begin{theorem}[{The limit shape of the $q$-Plancherel measure $\mathbb{M}_{n,q}$ for $q \neq 1$}]
+  \label{thm:q-plancherel-asymptotic-skeleton}
+  \blockannot[compiled]{thm:q-plancherel-asymptotic-skeleton}{QOU.QPlancherelProcess.limit_shape}{meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md}
+  \uses{meqou-standard-model:prop:molien-weight-probability, meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities, meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration}
 Let $\mathbb{M}_{n,q}$ be the $q$-Plancherel measure on the partitions of $n$,
 \[
   \mathbb{M}_{n,q}(\lambda)
@@ -7306,37 +7369,39 @@ Let $\mathbb{M}_{n,q}$ be the $q$-Plancherel measure on the partitions of $n$,
 \]
 with $f^\lambda$ the number of standard Young tableaux and $h(\square)$ the hook lengths. Here $n(\lambda)$ is Macdonald's partition statistic; the size of $\lambda$ is always the bare $n$.
 
-\textbf{Conjecture.} There are a topological space $\mathcal{K}_q$ (the $q$-deformed Kerov limit-shape space) and maps
-\[
-  \iota_n \colon \{\lambda \vdash n\}
-    \;\longrightarrow\; \mathcal{K}_q,
-  \qquad
-  n \in \mathbb{N},
-\]
-such that the pushforwards $\mu_n^{(q)} :=\allowbreak{} (\iota_n)_*\,\mathbb{M}_{n,q}$ satisfy:
+Let $\mathbb{R}^{\mathbb{N}}$ be the product space of real sequences. Send a partition $\lambda$ of $n$ to the sequence of its rescaled rows $(\lambda_1/n, \lambda_2/n, \dots)$, or to the sequence of its rescaled columns $(\lambda'_1/n, \lambda'_2/n, \dots)$.
+
+\textbf{Theorem.} \emph{Let $\lambda$ have law $\mathbb{M}_{n,q}$.}
 
 \begin{enumerate}
-  \item \emph{(Existence at $q = 1$.)} The sequence $\{\mu_n^{(1)}\}$ converges weakly to a measure $\mu_\infty^{(1)}$, as in the classical theory \cite{vershik-kerov1977-plancherel, vershik-kerov1977, biane1998}.
-  \item \emph{(Asymptotics at generic $q$.)} For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is the law of large numbers for the rows, with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
-  \item \emph{(Limit identification.)} For $q \neq 1$, $\{\mu_n^{(q)}\}$ converges weakly to a measure $\mu_\infty^{(q)}$, and $\mu_\infty^{(q)}$ is identified with a measure on $\pi_{\mathrm{GNS}}(H_\infty(q))$.
+  \item \emph{If $0 < q < 1$, the law of the rescaled rows converges weakly, as $n \to \infty$, to the point mass at $\bigl((1-q)q^{i-1}\bigr)_{i \ge 1}$.}
+  \item \emph{If $q > 1$, the law of the rescaled columns converges weakly to the point mass at $\bigl((1-\allowbreak{}q^{-1})q^{-(i-1)}\bigr)_{i \ge 1}$.}
 \end{enumerate}
+
+So for $q \neq 1$ the limit shape is not random: it is one geometric sequence, whose terms add up to $1$. The theorem is the statement for the whole sequence that goes with the law of large numbers for each row. The fluctuations around the limit are Gaussian at scale $\sqrt n$ \cite[Theorem 2]{feray-meliot2012}.
+
+\textbf{At $q = 1$} the rows and columns are of order $\sqrt n$, not $n$, and the limit shape is the curve of Vershik–Kerov and Logan–Shepp \cite{vershik-kerov1977-plancherel, vershik-kerov1977, biane1998}. The theorem does not cover that case. Two other deformations of the classical measure also have a limit shape at scale $\sqrt n$: the Jack deformation \cite{dolega-feray2014, dolega-sniady2018} and the measures of approximately factorizing characters \cite{biane2000}. Neither is $\mathbb{M}_{n,q}$.
 
 \textbf{At the aether.} The fake-degree weight at the aether parameter $q_0 > 1$ is $\mathbb{M}_{n,Q}$ with $Q = q_0^2 > 1$ (the identities, item 2). So the columns of $\lambda$, not the rows, have lengths of order $n$ there.
 
-\textbf{Deformed precedents for clause 3, and what each would need (literature)}
+\textbf{Another weight.} The theorem says nothing about the self-normalised weight $\dim_q(\lambda)^2/\sum_\mu \dim_q(\mu)^2$, which is a different measure. The curvature-rank functionals $\Phi_k$ use the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of the Molien-weight proposition, which is $\mathbb{M}_{n,q^2}$ itself.
+\end{theorem}
 
-Two published routes reach a limit-shape and fluctuation theorem for a deformed Plancherel measure. Neither covers $\mathbb{M}_{n,q}$, and neither has had its hypotheses checked for it.
+\begin{proof}[{Proof (Lean verified) of the limit shape}]
+  \label{prf:q-plancherel-asymptotic-skeleton}
+  \blockannot[drafted]{prf:q-plancherel-asymptotic-skeleton}{QOU.QPlancherelProcess.limit_shape}{meqou-empirics/observations/q-plancherel-asymptotic-skeleton-proof.md}
+  \uses{thm:q-plancherel-asymptotic-skeleton, meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration}
+Take $0 < q < 1$, and write $p_i = (1-q)q^{i-1}$ and $p = (p_i)_i$. Weak convergence to the point mass at $p$ means that the mean of $f(\lambda_1/n, \lambda_2/n, \dots)$ tends to $f(p)$ for every bounded continuous $f$ on $\mathbb{R}^{\mathbb{N}}$.
 
-\emph{The Jack deformation.} Replacing symmetric-group characters by Jack characters with parameter $\alpha > 0$ ($\alpha = 1$ recovers the classical case) gives a deformed Plancherel measure whose bulk has a deterministic limit shape and Gaussian fluctuations \cite[§1.1--§1.2]{dolega-feray2014}, and the construction extends to a general measure $P^\chi$ attached to a family of characters on partitions \cite[§1.4--§1.7]{dolega-sniady2018}. The tool that makes the argument run is that the structure constants of Jack characters are polynomial in the deformation parameter \cite[§1.5, §4]{dolega-feray2014}. The Jack parameter is a different deformation from $q$, so this is a template, not a proof: a $q$-analogue along this route would first need a polynomiality or degree bound on the structure constants of the characters that define $\mathbb{M}_{n,q}$.
+\textbf{Only finitely many rows matter.} Fix $f$ and $\varepsilon > 0$. In the product topology a neighbourhood of $p$ restricts finitely many coordinates. So there are $N$ and $\delta > 0$ such that $\vert f(x) -\allowbreak{} f(p)\vert  <\allowbreak{} \varepsilon/2$ whenever $\vert x_i - p_i\vert  < \delta$ for all $i \le N$.
 
-\emph{Approximate factorization.} Biane proves concentration for any normalized positive-definite function $\psi$ on the symmetric group whose values on a permutation $\rho$ of length $l$ (the least number of transpositions with product $\rho$) are bounded by $c_l N^{-l/2}$ and approximately factorize on disjointly supported permutations: the induced measure on Young diagrams concentrates, and character values satisfy $\vert \chi^\lambda(\rho) -\allowbreak{} \psi(\rho)\vert  \le\allowbreak{} K(\delta +\allowbreak{} N^{-1})^{1/4} N^{-l/2}$ \cite[Def. 1.3, Thms 1--2]{biane2000}. Here $N$ is the size of the symmetric group, written $q$ in the source; it is unrelated to the aether deformation parameter $q$. Using this route would require exhibiting $\mathbb{M}_{n,q}$ as the measure of such a $\psi$ and checking both bounds, which has not been done.
+\textbf{The exceptional partitions.} If $\lambda$ is not of this kind, then $\vert \lambda_i -\allowbreak{} np_i\vert  \ge\allowbreak{} \delta n$ for some $i \le N$, so $\sum_{i \le N}(\lambda_i -\allowbreak{} np_i)^2 \ge\allowbreak{} \delta^2n^2$. For such $\lambda$ the difference $\vert f - f(p)\vert $ is at most $2\|f\|$. In both cases
+$\vert f(\lambda_1/n, \dots) -\allowbreak{} f(p)\vert  \;\le\allowbreak{}\; \frac\varepsilon2 +\allowbreak{} \frac{2\|f\|}{\delta^2n^2}\sum_{i \le N}(\lambda_i -\allowbreak{} np_i)^2 .$
 
-\textbf{What is still open}
+\textbf{Taking the mean.} The concentration of the rows bounds the mean of the sum by $4qn/(1-q^2)$, whatever $N$ is. So the mean of the left side is at most $\varepsilon/2$ plus a constant times $1/n$, and it is below $\varepsilon$ for large $n$.
 
-\textbf{The transfer to $w_\lambda^{(n)}(q) =\allowbreak{} \dim_q^2/[n]_q!$ is unestablished.} It matters only for the comparison branch of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of the Molien-weight proposition, which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
-
-\textbf{Clause 3 remains conjectural}, isolating two open problems: $q$-deformed Kerov–Vershik convergence, and the operator-algebra realisation of the limit.
-\end{conjecture}
+\textbf{The case $q > 1$.} Transposing the diagram exchanges $\mathbb{M}_{n,q}$ with $\mathbb{M}_{n,q^{-1}}$ and rows with columns. So the columns satisfy the same mean square bound with $q^{-1}$ in the place of $q$, and the argument above applies to them.
+\end{proof}
 
 \phantomsection\label{rem:centered-hecke-variance-positive-interpretation}\begin{table}[htbp]
   \centering
@@ -8647,12 +8712,6 @@ Peter~J. Mohr, David~B. Newell, Barry~N. Taylor, and Eite Tiesinga.
 \newblock {CODATA Recommended Values of the Fundamental Physical Constants:
   2022}, 2025.
 
-\bibitem{codata2010}
-Peter~J. Mohr, Barry~N. Taylor, and David~B. Newell.
-\newblock {CODATA Recommended Values of the Fundamental Physical Constants:
-  2010}.
-\newblock {\em Reviews of Modern Physics}, 84:1527--1605, 2012.
-
 \bibitem{morel2020}
 L{\'{e}}o Morel, Zhibin Yao, Pierre Clad{\'{e}}, and Saïda
   Guellati-Kh{\'{e}}lifa.
@@ -8804,7 +8863,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (32 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (34 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
@@ -8848,6 +8907,8 @@ Every definition in the text, alphabetically (32 entries). Each term links to it
 \hangindent=1em\hyperref[def:second-doublet-threshold]{The decoupling rung of the second Higgs doublet}\dotfill\ref{def:second-doublet-threshold}, p.\,\pageref{def:second-doublet-threshold}\par
 \hangindent=1em\hyperref[def:quartet-cell-term]{The quartet cell term: half the bond energy of a complete quartet}\dotfill\ref{def:quartet-cell-term}, p.\,\pageref{def:quartet-cell-term}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.QuartetCellTerm}{$\forall$}\par
 \hangindent=1em\hyperref[def:ruled-trace-deuteron-bond]{The ruled-trace deuteron bond}\dotfill\ref{def:ruled-trace-deuteron-bond}, p.\,\pageref{def:ruled-trace-deuteron-bond}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond}{$\forall$}\par
+\hangindent=1em\hyperref[def:gibbs-vertex-state]{The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs}\dotfill\ref{def:gibbs-vertex-state}, p.\,\pageref{def:gibbs-vertex-state}\,\folioleanhref{QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs}{$\forall$}\par
+\hangindent=1em\hyperref[def:weak-amplitude-weight-trace]{The weak amplitude is the weight-trace functional on the selected $V^3$ elements}\dotfill\ref{def:weak-amplitude-weight-trace}, p.\,\pageref{def:weak-amplitude-weight-trace}\,\folioleanhref{QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace}{$\forall$}\par
 \hangindent=1em\hyperref[def:pion-exchange-magnetic-shift]{Two-body pion-exchange shift of the isovector magnetic element}\dotfill\ref{def:pion-exchange-magnetic-shift}, p.\,\pageref{def:pion-exchange-magnetic-shift}\par
 \hangindent=1em\hyperref[def:cottingham-np-split]{Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy for the nucleon mass difference (a choice of the model)}\dotfill\ref{def:cottingham-np-split}, p.\,\pageref{def:cottingham-np-split}\,\folioleanhref{QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass}{$\forall$}\par
 \end{multicols}

@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/a85069166b4881c52955fd229ed9859149fe1fc7}{\texttt{a85069166}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6019eefe10747be73ea7b1252b7e7f0aa08bf48f}{\texttt{6019eefe1}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/a85069166b4881c52955fd229ed9859149fe1fc7}{\texttt{a85069166}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2077,6 +2077,8 @@ and let $\{k\}_q = 1 + q + \dots + q^{k-1}$ and $[k]_q =\allowbreak{} q^{k-1} +\
 \begin{enumerate}
   \item \textbf{Total mass.} If every $\{k\}_q$ is a unit, then $\sum_{\lambda \vdash n} \mathbb{M}_{n,q}(\lambda) =\allowbreak{} 1$.
 \end{enumerate}
+
+The balanced integers satisfy $[k]_{q^{-1}} = [k]_q$, and conjugation keeps hook lengths. So $[n]_q!$ and $\prod_{\square \in \lambda} [h(\square)]_q$ are unchanged when $q$ is replaced by $q^{-1}$ and when $\lambda$ is replaced by $\lambda'$.
 \end{proposition}
 
 \begin{proof}[{Proof of prop:q-plancherel-measure-conjugation-identities}]
@@ -2578,7 +2580,7 @@ The volume that $\tau_{\mathrm{arch}}$ produces is computed in practice from ide
 
 The section then establishes what the additivity formula does and does not see. A \hyperref[thm:flat-tetrahedron-zero-volume]{flat tetrahedron has zero volume}, and the trefoil's flat shapes \hyperref[thm:gluing-equations-do-not-detect-hyperbolicity]{satisfy the gluing equations exactly}, so the gluing equations alone do not detect hyperbolicity. On the positive side, a solution whose shapes have positive imaginary parts \hyperref[prop:gluing-criterion]{gives a hyperbolic structure, and the cusp equations decide whether it is complete}. The edge equations are verified exactly over the \hyperref[prop:hyperbolic-knot-shape-fields]{shape fields of $4_1$, $5_2$, $6_1$ and $7_2$} and, by the same algebraic method, for \hyperref[thm:gluing-certification-mechanical-reach]{twenty-seven census triangulations}. \hyperref[thm:kummer-bloch-wigner-identity]{Kummer's identity} reconciles the Lobachevsky-angle and dilogarithm forms of the tetrahedron volume, and \hyperref[thm:rivin-concavity-one-tetrahedron]{Rivin concavity} proves that the volume functional is strictly concave on the angle simplex of one tetrahedron. Concavity supplies the extremal principle the gluing equations lack, and the next section uses it to compare the $4_1$ and $5_2$ volume constants.
 
-Whether the archimedean realisation of the \refterm{habiro-ring}{Habiro}-ring volume agrees with the global realisation on QOU volume classes is a conjecture; it links the Bloch-group classes of Volume I to the volumes computed here.
+For the figure-eight knot the archimedean value of an algebraic class from the \refterm{habiro-ring}{Habiro} ring is the volume. A remark says what is missing for other braids; it links the Bloch-group classes of Volume I to the volumes computed here.
 
 \begin{proposition}[{Thurston additivity of hyperbolic volume over ideal tetrahedra}]
   \label{prop:thurston-volume-additivity}
@@ -9495,7 +9497,7 @@ This section uses \emph{Braids and Knots} and \hyperref[chap:q-geometry]{\emph{$
 
 The $S_5$ action of the previous section singles out the cyclic subgroup $C_5$, whose discrete Fourier transform turns the coordinates $x_j$ into Lagrange resolvents $w_k$. This section uses those resolvents to split Bring's surface into a base with coordinate the pair ratio and a colour fibre, and its goal is \hyperref[prop:color-elliptic]{the colour cubic and its elliptic curves}.
 
-Fixing the pair ratio $z = x_0/x_1$, \hyperref[def:color-tube-coordinates]{the colour tube coordinates} shift three resolvents by $z$ to give a colour vector $(c_r, c_g, c_b)$. Eliminating among the power-sum equations shows that each remaining coordinate $x_2, x_3, x_4$ satisfies one cubic in $X = x_i/x_1$ over $z$, so the colour fibre over a generic point is three points. Read as a plane curve in $(X, z)$ the cubic is a smooth genus-one curve; read fibrewise it gives a family of elliptic curves $\mathcal{E}_z$ that degenerates over the six zeros of a binary sextic, the branch locus of the colour projection. Both readings are proved. The cubic is symmetric under \hyperref[prop:colour-cubic-inversion-symmetry]{inversion of $z$}, which pairs the six zeros. Whether the monodromy of $\mathcal{E}_z$ around those six fibres recovers the trefoil holonomy generators is stated as a \hyperref[conj:color-elliptic-monodromy]{conjecture}.
+Fixing the pair ratio $z = x_0/x_1$, \hyperref[def:color-tube-coordinates]{the colour tube coordinates} shift three resolvents by $z$ to give a colour vector $(c_r, c_g, c_b)$. Eliminating among the power-sum equations shows that each remaining coordinate $x_2, x_3, x_4$ satisfies one cubic in $X = x_i/x_1$ over $z$, so the colour fibre over a generic point is three points. Read as a plane curve in $(X, z)$ the cubic is a smooth genus-one curve; read fibrewise it gives a family of elliptic curves $\mathcal{E}_z$ that degenerates over the six zeros of a binary sextic, the branch locus of the colour projection. Both readings are proved. The cubic is symmetric under \hyperref[prop:colour-cubic-inversion-symmetry]{inversion of $z$}, which pairs the six zeros. The monodromy of $\mathcal{E}_z$ is \hyperref[prop:color-elliptic-monodromy]{the braid of the three colour sheets}, read in $\mathrm{SL}_2(\mathbb{Z})$.
 
 The remaining blocks extract structure from the same cubic: its symmetry under $X \leftrightarrow z$ is \hyperref[rem:t-duality-elliptic]{a T-duality} exchanging fibre and base, and substituting $X = \mathbf{c} + z$ gives the \hyperref[rem:color-tube-cubic]{colour tube cubic} whose solution sets are \hyperref[def:color-tube-fibers]{the colour tubes} $R_z$, $G_z$, $B_z$. The branch locus found here is where the next section's smoothness analysis begins.
 
@@ -9650,14 +9652,16 @@ Since $f\circ M = kf$, the forms $l\circ M$ and $m\circ M$ are multiples of $l$ 
 For real $z \ne 0$ the second term is positive, and $D(0, 1) = 16$.
 \end{proof}
 
-\begin{conjecture}[{Monodromy of the fibrewise colour elliptic curves}]
-  \label{conj:color-elliptic-monodromy}
-  \blockannot[drafted]{conj:color-elliptic-monodromy}{QOU.BringsSurface.ColorEllipticDiscriminant.sextic_no_double_root}{meqou-geometry-and-mass/brings-surface/color-elliptic-monodromy.md}
+\begin{proposition}[{Monodromy of the fibrewise colour elliptic curves}]
+  \label{prop:color-elliptic-monodromy}
+  \blockannot[drafted]{prop:color-elliptic-monodromy}{}{meqou-geometry-and-mass/brings-surface/color-elliptic-monodromy.md}
   \uses{prop:color-elliptic, meqou-foundations:rem:holonomy-trefoil}
 For $z$ off the six zeros of the sextic $D$, let $\mathcal{E}_z\colon y^2=F(X,z)$ be the fibrewise elliptic curves of \hyperref[prop:color-elliptic]{the colour cubic}. The zeros of $D$ are simple, so each of the six singular fibres over the finite part of the $z$-line is a node (Kodaira type $\mathrm{I}_1$) \cite{silverman1994}, and the local monodromy on $H_1(\mathcal{E}_z;\mathbb{Z})$ is a Dehn twist, conjugate in $\mathrm{SL}_2(\mathbb{Z})$ to $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. In the model of a rational elliptic surface the fibre over $z = \infty$ has type $\mathrm{I}_0^*$: the coefficients $z+1$, $z^2+z+1$, $z^3+z^2+z+1$ vanish at $\infty$ to orders $1, 2, 3$ after the change $w = 1/z$, and the reduced cubic $X^3+X^2+X+1 = (X+1)(X^2+1)$ has distinct roots. The Euler numbers add up: $6 \cdot 1 + 6 = 12$, so these seven are all the singular fibres.
 
-\emph{Conjecture.} The monodromy representation of the family $\mathcal{E}_z$ is the composite of the braid monodromy of the three colour sheets with the surjection $B_3 \to \mathrm{SL}_2(\mathbb{Z})$, $\sigma_1 \mapsto\allowbreak{} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $\sigma_2 \mapsto\allowbreak{} \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$. With $\Delta = \sigma_1\sigma_2\sigma_1$, the full twist $\Delta^2$ generates the centre of $B_3$ and maps to $-I$, and the kernel of the surjection is generated by $\Delta^4$ \cite{kassel2008}. In $\mathrm{PSL}_2(\mathbb{Z}) =\allowbreak{} B_3/\langle \Delta^2 \rangle$ the images $H_1, H_2$ of $\sigma_1, \sigma_2$ satisfy $(H_1H_2)^3 = 1$, the relation satisfied by the $\mathrm{SU}(2)$ holonomy of holonomy of trefoil. The local monodromies themselves have infinite order, so they are not the $\mathrm{SU}(2)$ rotations of that remark.
-\end{conjecture}
+\emph{Proposition.} In a suitable basis of $H_1(\mathcal{E}_z;\mathbb{Z})$, the monodromy representation of the family $\mathcal{E}_z$ is the composite of the braid monodromy of the three colour sheets with the surjection $B_3 \to \mathrm{SL}_2(\mathbb{Z})$, $\sigma_1 \mapsto\allowbreak{} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $\sigma_2 \mapsto\allowbreak{} \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$. With $\Delta = \sigma_1\sigma_2\sigma_1$, the full twist $\Delta^2$ generates the centre of $B_3$ and maps to $-I$, and the kernel of the surjection is generated by $\Delta^4$ \cite{kassel2008}. In $\mathrm{PSL}_2(\mathbb{Z}) =\allowbreak{} B_3/\langle \Delta^2 \rangle$ the images $H_1, H_2$ of $\sigma_1, \sigma_2$ satisfy $(H_1H_2)^3 = 1$, the relation satisfied by the $\mathrm{SU}(2)$ holonomy of holonomy of trefoil. The local monodromies themselves have infinite order, so they are not the $\mathrm{SU}(2)$ rotations of that remark.
+
+\textbf{Where this is proved.} The curve $y^2 = F(X, z)$ is the double cover of the $X$-line branched at the three roots and $\infty$. A homeomorphism of the plane that permutes the roots lifts to the curve, and, as is well known, the half twist of two roots lifts to the Dehn twist about the circle above the segment that joins them. This defines the map $B_3 \to \mathrm{SL}_2(\mathbb{Z})$, and the monodromy of a family $y^2 = $ (monic cubic) is this map applied to the braid of the three roots \cite[§2 and §3]{lvovski2019}. On a large circle the three roots are close to $z$ times the roots of $X^3+X^2+X+1$, so they make one full turn, the braid $\Delta^2$. Its image $-I$ is the monodromy of a fibre of type $\mathrm{I}_0^*$, in agreement with the fibre at $\infty$.
+\end{proposition}
 
 \phantomsection\label{rem:t-duality-elliptic}\phantomsection\label{rem:color-tube-cubic}\begin{definition}[{Color tube fibers}]
   \label{def:color-tube-fibers}
@@ -11073,22 +11077,31 @@ Its exponent sum is $0$, and in $B_3$ this means that $g \in C$. The loops $(xy^
 
 \begin{itemize}
   \item (a) For $n \le 9$, every $A_5$-equivariant homomorphism $K \to B_n$ is trivial.
-  \item (b) Open: whether an $A_5$-equivariant homomorphism $K \to B_n$ with non-commutative image exists for some $10 \le n \le 29$.
+  \item (b) For $n \le 29$, every $A_5$-equivariant homomorphism $K \to B_n$ has commutative image.
 \end{itemize}
 
-From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are \hyperref[prop:bring-braid-labellings-tubes]{proved here}.
+Both bounds are sharp. From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are \hyperref[prop:bring-braid-labellings-tubes]{proved here}. So thirty would be the least number, three strands for each pair of the five points on which $A_5$ acts.
 
-\textbf{Why (a) is expected.} Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$.
+\textbf{Why (a) is expected.} Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$. These cases are taken in this order.
 
 \begin{itemize}
-  \item \emph{Finite image.} A finite subgroup of $B_n / Z(B_n)$ is cyclic, generated by a power of a periodic braid \cite{birman-gebhardt-gonzalez-meneses2007}. The exponent sum $e : B_n \to \mathbb{Z}$ then forces each $b_\delta$ to commute with that periodic braid, and the problem moves into its centraliser, an annular braid group on at most $(n+1)/2$ strands \cite{gonzalez-meneses-wiest2004}.
-  \item \emph{Pseudo-Anosov in the image.} Its centraliser is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}, which leaves no room for a non-abelian $G$. The abelian case is ruled out for $n \le 9$ because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the four-dimensional irreducible representation, which needs an orbit of at least five tubes of at least two strands each.
-  \item \emph{Reducible image.} The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. So every $b_\delta$ can be chosen to fix each tube. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
+  \item \emph{Finite image.} A finite subgroup of $B_n / Z(B_n)$ is cyclic, generated by a power of a periodic braid \cite{birman-gebhardt-gonzalez-meneses2007}. So $G$ is cyclic modulo the centre, hence commutative, and it is generated up to the centre by one periodic braid, so $G$ is cyclic. Its rank is at most one, and $f$ is trivial because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$, twice the irreducible representation of dimension four, has no non-zero quotient of dimension one.
+  \item \emph{Pseudo-Anosov in the image, $G$ irreducible.} If $G$ is commutative, its rank is at most two, because the centraliser of a pseudo-Anosov braid is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}. But $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the irreducible representation of dimension four, so it has no non-zero quotient of dimension at most two, and $f$ is trivial. If $G$ is not commutative, $C(G)$ is cyclic and contains the centre. When $C(G)$ is the centre, $\Delta$ maps to $B_n/Z(B_n)$. The abelianisation of $\Delta$ is $\mathbb{Z}/5$, so its element of order two has exponent sum $0$ there and dies, and $\Delta$ acts through a cyclic group: $G$ is commutative after all. When $C(G)$ is larger, the exponent sum $e : B_n \to \mathbb{Z}$ forces every $b_\delta$ to commute with a periodic braid that is not central. The problem moves into its centraliser, an annular braid group on $d \le n/2$ strands inside $B_{d+1}$ \cite{gonzalez-meneses-wiest2004}.
+  \item \emph{Reducible image.} The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them with two strands or more, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. The braids $b_\delta$ are determined up to $C(G)$, so $\Delta$ acts on the blocks of these tubes that $C(G)$ exchanges. It acts trivially, and every $b_\delta$ can be chosen to fix any one of these tubes. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
 \end{itemize}
 
-The braid-group facts in this argument are taken from the literature.
+\textbf{Why (b) is expected.} The same three cases, with induction on $n$. Suppose $G$ is not commutative and $n \le 29$.
 
-If (b) has a negative answer, the least $n$ admitting an $A_5$-equivariant homomorphism with non-commutative image is $30$, three strands for each pair of the five points on which $A_5$ acts.
+\begin{itemize}
+  \item \emph{Finite image, or a pseudo-Anosov in the image.} As in (a), the image is commutative or the $b_\delta$ commute with a periodic braid that is not central. Such a braid moves the problem to at most $n/2 + 1$ strands, fewer than $n$.
+  \item \emph{Reducible image.} The braid of the outermost tubes is again equivariant. By the first two cases its image is commutative of rank at most two. It is then trivial, because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice an irreducible representation of dimension four. So $K$ keeps every tube. The braids $b_\delta$ are determined up to $C(G)$, so $\Delta$ permutes the blocks of tubes that $C(G)$ exchanges, and it does so through $A_5$. An orbit of $s$ blocks, with $k$ strands in each tube, has $sk \le 29$, and $A_5$ has no subgroup of index $2$, $3$ or $4$. So either $s = 1$, and induction applies, or $k \le 2$, where $B_k$ is commutative, or $s = 5$ and $k \le 5$, or $s = 6$ and $k \le 4$.
+  \item \emph{Five blocks.} The subgroup of $\Delta$ that keeps one block is the group of a torus with one cone point of order two, $\langle s, g, c \mid [s,g]\,c =\allowbreak{} c^2 =\allowbreak{} 1\rangle$. The cone element $c$ is a commutator, so its exponent sum is $0$. In $B_k$ modulo its centre an element of finite order with exponent sum $0$ is trivial. So $c$ acts trivially, and $s$ and $g$ commute modulo the centre. Commutators in the image are then central with exponent sum $0$, hence trivial, and the image is commutative.
+  \item \emph{Six blocks.} The subgroup is the group of a sphere with cone points $2, 2, 5, 5$. For $k \le 4$ the group $B_k$ modulo its centre has no element of order five, so the image modulo the centre has at most two elements, and the component of $G$ in $B_k$ is commutative.
+\end{itemize}
+
+The last two items assume that the image in $B_k$ has only the centre as its centraliser. If the centraliser is larger, the problem moves to fewer strands as before. If the tube itself splits into smaller tubes, the same argument runs once more, with the infinite dihedral group in place of $B_k$ when two tubes of two strands are exchanged. The group theory of the last two items is in Lean.
+
+The braid-group facts in this argument are taken from the literature, and the argument as a whole is not in Lean. That is why the statement is called a conjecture here.
 \end{conjecture}
 
 \begin{proposition}[{The harmonics of Bring's surface by S5 type, exhaustively}]
@@ -29521,7 +29534,7 @@ For $H = \mathcal{U}(\mathfrak{g})$ one has $HH^n(\mathcal{U}(\mathfrak{g}), M) 
 \emph{Proof of (b).} By hypothesis (3) the obstruction vanishes at Kummer level $n$ iff $n \mid \kappa_0$, and $\kappa_0 = \chi_A$ by (a).
 \end{proof}
 
-\emph{On the identification $\chi_A = \chi_{\mathrm{eu}}(M_0)$.} If, as the second clause of the Wigner–Euler conjecture proposes, the generator $w(A)$ maps to $e(\xi) =\allowbreak{} e(TM_0) \in H^2(M_0; \mathbb{Z})$, then Poincaré–Hopf gives $\langle e(TM_0), [M_0] \rangle =\allowbreak{} \chi_{\mathrm{eu}}(M_0) =\allowbreak{} 2 -\allowbreak{} 2g(M_0)$, and (b) becomes the Kummer specialisation (\hyperref[conj:ns-kummer-specialisation]{Kummer}): $\kappa_0 \bmod n = 0$ in $H^2(\mathcal{S}, \mathbb{G}_m) / nH^2(\mathcal{S}, \mathbb{G}_m)$ iff $n$ divides $\chi_{\mathrm{eu}}(M_0)$. The corresponding statement at the finite places, that the motivic Galois character $\chi^{\mathrm{mot}}_A$ is non-trivial at every $p \nmid \chi_{\mathrm{eu}}(M_0)$, is the motivic perpetual obstruction conjecture, Euler form; the motivic perpetual obstruction theorem gives non-triviality only at all but finitely many places, under a trace-growth hypothesis. This identification is not used in (a) or (b).
+\emph{On the identification $\chi_A = \chi_{\mathrm{eu}}(M_0)$.} If, as the second clause of the Wigner–Euler conjecture proposes, the generator $w(A)$ maps to $e(\xi) =\allowbreak{} e(TM_0) \in H^2(M_0; \mathbb{Z})$, then Poincaré–Hopf gives $\langle e(TM_0), [M_0] \rangle =\allowbreak{} \chi_{\mathrm{eu}}(M_0) =\allowbreak{} 2 -\allowbreak{} 2g(M_0)$, and (b) becomes the Kummer specialisation (\hyperref[conj:ns-kummer-specialisation]{Kummer}): $\kappa_0 \bmod n = 0$ in $H^2(\mathcal{S}, \mathbb{G}_m) / nH^2(\mathcal{S}, \mathbb{G}_m)$ iff $n$ divides $\chi_{\mathrm{eu}}(M_0)$. The motivic Galois character $\chi^{\mathrm{mot}}_A$ at a finite place does not depend on $\chi_{\mathrm{eu}}(M_0)$; the motivic perpetual obstruction theorem gives non-triviality only at all but finitely many places, under a trace-growth hypothesis. This identification is not used in (a) or (b).
 
 \phantomsection\label{rem:qou-obstruction-reduction-interpretation}\begin{table}[htbp]
   \centering
@@ -30309,7 +30322,7 @@ Limit & Categorical content & Pairing via bar \\
 
 \textbf{Interpretation.} This paragraph is a reading within the framework, not a consequence of the proposition.
 
-If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of \href{../../meqou-standard-model/nuclear-interactions/c-from-color-flavor-swap.md}{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$}.
+If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation, separate from a charge conjugation that acts on colours.
 
 \textbf{Diagnostics}
 
@@ -34092,6 +34105,11 @@ George Lusztig.
 George Lusztig.
 \newblock {\em {Introduction to Quantum Groups}}.
 \newblock Number 110 in Progress in Mathematics. Birkh{\"a}user, 1993.
+
+\bibitem{lvovski2019}
+Serge Lvovski.
+\newblock {On monodromy in families of elliptic curves over C}.
+\newblock {\em Moscow Mathematical Journal}, 19(3):597--613, 2019.
 
 \bibitem{lyons-peres2016}
 Russell Lyons and Yuval Peres.
