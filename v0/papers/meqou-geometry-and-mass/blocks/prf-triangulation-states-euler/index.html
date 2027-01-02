@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:triangulation-states-euler</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-triangulation-states-euler",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:triangulation-states-euler",
+  "kind": "proof",
+  "title": "Proof: The index of a triangulation is the Euler characteristic of its states",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-triangulation-states-euler"
+  ],
+  "leanRef": "qou:QOU.QBeta.TetrahedronStates.triangulation_states",
+  "text": "triangulation-states-euler-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-triangulation-states-euler/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:triangulation-states-euler</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-triangulation-states-euler</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:triangulation-states-euler">en/meqou-geometry-and-mass/#prf:triangulation-states-euler</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The index of a triangulation is the Euler characteristic of its states.</strong> <strong>Idea.</strong> A factor <code class="language-math math-inline">1/(q)_n</code> counts partitions, and the sign <code class="language-math math-inline">(-1)^n</code> is a parity. So each term of the index is an Euler characteristic. Then only the order of summation is left, and this is a question of lowest degrees.</p>
+<p><strong>Step 1: two rules.</strong> The Euler characteristic of a tensor product is the product of the two series, because degrees add and signs multiply, and in each degree only finitely many pairs of degrees contribute. The Euler characteristic of a direct
+sum is the sum of the series, if for every <code class="language-math math-inline">k</code> only finitely many summands have a state of degree at most <code class="language-math math-inline">k</code>. Under this condition the degrees of the direct sum are bounded below, and each degree holds finitely many states.</p>
+<p><strong>Step 2: one tetrahedron, <code class="language-math math-inline">m \le 0</code>.</strong> The number of partitions of <code class="language-math math-inline">j</code> into parts of size at most <code class="language-math math-inline">n</code> is the coefficient of <code class="language-math math-inline">q^j</code> in <code class="language-math math-inline">1/(q)_n</code>. By the first rule, the triples with a fixed <code class="language-math math-inline">n</code> have the Euler characteristic</p>
+<pre><code class="language-math math-display">  (-1)^n\, \frac{t^{\,n(n+1) - (2n+e)m}}{(q)_n\,(q)_{n+e}},</code></pre>
+<p>because <code class="language-math math-inline">2|\lambda| + 2|\mu|</code> is a degree in <code class="language-math math-inline">t</code> and <code class="language-math math-inline">q = t^2</code>. This is the term <code class="language-math math-inline">n</code> of <code class="language-math math-inline">I(m,e)</code>. The lowest degree for a fixed <code class="language-math math-inline">n</code> is <code class="language-math math-inline">n(n+1) - (2n+e)m</code>. It grows with <code class="language-math math-inline">n</code>, so the second rule applies, and the sum over <code class="language-math math-inline">n</code> is <code class="language-math math-inline">I(m,e)</code>. For <code class="language-math math-inline">m \le 0</code> the lowest degree is
+smallest at <code class="language-math math-inline">n = \max(0,-e)</code>. There it is <code class="language-math math-inline">-em</code> if <code class="language-math math-inline">e \ge 0</code>, and <code class="language-math math-inline">e(e+m) - e</code> if <code class="language-math math-inline">e \le 0</code>, and both are <code class="language-math math-inline">d(m,e)</code>.</p>
+<p><strong>Step 3: one tetrahedron, <code class="language-math math-inline">m > 0</code>.</strong> The <a href="../../../../../en/meqou-geometry-and-mass/#prop:tetrahedron-index-triality">threefold symmetry</a> gives</p>
+<pre><code class="language-math math-display">  I(m,e) = (-t)^{-e}\, I(e,-e-m) = (-t)^{m}\, I(-e-m,m) .</code></pre>
+<p>If <code class="language-math math-inline">e \le 0</code>, the first form has the first charge <code class="language-math math-inline">e \le 0</code>. If <code class="language-math math-inline">e > 0</code>, the second form has the first charge <code class="language-math math-inline">-e-m &#x3C; 0</code>. So Step 2 applies to it, and the factor in front is the change of degree and parity in the definition. The function <code class="language-math math-inline">d</code> satisfies
+<code class="language-math math-inline">d(m,e) = d(e,-e-m) - e</code>, so the bound on the degrees also carries over. This proves (a).</p>
+<p><strong>Step 4: glued tetrahedra.</strong> By (a) and the first rule, the summand <code class="language-math math-inline">i</code> has no state below the degree <code class="language-math math-inline">c_i + \sum_j d(m_j,e_j)</code>, and its Euler characteristic is <code class="language-math math-inline">\varepsilon_i t^{c_i} \prod_j I(m_j,e_j)</code>. Condition (F) is what the second rule asks for. This proves (b).</p>
+<p><strong>Step 5: the figure-eight knot.</strong> On each of the three cones on which <code class="language-math math-inline">d</code> is quadratic one checks that</p>
+<pre><code class="language-math math-display">  |a| \le d(a,b) + d(b,a), \qquad |b| \le d(a,b) + d(b,a) .</code></pre>
+<p>So if <code class="language-math math-inline">d(a,b) + d(b,a) \le k</code>, then <code class="language-math math-inline">(a,b)</code> lies in a square of side <code class="language-math math-inline">2k</code>, and (F) holds. By (b) the Euler characteristic is <code class="language-math math-inline">\sum_{a,b} I(a,b) I(b,a)</code>, which is <a href="../../../../../en/meqou-geometry-and-mass/#prop:figure-eight-index-stokes-entry">the series <code class="language-math math-inline">S^+_{11}</code></a>.</p>
+</div>
+<p><strong>Where the change of charges is used.</strong> If the formula for <code class="language-math math-inline">m \le 0</code> were also used for <code class="language-math math-inline">m > 0</code>, the charges <code class="language-math math-inline">(a,0)</code> with <code class="language-math math-inline">a > 1</code> would have states of negative degree. Also, for every <code class="language-math math-inline">a > 0</code> the pair <code class="language-math math-inline">(a,0)</code>, <code class="language-math math-inline">(0,a)</code> would have a state of degree <code class="language-math math-inline">0</code>, so there would be infinitely many states of degree <code class="language-math math-inline">0</code>. The Euler characteristic of
+that sum is not defined.</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:triangulation-states-euler</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The index of a triangulation is the Euler characteristic of its states</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-triangulation-states-euler</dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.TetrahedronStates.triangulation_states</dd>
+<dt>text</dt><dd>triangulation-states-euler-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

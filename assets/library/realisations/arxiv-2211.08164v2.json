@@ -12,19 +12,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
-     "keyword": "def",
-     "status": "stated",
+     "name": "CompactSurface.reyesCaroccaThm2",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/ReyesCaroccaWeierstrass.lean",
-      "line": 191
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CompactSurface/ReyesCaroccaTheorem.lean",
+      "line": 24
      },
      "package": "qou",
-     "module": "QOU.BringsSurface.ReyesCaroccaWeierstrass",
-     "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+     "module": "QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem/CompactSurface.reyesCaroccaThm2",
      "description": {
       "layer": "L2",
-      "text": "**Reyes-Carocca, Theorem 2** (named hypothesis). For every compact Riemann surface of genus\n`g > 2`: `Aut(X)` is transitive on the Weierstrass points and they are simple iff `g = 4` and\n`X ≅` Bring's curve, or `g = 3` and `X ≅ 𝒞_t` for an admissible `t ≠ 0, 3`."
+      "text": "**Reyes-Carocca 2022, Theorem 2**, corrected at `t = 3`."
      },
      "usedBy": [
       {
@@ -40,19 +40,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "CompactSurface.reyesCaroccaThm2",
-     "keyword": "theorem",
-     "status": "proved",
+     "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+     "keyword": "def",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CompactSurface/ReyesCaroccaTheorem.lean",
-      "line": 24
+      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/ReyesCaroccaWeierstrass.lean",
+      "line": 191
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem/CompactSurface.reyesCaroccaThm2",
+     "module": "QOU.BringsSurface.ReyesCaroccaWeierstrass",
+     "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
      "description": {
       "layer": "L2",
-      "text": "**Reyes-Carocca 2022, Theorem 2**, corrected at `t = 3`."
+      "text": "**Reyes-Carocca, Theorem 2** (named hypothesis). For every compact Riemann surface of genus\n`g > 2`: `Aut(X)` is transitive on the Weierstrass points and they are simple iff `g = 4` and\n`X ≅` Bring's curve, or `g = 3` and `X ≅ 𝒞_t` for an admissible `t ≠ 0, 3`."
      },
      "usedBy": [
       {
@@ -101,14 +101,14 @@
     "block": "thm-sec-003-01",
     "lean": [
      {
-      "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2"
-     },
-     {
       "name": "CompactSurface.reyesCaroccaThm2",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CompactSurface.ReyesCaroccaTheorem/CompactSurface.reyesCaroccaThm2"
+     },
+     {
+      "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2"
      }
     ]
    }
@@ -125,22 +125,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     }
    ]
   }

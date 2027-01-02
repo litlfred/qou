@@ -10447,86 +10447,6 @@
    }
   },
   {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "-0.0561871",
-   "value": "-0.05618706218524819012150118115514591982919254473828555742260923509697018749647211379800",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.delta_CP_deg",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.delta_CP_deg | precision: 5",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "258.28",
-   "value": "258.2847345649400138056053",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.delta_CP_deg",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.0491953",
-   "value": "0.04919528281101431416144640",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.J_PMNS",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.J_PMNS | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "-0.0327030",
-   "value": "-0.03270302088383685601392192088435752569651473305379174002239499305815835306167792315939",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.J_PMNS",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin_delta_CP",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin_delta_CP | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "-0.979169",
-   "value": "-0.9791687468211435034076080687715590780366937915968009297294945867156916864749194280749",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin_delta_CP",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
    "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta12",
    "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta12 | precision: 5",
    "state": "resolved",
@@ -10543,134 +10463,6 @@
    }
   },
   {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta12",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta12 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.299115",
-   "value": "0.2991151115969845429486302336438664075403237715985996007007519377913859756840588637784",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta12",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta13",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta13 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.0225749",
-   "value": "0.02257494729557165257980628338454966080349844336211720941847881356593529651763006246993",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta13",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta23",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta23 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.557382",
-   "value": "0.5573824096895030973497717545337252508206588747488383360575348060053184757493005983625",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.sin2_theta23",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.0452327",
-   "value": "0.04523266483290154290553005700993234437632973590204852577954503135655829866991044972708",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.delta_CP_deg",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.delta_CP_deg | precision: 5",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "259.06",
-   "value": "259.0635323030735178303061",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.delta_CP_deg",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.0401466",
-   "value": "0.04014660667862079597192755",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.dune_appearance_amp_s23sq_sin2_2th13",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.J_PMNS",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.J_PMNS | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "-0.0328133",
-   "value": "-0.03281327767174811886050684423116374713239533174849559936472953367300229966699989498310",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.J_PMNS",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin_delta_CP",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin_delta_CP | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "-0.981838",
-   "value": "-0.9818381580757600547178115282980202834944806792751597046006501043370925111129345045833",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin_delta_CP",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
    "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12",
    "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12 | precision: 5",
    "state": "resolved",
@@ -10682,70 +10474,6 @@
    "provenance": {
     "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
     "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.296301",
-   "value": "0.2963013220642324585597261191687130858277269600674208261406308679454547001390088893811",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta12",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta13",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta13 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.0226223",
-   "value": "0.02262230956272646646284908631589208436654236430752564906376299232528263218218615148860",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta13",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta23",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta23 | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "0.453931",
-   "value": "0.4539306305618126883228366928768271813527518293989830100461010900131822968466593717019",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.branches.branch_B_lower_octant_ke1_eps_minus1.pmns_observables_85dps.sin2_theta23",
-    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
-    "scriptHash": "c9dca2de871b"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.cross_branch_discriminators.dune_appearance_rate_ratio_A_over_B",
-   "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.cross_branch_discriminators.dune_appearance_rate_ratio_A_over_B | precision: 5",
-   "state": "resolved",
-   "usedIn": [
-    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
-   ],
-   "formatted": "1.2254",
-   "value": "1.2253908083646878745",
-   "provenance": {
-    "file": "computations/standard_model/f10-octant-leptogenesis-symmetry.witness.json",
-    "path": "data.cross_branch_discriminators.dune_appearance_rate_ratio_A_over_B",
     "commitSha": "7912c7a866458db83e76f06c010975302e434923",
     "scriptHash": "c9dca2de871b"
    }
@@ -12380,6 +12108,1096 @@
     "path": "data.part_a_central_palatini_ppn_and_g_free_horizon_ratios.photon_sphere_r_ph_over_r_s",
     "commitSha": "395a5fbf29962835b2e4e7618514918d1c33cbdc",
     "scriptHash": "f3334258e2d4"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta12.max",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta12.max | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29913",
+   "value": "0.299132872429342260164273491266",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.minus.sin2_theta12.max",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta12.min",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta12.min | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/juno-ordering-and-mass-triad.md",
+    "folio/meqou-empirics/predictions-and-falsifiers/predictions-intro.md"
+   ],
+   "formatted": "0.29588",
+   "value": "0.295875909862165940664784999534",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.minus.sin2_theta12.min",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta23.max",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta23.max | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.45618",
+   "value": "0.456177197742785731143756417751",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.minus.sin2_theta23.max",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta23.min",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.minus.sin2_theta23.min | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.42011",
+   "value": "0.420111621196654773800720412691",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.minus.sin2_theta23.min",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta12.max",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta12.max | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/juno-ordering-and-mass-triad.md",
+    "folio/meqou-empirics/predictions-and-falsifiers/predictions-intro.md"
+   ],
+   "formatted": "0.30049",
+   "value": "0.300492583352178250518021314521",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.plus.sin2_theta12.max",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta12.min",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta12.min | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29722",
+   "value": "0.297217765202401378080978083871",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.plus.sin2_theta12.min",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta23.max",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta23.max | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.55844",
+   "value": "0.558443780253247078238337330394",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.plus.sin2_theta23.max",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta23.min",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.ranges.plus.sin2_theta23.min | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.52216",
+   "value": "0.522155374561115443663656889231",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.ranges.plus.sin2_theta23.min",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.03643",
+   "value": "0.0364298565961981726698431870468",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.66",
+   "value": "258.659461062723884166861690977",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29773",
+   "value": "0.297729629784632053756659447663",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.020429",
+   "value": "0.0204288019164662496931394224022",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.45511",
+   "value": "0.455112292287012829779046288455",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04479",
+   "value": "0.0447873435142374995311665205802",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.41",
+   "value": "258.413426020188528047927301791",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29863",
+   "value": "0.298632581192948661560580924664",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.021873",
+   "value": "0.0218732909169412346071382492241",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n1_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.52334",
+   "value": "0.523342572928718830561997695143",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n1_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.03253",
+   "value": "0.0325281961279890044934513535569",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.78",
+   "value": "258.776298474516952667748366296",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29731",
+   "value": "0.297309717242308411884520876302",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.019691",
+   "value": "0.0196909631495641679951962849782",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.42128",
+   "value": "0.421279205749731854032741628446",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04920",
+   "value": "0.0491952828110143141614464043634",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.28",
+   "value": "258.284734564940013805605348720",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29912",
+   "value": "0.299115111596984542948630233644",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.022575",
+   "value": "0.0225749472955716525798062833845",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k0_n2_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.55738",
+   "value": "0.557382409689503097349771754534",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k0_n2_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04015",
+   "value": "0.0401466066786207959719275547537",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "259.06",
+   "value": "259.063532303073517830306100747",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29630",
+   "value": "0.296301322064232458559726119169",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.022622",
+   "value": "0.0226223095627264664628490863159",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.45393",
+   "value": "0.453930630561812688322836692877",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04936",
+   "value": "0.0493649821364077974299552899683",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.80",
+   "value": "258.802095799616733897655415136",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29722",
+   "value": "0.297217765202401378080978083871",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.024222",
+   "value": "0.0242218980976938167680818866750",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n1_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.52216",
+   "value": "0.522155374561115443663656889231",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n1_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.03584",
+   "value": "0.0358436213588834905751307153826",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "259.19",
+   "value": "259.187666841904467812430429754",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29588",
+   "value": "0.295875909862165940664784999534",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.021805",
+   "value": "0.0218052909009584426482185152006",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.42011",
+   "value": "0.420111621196654773800720412691",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.05423",
+   "value": "0.0542276444181766432150334017065",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.67",
+   "value": "258.665332650283674912532874682",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29771",
+   "value": "0.297708391731554268835465154710",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.024999",
+   "value": "0.0249989443946849445309781462274",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.k1_n2_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.55620",
+   "value": "0.556203851500256134755601479468",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.k1_n2_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.03303",
+   "value": "0.0330337234904702593463617942239",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.28",
+   "value": "258.280033563290268534992808641",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29913",
+   "value": "0.299132872429342260164273491266",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.018444",
+   "value": "0.0184437303169598445103137429658",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.45618",
+   "value": "0.456177197742785731143756417751",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04061",
+   "value": "0.0406060163094099766462544453245",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.05",
+   "value": "258.048484656827729462183605561",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.30002",
+   "value": "0.300019521214994112692854096821",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.019748",
+   "value": "0.0197478579735651695083443542562",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n1_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.52441",
+   "value": "0.524411972587540576834365926318",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n1_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.02950",
+   "value": "0.0294982004855655978337024583297",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_minus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "258.39",
+   "value": "258.390002915367402403037108909",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_minus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.29872",
+   "value": "0.298719879656324874864368197143",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_minus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.017778",
+   "value": "0.0177775549238473287356425915637",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_minus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_minus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.42233",
+   "value": "0.422331668802204429435987335041",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_minus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.appearance",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.appearance | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.04460",
+   "value": "0.0445993297956228901505698518573",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_plus.appearance",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.delta_deg",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.delta_deg | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "257.93",
+   "value": "257.927380394780224035934582837",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_plus.delta_deg",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta12",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta12 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.30049",
+   "value": "0.300492583352178250518021314521",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_plus.sin2_theta12",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta13",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta13 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.020381",
+   "value": "0.0203812968620007087586470420333",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_plus.sin2_theta13",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta23",
+   "reference": "qou.computations.standard_model.neutrino-framing-versions.data.versions.km1_n2_plus.sin2_theta23 | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md"
+   ],
+   "formatted": "0.55844",
+   "value": "0.558443780253247078238337330394",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-framing-versions.witness.json",
+    "path": "data.versions.km1_n2_plus.sin2_theta23",
+    "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
+    "scriptHash": "44631df68dc8"
    }
   },
   {

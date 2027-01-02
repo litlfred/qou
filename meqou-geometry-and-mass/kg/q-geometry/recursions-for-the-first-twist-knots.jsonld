@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:recursions-for-the-first-twist-knots",
+  "kind": "proposition",
+  "title": "Recursions for the coloured Jones polynomials of the first four twist knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",
+    "papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-q-holonomic",
+    "papers/meqou-geometry-and-mass/blocks/prop-a-polynomial-of-figure-eight-from-gluing"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots"
+  ],
+  "cites": [
+    "references/garoufalidis2004",
+    "references/takata2004",
+    "references/garoufalidis-sun2010",
+    "references/le2006"
+  ],
+  "tags": [
+    "coloured-jones",
+    "twist-knot",
+    "q-holonomic",
+    "a-polynomial",
+    "creative-telescoping"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion",
+  "text": "recursions-for-the-first-twist-knots.md",
+  "provenance": "authored"
+}

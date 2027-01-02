@@ -22,37 +22,32 @@
   ],
   "label": "conj:stokes-dt-bps-bridge",
   "kind": "conjecture",
-  "title": "Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)",
+  "title": "The Stokes matrix of a hyperbolic knot is, up to invertible factors, the matrix of its rotated 3D indices",
   "uses": [
-    "papers/meqou-standard-model/blocks/rem-im-q-physical-role"
+    "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-index-stokes-entry",
+    "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-constants-from-index",
+    "papers/meqou-geometry-and-mass/blocks/prop-triangulation-states-euler"
   ],
   "cites": [
-    "references/garoufalidis-kashaev2017",
-    "references/bridgeland2016",
     "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2014",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015",
+    "references/beem-dimofte-pasquetti2014",
+    "references/fantini-wheeler2024",
     "references/gukov-pei-putrov-vafa2017",
-    "references/dimofte-gaiotto-gukov2013",
-    "references/dimofte-gaiotto2011",
-    "references/murakami-y2022",
     "references/gukov-stosic2012",
     "references/kucharski-reineke-stosic-sulkowski2017",
-    "references/singh-physrevd108106023",
-    "references/garoufalidis-kashaev2015",
-    "references/garoufalidis-zagier2023",
-    "references/mario2023"
+    "references/singh-physrevd108106023"
   ],
   "tags": [
     "tier:famous",
     "stokes-constant",
+    "3d-index",
     "donaldson-thomas",
     "bps-states",
     "3d-3d-correspondence",
-    "a-omega",
-    "conditional-adoption",
-    "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QBeta.StokesDTBPSBridge",
   "text": "stokes-dt-bps-bridge.md",
   "provenance": "authored"
 }
@@ -88,132 +83,38 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/conj-stokes-dt-bps-bridge</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#conj:stokes-dt-bps-bridge">en/meqou-standard-model/#conj:stokes-dt-bps-bridge</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 12.128</span> <strong>Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV).</strong> For a hyperbolic knot <code class="language-math math-inline">K \subseteq S^3</code>, the resurgent Stokes constant of the
-state integral of <code class="language-math math-inline">S^3 \setminus K</code> on its distinguished (geometric Borel) ray
-is a <strong>Donaldson--Thomas invariant / BPS degeneracy</strong> of the associated
-<code class="language-math math-inline">3</code>d <code class="language-math math-inline">\mathcal{N}=2</code> theory <code class="language-math math-inline">T[K]</code>:</p>
-<pre><code class="language-math math-display">  \mathfrak{S}(K) \;=\; \Omega_{\mathrm{DT}}(K) \;=\; \dim \mathcal{H}_{\mathrm{BPS}}(T[K]),</code></pre>
-<p>where <code class="language-math math-inline">\mathfrak{S}(K)</code> is the Stokes constant, <code class="language-math math-inline">\Omega_{\mathrm{DT}}(K)</code> the
-Donaldson--Thomas / Kontsevich--Soibelman invariant of the <code class="language-math math-inline">q</code>-difference
-structure, and <code class="language-math math-inline">\mathcal{H}_{\mathrm{BPS}}(T[K])</code> the space of BPS states whose
-graded dimension categorifies the <code class="language-math math-inline">3</code>d index.</p>
-<p><strong>The sign.</strong> Here <code class="language-math math-inline">\dim</code> is the graded dimension <code class="language-math math-inline">\sum_k (-1)^k \dim \mathcal{H}^k</code>, an Euler characteristic that can be negative. As an ordinary
-dimension the second equality would be false for some Stokes constants. For the knot <code class="language-math math-inline">5_2</code> the Stokes matrix <code class="language-math math-inline">S^+</code> of Garoufalidis, Gu and Mariño at
-<code class="language-math math-inline">q \to 0</code> and <code class="language-math math-inline">x = 1</code> is a product of three elementary factors, and the Stokes constants in them are <code class="language-math math-inline">-3</code>, <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code>
-<span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>]</span>. No space has the dimension <code class="language-math math-inline">-3</code>.</p>
-<p><strong>What is missing.</strong> Every integer is an Euler characteristic of some graded space. So the two equalities have content only once
-<code class="language-math math-inline">\Omega_{\mathrm{DT}}(K)</code> and <code class="language-math math-inline">\mathcal{H}_{\mathrm{BPS}}(T[K])</code> are defined without the Stokes constant, and for a general hyperbolic knot no such
-definition is given here.</p>
-<p>For the general setting of the middle term: a BPS structure <code class="language-math math-inline">(Z, \Gamma, \Omega)</code> carries Donaldson--Thomas invariants <code class="language-math math-inline">\Omega(\gamma)</code>, and to it is attached a Riemann--Hilbert problem <span class="cite" data-keys="bridgeland2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bridgeland2016/">Bridgeland 2019</a>, §2, §4]</span>. For finite, uncoupled, integral BPS structures that problem has an explicit solution in products of gamma functions <span class="cite" data-keys="bridgeland2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bridgeland2016/">Bridgeland 2019</a>, §3.2]</span>. The knot BPS structures in this conjecture are not shown to be uncoupled, so that result is context, not a case of the conjecture. On the state-integral side, one-dimensional state integrals of products of Faddeev quantum dilogarithms, including those of <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code>, are finite sums of products of a <code class="language-math math-inline">q</code>-series and a <code class="language-math math-inline">\tilde q</code>-series, and the generating <code class="language-math math-inline">q</code>-series is admissible in the sense of Kontsevich--Soibelman <span class="cite" data-keys="garoufalidis-kashaev2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2017/">Garoufalidis and Kashaev 2017</a>, §1.1, §1.3--1.4]</span>. The theorem there is proved for a family of one-dimensional state integrals; the multi-dimensional statement is described as well known to experts but is not proved in that source, so any use of the factorisation beyond one-dimensional integrals rests on the unproved case <span class="cite" data-keys="garoufalidis-kashaev2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2017/">Garoufalidis and Kashaev 2017</a>, §1.1]</span>. The same one-dimensional state integrals have been evaluated at rational points, that is at <code class="language-math math-inline">q</code> a root of unity, in terms of the Rogers dilogarithm, the cyclic quantum dilogarithm and truncated state sums <span class="cite" data-keys="garoufalidis-kashaev2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2015/">Garoufalidis and Kashaev 2015</a>, §1.3]</span>. The <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:aether">aether</a> value <code class="language-math math-inline">q_0</code> is real and greater than <code class="language-math math-inline">1</code>, not a root of unity, so those evaluations bear on the fibre-level state integral and not directly on its archimedean evaluation at <code class="language-math math-inline">q_0</code>; a numerical agreement there would be a cross-check, not an input.</p>
-<p>The first equality is
-<span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, Conj. 3(d)]</span>, <em>"the Stokes
-constants are integers corresponding to the Donaldson--Thomas invariants and the
-BPS degeneracies"</em>, which Garoufalidis--Gu--Mariño state as a <strong>conjecture and
-do not prove for any knot</strong>, <code class="language-math math-inline">4_1</code> included. What they prove is their
-Conjecture 5 for <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> (their Theorem 6, via Theorems 17 and 25), and
-they verify Conjecture 4 for both knots by computation (§5.2, §6.2). The second is the <span class="cite" data-keys="gukov-pei-putrov-vafa2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gukov-pei-putrov-vafa2017/">Gukov et al. 2020</a>]</span> (GPPV) realisation of the
-DT/BPS count as the graded dimension of the fivebrane BPS Hilbert space of
-<code class="language-math math-inline">T[M_3]</code> on <code class="language-math math-inline">M_3 \times D^2</code>, categorifying the <code class="language-math math-inline">3</code>d <code class="language-math math-inline">\mathcal{N}=2</code> indices. The
-<code class="language-math math-inline">3</code>d--<code class="language-math math-inline">3</code>d dictionary itself, namely the assignment of a <code class="language-math math-inline">3</code>d <code class="language-math math-inline">\mathcal{N}=2</code> theory
-<code class="language-math math-inline">T[M]</code> to an ideally triangulated <code class="language-math math-inline">3</code>-manifold, with <code class="language-math math-inline">S^3 \setminus 4_1</code> worked
-explicitly, and the assembly of its <code class="language-math math-inline">S^3_b</code> partition function (the state integral
-whose Stokes constants appear above) from tetrahedron factors, is
-<span class="cite" data-keys="dimofte-gaiotto2011">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-gaiotto2011/">Dimofte and Gaiotto 2011</a>, §4.1, §4.6, §6.3]</span>. The <code class="language-math math-inline">3</code>d index of that theory is
-<span class="cite" data-keys="dimofte-gaiotto-gukov2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-gaiotto-gukov2013/">Dimofte et al. 2013</a>]</span> (DGG).</p>
-<p>Part of the second equality is a theorem on a restricted class: <span class="cite" data-keys="murakami-y2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-y2022/">Murakami 2022</a>]</span>
-proves that for plumbed <code class="language-math math-inline">3</code>-manifolds with negative-definite linking matrix the
-Witten--Reshetikhin--Turaev invariant is the radial limit of the homological block
-<code class="language-math math-inline">\hat{Z}</code>. That class consists of closed manifolds; <code class="language-math math-inline">S^3 \setminus K</code> for a
-hyperbolic knot is cusped and not plumbed, so the result does not reach the objects
-this conjecture quantifies over, and the identification <code class="language-math math-inline">\Omega_{\mathrm{DT}}(K) = \dim \mathcal{H}_{\mathrm{BPS}}(T[K])</code>
-stays an assumption rather than a citation.</p>
-<p>The integrality of the knot invariants is not settled in the adjacent literature either. Stavros Garoufalidis and Don Zagier construct a matrix of periodic holomorphic <code class="language-math math-inline">q</code>-series from the factorisation of the Andersen--Kashaev state integral whose radial asymptotics match the Kashaev invariant and relate to the rotated <code class="language-math math-inline">3</code>d index <code class="language-math math-inline">\mathrm{Ind}_K(q)</code> on <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> <span class="cite" data-keys="garoufalidis-zagier2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-zagier2023/">Garoufalidis and Zagier 2023</a>, §1, §2.3, §4]</span>; that matrix-valued <code class="language-math math-inline">q</code>-series supplies holomorphic-block background rather than a proof of Conjecture 3(d). Likewise, for the figure-eight and three-twist knots, Mariño and Rella study the resummed WKB wave function of complex Chern--Simons theory at rational points; conjectured integrality of its holomorphic blocks makes apparent singularities at roots of unity cancel against the anti-holomorphic blocks, and they list the interpretation of that integrality as an enumerative or BPS-counting problem in the dual supersymmetric theory as an open question <span class="cite" data-keys="mario2023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mario2023/">Mariño and Rella 2026</a>, §3.2, §6]</span>. Those integers belong to a convergent <code class="language-math math-inline">q</code>-series, not to the resurgent Stokes constants <code class="language-math math-inline">\mathfrak{S}(K)</code> above, so this is adjacent context and neither supports nor refutes the first equality. Whether the holomorphic-block integers and the Stokes constants of the same knot are related is not checked here.</p>
-<p><strong>The BPS sector: the non-degeneracy result</strong></p>
-<p>Two published knot-homology/BPS bridges live in the literature, and they identify
-<strong>different</strong> BPS spaces:</p>
-<table>
-<thead>
-<tr>
-<th>Bridge</th>
-<th>BPS sector</th>
-<th><code class="language-math math-inline">4_1</code> count</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Gukov--Stošić <span class="cite" data-keys="gukov-stosic2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gukov-stosic2012/">Gukov and Stošić 2012</a>]</span></td>
-<td><strong>open</strong> BPS states (conormal <code class="language-math math-inline">L_K \subset T^*S^3</code>; colored HOMFLY-PT homology)</td>
-<td><code class="language-math math-inline">\det(4_1) = 5</code></td>
-</tr>
-<tr>
-<td>GPPV <span class="cite" data-keys="gukov-pei-putrov-vafa2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gukov-pei-putrov-vafa2017/">Gukov et al. 2020</a>]</span> + GGM Conj 3(d)</td>
-<td><strong>closed</strong> / state-integral (<code class="language-math math-inline">\hat{Z}</code>; resurgent Stokes)</td>
-<td><code class="language-math math-inline">3</code></td>
-</tr>
-</tbody>
-</table>
-<p>The closed-sector entry is the <code class="language-math math-inline">4_1</code> Stokes integer of GGM eq. (60) (§3.1, <em>the
-<code class="language-math math-inline">4_1</code> knot when <code class="language-math math-inline">u = 0</code></em>). The integer <code class="language-math math-inline">4</code> in GGM eqs. (96)/(98) is
-<strong><code class="language-math math-inline">5_2</code> data</strong> (§3.2), not <code class="language-math math-inline">4_1</code> data.</p>
-<p>The <strong>open</strong>-HOMFLY-PT count is fixed by the knots--quivers correspondence
-<span class="cite" data-keys="kucharski-reineke-stosic-sulkowski2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kucharski-reineke-stosic-sulkowski2017/">Kucharski et al. 2017</a>]</span>: the quiver of a knot has one node per
-HOMFLY-PT homology generator, so the <code class="language-math math-inline">4_1</code> open-BPS count is <code class="language-math math-inline">\det(4_1) = 5</code>.</p>
-<p>That count is <strong>read off a published quiver, not inferred from the determinant</strong>.
-Singh et al. <span class="cite" data-keys="singh-physrevd108106023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/singh-physrevd108106023/">Singh et al. 2023</a>]</span> give the figure-eight explicitly, as a
-motivic sum over <code class="language-math math-inline">d_1 + \cdots + d_5 = r</code> with a symmetric <code class="language-math math-inline">5 \times 5</code> matrix
-<code class="language-math math-inline">C_{4_1}</code>: five nodes, directly. The correspondence's rule, that node count equals
-determinant, is itself confirmed at four knots rather than at one, so the
-identification is not a coincidence of the figure-eight:</p>
-<table>
-<thead>
-<tr>
-<th>knot</th>
-<th>published quiver</th>
-<th><code class="language-math math-inline">\det</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code class="language-math math-inline">3_1</code></td>
-<td><code class="language-math math-inline">3 \times 3</code> (worked trefoil of <span class="cite" data-keys="kucharski-reineke-stosic-sulkowski2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kucharski-reineke-stosic-sulkowski2017/">Kucharski et al. 2017</a>]</span>)</td>
-<td><code class="language-math math-inline">3</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">4_1</code></td>
-<td><code class="language-math math-inline">5 \times 5</code></td>
-<td><code class="language-math math-inline">5</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">6_1</code></td>
-<td><code class="language-math math-inline">9 \times 9</code></td>
-<td><code class="language-math math-inline">9</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">8_1</code></td>
-<td><code class="language-math math-inline">13 \times 13</code></td>
-<td><code class="language-math math-inline">13</code></td>
-</tr>
-</tbody>
-</table>
-<p>All four counts equal <code class="language-math math-inline">1 + 4pm</code>, the determinant of the double twist knot
-<code class="language-math math-inline">K(p, -m)</code> implied by the Alexander polynomial of <span class="cite" data-keys="singh-physrevd108106023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/singh-physrevd108106023/">Singh et al. 2023</a>]</span>.
-Since <code class="language-math math-inline">5 \neq 3</code>, the <strong>open</strong>-HOMFLY-PT Gukov--Stošić bridge does <em>not</em> reproduce
-the <code class="language-math math-inline">4_1</code> Stokes integer <code class="language-math math-inline">3</code> of GGM eq. (60) and does <em>not</em> license
-<code class="language-math math-inline">A_\omega = 3</code>. Only the <strong>closed</strong>-sector bridge stated above relates to that
-integer; its <code class="language-math math-inline">q \to 0</code> anchor <code class="language-math math-inline">S^+(0)_{01} = 3</code> is proved
-unconditionally.</p>
-<p>The <strong>closed</strong>-sector bridge is therefore adopted. It is <em>not</em> the open-HOMFLY-PT bridge.</p>
-<p><strong>The hypothesis</strong></p>
-<p>The bridge consists of two identifications between integers, for every knot <code class="language-math math-inline">K</code>:
-<code class="language-math math-inline">\mathfrak{S}(K) = \Omega_{\mathrm{DT}}(K)</code> (GGM Conjecture 3(d)) and
-<code class="language-math math-inline">\Omega_{\mathrm{DT}}(K) = \dim \mathcal{H}_{\mathrm{BPS}}(T[K])</code> (GPPV).
-These are the conjecture's <em>inputs</em>; neither asserts a value of <code class="language-math math-inline">A_\omega</code>.
-Neither is established (the general statement is open for every knot, <code class="language-math math-inline">4_1</code>
-included). Downstream results take the bridge as an explicit hypothesis and are
-proved conditionally on it, following the same pattern as the
-<a href="../../../../../en/meqou-standard-model/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>.</p>
+<p><span class="fa-block-kind">Conjecture 12.128</span> <strong>The Stokes matrix of a hyperbolic knot is, up to invertible factors, the matrix of its rotated 3D indices.</strong> Let <code class="language-math math-inline">K \subseteq S^3</code> be a hyperbolic knot and <code class="language-math math-inline">x</code> the holonomy parameter of its state integral. Let <code class="language-math math-inline">\sigma_1, \dots, \sigma_r</code> be the branches of the curve of critical points of the integrand, where <code class="language-math math-inline">\sigma_1</code> belongs to the hyperbolic structure.
+The perturbative series at these branches form a vector <code class="language-math math-inline">\Phi(x;\tau)</code>. Let <code class="language-math math-inline">S^+(x;q)</code> be the Stokes matrix that relates the Borel sums of <code class="language-math math-inline">\Phi</code> just below the positive real axis and just above the negative real axis, across the singularities on the positive real axis and in the open upper half plane
+<span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, §1.4, §2.2, eq. (33)]</span>. Let</p>
+<pre><code class="language-math math-display">  \mathrm{Ind}_K(m,\zeta;q) = \sum_{e \in \mathbb{Z}} I_K(m,e)(q)\,\zeta^e</code></pre>
+<p>be the rotated <code class="language-math math-inline">3</code>d index of the knot complement, where <code class="language-math math-inline">q = t^2</code> and the series are in <code class="language-math math-inline">t</code> <span class="cite" data-keys="dimofte-gaiotto-gukov2014 garoufalidis-hodgson-rubinstein-segerman2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-gaiotto-gukov2014/">Dimofte et al. 2014</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-hodgson-rubinstein-segerman2015/">Garoufalidis et al. 2015</a>]</span>.</p>
+<p><strong>Conjecture</strong> <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, Conjecture 4]</span>. <em>There are invertible matrices <code class="language-math math-inline">L</code> and <code class="language-math math-inline">R</code> over <code class="language-math math-inline">\mathbb{Z}(x, t)</code> with</em></p>
+<pre><code class="language-math math-display">  S^+(x;q) = L \cdot \Bigl( \mathrm{Ind}_K\bigl(j-i,\, t^{i+j}x;\, q\bigr) \Bigr)_{i,j = 0, \dots, r-1} \cdot R ,</code></pre>
+<p><em>and the first entry is an index without any factor:</em></p>
+<pre><code class="language-math math-display">  S^+_{\sigma_1\sigma_1}(x;q) = \mathrm{Ind}_K(0,x;q) .</code></pre>
+<p><strong>What is assumed.</strong> That <code class="language-math math-inline">S^+</code> exists with entries in <code class="language-math math-inline">\mathbb{Z}[x^{\pm1}][[q]]</code> is part of the conjecture. It needs the Borel transform of <code class="language-math math-inline">\Phi</code> to continue with singularities only at the expected points, which is Conjecture 3(a) and (b) of the source. The
+source prints the ring <code class="language-math math-inline">\mathbb{Z}(x,q)</code> in the conjecture and notes later that <code class="language-math math-inline">t</code> has to be allowed <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, footnote 1, eq. (199)]</span>. For <code class="language-math math-inline">5_2</code> it notes that, with the conventions for the index in <span class="cite" data-keys="beem-dimofte-pasquetti2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beem-dimofte-pasquetti2014/">Beem et al. 2014</a>]</span>, the second argument is <code class="language-math math-inline">t^{-(i+j)}x^{-1}</code>, up to a diagonal prefactor <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, footnote 2, eq. (314)]</span>. By the symmetry <code class="language-math math-inline">I_K(m,e) = I_K(-m,-e)</code> this
+exchanges <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>, so the order of the indices depends on conventions. The statement about the first entry is not affected.</p>
+<p><strong>What is known</strong></p>
+<ul>
+<li><em>The knots <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code>.</em> The source gives explicit <code class="language-math math-inline">q</code>-series for <code class="language-math math-inline">S^+</code> and proves the relation for them <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, §5.4, §6.4]</span>. It uses the formula for the index as a sum of products of two holomorphic blocks <span class="cite" data-keys="beem-dimofte-pasquetti2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beem-dimofte-pasquetti2014/">Beem et al. 2014</a>]</span>. That these series are the
+Stokes matrices of <code class="language-math math-inline">\Phi</code> is a further conjecture of the source, with numerical evidence <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, Conjectures 19, 26]</span>. For <code class="language-math math-inline">x = 1</code> Fantini and Wheeler proved Borel summability for <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> and computed the Stokes matrices of <code class="language-math math-inline">4_1</code> <span class="cite" data-keys="fantini-wheeler2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fantini-wheeler2024/">Fantini and Wheeler 2024</a>]</span>.
+For one of the two series of <code class="language-math math-inline">4_1</code> <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:figure-eight-borel-all-singularities">all singularities of the Borel transform</a> are also determined here: the constants are <code class="language-math math-inline">3</code> and the coefficients of <code class="language-math math-inline">1 - 1/S^+_{11}</code> and <code class="language-math math-inline">-S^+_{21}/S^+_{11}</code>.</li>
+<li><em>The first entry for <code class="language-math math-inline">4_1</code> at <code class="language-math math-inline">x = 1</code>.</em> The sum over the charges of two tetrahedra <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:figure-eight-index-stokes-entry">is equal to the series <code class="language-math math-inline">S^+_{11}</code> in every degree</a>. This is proved without holomorphic blocks.</li>
+<li><em>The constants.</em> The constant <code class="language-math math-inline">3</code> of <code class="language-math math-inline">4_1</code> <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:figure-eight-constant-from-index">comes from two coefficients of index series</a>, <code class="language-math math-inline">3 = 2 \cdot 1 - (-1)</code>. The constants <code class="language-math math-inline">4</code> and <code class="language-math math-inline">-3</code> of <code class="language-math math-inline">5_2</code> <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:fivetwo-constants-from-index">come from index sums as well</a>, in a
+normalisation that is an input there.</li>
+</ul>
+<p><strong>The matrix and the Stokes constants.</strong> The Stokes constants are not the entries of <code class="language-math math-inline">S^+</code>. The matrix is an ordered product with a factor <code class="language-math math-inline">1 + S\,x^{\ell}q^{k}E_{\sigma\sigma'}</code> for each singularity, where <code class="language-math math-inline">E_{\sigma\sigma'}</code> is a matrix unit. The Stokes constants are the integers <code class="language-math math-inline">S</code> in these factors, and <code class="language-math math-inline">\sigma = \sigma'</code> occurs. They are determined by <code class="language-math math-inline">S^+</code> <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, Lemma 8]</span>. For <code class="language-math math-inline">4_1</code> the
+constants that belong to the pair <code class="language-math math-inline">(\sigma_1,\sigma_1)</code> are the coefficients of <code class="language-math math-inline">S^+_{\sigma_1\sigma_1} - 1</code>, so by the conjecture they are coefficients of the index. For <code class="language-math math-inline">(\sigma_1,\sigma_2)</code> one has to divide by <code class="language-math math-inline">S^+_{\sigma_1\sigma_1}</code> first <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, eqs. (189)--(192)]</span>.</p>
+<p><strong>Stokes constants and BPS states</strong></p>
+<p>The source also conjectures that the Stokes constants are integers that correspond to Donaldson--Thomas invariants and to BPS degeneracies <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>, Conjecture 3(d)]</span>. It refers to the invariants of Kontsevich and Soibelman, to the degeneracies of Gaiotto, Moore and Neitzke, and to the BPS states of the three-dimensional theory of the knot complement, but it names no category and no lattice of charges. The conjecture above is the more precise form. Its left side is defined as soon as Conjecture 3(a) and (b) holds, and its
+right side always when the index exists, because the index is a lattice sum over the tetrahedra of a triangulation and is computed without any Stokes constant.</p>
+<p>One may ask for a space whose dimension is the index. As ordinary dimensions this is impossible, since the index can have negative coefficients, as for <code class="language-math math-inline">4_1</code>. As an Euler characteristic it is <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:triangulation-states-euler">possible whenever the index sum satisfies a finiteness condition</a>, but the space found in this way depends on the
+triangulation. A space of BPS states that depends on the knot alone is not constructed here. For closed three-manifolds such a space is proposed in <span class="cite" data-keys="gukov-pei-putrov-vafa2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gukov-pei-putrov-vafa2017/">Gukov et al. 2020</a>]</span>.</p>
+<p><strong>A different count.</strong> The coloured HOMFLY-PT homology of a knot is related to open BPS states <span class="cite" data-keys="gukov-stosic2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gukov-stosic2012/">Gukov and Stošić 2012</a>]</span>, and it gives other numbers. By the conjectural correspondence between knots and quivers <span class="cite" data-keys="kucharski-reineke-stosic-sulkowski2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kucharski-reineke-stosic-sulkowski2017/">Kucharski et al. 2017</a>]</span> each generator of the homology is a node of a quiver. The quiver of <code class="language-math math-inline">4_1</code> has
+five nodes <span class="cite" data-keys="singh-physrevd108106023">[<a href="../../../../../en/folio-assistant-core/bibliography/references/singh-physrevd108106023/">Singh et al. 2023</a>]</span>, and <code class="language-math math-inline">5 = \det(4_1)</code>. So this count is <code class="language-math math-inline">5</code> and not <code class="language-math math-inline">3</code>.</p>
 </div>
-<div class="fa-block fa-block-theorem" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md</a>.</p>
@@ -221,11 +122,10 @@ proved conditionally on it, following the same pattern as the
 <dl>
 <dt>label</dt><dd>conj:stokes-dt-bps-bridge</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)</dd>
-<dt>uses</dt><dd>papers/meqou-standard-model/blocks/rem-im-q-physical-role</dd>
-<dt>cites</dt><dd><ul><li>references/garoufalidis-kashaev2017</li><li>references/bridgeland2016</li><li>references/garoufalidis-gu-marino2023peacock</li><li>references/gukov-pei-putrov-vafa2017</li><li>references/dimofte-gaiotto-gukov2013</li><li>references/dimofte-gaiotto2011</li><li>references/murakami-y2022</li><li>references/gukov-stosic2012</li><li>references/kucharski-reineke-stosic-sulkowski2017</li><li>references/singh-physrevd108106023</li><li>references/garoufalidis-kashaev2015</li><li>references/garoufalidis-zagier2023</li><li>references/mario2023</li></ul></dd>
-<dt>tags</dt><dd><ul><li>tier:famous</li><li>stokes-constant</li><li>donaldson-thomas</li><li>bps-states</li><li>3d-3d-correspondence</li><li>a-omega</li><li>conditional-adoption</li><li>axiom-class</li><li>open-problem</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QBeta.StokesDTBPSBridge</dd>
+<dt>title</dt><dd>The Stokes matrix of a hyperbolic knot is, up to invertible factors, the matrix of its rotated 3D indices</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-figure-eight-index-stokes-entry</li><li>papers/meqou-geometry-and-mass/blocks/prop-fivetwo-constants-from-index</li><li>papers/meqou-geometry-and-mass/blocks/prop-triangulation-states-euler</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/garoufalidis-gu-marino2023peacock</li><li>references/dimofte-gaiotto-gukov2014</li><li>references/garoufalidis-hodgson-rubinstein-segerman2015</li><li>references/beem-dimofte-pasquetti2014</li><li>references/fantini-wheeler2024</li><li>references/gukov-pei-putrov-vafa2017</li><li>references/gukov-stosic2012</li><li>references/kucharski-reineke-stosic-sulkowski2017</li><li>references/singh-physrevd108106023</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:famous</li><li>stokes-constant</li><li>3d-index</li><li>donaldson-thomas</li><li>bps-states</li><li>3d-3d-correspondence</li><li>open-problem</li></ul></dd>
 <dt>text</dt><dd>stokes-dt-bps-bridge.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

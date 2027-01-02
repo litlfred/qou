@@ -4871,7 +4871,7 @@
         },
         {
           "path": "meqou-annexes/appendix-knot-periodic-table/master-atlas-particles.md",
-          "bytes": 4401,
+          "bytes": 4388,
           "size": "4.3 KB"
         },
         {
@@ -10161,8 +10161,8 @@
         },
         {
           "path": "meqou-annexes/notation/definition-index.md",
-          "bytes": 872963,
-          "size": "852.5 KB"
+          "bytes": 873766,
+          "size": "853.3 KB"
         },
         {
           "path": "meqou-annexes/notation/definition-index.ts",
@@ -19551,18 +19551,18 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio-interpretation.jsonld",
-          "bytes": 1009,
-          "size": "1009 B"
+          "bytes": 1022,
+          "size": "1022 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio-interpretation.md",
-          "bytes": 1889,
-          "size": "1.8 KB"
+          "bytes": 1898,
+          "size": "1.9 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio-interpretation.ts",
-          "bytes": 586,
-          "size": "586 B"
+          "bytes": 599,
+          "size": "599 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio-table-data.jsonld",
@@ -19766,7 +19766,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/archimedean-hartree-crystal-alpha-em-categorical-intro.md",
-          "bytes": 1151,
+          "bytes": 1147,
           "size": "1.1 KB"
         },
         {
@@ -20185,6 +20185,21 @@
           "size": "1.4 KB"
         },
         {
+          "path": "meqou-empirics/predicted-spectra/coupling-as-chain-response.jsonld",
+          "bytes": 906,
+          "size": "906 B"
+        },
+        {
+          "path": "meqou-empirics/predicted-spectra/coupling-as-chain-response.md",
+          "bytes": 2220,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "meqou-empirics/predicted-spectra/coupling-as-chain-response.ts",
+          "bytes": 714,
+          "size": "714 B"
+        },
+        {
           "path": "meqou-empirics/predicted-spectra/cs-gram-determinant-ratio.jsonld",
           "bytes": 813,
           "size": "813 B"
@@ -20196,8 +20211,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/cs-gram-determinant-ratio.md",
-          "bytes": 795,
-          "size": "795 B"
+          "bytes": 796,
+          "size": "796 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/cs-gram-determinant-ratio.ts",
@@ -20431,18 +20446,18 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table6-data.jsonld",
-          "bytes": 711,
-          "size": "711 B"
+          "bytes": 720,
+          "size": "720 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table6-data.md",
-          "bytes": 266,
-          "size": "266 B"
+          "bytes": 272,
+          "size": "272 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table6-data.ts",
-          "bytes": 318,
-          "size": "318 B"
+          "bytes": 327,
+          "size": "327 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table7-data.jsonld",
@@ -20461,18 +20476,18 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table8-data.jsonld",
-          "bytes": 722,
-          "size": "722 B"
+          "bytes": 719,
+          "size": "719 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table8-data.md",
-          "bytes": 147,
-          "size": "147 B"
+          "bytes": 176,
+          "size": "176 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table8-data.ts",
-          "bytes": 329,
-          "size": "329 B"
+          "bytes": 326,
+          "size": "326 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table9-data.jsonld",
@@ -20481,8 +20496,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table9-data.md",
-          "bytes": 354,
-          "size": "354 B"
+          "bytes": 408,
+          "size": "408 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table9-data.ts",
@@ -20501,8 +20516,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md",
-          "bytes": 13450,
-          "size": "13.1 KB"
+          "bytes": 13470,
+          "size": "13.2 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.ts",
@@ -20601,7 +20616,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-completeness-gauge-coupling-e-hartree-categorical-intro.md",
-          "bytes": 1318,
+          "bytes": 1314,
           "size": "1.3 KB"
         },
         {
@@ -20651,7 +20666,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-chern-simons.md",
-          "bytes": 9665,
+          "bytes": 9658,
           "size": "9.4 KB"
         },
         {
@@ -20701,7 +20716,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md",
-          "bytes": 6763,
+          "bytes": 6768,
           "size": "6.6 KB"
         },
         {
@@ -20716,8 +20731,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-interpretation.md",
-          "bytes": 789,
-          "size": "789 B"
+          "bytes": 800,
+          "size": "800 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-interpretation.ts",
@@ -20726,8 +20741,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.jsonld",
-          "bytes": 738,
-          "size": "738 B"
+          "bytes": 747,
+          "size": "747 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.md",
@@ -20736,7 +20751,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.ts",
-          "bytes": 1530,
+          "bytes": 1539,
           "size": "1.5 KB"
         },
         {
@@ -20746,8 +20761,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-table2-data.md",
-          "bytes": 999,
-          "size": "999 B"
+          "bytes": 1008,
+          "size": "1008 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/em-coupling-projection-table2-data.ts",
@@ -20771,18 +20786,18 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/force-carrier-spectral-interpretation.jsonld",
-          "bytes": 805,
-          "size": "805 B"
+          "bytes": 993,
+          "size": "993 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/force-carrier-spectral-interpretation.md",
-          "bytes": 1528,
-          "size": "1.5 KB"
+          "bytes": 1840,
+          "size": "1.8 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/force-carrier-spectral-interpretation.ts",
-          "bytes": 930,
-          "size": "930 B"
+          "bytes": 1514,
+          "size": "1.5 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/formal-chain-transcendence-remark.jsonld",
@@ -21311,7 +21326,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/intro-em-completeness-gauge-coupling.md",
-          "bytes": 1319,
+          "bytes": 1320,
           "size": "1.3 KB"
         },
         {
@@ -21371,7 +21386,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/intro-stable-nucleus-torus-knots.md",
-          "bytes": 1164,
+          "bytes": 1152,
           "size": "1.1 KB"
         },
         {
@@ -21991,8 +22006,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/outro-predicted-spectra.md",
-          "bytes": 901,
-          "size": "901 B"
+          "bytes": 896,
+          "size": "896 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/outro-predicted-spectra.ts",
@@ -22036,7 +22051,7 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring-mechanism.md",
-          "bytes": 3446,
+          "bytes": 3443,
           "size": "3.4 KB"
         },
         {
@@ -22076,8 +22091,8 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/predicted-spectra.ts",
-          "bytes": 17954,
-          "size": "17.5 KB"
+          "bytes": 17992,
+          "size": "17.6 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison.jsonld",
@@ -22936,33 +22951,33 @@
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality-proof.jsonld",
-          "bytes": 656,
-          "size": "656 B"
+          "bytes": 652,
+          "size": "652 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality-proof.md",
-          "bytes": 2504,
-          "size": "2.4 KB"
+          "bytes": 2645,
+          "size": "2.6 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality-proof.ts",
-          "bytes": 287,
-          "size": "287 B"
+          "bytes": 268,
+          "size": "268 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality.jsonld",
-          "bytes": 904,
-          "size": "904 B"
+          "bytes": 909,
+          "size": "909 B"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality.md",
-          "bytes": 1906,
-          "size": "1.9 KB"
+          "bytes": 2190,
+          "size": "2.1 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-leptonic-universality.ts",
-          "bytes": 1172,
-          "size": "1.1 KB"
+          "bytes": 1945,
+          "size": "1.9 KB"
         },
         {
           "path": "meqou-empirics/predicted-spectra/tau-universality-parity-spin-intro.jsonld",
@@ -23381,18 +23396,18 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.jsonld",
-          "bytes": 533,
-          "size": "533 B"
+          "bytes": 529,
+          "size": "529 B"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md",
-          "bytes": 7495,
-          "size": "7.3 KB"
+          "bytes": 13159,
+          "size": "12.9 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.ts",
-          "bytes": 1680,
-          "size": "1.6 KB"
+          "bytes": 2266,
+          "size": "2.2 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/frib-blind-mass-table.jsonld",
@@ -23446,13 +23461,13 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/juno-ordering-and-mass-triad.md",
-          "bytes": 9583,
-          "size": "9.4 KB"
+          "bytes": 9959,
+          "size": "9.7 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/juno-ordering-and-mass-triad.ts",
-          "bytes": 2400,
-          "size": "2.3 KB"
+          "bytes": 2990,
+          "size": "2.9 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/n2edm-strong-cp-falsifier.jsonld",
@@ -23496,7 +23511,7 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/predictions-falsification-summary.md",
-          "bytes": 2408,
+          "bytes": 2412,
           "size": "2.4 KB"
         },
         {
@@ -23511,13 +23526,13 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/predictions-intro.md",
-          "bytes": 5458,
-          "size": "5.3 KB"
+          "bytes": 5696,
+          "size": "5.6 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/predictions-intro.ts",
-          "bytes": 742,
-          "size": "742 B"
+          "bytes": 1332,
+          "size": "1.3 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.jsonld",
@@ -23556,8 +23571,8 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/th229-coupled-drift-ratios.md",
-          "bytes": 6505,
-          "size": "6.4 KB"
+          "bytes": 6491,
+          "size": "6.3 KB"
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/th229-coupled-drift-ratios.ts",
@@ -34246,13 +34261,13 @@
         },
         {
           "path": "meqou-foundations/introduction/intro-key-results.md",
-          "bytes": 14973,
-          "size": "14.6 KB"
+          "bytes": 15154,
+          "size": "14.8 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-key-results.ts",
-          "bytes": 4056,
-          "size": "4.0 KB"
+          "bytes": 4435,
+          "size": "4.3 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-math-highlights.jsonld",
@@ -34336,13 +34351,13 @@
         },
         {
           "path": "meqou-foundations/introduction/intro-particles-as-knots.md",
-          "bytes": 9291,
-          "size": "9.1 KB"
+          "bytes": 9415,
+          "size": "9.2 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-particles-as-knots.ts",
-          "bytes": 1635,
-          "size": "1.6 KB"
+          "bytes": 2027,
+          "size": "2.0 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-sm-26-parameters.jsonld",
@@ -34351,13 +34366,13 @@
         },
         {
           "path": "meqou-foundations/introduction/intro-sm-26-parameters.md",
-          "bytes": 38936,
-          "size": "38.0 KB"
+          "bytes": 39226,
+          "size": "38.3 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-sm-26-parameters.ts",
-          "bytes": 10040,
-          "size": "9.8 KB"
+          "bytes": 10522,
+          "size": "10.3 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-sm-completeness-synopsis.jsonld",
@@ -40561,8 +40576,8 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations-proof.md",
-          "bytes": 5073,
-          "size": "5.0 KB"
+          "bytes": 5918,
+          "size": "5.8 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations-proof.ts",
@@ -40571,18 +40586,18 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations.jsonld",
-          "bytes": 1094,
+          "bytes": 1084,
           "size": "1.1 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations.md",
-          "bytes": 3598,
-          "size": "3.5 KB"
+          "bytes": 3876,
+          "size": "3.8 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/all-solutions-come-from-representations.ts",
-          "bytes": 1501,
-          "size": "1.5 KB"
+          "bytes": 1470,
+          "size": "1.4 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/bloch-class-under-the-moves-proof.jsonld",
@@ -40791,7 +40806,7 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/glued-octahedra-have-the-link-group.md",
-          "bytes": 3993,
+          "bytes": 3952,
           "size": "3.9 KB"
         },
         {
@@ -40851,8 +40866,8 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/link-diagram-moves.md",
-          "bytes": 3335,
-          "size": "3.3 KB"
+          "bytes": 3213,
+          "size": "3.1 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/link-diagram-moves.ts",
@@ -40951,7 +40966,7 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/one-strand-of-any-degree.ts",
-          "bytes": 4053,
+          "bytes": 4129,
           "size": "4.0 KB"
         },
         {
@@ -41051,8 +41066,8 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/solutions-from-representations-proof.md",
-          "bytes": 4458,
-          "size": "4.4 KB"
+          "bytes": 4888,
+          "size": "4.8 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/solutions-from-representations-proof.ts",
@@ -41061,18 +41076,18 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/solutions-from-representations.jsonld",
-          "bytes": 1030,
+          "bytes": 1072,
           "size": "1.0 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/solutions-from-representations.md",
-          "bytes": 4053,
-          "size": "4.0 KB"
+          "bytes": 4808,
+          "size": "4.7 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/solutions-from-representations.ts",
-          "bytes": 1511,
-          "size": "1.5 KB"
+          "bytes": 1633,
+          "size": "1.6 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count-proof.jsonld",
@@ -41096,8 +41111,8 @@
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count.md",
-          "bytes": 4465,
-          "size": "4.4 KB"
+          "bytes": 6873,
+          "size": "6.7 KB"
         },
         {
           "path": "meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count.ts",
@@ -41283,6 +41298,36 @@
           "path": "meqou-foundations/one-strand-of-any-degree/strand-volume-form.ts",
           "bytes": 272,
           "size": "272 B"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three-proof.jsonld",
+          "bytes": 560,
+          "size": "560 B"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three-proof.md",
+          "bytes": 691,
+          "size": "691 B"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three-proof.ts",
+          "bytes": 207,
+          "size": "207 B"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three.jsonld",
+          "bytes": 911,
+          "size": "911 B"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three.md",
+          "bytes": 1781,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "meqou-foundations/one-strand-of-any-degree/trefoil-in-degree-three.ts",
+          "bytes": 1032,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-foundations/quantum-networks-and-entanglement/active-pair-crossings-proof.jsonld",
@@ -59455,6 +59500,36 @@
           "size": "2.0 KB"
         },
         {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters-proof.jsonld",
+          "bytes": 697,
+          "size": "697 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters-proof.md",
+          "bytes": 3740,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters-proof.ts",
+          "bytes": 346,
+          "size": "346 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters.jsonld",
+          "bytes": 756,
+          "size": "756 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters.md",
+          "bytes": 873,
+          "size": "873 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/arrow-chains-five-letters.ts",
+          "bytes": 965,
+          "size": "965 B"
+        },
+        {
           "path": "meqou-geometry-and-mass/brings-surface/braid-jones-ratio-writhe-and-gram-invariance-proof.jsonld",
           "bytes": 777,
           "size": "777 B"
@@ -60886,8 +60961,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/brings-complements-filtration-intro.md",
-          "bytes": 2305,
-          "size": "2.3 KB"
+          "bytes": 2441,
+          "size": "2.4 KB"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/brings-complements-filtration-intro.ts",
@@ -61126,8 +61201,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/brings-surface.ts",
-          "bytes": 21902,
-          "size": "21.4 KB"
+          "bytes": 22095,
+          "size": "21.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/brings-zadachi-intro.jsonld",
@@ -61158,6 +61233,36 @@
           "path": "meqou-geometry-and-mass/brings-surface/c5-color-tube.ts",
           "bytes": 662,
           "size": "662 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.jsonld",
+          "bytes": 672,
+          "size": "672 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.md",
+          "bytes": 2171,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.ts",
+          "bytes": 323,
+          "size": "323 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response.jsonld",
+          "bytes": 758,
+          "size": "758 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response.md",
+          "bytes": 1287,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/chain-free-end-response.ts",
+          "bytes": 885,
+          "size": "885 B"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/chebyshev-degree-genus-proof.jsonld",
@@ -64893,6 +64998,21 @@
           "path": "meqou-geometry-and-mass/brings-surface/separable-algebras-level-k.ts",
           "bytes": 1217,
           "size": "1.2 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/shortest-curves-as-arrows.jsonld",
+          "bytes": 1051,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/shortest-curves-as-arrows.md",
+          "bytes": 2891,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/brings-surface/shortest-curves-as-arrows.ts",
+          "bytes": 972,
+          "size": "972 B"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/six-canonical-knot-operators-context.jsonld",
@@ -70551,8 +70671,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/knot-stokes-data/intro-tetrahedron-index-stokes.md",
-          "bytes": 1230,
-          "size": "1.2 KB"
+          "bytes": 1465,
+          "size": "1.4 KB"
         },
         {
           "path": "meqou-geometry-and-mass/knot-stokes-data/intro-tetrahedron-index-stokes.ts",
@@ -70561,8 +70681,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/knot-stokes-data/knot-stokes-data.ts",
-          "bytes": 3346,
-          "size": "3.3 KB"
+          "bytes": 3466,
+          "size": "3.4 KB"
         },
         {
           "path": "meqou-geometry-and-mass/knot-stokes-data/tetrahedron-index-block-product-proof.jsonld",
@@ -70652,6 +70772,51 @@
         {
           "path": "meqou-geometry-and-mass/knot-stokes-data/tetrahedron-index-triality.ts",
           "bytes": 1081,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-index-states.jsonld",
+          "bytes": 917,
+          "size": "917 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-index-states.md",
+          "bytes": 2900,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-index-states.ts",
+          "bytes": 783,
+          "size": "783 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler-proof.jsonld",
+          "bytes": 693,
+          "size": "693 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler-proof.md",
+          "bytes": 2927,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler-proof.ts",
+          "bytes": 367,
+          "size": "367 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler.jsonld",
+          "bytes": 1300,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler.md",
+          "bytes": 1813,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/knot-stokes-data/triangulation-states-euler.ts",
+          "bytes": 1151,
           "size": "1.1 KB"
         },
         {
@@ -73600,6 +73765,36 @@
           "size": "1.3 KB"
         },
         {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic-proof.jsonld",
+          "bytes": 904,
+          "size": "904 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic-proof.md",
+          "bytes": 8878,
+          "size": "8.7 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic-proof.ts",
+          "bytes": 534,
+          "size": "534 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic.jsonld",
+          "bytes": 1294,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic.md",
+          "bytes": 4000,
+          "size": "3.9 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/kz-monodromy-orthogonal-symplectic.ts",
+          "bytes": 1578,
+          "size": "1.5 KB"
+        },
+        {
           "path": "meqou-geometry-and-mass/mass-endomorphism/light-nuclei-a2-bond-tail-proof.jsonld",
           "bytes": 741,
           "size": "741 B"
@@ -74321,8 +74516,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts",
-          "bytes": 21468,
-          "size": "21.0 KB"
+          "bytes": 21566,
+          "size": "21.1 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-geometric-drag.jsonld",
@@ -84501,8 +84696,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/q-geometry/q-geometry.ts",
-          "bytes": 17287,
-          "size": "16.9 KB"
+          "bytes": 17389,
+          "size": "17.0 KB"
         },
         {
           "path": "meqou-geometry-and-mass/q-geometry/q-hook-product-divides-q-factorial-proof.jsonld",
@@ -84683,6 +84878,36 @@
           "path": "meqou-geometry-and-mass/q-geometry/quantum-integer-steinberg-factorisation.ts",
           "bytes": 745,
           "size": "745 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.jsonld",
+          "bytes": 737,
+          "size": "737 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.md",
+          "bytes": 4090,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.ts",
+          "bytes": 401,
+          "size": "401 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.jsonld",
+          "bytes": 1267,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.md",
+          "bytes": 6363,
+          "size": "6.2 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.ts",
+          "bytes": 1690,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/q-geometry/reeb-clifford-weitzenbock-proof.jsonld",
@@ -93051,17 +93276,17 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table1-data.jsonld",
-          "bytes": 741,
-          "size": "741 B"
+          "bytes": 736,
+          "size": "736 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table1-data.md",
-          "bytes": 696,
-          "size": "696 B"
+          "bytes": 701,
+          "size": "701 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table1-data.ts",
-          "bytes": 1083,
+          "bytes": 1078,
           "size": "1.1 KB"
         },
         {
@@ -93221,8 +93446,8 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/electroweak-triplet-far-commuting-minimal-proof.md",
-          "bytes": 879,
-          "size": "879 B"
+          "bytes": 870,
+          "size": "870 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/electroweak-triplet-far-commuting-minimal-proof.ts",
@@ -93551,8 +93776,8 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness-proof.md",
-          "bytes": 1463,
-          "size": "1.4 KB"
+          "bytes": 1699,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness-proof.ts",
@@ -93566,13 +93791,13 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness.md",
-          "bytes": 544,
-          "size": "544 B"
+          "bytes": 663,
+          "size": "663 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/force-carrier-bring-uniqueness.ts",
-          "bytes": 532,
-          "size": "532 B"
+          "bytes": 975,
+          "size": "975 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/force-knot-identification.jsonld",
@@ -97050,41 +97275,6 @@
           "size": "2.8 KB"
         },
         {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count-proof.jsonld",
-          "bytes": 801,
-          "size": "801 B"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count-proof.md",
-          "bytes": 3371,
-          "size": "3.3 KB"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count-proof.ts",
-          "bytes": 472,
-          "size": "472 B"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.jsonld",
-          "bytes": 1090,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.md",
-          "bytes": 2678,
-          "size": "2.6 KB"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.qa.json",
-          "bytes": 1291,
-          "size": "1.3 KB"
-        },
-        {
-          "path": "meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.ts",
-          "bytes": 2654,
-          "size": "2.6 KB"
-        },
-        {
           "path": "meqou-standard-model/mass-archimedean-realisation/archimedean-functor-uniqueness-context.jsonld",
           "bytes": 1056,
           "size": "1.0 KB"
@@ -97796,7 +97986,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/chern-simons-as-knot-invariant.md",
-          "bytes": 1951,
+          "bytes": 1947,
           "size": "1.9 KB"
         },
         {
@@ -99281,8 +99471,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace-proof.md",
-          "bytes": 3676,
-          "size": "3.6 KB"
+          "bytes": 3587,
+          "size": "3.5 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace-proof.ts",
@@ -99296,13 +99486,13 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace.md",
-          "bytes": 3338,
-          "size": "3.3 KB"
+          "bytes": 1770,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace.ts",
-          "bytes": 1462,
-          "size": "1.4 KB"
+          "bytes": 1951,
+          "size": "1.9 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/electroweak-boson-linking-count-proof.jsonld",
@@ -101470,6 +101660,51 @@
           "size": "1.2 KB"
         },
         {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.jsonld",
+          "bytes": 698,
+          "size": "698 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.md",
+          "bytes": 2143,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.ts",
+          "bytes": 323,
+          "size": "323 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures.jsonld",
+          "bytes": 985,
+          "size": "985 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures.md",
+          "bytes": 2412,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures.ts",
+          "bytes": 983,
+          "size": "983 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-shell-filling.jsonld",
+          "bytes": 578,
+          "size": "578 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-shell-filling.md",
+          "bytes": 466,
+          "size": "466 B"
+        },
+        {
+          "path": "meqou-standard-model/mass-archimedean-realisation/lowest-shell-filling.ts",
+          "bytes": 623,
+          "size": "623 B"
+        },
+        {
           "path": "meqou-standard-model/mass-archimedean-realisation/lp-dual-scaling-conjecture.jsonld",
           "bytes": 881,
           "size": "881 B"
@@ -101661,8 +101896,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts",
-          "bytes": 33084,
-          "size": "32.3 KB"
+          "bytes": 33136,
+          "size": "32.4 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-categorical-descent-proof.jsonld",
@@ -103076,8 +103311,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/phi-q-lepton-mass-tower-intro.md",
-          "bytes": 2720,
-          "size": "2.7 KB"
+          "bytes": 2873,
+          "size": "2.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/phi-q-lepton-mass-tower-intro.ts",
@@ -103091,8 +103326,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/phi-q-markov-residue-habiro-intro.md",
-          "bytes": 2458,
-          "size": "2.4 KB"
+          "bytes": 2751,
+          "size": "2.7 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/phi-q-markov-residue-habiro-intro.ts",
@@ -104596,18 +104831,18 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.jsonld",
-          "bytes": 1466,
+          "bytes": 1399,
           "size": "1.4 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md",
-          "bytes": 8974,
-          "size": "8.8 KB"
+          "bytes": 6050,
+          "size": "5.9 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.ts",
-          "bytes": 5722,
-          "size": "5.6 KB"
+          "bytes": 6448,
+          "size": "6.3 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/subset-cumulant-recursion-proof.jsonld",
@@ -106556,13 +106791,13 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/bound-state-frobenius-self-dual-channel.md",
-          "bytes": 648,
-          "size": "648 B"
+          "bytes": 745,
+          "size": "745 B"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/bound-state-frobenius-self-dual-channel.ts",
-          "bytes": 1437,
-          "size": "1.4 KB"
+          "bytes": 1943,
+          "size": "1.9 KB"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/braid-third-order-winding-scope.jsonld",
@@ -107781,8 +108016,8 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/force-carrier-intertwining-correspondence.jsonld",
-          "bytes": 771,
-          "size": "771 B"
+          "bytes": 770,
+          "size": "770 B"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/force-carrier-intertwining-correspondence.lean",
@@ -107796,7 +108031,7 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/force-carrier-intertwining-correspondence.ts",
-          "bytes": 1672,
+          "bytes": 1671,
           "size": "1.6 KB"
         },
         {
@@ -108611,8 +108846,8 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/intro-spectral-sequence-chirality-confinement.md",
-          "bytes": 1786,
-          "size": "1.7 KB"
+          "bytes": 1797,
+          "size": "1.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/intro-spectral-sequence-chirality-confinement.ts",
@@ -109891,8 +110126,8 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/q-dimension-layer-remark.md",
-          "bytes": 332,
-          "size": "332 B"
+          "bytes": 308,
+          "size": "308 B"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/q-dimension-layer-remark.ts",
@@ -110551,8 +110786,8 @@
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/torus-knot-delta-q-writhe.md",
-          "bytes": 1695,
-          "size": "1.7 KB"
+          "bytes": 1688,
+          "size": "1.6 KB"
         },
         {
           "path": "meqou-standard-model/mass-habiro-plancherel/torus-knot-delta-q-writhe.ts",
@@ -111146,8 +111381,8 @@
         },
         {
           "path": "meqou-standard-model/mass-theory/beta-decay-transfer-matrix-proof.md",
-          "bytes": 1696,
-          "size": "1.7 KB"
+          "bytes": 2174,
+          "size": "2.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-theory/beta-decay-transfer-matrix-proof.ts",
@@ -111166,13 +111401,13 @@
         },
         {
           "path": "meqou-standard-model/mass-theory/beta-decay-transfer-matrix.md",
-          "bytes": 2738,
-          "size": "2.7 KB"
+          "bytes": 2849,
+          "size": "2.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-theory/beta-decay-transfer-matrix.ts",
-          "bytes": 1385,
-          "size": "1.4 KB"
+          "bytes": 2156,
+          "size": "2.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-theory/bi-filtration-adelic-realization-bridge-intro.jsonld",
@@ -121310,6 +121545,36 @@
           "size": "941 B"
         },
         {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond-proof.jsonld",
+          "bytes": 631,
+          "size": "631 B"
+        },
+        {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond-proof.md",
+          "bytes": 2566,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond-proof.ts",
+          "bytes": 315,
+          "size": "315 B"
+        },
+        {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond.jsonld",
+          "bytes": 819,
+          "size": "819 B"
+        },
+        {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond.md",
+          "bytes": 4082,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "meqou-standard-model/nuclear-interactions/no-spectator-free-bond.ts",
+          "bytes": 951,
+          "size": "951 B"
+        },
+        {
           "path": "meqou-standard-model/nuclear-interactions/nuclear-binding-intro.jsonld",
           "bytes": 416,
           "size": "416 B"
@@ -121491,7 +121756,7 @@
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 28942,
+          "bytes": 29016,
           "size": "28.3 KB"
         },
         {
@@ -131488,6 +131753,11 @@
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeStarRing.lean",
           "bytes": 6260,
           "size": "6.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeStarStructure.lean",
+          "bytes": 13813,
+          "size": "13.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeTensorFrobenius.lean",
@@ -145620,6 +145890,11 @@
           "size": "38.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/BringHalfPlane.lean",
+          "bytes": 2608,
+          "size": "2.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/BringHodgeSplitting.lean",
           "bytes": 9965,
           "size": "9.7 KB"
@@ -145628,6 +145903,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/BringJacobianIsogeny.lean",
           "bytes": 12185,
           "size": "11.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/BringJacobianLattice.lean",
+          "bytes": 2466,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/BringJacobianProduct.lean",
@@ -145648,6 +145928,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/BringMirrorCohomology.lean",
           "bytes": 24169,
           "size": "23.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/BringNormalizedCoefficients.lean",
+          "bytes": 2831,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/BringOsculatingPlane.lean",
@@ -145683,6 +145968,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean",
           "bytes": 9720,
           "size": "9.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/BringRealSide.lean",
+          "bytes": 1774,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/BringResidueForm.lean",
@@ -157106,22 +157396,22 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeAll.lean",
-          "bytes": 19308,
-          "size": "18.9 KB"
+          "bytes": 20989,
+          "size": "20.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeChainConverse.lean",
-          "bytes": 19011,
-          "size": "18.6 KB"
+          "bytes": 20792,
+          "size": "20.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeConverse.lean",
-          "bytes": 15235,
-          "size": "14.9 KB"
+          "bytes": 15134,
+          "size": "14.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeDeterminants.lean",
-          "bytes": 12618,
+          "bytes": 12632,
           "size": "12.3 KB"
         },
         {
@@ -157131,33 +157421,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeFigureEight.lean",
-          "bytes": 8830,
-          "size": "8.6 KB"
+          "bytes": 8942,
+          "size": "8.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeFrames.lean",
-          "bytes": 21887,
+          "bytes": 21889,
           "size": "21.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeLocal.lean",
-          "bytes": 12121,
-          "size": "11.8 KB"
+          "bytes": 15542,
+          "size": "15.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeSolution.lean",
-          "bytes": 22537,
-          "size": "22.0 KB"
+          "bytes": 22753,
+          "size": "22.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeTransvection.lean",
-          "bytes": 21145,
-          "size": "20.6 KB"
+          "bytes": 21267,
+          "size": "20.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeTrefoil.lean",
+          "bytes": 5739,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/DegreeWhole.lean",
-          "bytes": 31993,
-          "size": "31.2 KB"
+          "bytes": 30089,
+          "size": "29.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TileIntegral/Diagram.lean",
@@ -158736,7 +159031,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1189328,
+          "bytes": 1191080,
           "size": "1.1 MB"
         },
         {
@@ -162885,6 +163180,11 @@
           "size": "13.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/TwoStrandKoszulTorsionZero.lean",
+          "bytes": 11292,
+          "size": "11.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/TwoTimeReversals.lean",
           "bytes": 8985,
           "size": "8.8 KB"
@@ -163223,6 +163523,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/AdelicSubstrate.lean",
           "bytes": 1902,
           "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ArrowChains.lean",
+          "bytes": 3755,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/AtomWordCutTrace.lean",
@@ -163725,6 +164030,16 @@
           "size": "363 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainFreeEnd.lean",
+          "bytes": 9019,
+          "size": "8.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainResponse.lean",
+          "bytes": 13263,
+          "size": "13.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean",
           "bytes": 351,
           "size": "351 B"
@@ -163825,6 +164140,21 @@
           "size": "7.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/AroundTwice.lean",
+          "bytes": 623,
+          "size": "623 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberAcross.lean",
+          "bytes": 1727,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberBasis.lean",
+          "bytes": 6733,
+          "size": "6.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberCoordinates.lean",
           "bytes": 13045,
           "size": "12.7 KB"
@@ -163835,9 +164165,39 @@
           "size": "3.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberCrossings.lean",
+          "bytes": 981,
+          "size": "981 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberCurves.lean",
+          "bytes": 11372,
+          "size": "11.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberExact.lean",
+          "bytes": 13359,
+          "size": "13.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberGroup.lean",
           "bytes": 1832,
           "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberJump.lean",
+          "bytes": 3906,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberPeriods.lean",
+          "bytes": 6664,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberPotential.lean",
+          "bytes": 5660,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/CurveTriangulation/ChamberTable.lean",
@@ -163973,6 +164333,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.lean",
           "bytes": 21396,
           "size": "20.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/GenusFromTheBraidClock.lean",
+          "bytes": 8934,
+          "size": "8.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/GlobalSymmetrizer.lean",
@@ -167265,6 +167630,11 @@
           "size": "9.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/FigureEightHolonomy.lean",
+          "bytes": 4660,
+          "size": "4.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/FigureEightShapes.lean",
           "bytes": 6565,
           "size": "6.4 KB"
@@ -168423,6 +168793,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/IdealGluingFree.lean",
           "bytes": 10771,
           "size": "10.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/IdealShapeOrientation.lean",
+          "bytes": 1272,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/IdealTetHermitianFaces.lean",
@@ -170655,6 +171030,11 @@
           "size": "6.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/SurfaceCurveReverse.lean",
+          "bytes": 5161,
+          "size": "5.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/SurfaceExponentChainAlgebra.lean",
           "bytes": 1283,
           "size": "1.3 KB"
@@ -170678,6 +171058,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/SurfaceReindex.lean",
           "bytes": 3889,
           "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/SurfaceSideValues.lean",
+          "bytes": 2985,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/SurrealInfinitesimalTautochroneAndDyadicCuts.lean",
@@ -172440,6 +172825,16 @@
           "size": "2.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Electromagnetism/ChainShare.lean",
+          "bytes": 8550,
+          "size": "8.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Electromagnetism/ChargeOnLoops.lean",
+          "bytes": 8271,
+          "size": "8.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Electromagnetism/ChargePartOfATurn.lean",
           "bytes": 5132,
           "size": "5.0 KB"
@@ -172466,8 +172861,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Electromagnetism/DualNetworks.lean",
-          "bytes": 11608,
-          "size": "11.3 KB"
+          "bytes": 24377,
+          "size": "23.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Electromagnetism/DurationOfMeeting.lean",
@@ -172560,6 +172955,11 @@
           "size": "6.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Electromagnetism/PhotonSurface.lean",
+          "bytes": 3030,
+          "size": "3.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Electromagnetism/StarPlaquetteField.lean",
           "bytes": 8218,
           "size": "8.0 KB"
@@ -172603,6 +173003,11 @@
           "path": "quantum-observable-universe/lean/QOU/Electromagnetism/ZeroModeReadingFree.lean",
           "bytes": 11488,
           "size": "11.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Electromagnetism/ZigzagLetters.lean",
+          "bytes": 4398,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FieldWithOneElement/ProjectiveCount.lean",
@@ -173453,6 +173858,11 @@
           "path": "quantum-observable-universe/lean/QOU/Foundations/GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge.lean",
           "bytes": 18502,
           "size": "18.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Foundations/OneClock.lean",
+          "bytes": 9050,
+          "size": "8.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Foundations/OnePointLimitSpace.lean",
@@ -175138,11 +175548,6 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/Backing/AlphaClusterActivationGate.lean",
           "bytes": 4109,
           "size": "4.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/MassTheory/Backing/AomegaFouroneDtCount.lean",
-          "bytes": 1631,
-          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/Backing/BindingRecurrenceNotConstant.lean",
@@ -180721,8 +181126,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/beta_decay_transfer_matrix.lean",
-          "bytes": 5834,
-          "size": "5.7 KB"
+          "bytes": 7023,
+          "size": "6.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/bohr_radius_categorical.lean",
@@ -184910,6 +185315,11 @@
           "size": "2.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/LowestFilling.lean",
+          "bytes": 8410,
+          "size": "8.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/M1ScissorsModeAndEndersSumRuleBridge.lean",
           "bytes": 15079,
           "size": "14.7 KB"
@@ -186625,6 +187035,11 @@
           "size": "389 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectatorFreeBond.lean",
+          "bytes": 8270,
+          "size": "8.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectralDualityTransfer.lean",
           "bytes": 35788,
           "size": "34.9 KB"
@@ -186716,13 +187131,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/StokesBridgeSign.lean",
-          "bytes": 2018,
-          "size": "2.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean",
-          "bytes": 7174,
-          "size": "7.0 KB"
+          "bytes": 1564,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/StokesDTCountExceedsRecursionOrder.lean",
@@ -187008,6 +187418,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean",
           "bytes": 17630,
           "size": "17.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/TetrahedronStates.lean",
+          "bytes": 23698,
+          "size": "23.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TetraplecticProductRecurrence.lean",
@@ -191210,6 +191625,11 @@
           "size": "13.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/ElectronVertexCollapse.lean",
+          "bytes": 9770,
+          "size": "9.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ElectronWordTrace.lean",
           "bytes": 2754,
           "size": "2.7 KB"
@@ -193155,6 +193575,11 @@
           "size": "377 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutrinoFramingFree.lean",
+          "bytes": 7710,
+          "size": "7.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutrinoFromStrands.lean",
           "bytes": 21804,
           "size": "21.3 KB"
@@ -193528,6 +193953,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonClass.lean",
           "bytes": 10763,
           "size": "10.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonCurvatureGram.lean",
+          "bytes": 11352,
+          "size": "11.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonElectronDuality.lean",
@@ -194488,6 +194918,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SpinLiftKinematics.lean",
           "bytes": 363,
           "size": "363 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/SpinOneEmBetaNoGo.lean",
+          "bytes": 5954,
+          "size": "5.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SpinorMinkowski.lean",
@@ -281921,8 +282356,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/StarPlaquetteResistance.lean",
-          "bytes": 2411,
-          "size": "2.4 KB"
+          "bytes": 2566,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/StaticStarGreen.lean",
@@ -300410,6 +300845,11 @@
           "size": "563 B"
         },
         {
+          "path": "references/brown1962-collar.json",
+          "bytes": 703,
+          "size": "703 B"
+        },
+        {
           "path": "references/brown2012-mtm-over-z.json",
           "bytes": 1085,
           "size": "1.1 KB"
@@ -315151,8 +315591,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 209147,
-          "size": "204.2 KB"
+          "bytes": 209177,
+          "size": "204.3 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
@@ -315531,18 +315971,18 @@
         },
         {
           "path": "speculative-open-problems/confinement-phases/confinement-phase-stratification-interpretation.jsonld",
-          "bytes": 873,
-          "size": "873 B"
+          "bytes": 915,
+          "size": "915 B"
         },
         {
           "path": "speculative-open-problems/confinement-phases/confinement-phase-stratification-interpretation.md",
-          "bytes": 470,
-          "size": "470 B"
+          "bytes": 286,
+          "size": "286 B"
         },
         {
           "path": "speculative-open-problems/confinement-phases/confinement-phase-stratification-interpretation.ts",
-          "bytes": 1471,
-          "size": "1.4 KB"
+          "bytes": 1499,
+          "size": "1.5 KB"
         },
         {
           "path": "speculative-open-problems/confinement-phases/confinement-phase-stratification-proof.jsonld",
@@ -319991,8 +320431,8 @@
         },
         {
           "path": "values/registry.ts",
-          "bytes": 223162,
-          "size": "217.9 KB"
+          "bytes": 223786,
+          "size": "218.5 KB"
         },
         {
           "path": "visualizer/overview/overview.ts",

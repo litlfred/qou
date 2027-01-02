@@ -295,6 +295,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: for every TorusKnot K (2&lt;=m&lt;=n, gcd 1), IsBringSaturating K (genus = 4) iff (m,n)=(2,9) or (3,5) -- now the &#39;exactly&#39; of the md, both directions; both T_{2,9} and T_{3,5} exist as torus knots; a saturating knot has 2g(K)=8, the rank of H_1(Sigma_4,Z)=Z^8. The selection rule g(K)=g(Sigma_4)=4 is a definition in both md and Lean, as the proof block says. The Seifert-homology rank 2g is encoded as the arithmetic 2*genus=8 (standard fact, not formalised as homology). &#39;Force-carrier sector of any QOU on Sigma_4&#39; is the definitional naming, not a further claim. Proof block solves (m-1)(n-1)=8 as the Lean does; its crossing-number paragraph goes beyond the statement (sibling corollary force_carrier_categorical_complexity).&quot;,
       &quot;notes&quot;: &quot;The library olean for BraidKnotOctonion.ForceCarrierBringUniqueness is stale: importing the module does not yet expose the _statement decl (checked by compiling the source directly). Rebuild/contribute the cache so lean.ref resolves for importers. .ts still has validation: not_checked.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;305c436cf74c&quot;,
+        &quot;ts&quot;: &quot;b17121c80b82&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qou-vwl3-reader&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9316a1784a9093123943d54c35d9fd9e32e1ff45&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;QOU.Archimedean.force_carrier_bring_uniqueness_statement (pinned package, MathlibContrib/LowDimTopology/ForceCarrierBringUniqueness.lean) proves genus 4 iff (m,n) is (2,9) or (3,5), the existence of both, and 2g = 8. The page states 2 &lt;= m &lt;= n and gcd 1, the fields of Lean&#39;s TorusKnot. The topology (Seifert genus, rank of H1) is standard and not in Lean; saturation is a definition on the page.&quot;,
+      &quot;notes&quot;: &quot;Read at 101547f270. First reading (f768e0f055) gave warn: &#39;smallest genus&#39; and &#39;up to mirror image&#39; were missing; repaired.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

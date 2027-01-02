@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lowest-filling-unique-at-closures</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-lowest-filling-unique-at-closures",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lowest-filling-unique-at-closures",
+  "kind": "proof",
+  "title": "Proof: The lowest filling is unique exactly when the shells are full",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-lowest-filling-unique-at-closures"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LowestFilling.lowest_filling",
+  "text": "lowest-filling-unique-at-closures-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-lowest-filling-unique-at-closures/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lowest-filling-unique-at-closures</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-lowest-filling-unique-at-closures</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:lowest-filling-unique-at-closures">en/meqou-standard-model/#prf:lowest-filling-unique-at-closures</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The lowest filling is unique exactly when the shells are full.</strong> <strong>Idea.</strong> Moving one particle from a higher state to a lower empty one saves energy. Moving it inside a shell costs nothing. So a lowest filling has no gaps below, and it can be changed exactly when its top shell is partly empty.</p>
+<p><strong>(a)</strong> Let <code class="language-math math-inline">S</code> be a lowest filling, <code class="language-math math-inline">x \in S</code> and <code class="language-math math-inline">y \notin S</code>. Replacing <code class="language-math math-inline">x</code> by <code class="language-math math-inline">y</code> gives a filling with the same number of particles, so its energy is not less than that of <code class="language-math math-inline">S</code>. Hence <code class="language-math math-inline">E(x) \le E(y)</code>.</p>
+<p>Conversely, suppose that <code class="language-math math-inline">E(x) \le E(y)</code> for all <code class="language-math math-inline">x \in S</code> and <code class="language-math math-inline">y \notin S</code>, and let <code class="language-math math-inline">T</code> be a filling with the same number of particles. The states in both <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code> contribute equally to both energies. The sets <code class="language-math math-inline">S \smallsetminus T</code> and <code class="language-math math-inline">T \smallsetminus S</code> have the same number of elements. If they are not
+empty, let <code class="language-math math-inline">x</code> be a state of highest energy in <code class="language-math math-inline">S \smallsetminus T</code>. Every state of <code class="language-math math-inline">S \smallsetminus T</code> has energy at most <code class="language-math math-inline">E(x)</code>, and every state of <code class="language-math math-inline">T \smallsetminus S</code> is not in <code class="language-math math-inline">S</code>, so it has energy at least <code class="language-math math-inline">E(x)</code>. So the energy of <code class="language-math math-inline">S</code> is at most that of <code class="language-math math-inline">T</code>.</p>
+<p><strong>(b)</strong> <em>Full shells give uniqueness.</em> Let <code class="language-math math-inline">n = d_1 + \cdots + d_K</code>. There are finitely many fillings by <code class="language-math math-inline">n</code> particles, and the first <code class="language-math math-inline">K</code> shells are one of them, so a lowest filling exists. Let <code class="language-math math-inline">T</code> be any lowest filling. If <code class="language-math math-inline">T</code> had a state <code class="language-math math-inline">x</code> outside the first <code class="language-math math-inline">K</code> shells, then some state <code class="language-math math-inline">y</code> of these shells would be empty, since the
+number of particles is the same. But <code class="language-math math-inline">y</code> lies in a lower shell than <code class="language-math math-inline">x</code>, which contradicts (a). So <code class="language-math math-inline">T</code> is the set of states of the first <code class="language-math math-inline">K</code> shells.</p>
+<p><em>Uniqueness gives full shells.</em> Let <code class="language-math math-inline">S</code> be the only lowest filling by <code class="language-math math-inline">n</code> particles. If <code class="language-math math-inline">n = 0</code>, take <code class="language-math math-inline">K = 0</code>. Otherwise let <code class="language-math math-inline">x \in S</code> be a state in the highest occupied shell, and let <code class="language-math math-inline">K</code> be the number of this shell. All states of <code class="language-math math-inline">S</code> lie in the first <code class="language-math math-inline">K</code> shells. Suppose that a state <code class="language-math math-inline">y</code> of these shells is empty. By (a), <code class="language-math math-inline">E(x) \le E(y)</code>, so <code class="language-math math-inline">y</code> also lies in
+shell <code class="language-math math-inline">K</code> and has the same energy as <code class="language-math math-inline">x</code>. Then replacing <code class="language-math math-inline">x</code> by <code class="language-math math-inline">y</code> gives a second lowest filling, which is a contradiction. So <code class="language-math math-inline">S</code> consists of all states of the first <code class="language-math math-inline">K</code> shells.</p>
+<p><strong>(c)</strong> The partial sums of <code class="language-math math-inline">2, 6, 12, 8, 22, 32, 44</code> are <code class="language-math math-inline">2, 8, 20, 28, 50, 82, 126</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lowest-filling-unique-at-closures</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The lowest filling is unique exactly when the shells are full</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-lowest-filling-unique-at-closures</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.LowestFilling.lowest_filling</dd>
+<dt>text</dt><dd>lowest-filling-unique-at-closures-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

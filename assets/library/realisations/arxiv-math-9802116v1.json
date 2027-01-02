@@ -201,25 +201,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean",
-      "line": 336
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.ComoduleAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.exists_twist",
      "keyword": "theorem",
      "status": "proved",
@@ -233,6 +214,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean",
+      "line": 336
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.ComoduleAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
      },
      "usedBy": []
     }
@@ -613,25 +613,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
-      "line": 192
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.1.** The twisted group algebra of the doubled cochain `F̄` on\n`G × ℤ/2` is the Cayley–Dickson algebra of `R_F[G]` with respect to `σ(x) = s(x) x` and `α`. The\nstatement needs only `s(1) = 1`, not that `σ` is an involution."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
      "keyword": "theorem",
      "status": "proved",
@@ -645,6 +626,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.1.** Let `F` be a cochain on a commutative monoid `G`, let\n`s : G → Rˣ` with `s(1) = 1`, and let `α` be a unit. The doubled cochain `F̄` on `G × ℤ/2` has the four\nvalues below, and `R_F̄[G × ℤ/2]` is the Cayley–Dickson algebra of `R_F[G]` for `σ(x) = s(x) x` and `α`:\n`x ↦ (x, 0)` and `νx ↦ (0, x)` is an isomorphism of `R`-algebras, and it carries `x ↦ s̄(x) x` to the\nCayley–Dickson conjugation. The hypothesis of the paper that `σ` is a strong involution is not needed."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
+      "line": 192
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.1.** The twisted group algebra of the doubled cochain `F̄` on\n`G × ℤ/2` is the Cayley–Dickson algebra of `R_F[G]` with respect to `σ(x) = s(x) x` and `α`. The\nstatement needs only `s(1) = 1`, not that `σ` is an involution."
      },
      "usedBy": []
     }
@@ -727,25 +727,6 @@
    "number": "4.4",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
-      "line": 193
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -838,6 +819,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.4.** The `2ⁿ⁺¹`-onions are the Cayley–Dickson algebra, with\n`α = -1`, of the `2ⁿ`-onions with their conjugation `x ↦ F(x, x) x`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
+      "line": 193
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
      },
      "usedBy": []
     }
@@ -1546,14 +1546,14 @@
     "block": "prop-sec-001-01",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
-     },
-     {
       "name": "DualQuasiBialgebra.exists_twist",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
+     },
+     {
+      "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
      }
     ]
    },
@@ -1757,14 +1757,14 @@
     "block": "prop-sec-003-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv"
-     },
-     {
       "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv"
+     },
+     {
+      "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv"
      }
     ]
    },
@@ -1807,11 +1807,6 @@
     "block": "prop-sec-003-05",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
-     },
-     {
       "name": "UnitCochain.onionExp_one",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/UnitCochain.onionExp_one"
@@ -1835,6 +1830,11 @@
       "name": "TwistedGroupAlgebra.onionEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/TwistedGroupAlgebra.onionEquiv"
+     },
+     {
+      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
      }
     ]
    },

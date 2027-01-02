@@ -22,7 +22,7 @@
   ],
   "label": "prose:dune-hyperk-octant-binary-pair",
   "kind": "prose",
-  "title": "Anti-correlated octant and CP-phase binary pair for DUNE and Hyper-Kamiokande",
+  "title": "Octant and CP phase for DUNE and Hyper-Kamiokande: twelve mixing versions",
   "text": "dune-hyperk-octant-binary-pair.md",
   "provenance": "authored"
 }
@@ -58,78 +58,164 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prose-dune-hyperk-octant-binary-pair</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#prose:dune-hyperk-octant-binary-pair">en/meqou-empirics/#prose:dune-hyperk-octant-binary-pair</a>.</p>
 <section class="fa-node-text">
-<p><strong>Anti-correlated octant and CP-phase binary pair for DUNE and Hyper-Kamiokande.</strong></p>
+<p><strong>Octant and CP phase for DUNE and Hyper-Kamiokande: twelve mixing versions.</strong></p>
 <p>Current global oscillation fits leave the atmospheric mixing angle <code class="language-math math-inline">\theta_{23}</code> clustered near maximal mixing (<code class="language-math math-inline">\sin^2\theta_{23} \approx 0.5</code>) and have not decisively separated the lower octant (<code class="language-math math-inline">\theta_{23} &#x3C; 45^\circ</code>) from the upper octant (<code class="language-math math-inline">\theta_{23} > 45^\circ</code>) or fixed the leptonic CP-violating phase <code class="language-math math-inline">\delta_{\mathrm{CP}}</code> <span class="cite" data-keys="esteban-nufit2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/esteban-nufit2024/">Esteban et al. 2024</a>]</span>. Two next-generation long-baseline facilities, the Deep Underground Neutrino Experiment (DUNE) <span class="cite" data-keys="abi-dune2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abi-dune2020/">Abi and DUNE Collaboration 2020</a>]</span> and Hyper-Kamiokande <span class="cite" data-keys="abe-hyperk2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abe-hyperk2018/">Abe and Hyper-Kamiokande Proto-Collaboration 2018</a>]</span>, are being constructed specifically to resolve the <code class="language-math math-inline">\theta_{23}</code> octant, the neutrino mass ordering, and <code class="language-math math-inline">\delta_{\mathrm{CP}}</code> at high statistical significance.</p>
-<h3><span class="fa-num">4.4</span> The Binary Commitment</h3>
-<p>Within the Bring-surface <code class="language-math math-inline">A_4 \subset S_5</code> lepton mixing structure, the framing sign follows from <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n32">N32</a>, which gives <code class="language-math math-inline">J_{\mathrm{PMNS}} &#x3C; 0</code> and <code class="language-math math-inline">\sin\delta_{\mathrm{CP}} &#x3C; 0</code>; the opposite orientation sheet misses the measured solar angle by <code class="language-math math-inline">6.4\sigma</code>, which is a check and not the selection. The four real parameters of the mixing matrix are named assignments (an open neutrino-sector assignment). The octant sign <code class="language-math math-inline">\varepsilon_{23}</code> is free: two readouts that agree on every other premise give opposite octants (Lean <code>octant_free</code>). It is not a sign convention (<code>stepInv23_trimaximal</code>), and at the moduli shown it alone decides the octant (<code>octant_of_plus</code>, <code>octant_of_minus</code>). The framing <code class="language-math math-inline">k_e</code> shown with each sign was chosen by matching the measured reactor angle. What remains is a single anti-correlated binary pair, Branch A (upper octant) and Branch B (lower octant), related by the approximate <code class="language-math math-inline">\mu</code>–<code class="language-math math-inline">\tau</code> reflection exchange that flips the sign of <code class="language-math math-inline">\Delta_{23} = \sin^2\theta_{23} - \tfrac{1}{2}</code> while preserving the sign of <code class="language-math math-inline">\sin\delta_{\mathrm{CP}}</code>:</p>
+<h3><span class="fa-num">4.4</span> The Versions</h3>
+<p>In the lepton mixing structure of the Bring surface, <code class="language-math math-inline">A_4 \subset S_5</code>, the mixing matrix is <code class="language-math math-inline">U_e^\dagger U_{\mathrm{TBM}}</code>, where <code class="language-math math-inline">U_{\mathrm{TBM}}</code> is tribimaximal mixing and <code class="language-math math-inline">U_e</code> is the Cayley factor of two nearest-neighbour steps,</p>
+<pre><code class="language-math math-display">z_{12} = v^{k}\,\frac{h}{[2]_q}\,e^{-2\pi i/5}, \qquad z_{23} = \varepsilon_{23}\, n\,\frac{h}{2\,[2]_q[3]_q}, \qquad v^2 = q.</code></pre>
+<p>The sizes <code class="language-math math-inline">h/[2]_q</code> and <code class="language-math math-inline">h/(2[2]_q[3]_q)</code> and the two phases are named assignments (an open neutrino-sector assignment). Three discrete choices are left: the framing <code class="language-math math-inline">k</code> of the charged lepton, the multiple <code class="language-math math-inline">n \in \{1, 2\}</code> and the octant sign <code class="language-math math-inline">\varepsilon_{23}</code>. None of them is derived.</p>
+<ul>
+<li><strong>The sign is free.</strong> Two readouts that agree on every other premise give opposite octants (Lean <code>octant_free</code>), and it is not a sign convention (<code>stepInv23_trimaximal</code>).</li>
+<li><strong>The framing and the multiple are free.</strong> Every <code class="language-math math-inline">(k, n, \varepsilon_{23})</code> gives a unitary matrix of the same shape (Lean <code>version_is_mixing_matrix</code>), and <code class="language-math math-inline">|U_{e3}|^2</code> is strictly increasing in <code class="language-math math-inline">|z_{12}|</code> and in <code class="language-math math-inline">z_{23}</code> (<code>reactor_lt_of_framing</code>, <code>reactor_lt_of_step</code>), so different choices are different matrices.</li>
+<li><strong>One rule would fix the framing, and the quark mixing breaks it.</strong> If each step has to change sign under <code class="language-math math-inline">q \mapsto q^{-1}</code>, then <code class="language-math math-inline">k = 0</code> (<code>mirror_rule_iff_unframed</code>), because <code class="language-math math-inline">h/[2]_q</code> changes sign already. The quark mixing matrix has a step with <code class="language-math math-inline">k = 1</code>, so the rule does not hold there (<code>mirror_rule_excludes_common_framing</code>).</li>
+</ul>
+<p>The table lists every version with <code class="language-math math-inline">|k| \le 1</code>, the range of framings considered for the quark mixing matrix. Versions A and B are the two that the other pages use. They were first picked because their reactor angle lies close to the measured one. That is not a reason within the model, so no version is removed here. The last column is the leading <code class="language-math math-inline">\nu_\mu \to \nu_e</code> appearance weight <code class="language-math math-inline">\sin^2\theta_{23}\sin^2 2\theta_{13}</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Observable</th>
-<th>Branch A (Upper Octant)</th>
-<th>Branch B (Lower Octant)</th>
-<th>Discriminator / Sign Lock</th>
+<th><code class="language-math math-inline">k</code></th>
+<th><code class="language-math math-inline">n</code></th>
+<th><code class="language-math math-inline">\varepsilon_{23}</code></th>
+<th><code class="language-math math-inline">\sin^2\theta_{23}</code></th>
+<th><code class="language-math math-inline">\sin^2\theta_{13}</code></th>
+<th><code class="language-math math-inline">\sin^2\theta_{12}</code></th>
+<th><code class="language-math math-inline">\delta_{\mathrm{CP}}</code></th>
+<th>appearance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code class="language-math math-inline">\sin^2\theta_{23}</code></td>
-<td>0.557382<code class="language-math math-inline"> \vert  0.453931</code></td>
-<td>Opposite octants (<code class="language-math math-inline">\Delta_{23} = +0.0574</code> vs <code class="language-math math-inline">-0.0461</code>)</td>
-<td></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.52441</code></td>
+<td><code class="language-math math-inline">0.019748</code></td>
+<td><code class="language-math math-inline">0.30002</code></td>
+<td><code class="language-math math-inline">258.05^\circ</code></td>
+<td><code class="language-math math-inline">0.04061</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\delta_{\mathrm{CP}}</code> (deg)</td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.45618</code></td>
+<td><code class="language-math math-inline">0.018444</code></td>
+<td><code class="language-math math-inline">0.29913</code></td>
 <td><code class="language-math math-inline">258.28^\circ</code></td>
+<td><code class="language-math math-inline">0.03303</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.55844</code></td>
+<td><code class="language-math math-inline">0.020381</code></td>
+<td><code class="language-math math-inline">0.30049</code></td>
+<td><code class="language-math math-inline">257.93^\circ</code></td>
+<td><code class="language-math math-inline">0.04460</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.42233</code></td>
+<td><code class="language-math math-inline">0.017778</code></td>
+<td><code class="language-math math-inline">0.29872</code></td>
+<td><code class="language-math math-inline">258.39^\circ</code></td>
+<td><code class="language-math math-inline">0.02950</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.52334</code></td>
+<td><code class="language-math math-inline">0.021873</code></td>
+<td><code class="language-math math-inline">0.29863</code></td>
+<td><code class="language-math math-inline">258.41^\circ</code></td>
+<td><code class="language-math math-inline">0.04479</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.45511</code></td>
+<td><code class="language-math math-inline">0.020429</code></td>
+<td><code class="language-math math-inline">0.29773</code></td>
+<td><code class="language-math math-inline">258.66^\circ</code></td>
+<td><code class="language-math math-inline">0.03643</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">0</code> (A)</td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.55738</code></td>
+<td><code class="language-math math-inline">0.022575</code></td>
+<td><code class="language-math math-inline">0.29912</code></td>
+<td><code class="language-math math-inline">258.28^\circ</code></td>
+<td><code class="language-math math-inline">0.04920</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.42128</code></td>
+<td><code class="language-math math-inline">0.019691</code></td>
+<td><code class="language-math math-inline">0.29731</code></td>
+<td><code class="language-math math-inline">258.78^\circ</code></td>
+<td><code class="language-math math-inline">0.03253</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.52216</code></td>
+<td><code class="language-math math-inline">0.024222</code></td>
+<td><code class="language-math math-inline">0.29722</code></td>
+<td><code class="language-math math-inline">258.80^\circ</code></td>
+<td><code class="language-math math-inline">0.04936</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">1</code> (B)</td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.45393</code></td>
+<td><code class="language-math math-inline">0.022622</code></td>
+<td><code class="language-math math-inline">0.29630</code></td>
 <td><code class="language-math math-inline">259.06^\circ</code></td>
-<td>Both locked in third quadrant (<code class="language-math math-inline">\sin\delta_{\mathrm{CP}} &#x3C; 0</code>)</td>
+<td><code class="language-math math-inline">0.04015</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\sin\delta_{\mathrm{CP}}</code></td>
-<td>-0.979169<code class="language-math math-inline"> \vert  -0.981838</code></td>
-<td>Near-maximal negative CP violation</td>
-<td></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">+</code></td>
+<td><code class="language-math math-inline">0.55620</code></td>
+<td><code class="language-math math-inline">0.024999</code></td>
+<td><code class="language-math math-inline">0.29771</code></td>
+<td><code class="language-math math-inline">258.67^\circ</code></td>
+<td><code class="language-math math-inline">0.05423</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">J_{\mathrm{PMNS}}</code></td>
-<td>-0.0327030<code class="language-math math-inline"> \vert  -0.0328133</code></td>
-<td>Strictly negative on both branches</td>
-<td></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\Delta_{23}\sin\delta_{\mathrm{CP}}</code></td>
-<td>-0.0561871<code class="language-math math-inline"> \vert  0.0452327</code></td>
-<td>Opposite-sign anti-correlation lock</td>
-<td></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\sin^2\theta_{12}</code></td>
-<td>0.299115<code class="language-math math-inline"> \vert  0.296301</code></td>
-<td><code class="language-math math-inline">+0.94\%</code> solar shift (JUNO-testable)</td>
-<td></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\sin^2\theta_{13}</code></td>
-<td>0.0225749<code class="language-math math-inline"> \vert  0.0226223</code></td>
-<td>Post-diction check against reactor data</td>
-<td></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\sin^2\theta_{23}\sin^2 2\theta_{13}</code></td>
-<td>0.0491953<code class="language-math math-inline"> \vert  0.0401466</code></td>
-<td>Ratio <code class="language-math math-inline">\mathrm{A}/\mathrm{B} = 1.2254</code> (<code class="language-math math-inline">+22.54\%</code>)</td>
-<td></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">-</code></td>
+<td><code class="language-math math-inline">0.42011</code></td>
+<td><code class="language-math math-inline">0.021805</code></td>
+<td><code class="language-math math-inline">0.29588</code></td>
+<td><code class="language-math math-inline">259.19^\circ</code></td>
+<td><code class="language-math math-inline">0.03584</code></td>
 </tr>
 </tbody>
 </table>
+<p>Two things hold in all twelve. The sign alone decides the octant: <code class="language-math math-inline">\theta_{23} > 45^\circ</code> for <code class="language-math math-inline">\varepsilon_{23} = +1</code> and <code class="language-math math-inline">\theta_{23} &#x3C; 45^\circ</code> for <code class="language-math math-inline">\varepsilon_{23} = -1</code>. And <code class="language-math math-inline">\sin\delta_{\mathrm{CP}} &#x3C; 0</code>; this sign follows from <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n32">N32</a>. The opposite orientation sheet of version A misses the measured solar angle by <code class="language-math math-inline">6.4\sigma</code>, which is a check and not the selection.</p>
 <h3><span class="fa-num">4.5</span> Quantitative Falsification Criteria</h3>
-<p>With those assignments fixed, the joint DUNE and Hyper-Kamiokande datasets provide a binary falsifier:</p>
+<p>With the assignments fixed, DUNE and Hyper-Kamiokande can exclude single versions, or all twelve:</p>
 <ol>
-<li><strong>CP-phase sign falsifier.</strong> Any measurement establishing <code class="language-math math-inline">\sin\delta_{\mathrm{CP}} > 0</code> (first or second quadrant, <code class="language-math math-inline">\delta_{\mathrm{CP}} \in (0^\circ, 180^\circ)</code>) or CP conservation (<code class="language-math math-inline">\sin\delta_{\mathrm{CP}} = 0</code>) at <code class="language-math math-inline">> 5\sigma</code> falsifies both surviving branches.</li>
-<li><strong>Octant-magnitude falsifier.</strong> Neither branch permits maximal atmospheric mixing (<code class="language-math math-inline">\sin^2\theta_{23} = 0.500</code>). Measuring <code class="language-math math-inline">\sin^2\theta_{23}</code> inside <code class="language-math math-inline">(0.475, 0.535)</code> or outside <code class="language-math math-inline">[0.430, 0.585]</code> at <code class="language-math math-inline">> 5\sigma</code> excludes the entire binary pair.</li>
-<li><strong>Cross-experiment correlation lock.</strong> Branch A predicts a <code class="language-math math-inline">+22.54\%</code> larger leading <code class="language-math math-inline">\nu_\mu \to \nu_e</code> appearance amplitude at DUNE and Hyper-Kamiokande together with a <code class="language-math math-inline">+0.94\%</code> higher solar mixing angle <code class="language-math math-inline">\sin^2\theta_{12} = 0.2991</code> at JUNO, whereas Branch B predicts the lower appearance rate paired with <code class="language-math math-inline">\sin^2\theta_{12} = 0.2963</code>. Observing the upper octant paired with <code class="language-math math-inline">\sin^2\theta_{12} &#x3C; 0.297</code>, or the lower octant paired with <code class="language-math math-inline">\sin^2\theta_{12} > 0.298</code>, refutes the linked Bring-surface texture.</li>
+<li><strong>Sign of the CP phase.</strong> A measurement that establishes <code class="language-math math-inline">\sin\delta_{\mathrm{CP}} \ge 0</code> at more than <code class="language-math math-inline">5\sigma</code> excludes every version.</li>
+<li><strong>Atmospheric angle.</strong> The versions have <code class="language-math math-inline">\sin^2\theta_{23}</code> in <code class="language-math math-inline">[0.42011, 0.45618]</code> for the lower octant and in <code class="language-math math-inline">[0.52216, 0.55844]</code> for the upper. A value that lies more than <code class="language-math math-inline">5\sigma</code> from each of the twelve, maximal mixing <code class="language-math math-inline">\sin^2\theta_{23} = 0.5</code> included, excludes them all.</li>
+<li><strong>Octant together with the solar angle.</strong> Up to rounding, in the upper octant <code class="language-math math-inline">\sin^2\theta_{12} \ge 0.29722</code>, and in the lower octant <code class="language-math math-inline">\sin^2\theta_{12} \le 0.29913</code>. The upper octant with a smaller solar angle, or the lower octant with a larger one, excludes every version.</li>
 </ol>
-<p>Across terrestrial and solar matter environments, the exact Naumov--Harrison--Scott commutator determinant identity and the Toshev reduction <code class="language-math math-inline">[R_{23}, \operatorname{diag}(A, 0, 0)] = 0</code> propagate the Hodge-dual PMNS closure directly into long-baseline CP asymmetries at DUNE and Hyper-Kamiokande without fitted parameters. Evaluated on the same frozen mixing matrix, the adiabatic solar Mikheyev--Smirnov--Wolfenstein upturn reproduces the Borexino <code class="language-math math-inline">pp</code> survival probability (<code class="language-math math-inline">0.5498</code>, <code class="language-math math-inline">-0.22\sigma</code>) and <code class="language-math math-inline">{}^7\mathrm{Be}</code> survival probability (<code class="language-math math-inline">0.5292</code>, <code class="language-math math-inline">-0.017\sigma</code>) with a core resonance at <code class="language-math math-inline">E_{\mathrm{res}} = 2.031\;\mathrm{MeV}</code>, while the short-baseline reactor survival agrees with Daya Bay at <code class="language-math math-inline">+0.31\sigma</code>.</p>
+<p>These tests cover the framings in the table. A framing with <code class="language-math math-inline">|k| \ge 2</code> gives further versions.</p>
+<p>Across terrestrial and solar matter environments, the exact Naumov--Harrison--Scott commutator determinant identity and the Toshev reduction <code class="language-math math-inline">[R_{23}, \operatorname{diag}(A, 0, 0)] = 0</code> hold for every mixing matrix, so they carry each version into the long-baseline CP asymmetries at DUNE and Hyper-Kamiokande. Evaluated on a separate mixing matrix, the Hodge-dual one with a step in both sectors and no pentagonal phase, which is not one of the twelve, the adiabatic solar Mikheyev--Smirnov--Wolfenstein upturn reproduces the Borexino <code class="language-math math-inline">pp</code> survival probability (<code class="language-math math-inline">0.5498</code>, <code class="language-math math-inline">-0.22\sigma</code>) and <code class="language-math math-inline">{}^7\mathrm{Be}</code> survival probability (<code class="language-math math-inline">0.5292</code>, <code class="language-math math-inline">-0.017\sigma</code>) with a core resonance at <code class="language-math math-inline">E_{\mathrm{res}} = 2.031\;\mathrm{MeV}</code>, while the short-baseline reactor survival agrees with Daya Bay at <code class="language-math math-inline">+0.31\sigma</code>.</p>
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/dune-hyperk-octant-binary-pair.md</a>.</p>
@@ -137,7 +223,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prose:dune-hyperk-octant-binary-pair</dd>
 <dt>kind</dt><dd>prose</dd>
-<dt>title</dt><dd>Anti-correlated octant and CP-phase binary pair for DUNE and Hyper-Kamiokande</dd>
+<dt>title</dt><dd>Octant and CP phase for DUNE and Hyper-Kamiokande: twelve mixing versions</dd>
 <dt>text</dt><dd>dune-hyperk-octant-binary-pair.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

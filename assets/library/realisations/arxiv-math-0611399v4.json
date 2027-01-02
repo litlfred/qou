@@ -12,42 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Statement.lean",
-      "line": 73
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement/QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
-     "description": {
-      "layer": "L2",
-      "text": "**Costantino, Theorem 1.2**: for `θ` of hyperbolic type and admissible `bⁿ` with `bⁿ/n → θ`,\nthe growth of the `6j`-symbols of `bⁿ` at `exp(2πi/n)` is `2 Vol(T(α))` with\n`αᵢ = |2π(θᵢ - 1/2)|`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:six-j-volume-root-of-unity",
-       "title": "Growth of the quantum $6j$ symbol at a root of unity and truncated tetrahedra",
-       "document": "meqou-geometry-and-mass",
-       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/six-j-volume-root-of-unity.ts",
-       "how": "cites",
-       "href": "en/meqou-geometry-and-mass/#rem:six-j-volume-root-of-unity"
-      },
-      {
-       "label": "prop:q-cell-fcc-deficit-closed-form",
-       "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
-       "document": "meqou-geometry-and-mass",
-       "path": "folio/meqou-geometry-and-mass/q-geometry/q-cell-fcc-deficit-closed-form.ts",
-       "how": "cites",
-       "href": "en/meqou-geometry-and-mass/#prop:q-cell-fcc-deficit-closed-form"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
      "keyword": "theorem",
      "status": "proved",
@@ -69,6 +33,42 @@
        "document": "meqou-geometry-and-mass",
        "path": "folio/meqou-geometry-and-mass/fluid-dynamics/six-j-volume-root-of-unity.ts",
        "how": "formalises",
+       "href": "en/meqou-geometry-and-mass/#rem:six-j-volume-root-of-unity"
+      },
+      {
+       "label": "prop:q-cell-fcc-deficit-closed-form",
+       "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/q-geometry/q-cell-fcc-deficit-closed-form.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#prop:q-cell-fcc-deficit-closed-form"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Statement.lean",
+      "line": 73
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement/QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
+     "description": {
+      "layer": "L2",
+      "text": "**Costantino, Theorem 1.2**: for `θ` of hyperbolic type and admissible `bⁿ` with `bⁿ/n → θ`,\nthe growth of the `6j`-symbols of `bⁿ` at `exp(2πi/n)` is `2 Vol(T(α))` with\n`αᵢ = |2π(θᵢ - 1/2)|`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:six-j-volume-root-of-unity",
+       "title": "Growth of the quantum $6j$ symbol at a root of unity and truncated tetrahedra",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/six-j-volume-root-of-unity.ts",
+       "how": "cites",
        "href": "en/meqou-geometry-and-mass/#rem:six-j-volume-root-of-unity"
       },
       {
@@ -143,14 +143,14 @@
     "pages": "2",
     "lean": [
      {
-      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement/QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume"
-     },
-     {
       "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Theorem/QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement/QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume"
      },
      {
       "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
@@ -295,27 +295,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ",
      "files": 41,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
     },
     {
      "path": "folio/meqou-geometry-and-mass/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/meqou-geometry-and-mass/fluid-dynamics"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume"
     }
    ]
   }

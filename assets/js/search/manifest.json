@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "d7a9473d87b0b3bb06d204f43d6cb43d189c740c0f4c5711b68fbc637be58cb6",
+    "sha256": "4b20a3336d569005aa1484d4eaa74dc226962659de7160d425db00be612354d9",
     "entries": 15014,
-    "bytes": 42332159
+    "bytes": 42388441
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 11599,
-      "bytes": 18306888
+      "bytes": 18309511
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-annexes.json",
       "entries": 53,
-      "bytes": 2370164,
+      "bytes": 2370552,
       "index": {
         "path": "assets/js/search/doc-en-meqou-annexes.idx.json",
-        "bytes": 8745804
+        "bytes": 8767693
       }
     },
     {
@@ -51,10 +51,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-empirics.json",
       "entries": 81,
-      "bytes": 1607612,
+      "bytes": 1611370,
       "index": {
         "path": "assets/js/search/doc-en-meqou-empirics.idx.json",
-        "bytes": 5524912
+        "bytes": 5535210
       }
     },
     {
@@ -62,10 +62,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-foundations.json",
       "entries": 139,
-      "bytes": 4542061,
+      "bytes": 4549180,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 11666164
+        "bytes": 11677024
       }
     },
     {
@@ -73,10 +73,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-geometry-and-mass.json",
       "entries": 93,
-      "bytes": 3838513,
+      "bytes": 3879748,
       "index": {
         "path": "assets/js/search/doc-en-meqou-geometry-and-mass.idx.json",
-        "bytes": 10316841
+        "bytes": 10412694
       }
     },
     {
@@ -84,10 +84,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-standard-model.json",
       "entries": 222,
-      "bytes": 5899165,
+      "bytes": 5901186,
       "index": {
         "path": "assets/js/search/doc-en-meqou-standard-model.idx.json",
-        "bytes": 16255745
+        "bytes": 16257894
       }
     },
     {
@@ -95,7 +95,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 43,
-      "bytes": 577468
+      "bytes": 577240
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -116,10 +116,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2706,
-      "bytes": 4779392,
+      "bytes": 4778758,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 14384756
+        "bytes": 14377342
       }
     },
     {
@@ -148,5 +148,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/5848f742518d18fa9e75c91cd0d8597bc30a4d51/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/bf4a389d63a1179e97c61b0ed40f460c4e381cd4/search-index/"
 }

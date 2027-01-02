@@ -13402,6 +13402,23 @@
       "bibo:doi": "10.1090/S0002-9904-1960-10400-4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/brown1962-collar",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Locally flat imbeddings of topological manifolds",
+      "dcterms:creator": [
+        "Brown, Morton"
+      ],
+      "dcterms:issued": "1962",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "75",
+      "bibo:issue": "2",
+      "bibo:pages": "331-341",
+      "bibo:doi": "10.2307/1970177"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/motivicperiodsandp1minus3pointsv3",
       "@type": [
         "fabio:Work",

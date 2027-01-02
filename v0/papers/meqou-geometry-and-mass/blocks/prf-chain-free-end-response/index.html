@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:chain-free-end-response</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-chain-free-end-response",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chain-free-end-response",
+  "kind": "proof",
+  "title": "Proof of the response at the free end of a chain",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-chain-free-end-response"
+  ],
+  "tags": [
+    "chain",
+    "quantum-integer",
+    "bilinear-form",
+    "response"
+  ],
+  "text": "chain-free-end-response-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-chain-free-end-response/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:chain-free-end-response</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-chain-free-end-response</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:chain-free-end-response">en/meqou-geometry-and-mass/#prf:chain-free-end-response</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the response at the free end of a chain.</strong> The idea is to go along the chain from the first curve to the free end. Each curve only sees its two neighbours, so one relation between neighbours carries the solution along.</p>
+<p><strong>The numbers <code class="language-math math-inline">h_n</code>.</strong> Put <code class="language-math math-inline">h_{-1} = 0</code>. From the sum one reads off <code class="language-math math-inline">h_{n+1} = a\,h_n + b^{n+1}</code> and hence</p>
+<pre><code class="language-math math-display">  h_{n+1} = (a+b)\,h_n - ab\,h_{n-1} .</code></pre>
+<p><strong>Part 1.</strong> Let <code class="language-math math-inline">u_k</code> and <code class="language-math math-inline">v_k</code> be the negatives of the two values of the form on the curves <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k+1</code>, so <code class="language-math math-inline">u_k v_k = ab</code>, and put <code class="language-math math-inline">u_0 = ab</code>, <code class="language-math math-inline">v_0 = 1</code>. The equation at an inner curve is</p>
+<pre><code class="language-math math-display">  (a+b)\,x_k = u_k\, x_{k+1} + v_{k-1}\, x_{k-1}, \qquad x_0 = 0,</code></pre>
+<p>and at the last curve it is <code class="language-math math-inline">(a+b)\,x_n = 1 + v_{n-1}\,x_{n-1}</code>. We claim <code class="language-math math-inline">h_k\,x_k = h_{k-1}\,u_k\,x_{k+1}</code> for <code class="language-math math-inline">k &#x3C; n</code>. For <code class="language-math math-inline">k = 0</code> both sides vanish. Suppose it holds for <code class="language-math math-inline">k - 1</code>. Multiply the equation at curve <code class="language-math math-inline">k</code> by <code class="language-math math-inline">h_{k-1}</code>. The last term is <code class="language-math math-inline">v_{k-1} h_{k-1} x_{k-1} = v_{k-1} u_{k-1} h_{k-2}\, x_k = ab\,h_{k-2}\,x_k</code>. Bring it to the left. By the rule for the <code class="language-math math-inline">h_n</code> the factor of <code class="language-math math-inline">x_k</code> there is <code class="language-math math-inline">(a+b)h_{k-1} - ab\,h_{k-2} = h_k</code>, which is the claim. At the last curve the same step works with <code class="language-math math-inline">1</code> in place of <code class="language-math math-inline">u_n x_{n+1}</code> and gives <code class="language-math math-inline">h_n\,x_n = h_{n-1}</code>. Only the products <code class="language-math math-inline">u_k v_k</code> enter, and so neither the signs matter nor which of the two values belongs to which order of two neighbours.</p>
+<p><strong>Part 2.</strong> Here <code class="language-math math-inline">x_n</code> and <code class="language-math math-inline">x_{n+1}</code> are the responses of two chains. By part 1 for each of them,</p>
+<pre><code class="language-math math-display">  h_n\,h_{n+1}\,(x_{n+1} - x_n) = h_n^2 - h_{n-1}\,h_{n+1} .</code></pre>
+<p>The right side is multiplied by <code class="language-math math-inline">ab</code> when <code class="language-math math-inline">n</code> grows by one. Indeed, replace one factor <code class="language-math math-inline">h_{n+1}</code> in <code class="language-math math-inline">h_{n+1}^2</code> and the factor <code class="language-math math-inline">h_{n+2}</code> in <code class="language-math math-inline">h_n h_{n+2}</code> by the rule: the terms with <code class="language-math math-inline">a + b</code> cancel, and <code class="language-math math-inline">ab\,(h_n^2 - h_{n-1}h_{n+1})</code> remains. For <code class="language-math math-inline">n = 0</code> it is <code class="language-math math-inline">h_0^2 = 1</code>. So it is <code class="language-math math-inline">(ab)^n</code>.</p>
+<p><strong>Part 3.</strong> For <code class="language-math math-inline">a = q^2</code> and <code class="language-math math-inline">b = 1</code> the sum is <code class="language-math math-inline">h_n = 1 + q^2 + \cdots + q^{2n} = q^n\,[n+1]</code>. Put this into part 1 and cancel <code class="language-math math-inline">q^{n-1}</code>. In part 2 the left side is <code class="language-math math-inline">q^{2n+1}[n+1][n+2](x_{n+1} - x_n)</code> and the right side is <code class="language-math math-inline">q^{2n}</code>; cancel <code class="language-math math-inline">q^{2n}</code>. For <code class="language-math math-inline">t = q^{-2}</code> replace <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q^{-1}</code>, which does not change <code class="language-math math-inline">[n]</code>. For the balanced form <code class="language-math math-inline">h_n = [n+1]</code> and <code class="language-math math-inline">ab = 1</code>, so there is no factor to cancel.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/chain-free-end-response-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:chain-free-end-response</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the response at the free end of a chain</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-chain-free-end-response</dd>
+<dt>tags</dt><dd><ul><li>chain</li><li>quantum-integer</li><li>bilinear-form</li><li>response</li></ul></dd>
+<dt>text</dt><dd>chain-free-end-response-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

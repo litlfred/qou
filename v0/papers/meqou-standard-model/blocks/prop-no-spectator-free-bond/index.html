@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:no-spectator-free-bond</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-spectator-free-bond",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-spectator-free-bond",
+  "kind": "proposition",
+  "title": "For $q > 0$, only $q = 1$ lets a bond rule ignore the nucleons in between",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-no-spectator-free-bond"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "temperley-lieb",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SpectatorFreeBond.no_rule",
+  "text": "no-spectator-free-bond.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-no-spectator-free-bond/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:no-spectator-free-bond</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-no-spectator-free-bond</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:no-spectator-free-bond">en/meqou-standard-model/#prop:no-spectator-free-bond</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>For <code class="language-math math-inline">q > 0</code>, only <code class="language-math math-inline">q = 1</code> lets a bond rule ignore the nucleons in between.</strong> A nucleus is more than a row of neighbours, so a bond has to be defined for two nucleons with others between them. One would like the bond of two nucleons to be the same whatever stands between them. At <code class="language-math math-inline">q = 1</code> this is possible. The proposition says that it is not possible at any other <code class="language-math math-inline">q > 0</code>, if the energies are real, the symmetry of the spins is the one at <code class="language-math math-inline">q</code>, and neighbours have their usual bond. Four neutrons are enough to see it.</p>
+<p>Let <code class="language-math math-inline">R</code> be a linearly ordered commutative ring, let <code class="language-math math-inline">q, p, \beta \in R</code> with <code class="language-math math-inline">qp = 1</code>, <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">\beta \neq 0</code>, and write <code class="language-math math-inline">[2] = q + p</code>. A <em>self-adjoint operator on a plane</em> with complex coordinates is <code class="language-math math-inline">t + x\sigma_1 + y\sigma_2 + z\sigma_3</code> with <code class="language-math math-inline">t, x, y, z \in R</code> and the three Pauli matrices. It has two values. Their sum is <code class="language-math math-inline">2t</code> and their product is <code class="language-math math-inline">t^2 - x^2 - y^2 - z^2</code>. Say that two such operators have <em>the same values</em> if both numbers agree.</p>
+<p>A <em>bond rule without spectators</em> gives a self-adjoint operator <code class="language-math math-inline">B_{ij}</code> on one plane for every pair <code class="language-math math-inline">1 \le i &#x3C; j \le 4</code>, such that:</p>
+<ul>
+<li><em>(one bond)</em> every <code class="language-math math-inline">B_{ij}</code> has the values <code class="language-math math-inline">\beta[2]</code> and <code class="language-math math-inline">0</code>;</li>
+<li><em>(two bonds)</em> for <code class="language-math math-inline">i &#x3C; j &#x3C; k</code> the values of <code class="language-math math-inline">B_{ij} + B_{jk}</code> do not depend on the three numbers, and the same holds for <code class="language-math math-inline">B_{ij} + B_{ik}</code> and for <code class="language-math math-inline">B_{ik} + B_{jk}</code>;</li>
+<li><em>(ends)</em> <code class="language-math math-inline">B_{12} = B_{34}</code>;</li>
+<li><em>(neighbours)</em> the values of <code class="language-math math-inline">B_{12} + B_{23}</code> have the product <code class="language-math math-inline">\beta^2([2]^2 - 1)</code>.</li>
+</ul>
+<ol>
+<li><em>If there is a bond rule without spectators, then <code class="language-math math-inline">q = 1</code>.</em></li>
+<li><em>If <code class="language-math math-inline">3</code> is a square in <code class="language-math math-inline">R</code>, then for <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">\beta = 2</code> there is one.</em></li>
+<li><em>Let <code class="language-math math-inline">U_1, U_2</code> act on a plane with basis <code class="language-math math-inline">a, b</code> by <code class="language-math math-inline">U_1 a = [2]\,a</code>, <code class="language-math math-inline">U_1 b = a</code>, <code class="language-math math-inline">U_2 a = b</code> and <code class="language-math math-inline">U_2 b = [2]\,b</code>. Then <code class="language-math math-inline">U_1U_2U_1 = U_1</code> and <code class="language-math math-inline">U_2U_1U_2 = U_2</code>, and <code class="language-math math-inline">S = U_1 + U_2</code> satisfies <code class="language-math math-inline">S^2 - 2[2]\,S + ([2]^2 - 1) = 0</code>.</em></li>
+</ol>
+<p><strong>Where the conditions come from.</strong> Take four neutrons in a row. Their isospin is fixed, so a bond acts on the spins. Suppose the spins are doublets of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> and every bond commutes with it. Then every bond acts on the states of total spin zero. These form a plane, with a basis given by the two ways to join four strands in pairs: <code class="language-math math-inline">a</code> joins <code class="language-math math-inline">12</code> and <code class="language-math math-inline">34</code>, and <code class="language-math math-inline">b</code> joins <code class="language-math math-inline">14</code> and <code class="language-math math-inline">23</code>. The usual bond of neighbours is <code class="language-math math-inline">\beta</code> times a cap followed by a cup. This is the operator <code class="language-math math-inline">e</code> that <a href="../../../../../en/meqou-annexes/index.html#prop:sm-isospin-from-strands">isospin</a> has for two nucleons, here for two spins and without a constant term. On the plane it is <code class="language-math math-inline">\beta U_1</code> for <code class="language-math math-inline">12</code> and <code class="language-math math-inline">\beta U_2</code> for <code class="language-math math-inline">23</code>. For <code class="language-math math-inline">34</code> it is again <code class="language-math math-inline">\beta U_1</code>, because with total spin zero one pair has spin zero exactly when the other has. This is <em>(ends)</em>, and item 3 gives <em>(neighbours)</em>. For real energies we ask that all bonds are self-adjoint for one positive inner product. Then every sum of bonds has real values, and orthonormal coordinates turn the bonds into the operators above.</p>
+<p><strong>What a spectator is.</strong> The conditions on one and on two bonds say that the other nucleons do not matter. In the states of total spin zero, three nucleons with two bonds placed in the same way have the same energies, whichever three they are. Since the sum of the two values is fixed by the first condition, it is enough to ask this of the largest value.</p>
+<p><strong>What it means for a nuclear bond.</strong> At a real <code class="language-math math-inline">q > 0</code> other than <code class="language-math math-inline">1</code> a bond rule that keeps the usual bond of neighbours must give up something. It can hold between neighbours only. It can have bonds that are not self-adjoint. If the other conditions hold, the three bonds <code class="language-math math-inline">12</code>, <code class="language-math math-inline">23</code> and <code class="language-math math-inline">13</code> together then have energies that are not real, because the formula in the proof makes the square of their vector negative. It can let the nucleons in between change the bond, which is a force between three nucleons. Or the nucleons can be exchanged with the symmetry at <code class="language-math math-inline">q = 1</code>, while <code class="language-math math-inline">q</code> acts elsewhere.</p>
+<p>What is not claimed:</p>
+<ul>
+<li>That one of these ways is the right one, or that a bond forms.</li>
+<li>Anything for <code class="language-math math-inline">q</code> that is not real. On the unit circle <code class="language-math math-inline">[2]^2 \le 4</code>, and the argument does not apply. For negative <code class="language-math math-inline">q</code> it gives <code class="language-math math-inline">q = -1</code>.</li>
+<li>That bonds must connect every pair. The proposition is about rules that do.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/no-spectator-free-bond.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/no-spectator-free-bond.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:no-spectator-free-bond</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>For $q &gt; 0$, only $q = 1$ lets a bond rule ignore the nucleons in between</dd>
+<dt>uses</dt><dd>papers/meqou-annexes/blocks/prop-sm-isospin-from-strands</dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-no-spectator-free-bond</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>temperley-lieb</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.SpectatorFreeBond.no_rule</dd>
+<dt>text</dt><dd>no-spectator-free-bond.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

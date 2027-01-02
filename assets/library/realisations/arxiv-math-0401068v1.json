@@ -27,12 +27,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 2,
    "places": [
+    {
+     "path": "folio/meqou-geometry-and-mass/q-geometry",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/meqou-geometry-and-mass/q-geometry"
+    },
     {
      "path": "folio/meqou-standard-model/stochastic-mechanics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ea38729404fd29fa69a38d9014c6e6fea6dcf979/folio/meqou-standard-model/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/6ae9433f54946a2b78dcdee70c91a638ef2bc1a8/folio/meqou-standard-model/stochastic-mechanics"
     }
    ]
   }

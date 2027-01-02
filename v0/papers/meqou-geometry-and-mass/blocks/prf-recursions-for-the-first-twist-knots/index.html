@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:recursions-for-the-first-twist-knots</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:recursions-for-the-first-twist-knots",
+  "kind": "proof",
+  "title": "Proof: Recursions for the coloured Jones polynomials of the first four twist knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion",
+  "text": "recursions-for-the-first-twist-knots-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:recursions-for-the-first-twist-knots</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:recursions-for-the-first-twist-knots">en/meqou-geometry-and-mass/#prf:recursions-for-the-first-twist-knots</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Recursions for the coloured Jones polynomials of the first four twist knots.</strong> <strong>Item 1, the method.</strong> This is creative telescoping. Let <code class="language-math math-inline">m = q^N</code> and</p>
+<pre><code class="language-math math-display">  T_n(m) = \prod_{j=1}^{n} (1 - m q^j)(1 - m^{-1} q^j) = (-1)^n q^{n(n+1)/2}\, P_n(N) .</code></pre>
+<p>For <code class="language-math math-inline">N \ge 1</code> and <code class="language-math math-inline">n \ge N</code> this is <code class="language-math math-inline">0</code>, because of the factor with <code class="language-math math-inline">j = N</code>. So we can extend the sum for <code class="language-math math-inline">J(N)</code> to any upper bound that is at least <code class="language-math math-inline">N - 1</code>. For <code class="language-math math-inline">N = 0</code> we do not need this, because the coefficient of <code class="language-math math-inline">J(0)</code> has the factor <code class="language-math math-inline">m - 1 = 0</code>. Let <code class="language-math math-inline">a_j</code> be the coefficients of the recursion and <code class="language-math math-inline">d</code> its order. It is enough to find <code class="language-math math-inline">G_n</code> with</p>
+<pre><code class="language-math math-display">  \sum_{j=0}^{d} a_j\, c_n\, P_n(N + j) = G_{n+1} - G_n \qquad (0 \le n &#x3C; N + d) , \tag{1}</code></pre>
+<p>with <code class="language-math math-inline">G_{N + d} = 0</code> and <code class="language-math math-inline">-G_0</code> equal to the right side of the recursion. Then we sum over <code class="language-math math-inline">n</code>.</p>
+<p><strong>The trefoil.</strong> Here <code class="language-math math-inline">c_n P_n(N) = q^n T_n(m)</code>. Put <code class="language-math math-inline">G_0 = -m\,(1 - q m^2)</code> and, for <code class="language-math math-inline">n \ge 1</code>,</p>
+<pre><code class="language-math math-display">  G_n = (m - 1)(q m^2 - 1)\,(1 - m q^n)\, T_{n-1}(m) .</code></pre>
+<p>To check (1), let <code class="language-math math-inline">X = q^n</code>. We have</p>
+<pre><code class="language-math math-display">  (1 - q m)\, T_n(q m) = (1 - q m X)\,(1 - m^{-1})\,(1 - m X)\, T_{n-1}(m) \qquad (n \ge 1) ,</code></pre>
+<p>since both sides are products of the same factors. We divide (1) by <code class="language-math math-inline">(m - 1)(1 - m X)\, T_{n-1}(m)</code>, and use <code class="language-math math-inline">T_n(m) = T_{n-1}(m)(1 - mX)(1 - m^{-1}X)</code>. What is left is</p>
+<pre><code class="language-math math-display">  -q^2 m^3 X (1 - m^{-1} X) + m^{-1} X (1 - q m X)
+  = (q m^2 - 1)\bigl( (1 - q m X)(1 - m^{-1} X) - 1 \bigr) ,</code></pre>
+<p>an identity of polynomials. (Nothing is divided in the proof: we multiply the last identity by the common factor.) For <code class="language-math math-inline">n = 0</code> equation (1) is <code class="language-math math-inline">q^2m^3(1 - m) + (1 - qm) = G_1 - G_0</code>, which is checked directly. At the top, <code class="language-math math-inline">G_{N+1}</code> has the factor <code class="language-math math-inline">T_N(m)</code>, which is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">N \ge 1</code>, and for <code class="language-math math-inline">N = 0</code> it has the factor <code class="language-math math-inline">m - 1 = 0</code>.</p>
+<p><strong>The figure-eight knot.</strong> Here the function is, as a rational function of <code class="language-math math-inline">X = q^n</code> and <code class="language-math math-inline">m</code>,</p>
+<pre><code class="language-math math-display">  G_n = - \frac{q m X\,(q m + 1)(q m^2 - 1)(q^3 m^2 - 1)(1 - m)(1 - q m)}{(X - m)(X - q m)}\; P_n(N) .</code></pre>
+<p>At <code class="language-math math-inline">n = 0</code> it is <code class="language-math math-inline">-q m (q m + 1)(q m^2 - 1)(q^3 m^2 - 1)</code>. Equation (1) becomes an identity of rational functions when we divide it by <code class="language-math math-inline">P_n(N)</code> and use</p>
+<pre><code class="language-math math-display">  \frac{T_n(q m)}{T_n(m)} = \frac{(1 - q m X)(m - 1)}{(1 - q m)(m - X)} , \qquad
+  \frac{P_{n+1}(N)}{P_n(N)} = m + m^{-1} - q X - q^{-1} X^{-1} .</code></pre>
+<p>The factors <code class="language-math math-inline">X - m</code> and <code class="language-math math-inline">X - q m</code> can be <code class="language-math math-inline">0</code> at <code class="language-math math-inline">m = q^N</code>. For <code class="language-math math-inline">n \ge 2</code> they cancel against factors of <code class="language-math math-inline">P_n(N)</code>, because the factor with <code class="language-math math-inline">j = n</code> is <code class="language-math math-inline">-X^{-1}(X - m)(X - m^{-1})</code> and the one with <code class="language-math math-inline">j = n - 1</code> is a unit times <code class="language-math math-inline">(X - qm)(X - q m^{-1})</code>. So <code class="language-math math-inline">G_n</code> is a Laurent polynomial in <code class="language-math math-inline">q</code> and <code class="language-math math-inline">m</code>, and it has no denominator except powers of <code class="language-math math-inline">q</code> and <code class="language-math math-inline">m</code>. The cases <code class="language-math math-inline">n = 0</code> and <code class="language-math math-inline">n = 1</code> are checked directly. At <code class="language-math math-inline">n = N + 2</code> the product that is left still contains the factor with <code class="language-math math-inline">j = N</code> if <code class="language-math math-inline">N \ge 1</code>, so <code class="language-math math-inline">G_{N+2} = 0</code>. For <code class="language-math math-inline">N = 0</code> it contains <code class="language-math math-inline">1 - m = 0</code>.</p>
+<p><strong>The knots <code class="language-math math-inline">5_2</code> and <code class="language-math math-inline">6_1</code>.</strong> The coefficient <code class="language-math math-inline">c_n</code> is now itself a sum. By Pascal's two rules for the <code class="language-math math-inline">q</code>-binomial coefficients, it has a recursion without denominators:</p>
+<pre><code class="language-math math-display">  U_{n+2} = (1 + q - q^{n+2} + q^{2n+4})\, U_{n+1} - q\,(1 - q^{n+1})\, U_n .</code></pre>
+<p>So we look for <code class="language-math math-inline">G_n</code> of the form</p>
+<pre><code class="language-math math-display">  G_n = (\alpha_n\, c'_n + \beta_n\, c'_{n+1}) \prod_{j=1}^{n} (1 - m q^j)(1 - m^{-1} q^{j-d}) ,</code></pre>
+<p>where <code class="language-math math-inline">c'_n</code> is the coefficient of <code class="language-math math-inline">T_n(m)</code> in the sum for <code class="language-math math-inline">J(N)</code> and <code class="language-math math-inline">d</code> is the order, <code class="language-math math-inline">3</code> or <code class="language-math math-inline">4</code>. With the recursion for <code class="language-math math-inline">U</code>, equation (1) splits into two identities of polynomials in <code class="language-math math-inline">q</code>, <code class="language-math math-inline">q^n</code>, <code class="language-math math-inline">m</code> and their inverses, one for <code class="language-math math-inline">c'_n</code> and one for <code class="language-math math-inline">c'_{n+1}</code>. The functions <code class="language-math math-inline">\alpha_n</code> and <code class="language-math math-inline">\beta_n</code> were found by a computer. They are long, so we do not print them. The function <code class="language-math math-inline">G_n</code> is <code>certG</code> in the Lean files <code>AJFiveTwoAnnihilation</code> and <code>AJSixOneAnnihilation</code>. There it is checked that (1) holds (for small <code class="language-math math-inline">n</code> separately), that <code class="language-math math-inline">-G_0</code> is the right side of the recursion, and that <code class="language-math math-inline">G_{N+d} = 0</code>, because the factor with <code class="language-math math-inline">j = N + d</code> is <code class="language-math math-inline">1 - q^{-N} q^{N}</code>. For <code class="language-math math-inline">6_1</code> the recursion for <code class="language-math math-inline">U</code> is used with <code class="language-math math-inline">q^{-1}</code> in place of <code class="language-math math-inline">q</code>.</p>
+<p><strong>Every ring.</strong> All the identities are identities of Laurent polynomials in <code class="language-math math-inline">q</code> with integer coefficients, for each <code class="language-math math-inline">N</code> and <code class="language-math math-inline">n</code>. So they hold for every unit <code class="language-math math-inline">q</code> of every commutative ring.</p>
+<p><strong>Item 2.</strong> We put <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">m = M^2</code> in the coefficients and multiply out.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:recursions-for-the-first-twist-knots</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Recursions for the coloured Jones polynomials of the first four twist knots</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion</dd>
+<dt>text</dt><dd>recursions-for-the-first-twist-knots-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

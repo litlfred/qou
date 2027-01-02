@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:triangulation-index-states</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/def-triangulation-index-states",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:triangulation-index-states",
+  "kind": "definition",
+  "title": "The states of a triangulation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-index-triality",
+    "papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-index-degree"
+  ],
+  "cites": [
+    "references/dimofte-gaiotto-gukov2013",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "euler-characteristic",
+    "graded-space"
+  ],
+  "leanRef": "qou:QOU.TriangulationIndexStates",
+  "text": "triangulation-index-states.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/def-triangulation-index-states/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:triangulation-index-states</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/def-triangulation-index-states</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#def:triangulation-index-states">en/meqou-geometry-and-mass/#def:triangulation-index-states</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 2.27</span> <strong>The states of a triangulation.</strong> A <em>graded space with parity</em> is a free <code class="language-math math-inline">\mathbb{Z}</code>-module with a chosen basis, whose elements are called states. Each state has a degree in <code class="language-math math-inline">\mathbb{Z}</code> and a parity, even
+or odd. The degrees are bounded below, and each degree holds finitely many states. The <em>Euler characteristic</em> in degree <code class="language-math math-inline">k</code> is the number of even states minus the
+number of odd states of degree <code class="language-math math-inline">k</code>. In a tensor product the degrees and the parities add.</p>
+<p><strong>One tetrahedron.</strong> Let <code class="language-math math-inline">m, e \in \mathbb{Z}</code>. If <code class="language-math math-inline">m \le 0</code>, the states with charges <code class="language-math math-inline">(m,e)</code> are the triples <code class="language-math math-inline">(n, \lambda, \mu)</code>, where</p>
+<ul>
+<li><code class="language-math math-inline">n</code> is an integer with <code class="language-math math-inline">n \ge \max(0,-e)</code>,</li>
+<li><code class="language-math math-inline">\lambda</code> is a partition into parts of size at most <code class="language-math math-inline">n</code>,</li>
+<li><code class="language-math math-inline">\mu</code> is a partition into parts of size at most <code class="language-math math-inline">n + e</code>.</li>
+</ul>
+<p>The degree of <code class="language-math math-inline">(n,\lambda,\mu)</code> is <code class="language-math math-inline">n(n+1) - (2n+e)m + 2|\lambda| + 2|\mu|</code>, and its parity is the parity of <code class="language-math math-inline">n</code>. If <code class="language-math math-inline">m > 0</code>, the states with charges <code class="language-math math-inline">(m,e)</code> are</p>
+<ul>
+<li>those with charges <code class="language-math math-inline">(e,-e-m)</code>, with the degree raised by <code class="language-math math-inline">-e</code> and the parity changed by <code class="language-math math-inline">e</code>, if <code class="language-math math-inline">e \le 0</code>,</li>
+<li>those with charges <code class="language-math math-inline">(-e-m,m)</code>, with the degree raised by <code class="language-math math-inline">m</code> and the parity changed by <code class="language-math math-inline">m</code>, if <code class="language-math math-inline">e > 0</code>.</li>
+</ul>
+<p>Write <code class="language-math math-inline">T(m,e)</code> for the space with these states as its basis.</p>
+<p><strong>Glued tetrahedra.</strong> Let <code class="language-math math-inline">\Lambda</code> be a set. For each <code class="language-math math-inline">i \in \Lambda</code> let there be a shift <code class="language-math math-inline">c_i \in \mathbb{Z}</code>, a sign <code class="language-math math-inline">\varepsilon_i = \pm 1</code> and a list of charges
+<code class="language-math math-inline">(m_1,e_1), \dots, (m_r,e_r)</code>, which depends on <code class="language-math math-inline">i</code>. The glued space is</p>
+<pre><code class="language-math math-display">  \bigoplus_{i \in \Lambda} T(m_1,e_1) \otimes \cdots \otimes T(m_r,e_r),</code></pre>
+<p>where the summand <code class="language-math math-inline">i</code> has its degree raised by <code class="language-math math-inline">c_i</code>, and its parity changed if <code class="language-math math-inline">\varepsilon_i = -1</code>. It is defined when the following holds.</p>
+<p><em>(F) For every <code class="language-math math-inline">k</code> there are only finitely many <code class="language-math math-inline">i \in \Lambda</code> with <code class="language-math math-inline">c_i + d(m_1,e_1) + \cdots + d(m_r,e_r) \le k</code>, where <code class="language-math math-inline">d</code> is the <a href="../../../../../en/meqou-geometry-and-mass/#prop:tetrahedron-index-degree">lowest degree</a> of the
+tetrahedron index.</em></p>
+<p>The index of a triangulation by <code class="language-math math-inline">r</code> ideal tetrahedra is a sum of this form, over a lattice of internal charges <span class="cite" data-keys="garoufalidis-hodgson-rubinstein-segerman2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-hodgson-rubinstein-segerman2015/">Garoufalidis et al. 2015</a>]</span>. In the index at flux <code class="language-math math-inline">0</code> and fugacity <code class="language-math math-inline">1</code> one also sums over the electric charge. For the figure-eight knot with two
+tetrahedra this gives <code class="language-math math-inline">\Lambda = \mathbb{Z}^2</code>. The charges for <code class="language-math math-inline">(a,b)</code> are <code class="language-math math-inline">(a,b)</code> and <code class="language-math math-inline">(b,a)</code>, and there is no shift and no sign.</p>
+<p><strong>In words.</strong> The triple <code class="language-math math-inline">(n,\lambda,\mu)</code> is a configuration of <code class="language-math math-inline">n</code> fermions and <code class="language-math math-inline">n+e</code> bosons. Dimofte, Gaiotto and Gukov describe the index of a
+tetrahedron as a signed count of the states of a chiral field [@dimofte-gaiotto-gukov2013]. The change of charges for <code class="language-math math-inline">m > 0</code> is the <a href="../../../../../en/meqou-geometry-and-mass/#prop:tetrahedron-index-triality">threefold symmetry</a> of the index. It is needed so that no state lies below <code class="language-math math-inline">d(m,e)</code>. Only then does (F) make the glued space finite in each degree.
+Without it there are states with charges <code class="language-math math-inline">(a,0)</code>, <code class="language-math math-inline">a > 1</code>, of degree <code class="language-math math-inline">n(n+1) - 2na</code>, which is negative for <code class="language-math math-inline">0 &#x3C; n &#x3C; 2a - 1</code>. These states cancel in the index, but not in the space.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-index-states.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/triangulation-index-states.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:triangulation-index-states</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>The states of a triangulation</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-index-triality</li><li>papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-index-degree</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/dimofte-gaiotto-gukov2013</li><li>references/garoufalidis-hodgson-rubinstein-segerman2015</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tetrahedron-index</li><li>euler-characteristic</li><li>graded-space</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.TriangulationIndexStates</dd>
+<dt>text</dt><dd>triangulation-index-states.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
