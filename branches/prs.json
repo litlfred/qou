@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:24:20Z",
- "generatedBy": "preview-index.yml run 53277737892",
+ "generatedAt": "2027-01-02T09:28:55Z",
+ "generatedBy": "preview-index.yml run 53278405119",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,126 @@
  },
  "prs": [
   {
+   "number": 22773,
+   "title": "Axiom N2: the volume form is not zero",
+   "stage": "draft",
+   "labels": [],
+   "head": "4749f0e3c2d23be088c441b3498a2d6921d86da6",
+   "branch": "claude/n2-volume-form-nonzero-2027-01-02",
+   "updatedAt": "2027-01-02T09:28:33Z",
+   "createdAt": "2027-01-02T09:24:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22738,
+   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
+   "stage": "ready",
+   "labels": [],
+   "head": "10cf84103ebac6d56cf70a5e2303715922bca970",
+   "branch": "claude/su2-from-strand-axioms-2027-01-02",
+   "updatedAt": "2027-01-02T09:28:04Z",
+   "createdAt": "2027-01-02T01:39:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22770,
+   "title": "Polar placement: no distance bound is singled out; alpha rows list both shapes",
+   "stage": "ready",
+   "labels": [],
+   "head": "9b1cb38ebee50fc49499219c0999fe3ef09ef622",
+   "branch": "claude/prolate-lithium-choices-2027-01-02",
+   "updatedAt": "2027-01-02T09:27:01Z",
+   "createdAt": "2027-01-02T09:20:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22769,
+   "title": "Quartet cell: its size follows once a complete quartet is read closed",
+   "stage": "ready",
+   "labels": [],
+   "head": "a4c893f33398950d37a5c492bf0d748ddf01d084",
+   "branch": "claude/quartet-cell-page-2027-01-02",
+   "updatedAt": "2027-01-02T09:27:01Z",
+   "createdAt": "2027-01-02T09:20:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22768,
+   "title": "Lean: three late choices are free; nine-strand row lists both weightings",
+   "stage": "ready",
+   "labels": [],
+   "head": "8f5c6063a5462d8bad6e1036fe53330b85f672f3",
+   "branch": "claude/three-late-choices-free-2027-01-02",
+   "updatedAt": "2027-01-02T09:27:01Z",
+   "createdAt": "2027-01-02T09:20:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22759,
+   "title": "Axial coupling: a two-strand current makes the closure-trace factor free (Lean, exact check, audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "00e722c3fe4f64c5741dc1cc4fb35e12668f1fbe",
+   "branch": "claude/axial-two-strand-current-2027-01-02",
+   "updatedAt": "2027-01-02T09:26:39Z",
+   "createdAt": "2027-01-02T09:11:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22772,
+   "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
+   "stage": "draft",
+   "labels": [],
+   "head": "d1e6f800ee7d04f54f2fe3df7734012b3a084aba",
+   "branch": "claude/move-primality-and-decay-phase-2027-01-02",
+   "updatedAt": "2027-01-02T09:25:25Z",
+   "createdAt": "2027-01-02T09:21:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22774,
+   "title": "Nuclear: CVC Ward reading is a remark; port-cap network proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "d73b286ec49fb271f9743c3a93ccdce56e52409d",
+   "branch": "claude/nuclear-open-conj-2027-01-02",
+   "updatedAt": "2027-01-02T09:24:30Z",
+   "createdAt": "2027-01-02T09:24:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71: F coherent with W",
+   "stage": "ready",
+   "labels": [],
+   "head": "c1002e6fd19435d9c00fef9d7d020707cfbbf26b",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T09:24:19Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
    "number": 22762,
    "title": "Two sentences no longer rule out a fourth generation",
    "stage": "ready",
@@ -68,18 +188,6 @@
    "branch": "claude/fourth-generation-wording-2027-01-02",
    "updatedAt": "2027-01-02T09:22:51Z",
    "createdAt": "2027-01-02T09:13:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22772,
-   "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
-   "stage": "draft",
-   "labels": [],
-   "head": "db014d0fea157b4170e51561166f60e03dc2ca36",
-   "branch": "claude/move-primality-and-decay-phase-2027-01-02",
-   "updatedAt": "2027-01-02T09:21:08Z",
-   "createdAt": "2027-01-02T09:21:08Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -97,42 +205,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
-  },
-  {
-   "number": 22770,
-   "title": "Polar placement: no distance bound is singled out; alpha rows list both shapes",
-   "stage": "ready",
-   "labels": [],
-   "head": "bfd298ee909d9fb0983f3c74353f68addafaf798",
-   "branch": "claude/prolate-lithium-choices-2027-01-02",
-   "updatedAt": "2027-01-02T09:20:30Z",
-   "createdAt": "2027-01-02T09:20:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22769,
-   "title": "Quartet cell: its size follows once a complete quartet is read closed",
-   "stage": "ready",
-   "labels": [],
-   "head": "784d220b8d03e749bfb2f2500e9f5b92a863633c",
-   "branch": "claude/quartet-cell-page-2027-01-02",
-   "updatedAt": "2027-01-02T09:20:28Z",
-   "createdAt": "2027-01-02T09:20:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22768,
-   "title": "Lean: three late choices are free; nine-strand row lists both weightings",
-   "stage": "ready",
-   "labels": [],
-   "head": "a15fc8e77d649f36f0cf711f7b8c31a15d52f058",
-   "branch": "claude/three-late-choices-free-2027-01-02",
-   "updatedAt": "2027-01-02T09:20:27Z",
-   "createdAt": "2027-01-02T09:20:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22766,
@@ -162,21 +234,6 @@
    }
   },
   {
-   "number": 22738,
-   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
-   "stage": "draft",
-   "labels": [],
-   "head": "10cf84103ebac6d56cf70a5e2303715922bca970",
-   "branch": "claude/su2-from-strand-axioms-2027-01-02",
-   "updatedAt": "2027-01-02T09:15:37Z",
-   "createdAt": "2027-01-02T01:39:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22763,
    "title": "Lean: n_q is the maximum number of complete FCC cells; the quartet cell weight is not fixed by quartet-free data",
    "stage": "ready",
@@ -187,21 +244,6 @@
    "createdAt": "2027-01-02T09:13:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22759,
-   "title": "Axial coupling: a two-strand current makes the closure-trace factor free (Lean, exact check, audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "633d20200c864920246d6f00a3d1634756a3d5c5",
-   "branch": "claude/axial-two-strand-current-2027-01-02",
-   "updatedAt": "2027-01-02T09:13:46Z",
-   "createdAt": "2027-01-02T09:11:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22761,
@@ -216,51 +258,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22760,
-   "title": "Compare four bond choices with the closed-strand share (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "17b7171df449df17e2349ea325dc34546b00cd4e",
-   "branch": "claude/bond-choices-closed-reading-2027-01-02",
-   "updatedAt": "2027-01-02T09:12:54Z",
-   "createdAt": "2027-01-02T09:12:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22758,
-   "title": "Prove that the shell term's premises fix neither the order nor the width of its smoothing",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a54a5f7360f5854b8b0a671d759329c0b699ac8",
-   "branch": "claude/shell-smoothing-free-2027-01-02",
-   "updatedAt": "2027-01-02T09:11:05Z",
-   "createdAt": "2027-01-02T09:11:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22757,
-   "title": "Why a crossing is a phase times five tiles, and the exact Bloch classes of three links",
-   "stage": "ready",
-   "labels": [],
-   "head": "4f0849a59d7e5f9669a20c7c4c3dd987460cf48b",
-   "branch": "claude/exact-link-classes-2027-01-02",
-   "updatedAt": "2027-01-02T09:06:28Z",
-   "createdAt": "2027-01-02T09:06:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -294,21 +291,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71: F coherent with W",
-   "stage": "ready",
-   "labels": [],
-   "head": "c1002e6fd19435d9c00fef9d7d020707cfbbf26b",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T02:06:00Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
