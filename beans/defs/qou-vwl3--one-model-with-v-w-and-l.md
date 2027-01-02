@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:33:38Z
+updated_at: 2027-01-02T11:39:56Z
 parent: qou-x2v3
 ---
 
@@ -432,3 +432,6 @@ Task given: full meeting of two bodies, charges as a product, coefficient withou
 ## 2027-01-02 13:50Z, swarm manager #2
 
 Checker on #22828 6c460e49d1: ten edges PASS; ten legs: 10 is a count without a choice, 90 is not (45 two-leg operators, ordering is a choice). Dual of the photon trace: proved by hand for all n, but with the book's trace t(1) = 1 the entry is [2]^n/([n][n+1]); the bare pair needs the loop normalisation, a choice. CORRECTS the 13:25Z entry above, which states the bare entry as belonging to the photon.
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 9 (#22803, dfca13673c1): share of one pair. The book's symmetrising trace tau(sigma_w)=delta_{w,1}, tau-preserving conditional expectation H_{N+1}->H_{N-1}: E(e_{N+1}) = q^-(2N-1)/([N][N+1]) e_{N-1} (c_{N-1}/c_{N+1}, trivial Schur elements; exact N=2,3,4, general by hand). Symmetric state does not respond to the photon probe (zero at every order). Position average gives 1/N. No charge enters. Also: the book has no *-structure on U_q(su2), so a self-adjoint D fixes no factor q.
