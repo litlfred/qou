@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Group.Embedding
+import QOU.Electromagnetism.StarPlaquetteField
 
 /-!
 # Light as a network: the algebra
@@ -24,6 +25,7 @@ Companion of `docs/audits/2027-01-02-dual-networks-lean.md`.
    positive resistances it is the unique flux of least energy (`thomson_unique`).
 4. `Resistance` section: exact cleared potentials on the tetrahedron, two joined tetrahedra
    (bipyramid) and the triangular prism, and planar duality `R_e + R*_e = 1` for the dual pairs.
+6. `div_static_smul`: the static field equation of the star plaquette action is linear.
 5. `gauss_shift`: `Σ_m u^{-m² + 2mn} = u^{n²} Σ_k u^{-k²}` for a finite set of charges shifted by `n`.
 -/
 
@@ -232,5 +234,20 @@ theorem gauss_shift (u : Rˣ) (n : ℤ) (S : Finset ℤ) :
   congr 2; ring
 
 end GaussShift
+
+section FieldLinear
+
+open QOU.Electromagnetism.StarPlaquetteField in
+/-- **The field equation is linear:** `div (static (c · φ)) = c · div (static φ)`. Used for the far
+field of links with resistance `r` (`StarPlaquetteResistance`). -/
+theorem div_static_smul {R Λ : Type*} [CommRing R] [AddCommGroup Λ] (p : Fin 5 → Λ)
+    (c : R) (φ : Λ → R) (a : Fin 5) (x : Λ) :
+    StarPlaquetteField.div p (static (fun y => c * φ y)) a x
+      = c * StarPlaquetteField.div p (static φ) a x := by
+  simp only [StarPlaquetteField.div, F, static, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  split_ifs <;> ring
+
+end FieldLinear
 
 end QOU.Electromagnetism.DualNetworks

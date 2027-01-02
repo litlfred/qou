@@ -22,8 +22,8 @@ Setting, given by the manager and not read from a page: light is a network whose
 ## 2. What is proved
 
 Lean:
-- `QOU/Electromagnetism/DualNetworks.lean`: 19 theorems over a commutative group or ring; order only in `thomson_unique`.
-- `QOU/Transcendental/Observations/StarPlaquetteResistance.lean`: 2 theorems, archimedean (ℝ, π).
+- `QOU/Electromagnetism/DualNetworks.lean`: 20 theorems over a commutative group or ring; order only in `thomson_unique`.
+- `QOU/Transcendental/Observations/StarPlaquetteResistance.lean`: 1 theorem, the one archimedean statement (ℝ, π).
 Both pass lean-direct (`-DautoImplicit=false -s 65536`) with exit 0 and no warnings. All 21 theorems use at most `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`.
 Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, exact, 19/19).
 
@@ -64,7 +64,7 @@ Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, 
 because −(k + n)² + 2(k + n)n = −k² + n². For a subgroup H of charges with n ∈ H the shift maps H to H. An infinite sum over H needs convergence or a formal setting, which is not supplied here.
 
 **6. The far field and the edge resistance** (`star_plaquette_resistance`).
-- *The statement.* Give every link of the four-dimensional star lattice the conductance κ, with κ·r = 1. The field of a unit charge at rest then solves κ·div = source, and it equals r/(4π|x|) up to C|v|⁻³. So the strength of the 1/|x| tail is the edge resistance divided by 4π. The proof uses that the field equation is linear (`div_static_smul`) on top of `star_plaquette_coulomb`.
+- *The statement.* Give every link of the four-dimensional star lattice the conductance κ, with κ·r = 1. The field of a unit charge at rest then solves κ·div = source, and it equals r/(4π|x|) up to C|v|⁻³. So the strength of the 1/|x| tail is the edge resistance divided by 4π. The proof uses that the field equation is linear (`div_static_smul`, proved over a commutative ring in `DualNetworks.lean`) on top of `star_plaquette_coulomb`.
 - *The lattice.* The star lattice in four dimensions has the ten steps ±p₀, …, ±p₄ with Σ pₐ = 0. A charge at rest along p₀ sees the projected lattice, whose neighbours are the body-centred cubic steps (±1, ±1, ±1). |x| is the position in space in those units.
 - *What it assumes:* the plaquette action with equal weights, the linear coupling of the charge, and the direction of rest p₀ (from `star_plaquette_coulomb`). Whether light is this lattice is not claimed.
 
