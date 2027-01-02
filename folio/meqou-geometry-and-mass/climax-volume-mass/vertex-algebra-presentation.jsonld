@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Presentation of the QOU vertex algebra by Hecke relations",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-braid-action",
     "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-relations-catalogue",
     "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-relations"
   ],

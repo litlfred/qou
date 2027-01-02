@@ -1,7 +1,7 @@
 **Conditional on the inputs (C) and (B).**
 
 Suppose the per-isotope binding of the canonical braid $\mathcal{B}_K$ admits
-the two structural inputs of the many-body conjecture ([Binding many-body series equals the jet-order filtration](#conj:binding-manybody-eq-jet-filtration)):
+the two structural inputs of the many-body reading ([the many-body binding series as a jet-order filtration](#rem:binding-manybody-eq-jet-filtration)):
 
 1. **(C)** the binding is a finite body-order series:
    $B(K)=\sum_{n} B_n$, with $B_n$ the contribution of body order $n$; and

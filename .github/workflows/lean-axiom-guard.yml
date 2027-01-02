@@ -105,7 +105,12 @@ jobs:
 
       - name: Build the registry's modules (NOT the QOU root)
         if: steps.warm.outputs.warm == 'yes'
-        working-directory: folio/quantum-observable-universe/lean
+        # From the REPO ROOT, not folio/quantum-observable-universe/lean. The cache
+        # restore puts Mathlib and MathlibContrib under the root .lake/packages, and
+        # lean-direct-env.sh (the guard step) reads them there. Building inside the
+        # paper folder used that folder's own, empty workspace: run 53280391949
+        # (2027-01-02) compiled 3,709 Mathlib modules from source in 66 min, then the
+        # guard could not find MathlibContrib oleans under the root packages.
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           # --print-modules keeps the prerequisite list in ONE place (the

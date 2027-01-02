@@ -8,4 +8,4 @@
 | $q$-shuffle convolution $*_q$ | [The quantum vacuum as a Frobenius--Hopf algebra](#meqou-foundations:def:frobenius-hopf-aether) | preserves $n$ | preserves $K$ (or merges) | $\mathcal{H}_q^{(n_1 + n_2, K \cdot K')}$ |
 | Volume functor $\mathrm{Vol}$ | [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau) | **2** | hyperbolic knot | $\mathcal{P}_2 / \mathcal{P}_1$ (real) |
 | Chern–Simons $\mathrm{CS}$ | (open in paper) | **2** | hyperbolic knot | $\mathcal{P}_2 / \mathcal{P}_1$, [odd under orientation reversal](#meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign) |
-| Trilog at $\zeta_5$ orbit | [Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness) | **3** | $S_5$-Bring orbit | weight-3 cyclotomic period |
+| Trilog at $\zeta_5$ orbit | [The trilogarithm at $\zeta_5$ as a depth-3 value (a reading)](#rem:bring-trilog-depth-3-witness) | **3** | $S_5$-Bring orbit | weight-3 cyclotomic period |

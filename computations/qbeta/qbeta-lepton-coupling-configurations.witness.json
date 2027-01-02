@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_lepton_coupling_configurations_probe.py",
   "schema": "witness/v1",
   "probe": "qbeta_lepton_coupling_configurations_probe",
   "issue": 10846,
@@ -61,5 +60,13 @@
     "1+[3]gA2": "5.7901211777405056622",
     "tau_bare_classical_s": "959.711294918133",
     "tau_bare_if_q_deformed_s": "948.310376010513"
-  }
+  },
+  "scriptFile": "qbeta_lepton_coupling_configurations_probe.py",
+  "scriptHash": "e722f52370f9",
+  "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:48:58.415190+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

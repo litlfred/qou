@@ -14,9 +14,9 @@
   "kind": "example",
   "title": "Per-cell $\\mathrm{Frob}_p$ data for the QOU instance",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-motivic-galois-instance"
+    "papers/meqou-geometry-and-mass/blocks/rem-qou-motivic-galois-instance"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-qou-motivic-galois-instance",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-qou-motivic-galois-instance",
   "tags": [
     "motivic-galois",
     "frobenius",

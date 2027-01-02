@@ -1,5 +1,4 @@
 {
- "scriptFile": "reading3_closed_form.py",
  "transfer_equals_chebyshev_k_le_40_at_q0": true,
  "passing_k_q0_upto_100": [
   3,
@@ -80,5 +79,13 @@
  ],
  "chapoton_k_factor_equals_direct_sum_n_le_7": true,
  "q0Anchor": "proton",
- "q0AnchorReason": "evaluates at q0 = 1.109978582751380808, the proton pin to 18 digits"
+ "q0AnchorReason": "evaluates at q0 = 1.109978582751380808, the proton pin to 18 digits",
+ "scriptFile": "reading3_closed_form.py",
+ "scriptHash": "a092790d761f",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "python",
+ "computedAt": "2027-01-02T11:48:48.683403+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

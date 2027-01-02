@@ -13,7 +13,7 @@
   "label": "rem:square-series-multisummability-prior-art",
   "kind": "remark",
   "title": "Prior art: the square of a single-slope $q$-series needs two levels of summation",
-  "interprets": "papers/meqou-standard-model/blocks/conj-c1-ggm-bar-parity-faces",
+  "interprets": "papers/meqou-standard-model/blocks/prop-no-stokes-morphism-to-binding-square",
   "cites": [
     "references/divizio-ramis-sauloy-zhang"
   ],

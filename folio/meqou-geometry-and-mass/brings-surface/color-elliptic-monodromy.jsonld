@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-color-elliptic-monodromy",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic-monodromy",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:color-elliptic-monodromy",
-  "kind": "conjecture",
+  "label": "prop:color-elliptic-monodromy",
+  "kind": "proposition",
   "title": "Monodromy of the fibrewise colour elliptic curves",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
@@ -19,15 +19,15 @@
   ],
   "cites": [
     "references/silverman1994",
-    "references/kassel2008"
+    "references/kassel2008",
+    "references/lvovski2019"
   ],
   "tags": [
     "bring-surface",
     "elliptic-curve",
     "monodromy",
-    "conjectural-framing"
+    "cited-theorem"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ColorEllipticDiscriminant.sextic_no_double_root",
   "text": "color-elliptic-monodromy.md",
   "provenance": "authored"
 }

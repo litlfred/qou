@@ -18,4 +18,4 @@ $$
 $$
 *and a crossing of sign $-1$ has their inverses.*
 
-Over the complex numbers these equations are known. For a hyperbolic link they are the hyperbolicity equations of a decomposition with five ideal tetrahedra at each crossing. The space decomposed is the complement of the link and of two more points \cite{cho2013-optimistic}, and the factors at a region are the gluing condition at its edge \cite{yoon2018-potential,kim-kim-yoon2018}.
+Over the complex numbers these equations are known. For a hyperbolic link they are the hyperbolicity equations of a decomposition with five ideal tetrahedra at each crossing. The space decomposed is the complement of the link and of two more points \cite{cho2013-optimistic}, and the factors at a region are the gluing condition at its edge \cite{yoon2018-potential,kim-kim-yoon2018}. [The edge equations are proved below, over every commutative ring](#prop:regions-are-octahedron-edges).
