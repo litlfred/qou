@@ -4,7 +4,7 @@
   "computation": "aomega-m3-rotated-index-three-knots",
   "engine": "python+snappy",
   "scriptFile": "aomega_m3_rotated_index_three_knots_probe.py",
-  "computedAt": "2026-11-28T00:12:51.821665+00:00",
+  "computedAt": "2027-01-02T11:30:46.769333+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -251,8 +251,8 @@
     }
   ],
   "scriptHash": "b3405b65dc33",
-  "scriptCommitSha": "fd2009fb868819e4e06e634e9e79ca735904acd5",
-  "commitSha": "e347494c000544d83b2a5125d559d4fa0cede35d",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

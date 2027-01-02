@@ -20,6 +20,6 @@ namespace TopCat
 
 theorem segPoint_eq_of_zero {t : simplex.{u} 1} (h : t.down.1 0 = 0) : t = segPoint 0 := by
   rw [← segPoint_coordI t]
-  exact congrArg segPoint (Subtype.ext (congrArg NNReal.toReal h))
+  exact congrArg segPoint (Subtype.ext h)
 
 end TopCat

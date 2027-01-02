@@ -60,6 +60,9 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(70)
 
 q = sp.Symbol("q")
 h = q - 1 / q
@@ -300,7 +303,13 @@ def main() -> int:
         "sum, which is not tested here."
     )
 
-    path = wb.save()
+    path = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Hecke algebra conjugation-duality sign verification "
+            "over Z[q, q^-1]; never evaluates numerical q0"
+        ),
+    })
 
     print("=" * 70)
     print("Hecke conjugation duality -- what swaps V_lambda and V_{lambda'}?")

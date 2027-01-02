@@ -1,0 +1,159 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-cone-2i-action",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-cone-2i-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "be448971cf0e",
+          "ts": "94e6ed9340d2",
+          "lean": "f5376cff1116",
+          "lean_statement": "d9334a65466b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:10.191Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.Tetraplectic.c_ne_star_type (BringConeTwoIAction.lean:135) proves item 3 by determinant comparison; items 1-2 proved sorry-free in same module (trace_leftRight, twist_det_eq_sign); 2I real parts declared cited. Narrative is terse ('checked on all 120'); lean.ref names item 3 only.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "bb6fc748fc31",
+          "ts": "94e6ed9340d2",
+          "lean": "f5376cff1116",
+          "lean_statement": "d9334a65466b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:51.814Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b8f327ef2b94",
+          "ts": "b6d88c543197"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18329",
+          "version": "v1"
+        },
+        "reviewed_tree": "343983ab97873e0fc6f716f92af353b8a7e8a6c7",
+        "evidence": "Read the text against MathlibExt.BinaryIcosahedral, QOU.BringsSurface.BringConeTwoIAction and BringBraidIcosahedral",
+        "notes": "The statements on 2I match the Lean"
+      },
+      {
+        "field_hash": {
+          "md": "b8f327ef2b94",
+          "ts": "084d9dcc5423"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18329",
+          "version": "v1"
+        },
+        "reviewed_tree": "db75b426a54df44449c48abc5cd8ea268ac0d0f2",
+        "evidence": "Compared the text with the Lean statement and proof",
+        "notes": "Text and Lean state the same facts; proof steps match"
+      },
+      {
+        "field_hash": {
+          "md": "8353c0c57387",
+          "ts": "b50f51984b98",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Text and Lean state the same facts; proof steps match"
+      },
+      {
+        "field_hash": {
+          "md": "f3c179399b86",
+          "ts": "a2aaf14a80dd",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Verified proof-narrative-lean-equiv after Annex C move-not-copy link/scope update."
+      },
+      {
+        "field_hash": {
+          "md": "9d22c4140109",
+          "ts": "dce72ff54dcd",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Item 2 now names the real 4-dimensional space std where it said the cone; that is the space on which the Lean computes the determinants (permMat4). The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "77115fb02781",
+          "ts": "b197354b6741",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "26f2008bef58fb39657ac2f6f5a11485bf511b82",
+        "notes": "Re-review by the editor of PR #22488 after merging main, not an independent review. Item 2 names the real 4-dimensional space std where it said the cone, the space on which the Lean computes the determinants (permMat4); main changed the link to the unit tangent result. The displayed claims, the hypotheses and the Lean theorem are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "cde40f2ace62",
+          "ts": "cc365bcbbeb3",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "a696b3f360fbaf3b437d8e3a7b29d6d24460cdca",
+        "notes": "Re-review by the editor of PR #22488 after merging main again, not an independent review. Item 2 names the real 4-dimensional space std where it said the cone, the space on which the Lean computes the determinants (permMat4); main changed the link to the Levi grading sign. The displayed claims, the hypotheses and the Lean theorem are unchanged."
+      }
+    ]
+  }
+}

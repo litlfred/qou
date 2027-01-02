@@ -13,6 +13,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Framed 3-Braid Călugăreanu Self-Linking, $\mathbb{Z}_6$ Hypercharge Subgroup Spectrum, & Non-Fitted Geng–Marshak Anomaly Derivation (`qou-qvpl`)
 
@@ -174,7 +177,10 @@ def eSurvivorTwist : Fin 3 → ℤ := ![-1, -1, -1]
 /-- The 8 first-generation chiral states (`u_L, d_L, u_R, d_R, ν_L, e_L, ν_R, e_R`). -/
 inductive ChiralGenState where
   | uL | dL | uR | dR | nuL | eL | nuR | eR
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype ChiralGenState :=
+  ⟨{.uL, .dL, .uR, .dR, .nuL, .eL, .nuR, .eR}, fun x => by cases x <;> decide⟩
 
 /-- Survivor framing twist `Fin 3 → ℤ` attached to each first-generation chiral state. -/
 def stateTwistVec : ChiralGenState → (Fin 3 → ℤ)

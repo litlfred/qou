@@ -90,7 +90,7 @@ theorem rowLen_zero_ne_zero {n : ℕ} (lam : Nat.Partition n) (hn : n ≠ 0) :
         · rfl
         · rw [hl] at h; simp at h
       have : lam.parts = 0 := by
-        have := Multiset.sort_eq (· ≥ ·) lam.parts
+        have := Multiset.sort_eq lam.parts (· ≥ ·)
         rw [hnil] at this
         simpa using this.symm
       exact hn (by simpa [this] using lam.parts_sum.symm)
@@ -106,7 +106,7 @@ theorem partsList_length_ne_zero {n : ℕ} (lam : Nat.Partition n) (hn : n ≠ 0
   apply hn
   have hnil : partsList lam = [] := List.length_eq_zero_iff.mp hlen
   have : lam.parts = 0 := by
-    have := Multiset.sort_eq (· ≥ ·) lam.parts
+    have := Multiset.sort_eq lam.parts (· ≥ ·)
     unfold partsList at hnil
     rw [hnil] at this
     simpa using this.symm

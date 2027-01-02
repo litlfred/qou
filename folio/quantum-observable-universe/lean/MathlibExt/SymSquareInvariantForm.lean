@@ -62,7 +62,7 @@ def lift (f : V →ₗ[R] V →ₗ[R] W) (hf : ∀ x y, f x y = f y x) : SymSq R
     simp [hf x y]
 
 @[simp] lemma lift_mk (f : V →ₗ[R] V →ₗ[R] W) (hf : ∀ x y, f x y = f y x) (x y : V) :
-    lift f hf (mk x y) = f x y := by simp [lift, mk]
+    lift f hf (mk x y) = f x y := rfl
 
 /-- The product as a bilinear map. -/
 def mkₗ : V →ₗ[R] V →ₗ[R] SymSq R V := (TensorProduct.mk R V V).compr₂ (symRel R V).mkQ
@@ -72,7 +72,7 @@ def mkₗ : V →ₗ[R] V →ₗ[R] SymSq R V := (TensorProduct.mk R V V).compr�
 /-- The map `x y ↦ g(x) g(y)`. -/
 def map (g : V →ₗ[R] W) : SymSq R V →ₗ[R] SymSq R W := lift (mkₗ.compl₁₂ g g) fun _ _ => mk_comm _ _
 
-@[simp] lemma map_mk (g : V →ₗ[R] W) (x y : V) : map g (mk x y) = mk (g x) (g y) := by simp [map]
+@[simp] lemma map_mk (g : V →ₗ[R] W) (x y : V) : map g (mk x y) = mk (g x) (g y) := rfl
 
 /-- The products of basis vectors are a basis. -/
 noncomputable def equivSym2 {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R V) :
@@ -88,7 +88,8 @@ noncomputable def equivSym2 {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Modu
       (Sym2.lift ⟨fun i j => mk (b i) (b j), fun i j => mk_comm _ _⟩))
     ((Pi.basisFun R (Sym2 ι)).ext fun z => by
       induction z with | _ i j => ?_
-      rw [LinearMap.comp_apply, Module.Basis.constr_basis, Sym2.lift_mk, lift_mk]
+      rw [LinearMap.comp_apply, Module.Basis.constr_basis, Sym2.lift_mk]
+      refine (lift_mk _ _ _ _).trans ?_
       simp)
     (by
       have h : ∀ i j, ((Pi.basisFun R (Sym2 ι)).constr R
@@ -97,8 +98,9 @@ noncomputable def equivSym2 {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Modu
         rw [← Pi.basisFun_apply, Module.Basis.constr_basis, Sym2.lift_mk]
       refine Submodule.linearMap_qext _ (TensorProduct.ext (b.ext fun i => b.ext fun j => ?_))
       change _ = mk (b i) (b j)
-      rw [← h i j]
-      simp [lift, mk])
+      refine (congrArg ((Pi.basisFun R (Sym2 ι)).constr R _) ?_).trans (h i j)
+      refine (lift_mk _ _ _ _).trans ?_
+      simp)
 
 /-- The symmetric square of a free module of rank `r` has rank `r (r + 1) / 2`. -/
 theorem finrank_eq [Nontrivial R] [Module.Free R V] [Module.Finite R V] :
@@ -386,16 +388,16 @@ noncomputable def coords : SymSq R V →ₗ[R] (Fin 3 → R) :=
     else lift (prodForm (b.coord 1) (b.coord 1)) (fun _ _ => mul_comm _ _)
 
 lemma coords_zero (x y : V) : coords b (mk x y) 0 = b.coord 0 x * b.coord 0 y := by
-  rw [coords, LinearMap.pi_apply, if_pos rfl, lift_mk]; rfl
+  rw [coords, LinearMap.pi_apply, if_pos rfl]; rfl
 
 lemma coords_one (x y : V) :
     coords b (mk x y) 1 = b.coord 0 x * b.coord 1 y + b.coord 1 x * b.coord 0 y := by
-  rw [coords, LinearMap.pi_apply, if_neg fun h => absurd (congrArg Fin.val h) (by norm_num), if_pos rfl, lift_mk]
+  rw [coords, LinearMap.pi_apply, if_neg fun h => absurd (congrArg Fin.val h) (by norm_num), if_pos rfl]
   rfl
 
 lemma coords_two (x y : V) : coords b (mk x y) 2 = b.coord 1 x * b.coord 1 y := by
   rw [coords, LinearMap.pi_apply, if_neg fun h => absurd (congrArg Fin.val h) (by norm_num),
-    if_neg fun h => absurd (congrArg Fin.val h) (by norm_num), lift_mk]
+    if_neg fun h => absurd (congrArg Fin.val h) (by norm_num)]
   rfl
 
 /-- The vector with given coordinates. -/
@@ -495,7 +497,7 @@ lemma traceForm_apply (x y : LinearMap.ker (LinearMap.trace R V)) :
     traceForm R V x y = LinearMap.trace R V (x.1 * y.1) := rfl
 
 /-- Conjugation by an automorphism, on the endomorphisms of trace `0`. -/
-def conjTraceless (g : V ≃ₗ[R] V) :
+noncomputable def conjTraceless (g : V ≃ₗ[R] V) :
     LinearMap.ker (LinearMap.trace R V) →ₗ[R] LinearMap.ker (LinearMap.trace R V) :=
   g.conj.toLinearMap.restrict fun x hx => by
     rw [LinearMap.mem_ker] at hx ⊢

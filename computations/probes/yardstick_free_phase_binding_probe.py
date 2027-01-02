@@ -42,6 +42,12 @@ def _save_silent_witness(_wb, extra=None):
     _check_raw_float64(_payload, _out_path.name)
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys
 from pathlib import Path
 
@@ -101,7 +107,7 @@ def perblock(word, n):
 
 
 def main():
-    print(f"E_0 = {float(E0):.4f} MeV   q0 = {float(q0):.6f}   (0 fit)\n")
+    print(f"E_0 = {_df(E0):.4f} MeV   q0 = {_df(q0):.6f}   (0 fit)\n")
     print("atom   B_AME    B_joint^model   Gap=B_AME-B_joint   Sig|dth|   Gap/Sig|dth|")
     rows = []
     for name, (Z, N, n, ame, dth) in ATOMS.items():
@@ -112,8 +118,8 @@ def main():
         b_joint = E0 * (g0 - gfull)
         gap = ame - b_joint
         ratio = gap / dth
-        print(f"{name:5s}  {float(ame):7.3f}   {float(b_joint):8.4f}      "
-              f"{float(gap):8.4f}          {float(dth):7.4f}    {float(ratio):.4f}")
+        print(f"{name:5s}  {_df(ame):7.3f}   {_df(b_joint):8.4f}      "
+              f"{_df(gap):8.4f}          {_df(dth):7.4f}    {_df(ratio):.4f}")
         rows.append({"atom": name, "B_AME_MeV": mp.nstr(ame, 8),
                      "B_joint_model_MeV": mp.nstr(b_joint, 8), "gap_MeV": mp.nstr(gap, 8),
                      "sum_abs_dtheta_rad": mp.nstr(dth, 8),
@@ -122,8 +128,8 @@ def main():
     ratios = [mp.mpf(r["ratio_MeV_per_rad"]) for r in rows]
     mean = mp.fsum(ratios) / len(ratios)
     spread = (max(ratios) - min(ratios)) / mean * 100
-    print(f"\nyardstick-free Gap/Sig|dth|: mean {float(mean):.4f} MeV/rad, "
-          f"full spread {float(spread):.1f}% (T/3He/4He)")
+    print(f"\nyardstick-free Gap/Sig|dth|: mean {_df(mean):.4f} MeV/rad, "
+          f"full spread {_df(spread):.1f}% (T/3He/4He)")
     print("compare: pairwise k*B2 version was 5.4% across T/3He but +69% at 4He (#2703).")
     verdict = ("FLAT (<15%) -- phase captures the whole gap" if spread < 15 else
                "MODERATE (15-40%)" if spread < 40 else

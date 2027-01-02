@@ -336,7 +336,13 @@ def main() -> int:
     wb.add_data("n_pass", n_pass)
     wb.add_data("n_fail", n_fail)
     wb.add_data("per_block", per_block_records)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "symbolic Hecke matrix-M prototype verification across partition "
+            "blocks in indeterminate q; never evaluates physical q0"
+        ),
+    })
     print(f"\n  ✓ Witness: {out.name}")
     return 0 if n_fail == 0 else 1
 

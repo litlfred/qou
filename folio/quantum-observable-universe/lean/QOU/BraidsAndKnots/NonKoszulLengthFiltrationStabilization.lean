@@ -454,8 +454,8 @@ def nonKoszulH3PageSystem (R : Type u) [CommRing R] (h : R)
           · subst hr4
             exfalso
             have h0 := h_out (1 : R)
-            rw [nonKoszulH3Diff_eval_r4, mul_one] at h0
-            exact hd4 h0
+            rw [nonKoszulH3Diff_eval_r4] at h0
+            exact hd4 ((mul_one _).symm.trans h0)
           · have hr_gt4 : ¬ r ≤ 4 := by omega
             have hr1_gt4 : ¬ r + 1 ≤ 4 := by omega
             apply carrierEquivOfShapeEq R
@@ -483,8 +483,8 @@ def nonKoszulH3PageSystem (R : Type u) [CommRing R] (h : R)
                   exfalso
                   have h0 : nonKoszulH3Diff R h { r := 4, p := -2, q := 3 } (1 : R) = 0 :=
                     h_in (1 : R)
-                  rw [nonKoszulH3Diff_eval_r4, mul_one] at h0
-                  exact hd4 h0
+                  rw [nonKoszulH3Diff_eval_r4] at h0
+                  exact hd4 ((mul_one _).symm.trans h0)
                 · have hr_gt2 : ¬ r ≤ 2 := by omega
                   have hr_gt4 : ¬ r ≤ 4 := by omega
                   have hr1_gt2 : ¬ r + 1 ≤ 2 := by omega
@@ -555,8 +555,8 @@ theorem non_koszul_e5_page_system_theorem {R : Type u} [CommRing R] (h : R)
   · intro hstab4
     have h0 := hstab4 { r := 4, p := -2, q := 3 } (by norm_num) (1 : R)
     change nonKoszulH3Diff R h { r := 4, p := -2, q := 3 } (1 : R) = 0 at h0
-    rw [nonKoszulH3Diff_eval_r4, mul_one] at h0
-    exact hd4 h0
+    rw [nonKoszulH3Diff_eval_r4] at h0
+    exact hd4 ((mul_one _).symm.trans h0)
   · intro c hr x
     apply (nonKoszulH3PageSystem R h hd2 hd4).outgoing_diff_vanishes_above_span
       h3SharpPMin h3SharpPMax (nonKoszulH3_hasBoundedFiltrationWindow R h hd2 hd4) c

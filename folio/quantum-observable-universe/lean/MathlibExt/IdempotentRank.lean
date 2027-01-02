@@ -47,10 +47,10 @@ theorem finrank_range_eq {R F F' ι : Type*} [CommRing R] [CommRing F] [IsDomain
   exact_mod_cast h4
 
 theorem finrank_reduction {F ι : Type*} [CommRing F] [IsDomain F] [IsPrincipalIdealRing F] [CharZero F] [Fintype ι] [DecidableEq ι] (c : Module.Basis ι R M) (π : R →+* F) {e : Module.End R M} (h : e * e = e) :
-    Module.finrank F (LinearMap.range (mapEnd π (c.equivFun.algConj R e))) = Module.finrank R (LinearMap.range e) := by
-  have h1 : c.equivFun.algConj R e * c.equivFun.algConj R e = c.equivFun.algConj R e := by rw [← map_mul, h]
+    Module.finrank F (LinearMap.range (mapEnd π (c.equivFun.conjAlgEquiv R e))) = Module.finrank R (LinearMap.range e) := by
+  have h1 : c.equivFun.conjAlgEquiv R e * c.equivFun.conjAlgEquiv R e = c.equivFun.conjAlgEquiv R e := by rw [← map_mul, h]
   have h2 := cast_finrank π h1
-  rw [← trace_ent, show LinearMap.trace R _ (c.equivFun.algConj R e) = LinearMap.trace R M e from LinearMap.trace_conj' e c.equivFun, trace_eq_finrank h, map_natCast] at h2
+  rw [← trace_ent, show LinearMap.trace R _ (c.equivFun.conjAlgEquiv R e) = LinearMap.trace R M e from LinearMap.trace_conj' e c.equivFun, trace_eq_finrank h, map_natCast] at h2
   exact_mod_cast h2.symm
 
 end GenericSolution

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-generation",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-generation",
+  "kind": "prose",
+  "title": "Several strands together: one generation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
+  ],
+  "text": "pieces-generation.md",
+  "provenance": "authored"
+}

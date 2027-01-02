@@ -17,6 +17,12 @@ projector requires — quantifying how far the {id,β} scalar reduction falls sh
 Output: q-block-rmatrix-spectrum.witness.json
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -50,7 +56,7 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: numpy complex eigenvalue spectrum probe
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -68,7 +74,7 @@ from block_swap_binding import block_swap_word  # verified block-swap word  # no
 
 
 def _to_np(M, dim):
-    return np.array([[complex(M[i, j]) for j in range(dim)] for i in range(dim)])
+    return np.array([[complex(M[i, j]) for j in range(dim)] for i in range(dim)])  # float64-ok: numpy complex eigenvalue spectrum probe
 
 
 def main() -> int:
@@ -78,7 +84,7 @@ def main() -> int:
     beta_word = block_swap_word(0, 3, n)   # 0-based gens swapping [0,1,2]↔[3,4,5]
     print("=" * 78)
     print(f" Block-swap braid β spectrum on H₆ (two 3-strand blocks)")
-    print(f"   q₀ = {float(q):.6f}   β word (0-based gens) = {beta_word}  "
+    print(f"   q₀ = {_df(q):.6f}   β word (0-based gens) = {beta_word}  "
           f"(length {len(beta_word)})")
     print("=" * 78)
     print(f" {'λ⊢6':>14}{'dim':>5}{'eigenvalues of β (rounded)':>44}")
@@ -94,7 +100,7 @@ def main() -> int:
         for g in beta_word:
             B = B * sig[g]
         eigs = np.linalg.eigvals(_to_np(B, dim))
-        ev = sorted([complex(round(e.real, 6), round(e.imag, 6)) for e in eigs],
+        ev = sorted([complex(round(e.real, 6), round(e.imag, 6)) for e in eigs],  # float64-ok: numpy complex eigenvalue spectrum probe
                     key=lambda z: (round(z.real, 4), round(z.imag, 4)))
         all_eigs.extend(ev)
         rows.append({"partition": list(st), "dim": dim,
@@ -112,9 +118,9 @@ def main() -> int:
     for re_, im_ in distinct:
         tag = ""
         if abs(im_) < 1e-6:
-            if abs(re_ - float(q)) < 1e-3:
+            if abs(re_ - float(q)) < 1e-3:  # float64-ok: float64 eigenvalue classification
                 tag = "  ≈ q (symmetric/Hecke)"
-            elif abs(re_ + 1 / float(q)) < 1e-3:
+            elif abs(re_ + 1 / float(q)) < 1e-3:  # float64-ok: float64 eigenvalue classification
                 tag = "  ≈ −q⁻¹ (antisym/Hecke)"
         print(f"    {re_:+.5f}{'' if abs(im_)<1e-6 else f'{im_:+.5f}i'}{tag}")
     print(f"\n ⇒ the exact spectral projector is a degree-{d_plus_1-1} polynomial in β:")
@@ -133,7 +139,7 @@ def main() -> int:
         "(k≤1) is insufficient. Quantifies the owner's 'don't assume scalar' "
         "correction and sets the power-set for the exact block-swap S_atom."
     )
-    w.add_parameter("q0", float(q))
+    w.add_parameter("q0", float(q))  # float64-ok: frozen witness parameter float
     w.add_parameter("n_strands", n)
     w.add_data("beta_word_0based", beta_word)
     w.add_data("per_block", rows)

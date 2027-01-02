@@ -1,6 +1,9 @@
 import QOU.Core.AngledGluingSpan
 import QOU.Core.CuspLinkLabel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The class of a walk around a cusp in the homology of the links
 

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-when-the-markov-trace-is-multiplicative",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:when-the-markov-trace-is-multiplicative",
+  "kind": "proposition",
+  "title": "When the Markov trace is multiplicative",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-markov-trace-product",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-gram-determinant",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-positive-window",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-when-the-markov-trace-is-multiplicative"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "markov-trace",
+    "hecke-algebra",
+    "factorisation"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.RevisitClass.cyclicSquare_cross_term",
+  "text": "when-the-markov-trace-is-multiplicative.md",
+  "provenance": "authored"
+}

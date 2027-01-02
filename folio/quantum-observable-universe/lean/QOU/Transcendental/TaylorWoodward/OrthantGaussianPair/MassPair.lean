@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.TaylorWoodward.OrthantGaussianPair.MomentOne
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 set_option autoImplicit false
 

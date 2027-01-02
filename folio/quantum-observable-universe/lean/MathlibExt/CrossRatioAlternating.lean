@@ -232,7 +232,7 @@ theorem class_perm (σ : Equiv.Perm (Fin 4)) : ∀ {v : Fin 4 → Fin 2 → R}, 
     obtain ⟨i, rfl⟩ := hσ
     intro v hv
     have h := gen₄_of hv
-    rw [Equiv.Perm.sign_swap (Fin.castSucc_lt_succ i).ne, Units.neg_smul, one_smul]
+    rw [Equiv.Perm.sign_swap (Fin.castSucc_lt_succ (i := i)).ne, Units.neg_smul, one_smul]
     fin_cases i
     · exact class_swap₀₁ k h
     · exact class_swap₁₂ k h

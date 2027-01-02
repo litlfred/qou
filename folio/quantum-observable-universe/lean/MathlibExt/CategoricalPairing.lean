@@ -117,23 +117,23 @@ theorem trR_meeting_swap {X Y : C} (P : X ⟶ X) (Q : Y ⟶ Y) :
 
 /-- One meeting, written with the twist: the pair turns once and each part turns back once. -/
 theorem meeting_eq_turns (X Y : C) :
-    meeting X Y = (turns 1 (X ⊗ Y)).hom ≫ ((turns (-1) X).hom ⊗ₘ (turns (-1) Y).hom) := by
+    meeting X Y = (turns 1 (X ⊗ Y)).asIso.hom ≫ ((turns (-1) X).asIso.hom ⊗ₘ (turns (-1) Y).asIso.hom) := by
   have h : meetingAut X Y ^ (1 : ℤ)
       = sideBySide X Y (turns (-1) X, turns (-1) Y) * turns 1 (X ⊗ Y) := by
-    have hc := meetings_naturality 1 (turns (-1) X).hom (turns (-1) Y).hom
+    have hc := meetings_naturality 1 (turns (-1) X).asIso.hom (turns (-1) Y).asIso.hom
     have hc' : sideBySide X Y (turns (-1) X, turns (-1) Y) * meetingAut X Y ^ (1 : ℤ)
-        = meetingAut X Y ^ (1 : ℤ) * sideBySide X Y (turns (-1) X, turns (-1) Y) := Iso.ext hc
+        = meetingAut X Y ^ (1 : ℤ) * sideBySide X Y (turns (-1) X, turns (-1) Y) := Aut.ext (Iso.ext hc)
     rw [turns_pair, ← mul_assoc, hc', mul_assoc, ← map_mul, Prod.mk_mul_mk]
     have hx : ∀ Z : C, turns (-1) Z * turns 1 Z = 1 := fun Z => by
       rw [turns_eq_zpow, turns_eq_zpow, ← zpow_add, neg_add_cancel, zpow_zero]
     rw [hx, hx, show ((1 : Aut X), (1 : Aut Y)) = 1 from rfl, map_one, mul_one]
   rw [zpow_one] at h
-  exact congrArg Iso.hom h
+  exact congrArg (fun u => u.asIso.hom) h
 
 /-- **Twist form.** -/
 theorem along_meeting_eq_turns {X Y : C} (P : X ⟶ X) (Q : Y ⟶ Y) :
     along (meeting X Y) P Q
-      = along (turns 1 (X ⊗ Y)).hom ((turns (-1) X).hom ≫ P) ((turns (-1) Y).hom ≫ Q) := by
+      = along (turns 1 (X ⊗ Y)).asIso.hom ((turns (-1) X).asIso.hom ≫ P) ((turns (-1) Y).asIso.hom ≫ Q) := by
   rw [along, along, meeting_eq_turns]
   simp
 
@@ -164,7 +164,7 @@ theorem pairing_forms {X Y : C} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X)) (P : X �
     (diracPairing b P Q = diracPairing b (𝟙 X) Q ≫ P ∧
       diracPairing b P Q = P ≫ diracPairing b (𝟙 X) Q) ∧
     diracPairing b P Q
-      = along (turns 1 (X ⊗ Y)).hom ((turns (-1) X).hom ≫ P) ((turns (-1) Y).hom ≫ Q) ∧
+      = along (turns 1 (X ⊗ Y)).asIso.hom ((turns (-1) X).asIso.hom ≫ P) ((turns (-1) Y).asIso.hom ≫ Q) ∧
     trR (diracPairing b P Q) = trR (meeting X Y ≫ (P ⊗ₘ Q)) ∧
     ∀ b' : BinaryBicone (Y ⊗ X) (X ⊗ Y), trR (diracPairing b' Q P) = trR (diracPairing b P Q) := by
   have hP : P ▷ Y ≫ meeting X Y = meeting X Y ≫ P ▷ Y := by

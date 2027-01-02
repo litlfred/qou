@@ -1,0 +1,97 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-multiple-of-q-minus-one",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-multiple-of-q-minus-one"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91165c309ba6",
+          "ts": "6b5fc07749a0"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_ne_sub_one_mul. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring of characteristic zero with ev q = 1, and any x in R; it proves massClass is not (q-1)*x. The Lean massClass carries one more unit factor [2] per component than the mass in def:mass-identity; if the mass were a multiple of q-1, so would its product with that factor be, so the statement follows. The square case is massClass_ne_sub_one_sq_mul. The narrative proof follows the Lean: evaluation at q = 1, then massClass_one_ne_zero by reduction modulo 3. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T19:09:25.000Z",
+        "reviewed_sha": "5fc7bfff2b0f355f24c277198b1226263aeb2ad4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "91165c309ba6",
+          "ts": "6b5fc07749a0",
+          "lean": "e7df9cfc4bfb",
+          "lean_statement": "0d36bea7e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review PASS: prop:mass-not-multiple-of-q-minus-one (.md + proof .md) matches QOU.Torsion.MassNotDivisible.massClass_ne_sub_one_mul (MassNotDivisible.lean:516-523) 1-to-1 over [CommRing R] with ev : R ->+* K into [CharZero K] sending q -> 1."
+      },
+      {
+        "field_hash": {
+          "md": "c6571ec154fe",
+          "ts": "6b5fc07749a0",
+          "lean": "e7df9cfc4bfb",
+          "lean_statement": "0d36bea7e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against BraidKnotOctonion/MassNotDivisible.lean :: massClass_ne_sub_one_mul: since ev(massClass c) = 1 at ev(q) = 1, massClass c is never (q - 1) * x in R (nor (q - 1)^2 * x).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "91165c309ba6",
+          "ts": "6b5fc07749a0"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_ne_sub_one_mul. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring of characteristic zero with ev q = 1, and any x in R; it proves massClass is not (q-1)*x. The Lean massClass carries one more unit factor [2] per component than the mass in def:mass-identity; if the mass were a multiple of q-1, so would its product with that factor be, so the statement follows. The square case is massClass_ne_sub_one_sq_mul. The narrative proof follows the Lean: evaluation at q = 1, then massClass_one_ne_zero by reduction modulo 3. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T19:09:25.000Z",
+        "reviewed_sha": "5fc7bfff2b0f355f24c277198b1226263aeb2ad4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c6571ec154fe",
+          "ts": "6b5fc07749a0",
+          "lean": "e7df9cfc4bfb",
+          "lean_statement": "0d36bea7e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified MassNotDivisible.lean :: massClass_ne_sub_one_mul: evaluation-at-1 ring-homomorphism obstruction proof.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
+      }
+    ]
+  }
+}

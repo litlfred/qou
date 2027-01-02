@@ -15,8 +15,8 @@
   "title": "Categorical quantum-pressure objects versus four-dimensional Wightman Yang--Mills data",
   "uses": [
     "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
-    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap"
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap"
   ],
   "cites": [
     "references/jaffe2006",

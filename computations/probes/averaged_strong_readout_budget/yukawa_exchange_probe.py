@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -123,7 +123,7 @@ def main():
            "c_total_need_MeV": fmt(C_TOTAL_NEED, 6), "c_L1_MeV": fmt(C_L1, 6),
            "arms": res, "verdict_primary": verdict}
     print("verdict", verdict)
-    (HERE / "yukawa-exchange.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")
+    (HERE / "yukawa-exchange.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")
 
 
 if __name__ == "__main__":

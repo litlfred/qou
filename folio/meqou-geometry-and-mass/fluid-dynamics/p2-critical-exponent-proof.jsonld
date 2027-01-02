@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-critical-exponent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:critical-exponent",
+  "kind": "proof",
+  "title": "Proof of the cascade exponent",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-critical-exponent"
+  ],
+  "text": "p2-critical-exponent-proof.md",
+  "provenance": "authored"
+}

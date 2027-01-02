@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/port-cap-network-saturation",
+    "path": "folio/meqou-standard-model/nuclear-interactions/port-cap-network-saturation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e5679d51c106",
+          "ts": "475427569ee0",
+          "lean": "6406c0a6e895",
+          "lean_statement": "e7c3d35f84b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6cdcfe64ea975d189a4ac387ca39bc49355c480e",
+        "evidence": "Statement items 1-4 match the four conjuncts of port_cap_network_package (saturated_of_maximal, not_saturated_of_odd, sixCluster_not_saturated, saturated_of_maximal_weight); the b=3 odd-size sentence is the arithmetic instance 3A odd; proof narrative follows the Lean end-count argument; sixCluster edges match the production A=6 bond graph."
+      }
+    ]
+  }
+}

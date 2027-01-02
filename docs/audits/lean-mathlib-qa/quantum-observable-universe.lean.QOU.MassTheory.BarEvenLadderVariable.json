@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/BarEvenLadderVariable.lean",
+  "verdicts": {
+    "eq_of_forall_dvd": {
+      "hash": "2f3e08260cd1",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `eq_of_forall_dvd` (Mathlib/Algebra/GroupWithZero/Divisibility.lean:150); the statements differ: local `theorem eq_of_forall_dvd {F G : R⟦X⟧} (h : ∀ n, X ^ n ∣ F - G) : F = G`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

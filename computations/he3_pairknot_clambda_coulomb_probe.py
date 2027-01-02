@@ -43,6 +43,7 @@ is a forbidden CAL-4 fit (Δ_λ gate).
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 for _d in ("hecke", "habiro", "substrate"):
     _p = str(_Path(__file__).resolve().parent / _d)
@@ -128,13 +129,13 @@ def main() -> int:
         C = w * h / 2
         C_charge[tuple(lam)] = C
         sum_C_charge += C
-        print(f"  C_{str(list(lam)):16s} = {float(C):.6f}")
-    print(f"  Σ_charge C_λ = {float(sum_C_charge):.6f}")
+        print(f"  C_{str(list(lam)):16s} = {Decimal(mp.nstr(C, 20)):.6f}")
+    print(f"  Σ_charge C_λ = {Decimal(mp.nstr(sum_C_charge, 20)):.6f}")
     # B_charge(³He): the prop's B = Σ_λ C_λ·S_λ·m_e with the explicit S_λ = Z(Z−1).
     dHe_clambda = sum_C_charge * mp.mpf(2) * me            # ³He: Z(Z−1)=2
     split0 = mp.mpf("0.7638")
-    print(f"  B_charge(³He) = Σ_charge C_λ · Z(Z−1) · m_e = {float(dHe_clambda):.4f} MeV  "
-          f"({float(dHe_clambda/split0*100):.2f}% of split, {float(split0/dHe_clambda):.1f}× short)")
+    print(f"  B_charge(³He) = Σ_charge C_λ · Z(Z−1) · m_e = {Decimal(mp.nstr(dHe_clambda, 20)):.4f} MeV  "
+          f"({Decimal(mp.nstr(dHe_clambda / split0 * 100, 20)):.2f}% of split, {Decimal(mp.nstr(split0 / dHe_clambda, 20)):.1f}× short)")
     print("  → the bare C_λ·Z(Z−1)·m_e ansatz is decisively insufficient; the charge-type")
     print("    S_λ needs ~22× more structure (A-dependence / larger scale) — the OPEN invariant.")
 
@@ -144,10 +145,10 @@ def main() -> int:
     ratio = mp.tanh(mp.log(q0))                                      # derived Coulomb/strong
     dHe_derived = ratio * B_pp                                        # bare pp-Coulomb
     split = mp.mpf("0.7638")                                          # AME ³H−³He
-    print(f"  B_pp (derived strong bond)         = {float(B_pp):.4f} MeV")
-    print(f"  tanh(ln q₀) (derived Coulomb ratio)= {float(ratio):.5f}")
-    print(f"  derived pp-Coulomb tanh·B_pp       = {float(dHe_derived):.4f} MeV  "
-          f"({float(dHe_derived/split*100):.1f}% of split)")
+    print(f"  B_pp (derived strong bond)         = {Decimal(mp.nstr(B_pp, 20)):.4f} MeV")
+    print(f"  tanh(ln q₀) (derived Coulomb ratio)= {Decimal(mp.nstr(ratio, 20)):.5f}")
+    print(f"  derived pp-Coulomb tanh·B_pp       = {Decimal(mp.nstr(dHe_derived, 20)):.4f} MeV  "
+          f"({Decimal(mp.nstr(dHe_derived / split * 100, 20)):.1f}% of split)")
 
     # ---- 3. explicit Z(Z−1)/A^{1/3} Skein-Coulomb structure across the isotopes ----
     # Skein a_C = (q−q⁻¹)·λ_C; using the published BW value a_C ≈ 0.697 MeV as the
@@ -162,21 +163,21 @@ def main() -> int:
         iso_rows.append({"atom": name, "Z": Z, "N": N, "A": A,
                          "ZZ1_over_A13": mp.nstr(struct, 20),
                          "skein_coulomb_MeV_empirical_aC": mp.nstr(skein_coul, 20)})
-        print(f"  {name:4s} Z(Z−1)/A^(1/3) = {float(struct):.3f}   "
-              f"Skein L_Coul(empirical a_C) = {float(skein_coul):.4f} MeV")
+        print(f"  {name:4s} Z(Z−1)/A^(1/3) = {Decimal(mp.nstr(struct, 20)):.3f}   "
+              f"Skein L_Coul(empirical a_C) = {Decimal(mp.nstr(skein_coul, 20)):.4f} MeV")
     dHe_skein = a_C_empirical * mp.mpf(2) / mp.power(mp.mpf(3), mp.mpf(1) / 3)
 
     # ---- 4. three parameter-free estimates span/bracket the empirical split ----
     print("\n=== 4. three parameter-free estimates vs the AME split (no fit) ===")
-    print(f"  C_λ·Z(Z−1)·m_e (shadow price)  = {float(dHe_clambda):.4f} MeV  ({float(dHe_clambda/split*100):5.1f}%, FAR UNDER)")
-    print(f"  derived tanh(ln q₀)·B_pp        = {float(dHe_derived):.4f} MeV  ({float(dHe_derived/split*100):5.1f}%, UNDER)")
-    print(f"  AME T−³He split                = {float(split):.4f} MeV  (target)")
-    print(f"  Skein a_C·Z(Z−1)/A^{{1/3}}        = {float(dHe_skein):.4f} MeV  ({float(dHe_skein/split*100):5.1f}%, OVER)")
+    print(f"  C_λ·Z(Z−1)·m_e (shadow price)  = {Decimal(mp.nstr(dHe_clambda, 20)):.4f} MeV  ({Decimal(mp.nstr(dHe_clambda / split * 100, 20)):5.1f}%, FAR UNDER)")
+    print(f"  derived tanh(ln q₀)·B_pp        = {Decimal(mp.nstr(dHe_derived, 20)):.4f} MeV  ({Decimal(mp.nstr(dHe_derived / split * 100, 20)):5.1f}%, UNDER)")
+    print(f"  AME T−³He split                = {Decimal(mp.nstr(split, 20)):.4f} MeV  (target)")
+    print(f"  Skein a_C·Z(Z−1)/A^{{1/3}}        = {Decimal(mp.nstr(dHe_skein, 20)):.4f} MeV  ({Decimal(mp.nstr(dHe_skein / split * 100, 20)):5.1f}%, OVER)")
     brackets = dHe_derived < split < dHe_skein
     print(f"  derived < split < skein-empirical : {brackets}")
     print(f"  → The explicit C_λ are derived (no fit); with S_λ=Z(Z−1) at the m_e scale they")
-    print(f"    give only {float(dHe_clambda/split*100):.1f}%. The charge-type S_λ normalisation (the brane-pairing")
-    print(f"    invariant) is the OPEN piece; fitting it to {float(split):.3f} MeV would be CAL-4 (forbidden).")
+    print(f"    give only {Decimal(mp.nstr(dHe_clambda / split * 100, 20)):.1f}%. The charge-type S_λ normalisation (the brane-pairing")
+    print(f"    invariant) is the OPEN piece; fitting it to {Decimal(mp.nstr(split, 20)):.3f} MeV would be CAL-4 (forbidden).")
 
     # ---- witness (audit-only; assert the EXPECTED structural outcome) ----
     wb = WitnessBuilder("he3-pairknot-clambda-coulomb-probe", engine="mpmath")

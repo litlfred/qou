@@ -64,7 +64,7 @@ theorem ambient_isotopy {a b : ℝ} (h0 : (0 : ℝ) ∈ Icc a b) {V : ℝ × (Fi
         fun y hy => ?_
       · have l : HasFDerivAt (fun y : Fin n → ℝ => (s, y)) (ContinuousLinearMap.inr ℝ ℝ _) y :=
           hasFDerivAt_prodMk_right s y
-        have d := ((hV s hs y).differentiableAt le_rfl).hasFDerivAt.comp y l
+        have d := ((hV s hs y).differentiableAt (by simp)).hasFDerivAt.comp y l
         exact d.hasFDerivWithinAt
       · rw [← NNReal.coe_le_coe, coe_nnnorm]
         refine le_trans ?_ (Real.le_coe_toNNReal K)

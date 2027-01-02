@@ -1,0 +1,20 @@
+m2 0.021794  t 0.091844
+table edge vs 1/(4pi^2 r^2): 0.000404 0.000396
+X 7.54145e-03 +- 6.6e-05
+beta 1.14440e-01 +- 2.6e-03
+delta 6.50285e+00 +- 2.2e-01
+-dX/dm2 9.27109e-02 +- 2.1e-03
+tg 6.926e-04; one loop X; first-order term t(beta/2+X^2) 5.261e-03 = 0.698 X; two-order bound 6.884e-03 = 0.913 X; beyond-one-loop bound t beta/2+t g^2/(1-tg) 5.261e-03
+X(k) k=2pi*1/48: 7.47754e-03
+X(k) k=2pi*2/48: 7.06827e-03
+X(k) k=2pi*4/48: 6.17669e-03
+X(k) k=2pi*8/48: 4.75977e-03
+X(k) k=2pi*16/48: 3.38775e-03
+X(k) k=2pi*24/48: 3.03654e-03
+L 24 S 0.4680820714365991
+L 32 S 0.46860699872342815
+L 48 S 0.469100689319443
+L 64 S 0.46934950214787285
+S on shell, L to infinity 0.47004; fit without L=24 linear 0.47009
+shift of m2 at first order t*S = 0.04317, against m2 = 0.02179
+first-order coefficient of the shift of 1/(4 pi t): bare gap fixed -5.7220e-02, observed gap fixed -1.3642e-02

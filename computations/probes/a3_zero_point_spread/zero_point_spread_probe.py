@@ -46,4 +46,7 @@ for name, a in (("smeared_a=lam/2", LAM / 2), ("point", None)):
                              max_over_sigma=mp.nstr(max(vals), 8), reaches_AME=bool(max(vals) >= AME),
                              err_pct_sigma0=mp.nstr((vals[0] - AME) / AME * 100, 5))
     print(name, out["arms"][name], flush=True)
-json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "zero-point-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(HERE, "zero-point-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

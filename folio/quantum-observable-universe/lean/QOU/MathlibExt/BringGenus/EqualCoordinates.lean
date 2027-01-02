@@ -93,10 +93,11 @@ theorem eigen_ne_zero {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 
   fin_cases a <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue] at ha <;>
     grind [mul_eq_zero, pow_eq_zero_iff]
 
-/-- **The model coordinates of a point with two equal coordinates.** The coordinates `b, c` are
-quotients of Fourier coordinates, so this one needs a field. -/
-theorem model_point {k : Type*} [Field k] {ζ : k} (hζ : IsPrimitiveRoot ζ 5) (h30 : (30 : k) ≠ 0)
-    {e : Fin 4 → k} (hB : OnBring (bl ζ e)) (hne : ∀ a, e a ≠ 0) :
+/-- **The model coordinates of a point with two equal coordinates.** Over any commutative domain
+where `e 0` and `e 1` are units and `e 2 ≠ 0`, the coordinates `b, c` are obtained via `Ring.inverse`. -/
+theorem model_point {k : Type*} [CommRing k] [IsDomain k] {ζ : k} (hζ : IsPrimitiveRoot ζ 5)
+    (h30 : (30 : k) ≠ 0) {e : Fin 4 → k} (hB : OnBring (bl ζ e))
+    (he0 : IsUnit (e 0)) (he1 : IsUnit (e 1)) (hn2 : e 2 ≠ 0) :
     ∃ c b : k, c ≠ 0 ∧ c ≠ 1 ∧ c ≠ -1 ∧ b ≠ 0 ∧ b ^ 5 * (c ^ 2 * (c - 1)) = -(c + 1) ∧
       ∀ a, e a = e 0 * eig c b a := by
   have hs := cyclo_five hζ
@@ -107,14 +108,18 @@ theorem model_point {k : Type*} [Field k] {ζ : k} (hζ : IsPrimitiveRoot ζ 5) 
   have hc := (sum_cube_bl hs e).symm.trans hB.2.2
   replace hq := (mul_eq_zero.1 hq).resolve_left h10
   replace hc := (mul_eq_zero.1 hc).resolve_left h15
-  have n0 := hne 0
-  have n1 := hne 1
-  have n2 := hne 2
-  obtain ⟨b, hb⟩ : ∃ b, e 1 = e 0 * b := ⟨(e 0)⁻¹ * e 1, by rw [mul_inv_cancel_left₀ n0]⟩
-  have nb : b ≠ 0 := fun h => n1 (by rw [hb, h, mul_zero])
-  obtain ⟨c, hc'⟩ : ∃ c, e 2 = e 0 * (c * b ^ 2) := ⟨(e 0)⁻¹ * e 2 * (b ^ 2)⁻¹, by
-    rw [inv_mul_cancel_right₀ (pow_ne_zero 2 nb), mul_inv_cancel_left₀ n0]⟩
-  have nc : c ≠ 0 := fun h => n2 (by rw [hc', h]; ring)
+  have n0 : e 0 ≠ 0 := he0.ne_zero
+  have n1 : e 1 ≠ 0 := he1.ne_zero
+  set b : k := Ring.inverse (e 0) * e 1 with hbdef
+  have hb : e 1 = e 0 * b := by
+    rw [hbdef, ← mul_assoc, Ring.mul_inverse_cancel _ he0, one_mul]
+  have hbU : IsUnit b := (isUnit_ringInverse.mpr he0).mul he1
+  have nb : b ≠ 0 := hbU.ne_zero
+  set c : k := Ring.inverse (e 0) * e 2 * Ring.inverse (b ^ 2) with hcdef
+  have hc' : e 2 = e 0 * (c * b ^ 2) := by
+    rw [hcdef, mul_assoc (Ring.inverse (e 0) * e 2), Ring.inverse_mul_cancel _ (hbU.pow 2),
+      mul_one, ← mul_assoc, Ring.mul_inverse_cancel _ he0, one_mul]
+  have nc : c ≠ 0 := fun h => hn2 (by rw [hc', h]; ring)
   have h3 : e 3 = e 0 * (c * b ^ 3) := by
     refine mul_left_cancel₀ n0 ?_
     rw [hb, hc'] at hq
@@ -126,9 +131,11 @@ theorem model_point {k : Type*} [Field k] {ζ : k} (hζ : IsPrimitiveRoot ζ 5) 
     exact eq_neg_of_add_eq_zero_left
       ((mul_eq_zero.1 this).resolve_left (mul_ne_zero (pow_ne_zero 3 n0) (pow_ne_zero 2 nb)))
   refine ⟨c, b, nc, ?_, ?_, nb, hrel, ?_⟩
-  · rintro rfl
+  · intro h
+    rw [h] at hrel
     exact h2 (by linear_combination hrel)
-  · rintro rfl
+  · intro h
+    rw [h] at hrel
     exact mul_ne_zero h2 (pow_ne_zero 5 nb) (by linear_combination -hrel)
   · intro a
     fin_cases a

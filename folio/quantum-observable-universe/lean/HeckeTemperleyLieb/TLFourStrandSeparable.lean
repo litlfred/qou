@@ -455,7 +455,7 @@ theorem chk_v4 : pzero (psub (Vl lam4) v4) = true := by decide +kernel
 theorem isUnit_of_isCoboundary (h : IsCoboundary δ 4) : IsUnit δ := by
   obtain ⟨y, hy⟩ := obstruction δ lam0 f0 v0 rL0 chk_W0 chk_v0 h
   simp [f0, v0] at hy
-  exact isUnit_of_mul_eq_one δ (-y) (by linear_combination hy)
+  exact IsUnit.of_mul_eq_one (a := δ) (-y) (by linear_combination hy)
 
 /-- A coboundary forces `2δ ∈ ([3])` (functional `λ3`). -/
 theorem two_mul_mem_of_isCoboundary (h : IsCoboundary δ 4) :

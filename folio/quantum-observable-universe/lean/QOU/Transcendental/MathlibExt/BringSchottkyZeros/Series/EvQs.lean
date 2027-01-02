@@ -43,7 +43,7 @@ theorem ev_qs {V : Type*} {S : V → ℤ} {Q : V → ℕ} (hS : ∀ v, |S v| ≤
   symm
   refine Finset.sum_bij (fun b _ => b.1) (fun b _ => ?_) (fun a _ b _ h => Subtype.ext h)
     (fun b hb => ⟨⟨b, by simpa using hb⟩, Finset.mem_univ _, rfl⟩) fun b _ => rfl
-  simp
+  simp [show Q b = N from b.2]
 
 end
 

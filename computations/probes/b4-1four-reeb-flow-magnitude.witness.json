@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:16.635442+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-01T02:17:09.707158+00:00",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "assertions": [
     {
       "name": "g_reeb_below_ceiling",
@@ -27,8 +27,8 @@
   "durationMs": 4,
   "computation": "b4-1four-reeb-flow-magnitude",
   "scriptFile": "b4_1four_reeb_flow_magnitude.py",
-  "scriptHash": "39c1115e11ac",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptHash": "4fb5ab437f69",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

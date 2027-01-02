@@ -68,7 +68,7 @@ theorem stdElt_mul_σ (m : ℕ) (w : Perm (Fin (m + 1))) (i : Fin m) :
         else (q - qi) • stdElt m w + (q * qi) • stdElt m (w * adjT i) := by
   split_ifs with h
   · exact stdElt_mul_σ_of_lt m w i h
-  · have hne : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ i).ne
+  · have hne : w i.castSucc ≠ w i.succ := w.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
     exact stdElt_mul_σ_of_gt m w i (lt_of_le_of_ne (not_lt.mp h) hne.symm)
 
 /-! ## Left multiplication -/
@@ -78,10 +78,10 @@ theorem ninv_inv {n : ℕ} (w : Perm (Fin n)) : ninv w⁻¹ = ninv w := by
   unfold ninv
   refine Finset.card_bij' (fun p _ => (w⁻¹ p.2, w⁻¹ p.1)) (fun p _ => (w p.2, w p.1)) ?_ ?_ ?_ ?_
   · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.apply_inv_self] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_def, Equiv.apply_symm_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_apply_self] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_def, Equiv.symm_apply_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p _; simp
   · intro p _; simp
@@ -126,7 +126,7 @@ theorem σ_mul_stdElt (m : ℕ) (w : Perm (Fin (m + 1))) (i : Fin m) :
         else (q - qi) • stdElt m w + (q * qi) • stdElt m (adjT i * w) := by
   split_ifs with h
   · exact σ_mul_stdElt_of_lt m w i h
-  · have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ i).ne
+  · have hne : w⁻¹ i.castSucc ≠ w⁻¹ i.succ := w⁻¹.injective.ne (Fin.castSucc_lt_succ (i := i)).ne
     exact σ_mul_stdElt_of_gt m w i (lt_of_le_of_ne (not_lt.mp h) hne.symm)
 
 end HeckeCoset

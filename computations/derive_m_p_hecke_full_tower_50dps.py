@@ -384,7 +384,11 @@ def main() -> int:
         e = derive_full_tower("electron", per_gen_w, Z=0, N=0, knot_type="none", q0=q0, qi=qi, z=z, channel=channel)
     except KeyError:
         print("  NOTE: electron not in per-gen witness — skipping (CAL-1 anchor)")
-        e = {"m_hecke_50dps": fmt_datum(M_E_MEV, 11)}  # fall back to CAL-1 anchor
+        # Every m_hecke here is in units of m_e (T5 and T6 are divided by
+        # M_E_MEV above), so the CAL-1 anchor is exactly 1.  Falling back to
+        # M_E_MEV divided a value in m_e units by one in MeV and inflated
+        # both ratios by 1/0.511 (corrected 2026-12-31).
+        e = {"m_hecke_50dps": "1", "unit": "m_e", "source": "CAL-1 anchor"}
 
     m_p_hecke = mp.mpf(p["m_hecke_50dps"])
     m_n_hecke = mp.mpf(n["m_hecke_50dps"])
@@ -392,6 +396,14 @@ def main() -> int:
 
     ratio_pe = m_p_hecke / m_e_hecke
     ratio_ne = m_n_hecke / m_e_hecke
+
+    def three_term(row):
+        """The boxed formula of conj:knot-mass-formula-unified: T1 + T2 + T3 + T4
+        (descended trace, brane tower, Frobenius co-Casimir), without T5 and T6."""
+        return sum((mp.mpf(row[k]) for k in (
+            "T1_descended_50dps", "T2_single_Li2q_50dps",
+            "T3_pair_Li2q_50dps", "T4_Frobenius_50dps")), mp.mpf(0)) / m_e_hecke
+
     m_p_pred_MeV = ratio_pe * M_E_MEV
     m_n_pred_MeV = ratio_ne * M_E_MEV
 
@@ -433,10 +445,10 @@ def main() -> int:
         "mpfr-50dps.witness.json. m_p prediction in MeV computed as "
         "(m_p_hecke / m_e_hecke) × M_E_MEV. Three-cal discipline "
         "respected: only CAL-1 (M_E_MEV) and CAL-2 (q_0) consumed; "
-        "no CODATA m_p / m_n / Q_β injection. The residual (+1.835 % "
-        "vs CODATA m_p) is the framework's actual prediction error at "
-        "this truncation; closure of T5 / T6 for the electron at MPFR "
-        "is the next research step."
+        "no CODATA m_p / m_n / Q_β injection. Particle masses are in units "
+        "of m_e; with no electron row the anchor is 1. The formula is a "
+        "conjecture (conj:knot-mass-formula-unified) and falls short of the "
+        "measured m_p by a factor of several hundred; see `comparisons`."
     )
     # P31 / centralization (gemini #663): reuse the per_gen_hash
     # already computed at top of main(), no duplicate filesystem read.
@@ -459,6 +471,8 @@ def main() -> int:
     builder.add_data("ratios", {
         "m_p_over_m_e_50dps": fmt(ratio_pe),
         "m_n_over_m_e_50dps": fmt(ratio_ne),
+        "m_p_over_m_e_unified_formula_T1_to_T4": fmt(three_term(p)),
+        "m_n_over_m_e_unified_formula_T1_to_T4": fmt(three_term(n)),
     })
     builder.add_data("predictions_MeV", {
         "m_p_pred_50dps": fmt(m_p_pred_MeV),

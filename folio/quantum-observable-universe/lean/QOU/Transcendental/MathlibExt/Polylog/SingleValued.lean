@@ -95,7 +95,7 @@ theorem radial_expansion_iff {n : ℕ} {c : ℕ → ℝ} (hc0 : c 0 = 1) :
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Polynomial.eval_mul, Polynomial.eval_monomial]; ring
     simp only [h2]
-    refine IsLittleO.sum fun i hi => ?_
+    refine IsLittleO.fun_sum fun i hi => ?_
     have h3 : (fun t : ℝ => b i * t ^ i) =O[𝓝[≠] 0] fun t : ℝ => t ^ i := (isBigO_refl _ _).const_mul_left _
     refine (h3.mul_isLittleO (singleValued_radial_taylor (n - i) hu h1)).congr_right fun t => ?_
     rw [← pow_add, Nat.add_sub_cancel' (Finset.mem_range.1 (Finset.mem_filter.1 hi).1).le]

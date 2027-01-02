@@ -1,6 +1,6 @@
 import QOU.Transcendental.Observations.QCltEsseenSharpFourier.IntegralEeMulExp
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!

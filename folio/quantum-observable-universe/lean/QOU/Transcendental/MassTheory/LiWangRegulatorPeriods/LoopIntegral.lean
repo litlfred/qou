@@ -60,9 +60,9 @@ theorem loop_integral [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {S : Set M} (hS :
   rw [mul_zero, zero_div, neg_zero, exp_zero] at h2
   obtain ⟨c, hc⟩ := Complex.exp_eq_one_iff.1 h2
   have p1 := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := 1) (fun t _ => (dφ t).mul (dψ t))
-    (((hA.mul cψ).add (cφ.mul hB)).intervalIntegrable _ _)
-  rw [intervalIntegral.integral_add ((hA.mul cψ).intervalIntegrable _ _)
-      ((cφ.mul hB).intervalIntegrable _ _)] at p1
+    (((hA.fun_mul cψ).fun_add (cφ.fun_mul hB)).intervalIntegrable _ _)
+  rw [intervalIntegral.integral_add ((hA.fun_mul cψ).intervalIntegrable _ _)
+      ((cφ.fun_mul hB).intervalIntegrable _ _)] at p1
   have p2 : (∫ t in (0:ℝ)..1, A t * ψ t) = J 1 := intervalIntegral.integral_congr fun t _ => mul_comm _ _
   simp only [Pi.mul_apply, ψ0, mul_zero, sub_zero] at p1
   rw [p2, ha] at p1

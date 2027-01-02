@@ -19,7 +19,7 @@ theorem norm_iteratedFDeriv_pull_le {E F : Type*} [NormedAddCommGroup E] [Normed
     (hg : MapsTo g U U) {r : ℝ} (hr : ‖g‖ ≤ r) (η : smoothForms F U n) {x : E} (hx : x ∈ U)
     (j : ℕ) : ‖iteratedFDeriv ℝ j (pull g g.contDiff.contDiffOn hg η).1 x‖ ≤
       r ^ n * r ^ j * ‖iteratedFDeriv ℝ j η.1 (g x)‖ := by
-  let T := ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin n) (G := F) g
+  let T := ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin n) (F := F) g
   have he : (pull g g.contDiff.contDiffOn hg η).1 =ᶠ[𝓝 x] fun y => T (η.1 (g y)) := by
     filter_upwards [U.isOpen.mem_nhds hx] with y hy
     rw [pull_apply _ _ _ hy, g.fderiv]

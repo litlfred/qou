@@ -1,0 +1,7 @@
+*Consider a state sum on ideal triangulations of a cusped hyperbolic $3$-manifold that assigns to each ideal tetrahedron a weight built from the quantum dilogarithm $\Phi_q$, as in Kashaev's $6j$-symbol and the Andersen–Kashaev state integral. The identity expressing the invariance of such a state sum under a Pachner $2$–$3$ move is the Faddeev–Kashaev pentagon identity for $\Phi_q$* \cite{kashaev1994,andersen-kashaev2014}.
+
+The $2$–$3$ move replaces two tetrahedra sharing a face by three tetrahedra sharing an edge; equating the weights of the two sides, with the shared states summed, gives the five-term relation of [the pentagon in the quantum plane](#prop:faddeev-kashaev-pentagon-quantum-plane) \cite{faddeev_kashaev1994}. Andersen and Kashaev prove invariance of their state integral under shaped $2$–$3$ moves this way \cite[§§3–4]{andersen-kashaev2014}; triangulations of the same manifold are connected by such moves \cite{pachner1991}.
+
+For the Borromean complement, which is [the union of two regular ideal octahedra](#thm:borromean-complement), splitting each octahedron into four ideal tetrahedra around a diagonal gives an $8$-tetrahedron triangulation. Two such triangulations are connected by $2$–$3$ and $3$–$2$ moves, so an invariant state sum takes the same value on both.
+
+*Forward reference (Chapter 12C).* The pentagon identity at adjacent jet levels is [the proposition on where the pentagon $q$ comes from](#meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts).

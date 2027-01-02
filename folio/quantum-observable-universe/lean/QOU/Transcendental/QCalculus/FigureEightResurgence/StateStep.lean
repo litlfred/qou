@@ -30,7 +30,7 @@ theorem state_step {G : ℂ → ℂ → ℂ} (hG : IsState G) {b : ℂ} (hb : 0 
     have h1 : 0 < b.re := hb
     rw [h] at h1; simp at h1
   have aG : ∀ f : ℂ → ℂ, (∀ b ∈ S, AnalyticAt ℂ f b) → AnalyticOnNhd ℂ (fun b => G (f b) b) S := fun f hf b hb =>
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (f b, b)) (hG.ana _ _ hb)
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => (f b, b)) (hG.ana _ _ hb)
       ((hf b hb).prod analyticAt_id)
   have ai : ∀ b ∈ S, AnalyticAt ℂ (fun b : ℂ => b⁻¹) b := fun b hb => analyticAt_inv (nz b hb)
   have m : (1 + I : ℂ) ∈ S := by simp [S]

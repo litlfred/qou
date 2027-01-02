@@ -134,27 +134,26 @@ theorem transferEigen_vietaR (q : R) (hq : IsUnit q) :
 
 end Vieta
 
-/-! ### Field forms of the Vieta pair -/
+/-! ### Unit-ring forms of the Vieta pair (formerly `VietaField`) -/
 
-section VietaField
+section VietaUnit
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Field form of `transferEigen_isRootR`. -/
-theorem transferEigen_isRoot {q x : R} (hq : q ≠ 0) (hx : x = q ∨ x = -q⁻¹) :
-    x ^ 2 - (q - q⁻¹) * x - 1 = 0 := by
-  simpa only [Ring.inverse_eq_inv] using
-    transferEigen_isRootR (isUnit_iff_ne_zero.mpr hq) (by simpa only [Ring.inverse_eq_inv] using hx)
+/-- Unit-ring form of `transferEigen_isRootR`. -/
+theorem transferEigen_isRoot {q x : R} (hq : IsUnit q) (hx : x = q ∨ x = -Ring.inverse q) :
+    x ^ 2 - (q - Ring.inverse q) * x - 1 = 0 :=
+  transferEigen_isRootR hq hx
 
 /-- …and the right product, `λ₊ · λ₋ = -1` — the `det S = -1` conjunct of
 `QOU.ParticleInteractions.ground_state_ordering`.  This is the **only**
 conjunct of that proposition that survives; the two ordering conjuncts are
 refuted by `sorted_lt_prescribed_A5`. -/
-theorem transferEigen_vieta (q : R) (hq : q ≠ 0) :
-    q * -q⁻¹ = -1 := by
-  simpa only [Ring.inverse_eq_inv] using transferEigen_vietaR q (isUnit_iff_ne_zero.mpr hq)
+theorem transferEigen_vieta (q : R) (hq : IsUnit q) :
+    q * -Ring.inverse q = -1 :=
+  transferEigen_vietaR q hq
 
-end VietaField
+end VietaUnit
 
 /-! ### The readout weights, generic in the Markov parameter `z` -/
 

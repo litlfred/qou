@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.PLPerturb
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 import BraidKnotOctonion.PLSubdivide
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -68,7 +71,7 @@ theorem left_notMem_segment_of_mem_openSegment {a b c : E} (hab : a ≠ b)
       rw [hβ']
       module
     rw [e, ht, sub_self]
-  have hcoef : 1 - t * α = 0 := (smul_eq_zero.mp key).resolve_right hba
+  have hcoef : 1 - t * α = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero key).resolve_right hba
   have hα1 : α < 1 := by linarith
   nlinarith
 

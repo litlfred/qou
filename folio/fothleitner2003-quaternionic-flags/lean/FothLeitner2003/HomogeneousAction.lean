@@ -92,9 +92,15 @@ theorem kappaField_mul (Λ : ExteriorAlgebra ℝ (GroupLieAlgebra J G)) (g h : G
   have a3 := dL_dR_comm J g h 1
   rw [mul_one] at a1 a3
   rw [one_mul] at a2 a3
-  simp only [kappaField]
-  rw [map_sub, map_sub, map_comp_apply, map_comp_apply, map_comp_apply, map_comp_apply, a1, a2, a3]
-  abel
+  have key : ∀ x : ExteriorAlgebra ℝ E,
+      map (dL J (g * h) 1).toLinearMap x - map (dR J (g * h) 1).toLinearMap x =
+        map (dL J g h).toLinearMap (map (dL J h 1).toLinearMap x - map (dR J h 1).toLinearMap x) +
+          map (dR J h g).toLinearMap
+            (map (dL J g 1).toLinearMap x - map (dR J g 1).toLinearMap x) := fun x => by
+    rw [map_sub, map_sub, map_comp_apply, map_comp_apply, map_comp_apply, map_comp_apply, a1, a2,
+      a3]
+    abel
+  exact key Λ
 
 variable {J}
 variable {act : P → G → P} (ha : SmoothAction J I Side.right act) (o : P)
@@ -132,7 +138,12 @@ lemma push_kappa_eq {Λ : ExteriorAlgebra ℝ (GroupLieAlgebra J G)}
   obtain ⟨σ, rfl⟩ : ∃ σ, h' = σ * h := ⟨h' * h⁻¹, by group⟩
   rw [mul_inv_cancel_right] at hσ
   have h0 : (kappaField J Λ σ : ExteriorAlgebra ℝ E) = 0 := hΛ σ hσ
-  rw [kappaField_mul, h0, map_zero, add_zero, map_comp_apply, dOrb_comp_dL, hσ]
+  have key : ∀ x y z : ExteriorAlgebra ℝ E, y = 0 →
+      z = map (dL J σ h).toLinearMap x + map (dR J h σ).toLinearMap y →
+      map (dOrb ha o h).toLinearMap x = map (dOrb ha o (σ * h)).toLinearMap z := by
+    rintro x _ _ rfl rfl
+    rw [map_zero, add_zero, map_comp_apply, dOrb_comp_dL, hσ]
+  exact key _ _ _ h0 (kappaField_mul J Λ σ h)
 
 /-- **The descent of `κ`** (the part of Proposition 5.1 that holds for every `n`): if `Λ` is
 invariant under the stabiliser of `o`, there is exactly one field `ℵ` on `P` with
@@ -168,8 +179,16 @@ theorem isMultiplicative_descent (htr : ∀ p, ∃ h, act o h = p)
       map (show V →L[ℝ] V from mfderiv I I (act · g) (act o h)).toLinearMap
         (ℵ (act o h) : ExteriorAlgebra ℝ V) +
       map (dOrb ha (act o h) g).toLinearMap (kappaField J Λ g : ExteriorAlgebra ℝ E) := by
-    rw [h1, hℵ h, kappaField_mul, map_add, map_comp_apply, map_comp_apply, map_comp_apply,
-      dOrb_comp_dL, dAct_comp_dOrb, add_comm]
+    have key : ∀ (x y z : ExteriorAlgebra ℝ E) (w : ExteriorAlgebra ℝ V),
+        z = map (dL J h g).toLinearMap y + map (dR J g h).toLinearMap x →
+        w = map (dOrb ha o h).toLinearMap x →
+        map (dOrb ha o (h * g)).toLinearMap z =
+          map (show V →L[ℝ] V from mfderiv I I (act · g) (act o h)).toLinearMap w +
+            map (dOrb ha (act o h) g).toLinearMap y := by
+      rintro x y _ _ rfl rfl
+      rw [map_add, map_comp_apply, map_comp_apply, map_comp_apply, dOrb_comp_dL, dAct_comp_dOrb,
+        add_comm]
+    exact h1.trans (key _ _ _ _ (kappaField_mul J Λ h g) (hℵ h))
   exact h2
 
 /-- `ℵ` is invariant under the stabiliser of `o`. -/

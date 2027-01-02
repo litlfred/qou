@@ -1,0 +1,5 @@
+This section collects eight foundational algebraic and braid-topological theorems that hold for any quantum observable universe over a general commutative ring, prior to any particle identification:
+
+1. **Three-strand Markov trace identity**: the three-strand equivalence of the vertex-model partition function, weighted character sum, and Markov trace.
+2. **Split Hecke Plancherel weights, Macdonald hook-content telescoping, and Springer correspondence**: rank-count Plancherel bounds $\sum_i d_i^2 = n!$, the two-variable Macdonald hook-content telescope $Z_n = ((1 - X)/(1 - Q))^n$, nilpotent fixed-flag point counts, and Springer's theorem for $\mathrm{GL}_n$ over any commutative ring with $n!$ invertible.
+3. **Closed-braid Alexander and Conway invariants**: the multivariable Alexander ideal and Morton's Burau formula for component-labelled closed braids, the principal one-variable Alexander ideal for $T(2, m)$ and $T(3, m)$, and the components, Conway polynomial, and Seifert genus of two-strand torus links $T(2, n)$.

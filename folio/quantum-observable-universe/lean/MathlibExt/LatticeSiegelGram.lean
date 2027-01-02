@@ -121,7 +121,7 @@ omit hB' hc h in
 theorem IsSiegel.sqLen_zero_pow_le [IsStrictOrderedRing K] {t u : K} (ht : 1 ≤ t)
     {b : Fin (n + 1) → V} (H : IsSiegel B t u b) :
     sqLen B b 0 ^ (n + 1) ≤ (t ^ (n + 1)) ^ (n + 1) * ∏ i, sqLen B b i := by
-  have h1 := Finset.prod_le_prod (s := univ) (f := fun _ : Fin (n + 1) => sqLen B b 0)
+  have h1 := Finset.prod_le_prod₀ (s := univ) (f := fun _ : Fin (n + 1) => sqLen B b 0)
     (g := fun i => t ^ (n + 1) * sqLen B b i) (fun _ _ => hB.nonneg _)
     fun i _ => H.sqLen_le_of_le hB ht (Fin.zero_le i)
   simpa [Finset.prod_mul_distrib] using h1

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dedekind1872",
+  "type": "book",
+  "title": "Stetigkeit und irrationale Zahlen",
+  "author": [
+    {
+      "family": "Dedekind",
+      "given": "Richard"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1872
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1016/B978-044450871-3/50124-8",
+  "note": "VERIFIED 2026-12-29 against OpenAlex and the doi.org record of R. Cooke, 'Richard Dedekind, Stetigkeit und irrationale Zahlen (1872)', in Landmark Writings in Western Mathematics (Elsevier, 2005), pp. 553-563, which dates the first edition 1872; zbMATH JFM 24.0248.02 and later records list the subsequent editions (F. Vieweg & Sohn, Braunschweig). No record of the 1872 first edition itself was found, so publisher and pagination are left out; the URL is the Landmark Writings record. Cited in lean-electrical-networks/chapter-03-infinite-networks.md for recording the limit of a monotone bounded rational sequence as a Dedekind cut. Light ingest: metadata only."
+}

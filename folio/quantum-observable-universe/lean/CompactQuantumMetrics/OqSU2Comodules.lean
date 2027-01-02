@@ -2,6 +2,8 @@ import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2BraidedHaar
 import MathlibExt.DualQuasiBialgebra.Balanced
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The balanced braided category of comodules of `O_q(SU(2))`
 

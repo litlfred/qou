@@ -18,7 +18,7 @@ variable {ι : Type} [Fintype ι] {𝕜 : ι → Type} [∀ i, RCLike (𝕜 i)] 
 
 variable (𝕜) in
 /-- The representation at a place. -/
-def place (N : ℕ) (i : ι) : RealPoints 𝕜 (Fin N) →+* Op (𝕜 i) N :=
+noncomputable def place (N : ℕ) (i : ι) : RealPoints 𝕜 (Fin N) →+* Op (𝕜 i) N :=
   Pi.evalRingHom (fun i => EndAlgebra (𝕜 i) (Fin N)) i
 
 theorem norm_place_le {N : ℕ} (i : ι) (a : RealPoints 𝕜 (Fin N)) : ‖place 𝕜 N i a‖ ≤ ‖a‖ :=

@@ -6,7 +6,7 @@ zeta > 0 is taken from computations/probes/zeta_sign_dirac/ (conditional on H1' 
 import itertools
 import json
 import pathlib
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 from sympy import Rational, Symbol, simplify
 
@@ -52,8 +52,11 @@ for k in out:
     lv = nist[k]["levels_cm"]
     meas = (lv[2] - lv[1]) / (lv[1] - lv[0])
     rel = (Rational(2) - meas) / meas
-    s3[k] = {"measured_ratio": str(meas), "measured_ratio_float_display": f"{float(meas):.4f}",
-             "relative_residual_display": f"{float(rel) * 100:+.2f} %", "pass_25pct": bool(abs(rel) <= Rational(1, 4))}
+    from decimal import Decimal as _Dec
+    _meas_d = _Dec(int(meas.p)) / _Dec(int(meas.q))
+    _rel_d = _Dec(int(rel.p)) / _Dec(int(rel.q))
+    s3[k] = {"measured_ratio": str(meas), "measured_ratio_float_display": f"{_meas_d:.4f}",
+             "relative_residual_display": f"{_rel_d * 100:+.2f} %", "pass_25pct": bool(abs(rel) <= Rational(1, 4))}
 checks["S3_lande_not_blind"] = s3
 
 witness = {"probe": "p_shell_fs_sign_probe", "bean": "qou-zf1c", "preregistration_commit": "3f8c109ed2",
@@ -61,6 +64,6 @@ witness = {"probe": "p_shell_fs_sign_probe", "bean": "qou-zf1c", "preregistratio
            "results": out, "checks": checks,
            "comparison_data": "NIST ASD (SRD 78) C I and O I 2p ground-term levels; comparison only"}
 path = pathlib.Path(__file__).with_name("p-shell-fs-sign.witness.json")
-path.write_text(json.dumps(q0_stamped(witness, "independent",
-    reason="reads no value of q0: exact symbolic rational spin-orbit matrix elements on p^n shells"), indent=2, default=str) + "\n")
+path.write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(witness, "independent",
+    reason="reads no value of q0: exact symbolic rational spin-orbit matrix elements on p^n shells"), script_path=__file__, engine="sympy", q0_anchor=False), indent=2, default=str) + "\n")
 print(json.dumps(witness, indent=2, default=str))

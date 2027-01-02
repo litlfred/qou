@@ -140,8 +140,8 @@ def main() -> int:
             "c_2_producer": fmt(c2),
             "c_3_producer": fmt(c3),
         })
-        print(f"  {name:<8}{float(s['alpha']):>16.8f}{float(s['u']):>14.6e}"
-              f"{float(c1):>14.6f}{float(c2):>14.6f}{float(c3):>14.6f}")
+        print(f"  {name:<8}{mp.nstr(s['alpha'], 9):>16}{mp.nstr(s['u'], 7):>14}"
+              f"{mp.nstr(c1, 8):>14}{mp.nstr(c2, 8):>14}{mp.nstr(c3, 8):>14}")
 
     print()
     print("=" * 84)

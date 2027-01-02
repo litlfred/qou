@@ -60,7 +60,7 @@ theorem delta_eq {m r : ℕ} {s : Finset (ℕ × ℕ)} (hs : s.card = (stair m).
       have : val c = m := by omega
       simp [hf, this]
   have hst : ∑ a ∈ stair m, f a = ∑ a ∈ s ∩ stair m, f a + ∑ a ∈ stair m \ s, f a := by
-    rw [inter_comm]; exact (sum_inter_add_sum_diff _ _ _).symm
+    rw [inter_comm]; exact (sum_inter_add_sum_sdiff _ _ _).symm
   have hneg : ∑ b ∈ stair m \ s, ((m : ℤ) - val b) = -∑ b ∈ stair m \ s, f b := by
     rw [← sum_neg_distrib]; apply sum_congr rfl; intro b _; simp [hf]
   rw [hneg]
@@ -413,11 +413,11 @@ theorem nearMin_classify {m r : ℕ} {s : Finset (ℕ × ℕ)} (hs : s ∈ nearM
     rw [← hd, hN]; push_cast; ring
   have hXc : (X.card : ℤ) ≤ ∑ a ∈ X, ((val a : ℤ) - m) := by
     have := card_nsmul_le_sum X (fun a => (val a : ℤ) - m) 1 (fun a ha => by
-      have := (mem_filter.1 ha).2; simp only; omega)
+      have := (mem_filter.1 ha).2; (try simp only); omega)
     simpa using this
   have hYc : (Y.card : ℤ) ≤ ∑ b ∈ Y, ((m : ℤ) - val b) := by
     have := card_nsmul_le_sum Y (fun b => (m : ℤ) - val b) 1 (fun b hb => by
-      have := mem_stair.1 (mem_sdiff.1 hb).1; simp only; omega)
+      have := mem_stair.1 (mem_sdiff.1 hb).1; (try simp only); omega)
     simpa using this
   set R := s.filter (fun x => val x = m) with hRdef
   have hRsub : R ⊆ antidiagonal m := fun x hx => mem_antidiagonal.2 (mem_filter.1 hx).2

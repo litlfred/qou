@@ -131,7 +131,7 @@ theorem psum_hwV (j : ℕ) (hj : j ≤ m) (z : V R m) :
         + T3 m 1 (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m)) ^ n)
       (hwV (s ^ 2) (si ^ 2) m j ⊗ₜ z) = hwV (s ^ 2) (si ^ 2) m j ⊗ₜ z := by
   have hqi : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
-  rw [LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_range_succ', Finset.sum_eq_zero,
+  rw [LinearMap.coe_sum, Finset.sum_apply, Finset.sum_range_succ', Finset.sum_eq_zero,
     zero_add, rcoefOf_zero, one_smul, pow_zero, Module.End.one_apply]
   intro n _
   rw [LinearMap.smul_apply, pow_succ, Module.End.mul_apply, dEF_apply, dE_hwV _ _ m hqi j hj,

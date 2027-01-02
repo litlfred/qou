@@ -70,7 +70,6 @@ theorem exists_stabilizer_log {Γ : Subgroup SL2C} {u : (Fin 3 → ℝ) → SL2C
     have h1 := hn p₀ hp₀
     simp only [sub_self] at h1
     have h2 := hn p hp
-    simp only at h2
     rw [← h1] at h2
     exact sub_eq_zero.1 h2
   refine ⟨fun δ => l (δ • p₀) - l p₀, fun δ δ' h0 h0' => ?_, fun δ h0 => ⟨?_, fun p hp => ⟨hinv δ h0 p hp, ?_⟩⟩⟩

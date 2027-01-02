@@ -200,7 +200,13 @@ def main():
         "Off-diagonal only (b > a). blockPass itself does not cover b = a -- "
         "that is what blockPassFromTwo is for -- so the diagonal needs its own "
         "fit check, not yet written.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov blockPass context-fit "
+            "check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b   blockPass fits   solved A (rel)        solved T (rel)")
     for r in rows:

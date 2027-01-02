@@ -21,7 +21,7 @@ universe u v
 
 /-- **Volume form from rigidity and symplectic self-duality.**
 
-    Aligned with condition (iii) of `QuantumObservableUniverse` under the iso
+    Aligned with axiom W2 of `QuantumObservableUniverse` under the iso
     reading (bean `qou-n1dj`, 2026-08-22).  The change is dictated by this
     lemma's **own prose**, which is where the corpus settles what
     "non-degenerate" means for this `ε`:

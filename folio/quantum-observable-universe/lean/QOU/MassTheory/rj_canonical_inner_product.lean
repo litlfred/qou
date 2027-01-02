@@ -125,7 +125,7 @@ theorem qIntBal_three (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
 noncomputable def markovZD (q : R) : R := q ^ 3 * ri (q ^ 2 + 1)
 
 private theorem ri_eq_of_mul {a b : R} (h : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc ri a = ri a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
@@ -579,54 +579,47 @@ end Span
 
 end H3
 
-/-! ### Field forms
+/-! ### Unit-form corollaries
 
-Over a field, `Ring.inverse q = q⁻¹` and "`q`, `q² − 1`, `q² + 1` units" is
-`q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`. -/
+Over any commutative ring `F` with `q`, `q² − 1`, `q² + 1` units (`Ring.inverse`). -/
 
-section FieldForms
+section UnitCorollaries
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-theorem markovZD_eq_div (q : F) : markovZD q = q ^ 3 / (q ^ 2 + 1) := by
-  rw [markovZD, Ring.inverse_eq_inv, div_eq_mul_inv]
+theorem markovZD_eq_mul_inverse (q : F) : markovZD q = q ^ 3 * Ring.inverse (q ^ 2 + 1) :=
+  rfl
 
-/-- **Rosso–Jones at `r = 2`, every `s`, field form.** -/
-theorem h2Trace_rossoJones_field (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0)
-    (s : ℕ) :
-    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s := by
-  simpa only [Ring.inverse_eq_inv] using
-    h2Trace_rossoJones q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit s
+/-- **Rosso–Jones at `r = 2`, every `s`, unit form.** -/
+theorem h2Trace_rossoJones_unit (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) (s : ℕ) :
+    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-Ring.inverse q) ^ s :=
+  h2Trace_rossoJones q hq hq2 hq1 s
 
 open H3 in
-/-- **Part (iii) at `r = 3` for every Markov trace, field form.** -/
-theorem h3_markov_rossoJones_field {A : Type*} [Ring A] [Algebra F A] (q : F)
-    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) (s1 s2 : A)
-    (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+/-- **Part (iii) at `r = 3` for every Markov trace, unit form.** -/
+theorem h3_markov_rossoJones_unit {A : Type*} [Ring A] [Algebra F A] (q : F)
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1)) (s1 s2 : A)
+    (h1 : s1 * s1 = (q - Ring.inverse q) • s1 + 1)
+    (h2 : s2 * s2 = (q - Ring.inverse q) • s2 + 1)
     (hbr : s1 * s2 * s1 = s2 * s1 * s2) (t : A →ₗ[F] F) (ht1 : t 1 = 1)
-    (hts1 : t s1 = q ^ 3 / (q ^ 2 + 1)) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
+    (hts1 : t s1 = markovZD q) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
     (hmark : ∀ c d : F,
-      t ((c • (1 : A) + d • s1) * s2) = q ^ 3 / (q ^ 2 + 1) * t (c • (1 : A) + d • s1))
+      t ((c • (1 : A) + d • s1) * s2) = markovZD q * t (c • (1 : A) + d • s1))
     (s : ℕ) :
     qIntBal q 2 ^ 3 * t ((s1 * s2) ^ s)
-      = qIntBal q 4 * q ^ (2 * s) + qIntBal q 2 * (if s % 3 = 0 then 2 else -1) := by
-  rw [← Ring.inverse_eq_inv] at h1 h2
-  rw [← markovZD_eq_div] at hts1 hmark
-  exact h3_markov_rossoJones q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit s1 s2 h1 h2 hbr t
-    ht1 hts1 hcyc hmark s
+      = qIntBal q 4 * q ^ (2 * s) + qIntBal q 2 * (if s % 3 = 0 then 2 else -1) :=
+  h3_markov_rossoJones q hq hq2 hq1 s1 s2 h1 h2 hbr t ht1 hts1 hcyc hmark s
 
-/-- **Top-level bundle, field form.** -/
-theorem rj_canonical_inner_product_field (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hq1 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) = q ^ 2 / qIntBal q 2 ∧
+/-- **Top-level bundle, unit form.** -/
+theorem rj_canonical_inner_product_unit (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) :
+    markovZD q = q ^ 2 * Ring.inverse (qIntBal q 2) ∧
     (∀ r : ℕ, ∏ i ∈ range r, qIntBal q (2 + i)
         = qIntBal q (r + 1) * ∏ i ∈ range r, qIntBal q (r - i)) ∧
-    (∀ s : ℕ, qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s) := by
-  obtain ⟨h1, h2, _⟩ :=
-    rj_canonical_inner_product q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit
-  refine ⟨?_, h2, h2Trace_rossoJones_field q hq hq2 hq1⟩
-  rw [← markovZD_eq_div, h1, Ring.inverse_eq_inv, div_eq_mul_inv]
+    (∀ s : ℕ, qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-Ring.inverse q) ^ s) :=
+  rj_canonical_inner_product q hq hq2 hq1
 
-end FieldForms
+end UnitCorollaries
 
 end QOU.Archimedean

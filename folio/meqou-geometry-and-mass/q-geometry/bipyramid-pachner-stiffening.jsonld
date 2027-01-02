@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bipyramid-pachner-stiffening",
+  "kind": "proposition",
+  "title": "Kite tails, the amphichiral bipyramid, and Pachner $2 \\to 3$ axial stiffening",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-electrical-network",
+    "papers/meqou-geometry-and-mass/blocks/prop-kron-apex-fold-stokes"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bipyramid-pachner-stiffening"
+  ],
+  "tags": [
+    "electrical-network",
+    "topological-folding",
+    "non-abelian-stokes",
+    "pachner-move",
+    "q-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement",
+  "text": "bipyramid-pachner-stiffening.md",
+  "provenance": "authored"
+}

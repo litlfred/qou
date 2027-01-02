@@ -1,13 +1,13 @@
 {
   "engine": "python+pyhecke-native",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T16:29:07.872169+00:00",
-  "commitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
-  "durationMs": 17,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T23:00:29.847360+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
+  "durationMs": 8,
   "computation": "torus-knot-markov-trace-generalized",
   "scriptFile": "torus_knot_markov_trace_generalized.py",
-  "scriptHash": "5ea5ac1d66d6",
-  "scriptCommitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
+  "scriptHash": "af5472a2520c",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,13 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -28,6 +28,7 @@ theorem softFactor_pos_and_hasDerivAt (Em E : ℝ) :
   refine ⟨fun _ => Real.exp_pos _, ?_⟩
   have h := ((((hasDerivAt_id (0 : ℝ)).div_const (2 * Real.pi)).mul_const
     (logCoeff E * Real.log (2 * (Em - E)))).exp)
-  simpa [softFactor] using h
+  unfold softFactor
+  simpa using h
 
 end QOU.StandardModel.NeutronOuterDressingEndpoint

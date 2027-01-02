@@ -45,14 +45,14 @@ theorem dCoeff_pullOne {φ : M → N} (hφ : ContMDiff I J 2 φ) {α : OneForm J
   let S := fderivWithin ℝ (fderivWithin ℝ ψ (range I)) (range I) u
   have h3 : HasFDerivWithinAt (fderivWithin ℝ ψ (range I)) S (range I) u :=
     ((h2.fderivWithin_right (m := 1) I.uniqueDiffOn (by norm_num) hur).differentiableWithinAt
-      le_rfl).hasFDerivWithinAt
+      one_ne_zero).hasFDerivWithinAt
   have hS : S v w = S w v := (h2.isSymmSndFDerivWithinAt (by simp) I.uniqueDiffOn
     (I.range_subset_closure_interior hur) hur).eq v w
   -- the coefficients of `α`
   let b : E3 → E3 →L[ℝ] ℝ := fun z => rowForm (coeffVec α y₀ z)
   let B := fderivWithin ℝ b (range J) (ψ u)
   have hb : HasFDerivWithinAt b B (range J) (ψ u) :=
-    (((contDiffOn_rowForm hα y₀ _ hψu).differentiableWithinAt le_rfl).mono_of_mem_nhdsWithin
+    (((contDiffOn_rowForm hα y₀ _ hψu).differentiableWithinAt one_ne_zero).mono_of_mem_nhdsWithin
       (extChartAt_target_mem_nhdsWithin_of_mem hψu)).hasFDerivWithinAt
   have hDI : chartDom I J φ x₀ y₀ ⊆ range I := fun z hz => extChartAt_target_subset_range x₀ hz.1
   have hbψ : HasFDerivWithinAt (fun z => b (ψ z)) (B.comp L) (range I) u :=

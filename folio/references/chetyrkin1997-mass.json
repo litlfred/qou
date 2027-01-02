@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chetyrkin1997-mass",
+  "type": "article-journal",
+  "title": "Quark mass anomalous dimension to O(αs4)",
+  "author": [
+    {
+      "family": "Chetyrkin",
+      "given": "K.G."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "404",
+  "issue": "1-2",
+  "page": "161-165",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1016/s0370-2693(97)00535-2",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

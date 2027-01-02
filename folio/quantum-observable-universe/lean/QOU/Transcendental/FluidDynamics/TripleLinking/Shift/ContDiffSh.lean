@@ -18,6 +18,7 @@ open scoped Quaternion
 
 namespace QOU.TripleLinking
 
-lemma contDiff_sh {n : WithTop ℕ∞} : ContDiff ℝ n sh := contDiff_pi.2 fun i => contDiff_apply ℝ ℝ (i + 2)
+lemma contDiff_sh {n : WithTop ℕ∞} : ContDiff ℝ n sh := contDiff_pi.2 fun i => by
+  first | exact contDiff_apply ℝ ℝ (i + 2) | (simp only [sh]; fun_prop) | fun_prop
 
 end QOU.TripleLinking

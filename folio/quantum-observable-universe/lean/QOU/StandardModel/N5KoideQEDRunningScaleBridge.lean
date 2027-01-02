@@ -69,7 +69,7 @@ Pure Stage-`T2` (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`, `0`
 -- Ref: [koide1983prd] Y. Koide, Phys. Rev. D 28 (1983) 252
 -- Ref: [gray1990] N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48 (1990) 673
 -- Ref: [xing2006] Z.-z. Xing, H. Zhang, Phys. Lett. B 635 (2006) 107
--- Ref: [sumino2009] Y. Sumino, Phys. Lett. B 671 (2009) 477
+-- Ref: [sumino2009family] Y. Sumino, Phys. Lett. B 671 (2009) 477
 -- Ref: [baikov2017] P. A. Baikov, K. G. Chetyrkin, J. H. Kühn, JHEP 04 (2017) 119
 -- Ref: [huang2021] G.-y. Huang, S. Zhou, Phys. Rev. D 103 (2021) 016010
 -/

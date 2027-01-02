@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:08:23.212359+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T14:23:10.753654+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "the retired value is distinct from both live anchors",
@@ -40,7 +40,7 @@
   "computation": "published_figures_carry_a_retired_q0_probe",
   "scriptFile": "published_figures_carry_a_retired_q0_probe.py",
   "scriptHash": "255c453810df",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

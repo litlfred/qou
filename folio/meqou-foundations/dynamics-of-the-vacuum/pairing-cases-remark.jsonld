@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-pairing-cases",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pairing-cases",
+  "kind": "remark",
+  "title": "What the pairing covers and what is chosen",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-pairing",
+    "papers/meqou-foundations/blocks/prop-categorical-pairing-forms",
+    "papers/meqou-foundations/blocks/prop-pairing-one-exchange",
+    "papers/meqou-foundations/blocks/prop-braiding-dirac-twist-defect",
+    "papers/meqou-foundations/blocks/def-categorical-dirac-operator"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-pairing",
+  "cites": [
+    "references/joyal1993"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pairing",
+    "dirac",
+    "pre-transcription"
+  ],
+  "text": "pairing-cases-remark.md",
+  "provenance": "authored"
+}

@@ -45,6 +45,8 @@ theorem cocV_up (γ : SL(2, ℤ)) {z τ : ℂ} {p : Param n} (h : 0 < τ.im) (hr
   refine (cocycle_transfer (UVM_up h hr integrand hV) (UVM_up (actT_im γ h) (hr.act γ hj) (fun l => not_lat_act γ hj (integrand l)) hV') (d' := fun j => jfac γ τ ^ kappaU j) (ext_entry fun l j => ?_)
     (fun i => by rw [← zpow_add₀ hj, add_neg_cancel, zpow_zero]) (wronskCont_det h hr.rp (hE.en h hr.rp))).2
   have h1 := (monodromyLawAt_iff _ _ _ _ _ _ _).1 (Mexp_modular γ z p h) l j
-  rw [entry_mul_scale, entry_ofEntries, entry_ofEntries, ← h1, kappaV, zpow_zero, one_mul, mul_assoc, ← zpow_add₀ hj, neg_add_cancel, zpow_zero, mul_one]
+  rw [entry_mul_scale]
+  refine (entry_ofEntries _ l j).trans (Eq.trans ?_ (congrArg (· * _) (entry_ofEntries _ l j).symm))
+  rw [← h1, kappaV, zpow_zero, one_mul, mul_assoc, ← zpow_add₀ hj, neg_add_cancel, zpow_zero, mul_one]
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

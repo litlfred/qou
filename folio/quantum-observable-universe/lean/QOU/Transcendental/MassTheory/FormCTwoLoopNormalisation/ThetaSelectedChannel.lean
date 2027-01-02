@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.BigOperators.Fin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `FormCTwoLoopNormalisation`, step 1 of 2: `theta_selected_channel`
 
@@ -45,7 +48,7 @@ theorem theta_selected_channel {C : Type*} [Fintype C] [DecidableEq C]
   have hΦ : (channelCount : ℝ) * mu1 = 1 / (4 * π) := by
     rw [channelCount_eq_two]; unfold mu1; field_simp; ring
   have h := twoLoop_share_eq_mu1_sq hC mu1 (1 / (4 * π)) hΦ (fun z => w z * U) hloc' htot' x
-  simp only at h
+  (try simp only at h)
   field_simp
   linear_combination h
 

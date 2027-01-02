@@ -1,0 +1,45 @@
+{
+  "schema": "block-qa-attestations/v1",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-peter-weyl-casimir",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-peter-weyl-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cf92598cb4b9",
+          "ts": "9f25ab4fbb62",
+          "lean": "400b8ef903c5",
+          "lean_statement": "1d5c523bc316"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:40:00.725Z",
+        "reviewed_sha": "98a9e64c6ce5a6a3ad1e1fccb0d887705144c2f1",
+        "evidence": "Compared with casimir_spectrum clause by clause. Delta_q is the definition casimir, with K = torusScaleAlgHom, E = fieldPlus, F = fieldMinus as displayed. Eigenvalue [j][j+1]: clause 1, with br k = [k/2] at q = s^2. Eigenspace is the span: clause 2. Dimension (2j+1)^2: clause 3. Translations: clause 4. Symmetry: clause 5. Lean holds over any nontrivial commutative ring where q^k - 1 is a unit for k > 0, and for real q > 1 the root s exists."
+      },
+      {
+        "field_hash": {
+          "md": "cf92598cb4b9",
+          "ts": "9f25ab4fbb62",
+          "lean": "400b8ef903c5",
+          "lean_statement": "1d5c523bc316"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:quantum-peter-weyl-casimir (.md, prf:quantum-peter-weyl-casimir, and CompactQuantumMetrics/OqSU2Casimir.lean): QOU.AlgebraicSubstrate.OqSU2.SpinCorep.casimir_spectrum proves all 5 claims over [CommRing K] [Nontrivial K] at q = s^2 with unit q^k - 1 (0 sorry): eigenvalue [j]_q[j+1]_q on every spin-j matrix coefficient D^j_{mn}, eigenspace = span(D^j_{mn}), rank (2j+1)^2, commutation with left and right translations, and Haar-form symmetry."
+      }
+    ]
+  }
+}

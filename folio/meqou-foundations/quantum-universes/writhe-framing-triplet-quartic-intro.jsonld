@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-writhe-framing-triplet-quartic-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:writhe-framing-triplet-quartic-intro",
+  "kind": "prose",
+  "title": "Writhe character, framing data, the adjoint triplet, and the Plancherel spectral quartic",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/def-categorical-lagrangian",
+    "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "text": "writhe-framing-triplet-quartic-intro.md",
+  "provenance": "authored"
+}

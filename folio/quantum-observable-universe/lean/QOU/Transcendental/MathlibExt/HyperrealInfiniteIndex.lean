@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Real.Hyperreal
+import QOU.Transcendental.MathlibExt.HyperrealStandardPart
 
 /-!
 # A real sequence converges exactly when its values at all infinite indices agree

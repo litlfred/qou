@@ -43,7 +43,7 @@ lemma nsmul_order_le_order_pow (f : MvPowerSeries σ R) (n : ℕ) :
   | zero => simp
   | succ n ih =>
     rw [pow_succ, Nat.cast_succ, add_mul, one_mul]
-    exact (add_le_add_right ih _).trans le_order_mul
+    exact (add_le_add_left ih _).trans le_order_mul
 
 end Order
 
@@ -67,14 +67,14 @@ lemma degree_pairIdx (d e : ι →₀ ℕ) : (pairIdx d e).degree = d.degree + e
     fun k c => by
       change (Finsupp.mapDomain (blk k) c).sum (fun _ n => n) = c.sum (fun _ n => n)
       exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-  rw [Finsupp.degree_add, h, h]
+  simp only [pairIdx, map_add, h]
 
 omit [Finite ι] in
 /-- `F^K` has order at least `|K|`. -/
 lemma degree_le_order_powF (K : ι →₀ ℕ) : (K.degree : ℕ∞) ≤ (powF G K).order := by
   classical
   refine le_trans ?_ (le_order_prod _ K.support)
-  rw [Finsupp.degree, Nat.cast_sum]
+  rw [Finsupp.degree_apply, Nat.cast_sum]
   refine Finset.sum_le_sum fun j _ => ?_
   calc ((K j : ℕ) : ℕ∞) = (K j : ℕ∞) * 1 := (mul_one _).symm
     _ ≤ (K j : ℕ∞) * (G.F j).order := by
@@ -193,7 +193,7 @@ lemma nat_le_order_mul {f g : MvPowerSeries σ R} {a b : ℕ} (hf : (a : ℕ∞)
 
 lemma nat_le_order_pow {g : MvPowerSeries σ R} (hg : 1 ≤ g.order) (n : ℕ) :
     (n : ℕ∞) ≤ (g ^ n).order :=
-  (show (n : ℕ∞) ≤ n * g.order by simpa using mul_le_mul_left' hg (n : ℕ∞)).trans (nsmul_order_le_order_pow g n)
+  (show (n : ℕ∞) ≤ n * g.order by simpa using mul_le_mul_right hg (n : ℕ∞)).trans (nsmul_order_le_order_pow g n)
 
 /-- If `f ≡ g` modulo order `2` and both have no constant term, `f^n ≡ g^n` modulo order
 `n + 1`. -/
@@ -312,13 +312,13 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
 omit [CommRing R] in
 lemma pairIdx_apply_zero (d e : ι →₀ ℕ) (i : ι) : pairIdx d e (0, i) = d i := by
   simp only [pairIdx, Finsupp.add_apply]
-  rw [show ((0 : Fin 2), i) = blk 0 i from rfl, Finsupp.mapDomain_apply (blk_injective 0),
+  rw [show ((0 : Fin 2), i) = blk 0 i from rfl, Finsupp.mapDomain_apply_of_injective (blk_injective 0),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; simp [blk] at hx), add_zero]
 
 omit [CommRing R] in
 lemma pairIdx_apply_one (d e : ι →₀ ℕ) (i : ι) : pairIdx d e (1, i) = e i := by
   simp only [pairIdx, Finsupp.add_apply]
-  rw [show ((1 : Fin 2), i) = blk 1 i from rfl, Finsupp.mapDomain_apply (blk_injective 1),
+  rw [show ((1 : Fin 2), i) = blk 1 i from rfl, Finsupp.mapDomain_apply_of_injective (blk_injective 1),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; simp [blk] at hx), zero_add]
 
 omit [CommRing R] [Finite ι] in
@@ -451,7 +451,7 @@ theorem coeff_powF_additive [Fintype ι] [DecidableEq ι] :
     have hKK : K = K' + Finsupp.single j 1 :=
       (tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hj))).symm
     have hdeg : K'.degree = n := by
-      have := hK; rw [hKK, Finsupp.degree_add, Finsupp.degree_single] at this; omega
+      have := hK; rw [hKK, map_add, Finsupp.degree_single] at this; omega
     rw [hKK, powF_add_single,
       show (FormalGroupLaw.additive (R := R) (ι := ι)).F j =
         monomial (Finsupp.single ((0 : Fin 2), j) 1) 1 +

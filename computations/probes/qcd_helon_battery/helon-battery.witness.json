@@ -1,4 +1,5 @@
 {
+ "scriptFile": "helon_battery_probe.py",
  "description": "Helon battery on K0 position colour (issue #9096). Exact sympy; no float; q0 unused.",
  "prereg": "computations/probes/qcd_helon_battery/PREREG.md",
  "source": "bilson-thompson2005 (library/arxiv-hep-ph-0503213v2) Sec. 2 table, Sec. 3, Fig. 1",

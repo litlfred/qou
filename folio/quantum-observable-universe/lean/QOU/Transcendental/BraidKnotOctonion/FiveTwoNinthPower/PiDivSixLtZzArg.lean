@@ -30,7 +30,7 @@ theorem pi_div_six_lt_zz_arg : π / 6 < zz.arg := by
   have hpi := Real.pi_pos
   calc π / 6 = Real.arctan (Real.tan (π / 6)) := by
         rw [Real.arctan_tan (by nlinarith) (by nlinarith)]
-    _ < Real.arctan (zz.im / zz.re) := Real.arctan_lt_arctan hgt
+    _ < Real.arctan (zz.im / zz.re) := Real.arctan_strictMono hgt
     _ = zz.arg := zz_arg_eq_arctan.symm
 
 /-! ## §7 — The angle bound

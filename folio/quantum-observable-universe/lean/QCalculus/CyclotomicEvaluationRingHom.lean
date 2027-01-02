@@ -107,7 +107,7 @@ the substrate pin `q₀ ≈ 1.11` is not a root of unity, so
 and there is no value to instantiate. A file of that name would have to
 contradict §4 of this one.
 
-Ref: [habiro2004] https://doi.org/10.2140/gt.2004.8.1127
+Ref: [habiro2004cyclotomic] https://doi.org/10.2977/prims/1145475444
 Ref: [leitner2026] conj:binding-manybody-eq-jet-filtration
 -/
 

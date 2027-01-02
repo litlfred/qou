@@ -38,7 +38,9 @@ theorem im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     intro s hs
     have h1 := hasDerivAt_im_cLiTwoExt_exp hs.1 hs.2
     have h2' := QOU.Knot.hasDerivAt_Cl_2_series hs.1 hs.2
-    simpa using h1.sub h2'
+    have h3 := h1.sub h2'
+    rw [sub_self] at h3
+    exact h3
   have hpi : (π : ℝ) ∈ Set.Ioo (0 : ℝ) (2 * π) :=
     ⟨Real.pi_pos, by linarith [Real.pi_pos]⟩
   have hθ : θ ∈ Set.Ioo (0 : ℝ) (2 * π) := ⟨h0, h2⟩

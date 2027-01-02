@@ -1,6 +1,10 @@
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.OpenPartialHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import QOU.Transcendental.MathlibExt.ConvexSublevel
 
 /-!

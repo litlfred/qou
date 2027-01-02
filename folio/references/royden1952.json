@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "royden1952",
+  "type": "article-journal",
+  "title": "Harmonic functions on open Riemann surfaces",
+  "author": [
+    {
+      "family": "Royden",
+      "given": "H. L."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "73",
+  "page": "40-94",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "DOI": "10.2307/1990823",
+  "URL": "https://zbmath.org/?q=an:0049.17806",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0049.17806 (title, author, Trans. Am. Math. Soc. 73, 40-94, 1952, DOI) and the doi.org handle record. Cited in lean-electrical-networks/chapter-03-infinite-networks.md as the source of Royden's decomposition D = D_0 + HD of finite-energy functions on open Riemann surfaces. Light ingest: metadata only."
+}

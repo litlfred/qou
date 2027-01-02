@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-tilting-modules-tensor-powers",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tilting-modules-tensor-powers",
+  "kind": "proof",
+  "title": "Proof that tilting modules are direct summands of tensor powers",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tilting-modules-tensor-powers"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers",
+  "leanVerified": true,
+  "text": "tilting-modules-tensor-powers-proof.md",
+  "provenance": "authored"
+}

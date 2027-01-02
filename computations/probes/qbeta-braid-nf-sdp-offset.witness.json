@@ -147,5 +147,12 @@
       "an angle to a canonical reference rather than the pairwise separation"
     ],
     "verdict": "HOMOGENEITY SURVIVED — the two offsets are parallel, so the direction carries no knot information and this collapses to the previously excluded case. BUT NONE OF THE THREE DECLARED READINGS SUPPLIES ϑ: all fail the A-free curve's necessary straddling condition. WHAT IS ESTABLISHED EITHER WAY: the machinery now exists to put the braid's own operator content into the SDP — nf_of_word/hm reduces the braid word through the Grobner-Shirshov tables, G x = nf pins x* = G^-1 nf uniquely, and the offset from the symmetric point (the lattice saddle, per SymmetricOptimum) is computable per knot. Gates: sigma inverse verified against the Hecke relation, and G x* = nf to 2.13e-10. One of the three, 'angle_to_sym', turned out VACUOUS BY CONSTRUCTION — the offset is orthogonal to the all-ones direction by definition (1^T offset = 0), so that angle is pi/2 identically for every knot; it is recorded as an artifact rather than a measurement. So two substantive readings were tested, not three. SCOPE (a): the readings tested use a metric fixed in advance (Euclidean in NF coordinates). Untried and NOT excluded: a G-induced (Frobenius) metric, which is the geometrically natural one here since G is the Frobenius form the program is written in; and the offset's individual COMPONENTS (per-Wedderburn-channel) rather than any scalar summary of it. Nothing fitted; nothing wired; the S values formed the test only."
+  },
+  "producerRetiredToFshGuts": {
+    "retiredInCommit": "72344334d821029c7f3d771ab38041d0a812d2fb",
+    "lastLiveCommit": "61e0c4df10546aef931ad24014415b1b7e96c202",
+    "originalPath": "computations/probes/qbeta_braid_nf_sdp_offset_probe.py",
+    "reason": "producer retired to fsh-guts in 72344334d821 (qou-pr5b, 2026-12-27); frozen pre-D record kept for sdp_offset_quotient_reposing_probe.py",
+    "fshGutsLocation": "fsh-guts/retired-probes/qbeta (aabba7d35d)"
   }
 }

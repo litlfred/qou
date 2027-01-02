@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:q-gl-classical-limit",
   tracking: ["cj1f2"],
   title: "Classical limit of the $q$-Geometric Langlands correspondence",
-  uses: ["conj:q-geometric-langlands", "prop:q-gl-torus-line", "thm:q-gl-betti-torus", "prop:linear-deformation-equivalence", "prop:normalised-linear-equivalence"],
+  uses: ["conj:q-geometric-langlands", "prop:q-gl-torus-line", "thm:q-gl-betti-torus", "prop:linear-deformation-equivalence", "prop:normalised-linear-equivalence", "def:dq-module-bun-g", "prop:dq-module-support"],
   cites: ["arinkin-gaitsgory2015", "gaitsgory-raskin2024-glc1", "benzvi-nadler2016-betti", "bogdanova2026-quantum-betti"],
   tags: ["geometric-langlands", "classical-limit"],
   authorNotes: [

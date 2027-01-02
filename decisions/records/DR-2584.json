@@ -48,15 +48,15 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/recursive-brane-tower-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/recursive-brane-tower-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/direct-limit-algebra-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/information-theory/mass-energy-equivalence-proof.md"
+      "ref": "folio/meqou-standard-model/information-theory/mass-energy-equivalence-proof.md"
     }
   ],
   "decidedAt": "2026-12-24",

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-sweedler-frobenius-nakayama",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sweedler-frobenius-nakayama",
+  "kind": "proposition",
+  "title": "A nondegenerate form on Sweedler's algebra, symmetric only up to a Nakayama twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-sweedler-hopf-algebra",
+    "papers/meqou-foundations/blocks/prop-sweedler-noncommutative-jet"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-sweedler-frobenius-nakayama"
+  ],
+  "cites": [
+    "references/larson-sweedler1969",
+    "references/taft1971"
+  ],
+  "tags": [
+    "frobenius-algebra",
+    "sweedler-algebra",
+    "nakayama-automorphism"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.sweedler_frobenius_nakayama",
+  "text": "sweedler-frobenius-nakayama.md",
+  "provenance": "authored"
+}

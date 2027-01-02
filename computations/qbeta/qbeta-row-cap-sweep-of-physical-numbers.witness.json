@@ -76,7 +76,7 @@
   "parameters": {
     "fibre_dimension_N": 2,
     "row_cap": "dim V_lambda = 0 when l(lambda) > N",
-    "row_cap_source": "content/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md (states it by name)"
+    "row_cap_source": "content/meqou-standard-model/mass-theory/markov-trace-frobenius-selection.md (states it by name)"
   },
   "data": {
     "witnesses_scanned": 3064,
@@ -1793,15 +1793,15 @@
     },
     "surfaces": [
       {
-        "path": "content/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md",
+        "path": "content/meqou-annexes/appendix-standard-model/sm-params-gauge-couplings.md",
         "guarded": true
       },
       {
-        "path": "content/quantum-observable-universe/mass-theory/staircase-corner-hook-proof.md",
+        "path": "content/meqou-standard-model/mass-theory/staircase-corner-hook-proof.md",
         "guarded": false
       },
       {
-        "path": "content/quantum-observable-universe/mass-theory/staircase-ew-residual.md",
+        "path": "content/meqou-standard-model/mass-theory/staircase-ew-residual.md",
         "guarded": false
       },
       {

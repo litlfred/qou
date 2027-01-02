@@ -66,11 +66,9 @@ theorem sphere_hom_ext {B : Type*} [Ring B] [Algebra R B] {f g : sphere (R := R)
     exacts [h1, h2, h3]
   | algebraMap r => exact (f.commutes r).trans (g.commutes r).symm
   | add x y hx hy ihx ihy =>
-    have := congrArg₂ (· + ·) ihx ihy
-    simpa only [← map_add] using this
+    exact (map_add f ⟨x, hx⟩ ⟨y, hy⟩).trans ((congrArg₂ (· + ·) ihx ihy).trans (map_add g ⟨x, hx⟩ ⟨y, hy⟩).symm)
   | mul x y hx hy ihx ihy =>
-    have := congrArg₂ (· * ·) ihx ihy
-    simpa only [← map_mul] using this
+    exact (map_mul f ⟨x, hx⟩ ⟨y, hy⟩).trans ((congrArg₂ (· * ·) ihx ihy).trans (map_mul g ⟨x, hx⟩ ⟨y, hy⟩).symm)
 
 /-! ### Diagonal automorphisms -/
 
@@ -79,11 +77,11 @@ theorem scale_mem (u b : Rˣ) {x : OqSU2 R q} (hx : x ∈ sphere q) :
   induction hx using Algebra.adjoin_induction with
   | mem x hx =>
     rcases hx with rfl | rfl | rfl
-    · simpa [torusScaleAlgHom, smul_smul] using (sphere q).smul_mem (ab q).2 ((b : R) * u)
+    · simpa [torusScaleAlgHom, smul_smul, ab] using (sphere q).smul_mem (ab q).2 ((b : R) * u)
     · have h : torusScaleAlgHom q u b (β q * γ q) = β (R := R) q * γ q := by
         simp [torusScaleAlgHom, smul_smul]
       rw [h]; exact (bg q).2
-    · simpa [torusScaleAlgHom, smul_smul] using
+    · simpa [torusScaleAlgHom, smul_smul, gd] using
         (sphere q).smul_mem (gd q).2 (((u⁻¹ : Rˣ) : R) * ((b⁻¹ : Rˣ) : R))
   | algebraMap r => rw [AlgHom.commutes]; exact (sphere q).algebraMap_mem r
   | add x y _ _ ihx ihy => rw [map_add]; exact add_mem ihx ihy

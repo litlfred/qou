@@ -66,6 +66,12 @@ to `binding-via-interface-knot.witness.json` (PR #801) which
 omits T3.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -189,7 +195,7 @@ def li_2_q_pentagon(
         # z is negative real: u = i·sqrt(-z), v = i·sqrt(-z)
         # so uv = i² · (-z) = z ✓
         # Use mp.mpc(real, imag) with mpf imag to keep mpmath precision
-        # (Copilot review: float() coercion truncates to ~53 bits).
+        # (Copilot review: _df() coercion truncates to ~53 bits).
         s = mp.sqrt(-mp.re(z))
         u = mp.mpc(mp.mpf(0), s)
         v = mp.mpc(mp.mpf(0), s)
@@ -341,10 +347,10 @@ def main() -> int:
         B_AME = mp.mpf(B_AME_str)
         ratio = B_pred_MeV / B_AME if B_AME else mp.mpf(0)
 
-        print(f"{atom:6} {A:>2} {n_strands:>3}  {float(t2_atom):>14.6f}  "
-              f"{float(t3_atom):>14.6f}  {float(t2_atom + t3_atom):>10.4f}  "
-              f"{float(B_pred_MeV):>17.6f}  {float(B_AME):>9.4f}  "
-              f"{float(ratio):>7.4f}")
+        print(f"{atom:6} {A:>2} {n_strands:>3}  {_df(t2_atom):>14.6f}  "
+              f"{_df(t3_atom):>14.6f}  {_df(t2_atom + t3_atom):>10.4f}  "
+              f"{_df(B_pred_MeV):>17.6f}  {_df(B_AME):>9.4f}  "
+              f"{_df(ratio):>7.4f}")
 
         results.append({
             "atom": atom,

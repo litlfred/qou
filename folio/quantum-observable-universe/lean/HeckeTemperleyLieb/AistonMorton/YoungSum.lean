@@ -66,7 +66,7 @@ theorem inv_mem_blockPerms {f : Fin (n + 1) → ℕ} {w : Perm (Fin (n + 1))} (h
     w⁻¹ ∈ blockPerms f := by
   rw [mem_blockPerms] at h ⊢
   intro l
-  rw [← h (w⁻¹ l), Perm.apply_inv_self]
+  rw [← h (w⁻¹ l), Perm.inv_def, Equiv.apply_symm_apply]
 
 theorem comp_sw {f : Fin (n + 1) → ℕ} {i : Fin n} (h : f i.castSucc = f i.succ) (l : Fin (n + 1)) :
     f (sw i l) = f l := by
@@ -107,7 +107,7 @@ theorem youngSum_eq_mul (t : K) {f : Fin (n + 1) → ℕ} {i : Fin n} (h : f i.c
     refine ⟨hmem w hw.1, ?_⟩
     rw [(hval w).1, (hval w).2]
     exact lt_of_le_of_ne (not_lt.mp hw.2) fun he =>
-      (Fin.castSucc_lt_succ i).ne' (w⁻¹.injective he)
+      (Fin.castSucc_lt_succ (i := i)).ne' (w⁻¹.injective he)
   · intro w hw
     rw [mem_filter] at hw ⊢
     refine ⟨hmem w hw.1, ?_⟩
@@ -122,7 +122,7 @@ theorem youngSum_eq_mul (t : K) {f : Fin (n + 1) → ℕ} {i : Fin n} (h : f i.c
     have h1 : (sw i * w)⁻¹ i.castSucc < (sw i * w)⁻¹ i.succ := by
       rw [(hval w).1, (hval w).2]
       exact lt_of_le_of_ne (not_lt.mp hw.2) fun he =>
-        (Fin.castSucc_lt_succ i).ne' (w⁻¹.injective he)
+        (Fin.castSucc_lt_succ (i := i)).ne' (w⁻¹.injective he)
     have h2 : sw i * (sw i * w) = w := by rw [← mul_assoc, Equiv.swap_mul_self, one_mul]
     have h3 := len_sw_mul h1
     rw [h2] at h3
@@ -176,7 +176,7 @@ theorem sandwich_reduce (H : IsPair K q n t t' χ χ') (f g : Fin (n + 1) → �
   · obtain ⟨i, hf, hd⟩ := h1
     have hv : (w * sw i) i.castSucc < (w * sw i) i.succ := by
       rw [mul_sw_castSucc, mul_sw_succ]
-      exact lt_of_le_of_ne (not_lt.mp hd) fun he => (Fin.castSucc_lt_succ i).ne' (w.injective he)
+      exact lt_of_le_of_ne (not_lt.mp hd) fun he => (Fin.castSucc_lt_succ (i := i)).ne' (w.injective he)
     have hb := mul_sw_sw w i
     have hl := len_mul_sw hv
     rw [hb] at hl
@@ -193,7 +193,7 @@ theorem sandwich_reduce (H : IsPair K q n t t' χ χ') (f g : Fin (n + 1) → �
   · obtain ⟨i, hg, hd⟩ := h2
     have hv : (sw i * w)⁻¹ i.castSucc < (sw i * w)⁻¹ i.succ := by
       rw [mul_inv_rev, sw_inv, mul_sw_castSucc, mul_sw_succ]
-      exact lt_of_le_of_ne (not_lt.mp hd) fun he => (Fin.castSucc_lt_succ i).ne' (w⁻¹.injective he)
+      exact lt_of_le_of_ne (not_lt.mp hd) fun he => (Fin.castSucc_lt_succ (i := i)).ne' (w⁻¹.injective he)
     have hb : sw i * (sw i * w) = w := by rw [← mul_assoc, Equiv.swap_mul_self, one_mul]
     have hl := len_sw_mul hv
     rw [hb] at hl
@@ -217,7 +217,7 @@ theorem lt_of_block (hf : Monotone f) {w : Perm (Fin (n + 1))}
   | succ b ih =>
     have h1 : a ≤ b.castSucc := Fin.le_castSucc_iff.mpr hab
     have h2 : f a = f b.castSucc :=
-      le_antisymm (hf h1) (hfab ▸ hf (Fin.castSucc_lt_succ b).le)
+      le_antisymm (hf h1) (hfab ▸ hf (Fin.castSucc_lt_succ (i := b)).le)
     have h3 := h b (h2.symm.trans hfab)
     rcases h1.eq_or_lt with h4 | h4
     · rwa [h4]
@@ -243,7 +243,7 @@ theorem sandwich_eq_zero (H : IsPair K q n t t' χ χ') (hf : Monotone f) (hg : 
     ⟨a.castPred (Fin.ne_last_of_lt hab), (Fin.castSucc_castPred a _).symm⟩
   have hb : i.succ ≤ b := Fin.castSucc_lt_iff_succ_le.mp hab
   have hfi : f i.castSucc = f i.succ :=
-    le_antisymm (hf (Fin.castSucc_lt_succ i).le) (hfab ▸ hf hb)
+    le_antisymm (hf (Fin.castSucc_lt_succ (i := i)).le) (hfab ▸ hf hb)
   have hv1 := h1 i hfi
   have hvb : v i.succ ≤ v b := by
     rcases hb.eq_or_lt with h3 | h3
@@ -256,13 +256,13 @@ theorem sandwich_eq_zero (H : IsPair K q n t t' χ χ') (hf : Monotone f) (hg : 
   rw [hj] at hv1 hgi
   have hj1 : j.succ ≤ v i.succ := Fin.castSucc_lt_iff_succ_le.mp hv1
   have hgj : g j.castSucc = g j.succ :=
-    le_antisymm (hg (Fin.castSucc_lt_succ j).le) (hgi ▸ hg hj1)
+    le_antisymm (hg (Fin.castSucc_lt_succ (i := j)).le) (hgi ▸ hg hj1)
   have hj2 : v i.succ = j.succ := by
     refine le_antisymm (not_lt.mp fun h3 => ?_) hj1
     have h4 := h2 j hgj
     have h5 := lt_of_block (w := v⁻¹) hg h2 h3 (hgj.symm.trans hgi)
-    rw [← hj, Perm.inv_apply_self] at h4
-    rw [Perm.inv_apply_self] at h5
+    rw [← hj, Perm.inv_def, Equiv.symm_apply_apply] at h4
+    rw [Perm.inv_def, Equiv.symm_apply_apply] at h5
     exact absurd h5 (not_lt.mpr (Fin.castSucc_lt_iff_succ_le.mp h4))
   have hcomm : σ K q n i * Tw K q n v = Tw K q n v * σ K q n j := by
     rw [σ_mul_Tw_of_lt K q n i v (h1 i hfi), Tw_mul_σ K q (h2 j hgj)]

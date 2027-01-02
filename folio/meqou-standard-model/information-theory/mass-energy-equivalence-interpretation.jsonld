@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-mass-energy-equivalence-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-energy-equivalence-interpretation",
+  "kind": "remark",
+  "title": "Legendre origin, boost-inertia hypothesis, and regime behaviour",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-mass-energy",
+    "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
+    "papers/meqou-geometry-and-mass/blocks/rem-mass-identity-C",
+    "papers/meqou-standard-model/blocks/rem-mass-energy-electron-check",
+    "papers/meqou-standard-model/blocks/rem-mass-energy-pair-creation"
+  ],
+  "foreshadows": [
+    "papers/meqou-standard-model/blocks/rem-mass-energy-electron-check",
+    "papers/meqou-standard-model/blocks/rem-mass-energy-pair-creation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
+  "text": "mass-energy-equivalence-interpretation.md",
+  "provenance": "authored"
+}

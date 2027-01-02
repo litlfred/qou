@@ -26,13 +26,13 @@ theorem integral_div_corner_cusp {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Se
       (∫ r in corner ℝ 2, W ![0, r 0, r 1] 0) - (∫ r in corner ℝ 2, W ![r 0, 0, r 1] 1) - ∫ r in corner ℝ 2, W ![r 0, r 1, 0] 2 := by
   have hm : ∀ n, MeasurableSet (corner ℝ n) := fun n => (isCompact_corner n).isClosed.measurableSet
   let σ : (Fin 3 → ℝ) → ℝ := fun q => ∑ j, q j
-  have hσc : ContDiff ℝ 1 σ := ContDiff.sum fun j _ => contDiff_apply ℝ ℝ j
+  have hσc : ContDiff ℝ 1 σ := ContDiff.sum fun j _ => contDiff_apply ℝ (fun _ : Fin 3 => ℝ) j
   let ε : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 2)
   have hε : ∀ n, 0 < ε n := fun n => by positivity
   have hε2 : ∀ n, 2 * ε n ≤ 1 := fun n => by
     simp only [ε]; rw [mul_one_div, div_le_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have hεl : Tendsto ε atTop (𝓝 0) := by
-    have := (tendsto_one_div_add_atTop_nhds_zero_nat).comp (tendsto_add_atTop_nat 1)
+    have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
     refine this.congr fun n => ?_
     simp only [Function.comp, ε]; push_cast; ring_nf
   let χ : ℕ → (Fin 3 → ℝ) → ℝ := fun n => vertexCutoff (ε n)

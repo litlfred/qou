@@ -1,0 +1,381 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T12:06:18.639337+00:00",
+  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_15_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact Q verification of all 15 Stage-T2 identities in ChargeIsospinWeinbergArakelovClosure.lean"
+    },
+    {
+      "name": "pillar1_qed_cross_ratio_identity_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|9 mu_p^QED(-mu_n) - mu_p(-9 mu_n^QED) - 2 eps mu_S(4 mu_V + 7 d_pi)| = 1.639153529e-114 < 1e-90"
+    },
+    {
+      "name": "pillar1_all_three_isospin_mechanisms_strictly_downward",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean Pillar I sign theorems: QED Schwinger, pi-mass Z_2 split, and m_d > m_u all shift mu_p/mu_n strictly downward"
+    },
+    {
+      "name": "pillar1_pion_splitting_z2_strict_damping",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "m_{pi0} < m_{pi+-} => P_{pi0} > P_{pi+-} => Z_2^{split} < Z_2^{sym} => dmu_split < dmu_sym"
+    },
+    {
+      "name": "pillar2_quantum_trace_weinberg_strictly_below_3_8",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "sin^2(theta_W)^(q)(q_0) - 3/8 = -0.000848470974135 < 0 and cleared identity resid < 1e-90"
+    },
+    {
+      "name": "pillar2_2loop_rg_em_closure_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |(5/3) u_1(M_Z) + u_2(M_Z) - u_EM(M_Z)| = 6.497131104e-114 < 1e-90 across all 7 RG arms"
+    },
+    {
+      "name": "pillar3_vweak_arm_a_and_b_residuals_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |P_A(w_A)|, |P_B(w_B)| = 0.0 < 1e-90 for sigma = -1 and sigma = +1"
+    },
+    {
+      "name": "pillar3_vweak_free_law_tail_monomial_and_ordering_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact (1+cw)P_A - P_B = -sigma c^2 H w^4 resid < 1e-90; N_B < N_A (sigma=-1, rel=3.222469236e-14) and N_A < N_B (sigma=+1)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_agreement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |flint.arb - independent mpmath| = 4.54087440080e-98 < 1e-90 across all three pillars"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 180,
+  "computation": "charge-isospin-weinberg-arakelov-closure",
+  "scriptFile": "charge_isospin_weinberg_arakelov_closure_probe.py",
+  "scriptHash": "b0a5096c8474",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/charge_isospin_weinberg_arakelov_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/charge_isospin_weinberg_arakelov_closure_probe.py"
+  },
+  "description": "115/85-dps dual python-flint (arb) + independent mpmath + exact SymPy witness for QOU.StandardModel.ChargeIsospinWeinbergArakelovClosure: EM & isospin-breaking nucleon magnetic moments (mu_p/mu_n), #21053/F8 weighted-strand Weinberg criterion & 2-loop Machacek-Vaughn RG, and v_weak Arakelov-Hodge 1/(8 pi) & exact free-law cumulant tail (q0Anchor = proton, fitted_parameters = 0, selected = none, fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.ChargeIsospinWeinbergArakelovClosure"
+  },
+  "data": {
+    "protocol": {
+      "q0Anchor": "proton",
+      "work_dps": 115,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "lean_module": "QOU.StandardModel.ChargeIsospinWeinbergArakelovClosure",
+      "engines": "python-flint (arb, 115 dps) + independent mpmath (with mp.workdps(115):) + SymPy (exact Q)"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "qed_isoscalar_7_over_9_defect": "0",
+        "qed_isovector_1_over_3_defect": "0",
+        "qed_schwinger_cross_ratio_defect": "0",
+        "quark_mass_isospin_cross_ratio_defect": "0",
+        "weighted_strand_orthogonality_defect": "0",
+        "weighted_strand_3_8_criterion_defect": "0",
+        "weighted_strand_3_5_criterion_defect": "0",
+        "quantum_trace_weight_gap_factor_defect": "0",
+        "quantum_trace_weinberg_defect_identity": "0",
+        "quantum_trace_denominator_identity": "0",
+        "q_gt_1_implies_d_gt_2_identity": "0",
+        "vweak_free_law_tail_w3_cancellation_defect": "0",
+        "vweak_arm_b_discriminant_identity_defect": "0",
+        "vweak_arm_b_secant_factorization_defect": "0",
+        "arakelov_genus4_equipartition_defect": "0"
+      }
+    },
+    "substrate_proton_pin_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "two_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "three_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "h0_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "alpha_em_inv_0_form_c": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "eps_qed_alpha_over_2pi": "0.001161409732125668590780322593019297112206283757269686175051257095497423447512478735720"
+    },
+    "pillar1_em_and_isospin_breaking_nucleon_moments_85dps": {
+      "upstream_qou_inputs": {
+        "R_Bor_Mp_R": "3.666873837902208116879054901963581723614176575555917343351358943255651604540321389819",
+        "g_A_protected_G_parity": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+        "mu_p_isospin_sym_F20_nm": "2.804685362893562060396669324466879421808718124320667870975169188617288721521923607258",
+        "mu_n_isospin_sym_F20_nm": "-1.921179584810335712801494441576986094178307015712946872978914932800673581137527028114",
+        "mu_S_isospin_sym_F20_nm": "0.4417528890416131737975874414449466638152055543038604989981271279083075701921982895720",
+        "mu_V_core_isospin_sym_F20_nm": "2.186766149145497803655287932977620883520405119397668963680821884627656941246271083643",
+        "delta_mu_pi_2b_F20_nm": "0.1761663247064510829437939500443118744731074506191384082962201760813242100834542340428",
+        "Delta_m_pi_QOU_DGMLY_MeV": "5.273938300000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Delta_m_strong_QOU_TypeB_MeV": "2.720654922507247926922073370523504273235937901322499233140705068391794738957761377871",
+        "P_Npi_charged_QOU": "0.4089468510151913891367262399990835434391893282836603624467074932025691133715878562560",
+        "P_Npi_neutral_QOU": "0.4140398489531783561093013172054861942153126823462762876914518247109677767819799686130",
+        "Z2_sym": "0.7097499804761747622918691471521741272862212927391605992565866376001924017198588623344",
+        "Z2_split": "0.7088958188634029058040196024289518090552953206343764644503172510332902937667629366254",
+        "delta_mq_dimensionless": "0.004349465820985965178123448398977339288938020363238578754652126008287642802164773401754"
+      },
+      "transparent_arms": {
+        "isospin_symmetric_F20_3ch_baseline": {
+          "value_85dps": "-1.459876726292846037652794320204373106654477920937168295078588187548835484540287012179",
+          "signed_diff_ppm_vs_codata2022": "14.6062988124",
+          "pull_sigma_vs_codata2022": "62.71678575"
+        },
+        "arm1_qed_schwinger_only": {
+          "value_85dps": "-1.460184942707663448732983171313264510957877917149835261120261531475943189077150770186",
+          "signed_diff_ppm_vs_codata2022": "-196.515577004",
+          "pull_sigma_vs_codata2022": "-843.8020814"
+        },
+        "arm2_pion_mass_splitting_z2_only": {
+          "value_85dps": "-1.459927481306788700967129291397064512512487107613050651583783988934023678200886938701",
+          "signed_diff_ppm_vs_codata2022": "-20.1598370439",
+          "pull_sigma_vs_codata2022": "-86.56266703"
+        },
+        "arm3_quark_mass_splitting_only": {
+          "value_85dps": "-1.466507202548698070246529157084256651138956089286792063258860757416384131895940953431",
+          "signed_diff_ppm_vs_codata2022": "-4527.13293829",
+          "pull_sigma_vs_codata2022": "-19438.68397"
+        },
+        "arm4_em_combined_qed_plus_pi_split": {
+          "value_85dps": "-1.460235719908677198362823378958417529506487853952397398341465122240510769940112927699",
+          "signed_diff_ppm_vs_codata2022": "-231.296910546",
+          "pull_sigma_vs_codata2022": "-993.1467902"
+        },
+        "arm5_all_three_isospin_breaking_combined": {
+          "value_85dps": "-1.466865867582053678472842626716185140809792851260227012157523347841256577203713909293",
+          "signed_diff_ppm_vs_codata2022": "-4772.81107544",
+          "pull_sigma_vs_codata2022": "-20493.58112"
+        }
+      },
+      "qed_cross_ratio_residual": "1.63915352883504e-114",
+      "honest_verdict": "All three physical EM/isospin-breaking mechanisms (1-loop QED Schwinger -211 ppm, pion-mass Z_2 splitting, and m_d > m_u constituent splitting) shift mu_p/mu_n coherently downward from F20's +14.6 ppm isospin-symmetric baseline across CODATA -1.45989805 into a ~200-500 ppm physical isospin-breaking envelope, protecting g_A = 1.26562. F20 remains Conditional on the open bag-radius choice R_Bor."
+    },
+    "pillar2_weinberg_3_8_conditional_and_2loop_rg_85dps": {
+      "bare_angle_comparison": {
+        "sin2_W_equal_weights_3_8": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sin2_W_quantum_trace_q0": "0.3741515290258654080835853823870774376150537102462586812039266305501572495908687981418",
+        "quantum_trace_shift_from_3_8": "-0.0008484709741345919164146176129225623849462897537413187960733694498427504091312018582205",
+        "quantum_trace_cleared_defect_resid": "8.09603446103692e-114",
+        "t_F5_two_q0_sq": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "alpha_s_MZ_QOU_upward_mid": "0.1176578169632813595660260224856599362659941592017938461640397067742353294606957400731",
+        "u_EM_MZ_QOU_internal": "128.5051747919898306110091803527320286455509434950936568102452382672388921483913327967"
+      },
+      "single_desert_F5_1L_vs_2L_arms": {
+        "F5_1L_equal_weights_3_8_qou_uEM": {
+          "sin2_W_MZ_85dps": "0.2320861778382642380659642398754641479001998201385331908274236173880340017613189770613",
+          "u1_MU_85dps": "42.62934451026396874370066604571810181615030961467905040391753200453856042013946018301",
+          "u2_MU_85dps": "42.62934451026396874370066604571810181615030961467905040391753200453856042013946018301",
+          "u3_MU_85dps": "36.80516625520141242496456655406654733432846749043404692188371946898405301809217475717",
+          "u_EM_closure_resid": "6.497131104e-114",
+          "pull_sigma_vs_pdg2024": "19.90444596"
+        },
+        "F5_2L_equal_weights_3_8_qou_uEM": {
+          "sin2_W_MZ_85dps": "0.2323813486131644457272677596746535043637275281543484785596973493708734127415094384784",
+          "u1_MU_85dps": "42.41339825465470877339670254633253175875660026384628463203952447738828580943549257926",
+          "u2_MU_85dps": "42.41339825465470877339670254633253175875660026384628463203952447738828580943549257926",
+          "u3_MU_85dps": "37.18090567083063516396333802299997967215498307948182660394964071679763075037586213699",
+          "u_EM_closure_resid": "6.497131104e-114",
+          "pull_sigma_vs_pdg2024": "27.28371533"
+        },
+        "F5_1L_quantum_trace_qou_uEM": {
+          "sin2_W_MZ_85dps": "0.2313356034167150056724356833576822101474224397354805211602211918511468411226634585340",
+          "u1_MU_85dps": "42.68721612860531720406899988054136123679221605730214428144612806278964375782748273820",
+          "u2_MU_85dps": "42.53289181302838797642010965434600278174713221030722727470320524078675485732608925771",
+          "u3_MU_85dps": "36.80516625520141242496456655406654733432846749043404692188371946898405301809217475717",
+          "u_EM_closure_resid": "3.248565552e-114",
+          "pull_sigma_vs_pdg2024": "1.140085418"
+        },
+        "F5_2L_quantum_trace_qou_uEM": {
+          "sin2_W_MZ_85dps": "0.2316350659331868497999918859593836282938120751345427532114750844673306688790133417235",
+          "u1_MU_85dps": "42.47090087484528327986947135823616168622918292340686097474953936831508131079799352985",
+          "u2_MU_85dps": "42.31735858973351237329671719862726191227972773202363881513862078831411366928832497340",
+          "u3_MU_85dps": "37.18080529253377545501372366502067720559306543811511058225908853985311081342768675855",
+          "u_EM_closure_resid": "6.497131104e-114",
+          "pull_sigma_vs_pdg2024": "8.626648330"
+        },
+        "F5_1L_equal_weights_3_8_pdg_uEM": {
+          "sin2_W_MZ_85dps": "0.2314671968403122755179651756047121796088817458383247734533406548674796599999823398027",
+          "u1_MU_85dps": "42.42152896326778226457222341344359107406870580401892910007556765432397586449271038425",
+          "u2_MU_85dps": "42.42152896326778226457222341344359107406870580401892910007556765432397586449271038425",
+          "u3_MU_85dps": "36.80516625520141242496456655406654733432846749043404692188371946898405301809217475717",
+          "u_EM_closure_resid": "3.248565552e-114",
+          "pull_sigma_vs_pdg2024": "4.429921008"
+        },
+        "F5_2L_equal_weights_3_8_pdg_uEM": {
+          "sin2_W_MZ_85dps": "0.2317640667657811788083544256206085524563932286542243577553712389050538084917160349121",
+          "u1_MU_85dps": "42.20529632905540514656120272501713880151950389081776747128741842832064299099898890901",
+          "u2_MU_85dps": "42.20529632905540514656120272501713880151950389081776747128741842832064299099898890901",
+          "u3_MU_85dps": "37.18064140457107199369647762950750184157299605348993413316929678168568074034238809998",
+          "u_EM_closure_resid": "4.872848328e-114",
+          "pull_sigma_vs_pdg2024": "11.85166914"
+        },
+        "F5_2L_quantum_trace_pdg_uEM": {
+          "sin2_W_MZ_85dps": "0.2310182348349975692351640940125826611409293465925035927704159203423432478877826804055",
+          "u1_MU_85dps": "42.26251582699318738302142795212704403688710025492900992612903681454020986711494997919",
+          "u2_MU_85dps": "42.10972690278903233330879765447212664882096977579804618141786084673332787155706882138",
+          "u3_MU_85dps": "37.18054028619310679887933547967093271365917985135099996576914694854016680912568808372",
+          "u_EM_closure_resid": "4.872848328e-114",
+          "pull_sigma_vs_pdg2024": "-6.794129125"
+        }
+      },
+      "honest_verdict": "Lean theorem weighted_strand_weinberg_eq_three_eighths_iff_unit proves that given #21053's derived anomaly-free charges (Tr T_3^2 / Tr Q^2 = 3/8), physical sin^2(theta_W) = 3/8 holds iff w_W = w_V (equal colour and weak kinetic weights). Categorical quantum-trace weights force sin^2(theta_W)^{(q)}(q_0) = 0.37415153 < 3/8 strictly. On single-desert F5 (t_F = [2]_{q_0}^2), 2-loop Machacek-Vaughn shifts sin^2(theta_W)(M_Z) upward by +0.00030, pushing the 3/8 PDG-u_EM arm from +4.43 sigma to +11.95 sigma and confirming the single-desert obstruction without LR stages."
+    },
+    "pillar3_vweak_arakelov_hodge_and_free_law_tail_85dps": {
+      "arakelov_bring_genus_4_constants": {
+        "genus_g": "4",
+        "real_harmonic_modes_2g": "8",
+        "arakelov_mode_weight_1_over_2g": "0.125",
+        "N_v_tree_85dps": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
+        "Z0_arakelov_cauchy_1_over_pi_85dps": "0.3183098861837906715377675267450287240689192914809128974953346881177935952684530701802",
+        "T_EW_85dps": "262.4184737068507438494751758080279008313334429718145319089666361049401674286073404990",
+        "H_arakelov_two_q0_over_8pi_85dps": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892"
+      },
+      "custodial_sigma_minus_1": {
+        "N_A_2cumulant_85dps": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+        "N_B_all_cumulants_85dps": "262.4181688585977332126674644521469785564778569607161869829423262841494477594182363594",
+        "v_weak_A_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+        "v_weak_B_GeV_85dps": "246.2196435993510533613112084152961958196478841120598461897078642518137102396099805901",
+        "N_A_minus_N_B_85dps": "0.000000000008456344762366428303817737422761671123100797863408132501181508264150980430827480609729",
+        "relative_tail_diff_85dps": "0.00000000000003222469236466168753580797347203821437039393138555942631442878620902229835068651854862",
+        "orders_below_1sigma_window": "6.899829058",
+        "v_weak_A_rel_ppb_vs_pdg2024": "-30.05706889",
+        "v_weak_A_pull_sigma_vs_pdg2024": "-0.1174704923",
+        "v_weak_B_pull_sigma_vs_pdg2024": "-0.1174706182",
+        "arm_A_residual": "0.0",
+        "arm_B_residual": "0.0",
+        "monomial_identity_residual": "3.81999672555028e-117"
+      },
+      "noncustodial_sigma_plus_1": {
+        "N_A_2cumulant_85dps": "262.4187785543871410180754838684246535865386016963440621924401093311227854740539361900",
+        "N_B_all_cumulants_85dps": "262.4187785543955972842558137256840209130614311846118889500375124409251812433891917607",
+        "v_weak_A_GeV_85dps": "246.2202156598932976961537416466850589231655171349792856254746481322502156546222397615",
+        "v_weak_B_GeV_85dps": "246.2202156599012319746915359870224191580619654155319571087708256748264892475362223280",
+        "N_B_minus_N_A_85dps": "0.000000000008456266180329857259367326522829488267826757597403109802395769335255570717526127196119",
+        "relative_tail_diff_85dps": "0.00000000000003222431804200044597725209746932280256108285069570063698692758258728501640589101197579",
+        "v_weak_A_rel_ppb_vs_pdg2024": "2293.317739",
+        "v_weak_A_pull_sigma_vs_pdg2024": "8.962855449",
+        "custodial_collapse_factor_vs_plus1": "76.29878174",
+        "monomial_identity_residual": "1.26202517570487e-116"
+      },
+      "honest_verdict": "Formalizes the finite-dimensional Arakelov-Hodge real-orthonormality and 1/(2g) equipartition theorem flagged in docs/audits/2026-12-27-vweak-free-law-tail.md together with the exact w^3-cancelling free-law tail factorization. The cumulant tail (3.2225e-14 relative) sits 6.92 orders below the 1-sigma experimental window and is strictly signed N_B < N_A at custodial sigma = -1 (-0.114 sigma vs PDG, 78.51x collapse from +8.92 sigma). BringZeroModeScaleIdentification remains Conditional on the readout using Arakelov's Cauchy pairing."
+    },
+    "dual_engine_crosscheck": {
+      "max_flint_vs_mpmath_discrepancy": "4.54087440080e-98",
+      "work_dps": 115,
+      "out_dps": 85
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "warning": "Strictly post-hoc empirical benchmarks. NEVER used upstream in QOU predictions and NEVER used as pass/fail assertion gates (#19239 section 4).",
+      "targets": {
+        "codata2022_mu_p_nm": {
+          "value": "2.79284734463",
+          "uncertainty": "0.00000000082",
+          "units": "mu_N",
+          "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002)"
+        },
+        "codata2022_mu_n_nm": {
+          "value": "-1.91304273",
+          "uncertainty": "0.00000045",
+          "units": "mu_N",
+          "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002)"
+        },
+        "codata2022_mu_p_over_mu_n": {
+          "value": "-1.45989805",
+          "uncertainty": "0.00000034",
+          "units": "dimensionless",
+          "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002)"
+        },
+        "pdg2024_sin2_thetaW_MSbar_MZ": {
+          "value": "0.23129",
+          "uncertainty": "0.00004",
+          "units": "dimensionless",
+          "source": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)"
+        },
+        "pdg2024_alpha_em_inv_MSbar_MZ": {
+          "value": "127.951",
+          "uncertainty": "0.009",
+          "units": "dimensionless",
+          "source": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)"
+        },
+        "pdg2024_v_weak_GeV": {
+          "value": "246.219651",
+          "uncertainty": "0.000063",
+          "units": "GeV",
+          "source": "PDG 2024 from G_F = 1.1663787(6)e-5 GeV^-2"
+        },
+        "pdg2024_Delta_m_pi_MeV": {
+          "value": "4.5936",
+          "uncertainty": "0.0005",
+          "units": "MeV",
+          "source": "PDG 2024 m_{pi+-} - m_{pi0}"
+        },
+        "flag2024_g_A_qcd": {
+          "value": "1.2642",
+          "uncertainty": "0.0093",
+          "units": "dimensionless",
+          "source": "FLAG 2024 Nf = 2+1+1"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

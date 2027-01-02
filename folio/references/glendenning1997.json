@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "glendenning1997",
+  "type": "book",
+  "title": "Compact Stars",
+  "author": [
+    {
+      "family": "Glendenning",
+      "given": "Norman K."
+    }
+  ],
+  "publisher": "Springer US",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4684-0491-3",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4684-0491-3) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

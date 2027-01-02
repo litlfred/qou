@@ -30,7 +30,7 @@ theorem two_pi_le_totalCurv (p : Fin n → V) (hn : 0 < n) (he : ∀ i, edge p i
 /-- Non-vacuity: the hypotheses are met by the doubled segment `0 → v → 0`. -/
 example (v : V) (hv : v ≠ 0) : 2 * π ≤ totalCurv ![(0 : V), v] := by
   refine two_pi_le_totalCurv _ (by norm_num) fun i => ?_
-  fin_cases i <;> simp [edge, finRotate_succ_apply, hv]
+  fin_cases i <;> simp [edge, finRotate_apply, hv]
 
 end Crofton
 

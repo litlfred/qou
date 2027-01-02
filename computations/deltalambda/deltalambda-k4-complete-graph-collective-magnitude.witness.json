@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:20:41.867914+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-01T12:32:06.324892+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "no_parameter_free_graph_invariant_matches_all_four",
@@ -48,8 +48,8 @@
   "durationMs": 2,
   "computation": "deltalambda-k4-complete-graph-collective-magnitude",
   "scriptFile": "deltalambda_k4_complete_graph_collective_magnitude_probe.py",
-  "scriptHash": "de065414523d",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "182b05c2cc41",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

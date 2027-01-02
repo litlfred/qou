@@ -48,7 +48,7 @@ noncomputable def place (u v : List (Fin n × Fin m)) :
 
 variable (n m) in
 /-- The combinations of the elements `u r v`. -/
-def relSpan : Submodule R (Words R n m) :=
+noncomputable def relSpan : Submodule R (Words R n m) :=
   Submodule.span R {x | ∃ u v r, Quad q r ∧ x = place u v r}
 
 /-- The word with one more letter on the left. -/
@@ -197,7 +197,7 @@ theorem wordMap_eq_zero_iff (x : Words R n m) : wordMap q n m x = 0 ↔ x ∈ re
 
 variable (q n m) in
 /-- The combinations of the elements `u r v` of length `K`. -/
-def relSpanLength (K : ℕ) : Submodule R (Words R n m) :=
+noncomputable def relSpanLength (K : ℕ) : Submodule R (Words R n m) :=
   Submodule.span R {x | ∃ u v r, Quad q r ∧ u.length + 2 + v.length = K ∧ x = place u v r}
 
 /-- The part of length `K`. -/

@@ -22,6 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [T2Space M] [IsManifold I ∞ M] in
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- The velocity of a curve in the chart. -/
 lemma deriv_chart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {b : ℝ → M} {t : ℝ}
     (hb : MDifferentiableAt 𝓘(ℝ, ℝ) I b t) (hbk : b t ∈ k.source) :

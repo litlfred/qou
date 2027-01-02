@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { compare, shrink, type Counts } from "./voice-leak-ratchet";
+import { compare, filterCountsByDirs, filterCountsByFiles, shrink, type Counts } from "./voice-leak-ratchet";
 
 const base: Counts = { "a.md": { "L3:we": 2, "L2:fqn": 1 }, "b.md": { "L1:lean-word": 1 } };
 
@@ -26,8 +26,24 @@ describe("voice-leak-ratchet", () => {
     const s = shrink(base, { "a.md": { "L3:we": 5 }, "c.md": { "L3:our": 4 } });
     expect(s).toEqual({ "a.md": { "L3:we": 2 } });
   });
-  test("L5 convention-c and z-c sub-kinds fail against empty baseline", () => {
-    const v = compare({}, { "d.md": { "L5:convention-c": 1, "L5:z-c": 2 } });
-    expect(v.grown).toEqual(["d.md  L5:convention-c: 0 -> 1", "d.md  L5:z-c: 0 -> 2"]);
+  test("L5 convention-c, z-c, and audit-meta sub-kinds fail against empty baseline", () => {
+    const v = compare({}, { "d.md": { "L5:convention-c": 1, "L5:z-c": 2, "L5:audit-meta": 3 } });
+    expect(v.grown).toEqual([
+      "d.md  L5:convention-c: 0 -> 1",
+      "d.md  L5:z-c: 0 -> 2",
+      "d.md  L5:audit-meta: 0 -> 3",
+    ]);
+  });
+  test("filterCountsByDirs and filterCountsByFiles scope multi-volume counts cleanly", () => {
+    const multi: Counts = {
+      "folio/meqou-foundations/ch/a.md": { "L5:audit-meta": 1 },
+      "folio/meqou-standard-model/ch/b.md": { "L5:audit-meta": 2 },
+    };
+    expect(filterCountsByDirs(multi, ["folio/meqou-standard-model"])).toEqual({
+      "folio/meqou-standard-model/ch/b.md": { "L5:audit-meta": 2 },
+    });
+    expect(filterCountsByFiles(multi, new Set(["folio/meqou-foundations/ch/a.md"]))).toEqual({
+      "folio/meqou-foundations/ch/a.md": { "L5:audit-meta": 1 },
+    });
   });
 });

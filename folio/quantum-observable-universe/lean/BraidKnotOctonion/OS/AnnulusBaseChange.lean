@@ -15,7 +15,7 @@ For a homomorphism `ψ : P →+* R` of commutative rings, `bcS ψ` maps pictures
 over `R`. It respects composition, and every map from the skein over `P` to an `R`-module that is linear through `ψ`
 factors through it (`facS`, `facS_bcS`). So a basis over `P` gives a basis over `R`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -74,7 +74,6 @@ theorem bcT_stack {V W : OSCat q qi t δ} (f : A ⊗ W ⟶ W ⊗ B) (g : B ⊗ V
   unfold bcT stack
   simp only [bc_comp, bc_whiskerRight, bc_whiskerLeft]
   simp only [associator_hom, associator_inv, bc_canon]
-  rfl
 
 theorem bcS_comp (x : HTr.Skein P A B) (y : HTr.Skein P B D) :
     bcS ψ A D (HTr.comp x y) = HTr.comp (bcS ψ A B x) (bcS ψ B D y) := by

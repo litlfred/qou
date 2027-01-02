@@ -2,6 +2,9 @@ import MathlibExt.DGBimodule.CompareCohomology
 import MathlibExt.DGBimodule.Descend
 import MathlibExt.DGBimodule.RigidSame
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The comparison map for the complex of maps into `F ⊗ F`
 

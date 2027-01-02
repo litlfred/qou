@@ -18,7 +18,6 @@ in eps. This script checks exactly that and emits a witness JSON.
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 import json
-import math
 import os
 import subprocess
 import sys
@@ -132,7 +131,7 @@ def main():
                    "rows": results},
         "refs": [
             "docs/audits/2026-06-07-dilog-archimedean-limit-part-A-elementary.md",
-            "folio/quantum-observable-universe/mass-archimedean-realisation/dilogarithm-archimedean-limit.md",
+            "folio/meqou-standard-model/mass-archimedean-realisation/dilogarithm-archimedean-limit.md",
         ],
     }
     import sys as _sys  # noqa: E402
@@ -160,7 +159,10 @@ def main():
         computed=str(bool(all_shrink)), expected="True",
         source="conj:dilogarithm-archimedean-limit Part A",
     )
-    out = _wb.save()
+    out = _wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure mathematical Faddeev dilogarithm archimedean limit (1-q) log Phi_n(x;q) -> Li_2(x) along q = e^{-eps}; independent of q0.",
+    })
     print(f"all_within_bound_and_monotone = {all_ok}")
     for row in results:
         print(f"  x={row['x']}  Li2={row['Li2_x']}")

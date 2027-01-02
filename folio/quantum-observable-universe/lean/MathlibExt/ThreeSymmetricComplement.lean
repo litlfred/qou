@@ -88,7 +88,7 @@ theorem trace_sq_nonpos {B : LinearMap.BilinForm ℝ T} (hsymm : ∀ x y, B x y 
     (hpos : ∀ x, x ≠ 0 → 0 < B x x) {A : End ℝ T} (hA : ∀ x y, B (A x) y = -B x (A y)) :
     LinearMap.trace ℝ T (A * A) ≤ 0 ∧ (LinearMap.trace ℝ T (A * A) = 0 → A = 0) := by
   letI := InnerProductSpace.Core.toNormedAddCommGroup (cd := coreOfForm B hsymm hpos)
-  letI := InnerProductSpace.ofCore (coreOfForm B hsymm hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm B hsymm hpos).toCore
   let b := stdOrthonormalBasis ℝ T
   have hi : ∀ x y : T, inner ℝ x y = B x y := fun x y => rfl
   have hn : ∀ x, 0 ≤ B x x := fun x => by

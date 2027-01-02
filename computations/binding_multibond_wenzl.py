@@ -81,15 +81,15 @@ def _chain_word(Z, N, active_bonds):
         # docstring and bean qou-y1w0.
         quarks = ["u", "u", "d"] if nuc == "p" else ["u", "d", "d"]
         for c, d, off in nucleon_word_letters(quarks):
-            word.append((float(c), float(d), 3 * k + off))
+            word.append((c, d, 3 * k + off))
         if k < A - 1 and k in active_bonds:
             nxt = ordering[k + 1]
             if nuc == "p" and nxt == "p":
-                cross = (1.0, 0.0)
+                cross = (mpf(1), mpf(0))
             elif nuc == "n" and nxt == "n":
-                cross = (1.0, -float(H_VAL))
+                cross = (mpf(1), -H_VAL)
             else:
-                cross = (1.0, -float(H_VAL) / 2)
+                cross = (mpf(1), -H_VAL / 2)
             word.append((cross[0], cross[1], 3 * k + 2))
     return word
 
@@ -110,7 +110,7 @@ def main():
     print("=" * 70)
     print("MULTI-BOND BINDING (Wenzl JM): B = m_e·Vol(𝓑₃)·Σ_bonds Δtr_bond")
     print("=" * 70)
-    print(f"m_e·Vol(𝓑₃) = {float(m_e * VOL_B3):.6f} MeV")
+    print(f"m_e·Vol(𝓑₃) = {mp.nstr(m_e * VOL_B3, 8)} MeV")
     print()
 
     results = {}
@@ -155,11 +155,11 @@ def main():
             "err_combined_pct": mp.nstr(err_comb, 12),
         }
         print(f"  {iso} (A={A}, {n_bonds} bond{'s' if n_bonds>1 else ''}):")
-        print(f"    per-bond Δtr = [{', '.join(f'{float(x):.4f}' for x in per_bond)}]")
-        print(f"    Σ per-bond   = {float(sum_per_bond):.4f}   "
-              f"combined = {float(dtr_combined):.4f}")
-        print(f"    B(Σ-bond)    = {float(B_sum):.3f} ({err_sum:+.1f}%)   "
-              f"B(combined) = {float(B_combined):.3f} ({err_comb:+.1f}%)")
+        print(f"    per-bond Δtr = [{', '.join(mp.nstr(x, 6) for x in per_bond)}]")
+        print(f"    Σ per-bond   = {mp.nstr(sum_per_bond, 6)}   "
+              f"combined = {mp.nstr(dtr_combined, 6)}")
+        print(f"    B(Σ-bond)    = {mp.nstr(B_sum, 5)} ({mp.nstr(err_sum, 4)}%)   "
+              f"B(combined) = {mp.nstr(B_combined, 5)} ({mp.nstr(err_comb, 4)}%)")
 
     print()
     print("Honest read: compare Σ-per-bond vs combined against AME.")
@@ -180,7 +180,7 @@ def main():
         "deuteron_single_bond_sum_equals_combined",
         computed=mp.nstr(abs(err_2h[0] - err_2h[1]), 20),
         expected=0,
-        tolerance=1e-9,
+        tolerance="1e-09",
         source="²H has one bond, so Σ-per-bond and combined coincide",
     )
     wb.add_assertion(
@@ -198,7 +198,10 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates multi-bond Wenzl JM binding traces at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+    })
 
 
 if __name__ == "__main__":

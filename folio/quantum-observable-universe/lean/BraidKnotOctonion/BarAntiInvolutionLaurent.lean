@@ -73,7 +73,7 @@ theorem isUnit_ι : IsUnit (ι ((T 1 : A) ^ 2 + 1)) := IsLocalization.Away.algeb
 
 theorem isUnit_ι_τ : IsUnit ((ι.comp τ) ((T 1 : A) ^ 2 + 1)) := by
   have hT : IsUnit (ι (T (-1) : A)) :=
-    (isUnit_of_mul_eq_one _ (T 1) (by rw [mul_comm, T_mul])).map ι
+    (IsUnit.of_mul_eq_one (T 1) (by rw [mul_comm, T_mul])).map ι
   have e : (ι.comp τ) ((T 1 : A) ^ 2 + 1) = ι (T (-1)) ^ 2 * ι ((T 1 : A) ^ 2 + 1) := by
     have e1 : ((T (-1) : A)) ^ 2 + 1 = T (-1) ^ 2 * (T 1 ^ 2 + 1) := by
       linear_combination -(T 1 * T (-1) + 1 : A) * T_mul

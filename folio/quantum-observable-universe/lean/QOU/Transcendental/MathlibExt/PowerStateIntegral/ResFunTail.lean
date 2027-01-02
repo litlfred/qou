@@ -46,7 +46,7 @@ theorem resFun_tail {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) 
   have ρ1' : 20 * ρ < 1 := by rw [hρ]; rcases max_choice ‖e (b ^ 2)‖ ‖e (-1 / b ^ 2)‖ with h | h <;> rw [h] <;> assumption
   -- a small circle
   have h1 : AnalyticAt ℂ (regExtension b) 0 :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
       (regExtension_analyticAt hb (by simpa using hb) (by simpa using hbi))
       (analyticAt_const.prod analyticAt_id)
   have aN : AnalyticAt ℂ (powNumer A D b ζ) 0 :=

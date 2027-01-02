@@ -1,0 +1,7 @@
+Let $R$ be a ring (not necessarily commutative), define the Reeb pressure operator on an invertible element $u$ with two-sided inverse $u^{-1}$ by $\mathrm{P}(u) := u + u^{-1} - 2$, and let $\sigma, \sigma^{-1}, h \in R$ satisfy $\sigma \sigma^{-1} = \sigma^{-1} \sigma = 1$, $h x = x h$ for all $x \in R$, and the Hecke relation $\sigma^2 = h \sigma + 1$. Three ring identities follow directly:
+
+1. *(Monodromy square identity.)* Independently of the Hecke relation, $\mathrm{P}(\sigma^2) = (\sigma - \sigma^{-1})^2$, since $(\sigma - \sigma^{-1})^2 = \sigma^2 - \sigma \sigma^{-1} - \sigma^{-1} \sigma + \sigma^{-2} = \sigma^2 + \sigma^{-2} - 2$.
+2. *(Hecke monodromy pressure.)* Multiplying $\sigma^2 = h \sigma + 1$ on the left by $\sigma^{-1}$ and using centrality of $h$ gives $\sigma - \sigma^{-1} = h$, so $\mathrm{P}(\sigma^2) = h^2$.
+3. *(Scalar trace form.)* Equivalently $\sigma^2 + \sigma^{-2} = 2 + h^2$; for a scalar unit $\sigma = q$ (compare Item 3 of [the tetrahedral drift and Euler derivation proposition](#prop:tetrahedral-drift-sweedler-euler)), this reads $q^2 + q^{-2} - 2 = (q - q^{-1})^2$.
+
+Thus $h^2$ is the pressure of the monodromy $\sigma^2$, a statement about one braid generator and its Hecke relation carrying no measured value. The remark does not claim that this pressure is a bond length or a force constant; that identification is an open hypothesis, not assumed here.

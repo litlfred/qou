@@ -200,5 +200,11 @@
     "(-z^8 + z^6) / (z^6)"
    ]
   ]
- }
+ },
+ "scriptFile": "bond_structure_probe.py",
+ "scriptHash": "b88cc6692483",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "computedAt": "2027-01-02T10:58:42.137819+00:00",
+ "durationMs": 0
 }

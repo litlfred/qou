@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/fig-bring-which-blow-up",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:bring-which-blow-up",
+  "kind": "diagram",
+  "title": "What replaces a point under four blow-ups",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor"
+  ],
+  "tags": [
+    "brings-surface",
+    "exceptional-divisor",
+    "blow-up",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "bring-which-blow-up-figure.md",
+  "meta": {
+    "file": "figures/bring-which-blow-up.pdf",
+    "altFile": "figures/bring-which-blow-up.svg",
+    "generator": "computations/figures/bring_covers/bring_covers.py",
+    "provenance": "figures/bring-which-blow-up.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

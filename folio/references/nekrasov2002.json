@@ -10,8 +10,8 @@
     "sections": 24,
     "arxiv": "hep-th/0206161v1"
   },
-  "type": "article",
-  "title": "SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING",
+  "type": "article-journal",
+  "title": "Seiberg–Witten prepotential from instanton counting",
   "author": [
     {
       "family": "Nekrasov",
@@ -19,5 +19,18 @@
     }
   ],
   "URL": "https://arxiv.org/abs/hep-th/0206161",
-  "note": "PDF library/arxiv-hep-th-0206161v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-hep-th-0206161v1/ (arXiv:hep-th/0206161v1, 2002); published in Adv. Theor. Math. Phys. 7(5) (2003), 831-864 (DOI 10.4310/ATMP.2003.v7.n5.a4).",
+  "container-title": "Advances in Theoretical and Mathematical Physics",
+  "volume": "7",
+  "issue": "5",
+  "page": "831-864",
+  "publisher": "International Press of Boston",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "DOI": "10.4310/ATMP.2003.v7.n5.a4"
 }

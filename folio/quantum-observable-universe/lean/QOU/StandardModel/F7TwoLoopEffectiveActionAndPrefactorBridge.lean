@@ -14,7 +14,7 @@ Pure Stage-`T2` constructive ring-first formalization over `[CommRing R]` and
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (zero placeholders, zero custom
 declarations, zero division-ring binders, zero continuum number imports, zero classical choice,
 zero proof by contradiction) analyzing the two-loop fine-structure fixed-point equation
-`conj:alpha-em-two-loop-bloch-schwinger`:
+`def:alpha-em-two-loop-bloch-schwinger`:
 
 `1/α = A₀ + H_q α (1 - h² α) + c₂ α²`,  `c₂ = [2]_q Δ_{B₃}(q) / (64 π²)`.
 
@@ -691,7 +691,7 @@ end ThreeLoopTruncation
 section HonestSection3bCondPremise
 
 /-- Explicit `§3b-cond` continuum QFT 2-loop effective-action premise for `F7`
-(`conj:alpha-em-two-loop-bloch-schwinger`).
+(`def:alpha-em-two-loop-bloch-schwinger`).
 
 No global realization of this structure is declared anywhere in the codebase (`fake_retirements = 0`).
 It isolates precisely the two analytic inputs that remain open beyond the proved algebraic,

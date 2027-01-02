@@ -2,6 +2,7 @@ import QOU.MassTheory.FlipSymmetryAtOneBridge
 import QOU.MassTheory.MarkovPivotalNucleonWeights
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Mirror weight sectors agree modulo `q − 1`
@@ -207,7 +208,7 @@ theorem genEnd_eq_Rcheck (q : Rˣ) (i j : Fin n) (s t : St n) :
 theorem flipOp_mul_self : (flipOp : Module.End R (St n → R)) * flipOp = 1 := by
   refine LinearMap.ext fun x => funext fun s => ?_
   change x (flip (flip s)) = x s
-  rw [flip_flip]
+  rw [FlipSymmetryAtOne.flip_flip]
 
 theorem flipOp_mul_swapOp (i j : Fin n) :
     (flipOp : Module.End R (St n → R)) * swapOp i j = swapOp i j * flipOp := by

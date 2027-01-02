@@ -50,7 +50,7 @@ theorem isIdealTet_of_eventually {a : Fin 3 → ℝ} {φ ψ : Point (Fin 4) ℝ 
       have h1 : ∀ᶠ t in 𝓝 (1 : I), γ t ∈ N :=
         γ.continuous.continuousAt.eventually (hN.mem_nhds (by rw [γ.target]; exact hx))
       obtain ⟨t, ht, ht1⟩ : ∃ t : I, γ t ∈ N ∧ t < 1 := by
-        have : (𝓝[<] (1 : I)).NeBot := nhdsWithin_Iio_self_neBot' ⟨0, Set.mem_Iio.2 zero_lt_one⟩
+        have : (𝓝[<] (1 : I)).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, Set.mem_Iio.2 zero_lt_one⟩
         have h2 : ∀ᶠ t in 𝓝[<] (1 : I), γ t ∈ N ∧ t < 1 :=
           (h1.filter_mono nhdsWithin_le_nhds).and self_mem_nhdsWithin
         exact h2.exists

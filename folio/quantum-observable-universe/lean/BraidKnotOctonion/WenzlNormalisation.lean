@@ -151,10 +151,18 @@ theorem wenzlWeight_addCell_eq (Q : F) (hQ0 : Q ≠ 0)
         / levelBracket r Q * wenzlWeight r Q μ := by
   have hrν : (addCell μ s hs).colLen 0 ≤ r :=
     le_trans (colLen_zero_addCell_le hs) (by simp only [max_le_iff]; omega)
-  rw [wenzlWeight, wenzlWeight, card_addCell hs,
-    schurPrincipal_addCell_eq Q hQ0 hs ha hrμ hrν (hookProd_ne_zero hgen μ)
-      (hookProd_ne_zero hgen _) (levelConst_ne_zero hgen r) (rowColProd_ne_zero hgen ha μ),
-    pow_succ]
+  have hadd_eq := schurPrincipal_addCell_eq Q hQ0.isUnit hs ha hrμ hrν
+    (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
+    (fun c hc => (one_sub_pow_ne_zero hgen (by have := QOU.QBeta.WenzlWeight.one_le_hook hc; omega)).isUnit)
+    (levelConst_ne_zero hgen r).isUnit
+    (fun j hj => (one_sub_pow_ne_zero hgen (by
+      rw [Finset.mem_Ico] at hj
+      have := betaR_lt (μ := μ) (r := r) (by omega : s.1 < j) hj.2; omega)).isUnit)
+    (fun j hj => (one_sub_pow_ne_zero hgen (by
+      rw [Finset.mem_range] at hj
+      have := betaR_lt (μ := μ) (r := r) hj ha; omega)).isUnit)
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hadd_eq
+  rw [wenzlWeight, wenzlWeight, card_addCell hs, hadd_eq, pow_succ]
   ring
 
 end QOU.SchurWeyl

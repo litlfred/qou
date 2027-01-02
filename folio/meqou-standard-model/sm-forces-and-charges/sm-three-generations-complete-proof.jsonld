@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-sm-three-generations-complete",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-three-generations-complete",
+  "kind": "proof",
+  "title": "Proof of three generations from the axioms",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-foundations/blocks/prop-two-eigenvalue-strand",
+    "papers/meqou-foundations/blocks/prop-sector-independence"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Axioms.three_generations_complete",
+  "leanVerified": true,
+  "text": "sm-three-generations-complete-proof.md",
+  "provenance": "authored"
+}

@@ -41,7 +41,7 @@ namespace QOU.BraidKnot.SU5Representation
 variable (R V W : Type*) [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
 
 /-- The special linear group of a module. -/
-abbrev SL : Subgroup (V ≃ₗ[R] V) := (LinearEquiv.det : (V ≃ₗ[R] V) →* Rˣ).ker
+noncomputable abbrev SL : Subgroup (V ≃ₗ[R] V) := (LinearEquiv.det : (V ≃ₗ[R] V) →* Rˣ).ker
 
 /-- `GL₁ × SL(V) × SL(W)`. -/
 abbrev Gauge : Type _ := Rˣ × SL R V × SL R W
@@ -71,7 +71,7 @@ def repW : Representation R (Gauge R V W) W where
   map_mul' _ _ := rfl
 
 /-- The trivial representation. -/
-abbrev triv : Representation R (Gauge R V W) R := 1
+noncomputable abbrev triv : Representation R (Gauge R V W) R := 1
 
 /-- The map `φ`: `(α, g, h) ↦ α³ g ⊕ α⁻² h`. -/
 noncomputable def phi : Representation R (Gauge R V W) (V × W) :=

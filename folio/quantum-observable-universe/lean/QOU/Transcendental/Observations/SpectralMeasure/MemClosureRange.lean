@@ -30,7 +30,7 @@ theorem mem_closure_range {t : ℝ} {y : V} (hy : ∀ e, K e = t • e → ⟪e,
     y ∈ closure (range fun z => (K : V →L[ℂ] V) z - t • z) := by
   let T : V →L[ℂ] V := K - (t : ℂ) • ContinuousLinearMap.id ℂ V
   have hT : ∀ z, T z = K z - t • z := fun z => by simp [T]
-  have hmem : y ∈ (LinearMap.range T)ᗮᗮ := by
+  have hmem : y ∈ (LinearMap.range (T : V →ₗ[ℂ] V))ᗮᗮ := by
     rw [Submodule.mem_orthogonal]
     intro v hv
     refine hy v (sub_eq_zero.1 (ext_inner_left ℂ fun w => ?_))

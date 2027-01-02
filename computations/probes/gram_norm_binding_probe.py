@@ -63,14 +63,14 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 del _sys, _Path, _bridge
 
 import argparse  # noqa: E402
-import math  # noqa: E402
+import math  # noqa: E402  # float64-ok: f64 log in sparse-matrix cross-check
 import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
-import scipy.sparse as sps  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: f64 sparse Hecke matrix path
+import scipy.sparse as sps  # noqa: E402  # float64-ok: f64 sparse Hecke matrix path
 import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
@@ -113,7 +113,7 @@ def _letters(word, dim, sigmas):
     out = []
     for c, d, g in word:
         sig = sigmas[g]
-        out.append(float(c) * sig + float(d) * eye)
+        out.append(float(c) * sig + float(d) * eye)  # float64-ok: f64 sparse matrix assembly
     return out
 
 
@@ -226,10 +226,10 @@ def _gram_and_trace(word, n, y, q=None):
         if dim == 0:
             continue
         fwd, rev = _word_products(word, dim, sigmas)
-        chi_sharp = float(np.einsum("ij,ji->", fwd, rev))
-        chi = float(np.trace(fwd))
-        chi_rev = float(np.trace(rev))
-        yl = float(y[tuple(lam)])
+        chi_sharp = float(np.einsum("ij,ji->", fwd, rev))  # float64-ok: numpy f64 trace scalar
+        chi = float(np.trace(fwd))  # float64-ok: numpy f64 trace scalar
+        chi_rev = float(np.trace(rev))  # float64-ok: numpy f64 trace scalar
+        yl = float(y[tuple(lam)])  # float64-ok: f64 weight for sparse-trace cross-check
         G += yl * chi_sharp
         T += yl * chi
         Trev += yl * chi_rev
@@ -294,7 +294,7 @@ def main() -> int:
         n = 3 * (Z + N)
         t0 = time.time()
         print(f"  {name}: n={n} …", flush=True)
-        y = y_lambda_at(n, q_val=float(Q0))
+        y = y_lambda_at(n, q_val=float(Q0))  # float64-ok: f64 y_lambda for f64 cross-check
         w_atom = atom_braid_word_3A(Z, N, include_inter=True)
         w_free = atom_braid_word_3A(Z, N, include_inter=False)
         Ga, Ta, Ta_rev, pl_a = _gram_and_trace(w_atom, n, y)
@@ -331,11 +331,11 @@ def main() -> int:
             q0m = _mp.mpf(str(_Q50))
             legs = {}
             for tag, qv in (("q0", q0m), ("qi", 1 / q0m)):
-                yq = y_lambda_at(n, q_val=float(qv))
+                yq = y_lambda_at(n, q_val=float(qv))  # float64-ok: f64 q-leg for reversal check
                 wa = atom_braid_word_3A(Z, N, include_inter=True, q=qv)
                 wf = atom_braid_word_3A(Z, N, include_inter=False, q=qv)
-                Gaq = _gram_and_trace(wa, n, yq, q=float(qv))[0]
-                Gfq = _gram_and_trace(wf, n, yq, q=float(qv))[0]
+                Gaq = _gram_and_trace(wa, n, yq, q=float(qv))[0]  # float64-ok: f64 q-leg Gram norm
+                Gfq = _gram_and_trace(wf, n, yq, q=float(qv))[0]  # float64-ok: f64 q-leg Gram norm
                 legs[tag] = (Gaq, Gfq)
             (Ga0, Gf0), (Gai, Gfi) = legs["q0"], legs["qi"]
             qbar = {
@@ -348,19 +348,19 @@ def main() -> int:
                                      if qbar["G_free_even"] != 0.0 else None)
         # cross-check the linear trace against the 50-dps transfer engine
         ta50, tf50, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
-        xa = abs(Ta - float(ta50)) / abs(float(ta50))
-        xf = abs(Tf - float(tf50)) / abs(float(tf50))
+        xa = abs(Ta - float(ta50)) / abs(float(ta50))  # float64-ok: f64 vs 50-dps cross-check
+        xf = abs(Tf - float(tf50)) / abs(float(tf50))  # float64-ok: f64 vs 50-dps cross-check
         max_xcheck = max(max_xcheck, xa, xf)
         # reversal invariance of the LINEAR trace (character symmetry)
-        rr = max(abs(Ta - Ta_rev) / max(abs(Ta), 1e-300),
-                 abs(Tf - Tf_rev) / max(abs(Tf), 1e-300))
+        rr = max(abs(Ta - Ta_rev) / max(abs(Ta), 1e-300),  # float64-ok: f64 reversal floor
+                 abs(Tf - Tf_rev) / max(abs(Tf), 1e-300))  # float64-ok: f64 reversal floor
         max_revres = max(max_revres, rr)
-        B_sym = float(alpha) * math.log(Tf / Ta)
-        B_gram = (0.5 * float(alpha) * math.log(Gf / Ga)
+        B_sym = float(alpha) * math.log(Tf / Ta)  # float64-ok: f64 diagnostic binding
+        B_gram = (0.5 * float(alpha) * math.log(Gf / Ga)  # float64-ok: f64 diagnostic binding
                   if (Gf > 0 and Ga > 0) else None)
         bame = ame.get((Z, Z + N), (None,))[0]
         if bame is not None:
-            bame = float(bame)
+            bame = float(bame)  # float64-ok: AME validation comparison scalar
         rows.append({
             "iso": name, "n": n,
             "G_atom": Ga, "G_free": Gf, "tr_atom": Ta, "tr_free": Tf,
@@ -443,7 +443,7 @@ def main() -> int:
             r_ex = (mp.log(Gf / Ga) / (2 * mp.log(Tf / Ta))
                     if (Gf > 0 and Ga > 0 and Ta != 0 and Tf != 0) else None)
             r_f64 = row["r_gram_sym"]
-            rel = (abs(float(r_ex) - r_f64) / abs(r_f64)
+            rel = (abs(float(r_ex) - r_f64) / abs(r_f64)  # float64-ok: exact-vs-f64 cross-check
                    if (r_ex is not None and r_f64) else None)
             print(f"| {name} | {n} | {r_f64:.10f} | {mp.nstr(r_ex, 12)} "
                   f"| {rel:.2e} | {mp.nstr(Ga, 12)} | {mp.nstr(Ta, 12)} |")

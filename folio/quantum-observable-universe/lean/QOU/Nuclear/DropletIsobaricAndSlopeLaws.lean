@@ -173,9 +173,9 @@ theorem droplet_alpha_step_denominator_grows
   have hA_diff : 0 < A_p - A_d := sub_pos.mpr hA_lt
   linarith
 
-/-- Zero-fit `Λ_FCC` `(111)` broken-bond droplet surface-to-volume ratio cleared identity:
-    `4 · q₀ · κ_SS = 9` (`κ_SS(q₀) = (9 / 4) q₀⁻¹` from `3 / 12 = 1 / 4` broken nearest-neighbour
-    bonds on `(111)` facets). -/
+/-- The droplet surface-to-volume ratio chosen by the model, cleared: `4 · q₀ · κ_SS = 9`. The value is a
+    choice (`QOU.Nuclear.DropletSkinRatioFree.skin_ratio_free`); the count of broken bonds on a `(111)`
+    facet, `3 / 12`, does not give it. -/
 def fccDropletRatioCleared4 {R : Type*} [CommRing R] (q_inv : R) : R :=
   9 * q_inv
 
@@ -356,7 +356,7 @@ theorem fcc_octahedral_alpha_slope_lowers_qalpha_preserving_he4
     1. Massless Maxwell `1/|r - r'|` Davies–Nix Yukawa-folded charge-density Coulomb energy
        (`a = λ̄_π / 2`, `ξ = a / R_c`);
     2. Myers–Świątecki–Danielewicz droplet surface-to-volume symmetry stiffening
-       `a_sym^eff(A) = a_sym^vol / (1 + κ_SS A^{-1/3})` with `(111)` broken-bond ratio
+       `a_sym^eff(A) = a_sym^vol / (1 + κ_SS A^{-1/3})` with the chosen ratio
        `4 q₀ κ_SS = 9` and `SU(2)` Wigner–Casimir `4 T(T + 1) = (N - Z)² + 2 |N - Z|`;
     3. Variational ground-state `Λ_FCC` prolate quadrupole relaxation
        `ΔB_def(Z, N) = (1/2) C_2(Z, A) [β_2^FCC(Z, N)]² ≥ 0`. -/

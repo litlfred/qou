@@ -43,5 +43,13 @@
   "constant_power": false
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
+ "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0",
+ "scriptFile": "computations/probes/racah_schulten_gordon/racah_sg_check.py",
+ "scriptHash": "655703a48a7e",
+ "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
+ "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T13:56:55.781092+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

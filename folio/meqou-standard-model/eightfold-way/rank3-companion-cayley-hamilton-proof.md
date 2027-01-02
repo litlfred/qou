@@ -1,0 +1,3 @@
+The companion matrix has ones on the superdiagonal and the row $(-a_0, -a_1, -a_2)$ at the bottom, so every claim is a finite computation with its nine entries.
+
+The trace is the bottom-right entry $-a_2$. Expanding the determinant along the first column gives $\det C = -a_0$, and the same expansion of $\lambda I_3 - C$ gives $\lambda^3 + a_2\lambda^2 + a_1\lambda + a_0$. Multiplying out $C^2$ and $C^3$ entry by entry and adding $a_2 C^2 + a_1 C + a_0 I_3$ gives the zero matrix, which is the Cayley--Hamilton law here; no general theorem is needed. Finally, $C(p_0, p_1, p_2) = (p_1, p_2, -a_0 p_0 - a_1 p_1 - a_2 p_2)$, so its last coordinate equals $p_3$ exactly when the recurrence holds. $\square$

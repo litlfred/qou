@@ -194,9 +194,11 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T18:57:10.060510+00:00",
+ "engine": "flint",
+ "computedAt": "2027-01-02T11:33:28.896120+00:00",
  "scriptFile": "klambda_rowcount_probe.py",
- "scriptHash": "33a99737149b",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "a9aebd24126b",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

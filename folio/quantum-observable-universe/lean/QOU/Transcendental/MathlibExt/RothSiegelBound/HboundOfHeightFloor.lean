@@ -16,7 +16,6 @@ namespace MvPolynomial
 
 variable {K : Type*} [Field K] [NumberField K] {m : ℕ}
 
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **`Γ_m`'s height clause, from a floor on the heights.**  Everything the clause needs, reduced
 to `C₀^{mq}·W^{2m²q} ≤ H₀` — a condition the selection's own floor parameter can be set to. -/
 theorem hbound_of_height_floor [DecidableEq (K →+* ℂ)]
@@ -26,7 +25,7 @@ theorem hbound_of_height_floor [DecidableEq (K →+* ℂ)]
             (fun i => idxWeight (rothDegrees H N) i ≤ μ)}
             × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
           ≤ Fintype.card {n // n ∈ idxBoxF (rothDegrees H N)})
-    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : c K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
+    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : houseReprConst K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
     {p q : ℕ} (hp : 1 ≤ p)
     (hmono : ∀ j k : Fin m, (j : ℕ) ≤ (k : ℕ) → H j ≤ H k)
     (hH2 : ∀ h, 2 ≤ H h)

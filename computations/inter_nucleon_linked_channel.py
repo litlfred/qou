@@ -235,7 +235,7 @@ def _run() -> int:
         block_sum = eval_at_q0(blocks["(2)"]) + eval_at_q0(blocks["(1,1)"])
         w.add_assertion(f"trM_block_sum_eq_full_{name}",
                         mp.nstr(block_sum, 55), mp.nstr(eval_at_q0(full), 55),
-                        tolerance=1e-50)
+                        tolerance="1e-50")
 
     # Cross-check pp vs nn: T(2,2) and T(2,-2) are mirror images. The Wenzl
     # Jones-Markov trace is NOT bar-symmetric (it carries the framing/writhe),
@@ -268,7 +268,7 @@ def _run() -> int:
     # unlink T(2,0): tr_M(1) in H_2 with q-Schur weights = w_(2)+w_(1,1) = 1.
     tr_pn = eval_at_q0(trM_T2k_symbolic(0)[0])
     w.add_assertion("trM_unlink_pn_eq_1", mp.nstr(tr_pn, 55), mp.nstr(mp.mpf(1), 55),
-                    tolerance=1e-50)
+                    tolerance="1e-50")
 
     # --- 3. Non-Brunnian check ---------------------------------------------------
     w.add_data("non_brunnian", {
@@ -289,7 +289,7 @@ def _run() -> int:
     w.add_data("trM_single_sigma1_at_q0", mp.nstr(tr_single_sigma1, 60))
     w.add_data("z_factor_at_q0", mp.nstr(z0, 60))
     w.add_assertion("markov_destab_single_sigma1_eq_z",
-                    mp.nstr(tr_single_sigma1, 50), mp.nstr(z0, 50), tolerance=1e-45)
+                    mp.nstr(tr_single_sigma1, 50), mp.nstr(z0, 50), tolerance="1e-45")
     # (b) sigma_1^2 (the Hopf) does NOT destabilize in one move
     tr_sigma1_sq = eval_at_q0(trM_T2k_symbolic(2)[0])
     destab_pred = z0 * tr_single_sigma1   # what one destab of the LAST sigma_1 would give

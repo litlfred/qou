@@ -1,6 +1,6 @@
 import MathlibExt.AlternatingClasses
 import MathlibExt.ManyUnits
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.Algebra.Module.Submodule.Pointwise
 import Mathlib.RingTheory.OrzechProperty
 
@@ -28,7 +28,7 @@ variable {R E : Type u} [CommRing R] [AddCommGroup E] [Module R E]
 
 theorem smul_span_singleton (g : LinearMap.GeneralLinearGroup R E) (v : E) :
     g • (R ∙ v) = R ∙ (g • v) := by
-  rw [Submodule.smul_span, Set.smul_set_singleton]
+  exact (Submodule.smul_span g {v}).trans (congrArg (span R) Set.smul_set_singleton)
 
 /-- As many vectors as the rank that span the module are a basis. -/
 theorem exists_basis_eq {ι : Type*} [Finite ι] (b : Basis ι R E) (v : ι → E) (hv : ⊤ ≤ span R (Set.range v)) :

@@ -142,14 +142,14 @@ end TwoByTwo
 
 section Vertex
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- The `(2,1)`-block image of the γγ vertex `σ₀σ₁⁻¹` under the Hoefsmit data. -/
-def vtx (q a b a' h : R) : Matrix (Fin 2) (Fin 2) R :=
+noncomputable def vtx (q a b a' h : R) : Matrix (Fin 2) (Fin 2) R :=
   stdImage (hoefsmitGen q a b a') h (vertex 0)
 
 theorem vtx_entries (q a b a' h : R) :
-    vtx q a b a' h = !![q * (a - h), q * b; -q⁻¹ * b, -q⁻¹ * (a' - h)] :=
+    vtx q a b a' h = !![q * (a - h), q * b; -Ring.inverse q * b, -Ring.inverse q * (a' - h)] :=
   stdImage_vertex_entries q a b a' h
 
 /-- The vertex power's image is the power of the vertex image. -/
@@ -164,7 +164,7 @@ theorem stdImage_vertexPow (S : ℕ → Matrix (Fin 2) (Fin 2) R) (h : R) (k : �
 
 /-- The Hoefsmit relations `a(1 − q⁴) = h`, `h = q − q⁻¹` force
 `a·q·(1 + q²) = −1` whenever `q² ≠ 1`. -/
-theorem hoefsmit_a_mul {q a h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem hoefsmit_a_mul {q a h : R} (hqinv : q * Ring.inverse q = 1) (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (hq1 : q ^ 2 ≠ 1) : a * q * (1 + q ^ 2) = -1 := by
   have h0 : (a * q * (1 + q ^ 2) + 1) * (1 - q ^ 2) = 0 := by
     linear_combination q * ha + q * hh - hqinv
@@ -173,7 +173,7 @@ theorem hoefsmit_a_mul {q a h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹
   linear_combination this
 
 /-- `tr V = −1 − h²`. -/
-theorem vtx_trace {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem vtx_trace {q a b a' h : R} (hqinv : q * Ring.inverse q = 1) (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hq1 : q ^ 2 ≠ 1) :
     (vtx q a b a' h).trace = -1 - h ^ 2 := by
   have hA := hoefsmit_a_mul hqinv hh ha hq1
@@ -182,7 +182,7 @@ theorem vtx_trace {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹
   linear_combination hA + h * hh + q ^ 3 * a * hqinv
 
 /-- `det V = 1`. -/
-theorem vtx_det {q a b a' h : R} (hqinv : q * q⁻¹ = 1)
+theorem vtx_det {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1) :
     (vtx q a b a' h).det = 1 := by
   have hsum : a + a' = h := by
@@ -192,7 +192,7 @@ theorem vtx_det {q a b a' h : R} (hqinv : q * q⁻¹ = 1)
   linear_combination (-(a - h) * (a' - h) + b ^ 2) * hqinv + h * hsum + hb
 
 /-- Cayley–Hamilton for the vertex: `V² = (−1 − h²)·V − 1`. -/
-theorem vtx_sq {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem vtx_sq {q a b a' h : R} (hqinv : q * Ring.inverse q = 1) (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) :
     vtx q a b a' h * vtx q a b a' h = (-1 - h ^ 2) • vtx q a b a' h - 1 := by
@@ -200,7 +200,8 @@ theorem vtx_sq {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
   exact sq_eq_of_det_one _ (vtx_det hqinv ha ha' hb)
 
 /-- `V^k = α_k V + β_k 1`. -/
-theorem vtx_pow_eq_lin {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem vtx_pow_eq_lin {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) (k : ℕ) :
     vtx q a b a' h ^ k =
@@ -210,7 +211,7 @@ theorem vtx_pow_eq_lin {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q
 
 /-- **The vertex cube is the `q`-deformed identity**:
 `V³ = (2h² + h⁴)·V + (1 + h²)·1`. -/
-theorem vtx_three {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem vtx_three {q a b a' h : R} (hqinv : q * Ring.inverse q = 1) (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) :
     vtx q a b a' h ^ 3 =
@@ -222,7 +223,8 @@ theorem vtx_three {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹
 
 /-- `V³ − 1 = h²·((2 + h²)·V + 1)`: the defect from the identity is exactly `h²`
 times a matrix whose `(0,1)` entry is `(2 + h²)·q·b`. -/
-theorem vtx_three_sub_one {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem vtx_three_sub_one {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) :
     vtx q a b a' h ^ 3 - 1 =
@@ -236,32 +238,37 @@ theorem vtx_three_sub_one {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q 
 
 /-- Closed-form traces of the first five vertex powers (`x = h²`): the probe's
 `χ_(2,1)` column is this Chebyshev recurrence. -/
-theorem trace_vtx_pow_one {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_one {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 1).trace = -1 - h ^ 2 := by
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_one]
   ring
 
-theorem trace_vtx_pow_two {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_two {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 2).trace = h ^ 4 + 2 * h ^ 2 - 1 := by
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_two]
   ring
 
-theorem trace_vtx_pow_three {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_three {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) : (vtx q a b a' h ^ 3).trace = 2 - 3 * h ^ 4 - h ^ 6 := by
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_three]
   ring
 
-theorem trace_vtx_pow_four {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_four {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) :
     (vtx q a b a' h ^ 4).trace = h ^ 8 + 4 * h ^ 6 + 2 * h ^ 4 - 4 * h ^ 2 - 1 := by
   rw [trace_pow_eq _ _ (vtx_sq hqinv hh ha ha' hb hq1), vtx_trace hqinv hh ha ha' hq1, lin_four]
   ring
 
-theorem trace_vtx_pow_five {q a b a' h : R} (hqinv : q * q⁻¹ = 1) (hh : h = q - q⁻¹)
+theorem trace_vtx_pow_five {q a b a' h : R} (hqinv : q * Ring.inverse q = 1)
+    (hh : h = q - Ring.inverse q)
     (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a) (hb : b ^ 2 = a * a' + 1)
     (hq1 : q ^ 2 ≠ 1) :
     (vtx q a b a' h ^ 5).trace =
@@ -295,14 +302,16 @@ theorem vtx_pow_isHermitian_iff {q a b a' h : ℝ} (hq : 0 < q) (hb : b ≠ 0)
     (hh : h = q - q⁻¹) (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a)
     (hbb : b ^ 2 = a * a' + 1) (hq1 : q ^ 2 ≠ 1) (k : ℕ) :
     (vtx q a b a' h ^ k).IsHermitian ↔ (lin (-1 - h ^ 2) k).1 = 0 := by
-  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have hqinv : q * Ring.inverse q = 1 := by
+    rw [Ring.inverse_eq_inv']; exact mul_inv_cancel₀ hq.ne'
+  have hh' : h = q - Ring.inverse q := by simpa [Ring.inverse_eq_inv'] using hh
   have hoff : (vtx q a b a' h) 0 1 - (vtx q a b a' h) 1 0 = b * (q + q⁻¹) := by
     rw [vtx_entries]
-    simp
+    simp [Ring.inverse_eq_inv']
     ring
   have hne : b * (q + q⁻¹) ≠ 0 := mul_ne_zero hb (by positivity)
   rw [isHermitian_iff_off, ← sub_eq_zero,
-    pow_off_diagonal _ _ (vtx_sq hqinv hh ha ha' hbb hq1), hoff]
+    pow_off_diagonal _ _ (vtx_sq hqinv hh' ha ha' hbb hq1), hoff]
   constructor
   · intro h0
     exact (mul_eq_zero.mp h0).resolve_right hne
@@ -315,11 +324,13 @@ theorem vtx_pow_isHermitian_iff_scalar {q a b a' h : ℝ} (hq : 0 < q) (hb : b �
     (hbb : b ^ 2 = a * a' + 1) (hq1 : q ^ 2 ≠ 1) (k : ℕ) :
     (vtx q a b a' h ^ k).IsHermitian ↔
       vtx q a b a' h ^ k = 1 ∨ vtx q a b a' h ^ k = -1 := by
-  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have hqinv : q * Ring.inverse q = 1 := by
+    rw [Ring.inverse_eq_inv']; exact mul_inv_cancel₀ hq.ne'
+  have hh' : h = q - Ring.inverse q := by simpa [Ring.inverse_eq_inv'] using hh
   rw [vtx_pow_isHermitian_iff hq hb hh ha ha' hbb hq1 k]
   constructor
   · intro h0
-    have hpow := vtx_pow_eq_lin hqinv hh ha ha' hbb hq1 k
+    have hpow := vtx_pow_eq_lin hqinv hh' ha ha' hbb hq1 k
     rw [h0, zero_smul, zero_add] at hpow
     have hdet : (vtx q a b a' h ^ k).det = 1 := by
       rw [Matrix.det_pow, vtx_det hqinv ha ha' hbb, one_pow]
@@ -343,13 +354,15 @@ theorem vtx_three_eq_one_iff {q a b a' h : ℝ} (hq : 0 < q) (hb : b ≠ 0)
     (hh : h = q - q⁻¹) (ha : a * (1 - q ^ 4) = h) (ha' : a' = -q ^ 4 * a)
     (hbb : b ^ 2 = a * a' + 1) (hq1 : q ^ 2 ≠ 1) :
     vtx q a b a' h ^ 3 = 1 ↔ h = 0 := by
-  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have hqinv : q * Ring.inverse q = 1 := by
+    rw [Ring.inverse_eq_inv']; exact mul_inv_cancel₀ hq.ne'
+  have hh' : h = q - Ring.inverse q := by simpa [Ring.inverse_eq_inv'] using hh
   constructor
   · intro h3
     have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 0 1) h3
-    simp only at this
-    rw [vtx_three hqinv hh ha ha' hbb hq1, vtx_entries] at this
-    simp [Matrix.add_apply, Matrix.smul_apply] at this
+    try simp only at this
+    rw [vtx_three hqinv hh' ha ha' hbb hq1, vtx_entries] at this
+    simp [Matrix.add_apply, Matrix.smul_apply, Ring.inverse_eq_inv'] at this
     -- this : 2 * h ^ 2 + h ^ 4 = 0 ∨ q = 0 ∨ b = 0
     have hpos : 0 < 2 + h ^ 2 := by positivity
     rcases this with h0 | h0 | h0
@@ -360,7 +373,7 @@ theorem vtx_three_eq_one_iff {q a b a' h : ℝ} (hq : 0 < q) (hb : b ≠ 0)
     · exact absurd h0 hq.ne'
     · exact absurd h0 hb
   · intro h0
-    rw [vtx_three hqinv hh ha ha' hbb hq1, h0]
+    rw [vtx_three hqinv hh' ha ha' hbb hq1, h0]
     simp
 
 /-- `α_k ≠ 0` for `k = 1..5` whenever `0 < h² ≤ 1/10` (`x = h²`): no vertex

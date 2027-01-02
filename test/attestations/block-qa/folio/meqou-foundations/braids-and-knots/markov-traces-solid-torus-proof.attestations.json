@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/markov-traces-solid-torus-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8c38aeb34b7e",
+          "ts": "2b86fc7a65ad",
+          "lean": "34c05e245f12",
+          "lean_statement": "be8efe2bcc21"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "493f6253d054f8ae679bab6a8f533879dffb5b0b",
+        "evidence": "An independent review agent compared the statement with geck_lambropoulou_theorem_4_3 and isMarkovTrace_iff and found it the same, and checked every step of the written proof by hand. Exact computation modulo a prime for n up to 3 confirms existence, uniqueness and the number of free values. The agent found no false step. It found an ambiguous sentence on the winding, a wrong sentence in the author note on injectivity, a short argument for the central elements, a clash of notation and points of credit; all were corrected. These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

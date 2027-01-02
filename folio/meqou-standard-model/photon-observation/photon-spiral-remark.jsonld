@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-photon-spiral",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-spiral",
+  "kind": "remark",
+  "title": "The spiral, tuning, and who acts",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-photon-channels-by-turns",
+    "papers/meqou-standard-model/blocks/prop-photon-sending-receiving",
+    "papers/meqou-standard-model/blocks/prop-electron-photon-reading",
+    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-geometry-and-mass/blocks/rem-facet-stellar-area-split-reading",
+    "papers/meqou-foundations/blocks/rem-wavefront-propagation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-photon-channels-by-turns",
+  "cites": [
+    "references/bonderson-shtengel-slingerland2008",
+    "references/huygens1690"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "receptor",
+    "q-spiral"
+  ],
+  "text": "photon-spiral-remark.md",
+  "provenance": "authored"
+}

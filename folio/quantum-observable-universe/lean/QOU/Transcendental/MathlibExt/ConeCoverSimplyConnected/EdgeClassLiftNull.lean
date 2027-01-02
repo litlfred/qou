@@ -44,6 +44,6 @@ theorem edgeClass_lift_null (q : Q) (z : (nerve (SingleObj A)) _⦋1⦌)
   have hv : vertexPoint v' = vertexPoint v := by
     rw [← k, ← k', pointOf_vert, pointOf_vert, ← toTop_map_pointOf, ← toTop_map_pointOf, ends]
   refine ⟨fg_congr (congrArg _ hv.symm), (congrArg (fun f => eqToHom _ ≫ f ≫ eqToHom _) main).trans ?_⟩
-  rw [eqToHom_trans, eqToHom_trans]
+  exact (congrArg (eqToHom _ ≫ ·) (eqToHom_trans _ _)).trans (eqToHom_trans _ _)
 
 end TopCat.coneCover

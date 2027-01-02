@@ -19,6 +19,6 @@ open TopCat
 variable {F K : SSet.{u}} {n m l : ℕ}
 
 theorem continuous_coord (i : Fin (m + 1)) : Continuous fun t : simplex.{u} m => t.down.1 i :=
-  (continuous_apply i).comp (continuous_subtype_val.comp continuous_uliftDown)
+  continuous_simplex_iff.mp continuous_id i
 
 end SSet

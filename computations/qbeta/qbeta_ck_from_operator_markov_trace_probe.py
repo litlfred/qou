@@ -210,7 +210,7 @@ def main() -> int:
         print(f"  u(q) = b * hbar^2 is QUADRATIC in (q - 1).")
     print(f"    u(q_0)        = {sp.N(u0_const, 25)}")
     print(f"    du/dt at q_0  = {sp.N(a1, 25)}")
-    print(f"    |a1| numeric  = {float(a1_numeric_mag):.3e}")
+    print(f"    |a1| numeric  = {mp.nstr(a1_numeric_mag, 4)}")
     print()
 
     if a1_effectively_zero:
@@ -229,7 +229,7 @@ def main() -> int:
                     "the matrix N=k reading is required",
             "has_independent_expected_value": False,
         })
-        builder.save()
+        builder.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
         return 0
 
     # Manual series reversion to express t in terms of (u - u0)
@@ -405,7 +405,7 @@ def main() -> int:
                 "qbeta_ck_local_taylor_around_u0_probe.py follow-up."),
     )
 
-    builder.save()
+    builder.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"  Witness: qbeta-ck-from-operator-markov-trace-probe.witness.json")
     return 0
 

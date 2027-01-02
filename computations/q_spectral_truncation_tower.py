@@ -269,8 +269,8 @@ def main() -> int:
     })
     builder.add_assertion(
         "q_integer_truncates_at_root_of_unity",
-        computed=float(sum(1 for t in tower if t["truncates_to_zero"])),
-        expected=float(len(tower)),
+        computed=sum(1 for t in tower if t["truncates_to_zero"]) * 1.0,
+        expected=len(tower) * 1.0,
         tolerance=0.0,
         source=("[κ]_q = 0 exactly at q = e^{iπ/κ} for every κ in 2..8 — "
                 "the WRT/Verlinde truncation that makes the q-Laplacian "
@@ -285,7 +285,13 @@ def main() -> int:
                 "the Fibonacci-anyon quantum dimension — the truncated "
                 "spectrum is exact ADE/Verlinde data."),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic evaluation of [k]_q at roots of unity q = exp(i*pi/kappa) "
+            "for kappa = 2..8; never evaluates a numerical q0"
+        ),
+    })
     print("\n  Witness: q-spectral-truncation-tower.witness.json")
     return 0
 

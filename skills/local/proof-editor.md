@@ -36,7 +36,7 @@ rule, this file wins. Read `content/` in the sci skill as `folio/`.
   **confinement-SDP** or **Q_β** branch of the canonical chain (Steps 9a, 9b,
   10, 11), include in the action plan a check that the matching `alg:` block
   under
-  [`appendix-mass-binding-algorithms/`](../../folio/quantum-observable-universe/appendix-mass-binding-algorithms/)
+  [`appendix-mass-binding-algorithms/`](../../folio/meqou-annexes/appendix-mass-binding-algorithms/)
   still cites the (possibly modified) proposition correctly. If the proof edit
   changes the proposition statement or its name, the algorithm block's `uses[]`
   and *Correctness conditions* section must update in the same PR.

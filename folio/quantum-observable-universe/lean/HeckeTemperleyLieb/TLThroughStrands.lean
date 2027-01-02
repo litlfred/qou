@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLRectBraided
 import HeckeTemperleyLieb.TLRectBridge
 import MathlibExt.CellChain
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Morphisms through few strands, and the cells of the Temperley–Lieb algebra
 
@@ -88,7 +91,9 @@ theorem end_eq (n : ℕ) (x : obj δ n ⟶ obj δ n) : ∃ c : K, x - c • 𝟙
       change x _ - x _ * (if TLDiagram.id 0 = TLDiagram.id 0 then 1 else 0) = 0
       rw [if_pos rfl, mul_one, sub_self]
     rw [this]; exact zero_mem _
-  · obtain ⟨t, rfl⟩ := toEnd_surjective δ n x
+  · obtain ⟨t, ht'⟩ := toEnd_surjective δ n (End.of x)
+    obtain rfl : (toEnd δ n t).asHom = x := congrArg End.asHom ht'
+    clear ht'
     have ht : t ∈ Algebra.adjoin K (Set.range (e K δ adjFin)) := mem_adjoin_e t
     induction ht using Algebra.adjoin_induction with
     | mem t h =>
@@ -96,20 +101,22 @@ theorem end_eq (n : ℕ) (x : obj δ n ⟶ obj δ n) : ∃ c : K, x - c • 𝟙
       refine ⟨0, ?_⟩
       rw [zero_smul, sub_zero, toEnd_e]
       exact Uh_mem_thr _ _ _
-    | algebraMap r => exact ⟨r, by rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]; erw [sub_self]; exact zero_mem _⟩
+    | algebraMap r => exact ⟨r, by
+        rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.one_asHom, sub_self]
+        exact zero_mem _⟩
     | add a b _ _ ha hb =>
       obtain ⟨c, hc⟩ := ha
       obtain ⟨d, hd⟩ := hb
       refine ⟨c + d, ?_⟩
       have := add_mem hc hd
-      rw [map_add, add_smul]
+      rw [map_add, End.add_asHom, add_smul]
       convert this using 1
       exact add_sub_add_comm _ _ _ _
     | mul a b _ _ ha hb =>
       obtain ⟨c, hc⟩ := ha
       obtain ⟨d, hd⟩ := hb
       refine ⟨c * d, ?_⟩
-      have h1 := add_mem (thr_comp_mem hd (toEnd δ n a)) (Submodule.smul_mem _ d hc)
+      have h1 := add_mem (thr_comp_mem hd (toEnd δ n a).asHom) (Submodule.smul_mem _ d hc)
       rw [toEnd_mul]
       convert h1 using 1
       rw [Preadditive.sub_comp, Linear.smul_comp, Category.id_comp, smul_sub, smul_smul, mul_comm d c]
@@ -137,49 +144,66 @@ theorem exists_pair (hδ : IsUnit δ) (n u : ℕ) : ∃ (a : obj δ n ⟶ obj δ
     · exact ⟨0, 0, Or.inr ⟨rfl, rfl, Or.inr fun x => hom_zero_of_odd (by omega) x⟩⟩
   · exact ⟨0, 0, Or.inr ⟨rfl, rfl, Or.inl (by omega)⟩⟩
 
+/-- The morphisms `n → n` through fewer than `u` strands, inside the endomorphism algebra. -/
+def thrEnd (u n : ℕ) : Submodule K (End (obj δ n)) where
+  carrier := {x | x.asHom ∈ thr u (obj δ n) (obj δ n)}
+  add_mem' hx hy := (thr u (obj δ n) (obj δ n)).add_mem hx hy
+  zero_mem' := (thr u (obj δ n) (obj δ n)).zero_mem
+  smul_mem' c _ hx := (thr u (obj δ n) (obj δ n)).smul_mem c hx
+
 /-- **The cells of the Temperley–Lieb algebra**, for given pairs of morphisms through `u` strands. -/
 def cellChainOf (n : ℕ) (a : ∀ u, obj δ n ⟶ obj δ u) (b : ∀ u, obj δ u ⟶ obj δ n)
     (hab : ∀ u, (u ≤ n ∧ b u ≫ a u = 𝟙 _) ∨ (a u = 0 ∧ b u = 0 ∧ (n < u ∨ ∀ x : obj δ n ⟶ obj δ u, x = 0))) :
     CellChain K (End (obj δ n)) n where
-  J u := thr u (obj δ n) (obj δ n)
-  e u := a u ≫ b u
-  mul_left _ x _ hy := thr_comp_mem hy x
-  mul_right _ x _ hy := comp_mem_thr x hy
+  J u := thrEnd u n
+  e u := End.of (a u ≫ b u)
+  mul_left _ x _ hy := thr_comp_mem hy x.asHom
+  mul_right _ x _ hy := comp_mem_thr x.asHom hy
   bot x hx := by
     have : thr 0 (obj δ n) (obj δ n) = ⊥ := by
       rw [thr, Submodule.span_eq_bot]
       rintro _ ⟨s, hs, _⟩
       exact absurd hs (Nat.not_lt_zero _)
-    exact (Submodule.mem_bot K).1 (this ▸ hx)
+    have hx' : x.asHom ∈ thr 0 (obj δ n) (obj δ n) := hx
+    rw [this, Submodule.mem_bot] at hx'
+    exact End.ext hx'
   one_mem := by
     have := mem_thr (Nat.lt_succ_self n) (𝟙 (obj δ n)) (𝟙 (obj δ n))
     rwa [Category.id_comp] at this
-  mono u := thr_mono (Nat.le_succ u) _ _
+  mono u := fun _ hx => thr_mono (Nat.le_succ u) _ _ hx
   e_mem u := mem_thr (Nat.lt_succ_self u) _ _
   idem u := by
-    change (a u ≫ b u) ≫ a u ≫ b u = _
+    refine End.ext ?_
+    change (a u ≫ b u) ≫ a u ≫ b u = a u ≫ b u
     rcases hab u with ⟨-, h⟩ | ⟨h, -, -⟩
     · rw [Category.assoc, ← Category.assoc (b u), h, Category.id_comp]
     · rw [h]; simp only [Limits.zero_comp]
   gen u := by
-    refine Submodule.span_le.2 ?_
-    rintro _ ⟨s, hs, f, g, rfl⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.1 hs with h | rfl
-    · exact Submodule.mem_sup_right (mem_thr h f g)
-    · rcases hab s with ⟨-, h⟩ | ⟨-, -, h | h⟩
-      · refine Submodule.mem_sup_left (Submodule.subset_span ⟨a s ≫ g, f ≫ b s, ?_⟩)
-        change f ≫ g = (f ≫ b s) ≫ (a s ≫ b s) ≫ a s ≫ g
-        simp only [Category.assoc]
-        rw [← Category.assoc (b s) (a s), h, Category.id_comp, ← Category.assoc (b s) (a s), h, Category.id_comp]
-      · refine Submodule.mem_sup_right ?_
-        have := mem_thr h (𝟙 (obj δ n)) (f ≫ g)
-        rwa [Category.id_comp] at this
-      · rw [h f, Limits.zero_comp]; exact zero_mem _
+    intro x hx
+    have key : thr (u + 1) (obj δ n) (obj δ n) ≤
+        (Submodule.span K {x | ∃ y z, x = y * End.of (a u ≫ b u) * z} ⊔ thrEnd u n).comap
+          ({ toFun := End.of, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
+            (obj δ n ⟶ obj δ n) →ₗ[K] End (obj δ n)) := by
+      refine Submodule.span_le.2 ?_
+      rintro _ ⟨s, hs, f, g, rfl⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hs with h | rfl
+      · exact Submodule.mem_sup_right (T := thrEnd u n) (mem_thr h f g)
+      · rcases hab s with ⟨-, h⟩ | ⟨-, -, h | h⟩
+        · refine Submodule.mem_sup_left
+            (Submodule.subset_span ⟨End.of (a s ≫ g), End.of (f ≫ b s), End.ext ?_⟩)
+          change f ≫ g = (f ≫ b s) ≫ (a s ≫ b s) ≫ a s ≫ g
+          simp only [Category.assoc]
+          rw [← Category.assoc (b s) (a s), h, Category.id_comp, ← Category.assoc (b s) (a s), h, Category.id_comp]
+        · refine Submodule.mem_sup_right (T := thrEnd s n) ?_
+          have := mem_thr h (𝟙 (obj δ n)) (f ≫ g)
+          rwa [Category.id_comp] at this
+        · rw [h f, Limits.zero_comp]; exact zero_mem _
+    exact key hx
   corner u x := by
-    obtain ⟨c, hc⟩ := end_eq u (b u ≫ x ≫ a u)
+    obtain ⟨c, hc⟩ := end_eq u (b u ≫ x.asHom ≫ a u)
     refine ⟨c, ?_⟩
     have := comp_mem_thr (a u) (thr_comp_mem hc (b u))
-    change (a u ≫ b u) ≫ x ≫ a u ≫ b u - _ ∈ _
+    change (a u ≫ b u) ≫ x.asHom ≫ a u ≫ b u - c • (a u ≫ b u) ∈ thr u (obj δ n) (obj δ n)
     simpa only [Preadditive.sub_comp, Preadditive.comp_sub, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.assoc]
       using this
 

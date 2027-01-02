@@ -39,7 +39,8 @@ theorem norm_tail_le {k : ℕ} (hk : k ≤ 1) {l : ℝ} (hl : 2 ≤ l) : ‖rayI
         have : l + v ≤ x := by simp only [x]; nlinarith
         linarith
   have i : IntegrableOn (fun v : ℝ => Real.exp (-l) * Real.exp (-v)) (Ioi 0) := by
-    simpa using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (Real.exp (-l))
+    exact (by simpa only [neg_one_mul] using (exp_neg_integrableOn_Ioi 0 one_pos).const_mul (Real.exp (-l)) :
+      Integrable (fun v : ℝ => Real.exp (-l) * Real.exp (-v)) (volume.restrict (Ioi 0)))
   refine (norm_integral_le_of_norm_le i ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall b))).trans ?_
   rw [integral_const_mul, integral_exp_neg_Ioi_zero, mul_one]
 

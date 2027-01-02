@@ -1,4 +1,5 @@
 {
+ "scriptFile": "state_sum_probe.py",
  "T|all": {
   "n": 2542,
   "mean_abs_pct": "3.917",

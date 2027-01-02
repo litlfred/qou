@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-07T13:33:47.038093+00:00",
-  "commitSha": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+  "computedAt": "2027-01-01T12:32:09.469623+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "I1_galois_pair_character_sum_verified_count",
@@ -39,8 +39,8 @@
   "durationMs": 0,
   "computation": "metallic-q-symbolic-galois-proofs",
   "scriptFile": "metallic_q_symbolic_galois_proofs.py",
-  "scriptHash": "400da1d26489",
-  "scriptCommitSha": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+  "scriptHash": "7b375dac2e2a",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -48,11 +48,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -61,7 +65,7 @@
     "reproduce": "python3 -u computations/metallic_q_symbolic_galois_proofs.py"
   },
   "description": "Symbolic verification of closed-form identities surfaced by the metallic-q probes.  Each verified identity is a candidate Lean theorem.  These are what we can PROVE from the probe findings.",
-  "computed_at": "2026-12-07T13:33:46.962670+00:00",
+  "computed_at": "2027-01-01T12:32:09.387480+00:00",
   "identities": {
     "I1_galois_pair_character_sum": {
       "statement": "χ^λ(σ_i) + χ^{λ'}(σ_i) = dim(λ) · (q − q⁻¹)",
@@ -846,5 +850,7 @@
     "(I.2) Metallic-q integer specialisation of (I.1)",
     "(I.5) Silver LP cost-coincidence as algebraic identity",
     "All three are sorry-free in Lean once the character formula is in place (via the AB_TABLE encoding)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure symbolic Galois/Pisot proofs for metallic integers; independent of substrate q_0."
 }

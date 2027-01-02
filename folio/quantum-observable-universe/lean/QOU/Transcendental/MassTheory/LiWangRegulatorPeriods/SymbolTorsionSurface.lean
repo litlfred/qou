@@ -67,7 +67,7 @@ theorem symbol_torsion_surface {M : Type*} [TopologicalSpace M] [ChartedSpace �
     have r : RepF P (evOn lT mT (complOf (S ∪ T))) x fun y => Units.mk0 (F y) (hF y (notS y)) :=
       ⟨X i, 1, fun h => (Ideal.IsPrime.ne_top inferInstance) ((Ideal.eq_top_iff_one _).2 h),
         by rw [hx, mkK, mkK, map_one, map_one, div_one], fun y => ⟨by simp [evOn], by
-          simp only [evOn, Pi.ringHom_apply, map_one, mul_one, Units.val_mk0]; exact (hev y).symm⟩⟩
+          simp only [evOn, map_one, Units.val_mk0]; exact (mul_one (F y)).trans (hev y).symm⟩⟩
     rw [RepF.unique (hon' T) hu r]; rfl
   refine ⟨S ∪ T, Finset.subset_union_left, f, g,
     val l0 0 lT f hl hl0 (fun y => by simp) hf, val m0 1 mT g hm hm0 (fun y => by simp) hg, hs⟩

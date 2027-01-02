@@ -6,6 +6,9 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.Data.Finite.Perm
 import QOU.BringsSurface.ColourTubeVelocity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Galois group of the colour tube cubic
 
@@ -200,11 +203,11 @@ theorem exists_roots [CharZero K] :
   have hs := SplittingField.splits (P K)
   have hm : ((P K).map (algebraMap (RatFunc K) (P K).SplittingField)).Monic := (cubic_monic _).map _
   have hcard : ((P K).map (algebraMap (RatFunc K) (P K).SplittingField)).roots.card = 3 := by
-    rw [← cubic_natDegree (RatFunc.X : RatFunc K)]
-    exact (natDegree_eq_card_roots hs).symm
+    rw [← cubic_natDegree (RatFunc.X : RatFunc K),
+      ← natDegree_map (algebraMap (RatFunc K) (P K).SplittingField)]
+    exact hs.natDegree_eq_card_roots.symm
   obtain ⟨a, b, c, habc⟩ := Multiset.card_eq_three.mp hcard
-  have hprod := eq_prod_roots_of_monic_of_splits_id hm
-    ((splits_id_iff_splits _).mpr hs)
+  have hprod := hs.eq_prod_roots_of_monic hm
   rw [habc] at hprod
   have hprod' : (P K).map (algebraMap (RatFunc K) (P K).SplittingField) =
       (X - C a) * (X - C b) * (X - C c) := by
@@ -219,7 +222,7 @@ theorem exists_roots [CharZero K] :
   rw [hmap] at hprod'
   exact ⟨a, b, c, isRoots_of_cubic_eq hprod'⟩
 
-instance splits_P (K : Type*) [CommRing K] [IsDomain K] : Fact ((P K).Splits (algebraMap (RatFunc K) (P K).SplittingField)) :=
+instance splits_P (K : Type*) [CommRing K] [IsDomain K] : Fact (((P K).map (algebraMap (RatFunc K) (P K).SplittingField)).Splits) :=
   ⟨SplittingField.splits _⟩
 
 /-- **The Galois group of the colour tube cubic over `K(z)` is the full symmetric group** of its

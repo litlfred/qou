@@ -1,32 +1,9 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Ring
+import MathlibContrib.QuantumAlgebra.QuantumGroups.CasimirSharpCutoff
 
 /-!
-# The sharp cutoff of the Casimir mode sum has no constant term
+# `QOU.Observations.CasimirSharpCutoff` (import shim)
 
-Docs: `docs/audits/2026-12-14-casimir-mode-count.md`. The plate modes give the divergent
-sum `Σ n³`. Cut off sharply at `N`, it is the polynomial `N²(N+1)²/4`, which vanishes to
-second order at `N = 0`: its constant term is `0`. So a sharp cutoff, including a cutoff at
-a surreal `ω`, does not produce `ζ(-3) = 1/120`; that value is the finite part for a smooth
-regulator. Over `ℕ`, no division.
+This module moved to `MathlibContrib.QuantumAlgebra.QuantumGroups.CasimirSharpCutoff` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Observations.CasimirSharpCutoff` lines keep working.
 -/
-
-namespace QOU.Observations.CasimirSharpCutoff
-
-open Finset
-
-/-- `4 Σ_{n ≤ N} n³ = N² (N+1)²`. -/
-theorem four_mul_sum_cubes (N : ℕ) :
-    4 * ∑ n ∈ range (N + 1), n ^ 3 = N ^ 2 * (N + 1) ^ 2 := by
-  induction N with
-  | zero => simp
-  | succ N ih =>
-    rw [sum_range_succ, mul_add, ih]
-    ring
-
-/-- The sharp-cutoff sum is divisible by `N²`: no constant or linear term. -/
-theorem sq_dvd_four_mul_sum_cubes (N : ℕ) :
-    N ^ 2 ∣ 4 * ∑ n ∈ range (N + 1), n ^ 3 :=
-  ⟨(N + 1) ^ 2, four_mul_sum_cubes N⟩
-
-end QOU.Observations.CasimirSharpCutoff

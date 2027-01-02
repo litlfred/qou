@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T17:12:28.123982+00:00",
-  "commitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:28:26.567507+00:00",
+  "commitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "assertions": [
     {
       "name": "Delta_S: parity decomposition A = A_e + h A_o, B = B_e + h B_o, all parts in F",
@@ -206,11 +206,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 34,
   "computation": "qbeta-bar-odd-qq-coefficient-leg",
   "scriptFile": "qbeta_bar_odd_qq_coefficient_leg_probe.py",
-  "scriptHash": "f2d523db45fb",
-  "scriptCommitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
+  "scriptHash": "a7bfc12db94f",
+  "scriptCommitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -218,15 +218,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

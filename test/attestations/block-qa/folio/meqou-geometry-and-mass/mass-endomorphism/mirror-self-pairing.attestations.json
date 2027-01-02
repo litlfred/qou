@@ -1,0 +1,80 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/mirror-self-pairing",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/mirror-self-pairing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d35f18c8188a",
+          "ts": "7bf297478dc7",
+          "lean": "d04f3bc022a5",
+          "lean_statement": "e553e8339a87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:49:44.794Z",
+        "reviewed_sha": "a1563fb2334d0015691764141ae9a80286a3530f",
+        "notes": "Independent cold review: selfPairing_mirror matches the .md hypotheses (cyclic, linear, tau(1)=1, tau(sigma1)=z, Markov at sigma1^-1), non-vacuous (Ocneanu trace built in sympy satisfies them); Steps 1-3 = units_conj, hrot, hmarkov; Step 4 = chi21_beta_mirror. sympy: tau(beta beta*) = z(z-h), not 1-h^2 at the four Jones z. Axioms propext/Quot.sound (chi21 adds Classical.choice). No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "d35f18c8188a",
+          "ts": "7bf297478dc7",
+          "lean": "d04f3bc022a5",
+          "lean_statement": "e553e8339a87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:13:04.671Z",
+        "reviewed_sha": "78313625257dcc1ff932268770a00e7de6131fb6",
+        "notes": "Re-review after the owner-requested Matrix-to-End refactor (card 17:58Z): [2,1] block = gen0/gen1 in BurauTwoBlockEnd (toMatrix' equals the narrative matrices), specialisation via burauEnd_natural plus lift a+bq -> a+bi, bridge twisted g = i^e(g) burauNeg g; heckeBraidThree_injective unchanged in meaning; chi21_beta_mirror via trace_beta_mirror. No sorry, axioms propext/Classical.choice/Quot.sound (selfPairing_mirror: propext/Quot.sound). Wording fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "d78012492611",
+          "ts": "22ce4ebdc6fa",
+          "lean": "9d11a01de47c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T15:10:38.000Z",
+        "reviewed_sha": "5d658f2747b5143d42ac75d87043c9262320d652",
+        "notes": "Cold re-review at 5d658f2747. Commit 5d658f2747 changes only the closing remark of the .md and the module docstring/Ref comment of MirrorSelfPairing.lean; statement, proof, .ts and theorem bodies unchanged. Statement matches selfPairing_mirror: trace (hcyc), R-linear (hsub, hsmul), tau 1 = 1, tau a = z, Markov at sigma_1^-1 = a - h (hmarkov), conclusion tau(a(b-h)(a-h)b) = z(z-h); [2,1] character via GaugeHeckeBraidThree.chi21_beta_mirror (authorNote). Proof steps 1-4 explain the conjugation, cyclic move and Markov step as in the Lean. New link: prop:chirality-self-pairing-values does collect the self-pairing under the inverse, mirror and reversal readings (for the trefoil and figure-eight braids), so the citing sentence is supported; non-blocking nit: it gives values for those braids, not for beta = sigma_1 sigma_2^-1 itself. Pass."
+      },
+      {
+        "field_hash": {
+          "md": "d78012492611",
+          "ts": "5a13c7cc1db4",
+          "lean": "acd51639d692",
+          "lean_statement": "c74cc0ba26d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-reviewer-d1778431",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
+        "evidence": "Under HeckeH3Rel h a b in an R-algebra over [CommRing R] and a cyclic R-linear trace τ with τ 1 = 1, τ a = z, and τ ((a - h • 1) * b) = z * τ (a - h • 1), QOU.BraidKnot.MirrorSelfPairing.selfPairing_mirror_complete proves τ(ββ*) = z(z - h) and the [2, 1]-block character -1 - h^2 = 2 - [3]_q both abstractly (chi21_selfPairing_mirror) and concretely on BurauTwoBlockEnd.gen0 q qi, gen1 q qi for q * qi = 1 (verifying HeckeH3Rel, diagonal-sum trace -1 - (q - qi)^2, and -1 - (q - qi)^2 = 2 - (q^2 + 1 + qi^2)). mirror-self-pairing-proof.md matches units_conj, cyclic rotation, Markov reduction, and the 2×2 Burau trace directly.",
+        "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      }
+    ]
+  }
+}

@@ -34,6 +34,9 @@ Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `q0Anchor 
 Zero fake retirements (`N28` and `F26` remain honestly OPEN).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import os
@@ -80,12 +83,12 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "codata2022_alpha_em_inv_0_unc": "0.000000021",
     "pdg2024_M_Z_GeV": "91.1880",
     "pdg2024_alpha_em_inv_MZ": "127.951",
-    "pdg2024_sin2_theta_W_MZ": "0.23122",
+    "pdg2024_sin2_theta_W_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_alpha_s_MZ": "0.1180",
     "planck2018_Omega_K_95CL_abs_bound": "0.004",
     "citations": [
         "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): m_p = 1.67262192595(52)e-27 kg, M_Pl = 2.176434(24)e-8 kg, alpha_EM^-1(0) = 137.035999177(21)",
-        "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880(20) GeV, alpha_EM^-1(M_Z) = 127.951(9), sin^2 theta_W(M_Z) MS-bar = 0.23122(4), alpha_s(M_Z) = 0.1180(9)",
+        "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880(20) GeV, alpha_EM^-1(M_Z) = 127.951(9), sin^2 theta_W(M_Z) MS-bar = 0.23129(4), alpha_s(M_Z) = 0.1180(9)",
         "Planck 2018 (Aghanim et al., Astron. Astrophys. 641 (2020) A6): |Omega_K| < 0.004 (95% CL, TT,TE,EE+lowE+lensing+BAO)",
         "Fefferman (1976), Monge-Ampere equations, the Bergman kernel, and geometry of pseudoconvex domains, Ann. Math. 103 (1976) 395-416",
         "Belavin, Polyakov, Schwartz, Tyupkin (1975), Pseudoparticle solutions of the Yang-Mills equations, Phys. Lett. B 59 (1975) 85-87",

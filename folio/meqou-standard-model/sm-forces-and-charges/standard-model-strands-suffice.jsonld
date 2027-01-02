@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-standard-model-strands-suffice",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:standard-model-strands-suffice",
+  "kind": "remark",
+  "title": "The strands can account for every dualisable object",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-independent-strands"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "tags": [
+    "axioms",
+    "existence",
+    "sector"
+  ],
+  "leanRef": "qou:QOU.StandardModel.exists_bound_model",
+  "text": "standard-model-strands-suffice.md",
+  "provenance": "authored"
+}

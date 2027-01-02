@@ -29,6 +29,6 @@ structure IsDisc (G : ℂ → M) : Prop where
 
 lemma IsDisc.mdiff {G : ℂ → M} (hG : IsDisc I G) {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) 1) :
     MDifferentiableAt 𝓘(ℝ, ℂ) I G w :=
-  (hG.smooth.contMDiffAt (Metric.isOpen_ball.mem_nhds hw)).mdifferentiableAt le_rfl
+  (hG.smooth.contMDiffAt (Metric.isOpen_ball.mem_nhds hw)).mdifferentiableAt one_ne_zero
 
 end MathlibExt.KhesinClosed

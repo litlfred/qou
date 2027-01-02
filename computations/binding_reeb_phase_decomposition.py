@@ -32,10 +32,16 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import json
-import math
 from pathlib import Path
 
-from mpmath import mpf, fabs, acos, acosh
+from mpmath import mp, mpf, fabs, acos, acosh
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -47,7 +53,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 def dim_sn(lam):
     """f^λ = dim(S^λ) via the hook-length formula."""
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -161,10 +167,10 @@ def main():
               f"(growth: free {grow_free} → atom {grow_atom}; "
               f"{flipped} rot→growth flips)")
         print(f"  Σ|Δθ| over shared-rotation reps = "
-              f"{float(sum_phase_shift):.4f} rad")
-        print(f"  growth-channel mass: free {float(growth_mass_free):.3f} → "
-              f"atom {float(growth_mass_atom):.3f} "
-              f"(×{float(growth_mass_atom/growth_mass_free):.3f})"
+              f"{mp.nstr(sum_phase_shift, 5)} rad")
+        print(f"  growth-channel mass: free {mp.nstr(growth_mass_free, 4)} → "
+              f"atom {mp.nstr(growth_mass_atom, 4)} "
+              f"(×{mp.nstr(growth_mass_atom/growth_mass_free, 4)})"
               if growth_mass_free != 0 else "  (no growth channel free)")
 
     print("\nDIAGNOSTIC read: the binding's extensive part should live in the")
@@ -197,7 +203,10 @@ def main():
         tolerance=0,
         source="rotation/growth decomposition computed for D, T, ³He, ⁴He",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads proton-anchored Hoefsmit character caches for D/T/3He/4He Reeb phase decomposition",
+    })
 
 
 if __name__ == "__main__":

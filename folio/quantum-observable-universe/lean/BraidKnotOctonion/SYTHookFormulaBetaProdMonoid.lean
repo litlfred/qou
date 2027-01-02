@@ -49,7 +49,7 @@ def prodHooksF (f : ℕ → M) (l : List ℕ) : M :=
 
 /-- Row `i` of `prodHooksF` is the per-row `rowHookProdF`.  Same leg simplification as the `ℕ`
 version — `colLen_eq_succ_add_cnt_drop` is about indices and is reused verbatim. -/
-theorem prodHooksF_row_eq_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem prodHooksF_row_eq_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (i : ℕ) (hi : i < l.length) :
     ((List.range (l.getD i 0)).map
         (fun j => f ((l.getD i 0 - j) + (colLen l j - i) - 1))).prod
@@ -64,7 +64,7 @@ theorem prodHooksF_row_eq_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : List
   congr 1
   omega
 
-theorem prodHooksF_eq_prod_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem prodHooksF_eq_prod_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF f l
       = ((List.range l.length).map
           (fun i => rowHookProdF f (l.getD i 0) (l.drop (i + 1)))).prod := by
@@ -80,7 +80,7 @@ theorem prodHooksF_eq_prod_rowHookProdF (f : ℕ → M) (l : List ℕ) (hl : Lis
 `prodHooksF f l · ∏_i betaGapProdF f (l[i]) (l.drop (i+1)) = ∏_i descFactF f (l[i] + |drop|)`.
 
 At `f = id` over `(ℕ, ×)` this is `SYTBeta.prodHooks_mul_betaGapProd`. -/
-theorem prodHooksF_mul_betaGapProdF (f : ℕ → M) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem prodHooksF_mul_betaGapProdF (f : ℕ → M) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF f l *
         ((List.range l.length).map
           (fun i => betaGapProdF f (l.getD i 0) (l.drop (i + 1)))).prod
@@ -104,7 +104,7 @@ theorem prodHooksF_id (l : List ℕ) : prodHooksF (M := ℕ) id l = prodHooks l 
 
 No separate proof: the assembly, like the per-row step, never touched the values. -/
 theorem prodHooksF_one_sub_pow {R : Type*} [CommRing R] (Q : R) (l : List ℕ)
-    (hl : List.Sorted (· ≥ ·) l) :
+    (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF (fun n => 1 - Q ^ n) l *
         ((List.range l.length).map
           (fun i => betaGapProdF (fun n => 1 - Q ^ n) (l.getD i 0) (l.drop (i + 1)))).prod

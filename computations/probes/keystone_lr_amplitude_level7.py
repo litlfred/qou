@@ -38,6 +38,7 @@ number-crunchable.  No fit; nothing wired; L2 unchanged (2/7).
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -109,7 +110,9 @@ def run():
             d_poly = value_poly_at(name, t)       # explicit polynomial route (#4550 targets)
             err = abs(d_char - d_poly)
             max_char_vs_poly_err = max(max_char_vs_poly_err, err)
-            row["targets"][f"k={k} (t={float(t):+.6f})"] = {
+            d_t = Decimal(mp.nstr(t, 18)).quantize(Decimal("0.000001"))
+            s_t = f"+{d_t}" if d_t >= 0 else f"{d_t}"
+            row["targets"][f"k={k} (t={s_t})"] = {
                 "d_char_sin_ratio": mp.nstr(d_char, 30),
                 "d_poly_target": mp.nstr(d_poly, 30),
                 "abs_err": mp.nstr(err, 30),
@@ -167,18 +170,18 @@ def report(res):
     print("| λ | " + " | ".join(f"k={k}" for k in range(1, N)) + " |")
     print("|---" + "|--:" * (N - 1) + "|")
     for row in res["target_rows"]:
-        cells = [f"{float(mpf(v['d_poly_target'])):.4f}" for v in row["targets"].values()]
+        cells = [str(Decimal(mp.nstr(mpf(v["d_poly_target"]), 12)).quantize(Decimal("0.0001"))) for v in row["targets"].values()]
         print(f"| {row['lambda']} | " + " | ".join(cells) + " |")
     print(f"\n- amplitude character `sin(αmπ/7)/sin(mπ/7)` vs value-map polynomial: "
-          f"max |err| = {float(mpf(res['max_char_vs_poly_err'])):.2e}. Match: "
+          f"max |err| = {mp.nstr(mpf(res['max_char_vs_poly_err']), 3)}. Match: "
           f"**{res['char_route_matches_value_poly_targets']}**.\n")
     print("## (ii) the #4365 amplitude identity A_m(α)²·D²(ζ^m)=4·[α]² at N=7\n")
     print(f"- checked {res['amplitude_identity_checks']} (flat connection m, mark α) pairs; "
-          f"max |err| = {float(mpf(res['max_amplitude_identity_err'])):.2e}. Holds: "
+          f"max |err| = {mp.nstr(mpf(res['max_amplitude_identity_err']), 3)}. Holds: "
           f"**{res['amplitude_identity_holds_at_level7']}**.\n")
     print("## (iii) level-5 exact anchor (sanity vs #4365)\n")
-    print(f"- sin²(π/5) vs (10−2√5)/16: err {float(mpf(res['level5_anchor_first_err'])):.2e}; "
-          f"sin²(2π/5) vs (10+2√5)/16: err {float(mpf(res['level5_anchor_second_err'])):.2e}. "
+    print(f"- sin²(π/5) vs (10−2√5)/16: err {mp.nstr(mpf(res['level5_anchor_first_err']), 3)}; "
+          f"sin²(2π/5) vs (10+2√5)/16: err {mp.nstr(mpf(res['level5_anchor_second_err']), 3)}. "
           f"OK: **{res['level5_exact_anchor_ok']}**.\n")
     print("## Verdict (honest scope-(a))\n")
     print("- The level-7 amplitude computation PASSES: the LR amplitude character reproduces the")
@@ -253,7 +256,10 @@ def main(argv=None):
         source="sin^2(pi/5)=(10-2sqrt5)/16 and sin^2(2pi/5)=(10+2sqrt5)/16 to 40 dps -- reproduces "
                "KeystoneLRAmplitudeReal.sin_sq_pi_div_five / sin_sq_two_pi_div_five (#4365).",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact level-7 cyclotomic Lawrence-Rozansky sin(m*k*pi/7)/sin(k*pi/7) character identity; never reads q0",
+    })
     print(f"\nwitness → {out.name}")
     return 0
 

@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/coloured-jones-twist-knots",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/coloured-jones-twist-knots"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ab1610e9fc7",
+          "ts": "2aa245ecfb23",
+          "lean": "2438549974c6",
+          "lean_statement": "123a69da48af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7fd47b1723df65baf2a8deebc41110c72cd6fbed",
+        "notes": "Read against value_twistCode, normValue_twistKnot, clasp_sum, rogers_transform, vandermonde, normValue_eq_masbaum, innerS_eq_twistCoeff, cj_twistKnot, eval_cj_twistKnot: same steps, same hypotheses, same statement."
+      },
+      {
+        "field_hash": {
+          "md": "c6a1beb7cf34",
+          "ts": "2aa245ecfb23",
+          "lean": "2438549974c6",
+          "lean_statement": "123a69da48af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot: Masbaum-Habiro cyclotomic expansion J_{K_p}(N) = [N] sum_{i=0}^{N-1} f_{p,i}(q) prod_{j=1}^i {N+j}{N-j} with Bailey recursion C_{k+1,i}(x) over any commutative ring with invertible q.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
+      }
+    ]
+  }
+}

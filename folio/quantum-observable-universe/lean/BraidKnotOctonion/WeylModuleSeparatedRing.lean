@@ -116,7 +116,8 @@ theorem mem_of_sorted (h : QIntUnits (R := R) q (m + 1)) (I : Ideal R)
         have hlt := colSum_lt T S a hS' (lt_of_le_of_ne hca hne)
         have := colSum_le S
         rw [ih _ (by omega) S (Nat.sub_add_cancel this), mul_zero]
-      · rw [Pi.single_eq_of_ne hST, mul_zero, map_zero, zero_mul]
+      · refine (congrArg (fun y : R => Ideal.Quotient.mk I (_ * y) * _) (Pi.single_eq_of_ne hST _)).trans ?_
+        rw [mul_zero, map_zero, zero_mul]
     · rw [map_zero, zero_mul]
   · simp
 

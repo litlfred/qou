@@ -1,0 +1,539 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T22:49:27.390374+00:00",
+  "commitSha": "80f17b301ae43d74749887211c40443d059cf2e1",
+  "assertions": [
+    {
+      "name": "sympy_all_lean_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_rel_diff_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=5.70009897804e-107"
+    },
+    {
+      "name": "arb_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rad=1.58745591015e-107"
+    },
+    {
+      "name": "kerr_spin_slowdown_gt_6p5x_and_schw_gt_12x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "thin=6.58846x, schw=12.0681x"
+    },
+    {
+      "name": "pop3_100Msun_falls_short_of_UHZ1_by_gt_100x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "shortfall=468.990x"
+    },
+    {
+      "name": "model2_insitu_matches_jwst_z5_to_z7_band_and_drops_below_z4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "n(z=5)=0.00013479, n(z=2)=7.9305e-6"
+    },
+    {
+      "name": "hawking_cutoff_at_1e80_1e83yr_yields_1e4_1e5_Msun_heavy_seeds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "M(1e80)=24280.9, M(1e83)=2.42809e+5"
+    },
+    {
+      "name": "trans_aeon_f_aeon_3orders_below_strict_Planck_CMB",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "f(1e4)=3.0024e-11, f(1e5)=3.0024e-10"
+    },
+    {
+      "name": "trans_aeon_strictly_dominates_insitu_at_z12_and_z15",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "z15_ratio=8098.1x"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 60,
+  "computation": "qou-seed-mass-distribution-and-lrd-density",
+  "scriptFile": "qou_seed_mass_distribution_and_lrd_density_probe.py",
+  "scriptHash": "68ff6f975971",
+  "scriptCommitSha": "80f17b301ae43d74749887211c40443d059cf2e1",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_seed_mass_distribution_and_lrd_density_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_seed_mass_distribution_and_lrd_density_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified QOU Black-Hole Seed Mass Distribution dn_seed/d ln M and High-z Little Red Dot Comoving Number Density n_LRD(z) across z = 2 -> 20, comparing Pop-III light seeds, in-situ atomic-cooling/dense-cocoon halos, and QOU trans-aeon surviving BH seeds (F26 normalization explicitly open; zero fitted parameters; zero quadrature).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "f26_open_honesty_statement": "F26 (the microphysical aeon-transition amplitude / bounce normalization) remains explicitly OPEN. QOU therefore derives the exact Hawking cubic lower mass cutoff M_surv(tau_aeon), exact Salpeter translation law, exact cocoon turn-off z_off ~ 4, and exact Planck CMB accretion mass-fraction bracket f_aeon = Omega_aeon/Omega_DM ~ 3e-11 - 3e-10 (3-7 orders below Planck/FIRAS limits), without claiming a first-principles derivation of the overall trans-aeon normalization f_aeon.",
+    "upstream_provenance": {
+      "jwst_lrd_q_throat_path": "computations/cosmology/jwst-lrd-q-throat.witness.json",
+      "jwst_lrd_q_throat_sha256": "9c7682b6996cf0c3a99e937eb7d0992a2184d7bfa63d4e892f37cba2583fefeb"
+    },
+    "sympy_stage_t2_certification": {
+      "salpeter_ratio_defect": "0",
+      "log_bin_invariance_defect": "0",
+      "hawking_cubic_factor_defect": "0",
+      "total_defects": "0"
+    },
+    "part1_model1_pop3_eddington_and_kerr_bottleneck": {
+      "t_Edd_Myr_85dps": "450.4904122304202073370372750780644764936911845626281709557449838010557500479063273868",
+      "salpeter_spin_ladder": [
+        {
+          "spin_arm": "Schwarzschild_a0",
+          "epsilon_rad_20dps": "0.057190958417936634132",
+          "t_Salp_Myr_85dps": "27.32682579105979404598136303284438067141231281449858782302467625753209612231296311007"
+        },
+        {
+          "spin_arm": "ThinDisk_0p10",
+          "epsilon_rad_20dps": "0.10000000000000000000",
+          "t_Salp_Myr_85dps": "50.05449024782446748189303056422938627707679828473646343952722042233952778310070304297"
+        },
+        {
+          "spin_arm": "Thorne_a0p998",
+          "epsilon_rad_20dps": "0.32099400000000000000",
+          "t_Salp_Myr_85dps": "212.9653042587127419108887742912554948963866417932923525090623725419747239801675444005"
+        },
+        {
+          "spin_arm": "ExtremalKerr_a1",
+          "epsilon_rad_20dps": "0.42264973081037423549",
+          "t_Salp_Myr_85dps": "329.7818700753155491998905178267780300741692445574285915747648177472586190877373032801"
+        }
+      ],
+      "kerr_slowdown_over_thin0p10_20dps": "6.5884572681198956417",
+      "kerr_slowdown_over_schw_20dps": "12.068063543011516645",
+      "pop3_100Msun_from_z25_benchmarks": [
+        {
+          "object": "GN-z11",
+          "z": "10.60",
+          "cosmic_age_Myr_12dps": "436.117607899",
+          "dt_from_z25_Myr_12dps": "306.123912293",
+          "M_BH_obs_Msun": "1.6e6",
+          "PopIII_100Msun_Mmax_eps0p10_Msun_12dps": "45296.4249220",
+          "PopIII_100Msun_Mmax_Kerr_Msun_12dps": "253.010752012",
+          "shortfall_factor_eps0p10_12dps": "35.3228759832",
+          "shortfall_factor_Kerr_12dps": "6323.84192085",
+          "min_seed_mass_Msun_at_z25_eps0p10_12dps": "3532.28759832",
+          "ref": "Maiolino et al. (2024), Nature 627, 59 (arXiv:2305.12492)"
+        },
+        {
+          "object": "UHZ1",
+          "z": "10.07",
+          "cosmic_age_Myr_12dps": "467.793327713",
+          "dt_from_z25_Myr_12dps": "337.799632107",
+          "M_BH_obs_Msun": "4.0e7",
+          "PopIII_100Msun_Mmax_eps0p10_Msun_12dps": "85289.6277727",
+          "PopIII_100Msun_Mmax_Kerr_Msun_12dps": "278.517948689",
+          "shortfall_factor_eps0p10_12dps": "468.990204842",
+          "shortfall_factor_Kerr_12dps": "143617.315108",
+          "min_seed_mass_Msun_at_z25_eps0p10_12dps": "46899.0204842",
+          "ref": "Bogdan et al. (2024), Nat. Astron. 8, 126 (arXiv:2305.15458); Natarajan et al. (2024), ApJL 960, L1"
+        },
+        {
+          "object": "GHZ9",
+          "z": "10.145",
+          "cosmic_age_Myr_12dps": "463.081750107",
+          "dt_from_z25_Myr_12dps": "333.088054501",
+          "M_BH_obs_Msun": "8.0e7",
+          "PopIII_100Msun_Mmax_eps0p10_Msun_12dps": "77627.6656816",
+          "PopIII_100Msun_Mmax_Kerr_Msun_12dps": "274.567066480",
+          "shortfall_factor_eps0p10_12dps": "1030.56042324",
+          "shortfall_factor_Kerr_12dps": "291367.792306",
+          "min_seed_mass_Msun_at_z25_eps0p10_12dps": "103056.042324",
+          "ref": "Kovacs et al. (2024), ApJL 965, L21 (arXiv:2403.14745)"
+        }
+      ]
+    },
+    "part2_model2_and_model3_redshift_evolution_z2_to_z20": {
+      "cosmology_rho_crit_0_Msun_Mpc3_20dps": "125924817582.15282600",
+      "cosmology_rho_m0_Msun_Mpc3_20dps": "39704094983.652786038",
+      "cosmology_rho_dm0_Msun_Mpc3_20dps": "33307114250.479422477",
+      "cosmology_t0_Gyr_20dps": "13.800724695098769294",
+      "cocoon_turnoff_z_off": "4.0",
+      "crossover_z_bracket_insitu_to_trans_aeon": "z in (8, 10)",
+      "z_grid_table": [
+        {
+          "z": "2",
+          "cosmic_age_Myr_12dps": "3273.80026707",
+          "D_z_12dps": "0.417057059922",
+          "M_atom_Msun_12dps": "182574185.835",
+          "nu_host_10p5_12dps": "0.992451151789",
+          "Sigma_gas_over_Sigma_crit_12dps": "0.360000000000",
+          "f_cocoon_12dps": "0.0165187091186",
+          "n_halo_host_Mpc_inv3_12dps": "0.0480091181663",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "7.93048658032e-6",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "7.15546737609e-5",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "1.65187091186e-7",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "3",
+          "cosmic_age_Myr_12dps": "2142.27519409",
+          "D_z_12dps": "0.315338178813",
+          "M_atom_Msun_12dps": "118585412.256",
+          "nu_host_10p5_12dps": "1.31258689017",
+          "Sigma_gas_over_Sigma_crit_12dps": "0.640000000000",
+          "f_cocoon_12dps": "0.143668573157",
+          "n_halo_host_Mpc_inv3_12dps": "0.0399705791431",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "5.74251607375e-5",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000123548755149",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "1.43668573157e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "4",
+          "cosmic_age_Myr_12dps": "1537.04544350",
+          "D_z_12dps": "0.253016657786",
+          "M_atom_Msun_12dps": "84852813.7424",
+          "nu_host_10p5_12dps": "1.63589529284",
+          "Sigma_gas_over_Sigma_crit_12dps": "1.00000000000",
+          "f_cocoon_12dps": "0.500000000000",
+          "n_halo_host_Mpc_inv3_12dps": "0.0278210945506",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "0.000139105472753",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000180823999542",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "5.00000000000e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "5",
+          "cosmic_age_Myr_12dps": "1170.68308113",
+          "D_z_12dps": "0.211125091516",
+          "M_atom_Msun_12dps": "64549722.4368",
+          "nu_host_10p5_12dps": "1.96049061013",
+          "Sigma_gas_over_Sigma_crit_12dps": "1.44000000000",
+          "f_cocoon_12dps": "0.811314238294",
+          "n_halo_host_Mpc_inv3_12dps": "0.0166133906366",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "0.000134786803698",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000236804556514",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "8.11314238294e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "6",
+          "cosmic_age_Myr_12dps": "929.580472023",
+          "D_z_12dps": "0.181086127709",
+          "M_atom_Msun_12dps": "51224083.2572",
+          "nu_host_10p5_12dps": "2.28570108996",
+          "Sigma_gas_over_Sigma_crit_12dps": "1.96000000000",
+          "f_cocoon_12dps": "0.936539729338",
+          "n_halo_host_Mpc_inv3_12dps": "0.00864415714263",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "8.09559659071e-5",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000285982497001",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.36539729338e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "7",
+          "cosmic_age_Myr_12dps": "761.114069788",
+          "D_z_12dps": "0.158510337080",
+          "M_atom_Msun_12dps": "41926274.5781",
+          "nu_host_10p5_12dps": "2.61124143136",
+          "Sigma_gas_over_Sigma_crit_12dps": "2.56000000000",
+          "f_cocoon_12dps": "0.977246702133",
+          "n_halo_host_Mpc_inv3_12dps": "0.00395754395114",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "3.86749677480e-5",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000324451741333",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.77246702133e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "8",
+          "cosmic_age_Myr_12dps": "637.987411850",
+          "D_z_12dps": "0.140930335753",
+          "M_atom_Msun_12dps": "35136418.4463",
+          "nu_host_10p5_12dps": "2.93697419559",
+          "Sigma_gas_over_Sigma_crit_12dps": "3.24000000000",
+          "f_cocoon_12dps": "0.991007162362",
+          "n_halo_host_Mpc_inv3_12dps": "0.00160465350349",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "1.59022311507e-5",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000350051119206",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.91007162362e-6",
+          "trans_aeon_dominates_insitu": "0"
+        },
+        {
+          "z": "10",
+          "cosmic_age_Myr_12dps": "472.263306117",
+          "D_z_12dps": "0.115334838570",
+          "M_atom_Msun_12dps": "26003525.1612",
+          "nu_host_10p5_12dps": "3.58875743541",
+          "Sigma_gas_over_Sigma_crit_12dps": "4.84000000000",
+          "f_cocoon_12dps": "0.998181020263",
+          "n_halo_host_Mpc_inv3_12dps": "0.000186272518882",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "1.85933692944e-6",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000361735958003",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.98181020263e-6",
+          "trans_aeon_dominates_insitu": "1"
+        },
+        {
+          "z": "12",
+          "cosmic_age_Myr_12dps": "367.624720781",
+          "D_z_12dps": "0.0976024178309",
+          "M_atom_Msun_12dps": "20239800.4455",
+          "nu_host_10p5_12dps": "4.24076338148",
+          "Sigma_gas_over_Sigma_crit_12dps": "6.76000000000",
+          "f_cocoon_12dps": "0.999521364069",
+          "n_halo_host_Mpc_inv3_12dps": "1.38202656425e-5",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "1.38136507668e-7",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000329993127420",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.99521364069e-6",
+          "trans_aeon_dominates_insitu": "1"
+        },
+        {
+          "z": "15",
+          "cosmic_age_Myr_12dps": "269.260664720",
+          "D_z_12dps": "0.0793085683854",
+          "M_atom_Msun_12dps": "14823176.5320",
+          "nu_host_10p5_12dps": "5.21896647371",
+          "Sigma_gas_over_Sigma_crit_12dps": "10.2400000000",
+          "f_cocoon_12dps": "0.999909058801",
+          "n_halo_host_Mpc_inv3_12dps": "1.23485278290e-7",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "1.23474048391e-9",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "0.000240382875895",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.99909058801e-6",
+          "trans_aeon_dominates_insitu": "1"
+        },
+        {
+          "z": "20",
+          "cosmic_age_Myr_12dps": "179.079280926",
+          "D_z_12dps": "0.0604288235877",
+          "M_atom_Msun_12dps": "9858079.41918",
+          "nu_host_10p5_12dps": "6.84952535739",
+          "Sigma_gas_over_Sigma_crit_12dps": "17.6400000000",
+          "f_cocoon_12dps": "0.999989672358",
+          "n_halo_host_Mpc_inv3_12dps": "5.59535043639e-12",
+          "n_LRD_Model2_insitu_Mpc_inv3_12dps": "5.59529264961e-14",
+          "n_DCBH_Model2b_Mpc_inv3_12dps": "9.86371605167e-5",
+          "n_LRD_Model3_QOU_trans_aeon_Mpc_inv3_12dps": "9.99989672358e-6",
+          "trans_aeon_dominates_insitu": "1"
+        }
+      ],
+      "jwst_observed_lrd_density_benchmarks": [
+        {
+          "survey": "Matthee et al. (2024) EIGER/FRESCO",
+          "z_range": "4.2 - 5.5",
+          "n_LRD_Mpc_inv3": "1.0e-5 to 5.0e-5",
+          "notes": "Spectroscopically confirmed broad-Ha LRDs (~1% of galaxies at z > 5)"
+        },
+        {
+          "survey": "Kokorev et al. (2024) UNCOVER+CEERS",
+          "z_range": "4.5 - 8.5",
+          "n_LRD_Mpc_inv3": "3.0e-5 to 2.0e-4",
+          "notes": "Photometric V-shaped compact LRDs across z ~ 4.5 - 8.5"
+        },
+        {
+          "survey": "Kocevski et al. (2025) 341 LRDs (5 JWST fields)",
+          "z_range": "4.5 - 8.0 (drop at z < 4.5)",
+          "n_LRD_Mpc_inv3": "5.0e-5 to 1.5e-4",
+          "notes": "Rapid decline below z ~ 4.5; ~1 dex above UV/X-ray AGN at z ~ 5-7"
+        },
+        {
+          "survey": "Akins et al. (2025) COSMOS-Web",
+          "z_range": "5.0 - 9.0",
+          "n_LRD_Mpc_inv3": "1.0e-5 to 1.0e-4",
+          "notes": "Contiguous 0.54 deg^2 MIRI+NIRCam LRD abundance and SED audit"
+        },
+        {
+          "survey": "Inayoshi (2025) LRD First-Activity Model",
+          "z_range": "4.0 - 8.0 (log-normal peak z ~ 5-7)",
+          "n_LRD_Mpc_inv3": "1.0e-5 to 1.0e-4",
+          "notes": "Emerges at z ~ 6-8 and declines sharply below z ~ 4"
+        }
+      ]
+    },
+    "part3_model3_qou_trans_aeon_seed_distribution_and_cmb_audit": {
+      "hawking_tau_1Msun_yr_85dps": "6985608077441938259891739948689463008678165328269736076595253922497.849380353629527595",
+      "hawking_survival_mass_cutoffs": [
+        {
+          "tau_aeon_yr": "1.0e10",
+          "M_surv_Msun_85dps": "1.127020791143886909623255647759189417243129816807274983150608426342470376575730287284e-19",
+          "M_surv_g_20dps": "224104703256588.48032",
+          "mean_seed_mass_beta1p5_Msun_20dps": "3.3810623734316607289e-19",
+          "mean_seed_mass_beta2p0_Msun_20dps": "2.2540415822877738192e-19"
+        },
+        {
+          "tau_aeon_yr": "1.0e68",
+          "M_surv_Msun_85dps": "2.428092688827568356851007395401900461731029234050559565231330484313662818653596924064",
+          "M_surv_g_20dps": "4.8281894689529548505e+33",
+          "mean_seed_mass_beta1p5_Msun_20dps": "7.2842780664827050706",
+          "mean_seed_mass_beta2p0_Msun_20dps": "4.8561853776551367137"
+        },
+        {
+          "tau_aeon_yr": "1.0e80",
+          "M_surv_Msun_85dps": "24280.92688827568356851007395401900461731029234050559565231330484313662818653596924064",
+          "M_surv_g_20dps": "4.8281894689529548505e+37",
+          "mean_seed_mass_beta1p5_Msun_20dps": "72842.780664827050706",
+          "mean_seed_mass_beta2p0_Msun_20dps": "48561.853776551367137"
+        },
+        {
+          "tau_aeon_yr": "1.0e83",
+          "M_surv_Msun_85dps": "242809.2688827568356851007395401900461731029234050559565231330484313662818653596924064",
+          "M_surv_g_20dps": "4.8281894689529548505e+38",
+          "mean_seed_mass_beta1p5_Msun_20dps": "728427.80664827050706",
+          "mean_seed_mass_beta2p0_Msun_20dps": "485618.53776551367137"
+        },
+        {
+          "tau_aeon_yr": "1.0e90",
+          "M_surv_Msun_85dps": "52311671.19422905328042462658238110682304631798179313599314145831264177830369349450267",
+          "M_surv_g_20dps": "1.0402018881958864558e+41",
+          "mean_seed_mass_beta1p5_Msun_20dps": "156935013.58268715984",
+          "mean_seed_mass_beta2p0_Msun_20dps": "104623342.38845810656"
+        }
+      ],
+      "cmb_accretion_mass_fraction_audit": [
+        {
+          "M_seed_Msun": "1.0e3",
+          "n_aeon_target_Mpc_inv3": "1.0e-4",
+          "f_aeon_required_85dps": "3.002361575006775027877384685930490256692057451967429247507929045770923973436763077969e-12",
+          "f_PBH_CMB_strict": "1.0e-5",
+          "f_PBH_CMB_relaxed": "1.0e-3",
+          "clearance_factor_below_strict_CMB_12dps": "3330711.42505",
+          "clearance_factor_below_relaxed_CMB_12dps": "333071142.505",
+          "cmb_consistent": "1"
+        },
+        {
+          "M_seed_Msun": "1.0e4",
+          "n_aeon_target_Mpc_inv3": "1.0e-4",
+          "f_aeon_required_85dps": "3.002361575006775027877384685930490256692057451967429247507929045770923973436763077969e-11",
+          "f_PBH_CMB_strict": "1.0e-6",
+          "f_PBH_CMB_relaxed": "1.0e-4",
+          "clearance_factor_below_strict_CMB_12dps": "33307.1142505",
+          "clearance_factor_below_relaxed_CMB_12dps": "3330711.42505",
+          "cmb_consistent": "1"
+        },
+        {
+          "M_seed_Msun": "1.0e5",
+          "n_aeon_target_Mpc_inv3": "1.0e-4",
+          "f_aeon_required_85dps": "3.002361575006775027877384685930490256692057451967429247507929045770923973436763077969e-10",
+          "f_PBH_CMB_strict": "1.0e-7",
+          "f_PBH_CMB_relaxed": "1.0e-5",
+          "clearance_factor_below_strict_CMB_12dps": "333.071142505",
+          "clearance_factor_below_relaxed_CMB_12dps": "33307.1142505",
+          "cmb_consistent": "1"
+        },
+        {
+          "M_seed_Msun": "1.0e6",
+          "n_aeon_target_Mpc_inv3": "1.0e-4",
+          "f_aeon_required_85dps": "3.002361575006775027877384685930490256692057451967429247507929045770923973436763077969e-9",
+          "f_PBH_CMB_strict": "1.0e-8",
+          "f_PBH_CMB_relaxed": "1.0e-6",
+          "clearance_factor_below_strict_CMB_12dps": "3.33071142505",
+          "clearance_factor_below_relaxed_CMB_12dps": "333.071142505",
+          "cmb_consistent": "1"
+        }
+      ],
+      "z15_ratio_trans_aeon_over_insitu_12dps": "8098.13132258",
+      "z20_ratio_trans_aeon_over_insitu_12dps": "178719815.920"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "66",
+      "max_rel_diff": "5.70009897804e-107",
+      "worst_key": "z20_n_lrd_insitu",
+      "max_arb_radius": "1.58745591015e-107"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Press, W. H., & Schechter, P. (1974), ApJ 187, 425",
+        "role": "Excursion-set halo mass function formalism"
+      },
+      {
+        "ref": "Barkana, R., & Loeb, A. (2001), Phys. Rep. 349, 125",
+        "role": "Atomic-cooling virial halo mass threshold M_atom(z) ~ (1+z)^(-3/2)"
+      },
+      {
+        "ref": "Planck Collaboration (2020), A&A 641, A6 (Planck 2018)",
+        "role": "Flat-LCDM cosmological parameters (Omega_m, Omega_DM, H_0, sigma_8)"
+      },
+      {
+        "ref": "Ali-Haimoud, Y., & Kamionkowski, M. (2017), Phys. Rev. D 95, 043534 (arXiv:1612.05644)",
+        "role": "CMB anisotropy and spectral-distortion limits on accreting massive PBHs"
+      },
+      {
+        "ref": "Poulin, V., Serpico, P. D., Calore, F., Clesse, S., & Kohri, K. (2017), Phys. Rev. D 96, 083524 (arXiv:1707.04206)",
+        "role": "Disk-accreting massive PBH CMB bounds"
+      },
+      {
+        "ref": "Serpico, P. D., Poulin, V., Inman, D., & Kohri, K. (2020), Phys. Rev. Research 2, 023204 (arXiv:2002.10771)",
+        "role": "CMB bounds on massive PBHs including dark-matter halo accretion"
+      },
+      {
+        "ref": "Agius, D., Essig, R., Gaggero, D., Scarcella, F., Suczewski, G., & Valli, M. (2024), JCAP 07, 003 (arXiv:2212.07969)",
+        "role": "Hydrodynamically relaxed CMB PBH accretion bounds"
+      },
+      {
+        "ref": "Maiolino, R., et al. (2024), Nature 627, 59 (arXiv:2305.12492)",
+        "role": "GN-z11 z=10.6 accreting BH (log M_BH/M_sun = 6.2 +/- 0.3)"
+      },
+      {
+        "ref": "Bogdan, A., et al. (2024), Nat. Astron. 8, 126 (arXiv:2305.15458); Natarajan, P., et al. (2024), ApJL 960, L1",
+        "role": "UHZ1 z=10.07 X-ray overmassive heavy-seed BH (10^7 - 10^8 M_sun)"
+      },
+      {
+        "ref": "Kovacs, O. E., et al. (2024), ApJL 965, L21 (arXiv:2403.14745)",
+        "role": "GHZ9 z=10.145 X-ray overmassive BH (8.0e7 M_sun)"
+      },
+      {
+        "ref": "Matthee, J., et al. (2024), ApJ 963, 129 (arXiv:2306.05448)",
+        "role": "Discovery & comoving number density of JWST Little Red Dots (~1e-5 Mpc^-3)"
+      },
+      {
+        "ref": "Kokorev, V., et al. (2024), ApJ 968, 38 (arXiv:2401.09981)",
+        "role": "Photometric census & comoving number density of LRDs across z=4.5-8.5"
+      },
+      {
+        "ref": "Kocevski, D. D., et al. (2025), ApJ 986, 126 (arXiv:2404.03576)",
+        "role": "341 LRDs across 5 JWST fields; rapid decline below z ~ 4.5"
+      },
+      {
+        "ref": "Akins, H. B., et al. (2025), ApJ 991, 37 (arXiv:2406.10341)",
+        "role": "COSMOS-Web LRD number density and MIRI/NIRCam SMBH assembly bounds"
+      },
+      {
+        "ref": "Inayoshi, K. (2025), ApJL 985, L14 (arXiv:2503.05537); Inayoshi, K., & Maiolino, R. (2025), ApJL 980, L27",
+        "role": "LRD emergence at z ~ 6-8, decline at z < 4, and dense gas cocoon model"
+      },
+      {
+        "ref": "Habouzit, M., et al. (2016), MNRAS 463, 529",
+        "role": "Direct-collapse black hole (DCBH) atomic-cooling halo occupation fraction"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(WORK_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

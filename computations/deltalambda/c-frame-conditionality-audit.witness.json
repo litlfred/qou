@@ -1,4 +1,5 @@
 {
+ "scriptFile": "wlambda_binding_c_frame_conditionality_audit.py",
  "probe": "c_frame_conditionality_audit",
  "bean": [
   "t7qv",

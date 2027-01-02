@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <title>Bring's Surface — Quaternionic Spectral Resolvents</title>
 <style>
 
@@ -191,9 +193,9 @@ input[type=range]::-webkit-slider-thumb {
 <div class="panel" id="info">
   <div class="panel-title">Coordinates &amp; Growth Factors</div>
   <div class="cgrid">
-    <div class="ci"><div class="ci-lbl">|ω₁|  space-like</div><div class="ci-val" id="cw1">—</div></div>
-    <div class="ci"><div class="ci-lbl">|ω₂|  time-like</div><div class="ci-val" id="cw2">—</div></div>
-    <div class="ci"><div class="ci-lbl">|ω₃|  time-like</div><div class="ci-val" id="cw3">—</div></div>
+    <div class="ci"><div class="ci-lbl">|ω₁|  scaled by g₁</div><div class="ci-val" id="cw1">—</div></div>
+    <div class="ci"><div class="ci-lbl">|ω₂|  scaled by g₂</div><div class="ci-val" id="cw2">—</div></div>
+    <div class="ci"><div class="ci-lbl">|ω₃|  scaled by g₂</div><div class="ci-val" id="cw3">—</div></div>
     <div class="ci"><div class="ci-lbl">r = ‖L∧F⁺‖</div><div class="ci-val" id="cr">—</div></div>
     <div class="ci"><div class="ci-lbl">q = e⁻ʳ</div><div class="ci-val" id="cq">—</div></div>
     <div class="ci"><div class="ci-lbl">ℏ_q = 1−q</div><div class="ci-val" id="chq">—</div></div>
@@ -232,9 +234,9 @@ input[type=range]::-webkit-slider-thumb {
 <!-- FORMULA -->
 <div class="panel" id="formula">
   <div class="panel-title">Def 3.21 + Rmk 3.23</div>
-  <span class="fm">ω₁ = i · (w₁ + i) / lnq(1+r)</span>   [space-like]<br>
-  <span class="fd">ω₂ = j · (w₂ + i) · (expq(r)−1)</span>  [time-like]<br>
-  <span class="ft">ω₃ = k · (w₃ + i) · (expq(r)−1)</span>  [time-like]<br>
+  <span class="fm">ω₁ = i · (w₁ + i) / lnq(1+r)</span>   [factor g₁]<br>
+  <span class="fd">ω₂ = j · (w₂ + i) · (expq(r)−1)</span>  [factor g₂]<br>
+  <span class="ft">ω₃ = k · (w₃ + i) · (expq(r)−1)</span>  [factor g₂]<br>
   <span class="fdm">xⱼ via cos(α−2πj/5)+cos(β−4πj/5)</span><br>
   <span class="fdm">Sp(1): cosq(2θ), sinq(2θ),  θ=π/2·e⁻ʳ</span><br>
   <span style="color:var(--dim)">q = e⁻ʳ,  ℏ_q = 1−q</span><br>
@@ -268,8 +270,8 @@ input[type=range]::-webkit-slider-thumb {
 //   x_j = (2r/√5)[cos(α − 2πj/5) + cos(β − 4πj/5)]   (classical; q enters via g1, g2)
 //
 //   Growth factors (Def 3.21):
-//     g₁(r) = 1 / lnq(1+r)        → ∞ as r→0  (space-like)
-//     g₂(r) = expq(r) − 1         → 0 as r→0  (time-like)
+//     g₁(r) = 1 / lnq(1+r)        → ∞ as r→0
+//     g₂(r) = expq(r) − 1         → 0 as r→0
 //
 //   3D embedding:
 //     X = Re(w₁) · g₁,   Y = Im(w₁) · g₁,   Z = Re(w₂) · g₂
@@ -404,7 +406,10 @@ function wk(xs, k) {
 }
 
 // ── x_j from (r, α, β) via DFT inversion ─────────────────────────
-// Classical cosines: x_j is a point of the surface and carries no q
+// The x_j are real with Σx_j = Σx_j³ = 0, so (x_j) is a real point of the Clebsch
+// cubic surface, which contains Bring's curve. Bring's curve itself has no real
+// points, because Σx_j² = 0 has no non-zero real solution.
+// Classical cosines: the point carries no q
 // (def:quaternionic-spectral-resolvents puts q only in ln_q and exp_q, i.e.
 // the growth factors g1, g2). With these cosines Σx_j = 0 and, on each
 // β-branch, Σx_j³ = 0. The q-cosine series used before diverges once
@@ -992,11 +997,10 @@ window.addEventListener('resize', () => {
     else document.body.classList.remove('light');
     renderer.setClearColor(isLight ? 0xf0f4ff : 0x020710);
   }
-  var p = new URLSearchParams(location.search);
-  syncTheme(p.get('theme') === 'light');
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') syncTheme(e.data.theme === 'light');
-  });
+  // lib/qou-theme.js picks the scheme (?theme, the site switch, the OS) and
+  // announces changes, including a host's folio-theme message.
+  syncTheme(window.QouTheme ? QouTheme.get() === 'light' : new URLSearchParams(location.search).get('theme') === 'light');
+  window.addEventListener('qou-theme', function(e) { syncTheme(e.detail === 'light'); });
 })();
 </script>
 </body>

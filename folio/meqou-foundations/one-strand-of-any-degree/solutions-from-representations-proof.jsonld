@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-solutions-from-representations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:solutions-from-representations",
+  "kind": "proof",
+  "title": "Proof that representations solve the equations",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-solutions-from-representations"
+  ],
+  "text": "solutions-from-representations-proof.md",
+  "provenance": "authored"
+}

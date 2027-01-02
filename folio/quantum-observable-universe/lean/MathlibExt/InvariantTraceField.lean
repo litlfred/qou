@@ -345,8 +345,8 @@ def Adjacent (u v : Fin 4 → R × R) : Prop := ∃ (s : Equiv.Perm (Fin 4)) (l 
 theorem Adjacent.symm {u v : Fin 4 → R × R} (h : Adjacent u v) : Adjacent v u := by
   obtain ⟨s, l, h⟩ := h
   refine ⟨s⁻¹, s l, fun m hm => ?_⟩
-  have := (h (s⁻¹ m) fun e => hm (by rw [← e, Equiv.Perm.apply_inv_self])).symm
-  rwa [Equiv.Perm.apply_inv_self] at this
+  have := (h (s⁻¹ m) fun e => hm (by rw [← e, Equiv.Perm.inv_def, Equiv.apply_symm_apply])).symm
+  rwa [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
 
 theorem Adjacent.act {u v : Fin 4 → R × R} (h : Adjacent u v) (g : SL2 R) :
     Adjacent (fun m => InvariantTraceField.act g (u m)) fun m => InvariantTraceField.act g (v m) := by
@@ -482,7 +482,7 @@ def ofPairings (hB : ∀ k i j, i ≠ j → IsUnit (area (B k i) (B k j)))
   connected := by
     have h1 : ∀ (g : Subgroup.closure S) k k', Relation.ReflTransGen (fun i j : Subgroup.closure S × κ =>
         Adjacent (fun m => act i.1 (B i.2 m)) fun m => act j.1 (B j.2 m)) (g, k) (g, k') := fun g k k' =>
-      Relation.ReflTransGen.lift (fun k => (g, k)) (fun _ _ h => h.act g.1) (hc k k')
+      Relation.ReflTransGen.lift (fun k => (g, k)) (fun _ _ h => h.act g.1) _ _ (hc k k')
     have h2 : ∀ g ∈ Subgroup.closure S, ∀ (h h' : Subgroup.closure S), (h' : SL2 R) = h * g → ∀ k k',
         Relation.ReflTransGen (fun i j : Subgroup.closure S × κ =>
           Adjacent (fun m => act i.1 (B i.2 m)) fun m => act j.1 (B j.2 m)) (h, k) (h', k') := by
@@ -509,7 +509,7 @@ def ofPairings (hB : ∀ k i j, i ≠ j → IsUnit (area (B k i) (B k j)))
       | inv x hx ih =>
         intro h h' e k k'
         have h3 := ih h' h (by rw [e, mul_assoc, inv_mul_cancel, mul_one]) k' k
-        exact Relation.ReflTransGen.symmetric (fun _ _ h => Adjacent.symm h) h3
+        exact (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ h => Adjacent.symm h⟩).symm _ _ h3
     intro i j
     exact h2 (i.1⁻¹ * j.1 : Subgroup.closure S).1 (i.1⁻¹ * j.1).2 i.1 j.1 (by simp) i.2 j.2
 

@@ -26,5 +26,7 @@
     ]
   },
   "DOI": "10.1038/nature08574",
-  "note": "GRB 090510 time-of-flight bound: linear-in-energy photon dispersion is excluded up to roughly 1.2 times the Planck energy — the sharpest experimental constraint any surviving archimedean q-dispersion must satisfy."
+  "note": "GRB 090510 time-of-flight bound: linear-in-energy photon dispersion is excluded up to roughly 1.2 times the Planck energy — the sharpest experimental constraint any surviving archimedean q-dispersion must satisfy.",
+  "issue": "7271",
+  "URL": "https://doi.org/10.1038/nature08574"
 }

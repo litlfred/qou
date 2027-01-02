@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/letters-of-degree-three",
+    "path": "folio/meqou-foundations/quantum-observable-universes/letters-of-degree-three"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25a26b414e27",
+          "ts": "e5c254733c33",
+          "lean": "3b3b7cda9eb9",
+          "lean_statement": "6b7c9f540226"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-sm3f-reviewer-279d9ac0",
+          "version": "v1"
+        },
+        "reviewed_tree": "ecf97a72f0b41136d072a0e6339e704b21654d08",
+        "evidence": "3-round-trip audit confirms exact equivalence between cor:letters-of-degree-three (letters-of-degree-three.md, letters-of-degree-three-proof.md) and MathlibExt.Noether.NoetherAxioms.letters_of_degree_three (MathlibExt/NoetherAxioms.lean:380-383, 0 sorry). Both assume [CommRing R] [Nontrivial R], a MonoidalCategory C (no braiding, balance, or Linear R C), a strong monoidal functor (F : C ⥤ ModuleCat R) [F.Monoidal], a rank-n R-basis on F.obj Y, and a degree-3 VolumeForm Y satisfying NoetherAxioms F S (N0 and N2), and both conclude n = 3 and ∀ e c, ¬ Snakes e c. The narrative proof opens with the W3-replacement mechanism and mirrors NoetherAxioms.degree_and_size step for step: existence of a prime ideal p from [Nontrivial R], residue-field rank invariance m = n (letters_eq_of_basis), the self-pairing bound n ≤ 2 (card_le_two_of_continuum), and degree-3 rank n = 3 (card_eq_three), ruling out self-pairings via 3 ≰ 2."
+      }
+    ]
+  }
+}

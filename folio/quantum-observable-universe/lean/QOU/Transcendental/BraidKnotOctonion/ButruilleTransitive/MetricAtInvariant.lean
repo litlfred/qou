@@ -34,7 +34,8 @@ theorem metricAt_invariant (x : M) : ∀ᶠ p in 𝓝 ((0, chartAt E6 x x) : V �
   set y := (unitChart p.1 : G) • (chartAt E6 x).symm p.2 with hy
   change S.g ((chartAt E6 x).symm (chartAt E6 x y)) (dChartSymm x (chartAt E6 x y) _)
     (dChartSymm x (chartAt E6 x y) _) = _
-  rw [(chartAt E6 x).left_inv h2, dChartSymm_mfderiv h2, dChartSymm_mfderiv h2]
-  exact (haut (unitChart p.1)).2.1 _ _ _
+  rw [(chartAt E6 x).left_inv h2]
+  exact (congrArg₂ (fun a b : E6 => (S.g y : E6 →L[ℝ] E6 →L[ℝ] ℝ) a b)
+    (dChartSymm_mfderiv h2 _) (dChartSymm_mfderiv h2 _)).trans ((haut (unitChart p.1)).2.1 _ _ _)
 
 end QOU.Eightfold.ButruilleNK

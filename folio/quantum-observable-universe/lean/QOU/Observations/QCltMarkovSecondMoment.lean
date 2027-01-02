@@ -114,16 +114,19 @@ end Ring
 
 section Limit
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {δ ε : K} (T : MarkovTower δ ε)
 
-/-- In characteristic zero the normalised second moment converges to `δε − ε²`. -/
-theorem secondMoment_converges [LinearOrder K] [IsStrictOrderedRing K] :
+/-- In characteristic zero (an ordered `ℚ`-algebra) the normalised second moment converges to
+`δε − ε²`. -/
+theorem secondMoment_converges [LinearOrder K] [IsStrictOrderedRing K] [DenselyOrdered K] :
     ConvergesTo (secondMoment T) (δ * ε - ε ^ 2) := by
   apply convergesTo_of_tendstoEps
   intro η hη
   refine ⟨1, fun n hn => ?_⟩
-  rw [secondMoment_eq T (isUnit_iff_ne_zero.mpr (by exact_mod_cast (show n ≠ 0 by omega))),
-    sub_self, abs_zero]
+  have hnu : IsUnit (n : K) := by
+    have hq : IsUnit (n : ℚ) := isUnit_iff_ne_zero.mpr (by exact_mod_cast (show n ≠ 0 by omega))
+    simpa only [map_natCast] using hq.map (algebraMap ℚ K)
+  rw [secondMoment_eq T hnu, sub_self, abs_zero]
   exact hη
 
 end Limit

@@ -6,6 +6,9 @@ import BraidKnotOctonion.StarTranspositionWords
 import BraidKnotOctonion.JucysMurphyMoments
 import BraidKnotOctonion.QPlancherelProcess
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # One step of the Plancherel growth process
 
@@ -74,7 +77,8 @@ theorem moment_of_single (q l : ℕ) (a : ℤ) (μ : PartitionIndex q)
 theorem incl_last {q : ℕ} (σ : Perm (Fin q)) : incl q σ (Fin.last q) = Fin.last q := by
   by_contra h
   obtain ⟨j, hj⟩ := Fin.exists_castSucc_eq.2 h
-  have h1 : incl q σ (σ⁻¹ j).castSucc = j.castSucc := by rw [incl_castSucc, Perm.apply_inv_self]
+  have h1 : incl q σ (σ⁻¹ j).castSucc = j.castSucc := by
+    rw [incl_castSucc]; exact congrArg _ (σ.apply_symm_apply j)
   exact absurd ((incl q σ).injective (h1.trans hj)) (Fin.castSucc_lt_last _).ne
 
 theorem incl_eq_one {q : ℕ} (σ : Perm (Fin q)) : incl q σ = 1 ↔ σ = 1 :=
@@ -85,8 +89,8 @@ theorem sum_dim (q : ℕ) (μ : PartitionIndex q) :
     ∑ s : {s : ℕ × ℕ // IsAddableCell μ.1 s}, (dimS (addCell μ.1 s.1 s.2) : ℤ) =
       (q + 1) * dimS μ.1 := by
   have h := moment_of_single q 0 1 μ fun σ => by
-    rw [starCoeff, pow_zero, Int.cast_one]
-    exact single_apply.trans (if_congr (eq_comm.trans (incl_eq_one σ)) rfl rfl)
+    rw [starCoeff, pow_zero, Int.cast_one, MonoidAlgebra.one_def, MonoidAlgebra.coeff_single]
+    exact Finsupp.single_apply.trans (if_congr (eq_comm.trans (incl_eq_one σ)) rfl rfl)
   simpa using h
 
 /-- **The content of the new cell has mean zero**: `Σ_s d_{μ+s} c(s) = 0`. -/
@@ -148,7 +152,7 @@ theorem sum_dim_sq_nchar (q : ℕ) (σ : Perm (Fin q)) :
     ∑ μ : PartitionIndex q, (dimS μ.1 : ℂ) ^ 2 * nchar (spechtRepAt (k := ℂ) μ.2) σ =
       if σ = 1 then (q.factorial : ℂ) else 0 := by
   have h := factorial_mul_coeff_one (k := ℂ) q (single σ 1)
-  rw [single_apply] at h
+  rw [MonoidAlgebra.coeff_single, Finsupp.single_apply] at h
   rw [mul_ite, mul_one, mul_zero] at h
   rw [h]
   refine sum_congr rfl fun μ _ => ?_

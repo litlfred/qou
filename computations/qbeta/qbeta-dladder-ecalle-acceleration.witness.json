@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:35:46.622743+00:00",
-  "commitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T15:31:51.151072+00:00",
+  "commitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
   "assertions": [
     {
       "name": "exact_dk_reproduce_committed_witness",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 109,
+  "durationMs": 35,
   "computation": "qbeta-dladder-ecalle-acceleration",
   "scriptFile": "qbeta_dladder_ecalle_acceleration_probe.py",
-  "scriptHash": "4d8e7e1a94c3",
-  "scriptCommitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
+  "scriptHash": "8ed3f62988a6",
+  "scriptCommitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,13 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

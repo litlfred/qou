@@ -121,7 +121,7 @@ theorem hom_ext {A : Type w} [Ring A] [Algebra R A] {φ ψ : GenericHecke R a b 
       = ψ.comp (RingQuot.mkAlgHom R (Rel R a b M)) := by
     apply FreeAlgebra.hom_ext
     funext i
-    simpa [T] using h i
+    exact h i
   apply AlgHom.ext
   intro x
   obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective R (Rel R a b M) x

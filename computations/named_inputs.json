@@ -3102,13 +3102,14 @@
    "reference_key": "M_W_GEV_PDG2020"
   },
   "M_Z_GEV_PDG2024": {
-   "value": "91.188",
+   "value": "91.1880",
    "kind": "measured",
-   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "source": "PDG 2024 Listings, Z mass (library/pdg-2024/values.json, z-mass)",
    "quantity": "M_Z_GEV_PDG2024",
-   "match": "rounded",
-   "reference": "91.188",
-   "reference_key": "M_Z_GEV_PDG2024"
+   "match": "exact",
+   "reference": "91.1880",
+   "reference_key": "M_Z_GEV_PDG2024",
+   "uncertainty": "0.0020"
   },
   "NICER_J0030_R_KM_MILLER": {
    "value": "13.02",
@@ -3276,6 +3277,16 @@
    "match": "rounded",
    "reference": "15.75",
    "reference_key": "SEMF_A_V_MEV_LIT"
+  },
+  "SIN2_THETA_W_MSBAR_PDG2024": {
+   "value": "0.23129",
+   "kind": "measured",
+   "source": "PDG 2024, Electroweak Model and Constraints on New Physics review: sin^2 theta_hat_W(M_Z), MSbar (owner ruling 2026-12-29)",
+   "quantity": "sin^2 theta_hat_W(M_Z), MSbar",
+   "match": "exact",
+   "reference": "0.23129",
+   "reference_key": "SIN2_THETA_W_MSBAR_PDG2024",
+   "uncertainty": "0.00004"
   },
   "SQRT2": {
    "value": "1.414213562373095",

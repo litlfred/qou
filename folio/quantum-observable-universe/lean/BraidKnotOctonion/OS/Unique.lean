@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.OS.Universal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.OrientedSkein.OS.Unique` — uniqueness of the lift up to monoidal isomorphism
 
@@ -189,7 +192,8 @@ theorem cmp_layer (hS : SendsS G eE D) (hT : SendsT G eE eF D) (hC : SendsCoev G
   have h := cmp_whiskerLeft G eE eF l _ _
     (cmp_whiskerRight G eE eF r _ _ (cmp_gen hS hT hC hD g))
   rw [lift_layer, layer_eq]
-  simpa only [Category.assoc] using h
+  simp only [Category.assoc] at h ⊢
+  exact h
 
 /-- `cmp` is natural on every morphism of `OS`. -/
 theorem cmp_natural [G.Additive] [G.Linear R] (hS : SendsS G eE D) (hT : SendsT G eE eF D)

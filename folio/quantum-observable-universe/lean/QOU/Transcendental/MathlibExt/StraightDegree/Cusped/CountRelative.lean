@@ -62,7 +62,7 @@ theorem Geom.Quot.eventually_eq_rel {m : ℕ} {V : Type*} [NormedAddCommGroup V]
     (by
       rw [map_sub, map_sub, sbd_sbd, sub_zero]
       refine Submodule.mem_sup_left (Submodule.sub_mem _ (supported_mono (fun _ h => Or.inr h) hb) ?_)
-      rw [sbd_single]
+      erw [sbd_single (A := singular M) m (p.comp τ)]
       exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _
         (single_mem_Csm (Or.inl ⟨τ.comp (linC (fv m j)), ⟨_, H.straight j⟩, rfl⟩)))
   rw [map_sub, hG, sub_zero, map_sub, sub_eq_zero] at key

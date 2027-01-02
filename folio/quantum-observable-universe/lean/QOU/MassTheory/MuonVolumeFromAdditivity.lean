@@ -7,6 +7,9 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Which additivity makes a mass a multiple of the volume
 

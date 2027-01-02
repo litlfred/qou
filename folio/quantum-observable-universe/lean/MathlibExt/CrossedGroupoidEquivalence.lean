@@ -55,11 +55,12 @@ def pi0Map : Pi0 G → Pi0 H := Quotient.map (Hom.ob Φ) fun _ _ ⟨e⟩ => ⟨(
 
 /-- `π₁(Φ, x)`. -/
 def pi1Map (x : G.Ob) : Pi1 G x →* Pi1 H (Hom.ob Φ x) :=
-  QuotientGroup.map _ _ ((Hom.F Φ).mapEnd x) (by rintro _ ⟨a, rfl⟩; exact ⟨Hom.two Φ x a, (Hom.map_dd Φ a).symm⟩)
+  QuotientGroup.map _ _ ((Hom.F Φ).mapEnd x) (by rintro _ ⟨a, rfl⟩; exact ⟨Hom.two Φ x a, (End.ext (Hom.map_dd Φ a)).symm⟩)
 
 /-- `π₂(Φ, x)`. -/
 def pi2Map (x : G.Ob) (a : Pi2 G x) : Pi2 H (Hom.ob Φ x) :=
-  ⟨Hom.two Φ x a, ((Hom.map_dd Φ a.1).symm.trans (congrArg (Hom.F Φ).map a.2)).trans ((Hom.F Φ).map_id x)⟩
+  ⟨Hom.two Φ x a, End.ext (((Hom.map_dd Φ a.1).symm.trans
+    (congrArg (fun e => (Hom.F Φ).map e.asHom) a.2)).trans ((Hom.F Φ).map_id x))⟩
 
 /-- **A weak equivalence** of crossed groupoids. -/
 structure WeakEquiv : Prop where
@@ -83,12 +84,12 @@ theorem WeakEquiv.full {x y : G.Ob} {x' y' : H.Ob} (hx : Hom.ob Φ x = x') (hy :
   subst hx hy
   obtain ⟨e⟩ := Quotient.exact (h.pi0.1 (Quotient.sound (s := isIsomorphicSetoid H.Ob) ⟨asIso k⟩ :
     pi0Map Φ (Quotient.mk _ x) = pi0Map Φ (Quotient.mk _ y)))
-  let l : End (Hom.ob Φ x) := k ≫ inv ((Hom.F Φ).map e.hom)
+  let l : End (Hom.ob Φ x) := .of (k ≫ inv ((Hom.F Φ).map e.hom))
   obtain ⟨⟨m⟩, hm⟩ := (h.pi1 x).2 (QuotientGroup.mk l)
   obtain ⟨b, hb⟩ := QuotientGroup.eq.1 (hm : QuotientGroup.mk ((Hom.F Φ).mapEnd x m) = QuotientGroup.mk l)
-  have hb' : l = dd b ≫ (Hom.F Φ).map m := (eq_mul_of_inv_mul_eq hb.symm)
-  refine ⟨m ≫ e.hom, b⁻¹, ?_⟩
-  have h1 : k = dd b ≫ (Hom.F Φ).map m ≫ (Hom.F Φ).map e.hom := by
+  have hb' : l.asHom = dd b ≫ (Hom.F Φ).map m.asHom := congrArg End.asHom (eq_mul_of_inv_mul_eq hb.symm)
+  refine ⟨m.asHom ≫ e.hom, b⁻¹, ?_⟩
+  have h1 : k = dd b ≫ (Hom.F Φ).map m.asHom ≫ (Hom.F Φ).map e.hom := by
     rw [← Category.assoc, ← hb']; simp [l]
   rw [h1]
   simp [Hom.arr]
@@ -98,10 +99,12 @@ theorem WeakEquiv.faithful {x : G.Ob} {x' : H.Ob} (hx : Hom.ob Φ x = x') (k : x
     (hk : Hom.arr Φ hx hx k = dd b) : ∃ a : G.two x, Hom.cel Φ hx a = b ∧ dd a = k := by
   subst hx
   have hk' : (Hom.F Φ).map k = dd b := by simpa [Hom.arr] using hk
-  have h1 : pi1Map Φ x (QuotientGroup.mk (k : End x)) = 1 := (QuotientGroup.eq_one_iff _).2 ⟨b, hk'.symm⟩
+  have h1 : pi1Map Φ x (QuotientGroup.mk (End.of k)) = 1 :=
+    (QuotientGroup.eq_one_iff _).2 ⟨b, End.ext hk'.symm⟩
   obtain ⟨a, ha⟩ := (QuotientGroup.eq_one_iff _).1 ((h.pi1 x).1 (h1.trans (map_one _).symm))
-  have ha' : dd a = k := ha
+  have ha' : dd a = k := congrArg End.asHom ha
   have hz : H.D _ (b * (Hom.two Φ x a)⁻¹) = 1 := by
+    refine End.ext ?_
     show dd (b * (Hom.two Φ x a)⁻¹) = 𝟙 _
     rw [dd_mul, dd_inv, ← Hom.map_dd, ha', hk', IsIso.inv_hom_id]
   obtain ⟨z, hz'⟩ := (h.pi2 x).2 ⟨_, hz⟩
@@ -109,13 +112,14 @@ theorem WeakEquiv.faithful {x : G.Ob} {x' : H.Ob} (hx : Hom.ob Φ x = x') (k : x
   refine ⟨z * a, ?_, ?_⟩
   · show Hom.two Φ x (z * a) = b
     rw [map_mul, hz'', inv_mul_cancel_right]
-  · rw [dd_mul, ha', show dd (z : G.two x) = 𝟙 x from z.2, Category.comp_id]
+  · rw [dd_mul, ha', show dd (z : G.two x) = 𝟙 x from congrArg End.asHom z.2, Category.comp_id]
 
 /-- 2-morphisms with equal boundaries and equal images are equal. -/
 theorem WeakEquiv.two_inj {x : G.Ob} {x' : H.Ob} (hx : Hom.ob Φ x = x') {a b : G.two x} (h1 : dd a = dd b)
     (h2 : Hom.cel Φ hx a = Hom.cel Φ hx b) : a = b := by
   subst hx
   have hz : G.D x (a * b⁻¹) = 1 := by
+    refine End.ext ?_
     show dd (a * b⁻¹) = 𝟙 x
     rw [dd_mul, dd_inv, h1, IsIso.inv_hom_id]
   have : (⟨_, hz⟩ : Pi2 G x) = 1 := (h.pi2 x).1 (Subtype.ext (by

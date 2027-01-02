@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-yekutieli-lifting",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:yekutieli-lifting",
+  "kind": "proof",
+  "title": "Proof of the lifting criterion",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-yekutieli-lifting",
+    "papers/meqou-foundations/blocks/def-yekutieli-lifting-condition",
+    "papers/meqou-foundations/blocks/rem-yekutieli-lifting-condition-cases",
+    "papers/meqou-foundations/blocks/def-quantum-characteristic-classes"
+  ],
+  "text": "yekutieli-lifting-proof.md",
+  "provenance": "authored"
+}

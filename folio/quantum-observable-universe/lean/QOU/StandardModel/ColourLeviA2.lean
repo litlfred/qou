@@ -65,7 +65,7 @@ theorem scaled_flip_not_hecke [IsDomain k] (s : kˣ) (x y : k) (hx : x ≠ 0)
   have hinv : ((s⁻¹ : kˣ) : k) * (s : k) = 1 := by simp
   have e : x * (s : k) ^ 4 - x = 0 := by
     have := congrArg (· * (s : k) ^ 3) key
-    simp only at this
+    try simp only at this
     have h3 : x * ((s⁻¹ : kˣ) : k) ^ 3 * (s : k) ^ 3 = x := by
       calc x * ((s⁻¹ : kˣ) : k) ^ 3 * (s : k) ^ 3
           = x * (((s⁻¹ : kˣ) : k) * (s : k)) ^ 3 := by ring

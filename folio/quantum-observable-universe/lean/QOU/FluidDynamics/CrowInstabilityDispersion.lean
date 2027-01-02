@@ -1,6 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
-import QOU.FluidDynamics.pair_viscous_core_race
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Crow Instability Linearised Dispersion and Approach-Amplification Algebra
@@ -30,16 +33,17 @@ transcendental boundary (zero `Real.*` imports, matching
    and collapses to zero growth rate at the `aMut = 0` (`β → 0`) rigid-translation
    limit.
 2. **Instability band, modal inclination, and strain-race exponent law
-   (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`):**
+   (`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` with explicit units):**
    Strict instability `0 < s²` holds iff `aMut` and `bMut` have the same strict
-   sign; the modal plane slope satisfies `(s / aMut)² = bMut / aMut`; and under
+   sign; the modal plane slope satisfies `(s · aMut⁻¹)² = bMut · aMut⁻¹`; and under
    the circulation-free strain-race scaling `(d²_strain)² = d₀² · V₁,₀`,
-   `(d₀² / d²_strain)² = d₀² / V₁,₀`, converting half-integer `d₀² / d²_ov`
+   `(d₀² · (d²_strain)⁻¹)² = d₀² · V₁,₀⁻¹`, converting half-integer `d₀² / d²_ov`
    powers into one-quarter `d₀² / V₁,₀` powers without transcendental logarithms.
-3. **Uniform viscous engagement cap (`PairViscousRace` bridge):**
-   Taking the earlier engagement `d²_eng = max d²_strain d²_visc` caps the
-   separation-shrinkage ratio `d₀² / d²_eng ≤ (r + 4ν) / (4ν)` uniformly across
-   all core ratios `d²_strain` and initial core variances `0 ≤ a₀² < d₀²`.
+3. **Uniform viscous engagement cap (cleared-denominator / unit form):**
+   Taking the earlier engagement `d²_eng = max d²_strain d²_visc` with
+   `(r + 4ν) · d²_visc = 4ν · d₀² + r · a₀²` caps the separation-shrinkage ratio
+   `4ν · d₀² ≤ (r + 4ν) · d²_eng` uniformly across all core ratios `d²_strain` and
+   initial core variances `0 ≤ a₀² < d₀²`.
 
 ## References
 
@@ -114,61 +118,62 @@ theorem crow_longwave_neutral_mode (bMut : R) :
 
 end CommRingDispersion
 
-/-! ## §2  Pure-field inclination slope and strain-race exponent identities -/
+/-! ## §2  Unit-ring inclination slope and strain-race exponent identities -/
 
-section FieldIdentities
+section UnitIdentities
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Squared tangent of the unstable Crow eigenmode plane angle:
-from `![aMut, s]`, the slope ratio `z_s / y_s = s / aMut` satisfies
-`(s / aMut)² = bMut / aMut` (giving `θ* ≈ 47.7°` at `a/d = 0.1`). -/
+from `![aMut, s]`, the slope ratio `z_s / y_s = s · aMut⁻¹` satisfies
+`(s · aMut⁻¹)² = bMut · aMut⁻¹` (giving `θ* ≈ 47.7°` at `a/d = 0.1`). -/
 -- Ref: [crow1970] Eq. (29)
-theorem crow_inclination_tan_sq (aMut bMut s : K)
-    (ha : aMut ≠ 0) (hs : s ^ 2 = crowGrowthSq aMut bMut) :
-    (s / aMut) ^ 2 = bMut / aMut := by
+theorem crow_inclination_tan_sq (aMut : Kˣ) (bMut s : K)
+    (hs : s ^ 2 = crowGrowthSq (aMut : K) bMut) :
+    (s * ((aMut⁻¹ : Kˣ) : K)) ^ 2 = bMut * ((aMut⁻¹ : Kˣ) : K) := by
   unfold crowGrowthSq at hs
-  rw [div_pow, hs]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (bMut*aMut⁻¹) * (mul_inv_cancel₀ ha)
+  have ha : (aMut : K) * ((aMut⁻¹ : Kˣ) : K) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  linear_combination ((aMut⁻¹ : Kˣ) : K) ^ 2 * hs + bMut * ((aMut⁻¹ : Kˣ) : K) * ha
 
-/-- Circulation-free strain-race conversion. The squared core radius, stretched at
-the Townsend rate `2α` with `α = Γ/(2πd²)`, keeps `V₁ · d²` constant, so it meets the
-squared separation at `d2Strain² = d0sq · v10`. There the squared
-separation-shrinkage ratio `(d0sq / d2Strain)²` equals `d0sq / v10`.
-This is the pure-field identity underlying `(d0sq / d2Strain)^{s*/2} = (d0sq / v10)^{s*/4}`. -/
+/-- Circulation-free strain-race conversion over any commutative ring with units `d2Strain, v10`.
+Along `d2Strain² = d0sq · v10`, the squared separation-shrinkage ratio
+`(d0sq · d2Strain⁻¹)²` equals `d0sq · v10⁻¹`. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
 theorem strain_overlap_ratio_sq_eq_core_ratio
-    (d0sq d2Strain v10 : K)
-    (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 2 = d0sq * v10) :
-    (d0sq / d2Strain) ^ 2 = d0sq / v10 := by
-  rw [div_pow, div_eq_div_iff (pow_ne_zero 2 hd2) hv, hrace]
-  ring
+    (d0sq : K) (d2Strain v10 : Kˣ)
+    (hrace : (d2Strain : K) ^ 2 = d0sq * (v10 : K)) :
+    (d0sq * ((d2Strain⁻¹ : Kˣ) : K)) ^ 2 = d0sq * ((v10⁻¹ : Kˣ) : K) := by
+  have hd : (d2Strain : K) ^ 2 * ((d2Strain⁻¹ : Kˣ) : K) ^ 2 = 1 := by
+    rw [← mul_pow, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_pow]
+  have hv : (v10 : K) * ((v10⁻¹ : Kˣ) : K) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  linear_combination (-d0sq * ((d2Strain⁻¹ : Kˣ) : K) ^ 2 * ((v10⁻¹ : Kˣ) : K)) * hrace
+    + d0sq * ((v10⁻¹ : Kˣ) : K) * hd
+    - d0sq ^ 2 * ((d2Strain⁻¹ : Kˣ) : K) ^ 2 * hv
 
-/-- Polynomial fourth-power law for rational growth rates: if `aLin² = (d0sq / d2Strain)^p`
-along the strain-race overlap `d2Strain² = d0sq · v10`, then `aLin⁴ = (d0sq / v10)^p`. -/
+/-- Polynomial fourth-power law for rational growth rates: if `aLin² = (d0sq · d2Strain⁻¹)^p`
+along the strain-race overlap `d2Strain² = d0sq · v10`, then `aLin⁴ = (d0sq · v10⁻¹)^p`. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
 theorem crow_strain_power_law_fourth_pow
-    (d0sq d2Strain v10 aLin : K) (p : ℕ)
-    (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 2 = d0sq * v10)
-    (ha : aLin ^ 2 = (d0sq / d2Strain) ^ p) :
-    aLin ^ 4 = (d0sq / v10) ^ p := by
-  have hsq := strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hd2 hv hrace
+    (d0sq : K) (d2Strain v10 : Kˣ) (aLin : K) (p : ℕ)
+    (hrace : (d2Strain : K) ^ 2 = d0sq * (v10 : K))
+    (ha : aLin ^ 2 = (d0sq * ((d2Strain⁻¹ : Kˣ) : K)) ^ p) :
+    aLin ^ 4 = (d0sq * ((v10⁻¹ : Kˣ) : K)) ^ p := by
+  have hsq := strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hrace
   calc
     aLin ^ 4 = (aLin ^ 2) ^ 2 := by ring
-    _ = ((d0sq / d2Strain) ^ p) ^ 2 := by rw [ha]
-    _ = ((d0sq / d2Strain) ^ 2) ^ p := by ring
-    _ = (d0sq / v10) ^ p := by rw [hsq]
+    _ = ((d0sq * ((d2Strain⁻¹ : Kˣ) : K)) ^ p) ^ 2 := by rw [ha]
+    _ = ((d0sq * ((d2Strain⁻¹ : Kˣ) : K)) ^ 2) ^ p := by ring
+    _ = (d0sq * ((v10⁻¹ : Kˣ) : K)) ^ p := by rw [hsq]
 
-end FieldIdentities
+end UnitIdentities
 
-/-! ## §3  Ordered-field instability band and viscous engagement bounds -/
+/-! ## §3  Ordered-ring instability band and viscous engagement bounds -/
 
-section OrderedFieldApproach
+section OrderedRingApproach
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Crow instability band criterion: `0 < crowGrowthSq aMut bMut` holds if and
 only if the two induction factors `aMut` and `bMut` share the same strict sign. -/
@@ -178,59 +183,70 @@ theorem crow_unstable_iff_same_sign (aMut bMut : K) :
   unfold crowGrowthSq
   exact mul_pos_iff
 
-/-- Earlier-engagement separation squared: `max` of the strain-race engagement
-`d2Strain` and the Lamb–Oseen viscous-race engagement from `PairViscousRace`. -/
-def d2Engage (d0sq d2Strain a0sq r ν : K) : K :=
-  max d2Strain
-    (PairViscousRace.sepSq d0sq r (PairViscousRace.tOverlap d0sq a0sq r ν))
+/-- Linearised separation squared `d₀² - r · t` at time `t` (matching `PairViscousRace.sepSq`). -/
+def sepSq (d0sq r t : K) : K := d0sq - r * t
+
+/-- Earlier-engagement separation squared with unit denominator `uDen` representing `r + 4ν`:
+`max d2Strain (d0sq - r · (d0sq - a0sq) · uDen⁻¹)`. -/
+def d2Engage (d0sq d2Strain a0sq r : K) (uDen : Kˣ) : K :=
+  max d2Strain (sepSq d0sq r ((d0sq - a0sq) * ((uDen⁻¹ : Kˣ) : K)))
 
 /-- Closed-form expression for the viscous-race engagement separation squared:
-`sepSq d0sq r (tOverlap d0sq a0sq r ν) = (4ν · d0sq + r · a0sq) / (r + 4ν)`. -/
-theorem d2_viscous_eq_explicit (d0sq a0sq r ν : K) (hr : 0 < r) (hν : 0 < ν) :
-    PairViscousRace.sepSq d0sq r (PairViscousRace.tOverlap d0sq a0sq r ν) =
-      (4 * ν * d0sq + r * a0sq) / (r + 4 * ν) := by
-  unfold PairViscousRace.sepSq PairViscousRace.tOverlap
-  have hden : r + 4 * ν ≠ 0 := by linarith
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-d0sq) * (mul_inv_cancel₀ hden)
+`sepSq d0sq r ((d0sq - a0sq) · (r + 4ν)⁻¹) = (4ν · d0sq + r · a0sq) · (r + 4ν)⁻¹`. -/
+theorem d2_viscous_eq_explicit (d0sq a0sq r ν : K) (uDen : Kˣ) (hDen : (uDen : K) = r + 4 * ν) :
+    sepSq d0sq r ((d0sq - a0sq) * ((uDen⁻¹ : Kˣ) : K)) =
+      (4 * ν * d0sq + r * a0sq) * ((uDen⁻¹ : Kˣ) : K) := by
+  unfold sepSq
+  have hu : (r + 4 * ν) * ((uDen⁻¹ : Kˣ) : K) = 1 := by
+    rw [← hDen, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  linear_combination -d0sq * hu
 
-/-- The earlier-engagement separation squared is strictly positive for all
-`d2Strain : K` whenever `0 < r`, `0 < ν`, and `0 ≤ a0sq < d0sq`. -/
-theorem d2Engage_pos (d0sq d2Strain a0sq r ν : K)
+/-- The earlier-engagement separation squared is strictly positive for all `d2Strain : K`
+whenever `0 < r`, `0 < ν`, `0 ≤ a0sq < d0sq`, and `uDen = r + 4ν`. -/
+theorem d2Engage_pos (d0sq d2Strain a0sq r ν : K) (uDen : Kˣ) (hDen : (uDen : K) = r + 4 * ν)
     (hr : 0 < r) (hν : 0 < ν) (ha0 : 0 ≤ a0sq) (hlt : a0sq < d0sq) :
-    0 < d2Engage d0sq d2Strain a0sq r ν := by
+    0 < d2Engage d0sq d2Strain a0sq r uDen := by
   unfold d2Engage
-  exact lt_of_lt_of_le
-    (PairViscousRace.sep_pos_at_tOverlap d0sq a0sq r ν hr hν ha0 hlt)
-    (le_max_right _ _)
-
-/-- **Uniform viscous cap on separation shrinkage:** for every strain-race
-cutoff `d2Strain : K` (arbitrarily small as core volume `V₁,₀ → 0⁺`) and every
-initial core variance `0 ≤ a0sq < d0sq`, the separation-shrinkage factor
-`d0sq / d2Engage` is uniformly bounded above by `(r + 4ν) / (4ν)`. -/
--- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
-theorem shrinkRatio_viscous_cap (d0sq d2Strain a0sq r ν : K)
-    (hr : 0 < r) (hν : 0 < ν) (ha0 : 0 ≤ a0sq) (hlt : a0sq < d0sq) :
-    d0sq / d2Engage d0sq d2Strain a0sq r ν ≤ (r + 4 * ν) / (4 * ν) := by
+  rw [d2_viscous_eq_explicit d0sq a0sq r ν uDen hDen]
   have hd0 : 0 < d0sq := lt_of_le_of_lt ha0 hlt
-  have hden : 0 < r + 4 * ν := by linarith
-  have h4ν : 0 < 4 * ν := by linarith
-  have heng_pos : 0 < d2Engage d0sq d2Strain a0sq r ν :=
-    d2Engage_pos d0sq d2Strain a0sq r ν hr hν ha0 hlt
-  have hvisc_le : (4 * ν * d0sq) / (r + 4 * ν) ≤ d2Engage d0sq d2Strain a0sq r ν := by
+  have hden_pos : 0 < (uDen : K) := by rw [hDen]; linarith
+  have hinv_pos : 0 < ((uDen⁻¹ : Kˣ) : K) := by
+    have hm : (uDen : K) * ((uDen⁻¹ : Kˣ) : K) = 1 := by
+      rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+    exact pos_of_mul_pos_right (by rw [hm]; exact zero_lt_one) (le_of_lt hden_pos)
+  have hnum_pos : 0 < 4 * ν * d0sq + r * a0sq := by nlinarith
+  exact lt_of_lt_of_le (mul_pos hnum_pos hinv_pos) (le_max_right _ _)
+
+/-- **Uniform viscous cap on separation shrinkage (cleared-denominator form):**
+for every strain-race cutoff `d2Strain : K` and every initial core variance `0 ≤ a0sq < d0sq`,
+`4ν · d0sq ≤ (r + 4ν) · d2Engage` (equivalently `d0sq / d2Engage ≤ (r + 4ν) / (4ν)`). -/
+-- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
+theorem shrinkRatio_viscous_cap (d0sq d2Strain a0sq r ν : K) (uDen : Kˣ)
+    (hDen : (uDen : K) = r + 4 * ν)
+    (hr : 0 < r) (hν : 0 < ν) (ha0 : 0 ≤ a0sq) (hlt : a0sq < d0sq) :
+    4 * ν * d0sq ≤ (r + 4 * ν) * d2Engage d0sq d2Strain a0sq r uDen := by
+  have hd0 : 0 < d0sq := lt_of_le_of_lt ha0 hlt
+  have hden_pos : 0 < r + 4 * ν := by linarith
+  have hinv_pos : 0 < ((uDen⁻¹ : Kˣ) : K) := by
+    have hm : (r + 4 * ν) * ((uDen⁻¹ : Kˣ) : K) = 1 := by
+      rw [← hDen, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+    exact pos_of_mul_pos_right (by rw [hm]; exact zero_lt_one) (le_of_lt hden_pos)
+  have hvisc_le : (4 * ν * d0sq) * ((uDen⁻¹ : Kˣ) : K) ≤
+      d2Engage d0sq d2Strain a0sq r uDen := by
     calc
-      (4 * ν * d0sq) / (r + 4 * ν)
-          ≤ (4 * ν * d0sq + r * a0sq) / (r + 4 * ν) := by
-            apply div_le_div_of_nonneg_right _ (le_of_lt hden)
+      (4 * ν * d0sq) * ((uDen⁻¹ : Kˣ) : K)
+          ≤ (4 * ν * d0sq + r * a0sq) * ((uDen⁻¹ : Kˣ) : K) := by
+            apply mul_le_mul_of_nonneg_right _ (le_of_lt hinv_pos)
             nlinarith
-      _ = PairViscousRace.sepSq d0sq r (PairViscousRace.tOverlap d0sq a0sq r ν) :=
-            (d2_viscous_eq_explicit d0sq a0sq r ν hr hν).symm
-      _ ≤ d2Engage d0sq d2Strain a0sq r ν := le_max_right _ _
-  rw [div_le_div_iff₀ heng_pos h4ν]
-  have hmul : 4 * ν * d0sq ≤ (r + 4 * ν) * d2Engage d0sq d2Strain a0sq r ν := by
-    have := (div_le_iff₀ hden).mp hvisc_le
-    linarith
-  linarith
+      _ = sepSq d0sq r ((d0sq - a0sq) * ((uDen⁻¹ : Kˣ) : K)) :=
+            (d2_viscous_eq_explicit d0sq a0sq r ν uDen hDen).symm
+      _ ≤ d2Engage d0sq d2Strain a0sq r uDen := le_max_right _ _
+  have hmul := mul_le_mul_of_nonneg_left hvisc_le (le_of_lt hden_pos)
+  have hu : (r + 4 * ν) * ((uDen⁻¹ : Kˣ) : K) = 1 := by
+    rw [← hDen, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have hEq : (r + 4 * ν) * ((4 * ν * d0sq) * ((uDen⁻¹ : Kˣ) : K)) = 4 * ν * d0sq := by
+    linear_combination (4 * ν * d0sq) * hu
+  rwa [hEq] at hmul
 
 /-- **Headline Crow dispersion and approach-engagement summary** for
 `rem:crow-approach-amplification`: combines the instability-band sign criterion,
@@ -239,19 +255,19 @@ engagement separation, and the core-ratio-independent viscous shrinkage cap. -/
 -- Ref: [leitner2026] fluid-dynamics/crow-approach-amplification
 -- Ref: [crow1970] Eqs. (26)–(29); [saffman1992] §11.3
 theorem crow_band_and_engage_summary
-    (aMut bMut d0sq d2Strain v10 a0sq r ν : K)
-    (hd2 : d2Strain ≠ 0) (hv : v10 ≠ 0)
-    (hrace : d2Strain ^ 2 = d0sq * v10)
+    (aMut bMut d0sq : K) (d2Strain v10 : Kˣ) (a0sq r ν : K) (uDen : Kˣ)
+    (hDen : (uDen : K) = r + 4 * ν)
+    (hrace : (d2Strain : K) ^ 2 = d0sq * (v10 : K))
     (hr : 0 < r) (hν : 0 < ν) (ha0 : 0 ≤ a0sq) (hlt : a0sq < d0sq) :
     (0 < crowGrowthSq aMut bMut ↔ (0 < aMut ∧ 0 < bMut) ∨ (aMut < 0 ∧ bMut < 0)) ∧
-    (d0sq / d2Strain) ^ 2 = d0sq / v10 ∧
-    0 < d2Engage d0sq d2Strain a0sq r ν ∧
-    d0sq / d2Engage d0sq d2Strain a0sq r ν ≤ (r + 4 * ν) / (4 * ν) :=
+    (d0sq * ((d2Strain⁻¹ : Kˣ) : K)) ^ 2 = d0sq * ((v10⁻¹ : Kˣ) : K) ∧
+    0 < d2Engage d0sq (d2Strain : K) a0sq r uDen ∧
+    4 * ν * d0sq ≤ (r + 4 * ν) * d2Engage d0sq (d2Strain : K) a0sq r uDen :=
   ⟨crow_unstable_iff_same_sign aMut bMut,
-   strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hd2 hv hrace,
-   d2Engage_pos d0sq d2Strain a0sq r ν hr hν ha0 hlt,
-   shrinkRatio_viscous_cap d0sq d2Strain a0sq r ν hr hν ha0 hlt⟩
+   strain_overlap_ratio_sq_eq_core_ratio d0sq d2Strain v10 hrace,
+   d2Engage_pos d0sq (d2Strain : K) a0sq r ν uDen hDen hr hν ha0 hlt,
+   shrinkRatio_viscous_cap d0sq (d2Strain : K) a0sq r ν uDen hDen hr hν ha0 hlt⟩
 
-end OrderedFieldApproach
+end OrderedRingApproach
 
 end QOU.FluidDynamics.CrowDispersion

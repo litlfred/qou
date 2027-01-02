@@ -19,7 +19,7 @@ The equation is monic in `y`, so `y` has no pole that `x` does not have, of the 
 `ℓ(W - D) = ℓ(D) + 2 - d ≥ 5 - d`, while `deg (W - D) = 4 - d`. If `d < 4`, this contradicts
 `finrank_le_deg`. So `d = 4`, and `W - D` is equivalent to an effective divisor of degree 0.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2 (the family `𝒞_t`).
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2 (the family `𝒞_t`).
 -/
 
 set_option autoImplicit false

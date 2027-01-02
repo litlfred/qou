@@ -76,7 +76,7 @@ def upCount (f : Fin n → Flavour) : ℕ := (Finset.univ.filter (fun s => ¬ f 
 
 theorem upCount_add_downCount (f : Fin n → Flavour) : upCount f + downCount f = n := by
   unfold upCount downCount
-  rw [add_comm, Finset.filter_card_add_filter_neg_card_eq_card, Finset.card_univ,
+  rw [add_comm, Finset.card_filter_add_card_filter_not, Finset.card_univ,
     Fintype.card_fin]
 
 /-- The self sum depends only on the strand counts. -/

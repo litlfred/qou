@@ -34,14 +34,14 @@ theorem cartan_abelianisation {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [
     [NormOneClass A] (H : A) :
     (∀ a : ℝ → ℂ, ContinuousOn a (Icc 0 1) →
       Tendsto (eulerOrderedProd fun t => a t • H) atTop
-        (𝓝 (exp ℂ ((∫ t in (0 : ℝ)..1, a t) • H)))) ∧
+        (𝓝 (exp ((∫ t in (0 : ℝ)..1, a t) • H)))) ∧
     (∀ {ι : Type*} (s : Finset ι) (c w : ι → ℂ) (n : ι → ℤ) {z₀ : ℂ} {r : ℝ}, 0 < r →
       (∀ i ∈ s, w i ∈ ball z₀ r) → ∀ {g : ℂ → ℂ}, DiffContOnCl ℂ g (ball z₀ r) →
       Tendsto (eulerOrderedProd fun t =>
           circlePullback (fun z => g z + ∑ i ∈ s, c i * (z - w i) ^ n i) z₀ r t • H) atTop
-        (𝓝 (exp ℂ ((2 * Real.pi * I * ∑ i ∈ s with n i = -1, c i) • H)))) ∧
+        (𝓝 (exp ((2 * Real.pi * I * ∑ i ∈ s with n i = -1, c i) • H)))) ∧
     ∀ {κ : Type*} (R : κ → ℂ),
-      (∃ g : Fin 2 → ℂ, ∀ k, g = NormedSpace.exp ℂ ((2 * Real.pi * I * R k) • ![(1 : ℂ), -1])) →
+      (∃ g : Fin 2 → ℂ, ∀ k, g = NormedSpace.exp ((2 * Real.pi * I * R k) • ![(1 : ℂ), -1])) →
         ∀ k l, ∃ m : ℤ, R k = R l + m :=
   ⟨fun _ ha => tendsto_orderedProd_cartan H ha,
     fun s c w n _ _ hr hw _ hg => tendsto_orderedProd_circle H s c w n hr hw hg,

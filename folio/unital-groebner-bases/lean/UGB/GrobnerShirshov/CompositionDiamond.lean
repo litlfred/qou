@@ -227,7 +227,8 @@ theorem avoid_of_linearIndependent
     have hrel : ∑ i ∈ T.attach, f.coeff i.1 • nfVec (ord := ord) (sys := sys) (e i) = 0 := by
       have h0 : toQuot sys (FreeAlg.mk f) = 0 := (toQuot_eq_zero_iff _).mpr hx
       rw [hsum, map_sum] at h0
-      simpa only [map_smul] using h0
+      simp only [map_smul] at h0
+      exact h0
     have hc := linearIndependent_iff'.mp (h.comp e he) T.attach (fun i => f.coeff i.1) hrel
     refine FreeAlg.ext fun m => ?_
     by_contra hne
@@ -260,7 +261,7 @@ theorem compositionDiamond_tfae (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord)) :
 /-- The equivalence of clauses 1 and 5, which `Quotient.lean` names `CompositionDiamond`. -/
 theorem compositionDiamond (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord)) :
     CompositionDiamond ord sys :=
-  (compositionDiamond_tfae hlc).out 0 4
+  (compositionDiamond_tfae hlc).out 1 5
 
 /-- **The converse**: if the normal-form monomials are a basis of the quotient, the system is a
 Gröbner–Shirshov basis. -/
@@ -273,6 +274,6 @@ Gröbner–Shirshov basis are linearly dependent in the algebra it presents. -/
 theorem not_linearIndependent_of_not_gs (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord))
     (hnot : ¬ IsGrobnerShirshovBasis G k ord sys) :
     ¬ LinearIndependent k (nfVec (ord := ord) (sys := sys)) :=
-  fun h => hnot (((compositionDiamond_tfae hlc).out 0 3).mpr h)
+  fun h => hnot (((compositionDiamond_tfae hlc).out 1 4).mpr h)
 
 end UGB.GrobnerShirshov.NFBasis

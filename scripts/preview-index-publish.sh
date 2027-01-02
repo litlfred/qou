@@ -51,4 +51,4 @@ done < "$RETIRED"
 if $DRY; then
   echo "dry run: would write ${#args[@]} entries"; cp -r "$OUT" "${DRY_OUT:-/tmp/preview-index-dry}"; exit 0
 fi
-bash scripts/lib/gh-pages-put.sh -m "preview index: $(wc -l < "$RETIRED") retired${BY:+, by $BY}" "${args[@]}"
+bash scripts/lib/gh-pages-put.sh --live-root -m "preview index: $(wc -l < "$RETIRED") retired${BY:+, by $BY}" "${args[@]}"

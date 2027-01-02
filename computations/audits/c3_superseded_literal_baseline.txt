@@ -4,7 +4,7 @@ audits/hardcoded_literal_audit.py
 canonical_mass_status_guard_test.py
 deltalambda/wlambda_binding_c_frame_conditionality_audit.py
 derived_chi_catalogue.py
-folio/quantum-observable-universe/nuclear-interactions/q-beta-form-a-n1-symbolic-table-data.md
+folio/meqou-standard-model/nuclear-interactions/q-beta-form-a-n1-symbolic-table-data.md
 habiro/habiro_mode_to_ladder_bridge.py
 mn_delta_pn_qbeta_habiro_cascade_probe.py
 probes/phi_q_spectral_combiner_probe.py

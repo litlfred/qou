@@ -29,7 +29,11 @@ theorem bijective_columnsMap : Function.Bijective (columnsMap 𝕜 n) := by
   constructor
   · intro a a' h
     refine funext fun i => ContinuousLinearMap.ext fun x => ?_
-    rw [sum_smul_stdVec x, _root_.map_sum, _root_.map_sum]
+    let α : ∀ i, EuclideanSpace (𝕜 i) (Fin (n + 1)) →L[𝕜 i] EuclideanSpace (𝕜 i) (Fin (n + 1)) := a
+    let α' : ∀ i, EuclideanSpace (𝕜 i) (Fin (n + 1)) →L[𝕜 i] EuclideanSpace (𝕜 i) (Fin (n + 1)) := a'
+    change α i x = α' i x
+    rw [sum_smul_stdVec x]
+    refine (_root_.map_sum (α i) _ _).trans (Eq.trans ?_ (_root_.map_sum (α' i) _ _).symm)
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul, map_smul]
     exact congrArg _ (congrFun (congrFun h i) j)

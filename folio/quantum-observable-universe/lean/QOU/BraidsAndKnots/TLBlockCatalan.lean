@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination

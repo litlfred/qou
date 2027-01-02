@@ -23,7 +23,7 @@ triangle `abc` misses `K` whenever `dist c a < ε`. -/
 theorem exists_thin_triangle_disjoint {a b : E} {K : Set E} (hK : IsClosed K)
     (h : Disjoint (segment ℝ a b) K) :
     ∃ ε, 0 < ε ∧ ∀ c : E, dist c a < ε → Disjoint (convexHull ℝ {a, b, c}) K := by
-  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near (by rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull)
+  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near (by rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
     (convex_segment a b) hK h
   refine ⟨ε, hε, fun c hc => hP _ ?_⟩
   intro p hp

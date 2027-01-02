@@ -25,6 +25,9 @@ Units are given as `x * y = 1` or `IsUnit`; no division, no matrices.
 import QOU.MassTheory.MTower.CableJMSpectrumStep
 import MathlibExt.LagrangeCoeffSum
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.MassTheory.MTower.CableJMBranching
 open Polynomial Finset QOU.MassTheory.MTower.CableJMSpectrumStep
 open QOU.MassTheory.MTower.CableIntertwinerUnits
@@ -210,7 +213,7 @@ theorem step_diag_zero (hff : f * f = f) (a : ι)
   set ε := aeval L' (lagPoly (ext r q qi (r a)) (Sum.inl a)) * e
   have hQ' := step_nodal hq hquad hL' hc hsf hLf hL'f hQ a
   have hα' : L' * ε = r a • ε := by
-    have := eigen_lag hQ' (Sum.inl a); simpa [ext] using this
+    have := eigen_lag hQ' (Sum.inl a); simpa [ext, ε, e] using this
   have hLe : L * e = r a • e := eigen_lag hQ a
   have hα : L * ε = r a • ε := by
     have hcm := commute_aeval (X := L) (a := L') hc (lagPoly (ext r q qi (r a)) (Sum.inl a))

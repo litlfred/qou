@@ -25,14 +25,14 @@ theorem hasDerivAt_rayInt_base (hb : (I * b ^ 3).re < 0) (z s : ℝ) :
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ))) (𝕜 := ℝ) (x₀ := s)
     (F := fun x (v : ℝ) => rayFn b 0 (-(I * x)) z v)
     (F' := fun x (v : ℝ) => rayFn b 2 (-(I * x)) z v + z * rayFn b 0 (-(I * x)) z v)
-    (bound := fun v => (1 + |z|) * K * Real.exp (-1 * v)) one_pos
+    (bound := fun v => (1 + |z|) * K * Real.exp (-1 * v)) (Metric.ball_mem_nhds s one_pos)
     (Eventually.of_forall fun x => (continuous_rayFn b 0 _ z).aestronglyMeasurable) (integrableOn_ray hb (by omega) _ z)
     ((continuous_rayFn b 2 _ z).add (continuous_const.mul (continuous_rayFn b 0 _ z))).aestronglyMeasurable ?_ (integrable_expDecay _)
     (Eventually.of_forall fun v x _ => hasDerivAt_rayFn_base b z x v)
   · refine (h.2.const_mul b).congr_deriv ?_
     have r := rayInt_two hb (-(I * s)) z
     have i2 := integrableOn_ray hb le_rfl (-(I * s)) z
-    have i0 := integrableOn_ray hb (zero_le 2) (-(I * s)) z
+    have i0 := integrableOn_ray hb zero_le_two (-(I * s)) z
     rw [integral_add i2 (i0.const_mul (z : ℂ)), integral_const_mul]
     change b * (rayInt b 2 (-(I * s)) z + z * rayInt b 0 (-(I * s)) z) = _
     linear_combination -I * r + b * (rayInt b 2 (-(I * s)) z + z * rayInt b 0 (-(I * s)) z) * I_sq
@@ -43,7 +43,7 @@ theorem hasDerivAt_rayInt_base (hb : (I * b ^ 3).re < 0) (z s : ℝ) :
       have := abs_sub_abs_le_abs_sub x s
       exact le_max_of_le_right (by linarith)
     have k2 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 2 le_rfl
-    have k0 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 0 (zero_le 2)
+    have k0 := hK z (le_max_left _ _) _ nx v (le_of_lt hv) 0 zero_le_two
     refine (norm_add_le _ _).trans ?_
     rw [norm_mul (z : ℂ), norm_real, Real.norm_eq_abs]
     nlinarith [mul_le_mul_of_nonneg_left k0 (abs_nonneg z)]

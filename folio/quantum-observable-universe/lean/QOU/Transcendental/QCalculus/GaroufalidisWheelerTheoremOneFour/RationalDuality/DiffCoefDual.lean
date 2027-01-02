@@ -35,7 +35,7 @@ theorem diffCoef_dual (h : GenericParam a b q) (j : Fin (n + 1)) {s : ℕ} (hs :
       mul_div_assoc, mul_div_assoc, mul_div_mul_left _ _ (by simp)]
   have hB : ∏ i, -b i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => neg_ne_zero.2 (h.b0 i)
   have e2 : (prodPoly fun i => (q * a i)⁻¹).coeff (n + 1 - s) = q⁻¹ ^ (n + 1 - s) * (prodPoly fun i => (a i)⁻¹).coeff (n + 1 - s) := by
-    rw [← prodPoly_smul]; congr 2; funext i; rw [mul_inv]
+    rw [← prodPoly_smul]; congr 2; refine congrArg _ (funext fun i => ?_); rw [mul_inv]
   obtain ⟨k, hk⟩ : ∃ k, n + 1 = s + k := ⟨_, (Nat.add_sub_cancel' hs).symm⟩
   have hk' : n + 1 - s = k := by omega
   unfold diffCoef

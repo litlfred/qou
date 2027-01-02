@@ -9,5 +9,13 @@
     "(2*w0**2 - 4*w0*w3 + 8*w1*w2 + 2*w3**2 + (q - 1)**2*(2*m0*n1 + m1**2 - 2*m3*n1 + 2*m3 + n0**2 - 2*n0*n3 + n3**2))/(q - 1)**2 = 0"
   ],
   "q0Anchor": "independent",
-  "q0AnchorReason": "symbolic in q throughout; no numeric q0 enters (owner ruling 2026-08-02)"
+  "q0AnchorReason": "symbolic in q throughout; no numeric q0 enters (owner ruling 2026-08-02)",
+  "scriptFile": "boost_covariance_substrate_dirac_probe.py",
+  "scriptHash": "f511a99c1621",
+  "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T10:50:50.894457+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

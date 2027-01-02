@@ -1,6 +1,8 @@
 import BraidKnotOctonion.CableWeightModules
 import HeckeTemperleyLieb.HabiroProp71
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The bracket of a closed cable braid is a quantum trace
 

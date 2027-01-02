@@ -123,7 +123,7 @@ def _run_main() -> int:
     y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(3, q).items()}
     basis = [("1", []), ("s0", [1]), ("s1", [2]),
              ("s0s1", [1, 2]), ("s1s0", [2, 1]), ("s0s1s0", [1, 2, 1])]
-    qf = float(q)
+    qf = float(q)  # float64-ok: float64 chi_lambda_braid_word floor check
     worst = mp.mpf(0)
     per_elt = {}
     for i, (name, w) in enumerate(basis):

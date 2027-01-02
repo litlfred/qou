@@ -64,10 +64,10 @@
   },
   "scriptFile": "qbeta_5two_route42_extended_bloch_anchor_probe.py",
   "scriptHash": "bfb72040ac3b",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "scriptCommitSha": "ebc54e2d66f07091ad4aee0919debb04660cb465",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-22T17:37:57.506333+00:00",
+  "computedAt": "2027-01-02T14:00:04.085737+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

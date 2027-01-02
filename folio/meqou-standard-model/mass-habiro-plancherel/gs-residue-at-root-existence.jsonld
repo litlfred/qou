@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-nonzero-habiro-dilogarithm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-nonzero-habiro-dilogarithm",
+  "kind": "proposition",
+  "title": "No argument of the quantum dilogarithm puts the graded trace in the Habiro ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring"
+  ],
+  "cites": [
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "gs-filtration",
+    "spectral-sequence",
+    "residue",
+    "cyclotomic",
+    "quantum-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.MassTheory.HabiroDilogarithmNoSpecialisation.no_specialisation",
+  "text": "gs-residue-at-root-existence.md",
+  "provenance": "authored"
+}

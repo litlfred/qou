@@ -13,6 +13,7 @@ Archimedean step: T3 `Cl_le_SU`
 namespace QOU.PathTower
 
 open Finset QOU.InformationTheory
+open scoped commutatorElement
 
 universe u
 
@@ -32,10 +33,13 @@ noncomputable def detHom (n : ℕ) (c : V) : unitary (Lev B.toData n) →* ℂ w
 theorem Cl_le_SU (n : ℕ) : Cl B n ≤ SU B n := by
   have hcont : ∀ c, Continuous (detHom B n c) := by
     intro c
-    have h1 : Continuous fun x : Lev B.toData n => LinearMap.toContinuousLinearMap
-        (E := EuclideanSpace ℂ (P B.toData n c)) (toAlg B.toData n x c) := by
-      exact continuous_apply (A := fun c => EuclideanSpace ℂ (P B.toData n c) →L[ℂ]
-        EuclideanSpace ℂ (P B.toData n c)) c
+    let ev : Lev B.toData n → EuclideanSpace ℂ (P B.toData n c) →L[ℂ]
+      EuclideanSpace ℂ (P B.toData n c) := fun x => x c
+    have h1 : Continuous ev := continuous_apply (A := fun c =>
+      EuclideanSpace ℂ (P B.toData n c) →L[ℂ] EuclideanSpace ℂ (P B.toData n c)) c
+    have h2 : (detHom B n c : unitary (Lev B.toData n) → ℂ) = fun g : unitary (Lev B.toData n) => (ev g).det :=
+      funext fun g => LinearMap.det_conj (ev g).toLinearMap (WithLp.linearEquiv 2 ℂ (P B.toData n c → ℂ))
+    rw [h2]
     exact (ContinuousLinearMap.continuous_det.comp h1).comp continuous_subtype_val
   refine Subgroup.topologicalClosure_minimal _ ?_ ?_
   · refine Subgroup.commutator_le.2 fun x _ y _ c => ?_

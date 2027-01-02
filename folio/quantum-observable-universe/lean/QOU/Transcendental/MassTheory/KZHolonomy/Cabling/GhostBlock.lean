@@ -113,7 +113,7 @@ theorem ghostBlock_conj [NeZero d] {κ : ℂ} (hc : ∃ r : ℚ, (r : ℂ) = c) 
       have hi := inBlock_lt (m := m) a i
       rw [siteEnd_gBraid (j := ⟨(k + 1) * a + i, hi⟩) (blockSites m k a) _ _ _
         (Fin.ext (by simp [blockSites, finProdFinEquiv, add_comm]))
-        (Fin.ext (by simp [blockSites, finProdFinEquiv]; ring)), ← endOf_siteHom]
+        (Fin.ext (by simp [blockSites, finProdFinEquiv]; ring))]
       have h2 := hC2 a i
       rw [inBlock, gen, dif_pos hi] at h2
       have h3 := hW1 ⟨(k + 1) * a + i, hi⟩
@@ -124,7 +124,7 @@ theorem ghostBlock_conj [NeZero d] {κ : ℂ} (hc : ∃ r : ℚ, (r : ℂ) = c) 
       have h5 := congrArg (· * endOf ℂ (d + 1) (len m k + 1) C) h3
       simp only [mul_assoc, h4, mul_one] at h5
       rw [Units.val_mul, hCE, mul_assoc]
-      exact h5
+      exact (congrArg (fun y => _ * (_ * y)) (endOf_siteHom (blockSites m k a) _).symm).trans h5
     · change ((W * CE : (Module.End ℂ _)ˣ) : Module.End ℂ _) * atPoint (d + 1) m k a _ = atPoint (d + 1) m k a (conj ℂ Wb _) * _
       rw [show conj ℂ Wb _ = _ from (conj_eq_iff (R := ℂ) _).2 (hWb2 s), atPoint, siteEnd_realE]
       exact hUr _

@@ -27,7 +27,7 @@ theorem coeff_eq (η : ∀ x : X.X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) {x�
   rw [coeff, mfderiv_symm hu]
   have := (η ((chartAt ℂ x₀).symm u) : ℂ →L[ℂ] ℂ).map_smul
     (deriv (change X x₀ ((chartAt ℂ x₀).symm u)) u) (1 : ℂ)
-  rw [smul_eq_mul, mul_one] at this
-  exact this
+  refine Eq.trans (congrArg (η ((chartAt ℂ x₀).symm u) : ℂ →L[ℂ] ℂ) ?_) this
+  exact (mul_one (deriv (change X x₀ ((chartAt ℂ x₀).symm u)) u)).symm
 
 end CompactSurface

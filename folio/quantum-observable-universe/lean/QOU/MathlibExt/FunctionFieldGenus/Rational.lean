@@ -151,11 +151,11 @@ theorem genus_of_surjective [Algebra K[X] F] [Algebra (RatFunc K) F]
       smul_eq_mul, mul_one]; rfl
   have h₁ : ∀ c : Fin 1 → RatFunc K, IsIntegral K[X] (∑ i, c i • b i) ↔ ∀ i, c i ∈ polySub K :=
     fun c => by
-      rw [hb, isIntegral_algebraMap_iff (algebraMap (RatFunc K) F).injective,
+      rw [hb, isIntegral_algebraMap_iff,
         IsIntegrallyClosed.isIntegral_iff, Fin.forall_fin_one]; rfl
   have h₂ : ∀ c : Fin 1 → RatFunc K, IsIntegral (RatFunc.inftyRing K) (∑ i, c i • b i) ↔
       ∀ i, c i ∈ degSub K ((fun _ => 0 : Fin 1 → ℤ) i) := fun c => by
-    rw [hb, isIntegral_algebraMap_iff (algebraMap (RatFunc K) F).injective,
+    rw [hb, isIntegral_algebraMap_iff,
       IsIntegrallyClosed.isIntegral_iff, Fin.forall_fin_one]
     constructor
     · rintro ⟨a, ha⟩; exact Or.inr (ha ▸ a.2)

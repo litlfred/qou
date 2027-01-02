@@ -504,7 +504,7 @@ def main() -> int:
             }
 
         comp_by_a = {a_v: _precompute_complex_fast(a_v) for a_v in distinct_a}
-        import numpy as np  # noqa: PLC0415
+        import numpy as np  # noqa: PLC0415  # float64-ok: exact int64 pairwise squared-distance bincount only
 
         w_like_b = b_pair_mev * w_like_ratio
         w_face = b_pair_mev * rho_q1

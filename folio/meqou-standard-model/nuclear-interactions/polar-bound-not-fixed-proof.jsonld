@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-polar-bound-not-fixed",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:polar-bound-not-fixed",
+  "kind": "proof",
+  "title": "Proof: No distance bound of the polar placement is singled out",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-polar-bound-not-fixed",
+    "papers/meqou-standard-model/blocks/prop-polar-placement-needs-bound"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PolarBoundFree.exists_bound_with_other_placement",
+  "text": "polar-bound-not-fixed-proof.md",
+  "provenance": "authored"
+}

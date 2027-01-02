@@ -21,7 +21,7 @@ namespace QOU.TripleLinking
 
 lemma hasFDerivAt_coneM {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (q : E4) : HasFDerivAt (coneM f) (coneD f q) q := by
   have h1 : HasFDerivAt (fun q : E4 => coL (f (tailL q))) ((coL.toContinuousLinearEquiv : ℍ[ℝ] →L[ℝ] E4).comp ((fderiv ℝ f (tailL q)).comp tailL)) q :=
-    (coL.toContinuousLinearEquiv : ℍ[ℝ] →L[ℝ] E4).hasFDerivAt.comp q ((hf.differentiable le_rfl (tailL q)).hasFDerivAt.comp q tailL.hasFDerivAt)
+    (coL.toContinuousLinearEquiv : ℍ[ℝ] →L[ℝ] E4).hasFDerivAt.comp q ((hf.differentiable one_ne_zero (tailL q)).hasFDerivAt.comp q tailL.hasFDerivAt)
   exact (EuclideanSpace.proj 0 : E4 →L[ℝ] ℝ).hasFDerivAt.smul h1
 
 end QOU.TripleLinking

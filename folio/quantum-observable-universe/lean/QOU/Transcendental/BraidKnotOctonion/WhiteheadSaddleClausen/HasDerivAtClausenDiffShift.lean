@@ -23,6 +23,8 @@ theorem hasDerivAt_clausen_diff_shift {θ s : ℝ} (h0 : 0 < θ) (h2 : θ + s < 
   have hshift : HasDerivAt (fun t : ℝ => t + s) 1 θ := (hasDerivAt_id θ).add_const s
   have hd2 := (QOU.Knot.hasDerivAt_clausen (θ := θ + s) (by linarith) h2).comp θ hshift
   have hcomb := hd1.sub (by simpa using hd2)
-  convert hcomb using 1; ring
+  convert hcomb using 1
+  · funext t; simp only [Pi.sub_apply, Function.comp_apply, add_comm]
+  · ring
 
 end QOU.Knot.WhiteheadSaddle

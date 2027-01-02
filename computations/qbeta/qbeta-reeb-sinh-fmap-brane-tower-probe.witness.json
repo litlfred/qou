@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:32:47.253904+00:00",
-  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T01:53:22.987234+00:00",
+  "commitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "assertions": [
     {
       "name": "cross_anchor_c3_swing_resolvable",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 3,
   "computation": "qbeta-reeb-sinh-fmap-brane-tower-probe",
   "scriptFile": "qbeta_reeb_sinh_fmap_brane_tower_probe.py",
-  "scriptHash": "b37556121f1d",
-  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "scriptHash": "2f28ce9cc36c",
+  "scriptCommitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,12 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -142,5 +145,7 @@
       }
     ],
     "interpretation": "A POSITIVE would identify ℓ_3 (the GAP-A-3 brane-tower level) and the f-map simultaneously. A NEGATIVE (no integer ℓ_3 with cross-anchor agreement under these six closed-form f-map candidates) sharpens the open structural question: either the brane-tower index is not a small integer (rational? anchor-dependent?) or the f-map family must extend beyond u^k, h^k, and the cosh/u/h products tested here."
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "cross-anchor test comparing c3 brane-tower level ell at both q_proton (q_at) and q_muon (q_muon_at)"
 }

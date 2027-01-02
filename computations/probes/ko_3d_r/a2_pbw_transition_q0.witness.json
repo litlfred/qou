@@ -1,4 +1,5 @@
 {
+ "scriptFile": "a2_pbw_transition_q0.py",
  "NMAX": 6,
  "n_entries": 532,
  "n_nonzero": 532,

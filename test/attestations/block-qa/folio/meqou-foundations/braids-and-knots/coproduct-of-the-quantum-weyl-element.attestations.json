@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/coproduct-of-the-quantum-weyl-element",
+    "path": "folio/meqou-foundations/braids-and-knots/coproduct-of-the-quantum-weyl-element"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd8d126b5f6f",
+          "ts": "b3e53b030aa3",
+          "lean": "d566a0e44ff9",
+          "lean_statement": "0f061ee80b78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c7b7d337c0d98f6399c40add9cf39c0d8e44ca",
+        "evidence": "An independent review agent compared the statement with weyl_coproduct, WtRep, weyl_cols, weylOp_Y and strings_eq_top and found it the same, except that Lean takes q = s^2, which the author note says. It checked every step of the written proof by hand, and step 1, the several-factor formula, the determinant map and the highest weight vectors by computation modulo a prime. It found no false step. It asked for the convention on binomials with negative lower index in step 1, a precise symmetry for F in step 4, the induction on the number of summands in step 5, credit to Toledano Laredo and Feigin, and some notation. All were corrected. These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

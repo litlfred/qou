@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-17 (Section 0.4 Solomon-link worked miniature empirical Step 5 + reader-facing Cal_e/Cal_q/Cal_pi, act_X, six-layer functor chain, and jargon-free named choices, 14 segments). Agent translations back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.ts",
    "line": 11,
    "segment": "S01",
    "locale": "ru",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 1,
    "segment": "S02",
    "locale": "ru",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 71,
    "segment": "S03",
    "locale": "ru",
@@ -71,7 +71,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 81,
    "segment": "S04",
    "locale": "ru",
@@ -93,7 +93,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 83,
    "segment": "S05",
    "locale": "ru",
@@ -115,7 +115,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 85,
    "segment": "S06",
    "locale": "ru",
@@ -137,7 +137,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 86,
    "segment": "S07",
    "locale": "ru",
@@ -159,7 +159,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 88,
    "segment": "S08",
    "locale": "ru",
@@ -181,7 +181,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 26,
    "segment": "S09",
    "locale": "ru",
@@ -203,7 +203,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts",
+   "block": "folio/meqou-foundations/introduction/pre-transcription-functor-boundary-spine.ts",
    "line": 5,
    "segment": "S10",
    "locale": "ru",
@@ -225,7 +225,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md",
+   "block": "folio/meqou-foundations/introduction/intro-functor-boundary-architecture.md",
    "line": 1,
    "segment": "S11",
    "locale": "ru",
@@ -247,7 +247,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 99,
    "segment": "S12",
    "locale": "ru",
@@ -269,7 +269,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 74,
    "segment": "S13",
    "locale": "ru",
@@ -291,7 +291,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 94,
    "segment": "S14",
    "locale": "ru",

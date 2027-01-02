@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-fibre-functor-gerbe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fibre-functor-gerbe",
+  "kind": "proposition",
+  "title": "Transitions of fibre functors and the $G$-gerbe they form",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fibre-functor-atlas",
+    "papers/meqou-foundations/blocks/prop-two-fibre-functors",
+    "papers/meqou-foundations/blocks/rem-tannaka-krein-overview",
+    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-fibre-functor-gerbe"
+  ],
+  "cites": [
+    "references/etingof-gelaki-nikshych-ostrik2015-tensor-categories"
+  ],
+  "tags": [
+    "fibre-functor",
+    "G-torsor",
+    "cocycle",
+    "gerbe"
+  ],
+  "leanRef": "qou:MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe",
+  "text": "fibre-functor-gerbe.md",
+  "provenance": "authored"
+}

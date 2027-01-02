@@ -111,7 +111,7 @@ to one in characteristic p. -/
     `Int.castRingHom (ZMod p)` coefficient-wise. -/
 noncomputable def reduceModP (p : ℕ) [Fact p.Prime] :
     LaurentPolynomial ℤ →+* LaurentPolynomial (ZMod p) :=
-  AddMonoidAlgebra.mapRangeRingHom ℤ (Int.castRingHom (ZMod p))
+  AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom (ZMod p))
 
 /-- Reduction mod p preserves zero. -/
 theorem reduceModP_zero (p : ℕ) [Fact p.Prime] :
@@ -125,7 +125,7 @@ theorem reduceModP_one (p : ℕ) [Fact p.Prime] :
 theorem reduceModP_formalQ (p : ℕ) [Fact p.Prime] :
     reduceModP p (formalQ ℤ) = formalQ (ZMod p) := by
   unfold reduceModP formalQ LaurentPolynomial.T
-  rw [AddMonoidAlgebra.mapRangeRingHom_single]
+  rw [AddMonoidAlgebra.mapRingHom_single]
   simp
 
 /-- **Element-wise F_p reduction** of a Hecke formal element
@@ -447,7 +447,7 @@ theorem to_perm_hecke_formal_one {R : Type*} [CommRing R] (n : ℕ) :
   by_cases hw : w = 1
   · subst hw; simp
   · have hne : permFinEquiv n w ≠ permFinEquiv n 1 := (permFinEquiv n).injective.ne hw
-    simp [Pi.single_eq_of_ne hw, Pi.single_eq_of_ne hne]
+    rw [Pi.single_eq_of_ne hne, Pi.single_eq_of_ne hw]
 
 theorem to_perm_hecke_formal_generator {R : Type*} [CommRing R] {n : ℕ} (i : Fin (n - 1)) :
     (fun w => heckeFormalGenerator (R := R) (n := n) i (permFinEquiv n w)) =
@@ -457,7 +457,7 @@ theorem to_perm_hecke_formal_generator {R : Type*} [CommRing R] {n : ℕ} (i : F
   by_cases hw : w = adjSwap i
   · subst hw; simp
   · have hne : permFinEquiv n w ≠ permFinEquiv n (adjSwap i) := (permFinEquiv n).injective.ne hw
-    simp [Pi.single_eq_of_ne hw, Pi.single_eq_of_ne hne]
+    rw [Pi.single_eq_of_ne hne, Pi.single_eq_of_ne hw]
 
 /-- Right unit law `x · 1 = x` for `heckeFormalMul`. -/
 theorem hecke_formal_mul_one {R : Type*} [CommRing R] {n : ℕ}

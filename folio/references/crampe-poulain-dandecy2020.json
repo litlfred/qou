@@ -9,7 +9,7 @@
     "pages": 52,
     "sections": 12
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
   "author": [
     {
@@ -21,13 +21,18 @@
       "given": "Loïc"
     }
   ],
+  "container-title": "Algebras and Representation Theory",
+  "volume": "26",
+  "issue": "3",
+  "page": "901-955",
   "issued": {
     "date-parts": [
       [
-        2020
+        2023
       ]
     ]
   },
-  "number": "arXiv:2001.11372",
-  "URL": "https://arxiv.org/abs/2001.11372"
+  "DOI": "10.1007/s10468-022-10116-7",
+  "URL": "https://arxiv.org/abs/2001.11372",
+  "note": "Published in Algebr. Represent. Theory 26(3) (2023), 901-955 (DOI 10.1007/s10468-022-10116-7, verified against Crossref; online 2022); 2020 preprint arXiv:2001.11372v1 held at library/arxiv-2001.11372v1/ (id 'crampe-poulain-dandecy2020' retained for cross-ref stability)."
 }

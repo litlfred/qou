@@ -182,7 +182,10 @@ def main() -> int:
 
     ok = all(p for _, p in A)
     print(f"\n  {sum(p for _, p in A)}/{len(A)} checks passed")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates Q_beta eps(n,p,q) functional mismatch at proton-pinned Q_MP.",
+    })
     print(f"  witness: {out}")
     return 0 if ok else 1
 

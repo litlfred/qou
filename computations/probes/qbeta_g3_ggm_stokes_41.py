@@ -421,7 +421,13 @@ def main() -> int:
     wb.add_assertion("substrate_tower_stable",
                      computed=1.0 if v4 else 0.0, expected=1.0, tolerance=0.5,
                      source="S+_11(e^-t) stable to >= 8 digits under truncation drop")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates GGM figure-eight Stokes matrix S+_11(e^-t) stability at "
+            "canonical proton pin t = log(q_at(50))"
+        ),
+    })
     return 0 if (v1 and v2 and v3 and v4) else 1
 
 
