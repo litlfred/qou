@@ -1396,3 +1396,8 @@ SIGN TRAP (mine, by hand, NOT read): the vacuum singles out the NEUTRAL letter. 
 ## 2027-01-02, about 21:55 UTC, swarm manager #2
 
 SPIRAL on the divisor of order 9. W-FSC's test (owner's relay): only q^2 per sheet gives [9] at q; q per sheet gives [9] at sqrt q. On main: QSpiralClock.lean, whose text reads "one full turn multiplies the distance to the pole by q", a reading the Lean does not use. By hand, NOT read: one sheet = one full turn of the value f = u^9, nine sheets = one full turn of u; the law "times q per full turn" is kept by powers, so the value gains q per sheet and only the SQUARE of the distance gains q^2. So the spiral works only if the weight of a state is the square; def:reeb-thermal-circle has the same factor of two. Further choices: stop after one turn, starting ray, centring. With session_01EucfRoTHPt78uvVaWdj8Qg.
+
+## 2027-01-02, about 22:05 UTC, swarm manager #2
+
+KIM HOLONOMY (W-FSC, owner's relay): gives tangential basepoints and transport on the blow-up, selects no weight; no way to alpha. Agreed.
+FIT, by hand, NOT read, all coprime p, m: the last divisor of the blow-up of x^p = y^m has the coordinate u = x^p/y^m and three marked points: 0 and infinity (crossings with its two neighbours, orders 9 and 5 for 3, 5) and 1 (the strand). So it is a sphere without 0, 1, infinity, the kind of object on the page thrice-punctured-exceptional-divisor. Possible gain: a canonical starting direction for the spiral. With session_01EucfRoTHPt78uvVaWdj8Qg.
