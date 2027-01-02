@@ -36,3 +36,6 @@ Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with str
 - FacetSqrt3Flip restated over a commutative ring (quotients as `Ring.inverse`, `p, n, m` units) and moved to `QOU/Electrical/`; strangler-ratchet-diff vs 350d13a2e1 clean on all 16 ratchets. PR #21168, commits a830398af4, c546b2a364.
 - FacetStellarCotan restated over a commutative ring (divisors as units; grind plus two linear_combination certificates from computations/probes/facet-q-spiral/stellar_cotan_ring_certificates.py) and moved to `QOU/Electrical/`; strangler diff clean, KG check PASS. Commit a5a2feeab7.
 - The other eight are held in bean qou-en18 with the reason for each.
+
+## 2027-01-02 (slice 4): Train 8 hold addressed on #21168 (3f9f366512)
+Main had already rewritten FacetSqrt3Flip/FacetStellarCotan over CommRing at the old path; merge keeps main versions as pure renames (deletion guard OK), drops this branch duplicate rewrite, leaves plan JSON and base-ring-exceptions identical to main, adds Electrical to BP009 approved dirs (owner card 2026-12-28 option C). Strangler diff clean.
