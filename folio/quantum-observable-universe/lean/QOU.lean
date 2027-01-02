@@ -6745,6 +6745,9 @@ import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
 import QOU.StandardModel.AetherFluidSolitonsBreathersAndKelvinModesBridge
 import QOU.StandardModel.AllElevenHardRootAndFrontierAttacksCapstone
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
+import QOU.StandardModel.CharacterAverageOfCrossing
+import QOU.StandardModel.CrossingRuleForComposites
+import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
@@ -7130,6 +7133,11 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DurationOfMeeting
+import QOU.Electromagnetism.StrengthAtALength
+import QOU.Electromagnetism.BohrOrbitAndClock
+import QOU.Electromagnetism.VacuumResponse
+import QOU.Electromagnetism.LastTick
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

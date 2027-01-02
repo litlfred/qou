@@ -67,7 +67,6 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import itertools
 import json
-import math
 import sys
 import time
 from pathlib import Path
