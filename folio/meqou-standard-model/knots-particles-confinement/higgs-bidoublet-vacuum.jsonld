@@ -15,7 +15,7 @@
   "title": "Higgs bidoublet vacuum $X_H = A^{(H)} \\otimes A^{(H)*}$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",
-    "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+    "papers/meqou-standard-model/blocks/rem-g-action-on-aether",
     "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "cites": [

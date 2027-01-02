@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import itertools
 import json
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402  (q0-anchor refill ratchet)
 from fractions import Fraction
 from pathlib import Path
 
@@ -160,7 +160,7 @@ def main() -> int:
     print(f"  inside 1 / across 1/4 average share = {avg}")
     wit["F_fcc"] = {"rows": rows, "as_predicted": fgood, "average_share_inside1_across_quarter": str(avg)}
     wit["all_predictions_held"] = ok
-    (HERE / "bulk-edge-share.witness.json").write_text(json.dumps(q0_stamped(wit, "independent", 'producer reads no q0: exact Fraction arithmetic at the test point q = 11/10'), indent=2) + "\n")
+    (HERE / "bulk-edge-share.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(wit, "independent", 'producer reads no q0: exact Fraction arithmetic at the test point q = 11/10'), script_path=__file__, engine=None, q0_anchor=False), indent=2) + "\n")
     print("all predictions held:", ok)
     return 0
 

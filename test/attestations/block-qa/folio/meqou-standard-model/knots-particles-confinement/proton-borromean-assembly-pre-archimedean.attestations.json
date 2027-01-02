@@ -71,6 +71,21 @@
         "reviewed_at": "2027-01-01T23:56:57.471256Z",
         "reviewed_sha": "d8c63b79b3854ae08a138073e0605394423edd1b",
         "evidence": "Stale cause: PR 19480 adds one sentence to the remark paragraph citing Lean quotientVolume_ΓVℂ_proved (QOU/Transcendental/MassTheory/KnotComplementVolume/MappingTorusLetterPoincare.lean: quotientVolume ΓVℂ = 2 * ENNReal.ofReal VOL_4_1; built with lake on v4.35, axioms propext/Classical.choice/Quot.sound), matching 'the same value is proved for the volume of H^3/Γ_V'. Items, preamble and proof are unchanged, so the earlier agreement check still holds; the remark still says the identity is not proved and names Γ_V, not m203."
+      },
+      {
+        "field_hash": {
+          "md": "6d3e8deac5d0",
+          "ts": "8fdde4ada86f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s-c-gammav-complement-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T09:50:00.587653Z",
+        "reviewed_sha": "6a93142e4104143d0ec0d733a19e0bc37353885a",
+        "evidence": "Stale cause: one sentence added to the remark paragraph citing Lean gammaV_braid_axis (QOU/Transcendental/MassTheory/KnotComplementVolume/MappingTorusLetterBraidAxis.lean: a quotient map from H^3 onto the complement of the closed braid of the half twists R, L with its axis, fibres = ΓVℂ orbits; built with lake on v4.35, axioms propext/Classical.choice/Quot.sound), matching 'H^3/Γ_V is the complement of the closed braid V together with its axis'. The reading R, L = σ1, σ2^-1 is stated as the standard map B3 -> PSL(2,Z), cited gueritaud2006 (added to cites). Items, preamble and proof are unchanged; the remark still says the identity is not proved."
       }
     ]
   }
