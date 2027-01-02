@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:16:16Z
+updated_at: 2027-01-02T12:20:47Z
 parent: qou-x2v3
 ---
 
@@ -587,3 +587,7 @@ CHARGE IN THE CLOCK (session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 at fef906eaa6e, Ch
 ## 2027-01-02 20:20Z, swarm manager #2
 
 Owner: "keep pushing.  lean prove all you can and merge when green and ready". Landed on it: #22857 (two charged bodies, gears that line up; GearsThatLineUp.lean; checker PASS at aedbd7d035), merge 39b4cafc13. Rule used: green, mergeable, checker PASS on the exact head. Waiting: #22861 (A, B, C; checker reading), #22862 (one number), #22803 and #22858 (notes to correct, then freeze the head). The S1 clause "V and W bound to L" still goes to the owner as a wording card before landing.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 16 (#22803, 49d117025b0). Coupling note corrected: no long-range exchange from the full twisted Dirac (contact term; gauge invariance needs B = 0, else a photon mass), so no FSC from it; only the twist weight cancels. Clock note §5: Lean ExteriorChargeTrace B = 2^(N-2)(sum c^2 + (sum c)^2); the ratio de/(d+e) is arithmetic only, its premises open. The force gap is located (phase-or-force, strand-forces-scope, sm-qed-exchange). A tie of the L-holonomy to the meeting scalar needs Wick and gives a Chern-Simons-type level, no 1/r; the curvature coefficient stays free.
