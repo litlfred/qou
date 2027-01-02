@@ -1191,6 +1191,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "lambropoulou1994" },
   { id: "lehrer-zhang2015" },
   { id: "hu-xiao2010" },
 
