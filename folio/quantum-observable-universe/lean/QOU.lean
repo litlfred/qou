@@ -7042,6 +7042,7 @@ import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.FreeLineCrossing
 import QOU.Electromagnetism.PhotonLoopCharges
+import QOU.Electromagnetism.GenericChargeVertex
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension

@@ -32,6 +32,29 @@ rules had been sketched by hand first; no value of a coupling had been computed.
    factor is free, for C because `u` is. So nothing was evaluated, and by these rules the axioms do not determine the
    fine-structure constant.
 
+## The general rule, before any particle
+
+Owner, 2027-01-02: "quarks, protons etc all need to follow generic QOU model rules that are then applied to SM"; "always need to keep prior
+entaglemet/antimatter". This section was added after the two steps below were done for the Standard Model; the particles there are
+substitutions into it. Take strands of any degrees, lines, and a vacuum with a charge `h`. A state has a charge `x` in an abelian group `A`.
+
+| General statement | Status |
+|---|---|
+| A vertex is additive over composites. If it vanishes on `h`, it is a vertex on `A` modulo `h`, and only one | Lean, `vertex_through_quotient` |
+| One weight and one line, `h` with coprime entries: the vertex is `det(h, x)` times one constant. Several weights and lines leave several neutral photons, one for each rank of `A/h` | Lean, `vertex_rank_two`; the last clause by hand |
+| Any symmetric exchange `(a, m; m, b)`, minus its part along `h`, is `(ab - m²) det(h, x) det(h, y)` | Lean, `screened_rank_two` |
+| A vertex equal on the `k` letters of a strand with trivial volume is zero on them, up to `k`-torsion. A rule made from morphisms sees only the lines | Lean, `blind_to_weights`; that morphisms are equal on the letters is by hand |
+| The crossing of a line with itself can be changed by any unit in any model with a charge, leaving charge 0 alone | on main, `LineCrossing` |
+| A state with its antimatter partner has total charge 0. The two loops are equal and add to `2 f(x)²`; the exchange between the two is `-2 f(x)²` | Lean, `pair_total`, `pair_loops` |
+| Over all exterior states of `n` letters with charges `c`: `4 Σ Q² = 2ⁿ (Σ c² + (Σ c)²)` | Lean, `sum_sq_exterior` |
+| `n` odd and `Σ c = 0` (S1): matter and antimatter have the same sum | Lean, `matter_eq_antimatter` |
+
+**With the partner kept.** The test below is for a photon emitted and absorbed by the same member. For the pair it is `2 Q²` over two
+members, so the table does not change. If the photon may also go from one member to the other, the total is 0 for every particle, since the
+pair is neutral. Which loops are meant has to be said; the ratio `Q²` belongs to the first.
+
+**Substitution.** Degrees 3 and 2, one line, `h = (2T, 6Y) = (-1, 3)`: `det(h, x) = -6Q`. The five letters have `Q = -1/3` three times, `1` and `0`.
+
 ## Step 1: the line
 
 | Statement | Status |
@@ -108,12 +131,14 @@ to the whole triplet, not to `Q`. No definition is proposed.
 
 ## The sum over all particles
 
-- `3 (1 + 4/3 + 1/3) = 8` is right. The corpus has it per generation and per left-handed state: `Σ Q² = 16/3` over the sixteen states
-  (`sm-term-lists`, item 7), and `3 · (16/3) / 2 = 8`. It follows from S1 and S2, with three generations put in.
-- `2/(3π)` is the one-loop coefficient of one Dirac particle of unit charge in `d(1/α)/d ln μ`, up to sign. All the matter together then gives
-  `8 · 2/(3π) = 16/(3π)`, not `2/(3π)`.
-- In the corpus `2/(3π) = 8/(12π)` has `8 = b₁`, the number of harmonic forms on Bring's surface, and `12π` its area. That the matter
-  sum is also 8 is a coincidence of two numbers so far: no page or Lean file found links them, and no page derives `2/(3π)` from matter.
+- With the general formula, `n = 5`, `Σ c = 0` and `Σ c² = 4/3`: matter and antimatter of one generation give `32/3`, each half `16/3`
+  (Lean, `one_generation`; the matter half is `sm-term-lists`, item 7). Three generations, put in by S2: **16 for matter, 32 with antimatter.**
+- The number 8 in `3 (1 + 4/3 + 1/3)` counts each particle once, with left and right together: electron, three up, three down, in three
+  generations. It is half of 16, because the sixteen states list left and right separately.
+- `2/(3π)` is the one-loop coefficient of one Dirac particle of unit charge in `d(1/α)/d ln μ`, up to sign; its antiparticle and both
+  handednesses are already in it. All the charged fermions together give `8 · 2/(3π) = 16/(3π)`, not `2/(3π)`.
+- In the corpus `2/(3π) = 8/(12π)` has `8 = b₁`, the number of harmonic forms on Bring's surface, and `12π` its area. That the sum over
+  particles is also 8 is a coincidence of two numbers so far, and it is not 8 once states or antimatter are counted: no page or Lean file found links them, and no page derives `2/(3π)` from matter.
 
 ## Limits
 
