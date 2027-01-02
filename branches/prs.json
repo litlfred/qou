@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:34:39Z",
- "generatedBy": "preview-index.yml run 53285235707",
+ "generatedAt": "2027-01-02T10:37:40Z",
+ "generatedBy": "preview-index.yml run 53285496458",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,110 @@
  },
  "prs": [
   {
+   "number": 22795,
+   "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6261f329d09b123e3f0a877b44deeb157b7ee5f7",
+   "branch": "claude/chiral-mass-laws-definition-2027-01-02",
+   "updatedAt": "2027-01-02T10:37:11Z",
+   "createdAt": "2027-01-02T10:04:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22791,
+   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
+   "stage": "draft",
+   "labels": [],
+   "head": "56b5448a0aa02f25c52ab58534289394a2899b8c",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:36:58Z",
+   "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22816,
+   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "cd29f82b358d58f08f89fc4b18b7bb1bc4476eaf",
+   "branch": "claude/foundations-bring-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:36:45Z",
+   "createdAt": "2027-01-02T10:33:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22819,
+   "title": "Correct ten fluid and gravity conjectures; prove four of them in narrowed form",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ba4f310e2b09b330a429e860d043670de599d052",
+   "branch": "claude/fluid-gravity-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:36:08Z",
+   "createdAt": "2027-01-02T10:36:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFvrentGZuPL8b8us6CxE8m"
+   }
+  },
+  {
+   "number": 22818,
+   "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
+   "stage": "ready",
+   "labels": [],
+   "head": "a112e37ecde60f8633f293b6382f5c6fdbfc06c2",
+   "branch": "claude/bring-twisted-averages-2027-01-02",
+   "updatedAt": "2027-01-02T10:36:01Z",
+   "createdAt": "2027-01-02T10:36:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5095ddc32410fefda785d2f558065dc114545cd5",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:35:44Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22804,
+   "title": "Rank two from the degree bound, and the scale over any commutative ring",
+   "stage": "draft",
+   "labels": [],
+   "head": "22aadf28ac518914b33b5d28ff822e71ff297f42",
+   "branch": "claude/strand-rank-citations-2027-01-02",
+   "updatedAt": "2027-01-02T10:35:02Z",
+   "createdAt": "2027-01-02T10:19:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22807,
    "title": "Settle six Habiro and mass-theory conjectures: three refuted, three proved",
    "stage": "ready",
@@ -85,21 +189,6 @@
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22816,
-   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "ff94d296ac63d54463638f16c7208f6c7e9c7a75",
-   "branch": "claude/foundations-bring-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:33:57Z",
-   "createdAt": "2027-01-02T10:33:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
   },
   {
    "number": 22815,
@@ -141,21 +230,6 @@
    }
   },
   {
-   "number": 22786,
-   "title": "Deformed-level pairing shell becomes a definition; confinement phases item 2 for generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "d9ea7050e597718826e59e5e8c42929b9b985c95",
-   "branch": "claude/pairing-shell-confinement-2027-01-02",
-   "updatedAt": "2027-01-02T10:32:11Z",
-   "createdAt": "2027-01-02T09:55:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
    "number": 22812,
    "title": "What the causal past keeps: partners, joined strands, and the Planck factor",
    "stage": "draft",
@@ -164,63 +238,6 @@
    "branch": "claude/causal-past-partners-2027-01-02",
    "updatedAt": "2027-01-02T10:32:00Z",
    "createdAt": "2027-01-02T10:32:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bd5aea8d753d09df38c57ba3db86956e117b349a",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:30:30Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22799,
-   "title": "Fine-structure formula: q, 9 and 10 are assumptions; notes on what the axioms can produce",
-   "stage": "draft",
-   "labels": [],
-   "head": "ae789dccc55250850e670d5b86a9781ab1ab485a",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T10:29:36Z",
-   "createdAt": "2027-01-02T10:09:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22790,
-   "title": "Genus-4 knot pair: the choice is free, and picking it needs no surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "032f407ec87032848aaf160b14c4f59db8d33843",
-   "branch": "claude/n76-narrow-sentences-2027-01-02",
-   "updatedAt": "2027-01-02T10:29:08Z",
-   "createdAt": "2027-01-02T10:00:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQK5kSuzKbeDctFbKLG1VJw"
-   }
-  },
-  {
-   "number": 22791,
-   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
-   "stage": "draft",
-   "labels": [],
-   "head": "eac54c756e782a4b6a68bddd73d4f3a8bf4bd7f7",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:28:58Z",
-   "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -250,21 +267,6 @@
    "createdAt": "2027-01-02T10:28:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22801,
-   "title": "Two pages: the curve y^2 = x^5 - 1 is not embedded in Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "40d16586d4c6d0fba4571b10e432dc0948c3f2aa",
-   "branch": "claude/quintic-not-embedded-2027-01-02",
-   "updatedAt": "2027-01-02T10:26:02Z",
-   "createdAt": "2027-01-02T10:14:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
   },
   {
    "number": 22805,
@@ -299,18 +301,6 @@
    "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
    "updatedAt": "2027-01-02T10:19:45Z",
    "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22804,
-   "title": "Rank two from the degree bound, and the scale over any commutative ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "0217a92ced6903541ae5999037d85684c5849773",
-   "branch": "claude/strand-rank-citations-2027-01-02",
-   "updatedAt": "2027-01-02T10:19:38Z",
-   "createdAt": "2027-01-02T10:19:38Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -353,21 +343,6 @@
    "branch": "claude/heavy-quark-locks-definition-2027-01-02",
    "updatedAt": "2027-01-02T10:09:29Z",
    "createdAt": "2027-01-02T10:07:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22795,
-   "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
-   "stage": "ready",
-   "labels": [],
-   "head": "68bf9efadb2f1ee80b16f9f58ec7b4d6be64779f",
-   "branch": "claude/chiral-mass-laws-definition-2027-01-02",
-   "updatedAt": "2027-01-02T10:04:19Z",
-   "createdAt": "2027-01-02T10:04:18Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
