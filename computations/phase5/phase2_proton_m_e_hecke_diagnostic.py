@@ -162,7 +162,7 @@ def main() -> int:
     # M_HECKE_PIPELINE_AT_Q0 returns mp.mpf (PR #637); use mp.nstr
     # for display, preserve precision per the no-float64 directive.
     _p_over_e = M_HECKE_PIPELINE_AT_Q0['p'] / M_HECKE_PIPELINE_AT_Q0['e']
-    print(f"  CODATA m_p / m_e  = {float(M_P_MEV/M_E_MEV):.4f}")
+    print(f"  CODATA m_p / m_e  = {mp.nstr(M_P_MEV/M_E_MEV, 8)}")
     print(f"  Path A ratio      = {mp.nstr(M_HECKE_PIPELINE_AT_Q0['p'], 6)}/"
           f"{mp.nstr(M_HECKE_PIPELINE_AT_Q0['e'], 6)} = "
           f"{mp.nstr(_p_over_e, 6)}")
@@ -181,10 +181,10 @@ def main() -> int:
             "terms": {k: str(v) for k, v in terms.items()},
             "t1_t4_only": str(t1_t4),
         }
-        print(f"  {atom_label:>10}  {float(total):>+14.4e}  "
-              f"{float(terms['term1_descended']):>+10.4f}  "
-              f"{float(terms['term4_frob_per_vortex']):>+10.4f}  "
-              f"{float(t1_t4):>+10.4f}")
+        print(f"  {atom_label:>10}  {mp.nstr(total, 5):>14}  "
+              f"{mp.nstr(terms['term1_descended'], 6):>10}  "
+              f"{mp.nstr(terms['term4_frob_per_vortex'], 6):>10}  "
+              f"{mp.nstr(t1_t4, 6):>10}")
     print()
 
     # ─── Approach B: categorical-formula ratio ──────────────────────────
@@ -199,15 +199,15 @@ def main() -> int:
             "tr_M_q0": str(tr),
             "categorical_ratio_to_m_e_Hecke": str(ratio),
         }
-        print(f"  {label:>10}  |tr_M| = {float(tr):.6f}   "
-              f"ratio_to_m_e_Hecke = {float(ratio):.4f}")
+        print(f"  {label:>10}  |tr_M| = {mp.nstr(tr, 7)}   "
+              f"ratio_to_m_e_Hecke = {mp.nstr(ratio, 6)}")
     print()
     if "proton" in b_results:
         ratio_pe = mp.mpf(b_results["proton"]["categorical_ratio_to_m_e_Hecke"])
-        print(f"  m_p/m_e (categorical-ratio prediction) = {float(ratio_pe):.4f}")
-        print(f"  m_p/m_e (CODATA)                       = {float(M_P_MEV/M_E_MEV):.4f}")
+        print(f"  m_p/m_e (categorical-ratio prediction) = {mp.nstr(ratio_pe, 6)}")
+        print(f"  m_p/m_e (CODATA)                       = {mp.nstr(M_P_MEV/M_E_MEV, 8)}")
         print(f"  Categorical ratio is OFF by factor "
-              f"{float(M_P_MEV/M_E_MEV / ratio_pe):.1f}")
+              f"{mp.nstr(M_P_MEV/M_E_MEV / ratio_pe, 5)}")
     print()
 
     # ─── Approach C: Path A ratio (post-PR #637 derived values) ─────────
@@ -251,9 +251,9 @@ def main() -> int:
         "Wenzl-bridge anchor) + T4 (Frobenius per-vortex) only — quarantining "
         "T2 (single-pole), T3 (pair-pole), T5 (chirality-BW), T6 (Habiro "
         "residue) until each closes individually.  Currently T1+T4 yields:\n"
-        f"    proton:   {float(a_results['p (proton)']['t1_t4_only']):>+10.4f}\n"
-        f"    neutron:  {float(a_results['n (neutron)']['t1_t4_only']):>+10.4f}\n"
-        f"    deuteron: {float(a_results['D (deuteron)']['t1_t4_only']):>+10.4f}\n"
+        f"    proton:   {mp.nstr(mp.mpf(a_results['p (proton)']['t1_t4_only']), 6):>10}\n"
+        f"    neutron:  {mp.nstr(mp.mpf(a_results['n (neutron)']['t1_t4_only']), 6):>10}\n"
+        f"    deuteron: {mp.nstr(mp.mpf(a_results['D (deuteron)']['t1_t4_only']), 6):>10}\n"
         "Note: T1+T4 ratio (proton/neutron) ~ 1.022 vs CODATA m_p/m_n ~ 0.999 "
         "(off by 2.3%) — confirming T1+T4 alone is not the right closure either, "
         "but is the cleanest currently-trustable subset.\n"

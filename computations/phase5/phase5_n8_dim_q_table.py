@@ -290,13 +290,14 @@ def main() -> int:
         num, den = factor_signature(p)
         lean_expr = composite_factor_lean(num, den)
         # Numerical d_λ at q=1 (classical S_n irrep dimension).
-        from math import factorial as fact
-        d_classical = fact(n) // (1)
+        d_classical = 1
+        for _k in range(2, n + 1):
+            d_classical *= _k
         for h in hooks:
             d_classical = d_classical // h if h > 0 else d_classical
         # Spot-check the lean expr at q=1 numerically by sympy substitution.
         sympy_dim = dim_q_via_quantum_hooks(p, q)
-        sympy_at_1 = float(sp.cancel(sympy_dim).subs(q, 1))
+        sympy_at_1 = int(sp.cancel(sympy_dim).subs(q, 1))
         rows.append({
             "idx": i,
             "partition": list(p),
