@@ -515,6 +515,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
   { id: "baranovsky-ginzburg1996" },
 
+  // ── Bogopolski–Sviridov 2008 ──────────────────────────────────
+  { id: "bogopolski-sviridov2008" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -5136,6 +5139,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bozejko-speicher1994" },
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
+  { id: "majid1998-braided-reconstruction" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
   // 2026-12-27: Lean -- Ref: keys with no entry (check-citation-keys.py), bean qou-m8gh, range t-z.
