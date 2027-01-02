@@ -98,9 +98,11 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T19:00:50.018355+00:00",
+ "engine": "sympy+mpmath",
+ "computedAt": "2027-01-02T09:48:14.600348+00:00",
  "scriptFile": "yd_exact_probe.py",
- "scriptHash": "4485688d0b95",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "1d733f8b4f3c",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0
 }

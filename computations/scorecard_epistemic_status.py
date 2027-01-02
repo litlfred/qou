@@ -408,6 +408,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                      "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
+                     "the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; "
                      "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): "
                      "1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; "
                      "Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling "
@@ -415,6 +416,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "open: mu1 = 1/(8pi), the index 9 and the additive assembly"),
     "alpha_form_c": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                      "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
+                     "the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; "
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
     "rydberg_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                        "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "

@@ -137,6 +137,7 @@ export default chapter({
         "quantum-torus-q-difference-kernel",
         "em-coupling-projection",
         "em-coupling-projection-proof",
+        "em-coupling-ring-levels",
         "alpha-em-specht-exclusion-and-two-loop-monotone",
         "alpha-em-specht-exclusion-and-two-loop-monotone-proof",
       ],

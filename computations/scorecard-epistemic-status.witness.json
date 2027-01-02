@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T09:58:26.201052+00:00",
-  "commitSha": "7793269aa82fad9ac0ce07cf146fe78022b9b1f1",
+  "computedAt": "2027-01-02T10:07:53.651610+00:00",
+  "commitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "ddf88e4cffd1",
-  "scriptCommitSha": "7793269aa82fad9ac0ce07cf146fe78022b9b1f1",
+  "scriptHash": "d08434116a62",
+  "scriptCommitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -922,7 +922,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -938,7 +938,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); conditional on AlphaEmTwoLoopBlochSchwingerClass",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; conditional on AlphaEmTwoLoopBlochSchwingerClass",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {

@@ -62,12 +62,14 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
     "GENUS4": ("Neutrinos and electroweak", "the two torus knots of genus 4 set the electromagnetic coupling (N76)"),
     "OHRYD": ("Molecules", "Rydberg $\\mathrm{O\\text{--}H}$ bond and two-hydrogen-bond skein scaling"),
+    "HBCOOP": ("Molecules", "cooperativity factor $[2]_{q_0} - 1$ of the hydrogen bonds in water"),
     "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
+    (r"^Water latent heat.*pure QOU|^\$L_\{\\mathrm\{vap.*Koszul", "OHRYD HBCOOP GENUS4"),
     (r"^Water latent heat|^\$L_\{\\mathrm\{vap", "OHRYD GENUS4"),
     (r"^Fine-structure|^Rydberg constant", "GENUS4"),
     (r"^\$D_0\(\\mathrm\{C\{-\}C\}\)|^Homologous \$\\Delta_f H|^Cycloalkane ring strain|^Carbonyl \$D\(", "ORGBOND"),

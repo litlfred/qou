@@ -98,7 +98,7 @@ variable (h30 : (30 : K) ≠ 0) {α β γ : K} (h : IsRoots 1 α β γ)
 include h30 h
 
 theorem planeOne_ne (τ : Perm (Fin 5)) : ¬ ∃ m, ∀ k, planeOne β γ (τ k) = m :=
-  ((isTritangent_planeOne h30 h).comp τ).ne
+  ((isTritangent_planeOne h30 h (root_ne h30 (IsRoots.rotate (IsRoots.rotate h))).1.isUnit).comp τ).ne
 
 theorem valuesOne_injective : Function.Injective (valuesOne β γ) := by
   obtain ⟨b0, -⟩ := root_ne h30 (IsRoots.rotate h)
@@ -434,7 +434,8 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
   have one : ∀ {α β γ : K}, IsRoots 1 α β γ → ∀ τ : Perm (Fin 5),
       ∃ w, IsTritangent (fun k => planeOne β γ (τ k)) w ∧ ∀ i, IsHyperflex (w i) := by
     intro α β γ h τ
-    have t := (isTritangent_planeOne h30 h).comp τ
+    have t := (isTritangent_planeOne h30 h
+      (root_ne h30 (IsRoots.rotate (IsRoots.rotate h))).1.isUnit).comp τ
     refine ⟨_, t, fun i => (isHyperflex_iff h30 (t.ne_zero i) (t.onBring i)).2 ?_⟩
     have n : ∀ {i j : Fin 5}, i ≠ j → τ⁻¹ i ≠ τ⁻¹ j := fun h => τ⁻¹.injective.ne h
     match i with
@@ -451,7 +452,14 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     · exact one h
     · exact one h'
     · exact one h''
-  · have t := (isTritangent_planeTwo h30 h huv huv').comp τ
+  · have hDU : IsUnit ((β - α) * (α * β - 1)) := by
+      obtain ⟨hab, -, -⟩ := h.ne (ten_ne h30) one_ne_zero
+      obtain ⟨-, -, rc⟩ := IsRoots.root h
+      refine (mul_ne_zero (sub_ne_zero.2 hab.symm) fun e => ?_).isUnit
+      have : γ = -4 := by linear_combination h.e3 - γ * e
+      rw [this] at rc
+      exact mul_ne_zero (four_ne h30) (ten_ne h30) (by linear_combination -rc)
+    have t := (isTritangent_planeTwo h30 h hDU huv huv').comp τ
     refine ⟨_, t, 0, (isHyperflex_iff h30 (t.ne_zero 0) (t.onBring 0)).2
       ⟨τ⁻¹ 0, τ⁻¹ 1, τ⁻¹.injective.ne (by decide),
         by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩, fun i hi => ?_⟩
