@@ -38,7 +38,25 @@ For `m = 2t-1` each difference mod `m`, up to sign, occurs once. So each pair oc
 
 **The steps between letters.** With `N` letters of degrees `t-1` and `t` there are `2N-1 = 4t-3` different steps, the crossings of `T(2, 4t-3)`. Here I find only the count. The crossings of that knot are all alike and lie in a circle. The steps lie on a line, with a middle one, zero.
 
-*A better home for the second number.* By the literature (search result only) the petal number of `T(t, 2t-1)` is also `4t-3`: the least number of loops if the knot is drawn with a single crossing point for all strands. So both numbers belong to **one** knot for every `t`: `N(t-1)` double crossings, or `4t-3` petals. For `T(3,5)` they are 10 and 9. No second knot and no equal genus is needed. But I have no map from steps to petals, and no reason to multiply the two.
+## 3a. All strands over one point (added later the same day, at the manager's request)
+
+**A petal picture** draws the knot as a flower. There is one crossing point, and the thread passes through it again and again, each time at another height. After each pass it makes a simple loop, a petal, and comes back. The petal number is the least number of passes.
+
+**The theorem.** For `n`, `s` without common factor and `2 ≤ n < s < 2n`, the petal number of `T(n, s)` is `2s-1` (Lee and Lee, Theorem B). For `T(t, 2t-1)` with `t ≥ 3` it is `4t-3`, and this case is already in Kim, No and Yoo, Theorem 1. The trefoil is the case `t = 2`, with 5. So both numbers belong to **one** knot for every `t`: `N(t-1)` double crossings at least, or `4t-3` passes over one point. For `T(3,5)` they are 10 and 9. No second knot and no equal genus is needed.
+
+*Checked here:* a flower with the heights 5, 7, 4, 9, 3, 8, 2, 6, 1 has the Alexander polynomial of `T(3,5)` (at three test values), and no flower with seven passes has it.
+
+**Is it the "common tick", one point where everything meets?** Partly.
+- *True:* every two passes meet, exactly once, at the same point of the picture. The picture is nothing but the order of the heights, a permutation of `4t-3` numbers.
+- *True, from the proof of Lee and Lee:* `T(t, 2t-1)` is one full turn of `t` strands and then `t-1` more steps. One full turn with one step takes `2t+1` passes, and each further step two more: `2t+1 + 2(t-2) = 4t-3`. So the flower holds one full turn, but it is not itself the full turn.
+- *Not true:* the passes do not happen at the same time. They come one after the other along the thread, at different heights. The common point is a point of the projection, seen from above. A common tick is one moment for different clocks. So for the tick this is a picture, and not a relation.
+
+**Are nine passes and ten crossings ever multiplied?** I found no natural way.
+- They belong to two different drawings of the knot. No drawing shows both: the flower with nine passes has 36 pairs at its point, and not ten.
+- Nine passes have 45 pairs if a pass may be paired with itself, and 90 is twice that. But this is `n(n+1)` from nine alone. For general `t` it is `(4t-3)(4t-2)`, the form of the linked loops, and not passes times crossings. The pairs of a pass with itself do not occur in the picture.
+- Both are least numbers over all drawings. Such numbers are compared, and I know no result that multiplies them.
+
+So the product is still put in. I also have no map from the steps between letters to the passes: the passes lie in a circle, the steps on a line.
 
 ## 4. Most information for least computation (P3)
 
@@ -92,4 +110,4 @@ The knot needs only that `N` is odd; its number of strands is then `(N+1)/2`. Fo
 - Script: `computations/audits/every_pair_meets_once.py`, whole numbers only. "All of them `T(3,5)`" is shown by braid moves, not by the polynomial alone.
 - A first run of the search counted words that leave a strand untouched. Those close to links. They are removed.
 - The letters of `V` and `W` are counted with the line as 1, as the manager asked.
-- **Literature.** Crossing number and genus of torus knots: standard (Murasugi 1991), from memory. Petal number: [arXiv 2310.19486](https://arxiv.org/abs/2310.19486), seen as a search result only. That 10_123 is the closure of the alternating word, and that it needs ten crossings: knot tables, from memory. I found no source for "every pair of pieces meets once" (one search); it is easy, so it may well be known.
+- **Literature.** Crossing number and genus of torus knots: standard (Murasugi 1991), from memory. Petal number: E.-K. Lee and S.-J. Lee, *Petal grid diagrams of torus knots*, J. Knot Theory Ramifications (2023), [doi 10.1142/S0218216523500992](https://doi.org/10.1142/S0218216523500992), [arXiv 2310.19486](https://export.arxiv.org/abs/2310.19486), Theorem B and Corollary 4.10, read in the arXiv version. Cited from there: H. Kim, S. No, H. Yoo, J. Knot Theory Ramifications 31 (2022) 2250096, Theorem 1; Z. Nie, *Petal diagram for simple braids* (arXiv, 2023), who has Theorem B independently; C. Adams and others, *Knot projections with a single multi-crossing*, J. Knot Theory Ramifications 24 (2015) 1550011; lower bound by N. Kuiper's superbridge index, Math. Ann. 278 (1987) 193-210. That 10_123 is the closure of the alternating word, and that it needs ten crossings: knot tables, from memory. I found no source for "every pair of pieces meets once" (one search); it is easy, so it may well be known.

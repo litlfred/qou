@@ -3,7 +3,7 @@
 Whole numbers and polynomials with whole coefficients only.
 """
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import gcd
 
 
@@ -174,4 +174,75 @@ for t in range(2, 60):
                 for a in range(1 - d, d, 2) for b in range(1 - e, e, 2)}) == steps
     assert (pairs == steps + 1) == (t == 3) == ((t - 1) ** 2 == 2 * (t - 1))
     assert pairs - steps - 1 == (2 * t - 1) * (t - 3)
+
+# 6. Petal pictures: p passes over one point, pass i at height h[i]; the thread turns by half a turn
+#    less 1/(2p) from pass to pass. Alexander polynomial by values mod a prime.
+PRIME = 1000003
+
+
+def petal_values(h, ts):
+    p = len(h)
+    n = p // 2
+    place = [n * i % p for i in range(p)]
+    visits = []                             # crossings in the order of the thread, drawn apart slightly
+    for i in range(p):
+        gap = lambda j: (place[j] - place[i] + n) % p - n
+        visits += [(i, j) for j in sorted((j for j in range(p) if j != i), key=gap)]
+    arc, c = {}, 0
+    for i, j in visits:
+        if h[i] < h[j]:                     # an under-pass ends an arc
+            arc[i, j] = (c, c + 1)
+            c += 1
+        else:
+            arc[i, j] = c
+    rows = []
+    for i, j in visits:
+        if h[i] < h[j]:
+            left = 2 * ((place[j] - place[i]) % p) < p
+            rows.append((arc[j, i] % c, arc[i, j][0], arc[i, j][1] % c, left))
+    out = []
+    for t in ts:
+        m = [[0] * c for _ in rows]
+        for r, (o, a, b, left) in zip(m, rows):
+            r[o] += 1 - t
+            r[a if left else b] += t
+            r[b if left else a] -= 1
+        m = [r[:-1] for r in m[:-1]]
+        d = 1
+        for k in range(c - 1):
+            q = next((x for x in range(k, c - 1) if m[x][k] % PRIME), None)
+            if q is None:
+                d = 0
+                break
+            if q != k:
+                m[k], m[q], d = m[q], m[k], -d
+            d = d * m[k][k] % PRIME
+            inv = pow(m[k][k], -1, PRIME)
+            for x in range(k + 1, c - 1):
+                u = m[x][k] * inv % PRIME
+                if u:
+                    m[x] = [(v - u * w) % PRIME for v, w in zip(m[x], m[k])]
+        out.append(d)
+    return out
+
+
+def fits(h, poly, ts=(2, 3, 5)):
+    """Is the polynomial of the petal picture +-t^k times poly, at all the test values?"""
+    got = petal_values(h, ts)
+    want = [sum(a * t ** i for i, a in enumerate(poly)) for t in ts]
+    return any(all((e * pow(t, k, PRIME) * w - g) % PRIME == 0 for t, w, g in zip(ts, want, got))
+               for k in range(-40, 41) for e in (1, -1))
+
+
+def stairs(n, rest):
+    """Heights n+1, ..., 1 in turn with the heights in rest."""
+    return [x for pair in zip(range(n + 1, 0, -1), rest) for x in pair] + [1]
+
+
+for n in (2, 3, 4):                         # Lee and Lee, proof of Corollary 4.10: T(n,n+1)
+    assert fits(stairs(n, range(2 * n + 1, n + 1, -1)), alexander(torus(n, n + 1), n))
+nine = [r for r in permutations(range(6, 10)) if fits(stairs(4, r), t35)]
+print("nine passes with the polynomial of T(3,5), among the 24 tried:", [stairs(4, r) for r in nine][:3])
+assert not any(fits((7,) + r, t35) for r in permutations(range(1, 7)))
+print("no picture with seven passes has it")
 print("all checks pass")
