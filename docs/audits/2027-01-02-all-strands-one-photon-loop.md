@@ -143,13 +143,18 @@ In rule C let `a` and `b` be the exchanges of weight and line charge, and `(a + 
 - **They are two.** One is the scale of the action: multiplying `a` and `b` by `t` multiplies `e` by `t` (Lean, `factor_scales`). The other is the ratio
   of `a` to `b`, which the crossing `u` of the line carries: with `a` kept, `e` still takes every value with `a - e` a unit (Lean, `factor_free`).
   Fixing one leaves the other. The normalisation of the action alone therefore does not fix the factor.
-- **One trace leaves one.** *Premise: one action with one scale `f` and one trace over the states.* Then the inverse exchanges are `f Σ T²` and
-  `f Σ Y²`, and `1/e = f (Σ T² + Σ Y²)` (Lean, `factor_of_one_trace`). The mixed sum `Σ T Y` over all exterior states is zero, because the
-  weights of a strand add to zero and the line charge is the same on its letters (from `sum_mul_exterior`; the last step by hand). So
-  `1/e = f Σ Q²` for any strands, and only `f` is left.
-- **The premise is not an axiom.** The corpus says the same of the trace action in `rem:weak-mixing-angle-what-is-missing`. It fixes the ratio, and it
-  carries the convention on which states are summed: counting antimatter doubles `Σ Q²` and halves `f`, so the two cannot be separated.
-- No value is computed: `f` is free.
+- No value is computed.
+
+**Named candidate: one action, one trace over the states.** This is a candidate premise, not an assumption of the book, and no axiom implies it. It says
+that the weight and the line get their exchanges from one action, with one scale `f` and one trace over the states.
+
+| | |
+|---|---|
+| What it fixes | The ratio of `a` to `b`: the inverse exchanges are `f Σ T²` and `f Σ Y²` |
+| What follows | `1/e = f (Σ T² + Σ Y²)` (Lean, `factor_of_one_trace`), and this is `f Σ Q²` for any strands, since the mixed sum `Σ T Y` over all exterior states is zero: the weights of a strand add to zero and the line charge is the same on its letters (from `sum_mul_exterior`; the last step by hand) |
+| What it leaves free | `f`, the scale of the action |
+| What must be said with it | Which states are traced. With antimatter `Σ Q²` doubles, so the same `e` needs half the `f`. Only the product `f Σ Q²` has a meaning by itself |
+| In the corpus | `rem:weak-mixing-angle-what-is-missing` also treats one trace action as a further premise |
 
 ## One scale for the charged strands
 
