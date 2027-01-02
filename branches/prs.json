@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:22:36Z",
- "generatedBy": "preview-index.yml run 53296600152",
+ "generatedAt": "2027-01-02T12:25:36Z",
+ "generatedBy": "preview-index.yml run 53296866604",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,66 @@
  },
  "prs": [
   {
+   "number": 22860,
+   "title": "Sixth cut: the typed Garside element and the weighted decay energy",
+   "stage": "draft",
+   "labels": [],
+   "head": "cd44131476092f8efc1d5f6e4be33c478f22ed49",
+   "branch": "claude/move-garside-gram-2027-01-02",
+   "updatedAt": "2027-01-02T12:25:11Z",
+   "createdAt": "2027-01-02T12:05:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 21303,
+   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
+   "stage": "ready",
+   "labels": [],
+   "head": "aef359604e5f3190029b4d8a742b3a3f23319d4f",
+   "branch": "claude/strangler-fast-default-2026-12-28",
+   "updatedAt": "2027-01-02T12:24:51Z",
+   "createdAt": "2026-12-28T14:57:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
    "number": 22803,
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "fca77289b458cef30b152d48ff6f4cdadd380cc4",
+   "head": "9dd8c1b97a865186e07419e8c5c4116599fb4e60",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:22:25Z",
+   "updatedAt": "2027-01-02T12:23:47Z",
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22865,
+   "title": "Define D_q-modules on Bun_G",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "a5e406c50de5b3f68f9851d7df56b852686819f7",
+   "branch": "claude/dq-modules-bun-g-2027-01-02",
+   "updatedAt": "2027-01-02T12:23:29Z",
+   "createdAt": "2027-01-02T12:14:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
+   }
   },
   {
    "number": 22867,
@@ -99,38 +149,6 @@
    }
   },
   {
-   "number": 22866,
-   "title": "lean(base-ring): Wave 20 \u2014 generalize 13 core modules to [CommRing R] (296\u2192309, crossing 300)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "798d9bfc9a198a32dc235b1abc27ba524157c8f2",
-   "branch": "claude/base-ring-wave-20-2027-01-02",
-   "updatedAt": "2027-01-02T12:21:22Z",
-   "createdAt": "2027-01-02T12:21:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22860,
-   "title": "Sixth cut: the typed Garside element and the weighted decay energy",
-   "stage": "draft",
-   "labels": [],
-   "head": "93451ff834f70c25ba1265923ad844589b9016f2",
-   "branch": "claude/move-garside-gram-2027-01-02",
-   "updatedAt": "2027-01-02T12:18:50Z",
-   "createdAt": "2027-01-02T12:05:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22823,
    "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
    "stage": "ready",
@@ -145,23 +163,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22865,
-   "title": "Define D_q-modules on Bun_G",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "8f05ec03a48f37e55c109761770c5516796dff10",
-   "branch": "claude/dq-modules-bun-g-2027-01-02",
-   "updatedAt": "2027-01-02T12:14:55Z",
-   "createdAt": "2027-01-02T12:14:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
    }
   },
   {
@@ -892,27 +893,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21303,
-   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
-   "stage": "ready",
-   "labels": [],
-   "head": "05977d46119663a6ee8ac2094f235720b5237e0b",
-   "branch": "claude/strangler-fast-default-2026-12-28",
-   "updatedAt": "2026-12-29T11:05:54Z",
-   "createdAt": "2026-12-28T14:57:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
