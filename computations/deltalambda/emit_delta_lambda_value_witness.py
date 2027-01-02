@@ -58,7 +58,11 @@ def hook_length_syt_count(lam: tuple[int, ...]) -> int:
         for c in range(part):
             cols[c] += 1
     # product of hook lengths
-    from math import factorial
+    def factorial(m: int) -> int:
+        out = 1
+        for _k in range(2, m + 1):
+            out *= _k
+        return out
     prod = 1
     for i, row in enumerate(lam):
         for j in range(row):
@@ -88,7 +92,11 @@ def main() -> int:
 
     # sanity identities (self-check, not a fit)
     # Σ (f^λ)^2 = n!  ;  Σ_{λ⊢6} sgn·f^λ should match committed data (D: Σ sgn f^λ = 16 = 2^4, #4556 §4)
-    from math import factorial
+    def factorial(m: int) -> int:
+        out = 1
+        for _k in range(2, m + 1):
+            out *= _k
+        return out
     checks = {}
     for atom, n in [("D", 6), ("T", 9), ("4He", 12)]:
         sqsum = sum(hook_length_syt_count(l) ** 2 for l in partitions(n))
