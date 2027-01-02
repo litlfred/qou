@@ -45,8 +45,8 @@ With `3x + 2y = 0`, charges x of W and y of V, and the smallest integers (x, y) 
 
 1. **It is not `[9][10]`.** The highest power of q is 2 or 3, against 17.
 2. **No index can be `q[9][10]`.** An index with integer charges is unchanged by q -> 1/q. `q[9][10]` is not. So the
-   factor q cannot come from a trace form; it has to come from a crossing. That is how the page obtains it, from the
-   square of the singlet eigenvalue.
+   factor q cannot come from a trace form; it has to come from a crossing. The page used to take
+   it from the square of the singlet eigenvalue; since #22766 it states the factor as an assumption.
 3. **The scale is free.** Charges (mx, my) multiply I by m^2. The trace form fixes ratios of couplings, not
    one coupling, unless the overall coefficient of the action is also given. The datum does not give it.
 
