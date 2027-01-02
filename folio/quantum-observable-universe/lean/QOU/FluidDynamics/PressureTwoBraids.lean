@@ -19,8 +19,8 @@ Over a commutative ring `R`, with no division. A unit is a pair `u, u'` with
   `P λ λ'`, which is `0` at `λ = 1`;
 * with no shunt, a unit charge has the response `C - |n|` (up to the factor
   two, no division), so the grounding constant `C` is free and a grounded
-  chain of radius `N + 1` gives `N + 1`; a neutral pair has the finite
-  energy `2|m|`;
+  chain of radius `N + 1` gives `N + 1`; for that kernel a neutral pair has
+  the finite energy `2|m|`;
 * with the shunt `P λ λ'` on the chain over `ℤ`, the response is
   `c` with `c * (λ - λ') = 1`.
 -/
@@ -62,7 +62,7 @@ theorem full_turn_antisymmetric (q t : R) (h : q * t = 1) :
   unfold P; linear_combination (2 : R) * h
 
 /-- The two eigenvalues of one crossing give different pressures unless
-`4 q = 0`: their difference times `q` is `2 (q² + 1)`. -/
+`2 (q² + 1) = 0`: their difference times `q` is `2 (q² + 1)`. -/
 theorem crossing_states_differ (q t : R) (h : q * t = 1) :
     q * P q t - q * P (-t) (-q) = 2 * (q ^ 2 + 1) := by
   rw [crossing_symmetric q t h, crossing_antisymmetric q t h]; ring
@@ -163,8 +163,8 @@ theorem grounded_response (N : ℕ) :
   have e : (((N + 1 : ℕ) : ℤ)).natAbs = N + 1 := by omega
   unfold noShunt; rw [e]; simp
 
-/-- A neutral pair, `+1` at `0` and `-1` at `m`: twice its energy is `2|m|`,
-whatever the grounding constant `C`. -/
+/-- A neutral pair, `+1` at `0` and `-1` at `m`: twice its energy is `2|m|`
+for the kernel `C - |x - y|`, whatever `C` is. -/
 theorem dipole_energy (C : R) (m : ℤ) :
     noShunt C 0 + noShunt C 0 - 2 * noShunt C m = 2 * (m.natAbs : R) := by
   unfold noShunt; simp; ring

@@ -58,4 +58,12 @@ for k in [1, 3, -2]:
 gh = lambda k: c*t**k
 check('half-line, at 0 (degree 1): c(q-1)', (gh(0) - gh(1) + (q + t - 2)*gh(0)) - c*(q - 1))
 
+# (iv) chain really grounded at distance M on both sides: pair energy |m| - m^2/(2M)
+def Gd(x, y, M):
+    a, b = min(x, y), max(x, y); return sp.Rational((a + M)*(M - b), 2*M)
+for M in [4, 10, 50]:
+    check(f'grounded M={M}: L G = delta', sum(abs(2*Gd(x,0,M) - Gd(x-1,0,M) - Gd(x+1,0,M) - (1 if x == 0 else 0)) for x in range(-M+1, M)))
+    for m in [1, 3]:
+        E = Gd(0,0,M) + Gd(m,m,M) - 2*Gd(0,m,M)
+        check(f'grounded M={M}, m={m}: pair energy |m| - m^2/(2M)', E - (m - sp.Rational(m*m, 2*M)))
 print(f'{sum(ok)}/{len(ok)} PASS')
