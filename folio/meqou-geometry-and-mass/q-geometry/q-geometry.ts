@@ -398,6 +398,8 @@ export default chapter({
         "torus-knot-n-dim-jones-proof",
         "torus-link-jones-polynomial",
         "torus-link-jones-polynomial-proof",
+        "torus-links-by-markov-moves",
+        "torus-links-by-markov-moves-proof",
         "borromean-n-dim-jones",
         "borromean-n-dim-jones-proof",
         "hecke-folded-walk-spectral-collapse",

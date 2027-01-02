@@ -16,7 +16,7 @@ export default proposition({
     "stokes-sandwich",
     "resurgence",
   ],
-  uses: ["prop:fivetwo-dt-spectrum-split"],
+  uses: [],
   cites: [
     "garoufalidis-gu-marino2023peacock",
     "fantini-wheeler2024",
@@ -93,17 +93,6 @@ export default proposition({
         "\"$\\det \\pm 2$ phenomenon\" is cited elsewhere and a reader " +
         "meeting it should know which sign the derivation actually gives.",
     },
-    {
-      kind: "note",
-      date: "2026-08-19",
-      body:
-        "The inversion relation constrains the chirality pair without " +
-        "collapsing it: transposition is not the chirality involution " +
-        "$\\tau$, so `prop:fivetwo-dt-spectrum-split` is not in tension with " +
-        "it — the ordered pair of off-diagonal constants stays genuinely " +
-        "ordered. Stated in the block body because \"the two blocks are " +
-        "mutually inverse\" reads at first like it should trivialise the " +
-        "split.",
-    },
+    { kind: "note", date: "2027-01-02", body: "The paragraph on the inversion relation no longer refers to an ordered pair (4,3): the mirror image does not exchange the two constants (prop:fivetwo-mirror-stokes)." },
   ],
 });
