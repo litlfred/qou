@@ -1,5 +1,4 @@
 {
- "scriptFile": "scan.py",
  "q0": "1.1099785827513808076",
  "n_complex_distinct_phases": 4,
  "phases": [
@@ -23,5 +22,13 @@
  "hits_within_1e-3": [],
  "chance_expectation": "0.002546",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptFile": "scan.py",
+ "scriptHash": "f52ccf7154c5",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:50:33.517621+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
