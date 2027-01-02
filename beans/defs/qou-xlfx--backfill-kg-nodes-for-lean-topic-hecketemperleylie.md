@@ -2,7 +2,7 @@
 # qou-xlfx
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic HeckeTemperleyLieb (520 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:26Z
 updated_at: 2026-11-28T20:58:26Z
@@ -24,3 +24,5 @@ Group 3 (2027-01-02, PR 22743, on top of PR 22737; PR 22730 merged): young-symme
 2027-01-02, group 5: PR #22747 (ready, on top of #22746), 3 results: prop:temperley-lieb-crossing-is-the-r-matrix, prop:tensor-powers-split-into-jones-wenzl-summands, prop:hecke-elements-modulo-h. 178 internal labels. 171 files of this topic still have no label. Candidates: HeckeLanglandsDual, LinkDiagramMarkov, LengthAdditive, HeckeSymmetricAlgebra, MonotoneWordTraceFactorizes, MarkovTraceRadical, Specht* (absolute irreducibility, multiplicities).
 
 Group 6 (Jan 2 2027), the last files: PR #22750, on main. Groups 4 and 5 (#22746, #22747) are merged. Five pages: closed braids under the Markov moves, when the Markov trace is multiplicative, when the Temperley-Lieb algebra is separable, its Gröbner-Shirshov basis, the Birman-Murakami-Wenzl relations on a self-dual strand. All other files of the topic have a label with a reason. Close this bean when #22750 merges. Open question, not claimed: for which delta and n >= 5 is TL_n(delta) separable over a ring (criterion: all Gram determinants are units; an explicit list only for n <= 4).
+
+2027-01-02: PR 22750 is merged. All six groups are on main, and every file of the topic has a page or a label. Closed.

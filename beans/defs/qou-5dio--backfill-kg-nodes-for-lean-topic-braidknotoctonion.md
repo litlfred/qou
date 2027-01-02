@@ -12,3 +12,5 @@ parent: qou-qm2d
 Library modules in topic `BraidKnotOctonion` with no block in the paper: 739 need a block, 32 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic BraidKnotOctonion`. Definition of done and conventions: parent epic qou-qm2d.
 
 2027-01-02: claimed by the thread "Write paper blocks for the physics clusters" (after qou-xlfx). Count now: 1391 modules need a block, 103 covered.
+
+Group 1 (2027-01-02, branch claude/braids-knots-kg-backfill-1-2027-01-02, pushed; the PR waits for the owner's tap): homfly-skein-of-the-annulus, hadji-morton-basis, power-sums-of-murphy-operators. 46 supporting files labelled internal. Independent review done and corrections made. Left for later groups: the oriented skein category (presentation, universal property), Lukac idempotents and meridian eigenvectors, Ariki-Koike algebras, BMW representations, mixed tensor space, q-Plancherel measure, Milnor triple and Borromean rings, PL topology, KZ for types B, C, D.
