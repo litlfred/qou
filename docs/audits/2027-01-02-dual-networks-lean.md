@@ -22,10 +22,10 @@ Setting, given by the manager and not read from a page: light is a network whose
 ## 2. What is proved
 
 Lean:
-- `QOU/Electromagnetism/DualNetworks.lean`: 20 theorems over a commutative group or ring; order only in `thomson_unique`.
+- `QOU/Electromagnetism/DualNetworks.lean`: 28 theorems over a commutative group or ring; order only in `thomson_unique`.
 - `QOU/Transcendental/Observations/StarPlaquetteResistance.lean`: 1 theorem, the one archimedean statement (ℝ, π).
-Both pass lean-direct (`-DautoImplicit=false -s 65536`) with exit 0 and no warnings. All 21 theorems use at most `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`.
-Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, exact, 19/19).
+Both pass lean-direct (`-DautoImplicit=false -s 65536`) with exit 0 and no warnings. All 29 theorems use at most `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`.
+Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, exact, 31/31).
 
 **1. Time on the powers of a line.** Take a commutative group M, a function t: ℤ → M and a full turn λ, with the balance law t(a + b) = t(a)·t(b)·λ^{ab}.
 - If u² = λ and g·u = t(1), then t(n) = gⁿ u^{n²} for every integer n (`line_time`). The proof shows t/(gⁿu^{n²}) is a homomorphism equal to 1 at 1 (`hom_one`, `gauss_balanced`). Also t(0) = 1 (`time_zero`).
@@ -37,6 +37,7 @@ Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, 
 - At the minimum, (r₁ + r₂)m = r₁n, and the two branches have the same voltage: r₂m = r₁(n − m) (`one_loop_parallel`, the parallel law).
 - The least energy is r₁r₂n²/(r₁ + r₂) (script).
 - This is the scalar case of `parallel_two_channel_completion_of_squares` and matches `returns_are_parallel`.
+- *Exact only for real currents.* If the loop charge m runs over the integers, the sum over m is the parallel law times a theta factor that depends on n·r₁/(r₁ + r₂) modulo 1 (the premise note, #22966, §3). The identity above holds for every m; what fails for whole charges is that the minimum is attained.
 
 **3. Thomson's principle, on any finite network** (`thomson`, `thomson_unique`). Take edges E with head and tail in vertices V, resistances r, and a flux i whose voltage drops come from a potential, r_e·i_e = p(head e) − p(tail e) (no mesh currents).
 - For every flux z without divergence, E(i + z) = E(i) + E(z), with E(z) = Σ r_e z_e². The cross term vanishes because a gradient pairs with a flux only through its divergence (`gradient_pairing`).
@@ -67,6 +68,23 @@ because −(k + n)² + 2(k + n)n = −k² + n². For a subgroup H of charges wit
 - *The statement.* Give every link of the four-dimensional star lattice the conductance κ, with κ·r = 1. The field of a unit charge at rest then solves κ·div = source, and it equals r/(4π|x|) up to C|v|⁻³. So the strength of the 1/|x| tail is the edge resistance divided by 4π. The proof uses that the field equation is linear (`div_static_smul`, proved over a commutative ring in `DualNetworks.lean`) on top of `star_plaquette_coulomb`.
 - *The lattice.* The star lattice in four dimensions has the ten steps ±p₀, …, ±p₄ with Σ pₐ = 0. A charge at rest along p₀ sees the projected lattice, whose neighbours are the body-centred cubic steps (±1, ±1, ±1). |x| is the position in space in those units.
 - *What it assumes:* the plaquette action with equal weights, the linear coupling of the charge, and the direction of rest p₀ (from `star_plaquette_coulomb`). Whether light is this lattice is not claimed.
+
+**7. Squared charges over the states of N letters** (`sum_sq_even`, `alt_sum_charge`, `alt_sum_sq_charge`, `vw_instance`).
+- Already on main: `GenericChargeVertex.sum_sq_exterior`, 4·Σ_{all subsets} Q² = 2^N (Σ c² + (Σ c)²), and `matter_eq_antimatter`, which gives even = odd for N odd with total charge 0.
+- New here: for every N ≥ 3, with no condition on the total, the even subsets carry exactly half, 8·Σ_{even} Q² = 2^N (Σ c² + (Σ c)²). The reason is that the alternating sum Σ_S (−1)^{|S|} Q_S² vanishes for N ≥ 3, which is also proved.
+- *Instance V + W\*:* charges 1, 0, −1/3, −1/3, −1/3, written times 3 as 3, 0, −1, −1, −1 to stay in ℤ. The total is 0, the sum of squares is 12 (that is 4/3), and the even states give 48 (that is 16/3, one generation). Checked by `decide`.
+
+**8. The time operator on bound strands** (`bound_time`, `strand_time`, `generation_exponents`). Two strands cross themselves with the factors s·q and −s·q⁻¹, have curls s·q^d (V, degree d) and s·q^e (W, degree e), and a full turn of the two is s². Balance then gives, on Λᵃ W ⊗ Λᵇ V, the scalar τ = (s qᵉ)ᵃ (s q^d)ᵇ (s q⁻¹)^{a(a−1)+b(b−1)} s^{2ab}.
+- If s^{d+e} q = 1, which `strength_of_bound_line` gives for d + e odd, then τ^{d+e} = q^{(d+e)(ea + db − a(a−1) − b(b−1)) − (a+b)²}.
+- For the single strands: T_W^{d+e} = q^{e(d+e)−1} and T_V^{d+e} = q^{d(d+e)−1}.
+- *Instance d = 2, e = 3:* T_V⁵ = q⁹ and T_W⁵ = q¹⁴. On the six multiplets (a, b) = (0,0), (2,0), (1,1), (3,1), (0,2), (2,2), T⁵ = q⁰, q¹⁶, q²¹, q⁹, q⁶, q¹⁴, which agrees with the manager's list.
+- On the line, `strength_of_bound_line` already gives u^{de(d+e)m²} = q, that is u^{30m²} = q at 2, 3. Not repeated.
+- *Premises, not proved here:* the curl s·q^d of a degree-d strand, the formula for τ from balance and the exterior crossing factor, and which multiplets the generation has. This is the algebra after them.
+- Following the manager's correction (a), nothing here is called an electric part of T. The twists q^{9/5} and q^{14/5} are the fifth roots of the values above.
+
+**(c) A pair beside an edge** (`pair_beside`). For an edge of charge n with a pair of charge Q beside it in either direction, U^{−(n−Q)²} + U^{−(n+Q)²} = U^{−n²} U^{−Q²} (U^{2Qn} + U^{−2Qn}). This is exact, for a unit U of any commutative ring. With weight w the sum is U^{−n²}(1 + w′(U^{2Qn} + U^{−2Qn})), where w′ = w·U^{−Q²}.
+- *Second order* (script, analytic): with U = e^a the cost is a_eff n² + … with a_eff = a − 4a²Q²w/(1 + 2w). So 1/a_eff = 1/a + 4Q²w/(1 + 2w) to leading order: the pair acts as a parallel path whose conductance grows as Q². This agrees with #22966 §6.
+- The statement that no positive charge-dependent weight survives the 2-3 move is left until the checker has agreed to it, as the manager asked.
 
 ## 3. Not done here
 

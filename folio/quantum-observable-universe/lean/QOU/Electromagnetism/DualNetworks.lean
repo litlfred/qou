@@ -9,6 +9,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Group.Embedding
 import QOU.Electromagnetism.StarPlaquetteField
+import QOU.Electromagnetism.GenericChargeVertex
+import Mathlib.Data.Nat.Choose.Sum
 
 /-!
 # Light as a network: the algebra
@@ -249,5 +251,156 @@ theorem div_static_smul {R Λ : Type*} [CommRing R] [AddCommGroup Λ] (p : Fin 5
   split_ifs <;> ring
 
 end FieldLinear
+
+section EvenStates
+
+variable {ι R : Type*} [DecidableEq ι] [CommRing R] (c : ι → R)
+
+/-- The alternating sums of the charge over the subsets of `s`. -/
+theorem alt_sum_charge (s : Finset ι) (hs : 2 ≤ s.card) :
+    ∑ t ∈ s.powerset, (-1 : R) ^ t.card * ∑ a ∈ t, c a = 0 := by
+  induction s using Finset.induction_on with
+  | empty => simp at hs
+  | insert i s hi ih =>
+    rw [sum_powerset_insert hi]
+    have hne : s.Nonempty := by
+      rw [← Finset.card_pos]; rw [card_insert_of_notMem hi] at hs; omega
+    have h0 : ∑ t ∈ s.powerset, (-1 : R) ^ t.card = 0 := by
+      have := congrArg (Int.cast : ℤ → R) (Finset.sum_powerset_neg_one_pow_card_of_nonempty (x := s) hne)
+      push_cast at this; exact this
+    have e : ∀ t ∈ s.powerset, (-1 : R) ^ (insert i t).card * ∑ a ∈ insert i t, c a
+        = -((-1 : R) ^ t.card * c i) - (-1 : R) ^ t.card * ∑ a ∈ t, c a := fun t ht => by
+      have hit : i ∉ t := fun h => hi (mem_powerset.1 ht h)
+      rw [card_insert_of_notMem hit, sum_insert hit, pow_succ]; ring
+    rw [Finset.sum_congr rfl e, Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.sum_mul, h0,
+      zero_mul, neg_zero, zero_sub]
+    by_cases h2 : 2 ≤ s.card
+    · rw [ih h2, neg_zero, add_zero]
+    · have h1 : s.card = 1 := by rw [card_insert_of_notMem hi] at hs; have := hne.card_pos; omega
+      obtain ⟨j, rfl⟩ := Finset.card_eq_one.1 h1
+      rw [show ({j} : Finset ι) = insert j ∅ from rfl, sum_powerset_insert (Finset.notMem_empty j)]
+      simp
+
+/-- The alternating sum of the squared charge vanishes for three letters or more. -/
+theorem alt_sum_sq_charge (s : Finset ι) (hs : 3 ≤ s.card) :
+    ∑ t ∈ s.powerset, (-1 : R) ^ t.card * (∑ a ∈ t, c a) ^ 2 = 0 := by
+  induction s using Finset.induction_on with
+  | empty => simp at hs
+  | insert i s hi ih =>
+    rw [sum_powerset_insert hi]
+    have hs2 : 2 ≤ s.card := by rw [card_insert_of_notMem hi] at hs; omega
+    have hne : s.Nonempty := by rw [← Finset.card_pos]; omega
+    have h0 : ∑ t ∈ s.powerset, (-1 : R) ^ t.card = 0 := by
+      have := congrArg (Int.cast : ℤ → R) (Finset.sum_powerset_neg_one_pow_card_of_nonempty (x := s) hne)
+      push_cast at this; exact this
+    have e : ∀ t ∈ s.powerset, (-1 : R) ^ (insert i t).card * (∑ a ∈ insert i t, c a) ^ 2
+        = -((-1 : R) ^ t.card * c i ^ 2) - 2 * c i * ((-1 : R) ^ t.card * ∑ a ∈ t, c a)
+          - (-1 : R) ^ t.card * (∑ a ∈ t, c a) ^ 2 := fun t ht => by
+      have hit : i ∉ t := fun h => hi (mem_powerset.1 ht h)
+      rw [card_insert_of_notMem hit, sum_insert hit, pow_succ]; ring
+    rw [Finset.sum_congr rfl e, Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib,
+      ← Finset.sum_mul, h0, ← Finset.mul_sum, alt_sum_charge c s hs2]
+    by_cases h3 : 3 ≤ s.card
+    · rw [ih h3]; ring
+    · have h2 : s.card = 2 := by omega
+      obtain ⟨j, k, hjk, rfl⟩ := Finset.card_eq_two.1 h2
+      rw [show ({j, k} : Finset ι) = insert j (insert k ∅) from rfl,
+        sum_powerset_insert (by simpa using hjk), sum_powerset_insert (Finset.notMem_empty k)]
+      simp
+
+/-- **The even states carry half**, for three letters or more:
+`8 Σ_{even} Q² = 2ⁿ (Σ c² + (Σ c)²)`. -/
+theorem sum_sq_even (s : Finset ι) (hs : 3 ≤ s.card) :
+    8 * ∑ t ∈ s.powerset with Even t.card, (∑ a ∈ t, c a) ^ 2
+      = 2 ^ s.card * (∑ a ∈ s, c a ^ 2 + (∑ a ∈ s, c a) ^ 2) := by
+  have key : 2 * ∑ t ∈ s.powerset with Even t.card, (∑ a ∈ t, c a) ^ 2
+      = ∑ t ∈ s.powerset, (∑ a ∈ t, c a) ^ 2
+        + ∑ t ∈ s.powerset, (-1 : R) ^ t.card * (∑ a ∈ t, c a) ^ 2 := by
+    rw [Finset.sum_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    rcases Nat.even_or_odd t.card with h | h
+    · simp only [h, ↓reduceIte, h.neg_one_pow]; ring
+    · have h' : ¬ Even t.card := Nat.not_even_iff_odd.2 h
+      simp only [h', ↓reduceIte, h.neg_one_pow]; ring
+  rw [alt_sum_sq_charge c s hs, add_zero] at key
+  rw [← GenericChargeVertex.sum_sq_exterior c s]; linear_combination 4 * key
+
+/-- **The instance `V + W*`**, charges `3·(1, 0, −1/3, −1/3, −1/3)`: total `0`, squares `12`, and
+the even states `48 = 9 · 16/3`. -/
+theorem vw_instance :
+    (∑ a : Fin 5, ![3, 0, -1, -1, -1] a : ℤ) = 0 ∧ (∑ a : Fin 5, (![3, 0, -1, -1, -1] a : ℤ) ^ 2) = 12 ∧
+      ∑ t ∈ (Finset.univ : Finset (Fin 5)).powerset with Even t.card,
+        (∑ a ∈ t, (![3, 0, -1, -1, -1] a : ℤ)) ^ 2 = 48 := by
+  refine ⟨by decide, by decide, by decide⟩
+
+end EvenStates
+
+section BoundTime
+
+variable {M : Type*} [CommGroup M]
+
+/-- **The time of a product of exterior powers of two bound strands.** The strands cross themselves
+with the factors `s q` and `−s q⁻¹`, their curls are `s q^d` and `s q^e`, and a full turn of the two
+is `s²`. Balance gives, on `Λᵃ W ⊗ Λᵇ V` (degree `e` for `W`, `d` for `V`), the scalar
+`τ = (s qᵉ)ᵃ (s q^d)ᵇ (s q⁻¹)^{a(a−1)+b(b−1)} s^{2ab}`. If `s^{d+e} q = 1`, its `(d+e)`-th power is
+`q^{(d+e)(e a + d b − a(a−1) − b(b−1)) − (a+b)²}`. The formula for `τ` is the premise; this is the
+algebra. -/
+theorem bound_time (s q : M) (d e a b : ℕ) (hs : s ^ (d + e) * q = 1) :
+    ((s * q ^ e) ^ a * (s * q ^ d) ^ b * (s * q⁻¹) ^ (a * (a - 1) + b * (b - 1)) * s ^ (2 * a * b))
+        ^ (d + e)
+      = q ^ (((d + e : ℕ) : ℤ) * ((e * a + d * b : ℕ) - (a * (a - 1) + b * (b - 1) : ℕ)) - ((a + b : ℕ) : ℤ) ^ 2) := by
+  have hsq : s ^ (d + e) = q⁻¹ := eq_inv_of_mul_eq_one_left hs
+  have e1 : ((s * q ^ e) ^ a * (s * q ^ d) ^ b * (s * q⁻¹) ^ (a * (a - 1) + b * (b - 1)) * s ^ (2 * a * b))
+      = s ^ ((a + b) ^ 2) * q ^ (((e * a + d * b : ℕ) : ℤ) - ((a * (a - 1) + b * (b - 1) : ℕ) : ℤ)) := by
+    have hab : a + b + (a * (a - 1) + b * (b - 1)) + 2 * a * b = (a + b) ^ 2 := by
+      rcases a with _ | a <;> rcases b with _ | b <;> simp <;> ring
+    rw [← hab, mul_pow, mul_pow, mul_pow, inv_pow, pow_add, pow_add, pow_add]
+    rw [zpow_sub, zpow_natCast, zpow_natCast, ← pow_mul, ← pow_mul]
+    simp only [mul_comm e a, mul_comm d b, pow_add]
+    ac_rfl
+  have key : ∀ (z : ℤ) (N : ℕ), (s ^ N * q ^ z) ^ (d + e) = q ^ (((d + e : ℕ) : ℤ) * z - N) := by
+    intro z N
+    rw [mul_pow, ← pow_mul, mul_comm N, pow_mul, hsq, inv_pow, ← zpow_natCast (q ^ z) (d + e),
+      ← zpow_mul, ← zpow_natCast q N, ← zpow_neg, ← zpow_add]
+    congr 1; ring
+  rw [e1, key]; congr 1
+
+/-- **Instance `d = 2`, `e = 3`:** the six multiplets of one generation have
+`T⁵ = q⁰, q¹⁶, q²¹, q⁹, q⁶, q¹⁴` on `(a, b) = (0,0), (2,0), (1,1), (3,1), (0,2), (2,2)`. -/
+theorem generation_exponents :
+    [(0, 0), (2, 0), (1, 1), (3, 1), (0, 2), (2, 2)].map
+        (fun p : ℕ × ℕ => (5 : ℤ) * ((3 * p.1 + 2 * p.2 : ℕ) - (p.1 * (p.1 - 1) + p.2 * (p.2 - 1) : ℕ))
+          - ((p.1 + p.2 : ℕ) : ℤ) ^ 2)
+      = [0, 16, 21, 9, 6, 14] := by decide
+
+/-- The single strands: `T_W^{d+e} = q^{e(d+e)−1}`, `T_V^{d+e} = q^{d(d+e)−1}`; at `2, 3`: `q¹⁴`, `q⁹`. -/
+theorem strand_time (s q : M) (d e : ℕ) (hs : s ^ (d + e) * q = 1) :
+    (s * q ^ e) ^ (d + e) = q ^ ((e * (d + e) : ℕ) - 1 : ℤ) ∧
+      (s * q ^ d) ^ (d + e) = q ^ ((d * (d + e) : ℕ) - 1 : ℤ) := by
+  have hsq : s ^ (d + e) = q⁻¹ := eq_inv_of_mul_eq_one_left hs
+  constructor <;>
+  · rw [mul_pow, hsq, ← pow_mul, zpow_sub, zpow_natCast, zpow_one, mul_comm _ (d + e)]
+    simp only [mul_comm (d + e)]; rw [mul_comm]
+
+end BoundTime
+
+section PairBeside
+
+variable {R : Type*} [CommRing R]
+
+/-- **A pair beside an edge.** An edge of charge `n` with a pair of charge `Q` running beside it in
+either direction: `U^{−(n−Q)²} + U^{−(n+Q)²} = U^{−n²} U^{−Q²} (U^{2Qn} + U^{−2Qn})`. So the sum with
+weight `w` for the pair is `U^{−n²}(1 + w'(U^{2Qn} + U^{−2Qn}))` with `w' = w U^{−Q²}`. -/
+theorem pair_beside (U : Rˣ) (n Q : ℤ) :
+    ((U ^ (-(n - Q) ^ 2) : Rˣ) : R) + ((U ^ (-(n + Q) ^ 2) : Rˣ) : R)
+      = ((U ^ (-n ^ 2) : Rˣ) : R) * ((U ^ (-Q ^ 2) : Rˣ) : R)
+        * (((U ^ (2 * Q * n) : Rˣ) : R) + ((U ^ (-(2 * Q * n)) : Rˣ) : R)) := by
+  have h1 : U ^ (-(n - Q) ^ 2) = U ^ (-n ^ 2) * U ^ (-Q ^ 2) * U ^ (2 * Q * n) := by
+    rw [← zpow_add, ← zpow_add]; congr 1; ring
+  have h2 : U ^ (-(n + Q) ^ 2) = U ^ (-n ^ 2) * U ^ (-Q ^ 2) * U ^ (-(2 * Q * n)) := by
+    rw [← zpow_add, ← zpow_add]; congr 1; ring
+  rw [h1, h2, mul_add]; simp only [Units.val_mul]
+
+end PairBeside
 
 end QOU.Electromagnetism.DualNetworks
