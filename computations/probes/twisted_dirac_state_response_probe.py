@@ -354,3 +354,100 @@ if __name__ == "__main__" and "--refine" in sys.argv:
         if level > 0:
             V, F = subdivide(V, F)
         survey(f"tetrahedron, subdivision level {level}", V, F)
+
+
+# ---------------------------------------------------------------------------
+# Section 13: smooth flux densities and the F Laplacian^-1 F form.
+# ---------------------------------------------------------------------------
+
+def sphere_positions(levels):
+    """Subdivided tetrahedron on the unit sphere: vertices, faces, positions (mpf triples)."""
+    base = {0: (1, 1, 1), 1: (1, -1, -1), 2: (-1, 1, -1), 3: (-1, -1, 1)}
+    pos = {k: [mp.mpf(c) for c in v] for k, v in base.items()}
+    def nrm(p):
+        r = mp.sqrt(mp.fsum(c ** 2 for c in p))
+        return [c / r for c in p]
+    pos = {k: nrm(v) for k, v in pos.items()}
+    V, F = complex_tetra()
+    for _ in range(levels):
+        nxt = max(V) + 1
+        mid = {}
+        F2 = []
+        def m(a, b):
+            nonlocal nxt
+            key = (min(a, b), max(a, b))
+            if key not in mid:
+                mid[key] = nxt
+                pos[nxt] = nrm([(pos[a][c] + pos[b][c]) / 2 for c in range(3)])
+                nxt += 1
+            return mid[key]
+        for (i, j, k) in F:
+            mij, mjk, mik = m(i, j), m(j, k), m(i, k)
+            for f in [(i, mij, mik), (j, mij, mjk), (k, mik, mjk), (mij, mjk, mik)]:
+                F2.append(tuple(sorted(f)))
+        V, F = list(range(nxt)), F2
+    return V, F, pos
+
+
+def smooth_test(levels, patterns):
+    V, F, pos = sphere_positions(levels)
+    E = edges_of(F)
+    ei = {e: n for n, e in enumerate(E)}
+    nE, nF = len(E), len(F)
+    B = mp.matrix(nF, nE)
+    for fn, (i, j, k) in enumerate(F):
+        for (p, r) in [(i, j), (j, k), (k, i)]:
+            if p < r:
+                B[fn, ei[(p, r)]] += 1
+            else:
+                B[fn, ei[(r, p)]] -= 1
+    LF = B * B.T
+    def area_centroid(f):
+        a, b, c = (pos[v] for v in f)
+        u = [b[x] - a[x] for x in range(3)]
+        w = [c[x] - a[x] for x in range(3)]
+        cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+        ar = mp.sqrt(mp.fsum(x ** 2 for x in cr)) / 2
+        cen = [(a[x] + b[x] + c[x]) / 3 for x in range(3)]
+        r = mp.sqrt(mp.fsum(x ** 2 for x in cen))
+        # orientation of the stored triple against the outward normal
+        sgn = 1 if mp.fsum(cr[x] * cen[x] for x in range(3)) > 0 else -1
+        return ar, [x / r for x in cen], sgn
+    geo = [area_centroid(f) for f in F]
+    sg = [g[2] for g in geo]
+    # kernel of L_F is the orientation vector; regularise with it
+    reg = LF + mp.matrix([[mp.mpf(sg[i] * sg[j]) / nF for j in range(nF)] for i in range(nF)])
+    t = mp.mpf(10) ** -10
+    def W_of(alpha):
+        u = {e: mp.exp(mp.mpc(0, 1) * alpha[n]) for n, e in enumerate(E)}
+        D = build_general(V, E, F, u)
+        ev = sorted(mp.re(x) for x in mp.eighe(D * D, eigvals_only=True))
+        return mp.mpf(1) / 2 * mp.fsum(mp.log(x) for x in ev[2:])
+    w0 = W_of([0] * nE)
+    out = []
+    for name, p in patterns:
+        phi = [p(c) * a for (a, c, _) in geo]
+        mean = mp.fsum(phi) / nF
+        phi = [x - mean for x in phi]          # physical flux with total 0
+        th = [sg[f] * phi[f] for f in range(nF)]  # in the stored orientation
+        x = mp.lu_solve(reg, mp.matrix(th))
+        alpha = B.T * x
+        alpha = [alpha[n] for n in range(nE)]
+        s2 = mp.fsum(y ** 2 for y in th)
+        dinv = mp.fsum(alpha[n] ** 2 for n in range(nE))
+        # check that B alpha reproduces theta
+        back = B * mp.matrix(alpha)
+        err = max(abs(back[f] - th[f]) for f in range(nF))
+        dW = (W_of([t * y for y in alpha]) - w0) / t ** 2
+        out.append((name, dW / s2, dW / dinv, err))
+    return len(V), len(E), nF, out
+
+
+if __name__ == "__main__" and "--smooth" in sys.argv:
+    mp.mp.dps = 40
+    pats = [("p1 = z", lambda c: c[2]), ("p2 = x y", lambda c: c[0] * c[1])]
+    for lev in range(3):
+        nV, nE, nF, res = smooth_test(lev, pats)
+        print(f"level {lev} (V={nV}, E={nE}, F={nF}):")
+        for name, r_loc, r_nonloc, err in res:
+            print(f"  {name}: dW/sum(theta^2) = {mp.nstr(r_loc, 12)}; dW/theta^T L_F^+ theta = {mp.nstr(r_nonloc, 12)}; |B alpha - theta| = {mp.nstr(err, 3)}")

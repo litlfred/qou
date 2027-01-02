@@ -215,3 +215,27 @@ For each pattern and each level 0, 1, 2 the ratios ΔW/(t²Σθ²) and ΔW/(t²�
 **Decision rule, fixed now.** If the second ratio is the same for both patterns at a given level, and steadier across levels than the first, then the non-locality is of the F Δ⁻¹ F form and that ratio is the clean number. If neither ratio is pattern-independent, neither form explains the response.
 
 **Limits.** Level 3 (256 faces, an operator of dimension 770) is not computed: an mpmath eigendecomposition at that size takes hours, not minutes. No comparison with a measured value.
+
+## 14. Lead D: smooth-flux result (after the §13 rule)
+
+Probe mode `--smooth` (40 digits, t = 10⁻¹⁰). Face orientation is taken from the outward normal: a first run failed because the stored face triples are not consistently oriented, so the kernel of L_F is the orientation vector, not the all-ones vector; this was fixed before any number was read. The edge phases reproduce the fluxes, with |Bα − θ| ≤ 6·10⁻⁴².
+
+| Level (V, E, F) | Pattern | ΔW/(t²Σθ²) (local) | ΔW/(t²·θᵀL_F⁺θ) (F Δ⁻¹ F) |
+|---|---|---|---|
+| 0 (4, 6, 4) | p₁ = z | −0.0625 | −0.25 |
+| 0 | p₂ = xy | −0.0625 | −0.25 |
+| 1 (10, 24, 16) | p₁ = z | −0.0250 | −0.0228 |
+| 1 | p₂ = xy | −0.0964 | −0.1976 |
+| 2 (34, 96, 64) | p₁ = z | −0.0654 | −0.0185 |
+| 2 | p₂ = xy | −0.1561 | −0.1140 |
+
+**By the decision rule of §13: neither form explains the response.**
+- At levels 1 and 2 neither ratio is the same for the two patterns: they differ by factors of about 2 to 9.
+- Neither ratio is steady across levels.
+- Level 0 agrees for both patterns only because tetrahedral symmetry forces a single form there.
+
+**Caveat on what this rules out.**
+- The flux assignment uses a one-point quadrature (the centroid value times the flat area). At 16 and 64 faces the discrete patterns are coarse versions of z and xy, so this tests the forms on these complexes, not in the continuum limit.
+- It is not excluded that F Δ⁻¹ F, or a local form, emerges at much finer levels. Those cannot be reached with the present arithmetic (§13, limits).
+
+**Verdict for lead D, updated.** On the complexes that can be computed, the response of the state to a U(1) connection is fixed by the complex, with no free number. But it is neither local nor of the F Δ⁻¹ F form, it depends on the pattern, and its size moves with the subdivision (§12). **It does not give a constant of the model at present.** The per-state response of the exterior object (§11) is separate and unaffected. No comparison with a measured value.
