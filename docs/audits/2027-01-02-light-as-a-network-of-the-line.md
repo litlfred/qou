@@ -23,10 +23,10 @@ Owner, 2027-01-02, relayed by the swarm manager: *"what about lookign at dual el
 1. **The network picture is the better one, and it settles the sign.** An edge that carries charge has a cost. Loops of `L` only share the charge among more paths, so they lower the cost. That is the law of parallel resistors, and it agrees with the refutation in #22955.
 2. **No phase is needed.** It was the first of the five choices there. It is replaced by "charge balances at every corner".
 3. **The cost itself is still chosen:** one inverse turn for each edge and tick. No page says it, and the clock of the book does not.
-4. **The number of turns cannot come from the move 2 → 3.** No positive weight that sees the charge survives that move, Gaussian or not. So the term of fourth order has no fixed weight from there either.
+4. **The number of turns cannot come from the move 2 → 3.** No weight on the faces that sees the charge survives that move, Gaussian or not. So the term of fourth order has no fixed weight from there either. Weights on tetrahedra, edges or corners are not covered.
 5. **Pairs of matter do act as a parallel path, with a strength proportional to `Q²`,** if their weight is positive. But only to second order, and their weight `w` is on no page.
 6. **The book gives no screening number.** With the assumed actions of the Standard Model the logarithm has the textbook coefficient, and that is an input.
-7. **On the book's own lattice, with one turn per face, the start already lies above the measured `1/α`.** Screening only raises it. So that combination is excluded. With another number of turns it is not, and then the strength is one free number.
+7. **On the book's own lattice, with one turn per face, the start of light alone already lies above the measured `1/α`.** Screening only raises it. So that combination is excluded, under the premises of section 9. With another number of turns it is not. Two numbers stay free: the turns per face and the length of an edge.
 
 | step | verdict |
 |---|---|
@@ -35,15 +35,15 @@ Owner, 2027-01-02, relayed by the swarm manager: *"what about lookign at dual el
 | edge with charge `n` is `L^n` | new identification |
 | one inverse turn per edge and tick | chosen |
 | number of loops | fixed for framing 0; not for the cost |
-| a charge-seeing weight kept by the move 2 → 3 | refuted for positive weights, by hand |
+| a charge-seeing weight kept by the move 2 → 3 | refuted for weights on faces, by hand |
 | pair loops go as `Q²` | by hand, second order |
 | size of the pair term, edge length | open, no page |
 | carriers of `V` | must be counted if the action of the weak field is used |
-| start value on the star lattice, one turn per face | excluded, under named premises |
+| start value on the star lattice, one turn per face | excluded for light alone, under named premises; with the fifth component not decided |
 
 ## 3. The network (D1, D2)
 
-**Set-up.** Let `a = c ln q`, so the weight of an edge with charge `n` is `e^(−a n²)`. Charges balance at every corner. The sum goes over all charges on the edges.
+**Set-up.** Let `a = c ln q`, so the weight of an edge with charge `n` is `e^(−a n²)`. Charges balance at every corner. The sum goes over all charges on the edges. With quarks the charges are `n = k/3` with `k` whole. I write the formulas of this section for whole `n`, which is enough without quarks. With thirds, the step of a loop is 1/3, and the correction below depends on `3n r₁/(r₁+r₂)` modulo 1.
 
 **What loops do.** Any two ways to spread the same outer charges differ by loop charges on the independent cycles. So the sum over the edges *is* the sum over the mesh loops. Nothing is left to add, and these loops must not be counted again as a correction.
 
@@ -58,7 +58,7 @@ Owner, 2027-01-02, relayed by the swarm manager: *"what about lookign at dual el
 
 **Is that on a page?** No. `def:electrical-network` has a conductance for each edge and no charge on it. I searched the chapters on networks and on braids for edges that carry a strand or a charge. So D2 is *new* in both halves. `bound-to-a-line` speaks about crossings and not about edges.
 
-**What the edges alone give.** With one layer of edges per tick, two charges at rest have the cost `2a Q₁Q₂/(4πr)` per tick on a cubic lattice, at long distance. So the law of Coulomb needs only the edges. Light that moves needs more: a cost `a_s` for the change of the charges from tick to tick, the faces in space. The strength is then `α = √(a a_s)/2π`, and the speed of light is `√(a_s/a)` edges per tick. So "the same weight in space and time" is two statements at once: one edge per tick for light, and the same number of turns. The lattice page has this step as a free number.
+**What the edges alone give.** With one layer of edges per tick, two charges at rest have the cost `2a Q₁Q₂/(4πr)` per tick on a cubic lattice, at long distance. So the law of Coulomb needs only the edges. Light that moves needs more: a cost `a_s` for the change of the charges from tick to tick, the faces in space. The strength is then `α = √(a a_s)/2π`, and the speed of light is `√(a/a_s)` edges per tick: the more the faces in space cost, the slower is light. So "the same weight in space and time" is two statements at once: one edge per tick for light, and the same number of turns. The lattice page has this step as a free number.
 
 ## 4. One loop or two (D3)
 
@@ -72,13 +72,19 @@ So the gluing fixes the number of *labels*: one for each face. It does not fix t
 
 **The term.** The note on the weight of `D⁴` has the face term `b(2 − 2cos φ)` with `b` free. The form of Villain with the cost `a` agrees with it to second order in `φ` for `b = 1/(4a)`. So `b` and the number of turns are the same unknown. The twisted operator carries the phase of the new edge, and no turn of `L` on the charge. So `b = 1/(4c ln q)` would be a choice.
 
-**Does a weight that depends on the charge escape the move?** No.
+**Does a weight that depends on the charge escape the move?** Not if it sits on the faces.
 
-*Claim.* Let every face have a weight `W(φ) > 0`, with charge parts `ŵ(m) ≥ 0`. If gluing 2 → 3, with the new edge summed over, changes the total only by a constant, then `W` is constant.
+*Claim.* Let the weights sit on the faces, each depending only on the flux through its own face. Let the outer faces have weights that are nowhere zero. If gluing 2 → 3, with the phase of the new edge summed over, changes the total only by a constant, then the weight `W` of the inner face is constant.
 
-*Proof.* Before the move the inner face `012` has the flux `φ`. After it the three new faces have the fluxes `φ_i + z`, and `z` belongs to the new edge. By the two outer tetrahedra the differences `φ_i − φ_j` are free even when `φ = 0`. So with `φ = 0` the sum over `z` of `W(φ₀+z) W(φ₁+z) W(φ₂+z)` must not depend on these differences. Its charge parts are `ŵ(m₀) ŵ(m₁) ŵ(m₂)` with `m₀ + m₁ + m₂ = 0`. All must vanish except `m = (0,0,0)`. Take `(m, −m, 0)`: `ŵ(m) ŵ(−m) ŵ(0) = 0`. `W` is real, so `ŵ(−m) = ŵ(m)`, and `ŵ(0) > 0` because `W > 0`. So `ŵ(m) = 0` for all `m ≠ 0`. ∎
+*Proof.* Before the move the inner face `012` has the flux `φ`. After it the three new faces have the fluxes `φ_i + z`. Here `z` is the phase of the new edge, and `φ_i` comes from the two edges that join the corner `i` to the two tips. After the sum over `z` only the differences `φ_i − φ_j` are left. The flux `φ` does not occur, and it is independent of them. The outer faces are the same before and after, and cancel. So `W(φ)` is a constant. ∎
 
-The outer faces keep their weights and cancel, since they are positive. So the earlier result is not an accident of the fourth order. A cost of the charge always breaks the move. The theories that keep it have no strength, as in the chain of loops with framing 0.
+(This shorter proof is the second reader's. It needs no positive charge parts and no equal weights.)
+
+**In four dimensions,** where light lives, the move is 2 → 4. There is no inner face before it, so the argument is another one. Let all faces have the same real weight `W > 0`, with charge parts `ŵ(m)`. The sum over `z` of four factors must be constant. Its charge parts are `ŵ(m₀)ŵ(m₁)ŵ(m₂)ŵ(m₃)` with sum of the `m` zero. Take `(m, −m, 0, 0)`: `ŵ(m)² ŵ(0)² = 0`, and `ŵ(0) > 0`. So again `ŵ(m) = 0` for all `m ≠ 0`.
+
+**Not covered:** weights on tetrahedra, edges or corners that see the charges. The result is about weights on faces only.
+
+So the earlier result is not an accident of the fourth order. A cost of the charge on the faces always breaks the move. The theories that keep it have no strength, as in the chain of loops with framing 0.
 
 ## 6. Pairs of matter (D5)
 
@@ -86,8 +92,8 @@ The outer faces keep their weights and cancel, since they are positive. So the e
 
 `e^(−a n²) (1 + w (e^(2aQn) + e^(−2aQn)))`.
 
-- **Sign.** For `w > 0` the cost of charge goes down. So pairs screen. For `w < 0` they do the opposite. The sign of a fermion loop is part of `w`, and no page fixes it for such a loop.
-- **Size.** To second order in `n` the cost `a` becomes `a'` with `1/a' = 1/a + 4Q² · w/(1 + 2w) + …`. So the pair is a parallel path, and its conductance goes as `Q²`. Here the owner's picture holds.
+- **Sign.** For `w > 0` the cost of charge goes down. So pairs screen. For `−1/2 < w < 0` they do the opposite. The sign of a fermion loop is part of `w`, and no page fixes it for such a loop.
+- **Size.** To second order in `n` the cost `a` becomes `a'` with `1/a' = 1/a + 4Q² · w/(1 + 2w) + …`. This is for small `2a|Qn|` and `w > −1/2`; at `w = −1/2` the sum for `n = 0` vanishes. So the pair is a parallel path, and its conductance goes as `Q²`. Here the owner's picture holds.
 - **Not exact.** A parallel resistor would need a flux of any size on the pair path. A pair carries `Q` once. For large `n` the cost becomes `a(|n| − |Q|)²` plus a constant, and not a smaller multiple of `n²`. So the parallel law is the linear response only.
 - **Which part of the turn belongs where.** The whole turn of the matter strand can enter only `w`, so it says how many pairs there are. How they answer depends on `Q` alone.
 
@@ -102,7 +108,7 @@ The outer faces keep their weights and cancel, since they are positive. So the e
 
 ## 7. V + W* and the common factor
 
-**Is `c` always one over the sum of squares?** Yes, under the premise of one scale and for any degrees, and it is a statement about projection. Under that premise the exponent of a crossing is the plain product of the weights on the letters, and the charge of a state is its product with `Q`. The part along `Q` is then `Q_A Q_B/(Q, Q)`, with `(Q, Q) = ∑ Q_i²` over all letters. So `c = 1/∑ Q_i²`. For the charges `1, 0, −1/3, −1/3, −1/3` it is `3/4`. The norm is on main (`norm_of_charge`).
+**Is `c` always one over the sum of squares?** Yes, for any degrees, under the premise of one scale and if the charges of all letters add up to 0, and it is a statement about projection. Under these premises the exponent of a crossing is the plain product of the weights on the letters (the term `−1/N` for each pair of letters drops out because the sum is 0), and the charge of a state is its product with `Q`. The part along `Q` is then `Q_A Q_B/(Q, Q)`, with `(Q, Q) = ∑ Q_i²` over all letters. So `c = 1/∑ Q_i²`. For the charges `1, 0, −1/3, −1/3, −1/3` it is `3/4`. The norm is on main (`norm_of_charge`).
 
 **Matter has the same factor.** The sum of `Q²` over all exterior states of `N` letters with total charge 0 is `2^(N−2) ∑ Q_i²` (Lean on main, `sum_sq_exterior`), and half of it on the even part if `N` is odd. For `N = 5` it is `4t` with `t = ∑ Q_i²`. So on a cubic lattice with the choices of section 9
 
@@ -144,17 +150,21 @@ The factors for the star lattice are from `2027-01-02-two-draft-texts-on-alpha.m
 
 So there is no single start value.
 
-**The one comparison.** For `f = 1` both values on the star lattice, the lattice of the book, are larger than the measured `1/α` at long distance. By section 8 the charged fields raise it further. So `f = 1` on the star lattice is excluded, under choices 1, 3, 5 and the textbook slopes at leading order. On the cubic lattice `f = 1` is not excluded by the direction, and there the edge length decides.
+**The one comparison.** Take `f = 1` on the star lattice, the lattice of the book.
+- *Light alone:* the start `√5 · X` is larger than the measured `1/α` at long distance. By section 8 the charged fields raise it further. So this is **excluded**, under choices 1, 3, 4 and 5 and two more premises: the charged fields are exactly those of the Standard Model, with textbook slopes at leading order; and `1/α` of the lattice at one edge is taken as `1/α` of the continuum at that length. The constant between the two is not computed.
+- *With the fifth component kept:* **not decided by this.** The value is the sum of light and a second field without mass, and the textbook slope is for light only. The part of light is excluded as above. The total could reach the measured value only if the fifth part grows.
 
-**Does a page give `f` on the star lattice?** I found none: not by the area of a face, not by its ten or five-fold symmetry. By section 5 no condition of the 2 → 3 type can give it. **So the strength stays one free number.**
+On the cubic lattice `f = 1` is not excluded by the direction, and there the edge length decides.
+
+**Does a page give `f` on the star lattice?** I found none: not by the area of a face, not by its ten or five-fold symmetry. By section 5 no move 2 → 3 with weights on the faces can give it. **So two numbers stay free: `f`, and the length of an edge.**
 
 **Length.** No page gives the length of an edge (`2027-01-02-strength-at-a-length.md`, section 2).
 
 ## 10. What was checked
 
-- By hand, one reader: everything new here. Three steps were also checked with decimal numbers, as a sanity check only: the even/odd pattern of section 3, the second order of section 6, and that a Gaussian weight is not kept by the move of section 5. The Lean of the network statements is the work of another session, and I do not cite files that I have not seen.
+- By hand: everything new here. A second reader redid the computations and corrected the speed of light, the scope of section 5 and the exclusion in section 9. Three steps were also checked with decimal numbers, as a sanity check only: the even/odd pattern of section 3, the second order of section 6, and that a Gaussian weight is not kept by the move of section 5. The Lean of the network statements is the work of another session, and I do not cite files that I have not seen.
 - The resistances that the manager gave for planar duality were checked with the sum rule of Foster: two joined tetrahedra `3 · 2/5 + 6 · 7/15 = 4`, and the prism `3 · 3/5 + 6 · 8/15 = 5`, as five and six corners demand. Each pair of dual edges adds up to 1.
-- Not shown: that no principle can fix `f`. Shown is that balance, gluing, the clock and the move 2 → 3 do not.
+- Not shown: that no principle can fix `f`. Shown is that balance, gluing, the clock and the moves with weights on faces do not.
 
 ## Literature
 
