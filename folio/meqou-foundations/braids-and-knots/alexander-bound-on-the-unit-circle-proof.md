@@ -1,4 +1,4 @@
-The idea is that on this arc the reduced Burau matrices are unitary for a positive form, so the determinant that gives the Alexander polynomial is a product of $n - 1$ factors of absolute value at most $2$.
+The idea is that on this arc the reduced Burau matrices are unitary for a positive form, so the determinant that gives the Alexander polynomial is a product of $n - 1$ factors of absolute value at most $2$. This is the proof of Stoimenow \cite{stoimenow2006}.
 
 *Step 1: the form.* Let $\beta$ be the reduced Burau representation, by $(n-1) \times (n-1)$ matrices. For $|s| = 1$, after a change of the basis by powers of $s$, it [preserves the Hermitian form](#rem:burau-invariant-form-prior-art) with the matrix \cite{squier1984}
 $$
