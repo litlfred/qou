@@ -2,7 +2,8 @@ import { definition } from "../../schema/builders";
 
 /**
  * Two choices of the model behind Selected rows of the accuracy scorecard. The formal record of
- * the saturated placement is a content-bearing Lean class with no instance.
+ * the cap is the Lean class `ThreeStrandPortCap`; its one instance is conditional on the
+ * placement premises `SymmetricSaturatedStrandPlacement`.
  */
 export default definition({
   label: "def:three-strand-port-cap",
@@ -12,7 +13,7 @@ export default definition({
   tags: ["nuclear-binding"],
   uses: ["prop:port-cap-network-saturation", "prop:port-budget-neutral-nucleons"],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Restated under the owner's rule of 2027-01-01 (a choice of the model becomes a definition). Kind conjecture -> definition; no computed number changed. Two choices: the cap min(1, 3/d), which reads each bond as neutral on its own and splits evenly, and the geometric mean of the caps as the weight of a cell, which `ThreeStrandPortCapDerivation.geomean_not_joint` shows is no joint occupancy. The accuracy rows of the nuclear lattice that weight cells by them are Selected and name them; rows labelled External formula keep that label. Previous text in the Recycle Bin at `fsh-guts/retired-blocks/port-cap-2027-01-02/`. Audit docs/audits/2027-01-02-port-cap-choice.md." },
+    { kind: "status", date: "2027-01-02", body: "Restated under the owner's rule of 2027-01-01 (a choice of the model becomes a definition). Kind conjecture -> definition; no computed number changed. Two choices: the cap min(1, 3/d), which reads each bond as neutral on its own and splits evenly, and the geometric mean of the caps as the weight of a cell, which `ThreeStrandPortCapDerivation.geomean_not_joint` shows is no joint occupancy when the caps differ. The accuracy rows of the nuclear lattice that weight cells by them are Selected and name them; rows labelled External formula keep that label. Previous text in the Recycle Bin at `fsh-guts/retired-blocks/port-cap-2027-01-02/`. Audit docs/audits/2027-01-02-port-cap-choice.md." },
     { kind: "note", date: "2027-01-02", body: "Sentence added: neutral nucleons alone allow six bonds (prop:port-budget-neutral-nucleons), so the budget three rests on reading each bond as neutral on its own. The statement is unchanged. Audit docs/audits/2027-01-02-eigenphase-angle-hund-port-budget.md." },
     { kind: "note", date: "2027-01-02", body: "P2 paragraph corrected (owner card 2027-01-02, \"Both pages, one PR\"): the clusters with a saturated placement are those the probe checked (4He, 8Be, 12C, 16O, 20Ne, 40Ca), not every cluster up to 40Ca; odd clusters and the six-nucleon cluster have none, and P2 holds in a window of unequal energies. Proved in prop:port-cap-network-saturation (QOU/Nuclear/PortCapNetworkSaturation.lean). Old text in fsh-guts retired-blocks/one-rule-2027-01-02-nuclear-interactions. Audit docs/audits/2027-01-02-nuclear-open-conjectures.md." },
     { kind: "note", date: "2027-01-01", body: "The count of pairs is now an upper bound, min(3, d), and is attained only under saturation (owner card 2027-01-01, option \"A Correct it (Recommended)\"). Equal bond energies alone do not give saturation: five nucleons that are all bonded to each other fit at most seven bonds under the cap, and one of them gets only two. `SaturatedBudgetPlacement` assumes saturation and is unchanged. Audit `docs/audits/2027-01-01-conjecture-lot-bond-port-networks.md` section 4.4; bean qou-bpn1." },

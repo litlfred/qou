@@ -115,9 +115,12 @@ RULES: list[tuple[str, str]] = [
     (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
     (r"^Framing Thomas–Dirac spin–orbit", "SPINORB EUNIT CONTACT LEN FIBRE"),
     # The bulk energy of these mean-field rows is the lattice energy at twelve bonds, where all caps are 1/4.
-    (r"RMF nuclear spin–orbit magic|superheavy island of stability|^giant resonances \(ISGMR|^unified Boguta|hypernuclei", "HALF LEN CAP"),
-    (r"nuclear charge radii", "LEN"),
-    (r"charge-symmetric cluster hinges|Sylvester–Blob|lattice-Coulomb binding|^3D Strong \+ Pion-Compton", "EUNIT LEN CAP CMEAN"),
+    (r"RMF nuclear spin–orbit magic|superheavy island of stability|^unified Boguta|hypernuclei", "HALF LEN CAP"),
+    (r"^giant resonances \(ISGMR", "HALF LEN CAP SKINR CWIDTH"),
+    (r"nuclear charge radii", "LEN SKINR CWIDTH"),
+    # Helium-4 has all caps 1; the bridges between clusters all carry the one value 3/4.
+    (r"charge-symmetric cluster hinges", "EUNIT LEN CAP"),
+    (r"Sylvester–Blob|lattice-Coulomb binding|^3D Strong \+ Pion-Compton", "EUNIT CAP CMEAN"),
     (r"topological regime splice", "TUBE HALF EDGE SPINORB HOM"),
     (r"^Colour-tube arm|^Otsuka", "TUBE EDGE HOM"),
     (r"^Free neutron, 9-strand amplitude", "NINE NSADD"),

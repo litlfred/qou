@@ -35,7 +35,8 @@ that rests on a choice is Selected and names it). No computed number changes.
 | Canted isovector and every row with imported Strutinsky smoothing | `nuclear/canted_isovector_rmf_2548_binding_collapse_probe._eval_closed_td_fcc_95dps` and its variants | half-twist share | geometric mean of the caps |
 | Mean-field rows (magic numbers, superheavy, resonances, Boguta-Bodmer, hypernuclei) | bulk energy per nucleon in `rmf_magic_numbers_n43_probe.py`, `superheavy_magic_and_charge_radii_probe.py`, `giant_resonances_and_dipole_polarizability_probe.py`, `boguta_bodmer_unified_rmf_probe.py` (the two hypernuclear probes read it) | half-twist share | cap 1/4 at twelve bonds, all corners equal |
 | Sylvester-blob | `probes/annular_blob_coulomb_and_sylvester_qvalue_probe.precompute_sublattice_invariants` | geometric mean of the caps | geometric mean of the caps |
-| Pion-Compton beta row, lithium-6 fusion row, Fujita-Miyazawa row | `evaluate` of the first file | geometric mean of the caps | geometric mean of the caps |
+| Pion-Compton beta row, lithium-6 fusion row | `evaluate` of the first file | geometric mean of the caps | geometric mean of the caps |
+| Fujita-Miyazawa row | helium-4 from `evaluate` (all caps 1) | bridges between clusters weighted by 3/4 | not used with unequal corners |
 
 ## Rows whose label changes, Conditional to Selected (12)
 
@@ -49,7 +50,8 @@ that rests on a choice is Selected and names it). No computed number changes.
 8. Boguta-Bodmer equation of state and neutron stars.
 9. Lambda hypernuclei.
 10. Double-Lambda and Xi hypernuclei.
-11. Nuclear charge radii. It does not use the cap; its radius is the nuclear length 3/2, already counted.
+11. Nuclear charge radii. It does not use the cap; it uses the nuclear length 3/2, the surface ratio and the charge
+    width, all already counted.
 12. Fujita-Miyazawa reaction energies.
 
 Rows 1 to 3 and 5 to 10 also rest on the half-twist edge share and the nuclear length 3/2, both already counted, so they
