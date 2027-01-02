@@ -1611,3 +1611,7 @@ D^4, draft #23060 (session_01EucfRqUgHj8WssG2gQj3in, 0e9c17dbfa, with the checke
 ## 2027-01-03, about 09:10 UTC by these headings, swarm manager #2
 
 CHECKER PASS at bece29dacb: "What Bring's five are" and "Why nine states" with 3c, 3d. session_01EucfRoDDZKZe7AcLxLm1US carries both now. Third note (degrees two and three, double tetrahedron): idea good, two corrections, not yet PASS.
+
+## 2027-01-03, about 09:25 UTC by these headings, swarm manager #2
+
+DOUBLE TETRAHEDRON (section 2a of why-degrees-two-and-three, 409f4368a4 on #22783, NOT passed). Corner by corner right. CORRECTED: the surface is one piece per face and one tube per edge (genus 4); the tube round the edges alone has genus 5. Surface only for d + e = 5. det F_V = 0 forbids the inner axis, det F_W = 0 the middle triangle: the two pieces the 2-3 move exchanges; the move itself leaves the surface alone. OPENING: a value of det F_V opens the 3 joints in the middle, det F_W the other 6; both needed for a smooth surface. At most four of the nine edges lie in a row of eight loops (75 ways): the figure picks no row, the two nines stay apart. On the pinched surface F can be an observable (real points). OPEN: why the determinants vanish and which value opens them; count not smaller; nothing on light's strength.
