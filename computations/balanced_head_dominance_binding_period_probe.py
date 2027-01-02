@@ -21,6 +21,12 @@ generating the top shapes without full enumeration is the (harder) follow-up que
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402
 import sys
 from datetime import datetime, timezone
@@ -88,9 +94,9 @@ def main() -> int:
             "argmax_shape": list(lam_star),
             "argmax_aspect_rows_x_cols": aspect,
         }
-        print(f"   {n:2d} | {len(parts):5d} |  {float(capture[1]):.4f}   "
-              f"{float(capture[5]):.4f}   {float(capture[20]):.4f} | {k99:4d}  "
-              f"{float(mp.mpf(k99)/len(parts)):.4f} | {lam_star} ({aspect})")
+        print(f"   {n:2d} | {len(parts):5d} |  {_df(capture[1]):.4f}   "
+              f"{_df(capture[5]):.4f}   {_df(capture[20]):.4f} | {k99:4d}  "
+              f"{_df(mp.mpf(k99)/len(parts)):.4f} | {lam_star} ({aspect})")
 
     k99_ratio_falling = all(
         mp.mpf(rows[n + 1]["K99"]) / rows[n + 1]["p_n"]

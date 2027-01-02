@@ -114,6 +114,8 @@ export default chapter({
             "three-strand-braids-modulo-full-twists",
             "three-strand-braids-modulo-full-twists-proof",
             "borromean-character-fibre",
+            "borromean-core-least-action",
+            "borromean-core-least-action-proof",
             "virtual-subword",
           ],
         }),

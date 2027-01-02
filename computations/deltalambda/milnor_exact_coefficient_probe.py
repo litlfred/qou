@@ -210,7 +210,7 @@ def fit_order_and_coeff(A, n, sigma_word, which):
 
 def rational_guess(x):
     for dmax in (2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128):
-        fr = Fraction(float(x)).limit_denominator(dmax)
+        fr = Fraction(mp.nstr(x, 20)).limit_denominator(dmax)
         if fr.denominator and abs(mp.mpf(fr.numerator) / fr.denominator - x) < mp.mpf('1e-10'):
             return f"{fr.numerator}/{fr.denominator}"
     return None

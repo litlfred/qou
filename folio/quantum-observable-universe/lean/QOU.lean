@@ -205,6 +205,7 @@ import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
 import MathlibExt.DualTrace
+import MathlibExt.GradedModuleCat
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
@@ -937,6 +938,7 @@ import HeckeTemperleyLieb.JonesFourBraidExample
 import HeckeTemperleyLieb.JonesFourthRoot
 import HeckeTemperleyLieb.JonesFourthRootLinks
 import HeckeTemperleyLieb.JonesKnotModEight
+import HeckeTemperleyLieb.JonesPrimePowerLevel
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.JonesSixthRoot
 import HeckeTemperleyLieb.JonesThreeBraid
@@ -2948,6 +2950,7 @@ import QOU.BraidsAndKnots.CasimirPairRest
 import QOU.BraidsAndKnots.CasimirPairShift
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ChiralTwistTransfer
+import QOU.BraidsAndKnots.Clasper.AugmentationFiltration
 import QOU.BraidsAndKnots.Clasper.CommutatorTree
 import QOU.BraidsAndKnots.Clasper.FilteredUnits
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
@@ -3178,6 +3181,7 @@ import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HeckeWordTransferSecondOrder
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HomflySplit
+import QOU.BraidsAndKnots.LadderProductFitsAnySeries
 import QOU.BraidsAndKnots.Weaving.PositivityN5
 import QOU.BraidsAndKnots.MarkovToCox
 import QOU.BraidsAndKnots.WhiteheadCarrier
@@ -3394,6 +3398,7 @@ import QOU.BringsSurface.ChartNeutralityOtherReps
 import QOU.BringsSurface.ChiralProjectorsMirror
 import QOU.BringsSurface.ColourCubicIso50a1
 import QOU.BringsSurface.ColourCubicCurve
+import QOU.BringsSurface.ColorEllipticDiscriminant
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.ColourSingletSignTwisted
@@ -4588,6 +4593,7 @@ import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
 import QOU.EightfoldWay.HookBlockOfThreeStrands
+import QOU.EightfoldWay.HookWeightTwoTwo
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.HyperbolicVolumeFormType
 import QOU.EightfoldWay.HyperchargeUniqueness
@@ -4847,7 +4853,6 @@ import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.QGeometricLanglands
 import QOU.InformationTheory.QouPNeqNp
-import QOU.InformationTheory.QuantumComputationalUniversality
 import QOU.InformationTheory.ReebTuringClassical
 import QOU.InformationTheory.ReversibleHistoryMap
 import QOU.InformationTheory.SkeinGradeConnective
@@ -6106,6 +6111,7 @@ import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.BraidWordsNoDirection
 import QOU.Nuclear.BraidingTraceForcesGibbs
 import QOU.Nuclear.LocalBondRuleBudget
 import QOU.Nuclear.ReciprocalReductionSymmetric
@@ -6343,6 +6349,8 @@ import QOU.Nuclear.LayerSpacingExactLadder
 import QOU.Nuclear.LayerSpacingShellQuantum
 import QOU.Nuclear.ClockRateReebStep
 import QOU.Nuclear.IsospinChannelGapRate
+import QOU.Nuclear.SmoothingIndependence
+import QOU.Nuclear.SmoothPartByLimits
 import QOU.Nuclear.SmoothingWidth
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
@@ -6424,6 +6432,7 @@ import QOU.Observations.MolecularOrderingSelection
 import QOU.Observations.MolecularSelectionStatements
 import QOU.Observations.MuonProtonPair
 import QOU.Observations.NeutralPairResponse
+import QOU.Observations.RationalStandardPartAtOne
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
 import QOU.Observations.PhotonPolarisationCount
@@ -6688,6 +6697,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
+import QOU.StandardModel.GaugeEmbeddingVsSAxioms
 import QOU.StandardModel.CkmCouplingLinePositivity
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
@@ -6988,6 +6998,7 @@ import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
@@ -7337,6 +7348,7 @@ import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.VevResolventContraction
+import QOU.StandardModel.WZFibreSurfaceChoiceIndependence
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakMixingBidoublet
 import QOU.StandardModel.WeakTripletVertex
@@ -18585,6 +18597,8 @@ import QOU.Algebra.KoszulUVCutoffAndAllSixUnwantedTermsBridge
 import QOU.Foundations.FiveRootsPullbackDualAndStrangulationBridge
 import QOU.Observations.Cluster2ECategory6StructuralAndDeconfinementDischargeBridge
 import QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge
+import QOU.Foundations.BarParitySplitIdentityReadout
+import QOU.Foundations.OnePointLimitSpace
 import QOU.MassTheory.Root3SubstrateNormalizationsTripleRigidityBridge
 import QOU.MassTheory.Root1OcneanuTraceDualAndFactorizationAttackBridge
 import QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge
@@ -18699,3 +18713,21 @@ import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.StandardModel.HiggsGaugeEmbeddingPremise
 import QOU.StandardModel.SymmetricSquareOnStrandSets
 import QOU.Core.QKostantSquare
+import QOU.MassTheory.MTower.NucleonColouredJones
+import QOU.StandardModel.Particles.SectorTwists
+import QOU.Core.QSpiralClock
+import QOU.BringsSurface.BringModTwo
+import QOU.BringsSurface.TileHolonomy
+import QOU.BringsSurface.PentagonTiles
+import QOU.BringsSurface.NeutralTiles
+import QOU.BringsSurface.TwistedTile
+import QOU.PhotonReading
+import QOU.Nuclear.BondCommutator
+import QOU.Nuclear.JoiningCost
+import QOU.Nuclear.TwoParticleReading
+import QOU.StandardModel.BraidWordNatural
+import QOU.StandardModel.OperatorChart
+import QOU.StandardModel.PhotonNatural
+import QOU.StandardModel.PhotonPassage
+import QOU.StandardModel.PhotonScale
+import QOU.StandardModel.PhotonVolume

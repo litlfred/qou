@@ -15,9 +15,9 @@
   "title": "Einstein's ether and the categorical aether",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-action",
-    "papers/meqou-standard-model/blocks/conj-calibration-cohomology-alignment"
+    "papers/meqou-standard-model/blocks/rem-calibration-cohomology-alignment"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-calibration-cohomology-alignment",
+  "interprets": "papers/meqou-standard-model/blocks/rem-calibration-cohomology-alignment",
   "tags": [
     "substrate",
     "einstein",

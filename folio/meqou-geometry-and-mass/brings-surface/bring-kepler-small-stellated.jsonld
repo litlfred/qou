@@ -15,7 +15,7 @@
   "title": "Bring's curve as Kepler's small stellated dodecahedron",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-surface",
-    "papers/meqou-geometry-and-mass/blocks/conj-klein-bring-icosahedral-bridge",
+    "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-cone-2i-action"
   ],
   "cites": [

@@ -189,13 +189,13 @@
     "computed_value": 0.3164349897485959,
     "matches_within_001": false
   },
-  "timestamp": "2026-12-20T21:54:03+00:00",
+  "timestamp": "2027-01-02T01:05:13+00:00",
   "scriptFile": "per_generator_V_hat_general.py",
-  "scriptHash": "7934e89f9f0d",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "scriptHash": "a8af72476827",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "python",
-  "computedAt": "2026-12-20T21:54:03.462867+00:00",
+  "computedAt": "2027-01-02T01:05:13.536542+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

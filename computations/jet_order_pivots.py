@@ -1,7 +1,7 @@
 """Jet-order independence pivots from the canonical Markov traces.
 
 Discharges (numerically, as a compute witness) the base case of
-`conj:three-knot-jet-order-independence`: the h-jet expansions of the
+`three-knot-jet-order-independence` (retired; record docs/audits/2026-10-11-retired-label-records.md §F): the h-jet expansions of the
 canonical Markov traces tr_M(K) of the three QOU knots
 (4_1, 5_2, Borromean 𝓑₃) are linearly independent at jet order 2.
 

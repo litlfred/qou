@@ -31,6 +31,7 @@ Then, from g alone:
 mpmath only. Usage: python3 stage3_realstate_cut.py [--quick]
 """
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os
 import sys
 import time
@@ -40,6 +41,7 @@ import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
 import stage2b_virtuality_dispersion as lit  # noqa: E402  (check object only)
 
 BASE_DPS = 40
@@ -175,7 +177,7 @@ except (OSError, ValueError):
 
 def _save_cache():
     with open(CACHE_FILE, "w") as fh:
-        json.dump({k: mp.nstr(v, 150) for k, v in _cache.items()}, fh)
+        json.dump({k: mp.nstr(v, 150) for k, v in _cache.items()}, fh, default=_mpf_strict_json_default)
 
 
 def _extra(t):
@@ -257,7 +259,7 @@ def main():
         print(ts, mp.nstr(gap, 3), round(time.time() - t0), flush=True)
     out["P2b_ii"] = {"rows": rows, "worst_rel_gap": mp.nstr(worst, 3)}
     if quick:
-        print(json.dumps(out, indent=1))
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return
 
     # P4 first (needs the small-t range), then P3
@@ -291,9 +293,10 @@ def main():
     out["P3"] = p3
     out["cut_evaluations"] = len(_cache)
     out["wall_seconds"] = round(time.time() - t0)
+    out = q0_stamped(out, "independent", "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin")
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
-        json.dump(out, fh, indent=1)
-    print(json.dumps(out, indent=1))
+        json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

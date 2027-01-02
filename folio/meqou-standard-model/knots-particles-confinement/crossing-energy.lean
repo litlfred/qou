@@ -11,7 +11,11 @@ the sum over crossings:
   E_cross(H) = Σ (positive crossings) q + Σ (negative crossings) (−q⁻¹)
 
 where q is the substrate parameter and the sign convention follows
-the Skein relation q L₊ − q⁻¹ L₋ = (q^{1/2} − q^{−1/2}) L₀.
+the Skein relation L₊ − L₋ = (q − q⁻¹) L₀, with L₊ = σᵢ and L₋ = σᵢ⁻¹.
+The weights q and q⁻¹ are the eigenvalues of σᵢ and σᵢ⁻¹ on the
+symmetric channel, entered with the signs +1 and −1 that L₊ and L₋
+carry in the relation; a positive and a negative crossing together give
+q − q⁻¹, the coefficient of L₀.
 
 LaTeX label: `def:crossing-energy`
 

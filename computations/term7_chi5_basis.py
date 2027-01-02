@@ -133,7 +133,7 @@ def _main() -> None:
             total_weight += w_lam
 
         partitions_data.sort(
-            key=lambda p: float(mpf(p["wedderburn_weight"])),
+            key=lambda p: mpf(p["wedderburn_weight"]),
             reverse=True,
         )
 

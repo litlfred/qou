@@ -90,18 +90,20 @@ def meson_ratio(q0: mp.mpf, n: int, n_q: int = 2) -> mp.mpf:
 def main() -> int:
     set_compute_dps()
     q0 = mp.mpf(str(Q0))
-    print(f"\n  GEN-3 MESON (T(2,7)) via χ^(2,1)·Seifert²   q₀ = {float(q0):.10f}\n")
+    from decimal import Decimal as _Dec
+    _df = lambda _x: _Dec(mp.nstr(mp.mpf(_x), 18))
+    print(f"\n  GEN-3 MESON (T(2,7)) via χ^(2,1)·Seifert²   q₀ = {_df(q0):.10f}\n")
 
     # cross-check: reproduce the proved kaon (gen-2) first
     rK = meson_ratio(q0, 5)
     pdgK = PDG["K±"] / M_PI
-    print(f"  [cross-check gen-2 kaon] m_K/m_π pred = {float(rK):.5f}  "
-          f"PDG = {float(pdgK):.5f}  ({float(abs(rK-pdgK)/pdgK*1e6):.0f} ppm)")
+    print(f"  [cross-check gen-2 kaon] m_K/m_π pred = {_df(rK):.5f}  "
+          f"PDG = {_df(pdgK):.5f}  ({_df(abs(rK-pdgK)/pdgK*mp.mpf(10)**6):.0f} ppm)")
     print(f"  Seifert ratios: T(2,5)→{seifert_ratio(5)}, T(2,7)→{seifert_ratio(7)}\n")
 
     # gen-3 prediction
     r7 = meson_ratio(q0, 7)
-    print(f"  GEN-3 PREDICTION  m/m_π = χ(σ₁⁷)·(15/7)² = {float(r7):.5f}\n")
+    print(f"  GEN-3 PREDICTION  m/m_π = χ(σ₁⁷)·(15/7)² = {_df(r7):.5f}\n")
     print(f"  {'meson':6s} {'PDG m/m_π':>10s} {'pred/PDG':>9s} {'residual':>12s}")
     print("  " + "-" * 42)
     best = None
@@ -109,14 +111,14 @@ def main() -> int:
     for name, m in PDG.items():
         pdg_ratio = m / M_PI
         resid = abs(r7 - pdg_ratio) / pdg_ratio
-        rows[name] = (float(pdg_ratio), float(resid))
+        rows[name] = (float(pdg_ratio), float(resid))  # float64-ok: frozen witness JSON float field
         flag = ""
         if best is None or resid < best[1]:
             best = (name, resid)
-        print(f"  {name:6s} {float(pdg_ratio):10.4f} {float(r7/pdg_ratio):9.4f} "
-              f"{float(resid)*1e6:10.0f} ppm")
+        print(f"  {name:6s} {_df(pdg_ratio):10.4f} {_df(r7/pdg_ratio):9.4f} "
+              f"{_df(resid*mp.mpf(10)**6):10.0f} ppm")
     print()
-    print(f"  → closest gen-3 match: {best[0]}  ({float(best[1])*1e6:.0f} ppm)")
+    print(f"  → closest gen-3 match: {best[0]}  ({_df(best[1]*mp.mpf(10)**6):.0f} ppm)")
     print(f"     (honest report — the formula predicts whichever meson this is, "
           f"not necessarily the η the dictionary listed)")
 
@@ -133,10 +135,10 @@ def main() -> int:
         "constants": {"q_0": str(q0), "m_pi_MeV": str(M_PI),
                       "seifert_ratio_T27_T23": str(seifert_ratio(7))},
         "kaon_crosscheck": {"pred": str(rK), "pdg": str(pdgK),
-                            "ppm": float(abs(rK - pdgK) / pdgK * 1e6)},
+                            "ppm": float(abs(rK - pdgK) / pdgK * 1e6)},  # float64-ok: frozen witness JSON float field
         "gen3_prediction_ratio": str(r7),
         "comparisons": {k: {"pdg_ratio": v[0], "residual": v[1]} for k, v in rows.items()},
-        "closest_match": {"meson": best[0], "residual": float(best[1])},
+        "closest_match": {"meson": best[0], "residual": float(best[1])},  # float64-ok: frozen witness JSON float field
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)

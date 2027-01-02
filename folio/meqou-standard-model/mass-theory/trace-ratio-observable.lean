@@ -30,8 +30,10 @@ namespace QOU.Archimedean
 noncomputable def traced_generator_volume (z a_i b_i : ℝ) : ℝ :=
   z * a_i + b_i
 
-/-- The Skein amplitude for a single beta decay vertex:
-    s = q^{1/2} - q^{-1/2}. -/
+/-- The half-power difference s = q^{1/2} - q^{-1/2}, whose square is
+    s² = [2]_q - 2 = q - 2 + q⁻¹. It is not the Skein coefficient, which in
+    the Hecke relation [L₊] - [L₋] = (q - q⁻¹)[L₀] is q - q⁻¹, and no
+    result in this file uses it. -/
 noncomputable def skein_amp (q : ℝ) : ℝ :=
   q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))
 
