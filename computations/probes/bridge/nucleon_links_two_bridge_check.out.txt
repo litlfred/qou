@@ -1,0 +1,43 @@
+sanity trefoil (aaab) bracket: (A**12 + A**4 - 1)/A**4
+sanity N([3]) bracket: -(A**12 + A**4 - 1)/A**7  fraction -1/3
+sanity [2,3] fraction -7/2  (expect 7/3 up to sign/inverse)
+==== proton, sigma^-1 branch (L9a21 claimed): aBaBaBaABaa
+components=2  det(bracket)=50  |det Goeritz|=50  lk=1
+Smith normal form of Goeritz diag: [1, 1, 1, 50]
+linking-form generator value a = 13/50
+bracket: (A**8 + 1)*(A**28 - 3*A**24 + 4*A**20 - 4*A**16 + 5*A**12 - 4*A**8 + 3*A**4 - 1)/A**19
+   q          cont.frac   fraction   lk form? bracket?
+   1               [50]      -1/50   25 False False
+   3         [16, 1, 2]     -17/50    7  True False
+   7             [7, 7]      -50/7    7  True False
+   9       [5, 1, 1, 4]     -50/11    1 False False
+  13       [3, 1, 5, 2]     -50/23    1  True False
+  19 [2, 1, 1, 1, 2, 2]     -50/21   -1 False  True
+bracket matches: [19]
+lk matches (|lk|): [9, 13, 19]
+form matches: [3, 7, 13]
+==== neutron, sigma branch (L11a252 claimed): aBaBaBaaBaa
+components=2  det(bracket)=124  |det Goeritz|=124  lk=2
+Smith normal form of Goeritz diag: [1, 1, 1, 124]
+linking-form generator value a = 29/124
+bracket: (A**44 - 4*A**40 + 8*A**36 - 12*A**32 + 17*A**28 - 19*A**24 + 20*A**20 - 17*A**16 + 13*A**12 - 8*A**8 + 4*A**4 - 1)/A**25
+   q          cont.frac   fraction   lk form? bracket?
+   1              [124]     -1/124   62 False False
+   3            [41, 3]    -124/41   22 False False
+   5         [24, 1, 4]    -25/124   10 False False
+   7      [17, 1, 2, 2]    -124/53   10  True False
+   9      [13, 1, 3, 2]    -124/55    6 False False
+  11      [11, 3, 1, 2]    -124/45    6 False False
+  13       [9, 1, 1, 6]    -124/19    2  True False
+  15       [8, 3, 1, 3]    -124/33    2 False False
+  17       [7, 3, 2, 2]    -124/51    6  True False
+  21       [5, 1, 9, 2]    -124/59    2  True False
+  23    [5, 2, 1, 1, 4]    -27/124    2 False False
+  29 [4, 3, 1, 1, 1, 2]    -124/47    2  True False
+  35    [3, 1, 1, 5, 3]    -39/124   -2  True False
+  37    [3, 2, 1, 5, 2]    -57/124    2  True False
+  43 [2, 1, 7, 1, 1, 2]    -124/49   -2 False False
+  61         [2, 30, 2]    -61/124    2  True False
+bracket matches: []
+lk matches (|lk|): [13, 15, 21, 23, 29, 35, 37, 43, 61]
+form matches: [7, 13, 17, 21, 29, 35, 37, 61]
