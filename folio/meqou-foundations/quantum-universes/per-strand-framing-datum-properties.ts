@@ -9,7 +9,7 @@ export default remark({
     "def:per-strand-framing-datum",
     "def:gauge-action-groupoid",
     "def:writhe-character",
-    "conj:framed-braid-levi-grading-invariant",
+    "prop:framed-braid-levi-grading-invariant",
   ],
   cites: ["habiro2000", "bilson-thompson2005", "bilsonthompson2007", "baez-huerta2010"],
   tags: ["framing", "writhe-character", "levi-grading"],

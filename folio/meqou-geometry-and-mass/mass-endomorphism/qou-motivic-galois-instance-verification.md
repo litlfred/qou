@@ -15,7 +15,7 @@ construction.
 
 **Downstream consumers**
 
-Were the instance in hand, theorems that carry [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#meqou-foundations:def:motivic-galois-character) as a hypothesis could consume it directly, and the [motivic perpetual obstruction, Euler form](#meqou-foundations:conj:motivic-perpetual-obstruction-euler) would become unconditional for the QOU aether. That is the intended payoff, not a present fact: there is no instance, so those theorems still carry the hypothesis.
+Were the instance in hand, theorems that carry [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#meqou-foundations:def:motivic-galois-character) as a hypothesis could consume it directly. That is the intended payoff, not a present fact: there is no instance, so those theorems still carry the hypothesis.
 
 What *is* unconditional is a narrower result on a different route:
 the obstruction is derived directly from the prime-ideal-collapse

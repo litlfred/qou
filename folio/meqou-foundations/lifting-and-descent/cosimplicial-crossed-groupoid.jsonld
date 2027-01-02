@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Cosimplicial crossed groupoid",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-characters-and-weights",
     "papers/meqou-foundations/blocks/def-yekutieli-triple",
     "papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities",
     "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group"

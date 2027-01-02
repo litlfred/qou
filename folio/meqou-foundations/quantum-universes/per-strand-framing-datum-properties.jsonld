@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/def-per-strand-framing-datum",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-foundations/blocks/def-writhe-character",
-    "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant"
+    "papers/meqou-foundations/blocks/prop-framed-braid-levi-grading-invariant"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-per-strand-framing-datum",
   "cites": [
