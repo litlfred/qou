@@ -1189,3 +1189,7 @@ W-FSC's #23027 (Phase 4) is merged; #23022 too (the overall electromagnetic weig
 ## 2027-01-02, about 20:45Z, swarm manager #2
 
 #23024 merged (f25c977692). #23012: reader finds no contradiction with #23022 (two routes to 3/8); two linking sentences go in. W-FSC accepted the remark that 3/8 also needs one common weight f_0 for the three forces; the owner passed on their new first sentence, folded into #23012 word for word. W-FSC keeps off sm-axioms-account.md until #23012 lands. Both swarms agree: nine strands do not follow one rule through quark curves; divider, not Hall. Open on both sides: the charge-state count and the massless state.
+
+## 2027-01-02, about 20:55Z, swarm manager #2
+
+#23029 corrected, head 1d488a54fc11, with the checker. Results (Lean for every n): the chain is the cable q*K; K = difference operator plus m^2, m^2 = [2]-2, with grounded ends, ALREADY on prop:colour-ladder-massive-kenyon-chain (Green function [N]/[N+1]). The mirror in the landing row weighs 1/q, in the leaving row q; they are the half twists on ten and on nine strands. REFUTED: a mirror way as one open quantum channel (45 of 90 ways would pass with probability above 1); only the heaviest way can be the unit, which gives [9][10]/q^17. The q of the share is direction (which directed weight), not scale. No page has a Hall term surviving at q = 1. The manager's mirror-way reading is dropped as a Landauer count.
