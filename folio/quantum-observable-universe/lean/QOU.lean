@@ -4778,6 +4778,7 @@ import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.Electromagnetism.ZigzagLetters
 import QOU.Electromagnetism.ChargeOnLoops
+import QOU.Electromagnetism.ChargedStatesOfMatter
 import QOU.Electromagnetism.ChainShare
 import QOU.Electromagnetism.CircuitShares
 import QOU.Electromagnetism.CoherentCrossings
@@ -6804,6 +6805,8 @@ import QOU.StandardModel.CharacterAverageOfCrossing
 import QOU.StandardModel.CrossingRuleForComposites
 import QOU.StandardModel.ConfinedBodyAverage
 import QOU.StandardModel.TorusKnotOperators
+import QOU.StandardModel.EveryPairMeetsOnce
+import QOU.StandardModel.HeightsOnACircle
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
