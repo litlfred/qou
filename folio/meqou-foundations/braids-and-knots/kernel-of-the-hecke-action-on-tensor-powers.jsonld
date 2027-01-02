@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-kernel-of-the-hecke-action-on-tensor-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kernel-of-the-hecke-action-on-tensor-powers",
+  "kind": "proposition",
+  "title": "The kernel of the Hecke action on tensor powers",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-murphy-basis"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-kernel-of-the-hecke-action-on-tensor-powers"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/harterich1999",
+    "references/bowman-enyang-goodman2018"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "tensor-powers",
+    "murphy-basis",
+    "schur-weyl",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.GLn.ker_heckeAction",
+  "text": "kernel-of-the-hecke-action-on-tensor-powers.md",
+  "provenance": "authored"
+}
