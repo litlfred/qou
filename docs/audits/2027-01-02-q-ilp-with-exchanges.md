@@ -7,36 +7,83 @@ Bean qou-6ldx. Follows [neutral bonds from the fewest crossings](2027-01-02-neut
 Status words: **Lean** = proved in `QOU/Nuclear/ExchangeQILP.lean`; **exact** = exact rational arithmetic at the values of q
 named, so not a proof for every q; **by hand** = a short argument here.
 
+Owner, 2027-01-02 15:29Z: "they qILP has to... otherwise how can two nucleons join? unless bound, it would pass throigh
+trivially though. if not, there is a problem. use GS confiement levels"; 15:30Z: "An unbound exchange passes through
+trivially--> need to prove".
+
 ## Answer
 
-1. **One clause is enough.** Today the strands of each particle must close on themselves, so no strand can change its
-   nucleon. Allow some crossings between strands of different particles to be removed before this is checked.
-2. **The cheapest states stay exactly those of today** (Lean). So no result in the paper that uses the definition changes,
-   except one caveat that says exchanges are excluded. Two nucleons still do not bind in this problem.
-3. **Near q = 1, positivity lets through one kind of exchange between two nucleons: two swaps** (Lean for the count at q = 1).
-   This limits the exchange. It does not explain neutrality: between two nucleons every exchange is neutral, because as many
-   strands come back as leave (Lean). From three nucleons on neutrality is a real condition, and positivity does not give it.
-4. **With inverse crossings, fewest crossings is not least action.** Two swaps made with one crossing of each sign pass
-   positivity. They have 14 crossings and action 4; two separate nucleons have 12 and 8. So the order of the cost, crossings
-   before action, is a real choice as soon as exchanges are allowed.
+1. **The q-ILP can allow exchanges with one added condition on the particles** (section 1). An exchange is allowed when the
+   joined state is *bound* in the sense of the Gröbner–Shirshov (GS) test that `def:confined-particle` already uses.
+2. **An unbound state passes through trivially** (section 1a). If a braid factors into words on the separate strands of the two
+   nucleons, no strand has changed its nucleon (Lean), and the braid is what each nucleon's strands do alone.
+3. **There was a problem, and the condition removes it.** Without it a state can be unbound and yet consist of two pieces that
+   are not nucleons (Lean, an explicit word with 20 crossings).
+4. **Bound pairs exist.** Two cores with two exchange crossings that swap two pairs of strands do not split as a closed link, and
+   pass positivity up to q between 1.18 and 1.38, depending on the signs of the crossings (exact, section 3).
+5. **The cheapest states stay exactly those of today** (Lean). So two nucleons can join, and side by side still costs less.
+   No number in the paper changes.
+6. **With inverse crossings, fewest crossings is not least action** (section 4).
 
-"Action" in this note is the degree in q of the rank-two Markov trace, as in `prop:least-action-principle`. It is not the
-full-trace action that the q-ILP compares third.
+"Action" in this note is the rank-two Markov trace, as in `prop:least-action-principle`, or its degree in q where that is said.
+It is not the full-trace action that the q-ILP compares third.
 
 ## 1. The clause
+
+*What GS means in the paper.* `def:confined-particle` takes the Markov class of a closed braid, represented by its
+Gröbner–Shirshov normal form GS(P) in the Hecke algebra. A particle is confined at q when (a) the closed braid is Brunnian and
+GS(P) "does not factor into commuting words on disjoint sub-registers", and (b) every block character of GS(P) is not
+negative. The confinement level there is 0 for a quark, 1 for a nucleon, 2 for an atom. Its four-level table also puts nuclei at
+level 2. `def:confinement-level` is a different thing with the same name: it grades blocks by energy and does not
+say whether two particles are joined. This note uses the first.
+
+*A nucleus cannot pass (a) as written.* Brunnian asks that every proper sublink is unlinked. Two linked nucleons that each
+still close to Borromean rings contain those rings as a proper sublink. So for a pair only the factoring part of (a) is used.
 
 | | Third constraint |
 |---|---|
 | Today | When the pairs are removed, the strands of each particle still close to a confined link, as the definition of a confined particle asks. |
-| Proposed | Some crossings between strands of different particles may first be removed from the word. The word that is left, with the same active pairs, must satisfy the other constraints, and when the pairs are removed from it, the strands of each particle close to a confined link, as the definition of a confined particle asks. |
+| Proposed | The same, or the state is an exchange: it is bound, and after some crossings between strands of different particles are removed from the word, what is left, with the same active pairs, satisfies all the constraints of today. A state is *bound* when its closed braid has no normal form that factors into words on the separate strands of the particles. |
 
-The state itself must satisfy the other constraints as well, as today. To remove a crossing is to delete its letter from the word. Which particle a strand belongs to is fixed at the start of the
-word and carried along it. A strand of a pair belongs to no particle, so its crossings cannot be removed in this way.
+To remove a crossing is to delete its letter from the word. Which particle a strand belongs to is fixed at the start of the
+word and carried along it. A strand of a pair belongs to no particle, so its crossings cannot be removed in this way. The
+state itself satisfies the other constraints as well, as today.
 
 - *It excludes the empty braid*, which is what the constraint was put in for: each nucleon still needs its six crossings.
 - *With one particle it is the constraint of today* (Lean, `removes_one_particle`), whatever pairs stand beside it.
-- *It is not the weakest possible change.* Dropping the constraint for a group of nucleons would be shorter, but then the
-  empty braid wins again.
+- *Removal is still needed.* "Bound" alone would allow two strands linked with two crossings and nothing else.
+
+## 1a. An unbound exchange passes through trivially
+
+*Unbound* means: the braid w equals a·b, where a uses only the places of the first nucleon and b only those of the second.
+Nothing is asked of a and b. *Trivially* can mean four things.
+
+| Meaning | True? | How |
+|---|---|---|
+| No strand ends in the other nucleon | **yes** | Lean, `unbound_exchanges_nothing` |
+| As a braid, w is what the strands of each nucleon do alone, side by side | **yes**, if w = a·b in the braid group | by hand below; the pieces are unique, Lean `pieces_unique` |
+| The characters and the trace are those of the two pieces | **yes**, also if w = a·b only in the Hecke algebra | they are functions of that element, and the trace of a product on separate strands is the product |
+| The two pieces are the two nucleons | **not by itself**; yes with the clause of section 1 | Lean, `stray_unbound` and `unbound_closes` |
+
+- *The first line.* At q = 1 a crossing becomes a swap. So the element of the Hecke algebra, for q a variable, determines the
+  permutation. The permutation of a·b keeps each nucleon's places.
+- *The second line.* Delete the strands of the second nucleon. This respects the braid relations, and it sends a·b to a.
+  So a is the braid of the first nucleon's own strands in w, and the same for b.
+- *The fourth line fails without the clause.* Put the block of four crossings σ₂σ₁σ₃σ₂ before the second crossing of the first
+  core, and its inverse after it. All eight are crossings of strands of different nucleons. They carry σ₁⁻¹ to σ₃⁻¹, so that
+  crossing now acts on the second nucleon. The result factors, so it is unbound. But each piece has two strands that change
+  places, so neither is a nucleon. The joint rows do not notice: all are positive at q = 1.01, 1.11 and 1.20. That 20 is the
+  least number of crossings for this is not claimed.
+- *With the clause* an unbound state must close particle by particle, as today. So each piece closes to its own confined link,
+  and the state is two separate nucleons.
+- *A test.* Of the words with two crossings inserted at the facing places, 18 have a normal form without the crossing that
+  joins the two halves. All 18 are equal to the two cores (exact, q = 1.11).
+
+*Two limits.* (i) A word can have a joining crossing in its normal form and still close to two separate nucleons: g·(cores)·g⁻¹
+does. This is why "bound" is asked of the closed braid and not of one word. For a closed braid the result is: if it is
+unbound and each nucleon closes as today, the closed link is two separate Borromean rings, because the rings of one nucleon do
+not split and so lie in one piece (by hand). (ii) Whether a factorisation in the Hecke algebra always comes from one in the
+braid group is not known here. Then the third line holds and the second is open.
 
 ## 2. What it does to the results that use the definition
 
@@ -99,6 +146,32 @@ and one swap pass, and a few with 16 crossings and two swaps fail. No loop of th
 8,000 words. So at the paper's value of q "only two swaps" is checked for cores of this form with up to two
 inserted crossings, not proved in general.
 
+**Are these pairs bound?** A closed braid that splits has det(1 − B) = 0, with B its reduced Burau matrix. At q = 1.11 this
+determinant is not 0 for two swaps with crossings of the same sign, so none of the 128 words splits. For one crossing of each
+sign it is 0. There, delete in turn each of the two strands that do not move. Both links that remain have a nonzero
+determinant, and both contain the two loops that moved. So none of these 128 words splits either (exact). All 256 are bound.
+
+| Two swaps, signs of the two crossings | Words | All rows pass up to about | Still some at |
+|---|---|---|---|
+| both positive | 64 | q = 1.38 | 1.40 |
+| one of each | 128 | q = 1.28 | 1.30 |
+| both inverse | 64 | q = 1.18 | 1.20 |
+
+So a pair joined by an exchange exists for q up to these values and not above 1.42 on the grid of step 0.02. The paper's value
+q ≈ 1.11 is inside. Two nucleons that are only linked, without an exchange, pass up to about 1.46. Single nucleons last up
+to 1.515. So at high q pairs come apart first.
+
+**Proton–neutron and neutron–neutron.** The rows do not tell them apart. The size of the trace does. Put both nucleons in the
+colour singlet and isospin ½, and take total isospin 0 or 1. At q = 1:
+
+| State | Isospin 0 (proton–neutron) | Isospin 1 (also neutron–neutron) |
+|---|---|---|
+| Side by side | 4 | 4 |
+| Two swaps | 2/9 | 14/27 |
+
+(Exact arithmetic near q = 1, rounded values recognised as fractions.) So the exchange lowers the trace for both, and more for
+isospin 0. At q = 1.11 the order is the same class by class, though single words overlap.
+
 **Three and more nucleons** (exact, q = 1). Positivity no longer leaves only swaps. On three nucleons a single loop of three
 still fails, but two loops of three, or a loop of three with a swap elsewhere, pass. One swap passes too. Neutrality is a
 real condition only from three nucleons on, and there positivity does not give it: two loops of three pass.
@@ -126,8 +199,19 @@ So if exchanges are allowed there are two different problems:
 | Value of the Markov trace first, with positivity | near q = 1 and for words of bounded length, two swaps: trace 1/4 against 1. This binds |
 
 The second row is by hand: at q = 1 the trace of a word is 2^(loops) / 2^6, and the only exchanges that pass have 6 loops or 4.
-It is not proposed here. It does not tell a proton and a neutron from two neutrons, which the audit of 27 December already
-found for linked loops, and a trace that falls is not by itself an energy.
+It is not proposed here.
+
+**Is this a gain that pays for a bond?** Only under a premise the paper does not have.
+
+- *The value of the trace falls*, from 1 to 1/4 at q = 1 and from 0.997 to between 0.162 and 0.374 at q = 1.11. Almost all of
+  this is the joining of loops: each join costs one factor of about one half. It is the gain per crossing of section 5.
+- *The degree is not evidence.* The fall from 8 to 4 describes large q, and these pairs do not pass positivity above about
+  q = 1.3.
+- *It does not grow with the strands exchanged.* Near q = 1 positivity allows two swaps and neither one nor three.
+- *What stops it from falling further is positivity, not the action.* Without the rows each further inverse join lowers the
+  trace again. With them, near q = 1, only 1 and 1/4 occur. At q = 1.11 the lowest value found in the samples is 0.13.
+- *Both pn and nn gain*, pn more.
+- To count it as binding, the trace would have to be compared before the crossings. That is a change of the order of the cost.
 
 ## 5. Fit with what pays for a bond
 
@@ -148,7 +232,7 @@ The clause of section 1 is needed for the gain on strands: without it no state h
 
 ## What is not claimed
 
-- That nuclei bind. With crossings first they do not.
+- That a bound pair is the cheapest state. With crossings first it is not: "bound" here means joined and confined.
 - Anything about the even split of a strand over more than three neighbours.
 - Positivity for every q, for words with more than two inserted crossings, or for cores of another form, except near q = 1 as
   stated.
