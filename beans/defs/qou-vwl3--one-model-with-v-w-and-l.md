@@ -1083,3 +1083,7 @@ CARD on the clock condition: closed twice by a restart, no answer.
 ## 2027-01-03, about 02:10Z, swarm manager #2
 
 OWNER CARD: where should the clock condition go? "Further assumption (Recommended)": the one-clock theorem and the definition of the field of light go into the book; the clock condition stands beside the axioms as a further assumption with its conflicts named; no S3. Page request with session_01EucfRm6QEdDzqJjxFoTDu5, then second reader, then manager.
+
+## 2027-01-03, about 02:25Z, swarm manager #2
+
+LANDED, checker PASS and green: #22996 (clock and light, drafts and Lean) merge 3a21b8bc09; #23008 (charge as a field on the surface, share of the chain, direction) at 0624b0312a. CORRECTED results: EIGHT choices (not seven). The share has no free scale, but its two ends differ at the same q^2: +1/(q[9][10]) at one end, -q/([9][10]) at the other (Lean, every length). So one yes-or-no is left for q: direction, end and order together. Clock, positivity, "out and back" do not decide; both ways alike gives 1/([9][10]) without q. Only candidate: the order follows the charge, a new premise; then the two charges would see different strengths, a problem. Charge field: the difference of charges is one of two natural fields, the sum (minus 2/5 of the total) is the other and sees curves inside W. Ninth curve crosses only the eighth, once, on the surface itself.
