@@ -7,7 +7,7 @@ priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:57:59Z
-updated_at: 2027-01-02T16:42:03Z
+updated_at: 2027-01-02T16:43:43Z
 parent: qou-x2v3
 ---
 
@@ -32,3 +32,5 @@ Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
 2026-12-28, first reading of the six: (1) lepton-number-categorical: card posted (sum over particles recommended / count for a named route / nothing), msg cmsg_01H9cBvdoT3vcjHkS7QAyTqg13phCJ9nveEVZMGQj89YGz. The page counts one beta decay as 1, the table in rem:lepton-number-categorical-properties adds to 0. (2) demand-profile: signs of coefficients c_w in the standard basis; prop:knot-operator-selection item 3 solves G x = c, i.e. treats demand as a vector of trace pairings, so a basis-free candidate is the negative pairings tr(T_v x); but clause 2 of prop:demand-stability, knot-operator-lp-selection (n_T = max(0,-c)) and the nuclide sweep use coefficients, and the values would change: needs a card. (3) q-energy: exponent sum and strand number are of the word, not of the knot; say so, together with q-momentum (restate list). (4) confined-particle: block characters are conjugation invariant for fixed n_0, not Markov invariant across n_0; n_0 is already data; check the last sentence (equal names iff equal normal forms). (5) breit-wheeler: one coefficient in the standard basis of a product of representatives; not checked under conjugation. (6) beta-decay-skein: choice of the crossing; not examined.
 
 2027-01-02: lepton-number-categorical landed on main (#22720, sum over the particles). Still open on main with unchanged wording: demand-profile, q-energy, q-momentum, confined-particle, breit-wheeler-pair-production, beta-decay-skein. demand-profile: exact check in H_3, z = q^3/(q^2+1): the proton core (s0 s1^-1)^3 is LP-stable, yet has negative coefficients (-0.0095 and -0.0437 at q = 1.11), so its demand is not zero; its six trace pairings are all positive. With demand read from trace pairings, zero demand is the same as stable. Owner card next.
+
+2027-01-02: demand-profile card posted (by traces recommended / keep and name the basis / nothing), cmsg_01H9cBvdoT3vcjHkS7QAyTqg8JXzRzQq3ez5Mz3dRo7EhS. Evidence: analysis doc section 9, ce8c9059c0. If traces: recompute the confinement_operator_selection and demand_stability tables first. PR #21410 handed to the merge steward.
