@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:28:55Z",
- "generatedBy": "preview-index.yml run 53278405119",
+ "generatedAt": "2027-01-02T09:31:54Z",
+ "generatedBy": "preview-index.yml run 53278576180",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,12 +64,15 @@
    "title": "Axiom N2: the volume form is not zero",
    "stage": "draft",
    "labels": [],
-   "head": "4749f0e3c2d23be088c441b3498a2d6921d86da6",
+   "head": "9e21243148fac1f01492ab2bf520892ae6120b58",
    "branch": "claude/n2-volume-form-nonzero-2027-01-02",
-   "updatedAt": "2027-01-02T09:28:33Z",
+   "updatedAt": "2027-01-02T09:30:54Z",
    "createdAt": "2027-01-02T09:24:24Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
   },
   {
    "number": 22738,
@@ -87,18 +90,6 @@
    }
   },
   {
-   "number": 22770,
-   "title": "Polar placement: no distance bound is singled out; alpha rows list both shapes",
-   "stage": "ready",
-   "labels": [],
-   "head": "9b1cb38ebee50fc49499219c0999fe3ef09ef622",
-   "branch": "claude/prolate-lithium-choices-2027-01-02",
-   "updatedAt": "2027-01-02T09:27:01Z",
-   "createdAt": "2027-01-02T09:20:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22769,
    "title": "Quartet cell: its size follows once a complete quartet is read closed",
    "stage": "ready",
@@ -107,18 +98,6 @@
    "branch": "claude/quartet-cell-page-2027-01-02",
    "updatedAt": "2027-01-02T09:27:01Z",
    "createdAt": "2027-01-02T09:20:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22768,
-   "title": "Lean: three late choices are free; nine-strand row lists both weightings",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f5c6063a5462d8bad6e1036fe53330b85f672f3",
-   "branch": "claude/three-late-choices-free-2027-01-02",
-   "updatedAt": "2027-01-02T09:27:01Z",
-   "createdAt": "2027-01-02T09:20:27Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -148,21 +127,6 @@
    "createdAt": "2027-01-02T09:21:08Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22774,
-   "title": "Nuclear: CVC Ward reading is a remark; port-cap network proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "d73b286ec49fb271f9743c3a93ccdce56e52409d",
-   "branch": "claude/nuclear-open-conj-2027-01-02",
-   "updatedAt": "2027-01-02T09:24:30Z",
-   "createdAt": "2027-01-02T09:24:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
   },
   {
    "number": 22546,
@@ -244,21 +208,6 @@
    "createdAt": "2027-01-02T09:13:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22761,
-   "title": "ACCURACY [75]: name the neutrino ratio's one premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "f2bb3f15b3dab726df9e7639c248c3bc9b9b23a6",
-   "branch": "claude/neutrino-ratio-footnote-2027-01-02",
-   "updatedAt": "2027-01-02T09:12:58Z",
-   "createdAt": "2027-01-02T09:12:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 22651,
