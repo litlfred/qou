@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The $q$-Clebsch as the $q$-traceless $B-L$ weight",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-heavy-quark-yukawa-boundary-locks",
+    "papers/meqou-empirics/blocks/def-heavy-quark-yukawa-boundary-locks",
     "papers/meqou-annexes/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-heavy-quark-yukawa-boundary-locks",
+  "interprets": "papers/meqou-empirics/blocks/def-heavy-quark-yukawa-boundary-locks",
   "tags": [
     "standard-model",
     "quarks",
