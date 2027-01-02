@@ -15,7 +15,8 @@
   "title": "Proof that the pair carries the product",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-pair-carries-product",
-    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection"
+    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection",
+    "papers/meqou-foundations/blocks/prop-pilot-waves-joined"
   ],
   "text": "pair-carries-product-proof.md",
   "provenance": "authored"

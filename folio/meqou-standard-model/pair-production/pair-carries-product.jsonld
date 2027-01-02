@@ -15,8 +15,7 @@
   "title": "The pair carries the product",
   "uses": [
     "papers/meqou-standard-model/blocks/def-categorical-pair-production",
-    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection",
-    "papers/meqou-foundations/blocks/prop-pilot-waves-joined"
+    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-pair-carries-product"

@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
         "evidence": "partner_forced: cup >> (P tensor Q*) = cup iff Q >> P = id, that is P after Q is the identity."
+      },
+      {
+        "field_hash": {
+          "md": "d50e11628d83",
+          "ts": "657cbbaf649f",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "partner_forced: cup with P on the strand and the dual of Q on the partner equals the cup iff Q then P is the identity; the page says P after Q is the identity."
       }
     ]
   }

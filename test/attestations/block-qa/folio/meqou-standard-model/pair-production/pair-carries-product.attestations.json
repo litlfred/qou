@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
         "evidence": "pair_statement has six clauses in the page's order, with Q >> P = P after Q; compared one by one."
+      },
+      {
+        "field_hash": {
+          "md": "9657227634f5",
+          "ts": "52ba4f6b914d",
+          "lean": "318718298e7f",
+          "lean_statement": "c747db8f6066"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4dd6acf397c1f433c37c03f5f5e7d042a26b95b7",
+        "evidence": "pair_statement, six conjuncts in the page's order, with composition read right to left. Re-read after the page moved to omega(P) and cup; formulas unchanged."
       }
     ]
   }
