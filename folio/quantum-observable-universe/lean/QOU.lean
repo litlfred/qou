@@ -1157,6 +1157,7 @@ import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
 import MathlibExt.CentralKill
+import MathlibExt.SplittingOrder
 import MathlibExt.SemilinearActionCenter
 import MathlibExt.CentralKillSemidirect
 import MathlibExt.ChainNaturality
@@ -1756,8 +1757,11 @@ import MathlibExt.StrandsSplit
 import MathlibExt.StrandsMeet
 import MathlibExt.StrandsMeetExample
 import MathlibExt.CrossingOfAPair
+import MathlibExt.ForthAndBack
+import MathlibExt.KeptPartner
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
+import MathlibExt.ChargeIndex
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
 import MathlibExt.ChargedMatter
@@ -3643,6 +3647,7 @@ import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
+import QOU.Confinement.ConfinedNucleonTwoDimCharacter
 import QOU.Confinement.ConfinementLPHomogeneity
 import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.ElectronHalfTwistDressing
@@ -6511,10 +6516,12 @@ import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
+import QOU.Observations.QuotientAtomPowerCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.ShellFillingEquivalentOrbitals
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
@@ -7053,6 +7060,11 @@ import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.FreeLineCrossing
+import QOU.StandardModel.LineAroundStrands
+import MathlibExt.ChargeLine
+import QOU.Electromagnetism.PhotonLoopCharges
+import QOU.Electromagnetism.GenericChargeVertex
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -11635,6 +11647,8 @@ import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolu
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterComplement
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterBraidAxis
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate
@@ -18757,6 +18771,7 @@ import QOU.StandardModel.PhotonInField
 import QOU.PreTranscription.T2HyperchargeLineFromLevi
 import QOU.MassTheory.WhiteheadFillingPhoton
 import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Core.LayeredGluing.RRLLWord
 import QOU.Transcendental.LayeredGluing.Whitehead.Complement
 import QOU.Transcendental.LayeredGluing.Whitehead.Shape
 import QOU.Transcendental.LayeredGluing.Whitehead.Critical
@@ -18863,3 +18878,36 @@ import QOU.Nuclear.StrandMergesEveryItem
 import QOU.Nuclear.TowerTraceWeightsEveryItem
 import QOU.Nuclear.TwoEndedShareEveryItem
 import QOU.StandardModel.BringS5IsotropyEveryItem
+
+-- Stale Lean Cleanup Train 19 (#21501 Wave 4 — remaining cone<=15)
+import BraidKnotOctonion.BraidActionEveryItem
+import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
+import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
+import BraidKnotOctonion.QuantumPlaneWZEveryItem
+import BraidKnotOctonion.ReducibleRepresentations
+import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
+import BraidKnotOctonion.TransferCommutesEveryItem
+import BraidKnotOctonion.UqSl2PBWEveryRing
+import HeckeTemperleyLieb.BraidLiftingCompatibility
+import HeckeTemperleyLieb.HalfStepIdentities
+import HeckeTemperleyLieb.SignLineBar
+import HeckeTemperleyLieb.WeightReversal
+import MathlibExt.QuantumKoszul.TwistedBimodules
+import QOU.BraidsAndKnots.NsiKernelEveryItem
+import QOU.Confinement.BetaReceptivity
+import QOU.Confinement.MarkovPeelH3
+import QOU.Confinement.SeparatedSupportEveryItem
+import QOU.EightfoldWay.ChiralMassLawsEveryItem
+import QOU.EightfoldWay.MurphyOctetMiddleOrdersEveryItem
+import QOU.LiftingDescent.GluingEveryItem
+import QOU.MassTheory.Backing.PhotonVertexRoots
+import QOU.MassTheory.ProtonBlochEveryItem
+import QOU.Nuclear.BondedTreeEveryItem
+import QOU.Nuclear.FiveTwoStokesIndexEveryItem
+import QOU.Nuclear.IsobaricLineEveryItem
+import QOU.Nuclear.TwoRowSpinEveryItem
+import QOU.Nuclear.UniformSphereEveryItem
+import QOU.Nuclear.VertexWordsEveryItem
+import QOU.Observations.LeptonConnectorEveryItem
+import QOU.Observations.PalindromicityOrbitalType
+import QOU.StandardModel.MixedCableEveryItem

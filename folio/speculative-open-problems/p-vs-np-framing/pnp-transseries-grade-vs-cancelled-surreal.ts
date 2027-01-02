@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "rem:p-vs-np-event-horizon",
-    "meqou-standard-model:conj:p-bandwidth-bound",
+    "meqou-standard-model:rem:p-bandwidth-bound",
     "meqou-standard-model:thm:geometry-of-incompleteness",
     "meqou-geometry-and-mass:prop:skein-transseries-counting-barrier",
   ],

@@ -34,7 +34,7 @@ $$
 *Of the two candidate causes (a wrong Gram-determinant identification of $\kappa$, or an order-$\delta_{CS}^2$ truncation omitting higher-order contributions), the second is now excluded. The tower is geometric with ratio $\delta_{CS}\kappa \approx 2.7\times10^{-3}$, so it sums in closed form as $1 + \delta_{CS}/(1-\delta_{CS}\kappa)$, and the omitted orders are worth $11.06$ ppb against a $468$ ppb gap (roughly one part in forty). Summing them makes the residual smaller but leaves it the same size. The defect is therefore $\kappa$, the quantity whose derivation remains unproved.*
 
 *Proof sketch (does not close $\kappa$).*
-The bare coupling $\alpha = q^{-1}/([9]_q \cdot [10]_q)$ arises from the antisymmetric braiding eigenvalue. This is Layer 2 of [EM coupling projection](#meqou-standard-model:prop:em-coupling-projection). It is normalized by the force-carrier $q$-dimensions from Layer 3.
+The bare coupling $\alpha = q^{-1}/([9]_q \cdot [10]_q)$ is the one of the [EM coupling projection](#meqou-standard-model:prop:em-coupling-projection). Its numerator $q^{-1}$ and the integers $9$ and $10$ are assumptions; they are not derived from the braiding.
 
 The correction arises from the :refterm[descent]{#meqou-foundations:descent} decomposition of the coupling endomorphism $P_{\mathrm{anti}}$ on the force-carrier configuration. The torus knots $T_{2,9}$ and $T_{3,5}$ are non-hyperbolic. Their $\tau$-image geometric invariant is the Chern–Simons functional, not the hyperbolic volume:
 

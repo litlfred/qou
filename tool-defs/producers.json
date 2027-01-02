@@ -1236,7 +1236,7 @@
         "computations/gram-h3-symbolic-regression.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
@@ -1246,8 +1246,8 @@
         "computations/gram-matrix-dual.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts",
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts"
       ],
       "scriptExists": true
     },
@@ -1287,9 +1287,7 @@
       "witnesses": [
         "computations/h2s-bring-residual-mixing.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1297,9 +1295,7 @@
       "witnesses": [
         "computations/h2s-chiral-residue-bar-antisymmetric.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -1307,9 +1303,7 @@
       "witnesses": [
         "computations/h2s-chirality-residue-s3-holonomy.witness.json"
       ],
-      "blocks": [
-        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
-      ],
+      "blocks": [],
       "scriptExists": true
     },
     {
@@ -2714,7 +2708,7 @@
         "computations/probes/gram-h3-convention-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },

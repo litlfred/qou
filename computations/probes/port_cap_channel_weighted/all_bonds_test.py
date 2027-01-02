@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 
 import mpmath as mp
@@ -38,7 +38,7 @@ def main():
     from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
     out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
                  "q0AnchorReason": "reads Q_MP (proton pin) for display"})
-    (HERE / "all-bonds-deuteron.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    (HERE / "all-bonds-deuteron.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

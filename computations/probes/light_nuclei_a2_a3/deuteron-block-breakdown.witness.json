@@ -86,9 +86,12 @@
   "block_sum_equals_sweep_trace_exact": true
  },
  "note": "PROBE. Block contributions are fractions of tr_free; exact rationals shown to 15 digits.",
- "engine": "python",
- "computedAt": "2026-12-22T18:58:41.434700+00:00",
  "scriptFile": "deuteron_block_breakdown_probe.py",
- "scriptHash": "c0829f954c69",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "f20c20f264f8",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:33:07.205629+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

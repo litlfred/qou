@@ -351,7 +351,7 @@ def main() -> int:
         "against the table in this script's docstring, not mechanically."
     )
 
-    path = w.save()
+    path = w.save(extra={"q0Anchor": "independent", "q0AnchorReason": "symbolic SymPy Groebner-Shirshov confluence in H_4(q) over indeterminate q; never reads q0"})
 
     print(f"rules                          : {len(RULES)}")
     print(f"distinct leading monomials     : {len(r['words'])}")

@@ -18,7 +18,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import pathlib
 import sys
@@ -114,7 +114,7 @@ def main() -> int:
                              "3/2, 2); the substrate pin q0 is never read")
     print(json.dumps(out["checks"], indent=1, default=_mpf_strict_json_default))
     path = pathlib.Path(__file__).with_name("c1-gevrey-linear-coeff.witness.json")
-    atomic_write_json(path, out, indent=1, ensure_ascii=True)
+    atomic_write_json(path, _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, ensure_ascii=True)
     return 0
 
 
