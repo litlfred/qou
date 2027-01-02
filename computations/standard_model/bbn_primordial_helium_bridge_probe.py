@@ -88,7 +88,7 @@ def load_upstream_inputs() -> dict:
         "q0": mp.mpf(ma["anchors"]["q0_proton_80dps"]),
         "m_e_MeV": mp.mpf(ma["anchors"]["m_e_MeV"]),
         "m_p_MeV": mp.mpf(ma["observables"]["m_p_MeV"]["pred"]),
-        "alpha_em_inv_formB": mp.mpf(ma["observables"]["alpha_em_inv_form_b"]["pred"]),
+        "alpha_em_inv_formB": mp.mpf(ma["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"]),
         "dm_A1_MeV": mp.mpf(npw["pathway_A1_certified_observables"]["dm_np_pred_MeV"]),
         "dm_R2_MeV": mp.mpf(npw["r2_single_scale_baseline_closed_by_18900"]["dm_np_R2_MeV"]),
         "dm_exp_MeV": mp.mpf("1.29333251"),

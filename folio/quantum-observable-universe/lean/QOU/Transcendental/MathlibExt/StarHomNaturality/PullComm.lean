@@ -39,11 +39,10 @@ variable {Γ Γ' : Type} [Group Γ] [Group Γ'] {f : Γ →* G} {f' : Γ' →* G
 
 /-- The identity on the trivial coefficients. -/
 noncomputable def coeffId (hσ : ∀ g, σ (ρ g) = σ' g) (h : ∀ γ, f (α γ) = ρ (f' γ)) :
-    (Action.res _ α).obj (coeffRep (σ.comp f)) ⟶
-      coeffRep (σ'.comp f') where
-  hom := ModuleCat.ofHom LinearMap.id
-  comm γ := ModuleCat.hom_ext <| LinearMap.ext fun v =>
-    DFunLike.congr_fun ((congrArg σ (h γ)).trans (hσ (f' γ))) v
+    (Rep.resFunctor α).obj (coeffRep (σ.comp f)) ⟶
+      coeffRep (σ'.comp f') :=
+  Rep.ofHom ⟨LinearMap.id, fun γ => LinearMap.ext fun v =>
+    DFunLike.congr_fun ((congrArg σ (h γ)).trans (hσ (f' γ))) v⟩
 
 include hσ h in
 theorem pull_comm (n : ℕ) (γ : Γ') :

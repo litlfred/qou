@@ -1,0 +1,7 @@
+Let $R$ be a commutative ring, and let the :refterm[aether]{#meqou-annexes:aether} algebra $A$ be an $R$-algebra that is finitely generated and projective as an $R$-module. Give the linear dual $A^* = \mathrm{Hom}_R(A, R)$ the $A$-bimodule structure $(x \cdot f \cdot y)(b) = f(y\,b\,x)$. A linear form $\lambda \colon A \to R$ is a *Frobenius form* when $a \mapsto \lambda(a\,\cdot\,)$ is a bijection from $A$ to $A^*$; when $R$ is a field, this says that the :refterm[Frobenius pairing]{#frobenius-pairing} $\langle a, b \rangle_F = \lambda(ab)$ is non-degenerate. Let $\lambda$ be a Frobenius form on $A$.
+
+1. The map $\varphi \colon A \to A^*$, $\varphi(a) = \lambda(a\,\cdot\,)$, is an isomorphism of $R$-modules. If $\lambda$ is *symmetric*, $\lambda(ab) = \lambda(ba)$, it is an isomorphism of $A$-bimodules: $\varphi(x\,a\,y) = x \cdot \varphi(a) \cdot y$.
+2. There is exactly one $R$-algebra automorphism $\nu$ of $A$, the *Nakayama automorphism* \cite{lorenz2011}, with $\lambda(ab) = \lambda(b\,\nu(a))$ for all $a, b$. The map $\psi(a) = \lambda(\,\cdot\,a)$ is an isomorphism $A \to A^*$ with $\psi(x\,a\,\nu(y)) = x \cdot \psi(a) \cdot y$; so $A^*$ is the twisted bimodule ${}_1A_\nu$.
+3. The Frobenius forms on $A$ are the forms $\lambda(u\,\cdot\,)$ for units $u$ of $A$, and each comes from exactly one $u$.
+4. If $\lambda$ is symmetric and $u \in A$, then $\lambda(u\,\cdot\,)$ is symmetric exactly when $u$ is central.
+5. $A$ and $A^*$ are isomorphic as $A$-bimodules exactly when $A$ has a symmetric Frobenius form.

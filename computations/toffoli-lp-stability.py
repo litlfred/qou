@@ -22,7 +22,7 @@ Resolves all three recorded producer defects (`toffoli-lp-stability.ts` note & `
      `duality_gap`, `active_set`) via `solve_operator_selection_lp`.
 
 # Ref: [jones1987] Jones, Ann. Math. 126, 335 (1987)
-# Ref: [leitner2026] folio/quantum-observable-universe/information-theory/toffoli-lp-stability.ts
+# Ref: [leitner2026] folio/meqou-standard-model/information-theory/toffoli-lp-stability.ts
 """
 from __future__ import annotations
 

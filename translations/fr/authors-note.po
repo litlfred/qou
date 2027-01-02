@@ -1,83 +1,351 @@
 #
 msgid ""
 msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:28.834Z\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
+#: folio/meqou-foundations/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "— Georg Cantor, thèse de doctorat (1867) : In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-contributions.md:1
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:41
+#, python-brace-format
+msgid "26 publisher groups ({code0} with arXiv preprint)"
+msgstr "26 groupes d'édition ({code0} avec prépublication arXiv)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:34
+msgid "AAAS (Science)"
+msgstr "AAAS (Science)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:24
+msgid "AIP Publishing"
+msgstr "AIP Publishing"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:38
+msgid "American Chemical Society (ACS)"
+msgstr "American Chemical Society (ACS)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:37
+msgid "American Journal of Mathematics"
+msgstr "American Journal of Mathematics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:18
+msgid "American Mathematical Society (AMS)"
+msgstr "American Mathematical Society (AMS)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:17
+msgid "American Physical Society (APS)"
+msgstr "American Physical Society (APS)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:32
+msgid "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France"
+msgstr "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:20
+msgid "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series"
+msgstr "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:19
+msgid "Cambridge University Press"
+msgstr "Cambridge University Press"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:5
+msgid "Closed-access references and publisher ownership. That openness stops where the cited literature remains behind subscription paywalls or commercial purchase walls. Roughly seven in ten of the external works cited across this monograph and its Lean formalisation have their version of record controlled by closed-access commercial or society publishers — led by Springer Nature, Elsevier, the American Physical Society, the American Mathematical Society, Cambridge University Press, Princeton University Press, and Wiley. When a foundational derivation, theorem, or convention sits behind a paywall with no open preprint, readers outside well-funded institutional subscriptions cannot check the citation at the source, and automated verification libraries cannot legally ingest, cross-check, or redistribute the text. Recording the complete list of non-Open-Access references below, grouped by the current publisher or owner of each journal and imprint, makes visible the boundary between the open infrastructure that enabled this work and the closed publishing arrangements that continue to restrict independent verification and the free circulation of mathematical and physical knowledge."
+msgstr "Références à accès restreint et propriété éditoriale. Cette ouverture s'arrête là où la littérature citée demeure derrière des péages d'abonnement ou des barrières d'achat commercial. Environ sept sur dix des travaux externes cités dans cette monographie et sa formalisation Lean ont leur version de référence contrôlée par des éditeurs commerciaux ou des sociétés savantes à accès fermé — en tête desquels Springer Nature, Elsevier, l'American Physical Society, l'American Mathematical Society, Cambridge University Press, Princeton University Press et Wiley. Lorsqu'une dérivation fondamentale, un théorème ou une convention se trouve derrière un péage sans prépublication ouverte, les lecteurs dépourvus d'abonnements institutionnels bien financés ne peuvent pas vérifier la citation à la source, et les bibliothèques de vérification automatisée ne peuvent légalement ingérer, recouper ni redistribuer le texte. Consigner ci-dessous la liste complète des références hors libre accès, regroupées selon l'éditeur ou le propriétaire actuel de chaque revue et collection, rend visible la frontière entre l'infrastructure ouverte qui a permis ce travail et les régimes d'édition fermés qui continuent de restreindre la vérification indépendante et la libre circulation des connaissances mathématiques et physiques."
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:33
+msgid "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations"
+msgstr "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:15
+msgid "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen"
+msgstr "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen"
+
+#: folio/meqou-foundations/authors-note/authors-note-contributions.md:1
 msgid "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors."
 msgstr "Les corrections et contributions sont les bienvenues par l'intermédiaire du <a0>dépôt</a0>. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le <a1>guide de contribution</a1> du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:9
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:26
+msgid "De Gruyter"
+msgstr "De Gruyter"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:30
+msgid "Duke Mathematical Journal, Journal of Mathematics of Kyoto University"
+msgstr "Duke Mathematical Journal, Journal of Mathematics of Kyoto University"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:30
+msgid "Duke University Press"
+msgstr "Duke University Press"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:16
+msgid "Elsevier"
+msgstr "Elsevier"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:31
+msgid "EMS Press"
+msgstr "EMS Press"
+
+#: folio/meqou-foundations/authors-note/authors-note-authoring.md:9
 msgid "Every numerical value carries a witness: a record of the script that produced it, its inputs, and its precision, so that a figure in the text can be traced to a computation and recomputed. Mathematics and measurement are kept apart: quantities inside the model are mathematical objects, and the empirical claims of the paper are located only at the points where a model quantity is compared with a measured one, against three declared calibration inputs."
 msgstr "Chaque valeur numérique est accompagnée d'un témoin : un enregistrement du script qui l'a produite, de ses données d'entrée et de sa précision, de sorte qu'un nombre figurant dans le texte puisse être rattaché à un calcul et recalculé. Mathématiques et mesure sont tenues séparées : les grandeurs internes au modèle sont des objets mathématiques, et les affirmations empiriques de l'article ne se situent qu'aux points où une grandeur du modèle est comparée à une grandeur mesurée, au regard de trois données d'étalonnage déclarées."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-verification.md:1
+#: folio/meqou-foundations/authors-note/authors-note-verification.md:1
 #, python-brace-format
-msgid "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support."
-msgstr "Chaque démonstration de cet article est accompagnée d'une contrepartie formelle, vérifiée par machine, en Lean 4, sauf lorsqu'un résultat antérieur d'envergure est cité d'après la littérature ; l'étendue de cette vérification, ainsi que la forme conditionnelle sous laquelle les conjectures ouvertes sont portées, sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et sa source, par la chaîne de documentation Lean de <a1>folio-assistant-sci</a1>, et elle est publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement dans le paramètre d'éther $q$, ou en arithmétique de précision arbitraire, et sont rattachés en tant que témoins aux énoncés qu'ils étayent."
+msgid "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether deformation parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support."
+msgstr "Chaque démonstration de cet article s'accompagne d'un pendant formel vérifié par machine en Lean 4, sauf lorsqu'un résultat antérieur majeur est cité de la littérature ; l'étendue de cette vérification et la forme conditionnelle sous laquelle les conjectures ouvertes sont portées sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et son code source, par le pipeline de documentation Lean de <a1>folio-assistant-sci</a1>, et publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement en fonction du paramètre de déformation de l'éther $q$, ou en arithmétique en précision arbitraire, et sont attachés comme témoins aux énoncés qu'ils étayent."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-compute.md:3
+#: folio/meqou-foundations/authors-note/authors-note-compute.md:3
 msgid "Expensive results are cached in the repository. Numerical witnesses are committed alongside the scripts that produce them, and prebuilt Lean libraries are kept on dedicated branches of the repository, so that the formalisation can be checked without rebuilding its dependencies from source."
 msgstr "Les résultats coûteux sont mis en cache dans le dépôt. Les témoins numériques sont versés à côté des scripts qui les produisent, et des bibliothèques Lean précompilées sont conservées sur des branches dédiées du dépôt, de sorte que la formalisation puisse être vérifiée sans recompiler ses dépendances à partir des sources."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:3
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:29
+msgid "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology"
+msgstr "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology"
+
+#: folio/meqou-foundations/authors-note/authors-note-authoring.md:3
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "En mathématiques, l'art de poser une question doit être tenu en plus haute estime que celui de la résoudre."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:25
+msgid "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA"
+msgstr "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:27
+msgid "International Press of Boston"
+msgstr "International Press of Boston"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:22
+msgid "IOP Publishing"
+msgstr "IOP Publishing"
+
+#: folio/meqou-foundations/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 
-#: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:37
+msgid "Johns Hopkins University Press"
+msgstr "Johns Hopkins University Press"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:26
+msgid "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)"
+msgstr "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:27
+msgid "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics"
+msgstr "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:23
+msgid "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A"
+msgstr "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:24
+msgid "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics"
+msgstr "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:22
+msgid "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics"
+msgstr "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:38
+msgid "Journal of the American Chemical Society, Chemical Reviews"
+msgstr "Journal of the American Chemical Society, Chemical Reviews"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:31
+msgid "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology"
+msgstr "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:39
+msgid "Journal of the Mathematical Society of Japan, MSJ Memoirs"
+msgstr "Journal of the Mathematical Society of Japan, MSJ Memoirs"
+
+#: folio/meqou-foundations/authors-note/authors-note-verification.md:5
 msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art."
 msgstr "Des grands modèles de langage ont assisté la rédaction et la vérification formelle, ce qu'a rendu nécessaire un handicap physique empêchant une saisie prolongée. Cette démarche diffère de la pratique actuelle consistant à orienter un agent vers un problème difficile et à lui demander de vérifier une démonstration formelle. Le processus a été conduit par l'auteur : l'approche, la stratégie et les idées sont celles de l'auteur, et les modèles de langage ont servi à les formaliser. Parce que l'approche est celle de l'auteur, le résultat est une démonstration qu'un être humain peut suivre et comprendre, et non la seule vérification formelle d'un énoncé. L'arbitrage humain demeure incomplet. Tant les mathématiques que l'infrastructure informatique reposent sur les mathématiques ouvertes, la science ouverte, les logiciels à code source ouvert et la publication en libre accès. L'auteur exprime sa profonde gratitude pour ces contributions et présente ses excuses pour toute omission dans les travaux antérieurs."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:19
+msgid "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics"
+msgstr "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:29
+msgid "Mathematical Sciences Publishers (MSP)"
+msgstr "Mathematical Sciences Publishers (MSP)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:39
+msgid "Mathematical Society of Japan"
+msgstr "Mathematical Society of Japan"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:40
+msgid "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal"
+msgstr "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:13
+msgid "Non-OA References"
+msgstr "Références hors libre accès"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:7
+msgid "Notes on scope and corrections. Classification below applies strictly to the published version of record (publisher DOI or commercial edition), while the final column notes whenever an open arXiv preprint is recorded in the bibliography metadata — a partial remedy where authors have self-archived. Historical works predating 1928 that carry no commercial publisher DOI, public-domain government and collaboration archives, Diamond and Gold Open Access venues, and SCOAP3 (2014 onward) and AAS (2022 onward) Open Access articles are excluded from the closed-access list. If any listed work has since been released under an Open Access licence, or if a publisher or preprint attribution needs correction, please open an issue or pull request in <a0>the repository</a0>."
+msgstr "Notes sur la portée et les corrections. La classification ci-dessous s'applique strictement à la version publiée de référence (DOI éditeur ou édition commerciale), tandis que la dernière colonne indique chaque fois qu'une prépublication arXiv ouverte est enregistrée dans les métadonnées bibliographiques — remède partiel lorsque les auteurs ont procédé à l'auto-archivage. Les ouvrages historiques antérieurs à 1928 dépourvus de DOI d'éditeur commercial, les archives gouvernementales et de collaborations du domaine public, les revues en libre accès diamant et doré, ainsi que les articles en libre accès SCOAP3 (à partir de 2014) et AAS (à partir de 2022) sont exclus de la liste à accès restreint. Si l'un des travaux listés a depuis été publié sous une licence de libre accès, ou si l'attribution d'un éditeur ou d'une prépublication nécessite une correction, veuillez ouvrir un ticket ou une pull request dans <a0>le dépôt</a0>."
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:3
+msgid "Open Access mathematics, physics, and public archives. The mathematical and empirical content of the paper rests just as heavily on Open Access scholarship. Preprint servers such as arXiv, Diamond and Gold Open Access journals (including SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society, and the CERN-coordinated SCOAP3 high-energy physics programme), and public experimental and metrological archives (CODATA, the Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, NIST, and public astrophysical catalogues) allow prior results and benchmark measurements to be read directly at the source. As noted above, Open Access articles and books cited by the monograph can be ingested into the same knowledge-graph library, audited sentence by sentence against the claims made of them, and formalised cleanly in Lean."
+msgstr "Mathématiques, physique en libre accès et archives publiques. Le contenu mathématique et empirique de l'article repose tout aussi fortement sur la recherche en libre accès. Les serveurs de prépublications tels qu'arXiv, les revues en libre accès diamant et doré (notamment SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society et le programme de physique des hautes énergies SCOAP3 coordonné par le CERN), ainsi que les archives expérimentales et métrologiques publiques (CODATA, le Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, le NIST et les catalogues astrophysiques publics) permettent de lire les résultats antérieurs et les mesures de référence directement à la source. Comme indiqué ci-dessus, les articles et ouvrages en libre accès cités par la monographie peuvent être ingérés dans la même bibliothèque de graphe de connaissances, vérifiés phrase par phrase au regard des affirmations qui s'en réclament, et formalisés proprement en Lean."
+
+#: folio/meqou-foundations/authors-note/authors-note-authoring.md:7
 msgid "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced."
 msgstr "Les articles et ouvrages en libre accès cités par l'article sont versés dans une bibliothèque qui fait partie du même graphe de connaissances. Cette bibliothèque sert à vérifier qu'une citation dit bien ce que l'article lui fait dire, et à extraire les énoncés des résultats antérieurs afin qu'ils puissent être formalisés en Lean et faire l'objet de renvois croisés."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-compute.md:1
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:1
+#, python-brace-format
+msgid "Open-source software. Every layer of this monograph — its formal proofs, its exact symbolic and high-precision computations, and its publication pipeline — depends directly on open-source software. Formal verification rests on Lean 4 and Mathlib; arbitrary-precision symbolic and numerical certification rests on Python, FLINT, {code0}, and SymPy; exact Hecke-algebra normal-form reductions and certified semidefinite programs rest on Rust and a higher-precision fork of Clarabel; and reproducible authoring, version control, and typesetting rest on LaTeX, Pandoc, Git, and Linux. Because every link in this toolchain is freely licensed and publicly inspectable, no institutional software licence stands between a reader and the work: anyone with an ordinary desktop computer can fetch the repository, read every proof and script, and re-verify every theorem and numerical witness independently."
+msgstr "Logiciels libres. Chaque couche de cette monographie — ses démonstrations formelles, ses calculs symboliques exacts et en haute précision, ainsi que son pipeline de publication — dépend directement de logiciels libres. La vérification formelle repose sur Lean 4 et Mathlib ; la certification symbolique et numérique en précision arbitraire repose sur Python, FLINT, {code0} et SymPy ; les réductions exactes en forme normale dans les algèbres de Hecke et les programmes semi-définis certifiés reposent sur Rust et un fork haute précision de Clarabel ; enfin, la rédaction reproductible, le suivi de versions et la composition typographique reposent sur LaTeX, Pandoc, Git et Linux. Comme chaque maillon de cette chaîne d'outils est sous licence libre et publiquement inspectable, aucune licence logicielle institutionnelle ne s'interpose entre un lecteur et l'ouvrage : quiconque dispose d'un ordinateur de bureau ordinaire peut récupérer le dépôt, lire chaque preuve et chaque script, et revérifier indépendamment chaque théorème et chaque témoin numérique."
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:40
+msgid "Other Commercial & Academic Publishers"
+msgstr "Autres éditeurs commerciaux et universitaires"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:25
+msgid "Oxford University Press"
+msgstr "Oxford University Press"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:36
+msgid "Pearson / Addison-Wesley"
+msgstr "Pearson / Addison-Wesley"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:17
+msgid "Physical Review Letters, Physical Review D, Physical Review"
+msgstr "Physical Review Letters, Physical Review D, Physical Review"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:16
+msgid "Physics Letters B, Nuclear Physics B, Advances in Mathematics"
+msgstr "Physics Letters B, Nuclear Physics B, Advances in Mathematics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:20
+msgid "Princeton University Press / Annals of Mathematics"
+msgstr "Princeton University Press / Annals of Mathematics"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:13
+msgid "Principal Journals and Imprints"
+msgstr "Principales revues et collections"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:21
+msgid "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English"
+msgstr "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:28
+msgid "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh"
+msgstr "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:13
+msgid "Publisher / Owner"
+msgstr "Éditeur / Propriétaire"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:28
+msgid "Royal Society Publishing"
+msgstr "Royal Society Publishing"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:34
+msgid "Science"
+msgstr "Science"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:11
+#, python-brace-format
+msgid "Scope and summary of the bibliography audit. Across the repository's {code0} bibliographic records, {code1} distinct external works are cited by this monograph and its Lean formalisation ({code2} in the monograph text and manifests, plus {code3} additional references in Lean source notes). Of those {code4} cited works, {code5} have an Open Access or public-archive version of record (arXiv preprints, Diamond and Gold Open Access journals, SCOAP3 2014+ articles, public metrological and experimental archives, and non-paywalled historical public-domain editions), while {code6} (79%) have a closed-access or commercially restricted version of record ({code7} with a recorded open arXiv preprint; {code8} with no open preprint recorded in the metadata). The summary below groups all {code9} non-Open-Access references by current publisher or journal owner (consolidating historical imprints such as Birkhäuser, Kluwer, Academic Press, North-Holland, and Pergamon under their current corporate owners)."
+msgstr "Portée et résumé de l'audit bibliographique. Sur les {code0} notices bibliographiques du dépôt, {code1} travaux externes distincts sont cités par cette monographie et sa formalisation Lean ({code2} dans le texte et les manifestes de la monographie, plus {code3} références supplémentaires dans les notes sources Lean). Sur ces {code4} travaux cités, {code5} disposent d'une version de référence en libre accès ou en archive publique (prépublications arXiv, revues en libre accès diamant et doré, articles SCOAP3 2014+, archives métrologiques et expérimentales publiques, et éditions historiques du domaine public sans péage), tandis que {code6} (79 %) ont une version de référence à accès restreint ou commercialement limitée ({code7} avec une prépublication arXiv ouverte enregistrée ; {code8} sans prépublication ouverte enregistrée dans les métadonnées). Le résumé ci-dessous regroupe l'ensemble des {code9} références hors libre accès par éditeur ou propriétaire de revue actuel (en consolidant les fonds historiques tels que Birkhäuser, Kluwer, Academic Press, North-Holland et Pergamon sous leurs propriétaires actuels)."
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:35
+msgid "SIAM"
+msgstr "SIAM"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:35
+msgid "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis"
+msgstr "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:32
+msgid "Société Mathématique de France (SMF)"
+msgstr "Société Mathématique de France (SMF)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:15
+msgid "Springer Nature"
+msgstr "Springer Nature"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:33
+msgid "Taylor & Francis"
+msgstr "Taylor & Francis"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:43
+msgid "The complete per-reference index of these works, grouped by publisher or owner, is in <a0>the closed-access reference index</a0>."
+msgstr "L'index complet par référence de ces travaux, regroupés par éditeur ou propriétaire, figure dans <a0>l'index des références à accès restreint</a0>."
+
+#: folio/meqou-foundations/authors-note/authors-note-compute.md:1
 msgid "The computations rest on a purpose-built stack. The core is a Rust library for Hecke algebras (Gröbner–Shirshov reduction to normal form, seminormal representations, Markov traces), with bindings to Python and WebAssembly. Semidefinite and linear programs are solved with <a0>a fork of the Clarabel interior-point solver</a0> extended to higher-precision arithmetic, so that the dual variables, which carry structural information here, are certified rather than read from double-precision output. Markov traces of long braid words are computed by peeling: the word is multiplied into the Hecke algebra one crossing at a time, reduced to Gröbner–Shirshov normal form after each step so the number of terms stays bounded, and the top generator is then removed with the Markov property, recursing down the tower $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, so no matrix representation of the algebra is ever built. The confinement structure of the bound states restricts the remaining work to the blocks it leaves active. The Markov property and normal-form reduction are standard, and these are engineering choices: no claim of novelty is made for them relative to the computer-algebra literature."
 msgstr "Les calculs reposent sur une pile logicielle conçue à cet effet. Son noyau est une bibliothèque Rust pour les algèbres de Hecke (réduction de Gröbner–Shirshov en forme normale, représentations semi-normales, traces de Markov), dotée de liaisons vers Python et WebAssembly. Les programmes semi-définis et linéaires sont résolus avec <a0>une branche dérivée du solveur à points intérieurs Clarabel</a0> étendue à l'arithmétique de précision supérieure, de sorte que les variables duales, qui portent ici une information structurelle, soient certifiées plutôt que lues dans une sortie en double précision. Les traces de Markov de longs mots de tresses sont calculées par épluchage : le mot est multiplié dans l'algèbre de Hecke un croisement à la fois, réduit en forme normale de Gröbner–Shirshov après chaque étape afin que le nombre de termes reste borné, puis le générateur supérieur est retiré au moyen de la propriété de Markov, en descendant récursivement la tour $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, si bien qu'aucune représentation matricielle de l'algèbre n'est jamais construite. La structure de confinement des états liés restreint le travail restant aux blocs qu'elle laisse actifs. La propriété de Markov et la réduction en forme normale sont classiques, et il s'agit là de choix d'ingénierie : aucune nouveauté n'est revendiquée à leur sujet par rapport à la littérature du calcul formel."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:5
+#: folio/meqou-foundations/authors-note/authors-note-status.md:5
 msgid "The current comparison with experiment is in the <a0>accuracy dashboard</a0>."
 msgstr "La comparaison actuelle avec l'expérience figure dans le <a0>tableau de bord de précision</a0>."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:1
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:36
+msgid "The Feynman Lectures on Physics, Monographs"
+msgstr "The Feynman Lectures on Physics, Monographs"
+
+#: folio/meqou-foundations/authors-note/authors-note-authoring.md:1
 msgid "The paper was written with <a0>folio-assistant-sci</a0>, the scientific-publication layer of the Folio Assistant platform, whose knowledge-graph tooling and validation rules are documented at <a1>folio-assistant-core</a1>. The paper is held as a knowledge graph of atomic blocks (definitions, propositions, proofs, remarks) joined by explicit dependency edges, from which the typeset text is generated. Each mathematical result is a triple: a narrative statement, a narrative proof, and a Lean declaration with its proof. Mechanical validators check the structure of the graph, the references, the rendering, and that the Lean compiles without unproved steps; separate language-model reviewers, each blind to the others' conclusions, check in both directions that the narrative statement and the Lean statement say the same thing and that the proof proves it."
 msgstr "L'article a été rédigé avec <a0>folio-assistant-sci</a0>, la couche de publication scientifique de la plateforme Folio Assistant, dont les outils de graphe de connaissances et les règles de validation sont documentés dans <a1>folio-assistant-core</a1>. L'article est conservé sous la forme d'un graphe de connaissances de blocs atomiques (définitions, propositions, démonstrations, remarques) reliés par des arêtes de dépendance explicites, à partir duquel le texte composé est engendré. Chaque résultat mathématique est un triplet : un énoncé rédigé, une démonstration rédigée, et une déclaration Lean accompagnée de sa démonstration. Des validateurs mécaniques vérifient la structure du graphe, les références, le rendu, ainsi que la compilation du code Lean sans étape non démontrée ; des relecteurs distincts fondés sur des modèles de langage, chacun ignorant les conclusions des autres, vérifient dans les deux sens que l'énoncé rédigé et l'énoncé Lean disent la même chose et que la démonstration le démontre."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-verification.md:3
+#: folio/meqou-foundations/authors-note/authors-note-verification.md:3
 msgid "The source of this paper, the formal proofs, and the Rust and Python implementations reside at <a0>https://github.com/litlfred/qou</a0>, released under the Creative Commons Attribution 4.0 International License."
 msgstr "La source de cet article, les démonstrations formelles et les implémentations en Rust et en Python se trouvent à l'adresse <a0>https://github.com/litlfred/qou</a0>, et sont publiées sous la licence Creative Commons Attribution 4.0 International."
 
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:1
+#: folio/meqou-foundations/authors-note/authors-note-status.md:1
 msgid "This monograph is a work in progress. Many of its results are proved, some are conditional on stated conjectures, and several of its comparisons with experiment are far from closed. It is released so that others can check it, correct it and build on it. Meaningful contributions are welcome. The contribution policy is in <a0>Contributions and authorship</a0>."
 msgstr "Cette monographie est un travail en cours. Nombre de ses résultats sont démontrés, certains sont conditionnels à des conjectures énoncées, et plusieurs de ses comparaisons avec l'expérience sont loin d'être abouties. Elle est diffusée afin que d'autres puissent la vérifier, la corriger et s'en servir comme point de départ. Les contributions substantielles sont les bienvenues. La politique de contribution figure dans <a0>Contributions et qualité d'auteur</a0>."
 
-#. Title of chapter block "chap:authors-note"
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
+#: folio/meqou-foundations/authors-note/authors-note.ts:4
 msgctxt "title"
 msgid "Author's Note"
 msgstr "Note de l'auteur"
 
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
-msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne."
+#: folio/meqou-foundations/authors-note/authors-note.ts:37
+msgctxt "title"
+msgid "Open source, open access, and closed-access references"
+msgstr "Logiciels libres, libre accès et références à accès restreint"
 
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:20
+#: folio/meqou-foundations/authors-note/authors-note.ts:20
 msgctxt "title"
 msgid "Status, machine verification, compute stack, and contributions"
 msgstr "Statut, vérification par machine, pile de calcul et contributions"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:41
+msgid "Total non-Open-Access cited references"
+msgstr "Total des références citées hors libre accès"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:18
+msgid "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society"
+msgstr "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society"
+
+#: folio/meqou-foundations/authors-note/authors-note-status.md:3
+msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne."
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:21
+msgid "Wiley (incl. London Mathematical Society)"
+msgstr "Wiley (incl. London Mathematical Society)"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:13
+msgid "Without Open Preprint"
+msgstr "Sans prépublication ouverte"
+
+#: folio/meqou-foundations/authors-note/authors-note-open-access.md:23
+msgid "World Scientific"
+msgstr "World Scientific"
+
+#, python-brace-format
+#~ msgid "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support."
+#~ msgstr "Chaque démonstration de cet article est accompagnée d'une contrepartie formelle, vérifiée par machine, en Lean 4, sauf lorsqu'un résultat antérieur d'envergure est cité d'après la littérature ; l'étendue de cette vérification, ainsi que la forme conditionnelle sous laquelle les conjectures ouvertes sont portées, sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et sa source, par la chaîne de documentation Lean de <a1>folio-assistant-sci</a1>, et elle est publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement dans le paramètre d'éther $q$, ou en arithmétique de précision arbitraire, et sont rattachés en tant que témoins aux énoncés qu'ils étayent."
 
 #~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
 #~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"

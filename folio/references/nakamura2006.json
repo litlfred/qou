@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nakamura2006",
+  "type": "article-journal",
+  "title": "Observation of strong low-lying E1 strength in the two-neutron halo nucleus 11Li",
+  "author": [
+    {
+      "family": "Nakamura",
+      "given": "T."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "96",
+  "issue": "25",
+  "page": "252502",
+  "DOI": "10.1103/PhysRevLett.96.252502",
+  "URL": "https://doi.org/10.1103/PhysRevLett.96.252502",
+  "note": "verified 2026-12-27 on OSTI record 20775291 (title, journal, volume, issue, 2006, DOI). OSTI lists no names: the first author is from the Lean site and the co-authors are not transcribed."
+}

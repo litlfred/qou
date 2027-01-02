@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "willand2013",
-  "type": "article",
+  "type": "article-journal",
   "title": "Norm-conserving pseudopotentials with chemical accuracy compared to all-electron calculations",
   "author": [
     {
@@ -45,5 +45,10 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1212.6011",
-  "note": "ACCESS: light ingest. arXiv:1212.6011v2 [physics.chem-ph], 1 Mar 2013, identified from the first page; journal reference not verified here. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1212.6011v2.pdf), not committed here."
+  "note": "ACCESS: light ingest. J. Chem. Phys. 138(10), 104109 (2013), DOI 10.1063/1.4793260; arXiv:1212.6011v2 [physics.chem-ph]. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1212.6011v2.pdf), not committed here.",
+  "container-title": "The Journal of Chemical Physics",
+  "volume": "138",
+  "issue": "10",
+  "page": "104109",
+  "DOI": "10.1063/1.4793260"
 }

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "todd-rutel-piekarewicz2005",
+  "type": "article-journal",
+  "title": "Neutron-Rich Nuclei in Heaven and Earth",
+  "author": [
+    {
+      "family": "Todd-Rutel",
+      "given": "B. G."
+    },
+    {
+      "family": "Piekarewicz",
+      "given": "J."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "95",
+  "page": "122501",
+  "DOI": "10.1103/PhysRevLett.95.122501",
+  "URL": "https://arxiv.org/abs/nucl-th/0504034",
+  "note": "verified 2026-12-27 on the arXiv record nucl-th/0504034 (title, authors, journal-ref PRL 95, 122501 (2005), DOI)."
+}

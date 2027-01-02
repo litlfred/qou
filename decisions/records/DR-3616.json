@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3616",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Butruille's Theorem 1 proved in Lean",
+  "decides": "Open and merge the full Lean proof of Butruille's Theorem 1?",
+  "statement": "Merge the full Lean proof of Butruille's Theorem 1, the classification of homogeneous strict nearly Kähler 6-manifolds. The theorem counts as proved, not cited.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open and merge it",
+      "chosen": true
+    },
+    {
+      "label": "Open as a draft only",
+      "chosen": false
+    },
+    {
+      "label": "Not now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3RBsVU679aDG4WfHFfLrjG"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Butruille's Theorem 1 proved in Lean",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

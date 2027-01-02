@@ -225,11 +225,20 @@ def main() -> int:
             off_pin.append({"file": rel, "off_pin_literals": lits})
 
     contradicts, undeclared, prose_only, consistent = [], [], [], []
+    detector_self = []
     for rel in files:
         path = str(_ROOT / rel)
         src = pathlib.Path(path).read_text(errors="replace")
         code = strip_comments_and_docstrings(src)
         found = {name for name, lit in PINS.items() if lit in code}
+        # Same rule as the off-pin sweep above: an audit under
+        # computations/audits/ that hunts a pin literal necessarily holds it
+        # as a match pattern (muon_pin_A_residual_surface_audit.py keeps the
+        # retired pin A as `A_PREFIX` to find witnesses still carrying it).
+        # That is not a producer evaluating at the wrong pin.
+        if found and rel.startswith("computations/audits/"):
+            detector_self.append(rel)
+            continue
         if not found:
             prose_only.append(rel)
             continue
@@ -253,6 +262,7 @@ def main() -> int:
     print("=" * 62)
     print(f"  files mentioning a pin literal : {len(files)}")
     print(f"  PROSE_ONLY  (not a finding)    : {len(prose_only)}")
+    print(f"  AUDIT_SELF  (detector pattern) : {len(detector_self)}")
     print(f"  UNDECLARED  (migration scope)  : {len(undeclared)}")
     print(f"  consistent / literal not reached: {len(consistent)}")
     print(f"  CONTRADICTS (defect)           : {len(contradicts)}")
@@ -279,11 +289,13 @@ def main() -> int:
     w.add_data("counts", {
         "files_mentioning_literal": len(files),
         "prose_only": len(prose_only),
+        "audit_self": len(detector_self),
         "undeclared": len(undeclared),
         "consistent_or_unreached": len(consistent),
         "contradicts": len(contradicts),
     })
     w.add_data("contradicts", contradicts)
+    w.add_data("audit_self", sorted(detector_self))
     w.add_data("undeclared", sorted(undeclared))
     w.add_data("prose_only", sorted(prose_only))
     w.add_assertion(

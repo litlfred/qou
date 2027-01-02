@@ -1,3 +1,4 @@
+import QOU.MathlibExt.EdgeLoops.EqToHomComp
 import QOU.Transcendental.MathlibExt.EdgeLoops.VertMap
 
 /-!
@@ -33,6 +34,8 @@ noncomputable def edgeClass (x : K _⦋n⦌) (i j : Fin (n + 1)) {v v' : K _⦋0
 theorem edgeClass_comp (x : K _⦋n⦌) (i j l : Fin (n + 1)) {v v' v'' : K _⦋0⦌} (h : vert x i = v)
     (h' : vert x j = v') (h'' : vert x l = v'') :
     edgeClass φ x i j h h' ≫ edgeClass φ x j l h' h'' = edgeClass φ x i l h h'' := by
-  simp [edgeClass, ← mapClass_comp (along φ x) (vertices n i) (vertices n j) (vertices n l)]
+  rw [edgeClass, edgeClass, edgeClass,
+    ← mapClass_comp (along φ x) (vertices n i) (vertices n j) (vertices n l)]
+  exact eqToHom_comp_cancel _ _ _ _ _
 
 end SSet

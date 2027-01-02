@@ -18,6 +18,8 @@ namespace LieCohomology
 
 universe v w
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {V V' : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
 variable [NormedAddCommGroup V'] [InnerProductSpace ℂ V'] [FiniteDimensional ℂ V']
 variable [Module ℝ V] [IsScalarTower ℝ ℂ V] [Module ℝ V'] [IsScalarTower ℝ ℂ V']
@@ -54,9 +56,9 @@ noncomputable def complexInclusion :
       rw [LinearMap.adjoint_comp, LinearMap.adjoint_comp, LinearMap.adjoint_adjoint, hX,
         LinearMap.comp_neg, LinearMap.neg_comp, LinearMap.comp_assoc]
     symm := fun g => ⟨⟨extendEnd j.toLinearMap (LinearMap.adjoint j.toLinearMap) g,
-      unitary.mem_iff.mpr
-        ⟨by rw [hstar, extendEnd_mul hrj, (unitary.mem_iff.mp g.2).1, extendEnd_one],
-          by rw [hstar, extendEnd_mul hrj, (unitary.mem_iff.mp g.2).2, extendEnd_one]⟩⟩,
+      Unitary.mem_iff.mpr
+        ⟨by rw [hstar, extendEnd_mul hrj, (Unitary.mem_iff.mp g.2).1, extendEnd_one],
+          by rw [hstar, extendEnd_mul hrj, (Unitary.mem_iff.mp g.2).2, extendEnd_one]⟩⟩,
       fun X => (endInclusion_conj hrj _ _ X).trans
         (congrArg (· * endInclusion hrj X * extendEnd j.toLinearMap _ (g : Module.End ℂ V))
           (hstar g).symm), fun _ => rfl⟩ }
@@ -77,13 +79,13 @@ theorem relMap_complex_bijective (n : ℕ) (hn : n ≤ Module.finrank ℂ V) :
     (fun g X => by
       change star (g : Module.End ℂ V) * (-star X) * g = -star (star (g : Module.End ℂ V) * X * g)
       simp only [star_mul, star_star, mul_neg, neg_mul, mul_assoc])
-    (fun g => ⟨⟨star (g : Module.End ℂ V), g, (unitary.mem_iff.mp g.2).1,
-      (unitary.mem_iff.mp g.2).2⟩, fun _ => rfl⟩) (fun _ _ => rfl)
+    (fun g => ⟨⟨star (g : Module.End ℂ V), g, (Unitary.mem_iff.mp g.2).1,
+      (Unitary.mem_iff.mp g.2).2⟩, fun _ => rfl⟩) (fun _ _ => rfl)
     (fun g X => by
       change star (g : Module.End ℂ V') * (-star X) * g = -star (star (g : Module.End ℂ V') * X * g)
       simp only [star_mul, star_star, mul_neg, neg_mul, mul_assoc])
-    (fun g => ⟨⟨star (g : Module.End ℂ V'), g, (unitary.mem_iff.mp g.2).1,
-      (unitary.mem_iff.mp g.2).2⟩, fun _ => rfl⟩) (fun _ _ => rfl)
+    (fun g => ⟨⟨star (g : Module.End ℂ V'), g, (Unitary.mem_iff.mp g.2).1,
+      (Unitary.mem_iff.mp g.2).2⟩, fun _ => rfl⟩) (fun _ _ => rfl)
     (complexInclusion M j) hrj (fun _ => rfl) (fun X => ?_) LinearMap.id (fun _ => rfl) x q
   change j.toLinearMap ∘ₗ (-LinearMap.adjoint X) ∘ₗ LinearMap.adjoint j.toLinearMap =
     -LinearMap.adjoint (j.toLinearMap ∘ₗ X ∘ₗ LinearMap.adjoint j.toLinearMap)

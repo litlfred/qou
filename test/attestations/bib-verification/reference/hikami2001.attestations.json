@@ -30,7 +30,7 @@
             {
               "action": "new-remark",
               "rationale": "The paper's 'gluing consistency = saddle point of the quantum-dilogarithm integral' statement is the geometric reading behind the corpus's own saddle-point work; a remark recording the provenance would keep the state-integral chapter honest about which parts are literature.",
-              "target": "folio/quantum-observable-universe/mass-endomorphism/complex-volume-character-variety-path.md",
+              "target": "folio/meqou-geometry-and-mass/mass-endomorphism/complex-volume-character-variety-path.md",
               "bean": "qou-7ldu"
             }
           ],

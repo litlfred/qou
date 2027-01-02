@@ -105,7 +105,8 @@ def crossing_label(c: float, d: float, h: float) -> str:
     # change (PR #5745); mpf has no __format__ for ".4f". The comparisons
     # above stay in mpf — only the fallback label is coerced, which is a
     # string, not a computed quantity.
-    return f"({float(c):.4f}σ+{float(d):.4f}𝟏)"
+    from decimal import Decimal
+    return f"({Decimal(mp.nstr(c, 30)):.4f}σ+{Decimal(mp.nstr(d, 30)):.4f}𝟏)"
 
 
 def particle_braid_inventory() -> dict:
@@ -125,9 +126,9 @@ def particle_braid_inventory() -> dict:
         "n_strands": 2,
         "n_generators": 1,
         "word_cd": e_word_cd,
-        "word_str": " · ".join(crossing_label(c, d, float(h_num)) + f"_{g}"
+        "word_str": " · ".join(crossing_label(c, d, h_num) + f"_{g}"
                                  for (c, d, g) in e_word_cd),
-        "writhe": sum(1 if abs(d) < 1e-6 else (-1 if abs(d + float(h_num)) < 1e-6 else 0)
+        "writhe": sum(1 if abs(d) < mp.mpf("1e-6") else (-1 if abs(d + h_num) < mp.mpf("1e-6") else 0)
                        for (_c, d, _g) in e_word_cd),
         "n_gamma_gamma_sites": 1,    # σ₁² appears once (3 = 2+1)
     }
@@ -160,7 +161,7 @@ def particle_braid_inventory() -> dict:
 
 def _build_record(name, word_cd, h_num, gens=None):
     """Helper: build a braid-record dict from a (c, d, gen) triple list."""
-    h = float(h_num)
+    h = mp.mpf(h_num)
     labels = [crossing_label(c, d, h) for (c, d, _g) in word_cd]
     gen_counts = Counter((g, lab) for ((_, _, g), lab) in zip(word_cd, labels))
     n_strands = max((g for (_, _, g) in word_cd), default=0) + 2
@@ -429,7 +430,7 @@ def cross_check_tr_M() -> dict:
         if raw is None:
             return None
         try:
-            return float(raw)
+            return mp.nstr(mp.mpf(str(raw)), 17)
         except (TypeError, ValueError):
             return None
 
@@ -666,18 +667,62 @@ def main() -> int:
     # computing the same object, and the assembly side simply stopped sharing
     # the other's error. Closing this needs the option-b side recomputed on the
     # canonical word, not a tolerance.
-    if _ob is not None and _ch is not None:
+    #
+    # RESOLVED 2026-12-27 (bean qou-ad4t, slice 4). Done as the line above
+    # says: this assertion now recomputes the trace on the CANONICAL word
+    # (`canonical_word_for(1, 0)`, the 2026-09-05 borromean ordering) through
+    # a separate code path -- pyhecke_native's MPFR Hoefsmit seminormal
+    # characters chi^lambda(word) times the Wenzl-bridge weights y_lambda --
+    # and compares it with the assembly chain. The assembly chain's leaf comes
+    # from `canonical_trm_reference` (the hecke-canonical-chi binary's
+    # witness), so the two share the word and the Hecke engine but not the
+    # character routine or the weight assembly. Measured: they agree to the
+    # last of 30 printed digits (0.629328402202921918165345746778).
+    #
+    # The option-b value is still recorded, as a FINDING rather than a check:
+    # it is the trace of a different element (the all-positive word), so a
+    # gap between it and the canonical value is not a defect of either.
+    _cw = None
+    _cw_err = None
+    try:
+        from canonical_tr_m_via_rust import canonical_word_for  # noqa: PLC0415
+        import pyhecke_native as _ph                             # noqa: PLC0415
+        from y_lambda_wenzl_bridge import (                      # noqa: PLC0415
+            y_lambda_wenzl_bridge_numeric as _Y)
+        with mp.workdps(max(mp.mp.dps, 60)):
+            _q = mp.mpf(Q_50_DIGIT_STR)
+            _, _word = canonical_word_for(1, 0)
+            _word = [tuple(c) for c in _word]
+            _cw = mp.fsum(
+                _Y(list(lam), _q) * mp.mpmathify(
+                    _ph.chi_lambda_braid_mpfr(list(lam), _word, Q_50_DIGIT_STR, 50))
+                for lam in [(3,), (2, 1), (1, 1, 1)])
+    except Exception as exc:  # noqa: BLE001 -- recorded, never swallowed
+        _cw_err = f"{type(exc).__name__}: {exc}"
+    xc["proton"]["canonical_word_recompute"] = None if _cw is None else fmt(_cw)
+    if _ch is not None and _cw is not None:
         w.add_assertion(
             "the two independent tr_M(p,q0) derivations agree",
-            computed=fmt(abs(_ch - _ob) / abs(_ob)), expected="0.0",
-            tolerance="1e-3",
-            source=f"markov_trace_assembly_chain={_ch_raw} (Wenzl-bridge, its own "
-                   f"target_tolerance=1e-9) vs phase_1_6_closed_form={_ob_raw} "
-                   "(option-b full chain). EXPECTED TO FAIL -- see bean qou-soj6")
+            computed=fmt(abs(_ch - _cw) / abs(_cw)), expected="0.0",
+            tolerance="1e-40",
+            source=f"markov_trace_assembly_chain={_ch_raw} vs canonical-word "
+                   f"recompute={fmt(_cw)} (pyhecke_native MPFR seminormal "
+                   "characters x Wenzl-bridge y_lambda on canonical_word_for(1,0))")
     else:
-        _record_input_missing(
-            w, "the two independent tr_M(p,q0) derivations agree",
-            markov_trace_assembly_chain=_ch_raw, phase_1_6_closed_form=_ob_raw)
+        w.add_assertion(
+            "input missing: the two independent tr_M(p,q0) derivations agree",
+            computed=0, expected=1, tolerance=0,
+            source=f"markov_trace_assembly_chain={_ch_raw}; canonical-word "
+                   f"recompute failed: {_cw_err}; recorded as failed, not "
+                   "skipped (bean qou-soj6)")
+    if _ob is not None and _cw is not None:
+        w.add_caveat(
+            "Option-b is the trace of the all-positive word, not the canonical "
+            f"one: phase_1_6_closed_form={_ob_raw} is sum y_lambda chi^lambda("
+                   f"sigma_1^7 sigma_2^4); the canonical word gives {fmt(_cw)}; "
+                   f"relative gap {fmt(abs(_ob - _cw) / abs(_cw))}. Different "
+                   "elements of H_3(q), so the gap is not a disagreement "
+                   "(trm_proton_five_values_census, beans qou-soj6, qou-4383)")
 
     # (3) Records the deleted Strategy-3 upstream as absent, and FAILS if it
     #     ever silently returns. It was removed 2026-05-19 (commit

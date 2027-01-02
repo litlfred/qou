@@ -1,0 +1,56 @@
+{
+ "about": "Three closed geodesics of Bring's surface, one of each of the three shortest lengths. frame is the isometry of the hyperbolic plane (3x3, row major, on (x,y,t)) that carries the x axis to the loop; collar is the half width of a strip round it that does not overlap itself.",
+ "loops": [
+  {
+   "id": "A",
+   "name": "Shortest loop",
+   "length": 4.603183,
+   "collar": 1.82,
+   "frame": [
+    0.951056516295,
+    -0.345979298777,
+    -0.155596183659,
+    0.309016994375,
+    1.064814792047,
+    0.478875812895,
+    0,
+    0.50351982736,
+    1.119612529648
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Second shortest loop",
+   "length": 4.795655,
+   "collar": 1.73,
+   "frame": [
+    0.951056516295,
+    -0.313679758881,
+    0.053884026567,
+    0.309016994375,
+    0.965407029853,
+    -0.165837981482,
+    0,
+    -0.174372372872,
+    1.015089022904
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Loop along the sides of six pentagons",
+   "length": 6.36765,
+   "collar": 1.59,
+   "frame": [
+    0.951056516297,
+    -0.371748034451,
+    0.206652119054,
+    0.309016994369,
+    1.144122805633,
+    -0.636009824749,
+    0,
+    -0.668740304967,
+    1.20300191001
+   ]
+  }
+ ]
+}

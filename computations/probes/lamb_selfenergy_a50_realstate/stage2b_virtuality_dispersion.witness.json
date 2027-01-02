@@ -1,0 +1,20 @@
+{
+ "probe": "lamb_selfenergy_a50_realstate/stage2b_virtuality_dispersion",
+ "rows": [
+  {
+   "x=k^2": "0.25",
+   "R_direct": "-0.40226536117530548101",
+   "R_dispersive": "-0.40226536117530966851",
+   "rel_gap": "1.04e-14"
+  },
+  {
+   "x=k^2": "2",
+   "R_direct": "-1.1782066309177223527",
+   "R_dispersive": "-1.1782066309177558526",
+   "rel_gap": "2.84e-14"
+  }
+ ],
+ "worst_rel_gap": "2.84e-14",
+ "asymptote_im_at_t=1e6": "-1.04719540443",
+ "single_subtraction_suffices": true
+}

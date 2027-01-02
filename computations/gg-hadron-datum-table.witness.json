@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+qou-gg-cli",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T13:12:02.669574+00:00",
-  "commitSha": "8f587b9949ca000a26ab5f56ec06127407d57eeb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:58:34.835171+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "q0_and_e0_match_mpmath_80dps",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 273,
+  "durationMs": 4,
   "computation": "gg-hadron-datum-table",
   "scriptFile": "gg_hadron_datum_table.py",
   "scriptHash": "d1cec7113c80",
-  "scriptCommitSha": "8f587b9949ca000a26ab5f56ec06127407d57eeb",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 90,
     "output_dps": 60,
@@ -82,13 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -6228,11 +6227,11 @@
     "upstream_witness_hashes": [
       {
         "path": "gg-deuteron-bond.witness.json",
-        "sha256": "2f56df9c95c5b16366550896485915072f8d0446cb7f0b0aa71cf4ae315d347e",
-        "size_bytes": 9663,
-        "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
-        "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
-        "computedAt": "2026-12-23T00:34:27.295875+00:00"
+        "sha256": "06fbaf96f0d2121faca0ca9ad575aa97e3668d1f04eede2215ed4a644b92e1a9",
+        "size_bytes": 9586,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+        "computedAt": "2026-12-27T14:32:05.825515+00:00"
       }
     ]
   },

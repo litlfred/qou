@@ -1,4 +1,5 @@
 {
+ "scriptFile": "half_rule_probe.py",
  "rule_lengths": {
   "single strand tau=1": "0.693147",
   "pair bond tau=1/2 (= r_s by construction)": "0.346574",

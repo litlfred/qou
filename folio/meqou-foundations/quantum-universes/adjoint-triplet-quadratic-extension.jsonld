@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:adjoint-triplet-quadratic-extension",
+  "kind": "proposition",
+  "title": "Adjoint triplet Lie bracket and commutant on the rank-two quadratic extension",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-adjoint-triplet-quadratic-extension"
+  ],
+  "tags": [
+    "adjoint-triplet",
+    "quadratic-extension",
+    "bar-involution",
+    "lie-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension",
+  "text": "adjoint-triplet-quadratic-extension.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frame-robinson-thrall-1954",
+  "type": "article-journal",
+  "title": "The hook graphs of the symmetric group",
+  "author": [
+    {
+      "family": "Frame",
+      "given": "J. S."
+    },
+    {
+      "family": "Robinson",
+      "given": "G. de B."
+    },
+    {
+      "family": "Thrall",
+      "given": "R. M."
+    }
+  ],
+  "container-title": "Canadian Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "volume": "6",
+  "page": "316-324",
+  "DOI": "10.4153/CJM-1954-030-1",
+  "URL": "https://doi.org/10.4153/CJM-1954-030-1",
+  "note": "verified 2026-12-27 on the Cambridge Core article page (title, authors, volume, pages, 1954, DOI)."
+}

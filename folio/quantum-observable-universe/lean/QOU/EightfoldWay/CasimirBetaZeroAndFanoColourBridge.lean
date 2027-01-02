@@ -9,6 +9,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
+
 
 /-!
 # Stage-`T2` `sl_N` / `N = 3` Casimir–`β₀` Bridge and Fano `7 = 1 ⊕ 3 ⊕ 3̄` Colour-Volume Bridge

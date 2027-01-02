@@ -1,6 +1,7 @@
 {
   "description": "Derivation and validation of the Dimofte-Garoufalidis 1-loop invariant for manifolds with c >= 2 cusps, which DG state only for one cusp. Withdraws the c>=2 blocker asserted in PR #4708 (the sum-to-2 identity holds at every cusp number), identifies the real obstruction as a lattice-index effect in the choice of edge rows, and validates per cusp against SnapPy's cusp shapes.",
   "computation": "one_loop_multicusp_derivation_probe",
+  "scriptFile": "computations/probes/one_loop_multicusp_derivation_probe.py",
   "audit_only": true,
   "trials_per_manifold": 25,
   "sum_identity_holds_at_every_cusp_number": true,

@@ -48,7 +48,7 @@ theorem descent_index_eq {c : Composition (n + 1)} {v : Perm (Fin (n + 1))}
   -- positions ascend, so their block indices cannot strictly descend
   have hle : c.index i.castSucc ≤ c.index i.succ := by
     by_contra hgt
-    exact absurd (lt_of_index_lt c (not_le.mp hgt)) (not_lt.mpr (Fin.castSucc_lt_succ i).le)
+    exact absurd (lt_of_index_lt c (not_le.mp hgt)) (not_lt.mpr (Fin.castSucc_lt_succ (i := i)).le)
   have hlt : c.index i.castSucc < c.index i.succ := lt_of_le_of_ne hle hne
   -- `v` preserves blocks, so the images' indices are still strictly ordered
   have h1 : c.index (v i.castSucc) = c.index i.castSucc := index_apply_of_mem hv _

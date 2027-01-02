@@ -1,4 +1,5 @@
 {
+ "scriptFile": "qbessel_radial_node_rule_probe.py",
  "id": "qbessel-radial-node-rule",
  "prereg": "PREREGISTRATION.md",
  "data": {

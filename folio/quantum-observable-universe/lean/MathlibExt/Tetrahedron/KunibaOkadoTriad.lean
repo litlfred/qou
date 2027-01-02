@@ -22,7 +22,7 @@ This file proves, with no physical input:
    inputs `(x₁,x₂,x₃) = (c,b,a)`): it is the unique solution of the unipotent braid move
    `G₁(c)G₂(b)G₁(a) = G₂(ã)G₁(b̃)G₂(c̃)` in `SL₃` (KO (2.43), `unipotent_braid_move`), and it is an
    involution (`birR_involutive`).
-2. **Tropicalisation.** In Mathlib's tropical semiring `Tropical ℤ` (`+` is `min`, `·` is `+`),
+2. **Tropicalisation.** In Mathlib's tropical semiring `MinTropical ℤ` (`+` is `min`, `·` is `+`),
    the same formula is the combinatorial R
    `(i,j,k) ↦ (i+j−min(i,k), min(i,k), j+k−min(i,k))` (`birR_trop`). That map is an involution
    (`combR_involutive`), conserves the two weights `i+j`, `j+k` (`combR_weight`) and satisfies the
@@ -51,7 +51,7 @@ This file proves, with no physical input:
 | `arxiv-1208.1586v4#equation:2.41` | tetrahedron equation of the combinatorial R | proved on `ℤ⁶` (`combR_tetrahedron`) |
 | `arxiv-1208.1586v4#equation:2.40` | tetrahedron equation of the quantum R (2.20) | statement `KOQuantumTetrahedron` below; proved over every commutative ring with a unit `q` in `QuantumRClosedForm` (`QuantumR.quantumTetrahedron`, matrix elements (2.20) by `QuantumR.col_apply`) |
 | `arxiv-1208.1586v4#theorem:2.3` | the quantum R is the unique solution of the intertwining relation (2.15), with matrix elements (2.19), (2.20) | proved in `QuantumRIntertwiner` (`QuantumR.theorem_2_3`) over every commutative ring in which no `qⁿ − 1`, `n ≥ 1`, is a zero divisor |
-| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`); the other types are open here |
+| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`). For the types `A` to `G` the intertwiner exists, is unique, and has the matrix `γ`: `existsUnique_phi`, `gamma_eq_phi` in `MathlibExt/QuantumCoordinate/GammaPhi.lean`, over a commutative ring in which `q − q⁻¹` and the quantum integers are units; types `C₂` and `G₂` with explicit labels in `QuantumCoordinate/GammaPhiC2.lean` and `QuantumCoordinate/GammaPhiG2.lean` |
 
 ## References
 
@@ -165,18 +165,18 @@ theorem combR_tetrahedron (x : Fin 6 → ℤ) :
 
 /-! ## 3. Tropicalisation: birational R → combinatorial R; electric map → combinatorial R -/
 
-open Tropical
+open MinTropical
 
 /-- **KO §2.5: the combinatorial R is the ultradiscretisation of the birational R.** Read in the
-tropical semiring `Tropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
+tropical semiring `MinTropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
 `untrop (x / y) = −`), the formula `birR` is `combR`.
 Cited result: arxiv-1208.1586v4#equation:2.32 -/
 theorem birR_trop (i j k : ℤ) :
     birR (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [birR, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div]
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div])
 
 /-- The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the
 corpus `Cited.kksR`). Cited result: arxiv-solv-int-9801015v1#equation:7 -/
@@ -197,8 +197,8 @@ theorem kks_trop_eq_combR (i j k : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) (_hk : 0 �
     kksGen (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [kksGen, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div] <;> omega
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div]) <;> omega
 
 /-! ## 4. The quantum statements (proved in `QuantumRClosedForm` and `QuantumRSymmetry`) -/
 
@@ -217,7 +217,8 @@ theorem combR_KOQuantumTetrahedron_shape : KOQuantumTetrahedron R6 := combR_tetr
 /-- **KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two
 reduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated
 index identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in
-`QuantumR.koy_gamma_eq_phi`.
+`QuantumR.koy_gamma_eq_phi`. For all types `A` to `G` see `MathlibExt/QuantumCoordinate/GammaPhi.lean`; there the labels of the
+two words have different types, so the statement does not use this definition.
 Ref: [kuniba-okado-yamada2013] Thm 5. Cited result: arxiv-1302.6298v3#theorem:5 -/
 def KOYGammaEqPhi {I C : Type*} (γ Φ : I → I → C) (ι : I → I) : Prop :=
   ∀ A B, γ A B = Φ (ι A) B

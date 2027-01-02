@@ -1,6 +1,8 @@
 import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
 _REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 3))
 import sys, json
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
 sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
@@ -17,4 +19,6 @@ for name, b in (("W1_b=q0", q0), ("W2_b=t", t), ("W3_b=t^2", t**2)):
     ge, ve = (ga-ga_ref)/ga_ref, (vud-vud_ref)/vud_ref
     out[name] = {"b": mp.nstr(b,10), "g_A": mp.nstr(ga,8), "g_A_rel": mp.nstr(ge,4), "V_ud": mp.nstr(vud,8), "V_ud_rel": mp.nstr(ve,4),
                  "passes": bool(abs(ge) < 0.02 and abs(ve) < 0.01)}
-print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("weak_parameter.witness.json","w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+with (_HERE / "weak_parameter.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)

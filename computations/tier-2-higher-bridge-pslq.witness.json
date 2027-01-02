@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:02.443141+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2026-12-30T23:52:42.798236+00:00",
+  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "durationMs": 0,
   "computation": "tier-2-higher-bridge-pslq",
   "scriptFile": "tier_2_higher_bridge_pslq.py",
-  "scriptHash": "27a3d49c8d6f",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "ca3cd773ef68",
+  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -74,5 +74,7 @@
   "tier_1_baseline": "tier-1-hyperbolic-3braid-pslq.witness.json (negative)",
   "relation_found": false,
   "relation": null,
-  "interpretation": "NO non-trivial small relation at 100 dps with max coeff 1000000 and tol 1e-50 over a 14-element high-precision SnapPy basis. K-theoretic identification requires content outside the H_3 + bridge-3 hyperbolic regime — either genuinely higher Heegaard genus or a non-NF representative. Three negative tiers now rule out the 'atlas + bridge-3' hypothesis."
+  "interpretation": "NO non-trivial small relation at 100 dps with max coeff 1000000 and tol 1e-50 over a 14-element high-precision SnapPy basis. K-theoretic identification requires content outside the H_3 + bridge-3 hyperbolic regime — either genuinely higher Heegaard genus or a non-NF representative. Three negative tiers now rule out the 'atlas + bridge-3' hypothesis.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure SnapPy high-precision hyperbolic-volume PSLQ test over 13 knot/link volumes vs 2/(3*pi); never evaluates q0"
 }

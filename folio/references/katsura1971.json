@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "katsura1971",
+  "type": "article-journal",
+  "title": "Lattice Green's function. Introduction",
+  "author": [
+    {
+      "family": "Katsura",
+      "given": "Shigetoshi"
+    },
+    {
+      "family": "Morita",
+      "given": "Tohru"
+    },
+    {
+      "family": "Inawashiro",
+      "given": "Sakari"
+    },
+    {
+      "family": "Horiguchi",
+      "given": "Tsuyoshi"
+    },
+    {
+      "family": "Abe",
+      "given": "Yoshihiko"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1971,
+        5,
+        1
+      ]
+    ]
+  },
+  "volume": "12",
+  "issue": "5",
+  "page": "892-895",
+  "DOI": "10.1063/1.1665662",
+  "URL": "https://doi.org/10.1063/1.1665662",
+  "note": "verified 2026-12-27 on the Scilit record 24d89ebff0a75166e21ab20c362a534c (title, authors, volume, issue, pages, date, DOI)."
+}

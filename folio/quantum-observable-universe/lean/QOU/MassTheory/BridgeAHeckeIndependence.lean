@@ -71,7 +71,7 @@ theorem no_normalForm (h4 : (u : R) ^ 4 ≠ 1) (c q' : Rˣ) :
     generalize (c : R) * ↑q'⁻¹ = y at hq ⊢
     rw [sub_smul, mul_comm x y, ← smul_smul, ← sub_eq_zero, ← hq]
     abel
-  exact hB
+  exact congrArg End.asHom hB
 
 variable [IsNoetherianRing R] (q qinv : R) (hq : q * qinv = 1) (hcasimir : IsUnit (q - qinv))
   (hsix : IsUnit (6 : R)) (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1)
@@ -88,15 +88,8 @@ theorem qFaithful_not_heckeCrossing (p : R) :
 /-- That universe is two-strand chiral (condition 5). -/
 theorem qFaithful_chiral :
     (qFaithfulQOU R q qinv hq hcasimir hsix hgeneric).TwoStrandChiral := by
-  let Q := qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
-  let u : Rˣ := ⟨q, qinv, hq, mul_comm q qinv ▸ hq⟩
-  letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst; letI := Q.fibreFaithful
-  intro h
-  have h' : (β_ (objVf (R := R) u) (objVf u)).hom = (β_ (objVf u) (objVf u)).inv :=
-    Q.fibreFunctor.map_injective h
-  refine braiding_not_symmetric_on_Vf u (hgeneric 2 le_rfl) ?_
-  nth_rewrite 2 [h']
-  exact Iso.hom_inv_id _
+  haveI : Nontrivial R := ⟨⟨_, _, hgeneric 2 le_rfl⟩⟩
+  exact unitQOU_twoStrandChiral R ⟨q, qinv, hq, mul_comm q qinv ▸ hq⟩ (hgeneric 2 le_rfl)
 
 omit [IsNoetherianRing R] in
 /-- **The action's own object does not see the crossing of `V`.** In the `q`-faithful model the

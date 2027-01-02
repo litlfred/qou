@@ -18,7 +18,7 @@ The infinite product does not converge uniformly in `q` near 1; the two-sided bo
 Archimedean step: T1 tendsto_qGammaReal
 
 -- Ref: [askey1978] R. Askey, *The q-gamma and q-beta functions*, Applicable Analysis 8(2)
---   (1978), 125–141; [gasper-rahman2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*,
+--   (1978), 125–141; [gasper-rahman-2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*,
 --   2nd ed., CUP 2004, §1.10.
 -/
 

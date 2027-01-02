@@ -78,19 +78,6 @@ private lemma lt_of_cube_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOr
       mul_neg_of_neg_of_pos (by linarith) hq
     linarith
 
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
-    linarith
-
 /-- Left cancellation of a positive factor in strict ring inequalities. -/
 private lemma lt_of_mul_lt_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {c a b : R} (hc : 0 < c) (h : c * a < c * b) : a < b := by
@@ -666,7 +653,7 @@ theorem f27_friedmann_cosmic_clock_monotonicity_and_invariance
     have hm : K_F * (rho_r2 + rho_m2 + rho_L) < K_F * (rho_r1 + rho_m1 + rho_L) :=
       mul_lt_mul_of_pos_left hsum hKF
     linarith
-  have hH_lt : H2 < H1 := lt_of_sq_lt hH2 hH1 hH_sq_lt
+  have hH_lt : H2 < H1 := lt_of_pow_lt_pow_left₀ 2 hH1.le hH_sq_lt
   have hnu2_inv : a2 ^ 3 * (11 * T_nu2 ^ 3) = a2 ^ 3 * (4 * T2 ^ 3) := by
     calc
       a2 ^ 3 * (11 * T_nu2 ^ 3) = 11 * (a2 * T_nu2) ^ 3 := by ring

@@ -1,19 +1,9 @@
-import MathlibExt.ChartDenominator
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Compactification.OnePoint.Basic
+import MathlibContrib.Analysis.SphereChart.Sphere
 
 /-!
-# ℝ³ in the three-sphere: the sphere
+# `QOU.Transcendental.MathlibExt.SphereChart.Sphere` (import shim)
 
-The definition used by the modules of `QOU.Transcendental.MathlibExt.SphereChart`; no statement is proved here.
+This module moved to `MathlibContrib.Analysis.SphereChart.Sphere` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SphereChart.Sphere` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace MathlibExt.SphereChart
-
-/-- The three-sphere in `ℂ²`. -/
-abbrev S3 := Metric.sphere (0 : WithLp 2 (ℂ × ℂ)) 1
-
-end MathlibExt.SphereChart

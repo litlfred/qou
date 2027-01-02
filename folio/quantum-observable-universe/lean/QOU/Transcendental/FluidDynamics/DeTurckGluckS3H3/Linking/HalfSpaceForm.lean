@@ -11,5 +11,5 @@ integral in hyperbolic space and Gauss's integrand differ by derivatives along t
 The function comes from the unit vector at `y` that points away from `x`, once for each geometry: both have the same azimuth `φ`, so the
 difference of the two area forms is the differential of `(cos θ₁ - cos θ₀) dφ`; the connection form of the frame gives a further term.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/

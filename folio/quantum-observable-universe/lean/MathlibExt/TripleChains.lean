@@ -87,8 +87,7 @@ theorem tripleSC_shortExact (hPQ : Le P Q) (hQR : Le Q R) : (tripleSC hPQ hQR).S
     induction y using Submodule.Quotient.induction_on with
     | H q =>
       have hq : (q : SC Y k n) ∈ P.N n := (Submodule.Quotient.mk_eq_zero (relN P R n)).1 hy
-      rw [Submodule.mem_bot, Submodule.Quotient.mk_eq_zero]
-      exact hq
+      exact (Submodule.mem_bot k).2 ((Submodule.Quotient.mk_eq_zero (relN P Q n)).2 hq)
   · refine (ModuleCat.epi_iff_surjective _).2 fun y => ?_
     induction y using Submodule.Quotient.induction_on with
     | H r => exact ⟨Submodule.Quotient.mk r, rfl⟩
@@ -142,9 +141,10 @@ theorem suspension_zero (aU : ∀ i, IsZero ((relCpx (onSetCpx k pt) (onSetCpx k
   have : Epi (tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).g := hS.epi_g
   have : Epi ((tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).g.f 0) :=
     inferInstance
-  have he := HomologicalComplex.epi_homologyMap_of_epi_of_not_rel
+  have he : Epi (HomologicalComplex.homologyMap
+      (tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).g 0) := HomologicalComplex.epi_homologyMap_of_epi_of_not_rel
     (tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).g 0 (by simp)
-  have hz : IsZero ((relCpx (onSetCpx k (U.inf V)) (onSetCpx k V)).homology 0) :=
+  have hz : IsZero ((tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).X₃.homology 0) :=
     IsZero.of_epi (HomologicalComplex.homologyMap
       (tripleSC (le_pt_inf (k := k) pt U V hpt) (le_inf_right U V)).g 0) (aV 0)
   exact IsZero.of_iso (IsZero.of_iso hz (isoOfQuasiIsoAt (relMap (le_inf_left (k := k) U V)

@@ -52,7 +52,7 @@ theorem jmProdB_smul_of_weight (H : HeckeGeneratorsBelow R A q n) (v : V) (c : â
   | succ l ih =>
       intro hw
       have hl := ih fun k hk => hw k (by omega)
-      rw [jmProdB_succ, MulAction.mul_smul, hw l (by omega), smul_comm, hl, smul_smul,
+      rw [jmProdB_succ, mul_smul, hw l (by omega), smul_comm, hl, smul_smul,
         Finset.prod_range_succ, mul_comm]
 
 /-- **The full twist acts by the product of the eigenvalues.**  The bound `l < n` is the one

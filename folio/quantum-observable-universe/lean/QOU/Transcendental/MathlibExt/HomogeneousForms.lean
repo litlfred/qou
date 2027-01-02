@@ -55,7 +55,7 @@ theorem d_eq_zero (hp : p ∈ U) (ht : ∀ x ∈ U, ∃ g, A.act g p = x) {η : 
   have key {M : Type} [AddCommGroup M] [Module ℝ M] {x : M} {c : ℝ} (hc : c ≠ 0)
       (h : (-c) • x = c • x) : x = 0 := by
     rw [neg_smul, neg_eq_iff_add_eq_zero, ← two_smul ℝ, smul_smul] at h
-    exact (smul_eq_zero.1 h).resolve_left (mul_ne_zero two_ne_zero hc)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left (mul_ne_zero two_ne_zero hc)
   rw [pow_succ, mul_neg_one] at h
   exact key (pow_ne_zero n (by norm_num)) h
 

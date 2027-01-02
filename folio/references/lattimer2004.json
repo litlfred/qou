@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lattimer2004",
+  "type": "article-journal",
+  "title": "The physics of neutron stars",
+  "author": [
+    {
+      "family": "Lattimer",
+      "given": "J. M."
+    },
+    {
+      "family": "Prakash",
+      "given": "M."
+    }
+  ],
+  "container-title": "Science",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "304",
+  "page": "536-542",
+  "DOI": "10.1126/science.1090720",
+  "URL": "https://doi.org/10.1126/science.1090720",
+  "note": "verified 2026-12-27 on the arXiv API record astro-ph/0405262 (title, journal reference Science 304:536-542, 2004, DOI). Authors are from the Lean site."
+}

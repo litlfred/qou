@@ -1,7 +1,7 @@
 """
 binding_depth_stratified.py — depth-stratified α_k · Φ_k formula
 on the same H_{3A}(q), with α_{k≥4} = m_e · 8G damping per
-prop:plancherel-term-7-formulation.
+`plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
 
 CATEGORICAL STRUCTURE — KNOT CONVOLUTION OPERATOR (NOT TENSOR PRODUCT):
 
@@ -48,7 +48,7 @@ CROSS-REFERENCE (PR #814): the involution / Leibniz origin of c_5's
 both are signatures of averaged-crossing structure entering at high
 curvature rank.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: prop:unified-curvature-rank-mass-formula
 Ref: def:ew-interface-knot
 Ref: PR #814 (silver-ratio + Pell-Lucas c_k benchmark)
@@ -122,7 +122,7 @@ ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def alpha_k(k: int) -> mp.mpf:
-    """Structural prefactor per prop:plancherel-term-7-formulation.
+    """Structural prefactor per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
 
     α_0 = α_1 = α_3 = 1
     α_2 = z_mark² (Markov stabilisation weight squared)
@@ -141,7 +141,7 @@ def phi_k(per_partition: list, n_strands: int, k: int) -> mp.mpf:
     """Φ_k = Σ_{λ : depth(λ) = k} ~w_λ · log|χ^λ · dim_q λ|.
 
     Uses the q-deformed Wedderburn weight ~w_λ = dim_q²(λ) / [n]_q!
-    per prop:plancherel-term-7-formulation.
+    per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
     """
     total = mp.mpf(0)
     qfact = _qfac_mp(n_strands, Q0_PROTON)
@@ -272,11 +272,11 @@ def main() -> int:
         B_emp = B_AME[atom]
         ratio = B_pred / B_emp if B_emp > 0 else mp.mpf("nan")
         r["B_AME_MeV"] = fmt_datum(B_emp, _AME_SIG[atom])
-        r["ratio_pred_over_AME"] = float(ratio)
+        r["ratio_pred_over_AME"] = float(ratio)  # float64-ok: frozen witness JSON float field (zero-drift)
         results[atom] = r
         print(f"  {atom:<6} {Z:>3} {N:>3} {3*(Z+N):>6} "
-              f"{float(B_pred):>10.4f} {float(B_emp):>10.4f} "
-              f"{float(ratio):>8.4f}")
+              f"{mp.nstr(B_pred, 6):>10} {mp.nstr(B_emp, 6):>10} "
+              f"{mp.nstr(ratio, 6):>8}")
 
     if not include_4he:
         results["4He"] = {
@@ -293,9 +293,9 @@ def main() -> int:
     valid = {k: r for k, r in results.items() if not r.get("deferred")}
     ratios = [abs(r["ratio_pred_over_AME"]) for r in valid.values()]
     rmin, rmax = (min(ratios), max(ratios)) if ratios else (0, 0)
-    mom = rmax / rmin if rmin > 0 else float("inf")
+    mom = rmax / rmin if rmin > 0 else mp.inf
     signs_correct = all(r["B_pred_sign"] == "+" for r in valid.values())
-    builder.add_data("max_over_min_abs", float(mom))
+    builder.add_data("max_over_min_abs", float(mom))  # float64-ok: frozen witness JSON float field (zero-drift)
     builder.add_data("all_signs_correct", signs_correct)
 
     if mom < 1.05 and signs_correct:
@@ -322,7 +322,10 @@ def main() -> int:
         source="AME 2020 deuteron binding",
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates depth-stratified nuclear binding ratios at proton-pinned substrate q0 = Q_MP",
+    })
     return 0
 
 

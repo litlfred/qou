@@ -117,7 +117,7 @@ def main():
         "sigma1_diagonal_b1_zero",
         computed=fabs(a1 * a1p + 1),
         expected=0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="b_1^2 = a_1*a_1' + 1 = 0",
     )
 
@@ -126,11 +126,11 @@ def main():
     print("=== MESON PER-TYPED-CROSSING PROBE ===")
     print()
     print(f"σ₁ on (2,1): DIAGONAL (b₁ = 0, eigenvalues q and −q⁻¹)")
-    print(f"σ₂ on (2,1): MIXING   (b₂ = {float(b2):.6f})")
+    print(f"σ₂ on (2,1): MIXING   (b₂ = {mp.nstr(b2, 7)})")
     print()
-    print(f"Pion (u=3, d̄=3): |tr_M| = {float(tr_pion):.6f}")
-    print(f"Kaon (u=3, s̄=5): |tr_M| = {float(tr_kaon):.6f}")
-    print(f"K/π ratio = {float(ratio):.6f} (CODATA: {float(target):.3f}, miss: {float(target/ratio):.1f}×)")
+    print(f"Pion (u=3, d̄=3): |tr_M| = {mp.nstr(tr_pion, 7)}")
+    print(f"Kaon (u=3, s̄=5): |tr_M| = {mp.nstr(tr_kaon, 7)}")
+    print(f"K/π ratio = {mp.nstr(ratio, 7)} (CODATA: {mp.nstr(target, 4)}, miss: {mp.nstr(target / ratio, 3)}×)")
 
 
 if __name__ == "__main__":

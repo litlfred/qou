@@ -61,6 +61,7 @@ lemma exists_classIs (hG : InGeneral M σ D) : ∃ β, ClassIs M σ D β := by
   obtain ⟨N, hN, hP⟩ := exists_part_generic hG
   refine ⟨_, N, _, cutOK_uniform hN, ?_, rfl⟩
   convert hP using 1
+  all_goals first | rfl | (funext p k; rfl) | (funext p k; simp [cutDat, partDat, secAt, datAt])
 
 /-- The trivial cut. -/
 lemma cutOK_one : CutOK 1 fun j => (j : ℝ) := ⟨le_rfl, by simp, by simp, fun a b h _ => by

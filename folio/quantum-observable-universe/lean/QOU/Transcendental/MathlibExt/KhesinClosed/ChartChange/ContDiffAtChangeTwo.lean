@@ -37,7 +37,7 @@ theorem contDiffAt_change₂ {k l : OpenPartialHomeomorph M R3} (hl : SmoothChar
     ((hl.smooth.contMDiffAt (l.open_source.mem_nhds (hsymm ▸ hz))).comp (F w)
       ((contMDiffOn_extChartAt_symm (n := 1) x₁).contMDiffAt (hx.nhds w)))
   have hF' := (hF.contDiffAt (x := w)).differentiableAt (by norm_num)
-  have hG' := hG.differentiableAt le_rfl
+  have hG' := hG.differentiableAt one_ne_zero
   have e1 : (fderiv ℝ G (F w)).comp (fderiv ℝ F w) = ContinuousLinearMap.id ℝ R3 := by
     rw [← fderiv_comp w hG' hF']
     have : G ∘ F = id := funext fun u => by

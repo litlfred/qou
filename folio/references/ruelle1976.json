@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ruelle1976",
+  "title": "Zeta-functions for expanding maps and Anosov flows",
+  "author": [
+    {
+      "family": "Ruelle",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "volume": "34",
+  "issue": "3",
+  "page": "231-242",
+  "DOI": "10.1007/BF01403069",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1007/BF01403069",
+  "container-title": "Inventiones Mathematicae",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, pages, 1 Oct 1976, DOI)."
+}

@@ -10,6 +10,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.PreTranscription.T2N44CellGluingLayers
 import QOU.Nuclear.EdgeLinkArcFactor
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -193,37 +194,27 @@ theorem glued_rule {q two_q c g u v : R} (hc : 0 < c) (hz : two_q * c = q ^ 2)
 
 variable {r ri c g : R}
 
-theorem ri_pos (hr : 1 < r) (hri : r * ri = 1) : 0 < ri := by
-  by_contra h
-  push_neg at h
-  nlinarith
-
-theorem ri_lt_one (hr : 1 < r) (hri : r * ri = 1) : ri < 1 := by
-  have := ri_pos hr hri
-  by_contra h
-  push_neg at h
-  nlinarith
-
 theorem ri3_lt_ri2 (hr : 1 < r) (hri : r * ri = 1) : ri ^ 3 < ri ^ 2 := by
-  have h2 : 0 < ri ^ 2 := pow_pos (ri_pos hr hri) 2
+  have h2 : 0 < ri ^ 2 := pow_pos (UnitGtOneDichotomy.pos_of_one_lt hri hr) 2
   calc ri ^ 3 = ri ^ 2 * ri := by ring
-    _ < ri ^ 2 * 1 := mul_lt_mul_of_pos_left (ri_lt_one hr hri) h2
+    _ < ri ^ 2 * 1 := mul_lt_mul_of_pos_left (UnitGtOneDichotomy.lt_one_of_one_lt hri hr) h2
     _ = ri ^ 2 := mul_one _
 
 theorem ri4_lt_ri3 (hr : 1 < r) (hri : r * ri = 1) : ri ^ 4 < ri ^ 3 := by
-  have h3 : 0 < ri ^ 3 := pow_pos (ri_pos hr hri) 3
+  have h3 : 0 < ri ^ 3 := pow_pos (UnitGtOneDichotomy.pos_of_one_lt hri hr) 3
   calc ri ^ 4 = ri ^ 3 * ri := by ring
-    _ < ri ^ 3 * 1 := mul_lt_mul_of_pos_left (ri_lt_one hr hri) h3
+    _ < ri ^ 3 * 1 := mul_lt_mul_of_pos_left (UnitGtOneDichotomy.lt_one_of_one_lt hri hr) h3
     _ = ri ^ 3 := mul_one _
 
 theorem ri4_lt_ri2 (hr : 1 < r) (hri : r * ri = 1) : ri ^ 4 < ri ^ 2 :=
   (ri4_lt_ri3 hr hri).trans (ri3_lt_ri2 hr hri)
 
 theorem ri_pow_pos (hr : 1 < r) (hri : r * ri = 1) (k : ℕ) : 0 < ri ^ k :=
-  pow_pos (ri_pos hr hri) k
+  pow_pos (UnitGtOneDichotomy.pos_of_one_lt hri hr) k
 
 theorem ri_pow_lt_one (hr : 1 < r) (hri : r * ri = 1) {k : ℕ} (hk : k ≠ 0) : ri ^ k < 1 :=
-  pow_lt_one₀ (ri_pos hr hri).le (ri_lt_one hr hri) hk
+  pow_lt_one₀ (UnitGtOneDichotomy.pos_of_one_lt hri hr).le
+    (UnitGtOneDichotomy.lt_one_of_one_lt hri hr) hk
 
 theorem c_pos (hc : (r ^ 6 + ri ^ 6) * c = (r ^ 6) ^ 2) (hr : 1 < r) (hri : r * ri = 1) :
     0 < c := by
@@ -299,8 +290,8 @@ theorem modelB_factors_unequal {c' u' v' : R} (h : MultCellValuation (modelB c r
     u' ≠ v' := by
   intro huv
   have h0 := c_pos hc hr hri
-  have hp := ri_pos hr hri
-  have h1 := ri_lt_one hr hri
+  have hp := UnitGtOneDichotomy.pos_of_one_lt hri hr
+  have h1 := UnitGtOneDichotomy.lt_one_of_one_lt hri hr
   have h2 : 0 < ri ^ 2 := pow_pos hp 2
   have e00 := h.eq 0 0
   have e10 := h.eq 1 0
@@ -336,8 +327,8 @@ theorem layer_energy_B_ne_C (n : ℕ) :
   have hsub := layer_energy_B_sub_C hri (c := c) (n : R)
   rw [h, sub_self] at hsub
   have h0 := c_pos hc hr hri
-  have hp := ri_pos hr hri
-  have h1 := ri_lt_one hr hri
+  have hp := UnitGtOneDichotomy.pos_of_one_lt hri hr
+  have h1 := UnitGtOneDichotomy.lt_one_of_one_lt hri hr
   have h2 : 0 < ri ^ 2 := pow_pos hp 2
   have hd : 0 < ri ^ 2 - ri ^ 4 := sub_pos.mpr (ri4_lt_ri2 hr hri)
   have hn : (3 : R) - 2 * (n : R) ≠ 0 := by

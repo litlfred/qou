@@ -1,0 +1,110 @@
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.Tactic
+
+
+/-!
+# The trace value under an idempotent splitting
+
+An idempotent `τ` splits an element as `τ x + (x - τ x)`, and a trace splits with it
+(`idempotent_gives_mass_decomposition`). After a norm this gives an upper bound (`mass_upper_bound`), and
+an equality when both values are non-negative reals (`mass_decomposition_exact`). Here `categoricalMass`
+is the norm of a trace value. It is not the mass of `def:mass-identity`, which is a value of the
+Frobenius form and an element of the ground ring.
+
+How the mass itself splits along the brane tower, and why traces do not compute it, is
+`prop:topological-mass`, proved in `MathlibExt/AugmentedMassSplit.lean`.
+
+## References
+
+- [leitner2026] §3 Lifting and Descent
+-/
+
+namespace QOU.Torsion
+
+variable {R : Type*} [NormedCommRing R]
+
+/-! ## Mass decomposition via idempotent splitting -/
+
+/-- The norm of a trace value. -/
+noncomputable def categoricalMass (traceValue : R) : ℝ :=
+  ‖traceValue‖
+
+/-- Decomposition data: the descended and transient trace contributions,
+    derived from an idempotent splitting. -/
+structure MassDecomposition (R : Type*) [NormedCommRing R] where
+  /-- The descended trace: tr restricted to 𝒜^desc = im(τ). -/
+  descendedTrace : R
+  /-- The transient trace: tr restricted to 𝒜^trans = ker(τ). -/
+  transientTrace : R
+  /-- The total cycle trace value (before decomposition). -/
+  totalTrace : R
+  /-- The total trace decomposes as descended + transient.
+      This follows from the idempotent splitting: any x decomposes
+      as τ(x) + (x - τ(x)), so tr(x) = tr(τ(x)) + tr(x - τ(x)). -/
+  decomposition : totalTrace = descendedTrace + transientTrace
+
+/-- The norm of the trace value is `‖tr_desc + tr_trans‖`, and the triangle inequality bounds it by
+    `‖tr_desc‖ + ‖tr_trans‖`. -/
+-- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
+theorem mass_upper_bound (md : MassDecomposition R) :
+    categoricalMass md.totalTrace ≤
+    categoricalMass md.descendedTrace + categoricalMass md.transientTrace := by
+  unfold categoricalMass
+  rw [md.decomposition]
+  exact norm_add_le md.descendedTrace md.transientTrace
+
+/-- **Norm additivity for non-negative traces**: if the descended and the transient trace values are both
+    non-negative, which is a hypothesis, their norms add. -/
+-- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
+-- Ref: [kock2004] Kock, "Frobenius Algebras and 2D Topological Quantum Field Theories," CUP LMS Student Texts 59, 2004
+theorem norm_additivity_of_nonneg_traces
+    (md : MassDecomposition ℝ)
+    -- The descended trace is non-negative.
+    (h_desc_nonneg : 0 ≤ md.descendedTrace)
+    -- The transient trace is non-negative.
+    (h_trans_nonneg : 0 ≤ md.transientTrace) :
+    ‖md.totalTrace‖ = ‖md.descendedTrace‖ + ‖md.transientTrace‖ := by
+  rw [md.decomposition, Real.norm_of_nonneg (add_nonneg h_desc_nonneg h_trans_nonneg),
+      Real.norm_of_nonneg h_desc_nonneg, Real.norm_of_nonneg h_trans_nonneg]
+
+/-- **Exact mass decomposition** under non-negativity of traces:
+    m(γ) = m_desc(γ) + m_trans(γ). -/
+-- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
+theorem mass_decomposition_exact
+    (md : MassDecomposition ℝ)
+    (h_desc_nonneg : 0 ≤ md.descendedTrace)
+    (h_trans_nonneg : 0 ≤ md.transientTrace) :
+    categoricalMass md.totalTrace =
+    categoricalMass md.descendedTrace + categoricalMass md.transientTrace := by
+  unfold categoricalMass
+  exact norm_additivity_of_nonneg_traces md h_desc_nonneg h_trans_nonneg
+
+/-- The descended trace equals the trace of the base-level cycle γ₀,
+    because τₙ projects onto im(ℓₙ) ≅ End_𝒞(Aₙ). -/
+-- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
+theorem descended_trace_is_base_level
+    {N : Type*} [AddCommGroup N] [Module R N]
+    {M : Type*} [AddCommGroup M] [Module R M]
+    (ℓ : N →ₗ[R] M) (𝔡 : M →ₗ[R] N)
+    (retraction : 𝔡 ∘ₗ ℓ = LinearMap.id)
+    (trN : N →ₗ[R] R) (trM : M →ₗ[R] R)
+    (trace_compat : ∀ x, trN (𝔡 x) = trM x)
+    (γ₀ : N) :
+    trM (ℓ γ₀) = trN γ₀ := by
+  rw [← trace_compat (ℓ γ₀)]; congr 1
+  simpa [LinearMap.comp_apply] using congr_fun (congr_arg DFunLike.coe retraction) γ₀
+
+/-- The idempotent decomposition produces a valid MassDecomposition. -/
+-- Ref: [leitner2026] §3
+theorem idempotent_gives_mass_decomposition
+    {M : Type*} [AddCommGroup M] [Module R M]
+    (τ : M →ₗ[R] M) (h_idem : τ ∘ₗ τ = τ)
+    (tr : M →ₗ[R] R) (x : M) :
+    tr x = tr (τ x) + tr (x - τ x) := by
+  rw [map_sub, add_sub_cancel]
+
+end QOU.Torsion

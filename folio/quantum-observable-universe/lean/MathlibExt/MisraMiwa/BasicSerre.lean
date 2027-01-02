@@ -10,7 +10,7 @@ import MathlibExt.MisraMiwa.HighestWeightSerre
   empty partition. Over a field, `basic` is therefore the irreducible module of highest weight `Λ₀`,
   and its crystal base (`basic_isCrystalBase`) is `B(Λ₀)`.
 
--- Ref: [misra-miwa1990]; [lusztig1993introduction] G. Lusztig, Introduction to Quantum Groups
+-- Ref: [misra-miwa1990]; [lusztig1993] G. Lusztig, Introduction to Quantum Groups
 -/
 
 set_option autoImplicit false

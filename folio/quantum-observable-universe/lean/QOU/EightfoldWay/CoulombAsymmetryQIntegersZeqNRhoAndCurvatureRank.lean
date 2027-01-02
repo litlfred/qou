@@ -2,6 +2,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Coulomb & Asymmetry `q`-Integers (`qou-nxvg`), `Z = N` Dimensional-Anomaly Kashaev Correction (`qou-o3qr`), and Unified Curvature-Rank Mass Stratification (`qou-fq4l`)
@@ -35,7 +36,7 @@ Epic `qou-8lxd`:
      cosmic patches `1 < q₁ ≤ q₂`, and isolates the zero-instance premise carrier
      `CoulombAsymmetryQIntegerPremise` (`selected = "none"`).
 
-2. **Bean `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis (Lemma L-3 Settled,
+2. **Bean `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis (Lemma L-3 Settled,
    Discrete Second-Difference Quantum-Pressure Anomaly Law, and Satisfiability/Refutability):**
    - Proves Lemma L-3 (`zeqN_isospin_asymmetry_decoupling_L3`): every `Z ↔ N` odd-factor
      isospin-asymmetry term `(Z - N) · F(Z, N)` — including `(N - Z)²`, `(Z + N)² - 4 Z N`,
@@ -51,7 +52,7 @@ Epic `qou-8lxd`:
      `ρ_struct + A - [A]_q` form without open Lemma L-1), isolating `ZeqNRhoCorrectionPremise`
      (`0` instances, `selected = "none"`).
 
-3. **Bean `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
+3. **Bean `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
    Stratum Partition, Chiral/Non-Chiral Split, Plancherel Collapse, and Two-Premise Independence:**
    - Uplifts the curvature-rank stratum functional and 7-term low/Term-6/Term-7 partition
      (`k ∈ {0,1,2}` + `k = 3` + `k ≥ 4`) to pure Stage-`T2` `[CommRing R]` (`0` `Real.log`).
@@ -73,15 +74,9 @@ set_option autoImplicit false
 
 namespace QOU.EightfoldWay
 
-/-! ## Section 1: Balanced Laurent Quantum Integers & `qou-nxvg` (`λ_C` and `a_asym`) -/
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
 
-/-- Pure Laurent-polynomial balanced quantum integer `[n]_q ∈ R` defined by the Chebyshev
-recurrence `[0]_q = 0`, `[1]_q = 1`, `[n+2]_q = (q + q⁻¹)[n+1]_q - [n]_q`. Requires zero
-division or `Ring.inverse` and is completely computable over any `[CommRing R]`. -/
-def qIntPoly {R : Type*} [CommRing R] (q q_inv : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + q_inv) * qIntPoly q q_inv (n + 1) - qIntPoly q q_inv n
+/-! ## Section 1: Balanced Laurent Quantum Integers & `qou-nxvg` (`λ_C` and `a_asym`) -/
 
 /-- Discrete Madelung positive quantum-pressure excess `P_press(q) = (q + q⁻¹) - 2`. -/
 def pressureExcess {R : Type*} [CommRing R] (q q_inv : R) : R :=
@@ -89,23 +84,23 @@ def pressureExcess {R : Type*} [CommRing R] (q q_inv : R) : R :=
 
 /-- First backward difference `Δ_n(q) = [n+1]_q - [n]_q` of balanced quantum integers. -/
 def qIntStep {R : Type*} [CommRing R] (q q_inv : R) (n : ℕ) : R :=
-  qIntPoly q q_inv (n + 1) - qIntPoly q q_inv n
+  qInt (q + q_inv) (n + 1) - qInt (q + q_inv) n
 
 /-- Dimensionless Coulomb `q`-factor `λ̃_C(q) = (q - q⁻¹)[6]_q` (`λ_C = λ̃_C(q) · m_e`). -/
 def coulombQFactor {R : Type*} [CommRing R] (q q_inv : R) : R :=
-  (q - q_inv) * qIntPoly q q_inv 6
+  (q - q_inv) * qInt (q + q_inv) 6
 
 /-- Dimensionless asymmetry `q`-factor `ã_asym(q) = 3[2]_q[7]_q` (`a_asym = ã_asym(q) · m_e`). -/
 def asymQFactor {R : Type*} [CommRing R] (q q_inv : R) : R :=
-  3 * qIntPoly q q_inv 2 * qIntPoly q q_inv 7
+  3 * qInt (q + q_inv) 2 * qInt (q + q_inv) 7
 
 /-- Dimensionless volume `q`-factor `λ̃_V(q) = 2[2]_q[7]_q` (`λ_V = λ̃_V(q) · m_e`). -/
 def volumeQFactor {R : Type*} [CommRing R] (q q_inv : R) : R :=
-  2 * qIntPoly q q_inv 2 * qIntPoly q q_inv 7
+  2 * qInt (q + q_inv) 2 * qInt (q + q_inv) 7
 
 /-- Dimensionless pairing `q`-factor `δ̃_P(q) = [3]_q[7]_q` (`δ_P = δ̃_P(q) · m_e`). -/
 def pairingQFactor {R : Type*} [CommRing R] (q q_inv : R) : R :=
-  qIntPoly q q_inv 3 * qIntPoly q q_inv 7
+  qInt (q + q_inv) 3 * qInt (q + q_inv) 7
 
 /-- Unnormalised middle Markov-trace Laurent sum `∑_{j=0}^6 q^{6 - 2j}` for a `c = 6`-crossing
 Borromean braid. -/
@@ -113,13 +108,13 @@ def borromeanMiddleMarkovSum {R : Type*} [CommRing R] (q q_inv : R) : R :=
   q ^ 6 + q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 + q_inv ^ 6
 
 private theorem qIntPoly_at_one_pair {R : Type*} [CommRing R] (n : ℕ) :
-    qIntPoly (1 : R) 1 n = (n : R) ∧ qIntPoly (1 : R) 1 (n + 1) = ((n + 1 : ℕ) : R) := by
+    qInt ((1 : R) + 1) n = (n : R) ∧ qInt ((1 : R) + 1) (n + 1) = ((n + 1 : ℕ) : R) := by
   induction n with
   | zero =>
-      simp [qIntPoly]
+      simp [qInt]
   | succ m ih =>
       refine ⟨ih.2, ?_⟩
-      show ((1 : R) + 1) * qIntPoly (1 : R) 1 (m + 1) - qIntPoly (1 : R) 1 m = ((m + 2 : ℕ) : R)
+      show ((1 : R) + 1) * qInt ((1 : R) + 1) (m + 1) - qInt ((1 : R) + 1) m = ((m + 2 : ℕ) : R)
       rw [ih.2, ih.1]
       push_cast
       ring
@@ -127,31 +122,16 @@ private theorem qIntPoly_at_one_pair {R : Type*} [CommRing R] (n : ℕ) :
 /-- At the degenerate classical conformal boundary `q = 1` (`q⁻¹ = 1`), `[n]_1 = n` for
 every `n ∈ ℕ`. -/
 theorem qIntPoly_at_one {R : Type*} [CommRing R] (n : ℕ) :
-    qIntPoly (1 : R) 1 n = (n : R) :=
+    qInt ((1 : R) + 1) n = (n : R) :=
   (qIntPoly_at_one_pair n).1
-
-private theorem qIntPoly_telescoping_pair {R : Type*} [CommRing R] (q q_inv : R)
-    (hq : q * q_inv = 1) (n : ℕ) :
-    (q - q_inv) * qIntPoly q q_inv n = q ^ n - q_inv ^ n ∧
-      (q - q_inv) * qIntPoly q q_inv (n + 1) = q ^ (n + 1) - q_inv ^ (n + 1) := by
-  induction n with
-  | zero =>
-      constructor
-      · simp [qIntPoly]
-      · simp [qIntPoly]
-  | succ m ih =>
-      refine ⟨ih.2, ?_⟩
-      show (q - q_inv) * ((q + q_inv) * qIntPoly q q_inv (m + 1) - qIntPoly q q_inv m) =
-        q ^ (m + 2) - q_inv ^ (m + 2)
-      linear_combination (q + q_inv) * ih.2 - ih.1 + (q ^ m - q_inv ^ m) * hq
 
 /-- **Theorem (`qIntPoly_telescoping_eq_power_diff`).**
 Over any `[CommRing R]` with `q * q_inv = 1`, `(q - q_inv) · [n]_q = qⁿ - q⁻ⁿ` holds for
 every `n ∈ ℕ`. -/
 theorem qIntPoly_telescoping_eq_power_diff {R : Type*} [CommRing R] (q q_inv : R)
     (hq : q * q_inv = 1) (n : ℕ) :
-    (q - q_inv) * qIntPoly q q_inv n = q ^ n - q_inv ^ n :=
-  (qIntPoly_telescoping_pair q q_inv hq n).1
+    (q - q_inv) * qInt (q + q_inv) n = q ^ n - q_inv ^ n :=
+  sub_mul_qInt q q_inv hq n
 
 /-- **Theorem (`coulomb_and_asymmetry_chebyshev_and_laurent_identities`, Bean `qou-nxvg`).**
 Over any `[CommRing R]` with `q * q_inv = 1`:
@@ -166,36 +146,36 @@ Over any `[CommRing R]` with `q * q_inv = 1`:
 theorem coulomb_and_asymmetry_chebyshev_and_laurent_identities {R : Type*} [CommRing R]
     (q q_inv : R) (hq : q * q_inv = 1) :
     coulombQFactor q q_inv = q ^ 6 - q_inv ^ 6 ∧
-      qIntPoly q q_inv 6 =
-        qIntPoly q q_inv 2 * qIntPoly q q_inv 3 * (q ^ 2 - 1 + q_inv ^ 2) ∧
-      qIntPoly q q_inv 7 = borromeanMiddleMarkovSum q q_inv ∧
-      qIntPoly q q_inv 2 * qIntPoly q q_inv 7 =
-        qIntPoly q q_inv 8 + qIntPoly q q_inv 6 ∧
+      qInt (q + q_inv) 6 =
+        qInt (q + q_inv) 2 * qInt (q + q_inv) 3 * (q ^ 2 - 1 + q_inv ^ 2) ∧
+      qInt (q + q_inv) 7 = borromeanMiddleMarkovSum q q_inv ∧
+      qInt (q + q_inv) 2 * qInt (q + q_inv) 7 =
+        qInt (q + q_inv) 8 + qInt (q + q_inv) 6 ∧
       2 * asymQFactor q q_inv = 3 * volumeQFactor q q_inv ∧
-      2 * qIntPoly q q_inv 2 * pairingQFactor q q_inv =
-        qIntPoly q q_inv 3 * volumeQFactor q q_inv ∧
+      2 * qInt (q + q_inv) 2 * pairingQFactor q q_inv =
+        qInt (q + q_inv) 3 * volumeQFactor q q_inv ∧
       coulombQFactor (1 : R) 1 = 0 ∧
       asymQFactor (1 : R) 1 = 42 ∧
       volumeQFactor (1 : R) 1 = 28 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold coulombQFactor
     exact qIntPoly_telescoping_eq_power_diff q q_inv hq 6
-  · have h2 : qIntPoly q q_inv 2 = q + q_inv := by simp [qIntPoly]
-    have h3 : qIntPoly q q_inv 3 = q ^ 2 + 1 + q_inv ^ 2 := by
-      show (q + q_inv) * qIntPoly q q_inv 2 - qIntPoly q q_inv 1 = q ^ 2 + 1 + q_inv ^ 2
-      rw [h2]; simp only [qIntPoly]
+  · have h2 : qInt (q + q_inv) 2 = q + q_inv := by simp [qInt]
+    have h3 : qInt (q + q_inv) 3 = q ^ 2 + 1 + q_inv ^ 2 := by
+      show (q + q_inv) * qInt (q + q_inv) 2 - qInt (q + q_inv) 1 = q ^ 2 + 1 + q_inv ^ 2
+      rw [h2]; simp only [qInt]
       linear_combination 2 * hq
-    have h4 : qIntPoly q q_inv 4 = q ^ 3 + q + q_inv + q_inv ^ 3 := by
-      show (q + q_inv) * qIntPoly q q_inv 3 - qIntPoly q q_inv 2 = q ^ 3 + q + q_inv + q_inv ^ 3
+    have h4 : qInt (q + q_inv) 4 = q ^ 3 + q + q_inv + q_inv ^ 3 := by
+      show (q + q_inv) * qInt (q + q_inv) 3 - qInt (q + q_inv) 2 = q ^ 3 + q + q_inv + q_inv ^ 3
       rw [h3, h2]
       linear_combination (q + q_inv) * hq
-    have h5 : qIntPoly q q_inv 5 = q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 := by
-      show (q + q_inv) * qIntPoly q q_inv 4 - qIntPoly q q_inv 3 =
+    have h5 : qInt (q + q_inv) 5 = q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 := by
+      show (q + q_inv) * qInt (q + q_inv) 4 - qInt (q + q_inv) 3 =
         q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4
       rw [h4, h3]
       linear_combination (q ^ 2 + 2 + q_inv ^ 2) * hq
-    have h6 : qIntPoly q q_inv 6 = q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5 := by
-      show (q + q_inv) * qIntPoly q q_inv 5 - qIntPoly q q_inv 4 =
+    have h6 : qInt (q + q_inv) 6 = q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5 := by
+      show (q + q_inv) * qInt (q + q_inv) 5 - qInt (q + q_inv) 4 =
         q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5
       rw [h5, h4]
       linear_combination (q ^ 3 + q + q_inv + q_inv ^ 3) * hq
@@ -203,38 +183,38 @@ theorem coulomb_and_asymmetry_chebyshev_and_laurent_identities {R : Type*} [Comm
     have hq2 : q ^ 2 * q_inv ^ 2 = 1 := by linear_combination (q * q_inv + 1) * hq
     linear_combination -2 * (q + q_inv) * hq2 - (q ^ 3 + q_inv ^ 3) * hq
   · unfold borromeanMiddleMarkovSum
-    have h2 : qIntPoly q q_inv 2 = q + q_inv := by simp [qIntPoly]
-    have h3 : qIntPoly q q_inv 3 = q ^ 2 + 1 + q_inv ^ 2 := by
-      show (q + q_inv) * qIntPoly q q_inv 2 - qIntPoly q q_inv 1 = q ^ 2 + 1 + q_inv ^ 2
-      rw [h2]; simp only [qIntPoly]; linear_combination 2 * hq
-    have h4 : qIntPoly q q_inv 4 = q ^ 3 + q + q_inv + q_inv ^ 3 := by
-      show (q + q_inv) * qIntPoly q q_inv 3 - qIntPoly q q_inv 2 = q ^ 3 + q + q_inv + q_inv ^ 3
+    have h2 : qInt (q + q_inv) 2 = q + q_inv := by simp [qInt]
+    have h3 : qInt (q + q_inv) 3 = q ^ 2 + 1 + q_inv ^ 2 := by
+      show (q + q_inv) * qInt (q + q_inv) 2 - qInt (q + q_inv) 1 = q ^ 2 + 1 + q_inv ^ 2
+      rw [h2]; simp only [qInt]; linear_combination 2 * hq
+    have h4 : qInt (q + q_inv) 4 = q ^ 3 + q + q_inv + q_inv ^ 3 := by
+      show (q + q_inv) * qInt (q + q_inv) 3 - qInt (q + q_inv) 2 = q ^ 3 + q + q_inv + q_inv ^ 3
       rw [h3, h2]; linear_combination (q + q_inv) * hq
-    have h5 : qIntPoly q q_inv 5 = q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 := by
-      show (q + q_inv) * qIntPoly q q_inv 4 - qIntPoly q q_inv 3 =
+    have h5 : qInt (q + q_inv) 5 = q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 := by
+      show (q + q_inv) * qInt (q + q_inv) 4 - qInt (q + q_inv) 3 =
         q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4
       rw [h4, h3]; linear_combination (q ^ 2 + 2 + q_inv ^ 2) * hq
-    have h6 : qIntPoly q q_inv 6 = q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5 := by
-      show (q + q_inv) * qIntPoly q q_inv 5 - qIntPoly q q_inv 4 =
+    have h6 : qInt (q + q_inv) 6 = q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5 := by
+      show (q + q_inv) * qInt (q + q_inv) 5 - qInt (q + q_inv) 4 =
         q ^ 5 + q ^ 3 + q + q_inv + q_inv ^ 3 + q_inv ^ 5
       rw [h5, h4]; linear_combination (q ^ 3 + q + q_inv + q_inv ^ 3) * hq
-    show (q + q_inv) * qIntPoly q q_inv 6 - qIntPoly q q_inv 5 =
+    show (q + q_inv) * qInt (q + q_inv) 6 - qInt (q + q_inv) 5 =
       q ^ 6 + q ^ 4 + q ^ 2 + 1 + q_inv ^ 2 + q_inv ^ 4 + q_inv ^ 6
     rw [h6, h5]
     linear_combination (q ^ 4 + q ^ 2 + 2 + q_inv ^ 2 + q_inv ^ 4) * hq
-  · simp only [qIntPoly]
+  · simp only [qInt]
     ring
   · unfold asymQFactor volumeQFactor
     ring
   · unfold pairingQFactor volumeQFactor
     ring
   · unfold coulombQFactor
-    simp [qIntPoly]
+    simp [qInt]
   · unfold asymQFactor
-    simp only [qIntPoly]
+    simp only [qInt]
     norm_num
   · unfold volumeQFactor
-    simp only [qIntPoly]
+    simp only [qInt]
     norm_num
 
 /-- Product of a list of natural numbers (computable helper for classical hook products). -/
@@ -311,10 +291,10 @@ theorem hook_product_obstruction_for_coulomb_and_asymmetry :
           ((a + b + 1) * natFact a * natFact b : ℤ) ≠ asymQFactor (1 : ℤ) 1) := by
   have hc0 : coulombQFactor (1 : ℤ) 1 = 0 := by
     unfold coulombQFactor
-    simp [qIntPoly]
+    simp [qInt]
   have ha42 : asymQFactor (1 : ℤ) 1 = 42 := by
     unfold asymQFactor
-    simp only [qIntPoly]
+    simp only [qInt]
     norm_num
   refine ⟨?_, ?_, ?_⟩
   · intro hs hpos
@@ -416,11 +396,11 @@ class CoulombAsymmetryQIntegerPremise (R : Type*) [CommRing R] where
   /-- Explicit selection of one canonical asymmetry denominator (`1` or `4`). -/
   canonical_scale_choice : asymDenominatorScale = 1 ∨ asymDenominatorScale = 4
 
-/-! ## Section 2: `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis -/
+/-! ## Section 2: `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis -/
 
 /-- Dimensional anomaly polynomial `Δ_dim(q, A) = A - [A]_q` over any `[CommRing R]`. -/
 def dimAnomalyPoly {R : Type*} [CommRing R] (q q_inv : R) (A : ℕ) : R :=
-  (A : R) - qIntPoly q q_inv A
+  (A : R) - qInt (q + q_inv) A
 
 /-- **Theorem (`zeqN_isospin_asymmetry_decoupling_L3`, Bean `qou-o3qr` Lemma L-3).**
 On the doubly-symmetric line `Z = N = k`, every isospin-asymmetry expression divisible by
@@ -441,15 +421,15 @@ Madelung quantum-pressure excess `P_press(q) = (q + q⁻¹) - 2`:
 `Δ_{n+1}(q) = Δ_n(q) + P_press(q) · [n+1]_q`. -/
 theorem qIntPoly_second_diff_eq_pressure_mul {R : Type*} [CommRing R]
     (q q_inv : R) (n : ℕ) :
-    qIntPoly q q_inv (n + 2) - 2 * qIntPoly q q_inv (n + 1) + qIntPoly q q_inv n =
-      pressureExcess q q_inv * qIntPoly q q_inv (n + 1) ∧
+    qInt (q + q_inv) (n + 2) - 2 * qInt (q + q_inv) (n + 1) + qInt (q + q_inv) n =
+      pressureExcess q q_inv * qInt (q + q_inv) (n + 1) ∧
       qIntStep q q_inv (n + 1) =
-        qIntStep q q_inv n + pressureExcess q q_inv * qIntPoly q q_inv (n + 1) := by
+        qIntStep q q_inv n + pressureExcess q q_inv * qInt (q + q_inv) (n + 1) := by
   constructor
-  · simp only [qIntPoly, pressureExcess]
+  · simp only [qInt, pressureExcess]
     ring
   · unfold qIntStep pressureExcess
-    simp only [qIntPoly]
+    simp only [qInt]
     ring
 
 private theorem pressureExcess_pos_and_mono {R : Type*}
@@ -508,47 +488,47 @@ private theorem qIntPoly_pos_and_mono_pair {R : Type*}
     (q₁ q₁_inv q₂ q₂_inv : R)
     (hp1 : 0 < pressureExcess q₁ q₁_inv)
     (hpm : pressureExcess q₁ q₁_inv ≤ pressureExcess q₂ q₂_inv) (n : ℕ) :
-    (n : R) ≤ qIntPoly q₁ q₁_inv n ∧
+    (n : R) ≤ qInt (q₁ + q₁_inv) n ∧
       1 ≤ qIntStep q₁ q₁_inv n ∧
-      qIntPoly q₁ q₁_inv n ≤ qIntPoly q₂ q₂_inv n ∧
+      qInt (q₁ + q₁_inv) n ≤ qInt (q₂ + q₂_inv) n ∧
       qIntStep q₁ q₁_inv n ≤ qIntStep q₂ q₂_inv n := by
   induction n with
   | zero =>
       refine ⟨?_, ?_, ?_, ?_⟩
-      · simp [qIntPoly]
-      · simp [qIntStep, qIntPoly]
-      · simp [qIntPoly]
-      · simp [qIntStep, qIntPoly]
+      · simp [qInt]
+      · simp [qIntStep, qInt]
+      · simp [qInt]
+      · simp [qIntStep, qInt]
   | succ m ih =>
       rcases ih with ⟨h_ge_m, h_step_ge1, h_q_mono, h_step_mono⟩
-      have h_next_eq1 : qIntPoly q₁ q₁_inv (m + 1) = qIntPoly q₁ q₁_inv m + qIntStep q₁ q₁_inv m := by
+      have h_next_eq1 : qInt (q₁ + q₁_inv) (m + 1) = qInt (q₁ + q₁_inv) m + qIntStep q₁ q₁_inv m := by
         unfold qIntStep; ring
-      have h_next_eq2 : qIntPoly q₂ q₂_inv (m + 1) = qIntPoly q₂ q₂_inv m + qIntStep q₂ q₂_inv m := by
+      have h_next_eq2 : qInt (q₂ + q₂_inv) (m + 1) = qInt (q₂ + q₂_inv) m + qIntStep q₂ q₂_inv m := by
         unfold qIntStep; ring
-      have h_ge_m1 : ((m + 1 : ℕ) : R) ≤ qIntPoly q₁ q₁_inv (m + 1) := by
+      have h_ge_m1 : ((m + 1 : ℕ) : R) ≤ qInt (q₁ + q₁_inv) (m + 1) := by
         rw [h_next_eq1]
         push_cast
         exact add_le_add h_ge_m h_step_ge1
-      have h_q1_nonneg : 0 ≤ qIntPoly q₁ q₁_inv (m + 1) := by
+      have h_q1_nonneg : 0 ≤ qInt (q₁ + q₁_inv) (m + 1) := by
         have hm_nonneg : (0 : R) ≤ ((m + 1 : ℕ) : R) := Nat.cast_nonneg (m + 1)
         exact le_trans hm_nonneg h_ge_m1
-      have h_next_mono : qIntPoly q₁ q₁_inv (m + 1) ≤ qIntPoly q₂ q₂_inv (m + 1) := by
+      have h_next_mono : qInt (q₁ + q₁_inv) (m + 1) ≤ qInt (q₂ + q₂_inv) (m + 1) := by
         rw [h_next_eq1, h_next_eq2]
         exact add_le_add h_q_mono h_step_mono
       have h_step1_eq := (qIntPoly_second_diff_eq_pressure_mul q₁ q₁_inv m).2
       have h_step2_eq := (qIntPoly_second_diff_eq_pressure_mul q₂ q₂_inv m).2
-      have h_p_mul_nonneg : 0 ≤ pressureExcess q₁ q₁_inv * qIntPoly q₁ q₁_inv (m + 1) :=
+      have h_p_mul_nonneg : 0 ≤ pressureExcess q₁ q₁_inv * qInt (q₁ + q₁_inv) (m + 1) :=
         mul_nonneg (le_of_lt hp1) h_q1_nonneg
       have h_next_step_ge1 : 1 ≤ qIntStep q₁ q₁_inv (m + 1) := by
         rw [h_step1_eq]
         have h0 : 1 + 0 ≤ qIntStep q₁ q₁_inv m +
-            pressureExcess q₁ q₁_inv * qIntPoly q₁ q₁_inv (m + 1) :=
+            pressureExcess q₁ q₁_inv * qInt (q₁ + q₁_inv) (m + 1) :=
           add_le_add h_step_ge1 h_p_mul_nonneg
         simpa using h0
       have h_p2_nonneg : 0 ≤ pressureExcess q₂ q₂_inv := le_trans (le_of_lt hp1) hpm
       have h_mul_mono :
-          pressureExcess q₁ q₁_inv * qIntPoly q₁ q₁_inv (m + 1) ≤
-            pressureExcess q₂ q₂_inv * qIntPoly q₂ q₂_inv (m + 1) :=
+          pressureExcess q₁ q₁_inv * qInt (q₁ + q₁_inv) (m + 1) ≤
+            pressureExcess q₂ q₂_inv * qInt (q₂ + q₂_inv) (m + 1) :=
         mul_le_mul hpm h_next_mono h_q1_nonneg h_p2_nonneg
       have h_next_step_mono : qIntStep q₁ q₁_inv (m + 1) ≤ qIntStep q₂ q₂_inv (m + 1) := by
         rw [h_step1_eq, h_step2_eq]
@@ -583,19 +563,19 @@ theorem dimensional_anomaly_and_qfactor_patch_monotonicity {R : Type*}
     rw [qIntPoly_at_one]
     ring
   · intro k
-    have h_strict2 : (2 : R) < qIntPoly q₁ q₁_inv 2 := by
-      have hid : qIntPoly q₁ q₁_inv 2 = 2 + pressureExcess q₁ q₁_inv := by
-        simp only [qIntPoly, pressureExcess]; ring
+    have h_strict2 : (2 : R) < qInt (q₁ + q₁_inv) 2 := by
+      have hid : qInt (q₁ + q₁_inv) 2 = 2 + pressureExcess q₁ q₁_inv := by
+        simp only [qInt, pressureExcess]; ring
       rw [hid]
       exact lt_add_of_pos_right 2 hp1
-    have h_strict_k2 : ∀ t : ℕ, ((t + 2 : ℕ) : R) < qIntPoly q₁ q₁_inv (t + 2) := by
+    have h_strict_k2 : ∀ t : ℕ, ((t + 2 : ℕ) : R) < qInt (q₁ + q₁_inv) (t + 2) := by
       intro t
       induction t with
       | zero => simpa using h_strict2
       | succ m ihm =>
           have hstep := (qIntPoly_pos_and_mono_pair q₁ q₁_inv q₂ q₂_inv hp1 hpm (m + 2)).2.1
-          have heq : qIntPoly q₁ q₁_inv (m + 3) =
-              qIntPoly q₁ q₁_inv (m + 2) + qIntStep q₁ q₁_inv (m + 2) := by
+          have heq : qInt (q₁ + q₁_inv) (m + 3) =
+              qInt (q₁ + q₁_inv) (m + 2) + qIntStep q₁ q₁_inv (m + 2) := by
             unfold qIntStep; ring
           rw [heq]
           have hcast : ((m + 3 : ℕ) : R) = ((m + 2 : ℕ) : R) + 1 := by push_cast; ring
@@ -622,22 +602,22 @@ theorem dimensional_anomaly_and_qfactor_patch_monotonicity {R : Type*}
   · unfold asymQFactor
     have h2_pair := qIntPoly_pos_and_mono_pair q₁ q₁_inv q₂ q₂_inv hp1 hpm 2
     have h7_pair := qIntPoly_pos_and_mono_pair q₁ q₁_inv q₂ q₂_inv hp1 hpm 7
-    have h2_pos : 0 < qIntPoly q₁ q₁_inv 2 := lt_of_lt_of_le (by norm_num) h2_pair.1
-    have h7_pos : 0 < qIntPoly q₁ q₁_inv 7 := lt_of_lt_of_le (by norm_num) h7_pair.1
+    have h2_pos : 0 < qInt (q₁ + q₁_inv) 2 := lt_of_lt_of_le (by norm_num) h2_pair.1
+    have h7_pos : 0 < qInt (q₁ + q₁_inv) 7 := lt_of_lt_of_le (by norm_num) h7_pair.1
     have h3_pos : (0 : R) < 3 := by norm_num
-    have h_pos : 0 < 3 * qIntPoly q₁ q₁_inv 2 * qIntPoly q₁ q₁_inv 7 :=
+    have h_pos : 0 < 3 * qInt (q₁ + q₁_inv) 2 * qInt (q₁ + q₁_inv) 7 :=
       mul_pos (mul_pos h3_pos h2_pos) h7_pos
-    have h32_mono : 3 * qIntPoly q₁ q₁_inv 2 ≤ 3 * qIntPoly q₂ q₂_inv 2 :=
+    have h32_mono : 3 * qInt (q₁ + q₁_inv) 2 ≤ 3 * qInt (q₂ + q₂_inv) 2 :=
       mul_le_mul_of_nonneg_left h2_pair.2.2.1 (le_of_lt h3_pos)
-    have h2_2_nonneg : 0 ≤ 3 * qIntPoly q₂ q₂_inv 2 :=
+    have h2_2_nonneg : 0 ≤ 3 * qInt (q₂ + q₂_inv) 2 :=
       le_trans (le_of_lt (mul_pos h3_pos h2_pos)) h32_mono
     have h_mono :
-        3 * qIntPoly q₁ q₁_inv 2 * qIntPoly q₁ q₁_inv 7 ≤
-          3 * qIntPoly q₂ q₂_inv 2 * qIntPoly q₂ q₂_inv 7 :=
+        3 * qInt (q₁ + q₁_inv) 2 * qInt (q₁ + q₁_inv) 7 ≤
+          3 * qInt (q₂ + q₂_inv) 2 * qInt (q₂ + q₂_inv) 7 :=
       mul_le_mul h32_mono h7_pair.2.2.1 (le_of_lt h7_pos) h2_2_nonneg
     exact ⟨h_pos, h_mono⟩
 
-/-- Non-tautological Stage-`T2` `[CommRing R]` model for `conj:z-eq-n-rho-correction`:
+/-- Non-tautological Stage-`T2` `[CommRing R]` model for the retired `Z = N` correction:
 separates an independently specified binding functional `B_actual q q_inv` satisfying the
 classical `q = 1` integer Kashaev limit from the conjectural finite-`q` anomaly law. -/
 structure ZeqNRhoAnomalyModel (R : Type*) [CommRing R] where
@@ -680,7 +660,7 @@ theorem zeqN_rho_anomaly_satisfiable_and_refutable :
       vol_factor := 2
       B_actual := fun q q_inv => 1 * 2 * ((14 : ℤ) + dimAnomalyPoly q q_inv 4)
       classical_kashaev_at_one := by
-        simp [dimAnomalyPoly, qIntPoly]
+        simp [dimAnomalyPoly, qInt]
     }, rfl, by decide, by decide, ?_⟩
     intro q q_inv _
     rfl
@@ -699,7 +679,7 @@ theorem zeqN_rho_anomaly_satisfiable_and_refutable :
     rw [hval] at h_at_minus_one
     omega
 
-/-- Zero-instance premise carrier for Bean `qou-o3qr` (`conj:z-eq-n-rho-correction`,
+/-- Zero-instance premise carrier for Bean `qou-o3qr` (the retired `Z = N` correction,
 `selected = "none"`): isolates open Lemma L-1 (Markov-trace derivation of `[A]_q` and
 canonical branch-link selection `K_A`). -/
 class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where
@@ -708,7 +688,7 @@ class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where
   /-- Finite-`q` anomaly law holds on every `Z = N = k` carrier. -/
   zeqN_anomaly_holds : ∀ k : ℕ, SatisfiesZeqNRhoAnomalyLaw (modelOfHalfA k)
 
-/-! ## Section 3: `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
+/-! ## Section 3: `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
 
 /-- Ring-first Wedderburn stratum datum over `[CommRing R]` (`0` `ℝ`, `0` `Real.log`):
 `blockId` names the partition `λ`, `isChiral` records the signed-content chirality predicate
@@ -931,7 +911,7 @@ theorem unit_alpha_collapses_depth_dependence {R : Type*} [CommRing R]
   exact ⟨hm1, hm1.trans hm2.symm⟩
 
 /-- **Theorem (`curvature_rank_two_open_premises_nonvacuous_and_independent`, Bean `qou-fq4l`).**
-Both open premises of `conj:unified-curvature-rank-mass-formula` are non-vacuous and mutually
+Both open premises of `prop:unified-curvature-rank-mass-formula` are non-vacuous and mutually
 independent over `ℤ`:
 1. Under non-uniform stratum prefactors `α_k = k + 1`, two natural `n = 6` partition-depth
    candidates — hook-excess depth `d_row(λ) = 6 - λ₁` versus Frobenius rank `r_F(λ)` — yield
@@ -955,7 +935,7 @@ theorem curvature_rank_two_open_premises_nonvacuous_and_independent :
       ringCurvatureRankMass depth_row alphas_alt [b0] 6 := by
   decide
 
-/-- Zero-instance premise carrier for Bean `qou-fq4l` (`conj:unified-curvature-rank-mass-formula`,
+/-- Zero-instance premise carrier for Bean `qou-fq4l` (`prop:unified-curvature-rank-mass-formula`,
 `selected = "none"`): isolates `(1)` a well-defined GB-filtration central-idempotent depth
 map `idempotentDepth` on partitions `λ ⊢ n` and `(2)` a first-principles derived stratum
 weight sequence `derivedAlpha` (`0` fitted parameters). -/

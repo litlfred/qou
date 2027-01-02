@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_barodd_nz_deformation_probe.py
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 The z(q₀) gap for the c₃ bar-ODD S, via the Neumann–Zagier complex-volume
 deformation of the figure-eight 4₁. Sharpens WHERE the derivation gap is; it
 does NOT fit S (scope-(a); C14).
@@ -62,7 +70,9 @@ Q_MUON_LIVE_STR = str(_q_muon_at(50))
 
 set_compute_dps()
 
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 # substrate anchors (50-dps proton; muon differs at ~1e-8) — for the ratio test
 Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 Q_MUON = mp.mpf(Q_MUON_LIVE_STR)
@@ -162,13 +172,17 @@ def main() -> int:
         "geometry": "S = bar-odd projection of 4_1 NZ deformation phase",
         "open_single_link": "u(q0) complex meridian deformation = z->c_k evaluation map (PR #3458)"})
     wb.add_assertion("vol_4_1_eq_2_cl2_pi3", computed=fmt(mp.fabs(vol - 2 * cl2_pi3)),
-                     expected=0.0, tolerance=1e-30, source="Bloch-Wigner D(e^{iπ/3})=Cl₂(π/3); Vol(4₁)=2·Cl₂(π/3)=6·Λ(π/3)")
+                     expected=0.0, tolerance="1e-30", source="Bloch-Wigner D(e^{iπ/3})=Cl₂(π/3); Vol(4₁)=2·Cl₂(π/3)=6·Λ(π/3)")
     wb.add_assertion("cs_4_1_complete_zero", computed=fmt(mp.fabs(cs_complete)),
-                     expected=0.0, tolerance=1e-30, source="4₁ amphichiral: CS=0 at complete structure")
+                     expected=0.0, tolerance="1e-30", source="4₁ amphichiral: CS=0 at complete structure")
     wb.add_assertion("smooth_deformation_ratio_is_unity_not_minus4",
-                     computed=fmt(mp.fabs(ratio_smooth - 1)), expected=0.0, tolerance=1e-6,
+                     computed=fmt(mp.fabs(ratio_smooth - 1)), expected=0.0, tolerance="1e-06",
                      source="smooth real u(q0)∝log q0 gives ratio~1; measured is -4.08 -> phase channel")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Deliberate two-pin comparison of S = c_3 + Vol(4_1) between proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(Q_PROTON, 50), "muon": Q_MUON_LIVE_STR},
+    })
 
     print(f"\n  RESULT: {'ALL OK' if ok_all else 'CHECK'}  (gap sharpened, not fitted, not closed)")
     return 0 if ok_all else 1

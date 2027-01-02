@@ -37,7 +37,7 @@ section Append
 variable {K : Type*} [CommRing K] {r : ℕ} (q : Kˣ)
 
 lemma snoc_intertwines (n : ℕ) :
-    Intertwines ((tens r q n).tensor (vec r q) cartanA_symm cartanA_diag cartanA_off)
+    Intertwines ((tens r q n).tensor (stdVec r q) cartanA_symm cartanA_diag cartanA_off)
       (tens r q (n + 1)) (snocEquiv K (r + 1) n).toLinearMap :=
   ⟨fun i x => (transport_E _ _ i x).symm, fun i x => (transport_F _ _ i x).symm,
     fun μ x => (transport_P _ _ μ x).symm⟩
@@ -84,9 +84,9 @@ theorem exists_append (a b : ℕ) :
     obtain ⟨f, hf⟩ := ih
     have h1 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (Intertwines.id (ρ := tens r q a))
       (snoc_intertwines (r := r) q b).symm
-    have h2 := (intertwines_assoc (ρ := tens r q a) (σ := tens r q b) (τ := vec r q)
+    have h2 := (intertwines_assoc (ρ := tens r q a) (σ := tens r q b) (τ := stdVec r q)
       cartanA_symm cartanA_diag cartanA_off).symm
-    have h3 := Intertwines.map cartanA_symm cartanA_diag cartanA_off hf (Intertwines.id (ρ := vec r q))
+    have h3 := Intertwines.map cartanA_symm cartanA_diag cartanA_off hf (Intertwines.id (ρ := stdVec r q))
     have h4 := snoc_intertwines (r := r) q (a + b)
     exact ⟨((TensorProduct.congr (LinearEquiv.refl K _) (snocEquiv K (r + 1) b).symm).trans
       (TensorProduct.assoc K _ _ _).symm).trans ((TensorProduct.congr f (LinearEquiv.refl K _)).trans

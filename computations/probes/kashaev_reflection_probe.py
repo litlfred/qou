@@ -60,6 +60,13 @@ relates `k` to `N-1-k` and both endpoints sit outside that pairing.
 """
 
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib
 import sys
@@ -271,7 +278,14 @@ def main() -> int:
         computed="1" if em_ok else "0", expected="1", tolerance="0.5",
         source=("N.eps_k against -(pi/12)cot(theta) at five theta over three N; "
                 "residual quarters per doubling; eps vanishes at theta = pi/2"))
-    out = wb.save()
+    out = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure Kashaev exact reflection L_k + L_{N-1-k} = log N and trapezoid remainder; never reads q0"
+            ),
+        }
+    )
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

@@ -284,7 +284,7 @@ theorem two_finPart {K i : ℕ} (hK : 1 ≤ K) (hi : 2 * K ≤ i) :
   rw [← sum_add_distrib]
   refine sum_congr rfl fun b _ => ?_
   have cc := conv_closed (col_Fp hK) b (i + b) (by omega)
-  simp only at cc
+  beta_reduce at cc
   rw [← mul_sum, ← mul_sum, cc]
   simp only [term, hw, invQPoch_eq, map_mul, map_add, map_sub, map_pow, map_neg, map_one, hE,
     pr_hsum, map_ofNat, map_natCast, if_true, one_ne_zero, if_false]
@@ -332,7 +332,7 @@ theorem two_SS (i : ℕ) (j : ℤ) : 2 * SS (-i) 0 j = cz (B i) j := by
         · exact ih (d - 2) (by omega) (i + 2) (by omega)
       have r := SS_rec (i + 1) j
       have b := congrArg (fun a => cz a j) (B_rec i)
-      simp only at b
+      beta_reduce at b
       have add : ∀ a b : PowerSeries ℤ, cz (a + b) j = cz a j + cz b j := fun a b => by
         unfold cz; split_ifs <;> simp
       rw [add, cz_sub, two_mul, add, cz_X_pow_mul', ← h2 j hj, ← h1 j hj,
@@ -537,5 +537,172 @@ theorem stokes_ne_of_nonneg {p : PowerSeries ℤ} (hp : ∀ k, 0 ≤ coeff k p) 
   have := hp 1
   rw [coeff_one_stokes] at this
   omega
+
+/-! ### Every item in one statement -/
+
+/-- The sum that gives a coefficient of the product of two tetrahedron indices is finite. -/
+theorem finite_support_mul (m e m' e' k : ℤ) : (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite := by
+  refine (Finset.Icc (0 : ℤ) k).finite_toSet.subset fun x hx => ?_
+  rw [Function.mem_support] at hx
+  rw [Finset.coe_Icc, Set.mem_Icc]
+  constructor <;> by_contra h
+  · exact hx (by rw [tet_degree_bound_proved m e x (lt_of_lt_of_le (not_le.1 h) (deg2_nonneg m e)), zero_mul])
+  · exact hx (by rw [tet_degree_bound_proved m' e' (k - x) (lt_of_lt_of_le (by omega) (deg2_nonneg m' e')), mul_zero])
+
+/-- For a fixed power only finitely many pairs `(m, e)` contribute. -/
+theorem finite_support_pairs (k : ℤ) :
+    (Function.support fun p : ℤ × ℤ => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c)).Finite := by
+  by_cases hk : Even k
+  · obtain ⟨j, rfl⟩ := hk
+    rw [← two_mul]
+    exact (tt_fin 0 0 j).subset fun p hp => by rwa [Function.mem_support, term_even] at hp
+  · convert Set.finite_empty (α := ℤ × ℤ)
+    exact Function.support_eq_empty_iff.2 (funext fun p => finsum_eq_zero_of_forall_eq_zero fun c => term_odd _ _ _ _ hk)
+
+/-- The sum over all pairs is the rotated index `rotIndex`. -/
+theorem sum_pairs_eq_rotIndex (k : ℤ) :
+    ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c) = rotIndex k := by
+  let e : ℤ × ℤ ≃ ℤ × ℤ :=
+    { toFun := fun p => (-p.2, p.1 - p.2)
+      invFun := fun p => (p.2 - p.1, -p.1)
+      left_inv := fun p => by ext <;> simp
+      right_inv := fun p => by ext <;> simp }
+  rw [rotIndex, ← finsum_comp_equiv e]
+  refine finsum_congr fun ⟨x, y⟩ => finsum_congr fun c => ?_
+  simp [term41, e]
+
+/-- In every sum `L i` each power of `q` receives finitely many terms. -/
+theorem finite_support_L (i j : ℤ) :
+    (Function.support fun p : ℤ × ℤ => (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j).Finite := by
+  simpa [tt, sub_eq_add_neg] using tt_fin (-i) 0 j
+
+/-- **The index of the figure-eight knot is an entry of the Stokes matrix**, every item of
+`prop:figure-eight-index-stokes-entry`. In Lean `G ℤ i (m + 1)` is `G^i_m`, `Fs m e` is `F(m,e)`, `Q n` is `q^n`, and
+`cz s j` is the coefficient of `q^j` in `s`, which is `0` for `j < 0`. -/
+theorem figure_eight_index_stokes_entry :
+    let L := fun i j : ℤ => ∑ᶠ p : ℤ × ℤ, (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j
+    ((∀ m e m' e' k : ℤ, (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite) ∧
+      (∀ k : ℤ, (Function.support fun p : ℤ × ℤ => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c)).Finite) ∧
+      (∀ j : ℤ, ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (2 * j - c) = cz (stokesPlus ℤ).m00 j) ∧
+      (∀ k : ℤ, ¬ Even k → ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c) = 0) ∧
+      (stokesPlus ℤ).m00 = G ℤ 0 1 * G ℤ 1 1) ∧
+    ((∀ i j : ℤ, (Function.support fun p : ℤ × ℤ => (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j).Finite) ∧
+      (∀ i j : ℤ, L (i + 1) j + L (i - 1) j = 2 * L i j - L i (j - i)) ∧
+      ∀ (i : ℕ) (j : ℤ), 2 * L i j = cz (G ℤ 0 1 * G ℤ 1 (i + 1) + G ℤ 1 1 * G ℤ 0 (i + 1)) j) ∧
+    (∀ j : ℤ, cz (stokesPlus ℤ).m01 j = 2 * L 0 j - L (-1) j) ∧
+    coeff 1 (stokesPlus ℤ).m00 = -8 ∧ ∀ p : PowerSeries ℤ, (∀ k, 0 ≤ coeff k p) → p ≠ (stokesPlus ℤ).m00 := by
+  intro L
+  have hL : ∀ i j : ℤ, SS (-i) 0 j = L i j := fun i j => by
+    simp only [SS, tt, add_zero, L, sub_eq_add_neg]
+  refine ⟨⟨finite_support_mul, finite_support_pairs, fun j => (sum_pairs_eq_rotIndex _).trans (rotIndex_eq_stokes j),
+    fun k hk => (sum_pairs_eq_rotIndex _).trans (rotIndex_odd hk), ?_⟩, ⟨finite_support_L, fun i j => ?_, fun i j => ?_⟩, fun j => ?_,
+    coeff_one_stokes, fun p hp => stokes_ne_of_nonneg hp⟩
+  · simp only [stokesPlus, halfGram, QCalculus.FigureEightRotated3DIndexConvention.Mat2.mul]; ring
+  · rw [← hL, ← hL, ← hL, ← hL]; exact SS_rec i j
+  · rw [← hL]; exact two_SS i j
+  · rw [← hL, ← hL, neg_zero, neg_neg]; exact stokes_m01 j
+
+/-- One term of the sum with one shift, at even degree. -/
+theorem term_shift (a b j : ℤ) :
+    ∑ᶠ x : ℤ, tetCoeff (a + 1) b x * tetCoeff (b + -1) a (2 * j - b + a - x) = (tt 1 (-1) (a, b)).coeff j := by
+  rw [tt, Q_coeff, ← coeff_mul_finsum]
+  have hinj : Function.Injective fun r : ℤ => 2 * r - b * (a + 1) := fun r r' h => by
+    simp only at h; omega
+  rw [← finsum_mem_univ, ← finsum_mem_inter_support, Set.univ_inter]
+  rw [show (Function.support fun x => tetCoeff (a + 1) b x * tetCoeff (b + -1) a (2 * j - b + a - x)) =
+      (Function.support fun x => tetCoeff (a + 1) b x * tetCoeff (b + -1) a (2 * j - b + a - x)) ∩
+        Set.range (fun r : ℤ => 2 * r - b * (a + 1)) from ?_]
+  · rw [Set.inter_comm, finsum_mem_inter_support, finsum_mem_range hinj]
+    refine finsum_congr fun r => ?_
+    simp only [Fs_coeff]
+    rw [tetCoeff_two_mul, show 2 * j - b + a - (2 * r - b * (a + 1)) = 2 * (j - -(a * b) - r) - a * (b + -1) by ring,
+      tetCoeff_two_mul]
+  · refine (Set.inter_eq_left.2 fun c hc => ?_).symm
+    have h := left_ne_zero_of_mul (Function.mem_support.1 hc)
+    rw [tetCoeff_eq] at h
+    have h' : Even (c + b * (a + 1)) := by by_contra hn; rw [if_neg hn] at h; exact h rfl
+    obtain ⟨r, hr⟩ := h'
+    exact ⟨r, by simp only; omega⟩
+
+/-- `finite_support_pairs` for the sum with one shift. -/
+theorem finite_support_shift (k : ℤ) : (Function.support fun p : ℤ × ℤ =>
+    ∑ᶠ x : ℤ, tetCoeff (1 - p.2) (1 + p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (k - 1 - p.1 - x)).Finite := by
+  have h0 : ∀ a b y c : ℤ, ¬ Even y → tetCoeff (a + 1) b c * tetCoeff (b + -1) a (y - b + a - c) = 0 := fun a b y c hy => by
+    rw [tetCoeff_eq, tetCoeff_eq]
+    split_ifs with h1 h2
+    · refine absurd ?_ hy
+      obtain ⟨r, hr⟩ := h1
+      obtain ⟨s, hs⟩ := h2
+      exact ⟨r + s - a * b, by linear_combination hr + hs⟩
+    all_goals simp
+  have hf : ∀ y : ℤ, (Function.support fun p : ℤ × ℤ =>
+      ∑ᶠ x : ℤ, tetCoeff (p.1 + 1) p.2 x * tetCoeff (p.2 + -1) p.1 (y - p.2 + p.1 - x)).Finite := fun y => by
+    by_cases hy : Even y
+    · obtain ⟨j, rfl⟩ := hy
+      rw [← two_mul]
+      exact (tt_fin 1 (-1) j).subset fun p hp => by rwa [Function.mem_support, term_shift] at hp
+    · convert Set.finite_empty (α := ℤ × ℤ)
+      exact Function.support_eq_empty_iff.2 (funext fun p => finsum_eq_zero_of_forall_eq_zero fun c => h0 _ _ _ _ hy)
+  have hi : Function.Injective fun p : ℤ × ℤ => ((-p.2, 1 + p.1 - p.2) : ℤ × ℤ) := fun p r h => by
+    simp only [Prod.mk.injEq] at h
+    ext <;> omega
+  refine ((hf k).preimage hi.injOn).subset fun p hp => ?_
+  rw [Set.mem_preimage, Function.mem_support]
+  rw [Function.mem_support] at hp
+  convert hp using 5 <;> ring
+
+open QOU.QBeta.StokesIndexCount41 in
+/-- **The number three from the index of the figure-eight knot**, every item of `prop:figure-eight-constant-from-index`. The
+pairs `p = (e, c)` are the indices of the two sums of (c), and the sum over `x` is the coefficient of a product of two series.
+In (d) `mul` is the product of `2 × 2` matrices, written as four entries. -/
+theorem figure_eight_constant_from_index :
+    (∀ m e m' e' k : ℤ, (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite) ∧
+    (∀ k : ℤ, (Function.support fun p : ℤ × ℤ =>
+        ∑ᶠ x : ℤ, tetCoeff (-p.2) (p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (k - x)).Finite ∧
+      (Function.support fun p : ℤ × ℤ =>
+        ∑ᶠ x : ℤ, tetCoeff (1 - p.2) (1 + p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (k - 1 - p.1 - x)).Finite) ∧
+    (∀ e c a : ℤ, (tetCoeff (-c) (e - c) a * tetCoeff (e - c) (-c) (-a) ≠ 0 → e = 0 ∧ c = 0 ∧ a = 0) ∧
+      (tetCoeff (1 - c) (1 + e - c) a * tetCoeff (e - c) (-c) (-1 - e - a) ≠ 0 → e = -2 ∧ c = 0 ∧ a = 1)) ∧
+    (tetCoeff 0 0 0 * tetCoeff 0 0 0 = 1 ∧ tetCoeff 1 (-1) 1 * tetCoeff (-2) 0 0 = -1) ∧
+    ((∑ᶠ p : ℤ × ℤ, ∑ᶠ x : ℤ, tetCoeff (-p.2) (p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (0 - x)) = 1 ∧
+      (∑ᶠ p : ℤ × ℤ, ∑ᶠ x : ℤ, tetCoeff (1 - p.2) (1 + p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (0 - 1 - p.1 - x)) = -1 ∧
+      (2 * 1 - -1 : ℤ) = 3) ∧
+    ∀ {R : Type*} [CommRing R] (x q : R), IsUnit x → IsUnit q → IsUnit (1 - q * x ^ 2) → ∀ N : M2 R,
+      let v := Ring.inverse (1 - q * x ^ 2)
+      let S := M2.mul (M2.mul ⟨-1, 0, -(Ring.inverse x) * (1 - q * x ^ 2 - q * x ^ 3) * v, q * x * v⟩ N)
+        ⟨-1, -(1 + x - q * x ^ 3) * v, 0, -x * v⟩
+      S.a = N.a ∧ S.b = ((1 + x - q * x ^ 3) * N.a + x * N.b) * v := by
+  have h1 : ∀ e c a : ℤ, tetCoeff (-c) (e - c) a * tetCoeff (e - c) (-c) (-a) ≠ 0 → e = 0 ∧ c = 0 ∧ a = 0 := fun e c a h =>
+    fourone_N11_support_proved e c a (by simpa [term41] using h)
+  have h2 : ∀ e c a : ℤ, tetCoeff (1 - c) (1 + e - c) a * tetCoeff (e - c) (-c) (-1 - e - a) ≠ 0 → e = -2 ∧ c = 0 ∧ a = 1 :=
+    fun e c a h => fourone_N12_support_proved e c a (by simpa [term41] using h)
+  have v1 : tetCoeff 0 0 0 * tetCoeff 0 0 0 = 1 := by simpa [term41] using fourone_i00
+  have v2 : tetCoeff 1 (-1) 1 * tetCoeff (-2) 0 0 = -1 := by simpa [term41] using fourone_i1 triality_holds
+  refine ⟨finite_support_mul, fun k => ⟨?_, finite_support_shift k⟩, fun e c a => ⟨h1 e c a, h2 e c a⟩, ⟨v1, v2⟩, ⟨?_, ?_, by norm_num⟩,
+    fun x q _ _ _ N => ⟨stokes11_eq_index x q N, stokes12_eq x q N⟩⟩
+  · have hi : Function.Injective fun p : ℤ × ℤ => ((-p.2, p.1 - p.2) : ℤ × ℤ) := fun p r h => by
+      simp only [Prod.mk.injEq] at h
+      ext <;> omega
+    exact (finite_support_pairs k).preimage hi.injOn
+  · rw [finsum_eq_single _ ((0, 0) : ℤ × ℤ), finsum_eq_single _ (0 : ℤ)]
+    · simpa using v1
+    · intro x hx
+      by_contra h
+      exact hx (h1 0 0 x (by simpa using h)).2.2
+    · intro p hp
+      refine finsum_eq_zero_of_forall_eq_zero fun x => ?_
+      by_contra h
+      have := h1 p.1 p.2 x (by simpa using h)
+      exact hp (Prod.ext this.1 this.2.1)
+  · rw [finsum_eq_single _ ((-2, 0) : ℤ × ℤ), finsum_eq_single _ (1 : ℤ)]
+    · simpa using v2
+    · intro x hx
+      by_contra h
+      exact hx (h2 (-2) 0 x (by simpa using h)).2.2
+    · intro p hp
+      refine finsum_eq_zero_of_forall_eq_zero fun x => ?_
+      by_contra h
+      have := h2 p.1 p.2 x (by simpa using h)
+      exact hp (Prod.ext this.1 this.2.1)
 
 end QOU.QBeta.FourOneIndex

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "audibility_and_depth_exact_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "symbolic or exact rational q; never reads q0",
  "A_det_trace_form": "-(-q + z)**5*(q*z + 1)**5*(-q**3 + q**2*z + z)*(q**3*z + q*z + 1)/q**8",

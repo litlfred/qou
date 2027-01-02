@@ -124,7 +124,7 @@ theorem eq_zero_of_isAlgebraic_zpow_mul_zpow {p u : ℂ} (h : AlgebraicIndepende
     simp only [Algebra.smul_def] at hf
     rw [hf, mul_zero]
   have hP0 : P = 0 := algebraicIndependent_iff.mp h P hP
-  have hcoeff : MvPolynomial.coeff (s 0) P = f.coeff 0 := by
+  have hcoeff : P.coeff (s 0) = f.coeff 0 := by
     simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single 0]
     · simp

@@ -17,7 +17,7 @@ missing proof.  Downstream conditional results take
 `[ClassicalLimitStpart]` as a hypothesis and remain
 `theorem`/`proposition`.
 
-LaTeX label: `conj:classical-limit-stpart`
+LaTeX label: `prop:classical-limit-stpart`
 
 ## References
 
@@ -88,7 +88,7 @@ theorem classical_limit_eq_stpart [inst : ClassicalLimitStpart]
     contain.
 
     Callers name it: `letI := canonical`. -/
--- Ref: [leitner2026] conj:classical-limit-stpart §"Skeleton"
+-- Ref: [leitner2026] prop:classical-limit-stpart §"Skeleton"
 def canonical : ClassicalLimitStpart where
   cl_value := fun _ => 0
   st_part := fun _ => 0
@@ -116,7 +116,7 @@ variable {K : Type*} [SurrealBase K]
 def HasStpartClassicalLimit (K : Type*) [SurrealBase K] (p : ℝ[X]) (c : ℝ) : Prop :=
   standardPart (polySubstrateEval (K := K) p) = c
 
-/-- **`conj:classical-limit-stpart` on `ℝ[q]`, typed.** Every real polynomial
+/-- **`prop:classical-limit-stpart` on `ℝ[q]`, typed.** Every real polynomial
     quantity has its classical value `p.eval 1` as the standard part of its
     value at `q = 1 + ε`. -/
 def ClassicalLimitStpartStatement (K : Type*) [SurrealBase K] : Prop :=

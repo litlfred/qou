@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.TLHeckeHalfTwist
+import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import HeckeTemperleyLieb.TemperleyLiebSpinChainTwo
 import HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate
 import Mathlib.Tactic.LinearCombination
@@ -17,7 +18,7 @@ crossings `q − e_i` (`TLHeckeHalfTwist`), so no square root of `q` is needed e
 
 ## Statement
 
-The spin chain `ρ = spinRep` represents `TL_{n+1}(δ)`, `δ = q + q'`, on functions on
+The spin chain `ρ = spinRepQ` (`TLSpinChainMarkovTrace`) represents `TL_{n+1}(δ)`, `δ = q + q'`, on functions on
 configurations `τ : Fin (n+1) → Fin 2`. Its generator `e_i` acts on sites `i, i+1` as the
 rank-one operator `[[q, −1], [−1, q']]` on `|01⟩, |10⟩`, so a crossing `Ř_i = q − e_i` is
 `[[0,1],[1,q−q']]` there, the `Ř` of the three-strand file, and every braid word acts as some
@@ -43,8 +44,8 @@ rank-one operator `[[q, −1], [−1, q']]` on `|01⟩, |10⟩`, so a crossing `
   the number of `1` sites and the weight.
 * `secTr_Jop_eq`: `J` maps sector `k` to `n + 1 − k`, and site by site
   `g(1 − s) = g(s) q'² (q⁴)^s`.
-* `dtr_mul_comm`: the diagonal sum `Σ_τ F_{ττ}` is cyclic, proved by expanding in the
-  standard basis (no matrices), which removes `ρ(Δ)`.
+* `dtr_mul_comm`: the diagonal sum `Σ_τ F_{ττ}` is the trace, so it is cyclic, which removes
+  `ρ(Δ)`.
 
 No value of `q₀` and no measured input enters. Reading a flavour's mass as its
 conjugate-sector mass is `def:sector-labelled-mass`.
@@ -56,153 +57,19 @@ namespace QOU.StandardModel.ConjugateSectorMassAllN
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.MathlibExt.TemperleyLiebSpinChainTwo
+open QOU.HeckeTemperleyLieb
+open TLSpinChainMarkov (aq Eq_apply spinRepQ spinRepQ_e g wt wt_put_eq g_zero_mul_g_one g_one_mul_g_zero
+  trace_eq_sum)
 
 variable {K : Type*} [CommRing K] {n : ℕ}
-
-/-! ## The spin chain over a commutative ring -/
-
-/-- The `q`-singlet coefficient: `a(0,1) = 1`, `a(1,0) = −q'`, `a(x,x) = 0`. -/
-def aq (qi : K) (x y : Fin 2) : K :=
-  if x = 0 ∧ y = 1 then 1 else if x = 1 ∧ y = 0 then -qi else 0
-
-/-- The generator `e_i` of the spin chain. -/
-def Er (q qi : K) (i : Fin n) : Module.End K (Spin n → K) where
-  toFun v τ := aq qi (τ i.castSucc) (τ i.succ) * (q * v (put τ i 0 1) - v (put τ i 1 0))
-  map_add' v w := by funext τ; simp only [Pi.add_apply]; ring
-  map_smul' c v := by funext τ; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
-
-theorem Er_apply (q qi : K) (i : Fin n) (v : Spin n → K) (τ : Spin n) :
-    Er q qi i v τ = aq qi (τ i.castSucc) (τ i.succ) * (q * v (put τ i 0 1) - v (put τ i 1 0)) :=
-  rfl
-
-theorem Er_sq (q qi : K) (i : Fin n) :
-    Er q qi i * Er q qi i = algebraMap K (Module.End K (Spin n → K)) (q + qi) * Er q qi i := by
-  apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Er_apply, put_castSucc, put_succ, put_put,
-    Module.algebraMap_end_apply, Pi.smul_apply, smul_eq_mul]
-  simp only [aq]
-  norm_num
-  ring_nf
-
-theorem Er_adj_up {q qi : K} (hq : q * qi = 1) {i j : Fin n} (hij : i.val + 1 = j.val) :
-    Er q qi i * Er q qi j * Er q qi i = Er q qi i := by
-  apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Er_apply]
-  rw [put_i_eq hij τ 0 1, put_i_eq hij τ 1 0]
-  simp only [put_i_put3 hij, put_j_put3 hij, put3_a (neq_ab hij) (neq_ac hij),
-    put3_b (neq_bc hij), put3_c, ← succ_eq hij]
-  generalize τ j.succ = z
-  fin_cases z <;> simp only [aq] <;> norm_num
-  all_goals (try split_ifs)
-  all_goals (try ring_nf)
-  all_goals (try grind)
-
-theorem Er_adj_down {q qi : K} (hq : q * qi = 1) {i j : Fin n} (hij : i.val + 1 = j.val) :
-    Er q qi j * Er q qi i * Er q qi j = Er q qi j := by
-  apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Er_apply]
-  rw [put_j_eq hij τ 0 1, put_j_eq hij τ 1 0]
-  simp only [put_i_put3 hij, put_j_put3 hij, put3_a (neq_ab hij) (neq_ac hij),
-    put3_b (neq_bc hij), put3_c, ← succ_eq hij]
-  generalize τ i.castSucc = z
-  fin_cases z <;> simp only [aq] <;> norm_num
-  all_goals (try split_ifs)
-  all_goals (try ring_nf)
-  all_goals (try grind)
-
-theorem Er_comm (q qi : K) {i j : Fin n} (hfar : i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) :
-    Er q qi i * Er q qi j = Er q qi j * Er q qi i := by
-  have hfar' : j.val + 2 ≤ i.val ∨ i.val + 2 ≤ j.val := hfar.symm
-  apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Er_apply, put_jc hfar, put_js hfar, put_jc hfar',
-    put_js hfar', put_comm hfar]
-  ring
-
-/-- **The spin-chain representation** of `TL_{n+1}(δ)`, `δ = q + q'`, `q q' = 1`. -/
-noncomputable def spinRep {q qi : K} (hq : q * qi = 1) {δ : K} (hδ : δ = q + qi) (n : ℕ) :
-    TLFin K δ n →ₐ[K] Module.End K (Spin n → K) :=
-  lift K δ adjFin (fun i => Er q qi i) (fun i => by rw [hδ]; exact Er_sq q qi i)
-    (fun i j h => by
-      rcases adj_cases h with h | h
-      · exact Er_adj_up hq h
-      · exact Er_adj_down hq h)
-    (fun i j h => by
-      by_cases hij : i = j
-      · subst hij; rfl
-      · apply Er_comm
-        have h1 : i.val ≠ j.val := fun h' => hij (Fin.ext h')
-        have h2 : ¬ (i.val + 1 = j.val ∨ j.val + 1 = i.val) := h
-        omega)
-
-@[simp] theorem spinRep_e {q qi : K} (hq : q * qi = 1) {δ : K} (hδ : δ = q + qi) (i : Fin n) :
-    spinRep hq hδ n (e K δ adjFin i) = Er q qi i :=
-  lift_e K δ adjFin _ _ _ _ i
-
-/-! ## The pivotal weight -/
-
-/-- Site weight `g(0) = q`, `g(1) = q'`. -/
-def g (q qi : K) (x : Fin 2) : K := if x = 0 then q else qi
-
-/-- Configuration weight `wt(τ) = ∏ₜ g(τₜ)`. -/
-def wt (q qi : K) (τ : Spin n) : K := ∏ t, g q qi (τ t)
-
-theorem wt_update (q qi : K) (τ : Spin n) (t : Fin (n + 1)) (x : Fin 2) :
-    wt q qi (Function.update τ t x) * g q qi (τ t) = wt q qi τ * g q qi x := by
-  unfold wt
-  have hf : (fun s => g q qi (Function.update τ t x s)) =
-      Function.update (fun s => g q qi (τ s)) t (g q qi x) := by
-    funext s; by_cases h : s = t
-    · subst h; simp
-    · simp [Function.update_of_ne h]
-  rw [hf, Finset.prod_update_of_mem (Finset.mem_univ t), Finset.sdiff_singleton_eq_erase,
-    ← Finset.mul_prod_erase Finset.univ (fun s => g q qi (τ s)) (Finset.mem_univ t)]
-  ring
-
-theorem wt_put (q qi : K) (τ : Spin n) (i : Fin n) (x y : Fin 2) :
-    wt q qi (put τ i x y) * (g q qi (τ i.castSucc) * g q qi (τ i.succ)) =
-      wt q qi τ * (g q qi x * g q qi y) := by
-  have h1 := wt_update q qi (Function.update τ i.castSucc x) i.succ y
-  have h2 := wt_update q qi τ i.castSucc x
-  rw [Function.update_of_ne (castSucc_ne_succ i).symm] at h1
-  unfold put
-  linear_combination g q qi (τ i.castSucc) * h1 + g q qi y * h2
-
-section Unit
-variable {q qi : K} (hq : q * qi = 1)
-include hq
-
-theorem g_mul_g_of_aq {a b : Fin 2} (h : aq qi a b ≠ 0) : g q qi a * g q qi b = 1 := by
-  fin_cases a <;> fin_cases b <;> simp [aq, g] at h ⊢ <;> linear_combination hq
-
-theorem g_zero_mul_g_one : g q qi 0 * g q qi 1 = 1 := by simp [g]; exact hq
-theorem g_one_mul_g_zero : g q qi 1 * g q qi 0 = 1 := by simp [g]; linear_combination hq
-
-theorem wt_put_eq (τ : Spin n) (i : Fin n) (h : aq qi (τ i.castSucc) (τ i.succ) ≠ 0)
-    (x y : Fin 2) (hxy : g q qi x * g q qi y = 1) : wt q qi (put τ i x y) = wt q qi τ := by
-  have := wt_put q qi τ i x y
-  rw [g_mul_g_of_aq hq h, hxy, mul_one, mul_one] at this
-  exact this
-
-end Unit
 
 /-! ## The diagonal sum and its cyclicity -/
 
 /-- The diagonal sum `Σ_τ F_{ττ}`, with `F_{στ} = F(|τ⟩)(σ)`. -/
 def dtr (F : Module.End K (Spin n → K)) : K := ∑ τ, F (Pi.single τ 1) τ
 
-theorem apply_eq_sum (F : Module.End K (Spin n → K)) (v : Spin n → K) (τ : Spin n) :
-    F v τ = ∑ σ, v σ * F (Pi.single σ 1) τ := by
-  conv_lhs => rw [show v = ∑ σ, v σ • (Pi.single σ (1 : K) : Spin n → K) by
-    funext ρ; simp [Finset.sum_apply, Pi.single_apply]]
-  rw [map_sum, Finset.sum_apply]
-  exact Finset.sum_congr rfl fun σ _ => by rw [map_smul, Pi.smul_apply, smul_eq_mul]
-
 theorem dtr_mul_comm (F G : Module.End K (Spin n → K)) : dtr (F * G) = dtr (G * F) := by
-  unfold dtr
-  simp only [Module.End.mul_apply]
-  simp only [apply_eq_sum F (G _), apply_eq_sum G (F _)]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun τ _ => Finset.sum_congr rfl fun σ _ => by ring
+  simp only [dtr, ← trace_eq_sum, LinearMap.trace_mul_comm K F G]
 
 /-! ## The flip `J` -/
 
@@ -249,21 +116,21 @@ theorem Jop_apply (v : Spin n → K) (τ : Spin n) : Jop v τ = v (jflip τ) := 
 theorem Jop_mul_Jop : (Jop : Module.End K (Spin n → K)) * Jop = 1 := by
   apply LinearMap.ext; intro v; funext τ; simp [Module.End.mul_apply, Jop_apply]
 
-theorem aq_flip (qi : K) (a b : Fin 2) : aq qi (1 - b) (1 - a) = aq qi a b := by
+theorem aq_flip (q qi : K) (a b : Fin 2) : aq q qi (1 - b) (1 - a) = aq q qi a b := by
   fin_cases a <;> fin_cases b <;> simp [aq]
 
 /-- **`J e_i J = e_{rev i}`** in the spin chain. -/
 theorem Jop_Er_Jop (q qi : K) (i : Fin n) :
-    Jop * Er q qi i * Jop = Er q qi (Fin.rev i) := by
+    Jop * TLSpinChainMarkov.Eq q qi i * Jop = TLSpinChainMarkov.Eq q qi (Fin.rev i) := by
   apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Jop_apply, Er_apply]
+  simp only [Module.End.mul_apply, Jop_apply, Eq_apply]
   have h0 := jflip_put τ i 0 1
   have h1 := jflip_put τ i 1 0
   simp only [sub_zero, show (1 : Fin 2) - 1 = 0 from rfl] at h0 h1
   rw [h0, h1]
   congr 1
   simp only [jflip, Fin.rev_castSucc, Fin.rev_succ]
-  exact aq_flip qi _ _
+  exact aq_flip q qi _ _
 
 /-! ## Weight sectors -/
 
@@ -286,12 +153,12 @@ theorem cnt_put (τ : Spin n) (i : Fin n) (a b : Fin 2) :
   rw [Function.update_of_ne (castSucc_ne_succ i).symm] at h1
   unfold put; omega
 
-theorem val_add_of_aq (qi : K) {a b : Fin 2} (h : aq qi a b ≠ 0) : (a : ℕ) + (b : ℕ) = 1 := by
+theorem val_add_of_aq (q qi : K) {a b : Fin 2} (h : aq q qi a b ≠ 0) : (a : ℕ) + (b : ℕ) = 1 := by
   fin_cases a <;> fin_cases b <;> simp [aq] at h ⊢
 
-theorem cnt_put_eq (qi : K) (τ : Spin n) (i : Fin n) (h : aq qi (τ i.castSucc) (τ i.succ) ≠ 0)
+theorem cnt_put_eq (q qi : K) (τ : Spin n) (i : Fin n) (h : aq q qi (τ i.castSucc) (τ i.succ) ≠ 0)
     (a b : Fin 2) (hab : (a : ℕ) + (b : ℕ) = 1) : cnt (put τ i a b) = cnt τ := by
-  have := cnt_put τ i a b; rw [val_add_of_aq qi h, hab] at this; omega
+  have := cnt_put τ i a b; rw [val_add_of_aq q qi h, hab] at this; omega
 
 /-- Sector weight: `wt(τ)` on the sector with `k` down sites, `0` elsewhere. -/
 def sw (q qi : K) (k : ℕ) (τ : Spin n) : K := if cnt τ = k then wt q qi τ else 0
@@ -314,22 +181,22 @@ variable {q qi : K} (hq : q * qi = 1)
 include hq
 
 theorem Pop_comm_Er (k : ℕ) (i : Fin n) :
-    Pop q qi k * Er q qi i = Er q qi i * Pop q qi k := by
+    Pop q qi k * TLSpinChainMarkov.Eq q qi i = TLSpinChainMarkov.Eq q qi i * Pop q qi k := by
   apply LinearMap.ext; intro v; funext τ
-  simp only [Module.End.mul_apply, Er_apply, Pop, LinearMap.coe_mk, AddHom.coe_mk]
-  by_cases h : aq qi (τ i.castSucc) (τ i.succ) = 0
+  simp only [Module.End.mul_apply, Eq_apply, Pop, LinearMap.coe_mk, AddHom.coe_mk]
+  by_cases h : aq q qi (τ i.castSucc) (τ i.succ) = 0
   · rw [h]; ring
-  · have c1 := cnt_put_eq qi τ i h 0 1 rfl
-    have c2 := cnt_put_eq qi τ i h 1 0 rfl
+  · have c1 := cnt_put_eq q qi τ i h 0 1 rfl
+    have c2 := cnt_put_eq q qi τ i h 1 0 rfl
     have w1 := wt_put_eq hq τ i h 0 1 (g_zero_mul_g_one hq)
     have w2 := wt_put_eq hq τ i h 1 0 (g_one_mul_g_zero hq)
     simp only [sw, c1, c2, w1, w2]; ring
 
 theorem Pop_comm_rep {δ : K} (hδ : δ = q + qi) (k : ℕ) (x : TLFin K δ n) :
-    Commute (Pop q qi k) (spinRep hq hδ n x) := by
-  have hmem : spinRep hq hδ n x ∈ Subalgebra.centralizer K {Pop q qi k} := by
+    Commute (Pop q qi k) (spinRepQ hq hδ n x) := by
+  have hmem : spinRepQ hq hδ n x ∈ Subalgebra.centralizer K {Pop q qi k} := by
     have hx : x ∈ Algebra.adjoin K (Set.range (e K δ adjFin)) := mem_adjoin_e x
-    have : (Algebra.adjoin K (Set.range (e K δ adjFin))).map (spinRep hq hδ n) ≤
+    have : (Algebra.adjoin K (Set.range (e K δ adjFin))).map (spinRepQ hq hδ n) ≤
         Subalgebra.centralizer K {Pop q qi k} := by
       rw [AlgHom.map_adjoin, Algebra.adjoin_le_iff]
       rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
@@ -337,7 +204,7 @@ theorem Pop_comm_rep {δ : K} (hδ : δ = q + qi) (k : ℕ) (x : TLFin K δ n) :
       intro w hw
       rw [Set.mem_singleton_iff] at hw
       subst hw
-      rw [spinRep_e]
+      rw [spinRepQ_e]
       exact Pop_comm_Er hq k i
     exact this ⟨x, hx, rfl⟩
   rw [Subalgebra.mem_centralizer_iff] at hmem
@@ -430,7 +297,7 @@ theorem hq_of : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
 
 /-- The spin-chain representation at `q`, `q' = q⁻¹`. -/
 noncomputable abbrev rep : TLFin K δ n →ₐ[K] Module.End K (Spin n → K) :=
-  spinRep (hq_of hq hδ) hδ n
+  spinRepQ (hq_of hq hδ) hδ n
 
 theorem rep_Di_D : rep hq hδ (Di δ q n 0 n) * rep hq hδ (D δ q n 0 n) = 1 := by
   rw [← map_mul, Di_mul_D hq hδ, map_one]
@@ -458,9 +325,9 @@ theorem Jop_rep (x : TLFin K δ n) :
   induction hx using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
-    rw [spinRep_e, Jop_Er_Jop, ← spinRep_e (hq_of hq hδ) hδ (Fin.rev i),
+    rw [spinRepQ_e, Jop_Er_Jop, ← spinRepQ_e (hq_of hq hδ) hδ (Fin.rev i),
       ← D_e_Di hq hδ i, map_mul, map_mul]
-    simp only [rep, spinRep_e]
+    simp only [rep, spinRepQ_e]
   | algebraMap r =>
     rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc,
       mul_smul_comm, smul_mul_assoc, mul_one, mul_one, Jop_mul_Jop, rep_D_Di]

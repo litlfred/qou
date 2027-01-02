@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_ilp_partition_probe.py",
  "n_states": 1944,
  "n_feasible_q0": 40,
  "n_feasible_germ": 40,

@@ -262,7 +262,7 @@ theorem latticeBox_orthogonality_cut [Archimedean K] (hU : ∀ x : K, 0 < x → 
   calc |W - (t : K) * (Ct - Cb) + (t : K) * Ct - (t : K) * Cb|
       ≤ |W - (t : K) * (Ct - Cb)| + |(t : K) * Ct| + |(t : K) * Cb| := by
         refine (abs_sub _ _).trans ?_
-        exact add_le_add_right (abs_add_le _ _) _
+        exact add_le_add (abs_add_le _ _) le_rfl
     _ ≤ η + η + η := by linarith
     _ = ε := by rw [hη]; linear_combination ε * e3
 

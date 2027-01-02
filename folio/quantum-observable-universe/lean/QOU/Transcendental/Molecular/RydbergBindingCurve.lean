@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import QOU.Core.RydbergBindingShape
 
+
 /-!
 # The Rydberg binding curve `E*(a) = −(1 + a) e^(−a)` on the real line
 
@@ -63,13 +64,13 @@ theorem rydberg_shape :
       ((hasDerivAt_id' a).const_add 1).neg
     have h := h1.mul (hexp a)
     convert h using 1
-    simp only [rydbergSlope]
-    ring
+    · funext x; simp only [rydberg, Pi.mul_apply] <;> ring
+    · simp only [rydbergSlope]; ring
   have hd2 : ∀ a : ℝ, HasDerivAt rydbergSlope (rydbergCurv a) a := fun a => by
     have h := (hasDerivAt_id a).mul (hexp a)
     convert h using 1
-    simp only [rydbergCurv, id]
-    ring
+    · funext x; simp only [rydbergSlope, Pi.mul_apply, id_eq] <;> ring
+    · simp only [rydbergCurv, id_eq]; ring
   have hz : rydberg 0 = -1 := by simp [rydberg]
   have hle : ∀ a : ℝ, -1 ≤ rydberg a := fun a => by
     have hpos : 0 < exp (-a) := exp_pos _

@@ -46,31 +46,16 @@ recorded honestly:
    This is the genuine "GGM/AJ operator annihilates the 4₁ tower as an element of
    the quantum torus", sorry-free.
 
-## What the capstone `strong_aj_figure_eight_of_transfer` still needs
+## Relation to `strong_aj_figure_eight_of_transfer`
 
-The `TransferLemmas.aj_mem` field is `Aop ∈ I` for an **abstract** left ideal
-`I : Ideal (QuantumTorus A)`.  This file proves the **function-model** annihilation
-`act3 ajHomElement J41 = 0` — the concrete content of "`ajHomElement` lies in the
-annihilator ideal".  The remaining bridge to `Aop ∈ I` needs the ideal `I` to be
-*defined* as the genuine left-annihilator submodule and `act` to be a genuine
-torus **module action** (a ring homomorphism `QuantumTorus (ℤ→K) → AddMonoid.End
-(ℤ→K)`).  Per `QuantumTorusAJ`, that full `torusEval`-into-`AddMonoid.End` map is
-elaboration-intractable in Mathlib 4.24 (`act2`/`act3` are the tractable
-order-bounded readouts, faithful only on low-order elements, not closed under the
-ring product).  So the capstone still needs, to *use* this result:
-
-* an executable definition of `I` as `{ P | act P J41 = 0 }` for a total action
-  `act` (or the `AddMonoid.End` ring-hom), and
-* the membership bridge `act3 ajHomElement J41 = 0 → ajHomElement ∈ I`.
-
-Both are module-structure work orthogonal to this file's annihilation, which is
-the concrete numerical fact those hypotheses quantify over.  This file does **not**
-provide a `TransferLemmas` instance (the honest "primary open" state per the
-anti-laundering rule).
+`TransferLemmas.aj_mem` is `Aop ∈ I` for a left ideal `I`. `StrongAJFigureEightTransfer.lean` proves it
+for the annihilator ideal of the coloured Jones function on `ℤ`, with the total action
+`NguyenTranTorus.act` (`recOp_mem`), and there the operator is `(h L - σ(h)) α'`. This file is the same
+fact for the tower on `ℕ` over a field.
 
 ## Base ring (§7c)
 
-`{K : Type*} [Field K]` throughout (the tower needs `q⁻¹`); no `ℝ`, no ordering,
+`{K : Type*} [CommRing K]` throughout (at any unit `q : K`); no `ℝ`, no ordering,
 no archimedean construct.  The colour index bridges ℤ (torus degree) ↔ ℕ (tower)
 by `Int.toNat` at nonnegative colours.
 
@@ -88,7 +73,7 @@ open QOU.Machinery.QuantumTorusAJ
 open QOU.BraidKnot.AJFigureEight
 open QOU.BraidKnot.HabiroNewtonLadder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### Colour bridge ℤ ↔ ℕ: tower and coefficient functions on the torus degree -/
 
@@ -132,12 +117,12 @@ theorem act3_homElement (c0 c1 c2 c3 J : ℤ → K) (N : ℤ) :
 /-- **The corpus annihilation as a flat 3-term identity** (unfolding the summed
     `figureEightOperator_annihilates`): at every colour `n`,
     `feCoeff 0·J(n) + feCoeff 1·J(n+1) + feCoeff 2·J(n+2) = feRhs(q,q^n)`. -/
-theorem annih {q : K} (hq : q ≠ 0) (n : ℕ) :
+theorem annih {q : K} (hq : IsUnit q) (n : ℕ) :
     feCoeff 0 q (q ^ n) * coloredJones41 q n
       + feCoeff 1 q (q ^ n) * coloredJones41 q (n + 1)
       + feCoeff 2 q (q ^ n) * coloredJones41 q (n + 2)
       = feRhs q (q ^ n) := by
-  have h := figureEightOperator_annihilates (A := K) hq.isUnit n
+  have h := figureEightOperator_annihilates (A := K) hq n
   simpa [Annihilates, figureEightOperator, Finset.sum_range_succ,
     Finset.sum_range_zero] using h
 
@@ -148,7 +133,7 @@ theorem annih {q : K} (hq : q ≠ 0) (n : ℕ) :
     operator — its value at colour `M` is `feRhs(q,q^M)`, **not** `0`.  So this
     `ggmElement` is co-resident with the C1 kernel in `QuantumTorus (ℤ→K)`, but it
     is *not* in the strict annihilator ideal; the homogenisation below is. -/
-theorem act2_ggmElement_inhom {q : K} (hq : q ≠ 0) (M : ℕ) :
+theorem act2_ggmElement_inhom {q : K} (hq : IsUnit q) (M : ℕ) :
     act2 (ggmElement (aFn q 0) (aFn q 1) (aFn q 2)) (J41 q) (M : ℤ)
       = feRhs q (q ^ M) := by
   have hM0 : ((M : ℤ)).toNat = M := by omega
@@ -182,7 +167,7 @@ noncomputable def ajHomElement (q : K) : QuantumTorus (ℤ → K) :=
     Proof: `act3 Â_hom J = b(N+1)·(P_FE·J)(N) − b(N)·(P_FE·J)(N+1)` and each
     `(P_FE·J)` is the corpus `feRhs` (`annih`), so the two `feRhs` products
     cancel.  This is `Â_hom ∈ { P | P·J = 0 }` at the function-model level. -/
-theorem ajHomElement_annihilates {q : K} (hq : q ≠ 0) (M : ℕ) :
+theorem ajHomElement_annihilates {q : K} (hq : IsUnit q) (M : ℕ) :
     act3 (ajHomElement q) (J41 q) (M : ℤ) = 0 := by
   have hM0 : ((M : ℤ)).toNat = M := by omega
   have hM1 : ((M : ℤ) + 1).toNat = M + 1 := by omega

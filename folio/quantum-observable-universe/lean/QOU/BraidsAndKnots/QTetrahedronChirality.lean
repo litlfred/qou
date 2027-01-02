@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.QTetrahedron
+import MathlibExt.QStepBasic
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
@@ -133,21 +134,10 @@ section Bar
 
 variable {K : Type*} [CommRing K]
 
-/-- The quantum integer `[n] = Σ_{k<n} q^(n−1−2k)`, for `q` a unit. -/
-def qint (q : Kˣ) (n : ℕ) : K :=
-  ∑ k ∈ Finset.range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : Kˣ) : K)
-
 /-- **`[n]` is bar-invariant.** -/
-theorem qint_inv (q : Kˣ) (n : ℕ) : qint q⁻¹ n = qint q n := by
-  unfold qint
-  rw [← Finset.sum_range_reflect]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hk' : k < n := Finset.mem_range.mp hk
-  rw [inv_zpow', Nat.cast_sub (by omega)]
-  congr 2
-  rw [Nat.cast_sub (by omega)]
-  push_cast
-  ring
+theorem qint_inv (q : Kˣ) (n : ℕ) :
+    QStep.qIntSym (↑q⁻¹ : K) (↑q⁻¹⁻¹ : K) n = QStep.qIntSym (q : K) (↑q⁻¹ : K) n := by
+  rw [inv_inv, QStep.qIntSym_swap]
 
 /-- **The twist is inverted by the bar involution.** -/
 theorem twist_inv_mul (q : Kˣ) (a : ℕ) :

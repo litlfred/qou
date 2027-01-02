@@ -153,4 +153,4 @@ for d in "${DESTS[@]}"; do
 done
 if [ $# -eq 0 ]; then mkdir -p "$ROOT/.lake"; echo "$C" > "$MARK"; fi
 echo "verify with:  source scripts/lean-direct-env.sh && \\"
-echo "  lean -DautoImplicit=false -s 65536 folio/quantum-observable-universe/mass-theory/reeb-bundle.lean"
+echo "  lean -DautoImplicit=false -s 65536 folio/meqou-standard-model/mass-theory/reeb-bundle.lean"

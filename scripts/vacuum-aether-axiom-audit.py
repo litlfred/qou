@@ -74,6 +74,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts" / "lib") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import paper_folder_of, paper_roots  # noqa: E402
+
 FOLIO_QOU = ROOT / "folio" / "quantum-observable-universe"
 LEAN_ROOT = FOLIO_QOU / "lean"
 QOU_LEAN_DIR = LEAN_ROOT / "QOU"
@@ -95,6 +99,7 @@ IMPORT_LINE = re.compile(r"^import\s+\S+[^\n]*$", re.M)
 NAMESPACE_OR_OPEN_LINE = re.compile(r"^\s*(?:namespace|end|open)\b[^\n]*$", re.M)
 
 # Lean stratum detectors (aligned with scripts/pre-transcription-audit.py for T3/T4/T2)
+RX_LEAN_MATRIX = re.compile(r"\bMatrix\b|!!\[")
 RX_LEAN_T4 = re.compile(
     r"\bMatrix\b|!!\[|\[\s*(?:Field|DivisionRing|LinearOrderedField|IsROrC|RCLike)\b|\bfield_simp\b"
 )
@@ -141,8 +146,19 @@ RX_LEAN_V2_CHIRAL = re.compile(
 RX_LEAN_FIELD_DEBT = re.compile(
     r"\[\s*(?:Field|DivisionRing|LinearOrderedField|IsROrC|RCLike)\b"
 )
+NON_OA_GENERATED_RE = re.compile(r"<!-- BEGIN:NON-OA-.*?<!-- END:NON-OA-[^>]*-->", re.S)
+RX_MD_NEGATED_OVER_FIELD = re.compile(
+    r"\b(?:not\s+only|rather\s+than|instead\s+of|without(?:\s+working)?)\s+over\s+a\s+field\b",
+    re.I,
+)
+RX_MD_PHYSICAL_FIELD = re.compile(
+    r"\b(?:magnetic|electric|electromagnetic|gravitational|gauge|higgs|scalar|vector|spinor|tensor"
+    r"|quantum|classical|background|external|mean|effective|chiral|matter|velocity|pressure|flow|force)\s+field\b",
+    re.I,
+)
 RX_MD_FIELD_DEBT = re.compile(
     r"\b(?:of|over|in)\s+a\s+(?:ground\s+|base\s+|commutative\s+|ordered\s+|characteristic-zero\s+)?field\b"
+    r"(?!\s+(?:theor|on\b|at\b|config|equat|operat|strength|line|variabl))"
     r"|\blet\s+\$[A-Za-z_0-9\\]+\$\s+be\s+a\s+(?:ground\s+|base\s+|commutative\s+|ordered\s+)?field\b",
     re.I,
 )
@@ -169,20 +185,23 @@ RX_CHIRAL_ASYMMETRIC = re.compile(
 # Debt 4: Genuine post-tau invariants (files lacking ALL of these while in T3/T4 are gratuitous_post_tau_fibre)
 RX_GENUINE_POST_TAU = re.compile(
     r"\bfinrank\b|\bModule\.rank\b|\bModule\.Free\b|\bModule\.Finite\b"
-    r"|\bLinearMap\.trace\b|\bTensorProduct\.comm\b|\bTensorProduct\.braiding\b"
+    r"|\bLinearMap\.trace\b|\bLinearMap\.det\b|\bTensorProduct\.comm\b|\bTensorProduct\.braiding\b"
     r"|\bExteriorAlgebra\b|→ₐ\[|≃ₐ\[|\bAlgHom\b|\bAlgEquiv\b"
     r"|\bfibreFunctor\b|\bModuleCat\b"
+    r"|\bCoalgebra\b|\bComodule\b|\bBialgebra\b|\bHopfAlgebra\b"
+    r"|\bAlternatingMap\b|→⋀\^|\bMultilinearMap\b|\bBilinForm\b|\bSesquilinearForm\b|\bQuadraticForm\b"
+    r"|\bLieAlgebra\b|\bLieModule\b|\bDerivation\b"
 )
 
 # Monograph .md stratum & debt patterns
 RX_MD_T3_T4 = re.compile(
     r"\bR\text\{-Mod\}|\\mathsf\{Mod\}|\bfibre\s+functor\b|\btranscription\s+functor\b"
-    r"|#def:transcription-functor|\bmatrices\b|\bmatrix\b|\\mathrm\{Mat\}|\\mathrm\{GL\}_|\\mathrm\{SL\}_"
+    r"|#(?:meqou-[a-z-]+:)?def:transcription-functor|\bmatrices\b|\bmatrix\b|\\mathrm\{Mat\}|\\mathrm\{GL\}_|\\mathrm\{SL\}_"
     r"|\bfree\s+\$R\$-module\b|\bexterior\s+algebra\b|\\Lambda\^\{",
     re.I,
 )
 RX_MD_QOU = re.compile(
-    r"\bquantum\s+observable\s+universe\b|#def:quantum-observable-universe|#def:c-quantum-observable-universe",
+    r"\bquantum\s+observable\s+universe\b|#(?:meqou-[a-z-]+:)?def:quantum-observable-universe|#(?:meqou-[a-z-]+:)?def:c-quantum-observable-universe",
     re.I,
 )
 RX_MD_QOU_SPECIFIC = re.compile(
@@ -191,12 +210,12 @@ RX_MD_QOU_SPECIFIC = re.compile(
     re.I,
 )
 RX_MD_QU = re.compile(
-    r"\bquantum\s+universe\b|#def:quantum-universe|#def:c-quantum-universe"
+    r"\bquantum\s+universe\b|#(?:meqou-[a-z-]+:)?def:quantum-universe|#(?:meqou-[a-z-]+:)?def:c-quantum-universe"
     r"|\bFrobenius[–-]Hopf\b|\\Omega\^1|\buniversal\s+first-order\s+differential\b|\bframe\s+coaction\b",
     re.I,
 )
 RX_MD_V2 = re.compile(
-    r"#def:aether-parameter|\baether\s+parameter\b|\baether\s+algebra\b|q\^\{-1\}|\\hbar_q"
+    r"#(?:meqou-[a-z-]+:)?def:aether-parameter|\baether\s+parameter\b|\baether\s+algebra\b|q\^\{-1\}|\\hbar_q"
     r"|\bHecke\b|H_n\(q\)|\\mathcal\{O\}_q",
     re.I,
 )
@@ -299,6 +318,7 @@ def classify_lean_module(rel: str, raw: str, importer_count: int = 0) -> dict[st
     no_comments = strip_lean_comments(raw)
     code = NAMESPACE_OR_OPEN_LINE.sub("", IMPORT_LINE.sub("", no_comments))
 
+    matrix_hits = RX_LEAN_MATRIX.findall(code)
     t4_hits = RX_LEAN_T4.findall(code)
     t3_hits = RX_LEAN_T3.findall(code)
     t2_hits = RX_LEAN_T2_RING.findall(code)
@@ -340,8 +360,9 @@ def classify_lean_module(rel: str, raw: str, importer_count: int = 0) -> dict[st
     if has_qou_carrier and not has_qou_api:
         debts["overbundled_qou_axiom"] = 1
 
-    if stratum == "T3_T4" and not RX_GENUINE_POST_TAU.search(code):
-        debts["gratuitous_post_tau_fibre"] = len(t4_hits) + len(t3_hits)
+    fibre_hits = len(matrix_hits) + len(t3_hits)
+    if stratum == "T3_T4" and fibre_hits > 0 and not RX_GENUINE_POST_TAU.search(code):
+        debts["gratuitous_post_tau_fibre"] = fibre_hits
 
     return {
         "surface": "lean",
@@ -353,8 +374,35 @@ def classify_lean_module(rel: str, raw: str, importer_count: int = 0) -> dict[st
     }
 
 
+STATEMENT_MD_KINDS = {
+    "definition",
+    "theorem",
+    "lemma",
+    "proposition",
+    "corollary",
+    "conjecture",
+    "algorithm",
+    "identification",
+}
+
+
+def _scrub_md_for_field_debt(raw: str) -> str:
+    s = NON_OA_GENERATED_RE.sub(" ", raw)
+    s = RX_MD_NEGATED_OVER_FIELD.sub(" ", s)
+    s = RX_MD_PHYSICAL_FIELD.sub(" ", s)
+    return s
+
+
 def classify_md_block(rel: str, raw: str, ts_raw: str) -> dict[str, Any]:
-    if RX_MD_T3_T4.search(raw) or RX_MD_FIELD_DEBT.search(raw):
+    scrubbed_field = _scrub_md_for_field_debt(raw)
+    builder_m = re.search(
+        r"\b(definition|theorem|lemma|proposition|corollary|conjecture|remark|example|prose"
+        r"|introduction|table|generatedFigure|simulator|diagram|algorithm|identification)\s*\(",
+        ts_raw,
+    )
+    kind = builder_m.group(1) if builder_m else "unknown"
+
+    if RX_MD_T3_T4.search(raw) or RX_MD_FIELD_DEBT.search(scrubbed_field):
         stratum = "T3_T4"
     elif RX_MD_QOU.search(raw) or RX_MD_QOU_SPECIFIC.search(raw):
         stratum = "A2"
@@ -368,17 +416,19 @@ def classify_md_block(rel: str, raw: str, ts_raw: str) -> dict[str, Any]:
         stratum = "V0"
 
     debts: dict[str, Any] = {}
-    field_matches = RX_MD_FIELD_DEBT.findall(raw)
+    field_matches = RX_MD_FIELD_DEBT.findall(scrubbed_field)
     if field_matches:
         debts["field_on_ring_algebra"] = [m.strip() for m in field_matches]
 
     stem = Path(rel).stem
     is_qou_defining_block = "quantum-observable-universe" in stem
-    if not is_qou_defining_block and RX_MD_QOU.search(raw) and not RX_MD_QOU_SPECIFIC.search(raw):
+    if (
+        kind in STATEMENT_MD_KINDS
+        and not is_qou_defining_block
+        and RX_MD_QOU.search(raw)
+        and not RX_MD_QOU_SPECIFIC.search(raw)
+    ):
         debts["overbundled_qou_axiom"] = 1
-
-    builder_m = re.search(r"\b(definition|theorem|lemma|proposition|corollary|conjecture|remark|example|prose)\s*\(", ts_raw)
-    kind = builder_m.group(1) if builder_m else "unknown"
 
     return {
         "surface": "monograph_md",
@@ -404,8 +454,10 @@ def scan_corpus() -> dict[str, Any]:
             lean_items.append(classify_lean_module(rel, raw, importers.get(rel, 0)))
 
     md_items: list[dict[str, Any]] = []
-    if FOLIO_QOU.exists():
-        for md_path in sorted(FOLIO_QOU.rglob("*.md")):
+    for paper_dir in paper_roots(ROOT):
+        if not paper_dir.exists():
+            continue
+        for md_path in sorted(paper_dir.rglob("*.md")):
             if "lean" in md_path.parts or "rendered" in md_path.parts:
                 continue
             if md_path.name == "README.md" or md_path.name.endswith("-proof.md"):
@@ -605,6 +657,47 @@ def reviewed_fields(base_ring: dict[str, dict[str, Any]]) -> dict[str, int]:
     }
 
 
+LEGACY_CROSS_CHAPTER_MD: dict[str, str] = {
+    "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-hodge-continuum-maxwell-limit.md": (
+        "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.md"
+    ),
+}
+LEGACY_CROSS_CHAPTER_MD_REV: dict[str, str] = {v: k for k, v in LEGACY_CROSS_CHAPTER_MD.items()}
+
+
+def _legacy_md_key(path: str) -> str | None:
+    if path in LEGACY_CROSS_CHAPTER_MD:
+        return LEGACY_CROSS_CHAPTER_MD[path]
+    m = re.match(r"^folio/meqou-[^/]+/(.+)$", path)
+    if m:
+        return f"folio/quantum-observable-universe/{m.group(1)}"
+    return None
+
+
+def _lookup_base_debts(path: str, base_files: dict[str, dict[str, int]]) -> dict[str, int]:
+    if path in base_files:
+        return base_files[path]
+    leg = _legacy_md_key(path)
+    if leg and leg in base_files:
+        return base_files[leg]
+    return {}
+
+
+def _lookup_cur_debts(path: str, cur_files: dict[str, dict[str, int]]) -> tuple[str, dict[str, int], bool]:
+    """Return (target_key, current_debts, moved_same_chapter) for a baseline key."""
+    if path in cur_files:
+        return path, cur_files[path], False
+    if path in LEGACY_CROSS_CHAPTER_MD_REV:
+        moved = LEGACY_CROSS_CHAPTER_MD_REV[path]
+        return path, cur_files.get(moved, {}), False
+    m = re.match(r"^folio/quantum-observable-universe/(.+)$", path)
+    if m:
+        resolved = paper_folder_of(ROOT, m.group(1))
+        if resolved and resolved in cur_files:
+            return resolved, cur_files[resolved], True
+    return path, {}, False
+
+
 def compare(
     cur_files: dict[str, dict[str, int]],
     base_files: dict[str, dict[str, int]],
@@ -616,8 +709,9 @@ def compare(
     grew: list[str] = []
     stale: list[str] = []
     for path, c_debts in sorted(cur_files.items()):
+        b_debts = _lookup_base_debts(path, base_files)
         for d_cls, c_val in c_debts.items():
-            b_val = base_files.get(path, {}).get(d_cls, 0)
+            b_val = b_debts.get(d_cls, 0)
             e_val = exceptions.get(path, {}).get(d_cls, 0)
             if d_cls == "field_on_ring_algebra" and c_val <= (fields or {}).get(path, 0):
                 continue
@@ -626,10 +720,16 @@ def compare(
                 extra = f", {e_val} excepted" if e_val else ""
                 grew.append(f"{word} {path}  {d_cls}: ({b_val} -> {c_val}{extra})")
     for path, entry in sorted(exceptions.items()):
+        b_debts = _lookup_base_debts(path, base_files)
+        c_debts = cur_files.get(path, {})
         for d_cls in DEBT_CLASSES:
             if d_cls in entry:
-                b_val = base_files.get(path, {}).get(d_cls, 0)
-                growth = max(0, cur_files.get(path, {}).get(d_cls, 0) - b_val)
+                b_val = b_debts.get(d_cls, 0)
+                c_val = c_debts.get(d_cls, 0)
+                if d_cls == "field_on_ring_algebra" and c_val <= (fields or {}).get(path, 0):
+                    growth = 0
+                else:
+                    growth = max(0, c_val - b_val)
                 if entry[d_cls] > growth:
                     stale.append(f"{path}  {d_cls}: {entry[d_cls]} excepted, {growth} found")
     return grew, stale
@@ -662,7 +762,7 @@ def run_check(report: dict[str, Any]) -> int:
     grew, stale = compare(cur_files, base_files, exceptions, fields)
     drained = 0
     for path, b_debts in base_files.items():
-        c_debts = cur_files.get(path, {})
+        _, c_debts, _ = _lookup_cur_debts(path, cur_files)
         for d_cls, b_val in b_debts.items():
             if c_debts.get(d_cls, 0) < b_val:
                 drained += 1
@@ -716,7 +816,7 @@ def run_selftest() -> int:
 
     # 5. Monograph field_on_ring_algebra detection (aether-parameter-formal-group.md pattern)
     r_md = classify_md_block(
-        "folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group.md",
+        "folio/meqou-foundations/quantum-observable-universes/aether-parameter-formal-group.md",
         "*For units $q, q'$ of a field, put $\\hbar_q = 1 - q^{-1}$.*",
         "export default lemma({ label: 'lem:test' })",
     )
@@ -742,11 +842,42 @@ def run_selftest() -> int:
     assert reviewed_fields({"a.lean": {"field-tactic": 1, "reason": "a dimension"}}) == {}
     fields = reviewed_fields({"a.lean": {"field-class": 2, "reason": "a dimension"}})
     assert compare({"a.lean": {cls: 2}}, {}, {}, fields) == ([], [])
+    assert compare({"a.lean": {cls: 2}}, {}, {"a.lean": {cls: 2, "reason": "dup"}}, fields)[1], (
+        "duplicate exception already covered by base-ring-exceptions is reported stale"
+    )
     assert compare({"a.lean": {cls: 3}}, {}, {}, fields)[0], "one more field must fail"
     assert compare({"a.lean": {"gratuitous_post_tau_fibre": 1}}, {}, {}, fields)[0]
     assert compare({"b.lean": {cls: 1}}, {}, {}, fields)[0]
 
-    print("selftest ok (8 fixtures)")
+    # 8. Field binder without Matrix/Module is not double-counted as gratuitous_post_tau_fibre
+    r_fld_only = classify_lean_module(
+        "QOU/Core/FieldOnlyDemo.lean",
+        "theorem inv_ne {K : Type*} [Field K] {x : K} (hx : x ≠ 0) : x * x⁻¹ = 1 := mul_inv_cancel₀ hx\n",
+    )
+    assert r_fld_only["stratum"] == "T3_T4"
+    assert r_fld_only["debts"] == {"field_on_ring_algebra": 1}, r_fld_only
+
+    # 9. Genuine CommRing comodule / multilinear modules are not gratuitous_post_tau_fibre,
+    #    and physical fields / prose intros do not trigger monograph false positives.
+    r_comod = classify_lean_module(
+        "QOU/Core/ComodDemo.lean",
+        "def coact {R A M : Type*} [CommRing R] [Coalgebra R A] [AddCommGroup M] [Module R M] [Comodule R A M] : M →ₗ[R] TensorProduct R A M := sorry\n",
+    )
+    assert r_comod["stratum"] == "T3_T4" and not r_comod["debts"], r_comod
+    r_phys_md = classify_md_block(
+        "folio/meqou-foundations/dynamics-of-the-vacuum/phys-demo.md",
+        "The expectation of a field theory in a magnetic field holds over any commutative ring, not only over a field.",
+        "export default prose({ label: 'prose:demo' })",
+    )
+    assert not r_phys_md["debts"], r_phys_md
+    r_intro_qou = classify_md_block(
+        "folio/meqou-foundations/braids-and-knots/thread-demo.md",
+        "This chapter introduces the [quantum observable universe](#meqou-foundations:def:quantum-observable-universe).",
+        "export default introduction({ label: 'intro:demo' })",
+    )
+    assert not r_intro_qou["debts"], r_intro_qou
+
+    print("selftest ok (10 fixtures)")
     return 0
 
 
@@ -787,7 +918,7 @@ def main() -> int:
         lowered = 0
         for path in sorted(old_files):
             b_debts = old_files[path]
-            c_debts = cur_files.get(path, {})
+            target_key, c_debts, _ = _lookup_cur_debts(path, cur_files)
             new_debts: dict[str, int] = {}
             for d_cls in DEBT_CLASSES:
                 if d_cls not in b_debts:
@@ -800,7 +931,8 @@ def main() -> int:
                 if m_val > 0:
                     new_debts[d_cls] = m_val
             if new_debts:
-                shrunk_files[path] = new_debts
+                shrunk_files[target_key] = new_debts
+        shrunk_files = {k: shrunk_files[k] for k in sorted(shrunk_files)}
         old["files"] = shrunk_files
         old["totals"] = cur["totals"]
         old["strata"] = cur["strata"]

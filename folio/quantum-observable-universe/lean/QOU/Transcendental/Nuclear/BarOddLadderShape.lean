@@ -26,7 +26,7 @@ probes (`qbeta-c3-phib-mq-logderivative-constraint`, the q* full-precision
 witness).  The **geometric instance** — realizing `A/u³` as `Im 𝔙(m(q))` of
 a categorical meridian assignment through the (now unconditionally
 inhabited) `FaddeevPhi`/`phiBProd` — is the single named open problem
-(`conj:algebraic-geometric-dilog-equivalence`).  Per §3b-tax the class
+(`rem:faddeev-function-decay-phase`).  Per §3b-tax the class
 carries content-bearing hypothesis fields and no conclusion projection.
 
 -- Ref: [leitner2026] docs/coordination/1ppq-qbeta.md (Φ_b arc entries, 2026-07-11/12)

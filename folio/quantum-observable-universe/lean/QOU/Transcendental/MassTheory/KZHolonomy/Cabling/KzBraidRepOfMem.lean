@@ -30,7 +30,7 @@ theorem kzBraidRepOf_mem (S : Subalgebra ℂ A) (hS : IsClosed (S : Set A)) {Ω 
     fun a b c d h1 h2 h3 h4 => Subtype.ext (hΩ.disj a b c d h1 h2 h3 h4),
     fun a b d h1 h2 h3 => Subtype.ext (hΩ.tri a b d h1 h2 h3)⟩
   have hE₀ : General.Equivariant P₀ Ω₀ := ⟨fun π a b => Subtype.ext (hE.comm π a b)⟩
-  rw [kzBraidRepOf_map S.val continuous_subtype_val (fun _ _ => rfl) (fun _ => rfl) hΩ₀ hΩ hE₀ hE]
+  erw [kzBraidRepOf_map S.val continuous_subtype_val (fun _ _ => rfl) (fun _ => rfl) hΩ₀ hΩ hE₀ hE]
   exact Subtype.property _
 
 end KZHolonomy

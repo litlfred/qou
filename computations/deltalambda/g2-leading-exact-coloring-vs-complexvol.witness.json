@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T00:41:17.616183+00:00",
-  "commitSha": "2c1b2386fec286bbfc06bbd9ca3fe175f903d969",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:46:18.674671+00:00",
+  "commitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "assertions": [
     {
       "name": "coloring_exact_minus_h2",
@@ -27,8 +27,8 @@
   "durationMs": 0,
   "computation": "g2-leading-exact-coloring-vs-complexvol",
   "scriptFile": "g2_leading_exact_coloring_vs_complexvol_probe.py",
-  "scriptHash": "7d98946ce09f",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "fd4608582c74",
+  "scriptCommitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -8,7 +8,7 @@ export default conjecture({
   },
   uses: [
     "conj:classical-riemann-hypothesis",
-    "quantum-observable-universe:thm:quantum-gap-collapse",
+    "meqou-foundations:thm:quantum-gap-collapse",
   ],
   cites: ["vonkoch1901"],
   tags: ["stability", "equivalence", "riemann-hypothesis", "continuum"],

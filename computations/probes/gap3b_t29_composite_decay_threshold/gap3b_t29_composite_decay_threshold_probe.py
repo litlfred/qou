@@ -8,6 +8,13 @@ Pre-registration: computations/probes/gap3b_t29_composite_decay_threshold/PREREG
 Discipline: workdps = 80, q0Anchor = "proton" (q_at(80)), zero float64, zero free parameters.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from pathlib import Path
@@ -38,12 +45,14 @@ def q_int(qv: mpf, n: int) -> mpf:
     return (qn - qni) / (qv - mpf(1) / qv)
 
 
-def form_b_alpha_q(qv: mpf) -> mpf:
-    """Derived Bring-surface Form-B electromagnetic coupling (zero CODATA alpha):
-    alpha_q(q) = (q [9]_q [10]_q + 2 / (3 pi))^-1.
+def form_c_alpha_q(qv: mpf) -> mpf:
+    """Derived Bring-surface fine-structure coupling alpha_q(q) on the Form C cubic
+    (zero CODATA alpha). Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger). Was the tree-only Form B
+    (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27.
     """
-    inv_alpha = qv * q_int(qv, 9) * q_int(qv, 10) + mpf(2) / (mpf(3) * mp.pi)
-    return mpf(1) / inv_alpha
+    from alpha_em_form_c import alpha_form_c
+
+    return alpha_form_c(qv)
 
 
 def hecke_continuants(hv: mpf, n_max: int) -> list[mpf]:
@@ -168,7 +177,7 @@ def main() -> int:
         h3 = h0 * ((h0 ** 2) + mpf(3))
         p6 = (h0 ** 6) + mpf(6) * (h0 ** 4) + mpf(9) * (h0 ** 2) + mpf(1)
         zd0 = (q0 ** 3) / ((q0 ** 2) + mpf(1))
-        alpha_q = form_b_alpha_q(q0)
+        alpha_q = form_c_alpha_q(q0)
         tau_e0 = tau_electron(q0)
 
         wb = WitnessBuilder(
@@ -503,10 +512,10 @@ def main() -> int:
                 "I_Dalitz_mu_50dps": fmt50(i_dal),
                 "W2_Gamma_over_E9_Hecke_Sid2_50dps": fmt50(rel_hecke_s2),
                 "W2_Gamma_over_E9_Hecke_Sid6_50dps": fmt50(rel_hecke_s6),
-                "W2_Gamma_over_E9_FormBEM_Sid2_50dps": fmt50(rel_em_s2),
-                "W2_Gamma_over_E9_FormBEM_Sid6_50dps": fmt50(rel_em_s6),
+                "W2_Gamma_over_E9_FormCEM_Sid2_50dps": fmt50(rel_em_s2),
+                "W2_Gamma_over_E9_FormCEM_Sid6_50dps": fmt50(rel_em_s6),
                 "W3_NR_Gamma_over_E9_Hecke_Sid2_50dps": fmt50(nr_hecke_s2),
-                "W3_NR_Gamma_over_E9_FormBEM_Sid2_50dps": fmt50(nr_em_s2),
+                "W3_NR_Gamma_over_E9_FormCEM_Sid2_50dps": fmt50(nr_em_s2),
             }
 
         wb.add_assertion(
@@ -571,7 +580,7 @@ def main() -> int:
                 },
                 "couplings_zero_param": {
                     "lambda4_Hecke_q0cubed_minus_q0neg3_50dps": fmt50(lam_hecke),
-                    "lambda4_FormBEM_4pi_alpha_q_50dps": fmt50(lam_em),
+                    "lambda4_FormCEM_4pi_alpha_q_50dps": fmt50(lam_em),
                 },
                 "models": width_results,
             },

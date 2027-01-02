@@ -21,7 +21,7 @@ variable {I : Type*} [Fintype I] [LinearOrder I]
 omit [Fintype I] in
 /-- Reading off the edges of an injection is measurable. -/
 theorem measurable_eval_edges (g : I ↪ ℕ) : Measurable fun (y : OffDiagPair → ℝ) (e : Edge I) => y (edgeLabel g e) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.2 fun _ => measurable_pi_apply _
 
 section Sums
 
@@ -31,7 +31,7 @@ omit [Fintype I] in
 /-- One term of the sum is measurable. -/
 theorem measurable_term (hF : Measurable F) (g : I ↪ ℕ) :
     Measurable fun y : OffDiagPair → ℝ => F fun e => y (edgeLabel g e) :=
-  hF.comp (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
+  hF.comp (measurable_pi_iff.2 fun _ => measurable_pi_apply _)
 
 /-- The sum over injections is measurable. -/
 theorem measurable_injSum (hF : Measurable F) (N : ℕ) : Measurable (injSum F N) :=

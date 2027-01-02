@@ -94,7 +94,7 @@ lemma germ_of_edge (H : Above Q φ c d) (h : (a, b) ∈ bd Q.P (Q.up φ c)) (hx 
   have hseg : segment ℝ a b ⊆ convexHull ℝ {a, b, z} := (convex_convexHull ℝ _).segment_subset
     (subset_convexHull ℝ _ (Or.inl rfl)) (subset_convexHull ℝ _ (Or.inr (Or.inl rfl)))
   rcases H.germ x (hT (hseg hx)) hxc with g | ⟨u, u', g⟩
-  · obtain ⟨ε, h0, hε⟩ := exists_small g (z - x) 0
+  · obtain ⟨ε, h0, hε⟩ := exists_small_comb g (z - x) 0
     have hm : 0 < min ε 1 := lt_min h0 one_pos
     have h1 := hε (min ε 1 / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith [min_le_left ε 1]) (by simpa using h0)
     have h2 : x + (min ε 1 / 2) • (z - x) ∈ convexHull ℝ {a, b, z} := by
@@ -256,8 +256,8 @@ theorem eventually_wall (H : Above Q φ c d) (hx : φ x = c) :
   · have hxW : x ∉ ⋃ e ∈ (bd Q.P (Q.up φ c) : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))), wall d e.1 e.2 1 := fun h => by
       obtain ⟨⟨a, b⟩, he, h⟩ := Set.mem_iUnion₂.1 h
       obtain ⟨v, v', g', -⟩ := H.germ_of_edge (mem_coe.1 he) (base _ (mem_coe.1 he) h)
-      obtain ⟨ε₁, h01, hε₁⟩ := exists_small g (d x) 0
-      obtain ⟨ε₂, h02, hε₂⟩ := exists_small g'.near (d x) 0
+      obtain ⟨ε₁, h01, hε₁⟩ := exists_small_comb g (d x) 0
+      obtain ⟨ε₂, h02, hε₂⟩ := exists_small_comb g'.near (d x) 0
       obtain ⟨ε, h0, i1, i2⟩ : ∃ ε > 0, ε ≤ ε₁ ∧ ε ≤ ε₂ := ⟨min ε₁ ε₂, lt_min h01 h02, min_le_left _ _, min_le_right _ _⟩
       have h1 := hε₁ (ε / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith) (by simpa using h01)
       have h2 := hε₂ (ε / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith) (by simpa using h02)
@@ -439,7 +439,7 @@ theorem exists_wall (H : Above Q φ c d) : ∃ δ > 0, ∀ y, c < φ y → φ y 
     obtain ⟨K, rfl, h⟩ := wall_eq_image d e.1 e.2 1
     beta_reduce; rw [h]; exact (isCompact_Icc.prod isCompact_Icc).image (by fun_prop)
   have hAc := (univ : Finset S).finite_toSet.isCompact_biUnion (f := fun t => convexHull ℝ (Set.range (Q.P t))) fun t _ =>
-    (Set.finite_range _).isCompact_convexHull
+    (Set.finite_range _).isCompact_convexHull ℝ
   set N := interior {y | c < φ y → (y ∈ area ℝ Q.P univ ↔ ∃ e ∈ bd Q.P (Q.up φ c), y ∈ wall d e.1 e.2 1)} with hN
   have hφ := φ.continuous_of_finiteDimensional
   have hK :=

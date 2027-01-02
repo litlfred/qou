@@ -1,0 +1,57 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "roca-maza2013",
+  "title": "Electric dipole polarizability in ²⁰⁸Pb: insights from the droplet model",
+  "author": [
+    {
+      "family": "Roca-Maza",
+      "given": "X."
+    },
+    {
+      "family": "Centelles",
+      "given": "M."
+    },
+    {
+      "family": "Viñas",
+      "given": "X."
+    },
+    {
+      "family": "Brenna",
+      "given": "M."
+    },
+    {
+      "family": "Colò",
+      "given": "G."
+    },
+    {
+      "family": "Agrawal",
+      "given": "B. K."
+    },
+    {
+      "family": "Paar",
+      "given": "N."
+    },
+    {
+      "family": "Piekarewicz",
+      "given": "J."
+    },
+    {
+      "family": "Vretenar",
+      "given": "D."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "88",
+  "page": "024316",
+  "DOI": "10.1103/PhysRevC.88.024316",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1103/PhysRevC.88.024316",
+  "container-title": "Physical Review C",
+  "note": "verified 2026-12-27 on the arXiv API record 1307.4806 (title, nine authors, journal_ref, DOI)."
+}

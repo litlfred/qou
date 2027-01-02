@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "verstichel-vanaggelen2009",
   "type": "article-journal",
-  "title": "Variational determination of the two-particle density matrix as a quantum many-body technique",
+  "title": "Variational determination of the second-order density matrix for the isoelectronic series of beryllium, neon, and silicon",
   "author": [
     {
       "family": "Verstichel",
@@ -25,7 +25,7 @@
       "given": "Patrick"
     }
   ],
-  "container-title": "Physical Review C",
+  "container-title": "Physical Review A",
   "issued": {
     "date-parts": [
       [
@@ -35,7 +35,8 @@
   },
   "volume": "80",
   "issue": "3",
-  "page": "034308",
-  "DOI": "10.1103/PhysRevC.80.034308",
-  "URL": "https://arxiv.org/abs/0906.0384"
+  "page": "032508",
+  "DOI": "10.1103/PhysRevA.80.032508",
+  "URL": "https://arxiv.org/abs/0909.0225",
+  "note": "Repointed 2026-12-29 (citation audit Q70, owner ruling) and checked against the Crossref record for DOI 10.1103/PhysRevA.80.032508: Phys. Rev. A 80(3), 032508 (2009), arXiv:0909.0225. Spin- and angular-momentum-adapted atomic calculations; not a nuclear-structure paper."
 }

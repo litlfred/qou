@@ -4,12 +4,12 @@ import QOU.Transcendental.SolovayKitaev.WedgeRotation
 /-!
 # Every coordinate plane is tangent to the closed Toffoli–Hadamard group on three wires
 
-Aharonov's circuit acts as a rotation with cosine `-3/4` in the plane of `|111⟩` and `w₃`, and as the
+A variant of Shi's circuit acts as a rotation with cosine `-3/4` in the plane of `|111⟩` and `w₃`, and as the
 identity on the complement. It has infinite order, so its plane is a tangent direction of the closed
 group. Conjugation by circuits then gives the planes of all pairs of basis states
 (`wedge_ket_mem`).
 
-D. Aharonov, arXiv:quant-ph/0301040; Y. Shi, arXiv:quant-ph/0205115.
+Y. Shi, arXiv:quant-ph/0205115.
 
 Archimedean step: T3 `wedgeOp_basis_mem_tangentSpace`
 -/
@@ -32,7 +32,7 @@ theorem wedgeOp_basis_mem_tangentSpace {s : ℝ} (hs : 2 * s ^ 2 = 1) (i j : Bit
     rw [PiLp.inner_apply]; exact Finset.sum_congr rfl fun y _ => by simp [mul_comm]
   have hwedge : ∀ a b : WireSpace 3, kernelOp (wedge (R := ℝ) a b) = wedgeOp a b := by
     intro a b
-    ext1 v; funext x
+    refine ContinuousLinearMap.ext fun v => PiLp.ext fun x => ?_
     change ∑ y, wedge (R := ℝ) a b x y * v y = inner ℝ b v * a x - inner ℝ a v * b x
     rw [hin, hin, Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun y _ => by simp only [wedge]; ring
@@ -53,8 +53,8 @@ theorem wedgeOp_basis_mem_tangentSpace {s : ℝ} (hs : 2 * s ^ 2 = 1) (i j : Bit
     | succ n ih =>
       rw [pow_succ', Submonoid.coe_mul]
       exact (h _).trans (congrArg (evalTHCircuit s C) ih)
-  let u : WireSpace 3 := (u3 : RealQState ℝ 3)
-  let w : WireSpace 3 := (w3 : RealQState ℝ 3)
+  let u : WireSpace 3 := WithLp.toLp 2 (u3 : RealQState ℝ 3)
+  let w : WireSpace 3 := WithLp.toLp 2 (w3 : RealQState ℝ 3)
   have huu : inner ℝ u u = (1 : ℝ) := by
     rw [hin, sum_bitVec3]; simp [u, mkBit3, u3]
   have hww : inner ℝ w w = (7 : ℝ) := by
@@ -66,8 +66,8 @@ theorem wedgeOp_basis_mem_tangentSpace {s : ℝ} (hs : 2 * s ^ 2 = 1) (i j : Bit
         (4 : ℝ) • v + (inner ℝ w v • u - inner ℝ u v • w) +
           (-(7 * inner ℝ u v) • u - (inner ℝ w v : ℝ) • w) := by
     intro v
-    rw [prod_gateU_apply, hin, hin]
-    funext x
+    refine PiLp.ext fun x => ?_
+    rw [hin, hin]
     have h := four_mul_aharonov hs (v : RealQState ℝ 3) x
     change 4 * evalTHCircuit s aharonovCircuit3 v x =
       4 * v x + ((∑ y, w3 y * v y) * u3 x - (∑ y, u3 y * v y) * w3 x) +
@@ -91,11 +91,11 @@ theorem wedgeOp_basis_mem_tangentSpace {s : ℝ} (hs : 2 * s ^ 2 = 1) (i j : Bit
   let f : (BitVec 3 → BitVec 3 → ℝ) →+ WireOp 3 :=
     { toFun := kernelOp
       map_zero' := by
-        ext1 v; funext x
+        refine ContinuousLinearMap.ext fun v => PiLp.ext fun x => ?_
         change ∑ y, (0 : ℝ) * v y = 0
         simp
       map_add' := fun κ κ' => by
-        ext1 v; funext x
+        refine ContinuousLinearMap.ext fun v => PiLp.ext fun x => ?_
         change ∑ y, (κ x y + κ' x y) * v y = ∑ y, κ x y * v y + ∑ y, κ' x y * v y
         rw [← Finset.sum_add_distrib]
         exact Finset.sum_congr rfl fun y _ => add_mul _ _ _ }
@@ -112,7 +112,7 @@ theorem wedgeOp_basis_mem_tangentSpace {s : ℝ} (hs : 2 * s ^ 2 = 1) (i j : Bit
   refine wedge_ket_mem hs ((tangentSpace (wireGroup hs)).toAddSubgroup.comap f) ?_ ?_ ?_ _ _ _ _ _ _
   · intro c κ hκ
     have : kernelOp (c • κ) = c • kernelOp κ := by
-      ext1 v; funext x
+      refine ContinuousLinearMap.ext fun v => PiLp.ext fun x => ?_
       change ∑ y, c * κ x y * v y = c * ∑ y, κ x y * v y
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun y _ => mul_assoc _ _ _

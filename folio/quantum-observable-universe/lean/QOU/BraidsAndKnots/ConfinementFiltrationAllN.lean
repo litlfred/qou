@@ -1,8 +1,10 @@
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import BraidKnotOctonion.TwoFiltrationBridge
+import HeckeTemperleyLieb.QIntPolyBasic
 
 /-!
 # The confinement filtration differs from `gbDepth` at every `n ≥ 3` (work item `qou-sw8n`)
@@ -29,90 +31,81 @@ Ring-first: the `q`-integers live in any commutative ring; non-vanishing is stat
 
 namespace QOU.BraidKnot.ConfinementFiltrationAllN
 
-open Finset Polynomial
+open Finset Polynomial QOU.Mass.QHookDimensionBalanced
 
 /-- The one-row diagram `(n)`. -/
-def row (n : ℕ) : YoungDiagram := YoungDiagram.ofRowLens [n] (List.sorted_singleton n)
+def row (n : ℕ) : YoungDiagram := YoungDiagram.ofRowLens [n] (List.pairwise_singleton (· ≥ ·) n).sortedGE
 
 /-- The two-row hook `(n−1, 1)`, for `n ≥ 2`. -/
 def hookTwo (n : ℕ) (hn : 2 ≤ n) : YoungDiagram :=
-  YoungDiagram.ofRowLens [n - 1, 1] (by simp; omega)
+  YoungDiagram.ofRowLens [n - 1, 1] (List.sortedGE_iff_pairwise.2 (by simp; omega))
 
-lemma colLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (hpos : ∀ x ∈ w, 0 < x) :
-    (YoungDiagram.ofRowLens w hw).colLen 0 = w.length := by
+lemma colLen_zero_ofRowLens {w : List ℕ} {hw : w.Pairwise (· ≥ ·)} (hpos : ∀ x ∈ w, 0 < x) :
+    (YoungDiagram.ofRowLens w hw.sortedGE).colLen 0 = w.length := by
   apply le_antisymm
   · by_contra h
     push_neg at h
-    have hmem : (w.length, 0) ∈ YoungDiagram.ofRowLens w hw := YoungDiagram.mem_iff_lt_colLen.mpr h
+    have hmem : (w.length, 0) ∈ YoungDiagram.ofRowLens w hw.sortedGE := YoungDiagram.mem_iff_lt_colLen.mpr h
     obtain ⟨hl, _⟩ := YoungDiagram.mem_ofRowLens.mp hmem
     exact lt_irrefl _ hl
   · by_contra h
     push_neg at h
-    have hl : (YoungDiagram.ofRowLens w hw).colLen 0 < w.length := h
-    have hmem : ((YoungDiagram.ofRowLens w hw).colLen 0, 0) ∈ YoungDiagram.ofRowLens w hw :=
+    have hl : (YoungDiagram.ofRowLens w hw.sortedGE).colLen 0 < w.length := h
+    have hmem : ((YoungDiagram.ofRowLens w hw.sortedGE).colLen 0, 0) ∈ YoungDiagram.ofRowLens w hw.sortedGE :=
       YoungDiagram.mem_ofRowLens.mpr ⟨hl, hpos _ (List.getElem_mem hl)⟩
     exact lt_irrefl _ (YoungDiagram.mem_iff_lt_colLen.mp hmem)
 
-lemma rowLen_zero_ofRowLens {w : List ℕ} {hw : w.Sorted (· ≥ ·)} (h0 : 0 < w.length) :
-    (YoungDiagram.ofRowLens w hw).rowLen 0 = w[0] :=
+lemma rowLen_zero_ofRowLens {w : List ℕ} {hw : w.Pairwise (· ≥ ·)} (h0 : 0 < w.length) :
+    (YoungDiagram.ofRowLens w hw.sortedGE).rowLen 0 = w[0] :=
   YoungDiagram.rowLen_ofRowLens ⟨0, h0⟩
 
 /-- `gbDepth (n) = n`. -/
 theorem gbDepth_row (n : ℕ) (hn : 1 ≤ n) : gbDepth (row n) = n := by
   have hne : (row n).cells.Nonempty :=
     ⟨(0, 0), by
-      exact (YoungDiagram.mem_ofRowLens (w := [n]) (hw := List.sorted_singleton n) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
-  rw [gbDepth_eq_corner _ hne, row, rowLen_zero_ofRowLens (by simp),
-    colLen_zero_ofRowLens (by simp; omega)]
+      exact (YoungDiagram.mem_ofRowLens (w := [n]) (hw := (List.pairwise_singleton (· ≥ ·) n).sortedGE) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
+  rw [gbDepth_eq_corner _ hne, row, rowLen_zero_ofRowLens (hw := List.pairwise_singleton (· ≥ ·) n) (by simp),
+    colLen_zero_ofRowLens (hw := List.pairwise_singleton (· ≥ ·) n) (by simp; omega)]
   simp
 
 /-- `gbDepth (n−1, 1) = n`. -/
 theorem gbDepth_hookTwo (n : ℕ) (hn : 2 ≤ n) : gbDepth (hookTwo n hn) = n := by
   have hne : (hookTwo n hn).cells.Nonempty :=
     ⟨(0, 0), by
-      exact (YoungDiagram.mem_ofRowLens (w := [n - 1, 1]) (hw := by simp; omega) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
-  rw [gbDepth_eq_corner _ hne, hookTwo, rowLen_zero_ofRowLens (by simp),
-    colLen_zero_ofRowLens (by simp; omega)]
+      exact (YoungDiagram.mem_ofRowLens (w := [n - 1, 1]) (hw := List.sortedGE_iff_pairwise.2 (by simp; omega)) (c := (0, 0))).mpr ⟨by simp, by simp; omega⟩⟩
+  have hw : [n - 1, 1].Pairwise (· ≥ ·) := by simp; omega
+  rw [gbDepth_eq_corner _ hne, hookTwo, rowLen_zero_ofRowLens (hw := hw) (by simp),
+    colLen_zero_ofRowLens (hw := hw) (by simp; omega)]
   simp; omega
 
 variable {R : Type*} [CommRing R]
 
-/-- The `q`-integer `[m]_q = 1 + q + ⋯ + q^{m−1}`. -/
-def qint (q : R) (m : ℕ) : R := ∑ i ∈ range m, q ^ i
-
-/-- The `q`-factorial `[m]_q! = [1]_q ⋯ [m]_q`. -/
-def qfact (q : R) : ℕ → R
-  | 0 => 1
-  | m + 1 => qfact q m * qint q (m + 1)
-
 /-- The quantum hook formula for `(n−1, 1)`: its hooks are `n, n−2, …, 1` along the first
 row and `1` below, so `[n−1]_q` times the hook product is `[n]_q!`. -/
 theorem hook_formula_hookTwo (q : R) (n : ℕ) (hn : 2 ≤ n) :
-    qint q (n - 1) * (qint q n * qfact q (n - 2) * qint q 1) = qfact q n := by
+    qIntPoly q (n - 1) * (qIntPoly q n * qFactPoly q (n - 2) * qIntPoly q 1) = qFactPoly q n := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 2 := ⟨n - 2, by omega⟩
-  simp only [show k + 2 - 1 = k + 1 by omega, show k + 2 - 2 = k by omega, qfact, qint,
-    sum_range_one, pow_zero, mul_one]
+  simp only [show k + 2 - 1 = k + 1 by omega, show k + 2 - 2 = k by omega, qFactPoly,
+    prod_range_succ, qIntPoly_one, mul_one]
   ring
 
 /-- `[m+1]_q − 1 = q · [m]_q`. -/
-lemma qint_succ_sub_one (q : R) (m : ℕ) : qint q (m + 1) - 1 = q * qint q m := by
-  unfold qint
-  rw [sum_range_succ', pow_zero, add_sub_cancel_right, mul_sum]
-  exact sum_congr rfl fun i _ => by ring
+lemma qint_succ_sub_one (q : R) (m : ℕ) : qIntPoly q (m + 1) - 1 = q * qIntPoly q m := by
+  rw [qIntPoly_succ', add_sub_cancel_left]
 
-lemma qint_X_ne_zero (m : ℕ) (hm : 1 ≤ m) : qint (X : ℤ[X]) m ≠ 0 := by
+lemma qint_X_ne_zero (m : ℕ) (hm : 1 ≤ m) : qIntPoly (X : ℤ[X]) m ≠ 0 := by
   intro h
   have := congrArg (Polynomial.eval 1) h
-  simp [qint, Polynomial.eval_finset_sum] at this
+  simp [qIntPoly, Polynomial.eval_finset_sum] at this
   omega
 
 /-- **The energy numerators differ at every `n ≥ 3`, at generic `q`.** In `ℤ[q]`,
 `d_q((n)) − 1 = 0` while `d_q((n−1,1)) − 1 = [n−1]_q − 1 = q · [n−2]_q ≠ 0`. -/
 theorem energyNumerator_ne (n : ℕ) (hn : 3 ≤ n) :
-    qint (X : ℤ[X]) (n - 1) - 1 ≠ (1 : ℤ[X]) - 1 ∧
-      qint (X : ℤ[X]) (n - 1) - 1 = X * qint X (n - 2) := by
+    qIntPoly (X : ℤ[X]) (n - 1) - 1 ≠ (1 : ℤ[X]) - 1 ∧
+      qIntPoly (X : ℤ[X]) (n - 1) - 1 = X * qIntPoly X (n - 2) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 3 := ⟨n - 3, by omega⟩
-  have e : qint (X : ℤ[X]) (k + 3 - 1) - 1 = X * qint X (k + 3 - 2) := by
+  have e : qIntPoly (X : ℤ[X]) (k + 3 - 1) - 1 = X * qIntPoly X (k + 3 - 2) := by
     rw [show k + 3 - 1 = (k + 1) + 1 by omega, qint_succ_sub_one, show k + 3 - 2 = k + 1 by omega]
   refine ⟨?_, e⟩
   rw [e, sub_self]

@@ -1,4 +1,5 @@
 import Mathlib.Algebra.FreeAlgebra
+import MathlibExt.ConsecutiveWord
 import QOU.MassTheory.MTower.CableTrap
 
 /-!
@@ -43,6 +44,8 @@ set_option autoImplicit false
 
 namespace QOU.MTower.RibbonBondColour
 
+open ConsecutiveWord (desc)
+
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- Braid letters with a Markov tower of conditional expectations. -/
@@ -55,11 +58,6 @@ structure CableTower (t : ℕ → A) (S : ℕ → Subalgebra K A) (E : ℕ → A
   markov : ∀ n a b, a ∈ S n → b ∈ S n → E n (a * t n * b) = w • (a * b)
 
 variable {t : ℕ → A} {S : ℕ → Subalgebra K A} {E : ℕ → A →ₗ[K] A} {w : K}
-
-/-- Descending word `t_{a+l−1} ⋯ t_{a+1} t_a`. -/
-def desc (t : ℕ → A) (a : ℕ) : ℕ → A
-  | 0 => 1
-  | l + 1 => t (a + l) * desc t a l
 
 /-- The crossing of a `k`-cable with an `m`-cable on strands `o+1, …, o+k+m`. -/
 def R (t : ℕ → A) (o k : ℕ) : ℕ → A
@@ -89,42 +87,15 @@ theorem far' (i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j) (h : i + 2 ≤ j ∨ j + 
   · exact T.far i j hi h
   · exact (T.far j i hj h).symm
 
-theorem desc_mem (a l n : ℕ) (ha : 1 ≤ a) (h : a + l ≤ n) : desc t a l ∈ S n := by
-  induction l with
-  | zero => exact (S n).one_mem
-  | succ l ih => exact (S n).mul_mem (T.mem _ _ (by omega) (by omega)) (ih (by omega))
-
-theorem desc_far (a l i : ℕ) (ha : 1 ≤ a) (hi : 1 ≤ i) (h : i + 2 ≤ a ∨ a + l + 1 ≤ i) :
-    t i * desc t a l = desc t a l * t i := by
-  induction l with
-  | zero => simp [desc]
-  | succ l ih =>
-    simp only [desc]
-    rw [← mul_assoc, T.far' i (a + l) hi (by omega) (by omega), mul_assoc, ih (by omega), mul_assoc]
+theorem desc_mem (a l n : ℕ) (ha : 1 ≤ a) (h : a + l ≤ n) : desc t a l ∈ S n :=
+  ConsecutiveWord.desc_mem fun i _ _ => T.mem i n (by omega) (by omega)
 
 /-- `t_{a+l−1} ⋯ t_a · t_{i+1} = t_i · t_{a+l−1} ⋯ t_a` for `a ≤ i`, `i + 1 < a + l`. -/
 theorem desc_conj (a l i : ℕ) (ha : 1 ≤ a) (hai : a ≤ i) (hil : i + 1 < a + l) :
-    desc t a l * t (i + 1) = t i * desc t a l := by
-  induction l with
-  | zero => omega
-  | succ l ih =>
-    simp only [desc]
-    by_cases hlt : i + 1 < a + l
-    · rw [mul_assoc, ih hlt, ← mul_assoc, ← mul_assoc,
-        T.far' (a + l) i (by omega) (by omega) (by omega)]
-    · obtain ⟨l', rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
-      have hi : i = a + l' := by omega
-      subst hi
-      simp only [desc]
-      have hc := T.desc_far a l' (a + l' + 1) ha (by omega) (Or.inr (by omega))
-      rw [show a + (l' + 1) = a + l' + 1 by ring]
-      calc t (a + l' + 1) * (t (a + l') * desc t a l') * t (a + l' + 1)
-          = t (a + l' + 1) * t (a + l') * (desc t a l' * t (a + l' + 1)) := by noncomm_ring
-        _ = (t (a + l' + 1) * t (a + l') * t (a + l' + 1)) * desc t a l' := by
-          rw [← hc]; noncomm_ring
-        _ = (t (a + l') * t (a + l' + 1) * t (a + l')) * desc t a l' := by
-          rw [T.braid (a + l') (by omega)]
-        _ = t (a + l') * (t (a + l' + 1) * (t (a + l') * desc t a l')) := by noncomm_ring
+    desc t a l * t (i + 1) = t i * desc t a l :=
+  ConsecutiveWord.desc_mul_gen hai hil (T.braid i (by omega))
+    (fun j _ _ => T.far' (i + 1) j (by omega) (by omega) (by omega))
+    fun j _ _ => T.far' i j (by omega) (by omega) (by omega)
 
 theorem R_mem (o k m : ℕ) : R t o k m ∈ S (o + k + m) := by
   induction m with
@@ -145,13 +116,8 @@ theorem R_conj (o k m j : ℕ) (hj : 1 ≤ j) (hjk : j < k) :
 
 theorem R_desc (o k m a l : ℕ) (ha : 1 ≤ a) (hal : a + l ≤ k) :
     R t o k m * desc t (o + m + a) l = desc t (o + a) l * R t o k m := by
-  induction l with
-  | zero => simp [desc]
-  | succ l ih =>
-    simp only [desc]
-    rw [← mul_assoc, show o + m + a + l = o + m + (a + l) by ring,
-      T.R_conj o k m (a + l) (by omega) (by omega), mul_assoc, ih (by omega), ← mul_assoc,
-      show o + (a + l) = o + a + l by ring]
+  rw [← ConsecutiveWord.desc_shift, ← ConsecutiveWord.desc_shift]
+  exact ConsecutiveWord.mul_desc_of_semiconj fun i _ _ => T.R_conj o k m i (by omega) (by omega)
 
 theorem chainE_left (a m : ℕ) (x' x : A) (hx' : x' ∈ S a) :
     chainE E a m (x' * x) = x' * chainE E a m x := by

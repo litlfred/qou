@@ -21,7 +21,7 @@ universe u v
 
 /-- **Volume form from rigidity and symplectic self-duality.**
 
-    Aligned with condition (iii) of `QuantumObservableUniverse` under the iso
+    Aligned with axiom W2 of `QuantumObservableUniverse` under the iso
     reading (bean `qou-n1dj`, 2026-08-22).  The change is dictated by this
     lemma's **own prose**, which is where the corpus settles what
     "non-degenerate" means for this `ε`:
@@ -99,29 +99,5 @@ structure QYangMillsLevi (cqou : CQuantumObservableUniverse)
   action_value : ℝ
   /-- The action is non-negative. -/
   action_nonneg : action_value ≥ 0
-
-/-! ## §2  Emergence of the gauge group: $\mathrm{SU}(2)$ from rank-2 + dagger -/
-
-/-- **Volume determinant — typeclass.**  Under the QOU hypotheses,
-    every tensor automorphism `g ∈ G` of the fibre functor satisfies
-    `det(g_V) = 1`; equivalently, `G ⊆ SL(2)`. Per-`g` witness
-    pending the categorical determinant formalisation in Mathlib.
-
-    LaTeX: `\label{lem:su2-emergence-volume-determinant}` -/
--- Ref: [maclane1971] Mac Lane, "Categories for the Working Mathematician," Springer GTM 5, 1971
-class SU2EmergenceVolumeDeterminant (det_g : ℝ) : Prop where
-  /-- The determinant of `g_V` is 1. -/
-  det_eq_one : det_g = 1
-
-/-- **Dagger unitarity — typeclass.** Under the QOU hypotheses,
-    every tensor automorphism `g ∈ G` preserves the positive-definite
-    Frobenius dagger on `τ(V)`; equivalently, `G ⊆ U(2)`. Per-`g`
-    witness pending the categorical-dagger formalisation.
-
-    LaTeX: `\label{lem:su2-emergence-dagger-unitarity}` -/
--- Ref: [woronowicz1987] Compact matrix pseudogroups — see folio/schema/references.ts
-class SU2EmergenceDaggerUnitarity (g_dagger g_inv : ℝ → ℝ) : Prop where
-  /-- `g†` agrees with `g⁻¹`. -/
-  unitary : g_dagger = g_inv
 
 end QOU

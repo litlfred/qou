@@ -21,13 +21,13 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 5,
+  "candidates": 6,
   "by_kind": {
    "remark": 1,
    "lemma": 3,
-   "proposition": 1
+   "proposition": 2
   },
-  "formalization_candidates": 4,
+  "formalization_candidates": 5,
   "by_domain": {
    "math": 5
   },
@@ -196,6 +196,22 @@
     "folio/quantum-observable-universe/lean/QOU/Common/CyclotomicValueTruncates.lean:qPochDiag_eq_zero_of_ge"
    ],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "6.5",
+   "name": "coloured Jones polynomials modulo the lower ones",
+   "statement": "If K is a knot, then for each n the n-th coloured Jones polynomial J_K(V_n) is determined modulo {2n+1}_{2n} by J_K(V_0), ..., J_K(V_{n-1}).",
+   "section_file": "sections/sec-023-62-the-reduced-jones-polynomials-of-knots.md",
+   "section_title": "The reduced Jones polynomials of knots",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved for every knot as `jonesV_congr` in `BraidKnotOctonion/HabiroReducedJones.lean`, from formula (6.5) with integral coefficients (`reduced_expansion`).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
   }
  ]
 }

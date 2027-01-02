@@ -111,7 +111,7 @@ theorem argument_principle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
       (fun z => (∑ u ∈ S, (D u : ℂ) * (z - u)⁻¹) + logDeriv g z) (Metric.sphere c R) := by
     intro z hz
     have hzU : z ∈ U := by simpa only [hUdef] using Metric.sphere_subset_closedBall hz
-    have hzdist : dist z c = R := by simpa using hz
+    have hzdist : dist z c = R := by first | exact hz | simpa [Function.comp_def] using hz | (convert hz using 2 <;> simp [Function.comp_def])
     have hznS : z ∉ S := by
       intro h; have := hSball z h; rw [Metric.mem_ball, hzdist] at this; exact lt_irrefl R this
     have hzu : ∀ u ∈ S, z ≠ u := by
@@ -170,7 +170,7 @@ theorem argument_principle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     -- logDeriv P z = ∑ u ∈ S, D u * (z - u)⁻¹
     have hlogP : logDeriv P z = ∑ u ∈ S, (D u : ℂ) * (z - u)⁻¹ := by
       rw [hPdef]
-      rw [logDeriv_prod S (fun u z => (z - u) ^ (D u)) z
+      rw [← Finset.prod_fn, logDeriv_prod (s := S) (f := fun u z => (z - u) ^ (D u)) (x := z)
         (fun u hu => zpow_ne_zero _ (sub_ne_zero.2 (hzu u hu)))
         (fun u hu => (differentiableAt_id.sub_const u).zpow (Or.inl (sub_ne_zero.2 (hzu u hu))))]
       refine Finset.sum_congr rfl (fun u hu => ?_)

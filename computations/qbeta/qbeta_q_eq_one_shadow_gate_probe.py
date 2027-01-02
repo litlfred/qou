@@ -2,7 +2,7 @@
 """qbeta_q_eq_one_shadow_gate_probe.py — verify the §4(c) q=1
 classical-limit shadow formalize-first gate for the Q_β c_k ladder.
 
-Sibling probe to `prop:q-beta-q-eq-one-shadow-gate`. Codifies the
+Sibling probe to `q-beta-q-eq-one-shadow-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E). Codifies the
 §4(c) formalize-first invariant from
 `docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md` +
 `docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md`:
@@ -244,7 +244,10 @@ def main() -> int:
                 "Δ_λ pre-flight checklist."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic q->1 classical-limit Taylor and Hopf-link shadow gate; never reads q0",
+    })
     print(f"  Witness: qbeta-q-eq-one-shadow-gate-probe.witness.json")
     return 0 if all_pass else 1
 

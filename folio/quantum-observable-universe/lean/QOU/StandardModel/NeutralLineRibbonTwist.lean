@@ -57,6 +57,6 @@ theorem root_of_unity_twist_at_five (q : G) (h : q ^ (144 : ℤ) = 1) :
     q ^ (sixQV 1 5 ^ 2) = 1 ∧ sixQV 1 5 ≠ 0 := by
   have h5 : sixQV 1 5 = -12 := by unfold sixQV; norm_num
   rw [h5]
-  exact ⟨by norm_num; exact h, by norm_num⟩
+  exact ⟨by norm_num; exact_mod_cast h, by norm_num⟩
 
 end QOU.StandardModel.NeutralLineRibbonTwist

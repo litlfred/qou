@@ -28,7 +28,7 @@ theorem IsFan.exists_zip_homeo {A I : Type*} [TopologicalSpace A] [CompactSpace 
     ∃ e : Quotient (strandSetoid (R := ℝ) C h.collapse D) ≃ Quotient (strandSetoid (R := ℝ) C h.fold D),
       Continuous e ∧ Continuous e.symm ∧ ∀ x y, e (Quotient.mk _ x) = Quotient.mk _ y →
         (OnStrand C h.collapse D x ↔ OnStrand C h.fold D y) := by
-  obtain ⟨ξ, σ, cξ, cσ, Z, Zs⟩ := exists_zip
+  obtain ⟨ξ, σ, cξ, cσ, Z, Zs⟩ := exists_zip_maps
   let J := Icc (0 : ℝ) 1
   let π : (Σ _ : I, J × J × J) → Under fun _ : A => (1 : ℝ) := fun q =>
     ⟨(E q.1 q.2.1.1 q.2.2.1.1, q.2.2.2.1), q.2.2.2.2⟩

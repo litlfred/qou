@@ -22,7 +22,7 @@ CORPUS CITATIONS (per AGENTS.md §"Before declaring 'open'"):
   prop:categorical-neutrality-saturated-shells —
     full-twist Δ²_n acts as identity on Φ_n iff n ∈ {2,8,20,28,50,82,126}
     ⇒ Φ_n supported on self-conjugate partitions at magic n
-  conj:diagrammatic-double-magic-lr-fusion —
+  `diagrammatic-double-magic-lr-fusion` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) —
     double-magic (Z, N both magic) ⇒ LR-fusion rigid, single
     self-conjugate Specht module on diagonal
   prop:magic-numbers-from-q —
@@ -262,6 +262,8 @@ def main() -> int:
             "markov_trace_via_wenzl_lr.py).",
         ],
     }
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     wb = WitnessBuilder.wrap_legacy(
         name="per-pair-wedderburn-enumeration",
         payload=payload,
@@ -290,6 +292,8 @@ def _save_silent_witness(_wb):
                     _payload[_k] = _v
         except Exception:
             pass
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = "exact integer partition enumeration of Wedderburn blocks; reads no numerical q0"
     if not _payload.get("assertions"):
         _payload.pop("allPassed", None)
         _payload.pop("assertions", None)

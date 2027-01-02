@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sturmfels1995-gbcp",
+  "type": "book",
+  "title": "Gröbner Bases and Convex Polytopes",
+  "author": [
+    {
+      "family": "Sturmfels",
+      "given": "Bernd"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "ISBN": "9781470421571",
+  "DOI": "10.1090/ulect/008",
+  "collection-title": "University Lecture Series",
+  "publisher-place": "Providence, Rhode Island",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

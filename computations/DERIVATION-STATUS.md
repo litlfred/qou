@@ -3,10 +3,10 @@
 ## Architecture
 
 All observables derive from the **Hoefsmit scattering pipeline**
-(prop:hoefsmit-scattering-pipeline):
+(rem:hoefsmit-scattering-pipeline):
 
 ```
-braid β  →[Hoefsmit ρ_λ]→  Π R-matrices  →[tr_M]→  J_K(q)  →[ω]→  Geom(K)  →[×m_e]→  𝔪
+braid β  →[Hoefsmit ρ_λ]→  Π R-matrices  →[tr_M]→  tr_M(β)  →  𝔪([β]) = J_K(q)
 ```
 
 Each stage is functorial. The Hecke algebra H_k(q) decomposes via the
@@ -34,8 +34,7 @@ for each crossing.
 | prop:figure-eight-branching-rule | χ(4₁,λ) = (f³+f¹¹¹-f²¹) - f²¹·h² | SymPy symbolic + induction |
 | prop:universal-braid-branching | χ(K,λ) = Σ f^{λ/μ}·χ_K^μ for any K,λ | Induction on k + Pieri |
 | prop:eigenvalue-product-expansion | ln\|Λ_sym\| = ℓ₂A²/4 + ℓTA - ℓT - ℓ₂T² | Direct eigenvalue algebra |
-| prop:geom-yekutieli-alignment | Geom(K) = ⟨ω_A•, S³∖K⟩_Frob | Yekutieli rigidity |
-| prop:geom-universality | Geom(K) is unique (additivity+functoriality+normalisation) | Neumann-Zagier + Yekutieli |
+| prop:braid-trace-never-zero | tr_M(β) ≠ 0 for every braid | at q = e^{iπ/3} the mass of every braid is 1 (Lean) |
 | prop:six-term-mass-formula-complete | B_{4₁} = (1-h²)B_bulk + z²[3]/[2]·B_C + z·B_ex | Wedderburn-Artin channels |
 
 ## BW Mass Formula: 11 terms at k=5
@@ -205,7 +204,7 @@ different levels interact non-trivially.
 
 The framework has **categorically exactly three** external
 calibration inputs (per
-[`def:three-calibration-discipline`](../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md)):
+[`def:three-calibration-discipline`](../../folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.md)):
 
 | ID | Calibration | (Co)homology | Role |
 |----|-------------|--------------|------|
@@ -252,14 +251,14 @@ as the $H^2$ calibration — not an additional fit.
    > $\delta_{CS} = \hbar_q^4[5]_q$. **That form is structurally ruled out
    > by the corpus itself**, and the entry mis-attributed it besides:
    >
-   > - [`archimedean-functor-uniqueness-context`](../folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.md)
+   > - [`archimedean-functor-uniqueness-context`](../folio/meqou-standard-model/mass-theory/archimedean-functor-uniqueness-context.md)
    >   calls it *"a legacy PSLQ-empirical conjecture, since superseded by
    >   `prop:em-coupling-bring-zero-mode`"*, requiring *"arbitrary integer
    >   ratios … that would have to come from a non-pentagon source"*, and
    >   *"ruled out **structurally** in addition to the existing PSLQ
    >   ruling."*
    > - The live table in
-   >   [`electroweak-higgs-torus-link-triplet-table1-data`](../folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table1-data.md)
+   >   [`electroweak-higgs-torus-link-triplet-table1-data`](../folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table1-data.md)
    >   carries the same form marked **`open: N_v = ?`**.
    > - `prop:alpha-em-categorical-trace`, the label cited as its source,
    >   contains **no such formula**. That proposition is an *identity* —

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-13T17:36:42.859526+00:00",
-  "commitSha": "b5f5f6bd8f92f88c6532d78513db772b50af553c",
+  "computedAt": "2026-12-27T22:05:14.648233+00:00",
+  "commitSha": "e76d41c94b4acd2c16d4a01d3a84a011931715ae",
   "assertions": [
     {
       "name": "cross_anchor_prune_FAILS_and_the_reason_is_sensitivity",
@@ -10,7 +10,7 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "exact",
-      "source": "c agrees across the two pins to ~1e-7 relative, and that is NOT evidence of anchor-independence -- the test has no power here. c_3 is amplified 2.05889e+6x (extracted through 1/u^3); c is amplified 9.57631x (no magnifier). Ratio 214998.0x. Recorded as a FAILED prune. The c_3 swing reproduces AGENTS.md's recorded 2.3912 % (2.39121 %), which is the calibration."
+      "source": "c agrees across the two pins to ~1e-7 relative, and that is NOT evidence of anchor-independence -- the test has no power here. c_3 is amplified 2.42013e+6x (extracted through 1/u^3); c is amplified 9.58194x (no magnifier). Ratio 252572.0x. Recorded as a FAILED prune. Both c_3 are the same live CODATA-2022 extraction at the two pins; their swing is 2.81076 %."
     },
     {
       "name": "doubling_identity_is_exact_for_a_genuine_constant_residue_character",
@@ -42,7 +42,7 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "exact",
-      "source": "At q0 alone the free c reaches the requirement exactly: c = 5.96831620269991 gives cosh(c ln q0) = kappa to 0.0. So scope-(b) covers 'as a FUNCTION of q' ONLY; a pointwise match is always available and carries no information. Quoting this exclusion without that scope would be the over-claim AGENTS.md's (a)/(b) rule exists to prevent."
+      "source": "At q0 alone the free c reaches the requirement exactly: c = 13.8362908679113 gives cosh(c ln q0) = kappa to 0.0. So scope-(b) covers 'as a FUNCTION of q' ONLY; a pointwise match is always available and carries no information. Quoting this exclusion without that scope would be the over-claim AGENTS.md's (a)/(b) rule exists to prevent."
     },
     {
       "name": "the_near_integer_is_recorded_as_a_check_against_and_not_pursued",
@@ -50,7 +50,7 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "exact",
-      "source": "c at the live cell is 5.9683162027, which is 0.5281 % from 6. Recorded as a check-AGAINST and NOT pursued: a near-integer found by solving against the target is selection against the target (NO FITTING), and the cell is provisional besides -- the 2026-09-13 owner ruling records that its element nuc11_interleaved FAILS the confinement SDP on (2,1) and (1,1,1), so c moves when the element is replaced. No search was run for a reason c should be 6."
+      "source": "c at the live cell is 13.8362908679, which is 1.169 % from 14. Recorded as a check-AGAINST and NOT pursued: a near-integer found by solving against the target is selection against the target (NO FITTING), and the cell is provisional besides -- the 2026-09-13 owner ruling records that its element nuc11_interleaved FAILS the confinement SDP on (2,1) and (1,1,1), so c moves when the element is replaced. No search was run for a reason c should be 14."
     },
     {
       "name": "the_q_dependent_residue_survivor_is_VACUOUS_not_open",
@@ -58,30 +58,31 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "exact",
-      "source": "cosh is onto [1, inf), so wherever 1 <= kappa a q-dependent residue reproducing it exists BY CONSTRUCTION -- one sets a(q) := arcosh(kappa(q)), reading the residue off the answer. Measured, kappa on the z_D base stays >= 1 throughout q in (1, 10] (min 1.53328285794 at the low end, rising to 8.02430932715 at q = 10), so the vacuity is not conditional in the physical domain. Proved in general by QOU.QBeta.CharacterDoubling.exists_q_dependent_residue_of_one_le. Same disposition EigenphaseCarrierVacuity gives the elliptic trichotomy's middle branch ('M arbitrary -- CIRCULAR'), reached independently on the hyperbolic side. Only a residue whose q-dependence is DERIVED can carry content."
+      "source": "cosh is onto [1, inf), so wherever 1 <= kappa a q-dependent residue reproducing it exists BY CONSTRUCTION -- one sets a(q) := arcosh(kappa(q)), reading the residue off the answer. Measured, kappa on the z_D base stays >= 1 throughout q in (1, 10] (min 1.53328315057 at the low end, rising to 8.0243108586 at q = 10), so the vacuity is not conditional in the physical domain. Proved in general by QOU.QBeta.CharacterDoubling.exists_q_dependent_residue_of_one_le. Same disposition EigenphaseCarrierVacuity gives the elliptic trichotomy's middle branch ('M arbitrary -- CIRCULAR'), reached independently on the hyperbolic side. Only a residue whose q-dependence is DERIVED can carry content."
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "qbeta-constant-residue-character-doubling",
   "scriptFile": "qbeta_constant_residue_character_doubling_probe.py",
-  "scriptHash": "fc78eb0d558b",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "04c6effc8a25",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -89,32 +90,32 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_constant_residue_character_doubling_probe.py"
   },
-  "description": "The hyperbolic branch that the ruled base re-opens for route 5 is itself closed for CONSTANT residues. Kohno-Drinfeld fixes hbar = 2 ln q, so a constant-residue generator eigenvalue is c*ln q and its character is cosh(c ln q), which satisfies chi(q^2) = 2 chi(q)^2 - 1 for EVERY c (the cosh double-angle law; the hyperbolic analogue of the ln(q^2) = 2 ln q identity that PhaseFailsLogFunctionalEquation uses to exclude the same holonomy on the elliptic reading). The requirement function kappa(q) = Q_codata/(Q_base(q)(1-u^2)) on the z_D base misses that identity by 59-70 % across q in {q0, 1.5, 2, 3}, and no rescaling rescues it (lambda(q) spreads 28.86 % against lambda == 1 for a genuine character). ALSO REPORTS A FAILED PRUNE: cross-anchor rigidity, the obvious test, has no power here -- c is amplified ~9.6x across the two pins while c_3 is amplified ~2.06e6x through its 1/u^3 extraction, a ratio of 2.15e5, so the pins' agreement on c is evidence about the test and not about c. SCOPE: (b) for 'as a FUNCTION of q' only; at a single q0 the free c reaches any kappa >= 1 and the exclusion does NOT hold. What survives is what the elliptic sibling leaves open -- a q-dependent residue, a non-flat construction, or a q-dependent-parameter transcendental object.",
-  "bean": "qou-pdix",
-  "also": "qou-cds1",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357873607281",
+  "description": "The hyperbolic branch that the ruled base re-opens for route 5 is itself closed for CONSTANT residues. Kohno-Drinfeld fixes hbar = 2 ln q, so a constant-residue generator eigenvalue is c*ln q and its character is cosh(c ln q), which satisfies chi(q^2) = 2 chi(q)^2 - 1 for EVERY c (the cosh double-angle law; the hyperbolic analogue of the ln(q^2) = 2 ln q identity that PhaseFailsLogFunctionalEquation uses to exclude the same holonomy on the elliptic reading). The requirement function kappa(q) = Q_codata/(Q_base(q)(1-u^2)) on the z_D base misses that identity by 59-70 % across q in {q0, 1.5, 2, 3}, and no rescaling rescues it (lambda(q) spreads 28.86 % against lambda == 1 for a genuine character). ALSO REPORTS A FAILED PRUNE: cross-anchor rigidity, the obvious test, has no power here -- c is amplified ~9.58x across the two pins while c_3 is amplified ~2.42e+6x through its 1/u^3 extraction, a ratio of 2.53e+5, so the pins' agreement on c is evidence about the test and not about c. SCOPE: (b) for 'as a FUNCTION of q' only; at a single q0 the free c reaches any kappa >= 1 and the exclusion does NOT hold. What survives is what the elliptic sibling leaves open -- a q-dependent residue, a non-flat construction, or a q-dependent-parameter transcendental object.",
+  "bean": "qou-pdix",
+  "also": "qou-cds1",
   "cross_anchor_amplification": [
     {
       "quantity": "c (z_D order-zero)",
-      "proton": "11.1682696535433455877290055307853616602482128167488821020506",
-      "muon": "11.1682685685838719945044171723453194107460850904125553549170",
-      "rel_swing": "0.0000000971466043756384944001747021681609385721820209161258532584036",
-      "amplification": "8.36456859270330917518034539740509224306225516279117790863144"
+      "proton": "11.1682718766958461469235559523164319619919976433972083746049",
+      "muon": "11.1682707917361106903375067737610323642764071309073070855530",
+      "rel_swing": "0.0000000971466084847473636106307050947866044714845573815885458398339",
+      "amplification": "8.36456894650798626398248073742110605545986636028757498390837"
     },
     {
       "quantity": "c (dashboard, LIVE)",
-      "proton": "5.96831620269990867767004400909184329468627433870819778311346",
-      "muon": "5.96831553890480799784689776015815259071086555186655841387804",
-      "rel_swing": "0.000000111219827860249724684505981149495767353787541438979712199032",
-      "amplification": "9.57630876534277133603356372272599202995577246220413879631624"
+      "proton": "13.8362908679113155903682450193790989793771539952684562974092",
+      "muon": "13.8362893281368991564628909857071763752816114488821478825338",
+      "rel_swing": "0.000000111285201441153644907910124903049161503742144343312339275296",
+      "amplification": "9.58193759617155742897681833585512598304534165101745449974848"
     },
     {
-      "quantity": "c_3 (recorded)",
-      "proton": "-2.06934257711516783787971951724962858902203099810343886691284",
-      "muon": "-2.01986031",
-      "rel_swing": "0.0239120712357594024105711299331321567028159736640033652091808",
-      "amplification": "2058889.87402708396635798809342012576506896587520586932310116"
+      "quantity": "c_3 (live, both pins)",
+      "proton": "-1.76045485833244113729941248537926622785094931697142931455447",
+      "muon": "-1.71097277973195176697774085810501554513190946003737992355114",
+      "rel_swing": "0.0281075532077887925976972545826795715529397311036983010850855",
+      "amplification": "2420131.49394818509309976900636317911473833612340044196196962"
     }
   ],
   "doubling_control": [
@@ -138,84 +139,84 @@
   "doubling_defect_by_point": [
     {
       "q": "1.10997858275138080759166909561076887987449912187357873607281",
-      "lhs": "1.95697208797539522642866867814755216224015736939433174667551",
-      "rhs": "5.19072776227740058272029245816412621225671516518718459768466",
-      "rel_defect": "0.622986953352224063798739666919589306700223575878570902341603"
+      "lhs": "1.95697246146769239881487836087671022569422018907871627697591",
+      "rhs": "5.19073012530482233513234738311521765372829286831553145654714",
+      "rel_defect": "0.622987053029891352337582376090009189620516111811319650475844"
     },
     {
       "q": "1.50000000000000000000000000000000000000000000000000000000000",
-      "lhs": "2.66187364631942904703403566206666650973926669569220548246969",
-      "rhs": "9.01485827074516374614918051781352636856570478756112552943833",
-      "rel_defect": "0.704723738701728931117616816010538607268573811736090670543167"
+      "lhs": "2.66187415434369217028982376991682812200375706070156154347860",
+      "rhs": "9.01486209345965346050740325935477714262962788099687951016294",
+      "rel_defect": "0.704723807558309650269593885626636752416062938545500973113342"
     },
     {
       "q": "2.00000000000000000000000000000000000000000000000000000000000",
-      "lhs": "3.69777787731621176813834199128287842039768182592895736115989",
-      "rhs": "11.8485736522595796111386544847259093129437137368932633396228",
-      "rel_defect": "0.687913669118221005617600026078251942453890140788781908752729"
+      "lhs": "3.69777858304500694011441687313643842424128215175152297662064",
+      "rhs": "11.8485785566154221826659932776539602171839604488534630675094",
+      "rel_defect": "0.687913738734472535996045555710691317002791145794215177126054"
     },
     {
       "q": "3.00000000000000000000000000000000000000000000000000000000000",
-      "lhs": "7.27868118444612984737662165983811283438142349543937206043835",
-      "rhs": "17.8853203573671990667500465681031668478381116389833296827159",
-      "rel_defect": "0.593036018421221894295644279228860937612207326476093643014607"
+      "lhs": "7.27868257359795918015642395896704819511033228829068682248965",
+      "rhs": "17.8853275659752313832713153532789192666419288272587164926305",
+      "rel_defect": "0.593036104776475464139697265940388359869655616028265819652264"
     }
   ],
-  "rescaling_lambda_spread": "0.288607940480434225659994235858943797454726652404226152805766",
+  "rescaling_lambda_spread": "0.288607940480434225659994235858943797454726652404226152805765",
   "kappa_ge_one_scan": [
     {
       "q": "1.001",
-      "kappa": "1.53328285793662165422849602530454564126508853048403992528894",
+      "kappa": "1.53328315056692555307001321534343396922453193108017542564310",
       "ge_one": true
     },
     {
       "q": "1.01",
-      "kappa": "1.55376045771907583756922313060223442346842530342512999841048",
+      "kappa": "1.55376075425757333320246383223698325800895932979450660021094",
       "ge_one": true
     },
     {
       "q": "1.05",
-      "kappa": "1.64089428344309943283086943120286879823090935331759176311940",
+      "kappa": "1.64089459661127342259972810231230636258130602608282357491012",
       "ge_one": true
     },
     {
       "q": "1.1",
-      "kappa": "1.74067176653418111453800234760344359927416814828992711545988",
+      "kappa": "1.74067209874510057561353306240332734790528414220618943556193",
       "ge_one": true
     },
     {
       "q": "1.2",
-      "kappa": "1.91037896415875983346878580449249307572210732410564741033757",
+      "kappa": "1.91037932875865994324989656547150900292652153424125614454046",
       "ge_one": true
     },
     {
       "q": "1.5",
-      "kappa": "2.23772856606260042467337199058160404776929449004937597417882",
+      "kappa": "2.23772899313787028794927300058854202800881969763748545692146",
       "ge_one": true
     },
     {
       "q": "2",
-      "kappa": "2.53461768835652802195749038186346664377307007250667762335158",
+      "kappa": "2.53461817209372013358314492021801411993697898923962939133947",
       "ge_one": true
     },
     {
       "q": "3",
-      "kappa": "3.07289117586086987893964815327149015566693654635699060169807",
+      "kappa": "3.07289176232870520734072158368892019354068035416688614259730",
       "ge_one": true
     },
     {
       "q": "5",
-      "kappa": "4.37533306931352500887904327903409620918514795766959939377459",
+      "kappa": "4.37533390435517378520117309288156054358051142991917126046960",
       "ge_one": true
     },
     {
       "q": "10",
-      "kappa": "8.02430932714737973886750385539258138353783123101176088848765",
+      "kappa": "8.02431085860393051608059617405886542817083032027933132833505",
       "ge_one": true
     }
   ],
   "invariant_cited": "QOU.QBeta.CharacterDoubling (sorry-free, this PR): cosh_doubling, char_doubling_of_constant_residue, not_constant_residue_character_of_doubling_fails -- the last quantified over all c at once, exactly as its elliptic sibling QOU.QBeta.PhaseFailsLogFunctionalEquation is.",
-  "failed_prune_recorded": "cross-anchor rigidity. Reported as a failure with its measured reason rather than omitted: the two pins are 11.6141 ppb apart and c carries no magnifier, so the test is 2.15e5 times less sensitive here than where the corpus uses it. An agent reading only the agreement would conclude c is anchor-independent, which this does NOT show.",
-  "not_pursued": "c = 5.96832 at the live cell is 0.5281 % from 6. Check-AGAINST only. Selection against the target is forbidden (NO FITTING), and the cell is provisional -- its element nuc11_interleaved fails the confinement SDP per the 2026-09-13 owner ruling.",
+  "failed_prune_recorded": "cross-anchor rigidity. Reported as a failure with its measured reason rather than omitted: the two pins are 11.6141 ppb apart and c carries no magnifier, so the test is 2.53e+5 times less sensitive here than where the corpus uses it. An agent reading only the agreement would conclude c is anchor-independent, which this does NOT show.",
+  "not_pursued": "c = 13.8363 at the live cell is 1.169 % from 14. Check-AGAINST only. Selection against the target is forbidden (NO FITTING), and the cell is provisional -- its element nuc11_interleaved fails the confinement SDP per the 2026-09-13 owner ruling.",
   "scope": "(b) for the constant-residue exclusion AS A FUNCTION, citing a proved identity; (a) for every number; explicitly NOT an exclusion at a point. Derives no alpha, selects no base, wires nothing."
 }

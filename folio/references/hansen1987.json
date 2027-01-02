@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hansen1987",
+  "type": "article-journal",
+  "title": "The neutron halo of extremely neutron-rich nuclei",
+  "author": [
+    {
+      "family": "Hansen",
+      "given": "P. G."
+    },
+    {
+      "family": "Jonson",
+      "given": "B."
+    }
+  ],
+  "container-title": "Europhysics Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1987,
+        8,
+        15
+      ]
+    ]
+  },
+  "volume": "4",
+  "page": "409-414",
+  "issue": "4",
+  "DOI": "10.1209/0295-5075/4/4/005",
+  "URL": "https://doi.org/10.1209/0295-5075/4/4/005",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 15 Aug 1987, DOI)."
+}

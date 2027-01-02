@@ -36,7 +36,7 @@ theorem splitDeg_of_mem (hG : DirectSum.IsInternal G) {d : ℤ} {x : X} (hx : x 
     splitDeg hG x = Finsupp.single d x := by
   have h1 : (LinearEquiv.ofBijective (DirectSum.coeLinearMap G) hG).symm x =
       DirectSum.lof k ℤ (fun d => G d) d ⟨x, hx⟩ := by
-    rw [LinearEquiv.symm_apply_eq, LinearEquiv.ofBijective_apply]
+    rw [LinearEquiv.symm_apply_eq]
     exact (DirectSum.coeLinearMap_of (R := k) G d ⟨x, hx⟩).symm
   rw [splitDeg, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, DirectSum.toModule_lof]
   rfl
@@ -123,7 +123,6 @@ theorem isInternal_tensorDeg (h₁ : DirectSum.IsInternal G₁) (h₂ : DirectSu
       exact h4 (Submodule.mem_top (x := y))
     refine eq_top_iff.2 fun t _ => ?_
     induction t with
-    | zero => exact T.zero_mem
     | add a b ha hb => exact T.add_mem (ha trivial) (hb trivial)
     | tmul x y =>
       have h4 : ⨆ a, G₁ a ≤ T.comap ((TensorProduct.mk k M N).flip y) :=
@@ -207,7 +206,6 @@ theorem indMk_induction {P : Submodule k (Ind Q S h₁ h₂ W)} (hG : ⨆ d, G d
   refine eq_top_iff.2 fun z _ => ?_
   obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   induction t with
-  | zero => exact P.zero_mem
   | add a b ha hb => exact P.add_mem (ha trivial) (hb trivial)
   | tmul r x =>
     have h4 : ⨆ a, KLRAlgebra.homog Q S c a ≤ P.comap ((indMkₗ Q S h₁ h₂).flip x) :=
@@ -221,13 +219,15 @@ variable {c Q} (hc : ∀ i j, c i j = c j i) (hQ : IsHomog c Q)
 noncomputable def indSplit₀ (hG : DirectSum.IsInternal G) :
     KLRAlgebra Q S ⊗[k] W →ₗ[k] (ℤ →₀ Ind Q S h₁ h₂ W) :=
   TensorProduct.lift ((convDeg (indMkₗ Q S h₁ h₂)).compl₁₂
-    (degMap (S := S) hc hQ).toLinearMap (splitDeg hG))
+    ((AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap ∘ₗ (degMap (S := S) hc hQ).toLinearMap)
+    (splitDeg hG))
 
 omit [IsScalarTower k (KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) W] in
 theorem indSplit₀_tmul (hG : DirectSum.IsInternal G) {a b : ℤ} {r : KLRAlgebra Q S} {x : W}
     (hr : r ∈ KLRAlgebra.homog Q S c a) (hx : x ∈ G b) :
     indSplit₀ S h₁ h₂ hc hQ hG (r ⊗ₜ x) = Finsupp.single (a + b) (indMk Q S h₁ h₂ r x) := by
-  have h3 : (degMap (S := S) hc hQ).toLinearMap r = Finsupp.single a r := degMap_homog hc hQ _ hr
+  have h3 : ((AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap ∘ₗ (degMap (S := S) hc hQ).toLinearMap) r =
+      Finsupp.single a r := congrArg AddMonoidAlgebra.coeff (degMap_homog hc hQ _ hr)
   rw [indSplit₀, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply, splitDeg_of_mem hG hx]
   refine (congrArg (fun z => convDeg (indMkₗ Q S h₁ h₂) z (Finsupp.single b x)) h3).trans ?_
   exact convDeg_single _ _ _ _ _
@@ -239,11 +239,6 @@ theorem indSplit₀_gen (hG : IsGradedPair c Q S₁ S₂ G) (r : KLRAlgebra Q S)
       indSplit₀ S h₁ h₂ hc hQ hG.isInternal (r ⊗ₜ (a • x)) := by
   set δ := indSplit₀ S h₁ h₂ hc hQ hG.isInternal with hδ
   induction a with
-  | zero =>
-    have h0 : (0 : KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) • x = 0 :=
-      zero_smul (KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) x
-    rw [map_zero, mul_zero, zero_tmul]
-    exact congrArg δ ((congrArg (r ⊗ₜ[k] ·) h0).trans (tmul_zero _ _)).symm
   | add a b ha hb =>
     have h0 : (a + b) • x = a • x + b • x := add_smul a b x
     rw [map_add, mul_add, add_tmul, map_add, ha, hb, ← map_add, ← tmul_add]

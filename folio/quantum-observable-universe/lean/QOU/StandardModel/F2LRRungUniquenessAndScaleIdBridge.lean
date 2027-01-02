@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F2` Left–Right / Pati–Salam Rung Uniqueness (`k_R = 14`, `k_4C = 7`) & Exact `109 L_IR + 44 L_UV = 109 t_F` Scale-Identification Bridge
@@ -155,14 +156,6 @@ section OrderedPartA
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    linarith [zero_lt_one (α := R)]
-  · exact hpos
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by
@@ -299,7 +292,7 @@ theorem f2_n70_ceiling_and_unique_rung_14
     (∀ k : ℕ, 0 < bringDen q qi k ↔ k ≤ 15) ∧
     (∀ k : ℕ, ((∃ j : ℕ, k = 2 * j) ∧ 0 < bringDen q qi k ∧ 12 < k) ↔ k = 14) ∧
     (∀ k : ℕ, (13 < k ∧ k < 15) ↔ k = 14) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have he871 : 256 * sweedlerStep q ^ 4 < 1 := (quarter_window_of_w15 hq1 hw15).2
   have hD15_pos : 0 < bringDen q qi 15 := by
     rw [bringDen_succ_cleared hinv 14]
@@ -595,7 +588,7 @@ theorem f2_lr_rung_and_scale_id_capstone
     kR = 14 ∧
     256 * sweedlerStep q ^ 4 < 1 := by
   have hq1 := P.hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one P.hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt P.hinv hq1
   have hhpos : 0 < q - qi := by
     have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
     rw [one_mul, P.hinv] at h1

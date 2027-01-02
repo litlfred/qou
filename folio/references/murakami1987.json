@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murakami1987",
+  "type": "article-journal",
+  "title": "The Kauffman polynomial of links and representation theory",
+  "author": [
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    }
+  ],
+  "container-title": "Osaka Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "24",
+  "page": "745-758",
+  "issue": "4",
+  "note": "verified 2026-12-27 on the first page of the article in the Osaka University repository (ojm24_04_04: title, author, volume, issue, pages, 1987). No DOI was checked."
+}

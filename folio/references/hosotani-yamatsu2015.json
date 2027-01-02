@@ -23,5 +23,8 @@
   },
   "URL": "https://doi.org/10.1093/ptep/ptv153",
   "DOI": "10.1093/ptep/ptv153",
-  "note": "arXiv:1504.03817. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "note": "arXiv:1504.03817; Prog. Theor. Exp. Phys. 2015(11) (2015), 111B01, DOI 10.1093/ptep/ptv153. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "volume": "2015",
+  "issue": "11",
+  "page": "111B01"
 }

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-pair-activation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-activation",
+  "kind": "proposition",
+  "title": "One loop round an inactive pair activates it",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp",
+    "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-pair-activation"
+  ],
+  "tags": [
+    "inactive-pair",
+    "emission",
+    "crossing",
+    "singlet"
+  ],
+  "leanRef": "qou:QOU.PairActivation.pair_activation_all",
+  "text": "pair-activation.md",
+  "provenance": "authored"
+}

@@ -75,7 +75,7 @@ theorem SmoothAction.IsProperlyDiscontinuous.nonempty_cutoff [FiniteDimensional 
       (hA.isOpen_diff_saturation (hK n) (hKU n))
       (diff_subset_diff (hKU _) (SetAction.saturation_mono (hKi n)))
   choose O hOo hKO hOU hOc using hO
-  choose b hbO hbs hbr using fun n => (hOo n).exists_smooth_support_eq
+  choose b hbO hbs hbr using fun n => IsOpen.exists_contDiff_support_eq (n := ⊤) (hOo n)
   have hb₀ (n : ℕ) (x : E) : 0 ≤ b n x := (hbr n (mem_range_self x)).1
   have hbK {n m : ℕ} {x : E} (hx : x ∈ A.saturation (K m)) (hb : b n x ≠ 0) : n < m := by
     by_contra h
@@ -127,6 +127,6 @@ theorem SmoothAction.IsProperlyDiscontinuous.nonempty_cutoff [FiniteDimensional 
     have hfin : (Function.support fun k => b k (A.act g x)).Finite :=
       (finite_lt_nat (n + 2)).subset fun k hk =>
         hbK (SetAction.subset_saturation (hKU _) hg) hk
-    exact (finsum_pos' (fun k => hb₀ k _) ⟨n, (hb₀ n _).lt_of_ne' hgO⟩ hfin).ne'
+    exact (finsum_pos (fun k => hb₀ k _) ⟨n, (hb₀ n _).lt_of_ne' hgO⟩ hfin).ne'
 
 end MathlibExt.SmoothForms

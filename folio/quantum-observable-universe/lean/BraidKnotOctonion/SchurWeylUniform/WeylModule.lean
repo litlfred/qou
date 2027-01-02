@@ -123,7 +123,6 @@ theorem depth_move {μ : Fin d → ℕ} {i j : Fin d} (hij : (j : ℕ) = i + 1) 
     depth (move μ j i) = depth μ + 1 := by
   have h1 := sum_move (fun x : Fin d => d - 1 - (x : ℕ)) (Adj.ne (Or.inr hij : Adj j i)) hj
   have := j.isLt
-  simp only at h1
   rw [depth, depth]
   omega
 
@@ -131,7 +130,6 @@ theorem depth_move' {μ : Fin d → ℕ} {i j : Fin d} (hij : (j : ℕ) = i + 1)
     depth (move μ i j) + 1 = depth μ := by
   have h1 := sum_move (fun x : Fin d => d - 1 - (x : ℕ)) (Adj.ne (Or.inl hij : Adj i j)) hi
   have := j.isLt
-  simp only at h1
   rw [depth, depth]
   omega
 
@@ -442,7 +440,7 @@ theorem mult_eq_bot (hd : d < (partitionShape lam).colLen 0) : Mult d h b lam = 
   obtain ⟨k, hk⟩ := p.1.2.2.bijective.2 ⟨(d, 0), YoungDiagram.mem_iff_lt_colLen.2 hd⟩
   have h1 := SeparatedRing.row_lt p.1.2 p.1.1 p.2.1 p.2.2 k k rfl
   rw [hk] at h1
-  simp only at h1
+  dsimp only at h1
   omega
 
 include h in

@@ -58,7 +58,7 @@ theorem isGLB_relative_iff (Q : H.Quot st p K U) (m : CuspMeans H) {n : ℕ} {y 
     have hf : IsCuspCocycle H f 1 :=
       { le := fun s => by
           refine (hφ _).trans_eq ?_
-          rw [str_single, l1_single, abs_one]
+          rw [str_single]; exact (l1_single _ _ _).trans abs_one
         smul := fun g s => by
           have : p.comp (st.S (n + 1) (g • s)) = p.comp (st.S (n + 1) s) := ContinuousMap.ext fun t =>
             (congrArg p (st.smul (n + 1) g s t)).trans (Q.inv g _)

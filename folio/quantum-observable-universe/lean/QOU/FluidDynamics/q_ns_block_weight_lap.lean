@@ -1,3 +1,5 @@
+import QOU.FluidDynamics.q_ns_block_pair_cascade
+import QOU.FluidDynamics.q_ns_block_ladder_negative
 import QOU.FluidDynamics.q_ns_block_ladder
 
 /-!
@@ -243,5 +245,147 @@ theorem blockDiag_strictMono (q : Kˣ) (hq : 0 < (q : K)) (s : ℕ) :
     _ = _ := by ring
 
 end Ordered
+
+section Statement
+
+variable {K : Type*} [CommRing K] (q : Kˣ)
+
+theorem jk_mul_sub_one' (x : K) (n : ℕ) : jk x n * (x - 1) = x ^ n - 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [jk_succ, add_mul, ih]; ring
+
+/-- The first entry of a block: `L(A^{r+1}) = d_0(r+1) A^{r+1}`. -/
+theorem lap_block_diag_zero (r : ℕ) :
+    lap q ((α (R := K) q * γ q) ^ (r + 1)) = blockDiag q (r + 1) 0 • (α q * γ q) ^ (r + 1) := by
+  rw [lap_alphaGamma_pow]; congr 1; simp only [blockDiag, zero_add, jk_one, jk_zero]; ring
+
+/-- `L` maps the block `A^{r+1} K[ζ]` to itself. -/
+theorem lap_block_stable (r : ℕ) (P : Polynomial K) :
+    ∃ Q : Polynomial K, lap q ((α (R := K) q * γ q) ^ (r + 1) * ev q P) =
+      (α q * γ q) ^ (r + 1) * ev q Q := by
+  induction P using Polynomial.induction_on' with
+  | add P₁ P₂ h₁ h₂ =>
+    obtain ⟨Q₁, e₁⟩ := h₁; obtain ⟨Q₂, e₂⟩ := h₂
+    exact ⟨Q₁ + Q₂, by rw [map_add, mul_add, map_add, e₁, e₂, map_add, mul_add]⟩
+  | monomial n c =>
+    cases n with
+    | zero =>
+      refine ⟨Polynomial.monomial 0 (c * blockDiag q (r + 1) 0), ?_⟩
+      rw [ev_monomial, ev_monomial, pow_zero, mul_smul_comm, mul_one, map_smul,
+        lap_block_diag_zero, mul_smul_comm, mul_one, smul_smul]
+    | succ k =>
+      obtain ⟨a, ha⟩ := lap_block_diag q r k
+      refine ⟨Polynomial.monomial k (c * a) +
+        Polynomial.monomial (k + 1) (c * blockDiag q (r + 1) (k + 1)), ?_⟩
+      rw [ev_monomial, mul_smul_comm, map_smul, ha, map_add, ev_monomial, ev_monomial, mul_add,
+        mul_smul_comm, mul_smul_comm, smul_add, smul_smul, smul_smul]
+
+/-- The closed form of the diagonal entry, without a division: with `x = q²`,
+`d_m(r+1) (x - 1)² x^{m+2r+1} = (x^{m+1} - 1)(x^{m+2(r+1)} - 1)`. -/
+theorem blockDiag_mul_eq (r m : ℕ) :
+    blockDiag q (r + 1) m * (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (m + 2 * (r + 1) - 1)) =
+      (((q : K) * q) ^ (m + 1) - 1) * (((q : K) * q) ^ (m + 2 * (r + 1)) - 1) := by
+  have e : ((q⁻¹ : Kˣ) : K) * (q : K) = 1 := q.inv_mul
+  have h1 := jk_inv_mul_pow q m
+  have h2 := jk_inv_mul_pow (q * q) r
+  rw [mul_inv, Units.val_mul, Units.val_mul] at h2
+  have h3 := jk_mul_sub_one' ((q : K) * q) (m + 1)
+  have h4 := jk_mul_sub_one' ((q : K) * q) m
+  have h5 := jk_mul_sub_one' ((q : K) * q * ((q : K) * q)) (r + 1)
+  rw [show m + 2 * (r + 1) - 1 = m + (r + r + 1) by omega]
+  unfold blockDiag
+  set y := ((q⁻¹ : Kˣ) : K)
+  set J1 := jk (y * y) (m + 1)
+  set J2 := jk (y * y * (y * y)) (r + 1)
+  set J3 := jk ((q : K) * q) m
+  have hx : ((q : K) * q) ^ (m + (r + r + 1)) =
+      ((q : K) * q) ^ m * ((q : K) * q * ((q : K) * q)) ^ r * ((q : K) * q) := by
+    rw [pow_add, pow_succ, pow_add, mul_pow ((q : K) * q) ((q : K) * q)]; ring
+  have hy : ((q : K) * q) ^ (m + 2 * (r + 1)) =
+      ((q : K) * q) ^ m * ((q : K) * q * ((q : K) * q)) ^ (r + 1) := by
+    rw [pow_add, pow_mul]; congr 2; ring
+  have hz : ((q : K) * q * ((q : K) * q)) ^ (r + 1) =
+      ((q : K) * q * ((q : K) * q)) ^ r * ((q : K) * q * ((q : K) * q)) := pow_succ _ _
+  calc _ = (y * q) * (J1 * ((q : K) * q) ^ m * ((q : K) * q - 1)) *
+        (((q : K) * q + y * q) * (((q : K) * q - 1) *
+            (J2 * ((q : K) * q * ((q : K) * q)) ^ r)) +
+          ((q : K) * q * ((q : K) * q)) ^ r * ((q : K) * q * ((q : K) * q)) *
+            (J3 * ((q : K) * q - 1))) := by rw [hx]; ring
+    _ = _ := by
+      rw [h1, h2, h3, h4, e, hy, ← hz]
+      linear_combination (((q : K) * q) ^ (m + 1) - 1) * h5
+
+/-- **The weight-block ladder of the `q`-Laplacian, all parts.** With `A = αγ`, `D = βδ`,
+`ζ = βγ` and `x = q²`:
+(a) the ladders `X₊` on `A^r ζ^k` and `X₋` on `D^r ζ^k`;
+(b) the products inside the two families of blocks;
+(c) `L` preserves each block `A^s K[ζ]`, `s ≥ 1`, is upper triangular there with diagonal
+entries `blockDiag q s m`, whose closed form is given without and, when `x - 1` is a unit, with
+a division; over an ordered ring with `q > 0` the entries strictly increase in `m`;
+(d) the pair product `X₊ζ^{j+1} · X₋ζ^{k+1}`, with coefficients at least `(j+1)(k+1)` over an
+ordered ring with `q ≥ 1`. -/
+theorem weight_block_ladder :
+    ((∀ r : ℕ, fieldPlus q ((α (R := K) q * γ q) ^ r) = 0) ∧
+      (∀ r k : ℕ, fieldPlus q ((α (R := K) q * γ q) ^ r * zetaB q ^ (k + 1)) =
+        (((q⁻¹ : Kˣ) : K) * jk (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) (k + 1)) •
+          ((α q * γ q) ^ (r + 1) * zetaB q ^ k)) ∧
+      (∀ r : ℕ, fieldMinus q ((β (R := K) q * δ q) ^ r) = 0) ∧
+      (∀ r k : ℕ, fieldMinus q ((β (R := K) q * δ q) ^ r * zetaB q ^ (k + 1)) =
+        jk ((q : K) * q) (k + 1) • ((β q * δ q) ^ (r + 1) * zetaB q ^ k))) ∧
+    ((∀ r j s k : ℕ, ((α (R := K) q * γ q) ^ r * zetaB q ^ j) *
+          ((α q * γ q) ^ s * zetaB q ^ k) =
+        (((((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) ^ j) ^ s) •
+          ((α q * γ q) ^ (r + s) * zetaB q ^ (j + k))) ∧
+      (∀ r j s k : ℕ, ((β (R := K) q * δ q) ^ r * zetaB q ^ j) *
+          ((β q * δ q) ^ s * zetaB q ^ k) =
+        ((((q : K) * q) ^ j) ^ s) • ((β q * δ q) ^ (r + s) * zetaB q ^ (j + k)))) ∧
+    ((∀ (s : ℕ), 1 ≤ s → ∀ P : Polynomial K, ∃ Q : Polynomial K,
+        lap q ((α (R := K) q * γ q) ^ s * ev q P) = (α q * γ q) ^ s * ev q Q) ∧
+      (∀ s : ℕ, 1 ≤ s → lap q ((α (R := K) q * γ q) ^ s) =
+        blockDiag q s 0 • (α q * γ q) ^ s) ∧
+      (∀ s m : ℕ, 1 ≤ s → ∃ c : K, lap q ((α (R := K) q * γ q) ^ s * zetaB q ^ (m + 1)) =
+        c • ((α q * γ q) ^ s * zetaB q ^ m) +
+          blockDiag q s (m + 1) • ((α q * γ q) ^ s * zetaB q ^ (m + 1))) ∧
+      (∀ s m : ℕ, 1 ≤ s →
+        blockDiag q s m * (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (m + 2 * s - 1)) =
+          (((q : K) * q) ^ (m + 1) - 1) * (((q : K) * q) ^ (m + 2 * s) - 1)) ∧
+      (IsUnit ((q : K) * q - 1) → ∀ s m : ℕ, 1 ≤ s →
+        blockDiag q s m = (((q : K) * q) ^ (m + 1) - 1) * (((q : K) * q) ^ (m + 2 * s) - 1) *
+          Ring.inverse (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (m + 2 * s - 1))) ∧
+      (∀ [LinearOrder K] [IsStrictOrderedRing K], 0 < (q : K) →
+        ∀ s : ℕ, StrictMono (blockDiag q s))) ∧
+    ((∀ j k : ℕ, fieldPlus q (zetaB (R := K) q ^ (j + 1)) * fieldMinus q (zetaB q ^ (k + 1)) =
+        (jk ((q : K) * q) (j + 1) * jk ((q : K) * q) (k + 1)) •
+          ((q : K) • zetaB q ^ (j + k + 1) + ((q : K) * q) • zetaB q ^ (j + k + 2))) ∧
+      (∀ [LinearOrder K] [IsStrictOrderedRing K], 1 ≤ (q : K) → ∀ j k : ℕ,
+        ((j : K) + 1) * ((k : K) + 1) ≤
+            jk ((q : K) * q) (j + 1) * jk ((q : K) * q) (k + 1) * q ∧
+          ((j : K) + 1) * ((k : K) + 1) ≤
+            jk ((q : K) * q) (j + 1) * jk ((q : K) * q) (k + 1) * (q * q))) := by
+  refine ⟨⟨fieldPlus_alphaGamma_pow q, fieldPlus_ladder q,
+      BlockLadderNeg.fieldMinus_betaDelta_pow q, BlockLadderNeg.fieldMinus_ladder q⟩,
+    ⟨block_mul q, BlockLadderNeg.block_mul_neg q⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩,
+    BlockPairCascade.pair_zetaB_pow q, fun h => BlockPairCascade.pair_coeff_ge q h⟩
+  · rintro s hs P
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hs
+    exact lap_block_stable q r P
+  · rintro s hs
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hs
+    exact lap_block_diag_zero q r
+  · rintro s m hs
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hs
+    exact lap_block_diag q r m
+  · rintro s m hs
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hs
+    exact blockDiag_mul_eq q r m
+  · rintro hu s m hs
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hs
+    exact (Ring.eq_mul_inverse_iff_mul_eq _ _ _
+      ((hu.pow 2).mul ((q.isUnit.mul q.isUnit).pow _))).2 (blockDiag_mul_eq q r m)
+  · intro _ _ h s
+    exact blockDiag_strictMono q h s
+
+end Statement
 
 end QOU.FluidDynamics.BlockLadder

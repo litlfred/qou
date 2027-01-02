@@ -38,6 +38,8 @@ import MathlibExt.TorsionFreeDependence
 import MathlibExt.MvGenWronskian
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 namespace MvPolynomial
 
@@ -58,8 +60,8 @@ theorem totalDegree_pderiv_lt [DecidableEq σ] {k : σ} {p : MvPolynomial σ R}
     (hp : pderiv k p ≠ 0) : totalDegree (pderiv k p) < totalDegree p := by
   have hstep : ∀ t ∈ (pderiv k p).support, (t.sum fun _ e => e) + 1 ≤ totalDegree p := by
     intro t ht
-    rw [mem_support_iff, coeff_pderiv] at ht
-    have hne : coeff (t + Finsupp.single k 1) p ≠ 0 := fun h => ht (by rw [h, mul_zero])
+    rw [mem_support_iff, coeff_pderiv'] at ht
+    have hne : p.coeff (t + Finsupp.single k 1) ≠ 0 := fun h => ht (by rw [h, mul_zero])
     have hle := le_totalDegree (mem_support_iff.mpr hne)
     rwa [sum_add_single_one] at hle
   obtain ⟨t, ht⟩ := support_nonempty.mpr hp
@@ -104,9 +106,9 @@ theorem exists_const_dependence_of_forall_wronskian_eq_zero
     have hlt := totalDegree_pderiv_lt hne
     omega
   obtain ⟨a0, hpc⟩ : ∃ a0 : K, p = C a0 :=
-    ⟨coeff 0 p, eq_C_of_pderiv_eq_zero (hkill p q hp hrel hpq)⟩
+    ⟨p.coeff 0, eq_C_of_pderiv_eq_zero (hkill p q hp hrel hpq)⟩
   obtain ⟨b0, hqc⟩ : ∃ b0 : K, q = C b0 :=
-    ⟨coeff 0 q, eq_C_of_pderiv_eq_zero (hkill q p hq hrel.symm (fun k => (hpq k).symm))⟩
+    ⟨q.coeff 0, eq_C_of_pderiv_eq_zero (hkill q p hq hrel.symm (fun k => (hpq k).symm))⟩
   refine ⟨b0, -a0, Or.inl ?_, ?_⟩
   · intro h0
     rw [h0, map_zero] at hqc
@@ -361,10 +363,10 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
     [NoZeroSMulDivisors ℕ R] {m : ℕ} (hm : 0 < m) (f : Fin m → MvPolynomial σ R)
     (h : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) :
     ∃ lam : Fin m → R, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
-  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * coeff n (f j) = 0 by
+  suffices H : ∃ μ : Fin m → R, μ ≠ 0 ∧ ∀ n, ∑ j, μ j * (f j).coeff n = 0 by
     obtain ⟨μ, hμ, hrel⟩ := H
     exact ⟨μ, hμ, by ext n; simpa [coeff_sum] using hrel n⟩
-  refine MathlibExt.exists_dependence_of_field (fun j n => coeff n (f j))
+  refine MathlibExt.exists_dependence_of_field (fun j n => (f j).coeff n)
     (fun j => (f j).support.finite_toSet.subset fun n hn => mem_support_iff.mpr hn) ?_
   intro K _ _ S φ C' hC'
   -- the family lives over `S`, and its Wronskians vanish there
@@ -374,9 +376,9 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
       refine Eq.trans (Finset.sum_congr rfl fun n _ => ?_) (support_sum_monomial_coeff (f j))
       rw [map_monomial]; exact congrArg _ (hC' j n)⟩
   choose g hg using hlift
-  have hgR : ∀ j n, ((coeff n (g j) : S) : R) = coeff n (f j) := fun j n => by
+  have hgR : ∀ j n, (((g j).coeff n : S) : R) = (f j).coeff n := fun j n => by
     rw [← hg j, coeff_map]; rfl
-  have hgC : ∀ j n, coeff n (g j) = C' j n := fun j n =>
+  have hgC : ∀ j n, (g j).coeff n = C' j n := fun j n =>
     Subtype.ext ((hgR j n).trans (hC' j n).symm)
   have hgW : ∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D g = 0 := by
     intro D hD
@@ -385,7 +387,7 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero [Nontrivial R
   obtain ⟨lam, hlam, hsum⟩ := exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero_of_field
     hm (fun j => map φ (g j)) fun D hD => by rw [← map_mvGenWronskian, hgW D hD, map_zero]
   refine ⟨lam, hlam, fun n => ?_⟩
-  have := congrArg (coeff n) hsum
+  have := congrArg (fun p : MvPolynomial σ K => p.coeff n) hsum
   simpa [coeff_sum, coeff_map, hgC] using this
 
 /-- **An independent family has a non-zero generalized Wronskian of BOUNDED ORDER**, over any

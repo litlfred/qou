@@ -181,9 +181,9 @@ def main() -> int:
                 # Note also that `round()` on an mpf returns an mpf that is not
                 # exactly 4 decimals (round(mpf('-0.1234567...'), 4) is
                 # -0.12349999...98), so the cast has to come first.
-                "h2coef": round(float(coef), 4),
+                "h2coef": round(float(coef), 4),  # float64-ok: deliberate 4-dp rounding matching 4-dp survey input
                 "C(n,2)": cn2,
-                "coef_over_Cn2": round(float(ratio), 4),
+                "coef_over_Cn2": round(float(ratio), 4),  # float64-ok: deliberate 4-dp rounding matching 4-dp survey input
                 # full-precision mpf comparison, unaffected by the display width
                 "fits_n(n-1)/2": abs(ratio - c_ref) < 0.02 * abs(c_ref),
             }
@@ -249,7 +249,7 @@ def main() -> int:
         "normalized_markov_trace_identity_is_one",
         computed=mp.nstr(max_dev_from_1, 6),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source="Wenzl normalization Σ_λ y_λ·dim(λ) = 1",
     )
 
@@ -263,7 +263,7 @@ def main() -> int:
 
     # Console summary
     print("\n=== ξ_2 dig-deeper summary ===")
-    print(f"q0 = {float(q0):.10f}, h² = {float(h2):.6f}")
+    print(f"q0 = {mp.nstr(q0, 11)}, h² = {mp.nstr(h2, 7)}")
     print("Normalized trace Σy_λ·dim(λ): ≡ 1 across q "
           f"(max dev {mp.nstr(max_dev_from_1, 3)}) → tautological ξ_k=0")
     print("Unnormalized Σy_λ rel. h²-coef by n:")

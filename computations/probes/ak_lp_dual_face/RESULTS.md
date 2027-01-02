@@ -170,3 +170,23 @@ PYTHONPATH=tools/qou-substrate/python:tools/pyhecke/python:computations \
 Runtime: under a minute for the first five atoms; helium-4 (77 partitions,
 155 dual variables, 2×155 face LPs in exact arithmetic) dominates at
 about 8.5 min per helium-4 run (two runs: cache as is, and the exact-zero arm).
+
+## Re-run 2026-12-27 (bean qou-ad4t)
+
+The committed witness (2026-11-25) carried 5 failed predictions. Re-run on
+current `main` inputs, with nothing in the LP changed:
+
+- **P2, P3 and P5 now hold on every atom, helium-4 included.** The χ caches were
+  regenerated on 2026-12-22, and the helium-4 cache now has exact zeros on its
+  `ℓ ≥ 3` rows instead of the `1e-73`–`1e-149` residue described above. So the
+  helium-4 exception was a property of the old cache. The exact-zero arm
+  already showed what the real cache now gives.
+- **P6 (new) failed only because the producer acted on this finding.**
+  `aK_via_lp_dual_full.py` now writes `null` for `u_λ*` on every row the LP does
+  not identify (option 1 above). A withheld value is not a published value, so
+  P6 holds vacuously on those rows. The check now records `published_new_withheld`
+  and accepts a `null` only on a `c = 0` row. A `null` on an identified row still
+  fails.
+
+No prediction was re-scoped. P0–P6 are evaluated as written, against what the
+producer publishes now.

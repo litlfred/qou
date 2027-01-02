@@ -30,9 +30,8 @@ Markov-trace mass), `ofHecke` **derives** both:
 
 This is an honest cross-wire to the existing formalisation, not illustrative
 inhabitation (a dummy `Φ := id`, `φ := 0` would compile but carry no content).
-The open *closed-form* of `Φ_mass` itself is the separate research conjecture
-`conj:mass-endomorphism` (see `QOU.MassEndomorphism.VolumeBridge`), not this
-intro carrier.
+A trace of a Hecke element cannot complete the mass to a hyperbolic volume over
+`ħ ^ 2`: see `QOU.Torsion.NoVolumeMassElement.mass_add_trace_ne`.
 -/
 
 namespace QOU

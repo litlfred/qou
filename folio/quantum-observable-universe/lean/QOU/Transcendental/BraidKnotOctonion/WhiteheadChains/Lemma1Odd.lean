@@ -15,7 +15,9 @@ namespace QOU.Knot.WhiteheadChain
 open Real Complex QOU.Knot.FigureEightVolume
 
 /-- **van der Veen, Lemma 1, at least two belts, `N = 2M + 1`**:
-`J_N(W_{a,b,c,d})(e^{2πi/N}) = φ_N N^b χ_{N,M}^{4a−c+d} (Σ_{k≤M} S_{M,k})^{c+d}`. -/
+`J_N(W_{a,b,c,d})(e^{2πi/N}) = φ_N N^b χ_{N,M}^{4a−c+d} (Σ_{k≤M} S_{M,k})^{c+d}`.
+
+Cited result: arxiv-math-0611181v2#lemma:1 -/
 theorem lemma_1_odd (M : ℕ) (a : ℤ) {b : ℕ} (hb : 2 ≤ b) (c d : ℕ) :
     chainJones (rootPoint (2 * M + 1)) (2 * M + 1) a b c d
       = phi (2 * M + 1) c d * ((2 * M + 1 : ℕ) : ℂ) ^ b

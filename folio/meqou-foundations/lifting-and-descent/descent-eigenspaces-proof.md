@@ -1,0 +1,15 @@
+Everything in the statement comes from one fact: the [descent projection](#def:descent-involution) $\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}$ is an idempotent whose left factor $\ell_n$ has a left inverse. An idempotent splits its domain into its image and its kernel, which gives the direct sum. The left inverse identifies the two pieces: the image consists of the endomorphisms that come up from level $n$, and the kernel consists of those that descent kills.
+
+*The direct sum.* The [descent lemma](#lem:descent) gives $\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}$, so $\hat{\tau}_n^2 = \ell_n \circ (\mathfrak{d}_{n+1} \circ \ell_n) \circ \mathfrak{d}_{n+1} = \hat{\tau}_n$. Write any $\alpha \in \mathrm{End}_{\mathbf{C}}(A_{n+1})$ as
+$$
+  \alpha = \hat{\tau}_n(\alpha) + \bigl(\alpha - \hat{\tau}_n(\alpha)\bigr).
+$$
+The first term lies in $\mathrm{im}\,\hat{\tau}_n$, and idempotence gives $\hat{\tau}_n(\alpha - \hat{\tau}_n(\alpha)) = \hat{\tau}_n(\alpha) - \hat{\tau}_n(\alpha) = 0$, so the second lies in $\ker\hat{\tau}_n$. The two pieces meet only in $0$: if $\alpha = \hat{\tau}_n(\beta)$ and $\hat{\tau}_n(\alpha) = 0$, then $\alpha = \hat{\tau}_n(\beta) = \hat{\tau}_n^2(\beta) = \hat{\tau}_n(\alpha) = 0$. So $\mathrm{End}_{\mathbf{C}}(A_{n+1}) = \mathcal{A}^{\mathrm{desc}}_{n+1} \oplus \mathcal{A}^{\mathrm{trans}}_{n+1}$. If $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ carries a $*$-involution with $\hat{\tau}_n(\alpha^*) = \hat{\tau}_n(\alpha)^*$, both summands are closed under $*$.
+
+*Item 1.* By definition $\hat{\tau}_n(\alpha)$ is the lift of $\mathfrak{d}_{n+1}(\alpha)$, so the image consists of lifts. Conversely $\hat{\tau}_n(\ell_n(\varphi)) = \ell_n(\mathfrak{d}_{n+1}(\ell_n(\varphi))) = \ell_n(\varphi)$, so every lift is in the image and is fixed by $\hat{\tau}_n$. In a product of two lifts the factor $r_{n+1} \circ \ell_n = \mathrm{id}$ stands between $\varphi$ and $\varphi'$:
+$$
+  (\ell_n \circ \varphi \circ r_{n+1}) \circ (\ell_n \circ \varphi' \circ r_{n+1}) = \ell_n \circ (\varphi \circ \varphi') \circ r_{n+1} .
+$$
+Lifting is therefore multiplicative. It is also injective, since descent undoes it. So $\ell_n(\varphi)$ and $\ell_n(\varphi')$ commute if and only if $\ell_n(\varphi \circ \varphi') = \ell_n(\varphi' \circ \varphi)$, that is, if and only if $\varphi$ and $\varphi'$ commute. With $\varphi'$ the curvature at level $n$ this is the statement about bosonic and fermionic modes. The summand has the unit $\ell_n \circ r_{n+1}$, which is the identity of $A_{n+1}$ only when $\ell_n$ is an isomorphism.
+
+*Item 2.* Lifting is injective, so $\hat{\tau}_n(\alpha) = \ell_n(\mathfrak{d}_{n+1}(\alpha))$ vanishes exactly when $\mathfrak{d}_{n+1}(\alpha) = 0$. The decomposition of $\alpha$ is the one displayed above. For the last statement apply it to the identity: $\mathrm{id} - \ell_n \circ r_{n+1}$ is transient. If there are no nonzero transient modes, then $\ell_n \circ r_{n+1} = \mathrm{id}$, and $\ell_n$ is an isomorphism. Conversely, if $\ell_n$ is an isomorphism then $\hat{\tau}_n$ is the identity and its kernel is $0$. $\square$

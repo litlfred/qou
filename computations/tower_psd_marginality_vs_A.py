@@ -25,6 +25,19 @@ Output: tower-psd-marginality-vs-A.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
+
 import sys
 import time
 from pathlib import Path
@@ -194,18 +207,18 @@ def main() -> int:
 
     print("=" * 84)
     print(" Tower adjacent-pair PSD across A  (all-pairs-tight is GENERIC — see caveat)")
-    print(f"   q₀ (Φ_q pole) = {float(q0):.5f}")
+    print(f"   q₀ (Φ_q pole) = {_df(q0):.5f}")
     print("=" * 84)
     print(f" {'nuc':>5}{'A':>3}{'n_gens':>7}{'max V̂':>9}{'pole gap':>10}"
           f"{'tridiag min-eig':>17}{'all pairs tight':>16}")
     print(" " + "-" * 82)
     for r in rows_mp:
-        print(f" {r['nucleus']:>5}{r['A']:>3}{r['n_gens']:>7}{float(r['max_V_hat']):>9.4f}"
-              f"{float(r['pole_gap']):>10.4f}{float(r['min_eig']):>17.6f}"
+        print(f" {r['nucleus']:>5}{r['A']:>3}{r['n_gens']:>7}{_df(r['max_V_hat']):>9.4f}"
+              f"{_df(r['pole_gap']):>10.4f}{_df(r['min_eig']):>17.6f}"
               f"{'yes (generic)':>16}")
     print(" " + "-" * 82)
     print(f" closest to the Φ_q confinement pole: {closest} "
-          f"(gap {float(by_gap[0]['pole_gap']):.4f})")
+          f"(gap {_df(by_gap[0]['pole_gap']):.4f})")
     print(" ⁴He is cone-marginal in the SAME generic sense as D; the real "
           "nucleus distinction is the Wedderburn weight migration, not this PSD.")
     print(f"\n Witness: {out}")

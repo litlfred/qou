@@ -4,9 +4,12 @@
   "computation": "aomega-m3-wronskian-casoratian-gauge",
   "engine": "python+sympy",
   "scriptFile": "aomega_m3_wronskian_casoratian_gauge_probe.py",
-  "computedAt": "2026-09-14T17:51:33.704460+00:00",
+  "computedAt": "2026-12-30T11:52:17.082693+00:00",
   "durationMs": 0,
   "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+  "allPassed": true,
   "parameters": {
     "orientation": "SnapPy's (#7152 Part 11)",
     "casoratian_rule": "det W_{m+1}/det W_m = (-1)^r a_0/a_r  [GGM Thm 16(c), GK13 Lem 4.7]"
@@ -74,7 +77,16 @@
     "ggm135_ratio": "XR**6",
     "ggm276_match": true,
     "pretzel_gauge_in_half_ring": false,
-    "pretzel_why_not_palindromic": "END-pair roots exist but at least one INTERIOR pair fails at every one of them"
+    "pretzel_why_not_palindromic": "END-pair roots exist but at least one INTERIOR pair fails at every one of them",
+    "expected_negative_outcomes": {
+      "T1_pretzel_degree6_N_admits_palindrome_gauge_in_q_half_ring": {
+        "held": false,
+        "gauge": null,
+        "q_exponent": null,
+        "casoratian_ratio": "Q**8",
+        "why_not_palindromic": "END-pair roots exist but at least one INTERIOR pair fails at every one of them"
+      }
+    }
   },
   "verdict": "DERIVED: the per-knot GL(r) normalisation is NOT a free choice — GGM's Theorem 16(c) names the mechanism, the Casoratian identity det W_{m+1}/det W_m = (-1)^r a_0/a_r, which depends on the operator's END coefficients alone. Calibrated on GGM's own printed 4_1 operator (135), the rule returns their printed (136) ratio x^3 (G1). Applied to the operators #7333 derived: 4_1 ratio Q**2/XR**2, 5_2 -Q**3, pretzel Q**8. Each operator has a distinguished PALINDROME gauge, the one making the ratio (-1)^r; for 5_2 it is lambda = Q, and in it our N(X) is GGM's printed (276) coefficients (1, s, s, 1) exactly (G2) — which is why their 5_2 Wronskian is m-independent. The pretzel's gauge is lambda = None, i.e. q^(None); whether that lies in the q^(1/2) ring the level-2 grading lives in: False (T1). When no gauge exists the reason is stated rather than left as a bare absence: END-pair roots exist but at least one INTERIOR pair fails at every one of them, failing index pairs [1, 2, 4, 5].",
   "assertions": [
@@ -104,18 +116,9 @@
       "name": "G4-the positive-lambda restriction costs nothing at even rank: j and r-j share parity, so lambda^j and lambda^{r-j} have the same sign for EVERY real lambda and a negative gauge imposes the identical conditions — the T1 negative is not an artifact of the search range",
       "passed": true,
       "r": 6
-    },
-    {
-      "name": "T1-the pretzel's degree-6 N(X) admits a palindrome gauge lying in the q^{1/2} ring that the level-2 structure lives in (#7333: sigma is odd exactly when q is half-integral)",
-      "passed": false,
-      "gauge": null,
-      "q_exponent": null,
-      "casoratian_ratio": "Q**8"
     }
   ],
-  "scriptHash": "bdf6a4e81d44",
-  "scriptCommitSha": "unknown",
-  "commitSha": "04bc2945fbc7a278754ff78355ff48476636e8c0",
-  "q0Anchor": "independent",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+  "scriptHash": "0881f9ef7503",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

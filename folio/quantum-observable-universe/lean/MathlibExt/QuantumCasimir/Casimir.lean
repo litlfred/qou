@@ -25,7 +25,7 @@ of `L_i` is multiplication by `i` on the left, and that of `R_i` multiplication 
 second cancels the sum in which `E_i` has passed `F_u`. The relation for `F_i` is the one for `E_i` in
 the opposite algebra, where the canonical element is the same (`sum_swap`). ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §6.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §6.1
 -/
 
 namespace QuantumWeight

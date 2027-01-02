@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T17:13:28.417258+00:00",
-  "commitSha": "fef0db7df9f857281f393fc3bfa669a345e7fde5",
+  "computedAt": "2027-01-01T20:46:59.151049+00:00",
+  "commitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "assertions": [
     {
       "name": "qou_8pl1_bring_klein_gcd24_fermat_pencil_and_a4_marked_pair_exclusion",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 37,
   "computation": "eightfold-bring-klein-yjunction-l6a4",
   "scriptFile": "eightfold_bring_klein_yjunction_l6a4_probe.py",
-  "scriptHash": "00d809778411",
-  "scriptCommitSha": "fef0db7df9f857281f393fc3bfa669a345e7fde5",
+  "scriptHash": "1294dbbe8744",
+  "scriptCommitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

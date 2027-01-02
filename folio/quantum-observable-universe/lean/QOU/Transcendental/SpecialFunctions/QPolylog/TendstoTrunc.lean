@@ -36,7 +36,7 @@ theorem tendsto_trunc {m : ℕ} (f : Fin m → ℕ → A) (hf : ∀ i, Summable 
             (fun k hk => Fintype.mem_piFinset.mpr fun i => mem_range.mpr (hN k hk i))
             fun _ _ _ => prod_nonneg fun _ _ => norm_nonneg _
       _ = ∏ i, ∑ k ∈ range N, ‖f i k‖ := (prod_univ_sum (fun _ => range N) fun i k => ‖f i k‖).symm
-      _ ≤ _ := prod_le_prod (fun _ _ => sum_nonneg fun _ _ => norm_nonneg _)
+      _ ≤ _ := prod_le_prod₀ (fun _ _ => sum_nonneg fun _ _ => norm_nonneg _)
           fun i _ => (hf i).sum_le_tsum _ fun _ _ => norm_nonneg _
   have h1 := (hs.subtype {k | StrictMono k}).hasSum
   let u : ℕ → Finset {k : Fin m → ℕ // StrictMono k} := fun N =>

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "king2005",
+  "type": "article-journal",
+  "title": "Predicting neutrino parameters from SO(3) family symmetry and quark-lepton unification",
+  "author": [
+    {
+      "family": "King",
+      "given": "S. F."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "2005",
+  "page": "105",
+  "issue": "08",
+  "DOI": "10.1088/1126-6708/2005/08/105",
+  "URL": "https://doi.org/10.1088/1126-6708/2005/08/105",
+  "note": "verified 2026-12-27 on the arXiv API record hep-ph/0506297 (title, author, journal reference JHEP 0508:105, 2005, DOI)."
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mariscotti1969",
+  "type": "article-journal",
+  "title": "Phenomenological analysis of ground-state bands in even-even nuclei",
+  "author": [
+    {
+      "family": "Mariscotti",
+      "given": "M. A. J."
+    },
+    {
+      "family": "Scharff-Goldhaber",
+      "given": "Gertrude"
+    },
+    {
+      "family": "Buck",
+      "given": "Brian"
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1969,
+        2,
+        20
+      ]
+    ]
+  },
+  "volume": "178",
+  "page": "1864-1886",
+  "issue": "4",
+  "DOI": "10.1103/PhysRev.178.1864",
+  "URL": "https://doi.org/10.1103/PhysRev.178.1864",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 20 Feb 1969, DOI). Scilit mislabels the journal as Physical Review B; it is Physical Review, as the DOI shows."
+}

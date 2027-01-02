@@ -112,7 +112,8 @@ theorem conway_skein (m : ℕ) (β γ : Braid m) (i : Fin m) :
         - conway q qi zinv hqi hz (close ⟨m, β * (σ i)⁻¹ * γ⟩)
       = (q - qi) * conway q qi zinv hqi hz (close ⟨m, β * γ⟩) := by
   have h := homflyAt_isSkein q qi zinv 1 hqi hz m β γ i
-  simpa only [one_smul, inv_one, smul_eq_mul] using h
+  simp only [one_smul, inv_one, smul_eq_mul] at h
+  exact h
 
 @[simp] theorem conway_unknot : conway q qi zinv hqi hz unknot = 1 :=
   homflyAt_unknot q qi zinv 1 hqi hz

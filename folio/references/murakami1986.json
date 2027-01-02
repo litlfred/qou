@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murakami1986",
+  "type": "article-journal",
+  "title": "A recursive calculation of the Arf invariant of a link",
+  "author": [
+    {
+      "family": "Murakami",
+      "given": "Hitoshi"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "volume": "38",
+  "issue": "2",
+  "page": "335-338",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "publisher": "Mathematical Society of Japan",
+  "DOI": "10.2969/jmsj/03820335",
+  "URL": "https://doi.org/10.2969/jmsj/03820335"
+}

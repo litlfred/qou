@@ -1,0 +1,7 @@
+The lemma turns the condition "$g$ preserves the pairing" into the matrix condition $g^* g = I$. The bridge is that the pairing is determined by its values on a basis, so preserving it on all vectors is the same as preserving it on basis vectors, and those values are exactly the entries of $g^* g$.
+
+Let $\langle g x, g y \rangle = \langle x, y \rangle$ for all $x, y \in R^n$. The left side is $\overline{(gx)}^{\mathsf T}(gy) = \bar{x}^{\mathsf T}(g^* g)\,y$, so the hypothesis says $\bar{x}^{\mathsf T}(g^* g)\,y = \bar{x}^{\mathsf T} y$ for all $x, y$. Taking $x = e_i$ and $y = e_j$ in the standard basis picks out the $(i, j)$ entry on each side, because $\bar 1 = 1$ and $\bar 0 = 0$. So the $(i, j)$ entry of $g^* g$ is $\delta_{ij}$, and $g^* g = I$.
+
+Unitarity asks for $g g^* = I$ as well. For square matrices over a commutative ring one-sided inverses are two-sided: $\det(g^*)\det(g) = 1$ shows that $\det g$ is invertible in $R$, so $g$ is invertible, and multiplying $g^* g = I$ on the right by $g^{-1}$ gives $g^* = g^{-1}$, hence $g g^* = I$.
+
+For $R = \mathbb{C}$ and $n = 2$ the unitary matrices form $\mathrm{U}(2)$. Applying the result to each element of $G$ gives $G \subseteq \mathrm{U}(2)$. Positivity of the inner product enters only in the choice of an orthonormal basis, which makes the pairing the standard one. For an indefinite Hermitian form with matrix $J = \mathrm{diag}(1, -1)$ the same computation gives $g^* J g = J$, and the conclusion would be $\mathrm{U}(1,1)$ instead. $\square$

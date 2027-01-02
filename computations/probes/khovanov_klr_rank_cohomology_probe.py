@@ -41,6 +41,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 THIS = Path(__file__).resolve()
@@ -134,7 +135,7 @@ def search_decompositions(empirical_c: mpf, b_sq: mpf,
                 "alpha": fmt(alpha),
                 "_alpha_mp": alpha,
                 "near_integer": is_near_integer,
-                "decomposition": f"{D} - ({float(alpha):.4f})·b²",
+                "decomposition": f"{D} - ({Decimal(mp.nstr(alpha, 18)):.4f})·b²",
             })
     out.sort(key=lambda r: abs(r["_alpha_mp"]))
     return out
@@ -179,7 +180,7 @@ def main():
     print(f"{'source D':40} {'D':>8} {'α (D - α·b² = c_4)':>20} {'near-int':>10}")
     print("-" * 84)
     for r in c4_decomps[:10]:
-        print(f"{r['source']:40} {r['D']:>8.1f} {float(r['_alpha_mp']):>20.4f} "
+        print(f"{r['source']:40} {r['D']:>8.1f} {Decimal(mp.nstr(r['_alpha_mp'], 18)):>20.4f} "
               f"{'Y' if r['near_integer'] else '':>10}")
 
     print()
@@ -187,7 +188,7 @@ def main():
     print(f"{'source D':40} {'D':>8} {'α (D - α·b² = c_5)':>20} {'near-int':>10}")
     print("-" * 84)
     for r in c5_decomps[:10]:
-        print(f"{r['source']:40} {r['D']:>8.1f} {float(r['_alpha_mp']):>20.4f} "
+        print(f"{r['source']:40} {r['D']:>8.1f} {Decimal(mp.nstr(r['_alpha_mp'], 18)):>20.4f} "
               f"{'Y' if r['near_integer'] else '':>10}")
 
     print()
@@ -271,7 +272,13 @@ def main():
         tolerance="0.02",
         source="cohomological-strata conjecture c_5 = 13 = Kh(Hopf)+Kh(Borr)+1",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates b^2 at q0 and loads empirical c_4, c_5 from "
+            "proton-anchored khovanov-at-q0-probe.witness.json"
+        ),
+    })
 
 
 if __name__ == "__main__":

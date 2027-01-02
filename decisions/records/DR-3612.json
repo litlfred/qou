@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3612",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open a pull request that states the sign of the Reeb term in N64 and adds N73",
+  "decides": "Open a pull request with this N64 sign wording?",
+  "statement": "N64 states the plus sign of the Reeb second difference on ordinary strands, and a new row N73 states the minus sign on the Higgs strand. Both signs are chosen, not derived; N73 does not fix the size of the Higgs term. The card called the row N72. A second card, 05:53:45Z, approved the merge with both further N64 edits.",
+  "topics": [
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:gluon-higgs-lattices-thread",
+      "name": "Find the gluon and Higgs lattices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it with this wording",
+      "chosen": true
+    },
+    {
+      "label": "State only the plus sign",
+      "chosen": false
+    },
+    {
+      "label": "Hold, look for Higgs spacing",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVRYZukqx1ErYcNnaUGtds3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4Cfg1bdTSHandSxDKACSgW"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open a pull request that states the sign of the Reeb term in N64 and adds N73",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "gluon-higgs-lattices-thread",
+        "displayName": "Find the gluon and Higgs lattices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

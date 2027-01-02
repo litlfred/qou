@@ -101,6 +101,9 @@ import time
 from collections import Counter
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # module-scope compute precision (never-raises-dps gate)
 
 
 def crossing_counts(Z, N):
@@ -238,7 +241,7 @@ def main() -> int:
                     expected=True,
                     source="writhe σ-σ⁻¹=4Z (bar-odd, Z-only) = intra(3Z+N)+interface(Z-N); "
                            "p≠n seed proton+3≠neutron+1 sources the proton-excess correction")
-    out = b.save()
+    out = b.save({"q0Anchor": "proton"})
     print(f"  Wrote {out.name}")
     return 0
 

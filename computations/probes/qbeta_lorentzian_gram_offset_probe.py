@@ -104,7 +104,24 @@ if _TOOLS.is_dir() and str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
 from pyhecke import gram as _gram  # noqa: E402
-from qbeta_braid_nf_sdp_offset_probe import braid_nf  # noqa: E402
+
+# braid_nf was imported from qbeta_braid_nf_sdp_offset_probe, which is retired
+# to fsh-guts (qou-pr5b: its Gram premise fails under convention D). The helper
+# is copied here unchanged so this probe keeps running.
+_IDENT = [mp.mpf(1)] + [mp.mpf(0)] * 5
+
+
+def braid_nf(n_reps):
+    """NF vector of (σ₁ σ₂⁻¹)^n — generators 0 and 1 in pyhecke indexing.
+
+    σ_gen: hm_mp(nf, 1, 0, gen); σ_gen⁻¹ = σ_gen − h·I: hm_mp(nf, 1, −h, gen).
+    """
+    nf = list(_IDENT)
+    for _ in range(n_reps):
+        nf = _gram.hm_mp(nf, 1, 0, 0)
+        nf = _gram.hm_mp(nf, 1, -_gram.h_mp(), 1)
+    return nf
+
 
 set_compute_dps()
 

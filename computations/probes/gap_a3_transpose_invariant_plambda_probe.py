@@ -213,10 +213,11 @@ def main() -> int:
     print("=" * 78)
     print("GAP-A-3 transpose-invariant P_λ candidate probe")
     print("=" * 78)
-    print(f"  A(D) at q₀  = {float(A_D):+.6f}")
-    print(f"  tr_M(β_D)   = {float(tr_M):+.8f}")
-    print(f"  P_λ target  = −B(D)/(m_e·A(D)) = {float(target):+.6f}")
-    print(f"  flat scale  c* = target/tr_M  = {float(target / tr_M):+.6f}\n")
+    from decimal import Decimal, ROUND_HALF_EVEN
+    print(f"  A(D) at q₀  = {mp.nstr(A_D, 8)}")
+    print(f"  tr_M(β_D)   = {mp.nstr(tr_M, 9)}")
+    print(f"  P_λ target  = −B(D)/(m_e·A(D)) = {mp.nstr(target, 8)}")
+    print(f"  flat scale  c* = target/tr_M  = {mp.nstr(target / tr_M, 8)}\n")
 
     results = []
     all_admissible = True
@@ -228,11 +229,12 @@ def main() -> int:
         all_admissible = all_admissible and admissible
         S = mp.fsum(y[p] * chi[p] * vals[p] for p in parts6)
         rel = (S - target) / target if target != 0 else mp.mpf("inf")
+        _c_star_s = f"{Decimal(mp.nstr(target / tr_M, 30)).quantize(Decimal('0.0001'), rounding=ROUND_HALF_EVEN):+.4f}"
         verdict = _verdict(rel) if code != "T0" else (
-            f"SCALE c*={float(target / tr_M):+.4f} (control)")
+            f"SCALE c*={_c_star_s} (control)")
         adm = "✓adm" if admissible else "✗INADM"
         print(f"  {code} ({name:18}) {formula:24} {adm}  "
-              f"S={float(S):+.6f}  rel_err={float(rel):+.3e}  → {verdict}")
+              f"S={mp.nstr(S, 8)}  rel_err={mp.nstr(rel, 4)}  → {verdict}")
         results.append({
             "code": code, "name": name, "formula": formula,
             "bar_even_admissible": admissible,

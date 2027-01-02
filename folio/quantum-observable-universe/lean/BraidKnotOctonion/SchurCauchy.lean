@@ -106,10 +106,8 @@ theorem exists_expo_eq (β : Fin N → ℕ) (hβ : StrictMono β) :
 
 /-- The coefficients of an alternant are alternating in the exponent. -/
 theorem coeff_alt_comp (α β : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (β ∘ σ))
-        (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α) =
-      ((Equiv.Perm.sign σ : ℤ) : R) * MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-        (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α) := by
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α).coeff (Finsupp.equivFunOnFinite.symm (β ∘ σ)) =
+      ((Equiv.Perm.sign σ : ℤ) : R) * (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α).coeff (Finsupp.equivFunOnFinite.symm β) := by
   simp only [alt_X, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, coeff_prod_X_pow]
   rw [mul_sum]
   refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun τ => ?_
@@ -117,7 +115,7 @@ theorem coeff_alt_comp (α β : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
     constructor
     · intro h; funext i
       have := congrFun h (σ.symm i)
-      simpa using this
+      simpa [Equiv.Perm.mul_def, Equiv.symm_trans_apply] using this
     · intro h; funext i
       have := congrFun h (σ i)
       simpa [Equiv.Perm.mul_def] using this
@@ -125,11 +123,11 @@ theorem coeff_alt_comp (α β : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
     rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]; simp
   simp only [Equiv.coe_mulLeft, h, Equiv.Perm.sign_mul, Units.val_mul, Int.cast_mul]
   rw [← mul_assoc, ← mul_assoc, hs, one_mul]
+  congr 1
 
 theorem coeff_alt_of_not_injective (α β : Fin N → ℕ) (hα : Function.Injective α)
     (hβ : ¬ Function.Injective β) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-      (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α) = 0 := by
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) α).coeff (Finsupp.equivFunOnFinite.symm β) = 0 := by
   rw [alt_X, MvPolynomial.coeff_sum]
   refine sum_eq_zero fun σ _ => ?_
   rw [MvPolynomial.coeff_C_mul, coeff_prod_X_pow, if_neg, mul_zero]
@@ -145,8 +143,7 @@ noncomputable def cauchyF (x : Fin N → R) (d : ℕ) : MvPolynomial (Fin N) R :
     MvPolynomial.C (bsum lam.1 N x) * bsum lam.1 N MvPolynomial.X
 
 theorem coeff_alt_mul_cauchyG (x : Fin N → R) (d : ℕ) (β : Fin N → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-        (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) (stair N) * cauchyG x d) =
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) (stair N) * cauchyG x d).coeff (Finsupp.equivFunOnFinite.symm β) =
       if ∑ i, β i = d + ∑ i : Fin N, (i : ℕ) then jt x β else 0 := by
   rw [cauchyG, ← alt_mul_sum (x := (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R))
     (fun κ => MvPolynomial.C (∏ a, hsym x (κ a))) (fun κ σ => by
@@ -217,8 +214,7 @@ theorem coeff_alt_mul_cauchyG (x : Fin N → R) (d : ℕ) (β : Fin N → ℕ) :
   · simp
 
 theorem coeff_alt_mul_cauchyF (x : Fin N → R) (d : ℕ) (β : Fin N → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-        (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) (stair N) * cauchyF x d) =
+    (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) (stair N) * cauchyF x d).coeff (Finsupp.equivFunOnFinite.symm β) =
       if ∑ i, β i = d + ∑ i : Fin N, (i : ℕ) then jt x β else 0 := by
   have h0 : alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) (stair N) * cauchyF x d =
       ∑ lam : {lam : YoungDiagram // lam.cells.card = d},
@@ -234,8 +230,7 @@ theorem coeff_alt_mul_cauchyF (x : Fin N → R) (d : ℕ) (β : Fin N → ℕ) :
     have hs : StrictMono (β ∘ σ) :=
       (Tuple.monotone_sort β).strictMono_of_injective (hinj.comp σ.injective)
     obtain ⟨lam₀, hN, hexp⟩ := exists_expo_eq (β ∘ σ) hs
-    have hcoef : ∀ lam : YoungDiagram, MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm β)
-        (altOf (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) lam) =
+    have hcoef : ∀ lam : YoungDiagram, (altOf (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R) lam).coeff (Finsupp.equivFunOnFinite.symm β) =
         ((Equiv.Perm.sign σ : ℤ) : R) * if lam = lam₀ then 1 else 0 := fun lam => by
       rw [← coeff_altOf N lam lam₀ hN, hexp]
       unfold altOf
@@ -280,9 +275,8 @@ theorem cauchyG_eq_cauchyF (x : Fin N → R) (d : ℕ) : cauchyG x d = cauchyF x
 `∏_a h_{ρ_a}(x) = ∑_{λ ⊢ d} K_{λ ρ} s_λ(x)`. -/
 theorem prod_hsym (x : Fin N → R) {d : ℕ} (ρ : Fin N → ℕ) (hρ : ∑ a, ρ a = d) :
     ∏ a, hsym x (ρ a) = ∑ lam : {lam : YoungDiagram // lam.cells.card = d},
-      bsum lam.1 N x * MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm ρ)
-        (bsum lam.1 N (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R)) := by
-  have h := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm ρ)) (cauchyG_eq_cauchyF x d)
+      bsum lam.1 N x * (bsum lam.1 N (MvPolynomial.X : Fin N → MvPolynomial (Fin N) R)).coeff (Finsupp.equivFunOnFinite.symm ρ) := by
+  have h := congrArg ((fun p => p.coeff (Finsupp.equivFunOnFinite.symm ρ))) (cauchyG_eq_cauchyF x d)
   simp only [cauchyG, cauchyF, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul,
     coeff_prod_X_pow] at h
   rw [← h, sum_eq_single ρ (fun κ _ hne => by rw [if_neg hne, mul_zero])

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "network_conductance_probe.py",
  "cands": {
   "K_2": "1.0",
   "K_3": "1.5",

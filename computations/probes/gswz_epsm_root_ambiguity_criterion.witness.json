@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_root_ambiguity_criterion_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_root_ambiguity_criterion_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -70,5 +70,11 @@
    "24": true
   }
  },
- "scope": "The root ambiguity has the closed form Delta_j = -n_j e(1-w_j) mod m (verified against every measured twist), giving a SECOND condition m | n_j e(1-w_j) alongside Addendum 27's m | n_j e(w_j) -- together mu*_w | n_w with mu* = m/gcd(m, gcd(e(w), e(1-w))). This is the shape of CGZ's own D*[zeta_D] elements, whose multiplicity exists for exactly this reason. Residue-level infeasibility is a SOUND element-level obstruction (element solutions merge into residue ones; the converse is the Addendum-25 error and is not used): the combined condition is INFEASIBLE at m = 4, 6, 8, 12, 24 -- excluding THIS construction there, not eps_m as a map -- and FEASIBLE at m = 3, where an element-level representative meeting both conditions still has to be exhibited (the single-relation family contains none)."
+ "scope": "The root ambiguity has the closed form Delta_j = -n_j e(1-w_j) mod m (verified against every measured twist), giving a SECOND condition m | n_j e(1-w_j) alongside Addendum 27's m | n_j e(w_j) -- together mu*_w | n_w with mu* = m/gcd(m, gcd(e(w), e(1-w))). This is the shape of CGZ's own D*[zeta_D] elements, whose multiplicity exists for exactly this reason. Residue-level infeasibility is a SOUND element-level obstruction (element solutions merge into residue ones; the converse is the Addendum-25 error and is not used): the combined condition is INFEASIBLE at m = 4, 6, 8, 12, 24 -- excluding THIS construction there, not eps_m as a map -- and FEASIBLE at m = 3, where an element-level representative meeting both conditions still has to be exhibited (the single-relation family contains none).",
+ "scriptHash": "2603b4bae3f7",
+ "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+ "computedAt": "2026-12-30T18:48:45.348913+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact F_25 and Q_25 Teichmuller root-ambiguity Hermite lattice test; never reads q0"
 }

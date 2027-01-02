@@ -9,9 +9,9 @@ import Mathlib.Tactic.Ring
 /-!
 # When the topological mass splits exactly for every cycle
 
-Bean `tmvac`, `conj:topological-mass`. The mass of a cycle is a trace value `t = Σ_i f_i`, with one
+Bean `tmvac`, `prop:topological-mass-proportional`. Consider a trace value `t = Σ_i f_i`, with one
 piece `f_i` for the descended part and one for each blow-up centre. Each piece is linear in the
-cycle. The conjecture asks for `|Σ_i f_i| = Σ_i |f_i|`.
+cycle. The question is when `|Σ_i f_i| = Σ_i |f_i|`.
 
 `QOU.Torsion.mass_decomposition_eq_iff` settles one cycle at a time: equality means that the pieces
 share a sign. Here the equality is asked for *every* cycle, that is for every combination `a x + b
@@ -83,7 +83,7 @@ theorem pair_equality [DecidableEq ι] {v : R → S} (hv : IsAbs v) {s : Finset 
     ← add_sum_erase s (fun k => v (f k)) hi, ← add_sum_erase (s.erase i) (fun k => v (f k)) hj',
     ← add_assoc, ← add_assoc] at h
   have h1 := (hv.add_le (f i + f j) (∑ k ∈ (s.erase i).erase j, f k)).trans
-    (add_le_add_left (hv.sum_le ((s.erase i).erase j) f) _)
+    (add_le_add le_rfl (hv.sum_le ((s.erase i).erase j) f))
   rw [h] at h1
   exact le_of_add_le_add_right h1
 

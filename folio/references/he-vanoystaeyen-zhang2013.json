@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "he-vanoystaeyen-zhang2013",
+  "type": "article-journal",
+  "title": "Skew polynomial algebras with coefficients in Koszul Artin-Schelter regular algebras",
+  "author": [
+    {
+      "family": "He",
+      "given": "Ji-Wei"
+    },
+    {
+      "family": "Van Oystaeyen",
+      "given": "Fred"
+    },
+    {
+      "family": "Zhang",
+      "given": "Yinhuo"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "note": "arXiv:1304.3799. Constructs a superpotential whose derivation quotient is the skew polynomial algebra over a Koszul Artin-Schelter regular algebra.",
+  "URL": "https://arxiv.org/abs/1304.3799"
+}

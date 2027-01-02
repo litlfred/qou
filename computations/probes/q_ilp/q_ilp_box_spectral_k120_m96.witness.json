@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_ilp_box_spectral.py",
  "KMAX": 120,
  "MMAX": 96,
  "prec_bits": 3000,

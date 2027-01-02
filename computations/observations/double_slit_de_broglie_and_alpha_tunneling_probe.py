@@ -30,7 +30,7 @@ Part B — Thomae-Jackson Scaling & Zero-Parameter Gamow Alpha-Decay Tunneling:
   2. Computes zero-parameter Gamow-Gurney-Condon WKB alpha-decay half-lives
      across `8Be, 212Po, 214Po, 222Rn, 210Po, 226Ra, 238U` using:
        - `q_0` at the 1-term proton pin (`q0Anchor = "proton"`),
-       - QOU Form-B Bring-Schwinger `alpha_EM^{-1}(q_0) = 137.035999127...`,
+       - QOU Form-C Bring-Schwinger `alpha_EM^{-1}(q_0) = 137.035999127...`,
        - 3D FCC close-packed pion-Compton Wigner-Seitz nuclear radius constant
          `r_0^{FCC} = (3 / (4 pi sqrt(2)))^{1/3} * (3/2) * (hbar c / m_pi)
                     = 1.172060153... fm` (CAL-3 `m_{pi+-} = 139.57039 MeV`),
@@ -92,33 +92,19 @@ NUBASE2020_ALPHA_EMITTERS: list[tuple[str, int, int, str, str, str]] = [
 ]
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM^{-1}(q)` at 85 dps."""
-    with mp.workdps(85):
-        q = mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(35):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-80):
-                break
-        return one / a
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 85 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 85)):
+        return alpha_inv_form_c(q_val)
 
 
 def load_ame2020_by_za(path: Path) -> dict[tuple[int, int], dict[str, str]]:
@@ -465,7 +451,7 @@ def evaluate_thomae_jackson_and_alpha_tunneling(
                     "lambda_bar_pi_fm": fmt(lambda_bar_pi_fm, dps=OUT_DPS),
                     "l_bond_fm": fmt(l_bond_fm, dps=OUT_DPS),
                     "r0_FCC_fm": fmt(r0_fcc_fm, dps=OUT_DPS),
-                    "alpha_EM_inv_FormB": fmt(alpha_q_inv, dps=OUT_DPS),
+                    "alpha_EM_inv_FormC": fmt(alpha_q_inv, dps=OUT_DPS),
                 },
                 "gamow_alpha_emitters": emitter_rows,
                 "summary_diagnostics": {
@@ -500,7 +486,7 @@ def main() -> None:
         m_e_mev = codata("electron mass energy equivalent in mev").value
         u_mev = codata("atomic mass constant energy equivalent in mev").value
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         ame_by_za = load_ame2020_by_za(AME_JSON_PATH)
 
         ds = evaluate_electron_double_slit(
@@ -538,7 +524,7 @@ def main() -> None:
             "scaling in 600 eV electron double-slit diffraction (Bach et al. 2013), and "
             "(2) Thomae-Jackson q^{-2} proper-time scaling plus zero-parameter "
             "Gamow-Gurney-Condon alpha-decay tunneling across 8Be, 212Po, 214Po, 222Rn, "
-            "210Po, 226Ra, 238U using Form-B alpha_EM(q_0) and r_0^{FCC} = 1.17206 fm, "
+            "210Po, 226Ra, 238U using Form-C alpha_EM(q_0) and r_0^{FCC} = 1.17206 fm, "
             "demonstrating the 3.42-3.43 dex exterior q_local(r) -> 1 discriminator on 238U."
         )
         wb.set_content_block("prop:double-slit-q-phase")
@@ -546,7 +532,7 @@ def main() -> None:
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
-        wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(tj_raw["r0_fcc_fm"], dps=OUT_DPS))
 
         wb.add_data("double_slit_de_broglie", ds["payload"])
@@ -610,7 +596,7 @@ def main() -> None:
             {"q0Anchor": "proton", "q0Value": fmt(q0, dps=OUT_DPS)}
         )
         print(f"q0 (proton pin)            = {fmt(q0, dps=30)}")
-        print(f"1/alpha_q (Form B)         = {fmt(alpha_q_inv, dps=20)}")
+        print(f"1/alpha_q (Form C)         = {fmt(alpha_q_inv, dps=20)}")
         print(f"r0_FCC (fm)                = {fmt(tj_raw['r0_fcc_fm'], dps=20)}")
         print(
             f"600 eV lambda_dB (rel/nr)  = "

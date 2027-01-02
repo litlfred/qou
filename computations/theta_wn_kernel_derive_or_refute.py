@@ -22,6 +22,13 @@ on main (2026-06-29-delta-lambda-imme-askey).
 EXPLORATORY — asserts the finding, no production wiring, no fitted production constant.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -166,7 +173,10 @@ def main() -> int:
                 source=(f"³H/³He mirror split in extracted w3 = {mp.nstr(split * 100, 3)}% "
                         "(> 2%) ⇒ no universal scalar kernel; w_n(K) is isospin-dependent "
                         "(IMME T₃), closure ⇒ option 1 (per-sub-link hyperbolic volume)."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "Evaluates theta_wn kernel derivation/refutation at proton-pinned Q_MP.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

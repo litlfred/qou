@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.ExtPt
 import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -35,9 +35,7 @@ theorem continuous_mulLeft (a : G) : Continuous (C.mulLeft a) := by
   refine (hm.continuousAt.comp h).congr (Filter.Eventually.of_forall fun p => ?_)
   show Disc.of (a * (Disc.val (C.core.coordChange p.proj p₀.proj p.proj p.2))) =
     C.core.coordChange p.proj p₀.proj p.proj (Disc.of (a * C.fib p))
-  simp only [core_coordChange, Disc.val_of, fib]
-  congr 1
-  group
+  exact congrArg Disc.of (mul_assoc a (C.fib p) _).symm
 
 /-- The lift of a path starting at fibre coordinate `g`. -/
 noncomputable def lift {x y : X} (γ : Path x y) (g : G) : C(I, C.core.TotalSpace) :=

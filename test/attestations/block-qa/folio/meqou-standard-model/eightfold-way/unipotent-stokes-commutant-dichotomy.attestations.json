@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/unipotent-stokes-commutant-dichotomy",
+    "path": "folio/meqou-standard-model/eightfold-way/unipotent-stokes-commutant-dichotomy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5cf3993270e1",
+          "ts": "75871f398709",
+          "lean": "218f8a8b0144",
+          "lean_statement": "cc772cf9088d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Det 1 and fixed vector, unipotent inverse, scalar commuting and diag iff zero match gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy."
+      },
+      {
+        "field_hash": {
+          "md": "5cf3993270e1",
+          "ts": "75871f398709",
+          "lean": "03ebe017e246",
+          "lean_statement": "cc772cf9088d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 3 items of unipotent-stokes-commutant-dichotomy.md match QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy (lines 656-733) over strict ordered CommRing R for unit q > 1: unimodularity and fixed vector (1,1,1) of gluonCompanion3 and fig8Companion3, det = 1 and explicit inverse U(-α, -β, αβ - γ) of stokesUnip3, scalar commutation, and trivial commutant against diag(q^(-r), 1, q^r) for r = m + 1 >= 1 (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "44fa121e2585",
+          "ts": "75871f398709",
+          "lean": "e21f3d023e89",
+          "lean_statement": "c2af9161d28f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

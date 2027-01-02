@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "inoue-kabaya2010",
-  "type": "article",
+  "type": "article-journal",
   "title": "Quandle homology and complex volume",
   "author": [
     {
@@ -16,9 +16,15 @@
   "issued": {
     "date-parts": [
       [
-        2010
+        2014
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/1012.2923"
+  "URL": "https://arxiv.org/abs/1012.2923",
+  "container-title": "Geometriae Dedicata",
+  "volume": "171",
+  "issue": "1",
+  "page": "265-292",
+  "DOI": "10.1007/s10711-013-9898-2",
+  "note": "arXiv:1012.2923 (2010); published in Geom. Dedicata 171(1) (2014), 265-292, DOI 10.1007/s10711-013-9898-2 (verified via doi.org CSL-JSON 2026-12-30)."
 }

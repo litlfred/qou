@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_arrow_probe.py",
  "O": "(q - 1)*(q + 1)/(2*q)",
  "E": "(q - 1)**2/(2*q)",
  "P/T": "q/2 + 1/2",

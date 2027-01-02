@@ -37,6 +37,13 @@ inductive IsShift : ((Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) → Prop
   | trans {F G : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (hF : IsShift F) (hG : IsShift G) : IsShift (F.trans G)
   | conj {F H : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (hF : IsShift F) (hH : IsPLHomeo ℝ H) : IsShift ((H.trans F).trans H.symm)
 
+lemma IsShift.isPL {F : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (h : IsShift F) : IsPL ℝ F := by
+  induction h with
+  | refl => exact IsPL.id ℝ
+  | step _ _ _ _ h => exact h
+  | trans _ _ h1 h2 => exact h2.comp h1
+  | conj _ hH h1 => exact hH.isPL_symm.comp (h1.comp hH.isPL)
+
 /-- A **piecewise-linear movement** of space from the identity that fixes `U`. -/
 structure IsFlow (F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (U : Set (Fin 3 → ℝ)) : Prop where
   pl : IsPL ℝ fun p : ℝ × (Fin 3 → ℝ) => F p.1 p.2
@@ -175,21 +182,21 @@ theorem exists_flow {v : (Fin 3 → ℝ) → Fin 3 → ℝ} (hv : ∀ j, IsPL �
 /-! ### Pushing a small ball along a segment -/
 
 /-- A function that is `1` on the cube of radius `1` and `0` outside the cube of radius `2`. -/
-def bump (x : Fin 3 → ℝ) : ℝ := Finset.univ.fold min 1 fun j : Fin 3 => max 0 (min (2 - x j) (2 + x j))
+def cubeBump (x : Fin 3 → ℝ) : ℝ := Finset.univ.fold min 1 fun j : Fin 3 => max 0 (min (2 - x j) (2 + x j))
 
-lemma tame_bump : Tame bump := by
+lemma tame_bump : Tame cubeBump := by
   refine Tame.fold_min _ _ fun j => (Tame.const 0).max (Tame.min ?_ ?_)
   · have := ((Tame.affine (LinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) j).toAffineMap).mul_const (-1)).add_const 2
     convert this using 2; simp; ring
   · have := (Tame.affine (LinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) j).toAffineMap).add_const 2
     convert this using 2; simp; ring
 
-lemma bump_eq_one {x : Fin 3 → ℝ} (h : ‖x‖ ≤ 1) : bump x = 1 := by
+lemma bump_eq_one {x : Fin 3 → ℝ} (h : ‖x‖ ≤ 1) : cubeBump x = 1 := by
   refine le_antisymm (Finset.fold_min_le _ |>.2 (Or.inl le_rfl)) (Finset.le_fold_min _ |>.2 ⟨le_rfl, fun j _ => ?_⟩)
   obtain ⟨h1, h2⟩ := abs_le.1 ((norm_le_pi_norm x j).trans h)
   exact le_max_of_le_right (le_min (by linarith) (by linarith))
 
-lemma bump_eq_zero {x : Fin 3 → ℝ} (h : 2 ≤ ‖x‖) : bump x = 0 := by
+lemma bump_eq_zero {x : Fin 3 → ℝ} (h : 2 ≤ ‖x‖) : cubeBump x = 0 := by
   refine le_antisymm ?_ (Finset.le_fold_min _ |>.2 ⟨zero_le_one, fun j _ => le_max_left _ _⟩)
   by_contra hcon
   have h1 : ∀ j, |x j| < 2 := fun j => by
@@ -204,7 +211,7 @@ lemma bump_eq_zero {x : Fin 3 → ℝ} (h : 2 ≤ ‖x‖) : bump x = 0 := by
 theorem exists_push {p q : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)} (hK : IsClosed K) (h : Disjoint (segment ℝ p q) K) :
     ∃ (F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (V : Set (Fin 3 → ℝ)), IsOpen V ∧ K ⊆ V ∧ IsFlow F V ∧
       ∀ᶠ x in 𝓝 p, F 1 x = x + (q - p) := by
-  have hs := (Set.toFinite {p, q}).isCompact_convexHull
+  have hs := (Set.toFinite {p, q}).isCompact_convexHull ℝ
   rw [convexHull_pair] at hs
   obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings hs hK
   set V := Metric.thickening δ K with hV
@@ -225,11 +232,11 @@ theorem exists_push {p q : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)} (hK : IsClos
   -- one step
   have step : ∀ z ∈ segment ℝ p q, ∃ F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow F V ∧ ∀ x, ‖x - z‖ ≤ r → F 1 x = x + w := by
     intro z hz
-    have hpl : IsPL ℝ fun x : Fin 3 → ℝ => bump (r⁻¹ • (x - z)) := by
+    have hpl : IsPL ℝ fun x : Fin 3 → ℝ => cubeBump (r⁻¹ • (x - z)) := by
       have h2 : IsPL ℝ fun x : Fin 3 → ℝ => r⁻¹ • (x - z) :=
         ((IsPL.linear ℝ (r⁻¹ • (LinearMap.id : (Fin 3 → ℝ) →ₗ[ℝ] _))).comp ((IsPL.id ℝ).sub (IsPL.const ℝ z)))
       exact tame_bump.1.comp h2
-    obtain ⟨F, h1, h2⟩ := exists_flow (v := fun x => bump (r⁻¹ • (x - z)) • w) (fun j => hpl.smul_const (w j)) (by positivity) hwn
+    obtain ⟨F, h1, h2⟩ := exists_flow (v := fun x => cubeBump (r⁻¹ • (x - z)) • w) (fun j => hpl.smul_const (w j)) (by positivity) hwn
       (fun j x y => by
         simp only [Pi.smul_apply, smul_eq_mul]
         rw [← sub_mul, abs_mul]
@@ -238,11 +245,11 @@ theorem exists_push {p q : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)} (hK : IsClos
         calc _ ≤ L * (r⁻¹ * ‖x - y‖) * ‖w‖ := mul_le_mul h3 (norm_le_pi_norm w j) (abs_nonneg _) (by positivity)
           _ = _ := by ring) ‖w‖ (norm_nonneg w)
     refine ⟨F, h1.mono fun x hx => ?_, fun x hx => ?_⟩
-    · have : bump (r⁻¹ • (x - z)) = 0 := bump_eq_zero (by
+    · have : cubeBump (r⁻¹ • (x - z)) = 0 := bump_eq_zero (by
         rw [norm_smul, norm_inv, Real.norm_of_nonneg hr0.le, inv_mul_eq_div, le_div_iff₀ hr0]
         linarith [far x hx z hz])
       simp [this]
-    · have : bump (r⁻¹ • (x - z)) = 1 := bump_eq_one (by
+    · have : cubeBump (r⁻¹ • (x - z)) = 1 := bump_eq_one (by
         rw [norm_smul, norm_inv, Real.norm_of_nonneg hr0.le, inv_mul_eq_div, div_le_one hr0]; exact hx)
       rw [h2 x fun j => by rw [this, one_smul]; exact norm_le_pi_norm w j, this, one_smul]
   -- all steps

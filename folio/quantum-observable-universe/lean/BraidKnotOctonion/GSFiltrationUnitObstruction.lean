@@ -333,13 +333,12 @@ end NonVacuity
 
 /-! ### 6. An independent route: the anti-diagonal "Poincaré duality of strata"
 
-`rem:quantum-dilogarithm-stratified-partial-argument` Step 1 states, of the centre,
+A duality of strata of the centre would state
 
     ⟨Z^(k)(A), Z^(ℓ)(A)⟩ = 0   whenever k + ℓ ≠ N,
 
-and calls the residual `Z^(k) × Z^(N-k) → R` the *Poincaré duality of
-curvature-rank strata*. It cites `prf:spectral-sequence-collapse`
-§"Frobenius duality of strata" — which states an **annihilator** duality
+and call the residual `Z^(k) × Z^(N-k) → R` a *Poincaré duality of
+strata*. The starting point is an **annihilator** duality
 `(J^ℓ)^⊥ = J^{N-ℓ}` for the ideal filtration of the **whole algebra** `A`. That
 is a reasonable thing to say about a Frobenius algebra. What is not reasonable
 is transporting it to the centre's *idempotent* strata, and this section is why.
@@ -402,8 +401,7 @@ theorem antidiagonal_pairing_forces_constant_grading
 
 /-- **The anti-diagonal strata pairing is unavailable at `n = 4`.**
 
-Instantiating §6 against `gbDepth_ne_on_H4`. This refutes
-`rem:quantum-dilogarithm-stratified-partial-argument` Step 1 **without using the word filtration
+Instantiating §6 against `gbDepth_ne_on_H4`. This refutes the anti-diagonal pairing **without using the word filtration
 at all** — so, unlike the six sites' shared defect, it is not repaired by
 supplying the missing word/partition bridge. -/
 theorem antidiagonal_pairing_excluded_at_four

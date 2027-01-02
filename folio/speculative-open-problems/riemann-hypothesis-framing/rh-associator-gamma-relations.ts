@@ -8,6 +8,6 @@ export default remark({
     validation: "leanok",
   },
   uses: ["conj:classical-riemann-hypothesis"],
-  cites: ["drinfeld1991", "enriquez2006", "enriquez2007", "deligne-mostow1986"],
+  cites: ["drinfeld1991", "enriquez2006", "enriquez2007-cyclotomic", "deligne-mostow1986", "lang1978-distributions"],
   tags: ["riemann-hypothesis", "associator", "gamma-function", "transcendental-strangulation"],
 });

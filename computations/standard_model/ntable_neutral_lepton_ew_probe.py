@@ -19,9 +19,25 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 _HERE = Path(__file__).resolve()
 _ROOT = _HERE.parents[2]
@@ -106,7 +122,7 @@ def _h3_max_diff(a: tuple[mp.mpf, ...], b: tuple[mp.mpf, ...]) -> mp.mpf:
 def _two_p_poly(m: int, h: mp.mpf) -> mp.mpf:
     acc = mp.mpf(0)
     for j in range(m + 1):
-        acc += mp.mpf(math.comb(m + j, 2 * j)) * (h ** (2 * j))
+        acc += mp.mpf(_comb(m + j, 2 * j)) * (h ** (2 * j))
     return acc
 
 
@@ -363,12 +379,12 @@ def main() -> int:
     two_comp_genus_le3 = []
     for p_tor in range(2, 20):
         for r_tor in range(p_tor, 20):
-            comp = math.gcd(p_tor, r_tor)
+            comp = _gcd(p_tor, r_tor)
             twice_g = (p_tor - 1) * (r_tor - 1) + 1 - comp
             if comp == 2 and 2 <= twice_g <= 6:
                 two_comp_genus_le3.append((p_tor, r_tor))
 
-    t35_comp = math.gcd(3, 5)
+    t35_comp = _gcd(3, 5)
     t35_genus = ((3 - 1) * (5 - 1) + 1 - t35_comp) // 2
 
     # Closed-form [2]_q * (2 P_m(h)) == q^{2m + 1} + q^{-(2m + 1)} for m = 0..5

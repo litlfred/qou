@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
@@ -33,6 +34,8 @@ no `ℝ`, no limits. No measured value.
 -/
 
 namespace QOU.MassTheory.ConeJacksonVolume
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly one_sub_mul_qIntPoly)
 
 open Finset
 
@@ -175,25 +178,14 @@ theorem catMap_natCast (a b : ℕ) :
     catMap ((a : R), (b : R)) = (((2 * a + b : ℕ) : R), ((a + b : ℕ) : R)) := by
   simp only [catMap]; push_cast; rfl
 
-/-- The Jackson integer `[m]_p = Σ_{i<m} pⁱ`. -/
-def jacksonInt (p : R) (m : ℕ) : R := ∑ i ∈ range m, p ^ i
-
-theorem jacksonInt_succ (p : R) (m : ℕ) : jacksonInt p (m + 1) = jacksonInt p m + p ^ m := by
-  simp only [jacksonInt, sum_range_succ]
-
 section Ordered
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- For `0 < p`, the Jackson integers strictly increase. -/
-theorem jacksonInt_strictMono {p : K} (hp : 0 < p) : StrictMono (jacksonInt p) :=
-  strictMono_nat_of_lt_succ (fun m => by
-    rw [jacksonInt_succ]; exact lt_add_of_pos_right _ (pow_pos hp m))
-
 /-- For `0 < p`, the Jackson integers stay below the ceiling: `ħ_q · [m]_p < 1`. -/
 theorem hbar_mul_jacksonInt_lt_one {p : K} (hp : 0 < p) (m : ℕ) :
-    (1 - p) * jacksonInt p m < 1 := by
-  rw [jacksonInt, ← one_sub_pow_eq]; exact sub_lt_self 1 (pow_pos hp m)
+    (1 - p) * qIntPoly p m < 1 := by
+  rw [one_sub_mul_qIntPoly]; exact sub_lt_self 1 (pow_pos hp m)
 
 end Ordered
 

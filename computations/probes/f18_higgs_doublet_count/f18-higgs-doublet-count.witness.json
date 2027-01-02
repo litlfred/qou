@@ -57,5 +57,12 @@
       "pass": true
     }
   },
-  "failures": []
+  "failures": [],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer counts over the SU(5) states; reads no q0",
+  "engine": "python",
+  "computedAt": "2027-01-01T23:58:33.448409+00:00",
+  "scriptFile": "f18_higgs_doublet_count_probe.py",
+  "scriptHash": "a9f7f9e58948",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
 }

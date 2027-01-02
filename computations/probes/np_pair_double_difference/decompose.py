@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path[:0] = [os.path.join(ROOT, "tools/qou-substrate/python")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps(30)
 rows = {(r["Z"], r["N"]): r for r in json.load(open(os.path.join(ROOT, "computations/probes/binding_error_budget/rows_cache.json")))["rows"]}
 part = {"edge/2": lambda r: mp.mpf(r["edge_unc"]) / 2, "face": lambda r: mp.mpf(r["face"]), "tet": lambda r: mp.mpf(r["tet"]),
@@ -15,4 +16,4 @@ for Z in range(5, 30, 2):
     d = {k: mp.fsum(s * f(rows[n]) for s, n in zip(sg, ks)) for k, f in part.items()}
     out.append({"Z": Z, **{k: mp.nstr(v, 6) for k, v in d.items()}})
     print(f"{Z:2d}  " + " ".join(mp.nstr(v, 4).rjust(8) for v in d.values()))
-json.dump(out, open(os.path.join(HERE, "decompose.out.json"), "w"), indent=1)
+atomic_write_json(os.path.join(HERE, "decompose.out.json"), out, indent=1, ensure_ascii=True)

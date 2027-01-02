@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-theory/hecke-mass-element-remark",
+    "path": "folio/meqou-standard-model/mass-theory/hecke-mass-element-remark"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "43a4859e18b8",
+          "ts": "e67264cd03dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of rem:hecke-mass-element-remark against prop:temperley-lieb-comodule-maps (ring-level O_q(SL_2)-comodule endomorphism representation on V = R^2), prop:quantum-schur-weyl-duality (complex generic-q U_q(gl_N) commutant), and descent idempotent splitting.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

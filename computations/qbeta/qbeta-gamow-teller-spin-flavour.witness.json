@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_gamow_teller_spin_flavour_probe.py",
   "schema": "witness/v1",
   "probe": "qbeta_gamow_teller_spin_flavour_probe",
   "issue": 10943,

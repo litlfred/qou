@@ -24,14 +24,14 @@ namespace QOU.Core.SimplexGluing
 /-- The height on the pillowcase: `1` on the edge `y = 0` and `-1` on the edge `y = 1`. -/
 noncomputable def capLevel : Pillowcase ℝ → ℝ :=
   Quot.lift (fun x : ℝ × ℝ => cos (π * x.2)) (by
-    rintro x y ⟨m, n, ⟨-, h⟩ | ⟨-, h⟩⟩ <;> dsimp only <;> rw [h]
+    rintro x y ⟨m, n, ⟨-, h⟩ | ⟨-, h⟩⟩ <;> (try dsimp only) <;> rw [h]
     · rw [show π * (x.2 + 2 * n) = π * x.2 + n * (2 * π) by ring, cos_add_int_mul_two_pi]
     · rw [show π * (-x.2 + 2 * n) = -(π * x.2) + n * (2 * π) by ring, cos_add_int_mul_two_pi, cos_neg])
 
 /-- The chart of the cap. -/
 noncomputable def capChart : Pillowcase ℝ → ℝ × ℝ :=
   Quot.lift (fun x : ℝ × ℝ => (cos (π * x.1) * (1 + cos (π * x.2) / 2), sin (π * x.1) * sin (π * x.2))) (by
-    rintro x y ⟨m, n, ⟨h, h'⟩ | ⟨h, h'⟩⟩ <;> dsimp only <;> rw [h, h']
+    rintro x y ⟨m, n, ⟨h, h'⟩ | ⟨h, h'⟩⟩ <;> (try dsimp only) <;> rw [h, h']
     · rw [show π * (x.1 + 2 * m) = π * x.1 + m * (2 * π) by ring,
         show π * (x.2 + 2 * n) = π * x.2 + n * (2 * π) by ring, cos_add_int_mul_two_pi, cos_add_int_mul_two_pi,
         sin_add_int_mul_two_pi, sin_add_int_mul_two_pi]

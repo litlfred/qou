@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <title>Quantum Bring's Surface</title>
 <style>
 
@@ -3846,14 +3848,11 @@ animate();
 
 // ── Theme sync with viewer ───────────────────────────────────────
 (function(){
-  var p = new URLSearchParams(location.search);
-  if (p.get('theme') === 'light') { lightMode = true; applyTheme(); }
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') {
-      lightMode = (e.data.theme === 'light');
-      applyTheme();
-    }
-  });
+  // lib/qou-theme.js picks the scheme (?theme, the site switch, the OS) and
+  // announces changes, including a host's folio-theme message.
+  var start = window.QouTheme ? QouTheme.get() : new URLSearchParams(location.search).get('theme');
+  if (start === 'light') { lightMode = true; applyTheme(); }
+  window.addEventListener('qou-theme', function(e) { lightMode = (e.detail === 'light'); applyTheme(); });
 })();
 </script>
 </body>

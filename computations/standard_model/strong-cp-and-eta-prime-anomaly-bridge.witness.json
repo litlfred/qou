@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:11:50.313261+00:00",
-  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:11:28.022841+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "Stage-T2 Strong-CP NN determinant, NNN leakage law, CDVW, FKS hyperbola, and Leutwyler residuals",
@@ -30,7 +30,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 115,
+  "durationMs": 3,
   "computation": "strong-cp-and-eta-prime-anomaly-bridge",
   "scriptFile": "strong_cp_and_eta_prime_anomaly_bridge_probe.py",
   "scriptHash": "837cf2cca031",
@@ -42,7 +42,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -88,15 +88,15 @@
     "strong_cp_deck_protection_and_nedm": {
       "nn_tree_theta_bar_abs": "0.0",
       "nn_det_u_re_formula_rel_res": "0.0",
-      "nn_det_prod_re_GeV6_85dps": "0.001651507959713097739402773735690909193654983883611330548484599452839863029760778315559",
+      "nn_det_prod_re_GeV6_85dps": "0.001651507959683847800665437319568942748734008344347501981592871788362962084868119807867",
       "nnn_k13_leak_im_GeV3": "2.11397731366e-5",
       "nnn_leak_law_residual": "0.0",
-      "cdvw_m_star_GeV_85dps": "0.0004992988261680173471858716567878776124965380910042811750770760574075103626223775696854",
+      "cdvw_m_star_GeV_85dps": "0.0004992988261666626854788054735293217005403875623618256964877331497463189757190477540896",
       "cdvw_identity_residual": "0.0",
-      "ellis_gaillard_3loop_4pi_theta_bar": "2.24581339315e-16",
-      "ellis_gaillard_3loop_envelope_theta_bar": "1.43732057162e-14",
-      "cdvw_neutron_edm_4pi_e_cm": "8.08492821535e-32",
-      "cdvw_neutron_edm_envelope_e_cm": "5.17435405782e-30",
+      "ellis_gaillard_3loop_4pi_theta_bar": "2.24581339234e-16",
+      "ellis_gaillard_3loop_envelope_theta_bar": "1.4373205711e-14",
+      "cdvw_neutron_edm_4pi_e_cm": "8.08492821241e-32",
+      "cdvw_neutron_edm_envelope_e_cm": "5.17435405594e-30",
       "nedm_2020_upper_bound_e_cm": "1.8e-26",
       "safety_margin_orders_of_magnitude": "3.54142"
     },
@@ -383,7 +383,7 @@
       "max_abs_diff_overall": "3.24510710631e-87",
       "max_fks_hyperbola_rel_res": "0.0"
     },
-    "elapsed_ms": 124,
+    "elapsed_ms": 8,
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "role": "experimental_comparison_target_only",

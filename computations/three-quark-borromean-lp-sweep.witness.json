@@ -1,6 +1,6 @@
 {
   "description": "Three-quark Borromean LP active-set sweep at n=3.  Basis {γ, σ_0, σ_1, L_+, L_-, e^-} of H_3(q).  Markov-trace cost vector t(q) computed from Hoefsmit-Wenzl character formulas; Gram matrix approximation (outer-product + diagonal self-norm) is exact at the active-set-detection level.  Sweep q across metallic intervals to find S(3) ⊆ {1, 2, 3}.",
-  "computed_at": "2026-12-16T04:02:06.725507+00:00",
+  "computed_at": "2027-01-01T22:40:08.670431+00:00",
   "basis": [
     "γ",
     "σ_0",
@@ -434,11 +434,11 @@
     "scipy.linprog in floating point: at metallic q the LP coefficients are algebraic integers in ℤ[δ_n] — a symbolic solver (sympy or QSOpt-Ex) would give exact vertex coordinates.  Floating-point shadow is sufficient for active-set detection."
   ],
   "scriptFile": "three_quark_borromean_lp_sweep.py",
-  "scriptHash": "7436a318e90b",
-  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
-  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "scriptHash": "63eb0e3d19e7",
+  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
+  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "engine": "python",
-  "computedAt": "2026-12-16T04:02:06.784428+00:00",
+  "computedAt": "2027-01-01T22:40:08.764596+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

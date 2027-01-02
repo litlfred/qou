@@ -52,16 +52,12 @@ def canonOuter : (A ⊗[R] Aᵐᵒᵖ) ≃ₗ[A ⊗[R] Aᵐᵒᵖ] Outer R (Cano
   { f with
     map_smul' := fun e z => by
       induction e with
-      | zero => exact (congrArg f (zero_mul z)).trans ((map_zero f).trans
-          (mzero_smul (N := Outer R (Canon σ) A) (show Outer R (Canon σ) A from f z)).symm)
       | add e e' h h' =>
         refine (congrArg f (add_mul e e' z)).trans ((map_add f _ _).trans ?_)
         exact (congrArg₂ (· + ·) h h').trans (add_smul e e' (show Outer R (Canon σ) A from f z)).symm
       | tmul u v =>
         obtain ⟨v, rfl⟩ := op_surjective v
         induction z with
-        | zero => exact (congrArg f (mul_zero _)).trans ((map_zero f).trans
-            ((congrArg _ (map_zero f)).trans (smul_zero (A := Outer R (Canon σ) A) (u ⊗ₜ[R] op v))).symm)
         | add z z' h h' =>
           refine (congrArg f (mul_add _ z z')).trans ((map_add f _ _).trans ((congrArg₂ (· + ·) h h').trans ?_))
           exact ((congrArg _ (map_add f z z')).trans (smul_add (A := Outer R (Canon σ) A) (u ⊗ₜ[R] op v) _ _)).symm
@@ -83,9 +79,6 @@ def innerMap (W : Type u) [AddCommGroup W] [Module R W] [Module A W] [Module A�
     map_add' := fun z z' => map_add f z z'
     map_smul' := fun e z => by
       induction e with
-      | zero =>
-        exact (congrArg f (mzero_smul (S := A ⊗[R] Aᵐᵒᵖ) (N := Outer R W A) z)).trans <|
-          ((map_zero f).trans (mzero_smul (N := Outer R W A) (show Outer R W A from f z)).symm)
       | add e e' h h' =>
         refine (congrArg f (add_smul e e' z)).trans ((map_add f _ _).trans ?_)
         exact (congrArg₂ (· + ·) h h').trans (add_smul e e' (show Outer R W A from f z)).symm
@@ -102,7 +95,6 @@ def innerMap (W : Type u) [AddCommGroup W] [Module R W] [Module A W] [Module A�
 theorem innerMap_canonOuter (x y : A) (e : A ⊗[R] Aᵐᵒᵖ) :
     innerMap (Canon σ) x y (canonOuter σ e) = canonOuter σ (e * (σ.symm y ⊗ₜ[R] op (σ x))) := by
   induction e with
-  | zero => rw [map_zero, map_zero, zero_mul, map_zero]
   | add e e' h h' => rw [map_add, map_add, h, h', add_mul, map_add]
   | tmul u v =>
     obtain ⟨v, rfl⟩ := op_surjective v

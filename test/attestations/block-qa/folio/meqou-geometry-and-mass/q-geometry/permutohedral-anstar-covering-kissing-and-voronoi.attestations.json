@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "176ca0839e38",
+          "ts": "79b398f8fb9a",
+          "lean": "5d3d2e1bf464"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k12-review-response",
+          "version": "v1"
+        },
+        "reviewed_tree": "aa51690dacc76e98c505ade05672b46d34fa4351",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package: fixed title and text from 'D_4 covering dominance' to 'A_4^* covering advantage over D_4' (theta(A_4^*) < theta(D_4)), labeled K(A_d^*)/K(A_d)/F(A_d^*) as definitions and radius/thickness relations as premises, and removed the 4 trivial integer multiplication conjuncts from both narrative and Lean package."
+      }
+    ]
+  }
+}

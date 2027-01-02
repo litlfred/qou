@@ -1,4 +1,5 @@
 {
+ "scriptFile": "boundary_share_probe.py",
  "schema": "boundary-share-probe/v1",
  "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 6)",
  "q0Anchor": "proton",

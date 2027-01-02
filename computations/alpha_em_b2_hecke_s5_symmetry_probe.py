@@ -210,7 +210,7 @@ def main() -> int:
     wb.add_parameter("shape", list(SHAPE))
     wb.add_assertion("premise_satisfiable", "true" if ok else "false", "true",
                      source="all four HeckeSideS5Symmetry residuals < 1e-25")
-    wb.add_assertion("no_trace_obstruction", mp.nstr(char_res, 4), "0", tolerance=1e-25,
+    wb.add_assertion("no_trace_obstruction", mp.nstr(char_res, 4), "0", tolerance="1e-25",
                      source="trace ρS' = trace ρS (character match)")
     wb.add_data("congruence_residual", mp.nstr(cong_res, 6))
     wb.add_data("markov_invariance_residual", mp.nstr(markov_res, 6))

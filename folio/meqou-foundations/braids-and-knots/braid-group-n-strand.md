@@ -1,0 +1,1 @@
+Computing the inter-knot decoupling $\mathrm{tr}_M(K_1 \sqcup K_2)$ needs the $n$-strand braid groups and their Hecke quotients, not only $B_3$. Results stated for general $n$ specialise to each fixed $n$.

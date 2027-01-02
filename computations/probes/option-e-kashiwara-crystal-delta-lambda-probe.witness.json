@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T15:41:19.888437+00:00",
-  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:41.333250+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "charge_zero_control_sums_to_zero",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 394,
+  "durationMs": 140,
   "computation": "option-e-kashiwara-crystal-delta-lambda-probe",
   "scriptFile": "option_e_kashiwara_crystal_delta_lambda_probe.py",
-  "scriptHash": "13ad51254300",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "3521472b8695",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -625,11 +625,11 @@
     "upstream_witness_hashes": [
       {
         "path": "y-lambda-at-q0.witness.json",
-        "sha256": "0bef1ba9a702fb5d7f1ed92bc20209ccf98b139e5b3181fbf27b616220901564",
-        "size_bytes": 48464,
-        "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
-        "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
-        "computedAt": "2026-09-06T06:52:46.418345+00:00"
+        "sha256": "6bb3690fef934efb5908a8d954b45126c232e0aadf6b732376f37da762c7ae43",
+        "size_bytes": 48535,
+        "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
+        "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
+        "computedAt": "2027-01-01T05:18:54.874953+00:00"
       },
       {
         "path": "chi-deuteron-h6-at-q0-50dps.witness.json",

@@ -53,12 +53,14 @@ variable {X : Type*} [DecidableEq X] {R : Type*} [CommRing R] [Nontrivial R]
 
 /-- `π̃_< : TX × TX → TX`, the bilinear extension of `piW`. -/
 def piTilde : MA X R →ₗ[R] MA X R →ₗ[R] MA X R :=
-  Finsupp.linearCombination R fun v : FreeMonoid X =>
-    Finsupp.linearCombination R fun w : FreeMonoid X => piW P v.toList w.toList
+  (Finsupp.linearCombination R fun v : FreeMonoid X =>
+    (Finsupp.linearCombination R fun w : FreeMonoid X => piW P v.toList w.toList) ∘ₗ
+      (MonoidAlgebra.coeffLinearEquiv R).toLinearMap) ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 lemma piTilde_ofW (v w : List X) : piTilde P (ofW v) (ofW w) = piW P v w := by
   have h1 : piTilde P (ofW v) =
-      Finsupp.linearCombination R fun w : FreeMonoid X => piW P v w.toList :=
+      (Finsupp.linearCombination R fun w : FreeMonoid X => piW P v w.toList) ∘ₗ
+        (MonoidAlgebra.coeffLinearEquiv R).toLinearMap :=
     (Finsupp.linearCombination_single R (1 : R) (FreeMonoid.ofList v)).trans (one_smul R _)
   rw [h1]
   exact (Finsupp.linearCombination_single R (1 : R) (FreeMonoid.ofList w)).trans (one_smul R _)
@@ -240,12 +242,12 @@ lemma evalMA_comp {X D E : Type*} [Ring D] [Algebra R D] [Ring E] [Algebra R E] 
     F (DistPresentationData.evalMA R g z) = DistPresentationData.evalMA R (fun x => F (g x)) z := by
   have : F.comp (DistPresentationData.evalMA R g) =
       DistPresentationData.evalMA R fun x => F (g x) := by
-    refine MonoidAlgebra.algHom_ext fun w => ?_
+    refine MonoidAlgebra.algHom_ext (fun w => ?_) (Subsingleton.elim _ _)
     rw [AlgHom.comp_apply, DistPresentationData.evalMA, DistPresentationData.evalMA,
       MonoidAlgebra.lift_single, MonoidAlgebra.lift_single, one_smul, one_smul]
     induction w using FreeMonoid.recOn with
-    | h0 => rw [map_one, map_one, map_one]
-    | ih x w h => rw [map_mul, map_mul, map_mul, h, FreeMonoid.lift_eval_of, FreeMonoid.lift_eval_of]
+    | one => rw [map_one, map_one, map_one]
+    | of_mul x w h => rw [map_mul, map_mul, map_mul, h, FreeMonoid.lift_eval_of, FreeMonoid.lift_eval_of]
   exact congrArg (fun f => f z) this
 
 /-- Expansions of distributions on the axis `i` are combinations of words in the letters of `i`. -/
@@ -336,12 +338,15 @@ lemma presEquiv_piTilde_Ft (hf : IsAxisHom H H' σ f) (hσ : StrictMono σ) {η 
       (Ft p H' f hf.hom.noConst (ofW [η])) (Ft p H' f hf.hom.noConst (ofW [ζ])))) =
     ofDist G' (push f hf.hom.noConst (ltr p η)) * ofDist G' (push f hf.hom.noConst (ltr p ζ)) -
       ofDist G' (push f hf.hom.noConst (ltr p ζ)) * ofDist G' (push f hf.hom.noConst (ltr p η)) := by
-  rw [qmk_piTilde (presData G' p) (fun a ha b hb => ?_) (Ft_letter_mem p hgeo' hf η)
+  have hr : ∀ a ∈ {y : κ × ℕ | y.1 = σ η.1}, ∀ b ∈ {y : κ × ℕ | y.1 = σ ζ.1},
+      (presData G' p).rank b ≤ (presData G' p).rank a := fun a ha b hb => by
+    refine le_of_lt (show toLex b < toLex a from Prod.Lex.toLex_lt_toLex.mpr (Or.inl ?_))
+    rw [show a.1 = σ η.1 from ha, show b.1 = σ ζ.1 from hb]
+    exact hσ h
+  rw [qmk_piTilde (presData G' p) hr (Ft_letter_mem p hgeo' hf η)
     (Ft_letter_mem p hgeo' hf ζ), map_sub, map_mul, map_mul, presEquiv_qmk, presEquiv_qmk,
     evalMA_Ft p hgeo' hf, evalMA_Ft p hgeo' hf, evalMA_letter, evalMA_letter]
-  refine le_of_lt (show toLex b < toLex a from Prod.Lex.toLex_lt_toLex.mpr (Or.inl ?_))
-  rw [show a.1 = σ η.1 from ha, show b.1 = σ ζ.1 from hb]
-  exact hσ h
+  rfl
 
 include hgeo hgeo' in
 /-- On increasing pairs and on pairs of one axis both sides of the skew-Poisson identity vanish. -/
@@ -379,8 +384,8 @@ theorem morphism_to_skew_poisson (hc : ∀ μ ν : Dist R ι, conv H μ ν = con
         pushAlgHom hF.hom (gen G p x) := fun x =>
       (push_eq_of_res hF.hom.noConst hF.family.hom.noConst (hF.square x.1) (ltr_mem p x)).symm
     simp only [hx]
-    rw [← evalMA_comp, piGen_of_gt p h, evalMA_toMA, ← map_mul, ← map_mul, ← map_sub]
-    rfl
+    rw [← evalMA_comp, piGen_of_gt p h, ← map_mul, ← map_mul]
+    exact (map_sub (pushAlgHom hF.hom) _ _).symm.trans (congrArg (pushAlgHom hF.hom) (evalMA_toMA G p _).symm)
 
 /-! ### Proposition 6.3.2 -/
 
@@ -449,7 +454,7 @@ lemma exists_of_axis (hf : IsAxisHom H H' σ f) (Ψ : DistConvAlg G →ₐ[R] Di
     refine Eq.trans ?_ (congrArg (Algebra.TensorProduct.map Ψ Ψ)
       (comulLin_single (R := R) (Finsupp.single x.1 (p ^ x.2)))).symm
     refine (congrArg _ (comulLin_single (R := R) (Finsupp.single x.1 (p ^ x.2)))).trans ?_
-    rw [map_sum, map_sum]
+    refine ((map_sum _ _ _).trans ?_).trans (map_sum (Algebra.TensorProduct.map Ψ Ψ) _ _).symm
     refine Finset.sum_congr rfl fun y hy => ?_
     have hy' := (@Finset.mem_antidiagonal _ _ (_) _ _).mp hy
     have hm : y.1 ∈ axisIdx x.1 ∧ y.2 ∈ axisIdx x.1 := by
@@ -522,7 +527,8 @@ theorem spl1_to_fg1 (hc' : ∀ μ ν : Dist R κ, conv H' μ ν = conv H' ν μ)
         ((hc' _ _).trans (conv_eq_and_mem hgeo' hζ hη).1.symm)
     · have h1 := congrArg (presEquiv p G') (hP η ζ)
       rw [presEquiv_piTilde_Ft p hgeo' hf hσ h, presEquiv_qmk, evalMA_Ft p hgeo' hf] at h1
-      rw [← h1, add_sub_cancel]
+      rw [← h1]
+      exact (add_sub_cancel _ _).symm
   let Ψ : DistConvAlg G →ₐ[R] DistConvAlg G' :=
     ((presData G p).evalQuot g hpow hcomm).comp (presEquiv p G).symm.toAlgHom
   have hΨ : ∀ z, Ψ (DistPresentationData.evalMA R (gen G p) z) =

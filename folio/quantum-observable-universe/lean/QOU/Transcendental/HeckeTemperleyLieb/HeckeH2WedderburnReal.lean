@@ -16,15 +16,11 @@ $-q^{-1}$) are always real and distinct:
 * `isSemisimpleRing_H2A_real` — **H₂(q) over ℝ is a semisimple ring
   for every $h$**, sorry-free.
 
-This is the rank-2 slice of Wenzl semisimplicity [wenzl1988] with an
-actual proof — the first inhabited rung behind the cited hypothesis
-classes (`WenzlCriterion`, `SchurElementCriterion`), and *stronger*
-than the genericity-conditional statement at this rank: the real
-substrate line never meets the rank-2 degeneracy locus at all (the
+This is the rank-2 case of Wenzl semisimplicity [wenzl1988]. The
+real line never meets the rank-2 degeneracy locus: the
 first degeneration $[2]_q = 0$ requires complex $q$, a root of
-unity).  Higher ranks ($n \geq 3$, where hook lengths $\geq 2$ bring
-genuine root-of-unity loci) remain the open stage-2 frontier (bean
-`qou-vndn`).
+unity.  At every rank and $Q > 1$ the statement is
+`QOU.SchurWeyl.isSemisimpleRing_iwahoriHecke`.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 

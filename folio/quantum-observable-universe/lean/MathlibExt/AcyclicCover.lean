@@ -185,7 +185,7 @@ theorem endo_mem (x : FreeGroup (Datum P × ℕ)) :
     rw [commutator_def, Subgroup.map_commutator] at this
     exact Subgroup.commutator_mono le_top le_top this
   induction x using FreeGroup.induction_on with
-  | C1 => rw [map_one]; exact one_mem _
+  | one => rw [map_one]; exact one_mem _
   | of x => rw [endo, FreeGroup.lift_apply_of]; exact h _ _ (x.1.φ_mem x.2)
   | inv_of x hx => rw [_root_.map_inv]; exact inv_mem hx
   | mul x y hx hy => rw [_root_.map_mul]; exact mul_mem hx hy
@@ -212,7 +212,7 @@ theorem exists_countable (Q : Subgroup P) (v : FreeGroup Q) : ∃ S : Set Q, S.C
     ∀ r : Q → Q, (∀ s ∈ S, r s = s) →
       FreeGroup.lift (fun t : Q => (r t : P)) v = FreeGroup.lift (fun t : Q => (t : P)) v := by
   induction v using FreeGroup.induction_on with
-  | C1 => exact ⟨∅, Set.countable_empty, fun r _ => by rw [map_one, map_one]⟩
+  | one => exact ⟨∅, Set.countable_empty, fun r _ => by rw [map_one, map_one]⟩
   | of x =>
     refine ⟨{x}, Set.countable_singleton x, fun r hr => ?_⟩
     rw [FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, hr x rfl]

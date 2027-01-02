@@ -1,4 +1,5 @@
 {
+  "scriptFile": "hh1_outer_class_trace_paired_parity.py",
   "schema": "qou-probe/v1",
   "probe": "bar-parity of the tr_M-paired number from the HH^1 outer class",
   "bean": "qou-qb8d",

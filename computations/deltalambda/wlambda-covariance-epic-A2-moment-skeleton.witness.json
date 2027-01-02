@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+float",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:02:58.066584+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:24:41.264186+00:00",
+  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "assertions": [
     {
       "name": "covariance_epic_A2_moment_skeleton",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "wlambda-covariance-epic-A2-moment-skeleton",
   "scriptFile": "wlambda_covariance_epic_A2_moment_skeleton.py",
-  "scriptHash": "1a67fcadc56a",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "b80c1054c851",
+  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -52,5 +52,7 @@
     "gf_dichotomy": "G(t)=Sum nu_v e^{tv}: t>0 strictly positive (M_k>0); t<0 = Cov(H_s,omega3), positive for n>=29",
     "even_k_shifted_symmetric_polynomial_in_n": true,
     "even_k_proof_lead": "M_{2j}=Cov(Sum h^{2j}, Sum h^2) exact poly in n via IO Prop 5.1, positive leading coeff -> finite positivity check"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure Plancherel hook-moment covariance tower M_k = Cov(Sum h^k, Sum h^2) over integer partitions; never evaluates q0"
 }

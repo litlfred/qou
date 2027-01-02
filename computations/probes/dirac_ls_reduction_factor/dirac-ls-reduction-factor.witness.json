@@ -1,4 +1,5 @@
 {
+ "scriptFile": "dirac_ls_reduction_factor_probe.py",
  "premise_(q0-1)/2": "0.054989291375690403796",
  "T1_tanh_half_lambda": "0.05212308013476154117",
  "T2_eigs": [

@@ -1,0 +1,195 @@
+[
+ {
+  "nucleus": "2H",
+  "A": 2,
+  "faces": 0,
+  "LP_star": "0",
+  "LP_star_dec": "0",
+  "P_dec": "0",
+  "M_min": "0",
+  "U": "0",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "0/0",
+  "bond_values_at_optimum": [],
+  "E1_LP_ge_P": true,
+  "E2_LP_lt_U": false,
+  "E3_LP_gt_Mmin": false,
+  "symmetry_group_order": 1,
+  "orbits_edges_faces": [
+   0,
+   0
+  ],
+  "seconds": 0.0
+ },
+ {
+  "nucleus": "4He",
+  "A": 4,
+  "faces": 4,
+  "LP_star": "4",
+  "LP_star_dec": "4.00000000000",
+  "P_dec": "4.00000000000",
+  "M_min": "4",
+  "U": "4",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "4/4",
+  "bond_values_at_optimum": [
+   "1"
+  ],
+  "E1_LP_ge_P": true,
+  "E2_LP_lt_U": false,
+  "E3_LP_gt_Mmin": false,
+  "symmetry_group_order": 24,
+  "orbits_edges_faces": [
+   1,
+   1
+  ],
+  "seconds": 0.0
+ },
+ {
+  "nucleus": "8Be",
+  "A": 8,
+  "faces": 14,
+  "LP_star": "15/2",
+  "LP_star_dec": "7.50000000000",
+  "P_dec": "8.82566886772",
+  "M_min": "36/5",
+  "U": "10",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "6/8",
+  "bond_values_at_optimum": [
+   "1",
+   "1/2",
+   "3/4"
+  ],
+  "E1_LP_ge_P": false,
+  "E2_LP_lt_U": true,
+  "E3_LP_gt_Mmin": true,
+  "symmetry_group_order": 4,
+  "orbits_edges_faces": [
+   7,
+   5
+  ],
+  "seconds": 4.8
+ },
+ {
+  "nucleus": "12C",
+  "A": 12,
+  "faces": 27,
+  "LP_star": "311/27",
+  "LP_star_dec": "11.5185185185",
+  "P_dec": "14.1712350476",
+  "M_min": "377/35",
+  "U": "50/3",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "8/12",
+  "bond_values_at_optimum": [
+   "1",
+   "1/3",
+   "16/27",
+   "20/27",
+   "4/9"
+  ],
+  "E1_LP_ge_P": false,
+  "E2_LP_lt_U": true,
+  "E3_LP_gt_Mmin": true,
+  "symmetry_group_order": 2,
+  "orbits_edges_faces": [
+   18,
+   16
+  ],
+  "seconds": 51.6
+ },
+ {
+  "nucleus": "16O",
+  "A": 16,
+  "faces": 44,
+  "LP_star": "52/3",
+  "LP_star_dec": "17.3333333333",
+  "P_dec": "20.4369128866",
+  "M_min": "236/15",
+  "U": "24",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "16/16",
+  "bond_values_at_optimum": [
+   "1",
+   "1/3"
+  ],
+  "E1_LP_ge_P": false,
+  "E2_LP_lt_U": true,
+  "E3_LP_gt_Mmin": true,
+  "symmetry_group_order": 24,
+  "orbits_edges_faces": [
+   4,
+   5
+  ],
+  "seconds": 0.0
+ },
+ {
+  "nucleus": "20Ne",
+  "A": 20,
+  "faces": 60,
+  "LP_star": "3005/144",
+  "LP_star_dec": "20.8680555556",
+  "P_dec": "26.0202225346",
+  "M_min": "4001/210",
+  "U": "63/2",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "16/20",
+  "bond_values_at_optimum": [
+   "1",
+   "1/4",
+   "11/36",
+   "121/144",
+   "1529/2016",
+   "1705/2016",
+   "22/63",
+   "31/84",
+   "41/42",
+   "457/504",
+   "77/144"
+  ],
+  "E1_LP_ge_P": false,
+  "E2_LP_lt_U": true,
+  "E3_LP_gt_Mmin": true,
+  "symmetry_group_order": 1,
+  "orbits_edges_faces": [
+   63,
+   60
+  ],
+  "seconds": 1486.2
+ },
+ {
+  "nucleus": "40Ca",
+  "A": 40,
+  "faces": 156,
+  "LP_star": "50",
+  "LP_star_dec": "50.0000000000",
+  "P_dec": "58.2880630583",
+  "M_min": "991/21",
+  "U": "68",
+  "certified": true,
+  "duality_gap": "0",
+  "nucleons_budget_spent": "40/40",
+  "bond_values_at_optimum": [
+   "1/2",
+   "1/4",
+   "7/8",
+   "9/16"
+  ],
+  "E1_LP_ge_P": false,
+  "E2_LP_lt_U": true,
+  "E3_LP_gt_Mmin": true,
+  "symmetry_group_order": 24,
+  "orbits_edges_faces": [
+   10,
+   13
+  ],
+  "seconds": 0.5
+ }
+]

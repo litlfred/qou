@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ritt1922",
+  "title": "Prime and composite polynomials",
+  "author": [
+    {
+      "family": "Ritt",
+      "given": "J. F."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1922
+      ]
+    ]
+  },
+  "volume": "23",
+  "issue": "1",
+  "page": "51-66",
+  "DOI": "10.1090/S0002-9947-1922-1501189-9",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1090/S0002-9947-1922-1501189-9",
+  "container-title": "Transactions of the American Mathematical Society",
+  "note": "verified 2026-12-27 on the AMS article page (title, author, volume, pages 51-66, 1922, DOI). An erratum is in the same volume, no. 4."
+}

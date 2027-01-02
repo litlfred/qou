@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "benzvi-nadler2016-betti",
+  "type": "article",
+  "title": "Betti geometric Langlands",
+  "author": [
+    {
+      "family": "Ben-Zvi",
+      "given": "David"
+    },
+    {
+      "family": "Nadler",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1606.08523",
+  "URL": "https://arxiv.org/abs/1606.08523"
+}

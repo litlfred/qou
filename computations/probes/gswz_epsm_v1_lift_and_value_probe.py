@@ -204,11 +204,15 @@ checks["v1_identity_1_minus_z1_eq_alpha_sq"] = (
 w_Q5 = len([u for u in range(1, MOD)
             if u % 5 and pow(u, 24, MOD) == 1 and pow(u, 4, MOD) == 1])
 detail["w_F_at_v1"] = w_Q5
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 checks["v1_satisfies_thm12_hypothesis_gcd_n_wF_eq_1"] = (
-    w_Q5 == 4 and math.gcd(3, w_Q5) == 1)
+    w_Q5 == 4 and _gcd(3, w_Q5) == 1)
 # ... and the old field did NOT: 3 | w_F there, since mu_3 subset mu_{1872}.
-checks["old_field_violated_thm12_hypothesis"] = math.gcd(3, 1872) == 3
+checks["old_field_violated_thm12_hypothesis"] = _gcd(3, 1872) == 3
 
 # Every unit of Z_5 is a cube: 3 is coprime to |(Z/5^W)^x| = 4 . 5^{W-1}.
 inv3_Q5 = pow(3, -1, 4 * P ** (W - 1))

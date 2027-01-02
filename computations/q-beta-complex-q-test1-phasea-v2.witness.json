@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:59.908800+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2026-12-27T19:23:20.047618+00:00",
+  "commitSha": "bc2d77efbcbce5a64ceefee749afb58743acbb67",
   "durationMs": 0,
   "computation": "q-beta-complex-q-test1-phasea-v2",
   "scriptFile": "q_beta_complex_q_test1_phaseA_v2.py",
-  "scriptHash": "4cedc70b760c",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "c9460e156039",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -15,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -70,5 +70,8 @@
     "outcome_class": "d",
     "outcome_description": "NO joint solution found anywhere on the Apollonius circle — ansatz cannot simultaneously fit CAL-2 + CAL-3 for ANY complex q"
   },
-  "timestamp": "2026-12-16T06:43:59+00:00"
+  "timestamp": "2026-12-27T19:23:19+00:00",
+  "q0Anchor": "muon",
+  "q0AnchorReason": "q0 is the real intercept of the CAL-2 (m_mu/m_e) Apollonius circle",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }

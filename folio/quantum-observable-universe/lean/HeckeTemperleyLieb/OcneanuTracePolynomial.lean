@@ -27,7 +27,7 @@ So `tr_z(x) = Σ_{k ≤ m} c_k(x) z^k` with coefficients that do not depend on `
 
 Generic `[CommRing K]`; no hypothesis on `q`, `qi` or `z`.
 
--- Ref: [franks-williams1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2 (§2)
+-- Ref: [franks1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2 (§2)
 -/
 
 namespace QOU.SchurWeyl.OcneanuTraceAnyRing

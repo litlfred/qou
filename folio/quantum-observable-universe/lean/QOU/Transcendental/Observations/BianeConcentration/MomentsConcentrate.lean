@@ -10,7 +10,7 @@ import QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate
 
 Archimedean step: T3 `bianeTheorem1`
 
-Proof of `BianeTheorem1` ([biane2001], Theorem 1) from `bianeTheorem2`. The moment `m_l(λ)` is the sum
+Proof of `BianeTheorem1` ([biane2000], Theorem 1) from `bianeTheorem2`. The moment `m_l(λ)` is the sum
 of the characters `χ^λ(σ)` with weights `J^l(σ)` that do not depend on `λ`, so its deviation from
 `m_l(ψ)` is the same sum of the deviations `χ^λ(σ) - ψ(σ)`. These are `O(q^{-|σ|/2})` on the diagrams
 of Theorem 2, and `Σ_σ J^l(σ) q^{-|σ|/2} ≤ l! q^{l/2}`.

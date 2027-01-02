@@ -247,7 +247,7 @@ theorem reducedDet_dual (hB : Function.Surjective B.flip) {w : Word n} {X X' : F
     (fun c => (LinearMap.congr_fun (hd' 0) c).symm) (hb X) (hb X') (hbf X hw) (hbf X' hw') (hfδ X hw) (hfδ X' hw')
     T hTs hTf hTδ
   rw [hblock, hblock, hbδ, hbδ, hdet, hd, hd' 0, Module.finrank_pi_fintype] at key
-  simpa using key
+  (have hsf := key; simp at hsf ⊢; exact hsf)
 
 end Det
 

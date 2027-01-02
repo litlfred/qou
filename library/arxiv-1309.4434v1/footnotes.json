@@ -1,0 +1,505 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-1309.4434v1",
+ "status": "determined",
+ "body_size": 10.0,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "1",
+   "context": "M.Gonz´alez-Alonso"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "M.Gonz´alez-Alonso1,"
+  },
+  {
+   "page": 1,
+   "mark": "3",
+   "context": "M.Gonz´alez-Alonso1,2andJ.MartinCamalich"
+  },
+  {
+   "page": 1,
+   "mark": "d",
+   "context": "∂µ (¯uγµd) = −i(m"
+  },
+  {
+   "page": 1,
+   "mark": "u",
+   "context": "∂µ (¯uγµd) = −i(md −m"
+  },
+  {
+   "page": 1,
+   "mark": "n",
+   "context": "≡(M"
+  },
+  {
+   "page": 1,
+   "mark": "p",
+   "context": "≡(Mn−M"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gV (q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gV (q2)γµ+˜gT (V )(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "σµνqν+˜gS(q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(p"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯uγµd|n(p"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγµd|n(pn)⟩=¯u"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγµd|n(pn)⟩=¯up(p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gA(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gA(q2)γµ+˜gT (A)(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "σµνqν+˜gP (q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(p"
+  },
+  {
+   "page": 2,
+   "mark": "5",
+   "context": "⟨p(pp)|¯uγµγ"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯uγµγ5d|n(p"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγµγ5d|n(pn)⟩=¯u"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγµγ5d|n(pn)⟩=¯up(p"
+  },
+  {
+   "page": 2,
+   "mark": "u",
+   "context": "masses (m"
+  },
+  {
+   "page": 2,
+   "mark": "d",
+   "context": "masses (mu̸=m"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "neutronandtheprotonmomenta,q=p"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "neutronandtheprotonmomenta,q=pn−p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "relativelysmallenergies(q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "case,e ⟨p(p"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "case,e ⟨p(pp)|¯uA/ d|n(p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "In the limit q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(p"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯u d|n(p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "⟨p(pp)|¯u d|n(pn)⟩= gS(q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯u d|n(pn)⟩= gS(q2)¯u"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯u d|n(pn)⟩= gS(q2)¯up(p"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯u d|n(pn)⟩= gS(q2)¯up(pp)u"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯u d|n(pn)⟩= gS(q2)¯up(pp)un(p"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(p"
+  },
+  {
+   "page": 2,
+   "mark": "5",
+   "context": "⟨p(pp)|¯uγ"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯uγ5d|n(p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q2)¯u"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q2)¯up(p"
+  },
+  {
+   "page": 2,
+   "mark": "5",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q2)¯up(pp)γ"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q2)¯up(pp)γ5u"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "⟨p(pp)|¯uγ5d|n(pn)⟩= gP (q2)¯up(pp)γ5un(p"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gA(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gA(q2) +q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gP (q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "mq)˜gP(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "ofthenucleon masses.Atzeromomentum transferq"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gV (q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gV (q2) +q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "gS(q"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "˜gS(q"
+  },
+  {
+   "page": 2,
+   "mark": "q",
+   "context": "where δm"
+  },
+  {
+   "page": 2,
+   "mark": "d",
+   "context": "where δmq=m"
+  },
+  {
+   "page": 2,
+   "mark": "u",
+   "context": "where δmq=md −m"
+  },
+  {
+   "page": 3,
+   "mark": "n",
+   "context": "tributionstoδMN= M"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "tributionstoδMN= Mn −M"
+  },
+  {
+   "page": 3,
+   "mark": "q",
+   "context": "N/δm"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "with χ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "polator of the pion ﬁeld and gP (q"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "cheme the theoretical likelihoods do not contribute to the χ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "with a pole at q"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "with a pole at q2= M"
+  },
+  {
+   "page": 4,
+   "mark": "d",
+   "context": "L"
+  },
+  {
+   "page": 4,
+   "mark": "5",
+   "context": "ǫS¯e(1 −γ"
+  },
+  {
+   "page": 4,
+   "mark": "e",
+   "context": "ǫS¯e(1 −γ5)ν"
+  },
+  {
+   "page": 4,
+   "mark": "5",
+   "context": "−ǫP¯e(1 −γ"
+  },
+  {
+   "page": 4,
+   "mark": "e",
+   "context": "−ǫP¯e(1 −γ5)ν"
+  },
+  {
+   "page": 4,
+   "mark": "5",
+   "context": "−ǫP¯e(1 −γ5)νe · ¯uγ"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "In the best caseE"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "In the best caseEe=m"
+  },
+  {
+   "page": 5,
+   "mark": "3",
+   "context": "which represents a suppression of order ∼10"
+  },
+  {
+   "page": 5,
+   "mark": "d",
+   "context": "nucleon mass in pure QCD and the mass splitting m"
+  },
+  {
+   "page": 5,
+   "mark": "u",
+   "context": "nucleon mass in pure QCD and the mass splitting md −m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "=G"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "F|Vud|2(1 + 3λ"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "p"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "peE"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "peEe(E"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "peEe(E0−E"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "peEe(E0−Ee)"
+  },
+  {
+   "page": 5,
+   "mark": "3",
+   "context": "2π"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "of the three-momentum, E"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "of the three-momentum, E0= δMN −(δM"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "N−m"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "E"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "E0 −E"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "1 + 3λ"
+  },
+  {
+   "page": 5,
+   "mark": "g",
+   "context": "1 + 3λ2"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "wherethefactor(E"
+  },
+  {
+   "page": 5,
+   "mark": "e",
+   "context": "wherethefactor(E0−E"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "1 + 3λ"
+  },
+  {
+   "page": 5,
+   "mark": "g",
+   "context": "1 + 3λ2"
+  },
+  {
+   "page": 6,
+   "mark": "i",
+   "context": "[52]Throughout the paper we will use the notation g"
+  },
+  {
+   "page": 6,
+   "mark": "i",
+   "context": "[52]Throughout the paper we will use the notation gi≡g"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "[52]Throughout the paper we will use the notation gi≡gi(q"
+  }
+ ]
+}

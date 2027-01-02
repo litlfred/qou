@@ -1,4 +1,5 @@
 {
+ "scriptFile": "input_alignment_probe.py",
  "q0": "1.1099785827513808",
  "n_pool": 49,
  "rows": [

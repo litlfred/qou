@@ -35,6 +35,39 @@ theorem omega_extends_of_ground {K F : Type*} [AddCommGroup K] [Module R K] [Mod
   change h (b • i x) 1 = g x b
   rw [← map_smul, hg, map_smul, Omega.left_apply, one_mul]
 
+section Step
+
+variable [HasExt.{w} (ModuleCat.{u} L)] [HasExt.{w'} (ModuleCat.{u} R)] {K F M : Type u}
+  [AddCommGroup K] [Module R K] [Module L K] [IsScalarTower R L K]
+  [AddCommGroup F] [Module R F] [Module L F] [IsScalarTower R L F]
+  [AddCommGroup M] [Module R M] [Module L M] [IsScalarTower R L M]
+  [Module.Projective R F] [Module.Projective L F]
+
+/-- The first step: `Ext¹ (M, Omega)` over `L` vanishes if it vanishes over `R`. -/
+theorem ext_omega_one (i : K →ₗ[L] F) (π : F →ₗ[L] M) (h : Function.Exact i π) (hi : Function.Injective i)
+    (hπ : Function.Surjective π) (H : ∀ x : Ext (ModuleCat.of R M) (ModuleCat.of R (Omega R L)) 1, x = 0) :
+    ∀ x : Ext (ModuleCat.of L M) (ModuleCat.of L (Omega R L)) 1, x = 0 := by
+  refine (ext_one_eq_zero_iff (i := i) h hi hπ).2 fun g => ?_
+  obtain ⟨f, hf⟩ := (ext_one_eq_zero_iff (i := i.restrictScalars R) (π := π.restrictScalars R) h hi hπ).1 H
+    (g.restrictScalars R)
+  exact omega_extends_of_ground i g f (LinearMap.congr_fun hf)
+
+/-- The later steps: from the submodule `K` in degree `n + 1` to the quotient `M` in degree `n + 2`. -/
+theorem ext_omega_step (n : ℕ) (i : K →ₗ[L] F) (π : F →ₗ[L] M) (h : Function.Exact i π)
+    (hi : Function.Injective i) (hπ : Function.Surjective π)
+    (ih : (∀ x : Ext (ModuleCat.of R K) (ModuleCat.of R (Omega R L)) (n + 1), x = 0) →
+      ∀ x : Ext (ModuleCat.of L K) (ModuleCat.of L (Omega R L)) (n + 1), x = 0)
+    (H : ∀ x : Ext (ModuleCat.of R M) (ModuleCat.of R (Omega R L)) (n + 1 + 1), x = 0) :
+    ∀ x : Ext (ModuleCat.of L M) (ModuleCat.of L (Omega R L)) (n + 1 + 1), x = 0 := by
+  have t := shortExact_of_exact i π h hi hπ
+  have s := shortExact_of_exact (i.restrictScalars R) (π.restrictScalars R) h hi hπ
+  haveI := projective_seq_X₂ i π h.apply_apply_eq_zero
+  haveI := projective_seq_X₂ (i.restrictScalars R) (π.restrictScalars R) h.apply_apply_eq_zero
+  exact ext_quotient_eq_zero t (ih (ext_sub_eq_zero s (fun x => x.eq_zero_of_projective) H))
+    fun x => x.eq_zero_of_projective
+
+end Step
+
 /-- **`Extⁱ (M, Omega)` over `L` vanishes if it vanishes over `R`**, for `i > 0`. -/
 theorem ext_omega_eq_zero_of_ground [Module.Projective R L] [HasExt.{w} (ModuleCat.{u} L)]
     [HasExt.{w'} (ModuleCat.{u} R)] (i : ℕ) : ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module L M]
@@ -43,27 +76,16 @@ theorem ext_omega_eq_zero_of_ground [Module.Projective R L] [HasExt.{w} (ModuleC
   induction i with
   | zero =>
     intro M _ _ _ _ H
-    let π : (M →₀ L) →ₗ[L] M := Finsupp.linearCombination L id
-    have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective L M
     haveI : Module.Projective R (M →₀ L) := finsupp_projective M
-    refine (ext_one_eq_zero_iff (LinearMap.exact_subtype_ker_map π) Subtype.val_injective hπ).2 fun g => ?_
-    obtain ⟨h, hh⟩ := (ext_one_eq_zero_iff (i := (LinearMap.ker π).subtype.restrictScalars R)
-      (π := π.restrictScalars R) (LinearMap.exact_subtype_ker_map π) Subtype.val_injective hπ).1 H (g.restrictScalars R)
-    exact omega_extends_of_ground _ g h (LinearMap.congr_fun hh)
+    exact ext_omega_one (K := LinearMap.ker (Finsupp.linearCombination L (id : M → M))) (F := M →₀ L)
+      (LinearMap.ker _).subtype (Finsupp.linearCombination L id) (LinearMap.exact_subtype_ker_map _)
+      (LinearMap.ker _).subtype_injective (Finsupp.linearCombination_id_surjective L M) H
   | succ i ih =>
     intro M _ _ _ _ H
-    let π : (M →₀ L) →ₗ[L] M := Finsupp.linearCombination L id
-    have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective L M
     haveI : Module.Projective R (M →₀ L) := finsupp_projective M
-    have h := LinearMap.exact_subtype_ker_map π
-    have t := shortExact_of_exact _ π h Subtype.val_injective hπ
-    have s := shortExact_of_exact ((LinearMap.ker π).subtype.restrictScalars R) (π.restrictScalars R) h
-      Subtype.val_injective hπ
-    haveI : Projective (seq _ π h.apply_apply_eq_zero).X₂ := (IsProjective.iff_projective (M →₀ L)).1 inferInstance
-    haveI : Projective (seq ((LinearMap.ker π).subtype.restrictScalars R) (π.restrictScalars R) h.apply_apply_eq_zero).X₂ :=
-      (IsProjective.iff_projective (M →₀ L)).1 inferInstance
-    exact ext_quotient_eq_zero t (ih (LinearMap.ker π)
-      (ext_sub_eq_zero s (fun x => x.eq_zero_of_projective) H)) fun x => x.eq_zero_of_projective
+    exact ext_omega_step i (K := LinearMap.ker (Finsupp.linearCombination L (id : M → M))) (F := M →₀ L)
+      (LinearMap.ker _).subtype (Finsupp.linearCombination L id) (LinearMap.exact_subtype_ker_map _)
+      (LinearMap.ker _).subtype_injective (Finsupp.linearCombination_id_surjective L M) (ih _) H
 
 /-- **The dual has finite injective dimension over `L` if and only if it does over `R`.** -/
 theorem injectiveDimension_omega_iff [Module.Projective R L] :

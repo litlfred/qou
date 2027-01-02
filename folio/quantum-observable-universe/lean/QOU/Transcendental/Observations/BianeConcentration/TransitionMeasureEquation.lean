@@ -19,7 +19,7 @@ of each tent. A tent over the content `c` contributes the factor `(c - z)² / ((
 
 Archimedean step: T1 transitionMeasure_equation
 
--- Ref: [biane2001] eq. (1.1) (arXiv math/0006111v2)
+-- Ref: [biane2000] eq. (1.1) (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false

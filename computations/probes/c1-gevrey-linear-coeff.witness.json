@@ -311,12 +311,12 @@
   "P3_B_at_q2_is_0.2075": true,
   "B_at_q2": "0.20751874963942190927"
  },
- "allPassed": false,
+ "preregistered_all_claims_held": false,
  "q0Anchor": "independent",
  "q0AnchorReason": "q-generic identity checked at four sample q (6/5, a 29-digit truncation of the proton pin, 3/2, 2); the substrate pin q0 is never read",
  "engine": "python",
- "computedAt": "2026-12-22T18:55:36.980921+00:00",
+ "computedAt": "2026-12-30T11:52:02.142805+00:00",
  "scriptFile": "c1_gevrey_linear_coeff_probe.py",
- "scriptHash": "a54f6977d493",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "34cd420b73f3",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

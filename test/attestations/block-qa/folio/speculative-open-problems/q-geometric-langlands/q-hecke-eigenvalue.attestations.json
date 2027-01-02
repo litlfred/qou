@@ -194,6 +194,23 @@
         "reviewed_at": "2026-12-12T02:49:49.034Z",
         "reviewed_sha": "ddfbbaf1b04620a69e01383e3363cb22adaabe5f",
         "evidence": "Statement narrowed to uniqueness of the eigenvalue under the FibreFunctorRigidity hypothesis, as proved by q_hecke_eigenvalue (QGeometricLanglands) by projecting eigenvalue_unique. The equivariantisation reconstruction is stated as not proved here. Read-only check; not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "1ac3a9a7d63f",
+          "ts": "0bafd1dae3e6",
+          "lean": "6bb19c05b669",
+          "lean_statement": "e04115436be9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "39d3dafbcfe93d259740a0be94c341f5321750d3",
+        "evidence": "MathlibExt/CategoryTheory/EigenobjectSkyscraper.lean eigenvalue_unique",
+        "notes": "Lean writes matrices with the source index first, the text acts on columns; otherwise the same statement and the same proof by the matrix of e' after the inverse of e. The application and the remark are not in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [

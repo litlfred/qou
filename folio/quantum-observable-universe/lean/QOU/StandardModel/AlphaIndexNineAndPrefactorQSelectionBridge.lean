@@ -3,6 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Top-Down Classification, Unification, and Obstruction Audit of Index `9` (`[9]_q [10]_q`) and Prefactor `q` in `α_EM⁻¹`
@@ -524,27 +525,17 @@ section OrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Positivity of `qi` when `0 < q` and `q * qi = 1`. -/
-private lemma qi_pos_of_q_pos {q qi : R} (hq : 0 < q) (hinv : q * qi = 1) : 0 < qi := by
-  rcases lt_trichotomy qi 0 with hneg | rfl | hpos
-  · have hmul : q * qi < 0 := mul_neg_of_pos_of_neg hq hneg
-    rw [hinv] at hmul
-    exact absurd hmul (not_lt.mpr zero_le_one)
-  · rw [mul_zero] at hinv
-    exact absurd hinv zero_ne_one
-  · exact hpos
-
 /-- Positivity of `qInt n q qi` for all `n ≥ 1` when `0 < q` and `q * qi = 1`. -/
 lemma qInt_pos {q qi : R} (hq : 0 < q) (hinv : q * qi = 1) :
     ∀ n : ℕ, 0 < qInt (n + 1) q qi
   | 0 => by simp [qInt]
   | 1 => by
-    have hqi := qi_pos_of_q_pos hq hinv
+    have hqi := UnitGtOneDichotomy.inv_pos_of_mul hinv hq
     simp [qInt]
     linarith only [hq, hqi]
   | n + 2 => by
     have ih := qInt_pos hq hinv n
-    have hqi := qi_pos_of_q_pos hq hinv
+    have hqi := UnitGtOneDichotomy.inv_pos_of_mul hinv hq
     have h1 : 0 < q ^ (n + 2) := pow_pos hq (n + 2)
     have h2 : 0 < qi ^ (n + 2) := pow_pos hqi (n + 2)
     simp only [qInt]
@@ -560,7 +551,7 @@ lemma qInt_nonneg {q qi : R} (hq : 0 < q) (hinv : q * qi = 1) :
 lemma qInt_strictMono {q qi : R} (hq : 1 ≤ q) (hinv : q * qi = 1) (n : ℕ) :
     qInt n q qi < qInt (n + 1) q qi := by
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  have hqi : 0 < qi := qi_pos_of_q_pos hq0 hinv
+  have hqi : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hinv hq0
   have hrec := qInt_succ_eq_q_mul_add q qi hinv n
   have hnn := qInt_nonneg hq0 hinv n
   have hmul : qInt n q qi ≤ q * qInt n q qi := by
@@ -573,7 +564,7 @@ lemma qInt_strictMono {q qi : R} (hq : 1 ≤ q) (hinv : q * qi = 1) (n : ℕ) :
 lemma consecQIntProd_step_lt {q qi : R} (hq : 1 ≤ q) (hinv : q * qi = 1) (n : ℕ) :
     consecQIntProd n q qi < consecQIntProd (n + 1) q qi := by
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  have hqi : 0 < qi := qi_pos_of_q_pos hq0 hinv
+  have hqi : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hinv hq0
   have hdiff : consecQIntProd (n + 1) q qi - consecQIntProd n q qi =
       qInt (n + 1) q qi * (q ^ (n + 1) + qi ^ (n + 1)) := by
     simp only [consecQIntProd, qInt]
@@ -594,7 +585,7 @@ lemma consecQIntProd_mono {q qi : R} (hq : 1 ≤ q) (hinv : q * qi = 1) {m n : �
 /-- Positivity of `zpowUnit q qi r` for every `r : ℤ` when `0 < q` and `q * qi = 1`. -/
 lemma zpowUnit_pos {q qi : R} (hq : 0 < q) (hinv : q * qi = 1) (r : ℤ) :
     0 < zpowUnit q qi r := by
-  have hqi := qi_pos_of_q_pos hq hinv
+  have hqi := UnitGtOneDichotomy.inv_pos_of_mul hinv hq
   cases r with
   | ofNat k => exact pow_pos hq k
   | negSucc k => exact pow_pos hqi (k + 1)

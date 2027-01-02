@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-su2-emergence",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:su2-emergence",
+  "kind": "theorem",
+  "title": "Emergence of the gauge group",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-channel-ranks",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-su2-emergence"
+  ],
+  "examples": [
+    "papers/meqou-foundations/blocks/ex-su2-emergence"
+  ],
+  "tags": [
+    "emergence",
+    "gauge-group",
+    "su2"
+  ],
+  "leanRef": "qou:QOU.su2_emergence_of_chiral",
+  "text": "su2-emergence.md",
+  "leanSource": "su2-emergence.lean",
+  "provenance": "authored"
+}

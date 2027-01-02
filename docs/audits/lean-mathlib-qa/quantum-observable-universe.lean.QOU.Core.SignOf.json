@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/SignOf.lean",
+  "verdicts": {
+    "ne_neg_self": {
+      "hash": "a66033177fef",
+      "reuse": {
+        "result": "unsure",
+        "evidence": "Mathlib neg_ne_self-style lemmas need NoZeroDivisors or CharZero; with only 2 ≠ 0 the local proof may be needed; not checked"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

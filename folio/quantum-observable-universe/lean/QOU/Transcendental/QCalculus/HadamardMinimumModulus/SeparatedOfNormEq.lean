@@ -17,11 +17,11 @@ open QOU.Mathlib.CanonicalProductGrowth
 open WeierstrassFactorEstimate (expSum)
 
 /-- On a separated circle, every point is separated from every zero. -/
-theorem separated_of_norm_eq {a : ℕ → ℂ} {σ r : ℝ}
-    (hr : ∀ n, ‖a n‖ ^ (-σ) < |r - ‖a n‖|) {z : ℂ} (hz : ‖z‖ = r) (n : ℕ) :
-    ‖a n‖ ^ (-σ) ≤ ‖z - a n‖ := by
-  have := abs_norm_sub_norm_le z (a n)
+theorem separated_of_norm_eq {ι : Type*} {a : ι → ℂ} {σ r : ℝ}
+    (hr : ∀ i, ‖a i‖ ^ (-σ) < |r - ‖a i‖|) {z : ℂ} (hz : ‖z‖ = r) (i : ι) :
+    ‖a i‖ ^ (-σ) ≤ ‖z - a i‖ := by
+  have := abs_norm_sub_norm_le z (a i)
   rw [hz] at this
-  linarith [hr n]
+  linarith [hr i]
 
 end QOU.Mathlib.HadamardMinimumModulus

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Master `F`-Table & `N`-Table Cross-Row Dependency DAG & Irreducible-Root Classification Bridge
@@ -144,18 +145,6 @@ private lemma lt_of_pos_mul_lt {a x y : R} (ha : 0 < a) (h : a * x < a * y) : x 
   · exact hlt
   · have := mul_le_mul_of_nonneg_left hge (le_of_lt ha); linarith
 
-private lemma qi_bounds_of_gt_one {q qi : R} (hq1 : 1 < q) (hinv : q * qi = 1) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : 0 < q := by linarith
-  have hqi0 : 0 < qi := by
-    rcases le_or_gt qi 0 with hle | hpos
-    · have := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) hle; linarith
-    · exact hpos
-  have hqi1 : qi < 1 := by
-    have hmul : q * qi < q * 1 := by linarith
-    exact lt_of_pos_mul_lt hq0 hmul
-  exact ⟨hqi0, hqi1⟩
-
 private lemma lt_of_cube_lt_cube_nonneg {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 3 < b ^ 3) :
     a < b := by
   rcases lt_or_ge a b with hlt | hge
@@ -273,7 +262,7 @@ theorem hub1_ordered_strict_hierarchy_and_n63_f27_scaling
     a ^ 2 < a * xi ∧ a * xi < xi ^ 2 ∧
     0 < R_mu_alpha ∧
     dln_mu = R_mu_alpha * dln_alpha := by
-  obtain ⟨hqi0, hqi1⟩ := qi_bounds_of_gt_one hq1 hinv
+  obtain ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq1
   have hq0 : 0 < q := by linarith
   have hQ_pos : 0 < bulkGapQ q qi := by
     have hmul : q * bulkGapQ q qi = (q - 1) ^ 2 := by
@@ -443,7 +432,7 @@ theorem hub2_ordered_generation_and_bar_hierarchy
     fgWinding q qi 3 < fgWinding q qi 4 ∧
     0 < g_bar ^ 2 ∧ g_bar ^ 2 < normC10 q qi ∧ normC10 q qi < g ^ 2 ∧
     0 < Y_6 ∧ Y_6 < Y_8 := by
-  obtain ⟨hqi0, hqi1⟩ := qi_bounds_of_gt_one hq1 hinv
+  obtain ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq1
   have hq0 : 0 < q := by linarith
   have hstep : ∀ k : ℕ, fgWinding q qi k < fgWinding q qi (k + 1) := by
     intro k
@@ -582,7 +571,7 @@ theorem hub3_ordered_higgs_margin_and_f18_budget_jump
     twoScalarBudget (1 : R) = 4 ∧
     28 ≤ twoScalarBudget nH ∧
     24 ≤ twoScalarBudget nH - twoScalarBudget (1 : R) := by
-  obtain ⟨_, hqi1⟩ := qi_bounds_of_gt_one hq1 hinv
+  obtain ⟨_, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq1
   have hh_pos : 0 < skeinH q qi := by unfold skeinH; linarith
   have hh2_pos : 0 < skeinH q qi ^ 2 := sq_pos_of_pos hh_pos
   have hq3_gt3 : 3 < qInt3 q qi := by
@@ -653,7 +642,7 @@ theorem irreducible_root_countermodels_tier1_n18_n20_n26_n34_n66
     (phi0 ^ 2 * ((q ^ (2 * k)) ^ 2 + (qi ^ (2 * k)) ^ 2) =
       phi0 ^ 2 * (2 + (q ^ (2 * k) - qi ^ (2 * k)) ^ 2) ∧
      2 * phi0 ^ 2 < phi0 ^ 2 * ((q ^ (2 * k)) ^ 2 + (qi ^ (2 * k)) ^ 2)) := by
-  obtain ⟨hqi0, hqi1⟩ := qi_bounds_of_gt_one hq1 hinv
+  obtain ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq1
   -- N18
   have hn18_1 : 0 < lam * (c1 + c2) ^ 2 - (lam * c1 ^ 2 + lam * c2 ^ 2) := by
     have hid : lam * (c1 + c2) ^ 2 - (lam * c1 ^ 2 + lam * c2 ^ 2) = 2 * lam * c1 * c2 := by ring
@@ -732,7 +721,7 @@ theorem irreducible_root_countermodels_tier2_n28_n32_n47_n64_n70
      bulkGapQ q qi < alpha * bulkGapQ q qi) ∧
     -- N70
     (bringDenom q qi n < 1) := by
-  obtain ⟨hqi0, hqi1⟩ := qi_bounds_of_gt_one hq1 hinv
+  obtain ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq1
   have hq0 : 0 < q := by linarith
   have hh_pos : 0 < skeinH q qi := by unfold skeinH; linarith
   have hQ_pos : 0 < bulkGapQ q qi := by
@@ -894,7 +883,7 @@ theorem f1_f2_f3_conditional_collapse_discharge
     0 < hP.r_inv ∧ periodTF hP.q hP.qi * hP.r_inv = 16 * (periodTF hP.q hP.qi - 4) := by
   have hkR : hP.k_R = 14 := by have := hP.hkR_lo; have := hP.hkR_hi; omega
   have hk4C : hP.k_4C = 7 := by have := hP.hkR_even; omega
-  obtain ⟨hqi0, hqi1⟩ := qi_bounds_of_gt_one hP.hq1 hP.hinv
+  obtain ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hP.hinv hP.hq1
   have htf_pos : 0 < periodTF hP.q hP.qi := sq_pos_of_pos (by unfold qInt2; linarith [hP.hq1])
   have hh_pos : 0 < skeinH hP.q hP.qi := by unfold skeinH; linarith [hP.hq1]
   have hr_pos : 0 < hP.r_inv :=

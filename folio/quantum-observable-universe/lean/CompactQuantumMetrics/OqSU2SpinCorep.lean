@@ -239,7 +239,7 @@ theorem fieldPlus_chain (n j : ℕ) :
 theorem counit_chain (n k : ℕ) : counit q (chain q n k) = if k = 0 then 1 else 0 := by
   rcases k with _ | k
   · simp [chain]
-  · rw [chain_eq, map_smul, map_mul, map_pow, map_pow, counit_beta]; simp
+  · rw [chain_eq, map_smul, map_mul, map_pow, map_pow, counitK_beta]; simp
 
 theorem iterate_smul (f : A →ₗ[R] A) (i : ℕ) (r : R) (x : A) :
     (⇑f)^[i] (r • x) = r • (⇑f)^[i] x := by

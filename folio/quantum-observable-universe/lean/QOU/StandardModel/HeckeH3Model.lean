@@ -33,6 +33,7 @@
 import QOU.StandardModel.PhotonTangent
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Span.Basic
@@ -105,6 +106,31 @@ theorem F1_independent (h : R) {c₀ c₁ c₂ c₃ : R}
   simp at e0 e1 e2 e3
   refine ⟨e0, ?_, e2, e3⟩
   rw [e3, mul_zero, sub_zero] at e1; exact e1
+
+/-- **The three commutators are linearly independent**, for every `h`. -/
+theorem commutators_independent (h : R) {r s t : R}
+    (hz : r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
+      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
+      t • (heckeL1 h * modelV h - modelV h * heckeL1 h) = 0) : r = 0 ∧ s = 0 ∧ t = 0 := by
+  have e : ∀ i, coord (r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
+      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
+      t • (heckeL1 h * modelV h - modelV h * heckeL1 h)) i = 0 := fun i => by rw [hz]; rfl
+  have e1 := e 1; have e2 := e 2; have e4 := e 4
+  simp [coord, te, vertex, Module.End.mul_apply] at e1 e2 e4
+  have ht : t = 0 := by linear_combination e1
+  have hs : s = 0 := by linear_combination e2
+  subst ht hs
+  exact ⟨by linear_combination -e4, rfl, rfl⟩
+
+/-- `σ₀²` and `σ₁σ₀²σ₁` are linearly independent when `h` is not a zero divisor. -/
+theorem jucysMurphy_independent (h : R) (hh : ∀ x : R, x * h = 0 → x = 0) {r s : R}
+    (hz : r • (heckeL0 h * heckeL0 h) +
+      s • (heckeL1 h * heckeL0 h * heckeL0 h * heckeL1 h) = 0) : r = 0 ∧ s = 0 := by
+  have e : ∀ i, coord (r • (heckeL0 h * heckeL0 h) +
+      s • (heckeL1 h * heckeL0 h * heckeL0 h * heckeL1 h)) i = 0 := fun i => by rw [hz]; rfl
+  have e1 := e 1; have e2 := e 2
+  simp [coord, te, Module.End.mul_apply] at e1 e2
+  exact ⟨hh r (by linear_combination e1), hh s (by linear_combination e2)⟩
 
 /-- Coordinates of `c₀ + c₁V + c₂V²`. -/
 theorem coord_V_powers (h c₀ c₁ c₂ : R) (i : Fin 6) :
@@ -281,6 +307,49 @@ theorem ba_bv_independent_mod_F1 {c₁ c₂ d₀ d₁ d₂ d₃ : R}
   · linear_combination e5
 
 end Model
+
+/-! ### The two-dimensional block
+
+`σ₀`, `σ₁` on `R²`, with `p = q⁻¹`. They satisfy the Hecke and braid relations, and here also
+`(σ₀σ₁)² + σ₀σ₁ + 1 = 0`. `QOU.BraidsAndKnots.ThreeStrandRings` works from these relations. -/
+
+namespace Block
+variable {k : Type*} [CommRing k] (q p : k)
+
+def s0 : Module.End k (k × k) :=
+  ((q • LinearMap.fst k k k + LinearMap.snd k k k).prod (-p • LinearMap.snd k k k))
+def s1 : Module.End k (k × k) :=
+  ((-p • LinearMap.fst k k k).prod (LinearMap.fst k k k + q • LinearMap.snd k k k))
+
+theorem hecke (hq : q * p = 1) : s0 q p * s0 q p = (q - p) • s0 q p + 1 ∧
+    s1 q p * s1 q p = (q - p) • s1 q p + 1 := by
+  constructor <;> ext <;> simp [s0, s1] <;> first | ring1 | linear_combination hq
+theorem braid (hq : q * p = 1) : s0 q p * s1 q p * s0 q p = s1 q p * s0 q p * s1 q p := by
+  ext <;> simp [s0, s1] <;>
+    first
+      | ring1
+      | linear_combination hq
+      | linear_combination (-1 : k) * hq
+      | linear_combination (q + p) * hq
+      | linear_combination (-(q + p)) * hq
+theorem coxeter (hq : q * p = 1) :
+    s0 q p * s1 q p * (s0 q p * s1 q p) + s0 q p * s1 q p + 1 = 0 := by
+  ext <;> simp [s0, s1] <;>
+    first
+      | ring1
+      | linear_combination hq
+      | linear_combination (-1 : k) * hq
+      | linear_combination (q * p - 3) * hq
+      | linear_combination (q * p - 1) * hq
+      | linear_combination (q * p - 2) * hq
+      | linear_combination q * hq
+      | linear_combination (-q) * hq
+      | linear_combination p * hq
+      | linear_combination (-p) * hq
+      | linear_combination (2 * p) * hq
+      | linear_combination (2 * q) * hq
+      | linear_combination (-2 * q) * hq
+end Block
 
 end QOU.HeckeH3Model
 

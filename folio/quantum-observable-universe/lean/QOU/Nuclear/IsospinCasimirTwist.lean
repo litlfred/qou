@@ -52,7 +52,7 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 ## What is NOT proved, and the scope
 
 * **`Φ_n = Δ²` (the full twist).**  That the Murphy product equals the full twist of `B_{n+1}` in
-  `H_{n+1}(q)` is the standard identity `Δ² = L_1 ⋯ L_n` ([murphy1992] §2; [kassel-turaev2008]
+  `H_{n+1}(q)` is the standard identity `Δ² = L_1 ⋯ L_n` ([murphy1992] §2; [kassel2008]
   §4.3).  It is cited, not proved here.  Nothing below uses it: every theorem is about `Φ_n` as
   defined.  `KeystoneJucysMurphyTwist.JucysMurphySpectrum` carries the twist's block scalar as a
   hypothesis; item 1 is that hypothesis for `Φ_n`, discharged.
@@ -69,7 +69,7 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 Items 1 and 3 hold over any field with `q ≠ 0` not a root of unity (the genericity Ram 4.1
 presupposes); the Wedderburn form adds `CharZero`.  Items 2 and 4 are over `ℤ`.
 
-Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974]; [kassel-turaev2008].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974]; [kassel2008].
 -/
 
 namespace QOU.Nuclear.IsospinCasimirTwist

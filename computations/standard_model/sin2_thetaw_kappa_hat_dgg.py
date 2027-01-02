@@ -26,7 +26,7 @@ Inputs and their status (recorded in the witness):
   * EXTERNAL (not QOU): Delta alpha_had^(5)(M_Z^2) = 0.02783 +- 0.00006 (PDG 2024), entering only the
     alpha-hat prefactor of Y1 through the DGG eq. (43) fit; the DGG fit constants and CODATA alpha(0)
     used to rescale that fit to QOU's alpha(0).
-The comparison value (PDG s-hat^2_Z = 0.23122 +- 0.00004) is read only after the value is computed.
+The comparison value (PDG s-hat^2_Z = 0.23129 +- 0.00004) is read only after the value is computed.
 
 Port of the preregistered scripts kappa_dgg.py / kappa_route.py (2026-12-18), at 60 working digits,
 with one change: B0 is evaluated in closed form instead of by quadrature. The preregistered quadrature
@@ -37,6 +37,9 @@ reported value.
 Usage: python3 computations/standard_model/sin2_thetaw_kappa_hat_dgg.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -218,7 +221,7 @@ def main() -> int:
     MW = mpf(cal["MW_qou_onshell_GeV_85dps"])
     MZ = mpf(cal["MZ_qou_onshell_GeV_85dps"])
     s2os_w = mpf(cal["sin2_thetaW_onshell_qou_85dps"])
-    inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_b_85dps"])
+    inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_c_85dps"])  # Form C (owner tap 2026-12-27)
     mt = _get(hvy, MT_POLE_PATH)
     mb = _get(hvy, MB_MSBAR_PATH)
     mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/single_sheet_h3_plancherel_mean_variant/"

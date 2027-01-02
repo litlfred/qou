@@ -74,8 +74,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T07:33:10.422884+00:00",
+ "computedAt": "2026-12-27T23:35:40.025593+00:00",
  "scriptFile": "bond_edge_probe.py",
- "scriptHash": "a89c6c050865",
- "commitSha": "ffc58cc616ccc4d1b7fa649d7d2e9bb1ba2bdd9d"
+ "scriptHash": "b16540475ef8",
+ "commitSha": "cc3be7e4ee614d447c2e0cf77a1036418e133eae"
 }

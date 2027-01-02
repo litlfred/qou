@@ -1,4 +1,5 @@
 {
+ "scriptFile": "light_nuclei_a3_all_pairs_probe.py",
  "q0Anchor": "proton",
  "q0AnchorReason": "exact Fractions at the proton 50-digit pin",
  "issue": 9039,
@@ -1104,5 +1105,10 @@
   "mpmath_witness_3He_under": true,
   "all_pin_rows_unbind": true
  },
- "note": "PROBE, adopts nothing. AME values are comparison fields only."
+ "note": "PROBE, adopts nothing. AME values are comparison fields only.",
+ "engine": "python",
+ "computedAt": "2026-12-27T20:14:44.886466+00:00",
+ "scriptFile": "light_nuclei_a3_all_pairs_probe.py",
+ "scriptHash": "32f018ba9263",
+ "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39"
 }

@@ -42,6 +42,7 @@ import mpmath as mp
 
 import _path_bridge  # noqa: F401, E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 
@@ -150,5 +151,5 @@ if __name__ == "__main__":
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2))
+    out.write_text(json.dumps(wit, indent=2, default=_mpf_strict_json_default))
     print(f"\n  Witness: {out}")

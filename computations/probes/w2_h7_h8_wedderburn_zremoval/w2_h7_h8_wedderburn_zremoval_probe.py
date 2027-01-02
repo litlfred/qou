@@ -9,6 +9,13 @@ Lean companion: folio/quantum-observable-universe/lean/QOU/QBeta/CrossNucleonPai
 Zero free parameters, zero float64, proton substrate pin q_0 = q_at(80) at workdps = 80.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from pathlib import Path
@@ -371,10 +378,14 @@ def extract_pair_params(
     return c_param, kappa, alpha, beta, max_res
 
 
-def alpha_form_b_at(qv: mpf, dps: int = 80) -> mpf:
-    q9 = q_int_at(9, q=qv, dps=dps)
-    q10 = q_int_at(10, q=qv, dps=dps)
-    return mpf(1) / (qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi))
+def alpha_form_c_at(qv: mpf, dps: int = 80) -> mpf:
+    """Bring-surface alpha_q(q) on the Form C cubic, at dps digits. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the tree-only Form B (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27."""
+    from alpha_em_form_c import alpha_form_c
+
+    with mp.workdps(dps):
+        a = alpha_form_c(qv)
+    return a
 
 
 def exch_neutral(g2: mpf, gp2: mpf, lam: mpf, t_a: mpf, t_b: mpf) -> mpf:
@@ -993,8 +1004,8 @@ def main() -> int:
         lam_pi_0 = mp.exp(-x_pi_0)
         lam_nom = mp.exp(-x_nom)
 
-        # Tree-level QOU Form-B alpha_q(q_0) + NIST G_F comparison scales
-        alpha_q0 = alpha_form_b_at(q0, dps=80)
+        # QOU Form C alpha_q(q_0) + NIST G_F comparison scales
+        alpha_q0 = alpha_form_c_at(q0, dps=80)
         gf_gev_inv2 = mpf(codata("Fermi coupling constant").value_str)
         sin2_tw_codata = mpf(codata("weak mixing angle").value_str)
         mz_tree_onshell_mev = (
@@ -1087,7 +1098,7 @@ def main() -> int:
                 "max_rel_Z_contamination_SU5_r_pi_pm": fmt80(rel_z_su5_pi_pm),
                 "max_rel_Z_contamination_phys_r_pi_pm": fmt80(rel_z_phys_pi_pm),
                 "max_rel_Z_contamination_phys_1p418fm": fmt80(rel_z_phys_nom),
-                "M_Z_tree_FormB_onshell_MeV_50dps": fmt50(mz_tree_onshell_mev),
+                "M_Z_tree_FormC_onshell_MeV_50dps": fmt50(mz_tree_onshell_mev),
             },
         )
 

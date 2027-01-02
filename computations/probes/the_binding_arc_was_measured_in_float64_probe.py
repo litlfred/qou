@@ -150,9 +150,19 @@ from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
+from decimal import Decimal
 from itertools import combinations
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 COMP = Path(__file__).resolve().parent.parent
 ROOT = COMP.parent
@@ -199,10 +209,14 @@ import json as _json  # noqa: E402
 _bonds_w = _json.loads((Path(__file__).resolve().parent / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
 _ext_w = _json.loads((COMP / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
 F64_BONDS = {
-    "pp": round(float(_ext_w["data"]["eps_bond"]["pp"]), 12),
-    "pn": float(_bonds_w["data"]["bond_constants"]["L_pn"]),
-    "nn": float(_bonds_w["data"]["bond_constants"]["L_nn"]),
+    "pp": round(Decimal(str(_ext_w["data"]["eps_bond"]["pp"])), 12),
+    "pn": Decimal(str(_bonds_w["data"]["bond_constants"]["L_pn"])),
+    "nn": Decimal(str(_bonds_w["data"]["bond_constants"]["L_nn"])),
 }
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(str(x)), 25))
 # The arc only ever took spreads at A=5, so these are A=5 figures. They are
 # quoted to show WHERE the arc read its evidence, not as a same-system control.
 F64_RESID_A5 = {
@@ -408,40 +422,40 @@ def main() -> int:
     print(f"  h, exact from f(Q) {fmt(h_arc, 24)}   <- truncated q alone")
     print(f"  h from 50 digits   {fmt(H, 24)}   <- correct")
     dq, dh = abs(Q - q_arc), abs(H - h_arc)
-    print(f"  |dq| {float(dq):.3e}   |dh| from the truncated q alone "
-          f"{float(dh):.3e}")
+    print(f"  |dq| {_d(dq):.3e}   |dh| from the truncated q alone "
+          f"{_d(dh):.3e}")
     print(f"                        |dh| as the arc had it        "
-          f"{float(abs(H - h_f64)):.3e}")
+          f"{_d(abs(H - h_f64)):.3e}")
     check("float(Q) loses q0 below ~1e-17 (the arc's real precision ceiling)",
-          1e-20 < float(dq) < 1e-15)
+          MPF("1e-20") < dq < MPF("1e-15"))
     check("q0's own uncertainty Q_ERR ~1e-12 dominates the float64 loss",
-          Q_ERR > float(dq))
+          MPF(str(Q_ERR)) > dq)
 
     # ── §3.2 the engine is a faithful twin of the corpus's exact route ──
     print("\n" + "=" * 68)
     print("§2  FAITHFULNESS: this engine vs `build_seminormal_matrices_mp`")
     print("=" * 68)
     qmp = Q_MP
-    worst_mp_all = 0.0
+    worst_mp_all = mp.mpf(0)
     for shape in [(3, 1), (4, 2), (5, 3)]:
         rows_all, dim = sigmas(shape)
         ref, _rdim, _ = build_seminormal_matrices_mp(list(shape), qmp)
         f64, _, _ = build_seminormal_matrices(list(shape))
-        wmp = wf64 = 0.0
+        wmp = wf64 = mp.mpf(0)
         for g, rows in enumerate(rows_all):
             for i, r in enumerate(rows):
                 for j, v in r:
-                    wmp = max(wmp, float(abs(mp.mpf(str(v)) - ref[g][i, j])))
-                    wf64 = max(wf64, float(abs(mp.mpf(str(v)) - mp.mpf(float(f64[g][i, j])))))
+                    wmp = max(wmp, abs(mp.mpf(str(v)) - ref[g][i, j]))
+                    wf64 = max(wf64, abs(mp.mpf(str(v)) - mp.mpf(str(f64[g][i, j]))))
         worst_mp_all = max(worst_mp_all, wmp)
-        print(f"  {str(shape):8s} dim {dim:3d}   vs mpmath-exact <= {wmp:.2e}"
-              f"   vs float64 <= {wf64:.2e}")
+        print(f"  {str(shape):8s} dim {dim:3d}   vs mpmath-exact <= {_d(wmp):.2e}"
+              f"   vs float64 <= {_d(wf64):.2e}")
     check("engine agrees with the corpus exact builder below 1e-45",
-          worst_mp_all < 1e-45)
+          worst_mp_all < mp.mpf("1e-45"))
     d_ref = pn_interface_offset(qmp)
-    d_gap = float(abs(mp.mpf(str(D_PN)) - d_ref))
-    print(f"  D_PN closed form vs pn_interface_offset: {d_gap:.2e}")
-    check("D_PN reproduces pn_interface_offset exactly", d_gap < 1e-45)
+    d_gap = abs(mp.mpf(str(D_PN)) - d_ref)
+    print(f"  D_PN closed form vs pn_interface_offset: {_d(d_gap):.2e}")
+    check("D_PN reproduces pn_interface_offset exactly", d_gap < mp.mpf("1e-45"))
 
     # ── §3.3 the bond constants, exactly ──
     print("\n" + "=" * 68)
@@ -450,12 +464,12 @@ def main() -> int:
     bonds = {}
     for name in ("pp", "pn", "nn"):
         bonds[name] = L_of(name, (0, 1))
-        d = float(mp.mpf(str(bonds[name])) - mp.mpf(F64_BONDS[name]))
+        d = mp.mpf(str(bonds[name])) - mp.mpf(str(F64_BONDS[name]))
         print(f"  L_{name} = {fmt(bonds[name])}")
-        print(f"         arc quoted {F64_BONDS[name]:.12f}   delta {d:+.3e}")
+        print(f"         arc quoted {F64_BONDS[name]:.12f}   delta {_d(d):+.3e}")
     check("float64 bond constants were good to ~1e-13, not 1e-15",
-          all(1e-15 < abs(float(mp.mpf(str(bonds[k])) - mp.mpf(F64_BONDS[k])))
-              < 1e-11 for k in bonds))
+          all(mp.mpf("1e-15") < abs(mp.mpf(str(bonds[k])) - mp.mpf(str(F64_BONDS[k])))
+              < mp.mpf("1e-11") for k in bonds))
     check("L_pp < L_pn < L_nn ordering unchanged",
           bonds["pp"] < bonds["pn"] < bonds["nn"])
 
@@ -466,7 +480,7 @@ def main() -> int:
     sizes = [3] + ([4] if BACKEND.startswith("gmpy2") else [])
     if 4 not in sizes:
         print("  (A=4 skipped: no gmpy2. mpmath-only run covers A<=3.)")
-    resid_top = 0.0
+    resid_top = ZERO
     for A in sizes:
         order, n = "n" * A, 3 * A
         t0 = time.time()
@@ -477,10 +491,10 @@ def main() -> int:
             vals = {S: LOG(tf / trM(n, word(order, set(S))))
                     for S in combinations(range(A), r)}
             allL.update(vals)
-            spread = float(abs(max(vals.values()) - min(vals.values())))
+            spread = abs(max(vals.values()) - min(vals.values()))
             resid_top = max(resid_top, spread)
             print(f"    |S|={r}  {len(vals):2d} subsets   L = "
-                  f"{fmt(list(vals.values())[0], 22)}   spread {spread:.3e}")
+                  f"{fmt(list(vals.values())[0], 22)}   spread {_d(spread):.3e}")
         # full Mobius cumulants vs the size-only recursion
         cum = {}
         for r in range(2, A + 1):
@@ -493,19 +507,19 @@ def main() -> int:
         for k in range(2, A + 1):
             cs[k] = allL[tuple(range(k))] - sum(comb(k, j) * cs[j]
                                                 for j in range(2, k))
-        worst = max(float(abs(cum[tuple(range(k))] - cs[k]))
+        worst = max(abs(cum[tuple(range(k))] - cs[k])
                     for k in range(2, A + 1))
         resid_top = max(resid_top, worst)
-        print(f"    size-only recursion vs full Mobius: worst |diff| {worst:.3e}"
+        print(f"    size-only recursion vs full Mobius: worst |diff| {_d(worst):.3e}"
               f"    ({time.time() - t0:.0f}s)")
         for k in range(2, A + 1):
             print(f"      c_{k} = {fmt(cs[k])}")
     check("every identity holds below 1e-55 (was quoted at the 1e-15 floor)",
-          resid_top < 1e-55)
+          resid_top < MPF("1e-55"))
     print("\n  what the arc quoted, all of it measured at A=5 in float64:")
     for k, v in F64_RESID_A5.items():
         print(f"    {k:32s} {v:.3e}")
-    print(f"  200-bit worst over A=3, A=4 above:  {resid_top:.3e}")
+    print(f"  200-bit worst over A=3, A=4 above:  {_d(resid_top):.3e}")
 
     # ── §3.5 additivity, which the arc reported as literally zero ──
     print("\n" + "=" * 68)
@@ -520,15 +534,15 @@ def main() -> int:
     L1 = LOG(tf / trM(n, word(order, set(), parts=[parts[0]])))
     L2 = LOG(tf / trM(n, word(order, set(), parts=[parts[1]])))
     Lu = LOG(tf / trM(n, word(order, set(), parts=parts)))
-    add = float(abs(L1 + L2 - Lu))
+    add = abs(L1 + L2 - Lu)
     print(f"  L(part 1)        {fmt(L1)}")
     print(f"  L(part 2)        {fmt(L2)}")
     print(f"  sum              {fmt(L1 + L2)}")
     print(f"  L(both together) {fmt(Lu)}")
-    print(f"  residual         {add:.3e}   (float64 said 0.000e+00, which is"
+    print(f"  residual         {_d(add):.3e}   (float64 said 0.000e+00, which is"
           " what float64 says either way)")
     check("additivity is real, at the 200-bit floor rather than the f64 one",
-          add < 1e-55)
+          add < MPF("1e-55"))
 
     # ── §3.6 the bonus: L is n-independent ──
     print("\n" + "=" * 68)
@@ -537,10 +551,10 @@ def main() -> int:
     nn2 = {A: L_of("n" * A, (0, 1)) for A in ([2, 3] + ([4] if 4 in sizes else []))}
     for A, v in nn2.items():
         print(f"  L_nn measured inside A={A} (n={3*A}):  {fmt(v)}")
-    spread_n = float(max(abs(v - nn2[2]) for v in nn2.values()))
-    print(f"  spread across ambient sizes: {spread_n:.3e}")
+    spread_n = max(abs(v - nn2[2]) for v in nn2.values())
+    print(f"  spread across ambient sizes: {_d(spread_n):.3e}")
     check("L_k is computable in its own minimal system n=3k, not the ambient n",
-          spread_n < 1e-55)
+          spread_n < MPF("1e-55"))
     print("\n  Consequence: the k-body cumulant input L_k needs 2 traces at"
           " n=3k,\n  not one per subset at n=3A. That is what makes A=6"
           " reachable exactly.")
@@ -630,11 +644,11 @@ def main() -> int:
         wb.add_data("h_200bit", fmt(H))
         wb.add_data("d_pn_200bit", fmt(D_PN))
         wb.add_data("q_50_digits", Q_50_DIGIT_STR)
-        wb.add_data("worst_identity_residual_200bit", f"{resid_top:.6e}")
-        wb.add_data("additivity_residual_200bit", f"{add:.6e}")
+        wb.add_data("worst_identity_residual_200bit", f"{_d(resid_top):.6e}")
+        wb.add_data("additivity_residual_200bit", f"{_d(add):.6e}")
         wb.add_data("float64_residuals_as_quoted_at_A5", str(F64_RESID_A5))
         wb.add_data("bond_deltas_f64_minus_200bit",
-                    str({k: f"{float(mp.mpf(F64_BONDS[k]) - mp.mpf(str(bonds[k]))):.3e}"
+                    str({k: f"{_d(mp.mpf(str(F64_BONDS[k])) - mp.mpf(str(bonds[k]))):.3e}"
                          for k in bonds}))
         for name, ok in checks:
             wb.add_assertion(name=name, computed=str(int(ok)), expected="1")

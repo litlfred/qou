@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hecke-braid-three-faithful",
+    "path": "folio/meqou-foundations/braids-and-knots/hecke-braid-three-faithful"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e44d439a4af3",
+          "ts": "080d1a5f2dde",
+          "lean": "6918bb6ff925",
+          "lean_statement": "2b471f1c3174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean:173 (heckeBraidThree_injective : Function.Injective hecke) over ℤ[q, q⁻¹], via rho1_hecke, rho2_hecke (BurauTwoBlockEnd.lean), ev : ℤ[q, q⁻¹] → ℤ[i], and ker_burauNegEnd_eq_delta_four (BurauTwoBlockKernelEnd.lean).",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Statement asserts injectivity of B_3 → H_3(q)ˣ over ℤ[q, q⁻¹], matching heckeBraidThree_injective verbatim. RT3: Proof companion matches rho_1 writhe exponent e(g)=0, surjective evaluation q ↦ i onto SL(2, ℤ), ker(β) = ⟨Δ⁴⟩, and 12k = 0."
+      },
+      {
+        "field_hash": {
+          "md": "e44d439a4af3",
+          "ts": "532322b37251",
+          "lean": "6918bb6ff925",
+          "lean_statement": "2b471f1c3174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Cold review post-Tranche-A2 move (renamedFrom prop:gauge-hecke-braid-three-faithful): statement and 4-step division-free proof over Z[q, q^-1] match QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree.heckeBraidThree_injective (writhe character + rank-2 reduced Burau endomorphism specialised at q -> i in Z[i] via ker_burauNegEnd_eq_delta_four)."
+      }
+    ]
+  }
+}

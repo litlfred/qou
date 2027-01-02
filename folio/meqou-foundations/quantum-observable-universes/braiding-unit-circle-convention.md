@@ -1,0 +1,1 @@
+The unit-circle convention assigns $q := \lambda_+$, where $\lambda_+$ is the eigenvalue of $c_{V,V}$ on the symmetric summand $S^2 V$. For real $q > 1$, $\lambda_+ = q$ lies outside the unit circle and $\lambda_- = -q^{-1}$ lies inside. With this convention the symmetric eigenvalue is positive, and the orientation agrees with the standard orientation of the Kauffman bracket.

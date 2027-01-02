@@ -16,9 +16,9 @@ act on `V` by `0`, `−s²`, `−s²/2`, so `a₀ V`, `a₀ e^{−νs²t} V` and
 
 Archimedean step: T3 reeb_beltrami_regular_flow   the exponential solves `a' = −k a`
 
-**Scope.** As in `BeltramiSteadyEuler` Part C, the descent of left-invariant data to
-`Γ\PSL₂(ℝ)` and the identification of the manifold operators with the Lie-algebra
-formulas are standard and not formalised.
+**Scope.** This file computes in the Lie algebra. The same statements on the quotient are in
+`QOU.Core.Sl2FrameCalculus` (`fibre_rotation`, `nsResidual_V`) and
+`QOU.Transcendental.FluidDynamics.RightFields.QuotientFlow` (`quotient_flow`).
 -/
 
 namespace QOU.FluidDynamics.ReebBeltramiRegularFlow

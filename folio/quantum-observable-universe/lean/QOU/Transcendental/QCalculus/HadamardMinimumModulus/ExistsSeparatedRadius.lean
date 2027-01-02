@@ -21,30 +21,30 @@ open WeierstrassFactorEstimate (expSum)
 /-- **Separated radii exist in every window.** If `∑ ‖aₙ‖^{-σ} = S < ∞`, every interval
 `[R, R + 2S + 1]` contains a radius `r` with `|r - ‖aₙ‖| > ‖aₙ‖^{-σ}` for every `n`: the
 excluded radii form a union of intervals of total length `≤ 2S`. -/
-theorem exists_separated_radius {a : ℕ → ℂ} {σ : ℝ} (hs : Summable (fun n => ‖a n‖ ^ (-σ)))
-    (R : ℝ) :
-    ∃ r ∈ Set.Icc R (R + 2 * (∑' n, ‖a n‖ ^ (-σ)) + 1),
-      ∀ n, ‖a n‖ ^ (-σ) < |r - ‖a n‖| := by
-  set δ : ℕ → ℝ := fun n => ‖a n‖ ^ (-σ) with hδ
-  set S := ∑' n, δ n with hS
-  have hδ0 : ∀ n, 0 ≤ δ n := fun n => Real.rpow_nonneg (norm_nonneg _) _
+theorem exists_separated_radius {ι : Type*} [Countable ι] {a : ι → ℂ} {σ : ℝ}
+    (hs : Summable (fun i => ‖a i‖ ^ (-σ))) (R : ℝ) :
+    ∃ r ∈ Set.Icc R (R + 2 * (∑' i, ‖a i‖ ^ (-σ)) + 1),
+      ∀ i, ‖a i‖ ^ (-σ) < |r - ‖a i‖| := by
+  set δ : ι → ℝ := fun i => ‖a i‖ ^ (-σ) with hδ
+  set S := ∑' i, δ i with hS
+  have hδ0 : ∀ i, 0 ≤ δ i := fun i => Real.rpow_nonneg (norm_nonneg _) _
   have hS0 : 0 ≤ S := tsum_nonneg hδ0
   by_contra hcon
   push_neg at hcon
-  have hsub : Set.Icc R (R + 2 * S + 1) ⊆ ⋃ n, Set.Icc (‖a n‖ - δ n) (‖a n‖ + δ n) := by
+  have hsub : Set.Icc R (R + 2 * S + 1) ⊆ ⋃ i, Set.Icc (‖a i‖ - δ i) (‖a i‖ + δ i) := by
     intro r hr
-    obtain ⟨n, hn⟩ := hcon r hr
-    refine Set.mem_iUnion.mpr ⟨n, ?_⟩
-    have := abs_le.mp hn
+    obtain ⟨i, hi⟩ := hcon r hr
+    refine Set.mem_iUnion.mpr ⟨i, ?_⟩
+    have := abs_le.mp hi
     constructor <;> linarith [this.1, this.2]
   have hvol := MeasureTheory.measure_mono (μ := MeasureTheory.volume) hsub
-  have hU : MeasureTheory.volume (⋃ n, Set.Icc (‖a n‖ - δ n) (‖a n‖ + δ n))
+  have hU : MeasureTheory.volume (⋃ i, Set.Icc (‖a i‖ - δ i) (‖a i‖ + δ i))
       ≤ ENNReal.ofReal (2 * S) := by
     refine (MeasureTheory.measure_iUnion_le _).trans ?_
     simp only [Real.volume_Icc]
-    have h2 : ∀ n, ‖a n‖ + δ n - (‖a n‖ - δ n) = 2 * δ n := fun n => by ring
+    have h2 : ∀ i, ‖a i‖ + δ i - (‖a i‖ - δ i) = 2 * δ i := fun i => by ring
     simp only [h2]
-    rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by linarith [hδ0 n]) (hs.mul_left 2),
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun i => by linarith [hδ0 i]) (hs.mul_left 2),
       tsum_mul_left]
   rw [Real.volume_Icc] at hvol
   have hlt : ENNReal.ofReal (2 * S) < ENNReal.ofReal (R + 2 * S + 1 - R) :=

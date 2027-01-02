@@ -65,19 +65,6 @@ private lemma lt_of_mul_lt_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
   · have hrev : c * b < c * a := mul_lt_mul_of_pos_left hgt hc
     linarith
 
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
-    linarith
-
 /-- Balanced quantum integer `[2]_q = q + qi`. -/
 def qInt2 {R : Type*} [CommRing R] (q qi : R) : R := q + qi
 
@@ -385,7 +372,7 @@ theorem n40_p34_q0_rational_bracket
           _ = 10000 * p34 q0 qi0 := by rw [hr_sq]
           _ = 100 * (100 * p34 q0 qi0) := by ring
       linarith
-    exact lt_of_sq_lt (by norm_num) (mul_pos (by norm_num) hr_pos) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_pos (by norm_num) hr_pos).le hsq
   have hr_hi : 100 * r_N40 < (354 : R) := by
     have hsq : (100 * r_N40) ^ 2 < (354 : R) ^ 2 := by
       have he : (100 * r_N40) ^ 2 = 100 * (100 * p34 q0 qi0) := by
@@ -394,7 +381,7 @@ theorem n40_p34_q0_rational_bracket
           _ = 10000 * p34 q0 qi0 := by rw [hr_sq]
           _ = 100 * (100 * p34 q0 qi0) := by ring
       linarith
-    exact lt_of_sq_lt (mul_pos (by norm_num) hr_pos) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   exact ⟨hp_lo, hp_hi, hr_lo, hr_hi⟩
 
 /-- **Pillar 3 (`N40` vs Pure-QOU GMOR / NLO ChPT Separation Dichotomy):**

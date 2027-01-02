@@ -20,6 +20,19 @@ every bond -- the operator-valued branching combiner -- rather than a bond-type
 (pp/pn/nn) specific correction. A bond-type-dependent D would instead point at the
 per-interface factor (z / z-h / z-h/2). This is a diagnostic, not a closure.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 
@@ -52,7 +65,7 @@ B2 = AME_B_DEUTERON_MEV_VALIDATION  # deuteron, MeV
 
 
 def main():
-    print(f"E_0 = {float(E0):.4f} MeV   q0 = {float(q0):.6f}   B2 = {float(B2):.4f} MeV  (0 fit)\n")
+    print(f"E_0 = {_df(E0):.4f} MeV   q0 = {_df(q0):.6f}   B2 = {_df(B2):.4f} MeV  (0 fit)\n")
     rows = []
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():
         full = atom_braid_word_3A(Z, N, include_inter=True)
@@ -69,14 +82,14 @@ def main():
         b_pair = mp.fsum(per_bond)
         deficit = pair_tgt - b_pair
         n_bonds = len(gens)
-        print(f"=== {name}  (AME B = {float(ame):.3f} MeV,  b3_emp = {float(b3):+.3f}) ===")
+        print(f"=== {name}  (AME B = {_df(ame):.3f} MeV,  b3_emp = {_df(b3):+.3f}) ===")
         for k, bb in enumerate(per_bond):
-            print(f"    bond {k} (gen {gens[k]}):  B_bond = {float(bb):+.4f} MeV")
-        print(f"    B_pair (model, {n_bonds} bonds) = {float(b_pair):+.4f} MeV")
-        print(f"    B_pair target (= 3*B2)        = {float(pair_tgt):+.4f} MeV")
-        print(f"    DEFICIT D                     = {float(deficit):+.4f} MeV  "
-              f"({float(deficit / pair_tgt * 100):+.1f}%)")
-        print(f"    per-bond deficit D / n_bonds  = {float(deficit / n_bonds):+.4f} MeV\n")
+            print(f"    bond {k} (gen {gens[k]}):  B_bond = {_df(bb):+.4f} MeV")
+        print(f"    B_pair (model, {n_bonds} bonds) = {_df(b_pair):+.4f} MeV")
+        print(f"    B_pair target (= 3*B2)        = {_df(pair_tgt):+.4f} MeV")
+        print(f"    DEFICIT D                     = {_df(deficit):+.4f} MeV  "
+              f"({_df(deficit / pair_tgt * 100):+.1f}%)")
+        print(f"    per-bond deficit D / n_bonds  = {_df(deficit / n_bonds):+.4f} MeV\n")
         rows.append({
             "atom": name,
             "B_AME_MeV": mp.nstr(ame, 8),
@@ -93,9 +106,9 @@ def main():
     dHe = mp.mpf(rows[1]["deficit_per_bond_MeV"])
     spread = abs(dT - dHe) / ((abs(dT) + abs(dHe)) / 2) * 100
     print("UNIFORMITY CHECK (per-bond deficit):")
-    print(f"    T   : {float(dT):+.4f} MeV/bond")
-    print(f"    3He : {float(dHe):+.4f} MeV/bond")
-    print(f"    relative spread = {float(spread):.1f}%")
+    print(f"    T   : {_df(dT):+.4f} MeV/bond")
+    print(f"    3He : {_df(dHe):+.4f} MeV/bond")
+    print(f"    relative spread = {_df(spread):.1f}%")
     print("    -> small spread => uniform per-bond deficit => points at a cooperative")
     print("       (non-multiplicative) enhancement common to all bonds, NOT a")
     print("       bond-type (pp/pn/nn) specific per-interface-factor correction.")

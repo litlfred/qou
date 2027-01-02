@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "migdal1959",
+  "type": "article-journal",
+  "title": "Superfluidity and the moments of inertia of nuclei",
+  "author": [
+    {
+      "family": "Migdal",
+      "given": "A. B."
+    }
+  ],
+  "container-title": "Nuclear Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1959
+      ]
+    ]
+  },
+  "volume": "13",
+  "page": "655-674",
+  "DOI": "10.1016/0029-5582(59)90264-0",
+  "URL": "https://doi.org/10.1016/0029-5582(59)90264-0",
+  "note": "verified 2026-12-27 on the MaRDI record Q3274951 (title, author, Nuclear Physics, 1959, DOI) and the ADS bibcode 1959NucPh..13..655M (volume 13, first page 655). The last page 674 is from the Lean site."
+}

@@ -25,6 +25,13 @@ Consequence (stated in the audit, from 2-4): c(n) - c(n-1,1) = n, so the right-l
 tau_D(c^N P_R)/tau_D(c^N) is O(q^(-2N)) for q > 1, with that rate attained on the residues where
 the hook term is nonzero, and the share is not zero for the N tested. Numbers at the proton q0 in mpmath, 70 dps. No witness. Nothing fitted.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path

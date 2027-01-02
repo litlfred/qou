@@ -50,13 +50,13 @@ theorem ord_logOneAdd : Ord 1 (logOneAdd K) := fun m hm => by
   obtain rfl : m = 0 := by omega
   exact coeff_zero_logOneAdd K
 
-theorem coeff_derivative_logOneAdd (n : ℕ) : coeff n (d⁄dX K (logOneAdd K)) = (-1) ^ n := by
+theorem coeff_derivative_logOneAdd (n : ℕ) : coeff n (d⁄dX (logOneAdd K)) = (-1) ^ n := by
   have h : ((n : ℚ) + 1) ≠ 0 := by positivity
   have h2 : ((n : K) + 1) = algebraMap ℚ K (n + 1) := by simp
   rw [coeff_derivative, logOneAdd, coeff_mk, h2, ← map_mul, div_mul_cancel₀ _ h]
   simp
 
-theorem one_add_X_mul_derivative_logOneAdd : (1 + X) * d⁄dX K (logOneAdd K) = 1 := by
+theorem one_add_X_mul_derivative_logOneAdd : (1 + X) * d⁄dX (logOneAdd K) = 1 := by
   ext n
   rw [add_mul, one_mul, map_add]
   rcases n with _ | n
@@ -67,11 +67,11 @@ theorem one_add_X_mul_derivative_logOneAdd : (1 + X) * d⁄dX K (logOneAdd K) = 
 /-- `exp(log(1 + X)) = 1 + X`. -/
 theorem ev_logOneAdd_exp : ev (logOneAdd K) (exp K) = 1 + X := by
   rw [← sub_eq_zero]
-  refine eq_zero_of_derivative_eq (M := d⁄dX K (logOneAdd K)) ?_ ?_
+  refine eq_zero_of_derivative_eq (M := d⁄dX (logOneAdd K)) ?_ ?_
   · rw [map_sub, ev, coeff_mk, zero_add, sum_range_one, pow_zero, coeff_smul, coeff_exp]; simp
   · rw [map_sub, derivative_ev (ord_logOneAdd K), derivative_exp']
     have h := one_add_X_mul_derivative_logOneAdd K
-    have h1 : d⁄dX K (1 + X : K⟦X⟧) = 1 := by simp
+    have h1 : d⁄dX (1 + X : K⟦X⟧) = 1 := by simp
     rw [h1]
     linear_combination h
 

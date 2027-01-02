@@ -72,7 +72,7 @@ def main() -> int:
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     ds = {"D1": lam, "D2": mp.mpf(3) / 2 * lam, "D3": q0 ** 2 * lam}
     smear = {"a_half": lam / 2, "a0": mp.mpf(0), "a_one": lam}
 

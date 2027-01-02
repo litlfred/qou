@@ -142,9 +142,9 @@ def main() -> None:
     h_at_q0 = q_0_val - 1 / q_0_val
     pred = coeff_const + B_coef * h_at_q0
     actual = chi_V21.subs(q, q_0_val)
-    print(f"  Predicted: {float(pred):.10f}")
-    print(f"  Actual:    {float(actual):.10f}")
-    print(f"  Diff:      {float(pred - actual):.2e}")
+    print(f"  Predicted: {sp.N(pred, 12)}")
+    print(f"  Actual:    {sp.N(actual, 12)}")
+    print(f"  Diff:      {sp.N(pred - actual, 4)}")
     print()
 
     # Taylor expansions
@@ -155,12 +155,12 @@ def main() -> None:
     for label in blocks:
         series = sp.series(chi_T[label].subs(q, 1 + eps), eps, 0, 8).removeO()
         exact_coeffs = [sp.nsimplify(series.coeff(eps, k)) for k in range(8)]
-        coeffs = [float(c) for c in exact_coeffs]
+        coeffs = [c.evalf(20) for c in exact_coeffs]
         taylor_data[label] = [str(c.evalf(30)) for c in exact_coeffs]
         print(f"  χ_{label}(T_β)(1+ε):")
         for k, c in enumerate(coeffs):
-            if abs(c) > 1e-15:
-                print(f"    ε^{k}: {c:>+18.10e}")
+            if abs(c) > sp.Float("1e-15"):
+                print(f"    ε^{k}: {sp.N(c, 10)}")
     print()
 
     # Verify the symbolic identity tr_M(T_β) = Σ y_λ χ_λ(T_β)
@@ -190,9 +190,9 @@ def main() -> None:
     print("=" * 78)
     print("Verification at q_0: τ_M(T_β) = Σ y_λ · χ_λ(T_β)")
     print("=" * 78)
-    print(f"Σ y_λ · χ_λ(T_β)(q_0) = {float(tau_M_via_blocks):.12f}")
+    print(f"Σ y_λ · χ_λ(T_β)(q_0) = {sp.N(tau_M_via_blocks, 13)}")
     print(f"target (= Q_β/E_0)    = {_target_s_str}...")
-    print(f"diff:                   {float(tau_M_via_blocks - sp.Float(_target_s_str, 50)):.2e}")
+    print(f"diff:                   {sp.N(tau_M_via_blocks - sp.Float(_target_s_str, 50), 4)}")
 
     # Emit witness
     w = WitnessBuilder("qbeta-per-block-symbolic-decomposition", engine="python")
@@ -228,7 +228,13 @@ def main() -> None:
         tolerance="1e-7",
         source="Σ y_λ · χ_λ(T_β) = τ_M(T_β) = Q_β/E_0 at q_0 (post-bug-fix)",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates per-Wedderburn-block characters at canonical proton pin "
+            "q_parameter.q_str(50)"
+        ),
+    })
 
 
 if __name__ == "__main__":

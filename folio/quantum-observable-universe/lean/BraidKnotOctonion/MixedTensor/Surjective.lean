@@ -220,7 +220,6 @@ theorem lower_mem (H : com (mixed (d := d) q q⁻¹ (m + 1) n) ≤ gen d q q⁻�
     (fun i j hij => Nat.sub_le_sub_right (hdom i j hij) _) (fun i j hij => Nat.sub_le_sub_left (hdom i j hij) _) hs1 hs2
     fun x => by
       have h1 : n + 1 - μ x ≤ ∑ x, (n + 1 - μ x) := single_le_sum (f := fun x => n + 1 - μ x) (fun _ _ => Nat.zero_le _) (mem_univ x)
-      simp only
       omega
   obtain ⟨p, hp⟩ := Function.ne_iff.1 hx0
   let e : com (mixed (d := d) q q⁻¹ (m + 1) (n + 1)) := ⟨con0 K d q (m + 1) (n + 1), con0_mem hqi _ _⟩

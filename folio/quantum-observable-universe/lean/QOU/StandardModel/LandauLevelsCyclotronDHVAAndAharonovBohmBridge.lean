@@ -35,13 +35,6 @@ All 20 theorems are proved over arbitrary commutative or strictly ordered rings
 
 namespace QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 
-private lemma lt_of_sq_lt_sq_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hdiff : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hsum : 0 < b + a := by linarith
-  have hpos : 0 < b - a := pos_of_mul_pos_left (by linarith : 0 < (b - a) * (b + a)) (le_of_lt hsum)
-  linarith
-
 /-! ## Section 1: Magnetic Length `ℓ_B`, Flux-Quantum Degeneracy & Quantum Hall Filling Bridge -/
 
 /-- Theorem 1: A disk of radius `ℓ_B` threads exactly one Cooper-pair flux quantum (`π ℓ_B² B = Φ_0`). -/
@@ -77,7 +70,7 @@ theorem magnetic_length_inverse_sqrt_field_monotonicity {K : Type*} [CommRing K]
   have hden : 0 < 2 * pi * B1 := by positivity
   have hsq : 0 < ell1 ^ 2 - ell2 ^ 2 :=
     pos_of_mul_pos_right (by linarith : 0 < (2 * pi * B1) * (ell1 ^ 2 - ell2 ^ 2)) (le_of_lt hden)
-  exact lt_of_sq_lt_sq_pos hell2 hell1 (by linarith)
+  exact lt_of_pow_lt_pow_left₀ 2 hell1.le (by linarith)
 
 /-- Theorem 4: Exact Landau-filling ↔ Quantum Hall conductance bridge (`σ_xy R_K = ν` identically!). -/
 theorem landau_filling_quantum_hall_conductance_lock {K : Type*} [CommRing K] [LinearOrder K]
@@ -259,13 +252,13 @@ theorem graphene_landau_nonuniform_spacing_contraction {K : Type*} [CommRing K] 
       have hdiff : (2 * E1) ^ 2 - E3 ^ 2 = E1 ^ 2 := by linear_combination -h3
       have hpos : 0 < E1 ^ 2 := by positivity
       linarith
-    exact lt_of_sq_lt_sq_pos hE3 (by linarith) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by linarith) hsq
   have hsq_sum : (E1 + E3) ^ 2 < (2 * E2) ^ 2 := by
     have hdiff : (2 * E2) ^ 2 - (E1 + E3) ^ 2 = 2 * E1 * (2 * E1 - E3) := by
       linear_combination 4 * h2 - h3
     have hpos : 0 < 2 * E1 * (2 * E1 - E3) := mul_pos (by linarith) (by linarith)
     linarith
-  have hsum_lt : E1 + E3 < 2 * E2 := lt_of_sq_lt_sq_pos (by linarith) (by linarith) hsq_sum
+  have hsum_lt : E1 + E3 < 2 * E2 := lt_of_pow_lt_pow_left₀ 2 (by linarith) hsq_sum
   linarith
 
 end QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge

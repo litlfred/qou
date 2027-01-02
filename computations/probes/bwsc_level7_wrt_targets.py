@@ -33,7 +33,8 @@ import _path_bridge as _bridge  # noqa: E402, F401
 import mpmath  # noqa: E402
 from mpmath import mp, cos, pi  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
 def qi_poly(n):
@@ -149,7 +150,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"wrote {out}  (allPassed={all_passed})")
     print(f"level-7 needs 6 targets/block (deg {maxdeg} < 6). Sample (electron block):")
     for kt, v in targets["(3,1,1) [5]+1 (electron)"].items():

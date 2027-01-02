@@ -1,0 +1,73 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-1110.4055v2",
+  "source": {
+    "file": "frodden-ghosh-perez-2011-local-first-law.pdf",
+    "sha256": "07c405290c607af9c18cef4e742ee2dc34edcf93a140de2cdf0e6075c68c245e",
+    "bytes": 149275,
+    "pages": 5,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-12-27T18:21:17Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "note": "tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page"
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "col-1",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-2",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-3",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "5",
+            "titles": "5",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 7,
+        "columns": 4,
+        "source": "measured"
+      },
+      "fac:label": "Table 1",
+      "fac:pages": [
+        5
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.11",
+        "confidence": null,
+        "id": "tab-p005-005",
+        "at": "2026-12-27"
+      }
+    }
+  ]
+}

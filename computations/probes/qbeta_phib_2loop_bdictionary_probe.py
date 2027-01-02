@@ -46,6 +46,13 @@ Run: python3 -u computations/probes/qbeta_phib_2loop_bdictionary_probe.py \\
        2>&1 | tee /tmp/qbeta_2loop_bdict.log
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import datetime
 import hashlib
@@ -268,9 +275,9 @@ def main() -> int:
     raw_tail = [v for k, v in gev_raw.items() if k >= 11]
     raw_med = sorted(raw_tail)[len(raw_tail) // 2] if raw_tail else mp.nan
     decreasing = (len(raw_tail) >= 3 and raw_tail[-1] < raw_tail[0])
-    tail_list = [round(float(v), 3) for k, v in sorted(gev_raw.items()) if k >= 11]
+    tail_list = [mp.nstr(v, 4) for k, v in sorted(gev_raw.items()) if k >= 11]
     print(f"  raw odd-k |d_k| local Gevrey (k≥11): {tail_list}  "
-          f"median {round(float(raw_med),4)}")
+          f"median {mp.nstr(raw_med, 5)}")
     print(f"  (decreasing in k: {decreasing} — the direction of #3861's mild "
           f"q-Gevrey extraction; not reproduced as a specific band here)")
 

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Non-Circular Neutrino Absolute Mass Scale (`Σm_ν`, KATRIN `m_β`, `0νββ` `|m_{ββ}|`) & Thermal Leptogenesis (`M_R`, Davidson–Ibarra `ε_1`, `η_B`) Bridge (`F2 + F3 + F6 + F10`)
@@ -124,15 +125,6 @@ private lemma nonneg_of_mul_nonneg_left {a x : R} (ha : 0 < a) (hax : 0 ≤ a * 
     linarith
   · exact hge
 
-private lemma lt_of_sq_lt_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  rcases lt_or_ge a b with hlt | hge
-  · exact hlt
-  · have hsum : 0 ≤ a + b := by linarith
-    have hdiff : 0 ≤ a - b := by linarith
-    have hmul : 0 ≤ (a + b) * (a - b) := mul_nonneg hsum hdiff
-    have hfac : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring
-    linarith
-
 private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b ^ 2) : a ≤ b := by
   rcases le_or_gt a b with hle | hgt
   · exact hle
@@ -141,9 +133,6 @@ private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b 
     have hmul : 0 < (a + b) * (a - b) := mul_pos hsum hdiff
     have hfac : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring
     linarith
-
-private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi :=
-  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) (le_of_lt (lt_trans zero_lt_one hq1))
 
 private lemma unit_phase_cos_bounds {ci si cj sj : R}
     (hi : ci ^ 2 + si ^ 2 = 1) (hj : cj ^ 2 + sj ^ 2 = 1) :
@@ -192,7 +181,7 @@ theorem f3_rinv_cleared_identity_and_threshold
   have hid3 : ((hStep q qi) ^ 2 + 4) * s_r = 16 * (hStep q qi) ^ 2 := by
     rw [← hid1]; exact hsr_lock
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   have hqi_lt1 : qi < 1 := by
     have heq : q * (1 - qi) = q - 1 := by linear_combination -hq
     have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [heq]; linarith) hq0.le
@@ -202,7 +191,7 @@ theorem f3_rinv_cleared_identity_and_threshold
     have hsq : 2 ^ 2 < (qDim2 q qi) ^ 2 := by
       have : 0 < (hStep q qi) ^ 2 := pow_pos hh_pos 2
       linarith [hid1]
-    exact lt_of_sq_lt_sq_nonneg (by unfold qDim2; linarith) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by unfold qDim2; linarith) hsq
   have hh2 : 0 < (hStep q qi) ^ 2 := pow_pos hh_pos 2
   have hden : 0 < (hStep q qi) ^ 2 + 4 := by linarith
   have hsr_pos : 0 < s_r := pos_of_mul_pos_right (by rw [hid3]; linarith) hden.le
@@ -257,16 +246,16 @@ theorem neutrino_mass_ordering_dichotomy_and_sigma_floors
   have hD31 : 0 < D31 := by linarith
   have hD21_lt_D31 : D21 < D31 := by linarith
   -- Normal Ordering
-  have hno12 : m1 < m2 := lt_of_sq_lt_sq_nonneg hm2 (by linarith)
-  have hno23 : m2 < m3 := lt_of_sq_lt_sq_nonneg hm3 (by linarith)
+  have hno12 : m1 < m2 := lt_of_pow_lt_pow_left₀ 2 hm2 (by linarith)
+  have hno23 : m2 < m3 := lt_of_pow_lt_pow_left₀ 2 hm3 (by linarith)
   have hs21_le : s21 ≤ m2 := le_of_sq_le_sq_nonneg hm2 (by linarith [sq_nonneg m1])
   have hs31_le : s31 ≤ m3 := le_of_sq_le_sq_nonneg hm3 (by linarith [sq_nonneg m1])
   have hsum_no_le : s21 + s31 ≤ massSum m1 m2 m3 := by unfold massSum; linarith
   have hsum_no_lt : 0 < m1 → s21 + s31 < massSum m1 m2 m3 := by
     intro hpos; unfold massSum; linarith
   -- Inverted Ordering
-  have hio31 : m3_io < m1_io := lt_of_sq_lt_sq_nonneg hm1_io (by linarith)
-  have hio12 : m1_io < m2_io := lt_of_sq_lt_sq_nonneg hm2_io (by linarith)
+  have hio31 : m3_io < m1_io := lt_of_pow_lt_pow_left₀ 2 hm1_io (by linarith)
+  have hio12 : m1_io < m2_io := lt_of_pow_lt_pow_left₀ 2 hm2_io (by linarith)
   have hs31_le_io : s31 ≤ m2_io := le_of_sq_le_sq_nonneg hm2_io (by linarith [sq_nonneg m3_io])
   have hm1_sq : D31 - D21 ≤ m1_io ^ 2 := by linarith [sq_nonneg m3_io]
   have hio_floor : ∀ c : R, 0 ≤ c → c ^ 2 * D31 ≤ D31 - D21 →
@@ -278,7 +267,7 @@ theorem neutrino_mass_ordering_dichotomy_and_sigma_floors
       rw [e]; linarith
     unfold massSum; linarith
   -- s21 < m1_io since D21 < D31 - D21
-  have h21lt : s21 < m1_io := lt_of_sq_lt_sq_nonneg hm1_io (by linarith)
+  have h21lt : s21 < m1_io := lt_of_pow_lt_pow_left₀ 2 hm1_io (by linarith)
   have hgap : s21 + s31 < massSum m1_io m2_io m3_io := by unfold massSum; linarith
   exact ⟨⟨hno12, hno23, hs21_le, hs31_le, hsum_no_le, hsum_no_lt⟩,
          ⟨hio31, hio12, hs31_le_io, hio_floor, hgap⟩⟩
@@ -494,9 +483,9 @@ theorem majorana_0nubb_complex_phase_envelope_and_io_strict_floor
     have hcr_nn : 0 ≤ cross2 ^ 2 := sq_nonneg _
     linarith [hlag]
   -- Unconditional strict IO Majorana floor
-  have hm3_lt_m1 : m3_io < m1_io := lt_of_sq_lt_sq_nonneg hm1_io (by linarith)
+  have hm3_lt_m1 : m3_io < m1_io := lt_of_pow_lt_pow_left₀ 2 hm1_io (by linarith)
   have hm1_pos : 0 < m1_io := lt_of_le_of_lt hm3_io hm3_lt_m1
-  have hm1_lt_m2 : m1_io < m2_io := lt_of_sq_lt_sq_nonneg hm2_io (by linarith)
+  have hm1_lt_m2 : m1_io < m2_io := lt_of_pow_lt_pow_left₀ 2 hm2_io (by linarith)
   -- Since m2_io² - m1_io² = D21 and m1_io + m2_io > 2 m1_io:
   -- 2 m1_io (m2_io - m1_io) < (m2_io + m1_io)(m2_io - m1_io) = D21
   have hdiff_ub : 2 * m1_io * (m2_io - m1_io) < D21 := by

@@ -1,0 +1,1 @@
+The shared boundary object is both the terminal horizon of one :refterm[aeon]{#aeon} and the initial configuration of the next. It categorically realises one cosmological cycle handing off to the next.

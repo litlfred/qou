@@ -22,5 +22,10 @@
   "page": "1-81",
   "DOI": "10.1007/s00222-007-0071-0",
   "URL": "https://arxiv.org/abs/math/0605314",
-  "note": "Invent. Math. 171(1) (2008), 1-81; arXiv:math/0605314. Canonical publication-year key for Habiro's unified WRT invariant in the Habiro ring (bean qou-f13w); legacy key habiro2004 is retained as an alias for existing Lean `-- Ref: [habiro2004]` sites, while the Habiro ring definition itself is habiro2004cyclotomic (Publ. RIMS 40(4), 1127-1146, 2004, DOI 10.2977/prims/1145475444)."
+  "note": "Invent. Math. 171(1) (2008), 1-81; arXiv:math/0605314. Canonical publication-year key for Habiro's unified WRT invariant in the Habiro ring (bean qou-f13w); the former alias key habiro2004 was retired on 2026-12-29 (citation audit Q67); ring citations use habiro2004cyclotomic (Publ. RIMS 40(4), 1127-1146, 2004, DOI 10.2977/prims/1145475444).",
+  "library": {
+    "docId": "arxiv-math-0605314v1",
+    "dir": "library/arxiv-math-0605314v1",
+    "stage": "candidates"
+  }
 }

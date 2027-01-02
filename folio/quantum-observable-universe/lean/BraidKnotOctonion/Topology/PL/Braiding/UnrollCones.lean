@@ -141,7 +141,7 @@ lemma cone_overlap_aux {a a' b b' x : ℝ × ℝ} (ha : 0 < det2 a a') (hb : 0 <
         ext <;> simp [det2] <;> ring
       rw [h1, h2, zero_smul, zero_smul, add_zero] at hid
       have hb0 : b ≠ 0 := by rintro rfl; simp [det2] at hb
-      exact hax.ne' ((smul_eq_zero.1 hid).resolve_right hb0)
+      exact hax.ne' ((eq_zero_or_eq_zero_of_smul_eq_zero hid).resolve_right hb0)
   · -- `x` on the ray of `a`, so `b` is on it too
     obtain ⟨μ, hμ, rfl⟩ := eq_smul_of_det2_eq_zero ha hax.symm hxa1
     rw [det2_smul_right] at hxb2
@@ -247,7 +247,7 @@ theorem exists_mem_cone_of_cycle {M : ℕ} (hM : 0 < M) (r : ℕ → ℝ × ℝ)
           det2 (r (k0 + 1)) x • r k0 + det2 (r k0) (r (k0 + 1)) • x := by
         ext <;> simp [det2] <;> ring
       rw [h0, h1, zero_smul, zero_smul, zero_add] at hid
-      exact hx ((smul_eq_zero.1 hid.symm).resolve_left (hstep k0).ne')
+      exact hx ((eq_zero_or_eq_zero_of_smul_eq_zero hid.symm).resolve_left (hstep k0).ne')
     obtain ⟨j, hj⟩ := hstrict
     -- and stays strictly inside from there on
     have hall : ∀ t, 0 < det2 (r (k0 + j + t)) x := by

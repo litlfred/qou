@@ -19,7 +19,7 @@ has weight `m − β_i`, and `X x = 0`. If `r ≥ 2`, then `F_i^{r−1}` kills b
 This is the statement that a highest-weight vector of `End M` under the adjoint action has a dominant
 weight. It needs no complete reducibility.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §3.2, §5.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §3.2, §5.1
 -/
 
 namespace QuantumWeight

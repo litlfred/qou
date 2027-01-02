@@ -78,7 +78,7 @@ FIRST_ELL = {"A": 0, "T1": 1, "H": 2, "T2": 3, "G": 3}
 def main() -> int:
     set_compute_dps()
     ct = char_table()
-    deg = lambda a: float(a * 180 / mp.pi)
+    deg = lambda a: a * 180 / mp.pi
 
     print("\n  KEYSTONE FIBRE MAP — STEP 1: derived irrepToRotation candidates")
     print(f"  A₅ character table orthogonality self-check: "
@@ -99,17 +99,17 @@ def main() -> int:
     for r in IRREPS:
         chi = ct[r]
         nonid = list(range(1, 5))               # exclude identity class
-        if len(set(float(chi[k]) for k in nonid)) == 1:   # constant => trivial
+        if len(set(mp.nstr(chi[k], 15) for k in nonid)) == 1:   # constant => trivial
             mapb[r] = (CLASSES[0][0], CLASSES[0][2])       # identity
         else:
-            kbest = max(nonid, key=lambda k: float(chi[k]))
+            kbest = max(nonid, key=lambda k: chi[k])
             mapb[r] = (CLASSES[kbest][0], CLASSES[kbest][2])
     angles_b = [mapb[r][1] for r in IRREPS]
-    inj_b = len(set(round(deg(a), 6) for a in angles_b)) == len(angles_b)
+    inj_b = len(set(mp.nstr(deg(a), 8) for a in angles_b)) == len(angles_b)
     print("  CANDIDATE (b) — argmax χ over non-identity classes (trivial↦identity):")
     for r in IRREPS:
         cl, ang = mapb[r]
-        print(f"    {r:2} → {cl} ({deg(ang):.0f}°)   [maxχ rule]")
+        print(f"    {r:2} → {cl} ({int(mp.nint(deg(ang)))}°)   [maxχ rule]")
     print(f"    angles = {sorted(round(deg(a)) for a in angles_b)}   injective? {inj_b}\n")
 
     # --- verdict ---------------------------------------------------------
@@ -144,11 +144,11 @@ def main() -> int:
     w.add_data("candidate_b_injective", bool(inj_b))
     w.add_data("verdict", "first-ℓ fails (T2/G collide); argmax-χ injective but "
                           "unconfirmed vs Bring H⁰(Ω¹) — next sub-step. Not wired.")
-    w.add_assertion("char_table_orthogonal", float(verify_orthogonality(ct)), 1.0,
+    w.add_assertion("char_table_orthogonal", 1.0 if verify_orthogonality(ct) else 0.0, 1.0,
                     source="Σ|class|χ_i χ_j = 60 δ_ij")
-    w.add_assertion("first_ell_not_injective", float(not inj_a), 1.0,
+    w.add_assertion("first_ell_not_injective", 1.0 if not inj_a else 0.0, 1.0,
                     source="T₂,G both first appear at ℓ=3")
-    w.add_assertion("argmax_chi_injective", float(inj_b), 1.0,
+    w.add_assertion("argmax_chi_injective", 1.0 if inj_b else 0.0, 1.0,
                     source="5 distinct angles {0,72,120,144,180}°")
     w.add_caveat(
         "argmax-χ is a candidate uniform rule, NOT confirmed as the Bring-induced "

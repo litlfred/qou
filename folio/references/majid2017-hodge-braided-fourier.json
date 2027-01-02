@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "majid2017-hodge-braided-fourier",
+  "type": "article-journal",
+  "title": "Hodge Star as Braided Fourier Transform",
+  "author": [
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    }
+  ],
+  "container-title": "Algebras and Representation Theory",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10468-016-9661-0",
+  "URL": "https://arxiv.org/abs/1511.00190",
+  "note": "ACCESS: abstract only (arXiv:1511.00190v2). Used: the Hodge map defined by braided Fourier transform has order 3 in middle degree on k[S_3] and obeys the q-Hecke relation #^2 = 1 + (q - q^-1)# in middle degree on k_q[SL_2]."
+}

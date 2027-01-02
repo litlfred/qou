@@ -58,7 +58,7 @@ theorem exists_place {A k : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A
     exact Localization.AtPrime.map_eq_maximalIdeal.symm.trans h
   have hprin : (maximalIdeal R).IsPrincipal := ⟨⟨_, hmax⟩⟩
   have hval : ValuationRing R :=
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 4 1).1 hprin
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 5 2).1 hprin
   let ρ : R →+* k := IsLocalization.lift (M := (RingHom.ker φ).primeCompl) (g := φ)
     fun s => hφ _ s.2
   refine exists_place_of_valuationRing ρ fun r hr => ?_

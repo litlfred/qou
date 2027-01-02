@@ -569,7 +569,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             mN_avg_a = (mp_mev_a + mn_mev_a) / two_a
             mpi_mev_a = _arb_from_str(w_ma["observables"]["m_pi_pm_MeV"]["pred"])
             mK_mev_a = _arb_from_str(w_ma["observables"]["m_k_pm_MeV"]["pred"])
-            alpha_em_a = one_a / _arb_from_str(w_ma["observables"]["alpha_em_inv_form_b"]["pred"])
+            alpha_em_a = one_a / _arb_from_str(w_ma["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"])
 
             mp_mev_m = _mp_from_arb(mp_mev_a)
             mn_mev_m = _mp_from_arb(mn_mev_a)

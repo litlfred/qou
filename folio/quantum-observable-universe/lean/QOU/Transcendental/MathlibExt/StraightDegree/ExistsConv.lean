@@ -34,7 +34,7 @@ theorem Geom.exists_conv {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpa
     have := congrArg g.φ h
     simpa [g.φ_L] using this
   have h2 : g.L p = ∑ i, (r⁻¹ * c i) • (g.L ∘ v) i := by
-    simp only [MulAction.mul_smul, ← Finset.smul_sum]
+    simp only [mul_smul, ← Finset.smul_sum]
     rw [← h, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
   show g.L p ∈ Metric.ball (g.L y) ε
   rw [h2]

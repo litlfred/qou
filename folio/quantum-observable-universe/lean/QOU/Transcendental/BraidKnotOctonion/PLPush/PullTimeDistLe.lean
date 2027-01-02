@@ -39,7 +39,7 @@ lemma pullTime_dist_le {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ x, gauge S x ≤ C * 
     have : (y - τ' • w) - (y' - τ' • w') = (y - y') - τ' • (w - w') := by
       rw [smul_sub]; abel
     rw [this]
-    refine (norm_sub_le _ _).trans (add_le_add_left ?_ _)
+    refine (norm_sub_le _ _).trans (add_le_add le_rfl ?_)
     rw [norm_smul, Real.norm_of_nonneg h0']
     exact mul_le_of_le_one_left (norm_nonneg _) h1'
   have hbound : |τ' - pushCoef S (y - τ' • w)| ≤ C * (‖y - y'‖ + ‖w - w'‖) := by

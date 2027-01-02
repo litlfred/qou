@@ -39,7 +39,8 @@ theorem isEmbedding_of_isCurve {n : ℕ} {I : Set (MvPolynomial (Fin (n + 1)) �
       rfl
     have h6 : DifferentiableAt ℂ G (chartAt ℂ p p) := by
       have := ((mdifferentiableAt_iff _ _).1 hd).2
-      simpa only [mfld_simps, differentiableWithinAt_univ] using this
+      simp only [mfld_simps, differentiableWithinAt_univ] at this
+      exact this
     have h7 : ∀ i, deriv (coordFun p fun x => F p x i) (chartAt ℂ p p) = fderiv ℂ G (chartAt ℂ p p) 1 i := fun i =>
       (hasDerivAt_pi.1 h6.hasFDerivAt.hasDerivAt i).deriv
     have h8 := LinearIndependent.pair_iff.1 (h2 p)
@@ -47,13 +48,13 @@ theorem isEmbedding_of_isCurve {n : ℕ} {I : Set (MvPolynomial (Fin (n + 1)) �
     obtain ⟨j, hj⟩ : ∃ j, F p p j ≠ 0 := by
       by_contra hne
       push_neg at hne
-      exact one_ne_zero (h8 1 0 (by rw [show F p p = 0 from funext hne]; simp)).1
+      exact one_ne_zero (h8 1 0 (by rw [show F p p = 0 from funext hne, smul_zero, zero_add]; exact zero_smul ℂ _)).1
     by_contra hne
     push_neg at hne
     refine hj (h8 (-(fderiv ℂ G (chartAt ℂ p p) 1 j)) (F p p j) (funext fun i => ?_)).2
     have := hne i j hj
     rw [h7, h7] at this
-    simp only [Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul]
+    change _ * _ + _ * _ = (0 : ℂ)
     linear_combination this
 
 end curve

@@ -65,7 +65,7 @@ from codata_constants import AME_B_TRITIUM_MEV_VALIDATION, M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(30)  # same as parent
+set_compute_dps()  # canonical default; parent raised to match (precision fix)
 q0 = mp.mpf(str(Q0))
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))  # 𝔈₀ (CAL-3), same as parent
 

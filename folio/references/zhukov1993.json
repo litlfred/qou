@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zhukov1993",
+  "type": "article-journal",
+  "title": "Bound state properties of Borromean halo nuclei: ⁶He and ¹¹Li",
+  "author": [
+    {
+      "family": "Zhukov",
+      "given": "M. V."
+    },
+    {
+      "family": "Danilin",
+      "given": "B. V."
+    },
+    {
+      "family": "Fedorov",
+      "given": "D. V."
+    },
+    {
+      "family": "Bang",
+      "given": "J. M."
+    },
+    {
+      "family": "Thompson",
+      "given": "I. J."
+    },
+    {
+      "family": "Vaagen",
+      "given": "J. S."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "volume": "231",
+  "issue": "4",
+  "page": "151-199",
+  "DOI": "10.1016/0370-1573(93)90141-Y",
+  "URL": "https://doi.org/10.1016/0370-1573(93)90141-Y",
+  "note": "verified 2026-12-27 on the Scilit record (title, six authors, volume, issue, pages, date 1 Aug 1993, DOI)."
+}

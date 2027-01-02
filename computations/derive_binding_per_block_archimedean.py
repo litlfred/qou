@@ -37,10 +37,11 @@ q⁻¹ (a follow-up — the cached witnesses store q_0 only).
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — Phase-6 bridge: flat imports from substrate/
-from mpmath import mpf, fabs  # noqa: E402
+from mpmath import mp, mpf, fabs  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
@@ -77,8 +78,8 @@ def load_y(n):
 
 
 def main() -> int:
-    print(f"E_0(𝔈₀) = {float(E0_substrate):.5f} MeV   "
-          f"E_0(Qβ) = {float(E0_qbeta):.5f} MeV   q₀ = {float(q0):.6f}\n")
+    print(f"E_0(𝔈₀) = {Decimal(mp.nstr(E0_substrate, 20)):.5f} MeV   "
+          f"E_0(Qβ) = {Decimal(mp.nstr(E0_qbeta, 20)):.5f} MeV   q₀ = {Decimal(mp.nstr(q0, 20)):.6f}\n")
     print("DERIVATION: B = E_0·Σ_λ y_λ(|χ^λ_free| − |χ^λ_atom|)  [observe-per-block]")
     print("  vs scalar B = E_0·(|Σ y_λ χ^λ_free| − |Σ y_λ χ^λ_atom|)  [collapse-first]\n")
     results = {}
@@ -106,15 +107,15 @@ def main() -> int:
             row[f"B_scalar_{tag}"] = Bsc
             row[f"err_scalar_{tag}"] = (Bsc - AME_B[name]) / AME_B[name]
         results[name] = row
-        print(f"── {name}  AME={float(AME_B[name]):7.3f} MeV")
-        print(f"     per-block:  𝔈₀ {float(row['B_perblock_𝔈₀']):8.3f} ({float(row['err_perblock_𝔈₀']*100):+7.1f}%)   "
-              f"Qβ {float(row['B_perblock_Qβ']):8.3f} ({float(row['err_perblock_Qβ']*100):+7.1f}%)")
-        print(f"     scalar:     𝔈₀ {float(row['B_scalar_𝔈₀']):8.3f} ({float(row['err_scalar_𝔈₀']*100):+7.1f}%)   "
-              f"Qβ {float(row['B_scalar_Qβ']):8.3f} ({float(row['err_scalar_Qβ']*100):+7.1f}%)")
+        print(f"── {name}  AME={Decimal(mp.nstr(AME_B[name], 20)):7.3f} MeV")
+        print(f"     per-block:  𝔈₀ {Decimal(mp.nstr(row['B_perblock_𝔈₀'], 20)):8.3f} ({Decimal(mp.nstr(row['err_perblock_𝔈₀']*100, 20)):+7.1f}%)   "
+              f"Qβ {Decimal(mp.nstr(row['B_perblock_Qβ'], 20)):8.3f} ({Decimal(mp.nstr(row['err_perblock_Qβ']*100, 20)):+7.1f}%)")
+        print(f"     scalar:     𝔈₀ {Decimal(mp.nstr(row['B_scalar_𝔈₀'], 20)):8.3f} ({Decimal(mp.nstr(row['err_scalar_𝔈₀']*100, 20)):+7.1f}%)   "
+              f"Qβ {Decimal(mp.nstr(row['B_scalar_Qβ'], 20)):8.3f} ({Decimal(mp.nstr(row['err_scalar_Qβ']*100, 20)):+7.1f}%)")
 
     # A-growth of the derived per-block binding (no fit)
     g_pb = results["4He"]["B_perblock_𝔈₀"] / results["D"]["B_perblock_𝔈₀"]
-    print(f"\nDerived per-block A-growth B(⁴He)/B(D) = {float(g_pb):.2f}  (AME 12.72)")
+    print(f"\nDerived per-block A-growth B(⁴He)/B(D) = {Decimal(mp.nstr(g_pb, 20)):.2f}  (AME 12.72)")
 
     import mpmath as _mp
     wb = WitnessBuilder("derive-binding-per-block-archimedean", engine="mpmath")
@@ -142,7 +143,10 @@ def main() -> int:
                 f"|err|(𝔈₀)={_mp.nstr(worst*100, 4)}%. Recorded for comparison "
                 "against the scalar collapse; no parameter was tuned."),
     )
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "computes per-block archimedean binding at proton-anchored Q_MP and y-lambda-at-q0",
+    })
     print(f"\nWitness: {out}")
     return 0
 

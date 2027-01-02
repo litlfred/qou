@@ -10,11 +10,27 @@ Exact integers for f^lambda and content sums; mpmath for q powers and logs.
 No measured value enters; the odd-odd N = Z comparison is prose in the audit.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 import mpmath as mp
 
@@ -105,7 +121,7 @@ def main() -> int:
             r = analyse(q, n, tq)
             rows[f"{name}|{lvl}"] = r
             print(f"{name:7} {lvl:4} {n:>4} {tq:>5} | {r['S1_mode_2T']:>11} "
-                  f"{float(r['S1_lowest_share']):>12.4g} | {r['S2_block_2T']:>5} | "
+                  f"{mp.nstr(r['S1_lowest_share'], 4):>12} | {r['S2_block_2T']:>5} | "
                   f"{mp.nstr(r['S3_bstar'], 6):>7} {r['S3_mode_2T_at_b1']:>9} "
                   f"{mp.nstr(r['S3_lowest_share_at_b1'], 4):>10}")
     r14 = rows["14N|3A"]

@@ -1,0 +1,11455 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-0704.1503v2",
+ "status": "determined",
+ "body_size": 10.9,
+ "footnotes": [
+  {
+   "id": "fn-p011-1",
+   "page": 11,
+   "mark": "1",
+   "text": "These alternatives are perhaps more desirable, as thepivotal category view forces us to make a artiﬁcial distinction between the domain and codomain of a morphism. I’ll have to keep reminding you this distinction doesn’t matter, in what follows. On the other hand, the categorical setup allows us to more easily incorporate the notion of direct sum.",
+   "marks": [
+    {
+     "page": 11,
+     "context": "Jones [13]."
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-003"
+  },
+  {
+   "id": "fn-p011-2",
+   "page": 11,
+   "mark": "2",
+   "text": "Forourpurposes,weneedonlyconsiderstrictmonoidalcategories,where,amongstotherthings,the tensor product is associative on the nose, not just up to an isomorphism. The deﬁnitions given here must be modiﬁed for non-strict monoidal categories.",
+   "marks": [
+    {
+     "page": 10,
+     "context": "quantum analogues.Translated into a category, his A"
+    },
+    {
+     "page": 10,
+     "context": "= [3]q= q"
+    },
+    {
+     "page": 11,
+     "context": "A pivotal category is a monoidal category"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-003"
+  },
+  {
+   "id": "fn-p012-1",
+   "page": 12,
+   "mark": "3",
+   "text": "Actually,[6]isanearlierreference forthestrictcase(seebelow),andtheyciteapreprintof[15]forthe full version; however, the published version of that paper ended up introducing a slightly different notion, of ‘autonomy’ for duals.",
+   "marks": [
+    {
+     "page": 12,
+     "context": "morphismscertainaxioms,allgivenin[2]."
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p012-2",
+   "page": 12,
+   "mark": "4",
+   "text": "This condition might also be stated as τcommuting with the cofunctor ∗.",
+   "marks": [
+    {
+     "page": 12,
+     "context": "areinversemorphisms."
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-005"
+  },
+  {
+   "id": "fn-p017-1",
+   "page": 17,
+   "mark": "5",
+   "text": "Irealise thisdeﬁnitionis‘backwards’,oratleasteasiertoreadfrom righttoleftthanfromlefttoright. Sorry—I only realised too late.",
+   "marks": [
+    {
+     "page": 17,
+     "context": "For a, b ∈Zkdeﬁne"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-007"
+  },
+  {
+   "id": "fn-p018-1",
+   "page": 18,
+   "mark": "6",
+   "text": "Actually, perhaps only trivial after acknowledging that the disk in which the diagrams are drawn is simply connected.",
+   "marks": [
+    {
+     "page": 18,
+     "context": "signsbyrelativeorientations.It’strivial"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-008"
+  },
+  {
+   "id": "fn-p028-1",
+   "page": 28,
+   "mark": "1",
+   "text": "Not strict as a pivotal category, that is.We’ve deﬁned it in such a way that it’s strict as a tensor category, meaning we don’t bother explicitly reassociating tensor products.",
+   "marks": [
+    {
+     "page": 28,
+     "context": "in order to justify the statement that it is not strict"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-013"
+  },
+  {
+   "id": "fn-p028-2",
+   "page": 28,
+   "mark": "2",
+   "text": "In fact, it’s doubly contravariant; both with respect to composition, and tensor product.",
+   "marks": [
+    {
+     "page": 28,
+     "context": "Thecontravariant"
+    },
+    {
+     "page": 28,
+     "context": "i= S"
+    },
+    {
+     "page": 28,
+     "context": "Since S"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-013"
+  },
+  {
+   "id": "fn-p029-1",
+   "page": 29,
+   "mark": "3",
+   "text": "It’s unique, given the axioms for τdescribed in §2.1, and established for our particular τin Lemma 3.4.2.",
+   "marks": [
+    {
+     "page": 29,
+     "context": "the unique"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-013"
+  },
+  {
+   "id": "fn-p033-1",
+   "page": 33,
+   "mark": "4",
+   "text": "His other results additionally give a direct proof for n = 3, although quite different from the one here.",
+   "marks": [
+    {
+     "page": 33,
+     "context": "actproof of this factfor n=3 hasbeen given byKuperberg [24]."
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-014"
+  },
+  {
+   "id": "fn-p062-1",
+   "page": 62,
+   "mark": "2",
+   "text": "−1",
+   "marks": [
+    {
+     "page": 61,
+     "context": "dGT{1,"
+    },
+    {
+     "page": 61,
+     "context": "dGT{1,"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-028"
+  },
+  {
+   "id": "fn-p073-1",
+   "page": 73,
+   "mark": "1",
+   "text": "This picturesque description needs a patchfor theidentity2-edge; there we create a pairof tags ﬁrst,so we have something to chop off at either end.",
+   "marks": [
+    {
+     "page": 73,
+     "context": "edges, and their associated tag, at the level of morphisms."
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-031"
+  },
+  {
+   "id": "fn-p074-1",
+   "page": 74,
+   "mark": "2",
+   "text": "There’salsoa‘cheatsheet’,containingatersesummaryoftheirconstruction,athttp://katlas.math. toronto.edu/drorbn/index.php?title=Image:The_MOY_Invariant_-_Feb_2006.jpg.",
+   "marks": [
+    {
+     "page": 74,
+     "context": "lentgraphs,whichincludesasaspecialcasetheHOMFLYPTpolynomial."
+    },
+    {
+     "page": 74,
+     "context": "theirqwithmyq"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-033"
+  },
+  {
+   "id": "fn-p074-2",
+   "page": 74,
+   "mark": "3",
+   "text": "If you’re interested in trying, perhaps ask Dror Bar-Natan or myself, although we don’t have that much to say; the localising step is easy enough.",
+   "marks": [
+    {
+     "page": 74,
+     "context": "byeither‘localising’theMOYformulation"
+    }
+   ],
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-033"
+  }
+ ],
+ "uncalled_notes": [
+  {
+   "id": "fn-p034-1",
+   "page": 34,
+   "mark": "5",
+   "text": "Althoughbecarefulthere—theformulafortheuniversalR-matrixin§8.3.Cisincorrect,althoughit shouldn’t matter for such a small representation. The order of the product is backwards [5].",
+   "block": "library/arxiv-0704.1503v2/blocks/prose-sec-014"
+  }
+ ],
+ "unlinked_marks": [
+  {
+   "page": 4,
+   "mark": "n",
+   "context": "The ‘diagrammatic’ category Sym"
+  },
+  {
+   "page": 7,
+   "mark": "n",
+   "context": "Piv"
+  },
+  {
+   "page": 7,
+   "mark": "n",
+   "context": "Rep"
+  },
+  {
+   "page": 7,
+   "mark": "n",
+   "context": "Repn: Piv"
+  },
+  {
+   "page": 7,
+   "mark": "q",
+   "context": "Repn: Pivn→Rep U"
+  },
+  {
+   "page": 7,
+   "mark": "n",
+   "context": "Repn: Pivn→Rep Uq(sl"
+  },
+  {
+   "page": 8,
+   "mark": "q",
+   "context": "GT: Rep U"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "GT: Rep Uq(sl"
+  },
+  {
+   "page": 8,
+   "mark": "q",
+   "context": "GT: Rep Uq(sln) →Rep U"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "GT: Rep Uq(sln) →Rep Uq(sl"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "thatthisshouldbereﬂectedsomehowinthediagrams.AdiagraminPiv"
+  },
+  {
+   "page": 8,
+   "mark": "q",
+   "context": "some morphism in Rep U"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "some morphism in Rep Uq(sl"
+  },
+  {
+   "page": 8,
+   "mark": "q",
+   "context": "phism in Rep Uq(sln);thinking of this as a morphism in Rep U"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "m in Rep Uq(sln);thinking of this as a morphism in Rep Uq(sl"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "wecanhopetorepresent itbydiagramsinPiv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "struct afunctor dGT:Piv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "struct afunctor dGT:Pivn→Mat(Piv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "Piv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "Mat(Piv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "given a morphism in Piv"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "underdGT .Thisisamatrixof(linearcombinationsof)diagramsinPiv"
+  },
+  {
+   "page": 8,
+   "mark": "3",
+   "context": "sl"
+  },
+  {
+   "page": 9,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 9,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Piv"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Pivnalong with a slight modiﬁcation calledSym"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "and some relations for degenerate cases.Essentially, Piv"
+  },
+  {
+   "page": 12,
+   "mark": "c",
+   "context": "5.for each object c ∈C, a ‘pairing’ morphism p"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "tensor natural transformation:τ"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "tensor natural transformation:τa⊗b=τ"
+  },
+  {
+   "page": 12,
+   "mark": "b",
+   "context": "tensor natural transformation:τa⊗b=τa ⊗τ"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "a:"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "a:a∗∗∗→a∗and τ"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "a:a∗∗∗→a∗and τa∗:"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "phisms,whichwe’llcallT"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "to obtain Piv"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "to obtain Pivn, and some more relations to obtain Sym"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "ivn, and some more relations to obtain Symn.The objects of T"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": "Next Piv"
+  },
+  {
+   "page": 14,
+   "mark": "n",
+   "context": " from the graph exactly as described for the generators of T"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "There’sa(tensor)functorfromT"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "There’sa(tensor)functorfromTntoPiv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "morphism in T"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "sulting diagram can then be interpreted as a morphism in Piv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": " functor is generated by the extra isotopies we allow in Piv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "tensor ideal of T"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "Whenever wewanttodeﬁneafunctoronPiv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "the category we’re really interested in, which I’ll call Sym"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "We’ll add just a few more relations to Piv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "a functor from T"
+  },
+  {
+   "page": 15,
+   "mark": "q",
+   "context": "a functor from Tnto the representations category of U"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "a functor from Tnto the representations category of Uq(sl"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "the quotient Piv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "the quotient Pivn, and then to the quotient Sym"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "then to the quotient Symn, and the relations we add from Piv"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 16,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 16,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "the well-deﬁnedness of a functor on Sym"
+  },
+  {
+   "page": 17,
+   "mark": "k",
+   "context": "For a, b ∈Z"
+  },
+  {
+   "page": 17,
+   "mark": "k",
+   "context": "L(a, b) = (b"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "L(a, b) = (bk −a"
+  },
+  {
+   "page": 17,
+   "mark": "k",
+   "context": "L(a, b) = (bk −a1, −) ⊗(b"
+  },
+  {
+   "page": 17,
+   "mark": "k",
+   "context": "L(a, b) = (bk −a1, −) ⊗(bk −a"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "L(a, b) = (bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "L(a, b) = (bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "L(a, b) = (bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a2, +) ⊗(b"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "a, b) = (bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a2, +) ⊗(b1 −a"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a2, +) ⊗(b1 −a2, −) ⊗(b"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a2, +) ⊗(b1 −a2, −) ⊗(b1 −a"
+  },
+  {
+   "page": 17,
+   "mark": "n",
+   "context": "We’llnow deﬁnesomeelementsofHomSym"
+  },
+  {
+   "page": 17,
+   "mark": "n",
+   "context": "We’llnow deﬁnesomeelementsofHomSymn(∅, L(a, b)),P"
+  },
+  {
+   "page": 17,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 17,
+   "mark": "b",
+   "context": "a,b;lformax"
+  },
+  {
+   "page": 17,
+   "mark": "a",
+   "context": "a,b;lformax b≤l≤min"
+  },
+  {
+   "page": 17,
+   "mark": "n",
+   "context": "and Q"
+  },
+  {
+   "page": 17,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 17,
+   "mark": "a",
+   "context": "a,b;lfor max"
+  },
+  {
+   "page": 17,
+   "mark": "b",
+   "context": "a,b;lfor max a ≤l ≤min"
+  },
+  {
+   "page": 17,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 18,
+   "mark": "i",
+   "context": "fortheP-andQ-polygonsareexactlythoseforwhicha"
+  },
+  {
+   "page": 18,
+   "mark": "i",
+   "context": "fortheP-andQ-polygonsareexactlythoseforwhichai, a"
+  },
+  {
+   "page": 18,
+   "mark": "i",
+   "context": "fortheP-andQ-polygonsareexactlythoseforwhichai, ai+1≤b"
+  },
+  {
+   "page": 18,
+   "mark": "i",
+   "context": "fortheP-andQ-polygonsareexactlythoseforwhichai, ai+1≤bi≤n+ a"
+  },
+  {
+   "page": 18,
+   "mark": "i",
+   "context": "P-andQ-polygonsareexactlythoseforwhichai, ai+1≤bi≤n+ ai, n+a"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": " k.The inequalities on the ‘internal ﬂow label’ l for both P"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 18,
+   "mark": "0",
+   "context": "imply demand that all the internal edges have labels between"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "demand that all the internal edges have labels between 0 and"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "We denote the subspaceof HomSym"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "gonsbyAP"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "a,b,andthesubspacespannedbytheQ-typepolygonsbyAQ"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "AP"
+  },
+  {
+   "page": 18,
+   "mark": "a",
+   "context": "a,bis min"
+  },
+  {
+   "page": 18,
+   "mark": "b",
+   "context": "a,bis min a −max"
+  },
+  {
+   "page": 18,
+   "mark": "0",
+   "context": "a,bis min a −max b + n −1 dimensional (or"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "tive), and the space AQ"
+  },
+  {
+   "page": 18,
+   "mark": "a",
+   "context": "a,bis max"
+  },
+  {
+   "page": 18,
+   "mark": "b",
+   "context": "a,bis max a −min"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "thatP"
+  },
+  {
+   "page": 18,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 18,
+   "mark": "n",
+   "context": "a,b;lorQ"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "a,b;larehonest"
+  },
+  {
+   "page": 18,
+   "mark": "k",
+   "context": "a,b;larehonest2"
+  },
+  {
+   "page": 19,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "equal in Sym"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "a,b;max b= Q"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "a",
+   "context": "a,b;min"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "a,b;min a+n= Q"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "a",
+   "context": "a ,b;"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "a ,b;a+n= Q"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "b",
+   "context": "→b ;"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "→b ;b= Q"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "nSym.Otherwise,theP-andQ-polygonsarelinearlyindependentinSym"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "dim(AP"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "a,b∩AQ"
+  },
+  {
+   "page": 19,
+   "mark": "0",
+   "context": "a,b) is"
+  },
+  {
+   "page": 19,
+   "mark": "1",
+   "context": "a,b) is 0,"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "a,b) is 0, 1 or"
+  },
+  {
+   "page": 19,
+   "mark": "a",
+   "context": "a,b) is 0, 1 or 2 dimensional, depending on whether neither"
+  },
+  {
+   "page": 19,
+   "mark": "b",
+   "context": "is 0, 1 or 2 dimensional, depending on whether neither a nor"
+  },
+  {
+   "page": 19,
+   "mark": "3",
+   "context": "P"
+  },
+  {
+   "page": 19,
+   "mark": "3",
+   "context": "= Q"
+  },
+  {
+   "page": 19,
+   "mark": "3",
+   "context": "P"
+  },
+  {
+   "page": 20,
+   "mark": "3",
+   "context": "P"
+  },
+  {
+   "page": 20,
+   "mark": "3",
+   "context": "= Q"
+  },
+  {
+   "page": 20,
+   "mark": "k",
+   "context": "First, by rotl : Z"
+  },
+  {
+   "page": 20,
+   "mark": "k",
+   "context": "First, by rotl : Zk→Z"
+  },
+  {
+   "page": 20,
+   "mark": "k",
+   "context": "and by rotr : Z"
+  },
+  {
+   "page": 20,
+   "mark": "k",
+   "context": "and by rotr : Zk→Z"
+  },
+  {
+   "page": 21,
+   "mark": "b",
+   "context": "of (−1)(n+1)(2Σ"
+  },
+  {
+   "page": 21,
+   "mark": "a",
+   "context": "of (−1)(n+1)(2Σb−2Σ"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 21,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "subalgebrahofdiagonalmatrices,spannedbyH"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "subalgebrahofdiagonalmatrices,spannedbyHi=Ei,i−E"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "Λ = {λ ∈h∗| λ(H"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "Λ = {λ ∈h∗| λ(Hi) ∈Z} ∼= Z"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "+= {λ ∈h∗| λ(H"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "lookslikeR"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "≥0,andthedominantweightslikeN"
+  },
+  {
+   "page": 22,
+   "mark": "1",
+   "context": "weights, λ"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "weights, λ1, . . . , λ"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "weights, λ1, . . . , λn−1, the dual basis to {H"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "i= E"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "iand H"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "iand Hi for"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "iand H"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "iand Hi for"
+  },
+  {
+   "page": 22,
+   "mark": "i",
+   "context": "ifor"
+  },
+  {
+   "page": 23,
+   "mark": "q",
+   "context": "efﬁcientsinQ.ThequantumgroupU"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "efﬁcientsinQ.ThequantumgroupUq(sl"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "i, K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "jK"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "∆(K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "∆(Ki) = K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "∆(Ki) = Ki ⊗K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "i⊗K"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "S(X"
+  },
+  {
+   "page": 23,
+   "mark": "i",
+   "context": "i) = −K"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "isaweightvectorv∈VsuchthatV=U(sl"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "amental representations, and there are n −1 of them for U(sl"
+  },
+  {
+   "page": 24,
+   "mark": "q",
+   "context": " representations, and there are n −1 of them for U(sln) or U"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "resentations, and there are n −1 of them for U(sln) or Uq(sl"
+  },
+  {
+   "page": 24,
+   "mark": "a",
+   "context": "λ"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "λa.For U(sl"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "λa.For U(sln) this is just the representation ∧aC"
+  },
+  {
+   "page": 24,
+   "mark": "m",
+   "context": "a"
+  },
+  {
+   "page": 24,
+   "mark": "a",
+   "context": "am"
+  },
+  {
+   "page": 24,
+   "mark": "a",
+   "context": "amaλ"
+  },
+  {
+   "page": 24,
+   "mark": "a",
+   "context": "plicity one, as a direct summand in the tensor product ⊗aV⊗m"
+  },
+  {
+   "page": 24,
+   "mark": "q",
+   "context": "Kar (FundRepU"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "Kar (FundRepUq(sl"
+  },
+  {
+   "page": 24,
+   "mark": "q",
+   "context": "Kar (FundRepUq(sln))∼= Rep U"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "Kar (FundRepUq(sln))∼= Rep Uq(sl"
+  },
+  {
+   "page": 24,
+   "mark": "q",
+   "context": "nicemultiplicityfreesplittingrulesforU"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "nicemultiplicityfreesplittingrulesforUq(sl"
+  },
+  {
+   "page": 24,
+   "mark": "q",
+   "context": "nicemultiplicityfreesplittingrulesforUq(sln)֒→U"
+  },
+  {
+   "page": 24,
+   "mark": "n",
+   "context": "nicemultiplicityfreesplittingrulesforUq(sln)֒→Uq(sl"
+  },
+  {
+   "page": 24,
+   "mark": "i",
+   "context": "inclusion is just K"
+  },
+  {
+   "page": 24,
+   "mark": "i",
+   "context": "inclusion is just Ki7→K"
+  },
+  {
+   "page": 25,
+   "mark": "1",
+   "context": "λ"
+  },
+  {
+   "page": 25,
+   "mark": "1",
+   "context": "λ1≤µ"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "λ1≤µ1≤λ"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "λ1≤µ1≤λ2≤µ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "λ1≤µ1≤λ2≤µ2≤· · · ≤λ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "λ1≤µ1≤λ2≤µ2≤· · · ≤λn≤µ"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "λ1≤µ1≤λ2≤µ2≤· · · ≤λn≤µn≤λ"
+  },
+  {
+   "page": 25,
+   "mark": "a",
+   "context": "Va<n∼= V"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": "NowforanyrepresentationVofU"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "NowforanyrepresentationVofUq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": "NowforanyrepresentationVofUq(sln+1),decomposeVoverU"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "NowforanyrepresentationVofUq(sln+1),decomposeVoverUq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": " forgetful functor the ‘Gel‘fand-Tsetlin’ functor, GT: Rep U"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "getful functor the ‘Gel‘fand-Tsetlin’ functor, GT: Rep Uq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": "it becomes a functor GT: FundRepU"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "it becomes a functor GT: FundRepUq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": "it becomes a functor GT: FundRepUq(sln) →Mat (FundRepU"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "it becomes a functor GT: FundRepUq(sln) →Mat (FundRepUq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "a",
+   "context": "introduce the inclusions i−1: V"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "introduce the inclusions i−1: Va−1<n−1֒→Va<n and i"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "iby"
+  },
+  {
+   "page": 25,
+   "mark": "i",
+   "context": "iby0,andK"
+  },
+  {
+   "page": 25,
+   "mark": "1",
+   "context": "iby0,andKiby"
+  },
+  {
+   "page": 25,
+   "mark": "i",
+   "context": "n−1|Va<n= i−1"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "n−1|Va<n= i−1i"
+  },
+  {
+   "page": 25,
+   "mark": "p",
+   "context": "n−1|Va<n= i−1i0"
+  },
+  {
+   "page": 25,
+   "mark": "p",
+   "context": "n−1|Va<n= i−1i0p−1"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "n−1|Va<n= i−1i0p−1p"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "n−1|Va<n= i"
+  },
+  {
+   "page": 25,
+   "mark": "i",
+   "context": "n−1|Va<n= i0"
+  },
+  {
+   "page": 25,
+   "mark": "p",
+   "context": "n−1|Va<n= i0i−1"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "n−1|Va<n= i0i−1p"
+  },
+  {
+   "page": 25,
+   "mark": "p",
+   "context": "n−1|Va<n= i0i−1p0"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "K"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Kn−1|Va<n= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 25,
+   "mark": "q",
+   "context": "and for Z∈U"
+  },
+  {
+   "page": 25,
+   "mark": "n",
+   "context": "and for Z∈Uq(sl"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Z|Va<n= i−1Z|Va−1<n−1p−1 + i"
+  },
+  {
+   "page": 25,
+   "mark": "0",
+   "context": "Z|Va<n= i−1Z|Va−1<n−1p−1 + i0Z|Va<n−1p"
+  },
+  {
+   "page": 25,
+   "mark": "a",
+   "context": "RelativetothedirectsumdecompositionVa<n∼=(V"
+  },
+  {
+   "page": 25,
+   "mark": "a",
+   "context": "RelativetothedirectsumdecompositionVa<n∼=(Va−2<n−2 ⊕V"
+  },
+  {
+   "page": 26,
+   "mark": "a",
+   "context": "(V"
+  },
+  {
+   "page": 26,
+   "mark": "q",
+   "context": "(Va−1<n−2 ⊕Va<n−2) under U"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "(Va−1<n−2 ⊕Va<n−2) under Uq(sl"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1andK"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1and K"
+  },
+  {
+   "page": 26,
+   "mark": "q",
+   "context": "n−1and Kn−1 commute with the subalgebra U"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1and Kn−1 commute with the subalgebra Uq(sl"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "jK"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1p−1 + q"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)i−1i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)i−1i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "1= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)i−1i0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "= (i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)i−1i0p−1p"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−1= i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−1= i−1i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−1= i−1i0p−1p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + q"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "−1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "1Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "Kn−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "−1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "1= i−1i0p−1p0(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "n−1= q"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1Kn−1 and similarly K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1(i−1p−1 + q"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= (i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−2= i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−2= i−1i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−2= i−1i0p−1p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + q"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1Kn−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "−2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "2= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "= i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "i−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "−1i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "i0p−1p0(i−1(i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p0)"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1Kn−2,andbysimilarcalculationsK"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−1K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−2K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−2Kn−1 and K"
+  },
+  {
+   "page": 26,
+   "mark": "n",
+   "context": "n−2K"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "q−q−1,for"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "q−q−1,fori=j=n −1,andfor"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i−1i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i−1i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i−1i0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i−1i0p−1p"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i−1i0p−1p0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i−1i0p−1p0i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i−1i0p−1p0i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i−1i0p−1p0i0i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i−1i0p−1p0i0i−1p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i−1i0p−1p0i0i−1p0"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i0i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i0i−1p"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i0i−1p0"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i0i−1p0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "i",
+   "context": "n−1= i0i−1p0p−1i−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i0i−1p0p−1i−1i"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i0i−1p0p−1i−1i0"
+  },
+  {
+   "page": 26,
+   "mark": "p",
+   "context": "n−1= i0i−1p0p−1i−1i0p−1"
+  },
+  {
+   "page": 26,
+   "mark": "0",
+   "context": "n−1= i0i−1p0p−1i−1i0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "n",
+   "context": "K"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= i−1(i−1p−1 + q"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1p−1 + qi0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi0p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= i−1(i−1p−1 + qi0p0)p−1 + i0(q−1i−1p−1 + i0p0)p"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i0p"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i0p0)p−1 −i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i0p0)p−1 −i0(qi−1p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i0p0)p−1 −i0(qi−1p−1 + i0p"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−i−1(i−1p−1 + q−1i0p0)p−1 −i0(qi−1p−1 + i0p0)p"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "= (q −q−1)i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "= (q −q−1)i−1i0p"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "= (q −q−1)i−1i0p0p−1 + (q−1−q)i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "= (q −q−1)i−1i0p0p−1 + (q−1−q)i0i−1p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−2= i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−2= i−1i0p−1p0(i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−2= i−1i0p−1p0(i−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0i−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0i−1p0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−2= i−1i0p−1p0(i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)i−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)i−1i0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "n−1= (i−1i0i−1p0p−1p−1 + i0i0i−1p0p−1p0)i−1i0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n,"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n,"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n, p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n−1and"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a−1<n−1.With these conventions,(i"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a−1<n−1.With these conventions,(i0|Va<n−1)∗=p"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= −q"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= −qi"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= −qi0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= −qi0i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= −qi0i−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= −qi0i−1p0"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= −q−1"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= −q−1i−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= −q−1i−1i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= −q−1i−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= −q−1i−1i0p−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= −q−1i−1i0p−1p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= i−1(i−1"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= i−1(i−1p−1 + q−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= i−1(i−1p−1 + q−1i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= i−1(i−1p−1 + q−1i0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= i−1(i−1p−1 + q−1i0p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "a<n= i−1(i−1p−1 + q−1i0p0)"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "a<n= i−1(i−1p−1 + q−1i0p0)p−1 + i"
+  },
+  {
+   "page": 27,
+   "mark": "i",
+   "context": "a<n= i−1(i−1p−1 + q−1i0p0)p−1 + i0(q"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "−1"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−1p−1+ i"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "−1p−1+ i0"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−1p−1+ i0p"
+  },
+  {
+   "page": 27,
+   "mark": "p",
+   "context": "−1p−1+ i0p0)"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "−1p−1+ i0p0)p"
+  },
+  {
+   "page": 27,
+   "mark": "q",
+   "context": "and for Z∈U"
+  },
+  {
+   "page": 27,
+   "mark": "n",
+   "context": "and for Z∈Uq(sl"
+  },
+  {
+   "page": 28,
+   "mark": "q",
+   "context": "Thecontravariant2dualityfunctor∗onRep U"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "Thecontravariant2dualityfunctor∗onRep Uq(sl"
+  },
+  {
+   "page": 28,
+   "mark": "q",
+   "context": "representation of U"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "representation of Uq(sl"
+  },
+  {
+   "page": 28,
+   "mark": "q",
+   "context": "representation of Uq(sln), Z∈U"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "representation of Uq(sln), Z∈Uq(sl"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "Deﬁnition 3.4.1.We’ll deﬁne the element τ"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "Deﬁnition 3.4.1.We’ll deﬁne the element τn= Kρ=Q"
+  },
+  {
+   "page": 28,
+   "mark": "j",
+   "context": "j=1K"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "i)τ"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "phism.Since the K"
+  },
+  {
+   "page": 28,
+   "mark": "q",
+   "context": "phism.Since the Kiare group-like in U"
+  },
+  {
+   "page": 28,
+   "mark": "n",
+   "context": "phism.Since the Kiare group-like in Uq(sl"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "phism.Since the Kiare group-like in Uq(sln) (i.e.∆(K"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "phism.Since the Kiare group-like in Uq(sln) (i.e.∆(Ki)=K"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "phism.Since the Kiare group-like in Uq(sln) (i.e.∆(Ki)=Ki ⊗K"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "ToconstructthestrictiﬁcationofRep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "ToconstructthestrictiﬁcationofRep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "ToconstructthestrictiﬁcationofRep Uq(sln),writtenasS Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "constructthestrictiﬁcationofRep Uq(sln),writtenasS Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "a<n,foreach"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "ture on S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "ture on S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "sensiblechoice.WecanincludeS Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "sensiblechoice.WecanincludeS Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "sensiblechoice.WecanincludeS Rep Uq(sln)intoRep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "sensiblechoice.WecanincludeS Rep Uq(sln)intoRep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "a<n(that is, the"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "sition Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "sition Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "sition Rep Uq(sln) →S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "sition Rep Uq(sln) →S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "sition Rep Uq(sln) →S Rep Uq(sln) →Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "sition Rep Uq(sln) →S Rep Uq(sln) →Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "interesting aspect comes in the pivotal structure on S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "resting aspect comes in the pivotal structure on S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "we deﬁne the duality cofunctor on objects of S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "we deﬁne the duality cofunctor on objects of S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "that if we deﬁne pairingmaps on S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "that if we deﬁne pairingmaps on S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "for Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "for Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "for Rep Uq(sln),we makeS Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "for Rep Uq(sln),we makeS Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "categories).Explicitly,then,thepairingmorphismsonS Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "categories).Explicitly,then,thepairingmorphismsonS Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "Va<n→A=p"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "a<n→A=p"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "a<n→A=pa∗◦(τ"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "a<n→A=pa∗◦(τa⊗1"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "thedualitycofunctor atthe levelofmorphismsin S Rep U"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "thedualitycofunctor atthe levelofmorphismsin S Rep Uq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "f∗= (1"
+  },
+  {
+   "page": 29,
+   "mark": "b",
+   "context": "f∗= (1a∗⊗p"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "f∗= (1a∗⊗pb∗) ◦(1"
+  },
+  {
+   "page": 29,
+   "mark": "b",
+   "context": "f∗= (1a∗⊗pb∗) ◦(1a∗⊗(τ"
+  },
+  {
+   "page": 29,
+   "mark": "b",
+   "context": "a) ⊗1"
+  },
+  {
+   "page": 29,
+   "mark": "b",
+   "context": "a⊗1"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "FundRepU"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": "FundRepUq(sl"
+  },
+  {
+   "page": 29,
+   "mark": "q",
+   "context": "(sln).In that case, we obtain the full subcategory SFundRepU"
+  },
+  {
+   "page": 29,
+   "mark": "n",
+   "context": ").In that case, we obtain the full subcategory SFundRepUq(sl"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "v"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "a,b,c: A →Va<n ⊗Vb<n ⊗Vc<n with"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "•a ‘triple coinvariant’, w"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "a,b,c: Va<n ⊗Vb<n ⊗Vc<n→A, again with"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "da,n= i"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "da,n= i0d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "da,n= i0da−1,n−1p−1 + (−q)−ai−1da,n−1p"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "n−1and K"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "i0d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i0da−1,n−1p−1 + (−q)−ai−1da,n−1p"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "i0d"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "i0da−2,n−2p−1 + (−q)"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "i0da−2,n−2p−1 + (−q)1−ai−1d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i0da−2,n−2p−1 + (−q)1−ai−1da−1,n−2p"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "= (−q)"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "= (−q)1−ai0i−1d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai0i−1da−1,n−2p−1p"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "i0d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i0da−1,n−1p−1 + (−q)−ai−1da,n−1p"
+  },
+  {
+   "page": 30,
+   "mark": "d",
+   "context": "n−1"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "n−1da,n= −q"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "n−1da,n= −qi"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "n−1da,n= −qi0"
+  },
+  {
+   "page": 30,
+   "mark": "p",
+   "context": "n−1da,n= −qi0i−1"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "n−1da,n= −qi0i−1p"
+  },
+  {
+   "page": 30,
+   "mark": "p",
+   "context": "n−1da,n= −qi0i−1p0"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "= (−q)"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai0i−1p"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai0i−1p0da,n−1p"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "= (−q)"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai0i−1p"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "i0d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "i0da−1,n−2p−1 + (−q)−ai−1da,n−2p"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "= (−q)"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "= (−q)1−ai0i−1d"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "= (−q)1−ai0i−1da−1,n−2p−1p"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "n−1and K"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "a,nτ"
+  },
+  {
+   "page": 30,
+   "mark": "a",
+   "context": "a,nτn= (−1)(n+1)"
+  },
+  {
+   "page": 30,
+   "mark": "d",
+   "context": "a,nτn= (−1)(n+1)a"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "a,nτn= (−1)(n+1)ad"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "K"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "j|Va<n= q"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "j|Va<n= qn−a"
+  },
+  {
+   "page": 30,
+   "mark": "p",
+   "context": "j|Va<n= qn−ai−1"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "j|Va<n= qn−ai−1p−1 + q−a"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "j|Va<n= qn−ai−1p−1 + q−ai"
+  },
+  {
+   "page": 30,
+   "mark": "p",
+   "context": "j|Va<n= qn−ai−1p−1 + q−ai0"
+  },
+  {
+   "page": 30,
+   "mark": "0",
+   "context": "j|Va<n= qn−ai−1p−1 + q−ai0p"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "Proof.Arguing inductively, and using the formula for K"
+  },
+  {
+   "page": 31,
+   "mark": "j",
+   "context": "K"
+  },
+  {
+   "page": 31,
+   "mark": "j",
+   "context": "K"
+  },
+  {
+   "page": 31,
+   "mark": "j",
+   "context": "K"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "K"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "p−1 + i"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "p"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "i−1(q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "i−1(qn−ai−1p−1 + q−a+1i0p0)p−1 + i0(q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "i−1(i−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= qn−ai−1i−1p−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τ"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τn|Va<n= q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τn|Va<n= qn−ai−1τ"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "τn|Va<n= qn−ai−1τn−1|Va−1<n−1p−1 + q−ai"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τn|Va<n= qn−ai−1τn−1|Va−1<n−1p−1 + q−ai0τ"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "τn|Va<n= qn−ai−1τn−1|Va−1<n−1p−1 + q−ai0τn−1|Va<n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "j",
+   "context": "K"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τ"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "τn|Va<n= τ"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a,n, τ"
+  },
+  {
+   "page": 31,
+   "mark": "d",
+   "context": "a,n, τnand"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a,n, τnand d"
+  },
+  {
+   "page": 31,
+   "mark": "d",
+   "context": "a,n= i−1"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a−1,n−1"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "a−1,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "i",
+   "context": "a−1,n−1p0+ (−q)−a"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "a−1,n−1p0+ (−q)−ai"
+  },
+  {
+   "page": 31,
+   "mark": "d",
+   "context": "a−1,n−1p0+ (−q)−ai0"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a,n−1"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a−1,n−1"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "a−1,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "i",
+   "context": "a−1,n−1p0+ (−q)−a"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "a−1,n−1p0+ (−q)−ai"
+  },
+  {
+   "page": 31,
+   "mark": "d",
+   "context": "a−1,n−1p0+ (−q)−ai0"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "q"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "qai−1τn−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a,nτ"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a,n−1"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−q)−aq"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−q)−aqai"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a,n−1τ"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a,n−1τn−1"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "a,n−1τn−1p−1+ q"
+  },
+  {
+   "page": 31,
+   "mark": "i",
+   "context": "a,n−1τn−1p−1+ qa−n"
+  },
+  {
+   "page": 31,
+   "mark": "d",
+   "context": "a,n−1τn−1p−1+ qa−ni−1"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a−1,n−1τ"
+  },
+  {
+   "page": 31,
+   "mark": "p",
+   "context": "a−1,n−1τn−1"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "a−1,n−1τn−1p"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)ai"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)ai0(−1)nad"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)ai0(−1)nadn−1−a,n−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)ai0(−1)nadn−1−a,n−1p−1 + qa−ni−1(−1)"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)ai0(−1)nadn−1−a,n−1p−1 + qa−ni−1(−1)n(a−1)d"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)ai0(−1)nadn−1−a,n−1p−1 + qa−ni−1(−1)n(a−1)dn−a,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)(n+1)ai"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0d"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)(n+1)ai0dn−1−a,n−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0dn−1−a,n−1p−1 + qa−n(−1)"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0dn−1−a,n−1p−1 + qa−n(−1)n(a−1)i−1d"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)(n+1)ai0dn−1−a,n−1p−1 + qa−n(−1)n(a−1)i−1dn−a,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "(−1)(n+1)"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "(−1)(n+1)ad"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "(−1)(n+1)adn−a,n= (−1)(n+1)"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "(−1)(n+1)adn−a,n= (−1)(n+1)a(i"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "(−1)(n+1)adn−a,n= (−1)(n+1)a(i0d"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "(−1)(n+1)adn−a,n= (−1)(n+1)a(i0dn−a−1,n−1p−1 + (−q)"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "(−1)(n+1)adn−a,n= (−1)(n+1)a(i0dn−a−1,n−1p−1 + (−q)a−ni−1d"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "+1)adn−a,n= (−1)(n+1)a(i0dn−a−1,n−1p−1 + (−q)a−ni−1dn−a,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)(n+1)ai"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0d"
+  },
+  {
+   "page": 31,
+   "mark": "a",
+   "context": "= (−1)(n+1)ai0dn−a−1,n−1p−1 + q"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0dn−a−1,n−1p−1 + qa−n(−1)"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "= (−1)(n+1)ai0dn−a−1,n−1p−1 + qa−n(−1)n(a−1)i−1d"
+  },
+  {
+   "page": 31,
+   "mark": "0",
+   "context": "= (−1)(n+1)ai0dn−a−1,n−1p−1 + qa−n(−1)n(a−1)i−1dn−a,n−1p"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "Finally, we need to deﬁne the triple invariants v"
+  },
+  {
+   "page": 31,
+   "mark": "w",
+   "context": "a,b,cand"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "a,b,cand w"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "Deﬁnition 3.5.6.When a + b + c=m, we deﬁne v"
+  },
+  {
+   "page": 32,
+   "mark": "w",
+   "context": "a,b,c∈Va<n ⊗Vb<n ⊗Vc<nand"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "a,b,c∈Va<n ⊗Vb<n ⊗Vc<nand w"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "v"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "0,"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "0,0,"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "w"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "0,"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "0,0,"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "a,b,c= (−1)"
+  },
+  {
+   "page": 32,
+   "mark": "q",
+   "context": "a,b,c= (−1)c"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "a,b,c= (−1)cq"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= (−1)cqb+c(i−1⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= (−1)cqb+c(i−1⊗i0⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "a,b,c= (−1)cqb+c(i−1⊗i0⊗i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "v"
+  },
+  {
+   "page": 32,
+   "mark": "a",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "(−1)aq"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0 ⊗i−1 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(i0 ⊗i−1 ⊗i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(i0 ⊗i0 ⊗i−1)(v"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "w"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "a,b,c= (−1)"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(w"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a−1,b,c)(p−1 ⊗p"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a−1,b,c)(p−1 ⊗p0 ⊗p"
+  },
+  {
+   "page": 32,
+   "mark": "a",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(w"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b−1,c)(p"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b−1,c)(p0 ⊗p−1 ⊗p"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(−1)bq−a−b(w"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c−1)(p"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c−1)(p0 ⊗p"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "Lemma 3.5.7.The maps v"
+  },
+  {
+   "page": 32,
+   "mark": "w",
+   "context": "a,b,cand"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "a,b,cand w"
+  },
+  {
+   "page": 32,
+   "mark": "q",
+   "context": "a,b,care maps of U"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "a,b,care maps of Uq(sl"
+  },
+  {
+   "page": 32,
+   "mark": "v",
+   "context": "n−1|Va<b⊗Vb<n⊗Vc<b"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "n−1|Va<b⊗Vb<n⊗Vc<bv"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "w"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "n−1⊗K"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "n−1⊗Kn−1 ⊗K"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "n−1⊗K"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "Next, let’s use two steps of the inductive deﬁnition of v"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "v"
+  },
+  {
+   "page": 32,
+   "mark": "2",
+   "context": "a,b,c= q"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "a,b,c= q2"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "a,b,c= q2b+2"
+  },
+  {
+   "page": 32,
+   "mark": "i",
+   "context": "a,b,c= q2b+2c(i−1"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "i",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0i0⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "i",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0i0⊗i0"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0i0⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "a,b,c= q2b+2c(i−1i−1⊗i0i0⊗i0i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "2",
+   "context": "q"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "q2"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i0 ⊗i−1i−1 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i0 ⊗i−1i−1 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(i0i0 ⊗i−1i−1 ⊗i0i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(i0i0 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(i0i0 ⊗i0i0 ⊗i−1i−1)(v"
+  },
+  {
+   "page": 32,
+   "mark": "a",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "(−1)a+bq"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i0i−1 ⊗i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(−1)a+bqc(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i0i−1 ⊗i−1i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "(−1)b+cq"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i0i−1 −q−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i0i−1 −q−1i0i−1 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i0i−1 −q−1i0i−1 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i0i−1 −q−1i0i−1 ⊗i0i0 ⊗i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(−1)b+cqb+c(i−1i0 ⊗i0i0 ⊗i0i−1 −q−1i0i−1 ⊗i0i0 ⊗i−1i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "a",
+   "context": "(−1)"
+  },
+  {
+   "page": 32,
+   "mark": "b",
+   "context": "(−1)a+cq"
+  },
+  {
+   "page": 32,
+   "mark": "c",
+   "context": "(−1)a+cqb+2"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i0 + q−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i0 + q−1i0i−1 ⊗i−1i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i0 + q−1i0i−1 ⊗i−1i0 ⊗i"
+  },
+  {
+   "page": 32,
+   "mark": "0",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i0 + q−1i0i−1 ⊗i−1i0 ⊗i0i"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "(−1)a+cqb+2c(−i−1i0 ⊗i0i−1 ⊗i0i0 + q−1i0i−1 ⊗i−1i0 ⊗i0i0)(v"
+  },
+  {
+   "page": 32,
+   "mark": "n",
+   "context": "n−1andK"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1i−1"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n1"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n1i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n1i0"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n1i0i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i0"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i0i−1 ⊗i−1"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "n−1)(−i0i0 ⊗i−1i0 ⊗i0i−1 + q−1i0i0 ⊗i0i−1 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i0 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i0 ⊗i−1i0 + q−1qi"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i0 ⊗i−1i0 + q−1qi0i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i0 ⊗i−1i0 + q−1qi0i0 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "0",
+   "context": "= −i0i0 ⊗i−1i0 ⊗i−1i0 + q−1qi0i0 ⊗i−1i0 ⊗i−1i"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "Forw"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a,b,cweusethesametrick;writeitintermsof"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a,b,cweusethesametrick;writeitintermsofw"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a−2,b,c,"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a−2,b,c,w"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a,b−2,c,"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a,b−2,c,w"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "w"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a,b−1,c−1,"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a,b−1,c−1, w"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a−1,b,c−1and"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a−1,b,c−1and w"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "variation allowed in constants the deﬁnitions of v"
+  },
+  {
+   "page": 33,
+   "mark": "w",
+   "context": "a,b,cand of"
+  },
+  {
+   "page": 33,
+   "mark": "n",
+   "context": "a,b,cand of w"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "y,hespecialisestoq=1,andconsidersthesubcategoryofFundRepU(sl"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1<n⊗V"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "p = (w"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1,"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1,1,n−2⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1,1,n−2⊗1V1<n⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1,1,n−2⊗1V1<n⊗1V1<n) ◦(1V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "1,1,n−2⊗1V1<n⊗1V1<n) ◦(1V1<n⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "1,1,n−2⊗1V1<n⊗1V1<n) ◦(1V1<n⊗1V1<n⊗v"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "Remark.Infact,themapassociatedtoapositivecrossingisq"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "−q"
+  },
+  {
+   "page": 34,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 34,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 34,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "emorphisms.Forasinglefundamentalrepresentation,ﬁrstdeﬁneι′:V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "rphisms.Forasinglefundamentalrepresentation,ﬁrstdeﬁneι′:Va→V"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "n−a,"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "n−a,1,a−1) and π′: V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "n−a,1,a−1) and π′: V1 ⊗V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "n−a,1,a−1) and π′: V1 ⊗Va−1→V"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "n−a,1,a−1) and π′: V1 ⊗Va−1→Va= x(w"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "V"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "Va−1= (pV"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "Va−1= (pVn−a⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "Va−1= (pVn−a⊗1V1⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "Va−1= (pVn−a⊗1V1⊗1Va−1) ◦(d"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "Va−1= (pVn−a⊗1V1⊗1Va−1) ◦(da ⊗v"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "d"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "da) ◦(1V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "da) ◦(1V1⊗1V"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "da) ◦(1V1⊗1Va−1⊗cV"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "build the maps ι : V"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "<1→V"
+  },
+  {
+   "page": 34,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 34,
+   "mark": "j",
+   "context": "jVβ"
+  },
+  {
+   "page": 34,
+   "mark": "q",
+   "context": "jVβj,suchthatthereissomenonzeroU"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "jVβj,suchthatthereissomenonzeroUq(sl"
+  },
+  {
+   "page": 34,
+   "mark": "q",
+   "context": "ifthere’ssomeU"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "ifthere’ssomeUq(sl"
+  },
+  {
+   "page": 34,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 34,
+   "mark": "j",
+   "context": "jVβ"
+  },
+  {
+   "page": 34,
+   "mark": "a",
+   "context": "jVβj,thenthere’salso"
+  },
+  {
+   "page": 34,
+   "mark": "q",
+   "context": "jVβj,thenthere’salsoaU"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "jVβj,thenthere’salsoaUq(sl"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": " map, between the corresponding classical representations, C"
+  },
+  {
+   "page": 34,
+   "mark": "n",
+   "context": "ween the corresponding classical representations, Cn⊗mαand C"
+  },
+  {
+   "page": 35,
+   "mark": "m",
+   "context": "1Iactsby1"
+  },
+  {
+   "page": 35,
+   "mark": "m",
+   "context": "1Iactsby1mα/nand1"
+  },
+  {
+   "page": 35,
+   "mark": "i",
+   "context": "iVα"
+  },
+  {
+   "page": 35,
+   "mark": "j",
+   "context": "jVβ"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "lace for a deﬁnition of the representation functor Rep : Sym"
+  },
+  {
+   "page": 35,
+   "mark": "q",
+   "context": "SFundRepU"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "SFundRepUq(sl"
+  },
+  {
+   "page": 35,
+   "mark": "q",
+   "context": "SFundRepU"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "SFundRepUq(sl"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "deﬁne Rep′on the free tensor category T"
+  },
+  {
+   "page": 35,
+   "mark": "a",
+   "context": "= p"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "= pa∗◦(τ"
+  },
+  {
+   "page": 35,
+   "mark": "a",
+   "context": "n) ◦c"
+  },
+  {
+   "page": 35,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 35,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "= v"
+  },
+  {
+   "page": 35,
+   "mark": "n",
+   "context": "= w"
+  },
+  {
+   "page": 36,
+   "mark": "n",
+   "context": "3.6.1.ThefunctorRep′descendstoafunctordeﬁnedonthequotientSym"
+  },
+  {
+   "page": 36,
+   "mark": "q",
+   "context": "SFundRepU"
+  },
+  {
+   "page": 36,
+   "mark": "n",
+   "context": "SFundRepUq(sl"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "dGT: Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "freeversionofthediagrammaticcategory,dGT′:T"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "show thatitdescends tothequotientSym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "T"
+  },
+  {
+   "page": 37,
+   "mark": "q",
+   "context": "SFundRepU"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "SFundRepUq(sl"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 37,
+   "mark": "q",
+   "context": "Mat (SFundRepU"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Mat (SFundRepUq(sl"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Rep : T"
+  },
+  {
+   "page": 37,
+   "mark": "q",
+   "context": "Rep : Tn→SFundRepU"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Rep : Tn→SFundRepUq(sl"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Rep : Tn→SFundRepUq(sln) also descends to the quotient Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "over Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "over Symn−1.We thus need to send each object of T"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": " to send each object of Tn to a direct sum of objects of Sym"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "andforeachgenerating morphismofT"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "phisms in Sym"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "on each column).Moreover, a (diagrammatic) morphism in Sym"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "shouldsitineachmatrixentry.Forexample,iff:a→bisamorphisminT"
+  },
+  {
+   "page": 38,
+   "mark": "11",
+   "context": "f"
+  },
+  {
+   "page": 38,
+   "mark": "12",
+   "context": "f11f"
+  },
+  {
+   "page": 38,
+   "mark": "21",
+   "context": "f"
+  },
+  {
+   "page": 38,
+   "mark": "22",
+   "context": "f21f"
+  },
+  {
+   "page": 38,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "b",
+   "context": "= (−1)cq"
+  },
+  {
+   "page": 38,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "c",
+   "context": "+ (−1)aq"
+  },
+  {
+   "page": 38,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 38,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 38,
+   "mark": "a",
+   "context": "+ q"
+  },
+  {
+   "page": 38,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "= (−1)"
+  },
+  {
+   "page": 39,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 39,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 39,
+   "mark": "a",
+   "context": "= (−1)aq"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "The functor dGT′then extends to all of T"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "Proposition4.2.1.ThefunctordGT′descendsfromT"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "roposition4.2.1.ThefunctordGT′descendsfromTntothequotientSym"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "straighten strands in the target category Sym"
+  },
+  {
+   "page": 40,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "n",
+   "context": "Equation (2.2.5) for Sym"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "b",
+   "context": "= (−1)cq"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 40,
+   "mark": "c",
+   "context": "+ (−1)aq"
+  },
+  {
+   "page": 40,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "1"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "⊗1"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "⊗1"
+  },
+  {
+   "page": 41,
+   "mark": "b",
+   "context": "(−1)"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "1"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "+(−1)"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "⊗1"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "q"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "+ q"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "⊗1"
+  },
+  {
+   "page": 41,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 41,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "tion 3.6.1.Somewhatsurprisingly,thefactthatdGT′descendsfromT"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "Symn implies that Rep′: T"
+  },
+  {
+   "page": 42,
+   "mark": "q",
+   "context": "Symn implies that Rep′: Tn→SFundRepU"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "Symn implies that Rep′: Tn→SFundRepUq(sl"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "n implies that Rep′: Tn→SFundRepUq(sln) also descends to Sym"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "b",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "b",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "q"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 42,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 42,
+   "mark": "b",
+   "context": "+ (−1)b+cq"
+  },
+  {
+   "page": 43,
+   "mark": "b",
+   "context": "= q"
+  },
+  {
+   "page": 43,
+   "mark": "b",
+   "context": "+ q"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 43,
+   "mark": "b",
+   "context": "+ (−1)a+cq"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "Call a diagram in Sym"
+  },
+  {
+   "page": 43,
+   "mark": "k",
+   "context": "Each term additionally has a coefﬁcient ±q"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "reduction path π on a diagram D∈Sym"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "ath π on a diagram D∈Symn, write π(D) for the diagram in Sym"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "termsinthissumlieinsamematrixentry(remember,dGTisafunctorSym"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "Sym"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "To see this, suppose we have two ﬂow diagrams D"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "To see this, suppose we have two ﬂow diagrams D1and D"
+  },
+  {
+   "page": 43,
+   "mark": "n",
+   "context": "To see this, suppose we have two ﬂow diagrams D1and D2in Sym"
+  },
+  {
+   "page": 43,
+   "mark": "i",
+   "context": "π∈P"
+  },
+  {
+   "page": 43,
+   "mark": "i",
+   "context": "π∈Pi±q•π(D"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "lies of reduction paths P"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "lies of reduction paths P1and P"
+  },
+  {
+   "page": 43,
+   "mark": "i",
+   "context": "lies of reduction paths P1and P2, so that dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "pathsPforD"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "pathsPforD1⊗D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ1∪π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ1∪π2forsomeπ"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ1∪π2forsomeπ1∈P"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ1∪π2forsomeπ1∈P1,π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "pathsPforD1⊗D2areexactlythoseoftheformπ1∪π2forsomeπ1∈P1,π2∈P"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "dGT (D1 ⊗D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "dGT (D1 ⊗D2) = dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "dGT (D1 ⊗D2) = dGT (D1) ⊗dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "(−1)•q•π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "(−1)•q•π1(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "(−1)•q•π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "(−1)•q•π2(D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "(−1)•q•(π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "(−1)•q•(π1 ∪π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "(−1)•q•(π1 ∪π2)(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "(−1)•q•(π1 ∪π2)(D1 ⊗D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "(−1)•q•π(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "(−1)•q•π(D1 ⊗D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "composable,thereductionpathsPforD"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "composable,thereductionpathsPforD1◦D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "composable,thereductionpathsPforD1◦D2arethoseoftheformπ"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "composable,thereductionpathsPforD1◦D2arethoseoftheformπ1∪π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "π1∈P"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "π1∈P1, π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "π1∈P1, π2∈P"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "π1∈P1, π2∈P2such that s(π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "π1∈P1, π2∈P2such that s(π1) = t(π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "dGT (D1 ◦D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "dGT (D1 ◦D2) = dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "dGT (D1 ◦D2) = dGT (D1) ◦dGT (D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•π1(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•π2(D"
+  },
+  {
+   "page": 44,
+   "mark": "s",
+   "context": "±q•δ"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•δs(π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•δs(π1),t(π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•δs(π1),t(π2)(π"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•δs(π1),t(π2)(π1 ∪π"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•δs(π1),t(π2)(π1 ∪π2)(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•δs(π1),t(π2)(π1 ∪π2)(D1 ◦D"
+  },
+  {
+   "page": 44,
+   "mark": "1",
+   "context": "±q•π(D"
+  },
+  {
+   "page": 44,
+   "mark": "2",
+   "context": "±q•π(D1 ⊗D"
+  },
+  {
+   "page": 44,
+   "mark": "s",
+   "context": "πQ;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "πP;∅(P"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "a,b;l) = P"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "a,b;l) = P"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "πP;◦(P"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "1 ;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "1 ;l= P"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "a,b;l) = P"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "πP;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "πP;s(P"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "i=1 and"
+  },
+  {
+   "page": 45,
+   "mark": "2",
+   "context": "i=0, and"
+  },
+  {
+   "page": 45,
+   "mark": "i",
+   "context": "i=0, and2"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "i+1=1and"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "i=0.The condition that"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "i+1; we’ll call such pairs"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "On the Q-polygons, we have πQ;⟲(Q"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "a,b;l) = Q"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "−1;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "−1;l= Q"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "→1 ,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "→1 ,b;l+1, πQ;⟳(Q"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a+a′,b+b′;"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "a+a′,b+b′;l,where"
+  },
+  {
+   "page": 45,
+   "mark": "1",
+   "context": "a+a′,b+b′;l,wherea′∈{0,"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "a+a′,b+b′;l,wherea′∈{0, 1, }kand"
+  },
+  {
+   "page": 45,
+   "mark": "0",
+   "context": "a+a′,b+b′;l,wherea′∈{0, 1, }kandb′∈{−1,"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "a,b;l)=Q"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "→1 ,b;"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "→1 ,b;landπQ;"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "→1 ,b;landπQ;s(Q"
+  },
+  {
+   "page": 45,
+   "mark": "i",
+   "context": "minedby2i−1∈siffa"
+  },
+  {
+   "page": 45,
+   "mark": "i",
+   "context": "minedby2i−1∈siffai=1orb"
+  },
+  {
+   "page": 45,
+   "mark": "i",
+   "context": "minedby2i−1∈siffai=1orbi=−1,and2i∈siffa"
+  },
+  {
+   "page": 45,
+   "mark": "i",
+   "context": "minedby2i−1∈siffai=1orbi=−1,and2i∈siffai+1=1orb"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "i; such pairs"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "i"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "i+1"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "= (−1)b′·a+rotl(a)q"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)ql(Σ"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)ql(Σb′−Σ"
+  },
+  {
+   "page": 45,
+   "mark": "1",
+   "context": "= (−1)b′·a+rotl(a)ql(Σb′−Σa′+1)qrotl(a′)·b−b′·a−a"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 45,
+   "mark": "l",
+   "context": "= (−1)b′·a+rotl(a)q"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)ql(Σ"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)ql(Σa′−Σ"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "2+1)qΣ"
+  },
+  {
+   "page": 45,
+   "mark": "b",
+   "context": "2+1)qΣb−nΣ"
+  },
+  {
+   "page": 45,
+   "mark": "1",
+   "context": "2+1)qΣb−nΣb′+b′·rotl(a)−a′·b−a"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "1Q"
+  },
+  {
+   "page": 45,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 45,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "= ql−a1P"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "a,b;l+ q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "a,b;l+ ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "b",
+   "context": "a,b;l+ ql−a1+Σ"
+  },
+  {
+   "page": 46,
+   "mark": "a",
+   "context": "a,b;l+ ql−a1+Σb−Σ"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "a,b;l+ ql−a1+Σb−Σa−nP"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "b",
+   "context": "= ql−a1qΣ"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "2Q"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "b",
+   "context": "= ql−a1−nqΣ"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "2P"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "b",
+   "context": "= ql−a1+Σ"
+  },
+  {
+   "page": 46,
+   "mark": "a",
+   "context": "= ql−a1+Σb−Σ"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "2Q"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "→1 ,b;"
+  },
+  {
+   "page": 46,
+   "mark": "l",
+   "context": "→1 ,b;l+1 + q"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "→1 ,b;l+1 + ql−a"
+  },
+  {
+   "page": 46,
+   "mark": "n",
+   "context": "→1 ,b;l+1 + ql−a1−nQ"
+  },
+  {
+   "page": 47,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 47,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 47,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 47,
+   "mark": "b",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 48,
+   "mark": "c",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 48,
+   "mark": "d",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 48,
+   "mark": "q",
+   "context": " d = n.These signs are special cases of the 6−jsymbols for U"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": " n.These signs are special cases of the 6−jsymbols for Uq(sl"
+  },
+  {
+   "page": 48,
+   "mark": "a",
+   "context": ")min"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 48,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "SS"
+  },
+  {
+   "page": 48,
+   "mark": "b",
+   "context": ")min"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "of AP"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "a,b+ AQ"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "a,b⊂HomSym"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "SS"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "a,b;l−Q"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "a,b;max b−Q"
+  },
+  {
+   "page": 48,
+   "mark": "b",
+   "context": "a,b;min"
+  },
+  {
+   "page": 48,
+   "mark": "q",
+   "context": "a,b;min b(sincetheonlytermsforwhichthe"
+  },
+  {
+   "page": 48,
+   "mark": "m",
+   "context": "a,b;min b(sincetheonlytermsforwhichtheq-binomialisnonzeroare"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "min b) andP"
+  },
+  {
+   "page": 48,
+   "mark": "a",
+   "context": "a,b;min"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "a,b;min a+n−Q"
+  },
+  {
+   "page": 48,
+   "mark": "a",
+   "context": "a,b;max"
+  },
+  {
+   "page": 48,
+   "mark": "q",
+   "context": "a,b;max a(again,the"
+  },
+  {
+   "page": 48,
+   "mark": "m",
+   "context": "a,b;max a(again,theq-binomialsvanishunless"
+  },
+  {
+   "page": 48,
+   "mark": "a",
+   "context": "a,b;max a(again,theq-binomialsvanishunless m≤max"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "already knew these were identically zero in Sym"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "Then AP"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "l=k, while AQ"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "SS"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 48,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 49,
+   "mark": "4",
+   "context": "ty to the relation between the two hexagonal diagrams in Sym"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "Theorem5.3.2.ThesubspacesAPR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b⊂AP"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b⊂HomSym"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b⊂HomSymn(∅, L(a, b))andAQR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "AQ"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b⊂HomSym"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 50,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "AQR"
+  },
+  {
+   "page": 50,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "stricted to AP"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b, its kernel is exactly APR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b, and similarly for AQ"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,band AQR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "xagonal, when the representation functor is restricted to AP"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b+ AQ"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "its kernel is exactly APR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b+ AQR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "AP"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "a,b∩AQ"
+  },
+  {
+   "page": 50,
+   "mark": "a",
+   "context": "a,b̸= 0; when"
+  },
+  {
+   "page": 50,
+   "mark": "b",
+   "context": "a,b̸= 0; when a or"
+  },
+  {
+   "page": 50,
+   "mark": "1",
+   "context": "a,b̸= 0; when a or b is constant, the intersection is"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "TheelementsofAPR"
+  },
+  {
+   "page": 50,
+   "mark": "n",
+   "context": "asn-circumferenceat least2k,thebreadthof the relationsin APR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Theorem 5.4.1.Further, when n + Σa −Σb ≥0, the space AQR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "squares becomes 0, and in fact APR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b⊂SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b. (Conversely, when"
+  },
+  {
+   "page": 51,
+   "mark": "a",
+   "context": "a,b. (Conversely, when n+Σ"
+  },
+  {
+   "page": 51,
+   "mark": "b",
+   "context": "a,b. (Conversely, when n+Σa−Σ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b. (Conversely, when n+Σa−Σb ≤0, APR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "and AQR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b⊂SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b.)When"
+  },
+  {
+   "page": 51,
+   "mark": "a",
+   "context": "a,b.)When n + Σ"
+  },
+  {
+   "page": 51,
+   "mark": "b",
+   "context": "a,b.)When n + Σa −Σ"
+  },
+  {
+   "page": 51,
+   "mark": "b",
+   "context": ")min"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 51,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 51,
+   "mark": "a",
+   "context": "(−1)m+l+n+Σ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 51,
+   "mark": "m",
+   "context": "a,b;"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b= APR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "we ﬁnd that SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b.When"
+  },
+  {
+   "page": 51,
+   "mark": "a",
+   "context": "a,b.When n + Σ"
+  },
+  {
+   "page": 51,
+   "mark": "b",
+   "context": "a,b.When n + Σa −Σ"
+  },
+  {
+   "page": 51,
+   "mark": "a",
+   "context": ")min"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 51,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 51,
+   "mark": "b",
+   "context": "(−1)m+l+Σ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 51,
+   "mark": "m",
+   "context": "a,b;"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "and ﬁnd that SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b= AQR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Corollary 5.4.2.The kernel of Rep on AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b+ AQ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b, in the case of squares, is exactly SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Supposex∈ker Rep"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "Supposex∈ker Repn ∩(AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "AQ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b), we’ll show that it’s zero as an element of (AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b+ AQ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b)/SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b.In fact, (AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "AQ"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b=AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b=AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b/APR"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b)/SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b/SS"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "(ker Rep"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "(ker Repn ∩AP"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "a,b)/APR"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "lations.To enumerate APR"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "ement of L(a, b) is between 1 and n −1 inclusive,and dim APR"
+  },
+  {
+   "page": 52,
+   "mark": "a",
+   "context": "a,b=n + Σ"
+  },
+  {
+   "page": 52,
+   "mark": "b",
+   "context": "a,b=n + Σa −Σ"
+  },
+  {
+   "page": 52,
+   "mark": "k",
+   "context": "When sets of ﬂow labels(a, b) and (rotl"
+  },
+  {
+   "page": 52,
+   "mark": "k",
+   "context": "When sets of ﬂow labels(a, b) and (rotlk(a), rotl"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "theAQR"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "theAQRnrelations;they’rejustrotationsoftheAPR"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "lations;they’rejustrotationsoftheAPRnrelations.ToenumerateSS"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "relations automatically hold already in Sym"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "For n=2 and n=3, there are no APR"
+  },
+  {
+   "page": 52,
+   "mark": "3",
+   "context": "a,brelations with a, b of length"
+  },
+  {
+   "page": 52,
+   "mark": "n",
+   "context": "therelationsoflength2orlessfollowfromtheSS"
+  },
+  {
+   "page": 52,
+   "mark": "3",
+   "context": "for n = 3, from SS"
+  },
+  {
+   "page": 52,
+   "mark": "3",
+   "context": "(0,0),(0,0), SS"
+  },
+  {
+   "page": 52,
+   "mark": "3",
+   "context": "(0,0),(0,1)and SS"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "For n = 4, we have non-trivial APR"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "[4]q P"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "∅,∅;0−P"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "∅,∅;1, −[3]qP"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "∅,∅;1+ [2]qP"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "[2]q P"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "∅,∅;2−[3]qP"
+  },
+  {
+   "page": 52,
+   "mark": "3",
+   "context": "∅,∅;3, −P"
+  },
+  {
+   "page": 52,
+   "mark": "4",
+   "context": "∅,∅;3+ [4]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "−[3]q P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(1);1+ P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(1);2, [2]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(1);2−[2]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(1);3+ [3]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "[2]q P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(2);2−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(2);3, −P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(2);3+ [2]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(3);3+ P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(there’saredundancyineachAPR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(k)space,sinceP"
+  },
+  {
+   "page": 53,
+   "mark": "k",
+   "context": "(0),(k);"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0),(k);k=P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "−[3]q P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,1);1+ [2]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,1);2−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,1);2−[2]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,1);3+ [3]qP"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,2);2−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,0),(1,2);3+ P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,1),(2,2);2−P"
+  },
+  {
+   "page": 53,
+   "mark": "4",
+   "context": "(0,1),(2,2);3+ P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "APR"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "−P"
+  },
+  {
+   "page": 54,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 54,
+   "mark": "1",
+   "context": "(0,0,0),(1,"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0,0),(1,1,1);1+ P"
+  },
+  {
+   "page": 54,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 54,
+   "mark": "1",
+   "context": "(0,0,0),(1,"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "−P"
+  },
+  {
+   "page": 54,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 54,
+   "mark": "1",
+   "context": "(0,0,0),(1,"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0,0),(1,1,1);3+ P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "Herewe’retellingsomesmalllies;APR"
+  },
+  {
+   "page": 54,
+   "mark": "a",
+   "context": "a,bisalways"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "a,bisalwaysasubspaceofHomSym"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "The interesting SS"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "SS"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,1);2−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,1);0−[2]qQ"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,1);3−[2]qQ"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,1);0−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "SS"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,2);3−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(1,2);0−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "SS"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,0),(2,2);3−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "SS"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "P"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,1),(2,2);3−Q"
+  },
+  {
+   "page": 54,
+   "mark": "4",
+   "context": "(0,1),(2,2);1−Q"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "Noticetheredundancieshere:SS"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "(0,0),(1,1)=APR"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "(0,0),(1,1),SS"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "(0,0),(1,2)=APR"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "andSS"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "(0,1),(2,2)=APR"
+  },
+  {
+   "page": 55,
+   "mark": "4",
+   "context": "(0,1),(2,2),butSS"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "For n=5, we’ll just look at non-trivial APR"
+  },
+  {
+   "page": 55,
+   "mark": "a",
+   "context": "a,bspaces where"
+  },
+  {
+   "page": 55,
+   "mark": "b",
+   "context": "a,bspaces where a and"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "APR"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "−[4]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "1 ;1+ [3]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "→1 ;2 −[2]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "1 ;3+ P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "1 ;2−[2]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "1 ;3+ [3]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "→1 ;4 −[4]q P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "APR"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 55,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 55,
+   "mark": "1",
+   "context": "(0,0,0),(1,"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "(0,0,0),(1,1,2);2−P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "+P"
+  },
+  {
+   "page": 55,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 55,
+   "mark": "1",
+   "context": "(0,0,0),(1,"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "(0,0,0),(1,1,2);4−P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "APR"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 55,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 55,
+   "mark": "2",
+   "context": "(0,0,1),(1,"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "(0,0,1),(1,2,2);2−P"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "+P"
+  },
+  {
+   "page": 55,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 55,
+   "mark": "2",
+   "context": "(0,0,1),(1,"
+  },
+  {
+   "page": 55,
+   "mark": "5",
+   "context": "(0,0,1),(1,2,2);4−P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "APR"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,"
+  },
+  {
+   "page": 56,
+   "mark": "2",
+   "context": "(0,1,1),(2,"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,1,1),(2,2,2);2−P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "+P"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,"
+  },
+  {
+   "page": 56,
+   "mark": "2",
+   "context": "(0,1,1),(2,"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,1,1),(2,2,2);4−P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "APR"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "−P"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,0,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,1,"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0,0,0),(1,1,1,1);1+ P"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,0,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,1,"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0,0,0),(1,1,1,1);2−P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "+P"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,"
+  },
+  {
+   "page": 56,
+   "mark": "0",
+   "context": "(0,0,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "(0,0,0,0),(1,1,"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0,0,0),(1,1,1,1);4−P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "The interesting SS"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);2−Q"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);0−[3]qQ"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);3−[3]qQ"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);0−[3]qQ"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);4−[3]qQ"
+  },
+  {
+   "page": 56,
+   "mark": "5",
+   "context": "(0,0),(1,1);0−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,2);3−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,2);0−[2]qQ"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,2);4−[2]qQ"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,2);0−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,3);4−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(1,3);0−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(2,2);3−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(2,2);1−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(2,2);4−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,0),(2,2);0−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,2);3−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,2);1−[2]qQ"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,2);4−[2]qQ"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,2);1−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,3);4−Q"
+  },
+  {
+   "page": 57,
+   "mark": "5",
+   "context": "(0,1),(2,3);1−Q"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "(0,1),(3,2);4−Q"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "(0,1),(3,2);1−Q"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "SS"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "P"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "(0,2),(3,3);4−Q"
+  },
+  {
+   "page": 58,
+   "mark": "5",
+   "context": "(0,2),(3,3);2−Q"
+  },
+  {
+   "page": 58,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "n",
+   "context": "= (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 58,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "= (−1)"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "= (−1)n(a−1)(−1)"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "+ (−1)na(−1)"
+  },
+  {
+   "page": 59,
+   "mark": "a",
+   "context": "+ (−1)na(−1)"
+  },
+  {
+   "page": 59,
+   "mark": "a",
+   "context": "+ (−1)na(−1)"
+  },
+  {
+   "page": 59,
+   "mark": "a",
+   "context": "which differs by exactly an overall factor of (−1)(n+1)"
+  },
+  {
+   "page": 59,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "inSym"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "(5.7.1)followsfromthe‘degeneration’relationsinSym"
+  },
+  {
+   "page": 59,
+   "mark": "i",
+   "context": "Thebasecasesareeasy;sinceeithereachb"
+  },
+  {
+   "page": 59,
+   "mark": "i",
+   "context": "Thebasecasesareeasy;sinceeithereachbi≥a"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "Thebasecasesareeasy;sinceeithereachbi≥ai,orAP"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "a,b=AQ"
+  },
+  {
+   "page": 59,
+   "mark": "0",
+   "context": "we’reatn=0theonlyinteresting caseisa=b=(0, 0).Then SS"
+  },
+  {
+   "page": 59,
+   "mark": "0",
+   "context": "spanofP"
+  },
+  {
+   "page": 59,
+   "mark": "0",
+   "context": "(0,0),(0,0);0−Q"
+  },
+  {
+   "page": 59,
+   "mark": "0",
+   "context": "(0,0),(0,0);0;thiselementisactuallyzeroinSym"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 59,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "in HomSym"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "in HomSymn−1(∅, L(a + a′, b + b′)) lies in SS"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "a+a′,b+b′for each"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "we have dGT= dGT∅+dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "we have dGT= dGT∅+dGT{1,2} +dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "we have dGT= dGT∅+dGT{1,2} +dGT{1,4} +dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "we have dGT= dGT∅+dGT{1,2} +dGT{1,4} +dGT{3,4} +dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbP"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbQ"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbQ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−n−a"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "= q−n−a1+b"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= q−n−a1+b2P"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−n−a"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "= q−n−a1+b"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= q−n−a1+b2Q"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{1,"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbP"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbQ"
+  },
+  {
+   "page": 60,
+   "mark": "4",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= (−1)Σaq−n−Σa+ΣbQ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−a"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−a1+b"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= q−a1+b1P"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−a"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "= q−a1+b"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "= q−a1+b1Q"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 60,
+   "mark": "2",
+   "context": "dGT{3,"
+  },
+  {
+   "page": 60,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "a,b;l−Pmin"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "\u0002n+Σ"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "\u0002n+Σa−Σ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "qQ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "lies in SS"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a+(1,1),b+(0,1);"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a+(1,1),b+(0,1);"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "(−1)Σ"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "(−1)Σaq−n−Σ"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "(−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a+(1,1),b+(0,1);"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σ"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "= (−1)Σaq−n−Σ"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "= (−1)Σaq−n−Σa+Σ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a+(1,1),b+(0,1);"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": " expression is exactly an element of the spanning set for SS"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "It remains to show that dGT∅and dGT∂carry SS"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "It remains to show that dGT∅and dGT∂carry SSninto SS"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 61,
+   "mark": "1",
+   "context": "= q−a"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "q"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "qlP"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;l+ q"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "a,b;l+ ql−n−Σ"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "a,b;l+ ql−n−Σa+Σ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "a,b;l+ ql−n−Σa+ΣbP"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "q−mqΣ"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 61,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 62,
+   "mark": "t",
+   "context": "q= q"
+  },
+  {
+   "page": 62,
+   "mark": "t",
+   "context": "q+ q"
+  },
+  {
+   "page": 62,
+   "mark": "1",
+   "context": "= q−a"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "q"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "qlP"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "q"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "q"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "ql−n−Σ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "ql−n−Σa+Σ"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "ql−n−Σa+ΣbP"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "q"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "ql−n−Σ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "ql−n−Σa+Σ"
+  },
+  {
+   "page": 62,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "which is in SS"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "⊥in AP"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Lemma 5.7.1.The orthogonal complement APR"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "(P"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Proof.First note that APR"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "a,b⊂AP"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "a,bis an (n + Σ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "a,bis an (n + Σa −Σ"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "a,bis an (n + Σa −Σb)-dimensional subspace of AP"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "we’ve described for it really is linearly independent in Sym"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "a,b;j∗annihilateseach"
+  },
+  {
+   "page": 62,
+   "mark": "j",
+   "context": "a,b;"
+  },
+  {
+   "page": 62,
+   "mark": "j",
+   "context": "a,b;j,for"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "a,b;j,forj=Σb, . . . , Σ"
+  },
+  {
+   "page": 62,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "⊥in AQ"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Corollary 5.7.2.The orthogonal complement AQR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "ker Rep ∩AP"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "= APR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "We’ll look at dGT∅ﬁrst; we know that anything in ker Rep ∩AP"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "∅(APR"
+  },
+  {
+   "page": 63,
+   "mark": "d",
+   "context": "a,b), and we’ll discover that in fact"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "∅(APR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "a,b) = APR"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "Lemma5.7.3.Subsequently,weneedtocheck,inLemma5.7.4,thatdGT"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "7.3.Subsequently,weneedtocheck,inLemma5.7.4,thatdGTa′,b′(APR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "a+a′,b+b′foreachallowedpairofboundaryﬂowreductionpatterns"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "Explicit formulas for dGT∅and dGT"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 63,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 63,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 63,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 63,
+   "mark": "b",
+   "context": "a,b;l+ qΣ"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "a,b;l+ qΣb−Σ"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "a,b;l+ qΣb−Σa−nP"
+  },
+  {
+   "page": 63,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "a,b;l) = κn,a,b,a′,b′q−l(m(a′,b′)−1)P"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "dGTa′,b′(P"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "In particular, the allowed values of l for P"
+  },
+  {
+   "page": 63,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "a,b;l∈AP"
+  },
+  {
+   "page": 63,
+   "mark": "l",
+   "context": "a,bare"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "a,bare l = max b, . . . , min"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "more complicated for dGT"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i= 1 for any"
+  },
+  {
+   "page": 63,
+   "mark": "b",
+   "context": "i= 1 for any i where"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i= 1 for any i where b"
+  },
+  {
+   "page": 63,
+   "mark": "b",
+   "context": "i= 1 for any i where bi= max"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i= 1 for every"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "i= 1 for every i where"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i= 1 for every i where a"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "i= 1 for every i where ai= min"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "and otherwise dGT"
+  },
+  {
+   "page": 63,
+   "mark": "a",
+   "context": "′,b′is actually nonzero on each P-web.Thus the kernel of dGT"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": ".TheonlycandidatesforthekerneloftherepresentationfunctoronAP"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "∅(APR"
+  },
+  {
+   "page": 63,
+   "mark": "n",
+   "context": "a,b) = APR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "⊂APR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "∅(APR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": ") ⊂APR"
+  },
+  {
+   "page": 64,
+   "mark": "l",
+   "context": ") = q"
+  },
+  {
+   "page": 64,
+   "mark": "1",
+   "context": ") = ql∗−a"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "∅(P"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "∗+ qΣ"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "∗+ qΣb−Σ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "∗+ qΣb−Σa−n+1P"
+  },
+  {
+   "page": 64,
+   "mark": "j",
+   "context": "a,b;"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "(P"
+  },
+  {
+   "page": 64,
+   "mark": "k",
+   "context": "q"
+  },
+  {
+   "page": 64,
+   "mark": "1",
+   "context": "= q−a"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "∗+ qΣ"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "∗+ qΣb−Σ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "∗+ qΣb−Σa−n+1P"
+  },
+  {
+   "page": 64,
+   "mark": "j",
+   "context": "a,b;j∗) = q"
+  },
+  {
+   "page": 64,
+   "mark": "1",
+   "context": "a,b;j∗) = qj∗−a"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "a,b;j∗) = qj∗−a1+Σ"
+  },
+  {
+   "page": 64,
+   "mark": "k",
+   "context": "q"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "qk∗−Σ"
+  },
+  {
+   "page": 64,
+   "mark": "k",
+   "context": "q"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "qk∗−n−Σ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 64,
+   "mark": "j",
+   "context": "= q"
+  },
+  {
+   "page": 64,
+   "mark": "1",
+   "context": "= qj∗−a"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "= qj∗−a1+Σ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 64,
+   "mark": "j",
+   "context": "= q"
+  },
+  {
+   "page": 64,
+   "mark": "1",
+   "context": "= qj∗−a"
+  },
+  {
+   "page": 64,
+   "mark": "b",
+   "context": "= qj∗−a1+Σ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "∂(AQR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "a,b) = AQR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "and that if you’re in the kernel of Rep, and in AQ"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "a,b, you must also be in AQR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "Lemma 5.7.4.The candidate relations APR"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "a,b) ⊂APR"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 64,
+   "mark": "n",
+   "context": "dGTa′,b′(APR"
+  },
+  {
+   "page": 65,
+   "mark": "i",
+   "context": "q−(x+y)"
+  },
+  {
+   "page": 65,
+   "mark": "j",
+   "context": "a+a′,b+b′;"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "q−(j∗+k∗+Σ"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "∗∈APR"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 65,
+   "mark": "i",
+   "context": "forsomecoefﬁcientsX"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "forsomecoefﬁcientsXi.LookingatthecoefﬁcientofP"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "κn,a+a′,b+b′,a′,b′q−(j∗+k∗+Σ"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "κn,a+a′,b+b′,a′,b′q−(j∗+k∗+Σb′)(m−1)q(m−1)(k∗−Σ"
+  },
+  {
+   "page": 65,
+   "mark": "a",
+   "context": "q−(n+Σ"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "q−(n+Σa−Σ"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "ChoosingXi=κn,a+a′,b+b′,a′,b′q(m−1)(−j∗−Σ"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "ChoosingXi=κn,a+a′,b+b′,a′,b′q(m−1)(−j∗−Σb−Σ"
+  },
+  {
+   "page": 65,
+   "mark": "a",
+   "context": "ChoosingXi=κn,a+a′,b+b′,a′,b′q(m−1)(−j∗−Σb−Σb′)q−(n+Σ"
+  },
+  {
+   "page": 65,
+   "mark": "b",
+   "context": "ChoosingXi=κn,a+a′,b+b′,a′,b′q(m−1)(−j∗−Σb−Σb′)q−(n+Σa−Σ"
+  },
+  {
+   "page": 65,
+   "mark": "i",
+   "context": "oosingXi=κn,a+a′,b+b′,a′,b′q(m−1)(−j∗−Σb−Σb′)q−(n+Σa−Σb+m−1)"
+  },
+  {
+   "page": 65,
+   "mark": "m",
+   "context": "n inP"
+  },
+  {
+   "page": 65,
+   "mark": "i",
+   "context": "i=0X"
+  },
+  {
+   "page": 65,
+   "mark": "e",
+   "context": "i=0Xi"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": " 5.7.6.For any n-hexagonalﬂows (a, b)oflengthk≥3 such thatAP"
+  },
+  {
+   "page": 65,
+   "mark": "2",
+   "context": "3.Thereissome(a′, b′)∈({0, 1}k)"
+  },
+  {
+   "page": 65,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "dGTa′,b′maps AP"
+  },
+  {
+   "page": 65,
+   "mark": "n",
+   "context": "a,bfaithfully into AP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "and n −1∈L(a, b).Notice that this implies APR"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,b=AQR"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,b=0, and both AP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "AQ"
+  },
+  {
+   "page": 66,
+   "mark": "2",
+   "context": "a,bareatmost"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,bareatmost2-dimensional,withAP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,bspannedbyP"
+  },
+  {
+   "page": 66,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,b;max bandP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "AQ"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,bspanned by Q"
+  },
+  {
+   "page": 66,
+   "mark": "a",
+   "context": "a,b;max"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,b;max aand Q"
+  },
+  {
+   "page": 66,
+   "mark": "a",
+   "context": "condition.The only way that dGT"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "dition.The only way that dGTa′,b′might not be faithful on AP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "a,bis if it kills P"
+  },
+  {
+   "page": 66,
+   "mark": "a",
+   "context": "a,b;min"
+  },
+  {
+   "page": 66,
+   "mark": "b",
+   "context": "a,b;min a+n(remember max"
+  },
+  {
+   "page": 66,
+   "mark": "a",
+   "context": "a,b;min a+n(remember max b = min"
+  },
+  {
+   "page": 66,
+   "mark": "a",
+   "context": "a,b;min a+n(remember max b = min a + n −1 or min"
+  },
+  {
+   "page": 66,
+   "mark": "0",
+   "context": ",b;min a+n(remember max b = min a + n −1 or min a + n, since"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "remember max b = min a + n −1 or min a + n, since 0 < dim AP"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "or P"
+  },
+  {
+   "page": 66,
+   "mark": "n",
+   "context": "kill P"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "forsome0≤l≤n,1<κ≤n,λ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "forsome0≤l≤n,1<κ≤n,λi=0or1and0≤µ"
+  },
+  {
+   "page": 66,
+   "mark": "1",
+   "context": "l"
+  },
+  {
+   "page": 66,
+   "mark": "1",
+   "context": "l1=l + n −1 −λ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "l1=l + n −1 −λ1≥l + n −2,andgenerallyl"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "l1=l + n −1 −λ1≥l + n −2,andgenerallyli=l + n −1 +P"
+  },
+  {
+   "page": 66,
+   "mark": "j",
+   "context": "j=1(−λ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "j=1(−λj+ µ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "j=1(−λj+ µi) −λ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "l + n + ♯(µ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "l + n + ♯(µi≥1) −i −1.Thus for l"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "m ≥i ≥n −1 + ♯(µ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "♯(µ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "If,ontheother handk=8,wecanonlysay♯(µ"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 67,
+   "mark": "n",
+   "context": "dGTa′,b′from killing P"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "some m ≥0, ((n −1, −), (λ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "some m ≥0, ((n −1, −), (λ1, +), (κ"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "some m ≥0, ((n −1, −), (λ1, +), (κ1, −), . . . , (κ"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "some m ≥0, ((n −1, −), (λ1, +), (κ1, −), . . . , (κm, −), (λ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "1, +), (κ1, −), . . . , (κm, −), (λm+1, +), (n −1, −) with λ"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "this subsequence then differ by 2n −2 +P"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1κ"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "i=1κi −P"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1λ"
+  },
+  {
+   "page": 67,
+   "mark": "n",
+   "context": "benomorethan n,sinceAP"
+  },
+  {
+   "page": 67,
+   "mark": "l",
+   "context": "a,b̸=0,i.e., thereissome internalﬂow value"
+  },
+  {
+   "page": 67,
+   "mark": "n",
+   "context": "a,b̸=0,i.e., thereissome internalﬂow valuelsoP"
+  },
+  {
+   "page": 67,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "However, n−2+P"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1κ"
+  },
+  {
+   "page": 67,
+   "mark": "m",
+   "context": "i=1κi−P"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1λ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1λi≥n−2+♯(κ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1λi≥n−2+♯(κi̸= 0)−♯(λ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "i=1λi≥n−2+♯(κi̸= 0)−♯(λi= 1) ≥n+♯(κ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "Thuswemusthaven≤m + 3 −♯(κ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "♯(κ"
+  },
+  {
+   "page": 67,
+   "mark": "i",
+   "context": "♯(κi̸= 0)<m,so there’s atleast one κ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "((n −1, −), (λ"
+  },
+  {
+   "page": 67,
+   "mark": "2",
+   "context": "((n −1, −), (λ1, +), (0, −), (λ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "((n −1, −), (λ1, +), (0, −), (λ2, +), (n −1, −), (µ"
+  },
+  {
+   "page": 67,
+   "mark": "2",
+   "context": "((n −1, −), (λ1, +), (0, −), (λ2, +), (n −1, −), (µ1, +), (µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "), (λ1, +), (0, −), (λ2, +), (n −1, −), (µ1, +), (µ2, −), (µ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "1",
+   "context": "µ"
+  },
+  {
+   "page": 67,
+   "mark": "3",
+   "context": "µ"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "and for the last two, we ﬁnd that AP"
+  },
+  {
+   "page": 68,
+   "mark": "m",
+   "context": "a,b= 0.For"
+  },
+  {
+   "page": 68,
+   "mark": "1",
+   "context": "((n −1, −), (λ"
+  },
+  {
+   "page": 68,
+   "mark": "1",
+   "context": "((n −1, −), (λ1, +), (κ"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "((n −1, −), (λ1, +), (κ1, −), (λ"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "((n −1, −), (λ1, +), (κ1, −), (λ2, +), (κ"
+  },
+  {
+   "page": 68,
+   "mark": "3",
+   "context": "((n −1, −), (λ1, +), (κ1, −), (λ2, +), (κ2, −), (λ"
+  },
+  {
+   "page": 68,
+   "mark": "1",
+   "context": "agon-ness. But then the sum of the incoming labels is 2n−2+κ"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "-ness. But then the sum of the incoming labels is 2n−2+κ1 +κ"
+  },
+  {
+   "page": 68,
+   "mark": "1",
+   "context": "the sum of the outgoing edges is λ"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "the sum of the outgoing edges is λ1 + λ"
+  },
+  {
+   "page": 68,
+   "mark": "3",
+   "context": "the sum of the outgoing edges is λ1 + λ2 + λ"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "a,b;max b, P"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "a,b;max b+1, . . . , P"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "Lemma5.7.7.TheintersectionAPR"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "a,b;max b+i,write"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "a,b;max b+i,write imaxfor the greatest"
+  },
+  {
+   "page": 68,
+   "mark": "x",
+   "context": "a,b;max b+i,write imaxfor the greatest i so"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "a,b;max b+i,write imaxfor the greatest i so x"
+  },
+  {
+   "page": 68,
+   "mark": "j",
+   "context": "a,b;max b+i,write imaxfor the greatest i so xi̸=0.Deﬁne"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "x"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "xiP"
+  },
+  {
+   "page": 68,
+   "mark": "x",
+   "context": "a,b;j∗, as deﬁned in Lemma 5.7.1 to"
+  },
+  {
+   "page": 68,
+   "mark": "j",
+   "context": "a,b;"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "a,b;j∗(x) = x"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "so x/∈APR"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "out’thoseentriesfromaandb.)Now,picksomeiminsoa"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "imaxtheﬁrstvalueofi≥imin(inthecyclicsense)sothatb"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "i̸=imax"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "i̸=imaxb"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "i̸=imaxbi −a"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "i̸=imaxbi −ai≥k −1.Otherwise, we’ll show how to modify"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "smaller.Speciﬁcally,foreachimin≤i<imax,increaseb"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "smaller.Speciﬁcally,foreachimin≤i<imax,increasebibyb"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "smaller.Speciﬁcally,foreachimin≤i<imax,increasebibybimax−b"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "imax<i≤imax, increase a"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "that b"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "that bi≥a"
+  },
+  {
+   "page": 68,
+   "mark": "i",
+   "context": "that bi≥ai, a"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": " b)arebetween1andn −1inclusive,theintersectionofker RepandAP"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "a,b+ AQ"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "a,b+ AQR"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "Proof.If AQ"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "a,b̸= 0 but AP"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "ion where 5.3.2 holds in full; the kernel of Rep is just APR"
+  },
+  {
+   "page": 68,
+   "mark": "n",
+   "context": "re 5.3.2 holds in full; the kernel of Rep is just APRn−1+AQR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "dis, exchanging the roles of dGT∅and dGT∂.)Thus suppose X∈AP"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "exchanging the roles of dGT∅and dGT∂.)Thus suppose X∈APn+ AQ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "ker Rep.Then dGT∅(X)=X∅;P+ X∅;Q, for some X∅;P∈APR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "ep.Then dGT∅(X)=X∅;P+ X∅;Q, for some X∅;P∈APRn−1and X∅;Q∈AQR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "of APR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "of APRn.Now dGT∅(X−XP) = X∅;Q∈AQR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "of APRn.Now dGT∅(X−XP) = X∅;Q∈AQRn−1, so X −XPmust lie in AQ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "toshow it’sactuallyinAQR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "dGT∂(X −XP) ∈AQR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "∈AQRn−1, by the remark following Lemma 5.7.3. Thus X −XP∈AQR"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "Supposethatthere’ssome(a′, b′)withdGT"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "Supposethatthere’ssome(a′, b′)withdGTa′,b′|AP"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "nal.Now, if 1, n−1/∈L(a, b), as in the last lemma we know AP"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a,b;min"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;min a+nandAQ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "byP"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;max bandP"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,bisspannedbyQ"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a,b;max"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;max aandQ"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)qmax"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)qmax b(Σ"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)qmax b(Σb′−Σ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "× qrotl(a′)·b−b′·a−a"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "a+a′,b+b′;max"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)q(min"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)q(min a+n)(Σ"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)q(min a+n)(Σb′−Σ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "× qrotl(a′)·b−b′·a−a"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a+a′,b+b′;min"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)qmax"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)qmax a(Σ"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)qmax a(Σa′−Σ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "× qΣ"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "× qΣb−nΣ"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "× qΣb−nΣb′+b′·rotl(a)−a′·b−a"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1Q"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)qmin"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "= (−1)b′·a+rotl(a)qmin b(Σ"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "= (−1)b′·a+rotl(a)qmin b(Σa′−Σ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "× qΣ"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "× qΣb−nΣ"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "× qΣb−nΣb′+b′·rotl(a)−a′·b−a"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1Q"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "Thus suppose x"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "Thus suppose x1P"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "a,b;max"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "a,b;max b+ x"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;max b+ x2P"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a,b;min"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "a,b;min a+n+ y"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;min a+n+ y1Q"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a,b;max"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "a,b;max a+ y"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;max a+ y2Q"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;min bis in ker Rep"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "2P"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1Q"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "2Q"
+  },
+  {
+   "page": 69,
+   "mark": "x",
+   "context": "1is a nonzero multiple of"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "1is a nonzero multiple of x"
+  },
+  {
+   "page": 69,
+   "mark": "x",
+   "context": "1is a nonzero multiple of x1, and"
+  },
+  {
+   "page": 69,
+   "mark": "x",
+   "context": "2is a nonzero multiple of"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "2is a nonzero multiple of x"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "ker Rep"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "ker Repn−1=APR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a+a′,b+b′+ AQR"
+  },
+  {
+   "page": 69,
+   "mark": "x",
+   "context": "a+a′,b+b′,so"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "2P"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a+a′,b+b′;min"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 69,
+   "mark": "3",
+   "context": "a+a′,b+b′have ‘breadth’ atleast"
+  },
+  {
+   "page": 69,
+   "mark": "x",
+   "context": "b+b′have ‘breadth’ atleast 3,as per Lemma 5.3.3,this implies"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "thusx"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "thusx1=x"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "thusx1=x2=0.Nowweknowy"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "thusx1=x2=0.Nowweknowy1Q"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "a,b;max"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "a,b;max a+ y"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;max a+ y2Q"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,b;min bisinker Rep"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "restricted to AQ"
+  },
+  {
+   "page": 69,
+   "mark": "n",
+   "context": "a,bis just AQR"
+  },
+  {
+   "page": 69,
+   "mark": "y",
+   "context": "a,b, by Lemma 5.7.5.Again by Lemma 5.7.7,"
+  },
+  {
+   "page": 69,
+   "mark": "1",
+   "context": "a,b, by Lemma 5.7.5.Again by Lemma 5.7.7, y"
+  },
+  {
+   "page": 69,
+   "mark": "2",
+   "context": "a,b, by Lemma 5.7.5.Again by Lemma 5.7.7, y1= y"
+  },
+  {
+   "page": 70,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 70,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "The coefﬁcient of Q"
+  },
+  {
+   "page": 70,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 70,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "a",
+   "context": "(−1)m+l+n+Σ"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 70,
+   "mark": "m",
+   "context": "a,b;"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "= Q"
+  },
+  {
+   "page": 70,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "a",
+   "context": "(−1)m+l+n+Σ"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 70,
+   "mark": "m",
+   "context": "a,b;"
+  },
+  {
+   "page": 70,
+   "mark": "n",
+   "context": "The coefﬁcient of Q"
+  },
+  {
+   "page": 70,
+   "mark": "m",
+   "context": "δmm′−(−1)"
+  },
+  {
+   "page": 70,
+   "mark": "a",
+   "context": "δmm′−(−1)m+n+Σ"
+  },
+  {
+   "page": 70,
+   "mark": "l",
+   "context": "(−1)"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 71,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 71,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 71,
+   "mark": "a",
+   "context": "(−1)m+l′+n+Σ"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "= P"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 71,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "ApplyingP"
+  },
+  {
+   "page": 71,
+   "mark": "a",
+   "context": "ApplyingPn+Σ"
+  },
+  {
+   "page": 71,
+   "mark": "a",
+   "context": "\u0002n+Σ"
+  },
+  {
+   "page": 71,
+   "mark": "b",
+   "context": "\u0002n+Σa−Σ"
+  },
+  {
+   "page": 71,
+   "mark": "n",
+   "context": "q(P"
+  },
+  {
+   "page": 71,
+   "mark": "m",
+   "context": "(−1)"
+  },
+  {
+   "page": 71,
+   "mark": "a",
+   "context": "(−1)m+l′+n+Σ"
+  },
+  {
+   "page": 72,
+   "mark": "q",
+   "context": "ted strands, and a ‘loop value’ of −[2]q. The category for U"
+  },
+  {
+   "page": 72,
+   "mark": "2",
+   "context": "strands, and a ‘loop value’ of −[2]q. The category for Uq(sl"
+  },
+  {
+   "page": 74,
+   "mark": "n",
+   "context": "ed graphs can be interpreted in my diagrammatic category Sym"
+  },
+  {
+   "page": 74,
+   "mark": "n",
+   "context": "⟨D⟩MOY= λ(D) Rep"
+  },
+  {
+   "page": 78,
+   "mark": "m",
+   "context": "in ⊗aV"
+  },
+  {
+   "page": 78,
+   "mark": "a",
+   "context": "in ⊗aVm"
+  },
+  {
+   "page": 78,
+   "mark": "m",
+   "context": "a"
+  },
+  {
+   "page": 78,
+   "mark": "a",
+   "context": "am"
+  },
+  {
+   "page": 78,
+   "mark": "a",
+   "context": "amaλ"
+  },
+  {
+   "page": 83,
+   "mark": "2",
+   "context": ", although in my uses of their algorithms, I’ve replaced q"
+  },
+  {
+   "page": 83,
+   "mark": "k",
+   "context": "q"
+  },
+  {
+   "page": 83,
+   "mark": "2",
+   "context": "q"
+  },
+  {
+   "page": 83,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 84,
+   "mark": "b",
+   "context": "a+Σ"
+  },
+  {
+   "page": 84,
+   "mark": "n",
+   "context": "a+Σb−j+j∗−1)(1 −q(2+2"
+  },
+  {
+   "page": 84,
+   "mark": "a",
+   "context": "a+Σb−j+j∗−1)(1 −q(2+2n+2 min"
+  },
+  {
+   "page": 84,
+   "mark": "b",
+   "context": "a+Σb−j+j∗−1)(1 −q(2+2n+2 min a−2 max"
+  },
+  {
+   "page": 84,
+   "mark": "a",
+   "context": "1 −q(2Σ"
+  },
+  {
+   "page": 84,
+   "mark": "b",
+   "context": "(−1)Σ"
+  },
+  {
+   "page": 84,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 84,
+   "mark": "k",
+   "context": "Q"
+  },
+  {
+   "page": 84,
+   "mark": "j",
+   "context": "j=0(1 −aq"
+  },
+  {
+   "page": 84,
+   "mark": "q",
+   "context": "k<0= 0, and (q;"
+  },
+  {
+   "page": 84,
+   "mark": "1",
+   "context": "Lemma A.1.2.For any n, m, m′∈Z, and a = (a"
+  },
+  {
+   "page": 84,
+   "mark": "2",
+   "context": "Lemma A.1.2.For any n, m, m′∈Z, and a = (a1, a"
+  },
+  {
+   "page": 84,
+   "mark": "1",
+   "context": "Lemma A.1.2.For any n, m, m′∈Z, and a = (a1, a2), b = (b"
+  },
+  {
+   "page": 84,
+   "mark": "2",
+   "context": "Lemma A.1.2.For any n, m, m′∈Z, and a = (a1, a2), b = (b1, b"
+  },
+  {
+   "page": 84,
+   "mark": "2",
+   "context": " A.1.2.For any n, m, m′∈Z, and a = (a1, a2), b = (b1, b2) ∈Z"
+  },
+  {
+   "page": 84,
+   "mark": "m",
+   "context": "δmm′−(−1)"
+  },
+  {
+   "page": 84,
+   "mark": "a",
+   "context": "δmm′−(−1)m+n+Σ"
+  },
+  {
+   "page": 84,
+   "mark": "l",
+   "context": "(−1)"
+  },
+  {
+   "page": 85,
+   "mark": "1",
+   "context": "integer to each of m, m′, l, a"
+  },
+  {
+   "page": 85,
+   "mark": "2",
+   "context": "integer to each of m, m′, l, a1, a"
+  },
+  {
+   "page": 85,
+   "mark": "1",
+   "context": "integer to each of m, m′, l, a1, a2, b"
+  },
+  {
+   "page": 85,
+   "mark": "2",
+   "context": "integer to each of m, m′, l, a1, a2, b1, b"
+  },
+  {
+   "page": 85,
+   "mark": "n",
+   "context": "Σ"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "(q"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "(qm−q"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "(q"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "(qm−q"
+  },
+  {
+   "page": 85,
+   "mark": "n",
+   "context": "(q"
+  },
+  {
+   "page": 85,
+   "mark": "a",
+   "context": "(qn+Σ"
+  },
+  {
+   "page": 85,
+   "mark": "b",
+   "context": "(qn+Σa−Σ"
+  },
+  {
+   "page": 85,
+   "mark": "n",
+   "context": "Σ"
+  },
+  {
+   "page": 85,
+   "mark": "a",
+   "context": "(qmin"
+  },
+  {
+   "page": 85,
+   "mark": "b",
+   "context": "(qmin a+m+n−1) (q; q)Σ"
+  },
+  {
+   "page": 85,
+   "mark": "a",
+   "context": "(qmin a+m+n−1) (q; q)Σb−max"
+  },
+  {
+   "page": 85,
+   "mark": "b",
+   "context": "(qmin a+m+n−1) (q; q)Σb−max a+m (q; q)−Σ"
+  },
+  {
+   "page": 85,
+   "mark": "a",
+   "context": "(qmin a+m+n−1) (q; q)Σb−max a+m (q; q)−Σb+max"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "δmm′−(−1)"
+  },
+  {
+   "page": 85,
+   "mark": "b",
+   "context": "δmm′−(−1)m+Σ"
+  },
+  {
+   "page": 85,
+   "mark": "l",
+   "context": "(−1)"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "δmm′−(−1)"
+  },
+  {
+   "page": 85,
+   "mark": "m",
+   "context": "−(−1)"
+  },
+  {
+   "page": 86,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 86,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 87,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 87,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 87,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 87,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 87,
+   "mark": "a",
+   "context": "+ q"
+  },
+  {
+   "page": 87,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 87,
+   "mark": "n",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)aq"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "= q"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= q"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "+ q"
+  },
+  {
+   "page": 88,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "b",
+   "context": "= (−1)cq"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "c",
+   "context": "+ (−1)aq"
+  },
+  {
+   "page": 88,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "c",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "b",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "b",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "= (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "q"
+  },
+  {
+   "page": 88,
+   "mark": "n",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 88,
+   "mark": "a",
+   "context": "+ (−1)n+bq"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "+ (−1)b+cq"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "= q"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "+ q"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "+ (−1)"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "+ (−1)a+cq"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "a,b;l) = (−1)"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l) = (−1)b′·(a+rotl"
+  },
+  {
+   "page": 89,
+   "mark": "q",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)q"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σ"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σb′−Σ"
+  },
+  {
+   "page": 89,
+   "mark": "q",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σb′−Σa′+1)"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σb′−Σa′+1)qrotl"
+  },
+  {
+   "page": 89,
+   "mark": "1",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σb′−Σa′+1)qrotl a′·b−b′·a−a"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "dGTa′,b′(P"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "1P"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "a,b;l) = (−1)"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l) = (−1)b′·(a+rotl"
+  },
+  {
+   "page": 89,
+   "mark": "q",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)q"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σ"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "a,b;l) = (−1)b′·(a+rotl a)ql(Σa′−Σ"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "2+1)qΣ"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "2+1)qΣb+nΣ"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "2+1)qΣb+nΣb′+b′·rotl"
+  },
+  {
+   "page": 89,
+   "mark": "1",
+   "context": "2+1)qΣb+nΣb′+b′·rotl a−a′·b−a"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "dGT"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "dGTa′,b′(Q"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "1Q"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "dGT∅(P"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "0(P"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "1(P"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 89,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "a",
+   "context": "a,b;l+ q−n−Σ"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "a,b;l+ q−n−Σa+Σ"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "a,b;l+ q−n−Σa+ΣbP"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "dGT∅(Q"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "0(Q"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 89,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 89,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 89,
+   "mark": "b",
+   "context": "= ql−a1qΣ"
+  },
+  {
+   "page": 89,
+   "mark": "n",
+   "context": "2Q"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "dGT∂(P"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "0(P"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 90,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 90,
+   "mark": "b",
+   "context": "= ql−a1qΣ"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "2−nP"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "dGT∂(Q"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "−1(Q"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "→0 (Q"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 90,
+   "mark": "b",
+   "context": "qΣ"
+  },
+  {
+   "page": 90,
+   "mark": "a",
+   "context": "qΣb−Σ"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "= q"
+  },
+  {
+   "page": 90,
+   "mark": "1",
+   "context": "= ql−a"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "2Q"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "→1 ,b;"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "→1 ,b;l+1 + q−nQ"
+  },
+  {
+   "page": 90,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 90,
+   "mark": "a",
+   "context": "= (−1)(n+1)"
+  },
+  {
+   "page": 90,
+   "mark": "a",
+   "context": ")min"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "SS"
+  },
+  {
+   "page": 90,
+   "mark": "b",
+   "context": ")min"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 90,
+   "mark": "l",
+   "context": "a,b;"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 90,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 90,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "AQR"
+  },
+  {
+   "page": 91,
+   "mark": "j",
+   "context": "(−1)"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "Q"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "APR"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "P"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "AQR"
+  },
+  {
+   "page": 91,
+   "mark": "n",
+   "context": "×Q"
+  }
+ ]
+}

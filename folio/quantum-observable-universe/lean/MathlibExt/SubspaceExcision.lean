@@ -46,19 +46,19 @@ theorem quasiIso_inclLe_of_equiv {A B : Set X} (h : A ⊆ B) (e : ContinuousMap.
 `C^U / C^{U ∖ B} → C(X) / C^{X ∖ B}` is a quasi-isomorphism. -/
 theorem quasiIso_open {U B : Set X} (hU : IsOpen U) (hB : IsClosed B) (hBU : B ⊆ U) :
     QuasiIso (relMap (leIn k (inter_subset_right : U ∩ Bᶜ ⊆ Bᶜ)) (onSet_le_top (inS U))) := by
-  haveI := MathlibExt.SingularExcision.excision k (A := Bᶜ) (Z := Uᶜ) (by
+  have h₁ := MathlibExt.SingularExcision.excision k (A := Bᶜ) (Z := Uᶜ) (by
     rw [hU.isClosed_compl.closure_eq, hB.isOpen_compl.interior_eq]
     exact compl_subset_compl.2 hBU)
   have hP : ∀ n, (onSetCpx k (inS (U ∩ Bᶜ))).N n = (onSetCpx k ((inS Bᶜ).inf (inS Uᶜᶜ))).N n :=
     fun n => (two_sets_eq k (fun σ => by rw [compl_compl, subset_inter_iff, and_comm]) n).symm
   have hQ : ∀ n, (onSetCpx k (inS U)).N n = (onSetCpx k (inS Uᶜᶜ)).N n :=
     one_set_eq k (compl_compl U).symm
-  haveI := relMap_quasiIso_of_eq₂ k hP hQ
+  have h₂ := relMap_quasiIso_of_eq₂ k hP hQ
   have h := relMap_comp (fun n => (hP n).le) (fun n => (hQ n).le)
     (le_inf_left (k := k) (inS Bᶜ) (inS Uᶜᶜ)) (onSet_le_top (inS Uᶜᶜ))
   rw [show relMap (leIn k (inter_subset_right : U ∩ Bᶜ ⊆ Bᶜ)) (onSet_le_top (inS U)) = _ from
     h.symm]
-  exact quasiIso_comp _ _
+  exact quasiIso_comp (hφ := h₂) (hφ' := h₁) _ _
 
 /-- **Restriction to a point is an isomorphism** when `U ∖ B → U ∖ {x}` is a homotopy
 equivalence. -/

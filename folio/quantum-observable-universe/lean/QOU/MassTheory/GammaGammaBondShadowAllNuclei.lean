@@ -48,7 +48,7 @@ theorem not_sameCycle_of_invariant {π : Perm S} {P : S → Prop} (hP : ∀ x, P
     {x y : S} (hx : ¬ P x) (hy : P y) : ¬ π.SameCycle x y := by
   rintro ⟨i, hi⟩
   have hinv : ∀ z, P (π⁻¹ z) ↔ P z := fun z => by
-    rw [← hP (π⁻¹ z), Perm.apply_inv_self]
+    rw [← hP (π⁻¹ z), Perm.inv_def, Equiv.apply_symm_apply]
   have hpow : ∀ (n : ℕ) z, P ((π ^ n) z) ↔ P z := by
     intro n
     induction n with

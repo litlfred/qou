@@ -14,14 +14,12 @@ remaining Hecke problem to a **single Gram-determinant identity**:
 > quantum factorial `[n]_q! ≠ 0`, then genericity of `q`
 > (`QGeneric q n`) implies `A` is semisimple.
 
-Applied to `A = H_n(q)` with its Markov trace, the hypothesis `hgram`
-is exactly the Schur-element / Gram-determinant computation
-`det (Gram) = [n]_q!` (up to a unit) — the one thing the concrete
-Iwahori–Hecke construction (track 2, beans `qou-w8hn` … `qou-8irr`)
-must still supply.  Everything else — genericity ⇔ `[n]_q! ≠ 0` (B1)
-and nondegenerate-trace-form ⇒ semisimple (B3d) — is already proven
-sorry-free.  This is the crispest possible statement of what
-"discharge `WenzlCriterion`" now requires.
+Applied to `A = H_n(q)` with its regular trace, the hypothesis `hgram`
+says that the form is nondegenerate exactly when `[n]_q! ≠ 0`.
+Everything else — genericity ⇔ `[n]_q! ≠ 0` (B1) and
+nondegenerate-trace-form ⇒ semisimple (B3d) — is proven sorry-free.
+The criterion for `H_n(q)` itself is proved by another route, in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`.
 -/
 
 namespace QOU.MathlibExt

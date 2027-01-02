@@ -46,7 +46,7 @@ lemma Germ.symm (h : Germ φ A x d u u') : Germ φ A x d u' u where
   near := h.near.mono fun y hy hl => (hy hl).trans ⟨fun ⟨α, h0, h1⟩ => ⟨α, h0, h1.symm⟩, fun ⟨α, h0, h1⟩ => ⟨α, h0, h1.symm⟩⟩
 
 /-- A property that holds near `x` holds at `x + s v + t w` for all small `s` and `t`. -/
-lemma exists_small {p : (Fin 3 → ℝ) → Prop} (h : ∀ᶠ y in 𝓝 x, p y) (v w : Fin 3 → ℝ) :
+lemma exists_small_comb {p : (Fin 3 → ℝ) → Prop} (h : ∀ᶠ y in 𝓝 x, p y) (v w : Fin 3 → ℝ) :
     ∃ ε > 0, ∀ s t : ℝ, |s| < ε → |t| < ε → p (x + s • v + t • w) := by
   have hf : ContinuousAt (fun q : ℝ × ℝ => x + q.1 • v + q.2 • w) (0, 0) := by fun_prop
   have h' : ∀ᶠ y in 𝓝 ((fun q : ℝ × ℝ => x + q.1 • v + q.2 • w) (0, 0)), p y := by simpa using h
@@ -62,7 +62,7 @@ theorem Germ.triangle (hG : Germ φ A x d u u') {w z : Fin 3 → ℝ} (hA : conv
   set ζ := φ z - φ x with hζ
   have hζ0 : 0 < ζ := sub_pos.2 hz
   set m := z - x - ζ • d with hm
-  obtain ⟨ε, h0, hε⟩ := exists_small hG.near (w - x) (z - x)
+  obtain ⟨ε, h0, hε⟩ := exists_small_comb hG.near (w - x) (z - x)
   set η := min (ε / 2) (1 / 2) with hη
   have η0 : 0 < η := lt_min (by linarith) (by norm_num)
   have ηε : η < ε := (min_le_left _ _).trans_lt (by linarith)
@@ -225,7 +225,7 @@ theorem Germ.exists_rim (h1 : Q.OneSided φ c) (hs : ∀ t u, Set.range (Q.P t) 
     ∃ e ∈ bd Q.P (Q.up φ c), x ∈ segment ℝ e.1 e.2 ∧ ∃ α : ℝ, 0 < α ∧ x + α • u ∈ segment ℝ e.1 e.2 := by
   have hcl : IsClosed (area ℝ Q.P (Q.up φ c)) := isClosed_area _ _
   -- points in the direction `u` are in triangles above the level
-  obtain ⟨ε, h0, hε⟩ := exists_small hG.near u d
+  obtain ⟨ε, h0, hε⟩ := exists_small_comb hG.near u d
   have ha : ∀ α s : ℝ, 0 ≤ α → α < ε → 0 < s → s < ε → x + α • u + s • d ∈ area ℝ Q.P (Q.up φ c) := fun α s h2 h3 h4 h5 => by
     have hl : φ (x + α • u + s • d) = c + s := by simp [hG.u0, hG.d1, hx]
     have := hε α s (by rwa [abs_of_nonneg h2]) (by rwa [abs_of_pos h4])
@@ -234,7 +234,7 @@ theorem Germ.exists_rim (h1 : Q.OneSided φ c) (hs : ∀ t u, Set.range (Q.P t) 
   have hb : ∀ α : ℝ, 0 ≤ α → α < ε → x + α • u ∈ area ℝ Q.P (Q.up φ c) := fun α h2 h3 => by
     rw [← hcl.closure_eq, mem_closure_iff_nhds]
     intro O hO
-    obtain ⟨ε', h4, h5⟩ := exists_small (p := (· ∈ O)) hO d 0
+    obtain ⟨ε', h4, h5⟩ := exists_small_comb (p := (· ∈ O)) hO d 0
     have hm : 0 < min ε ε' / 2 := by have := lt_min h0 h4; linarith
     have hm' : min ε ε' / 2 < min ε ε' := by linarith [lt_min h0 h4]
     refine ⟨_, by have := h5 (min ε ε' / 2) 0 (by rw [abs_of_pos hm]; exact hm'.trans_le (min_le_right _ _)) (by simpa using h4)
@@ -248,8 +248,8 @@ theorem Germ.exists_rim (h1 : Q.OneSided φ c) (hs : ∀ t u, Set.range (Q.P t) 
       refine Filter.eventually_all.2 fun t => ?_
       by_cases hxt : x ∈ convexHull ℝ (Set.range (Q.P t))
       · exact Filter.Eventually.of_forall fun α ht h => hcon t ht hxt α h
-      · obtain ⟨ε', h4, h5⟩ := exists_small (p := (· ∉ convexHull ℝ (Set.range (Q.P t))))
-          ((Set.finite_range (Q.P t)).isClosed_convexHull.isOpen_compl.mem_nhds hxt) u 0
+      · obtain ⟨ε', h4, h5⟩ := exists_small_comb (p := (· ∉ convexHull ℝ (Set.range (Q.P t))))
+          (((Set.finite_range (Q.P t)).isClosed_convexHull ℝ).isOpen_compl.mem_nhds hxt) u 0
         refine Metric.eventually_nhds_iff.2 ⟨ε', h4, fun α hα _ _ => ?_⟩
         have := h5 α 0 (by simpa using hα) (by simpa using h4)
         simpa using this

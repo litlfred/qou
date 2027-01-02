@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elliott-skyrme1955",
+  "type": "article-journal",
+  "title": "Centre-of-mass effects in the nuclear shell-model",
+  "author": [
+    {
+      "family": "Elliott",
+      "given": "J. P."
+    },
+    {
+      "family": "Skyrme",
+      "given": "T. H. R."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  },
+  "volume": "232",
+  "issue": "1191",
+  "page": "561-566",
+  "DOI": "10.1098/rspa.1955.0239",
+  "URL": "https://doi.org/10.1098/rspa.1955.0239",
+  "note": "verified 2026-12-27 on Scilit record (authors, issue, pages, DOI)"
+}

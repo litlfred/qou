@@ -522,7 +522,7 @@ theorem row_deg {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (h : b.repr (f (Pr
   have u2 : IsUnit (N y) := by
     obtain ⟨s, hs, h3⟩ := D.norm y
     obtain ⟨v, -, h4⟩ := hS.inv s hs
-    exact isUnit_of_mul_eq_one _ v (by rw [← h4]; linear_combination v * h3)
+    exact IsUnit.of_mul_eq_one (a := _) v (by rw [← h4]; linear_combination v * h3)
   exact u2.mul_right_eq_zero.1 (u1.mul_right_eq_zero.1 h2)
 
 /-- **The rows.** `f̃ P_k b_x ≡ δ_{k, ε x} b_{R x}`. -/
@@ -678,7 +678,7 @@ theorem rows {n : ℕ} (hn : ∀ x, ht (wt x) = n → D.Good f e x) (k : ℕ) (x
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_jacobson_bot]
       intro y
       obtain ⟨v, hv, h1⟩ := hS.inv y y.2
-      refine isUnit_of_mul_eq_one _ ⟨v, hv⟩ (Subtype.ext ?_)
+      refine IsUnit.of_mul_eq_one (a := _) ⟨v, hv⟩ (Subtype.ext ?_)
       simp only [Q, Subring.coe_mul, Subring.coe_add, Subring.coe_one]
       linear_combination h1
     refine le_of_le_smul_of_le_jacobson_bot (fg_span (((Finset.finite_toSet _).image _).insert _)) hJ ?_

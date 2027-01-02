@@ -1,0 +1,15 @@
+{
+ "url": "https://arxiv.org/e-print/1309.4434v1",
+ "content_type": "application/gzip",
+ "sha256": "21f0897882f2b0e7f73dd3eb02ecc997feb1d709724385d84cb85e9ffb7b1dfa",
+ "bytes": 22122,
+ "fetched": "2026-12-27T22:58:12+00:00",
+ "files": [
+  {
+   "path": "files/draftv11.tex",
+   "role": "tex",
+   "sha256": "6808b40938aefbe9391448a20fa552bfff36f47add555cadc3055748139fe4f2",
+   "bytes": 52577
+  }
+ ]
+}

@@ -16,7 +16,7 @@ a computation with words. Here they are proved for every Cartan matrix of finite
 * `QWt.tensorOf`: the tensor product of two weight modules;
 * `finrank_tensorOf`: its weight multiplicities.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §3.1.4
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §3.1.4
 -/
 
 open TensorProduct

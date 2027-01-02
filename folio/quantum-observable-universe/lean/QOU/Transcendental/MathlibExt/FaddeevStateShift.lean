@@ -38,7 +38,7 @@ theorem lineState_sub {b ζ : ℂ} (hb : 0 < b.re) {h₀ h₁ : ℝ} (l0 : h₀ 
   have hN : DifferentiableOn ℂ (stateNumer b ζ) U := by
     intro w hw
     have h1 : AnalyticAt ℂ (regExtension b) w :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
         (regExtension_analyticAt hb hw.1 hw.2) (analyticAt_const.prod analyticAt_id)
     have h2 : Differentiable ℂ fun w : ℂ => exp (-(Real.pi * I * (w ^ 2 - (b + b⁻¹) * w))) := by
       fun_prop

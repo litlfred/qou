@@ -1,4 +1,5 @@
 {
+ "scriptFile": "mass_weights_probe.py",
  "markov_scalars": [
   "q**2",
   "q**(-2)"

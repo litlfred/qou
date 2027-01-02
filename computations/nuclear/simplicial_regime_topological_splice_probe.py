@@ -89,7 +89,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     compute_k2_slot1_invariants,
     precompute_complex_for_a,
     radical_sum_ball,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -951,7 +951,7 @@ def main() -> int:
     m_n_avg = half * (m_p_pred + m_n_pred)
     hbar_c = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c / m_pi
-    alpha_em = solve_form_b_alpha(q0)
+    alpha_em = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_em * hbar_c
 
     # ── 1. Verify Stage-T2 `QOU.Nuclear.SimplicialRegimeBoundary` Invariants ──

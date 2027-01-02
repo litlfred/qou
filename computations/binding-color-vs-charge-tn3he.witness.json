@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T12:42:52.670568+00:00",
-  "commitSha": "35c8a18b946c1ed6c9c85021af37ba62f2406b29",
+  "computedAt": "2026-12-27T18:55:44.520309+00:00",
+  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
   "assertions": [
     {
       "name": "color_too_small_for_tn3he",
@@ -13,29 +13,27 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "binding-color-vs-charge-tn3he",
   "scriptFile": "binding_color_vs_charge_tn3he.py",
-  "scriptHash": "50f9ab5c0b66",
-  "scriptCommitSha": "e7c023e129114e999008d56ac08bccaad36d55a4",
+  "scriptHash": "f30d2ae025b8",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 30,
-    "output_dps": 30,
-    "guard_digits": 0,
-    "truncation_bound": "1e-30",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -44,22 +42,22 @@
     "reproduce": "python3 -u computations/binding_color_vs_charge_tn3he.py"
   },
   "data": {
-    "q_0": "1.10997858275138080759166909561",
-    "delta_flavor_split": 0.001375710807027096,
-    "alpha_em": 0.007297352564331425,
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "delta_flavor_split": "0.00137571080702709600855110927410655062222547601193703942614996",
+    "alpha_em": "0.00729735256433142503024579526469168322806602131336536049577988",
     "B0_bonds_MeV": {
-      "pp": 0.43443937894435775,
-      "pn": 0.16455022397738905,
-      "nn": 0.14261330939838984
+      "pp": "0.434439378944357761902309534311638430759109724048832045513137",
+      "pn": "0.164550223977389066813491739655806760557483533437706697270437",
+      "nn": "0.14261330939838985597688921884122155263689613524512053010678"
     },
     "color_weights": {
-      "pp": 0.9995422708777575,
-      "pn": 1.0000009462901123,
-      "nn": 1.0004594114157754
+      "pp": "0.999542270877757444061057444190886319577350565851794192544343",
+      "pn": "1.00000094629011228557189629069253706600785394008774485639719",
+      "nn": "1.00045941141577550806675818370695735332550088319308555216178"
     },
-    "needed_split_MeV": 0.7637962,
-    "color_split_MeV": -0.29156169580799696,
-    "color_fraction_of_needed": -0.3817270834916395,
+    "needed_split_MeV": "0.7637962",
+    "color_split_MeV": "-0.291561695807996959054415895858796770356914429128935878229431",
+    "color_fraction_of_needed": "-0.381727083491639470128832659626739135854452312186072512837103",
     "verdict": "Color-weighting (bring_color_weighted) gives the right SIGN for the bond asymmetry but is ~2 orders too small (Δm_pn scale 0.14%) for the T-vs-³He split (9.5%). That split is CHARGE/Coulomb (α_EM sector). Color averaging must still be wired everywhere for completeness."
   },
   "q0Anchor": "proton",

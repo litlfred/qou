@@ -24,11 +24,24 @@ scope-(a); no fit; nothing wired; no `c_k`; L2 unchanged (2/7).  In-sandbox (exa
 # Ref: [fulman2004stein] https://doi.org/10.1090/S0002-9947-04-03499-3
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -70,7 +83,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _fact(sum(l)) // d
 
 
 def C2(l):
@@ -116,7 +129,7 @@ def krow(a, n, dm):
 def stein_ingredients(n):
     P = list(partitions_of(n))
     dm = {p: dim(p) for p in P}
-    fact = math.factorial(n)
+    fact = _fact(n)
     Ck2 = n * (n - 1) // 2
     Pw = {p: Fr(dm[p] ** 2, fact) for p in P}
     om = {p: Fr(C2(p) - Ck2) for p in P}
@@ -161,8 +174,8 @@ def main() -> int:
         d = stein_ingredients(n)
         chk = abs(d['m2_mean'] - d['two_tau']) < tol and abs(d['Wmean']) < tol and abs(d['Wvar'] - 1) < tol
         rows.append((n, d))
-        print(f"{n:2d} | {float(d['sigma2']):10.3f} | {float(d['m2_mean']):.4f}/{float(d['two_tau']):.4f} "
-              f"| {float(d['A']):.6f} | {float(d['B']):.6f} | {chk}")
+        print(f"{n:2d} | {mp.nstr(d['sigma2'], 7):>10} | {mp.nstr(d['m2_mean'], 4)}/{mp.nstr(d['two_tau'], 4)} "
+              f"| {mp.nstr(d['A'], 6)} | {mp.nstr(d['B'], 6)} | {chk}")
     # rate estimate: fit log A, log B vs log n over the tail
     def slope(xs, ys):
         nk = len(xs)
@@ -175,7 +188,7 @@ def main() -> int:
     lns = [mp.log(mp.mpf(n)) for (n, _d) in tail]
     sA = slope(lns, [mp.log(d['A']) for (_n, d) in tail])
     sB = slope(lns, [mp.log(d['B']) for (_n, d) in tail])
-    print(f"\nDecay-rate estimates (tail log-log slope):  A(n) ~ n^{float(sA):.2f},  B(n) ~ n^{float(sB):.2f}")
+    print(f"\nDecay-rate estimates (tail log-log slope):  A(n) ~ n^{mp.nstr(sA, 3)},  B(n) ~ n^{mp.nstr(sB, 3)}")
     print(f"(Fulman's transposition marginal rate is n^-0.25; this is the k=3 / ω₃ analogue.)")
     ok = all(abs(d['m2_mean'] - d['two_tau']) < tol for (_n, d) in rows)
     print(f"\nEigenfunction identity E[(ΔW)²]=2τ₃ holds all n≤{NMAX}: {ok}")
@@ -212,7 +225,14 @@ def main() -> int:
                     "on the Plancherel down-up chain; eigenfunction identity E[(ΔW)²]=2τ₃ (τ₃=3/n) "
                     "verified n≤12. First step of the effective-Stein program; the joint (ln f,ω₃) BE "
                     "bound remains open. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact Plancherel down-up Markov chain 3-cycle marginal Stein ingredients; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

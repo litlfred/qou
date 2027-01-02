@@ -34,7 +34,7 @@ lemma lintegral_kap_comp_le {k : OpenPartialHomeomorph M R3} {R : ℝ} {D c : �
   calc ∫⁻ x, kap k R (f x) y ∂ν = ∫⁻ x, kap k R x y ∂(ν.map f) := (lintegral_map h1 hf).symm
     _ ≤ ∫⁻ x, kap k R x y ∂(c • ν) := lintegral_mono' h2 le_rfl
     _ = c * ∫⁻ x, kap k R x y ∂ν := by rw [lintegral_smul_measure, smul_eq_mul]
-    _ ≤ _ := mul_le_mul_left' (hD y) _
+    _ ≤ _ := mul_le_mul_right (hD y) _
 
 end
 

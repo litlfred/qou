@@ -100,9 +100,15 @@ def smCharge : Gen1Quark → ℚ
 theorem slotCharge_values :
     slotCharge colour = 1 / 3 ∧ slotCharge colIso3 = 2 / 3 ∧
       slotCharge colIso4 = -(1 / 3) ∧ slotCharge colCol = -(2 / 3) := by
-  obtain ⟨hc, -, -, hcc, h3, h4, -⟩ := charges_at_one_sixth (K := ℚ)
-  exact ⟨hc 0 (by decide), h3 0 (by decide), h4 0 (by decide),
-    hcc 0 1 (by decide) (by decide)⟩
+  let u3 : ℚˣ := Units.mk0 (3 : ℚ) (by norm_num)
+  have h := charges_at_one_sixth u3 (by simp [u3])
+  have hα : ⅟(2 : ℚ) * ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 6 := by simp [u3, invOf_eq_inv]; norm_num
+  have hi3 : ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 3 := by simp [u3]
+  dsimp only at h
+  rw [hα, hi3] at h
+  obtain ⟨hc, -, -, hcc, h3, h4, -⟩ := h
+  exact ⟨hc 0 (by decide), by rw [slotCharge, h3 0 (by decide)]; norm_num,
+    h4 0 (by decide), by rw [slotCharge, hcc 0 1 (by decide) (by decide)]; norm_num⟩
 
 /-- **The slot charge, sign-flipped by the dual flag, is each state's charge.** -/
 theorem charge_from_slot (x : Gen1Quark) :
@@ -117,8 +123,33 @@ theorem charge_colour_independent (i j : Fin 5) (hi : i.1 < 3) (hj : j.1 < 3) :
       qWeight10 (1 / 6 : ℚ) i 4 = slotCharge colIso4 ∧
       qWeight10 (1 / 6 : ℚ) i j = slotCharge colCol := by
   obtain ⟨h1, h2, h3, h4⟩ := slotCharge_values
-  obtain ⟨hc, -, -, hcc, k3, k4, -⟩ := charges_at_one_sixth (K := ℚ)
+  let u3 : ℚˣ := Units.mk0 (3 : ℚ) (by norm_num)
+  have h := charges_at_one_sixth u3 (by simp [u3])
+  have hα : ⅟(2 : ℚ) * ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 6 := by simp [u3, invOf_eq_inv]; norm_num
+  have hi3 : ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 3 := by simp [u3]
+  dsimp only at h
+  rw [hα, hi3] at h
+  obtain ⟨hc, -, -, hcc, k3, k4, -⟩ := h
   rw [h1, h2, h3, h4]
-  exact ⟨hc i hi, k3 i hi, k4 i hi, hcc i j hi hj⟩
+  exact ⟨hc i hi, (k3 i hi).trans (by norm_num), k4 i hi, (hcc i j hi hj).trans (by norm_num)⟩
+
+/-- **The strand slot separates the first-generation quark states.**
+1. Slot and dual flag together are injective on the eight states; the slot alone is not.
+2. The dual flag is set exactly when the chirality bit and the particle bit differ.
+3. At `α = 1/6` the slot charges are `1/3`, `2/3`, `-1/3`, `-2/3`, for every colour strand, and
+   negated on dual states they are the charges of the eight states. -/
+theorem strand_slot_separates_gen1 :
+    (Function.Injective (fun x : Gen1Quark => (slot x, dual x)) ∧ ¬ Function.Injective slot) ∧
+    (∀ x, dual x = true ↔ chirality x ≠ isParticle x) ∧
+    ((slotCharge colour = 1 / 3 ∧ slotCharge colIso3 = 2 / 3 ∧
+        slotCharge colIso4 = -(1 / 3) ∧ slotCharge colCol = -(2 / 3)) ∧
+      (∀ i j : Fin 5, i.1 < 3 → j.1 < 3 → qWeight5bar (1 / 6 : ℚ) i = slotCharge colour ∧
+        qWeight10 (1 / 6 : ℚ) i 3 = slotCharge colIso3 ∧
+        qWeight10 (1 / 6 : ℚ) i 4 = slotCharge colIso4 ∧
+        qWeight10 (1 / 6 : ℚ) i j = slotCharge colCol) ∧
+      ∀ x, (if dual x then -1 else 1) * slotCharge (slot x) = smCharge x) :=
+  ⟨⟨slot_dual_injective, slot_alone_insufficient⟩,
+    fun x => by rw [dual_eq_helicity]; cases chirality x <;> cases isParticle x <;> simp,
+    slotCharge_values, charge_colour_independent, charge_from_slot⟩
 
 end QOU.EightfoldWay.StrandSlotSeparatesGen1

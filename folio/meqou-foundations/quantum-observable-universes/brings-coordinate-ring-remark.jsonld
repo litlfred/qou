@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-brings-coordinate-ring-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:brings-coordinate-ring-remark",
+  "kind": "remark",
+  "title": "Genus, $S_5$-symmetry and its Hecke deformation on Bring's curve",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
+    "papers/meqou-foundations/blocks/prop-hecke-action-bring-cone"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
+  "cites": [
+    "references/lusztig1989-affine-hecke-graded"
+  ],
+  "tags": [
+    "brings-curve",
+    "coordinate-ring",
+    "genus-4",
+    "S5-symmetry",
+    "hecke-algebra"
+  ],
+  "text": "brings-coordinate-ring-remark.md",
+  "provenance": "authored"
+}

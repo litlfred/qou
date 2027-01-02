@@ -12,12 +12,12 @@
   },
   {
    "witness": "chirality-weighted-3body-cluster.witness.json",
-   "scriptHash": "87aad07255e6",
+   "scriptHash": "e3c28980673d",
    "q0Anchor": "proton"
   },
   {
    "witness": "structured-combiner-and-triangle.witness.json",
-   "scriptHash": "98a293a38cd1"
+   "scriptHash": "3d63a17f3cf2"
   }
  ],
  "parameters": {
@@ -73,95 +73,99 @@
    },
    {
     "candidate": "joint_trace_abs_c3",
-    "value_3H_MeV": "-1.3723314",
-    "value_3He_MeV": "-1.0338363",
-    "sym_MeV": "-1.20308385",
-    "asym_MeV": "-0.16924755",
+    "value_3H_MeV": "-0.30804387",
+    "value_3He_MeV": "-0.29126817",
+    "sym_MeV": "-0.29965602",
+    "asym_MeV": "-0.00838785",
     "sym_attractive": false,
-    "b3_sym_over_sym": "-1.18547029",
-    "asym_over_b3_asym": "-0.4431986084",
+    "b3_sym_over_sym": "-4.759524471",
+    "asym_over_b3_asym": "-0.02196476964",
     "asym_sign_matches_coulomb": false
    },
    {
     "candidate": "joint_trace_signed_c3",
-    "value_3H_MeV": "-1.3723314",
-    "value_3He_MeV": "-1.0338363",
-    "sym_MeV": "-1.20308385",
-    "asym_MeV": "-0.16924755",
+    "value_3H_MeV": "-0.17441571",
+    "value_3He_MeV": "-0.15003437",
+    "sym_MeV": "-0.16222504",
+    "asym_MeV": "-0.01219067",
     "sym_attractive": false,
-    "b3_sym_over_sym": "-1.18547029",
-    "asym_over_b3_asym": "-0.4431986084",
+    "b3_sym_over_sym": "-8.7916154",
+    "asym_over_b3_asym": "-0.03192299079",
     "asym_sign_matches_coulomb": false
    },
    {
     "candidate": "joint_trace_chiral_c3",
-    "value_3H_MeV": "0.11155618",
-    "value_3He_MeV": "0.15464001",
-    "sym_MeV": "0.133098095",
-    "asym_MeV": "-0.021541915",
+    "value_3H_MeV": "0.0073144215",
+    "value_3He_MeV": "-0.0067443966",
+    "sym_MeV": "0.00028501245",
+    "asym_MeV": "0.00702940905",
     "sym_attractive": true,
-    "b3_sym_over_sym": "10.71555652",
-    "asym_over_b3_asym": "-0.05641054627",
-    "asym_sign_matches_coulomb": false
+    "b3_sym_over_sym": "5004.062665",
+    "asym_over_b3_asym": "0.01840750019",
+    "asym_sign_matches_coulomb": true
    },
    {
     "candidate": "chiral_c3_two_bond",
-    "value_3H_MeV": "0.11155618",
-    "value_3He_MeV": "0.15464001",
-    "sym_MeV": "0.133098095",
-    "asym_MeV": "-0.021541915",
+    "value_3H_MeV": "0.0073144215",
+    "value_3He_MeV": "-0.0067443966",
+    "sym_MeV": "0.00028501245",
+    "asym_MeV": "0.00702940905",
     "sym_attractive": true,
-    "b3_sym_over_sym": "10.71555652",
-    "asym_over_b3_asym": "-0.05641054627",
-    "asym_sign_matches_coulomb": false
+    "b3_sym_over_sym": "5004.062665",
+    "asym_over_b3_asym": "0.01840750019",
+    "asym_sign_matches_coulomb": true
    },
    {
     "candidate": "chiral_joint_triangle",
-    "value_3H_MeV": "0.16353209",
-    "value_3He_MeV": "0.17686477",
-    "sym_MeV": "0.17019843",
-    "asym_MeV": "-0.00666634",
-    "sym_attractive": true,
-    "b3_sym_over_sym": "8.379749214",
-    "asym_over_b3_asym": "-0.01745675262",
-    "asym_sign_matches_coulomb": false
+    "value_3H_MeV": "-0.21315",
+    "value_3He_MeV": "-0.31234756",
+    "sym_MeV": "-0.26274878",
+    "asym_MeV": "0.04959878",
+    "sym_attractive": false,
+    "b3_sym_over_sym": "-5.428075289",
+    "asym_over_b3_asym": "0.1298814091",
+    "asym_sign_matches_coulomb": true
    },
    {
     "candidate": "chiral_joint_longrange",
-    "value_3H_MeV": "0.21213195",
-    "value_3He_MeV": "0.25335508",
-    "sym_MeV": "0.232743515",
-    "asym_MeV": "-0.020611565",
-    "sym_attractive": true,
-    "b3_sym_over_sym": "6.12786208",
-    "asym_over_b3_asym": "-0.05397429343",
-    "asym_sign_matches_coulomb": false
+    "value_3H_MeV": "-0.13721644",
+    "value_3He_MeV": "-0.19530286",
+    "sym_MeV": "-0.16625965",
+    "asym_MeV": "0.02904321",
+    "sym_attractive": false,
+    "b3_sym_over_sym": "-8.578269953",
+    "asym_over_b3_asym": "0.07605374646",
+    "asym_sign_matches_coulomb": true
    },
    {
     "candidate": "abs_joint_triangle",
-    "value_3H_MeV": "4.0745151",
-    "value_3He_MeV": "4.3237485",
-    "sym_MeV": "4.1991318",
-    "asym_MeV": "-0.1246167",
+    "value_3H_MeV": "0.29710438",
+    "value_3He_MeV": "0.38039339",
+    "sym_MeV": "0.338748885",
+    "asym_MeV": "-0.041644505",
     "sym_attractive": true,
-    "b3_sym_over_sym": "0.3396464383",
-    "asym_over_b3_asym": "-0.3263264256",
+    "b3_sym_over_sym": "4.210257873",
+    "asym_over_b3_asym": "-0.1090520168",
     "asym_sign_matches_coulomb": false
    }
   ],
-  "chiral_asym_all_wrong_sign": true,
+  "chiral_asym_all_wrong_sign": false,
   "right_signed_asym_candidates": [
    "product_beyond_pairwise",
-   "product_three_bond_only"
+   "product_three_bond_only",
+   "joint_trace_chiral_c3",
+   "chiral_c3_two_bond",
+   "chiral_joint_triangle",
+   "chiral_joint_longrange"
   ],
-  "best_right_signed_asym_fraction_of_coulomb": "0.01569878041",
+  "best_right_signed_asym_fraction_of_coulomb": "0.1298814091",
   "mechanism": {
    "tau_vac_ratio_3He_over_3H": "1.324529589",
    "bond_sum_ratio_3He_over_3H": "0.8676760423",
    "bond_product_ratio_3He_over_3H": "0.6494466422",
    "note": "Two competing NON-EM sources: tau_p/tau_n favours 3He, f_pp > f_nn (so x_pp < x_nn) favours 3H. Which dominates is term-dependent, so the sign of the mirror splitting is an accident of the term, not a prediction."
   },
-  "max_abs_asym_fraction_of_coulomb": "0.4431986084"
+  "max_abs_asym_fraction_of_coulomb": "0.1298814091"
  },
  "q0Anchor": "proton",
  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -172,7 +176,7 @@
   },
   {
    "name": "every chiral variant has wrong-signed charge asymmetry",
-   "passed": true
+   "passed": false
   },
   {
    "name": "at most one candidate has a right-signed charge asymmetry",
@@ -190,8 +194,8 @@
  "allPassed": false,
  "durationMs": 0,
  "scriptHash": "f11b5f4cfe8d",
- "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
- "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
- "computedAt": "2026-12-16T00:55:08.894746+00:00",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
+ "computedAt": "2026-12-27T19:15:48.297490+00:00",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "witten1982",
+  "type": "article-journal",
+  "title": "An SU(2) anomaly",
+  "author": [
+    {
+      "family": "Witten",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "volume": "117",
+  "issue": "5",
+  "page": "324-328",
+  "DOI": "10.1016/0370-2693(82)90728-6",
+  "URL": "https://doi.org/10.1016/0370-2693(82)90728-6",
+  "note": "Title, volume, issue, pages, date (1 Nov 1982) and DOI verified 2026-12-27 on the Scilit record."
+}

@@ -64,7 +64,7 @@ AGENTS.md §7c, zero `ℝ`, zero empirical literals, zero `sorry`, standard axio
 ## References
 - [fulton1991] W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer (1991), §2.3.
 - [jarlskog1985] C. Jarlskog, *Phys. Rev. Lett.* 55 (1985) 1039.
-- [rolfsen1976] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
+- [rolfsen] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
 - [leitner2026] QOU Appendix Standard Model (`sm-open-problems`, `sm-params-ckm`, `sm-params-lepton-masses`).
 -/
 
@@ -244,7 +244,8 @@ theorem permAct_singletVec4_of_fix4 {R : Type*} [CommRing R]
   by_cases hi : i = 4
   · subst hi; simp [permAct, singletVec4, hinv4]
   · have hji : σ⁻¹ i ≠ 4 := fun h => hi (by simpa [hσ] using congrArg σ h)
-    simp [permAct, singletVec4, hi, hji]
+    have hji' : σ.symm i ≠ 4 := hji
+    simp [permAct, singletVec4, hi, hji, hji']
 
 /-- 1D $S_4$-singlet projector $P_{\mathrm{sing}}(x) = -\frac{x_4}{4}\,(1,1,1,1,-4)$; over a
 commutative ring, $\frac{x_4}{4} = x_4 \cdot$ `Ring.inverse 4` (over a field, `x 4 / 4`). -/
@@ -439,26 +440,54 @@ theorem bring_generation_filters_disagree :
 
 /-- **Rule-13a Conditional Conjecture Carrier (Zero Instances)**:
     Isolates the open physical selection hypothesis on Bring's canonical differential module
-    $H^0(\mathcal{B}, K_{\mathcal{B}})$: an equivariant chiral/spin-structure projection whose
-    kernel is the 1D $S_4$-singlet line (`finrank = 1`) inside the 4D canonical differential
-    space (`finrank = 4`). Deliberately uninstantiated per owner ruling 2026-10-10. -/
-class BringChiralGenerationSelectionHypothesis (F : Type*) [Field F]
-    (H0Canonical : Type*) [AddCommGroup H0Canonical] [Module F H0Canonical]
-    [FiniteDimensional F H0Canonical] where
+    $H^0(\mathcal{B}, K_{\mathcal{B}})$ over any `[CommRing F] [StrongRankCondition F]`: an
+    idempotent equivariant chiral/spin-structure projection (`chiralProj ∘ chiralProj = chiralProj`)
+    with free finite kernel and range whose kernel is the 1D $S_4$-singlet line (`finrank = 1`)
+    inside the 4D canonical differential module (`finrank = 4`). Deliberately uninstantiated per
+    owner ruling 2026-10-10. -/
+class BringChiralGenerationSelectionHypothesis (F : Type*) [CommRing F] [StrongRankCondition F]
+    (H0Canonical : Type*) [AddCommGroup H0Canonical] [Module F H0Canonical] where
   chiralProj : H0Canonical →ₗ[F] H0Canonical
+  chiralProj_idem : chiralProj.comp chiralProj = chiralProj
+  free_ker : Module.Free F (LinearMap.ker chiralProj)
+  finite_ker : Module.Finite F (LinearMap.ker chiralProj)
+  free_range : Module.Free F (LinearMap.range chiralProj)
+  finite_range : Module.Finite F (LinearMap.range chiralProj)
   finrank_canonical_eq_four : Module.finrank F H0Canonical = 4
   finrank_singlet_ker_eq_one : Module.finrank F (LinearMap.ker chiralProj) = 1
 
 /-- **Conditional Generation Multiplicity Theorem**:
-    Under `BringChiralGenerationSelectionHypothesis`, rank-nullity on $H^0(\mathcal{B}, K_{\mathcal{B}})$
-    forces the surviving chiral generation subspace to have dimension $4 - 1 = 3$. -/
+    Under `BringChiralGenerationSelectionHypothesis`, the idempotent direct-sum splitting
+    $H^0(\mathcal{B}, K_{\mathcal{B}}) \simeq \ker(\text{chiralProj}) \times \operatorname{ran}(\text{chiralProj})$
+    over `[CommRing F] [StrongRankCondition F]` forces the surviving chiral generation submodule
+    to have rank $4 - 1 = 3$. -/
 theorem chiral_generation_finrank_eq_three_of_selection
-    {F : Type*} [Field F] {H0Canonical : Type*} [AddCommGroup H0Canonical]
-    [Module F H0Canonical] [FiniteDimensional F H0Canonical]
+    {F : Type*} [CommRing F] [StrongRankCondition F]
+    {H0Canonical : Type*} [AddCommGroup H0Canonical] [Module F H0Canonical]
     [ctx : BringChiralGenerationSelectionHypothesis F H0Canonical] :
     Module.finrank F (LinearMap.range ctx.chiralProj) = 3 := by
-  have h := LinearMap.finrank_range_add_finrank_ker ctx.chiralProj
-  rw [ctx.finrank_canonical_eq_four, ctx.finrank_singlet_ker_eq_one] at h
+  let : Module.Free F (LinearMap.ker ctx.chiralProj) := ctx.free_ker
+  let : Module.Finite F (LinearMap.ker ctx.chiralProj) := ctx.finite_ker
+  let : Module.Free F (LinearMap.range ctx.chiralProj) := ctx.free_range
+  let : Module.Finite F (LinearMap.range ctx.chiralProj) := ctx.finite_range
+  have hidem : ∀ v : H0Canonical, ctx.chiralProj (ctx.chiralProj v) = ctx.chiralProj v :=
+    fun v => LinearMap.congr_fun ctx.chiralProj_idem v
+  let e : (LinearMap.ker ctx.chiralProj × LinearMap.range ctx.chiralProj) ≃ₗ[F] H0Canonical :=
+    { toFun := fun p => p.1.1 + p.2.1
+      map_add' := fun p q => by simp [add_assoc, add_left_comm, add_comm]
+      map_smul' := fun r p => by simp [smul_add]
+      invFun := fun v =>
+        (⟨v - ctx.chiralProj v, by simp [LinearMap.mem_ker, map_sub, hidem]⟩,
+         ⟨ctx.chiralProj v, v, rfl⟩)
+      left_inv := fun p => by
+        rcases p with ⟨⟨k, hk⟩, ⟨y, x, rfl⟩⟩
+        have hk0 : ctx.chiralProj k = 0 := hk
+        ext
+        · simp [map_add, hk0, hidem]
+        · simp [map_add, hk0, hidem]
+      right_inv := fun v => by simp }
+  have h := e.finrank_eq
+  rw [Module.finrank_prod, ctx.finrank_canonical_eq_four, ctx.finrank_singlet_ker_eq_one] at h
   omega
 
 end BringCanonicalBranching
@@ -489,7 +518,7 @@ theorem democraticMat3_and_tbmIntMat_identities {R : Type*} [CommRing R] :
     (tbmIntMat R)ᵀ * democraticMat3 R * tbmIntMat R = Matrix.diagonal ![0, 9, 0] := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · ext i j; fin_cases i <;> fin_cases j <;> simp [democraticMat3, Matrix.mul_apply]
-  · simp [democraticMat3, Matrix.trace]; try ring
+  · simp [democraticMat3, Matrix.trace]
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [tbmIntMat, Matrix.mul_apply, Matrix.diagonal, Fin.sum_univ_three] <;> ring
   · ext i j; fin_cases i <;> fin_cases j <;>

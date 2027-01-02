@@ -36,7 +36,7 @@ Chern–Simons block is forced.
 
 No measured value, no real number and no transcendental constant appears.
 
--- Ref: [rolfsen1976] D. Rolfsen, Knots and Links, Publish or Perish 1976, §7.D (genus of T(p,q))
+-- Ref: [rolfsen] D. Rolfsen, Knots and Links, Publish or Perish 1976, §7.D (genus of T(p,q))
 -- Ref: [leitner2026] prop:em-coupling-chern-simons
 -/
 

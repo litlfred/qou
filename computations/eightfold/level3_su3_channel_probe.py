@@ -34,7 +34,11 @@ from __future__ import annotations
 import itertools
 import sys
 from functools import lru_cache
-from math import factorial
+def factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 from pathlib import Path
 
 import sympy as sp

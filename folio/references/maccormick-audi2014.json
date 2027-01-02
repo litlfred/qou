@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "maccormick-audi2014",
+  "type": "article-journal",
+  "title": "Evaluated experimental isobaric analogue states from T = 1/2 to T = 3 and associated IMME coefficients",
+  "author": [
+    {
+      "family": "MacCormick",
+      "given": "M."
+    },
+    {
+      "family": "Audi",
+      "given": "G."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "volume": "925",
+  "page": "61-95",
+  "DOI": "10.1016/j.nuclphysa.2014.01.007",
+  "URL": "https://doi.org/10.1016/j.nuclphysa.2014.01.007",
+  "note": "verified 2026-12-27 on the arXiv API record 1312.1521 (title, authors, DOI). The Lean site gives a shorter title; the arXiv title is used here. Volume 925 and pages 61-95 are from the Lean site."
+}

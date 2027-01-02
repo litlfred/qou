@@ -11,8 +11,11 @@ set_option autoImplicit false
 
 Alexander's theorem (1924, *On the subdivision of 3-space by a polyhedron*): a triangulated sphere `S` in space divides it into
 two sides. One piecewise-linear homeomorphism of space carries the closed inside onto a simplex and the closed outside onto the
-closed outside of that simplex. So the inside is a ball with boundary `S`, and the outside is a ball once a point at infinity is
-added.
+closed outside of that simplex. So the inside is a ball with boundary `S`.
+
+This file does not say that the homeomorphism is the identity far away. `CompactMove.lean` proves that one can choose it so
+(`Triangles.TriSphere.exists_compact`). Then it extends to space with a point at infinity, and there the outside of `S` is a
+piecewise-linear ball too. `SphereTriangulation.lean` proves that each piecewise-linear 2-sphere is a triangulated sphere.
 
 * `mem_outside_iff` — the closed outside of a simplex.
 * `Triangles.TriSphere.exists_sides` — the two sides of a triangulated sphere.

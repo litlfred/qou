@@ -92,7 +92,7 @@ def main() -> int:
     # catch (bean `qou-1v29`). The true value is 1.1099785827513808075916690956...
     q = Q_MP  # substrate q at the module's 50 dps floor
     pi_sq_720 = mp_pi ** 2 / 720
-    target_str = f"π²/720 ≈ {float(pi_sq_720):.8e}"
+    target_str = f"π²/720 ≈ {__import__('re').sub(r'e([+-])(\d)$', r'e\g<1>0\2', format(__import__('decimal').Decimal(mp.nstr(pi_sq_720, 15)), '.8e'))}"
 
     # ─── Family 1: ζ_q(s) for s ≥ 1 (always converges) ───
     zeta_q_values = {}
@@ -341,7 +341,7 @@ def main() -> int:
         )
         .add_assertion(
             name="zero_nontrivial_substrate_q_rationals_within_one_percent",
-            computed=float(n_nontrivial_matches),
+            computed=n_nontrivial_matches + 0.0,
             expected=0.0,
             tolerance=0.5,
             unit=(
@@ -364,27 +364,27 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
+    print(f"Substrate q = {mp.nstr(q, 11)}")
     print(f"Target {target_str}")
     print()
     print("─── ζ_q(s) for s = 1..4 ───")
     for s in sorted(zeta_q_values):
-        print(f"  ζ_q({s}) = {float(zeta_q_values[s]):.10f}")
+        print(f"  ζ_q({s}) = {mp.nstr(zeta_q_values[s], 11)}")
     print()
     print("─── Damped cubic Σ [n]_q³ · q⁻ᵏⁿ ───")
     print(f"  {'k':<4} {'value':<22} {'ratio to π²/720':<18}")
     for k in sorted(damped_cubic):
-        val = float(damped_cubic[k])
-        print(f"  {k:<4} {val:<22.10e} {val/float(pi_sq_720):<18.5f}")
+        val = damped_cubic[k]
+        print(f"  {k:<4} {mp.nstr(val, 11):<22} {mp.nstr(val / pi_sq_720, 6):<18}")
     print()
     print("─── Best match ───")
     print(f"  family: {best_match[0]}")
     print(f"  form:   {best_match[1]}")
-    print(f"  value:  {float(best_match[2]):.10e}")
-    print(f"  residue: {float(best_residue):.4e}")
-    print(f"  rel residue: {float(best_residue/pi_sq_720):.4e}")
+    print(f"  value:  {mp.nstr(best_match[2], 11)}")
+    print(f"  residue: {mp.nstr(best_residue, 5)}")
+    print(f"  rel residue: {mp.nstr(best_residue/pi_sq_720, 5)}")
     print()
-    if float(best_residue / pi_sq_720) > 1e-2:
+    if best_residue / pi_sq_720 > mp.mpf("1e-2"):
         print("→ NULL RESULT: no candidate matches π²/720 within 1%.")
         print("  Sub-problem (3) of the conjecture remains open.")
     else:

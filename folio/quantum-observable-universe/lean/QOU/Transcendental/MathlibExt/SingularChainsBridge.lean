@@ -33,12 +33,18 @@ universe u
 /-- The simplicial set of `singular X` is Mathlib's singular simplicial set of `X`. -/
 def toSSetIso (X : Type u) [TopologicalSpace X] :
     toSSet (singular X) ≅ TopCat.toSSet.obj (TopCat.of X) :=
-  NatIso.ofComponents (fun n => Equiv.toIso (TopCat.toSSetObjEquiv (TopCat.of X) n).symm)
+  NatIso.ofComponents (fun n => Equiv.toIso (TopCat.toSSetCoordEquiv (TopCat.of X) n).symm)
     (fun {a b} f => by
-      refine funext fun (σ : C(Δ a.unop.len, X)) => ?_
-      apply (TopCat.toSSetObjEquiv (TopCat.of X) b).injective
-      refine Eq.trans ?_ (toSSetObjEquiv_map (TopCat.of X) f.unop _).symm
+      refine ConcreteCategory.hom_ext _ _ fun (σ : C(Δ a.unop.len, X)) => ?_
+      apply (TopCat.toSSetCoordEquiv (TopCat.of X) b).injective
       ext t
+      refine Eq.trans ?_ (TopCat.toSSetCoordEquiv_map (X := TopCat.of X) f _ t).symm
+      change (TopCat.toSSetCoordEquiv (TopCat.of X) b)
+        ((TopCat.toSSetCoordEquiv (TopCat.of X) b).symm _) t =
+        (TopCat.toSSetCoordEquiv (TopCat.of X) a)
+          ((TopCat.toSSetCoordEquiv (TopCat.of X) a).symm σ) _
+      refine (DFunLike.congr_fun (Equiv.apply_symm_apply _ _) t).trans
+        (Eq.trans ?_ (DFunLike.congr_fun (Equiv.apply_symm_apply _ σ) _).symm)
       show σ (lin (vtx f.unop) t) = σ (toTopMap f.unop t)
       exact congrArg σ (toTopMap_eq_lin (m := (unop b).len) (p := (unop a).len) f.unop t).symm)
 
@@ -52,7 +58,7 @@ abbrev mathlibChains (X : Type u) [TopologicalSpace X] : ChainComplex (ModuleCat
 def chainsIso (X : Type u) [TopologicalSpace X] :
     fullCpx k (singular X) ≅ mathlibChains k X :=
   fullCpxIsoSigma (singular X) k ≪≫
-    ((SSet.singularChainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)).mapIso
+    ((SSet.chainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)).mapIso
       (toSSetIso X)
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]

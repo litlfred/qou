@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "seiberg-witten1994",
+  "title": "Electric-magnetic duality, monopole condensation, and confinement in N=2 supersymmetric Yang-Mills theory",
+  "author": [
+    {
+      "family": "Seiberg",
+      "given": "N."
+    },
+    {
+      "family": "Witten",
+      "given": "E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "volume": "426",
+  "issue": "1",
+  "page": "19-52",
+  "DOI": "10.1016/0550-3213(94)90124-4",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/0550-3213(94)90124-4",
+  "container-title": "Nuclear Physics B",
+  "note": "verified 2026-12-27 on the arXiv API record hep-th/9407087 (authors, journal_ref with pages 19-52, DOI) and the INSPIRE record 374836 (full title). Erratum: Nucl. Phys. B 430 (1994) 485-486."
+}

@@ -22,6 +22,7 @@ import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
 from qou_substrate.precision import COMPUTE_DPS, set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 set_compute_dps()   # shared working precision (70 dps by default)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,7 +204,7 @@ def main():
     out = ser(res)
     out["sample_rows"] = [ser({k: r[k] for k in ("name", "A", "q_exp", "qb", "d", "xa")})
                           for r in rows[:: max(1, len(rows) // 25)]]
-    json.dump(out, open(os.path.join(HERE, "result.json"), "w"), indent=1)
+    atomic_write_json(os.path.join(HERE, "result.json"), out, indent=1, ensure_ascii=True)
     print(json.dumps({k: out[k] for k in out if k not in ("sample_rows", "reproduction")}, indent=1))
     print(f"wall {time.time() - t0:.0f}s")
 

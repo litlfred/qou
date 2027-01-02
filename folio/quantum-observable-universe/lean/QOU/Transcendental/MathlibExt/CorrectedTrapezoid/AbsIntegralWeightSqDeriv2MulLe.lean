@@ -28,7 +28,7 @@ theorem abs_integral_weight_sq_deriv2_mul_le {g₂ : ℝ → ℝ} {a b D : ℝ} 
       12 * (x - a) ^ 2 - 12 * (b - a) * (x - a) + 2 * (b - a) ^ 2)
       (Set.uIcc a b) := by fun_prop
   have hWint := hWc.intervalIntegrable (μ := volume)
-  have hWg2 := (hWc.mul hc2).intervalIntegrable (μ := volume)
+  have hWg2 := (hWc.fun_mul hc2).intervalIntegrable (μ := volume)
   -- replace `g₂` by `g₂ − g₂ a`, free because `∫ w″ = 0`
   have hshift : (∫ x in a..b,
         (12 * (x - a) ^ 2 - 12 * (b - a) * (x - a) + 2 * (b - a) ^ 2) * g₂ x)

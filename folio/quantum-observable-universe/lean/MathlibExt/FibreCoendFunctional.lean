@@ -49,7 +49,6 @@ theorem FibreFunctor.ext_rTensor {X : C} {M : Type*} [AddCommGroup M] [Module R 
   have key : ∀ a : F.obj X ⊗[R] M,
       a = ∑ i, F.e X i ⊗ₜ[R] TensorProduct.lid R M ((F.e' X i).rTensor M a) := fun a => by
     induction a with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib, ← ha, ← hb]
     | tmul x m =>
       conv_lhs => rw [← F.sum_e X x]
@@ -112,7 +111,7 @@ noncomputable def ofNatEnd (η : NatEnd F) : Dual R (Coend F) :=
 
 @[simp] theorem ofNatEnd_coeff (η : NatEnd F) (X : C) (ψ : Dual R (F.obj X)) (x : F.obj X) :
     ofNatEnd η (coeff X ψ x) = ψ (η.1 X x) := by
-  rw [ofNatEnd, lift_coeff]; rfl
+  rw [ofNatEnd]; erw [lift_coeff]; rfl
 
 theorem act_ofNatEnd (η : NatEnd F) (X : C) (x : F.obj X) : act (ofNatEnd η) X x = η.1 X x :=
   F.ext_dual fun ψ => by rw [dual_act, ofNatEnd_coeff]

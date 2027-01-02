@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lep-ewg2006",
+  "type": "article-journal",
+  "title": "Precision electroweak measurements on the Z resonance",
+  "author": [
+    {
+      "literal": "ALEPH, DELPHI, L3, OPAL and SLD Collaborations; LEP Electroweak Working Group; SLD Electroweak and Heavy Flavour Groups"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "427",
+  "page": "257-454",
+  "DOI": "10.1016/j.physrep.2005.12.006",
+  "URL": "https://doi.org/10.1016/j.physrep.2005.12.006",
+  "note": "verified 2026-12-27 on the arXiv API record hep-ex/0509008 (title, journal reference Phys. Rept. 427:257-454, 2006, DOI). The collaboration names are the standard author line; the individual authors are not transcribed."
+}

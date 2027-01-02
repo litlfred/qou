@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sga7-ix",
+  "type": "chapter",
+  "title": "Modèles de Néron et monodromie",
+  "author": [
+    {
+      "family": "Grothendieck",
+      "given": "Alexander"
+    }
+  ],
+  "container-title": "Groupes de monodromie en géométrie algébrique. I (SGA 7 I)",
+  "container-author": [
+    {
+      "family": "Grothendieck",
+      "given": "Alexander"
+    },
+    {
+      "family": "Raynaud",
+      "given": "Michel"
+    },
+    {
+      "family": "Rim",
+      "given": "Dock Sang"
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "288",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "section": "Exposé IX",
+  "URL": "https://stacks.math.columbia.edu/bibliography/SGA7-I",
+  "note": "verified 2026-12-27 on the Stacks project bibliography entry SGA7-I (volume title, authors, LNM 288, Springer-Verlag, 1972, viii+523 pp.). The Exposé IX title and author are from the Lean site; pages were not checked."
+}

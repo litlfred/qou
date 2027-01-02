@@ -67,15 +67,6 @@ private lemma sq_lt_sq_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrict
   have hid : b ^ 2 - a ^ 2 = (b - a) * (b + a) := by ring
   linarith only [h, hid]
 
-/-- Helper: strict order from squares on positive elements. -/
-private lemma lt_of_sq_lt_sq_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  by_contra hnot
-  have hle : b ≤ a := le_of_not_gt hnot
-  rcases lt_or_eq_of_le hle with hlt | heq
-  · exact not_lt_of_gt (sq_lt_sq_of_pos hb hlt) hsq
-  · rw [heq] at hsq; exact lt_irrefl _ hsq
-
 /-- Theorem 1 (ABJ / WZW Color-Squared Quantization & Prefactor Cancellation):
 Over any `[CommRing R]` with strict linear order:
 1. Exact `9 : 1` lock `Gamma_3 = 9 * Gamma_1` and canonical `N_c = 3` formula
@@ -242,7 +233,7 @@ theorem fks_decay_constant_relation_and_su3_suppression
   have hfK : 0 < f_K := lt_trans hfpi hfK_gt
   have h1 : f_pi ^ 2 < f_K ^ 2 := sq_lt_sq_of_pos hfpi hfK_gt
   have h2 : f_K ^ 2 < f_s ^ 2 := by linarith only [hfks, h1]
-  exact ⟨h1, h2, ⟨hfK_gt, lt_of_sq_lt_sq_of_pos hfK hfs h2⟩⟩
+  exact ⟨h1, h2, ⟨hfK_gt, lt_of_pow_lt_pow_left₀ 2 hfs.le h2⟩⟩
 
 /-- Theorem 6 (ABJ Positivity & Exact `pi0` vs `pi+-` Lifetime-Width Lock):
 Over any `[CommRing R]` with strict linear order, given `0 < hbar`, `0 < alpha`, `0 < pi_val`,

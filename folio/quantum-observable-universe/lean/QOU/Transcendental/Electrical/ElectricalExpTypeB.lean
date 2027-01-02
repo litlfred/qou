@@ -25,23 +25,24 @@ Ref: [lam-pylyavskyy2015] Proposition 5.7. Cited result: arxiv-1103.3475v3#propo
 theorem proposition_5_7_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
     [CompleteSpace A] {τ : 𝕜} {e f : A} (h : SquareZeroPair τ (e - 1) f) {a b c d : 𝕜}
     (h₁ : piOne τ a b c d ≠ 0) (h₂ : piTwo τ a b c d ≠ 0) :
-    NormedSpace.exp 𝕜 (a • e) * NormedSpace.exp 𝕜 (b • f) * NormedSpace.exp 𝕜 (c • e)
-        * NormedSpace.exp 𝕜 (d • f)
-      = NormedSpace.exp 𝕜 ((b * c ^ 2 * d / piTwo τ a b c d) • f)
-        * NormedSpace.exp 𝕜 ((piTwo τ a b c d / piOne τ a b c d) • e)
-        * NormedSpace.exp 𝕜 ((piOne τ a b c d ^ 2 / piTwo τ a b c d) • f)
-        * NormedSpace.exp 𝕜 ((a * b * c / piOne τ a b c d) • e) := by
-  have hsq : ∀ z : A, z * z = 0 → ∀ t : 𝕜, NormedSpace.exp 𝕜 (t • z) = 1 + t • z := by
+    NormedSpace.exp (a • e) * NormedSpace.exp (b • f) * NormedSpace.exp (c • e)
+        * NormedSpace.exp (d • f)
+      = NormedSpace.exp ((b * c ^ 2 * d / piTwo τ a b c d) • f)
+        * NormedSpace.exp ((piTwo τ a b c d / piOne τ a b c d) • e)
+        * NormedSpace.exp ((piOne τ a b c d ^ 2 / piTwo τ a b c d) • f)
+        * NormedSpace.exp ((a * b * c / piOne τ a b c d) • e) := by
+  have hsq : ∀ z : A, z * z = 0 → ∀ t : 𝕜, NormedSpace.exp (t • z) = 1 + t • z := by
     intro z hz t
-    rw [NormedSpace.exp_eq_tsum]
+    rw [NormedSpace.exp_eq_tsum (𝕂 := 𝕜)]
     change ∑' n : ℕ, ((n.factorial : 𝕜)⁻¹) • (t • z) ^ n = _
     rw [tsum_eq_sum (s := Finset.range 2)]
     · simp [Finset.sum_range_succ]
     · intro n hn
       have : 2 ≤ n := not_lt.mp (Finset.mem_range.not.mp hn)
       rw [pow_eq_zero_of_le this (by rw [pow_two, smul_mul_smul_comm, hz, smul_zero]), smul_zero]
-  have he : ∀ t : 𝕜, NormedSpace.exp 𝕜 (t • e)
-      = NormedSpace.exp 𝕜 t • (1 + t • (e - 1)) := by
+  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ 𝕜 A
+  have he : ∀ t : 𝕜, NormedSpace.exp (t • e)
+      = NormedSpace.exp t • (1 + t • (e - 1)) := by
     intro t
     have h3 : t • e = algebraMap 𝕜 A t + t • (e - 1) := by
       rw [Algebra.algebraMap_eq_smul_one, ← smul_add]; congr 1; abel
@@ -49,7 +50,7 @@ theorem proposition_5_7_analytic {𝕜 A : Type*} [RCLike 𝕜] [NormedRing A] [
       ← NormedSpace.algebraMap_exp_comm]
     exact (Algebra.smul_def _ _).symm
   simp only [he, hsq f h.f_sq, div_eq_mul_inv]
-  exact typeB_move h (NormedSpace.exp 𝕜) (fun x y => NormedSpace.exp_add)
+  exact typeB_move h (NormedSpace.exp : 𝕜 → 𝕜) (fun x y => NormedSpace.exp_add)
     (mul_inv_cancel₀ h₁) (mul_inv_cancel₀ h₂)
 
 end QOU.Transcendental.Electrical

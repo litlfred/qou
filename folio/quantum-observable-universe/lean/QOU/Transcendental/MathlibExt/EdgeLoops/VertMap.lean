@@ -22,6 +22,6 @@ variable (φ : C(toTop.obj K, Z))
 
 theorem vert_map (θ : ⦋m⦌ ⟶ ⦋n⦌) (x : K _⦋n⦌) (i : Fin (m + 1)) :
     vert (K.map θ.op x) i = vert x (θ.toOrderHom i) :=
-  (FunctorToTypes.map_comp_apply K θ.op (SimplexCategory.const ⦋0⦌ ⦋m⦌ i).op x).symm
+  (Functor.map_comp_apply K θ.op (SimplexCategory.const ⦋0⦌ ⦋m⦌ i).op x).symm
 
 end SSet

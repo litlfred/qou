@@ -1,0 +1,57 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "arxiv-gr-qc-9710007v1",
+  "kinds": {
+    "contents": {
+      "state": "found",
+      "count": 2,
+      "note": "contents from inferred",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "sections": {
+      "state": "found",
+      "count": 3,
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "figures": {
+      "state": "none",
+      "count": 0,
+      "note": "1 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-27"
+    },
+    "tables": {
+      "state": "none",
+      "count": 0,
+      "note": "backend pdfplumber 0.11.11; 8 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-27"
+    },
+    "references": {
+      "state": "found",
+      "count": 20,
+      "tool": "references-extract",
+      "version": "5ba2d9d9e337",
+      "at": "2026-12-27"
+    },
+    "glossary": {
+      "state": "none",
+      "count": 0,
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "tool": "glossary-from-source",
+      "version": "2c92a3ea4670",
+      "at": "2026-12-27"
+    },
+    "footnotes": {
+      "state": "partial",
+      "note": "no footnote linked to a mark; 28 mark(s) with no note found, kept for a reader to judge",
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-27"
+    }
+  }
+}

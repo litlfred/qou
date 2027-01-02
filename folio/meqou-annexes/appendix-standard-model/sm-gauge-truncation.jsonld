@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-sm-gauge-truncation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-gauge-truncation",
+  "kind": "remark",
+  "title": "Reading: $\\mathrm{SU}(3) \\times \\mathrm{SU}(2) \\times \\mathrm{U}(1)$ in the archimedean gauge image",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-quantum-weyl-colour-swap-is-lusztig",
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/thm-su2-emergence",
+    "papers/meqou-foundations/blocks/def-writhe-character",
+    "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "cites": [
+    "references/tong2017",
+    "references/bilson-thompson2005",
+    "references/baez-huerta2010"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "gauge-theory",
+    "electroweak",
+    "color",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelTruncation",
+  "text": "sm-gauge-truncation.md",
+  "leanSource": "sm-gauge-truncation.lean",
+  "provenance": "authored"
+}

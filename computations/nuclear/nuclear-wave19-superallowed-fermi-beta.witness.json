@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:36:47.718844+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-27T14:11:34.836051+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "universal_master_constant_K_within_2sigma_HT2020",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "nuclear-wave19-superallowed-fermi-beta",
   "scriptFile": "nuclear_wave19_superallowed_fermi_beta_probe.py",
   "scriptHash": "cded212e527d",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -73,11 +73,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -102,7 +99,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.SuperallowedFermiBetaCVCAndVudBridge",
-      "elapsed_seconds": "5599537/500000000"
+      "elapsed_seconds": "3631579/500000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -112,7 +109,7 @@
       "v_weak_custodial_sigma_minus_1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
       "V_ud_Bring_Stage3A": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
       "V_ud_Bring_Stage3B": "0.974195936430739859021897987484643501562907161059485117938650639013344130982806482673",
-      "delta_rv_QOU_first_principles_3L_GLS": "0.02473687783316134234865104470607575500608638465154417078709668395511324949980578808704",
+      "delta_rv_QOU_first_principles_3L_GLS": "0.02473687783317028138614385026498480685103318966185587227645872226752282617637964751858",
       "hbar_omega0_QOU_exact_MeV_A13": "43.19686436137828558601925740876587495465721820842439719200181330980401308808396204681",
       "damgaard_prefactor_QOU_pct": "0.00246925291679"
     },
@@ -447,12 +444,12 @@
     "pillar3_nuclear_vud_and_ckm_closure": {
       "qou_first_principles_3L_GLS": {
         "delta_rv_QOU": "0.02473687783",
-        "Ft_QOU_stage3A_s": "3069.113452869209961505300709009213988825026266317700909327553967243126822946509509611",
+        "Ft_QOU_stage3A_s": "3069.113452869183188856810802444226206454498526168542411553796950194766833758936506729",
         "Ft_QOU_stage3A_short_s": "3069.11345",
         "Ft_QOU_stage3B_short_s": "3068.71531",
         "Ft_stage0_legacy_short_s": "3038.30160",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.69003",
-        "Vud_nuclear_HT2020": "0.9736369436803892708758322989929969643003842051841664911884842515739857322071548002042",
+        "Vud_nuclear_HT2020": "0.9736369436803850242358741747551032585238562288982309016666612976800786339245185568633",
         "Vud_nuclear_HT2020_short": "0.97363694",
         "Vud_nuclear_13trans_short": "0.97360362",
         "sigma_Vud_nuclear": "0.000311220",
@@ -462,12 +459,12 @@
       },
       "qou_first_principles_2L_GLS": {
         "delta_rv_QOU": "0.02474802672",
-        "Ft_QOU_stage3A_s": "3069.080062027880762709279689345291364901275127208657309452295663660368750268292094037",
+        "Ft_QOU_stage3A_s": "3069.080062027854196532339312236458914253458224011766232912695943839466464176901848501",
         "Ft_QOU_stage3A_short_s": "3069.08006",
         "Ft_QOU_stage3B_short_s": "3068.68193",
         "Ft_stage0_legacy_short_s": "3038.26855",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.70807",
-        "Vud_nuclear_HT2020": "0.9736316472575583500221029773417424733856436869449890937584525360486432646429408827990",
+        "Vud_nuclear_HT2020": "0.9736316472575541361094495054480938038255966212098265335682815868662066875652151173874",
         "Vud_nuclear_HT2020_short": "0.97363165",
         "Vud_nuclear_13trans_short": "0.97359832",
         "sigma_Vud_nuclear": "0.000311218",
@@ -476,13 +473,13 @@
         "first_row_unitarity_QOU_Stage3A": "1.00000000000"
       },
       "qou_weinberg_ln3": {
-        "delta_rv_QOU": "0.02452232119",
-        "Ft_QOU_stage3A_s": "3069.756190139359504981022365857697680575924731015545144696202441864844047985625865873",
+        "delta_rv_QOU": "0.02452232118",
+        "Ft_QOU_stage3A_s": "3069.756190169322309369742258139908526666196515840338948326462798870296894686139019528",
         "Ft_QOU_stage3A_short_s": "3069.75619",
         "Ft_QOU_stage3B_short_s": "3069.35797",
         "Ft_stage0_legacy_short_s": "3038.93789",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.34260",
-        "Vud_nuclear_HT2020": "0.9737388884277533083982078628885515165864798517523537421527808759222750596617507958590",
+        "Vud_nuclear_HT2020": "0.9737388884325054688357855789353384905190881678608642710810700860590350378039085714673",
         "Vud_nuclear_HT2020_short": "0.97373889",
         "Vud_nuclear_13trans_short": "0.97370556",
         "sigma_Vud_nuclear": "0.000311260",
@@ -491,13 +488,13 @@
         "first_row_unitarity_QOU_Stage3A": "1.00000000000"
       },
       "qou_sector5_sharp": {
-        "delta_rv_QOU": "0.02397644120",
-        "Ft_QOU_stage3A_s": "3071.392671615839504748799684755710015384800809468830871005968357934440392767494420612",
+        "delta_rv_QOU": "0.02397644119",
+        "Ft_QOU_stage3A_s": "3071.392671645834263886485149153350154658283834545465650077147887822214024564036323558",
         "Ft_QOU_stage3A_short_s": "3071.39267",
         "Ft_QOU_stage3B_short_s": "3070.99424",
         "Ft_stage0_legacy_short_s": "3040.55794",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-0.458015",
-        "Vud_nuclear_HT2020": "0.9739984030663753294842375054528441771691411196198599667856772657719120679510617306863",
+        "Vud_nuclear_HT2020": "0.9739984030711312904804303408656015842890755579669876086824222987761805617133064184223",
         "Vud_nuclear_HT2020_short": "0.97399840",
         "Vud_nuclear_13trans_short": "0.97396507",
         "sigma_Vud_nuclear": "0.000311361",
@@ -507,18 +504,18 @@
       }
     },
     "pillar4_neutron_vs_superallowed_axial_bridge": {
-      "neutron_W0_Pathway_A1": "2.531057806616670801082694916225910102733593943778361618832426591554111214528111711252",
+      "neutron_W0_Pathway_A1": "2.531057807554090817539488972566383444905531826133606086456873900850751009761995701951",
       "neutron_Wbar_exact": "1.713243422",
       "neutron_sirlin_deltaR_closed_pct": "1.4471628",
-      "neutron_f_sym_A1": "1.691966883304577520503448158844565903595700818079084374188308077415270526239819572848",
-      "neutron_f_R_closed": "1.716452398429278255984429342255273280581302948106986272400086696125857530646255705110",
-      "neutron_f_R_short": "1.716452398",
-      "ft_R_neutron_bottle_878p4s": "1045.080037",
-      "ratio_ftR_n_over_Ft_HT2020": "0.3401687489",
-      "gA_extracted_bottle_HT2020": "1.275334578159788773571706604937304342477614016565272303003861394097402424009243055136",
+      "neutron_f_sym_A1": "1.691966887370237998360482979926579589680881898589105131558130272502679686856258581166",
+      "neutron_f_R_closed": "1.716452402556124081645535832048969576817722725522131836475385639907001968392503448518",
+      "neutron_f_R_short": "1.716452403",
+      "ft_R_neutron_bottle_878p4s": "1045.080040",
+      "ratio_ftR_n_over_Ft_HT2020": "0.3401687497",
+      "gA_extracted_bottle_HT2020": "1.275334576312449439084773881964498167789765692918645155422019931426095021879198992381",
       "gA_extracted_bottle_HT2020_short": "1.2753346",
-      "pull_gA_bottle_vs_PDG2024_sigma": "-0.0503245",
-      "rel_err_gA_bottle_vs_PDG2024_pct": "-0.00512952",
+      "pull_gA_bottle_vs_PDG2024_sigma": "-0.0503259",
+      "rel_err_gA_bottle_vs_PDG2024_pct": "-0.00512966",
       "gA_extracted_QOU_A1_and_Ft_short": "1.2746741",
       "pull_gA_QOU_vs_PDG2024_sigma": "-0.558367",
       "gA_cloudy_bag_18924_ref": "1.26562077928",
@@ -536,7 +533,7 @@
     },
     "precision_and_t2_certification": {
       "max_flint_arb_radius": "3.87436e-99",
-      "max_flint_vs_95dps_mpmath_diff": "1.1505688e-92",
+      "max_flint_vs_95dps_mpmath_diff": "1.5340917e-92",
       "max_stage_t2_cleared_identity_resid": "0"
     }
   },

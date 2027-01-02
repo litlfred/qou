@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:49:03.475964+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-30T20:04:44.013253+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "general_form_reduces_at_omega",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "qbeta-cusp-shape-drift-robustness",
   "scriptFile": "qbeta_cusp_shape_drift_robustness_probe.py",
-  "scriptHash": "d3ed9ef336b2",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "054873becfbe",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -72,5 +73,8 @@
       "open_piece": "dω/du (deformed cusp shape from the A-polynomial) not computed",
       "verdict": "Purcell does not apply (honest applicability negative); the sign result tolerates ~19.5% modulus drift vs a ~10.4% plausible scale (~1.9× margin), and the meridian side is exactly immune — a bound, not a rigidity proof"
     }
-  }
+  },
+  "q0Anchor": "muon",
+  "q0AnchorReason": "evaluates figure-8 cusp-shape drift robustness at c = log(q_muon_at(50))",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/ex-archimedean-yekutieli",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:archimedean-yekutieli",
+  "kind": "example",
+  "title": "Bring's surface and $q$-flatness obstructions",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-mass-geometric-drag",
+    "papers/meqou-geometry-and-mass/blocks/rem-chirality-trefoil",
+    "papers/meqou-foundations/blocks/rem-kummer-tower",
+    "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-qu-to-qou",
+  "tags": [
+    "archimedean-universe",
+    "yekutieli",
+    "brings-surface",
+    "motivic-galois"
+  ],
+  "text": "archimedean-yekutieli.md",
+  "provenance": "authored"
+}

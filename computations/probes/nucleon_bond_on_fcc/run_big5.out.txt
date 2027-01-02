@@ -1,0 +1,5 @@
+A=4 B4 V=8 box (6, 6, 6)           E/K=  -3.5523 steps 20 [21s]
+A=4 B4 V=9 box (6, 6, 6)           E/K=  -5.8993 steps 20 [43s]
+A=5 B4 V=9 box (4, 5, 5)           E/K=  -5.3392 steps 50 [672s]
+A=5 B4 V=8 box (4, 4, 5)           E/K=  -2.9437 steps 35 [882s]
+A=5 B4 V=8 box (4, 5, 5)           E/K=  -2.0032 steps 45 [1578s]

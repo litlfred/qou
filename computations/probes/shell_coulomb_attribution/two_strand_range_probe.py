@@ -24,7 +24,11 @@ mp.dps = 30
 K_STRANDS = 2
 
 
+REGISTERED_INPUTS = "f6687a4fd098e674ec5f0c1e154e6a758e68f93d"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    P.pin_inputs(REGISTERED_INPUTS)
     rows = P.load_rows()
     heavy = [r for r in rows if r["A"] >= 16]
     acc = defaultdict(list)
@@ -58,9 +62,9 @@ def main():
     # values are diagnostic level-structure numbers, never exact or scored quantities.
     for k, v in P._fmt(out).items():  # float64-intentional (see comment above)
         w.add_data(k, v)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D12")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D12")
     w.save()
 
 

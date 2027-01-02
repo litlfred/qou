@@ -4,6 +4,13 @@ missing_volume_cell_probe.py — which single kind of cell could supply both the
 Preregistered in PREREGISTRATION.md (same directory). Exploration only; exact rational counts, q at q₀ only for [2].
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction as Fr
@@ -51,9 +58,9 @@ def main() -> int:
         ratio = (wa / ((wb_lo + wb_hi) / 2)) if wa is not None else None
         out[name] = {"w_bulk_MeV": [fmt(wb_lo), fmt(wb_hi)], "w_alpha_MeV": fmt(wa) if wa is not None else "absent",
                      "alpha_over_bulk": fmt(ratio) if ratio is not None else "absent"}
-        print(f"{name:<18}{float(wb_lo):>10.3f} – {float(wb_hi):<9.3f}"
-              f"{(f'{float(wa):.3f}' if wa is not None else 'absent'):>16}"
-              f"{(f'{float(ratio):.2f}' if ratio is not None else '—'):>12}")
+        print(f"{name:<18}{mp.nstr(wb_lo, 6):>10} – {mp.nstr(wb_hi, 6):<9}"
+              f"{(mp.nstr(wa, 6) if wa is not None else 'absent'):>16}"
+              f"{(mp.nstr(ratio, 4) if ratio is not None else '—'):>12}")
     ratios = {k: (mp.mpf(v["alpha_over_bulk"]) if v["alpha_over_bulk"] != "absent" else None) for k, v in out.items()}
     absent = [k for k, r in ratios.items() if r is None]
     wb.add_assertion("P1: hinge, octahedron and second neighbour are absent from the alpha particle",

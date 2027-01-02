@@ -40,6 +40,13 @@ EXPLORATORY — scope-limited (a). Uses the derived #2089 f_bond; no new fit; no
 production wiring.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -81,12 +88,13 @@ def f_bonds():
 def main() -> int:
     f = f_bonds()
     eps = {k: mp.log(1 / v) for k, v in f.items()}   # ε_bond = log(1/f_bond) (E_0=1)
-    print(f"  q₀={float(q):.5f}   (bond-extensivity B = E₀·Σ log(1/f_bond), #2089)\n")
+    print(f"  q₀={mp.nstr(q, 6)}   (bond-extensivity B = E₀·Σ log(1/f_bond), #2089)\n")
     print("### Derived per-bond energies ε = log(1/f_bond)  (fibre closed forms)")
     for k in ("pp", "pn", "nn"):
-        print(f"     f_{k} = {float(f[k]):.6f}   ε_{k} = {float(eps[k]):.4f}")
+        print(f"     f_{k} = {mp.nstr(f[k], 7)}   ε_{k} = {mp.nstr(eps[k], 5)}")
     spread_mp = eps["nn"] / eps["pp"]
-    spread = float(spread_mp)
+    from decimal import Decimal
+    spread = Decimal(mp.nstr(spread_mp, 15))
     print(f"     nucleon bond-energy spread  ε_nn/ε_pp = {spread:.2f}×\n")
 
     # ── coordination-number form = EQUAL-WEIGHT limit ─────────────────────────
@@ -106,11 +114,12 @@ def main() -> int:
     eps_avg = (eps["pp"] + eps["pn"] + eps["nn"]) / 3
     B_eqw = 3 * eps_avg                                   # equal-weight: 3 equal bonds
     mirror_split = eps["nn"] - eps["pp"]                  # = B_3H − B_3He
+    mirror_split_dec = Decimal(mp.nstr(mirror_split, 15))
     print(f"\n  • nucleon level: ε spread {spread:.2f}× ⇒ equal-weight FAILS. For A=3:")
-    print(f"      B(³H)=2ε_pn+ε_nn = {float(B_3H):.3f},  B(³He)=ε_pp+2ε_pn = {float(B_3He):.3f}")
-    print(f"      equal-weight (3·⟨ε⟩) = {float(B_eqw):.3f} for BOTH — it predicts NO")
+    print(f"      B(³H)=2ε_pn+ε_nn = {mp.nstr(B_3H, 5)},  B(³He)=ε_pp+2ε_pn = {mp.nstr(B_3He, 5)}")
+    print(f"      equal-weight (3·⟨ε⟩) = {mp.nstr(B_eqw, 5)} for BOTH — it predicts NO")
     print(f"      mirror split. The real split B(³H)−B(³He) = ε_nn−ε_pp = "
-          f"{float(mirror_split):.3f}")
+          f"{mirror_split_dec:.3f}")
     print(f"      is the isospin/CSB (mirror) asymmetry — i.e. the VOLUME carrier Vol_n(K).")
 
     print("\n### Verdict — bond-extensivity ⇒ w_n = M·Vol  (scope-limited (a))")
@@ -152,7 +161,7 @@ def main() -> int:
                 computed=str(int(spread_mp > mp.mpf("1.5"))), expected="1", tolerance=0,
                 source=(f"nucleon bond energies have a derived {spread:.2f}× spread ⇒ equal-weight "
                         "(coordination counting) fails there; it is exact only for identical α–α "
-                        f"bonds. The mirror split ε_nn−ε_pp={float(mirror_split):.3f} that equal-"
+                        f"bonds. The mirror split ε_nn−ε_pp={mirror_split_dec:.3f} that equal-"
                         "weight drops is the isospin carrier Vol, giving w_n=M·Vol."))
             out = wb.save()
             print(f"\nWitness: {out}")

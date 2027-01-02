@@ -207,7 +207,7 @@ theorem eq_of_eraseCorner_iff (P Λ : YoungDiagram) (hcard : P.cells.card = Λ.c
   have h2c := two_le_of_unique_corner Λ (hcard ▸ h3) hc hΛc2
   have hE' : ∀ i j : ℕ, ((i ≤ u.1 ∧ j ≤ u.2) ∧ (i, j) ≠ (u.1, u.2))
       ↔ ((i ≤ c.1 ∧ j ≤ c.2) ∧ (i, j) ≠ (c.1, c.2)) := fun i j => by
-    simpa [Prod.mk_le_mk] using hE (i, j)
+    simpa [Prod.mk_le_mk, Prod.le_def] using hE (i, j)
   have hE'' : ∀ i j : ℕ, ((i ≤ u.2 ∧ j ≤ u.1) ∧ (i, j) ≠ (u.2, u.1))
       ↔ ((i ≤ c.2 ∧ j ≤ c.1) ∧ (i, j) ≠ (c.2, c.1)) := fun i j => by
     have := hE' j i
@@ -790,7 +790,7 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
   have h₂ : Function.Surjective ρ₂ := by
     intro M
     have : LinearMap.toMatrix' M ∈ ρ.range := by
-      rw [seminormalRep_range_eq_top]; trivial
+      rw [show ρ.range = ⊤ from seminormalRepOf_range_eq_top ..]; trivial
     obtain ⟨z, hz⟩ := this
     refine ⟨z, ?_⟩
     change Matrix.toLin' (ρ z) = M

@@ -123,7 +123,7 @@ differ by a KNOWN, n-DEPENDENT factor, so figures computed under one are
 not comparable to figures computed under the other, and the corpus
 currently contains both.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Bean: qou-7o7h.  Registry: docs/coordination/trace-convention-registry.md row B.
 
 Usage:
@@ -314,14 +314,14 @@ def _main() -> int:
     wb.add_assertion(
         "selfnormalized_is_a_measure",
         computed=fmt(selfnorm_dev), expected=fmt(mp.mpf(0)),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="Sum_lambda dim_q^2/Sum_mu dim_q^2 = 1 for every n in the "
                "atom set — true by construction, checked numerically",
     )
     wb.add_assertion(
         "textbook_equals_c_n_times_selfnormalized",
         computed=fmt(scaling_dev), expected=fmt(mp.mpf(0)),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="w_textbook(lambda) = c_n * w_selfnorm(lambda) exactly, "
                "every lambda, every n — the identity the cross-atom "
                "distortion follows from",
@@ -329,7 +329,7 @@ def _main() -> int:
     wb.add_assertion(
         "scaling_law_reproduces_recorded_textbook_run",
         computed=fmt(recon_rel), expected=fmt(mp.mpf(0)),
-        tolerance=1e-3,
+        tolerance="0.001",
         source="self-normalized per-atom ratios scaled by c_n reproduce "
                "the INDEPENDENTLY RECORDED textbook-normalized cross-atom "
                "max/min (1.8217); tolerance 1e-3 because the recorded "

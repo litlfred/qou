@@ -1,0 +1,194 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-gr-qc-9504004v2",
+ "source": {
+  "file": "jacobson-1995-thermodynamics-of-spacetime.pdf",
+  "sha256": "85ed65e912baf62c27923dbf0e4b420ed444c4a253cb33f0a7763285b1271c4c",
+  "bytes": 90623,
+  "pages": 9,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-27T18:21:17Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "gr-qc/9504004",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "6 Jun 1995"
+  },
+  "doi": null,
+  "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+  "authors_raw": "Ted Jacobson",
+  "title_lines": [
+   "Thermodynamics of Spacetime:",
+   "The Einstein Equation of State"
+  ],
+  "abstract": "The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation \u03b4Q = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with \u03b4Q and T interpreted as the energy \ufb02ux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air. The four laws of black hole mechanics, which are analogous to those of thermodynamics, were originally derived from the classical Einstein equation[1]. With the discovery of the quantum Hawking radiation[2], it became clear that the analogy is in fact an identity. How did classical General Relativity know that horizon area would turn out to be a form of entropy, and that surface gravity is a temperature? In this letter I will answer that question by turning the logic around and deriving the Einstein equation from the propor- tionality of entropy and horizon area together with the fundamental relation \u03b4Q = TdS connecting heat Q, entropy S, and temperature T. Viewed in this way, the Einstein equation is an equation of state. It is born in the 1",
+  "docinfo": {
+   "Producer": "GPL Ghostscript 10.01.2",
+   "CreationDate": "D:20241126154502-05'00'"
+  },
+  "title_raw": "Thermodynamics of Spacetime: The Einstein Equation of State",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Thermodynamics of Spacetime: The Einstein Equation of State",
+   "text": "Thermodynamics of Spacetime: The Einstein Equation of State",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "References",
+   "page": 7,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "stock-name"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Spacetime diagram showing the heat \ufb02ux \u03b4Q across the local Rindler horizon H of a 2-surface element P",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 7,
+   "n_chars": 15659,
+   "n_words": 2669,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 1983,
+   "n_words": 334,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 1,
+  "likely_scanned": false,
+  "toc_entries": 1,
+  "toc_inferred_entries": 2,
+  "toc_inferred_mean_confidence": 0.65,
+  "toc_inferred_empty_share": 0.5,
+  "toc_inferred_method": "font",
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 2,
+  "chars_total": 17642,
+  "furniture_lines_stripped": 0,
+  "headings_tidied": [
+   {
+    "title": "\u03b4Q",
+    "page": 9,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

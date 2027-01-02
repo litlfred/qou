@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route30_envelope_wiring_probe.py",
   "probe": "qbeta_5two_route30_envelope_wiring",
   "bean": "qou-trns",
   "dps": 70,

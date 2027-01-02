@@ -21,7 +21,7 @@ Two consequences, for `f = 1` and by interpolation at the `x_k`:
   which is the partial fraction expansion of `∏ (z - y_j) / ∏ (z - x_j)`. Its leading coefficient says
   that the weights have sum `1` (`sum_transitionWeight`).
 
--- Ref: [biane2001] §1.1 (arXiv math/0006111v2)
+-- Ref: [biane2000] §1.1 (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false

@@ -1527,6 +1527,6 @@ theorem coordM_mul_coordMInv (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
 theorem coordMInv_mul_coordM (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + 1)) :
     coordMInv q * coordM q = 1 :=
-  Matrix.mul_eq_one_comm.mp (coordM_mul_coordMInv q hq h2 h3 h4)
+  mul_eq_one_comm.mp (coordM_mul_coordMInv q hq h2 h3 h4)
 
 end QOU.Machinery.H4

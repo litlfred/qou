@@ -52,17 +52,17 @@ def sytTranspose {μ : YoungDiagram} (T : QOU.Mathlib.StandardYoungTableau μ) :
     have hT := T.bijOn
     refine ⟨fun c hc => ?_, fun a ha b hb hab => ?_, fun k hk => ?_⟩
     · have : (c.2, c.1) ∈ (μ.cells : Set (ℕ × ℕ)) := by
-        simpa [YoungDiagram.mem_transpose] using hc
+        simpa [YoungDiagram.mem_transpose, Prod.swap] using hc
       exact hT.mapsTo this
     · have ha' : (a.2, a.1) ∈ (μ.cells : Set (ℕ × ℕ)) := by
-        simpa [YoungDiagram.mem_transpose] using ha
+        simpa [YoungDiagram.mem_transpose, Prod.swap] using ha
       have hb' : (b.2, b.1) ∈ (μ.cells : Set (ℕ × ℕ)) := by
-        simpa [YoungDiagram.mem_transpose] using hb
+        simpa [YoungDiagram.mem_transpose, Prod.swap] using hb
       have := hT.injOn ha' hb' hab
       simp only [Prod.mk.injEq] at this
       exact Prod.ext this.2 this.1
     · obtain ⟨c, hc, hck⟩ := hT.surjOn hk
-      refine ⟨(c.2, c.1), by simpa [YoungDiagram.mem_transpose] using hc, hck⟩
+      refine ⟨(c.2, c.1), by simpa [YoungDiagram.mem_transpose, Prod.swap] using hc, hck⟩
 
 theorem entry_sytTranspose {μ : YoungDiagram} (T : QOU.Mathlib.StandardYoungTableau μ) (i j : ℕ) :
     (sytTranspose T).entry i j = T.entry j i := rfl
@@ -72,7 +72,7 @@ theorem cellOf_sytTranspose {μ : YoungDiagram} (T : QOU.Mathlib.StandardYoungTa
     cellOf (sytTranspose T) k = ((cellOf T k).2, (cellOf T k).1) := by
   apply cellOf_unique
   · have := cellOf_mem T hk
-    simpa [YoungDiagram.mem_transpose] using this
+    simpa [YoungDiagram.mem_transpose, Prod.swap] using this
   · rw [entry_sytTranspose]
     exact entry_cellOf T hk
 
@@ -246,7 +246,7 @@ theorem tr_bijective (lam : Nat.Partition (n + 1)) :
     apply eq_of_contentVec_eq (partitionShape_card_succ lam) T U
     intro k hk
     have := congrArg (fun X => contentVec X k) h
-    simp only at this
+    try simp only at this
     rw [contentVec_tr n T hk, contentVec_tr n U hk] at this
     exact neg_injective this
   · intro U

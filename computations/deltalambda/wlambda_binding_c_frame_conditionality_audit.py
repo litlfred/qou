@@ -163,7 +163,7 @@ def main():
 
     # 2/3. content layer: the block needing scope has it
     scoped = block_qa_store.read_block(
-        "folio/quantum-observable-universe/mass-theory/"
+        "folio/meqou-standard-model/mass-theory/"
         "q-beta-categorical-precision-ladder-context", ROOT)
     nmark = 0
     if scoped is not None:

@@ -27,6 +27,7 @@ namespace QOU.Nuclear.BondFactorTreeVsCycle
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
 open QOU.Nuclear.BondShareTreeVsCycle QOU.Nuclear.BondShareCycleLength
+open ConsecutiveWord (asc desc)
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
@@ -57,8 +58,8 @@ theorem bond_factor_tree_vs_cycle_statement (T : MarkovTrace R A) {q qi : R}
         -(T.z * ((T.z - q) * (T.z + qi))) ≠ 0) ∧
     -- (3) cycles of every length, on a braided tower
     (BraidedTower T → ∀ h : R, (∀ m, T.g m * T.g m = h • T.g m + 1) → h = q - qi →
-        (∀ t : ℕ, T.tr (asc T 0 (t + 1) * (iasc T 0 t * T.g t * desc T 0 t))
-          - T.z * T.tr (asc T 0 (t + 1)) = -(T.zinv ^ t * ((T.z - q) * (T.z + qi)))) ∧
+        (∀ t : ℕ, T.tr (asc T.g 0 (t + 1) * (asc T.ginv 0 t * T.g t * desc T.g 0 t))
+          - T.z * T.tr (asc T.g 0 (t + 1)) = -(T.zinv ^ t * ((T.z - q) * (T.z + qi)))) ∧
         ((q ^ 2 + 1) * T.z = q ^ 3 → q ^ 4 * T.zinv = T.z)) := by
   refine ⟨fun n x v vinv hx hv hvi hvv =>
       ⟨tr_bond_fresh T n hx hv hvi hvv, tr_bond_fresh_inv T n hx hv hvi hvv⟩,

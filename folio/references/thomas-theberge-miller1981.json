@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "thomas-theberge-miller1981",
+  "type": "article-journal",
+  "title": "Cloudy bag model of the nucleon",
+  "author": [
+    {
+      "family": "Thomas",
+      "given": "A. W."
+    },
+    {
+      "family": "Théberge",
+      "given": "S."
+    },
+    {
+      "family": "Miller",
+      "given": "Gerald A."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "volume": "24",
+  "issue": "1",
+  "page": "216-229",
+  "DOI": "10.1103/PhysRevD.24.216",
+  "URL": "https://doi.org/10.1103/PhysRevD.24.216",
+  "note": "verified 2026-12-27 on the Scilit record (title, three authors, volume, issue, pages, date 1 Jul 1981, DOI)."
+}

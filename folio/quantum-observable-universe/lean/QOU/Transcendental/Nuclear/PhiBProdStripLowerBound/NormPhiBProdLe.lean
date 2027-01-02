@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Topology.Algebra.InfiniteSum.Field
 
 /-!
-# `PhiBProdStripLowerBound`, step 4 of 4: `norm_phiBProd_le`
+# `PhiBProdStripLowerBound`, step 3 of 3: `norm_phiBProd_le`
 
 Split from `QOU.Transcendental.Nuclear.PhiBProdStripLowerBound` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which

@@ -213,13 +213,10 @@ theorem hw_grow : ∀ j k : Fin 3, (j : ℕ) + 1 = (k : ℕ) → Hw j ^ (2 * 2) 
 
 theorem hw_large : ∀ h : Fin 3, 1 + 2 * 2 ≤ 1 * rothDegrees Hw Nw h := by
   intro h
-  fin_cases h
-  · show 1 + 2 * 2 ≤ 1 * rothDegrees Hw Nw 0
-    rw [deg0]; norm_num
-  · show 1 + 2 * 2 ≤ 1 * rothDegrees Hw Nw 1
-    rw [deg1]; norm_num
-  · show 1 + 2 * 2 ≤ 1 * rothDegrees Hw Nw 2
-    rw [deg2]; norm_num
+  match h with
+  | 0 => have := deg0; omega
+  | 1 => have := deg1; omega
+  | 2 => have := deg2; omega
 
 /-- **`Γ_3` produced from height data, at `t = 1/2 < 1`.** -/
 theorem gamma_three :

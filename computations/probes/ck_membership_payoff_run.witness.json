@@ -3,7 +3,7 @@
  "probe": "ck_membership_payoff_run_probe",
  "engine": "python3-sympy-exact",
  "scriptFile": "ck_membership_payoff_run_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
  "beans": [
   "qou-9p9y",
   "qou-1hlh"
@@ -56,5 +56,11 @@
   "g3": "F(zeta_8)^2 == F(zeta_4) mod 2 in Z[zeta_8] (p=2 Frobenius edge)",
   "g4": "F(zeta_5)^5 == F(1) mod 5 in Z[zeta_5] (TWISTED p=5 leg)"
  },
- "scope": "scope-(a): the named corpus fibre-level c_k candidates pass all four gates; the fitted-shape controls fail with the predicted PER-PRIME signature (swing-fit fails g1/g3/g4, passes g2; denom-7 fails only g1) \u2014 the gates encode integrality away from a prime set, the refutation-grade structure U2 promised. VALUE-level c_3 verdicts (near-match, cross-anchor swing) are untouched: this is element-level arithmetic only."
+ "scope": "scope-(a): the named corpus fibre-level c_k candidates pass all four gates; the fitted-shape controls fail with the predicted PER-PRIME signature (swing-fit fails g1/g3/g4, passes g2; denom-7 fails only g1) \u2014 the gates encode integrality away from a prime set, the refutation-grade structure U2 promised. VALUE-level c_3 verdicts (near-match, cross-anchor swing) are untouched: this is element-level arithmetic only.",
+ "scriptHash": "5530a3abd5ad",
+ "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+ "computedAt": "2026-12-30T17:44:13.546612+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

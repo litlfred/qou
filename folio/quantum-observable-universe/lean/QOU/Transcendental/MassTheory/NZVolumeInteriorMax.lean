@@ -100,7 +100,7 @@ theorem tetV_zero_pi : tetV 0 π = 0 := by
 /-- `tetV a b > 0` on the open triangle `0 < a, 0 < b, a + b < π`. -/
 theorem tetV_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b < π) :
     0 < tetV a b :=
-  lob_sum_pos hb (by linarith) ha (by linarith)
+  lob_add_sub_pos hb (by linarith) ha (by linarith)
 
 
 /-- **Infinite inward boundary slope of `Lob` at `0⁺`:** for `u > 0`,
@@ -418,8 +418,8 @@ theorem glue_adjugate {ι : Type*} [Fintype ι] [DecidableEq ι]
       rw [hk, mul_zero]
   have hCB : ∀ j : ι, ((B.adjugate * B) i j : ℝ) = if i = j then (B.det : ℝ) else 0 := by
     intro j
-    have hij := congrArg (fun M => M i j) (adjugate_mul B)
-    simp only [smul_apply, one_apply, smul_eq_mul] at hij
+    have hij := congrFun (congrFun (adjugate_mul B) i) j
+    rw [smul_apply (i := i) (j := j), one_apply (i := i), smul_eq_mul] at hij
     rw [hij]
     split_ifs <;> simp
   have hexp : ∑ k, (B.adjugate i k : ℝ) *

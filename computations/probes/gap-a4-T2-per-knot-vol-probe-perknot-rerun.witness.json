@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T11:32:53.258024+00:00",
-  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "computedAt": "2026-12-27T18:46:52.893413+00:00",
+  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
   "assertions": [
     {
       "name": "proton_chi_cache_tr_M_matches_documented",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 94,
+  "durationMs": 4,
   "computation": "gap-a4-T2-per-knot-vol-probe-perknot-rerun",
   "scriptFile": "gap_a4_T2_per_knot_vol_probe_perknot_rerun.py",
   "scriptHash": "e5a526c1748c",
-  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,14 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -104,10 +106,10 @@
         "m_K_MeV": "1875.612945",
         "tr_M_chi_cache": "0.1519683392042316075926656977510661412712409646552581993527286808773494",
         "chi_cache_convention": "colour-weighted-averaged-crossing",
-        "vol_A_phase4_jsj": "12.776",
-        "lambda_emp_A_phase4_jsj": "2.820430155820554641757885612483668831750655506094645984395190722144577",
-        "m_pred_perknot_MeV_A_phase4_jsj": "101.0603945122981519689554838817531514147637632722772375008656605046161",
-        "ratio_m_over_m_pred_A_phase4_jsj": "18.55932736114299031032448570973988844574925556779334361895859911258293",
+        "vol_A_phase4_jsj": "22.780654556128507178071830186985108003126332188426",
+        "lambda_emp_A_phase4_jsj": "1.581772621237939857165541272885356708541484116693058536217257670055182",
+        "m_pred_perknot_MeV_A_phase4_jsj": "180.1989618574459361142429104015965298890044038427390458537621010352631",
+        "ratio_m_over_m_pred_A_phase4_jsj": "10.40856687334183149746193526046053452978333283889948810978874210822187",
         "vol_B_model_b_small_knot": "4.4008325161230461014412038656409280339834854185165",
         "lambda_emp_B_model_b_small_knot": "8.187954333355936839201605101087492579878910269732444723708095109427514",
         "m_pred_perknot_MeV_B_model_b_small_knot": "34.81135490466067287308524083395756009824710667956763460329068857923897",
@@ -124,10 +126,10 @@
         "m_K_MeV": "2808.92113668",
         "tr_M_chi_cache": "0.02914404236097206535725421879186984406583880356473785654208280562073712",
         "chi_cache_convention": "colour-weighted-averaged-crossing",
-        "vol_A_phase4_jsj": "12.776",
-        "lambda_emp_A_phase4_jsj": "4.223880998653494504664239373742989949782916932530807237603884561359612",
-        "m_pred_perknot_MeV_A_phase4_jsj": "19.38106604379442428100135215686878763553211649683661538673673366017561",
-        "ratio_m_over_m_pred_A_phase4_jsj": "144.9311988480314543119112270973469063110508299968275759288847590064807",
+        "vol_A_phase4_jsj": "34.84880229250381010450083388959381661728525192405",
+        "lambda_emp_A_phase4_jsj": "1.548526781088401898991376519876383583692549617461404817892705289674457",
+        "m_pred_perknot_MeV_A_phase4_jsj": "52.8652895098740515160803072356142588805074805488184640826313976272585",
+        "ratio_m_over_m_pred_A_phase4_jsj": "53.13356197841981876959619827132125354460410990702124728961494005284348",
         "vol_B_model_b_small_knot": "8.2863168178065925881268247977511671629487442454111",
         "lambda_emp_B_model_b_small_knot": "6.512459615692261568895027948204221287387488399905086291212903833926308",
         "m_pred_perknot_MeV_B_model_b_small_knot": "12.57026091935770355599684594389403712262279185882068962104108128460661",
@@ -144,10 +146,10 @@
         "m_K_MeV": "2808.39161112",
         "tr_M_chi_cache": "0.05859625365443638021895671545213025683087710728418316294633025274758286",
         "chi_cache_convention": "colour-weighted-averaged-crossing",
-        "vol_A_phase4_jsj": "12.554",
-        "lambda_emp_A_phase4_jsj": "4.297764100977431436452241046556585013037635485459620457829706242409226",
-        "m_pred_perknot_MeV_A_phase4_jsj": "38.28996272009274783496230867848028744579375737147992718631284900250242",
-        "ratio_m_over_m_pred_A_phase4_jsj": "73.34537334627097739356668523735220815851018267732133397119983096547063",
+        "vol_A_phase4_jsj": "33.493161375881711429714656671361507392093744641228",
+        "lambda_emp_A_phase4_jsj": "1.610899906346936334661513281174953811931154293173325303947561283584517",
+        "m_pred_perknot_MeV_A_phase4_jsj": "102.1548431145898562989667319277602535502376048605329926320038588128621",
+        "ratio_m_over_m_pred_A_phase4_jsj": "27.49151704897388968546002293122043315265489266976071450605080897873718",
         "vol_B_model_b_small_knot": "7.327724753417752120436828119459072886193194994253377074131984956974104",
         "lambda_emp_B_model_b_small_knot": "7.363012713940397657178418915724552194983268540242261051583616479327115",
         "m_pred_perknot_MeV_B_model_b_small_knot": "22.34971384669958195665176935950165346105291738747921500878770140640843",
@@ -164,10 +166,10 @@
         "m_K_MeV": "3727.3794118",
         "tr_M_chi_cache": "0.01123741765976742156419954937441060726966269608125979539652626079485019",
         "chi_cache_convention": "colour-weighted-averaged-crossing",
-        "vol_A_phase4_jsj": "12.554",
-        "lambda_emp_A_phase4_jsj": "5.704118102093248283964836810228642946934611083846858216774139969607391",
-        "m_pred_perknot_MeV_A_phase4_jsj": "7.343136743862967340518152399258612746039629040659079904510815607723816",
-        "ratio_m_over_m_pred_A_phase4_jsj": "507.6004358648448774796103280002214464236731260595875940645293161064247",
+        "vol_A_phase4_jsj": "45.561309112257014356143660373970216006252664376852",
+        "lambda_emp_A_phase4_jsj": "1.571717320001546601781816782288214634047682237226832289715416442495102",
+        "m_pred_perknot_MeV_A_phase4_jsj": "26.64990624826454640219905201400001503503613014151334909570868782499827",
+        "ratio_m_over_m_pred_A_phase4_jsj": "139.8646350601225317301146699799667087035931364685273965809737375442992",
         "vol_B_model_b_small_knot": "29.31089901367100848174731247783629154477277997701350829652793982789642",
         "lambda_emp_B_model_b_small_knot": "2.443101408123953444234623827584382042767986944916227523084742671251913",
         "m_pred_perknot_MeV_B_model_b_small_knot": "17.1446502742507878179231433463815119728222761853062028546247373897794",
@@ -182,8 +184,8 @@
       {
         "convention": "A_phase4_jsj",
         "min_ratio": "3.908853093381598870043185230790590456663861286833571292387820217036658",
-        "max_ratio": "507.6004358648448774796103280002214464236731260595875940645293161064247",
-        "swing": "128.8591744786482215421078064834061218227454263408562212749427662475833",
+        "max_ratio": "139.8646350601225317301146699799667087035931364685273965809737375442992",
+        "swing": "34.78150207203715726109980970474497469043917843014323487241399838367815",
         "verdict": "REFUTED (≥25 %)"
       },
       {
@@ -207,7 +209,7 @@
       "m_pred_p_MeV": "240.0376957165941479261363864243876475883211102905456124957720775666614",
       "m_pred_n_MeV": "181.2248648186647630937965140505271024050532619610054584037294690928282"
     },
-    "synthesis_verdict": "Per-knot re-run: all three Vol conventions give wide swings of m(K)/(m_e·Vol(K)/ℏ_q²·tr_M(K)) (A_phase4_jsj: 12885.92%, B_model_b_small_knot: 5616.71%, C_uniform_borromean: 22147.73%).  Scope-limited negative (a): the canonical per-knot tr_M(K) density, alone, under any of the three Vol conventions, does not collapse the light-series swing either — the original T2 negative verdict is ROBUST to the λ_A → per-knot density swap (it was not a density artifact in the swing metric), while remaining silent on multi-term closures that include tr_M(K) as a factor."
+    "synthesis_verdict": "Per-knot re-run: all three Vol conventions give wide swings of m(K)/(m_e·Vol(K)/ℏ_q²·tr_M(K)) (A_phase4_jsj: 3478.15%, B_model_b_small_knot: 5616.71%, C_uniform_borromean: 22147.73%).  Scope-limited negative (a): the canonical per-knot tr_M(K) density, alone, under any of the three Vol conventions, does not collapse the light-series swing either — the original T2 negative verdict is ROBUST to the λ_A → per-knot density swap (it was not a density artifact in the swing metric), while remaining silent on multi-term closures that include tr_M(K) as a factor."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

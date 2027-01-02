@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T14:59:11.621683+00:00",
-  "commitSha": "b0d694ef4268007a4e134d5ea77ed35735170cff",
+  "computedAt": "2027-01-01T20:46:58.040011+00:00",
+  "commitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "assertions": [
     {
       "name": "nt02_h3_coxeter_artin_cubic_and_two_photon_borromean_product",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 14,
   "computation": "ntable-neutral-lepton-ew",
   "scriptFile": "ntable_neutral_lepton_ew_probe.py",
-  "scriptHash": "c21ea5ba6d3a",
-  "scriptCommitSha": "b0d694ef4268007a4e134d5ea77ed35735170cff",
+  "scriptHash": "e65cd92a7ca5",
+  "scriptCommitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

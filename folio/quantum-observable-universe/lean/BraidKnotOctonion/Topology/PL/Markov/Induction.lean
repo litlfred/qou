@@ -33,7 +33,7 @@ theorem PolygonalLink.IsDelta.flat_or_frame (h : IsDelta L L' a b x) :
   by_cases hv : v = 0
   · subst hv
     rw [zero_smul, add_zero] at e
-    exact ⟨(smul_eq_zero.1 e).resolve_right (sub_ne_zero.2 h.ab.symm), rfl⟩
+    exact ⟨(eq_zero_or_eq_zero_of_smul_eq_zero e).resolve_right (sub_ne_zero.2 h.ab.symm), rfl⟩
   exfalso
   set l := -u / v with hl
   have hx : x = (1 - l) • a + l • b := by

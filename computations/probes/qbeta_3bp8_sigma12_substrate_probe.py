@@ -204,7 +204,10 @@ def main() -> int:
                      computed=1.0 if conv_ok else 0.0, expected=1.0, tolerance=0.5,
                      source=f"every entry agrees to >=8 digits between q-orders "
                             f"{CUTS[-2]} and {CUTS[-1]}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 3bp8 sigma12 substrate probe at canonical proton anchor qou_substrate.constants.q_at(50)",
+    })
     print("  witness -> computations/probes/qbeta-3bp8-sigma12-substrate.witness.json")
     return 0 if (conv_ok and head_11_ok and head_12_ok) else 1
 

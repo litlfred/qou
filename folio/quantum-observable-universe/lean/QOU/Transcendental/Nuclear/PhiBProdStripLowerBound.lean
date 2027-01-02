@@ -23,7 +23,7 @@ cones + `PhiBProd`. Sorry-free.
 
 -- Ref: [leitner2026] docs/workplans/2026-07-26-faddeev-growth-estimate-epic-scope.md
 
-Archimedean step: T3 `norm_tprod_one_add_ge`. The remaining 3 statement(s) of this file are one per module in the `PhiBProdStripLowerBound/` chain; import `QOU.Transcendental.Nuclear.PhiBProdStripLowerBound.NormPhiBProdLe` for all of them.
+Archimedean step: T3 `norm_tprod_one_add_ge`. The remaining 2 statement(s) of this file are one per module in the `PhiBProdStripLowerBound/` chain; import `QOU.Transcendental.Nuclear.PhiBProdStripLowerBound.NormPhiBProdLe` for all of them.
 
 -/
 

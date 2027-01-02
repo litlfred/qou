@@ -24,7 +24,7 @@ independent routes to `IsSemisimpleRing (TraceQuot …)`, and two of them predat
    general-`n` `heckeWedderburn`, whose index set is **all** partitions.  Mathlib's
    `RingHom.isSemisimpleRing_of_surjective` ("any quotient of a semisimple ring is
    semisimple") then gives the quotient for free.
-2. `QOU.SchurWeyl.semisimple_of_one_lt_unconditional`, at `1 < q`, likewise plus (1)'s
+2. `QOU.SchurWeyl.isSemisimpleRing_hecke_of_one_lt`, at `1 < q`, likewise plus (1)'s
    second step.
 3. Transport along `traceQuotEquiv`, which is what is written below because it is one line.
 

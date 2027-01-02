@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.RationalAssociator.Homogeneity
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Link
 import QOU.BraidsAndKnots.RationalAssociator.Friedrichs
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Steps (2)–(4) of gap B1: shifts with coefficients in `K` and the induction step
 
@@ -24,7 +27,7 @@ variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K
 
 /-- Evaluation of a polynomial over `S` at the central element `c ∈ K`. -/
 def evT (c : K) : S[X] →ₐ[K] S :=
-  Polynomial.eval₂AlgHom' (AlgHom.id K S) (algebraMap K S c)
+  Polynomial.eval₂AlgHom (AlgHom.id K S) (algebraMap K S c)
     (fun a => (Algebra.commutes c a).symm)
 
 @[simp] theorem evT_C (c : K) (a : S) : evT c (C a) = a := by simp [evT]

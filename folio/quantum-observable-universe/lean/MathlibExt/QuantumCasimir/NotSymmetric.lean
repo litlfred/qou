@@ -114,7 +114,7 @@ group to a symmetric monoidal category. -/
 theorem not_monoidal_to_symmetric [Nontrivial A] [Nonempty I] (h : Good A q a d) [TensorClosed q a d]
     {D : Type*} [Category D] [MonoidalCategory D] [SymmetricCategory D] (F : QRep q a d ⥤ D) [F.Monoidal]
     [F.Full] [F.Faithful] : False :=
-  (isEmpty_symmetricCategory h).false (symmetricCategoryOfFullyFaithful F)
+  (isEmpty_symmetricCategory h).false (SymmetricCategory.ofFullyFaithful F)
 
 /-- **The modules of a quantum group are not tensor-equivalent to those of a Lie algebra**, over any ring and for any
 Cartan matrix. -/

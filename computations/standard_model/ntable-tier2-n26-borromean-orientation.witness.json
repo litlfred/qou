@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:45:24.814609+00:00",
-  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "computedAt": "2026-12-27T14:46:28.285574+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "freely_reduced_b3_words_le_6_total_1457",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2760,
+  "durationMs": 11,
   "computation": "ntable-tier2-n26-borromean-orientation",
   "scriptFile": "ntable_tier2_n26_borromean_orientation_probe.py",
   "scriptHash": "596ce895666c",
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

@@ -54,9 +54,9 @@ theorem Phi_class_sum (p : Fin n → ℕ) (hp : ∀ j, p j ≠ 0) (hc : Pairwise
       rw [← s4 (m * π * I / p i) t]; congr 1; push_cast; field_simp)
     (fun i m => by
       have e : (((-m : ℤ) : ℂ) * π * I + u) / p i = -(m * π * I / p i) + u / p i := by push_cast; ring
-      simp only
+      try simp only
       rw [e, add_div, sinh_add, sinh_add, sinh_neg, cosh_neg]; ring)
-    (fun m t => by simp only; rw [zpow_add₀ (by norm_num), zpow_mul]; norm_num)
+    (fun m t => by (try simp only); rw [zpow_add₀ (by norm_num), zpow_mul]; norm_num)
   simp only [Finset.prod_mul_distrib] at h
   have e : ∀ m : ℤ, Phi p (m * π * I + u) = 1 / 4 * (sinh u ^ (n - 2))⁻¹ * ((((-1 : ℂ) ^ m) ^ (n - 2))⁻¹ * ∏ i, sinh ((m * π * I + u) / p i)) :=
     fun m => by rw [Phi, sinh_add_int, mul_pow, mul_inv]; ring

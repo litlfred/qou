@@ -10,7 +10,7 @@
     "sections": 8,
     "arxiv": "math/0305275v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Hyperbolic volume of representations of fundamental groups of cusped 3-manifolds",
   "author": [
     {
@@ -25,6 +25,11 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/math/0305275",
-  "note": "PDF library/arxiv-math-0305275v1/"
+  "URL": "https://doi.org/10.1155/S1073792804131619",
+  "note": "PDF library/arxiv-math-0305275v1/",
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2004",
+  "issue": "9",
+  "page": "425-459",
+  "DOI": "10.1155/S1073792804131619"
 }

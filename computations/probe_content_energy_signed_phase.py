@@ -190,7 +190,10 @@ def main() -> int:
                 f"{mp.nstr(best_joint * 100, 4)}%; no content-energy×phase "
                 "weight jointly closes absolute + difference to 5%."),
     )
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Reads proton-pinned y-lambda-at-q0.witness.json and atom character witnesses.",
+    })
     print(f"\nWitness: {out}")
     return 0
 

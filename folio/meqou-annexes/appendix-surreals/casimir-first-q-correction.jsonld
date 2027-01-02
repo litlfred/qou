@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-casimir-first-q-correction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:casimir-first-q-correction",
+  "kind": "proposition",
+  "title": "The figure-eight weight: $J_{4_1}(q) = 1 + \\tfrac{3}{4}h^{2}$ plus an explicit positive remainder",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "figure-eight-knot",
+    "jones-polynomial",
+    "casimir"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.jones41_three_quarters",
+  "text": "casimir-first-q-correction.md",
+  "provenance": "authored"
+}

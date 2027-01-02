@@ -748,7 +748,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t3 = mp.mpf(0)
     elif tower_mode == "per-partition-k":
         # P1.D (2026-05-12): per-partition $k_\lambda$ truncation rule.
-        # Per folio/quantum-observable-universe/braids-and-knots/
+        # Per folio/meqou-foundations/braids-and-knots/
         # per-partition-k-lambda-rule.md, uniform truncation $k$ across
         # all Wedderburn blocks of $H_n(q_0)$ is dominated by ONE
         # specific partition per atom (D: [2,2,1,1], T: [6,3], 3He: [5,4]).
@@ -1226,7 +1226,7 @@ def q_beta_substrate_cos_tightened_MeV() -> float:
 def q_beta_full_chain_n4_MeV() -> float:
     """Substrate-derived Q_β with the full N=4 categorical chain.
 
-    Per `prop:q-beta-categorical-precision-ladder` + PRs #661, #664,
+    Per `q-beta-categorical-precision-ladder` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) + PRs #661, #664,
     and the retired `kashiwara-jones-c4-categorical` record (see
     docs/audits/2026-10-11-retired-label-records.md §D):
 

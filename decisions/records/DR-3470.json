@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3470",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N48 (nucleon sites on the FCC lattice) is a choice again, not derived, and the proof that matched contacts force FCC goes into the paper with it.",
+  "decides": "Correct the paper's reason for putting nucleons on FCC?",
+  "statement": "N48 (nucleon sites on the FCC lattice) is a choice again, not derived, and the proof that matched contacts force FCC goes into the paper with it. The merge is a separate question.",
+  "topics": [
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:fcc-bring-thread",
+      "name": "Combine FCC with Bring's surface thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Correct N48, add the proof",
+      "chosen": true
+    },
+    {
+      "label": "Add notes and proof only",
+      "chosen": false
+    },
+    {
+      "label": "Keep it in project files",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2495",
+      "quote": "Correct N48, add the proof"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRUthoaMzhHX9gz3T7VxriV"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "N48 (nucleon sites on the FCC lattice) is a choice again, not derived, and the proof that matched contacts force FCC goes into the paper with it.",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2495",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "fcc-bring-thread",
+        "displayName": "Combine FCC with Bring's surface thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

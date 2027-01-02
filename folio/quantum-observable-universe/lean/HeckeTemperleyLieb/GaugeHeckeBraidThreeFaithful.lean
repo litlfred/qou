@@ -121,8 +121,8 @@ theorem rho1_hecke (g : BraidGroup 2) :
 theorem T_eq_one {n : ℤ} (h : (T n : L) = 1) : n = 0 := by
   have h1 : (T n : L) = T 0 := by rw [h, T_zero]
   by_contra hn
-  have := congrArg (fun p : L => p n) h1
-  simp only [T, Finsupp.single_eq_same] at this
+  have := congrArg (fun p : L => p.coeff n) h1
+  simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same] at this
   rw [Finsupp.single_apply, if_neg (fun h => hn h.symm)] at this
   exact one_ne_zero this
 

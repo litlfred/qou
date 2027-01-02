@@ -21,11 +21,12 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 2,
   "by_kind": {
-   "theorem": 1
+   "theorem": 1,
+   "definition": 1
   },
-  "formalization_candidates": 1
+  "formalization_candidates": 2
  },
  "candidates": [
   {
@@ -44,6 +45,33 @@
    "route_to": "formalizer",
    "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
    "added_by_hand": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "4.1",
+   "name": "Markov trace of type B",
+   "claim_id": "arxiv-math-0405508v1#definition:4.1",
+   "statement": "A linear map tau from the union H of the Hecke algebras of type B to the base ring is a Markov trace with the parameter z if it is a trace function, tau(1) = 1, and tau(h g_n) = z tau(h) for all n >= 1 and all h in H_n.",
+   "claim_domain": "math",
+   "evidence_kind": "definition",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-003-4-markov-traces-for-iwahori-hecke-algebras-of-ty.md",
+   "section_title": "Markov traces for Iwahori-Hecke algebras of type $B$",
+   "pages": "12-20",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited definition; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov/Definition.lean:isMarkovTrace_iff",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov/Union.lean:IsMarkovTrace"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "For any commutative ring. A trace has only one parameter (`IsMarkovTrace.parameter_unique`). The classification is Theorem 4.3 (`TypeBMarkov/Unique.lean`).",
+   "lean_updated": "2026-12-28 qou-nzd1 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

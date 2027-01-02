@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "keung-marciano1984",
+  "type": "article-journal",
+  "title": "Higgs-scalar decays: H→W±+X",
+  "author": [
+    {
+      "family": "Keung",
+      "given": "Wai-Yee"
+    },
+    {
+      "family": "Marciano",
+      "given": "William J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1984,
+        7,
+        1
+      ]
+    ]
+  },
+  "volume": "30",
+  "page": "248-250",
+  "issue": "1",
+  "DOI": "10.1103/PhysRevD.30.248",
+  "URL": "https://doi.org/10.1103/PhysRevD.30.248",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 Jul 1984, DOI)."
+}

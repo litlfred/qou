@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garg2018",
+  "type": "article-journal",
+  "title": "The compression-mode giant resonances and nuclear incompressibility",
+  "author": [
+    {
+      "family": "Garg",
+      "given": "Umesh"
+    },
+    {
+      "family": "Colò",
+      "given": "Gianluca"
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "volume": "101",
+  "page": "55-95",
+  "DOI": "10.1016/j.ppnp.2018.03.001",
+  "URL": "https://doi.org/10.1016/j.ppnp.2018.03.001",
+  "arxiv": "1801.03672",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:1801.03672 (title, authors, DOI). Volume and pages are as on the Lean site and agree with the DOI."
+}

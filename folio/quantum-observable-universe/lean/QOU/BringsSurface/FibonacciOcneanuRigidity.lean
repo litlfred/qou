@@ -259,7 +259,7 @@ theorem fib_ocneanu_rigid (h5 : (5 : R) ≠ 0) {A B C D E : PowerSeries R}
   have hbc : b * c = a := by
     have := congrArg PowerSeries.constantCoeff hBC'
     simpa using this
-  have hbu : IsUnit b := isUnit_of_mul_eq_one b (c * (a + 1)) (by
+  have hbu : IsUnit b := IsUnit.of_mul_eq_one (a := b) (c * (a + 1)) (by
     linear_combination (a + 1) * hbc + ha)
   set bi : R := ↑hbu.unit⁻¹ with hbi
   have hbbi : b * bi = 1 := hbu.mul_val_inv

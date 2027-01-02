@@ -29,7 +29,8 @@ theorem three_wire_compiler {s : ℝ} (hs : 2 * s ^ 2 = 1) :
   have hmem : ∀ i j, wedgeOp (e i) (e j) ∈ tangentSpace (wireGroup hs) :=
     wedgeOp_basis_mem_tangentSpace hs
   obtain ⟨c, d, r, hr, H⟩ := exists_short_words (𝓡 := WireOp 3) (fun g : ProperGate 3 => gateU hs g.1)
-    (fun g => Subtype.ext (by ext1 v; exact evalTHGate_involution hs g.1 v))
+    (fun g => Subtype.ext (by
+      ext1 v; exact congrArg (WithLp.toLp 2) (evalTHGate_involution hs g.1 v.ofLp)))
     (fun m => wedgeOp (e (φ.symm m).1) (e (third (φ.symm m).1 (φ.symm m).2)))
     (fun m => wedgeOp (e (third (φ.symm m).1 (φ.symm m).2)) (e (φ.symm m).2))
     (fun m => hmem _ _) (fun m => hmem _ _)

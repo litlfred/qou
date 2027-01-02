@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "majid2005-time",
+  "type": "article-journal",
+  "title": "Noncommutative model with spontaneous time generation and Planckian bound",
+  "author": [
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "46",
+  "page": "103520",
+  "DOI": "10.1063/1.2084748",
+  "URL": "https://arxiv.org/abs/hep-th/0507271",
+  "note": "arXiv:hep-th/0507271.",
+  "issue": "10",
+  "publisher": "AIP Publishing"
+}

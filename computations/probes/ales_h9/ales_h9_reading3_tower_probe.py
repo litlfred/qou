@@ -24,13 +24,26 @@ Run: python3 -u computations/probes/ales_h9/ales_h9_reading3_tower_probe.py \
        2>&1 | tee /tmp/ales_h9.log
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import itertools
 import json
 import sys
 import time
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 _ROOT = Path(__file__).resolve().parents[3]
 for _p in ("computations", "computations/hecke", "computations/markov",

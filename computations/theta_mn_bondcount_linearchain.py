@@ -33,6 +33,13 @@ the empirical consequence, NOT the Lean claim.
 EXPLORATORY — asserts the finding, no production wiring, no fitted constant.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -169,7 +176,10 @@ def main() -> int:
                 source=(f"³H binding = m_e·2·Vol(8_11) = {mp.nstr(binding(CHAIN['T'])[0], 6)} vs "
                         f"AME {mp.nstr(AME['T'], 6)} ({mp.nstr((binding(CHAIN['T'])[0]-AME['T'])/AME['T']*100, 4)}%), "
                         "zero fitted parameters — M_n=(n−1) bond count derived from the linear chain."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "Pure hyperbolic sub-link volumes (Vol(8_11), Vol(B_3)) and AME2020 binding comparisons; independent of q0.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

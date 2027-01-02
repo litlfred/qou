@@ -56,7 +56,7 @@ theorem exists_turnChart {s : (Fin 3 → ℝ) → SL2C} {Λ : Set (Fin 3 → ℝ
   have hΘ : ContDiffAt ℝ 2 Θ (c x₀) := by
     refine contDiffAt_pi.2 fun m => ?_
     fin_cases m
-    · exact ContDiffAt.comp (g := g) (c x₀) hg (contDiff_apply ℝ ℝ i).contDiffAt
+    · exact ContDiffAt.comp (g := g) (c x₀) hg (contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt
     · exact Complex.reCLM.contDiff.contDiffAt.comp (c x₀) (hwU _ hxU)
     · exact Complex.imCLM.contDiff.contDiffAt.comp (c x₀) (hwU _ hxU)
   have hΘc : ∀ᶠ x in 𝓝 x₀, Θ (c x) = ![x, 0, 0] := by
@@ -92,7 +92,7 @@ theorem exists_turnChart {s : (Fin 3 → ℝ) → SL2C} {Λ : Set (Fin 3 → ℝ
   have hΨs : ∀ y ∈ Ψ.source, ContDiffAt ℝ 2 Ψ y := fun y hy => by
     have h1 := (hOsub (hΨO y hy)).2
     exact T.contDiffAt_symm (f₀' := (fderiv ℝ Θ (Ψ y)).toContinuousLinearEquivOfDetNeZero h1.2.ne') (hsrc y hy)
-      (by simpa using (h1.1.differentiableAt (by norm_num)).hasFDerivAt) h1.1
+      (by exact (h1.1.differentiableAt (by norm_num)).hasFDerivAt) h1.1
   have hax : ∀ y ∈ Ψ.source, w (Ψ y) = axisCoord y := fun y hy => by
     have h1 := congrFun (hΘΨ y hy) 1
     have h2 := congrFun (hΘΨ y hy) 2

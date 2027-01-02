@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:29:17.540068+00:00",
-  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:23:56.568595+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 100,
+  "durationMs": 14,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
   "scriptHash": "b24b24ad0ee1",
-  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -595,13 +595,13 @@
         "q**3/(q**2 + 1)"
       ],
       "err_pct_by_functional": {
-        "z=1 (published, INADMISSIBLE)": "0.16775687",
-        "z=q (augmentation)": "12.470022",
-        "z=z_D (Markov, convention D)": "-43.157175"
+        "z=1 (published, INADMISSIBLE)": "0.16773767",
+        "z=q (augmentation)": "12.470001",
+        "z=z_D (Markov, convention D)": "-43.157186"
       },
-      "ruled_cell_err_pct": "-43.157175",
+      "ruled_cell_err_pct": "-43.157186",
       "ruled_cell_markov_parameter": "z_D = q^3/(q^2+1)",
-      "augmentation_err_pct_for_comparison": "12.470022",
+      "augmentation_err_pct_for_comparison": "12.470001",
       "source_witness": "qbeta-published-form-is-the-inadmissible-z1.witness.json",
       "lean": "QOU.QBeta.ConventionDAdmissibleRoots (sorry-free)",
       "probe_assertions_failed": null,
@@ -702,11 +702,11 @@
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "863bbd3644b2bb5c8e6cb4a60fde73196939ff1b787fccd36419ebaf11b459ce",
-        "size_bytes": 12343,
-        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
-        "computedAt": "2026-12-16T02:34:33.837906+00:00"
+        "sha256": "36daa2710af83ea1519bb265e86be1718d828ae31583a1911731040475d7bec7",
+        "size_bytes": 12239,
+        "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+        "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+        "computedAt": "2026-12-22T23:28:38.301712+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
@@ -726,11 +726,11 @@
       },
       {
         "path": "cal-3-q-beta.witness.json",
-        "sha256": "837df2e992116bf41b975b35798aab7d1ea1a2cc4bec049c9dc8a4da2b093fc0",
-        "size_bytes": 5688,
-        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "computedAt": "2026-12-16T08:02:03.081515+00:00"
+        "sha256": "8ea5389570345cf65f35da56dc60fa636ddf40de0600df44829ed1dfb9bffa73",
+        "size_bytes": 5584,
+        "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+        "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+        "computedAt": "2026-12-22T23:08:12.219568+00:00"
       },
       {
         "path": "meson-kaon-pion-derivation.witness.json",
@@ -742,11 +742,11 @@
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ef1209427b5e9f1b5830a03d1bfb7b1db1635b7a4952a7557f2ddb2aa868b2b2",
-        "size_bytes": 7234,
-        "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
-        "scriptCommitSha": "095439d2bd057b9f522173e9e8d7cbd9eef1ae1c",
-        "computedAt": "2026-12-22T12:52:09.903193+00:00"
+        "sha256": "aaea1866ad054e376b9f43c9e108949d82596311ffe4e52c7abdc845bcaf905e",
+        "size_bytes": 7130,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+        "computedAt": "2026-12-27T14:22:55.824569+00:00"
       }
     ]
   },

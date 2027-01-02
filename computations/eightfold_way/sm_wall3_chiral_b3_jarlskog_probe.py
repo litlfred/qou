@@ -24,6 +24,9 @@ Strict precision & anti-fit invariants (`NO FITTING, EXCEPT CAL-1/2/3`):
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -493,7 +496,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     cd_q = (h0 / q2) ** 2
 
     # Common 2 GeV 2-loop Lambert-W quark mass ratios for Arm 5 comparison
-    mz_gev = mp.mpf("91.1876")
+    mz_gev = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
     alpha_s_mz = mp.mpf("0.1180")
     mu_2gev = mp.mpf("2")
     m_u_2gev = mp.mpf("0.00216")

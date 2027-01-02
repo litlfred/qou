@@ -175,7 +175,7 @@ theorem IsTeichmuller.orderOf {ω : MulChar (ZMod p) ℤ_[p]} (hω : IsTeichmull
   rw [← hord]
   refine orderOf_dvd_of_pow_eq_one (Units.ext ?_)
   have h1 := congrArg (fun χ : MulChar (ZMod p) ℤ_[p] => toZModPow 1 (χ g)) (pow_orderOf_eq_one ω)
-  simp only at h1
+  (try simp only at h1)
   rw [MulChar.pow_apply_coe, map_pow, hω, MulChar.one_apply_coe, map_one] at h1
   haveI : CharP (ZMod (p ^ 1)) p := by rw [pow_one]; infer_instance
   haveI : Nontrivial (ZMod (p ^ 1)) := by rw [pow_one]; infer_instance

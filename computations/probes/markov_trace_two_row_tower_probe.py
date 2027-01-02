@@ -41,9 +41,18 @@ proton strands come first, so (Z, N+1) extends (Z, N) by one strand: a whole
 neutron chain at fixed Z is one tower walk.
 
 Precision: mpmath throughout, no float.  Output divided by 2^pn to match the
-v9 certificate field `tr_markov_d`.
+v9 certificate field `tr_markov_d`.  Per-chain JSON outputs (`--out`) are
+assembled into `markov-trace-two-row-tower.witness.json` via
+`markov_trace_two_row_tower_collect.py`.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -335,7 +344,11 @@ def main():
     ap.add_argument("z", type=int)
     ap.add_argument("n", type=int, help="largest neutron count in the chain")
     ap.add_argument("--dps", type=int, default=80)
-    ap.add_argument("--out", default=None)
+    ap.add_argument(
+        "--out",
+        default=None,
+        help="per-chain output JSON path (collected into markov-trace-two-row-tower.witness.json)",
+    )
     args = ap.parse_args()
     with mp.workdps(args.dps):
         q = q_at(args.dps)

@@ -314,7 +314,13 @@ def main() -> int:
                      source="c1_printed/certified ratio saddle-"
                             "dependent at u->0 — not absorbable by "
                             "any frame constant")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates deformed 5_2 Gaussian loop coefficients at substrate "
+            "u_sub = 2*log(q_at(50)) (proton pin)"
+        ),
+    })
     return 0 if ok else 1
 
 

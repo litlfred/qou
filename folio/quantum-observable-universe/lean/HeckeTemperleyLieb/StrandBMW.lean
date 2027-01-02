@@ -27,11 +27,12 @@ variable {K : Type*} [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] 
   (X : C) [ExactPairing X X] [BraidedCategory C]
 
 /-- The crossings `β_i` on `X^{⊗(n+1)}`. -/
-def crossing (X : C) (n : ℕ) (i : Fin n) : End (strandPow X (n + 1)) := strand (β_ X X).hom n i
+def crossing (X : C) (n : ℕ) (i : Fin n) : End (strandPow X (n + 1)) :=
+  End.of (strand (β_ X X).hom n i)
 
 /-- The maps `e_i` on `X^{⊗(n+1)}`: the cap on the strands `i`, `i + 1`, followed by the cup. -/
 def capCupAt (X : C) [ExactPairing X X] (n : ℕ) (i : Fin n) : End (strandPow X (n + 1)) :=
-  strand (capCup X) n i
+  End.of (strand (capCup X) n i)
 
 /-- **The tensor powers of a self-dual object with a skein relation carry representations of the
 Birman–Murakami–Wenzl algebras.** -/
@@ -39,15 +40,15 @@ theorem isBMWRep_strand {r : Kˣ} {z δ : K} (hr : η_ X X ≫ (β_ X X).hom = (
     (hδ : η_ X X ≫ ε_ X X = δ • 𝟙 (𝟙_ C))
     (hz : (β_ X X).hom - (β_ X X).inv = z • 𝟙 (X ⊗ X) - z • capCup X) (n : ℕ) :
     IsBMWRep (K := K) (A := End (strandPow X (n + 1))) n z r ((r⁻¹ : Kˣ) : K) δ
-      (strand (β_ X X).hom n) (strand (capCup X) n) where
-  tt_far i j h := (strand_comm _ _ n i j h).symm
-  te_far i j h := (strand_comm _ _ n i j h).symm
-  et_far i j h := (strand_comm _ _ n i j h).symm
-  ee_far i j h := (strand_comm _ _ n i j h).symm
+      (crossing X n) (capCupAt X n) where
+  tt_far i j h := End.ext (strand_comm _ _ n i j h).symm
+  te_far i j h := End.ext (strand_comm _ _ n i j h).symm
+  et_far i j h := End.ext (strand_comm _ _ n i j h).symm
+  ee_far i j h := End.ext (strand_comm _ _ n i j h).symm
   braid i j h := by
     have := cross_braid X n i j h
     simp only [cross_hom_eq_strand] at this
-    simpa only [End.mul_def] using this
+    exact End.ext (by simp only [End.mul_asHom]; exact this)
   skein i := by
     have e : (β_ X X).hom ≫ (β_ X X).hom =
         𝟙 (X ⊗ X) + z • (β_ X X).hom + (-(z * r)) • capCup X := by
@@ -55,28 +56,27 @@ theorem isBMWRep_strand {r : Kˣ} {z δ : K} (hr : η_ X X ≫ (β_ X X).hom = (
       simp only [Preadditive.sub_comp, Iso.inv_hom_id, Linear.smul_comp, Category.id_comp,
         capCup_braiding X hr, smul_smul] at this
       rw [neg_smul, sub_eq_iff_eq_add.1 this]; abel
-    rw [End.mul_def]
-    refine (strand_comp _ _ n i).trans ?_
+    refine End.ext ((strand_comp _ _ n i).trans ?_)
     rw [e, strand_add, strand_add, strand_id, strand_smul, strand_smul, neg_smul, ← sub_eq_add_neg]
     rfl
-  te i := (strand_comp _ _ n i).trans (by rw [capCup_braiding X hr, strand_smul])
-  et i := (strand_comp _ _ n i).trans (by rw [braiding_capCup X hr, strand_smul])
-  ee i := (strand_comp _ _ n i).trans (by
+  te i := End.ext ((strand_comp _ _ n i).trans (by rw [capCup_braiding X hr, strand_smul]; rfl))
+  et i := End.ext ((strand_comp _ _ n i).trans (by rw [braiding_capCup X hr, strand_smul]; rfl))
+  ee i := End.ext ((strand_comp _ _ n i).trans (by
     have : capCup X ≫ capCup X = δ • capCup X := by
       simp only [capCup, Category.assoc]
       rw [← Category.assoc (η_ X X), hδ, Linear.smul_comp, Category.id_comp, Linear.comp_smul]
-    rw [this, strand_smul])
-  eee i j h := (capCup_capCup X h).1
-  eee' i j h := (capCup_capCup X h).2
-  tte i j h := (capCup_cross_cross X h).1
-  tte' i j h := (capCup_cross_cross X h).2
+    rw [this, strand_smul]; rfl))
+  eee i j h := End.ext (capCup_capCup X h).1
+  eee' i j h := End.ext (capCup_capCup X h).2
+  tte i j h := End.ext (capCup_cross_cross X h).1
+  tte' i j h := End.ext (capCup_cross_cross X h).2
   ett i j h := by
     have := (cross_cross_capCup X h).1
-    rw [End.mul_def, End.mul_def, End.mul_def]; exact this
+    exact End.ext this
   ett' i j h := by
     have := (cross_cross_capCup X h).2
-    rw [End.mul_def, End.mul_def, End.mul_def]; exact this
-  ete i j h := (strand_ete X hr h).1
-  ete' i j h := (strand_ete X hr h).2
+    exact End.ext this
+  ete i j h := End.ext (strand_ete X hr h).1
+  ete' i j h := End.ext (strand_ete X hr h).2
 
 end QOU.HeckeTemperleyLieb.BraidedTensorPowerAction

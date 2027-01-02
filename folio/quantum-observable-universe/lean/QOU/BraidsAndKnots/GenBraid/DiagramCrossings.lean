@@ -124,7 +124,6 @@ theorem diagram_bounds [Nonempty V] {ε : X → Bool} {h : V → ℝ} (hf : D.Fi
     (sub_mem qPoint_mem (twoAdic.mono (by norm_num) qPoint_inv_mem)) (fun A => by
       obtain ⟨ε, h, f1, f2, t1, t2⟩ := D.exists_descending A
       exact ⟨ε, window_of_tower f1 (Or.inl rfl) t1, window_of_tower f2 (Or.inr rfl) t2⟩) Finset.univ ε
-  simp only at this
   rwa [stateLink_type hf hL] at this
 
 lemma stateWrithe_le (A : Finset X) (ε : X → Bool) : stateWrithe A ε ≤ A.card := by

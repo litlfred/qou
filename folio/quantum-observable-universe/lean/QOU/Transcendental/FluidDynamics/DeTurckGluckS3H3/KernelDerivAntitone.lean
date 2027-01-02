@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # DeTurck–Gluck on `S³` and `H³`: the derivative of the kernel decreases with the distance

@@ -26,3 +26,8 @@ cross-references and renders them through specialized visualization modes:
 
 - **Dependency graph** — the content-object DAG, showing how definitions,
   theorems, and conjectures depend on each other, with formal verification status overlaid on each node.
+
+To build and serve these visualizers, the WebAssembly SnapPea and diffraction
+kernels, the Lean 4 sub-KG declaration browsers, and the full monograph locally
+from source without AI tooling, follow the step-by-step guide in
+[`docs/HOW-TO-BUILD.md`](../../../docs/HOW-TO-BUILD.md).

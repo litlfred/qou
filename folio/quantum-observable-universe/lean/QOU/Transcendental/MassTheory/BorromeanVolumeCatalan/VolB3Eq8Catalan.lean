@@ -24,8 +24,8 @@ open Real
     `computations/_li_2_q_util.vol_density_borromean`
     (where `mp.catalan ≈ 0.9159655942` is used).
 
-    The narrative reference is the open problem
-    `prop:geom-universality` (paper); this leg supplies the missing
+    The narrative reference was the conjecture
+    `geom-universality` (retired; record docs/audits/2026-10-11-retired-label-records.md §E); this leg supplies the missing
     Lean identity.
 
     **Theorem** (was previously an axiom; discharged 2026-06-07).

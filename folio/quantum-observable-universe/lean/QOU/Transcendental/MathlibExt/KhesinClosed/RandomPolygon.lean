@@ -79,7 +79,7 @@ theorem Net.mean_dbl_edge {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
       (wrap_ne hK N.two j)).lintegral_comp hk2).trans_le
         ((h j _ _ inferInstance inferInstance
       (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j)) _ _ (cut_mem s)).trans
-        (Finset.single_le_sum (f := D) (fun _ _ => zero_le _) (Finset.mem_univ j)))
+        (Finset.single_le_sum (f := D) (fun _ _ => zero_le) (Finset.mem_univ j)))
   exact (lintegral_mono fun s => h2 s).trans (by simp)
 
 end random

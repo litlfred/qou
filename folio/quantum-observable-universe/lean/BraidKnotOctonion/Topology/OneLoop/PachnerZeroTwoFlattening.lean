@@ -173,7 +173,6 @@ theorem exists_oneLoop_zeroTwo_flattening [DecidableEq K] (h : ZeroTwo w) (hs : 
   have hN' : ∀ e, ∑ k, pairing (P k) (N e k) + (x (some (some e)) - y (some (some e))) = 0 := fun e => by
     refine Eq.trans ?_ (hN e)
     simp [openPattern, pairing]
-    ring
   have hP' : gluingProd s P * w 0 0 = 1 := by rw [← hP, gluingProd_open N P Q x y s h]
   have hPP : ∑ k, pairing (P k) (P k) = 0 := sum_eq_zero fun k _ => by rw [pairing]; ring
   set m := f (.inr 0) 1 + f (.inr 1) 2 with hm

@@ -8,7 +8,7 @@
       "ref": "sim:affine-causal-cone",
       "title": "Causal cone of the $f_q$ iteration",
       "page": "simulators/affine_causal_cone.html",
-      "block": "folio/quantum-observable-universe/mechanics-of-the-aether/affine-causal-cone-sim.ts",
+      "block": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/affine-causal-cone-sim.ts",
       "uses": [
         "def:information-speed-of-light",
         "ex:q-connection"
@@ -39,10 +39,11 @@
       "ref": "sim:beta-decay-braid",
       "title": "Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices",
       "page": "simulators/beta_decay_braid.html",
-      "block": "folio/quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.ts",
+      "block": "folio/meqou-standard-model/nuclear-interactions/beta-decay-braid-visualizer.ts",
       "uses": [
         "def:categorical-neutron",
-        "def:transfer-matrix-operator"
+        "def:transfer-matrix-operator",
+        "rem:force-knot-identification"
       ],
       "views": [
         {
@@ -69,7 +70,7 @@
       "ref": "sim:beta-decay-halflife",
       "title": "Beta-Decay Half-Life Simulator",
       "page": "simulators/beta_decay_halflife.html",
-      "block": "folio/quantum-observable-universe/observations/beta-decay-simulator.ts",
+      "block": "folio/meqou-empirics/observations/beta-decay-simulator.ts",
       "uses": [
         "cor:spectral-decomposition-qvalue",
         "def:transfer-matrix-operator"
@@ -121,14 +122,14 @@
       "ref": "sim:braid-closure",
       "title": "Closed braid in the solid torus: components, period and rotor geometry",
       "page": "simulators/braid_closure.html",
-      "block": "folio/quantum-observable-universe/braids-and-knots/braid-closure-sim.ts",
+      "block": "folio/meqou-foundations/braids-and-knots/braid-closure-sim.ts",
       "uses": [
         "prop:braid-closure-geometry"
       ],
       "views": [
         {
           "name": "default",
-          "title": "Proton lift word (11 letters, B_3)",
+          "title": "An 11-letter word in B_3",
           "params": {
             "word": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0"
           }
@@ -144,10 +145,74 @@
       "mirrors": []
     },
     {
+      "ref": "sim:bring-braids-3d",
+      "title": "Closed braids on Bring's surface",
+      "page": "simulators/bring_braids_3d.html",
+      "block": "folio/meqou-geometry-and-mass/brings-surface/bring-braids-3d-sim.ts",
+      "uses": [
+        "def:brings-surface",
+        "def:braid-closure"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The braid $(\\sigma_0\\sigma_1^{-1})^3$ on the closed surface",
+          "params": {
+            "surface": "solid",
+            "word": "borromean",
+            "zoom": 1.2
+          }
+        },
+        {
+          "name": "hyperboloid",
+          "title": "The tiling of the hyperbolic plane on a hyperboloid",
+          "params": {
+            "surface": "bowl",
+            "word": "borromean"
+          }
+        },
+        {
+          "name": "disc",
+          "title": "The tiling in the Poincaré disc",
+          "params": {
+            "surface": "disc",
+            "word": "borromean"
+          }
+        },
+        {
+          "name": "true-size-ring",
+          "title": "A strip round a shortest closed geodesic, at true size",
+          "params": {
+            "surface": "ring",
+            "word": "borromean",
+            "loop": "A"
+          }
+        },
+        {
+          "name": "star-solid",
+          "title": "The dodecadodecahedron",
+          "params": {
+            "surface": "star",
+            "word": "borromean"
+          }
+        }
+      ],
+      "url": "simulators/bring_braids_3d.html?surface=solid&word=borromean&zoom=1.2",
+      "contract": true,
+      "figure": "#c",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "crates/qou-particles"
+      ]
+    },
+    {
       "ref": "sim:bring-branch-point",
       "title": "Bring's tessellation at a branch point",
       "page": "simulators/bring_branch_point.html",
-      "block": "folio/quantum-observable-universe/brings-surface/bring-branch-point-sim.ts",
+      "block": "folio/meqou-geometry-and-mass/brings-surface/bring-branch-point-sim.ts",
       "uses": [
         "rem:brings-smoothness",
         "def:brings-surface"
@@ -176,7 +241,7 @@
       "ref": "sim:brings-surface",
       "title": "Bring's Surface Simulator",
       "page": "simulators/brings_surface.html",
-      "block": "folio/quantum-observable-universe/observations/brings-surface-simulator.ts",
+      "block": "folio/meqou-empirics/observations/brings-surface-simulator.ts",
       "uses": [
         "def:quaternionic-spectral-resolvents"
       ],
@@ -240,7 +305,7 @@
       "ref": "sim:descent-rate-probe",
       "title": "Empirical descent-rate probe (SYT-cell pairs)",
       "page": "simulators/descent_rate_probe.html",
-      "block": "folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts",
+      "block": "folio/meqou-standard-model/mass-archimedean-realisation/descent-rate-probe-sim.ts",
       "uses": [
         "rem:mass-tower-syt-cells"
       ],
@@ -261,7 +326,7 @@
       "ref": "sim:double-slit-analytical",
       "title": "Double-Slit Analytical Simulator",
       "page": "simulators/double_slit_simulator.html",
-      "block": "folio/quantum-observable-universe/observations/double-slit-analytical.ts",
+      "block": "folio/meqou-empirics/observations/double-slit-analytical.ts",
       "uses": [
         "prop:local-aether-q",
         "def:categorical-dirac-operator",
@@ -338,7 +403,7 @@
       "ref": "sim:facet-split-net",
       "title": "Facet split net",
       "page": "simulators/facet_split_net.html",
-      "block": "folio/quantum-observable-universe/q-geometry/facet-split-net-sim.ts",
+      "block": "folio/meqou-geometry-and-mass/q-geometry/facet-split-net-sim.ts",
       "uses": [
         "prop:facet-stellar-area-split"
       ],
@@ -379,7 +444,7 @@
       "ref": "sim:gs-graph-moves",
       "title": "Gröbner–Shirshov steps as graph moves",
       "page": "simulators/gs_graph_moves.html",
-      "block": "folio/quantum-observable-universe/notation/gs-graph-moves-sim.ts",
+      "block": "folio/meqou-annexes/notation/gs-graph-moves-sim.ts",
       "uses": [
         "rem:glossary-groebner-shirshov-basis",
         "def:hecke-normal-form"
@@ -408,7 +473,7 @@
       "ref": "sim:jet-tower",
       "title": "Jet tower of the $q$-exponential",
       "page": "simulators/jet_tower.html",
-      "block": "folio/quantum-observable-universe/information-theory/jet-tower-sim.ts",
+      "block": "folio/meqou-standard-model/information-theory/jet-tower-sim.ts",
       "uses": [
         "prop:q-exponential-taylor",
         "thm:graded-observational-completeness-and-inner-outer-ca"
@@ -439,7 +504,7 @@
       "ref": "sim:knot-atom-diagrams",
       "title": "Knot Diagrams of Light Atoms ($Z \\leq 4$)",
       "page": "simulators/knot_atom_diagrams.html",
-      "block": "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-atom-diagrams-sim.ts",
+      "block": "folio/meqou-annexes/appendix-knot-periodic-table/knot-atom-diagrams-sim.ts",
       "uses": [
         "rem:knot-atom-diagrams"
       ],
@@ -465,7 +530,7 @@
       "ref": "sim:knot-exceptional-divisor",
       "title": "A knot in the exceptional divisor",
       "page": "simulators/knot_exceptional_divisor.html",
-      "block": "folio/quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.ts",
+      "block": "folio/meqou-geometry-and-mass/brings-surface/knot-exceptional-divisor-sim.ts",
       "uses": [
         "sec:approach-to-exceptional-divisor",
         "def:exceptional-divisor"
@@ -473,7 +538,7 @@
       "views": [
         {
           "name": "default",
-          "title": "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+          "title": "The word $\\sigma_0^2$: its closure is the Hopf link",
           "params": {
             "n": "2"
           }
@@ -494,12 +559,12 @@
       "ref": "sim:knot-periodic-table",
       "title": "Knot-Centric Periodic Table with Beta Decay",
       "page": "simulators/knot_periodic_table.html",
-      "block": "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table-sim.ts",
+      "block": "folio/meqou-annexes/appendix-knot-periodic-table/knot-periodic-table-sim.ts",
       "uses": [
         "prop:shell-structure-eigenvalues",
         "prop:knot-particle-correspondence",
         "prop:fermion-boson-knot-link",
-        "conj:fermion-boson-weight"
+        "rem:fermion-boson-weight"
       ],
       "views": [
         {
@@ -579,7 +644,7 @@
       "ref": "sim:lrd-throat",
       "title": "Little red dot throat (conditional schematic)",
       "page": "simulators/lrd_throat.html",
-      "block": "folio/quantum-observable-universe/predicted-spectra/lrd-throat-sim.ts",
+      "block": "folio/meqou-empirics/predicted-spectra/lrd-throat-sim.ts",
       "uses": [
         "conj:three-phase-balmer-cutoff",
         "thm:gabriels-horn-differential-redshift"
@@ -610,7 +675,7 @@
       "ref": "sim:multi-level-jet-sum",
       "title": "Multi-level jet-sum visualiser",
       "page": "simulators/multi_level_jet_sum.html",
-      "block": "folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts",
+      "block": "folio/meqou-standard-model/mass-archimedean-realisation/multi-level-jet-sum-sim.ts",
       "uses": [
         "rem:mass-tower-syt-cells"
       ],
@@ -631,7 +696,7 @@
       "ref": "sim:q-double-slit",
       "title": "q-Deformed Double-Slit Simulator",
       "page": "simulators/q_double_slit.html",
-      "block": "folio/quantum-observable-universe/observations/q-double-slit.ts",
+      "block": "folio/meqou-empirics/observations/q-double-slit.ts",
       "uses": [
         "prop:local-aether-q",
         "def:categorical-dirac-operator",
@@ -700,7 +765,7 @@
       "ref": "sim:q-double-slit-pattern",
       "title": "$q$-deformed double-slit pattern (massive particle)",
       "page": "simulators/q_double_slit_pattern.html",
-      "block": "folio/quantum-observable-universe/observations/q-double-slit-pattern-sim.ts",
+      "block": "folio/meqou-empirics/observations/q-double-slit-pattern-sim.ts",
       "uses": [
         "rem:double-slit-massive-pattern"
       ],
@@ -730,7 +795,7 @@
       "ref": "sim:q-parallel-transport",
       "title": "Parallel transport round the triangle of $V$",
       "page": "simulators/q_parallel_transport.html",
-      "block": "folio/quantum-observable-universe/quantum-observable-universes/q-parallel-transport-sim.ts",
+      "block": "folio/meqou-foundations/quantum-observable-universes/q-parallel-transport-sim.ts",
       "uses": [
         "prop:pion-half-figure-eight",
         "ex:q-connection"
@@ -759,7 +824,7 @@
       "ref": "sim:q-triangle-orbit",
       "title": "Orbit of $V = \\sigma_0\\sigma_1^{-1}$ in $H_3(q)$",
       "page": "simulators/q_triangle_orbit.html",
-      "block": "folio/quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.ts",
+      "block": "folio/meqou-foundations/braids-and-knots/q-triangle-orbit-sim.ts",
       "uses": [
         "prop:pion-half-figure-eight",
         "rem:figure-eight-reeb-theta-value"
@@ -789,7 +854,7 @@
       "ref": "sim:quantum-brings-surface",
       "title": "Quantum Bring's Surface Simulator",
       "page": "simulators/quantum_brings_surface.html",
-      "block": "folio/quantum-observable-universe/observations/quantum-brings-surface.ts",
+      "block": "folio/meqou-empirics/observations/quantum-brings-surface.ts",
       "uses": [
         "def:quaternionic-spectral-resolvents",
         "prop:color-elliptic",
@@ -914,7 +979,7 @@
       "ref": "sim:torus-at-q",
       "title": "Torus at $q$: shears, traces and quantum traces of Bring's systole torus",
       "page": "simulators/torus_at_q.html",
-      "block": "folio/quantum-observable-universe/brings-surface/torus-at-q-sim.ts",
+      "block": "folio/meqou-geometry-and-mass/brings-surface/torus-at-q-sim.ts",
       "uses": [
         "rem:bring-systole-torus-skein"
       ],
@@ -943,7 +1008,7 @@
       "ref": "sim:valley-stability",
       "title": "Valley of stability: beta-stability curve vs integer lattice",
       "page": "simulators/valley_stability.html",
-      "block": "folio/quantum-observable-universe/predicted-spectra/valley-stability.ts",
+      "block": "folio/meqou-empirics/predicted-spectra/valley-stability.ts",
       "uses": [
         "rem:valley-table"
       ],
@@ -1094,10 +1159,10 @@
   ],
   "findings": [
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
+    "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/meqou-standard-model/mass-archimedean-realisation/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:knot-periodic-table: simulators/knot_periodic_table.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts)",
+    "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/meqou-standard-model/mass-archimedean-realisation/multi-level-jet-sum-sim.ts)",
     "sim:quantum-brings-surface: simulators/quantum_brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "simulators/hadron_fold_stepper.html: no sim: block names this page",
     "simulators/q_tetrahedra.html: no sim: block names this page"

@@ -23,6 +23,7 @@ from __future__ import annotations
 import os
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,8 @@ from tetrahedral_alpha_simplex import (  # noqa: E402
     young_row_sq_half_sum,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+import qbeta_e0  # noqa: E402
+import tetrahedral_alpha_simplex as _tas  # noqa: E402
 
 WORK_DPS: int = 95
 OUT_DPS: int = 85
@@ -211,10 +214,40 @@ def verify_lean_combinatorial_and_young_identities() -> dict[str, Any]:
     }
 
 
-def evaluate_ten_nuclide_benchmark() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+# Two arms (owner card 2026-12-27, "Two arms: production + old basis"; issue #20862).
+#   production : the canonical energy unit, U-1 = m_e/f tower-summed (owner ruling 2026-12-04).
+#                This is the arm the probe's claim is about.
+#   e0_backup  : the documented backup E_0 = m_e/(q(q-1))/(1 - hbar_q^2), the unit this probe was
+#                written on (2026-11-28). A labelled comparison arm, not a prediction.
+ARMS: tuple[str, ...] = ("production", "e0_backup")
+
+
+@contextmanager
+def energy_unit_basis(arm: str):
+    """Evaluate inside one arm's energy unit. `e0_backup` routes `qbeta_e0.canonical` to the
+    documented backup `tower_summed` for the duration, and clears the scale cache on entry and exit
+    so neither arm sees the other's scales."""
+    if arm == "production":
+        _tas._SCALE_CACHE.clear()
+        yield
+        return
+    if arm != "e0_backup":
+        raise ValueError(f"unknown arm {arm!r}")
+    saved = (qbeta_e0.canonical, qbeta_e0.canonical_scaled)
+    qbeta_e0.canonical, qbeta_e0.canonical_scaled = qbeta_e0.tower_summed, qbeta_e0.tower_summed_scaled
+    _tas._SCALE_CACHE.clear()
+    try:
+        yield
+    finally:
+        qbeta_e0.canonical, qbeta_e0.canonical_scaled = saved
+        _tas._SCALE_CACHE.clear()
+
+
+def evaluate_ten_nuclide_benchmark(arm: str = "production") -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Evaluate OLD all-pairs C(A,2), 1D open-chain (A-1), and parameter-free 3D tetrahedral
-    alpha-simplex + Pauli symmetry + FCC Coulomb across all 10 benchmark nuclides at 95/85 dps."""
-    with mp.workdps(WORK_DPS):
+    alpha-simplex + Pauli symmetry + FCC Coulomb across all 10 benchmark nuclides at 95/85 dps,
+    in the energy unit of `arm` (see `ARMS`)."""
+    with energy_unit_basis(arm), mp.workdps(WORK_DPS):
         sc = get_tetrahedral_simplex_scales(WORK_DPS)
         rows: list[dict[str, Any]] = []
         abs_rel_errs_3d: list[mp.mpf] = []
@@ -280,9 +313,10 @@ def evaluate_ten_nuclide_benchmark() -> tuple[list[dict[str, Any]], dict[str, An
         max_abs_pct_3d = mp.mpf(100) * max(abs_rel_errs_3d)
 
         summary: dict[str, Any] = {
+            "arm": arm,
             "q0_85dps": fmt(sc["q0"], OUT_DPS),
-            "E0_tower_MeV_85dps": fmt(sc["e0_tower_MeV"], OUT_DPS),
-            "alpha_EM_form_b_inv_85dps": fmt(mp.mpf(1) / sc["alpha_em_form_b"], OUT_DPS),
+            "energy_unit_MeV_85dps": fmt(sc["e0_tower_MeV"], OUT_DPS),
+            "alpha_EM_form_c_inv_85dps": fmt(mp.mpf(1) / sc["alpha_em_form_c"], OUT_DPS),
             "B_4He_SU4_H12_net_MeV_85dps": fmt(sc["b4_hankel_net_MeV"], OUT_DPS),
             "B_4He_SU4_H12_strong_MeV_85dps": fmt(sc["b4_hankel_strong_MeV"], OUT_DPS),
             "phi2_inter_face_MeV_85dps": fmt(sc["phi2_wenzl_MeV"], OUT_DPS),
@@ -302,6 +336,10 @@ def evaluate_ten_nuclide_benchmark() -> tuple[list[dict[str, Any]], dict[str, An
                 and mp.mpf(rows[-1]["B_old_allpairs_MeV"]) > mp.mpf(15000)
                 and mp.mpf(rows[-1]["B_1D_chain_net_MeV"]) < mp.mpf(0)
             ),
+            "allpairs_blowup_and_1d_collapse": bool(
+                mp.mpf(rows[-1]["B_old_allpairs_MeV"]) > mp.mpf(15000)
+                and mp.mpf(rows[-1]["B_1D_chain_net_MeV"]) < mp.mpf(0)
+            ),
             "max_3d_rel_err_under_6pct": bool(max_abs_pct_3d < mp.mpf(6)),
         }
         return rows, summary
@@ -314,7 +352,9 @@ def main() -> int:
     mp.mp.dps = WORK_DPS
 
     comb_young = verify_lean_combinatorial_and_young_identities()
-    rows, summary = evaluate_ten_nuclide_benchmark()
+    arm_results = {arm: evaluate_ten_nuclide_benchmark(arm) for arm in ARMS}
+    rows, summary = arm_results["production"]
+    rows_cmp, summary_cmp = arm_results["e0_backup"]
 
     print("TETRAHEDRAL ALPHA-SIMPLEX COORDINATION & YOUNG CONTENT-SUM PROBE (85 dps, proton pin)")
     print(f"  q_0(proton)       = {summary['q0_85dps'][:32]}...")
@@ -337,6 +377,11 @@ def main() -> int:
             f"{mp.nstr(mp.mpf(r['B_3D_rel_err_pct']), 4):>7s}%"
         )
     print()
+    print(
+        f"  Comparison arm (E0 backup, not a prediction): mean 3D = "
+        f"{mp.nstr(mp.mpf(summary_cmp['mean_abs_rel_err_pct_3D_simplex']), 4)}%  max 3D = "
+        f"{mp.nstr(mp.mpf(summary_cmp['max_abs_rel_err_pct_3D_simplex']), 4)}%"
+    )
     print(
         f"  Mean |rel err|: OLD={mp.nstr(mp.mpf(summary['mean_abs_rel_err_pct_OLD_allpairs']), 5)}%  "
         f"1D={mp.nstr(mp.mpf(summary['mean_abs_rel_err_pct_1D_chain']), 5)}%  "
@@ -363,8 +408,21 @@ def main() -> int:
     wb.add_parameter("free_parameters", 0)
     wb.add_parameter("lean_module", "QOU.Nuclear.TetrahedralAlphaSimplexCoordination")
     wb.add_data("combinatorial_and_young_identities", comb_young)
+    wb.add_data(
+        "arms",
+        {
+            "ruling": "owner card 2026-12-27 'Two arms: production + old basis' (issue #20862)",
+            "production": "canonical energy unit U-1 (qbeta_e0.canonical); the claim arm",
+            "e0_backup": (
+                "documented backup E_0 = m_e/(q(q-1))/(1-hbar_q^2) (qbeta_e0.tower_summed); "
+                "labelled comparison arm, the unit this probe was written on"
+            ),
+        },
+    )
     wb.add_data("summary", summary)
     wb.add_data("ten_nuclide_benchmark", rows)
+    wb.add_data("comparison_e0_backup_summary", summary_cmp)
+    wb.add_data("comparison_e0_backup_ten_nuclide_benchmark", rows_cmp)
 
     wb.add_assertion(
         "tetrahedral_intra_simplex_and_linear_vs_choose_two_saturation",
@@ -387,12 +445,25 @@ def main() -> int:
         tolerance=0,
         source="Zero-fit SU(4) H_12 + 3D simplex + FCC Coulomb gives Q_2alpha(8Be) > 0 and B(12C) > 3*B(4He)",
     )
+    # Production arm: structural claim only. Its benchmark errors are REPORTED (summary), not
+    # gated: a tolerance re-sized to the production miss would be a fit (owner card 2026-12-27).
     wb.add_assertion(
-        "heavy_saturation_eliminates_allpairs_blowup_and_1d_collapse",
-        computed=bool(summary["heavy_saturation_achieved"] and summary["max_3d_rel_err_under_6pct"]),
+        "production_allpairs_blowup_and_1d_collapse",
+        computed=bool(summary["allpairs_blowup_and_1d_collapse"]),
         expected=True,
         tolerance=0,
-        source="Across 2H..238U, zero-fit 3D tetrahedral simplex stays within < 6% of AME2020 (mean ~1.95%)",
+        source="Production arm (U-1): 238U all-pairs C(A,2) > 15000 MeV and 1D open chain < 0 MeV",
+    )
+    # Comparison arm: the original claim, kept on the basis it was written on.
+    wb.add_assertion(
+        "comparison_e0_backup_heavy_saturation_and_under_6pct",
+        computed=bool(summary_cmp["heavy_saturation_achieved"] and summary_cmp["max_3d_rel_err_under_6pct"]),
+        expected=True,
+        tolerance=0,
+        source=(
+            "COMPARISON arm, E0 backup unit (not the production unit): across 2H..238U the zero-fit "
+            "3D tetrahedral simplex stays within < 6% of AME2020 (mean ~1.9%), as on 2026-11-28"
+        ),
     )
 
     out_path = wb.save(

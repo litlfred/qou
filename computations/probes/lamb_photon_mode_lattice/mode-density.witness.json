@@ -1,4 +1,5 @@
 {
+ "scriptFile": "mode_density_probe.py",
  "main (projector from K)": {
   "omega^0": "1",
   "omega^2": "1/8",

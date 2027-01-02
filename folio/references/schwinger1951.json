@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1951",
+  "title": "On gauge invariance and vacuum polarization",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1951,
+        6,
+        1
+      ]
+    ]
+  },
+  "volume": "82",
+  "issue": "5",
+  "page": "664-679",
+  "DOI": "10.1103/PhysRev.82.664",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1103/PhysRev.82.664",
+  "container-title": "Physical Review",
+  "note": "verified 2026-12-27 on the APS table of contents for Phys. Rev. 82(5) (title, author, page 664, 1 Jun 1951). The last page 679 is from the Lean site; the DOI follows the APS pattern for that article."
+}

@@ -20,7 +20,7 @@ strands of given labels all satisfy this law.
 * `uniform_reading` : on strands with equal labels, `F s x = F s 1 + w(x) • c`.
 * `uniform_reading_eq_labels_of_crossing` : if a crossing of two equal strands does not change
   the reading, then `c = 0` and every word on equal labels has the charge of its labels. This is
-  the case for the charge of `reeb-charge-circle`, the weight of the Reeb grading, when a crossing
+  the case for the weight on `reeb-time-loop`, the right torus weight, when a crossing
   preserves that weight (an input, not proved here).
 * `writhe_coefficient_eq_zero` : the paper's two candidates for the tau, `σ₀⁶σ₁⁻¹` (the ruled tau
   word) and `σ₀⁵σ₁σ₀` (a rotation of the other candidate `σ₀⁶σ₁`), have writhe `5` and `7`. If a

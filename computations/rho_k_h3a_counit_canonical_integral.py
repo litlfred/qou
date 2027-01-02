@@ -43,6 +43,13 @@ audit_only.  Reads the committed deuteron per-λ anchor data
 `-- Ref:` frobenius-cocasimir-refuted-deuteron.md (the sibling refutation +
 target); qbeta-counit-transition.md (the ε=⟨·,G⁻¹𝟙⟩ vs tr_M=⟨·,𝟙⟩ distinction).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json
 import os
 import sys
@@ -186,7 +193,7 @@ def main():
         "context": {
             "axis": "Δ_λ per-isotope binding closure (GAP-A) — deuteron anchor",
             "anchor_witness": "rho-k-h3a-co-casimir.witness.json",
-            "refutation_sibling": "folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.md",
+            "refutation_sibling": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.md",
             "counit_definition": "folio/quantum-observable-universe/particle-interactions/qbeta-counit-transition.md",
             "gate_rule": "no seventh FIT-based ansatz (this candidate is parameter-free, permitted; refuted on its own)",
         },

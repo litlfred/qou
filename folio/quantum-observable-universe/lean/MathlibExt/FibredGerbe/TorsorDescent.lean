@@ -1,5 +1,8 @@
 import MathlibExt.FibredGerbe.Torsor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Descent for torsors: the torsors under a sheaf of groups form a stack
 
@@ -505,23 +508,23 @@ namespace Torsor
 def uliftT {T : C} (P : Torsor.{t} J 𝒩 T) : Torsor.{max t w'} J 𝒩 T where
   Fib s := ULift.{w'} (P.Fib s)
   res h _ _ e a := ⟨P.res h e a.down⟩
-  res_id e a := ULift.ext _ _ (P.res_id e a.down)
-  res_res h k _ _ _ e e' a := ULift.ext _ _ (P.res_res h k e e' a.down)
+  res_id e a := ULift.ext (P.res_id e a.down)
+  res_res h k _ _ _ e e' a := ULift.ext (P.res_res h k e e' a.down)
   smul n a := ⟨P.smul n a.down⟩
-  one_smul a := ULift.ext _ _ (P.one_smul a.down)
-  mul_smul m n a := ULift.ext _ _ (P.mul_smul m n a.down)
-  res_smul h _ _ e n a := ULift.ext _ _ (P.res_smul h e n a.down)
+  one_smul a := ULift.ext (P.one_smul a.down)
+  mul_smul m n a := ULift.ext (P.mul_smul m n a.down)
+  res_smul h _ _ e n a := ULift.ext (P.res_smul h e n a.down)
   regular a b := by
     obtain ⟨n, hn, hu⟩ := P.regular a.down b.down
-    exact ⟨n, ULift.ext _ _ hn, fun m hm => hu m (congrArg ULift.down hm)⟩
+    exact ⟨n, ULift.ext hn, fun m hm => hu m (congrArg ULift.down hm)⟩
   locally s := by
     obtain ⟨R, hR, h⟩ := P.locally s
     exact ⟨R, hR, fun V f hf => let ⟨a⟩ := h f hf; ⟨⟨a⟩⟩⟩
   glue s R hR b hb := by
     obtain ⟨a, ha, hu⟩ := P.glue s R hR (fun V f hf => (b f hf).down)
       (fun V V' f hf k hk => congrArg ULift.down (hb f hf k hk))
-    exact ⟨⟨a⟩, fun V f hf => ULift.ext _ _ (ha f hf),
-      fun a' ha' => ULift.ext _ _ (hu a'.down fun V f hf => congrArg ULift.down (ha' f hf))⟩
+    exact ⟨⟨a⟩, fun V f hf => ULift.ext (ha f hf),
+      fun a' ha' => ULift.ext (hu a'.down fun V f hf => congrArg ULift.down (ha' f hf))⟩
 
 end Torsor
 

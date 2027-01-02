@@ -46,7 +46,7 @@ theorem prod_oneAdd {ι : Type*} (s : Finset ι) (f : ι → R) :
   | cons a s ha ih => rw [prod_cons, ih, oneAdd_mul, sum_cons]
 
 theorem isUnit_oneAdd (x : R) : IsUnit (oneAdd x) :=
-  isUnit_of_mul_eq_one _ (oneAdd (-x)) (by rw [oneAdd_mul, add_neg_cancel, oneAdd_zero])
+  IsUnit.of_mul_eq_one (a := _) (oneAdd (-x)) (by rw [oneAdd_mul, add_neg_cancel, oneAdd_zero])
 
 /-- `{h}_{q(1+ε)} = {h}_q (1 + e(h) ε)`. -/
 theorem qnum_oneAdd (q : R) {h : ℕ} {e : R} (he : e * qnum q h = ∑ i ∈ range h, i * q ^ i) :

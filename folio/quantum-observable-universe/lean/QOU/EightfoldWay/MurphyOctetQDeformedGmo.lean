@@ -221,7 +221,7 @@ private lemma blk6S12_eq (q : R) :
           (0, 0, 0, 0, q ^ 2, q ^ 3 - q)
           (q ^ 2, q ^ 3 - q, 0, 0, 0, q ^ 3 - q)
           (0, 0, q ^ 2, q ^ 3 - q, q ^ 3 - q, q ^ 4 - 2 * q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, blk6S2, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S1, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6S21_eq (q : R) :
     mul6 (blk6S2 q) (blk6S1 q) =
@@ -231,7 +231,7 @@ private lemma blk6S21_eq (q : R) :
           (q ^ 2, 0, q ^ 3 - q, 0, 0, q ^ 3 - q)
           (0, 0, 0, q ^ 2, 0, q ^ 3 - q)
           (0, q ^ 2, 0, q ^ 3 - q, q ^ 3 - q, q ^ 4 - 2 * q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, blk6S2, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S1, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6S121_eq (q : R) :
     mul6 (mul6 (blk6S1 q) (blk6S2 q)) (blk6S1 q) =
@@ -243,7 +243,7 @@ private lemma blk6S121_eq (q : R) :
           (q ^ 3, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, q ^ 5 - 2 * q ^ 3 + q,
             q ^ 5 - 2 * q ^ 3 + q, q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) := by
   rw [blk6S12_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S1, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem octetProj6_mul_q2_add_one_eq_full (q : R) :
     smulTab (q ^ 2 + 1) (octetProj6 q) = octetProj6Full q := by
@@ -252,53 +252,59 @@ theorem octetProj6_mul_q2_add_one_eq_full (q : R) :
   rw [blk6S121_eq, blk6S12_eq, blk6S21_eq]
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj6, heckeNorm, blk6S1, blk6S2, mk6, id6, addTab, subTab] <;>
+    (try simp [smulTab, octetProj6, heckeNorm, blk6S1, blk6S2, mk6, id6, addTab, subTab, Fin.coe_ofNat_eq_mod]) <;>
     ring
 
 theorem octetProj6_idem (q : R) :
     mul6 (octetProj6 q) (octetProj6 q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, smulTab, octetProj6, mk6] <;> ring
+    (try simp [mul6, smulTab, octetProj6, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem octetProj6_comm_s1 (q : R) :
     mul6 (octetProj6 q) (blk6S1 q) = mul6 (blk6S1 q) (octetProj6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, octetProj6, blk6S1, mk6] <;> ring
+    (try simp [mul6, octetProj6, blk6S1, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem octetProj6_comm_s2 (q : R) :
     mul6 (octetProj6 q) (blk6S2 q) = mul6 (blk6S2 q) (octetProj6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, octetProj6, blk6S2, mk6] <;> ring
+    (try simp [mul6, octetProj6, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
+-- Lean 4.35 port: `simp` replaces `dsimp` for `Fin`-literal matches and needs more time.
+set_option maxHeartbeats 1000000 in
 theorem isoSinglet6_idem (q : R) :
     mul6 (isoSinglet6 q) (isoSinglet6 q) = smulTab (q ^ 2 + 1) (isoSinglet6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, smulTab, isoSinglet6, subTab, id6, FE6, mul636, isoF, isoE] <;> ring
+    (try simp [mul6, smulTab, isoSinglet6, subTab, id6, FE6, mul636, isoF, isoE, Fin.coe_ofNat_eq_mod]) <;> ring
 
+-- Lean 4.35 port: `simp` replaces `dsimp` for `Fin`-literal matches and needs more time.
+set_option maxHeartbeats 1000000 in
 theorem FE_comm_s1 (q : R) :
     mul6 (FE6 q) (blk6S1 q) = mul6 (blk6S1 q) (FE6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, FE6, mul636, isoF, isoE, blk6S1, mk6] <;> ring
+    (try simp [mul6, FE6, mul636, isoF, isoE, blk6S1, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
+-- Lean 4.35 port: `simp` replaces `dsimp` for `Fin`-literal matches and needs more time.
+set_option maxHeartbeats 1000000 in
 theorem FE_comm_s2 (q : R) :
     mul6 (FE6 q) (blk6S2 q) = mul6 (blk6S2 q) (FE6 q) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, FE6, mul636, isoF, isoE, blk6S2, mk6] <;> ring
+    (try simp [mul6, FE6, mul636, isoF, isoE, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem tr_lambdaProj (q : R) :
     trace6 (mul6 (octetProj6 q) (isoSinglet6 q)) = 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
-  dsimp [trace6, mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE]
+  (try simp [trace6, mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem tr_sigma0Proj (q : R) :
     trace6 (mul6 (octetProj6 q) (isoTriplet6 q)) = 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
-  dsimp [trace6, mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE]
+  (try simp [trace6, mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE, Fin.coe_ofNat_eq_mod])
   ring
 
 /-- Cleared (`D(q) ×`) `Λ` mass on `uds`. -/
@@ -317,7 +323,7 @@ private lemma blk6S11_eq (q : R) :
           (0, 0, 0, q ^ 2, 0, q ^ 3 - q)
           (0, q ^ 3 - q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
           (0, 0, 0, q ^ 3 - q, 0, q ^ 4 - q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S1, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6S2S11_eq (q : R) :
     mul6 (blk6S2 q) (mul6 (blk6S1 q) (blk6S1 q)) =
@@ -329,7 +335,7 @@ private lemma blk6S2S11_eq (q : R) :
           (0, q ^ 4 - q ^ 2, 0, q ^ 5 - 2 * q ^ 3 + q, q ^ 5 - q ^ 3 + q,
             q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) := by
   rw [blk6S11_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S2, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6L3_eq (q : R) :
     mul6 (mul6 (blk6S2 q) (mul6 (blk6S1 q) (blk6S1 q))) (blk6S2 q) =
@@ -344,7 +350,7 @@ private lemma blk6L3_eq (q : R) :
             q ^ 7 - 3 * q ^ 5 + 3 * q ^ 3 - q, q ^ 7 - 2 * q ^ 5 + 2 * q ^ 3 - q,
             q ^ 8 - 2 * q ^ 6 + 3 * q ^ 4 - 2 * q ^ 2 + 1) := by
   rw [blk6S2S11_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S2, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> (try simp [mul6, blk6S2, mk6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma octetSing6_eq (q : R) :
     mul6 (octetProj6 q) (isoSinglet6 q) =
@@ -355,7 +361,7 @@ private lemma octetSing6_eq (q : R) :
           (-q ^ 4, q ^ 3, q ^ 3, -q ^ 2, q ^ 6 + q ^ 4, -q ^ 5 - q ^ 3)
           (q ^ 3, -q ^ 2, -q ^ 2, q, -q ^ 5 - q ^ 3, q ^ 4 + q ^ 2) := by
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE] <;> ring
+    (try simp [mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma octetTrip6_eq (q : R) :
     mul6 (octetProj6 q) (isoTriplet6 q) =
@@ -366,7 +372,7 @@ private lemma octetTrip6_eq (q : R) :
           (-q ^ 2, -q ^ 3, -q ^ 3, -q ^ 4, q ^ 2 + 1, q ^ 3 + q)
           (-q ^ 3, -q ^ 4, -q ^ 4, -q ^ 5, q ^ 3 + q, q ^ 4 + q ^ 2) := by
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE] <;> ring
+    (try simp [mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem massLambda_eq (q wu wd ws : R) :
     massLambda q wu wd ws =
@@ -376,7 +382,7 @@ theorem massLambda_eq (q wu wd ws : R) :
   unfold massLambda murphy6
   dsimp only []
   rw [octetSing6_eq, blk6L3_eq, blk6S11_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  (try simp [trace6, mul6, mk6, addTab, smulTab, diag6, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem massSigma0_eq (q wu wd ws : R) :
@@ -387,7 +393,7 @@ theorem massSigma0_eq (q wu wd ws : R) :
   unfold massSigma0 murphy6
   dsimp only []
   rw [octetTrip6_eq, blk6L3_eq, blk6S11_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  (try simp [trace6, mul6, mk6, addTab, smulTab, diag6, Fin.coe_ofNat_eq_mod])
   ring
 
 /-! ## The `{a, a, b}` 3-state blocks: `N`, `Σ⁺`, `Ξ⁰` (`[CommRing R]`) -/
@@ -440,15 +446,15 @@ theorem octetProj3N_mul_q2_add_one (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3N q) = octetProj3Full q 0 (q ^ 2 - 1) := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3N, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
-      block3S1, block3S2, mk3, id3, addTab, subTab, mul3] <;> ring
+    (try simp [smulTab, octetProj3N, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
+      block3S1, block3S2, mk3, id3, addTab, subTab, mul3, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem octetProj3Xi_mul_q2_add_one (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3Xi q) = octetProj3Full q (q ^ 2 - 1) 0 := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3Xi, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
-      block3S1, block3S2, mk3, id3, addTab, subTab, mul3] <;> ring
+    (try simp [smulTab, octetProj3Xi, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
+      block3S1, block3S2, mk3, id3, addTab, subTab, mul3, Fin.coe_ofNat_eq_mod]) <;> ring
 
 /-- Cleared (`q⁴ ×`) forward Murphy operator on `{a, a, b}`. -/
 def murphy3 (q eac ebc A B : R) : Tab 3 3 R :=
@@ -479,16 +485,16 @@ theorem massN_eq (q A B : R) :
       q ^ 2 * (q ^ 2 + 1) *
         (2 * A * q ^ 8 + 4 * A * q ^ 6 + 3 * A * q ^ 4 + A * q ^ 2 + 2 * A +
           3 * B * q ^ 4 + 3 * B * q ^ 2) := by
-  dsimp [massN, trace3, mul3, octetProj3N, murphy3, block3S1, block3S2, mk3,
-    addTab, smulTab, diag3]
+  (try simp [massN, trace3, mul3, octetProj3N, murphy3, block3S1, block3S2, mk3,
+    addTab, smulTab, diag3, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem massXi_eq (q wu ws : R) :
     massXi q wu ws =
       q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) *
         (ws * q ^ 4 + 3 * ws * q ^ 2 + wu * q ^ 4 - wu * q ^ 2 + 2 * wu) := by
-  dsimp [massXi, trace3, mul3, octetProj3Xi, murphy3, block3S1, block3S2, mk3,
-    addTab, smulTab, diag3]
+  (try simp [massXi, trace3, mul3, octetProj3Xi, murphy3, block3S1, block3S2, mk3,
+    addTab, smulTab, diag3, Fin.coe_ofNat_eq_mod])
   ring
 
 /-! ## GMO and the `Λ`–`Σ⁰` order (`[CommRing R]`) -/
@@ -532,12 +538,12 @@ def blk6S2inv (q : R) : Tab 6 6 R := subTab (blk6S2 q) (smulTab (q ^ 2 - 1) id6)
 theorem blk6S1_mul_inv (q : R) : mul6 (blk6S1 q) (blk6S1inv q) = smulTab (q ^ 2) id6 := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6] <;> ring
+    (try simp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem blk6S2_mul_inv (q : R) : mul6 (blk6S2 q) (blk6S2inv q) = smulTab (q ^ 2) id6 := by
   funext i j
   fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+    (try simp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 /-- Cleared (`q⁴ ×`) reversed weighted Murphy operator on `uds`. -/
 def murphy6Rev (q wu wd ws : R) : Tab 6 6 R :=
@@ -565,7 +571,7 @@ private lemma blk6T11_eq (q : R) :
           (0, -q ^ 3 + q, 0, 0, q ^ 2, 0)
           (0, 0, 0, -q ^ 3 + q, 0, q ^ 2) := by
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6] <;> ring
+    (try simp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6T2T11_eq (q : R) :
     mul6 (blk6S2inv q) (mul6 (blk6S1inv q) (blk6S1inv q)) =
@@ -578,7 +584,7 @@ private lemma blk6T2T11_eq (q : R) :
           (0, -q ^ 4 + q ^ 2, 0, 0, q ^ 3, 0) := by
   rw [blk6T11_eq]
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+    (try simp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 private lemma blk6TL3_eq (q : R) :
     mul6 (mul6 (blk6S2inv q) (mul6 (blk6S1inv q) (blk6S1inv q))) (blk6S2inv q) =
@@ -594,7 +600,7 @@ private lemma blk6TL3_eq (q : R) :
           (-q ^ 5 + q ^ 3, 0, 0, 0, -q ^ 5 + q ^ 3, q ^ 4) := by
   rw [blk6T2T11_eq]
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+    (try simp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6, Fin.coe_ofNat_eq_mod]) <;> ring
 
 theorem massLambdaRev_eq (q wu wd ws : R) :
     massLambdaRev q wu wd ws =
@@ -604,7 +610,7 @@ theorem massLambdaRev_eq (q wu wd ws : R) :
   unfold massLambdaRev murphy6Rev
   dsimp only []
   rw [octetSing6_eq, blk6TL3_eq, blk6T11_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  (try simp [trace6, mul6, mk6, addTab, smulTab, diag6, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem massSigma0Rev_eq (q wu wd ws : R) :
@@ -615,7 +621,7 @@ theorem massSigma0Rev_eq (q wu wd ws : R) :
   unfold massSigma0Rev murphy6Rev
   dsimp only []
   rw [octetTrip6_eq, blk6TL3_eq, blk6T11_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  (try simp [trace6, mul6, mk6, addTab, smulTab, diag6, Fin.coe_ofNat_eq_mod])
   ring
 
 /-- Cleared (`q⁴ ×`) reversed Murphy operator on `{a, a, b}`. -/
@@ -639,8 +645,8 @@ theorem massNRev_eq (q wu wd : R) :
     massNRev q wu wd =
       q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) *
         (2 * q ^ 4 * wd - q ^ 2 * wd + 3 * q ^ 2 * wu + wd + wu) := by
-  dsimp [massNRev, trace3, mul3, octetProj3N, murphy3Rev, block3S1, block3S2, mk3,
-    addTab, subTab, smulTab, id3, diag3]
+  (try simp [massNRev, trace3, mul3, octetProj3N, murphy3Rev, block3S1, block3S2, mk3,
+    addTab, subTab, smulTab, id3, diag3, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem massXiRev_eq (q wu ws : R) :
@@ -648,8 +654,8 @@ theorem massXiRev_eq (q wu ws : R) :
       q ^ 2 * (q ^ 2 + 1) *
         (2 * q ^ 8 * ws + q ^ 6 * ws + 3 * q ^ 6 * wu + 3 * q ^ 4 * ws + 3 * q ^ 4 * wu +
           4 * q ^ 2 * ws + 2 * ws) := by
-  dsimp [massXiRev, trace3, mul3, octetProj3Xi, murphy3Rev, block3S1, block3S2, mk3,
-    addTab, subTab, smulTab, id3, diag3]
+  (try simp [massXiRev, trace3, mul3, octetProj3Xi, murphy3Rev, block3S1, block3S2, mk3,
+    addTab, subTab, smulTab, id3, diag3, Fin.coe_ofNat_eq_mod])
   ring
 
 theorem xi_minus_n_rev (q a δ : R) :

@@ -4,8 +4,11 @@ import MathlibExt.RegTraceGram
 import HeckeTemperleyLieb.HeckeGramFactorial
 import Mathlib.RingTheory.Trace.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
-# QOU.Hecke.H2TraceForm — the first fully axiom-free `WenzlCriterion` discharge
+# QOU.Hecke.H2TraceForm — Wenzl's criterion at `n = 2` from the trace form
 
 Bricks `qou-lrz1` + `qou-twwf` at `n = 2`, composed.  On the genuine
 `2`-dimensional algebra `H_2(q) = AdjoinRoot(X²-(q-1)X-q)`
@@ -21,10 +24,9 @@ The three trace values are computed, not assumed:
 * `tr(σ) = q-1` (the diagonal of left multiplication by `σ`);
 * `tr(σ²) = q²+1` (the root relation `σ² = (q-1)σ + q` + `K`-linearity).
 
-The capstone `h2_isSemisimpleRing_of_generic` is the **first rank at which
-`WenzlCriterion` is discharged with no cited class and no `sorry`** — the
-whole `det(Gram) = [n]_q!` ⇒ semisimplicity chain realised concretely at
-`n = 2`.
+The capstone `h2_isSemisimpleRing_of_generic` is Wenzl's criterion at `n = 2`, by
+the chain `det(Gram) = [2]_q² ≠ 0` ⇒ semisimplicity. At every rank:
+`BraidKnotOctonion.HeckeSemisimpleCriterion`.
 -/
 
 namespace QOU.Hecke
@@ -112,7 +114,7 @@ theorem h2_trace_gen_sq [Nontrivial K] (q : K) :
     equals `h2GramMatrix` (sorry-free).**  Each entry `tr(σⁱ·σʲ)` reduces to
     the asserted literal via the three computed traces. -/
 theorem h2_regTraceGram_eq [Nontrivial K] (q : K) :
-    BilinForm.toMatrix (h2Basis q)
+    LinearMap.BilinForm.toMatrix (h2Basis q)
         (regTraceBilin K (AdjoinRoot (h2Poly q)))
       = h2GramMatrix q := by
   ext i j
@@ -129,11 +131,11 @@ theorem h2_regTraceGram_eq [Nontrivial K] (q : K) :
 /-- **`det(Gram) = [2]_q²` for the actual `H_2(q)` regular trace form
     (sorry-free).** -/
 theorem h2_regTraceGram_det [Nontrivial K] (q : K) :
-    (BilinForm.toMatrix (h2Basis q)
+    (LinearMap.BilinForm.toMatrix (h2Basis q)
         (regTraceBilin K (AdjoinRoot (h2Poly q)))).det = qIntGeo q 2 ^ 2 := by
   rw [h2_regTraceGram_eq, h2GramMatrix_det]
 
-/-- **First fully axiom-free `WenzlCriterion` discharge (sorry-free).**  For
+/-- **Wenzl's criterion at `n = 2`.**  For
     Wenzl-generic `q` (here: `q ≠ 1` and `q² ≠ 1`, i.e. `QGeneric q 2`),
     the Iwahori–Hecke algebra `H_2(q) = AdjoinRoot(X²-(q-1)X-q)` is
     semisimple — proved with **no cited class and no `sorry`**, by

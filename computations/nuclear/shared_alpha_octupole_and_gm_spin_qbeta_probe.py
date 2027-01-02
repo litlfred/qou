@@ -51,7 +51,7 @@ from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 from mpmath.calculus.quadrature import GaussLegendre  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
+from arm_alpha_level_sets import derived_alpha_preformation  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -81,7 +81,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     CAP_PORTS,
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -377,7 +377,7 @@ def main() -> int:
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
     lambda_e_fm = hbar_c_mev_fm / m_e
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1045,8 +1045,6 @@ def main() -> int:
         )
 
     # ── 4. Evaluate All 8 Pre-Registered Zero-Fit Ablation Arms (`selected = "none"`) ──
-    p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -1311,12 +1309,7 @@ def main() -> int:
             )
             t_bare_s = wkb["T_half_prolate_s"]
             kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-            if np_ == 126:
-                s_bcs = one / mp.mpf(20)
-            else:
-                _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-                _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-                s_bcs = max(fp1) * max(fn1)
+            s_bcs = derived_alpha_preformation(zp, np_, kram_gap, q0, m_p_pred, r0_fcc_fm, hbar_c_mev_fm)
             t_bcs_s = t_bare_s / s_bcs
             dex_bcs = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_bcs))

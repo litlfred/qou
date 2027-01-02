@@ -38,10 +38,10 @@
 - strong, connected rank 5: -406.42087 MeV
 - strong, connected rank 6: 811.2437054 MeV
 - Coulomb, rank 2 (all clusters): 1.707866711 MeV
-- Coulomb, rank 3 (all clusters): -2.295887404e-41 MeV
-- Coulomb, rank 4 (all clusters): 6.600676286e-41 MeV
-- Coulomb, rank 5 (all clusters): 1.922805701e-40 MeV
-- Coulomb, rank 6 (all clusters): 6.342388953e-40 MeV
+- Coulomb, rank 3 (all clusters): 3.15684518e-41 MeV
+- Coulomb, rank 4 (all clusters): -3.702118439e-40 MeV
+- Coulomb, rank 5 (all clusters): 1.291436665e-40 MeV
+- Coulomb, rank 6 (all clusters): -2.129435567e-39 MeV
 - labelled shapes with a nonzero strong cell term: 191 of 698; non-clique among them: 185
     - 6-site open (2p4n) x1: 11.163759 MeV each
     - 6-site open (3p3n) x2: 10.853828 MeV each
@@ -51,18 +51,18 @@
     - 6-site open (3p3n) x6: 5.5368113 MeV each
     - 6-site open (2p4n) x4: 5.359319 MeV each
     - 6-site open (4p2n) x4: 5.359319 MeV each
-### Z=8 N=8 (A=16): B_strong = 117.60605 MeV, Coulomb = 3.041163063 MeV; exhaustive check: None
+### Z=8 N=8 (A=16): B_strong = 117.60605 MeV, Coulomb = 3.041163062 MeV; exhaustive check: None
 - strong, connected rank 1: 0.0 MeV
 - strong, connected rank 2: 101.6330744 MeV
 - strong, connected rank 3: 122.3353426 MeV
 - strong, connected rank 4: 23.75141233 MeV
 - strong, connected rank 5: -1037.51281 MeV
 - strong, connected rank 6: 2543.30226 MeV
-- Coulomb, rank 2 (all clusters): 3.041163063 MeV
-- Coulomb, rank 3 (all clusters): -1.033149332e-40 MeV
-- Coulomb, rank 4 (all clusters): 9.212248208e-40 MeV
-- Coulomb, rank 5 (all clusters): 6.600676286e-40 MeV
-- Coulomb, rank 6 (all clusters): 1.720767609e-38 MeV
+- Coulomb, rank 2 (all clusters): 3.041163062 MeV
+- Coulomb, rank 3 (all clusters): 6.887662212e-41 MeV
+- Coulomb, rank 4 (all clusters): -9.527932726e-40 MeV
+- Coulomb, rank 5 (all clusters): 4.649171993e-40 MeV
+- Coulomb, rank 6 (all clusters): -9.229467364e-39 MeV
 - labelled shapes with a nonzero strong cell term: 301 of 1326; non-clique among them: 295
     - 6-site open (2p4n) x1: 11.163759 MeV each
     - 6-site open (4p2n) x1: 11.163759 MeV each

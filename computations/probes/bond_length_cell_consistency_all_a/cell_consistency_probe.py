@@ -17,7 +17,7 @@ def main():
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     res = {}
     for arm, a in (("P", mp.mpf(0)), ("Y", lam / 2)):
         rows = []
@@ -45,7 +45,8 @@ def main():
         d3 = dict(rows)[3]
         chk[arm] = {"T1_const_5pct": bool(spread < mp.mpf("0.05")), "T2_linear_R2_gt_0.99": bool(r2 > mp.mpf("0.99")), "T3_d3_matches_1.4746_1pct": bool(abs(d3 / mp.mpf("1.4746") - 1) < mp.mpf("0.01"))}
         print(arm, "d*(3)=%.4f spread(11-59)=%.2f%% slope=%.4f intercept(A->inf)=%.4f R2=%.4f" % (d3, 100 * spread, sl, ic, r2), chk[arm])
-        print("  d*(A):", " ".join("%d:%.3f" % (A, float(d)) for A, d in rows if A in (3, 4, 7, 12, 16, 24, 32, 40, 50, 60)))
+        from decimal import Decimal as _Dec
+        print("  d*(A):", " ".join("%d:%.3f" % (A, _Dec(mp.nstr(mp.mpf(d), 18))) for A, d in rows if A in (3, 4, 7, 12, 16, 24, 32, 40, 50, 60)))
         out["arms"][arm] = {"d_star_over_lambda": {str(A): mp.nstr(d, 10) for A, d in rows}, "spread_11_59": mp.nstr(spread, 30), "slope": mp.nstr(sl, 30), "intercept": mp.nstr(ic, 30), "R2": mp.nstr(r2, 30)}
     out["checks"] = chk
     (_HERE / "cell-consistency.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")

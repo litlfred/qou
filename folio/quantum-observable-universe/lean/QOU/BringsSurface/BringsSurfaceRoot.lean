@@ -85,30 +85,30 @@ structure LagrangeResolvents where
 /-! ## §3  Color Tube Coordinates -/
 
 /-- **Color tube coordinates**: the decomposition of Bring's surface
-    coordinates into spacetime `(x₀, x₁)` and chiral `(x₂, x₃, x₄)`
+    coordinates into pair coordinates `(x₀, x₁)` and chiral `(x₂, x₃, x₄)`
     degrees of freedom.
 
-    The projective ratio `z = x₀/x₁ ∈ CP¹` parametrises the spacetime base.
+    The projective ratio `z = x₀/x₁ ∈ CP¹` parametrises the base.
 
     LaTeX: `\label{def:color-tube-coordinates}` -/
 structure ColorTubeCoordinates where
-  /-- Spacetime coordinate `z = x₀/x₁`. -/
+  /-- Pair ratio `z = x₀/x₁`. -/
   z : ℂ
   /-- Chiral coordinates `(x₂, x₃, x₄)`. -/
   chiral : Fin 3 → ℂ
 
-/-- **Color tube fibers**: the chiral fiber at a given spacetime point,
+/-- **Color tube fibers**: the chiral fiber at a given base point,
     consisting of the three roots of the chiral cubic constraint.
 
     LaTeX: `\label{def:color-tube-fibers}` -/
 structure ColorTubeFiber where
-  /-- The spacetime base point. -/
+  /-- The base point. -/
   base : ℂ
   /-- The three chiral roots at this point. -/
   roots : Fin 3 → ℂ
 
-/-- **Observed spacetime value**: the projection from the full Bring's
-    surface data to the spacetime base CP¹.
+/-- **Observed pair ratio**: the projection from the full Bring's
+    surface data to the base CP¹.
 
     LaTeX: `\label{def:observed-value}` -/
 def observedValue (ct : ColorTubeCoordinates) : ℂ := ct.z
@@ -146,67 +146,49 @@ structure QuaternionicResolvents where
     LaTeX: `\label{rem:brings-qou-4tuple}` -/
 def num_branch_points : ℕ := 6
 
-/-- The covering degree of the projection `S → CP¹` is 4. -/
-def covering_degree : ℕ := 4
+/-- The covering degree of the projection `z = x₀/x₁ : S → CP¹` is 6. It is the quotient by the
+    `S₃` that permutes `x₂, x₃, x₄`. -/
+def covering_degree : ℕ := 6
 
 /-- Branch points, covering degree, genus, and Euler characteristic
     are related by Riemann–Hurwitz:
     `χ(S) = deg · χ(CP¹) − (number of ramification points)`.
-    Here: `−6 = 4 · 2 − 14`, using total ramification 14. -/
+    Here: `−6 = 6 · 2 − 18`, using total ramification 18: three points of index 2 over each of
+    the 6 branch points. -/
 theorem riemann_hurwitz_check :
-    eulerChar = (covering_degree : ℤ) * 2 - 14 := by
+    eulerChar = (covering_degree : ℤ) * 2 - 18 := by
   simp [eulerChar, covering_degree]
 
 /-! ## §8  MI–SW Abelianisation -/
 
-/-- **Abelianisation of the MI integral on exceptional divisors.**
-    On each exceptional divisor `E_c ≅ CP¹`, the SU(2) bundle trivialises
-    (since `π₁(SU(2)) = 0`), so the nonabelian MI integral of the
-    connection–curvature pair abelianises.  The Cartan component of the
-    restricted connection equals the Seiberg–Witten differential `lam_SW = X dz`,
-    and the MI integral at jet level `n` is the exponential of the `n`-th prolonged SW period.
+/-- **Abelianisation of the multiplicative integral of a Cartan-valued connection.** `expH` is
+    the homomorphism `c ↦ exp (c H)`, `sw_period n` the period of the connection at jet level `n`,
+    and `mi_integral n` its multiplicative integral. The class says that the second is the
+    exponential of the first, at every level.
 
-    `(MI∫_{E_c} (∇_A q, L ∧ F⁺))_{Jⁿ} = exp(a_D^(n) H) = exp((∮_γ lam_SW^(n)) H)`
+    It is derived, not assumed, in two cases:
+    * for ordered products in any monoid (`QOU.BringsSurface.miswAbelianisation_orderedProd`);
+    * for the multiplicative integral of `a n (t) dt · H` along a path
+      (`QOU.Transcendental.BringsSurface.misw_abelianisation_path`).
 
-    Proof outline:
-    (1) SU(2) bundle over S² is trivial → connection abelianises to U(1)
-    (2) Fake-flatness F_A = B forces 2-form datum into Cartan subalgebra on E_c
-    (3) MI integral reduces to classical contour integral of lam_SW^(n)
+    It cannot hold for one integral over a closed surface and the periods around all circles on it,
+    unless all residues are integers
+    (`QOU.Transcendental.BringsSurface.cartan_abelianisation`, item 3).
 
-    **RESTATED 2026-08-08 (bean `qou-kyst`) — was vacuous.** The previous form
-    took `fake_flat_abelian : ∀ k, mi_integral k = sw_period k` as a hypothesis
-    and returned `fake_flat_abelian n`: the hypothesis WAS the conclusion, so
-    steps (1)-(3) were assumed, not derived, and a reader could discharge it by
-    supplying the very statement it claimed to prove.
-
-    It is now carried the way this corpus carries its other open content-bearing
-    claims (§3b-tax, as for `QDifferenceKernelIsProlongationSymbol`): a **class
-    with no instance**. `MISWAbelianisation` names the abelianisation as a
-    typeclass field; `mi_sw_abelianisation` derives the conclusion from it. The
-    open state is now visible in the *type* rather than hidden a hypothesis
-    that happens to be the goal, and it can no longer be discharged by
-    restatement — an instance must exhibit the abelianisation.
-
-    Mathlib cannot support a real instance: (1) needs principal bundles and
-    classifying spaces over `S²`, (2) nonabelian gauge theory and Lie-algebra
-    valued 2-forms, (3) Yekutieli's nonabelian multiplicative integration. None
-    exists. So the honest state is "no instance", and that is what this is.
-
-    LaTeX: `\label{conj:mi-sw-abelianisation}` -/
+    LaTeX: `\label{prop:mi-sw-abelianisation}` -/
 -- Ref: [yekutieli2015] Amnon Yekutieli, *Nonabelian Multiplicative Integration on Surfaces*, 2015
 class MISWAbelianisation {P G : Type*} [AddMonoid P] [Monoid G]
     (expH : Multiplicative P →* G) (sw_period : ℕ → P) (mi_integral : ℕ → G) : Prop where
-  /-- On the Cartan line the nonabelian MI integral reduces to the exponential of the contour
-  integral of `λ_SW^(n)`. `expH` is `c ↦ exp (c H)`. **No instance is provided**;
-  see the note above. -/
+  /-- The multiplicative integral is the exponential of the period, at every level. -/
   abelianises : ∀ k, mi_integral k = expH (Multiplicative.ofAdd (sw_period k))
 
+/-- The multiplicative integral at level `n` is the exponential of the period at level `n`. -/
 theorem mi_sw_abelianisation {P G : Type*} [AddMonoid P] [Monoid G]
     (_bs : BringsSurface)
     (n : ℕ)  -- vertical degree (jet level)
     (expH : Multiplicative P →* G)  -- `c ↦ exp (c H)`
     (sw_period : ℕ → P)  -- `a_D^(n)` for each jet level
-    (mi_integral : ℕ → G)  -- `(MI∫_{E_c}(∇_A q, L ∧ F⁺))_{Jⁿ}`
+    (mi_integral : ℕ → G)  -- the multiplicative integral at each jet level
     [K : MISWAbelianisation expH sw_period mi_integral] :
     mi_integral n = expH (Multiplicative.ofAdd (sw_period n)) :=
   K.abelianises n
@@ -236,13 +218,13 @@ structure BringsQOU where
   aut_order_eq : automorphism_order = 120 := by rfl
   /-- Number of branch points of the covering `S → CP¹`. -/
   branch_points_eq : num_branch_points = 6 := by rfl
-  /-- Total ramification of the covering equals 14. -/
-  total_ramification : (covering_degree : ℤ) * 2 - eulerChar = 14 := by
+  /-- Total ramification of the covering equals 18. -/
+  total_ramification : (covering_degree : ℤ) * 2 - eulerChar = 18 := by
     simp [covering_degree, eulerChar]
 
 /-- The Riemann–Hurwitz relation holds for the Bring's QOU data:
     `χ(S) = deg · χ(CP¹) − (total ramification)`. -/
-theorem is_qou (_bq : BringsQOU) : eulerChar = (covering_degree : ℤ) * 2 - 14 :=
+theorem is_qou (_bq : BringsQOU) : eulerChar = (covering_degree : ℤ) * 2 - 18 :=
   riemann_hurwitz_check
 
 /-- **Observability data** for the quantum Schur lemma argument.

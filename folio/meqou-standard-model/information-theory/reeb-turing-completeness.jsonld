@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-reeb-turing-completeness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-turing-completeness",
+  "kind": "remark",
+  "title": "Universal computation in 3D contact geometry: Cardona–Miranda–Peralta-Salas–Presas",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+    "papers/meqou-standard-model/blocks/def-computational-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
+    "papers/meqou-geometry-and-mass/blocks/rem-skein-turing-machine"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-quantum-computational-universality",
+  "cites": [
+    "references/cardona2021",
+    "references/cardona2023",
+    "references/tao2019"
+  ],
+  "tags": [
+    "reeb-flow",
+    "turing-completeness",
+    "contact-geometry",
+    "universal-computation",
+    "information-theory",
+    "miranda"
+  ],
+  "text": "reeb-turing-completeness.md",
+  "provenance": "authored"
+}

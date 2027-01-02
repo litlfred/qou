@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/def-weak-axial-cabibbo-cayley",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:weak-axial-cabibbo-cayley",
+  "kind": "definition",
+  "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight (a choice of the model)",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-weak-axial-cabibbo-consequences"
+  ],
+  "tags": [
+    "weak-interaction",
+    "axial-coupling",
+    "cabibbo"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+  "text": "weak-axial-cabibbo-cayley.md",
+  "provenance": "authored"
+}

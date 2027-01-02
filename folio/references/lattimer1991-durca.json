@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lattimer1991-durca",
+  "type": "article-journal",
+  "title": "Direct URCA process in neutron stars",
+  "author": [
+    {
+      "family": "Lattimer",
+      "given": "James M."
+    },
+    {
+      "family": "Pethick",
+      "given": "C. J."
+    },
+    {
+      "family": "Prakash",
+      "given": "Madappa"
+    },
+    {
+      "family": "Haensel",
+      "given": "Pawel"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "66",
+  "issue": "21",
+  "page": "2701-2704",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.66.2701",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.66.2701) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -20,7 +20,7 @@ It holds over any commutative ring, with no division and no order. The limit `n 
 
 No empirical value enters this file.
 
--- Ref: [gasper-rahman2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed.,
+-- Ref: [gasper-rahman-2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed.,
 --   CUP 2004, Ex. 1.2(vi) (Rothe 1811); Andrews, *The Theory of Partitions*, Thm. 3.3.
 -/
 

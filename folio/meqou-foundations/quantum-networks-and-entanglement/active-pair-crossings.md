@@ -1,0 +1,6 @@
+Take braid words on four strands: three quark strands at the first three places, then one strand of a pair whose partner stands aside. Let the letters $\sigma_0^{\pm1}, \sigma_1^{\pm1}, \sigma_2^{\pm1}$ be given by invertible elements of an algebra over a commutative ring $R$, and a word by the product of its letters from left to right. Let $E = E^2$ be an element of the algebra, the projector on the singlet of the pair, that commutes with $\sigma_0^{\pm1}$ and $\sigma_1^{\pm1}$. A word $w$ *activates* the pair when $(1 - E)\,w\,E \ne 0$.
+
+1. **Lower bound.** Suppose that $w$ activates the pair and returns the quark strands to the first three places. Suppose also that deleting the pair's strand leaves a braid on the quarks that is not trivial, returns each strand to its place and has linking number zero for each two strands. Then $w$ has at least $8$ crossings.
+2. **Eight is reached.** The word $(\sigma_0\sigma_1^{-1})^3\sigma_2^2$, the nucleon core followed by one loop of the third quark round the pair's strand, has $8$ crossings and satisfies every condition on the quarks in item 1. If $\sigma_2^2 = h\sigma_2 + 1$ with $h \in R$, it activates the pair unless $h\,(1 - E)\,\sigma_2 E = 0$.
+
+The condition on linking numbers is asked of the quarks only. In the word of item 2 the third quark is linked with the pair's strand.

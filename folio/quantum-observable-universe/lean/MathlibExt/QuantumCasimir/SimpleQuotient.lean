@@ -12,7 +12,7 @@ largest submodule without the highest-weight vector.
 * `pow_mem_sN`: `F_i^{λ_i + 1} ∅ ∈ N` for `λ_i ≥ 0`;
 * `qF_nilpotent`: every vector of `V / N` is killed by a power of `F_i`.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 3.5.6
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 3.5.6
 -/
 
 namespace QuantumWeight

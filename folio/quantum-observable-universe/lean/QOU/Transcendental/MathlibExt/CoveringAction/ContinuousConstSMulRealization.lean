@@ -25,6 +25,6 @@ variable (ρ) in
 theorem continuousConstSMul_realization :
     letI := realizationAction ρ; ContinuousConstSMul G (toTop.obj E) :=
   letI := realizationAction ρ
-  ⟨fun g => (toTop.map (ρ g)).hom.continuous⟩
+  ⟨fun g => (toTop.map (ρ g).asHom).hom.continuous⟩
 
 end SSet
