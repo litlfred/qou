@@ -87,3 +87,60 @@ computed (T5).
   compatibility ties it to the meeting scalar q^(2cQQ′), and what such a tie would fix: a curvature
   coefficient, or only a quantisation (a Chern–Simons-type level). No value of q is computed (owner ruling
   2026-08-02) and no measured number is used.
+
+## 5. Results for F1 to F3
+
+**F1, trace ratios: the arithmetic holds; the premise has lost its support.**
+- **Lean** `ExteriorChargeTrace.trace_sq_charge` (general N, any commutative ring):
+  4·Σ_S(Σ_{i∈S} c_i)² = 2^N(Σc_i² + (Σc_i)²), that is B = 2^(N−2)(Σc² + (Σc)²).
+- With generators of V and W of charges (½, −½) this gives B_V = B_W = 2^(N−2)/2. With the line at 1/d on
+  V and −1/e on W it gives B_L = 2^(N−2)(d + e)/(de). So 2B_W/B_L = de/(d + e), exactly as the swarm
+  manager computed.
+- **But this is arithmetic only.** Its premise, "strength = one constant divided by B", came from reading
+  t(𝒟²) as an exchange, and that reading is withdrawn (coupling note §4: the quadratic term is a contact
+  term, with no long-range exchange). `exchange_no_hbar` is a statement about one number s and given numbers
+  B, J_A, J_B. It does not show that different twists share one constant. Premises that remain open:
+  - (a) crossing strength = constant/B, with one constant;
+  - (b) the plain trace rather than the quantum trace (which gives another ratio, session
+    session_01EucfRm6QEdDzqJjxFoTDu5);
+  - (c) the trace over the whole exterior object of one generation;
+  - (d) R_{ι(a)} acting on Λ(E) diagonally by the letter charges. The book's ι maps Ω¹ into A, and no page
+    says R_{ι(a)} acts on Λ(E) this way.
+  So the clause "bound to L" does not follow from the full twisted Dirac operator.
+
+**F2, force from a meeting: the pages locate the gap.** (Pages found by the swarm manager; I checked the
+three quotations.)
+- `prop:phase-or-force` items 3, 4 and 6: an object meets another by a phase exactly when its force is
+  zero, and the carrier is zero exactly when the object is a line. So L exerts no force in the sense of
+  `def:strand-force`.
+- `strand-forces-scope`: "The definitions give no size of a coupling and no mass for a carrier."
+- `sm-qed-exchange`: the photon enters by "asking that the phase may be chosen independently at every
+  point of space", and the page calls this the usual gauge argument, not contained in the definition of a
+  sector.
+- So everything up to the scalar of one meeting is inside the model. The step to a force at a distance is
+  the local choice of the phase, a connection on L. Its cost is a curvature term whose coefficient is not
+  fixed.
+
+**F3, can the meeting scalar fix that coefficient?**
+1. **At real q the two objects cannot be equal.** The meeting scalar q^(2cQQ′) is a positive real number
+   for q > 1; a U(1) holonomy is a unit complex number. They agree only if both are 1. A tie needs the
+   Wick rotation of `prop:categorical-wick-rotation`, which takes the meeting to the unit circle. That
+   rotation is a choice.
+2. **After that rotation, the natural tie is Chern–Simons-like, not Maxwell-like.** The tie would be:
+   transport of Q round a loop equals its meeting with what the loop encloses. This is the Dehn-twist
+   picture of `time-as-dehn-twist`, but that page is about the braiding, not about a connection on a cell
+   complex, and no page identifies the two. Imposed on the tetrahedra, it puts each face turn equal to the
+   meeting phase of the charge strands that pierce the face, and 0 on all other faces.
+   - This is consistent with the abelian Bianchi identity (**Lean** `LegsKoszulSimplex.bianchi`): a charge
+     strand pierces a closed surface in and out, so the turns sum to zero.
+   - It makes the connection flat away from the charges. Two charges then see each other only through
+     linking phases (Aharonov–Bohm type), a contact or topological interaction. There is no field at a
+     distance, no 1/r, and no curvature-squared coefficient.
+   - What the tie fixes is a level, the ratio of flux to charge, not the coefficient of a Maxwell term.
+3. **Answer.** No page ties the free face holonomy of a connection on L to the meeting scalar. A natural
+   tie needs the Wick rotation (a choice) and the Dehn-twist reading on a cell complex (not on a page). Even
+   then, it fixes a Chern–Simons-type level and gives only a contact phase, not a long-range force. The
+   coefficient of the curvature term, which a 1/r force would need, stays free.
+
+Lean: `QOU/BraidsAndKnots/ExteriorChargeTrace.lean`, lean-direct, `-DautoImplicit=false`, exit 0, no
+`sorry`. No value of q is computed, and no measured number is used.

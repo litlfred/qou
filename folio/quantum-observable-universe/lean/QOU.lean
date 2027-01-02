@@ -18843,6 +18843,7 @@ import QOU.BraidsAndKnots.ChargedSphereLevels
 import QOU.BraidsAndKnots.LegsKoszulSimplex
 import QOU.BraidsAndKnots.TwistedDiracExchange
 import QOU.BraidsAndKnots.ChargedDiracClock
+import QOU.BraidsAndKnots.ExteriorChargeTrace
 import QOU.BraidsAndKnots.QuarticActionMasslessDirection
 import MathlibExt.VacuumFunctional
 import QOU.BraidsAndKnots.HalfTwistEveryItem
