@@ -185,6 +185,22 @@
         },
         "reviewed_tree": "2c040a8cc22b2d2a591c30e1b85f931ed7fa4a4a",
         "notes": "Not independent: recorded by the author of the changed wording in #22704. An independent verdict is still to come."
+      },
+      {
+        "field_hash": {
+          "md": "7686c147cce3",
+          "ts": "0c6f30f6a80d",
+          "lean": "5b2463de986d",
+          "lean_statement": "baf41667d2ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "ccb0cac166091a1b2b0aba2a2203d0aa9795c865",
+        "notes": "Independent verdict, sent to the page editor 2027-01-02T00:27Z and entered here for the verifier. Lean compiled from source, standard axioms; genera, strict increase, bound 4 and enumeration match the page. Limit: chi and the cycle count are definitions in Lean, so Seifert's algorithm is the page's argument; the embedding sentence is outside the statement, and true."
       }
     ],
     "milnor-amalgamated-flow": [
