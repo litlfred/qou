@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:recursions-for-the-first-twist-knots</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:recursions-for-the-first-twist-knots",
+  "kind": "proposition",
+  "title": "Recursions for the coloured Jones polynomials of the first four twist knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",
+    "papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-q-holonomic",
+    "papers/meqou-geometry-and-mass/blocks/prop-a-polynomial-of-figure-eight-from-gluing"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots"
+  ],
+  "cites": [
+    "references/garoufalidis2004",
+    "references/takata2004",
+    "references/garoufalidis-sun2010",
+    "references/le2006"
+  ],
+  "tags": [
+    "coloured-jones",
+    "twist-knot",
+    "q-holonomic",
+    "a-polynomial",
+    "creative-telescoping"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion",
+  "text": "recursions-for-the-first-twist-knots.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:recursions-for-the-first-twist-knots</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-recursions-for-the-first-twist-knots</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:recursions-for-the-first-twist-knots">en/meqou-geometry-and-mass/#prop:recursions-for-the-first-twist-knots</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.109</span> <strong>Recursions for the coloured Jones polynomials of the first four twist knots.</strong> <a href="../../../../../en/meqou-geometry-and-mass/#prop:coloured-jones-q-holonomic">The coloured Jones polynomials of a knot satisfy a linear recursion</a> in the colour. This page gives explicit recursions for the knots <code class="language-math math-inline">3_1</code>, <code class="language-math math-inline">4_1</code>, <code class="language-math math-inline">5_2</code> and <code class="language-math math-inline">6_1</code>. They are for the normalised polynomials, and they have a right side that is not <code class="language-math math-inline">0</code>. The recursions hold for every invertible <code class="language-math math-inline">q</code> in every commutative ring, so also at roots of unity.</p>
+<p><em>Notation.</em> The <code class="language-math math-inline">q</code> of this page is the square of the <code class="language-math math-inline">q</code> on <a href="../../../../../en/meqou-geometry-and-mass/#thm:coloured-jones-twist-knots">the page of the twist knots</a>. Let <code class="language-math math-inline">q</code> be a unit of a commutative ring. For <code class="language-math math-inline">n \ge 0</code> let</p>
+<pre><code class="language-math math-display">  U_n(q) = \sum_{k=0}^{n} q^{k^2 + k} \binom{n}{k}_{\!q} , \qquad
+  P_n(N) = \prod_{j=1}^{n} \bigl( q^{N} + q^{-N} - q^{j} - q^{-j} \bigr) , \qquad
+  J(N) = \sum_{n=0}^{N-1} c_n\, P_n(N) .</code></pre>
+<p>By <a href="../../../../../en/meqou-geometry-and-mass/#thm:coloured-jones-twist-knots">the formula for the twist knots</a>, <code class="language-math math-inline">J(N)</code> is the Jones polynomial with the colour of dimension <code class="language-math math-inline">N</code>, divided in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code> by its value at the unknot, for</p>
+<table>
+<thead>
+<tr>
+<th>knot</th>
+<th><code class="language-math math-inline">c_n</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">3_1 = K_1</code> (left-handed trefoil)</td>
+<td><code class="language-math math-inline">(-1)^n q^{n(n+3)/2}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4_1 = K_{-1}</code> (figure-eight knot)</td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">5_2 = K_2</code></td>
+<td><code class="language-math math-inline">(-1)^n q^{n(n+3)/2}\, U_n(q)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">6_1 = K_{-2}</code></td>
+<td><code class="language-math math-inline">U_n(q^{-1})</code></td>
+</tr>
+</tbody>
+</table>
+<p>So <code class="language-math math-inline">J(0) = 0</code> and <code class="language-math math-inline">J(1) = 1</code>.</p>
+<ol>
+<li><em>For every <code class="language-math math-inline">N \ge 0</code> and with <code class="language-math math-inline">m = q^N</code> the following equations hold.</em></li>
+</ol>
+<p><em>For <code class="language-math math-inline">3_1</code>:</em></p>
+<pre><code class="language-math math-display">  q^2 m^3 (1 - m)\, J(N) + (1 - q m)\, J(N+1) = m\,(1 - q m^2) .</code></pre>
+<p><em>For <code class="language-math math-inline">4_1</code>:</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  &#x26; q^2 m^2 (m - 1)(q^3 m^2 - 1)\, J(N) \\
+  &#x26;\; - (q m - 1)^2 (q m + 1) \bigl( q^4 m^4 - q^3 m^3 - (q^3 + q)\, m^2 - q m + 1 \bigr)\, J(N+1) \\
+  &#x26;\; + q^2 m^2 (q^2 m - 1)(q m^2 - 1)\, J(N+2) \\
+  &#x26;= q m\, (q m + 1)(q m^2 - 1)(q^3 m^2 - 1) .
+\end{aligned}</code></pre>
+<p><em>For <code class="language-math math-inline">5_2</code>:</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  &#x26; q^9 m^7 (m - 1)(q^2 m - 1)(q^2 m + 1)(q^5 m^2 - 1)\, J(N) \\
+  &#x26;\; - q^5 m^2 (q m - 1)^2 (q m + 1)(q^5 m^2 - 1)\, f_1\, J(N+1) \\
+  &#x26;\; + q\, (q^2 m - 1)^2 (q^2 m + 1)(q m^2 - 1)\, f_2\, J(N+2) \\
+  &#x26;\; + (q m - 1)(q m + 1)(q^3 m - 1)(q m^2 - 1)\, J(N+3) \\
+  &#x26;= q^4 m^2 (q m + 1)(q^2 m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^5 m^2 - 1) ,
+\end{aligned}</code></pre>
+<p><em>where</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  f_1 &#x26;= q^6 m^5 - 2 q^5 m^4 - (q^5 + q^2)\, m^3 + (q^4 - q^3 - q^2 + q)\, m^2 + q m - 1 , \\
+  f_2 &#x26;= q^9 m^5 - q^7 m^4 - (q^7 - q^6 - q^5 + q^4)\, m^3 + (q^5 + q^2)\, m^2 + 2 q^2 m - 1 .
+\end{aligned}</code></pre>
+<p><em>For <code class="language-math math-inline">6_1</code>:</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  &#x26; q^8 m^4 (m - 1)(q^3 m - 1)(q^3 m + 1)(q^5 m^2 - 1)(q^7 m^2 - 1)\, J(N) \\
+  &#x26;\; - q^5 m^2 (q m - 1)^2 (q m + 1)(q^3 m - 1)(q^3 m + 1)(q^7 m^2 - 1)\, g_1\, J(N+1) \\
+  &#x26;\; + q\, (q m^2 - 1)(q^2 m - 1)^2 (q^2 m + 1)(q^7 m^2 - 1)\, g_2\, J(N+2) \\
+  &#x26;\; - (q m - 1)(q m + 1)(q m^2 - 1)(q^3 m - 1)^2 (q^3 m + 1)\, g_3\, J(N+3) \\
+  &#x26;\; + q^{12} m^4 (q m - 1)(q m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^4 m - 1)\, J(N+4) \\
+  &#x26;= q^6 m^2 (q m + 1)(q^2 m + 1)(q^3 m + 1)(q m^2 - 1)(q^3 m^2 - 1)(q^5 m^2 - 1)(q^7 m^2 - 1) ,
+\end{aligned}</code></pre>
+<p><em>where</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  g_1 &#x26;= (1 +q)\, - (2q^{2} +q^{3})\,m - (q +q^{2} -q^{3} +q^{5} +q^{6})\,m^{2} \\
+  &#x26;\qquad + (q^{3} -q^{5} -q^{6} +q^{7})\,m^{3} - (q^{4} -q^{6} -q^{7} +q^{8})\,m^{4} - q^{8} m^{5} \\
+  &#x26;\qquad + q^{9} m^{6} , \\
+  g_2 &#x26;= 1 - (2q^{2} +q^{3})\,m - (q^{2} +q^{3} -q^{4} -q^{5} +q^{6})\,m^{2} \\
+  &#x26;\qquad + (2q^{4} +q^{5} -2q^{6} -q^{7} +2q^{8} +q^{9})\,m^{3} + (q^{5} -q^{6} +3q^{8} +3q^{9})\,m^{4} \\
+  &#x26;\qquad + (2q^{8} +q^{9} -2q^{10} -q^{11} +2q^{12} +q^{13})\,m^{5} \\
+  &#x26;\qquad - (q^{10} +q^{11} -q^{12} -q^{13} +q^{14})\,m^{6} - (2q^{14} +q^{15})\,m^{7} + q^{16} m^{8} , \\
+  g_3 &#x26;= 1 - q^{3} m - (q^{3} -q^{5} -q^{6} +q^{7})\,m^{2} + (q^{6} -q^{8} -q^{9} +q^{10})\,m^{3} \\
+  &#x26;\qquad - (q^{8} +q^{9} -q^{10} +q^{12} +q^{13})\,m^{4} - (2q^{13} +q^{14})\,m^{5} \\
+  &#x26;\qquad + (q^{15} +q^{16})\,m^{6} .
+\end{aligned}</code></pre>
+<ol start="2">
+<li><em>Let <code class="language-math math-inline">E</code> be the left side of one of these equations with <code class="language-math math-inline">L^j</code> in place of <code class="language-math math-inline">J(N + j)</code>. At <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">m = M^2</code> we get</em></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>knot</th>
+<th><code class="language-math math-inline">E</code> at <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">m = M^2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">3_1</code></td>
+<td><code class="language-math math-inline">-(M^2 - 1)\, (L + M^6)</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4_1</code></td>
+<td><code class="language-math math-inline">(M^2 - 1)^2 (M^2 + 1)\, A_{4_1}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">5_2</code></td>
+<td><code class="language-math math-inline">(M^2 - 1)^3 (M^2 + 1)^2\, A_{5_2}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">6_1</code></td>
+<td><code class="language-math math-inline">(M^2 - 1)^4 (M^2 + 1)^3\, A_{6_1}</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>with <code class="language-math math-inline">A_{4_1} = M^4 L^2 - (M^8 - M^6 - 2M^4 - M^2 + 1)\, L + M^4</code>, and</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  A_{5_2} &#x26;= L^3 + (M^{10} - M^8 + 2M^4 + 2M^2 - 1)\, L^2 \\
+  &#x26;\qquad - (M^{14} - 2M^{12} - 2M^{10} + M^6 - M^4)\, L + M^{14} , \\
+  A_{6_1} &#x26;= M^8 L^4 - (2M^{12} - 3M^{10} - 3M^8 - M^2 + 1)\, L^3 \\
+  &#x26;\qquad + (M^{16} - 3M^{14} - M^{12} + 3M^{10} + 6M^8 + 3M^6 - M^4 - 3M^2 + 1)\, L^2 \\
+  &#x26;\qquad - (M^{16} - M^{14} - 3M^8 - 3M^6 + 2M^4)\, L + M^8 .
+\end{aligned}</code></pre>
+<p>The polynomials in item 2 are the A-polynomials of the four knots as printed in the tables of Garoufalidis and Sun <span class="cite" data-keys="garoufalidis-sun2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-sun2010/">Garoufalidis and Sun 2010</a>]</span>, without the factor <code class="language-math math-inline">L - 1</code>. Other tables use <code class="language-math math-inline">L^{-1}</code> in place of <code class="language-math math-inline">L</code>. We do not prove here that they are the A-polynomials. For <code class="language-math math-inline">4_1</code> see <a href="../../../../../en/meqou-geometry-and-mass/#prop:a-polynomial-of-figure-eight-from-gluing">the A-polynomial from the gluing equations</a>. That the recursion of minimal order gives the A-polynomial at <code class="language-math math-inline">q = 1</code> is the AJ conjecture of Garoufalidis <span class="cite" data-keys="garoufalidis2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis2004/">Garoufalidis 2004</a>]</span>.</p>
+<p>The coefficient of the highest term contains the factor <code class="language-math math-inline">q^d m - 1</code>, where <code class="language-math math-inline">d</code> is the order of the recursion. It is <code class="language-math math-inline">0</code> if <code class="language-math math-inline">q^{N+d} = 1</code>. So at a root of unity the recursion is true, but it does not determine every <code class="language-math math-inline">J(N)</code> from the earlier ones.</p>
+<p><em>Example.</em> For <code class="language-math math-inline">3_1</code> and <code class="language-math math-inline">N = 1</code> we have <code class="language-math math-inline">m = q</code>, and the equation is <code class="language-math math-inline">q^5 (1 - q) + (1 - q^2)\, J(2) = q\,(1 - q^3)</code>. So <code class="language-math math-inline">J(2) = q + q^3 - q^4</code>, the Jones polynomial of the left-handed trefoil in the variable <code class="language-math math-inline">t = q^{-1}</code>.</p>
+<p><strong>Earlier work.</strong> Garoufalidis found recursions for <code class="language-math math-inline">3_1</code> and <code class="language-math math-inline">4_1</code> with a computer and checked his conjecture for them <span class="cite" data-keys="garoufalidis2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis2004/">Garoufalidis 2004</a>]</span>. Takata obtained the A-polynomial of twist knots from recurrences for the summand <span class="cite" data-keys="takata2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/takata2004/">Takata 2004</a>]</span>. Garoufalidis and Sun computed the recursions of the twist knots <code class="language-math math-inline">K_p</code> for <code class="language-math math-inline">-8 \le p \le 11</code> <span class="cite" data-keys="garoufalidis-sun2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-sun2010/">Garoufalidis and Sun 2010</a>]</span>. The four recursions above are the ones in their Theorem 1, the first one with the opposite sign. They also prove that the order is minimal, and deduce the conjecture for these knots. Lê proved the conjecture for a large class of two-bridge knots <span class="cite" data-keys="le2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/le2006/">Lê 2006</a>]</span>.</p>
+<p>What we add is a formal proof for <code class="language-math math-inline">4_1</code>, <code class="language-math math-inline">5_2</code> and <code class="language-math math-inline">6_1</code>, at every unit of every commutative ring. For <code class="language-math math-inline">3_1</code> the formal proof is over a field, and the proof over every ring is only on paper. We do not prove that the order is minimal.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:recursions-for-the-first-twist-knots</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Recursions for the coloured Jones polynomials of the first four twist knots</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots</li><li>papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-q-holonomic</li><li>papers/meqou-geometry-and-mass/blocks/prop-a-polynomial-of-figure-eight-from-gluing</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-recursions-for-the-first-twist-knots</dd>
+<dt>cites</dt><dd><ul><li>references/garoufalidis2004</li><li>references/takata2004</li><li>references/garoufalidis-sun2010</li><li>references/le2006</li></ul></dd>
+<dt>tags</dt><dd><ul><li>coloured-jones</li><li>twist-knot</li><li>q-holonomic</li><li>a-polynomial</li><li>creative-telescoping</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.AJSixOne.coloredJones61_recursion</dd>
+<dt>text</dt><dd>recursions-for-the-first-twist-knots.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
