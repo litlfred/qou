@@ -4,7 +4,7 @@ export default definition({
   label: "def:q-beta-transfer-eigenphase",
   renamedFrom: ["conj:q-beta-transfer-eigenphase", "meqou-standard-model:conj:q-beta-transfer-eigenphase"],
   title: "The $\\beta$-decay turn $M_\\beta$, with eigenvalues $e^{\\pm i(z-1)h/2}$ on $V_{(2,1)}$",
-  lean: { ref: "qou:QOU.Transcendental.EigenphaseEveryAngle.exists_turn_trace_eq_alpha" },
+  lean: { ref: "qou:QOU.Transcendental.EigenphaseEveryAngle.exists_turn_trace_eq" },
   uses: ["prop:three-strands-turn-by-every-angle"],
   tags: ["q-beta", "eigenphase", "transfer-matrix", "model-choice"],
   authorNotes: [

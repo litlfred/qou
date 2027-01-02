@@ -22,7 +22,7 @@
     "transfer-matrix",
     "model-choice"
   ],
-  "leanRef": "qou:QOU.Transcendental.EigenphaseEveryAngle.exists_turn_trace_eq_alpha",
+  "leanRef": "qou:QOU.Transcendental.EigenphaseEveryAngle.exists_turn_trace_eq",
   "text": "q-beta-transfer-eigenphase.md",
   "provenance": "authored"
 }

@@ -4,7 +4,6 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import QOU.Confinement.NucleonPhotonColourWeights
 
 /-!
@@ -20,8 +19,8 @@ Let `a, b` satisfy the Hecke relations `a² = h a + 1`, `b² = h b + 1`, `a b a 
 * `turn_quadratic`: on the same conic `(T² − 2 c T + 1) K = 0`, the equation of a rotation with cosine
   `c`. `conic_point` lists the rational points of the conic.
 * `conic_mul`: the product of two turns is a turn.
-* `trace_turn`, `det_turn`: on the two-dimensional representation `rho` of `H₃(q)` the turn has trace `2 c` and
-  determinant `1`, and `K² = −m` there.
+* `rho_commutator_sq`, `rho_turn_quadratic`, `chi21_turn`: on the two-dimensional representation `rho` of
+  `H₃(q)` one has `K² = −m`, the turn satisfies `T² − 2 c T + 1 = 0`, and its character is `2 c`.
 
 Nothing here selects an angle. Bean qou-pdix.
 
@@ -195,7 +194,7 @@ end Algebra
 
 section TwoDim
 
-open QOU.QuarkState QOU.QuarkState.NucleonPhotonColourWeights Matrix
+open QOU.QuarkState QOU.QuarkState.NucleonPhotonColourWeights QOU.Machinery.H3
 
 /-- The coordinates of the turn in the basis `1, σ₀, σ₁, σ₁σ₀, σ₀σ₁, σ₀σ₁σ₀`
 (`turn_normal_form`). -/
@@ -208,27 +207,40 @@ theorem chi21_turn {R : Type*} [CommRing R] (h s t : R) :
   simp [chi21, turnNF]
   ring
 
-/-- **Every point of the conic is a rotation on the two-dimensional representation.** Over a field,
-with `h = q − q⁻¹`, `q ≠ 0`, the element with coordinates `turnNF h s t` has trace `2 c` on `rho`,
-where `c = 1 − (h² + 3) t`; and the square of the commutator, `m + K²`, acts there as zero, so by
-`turn_quadratic` the element satisfies `T² − 2 c T + 1 = 0`. -/
-theorem trace_turn {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (s t : K) :
-    (rho q (turnNF (q - q⁻¹) s t)).trace = 2 * (1 - ((q - q⁻¹) ^ 2 + 3) * t) ∧
-      rho q ![(q - q⁻¹) ^ 2 + 1, -(q - q⁻¹), -(q - q⁻¹), 1, 1, 0] = 0 := by
-  refine ⟨by rw [trace_rho_eq_chi21 q hq, chi21_turn], ?_⟩
-  have e := mul_inv_cancel₀ hq
+/-- **On the two-dimensional representation `K² = −m`.** For a unit `q` of a commutative ring and
+`h = q − q⁻¹`, the element `m + K²`, with coordinates `h² + 1, −h, −h, 1, 1, 0`, acts as zero. -/
+theorem rho_commutator_sq {R : Type*} [CommRing R] {q : R} (hq : IsUnit q) :
+    rho q ![(q - Ring.inverse q) ^ 2 + 1, -(q - Ring.inverse q), -(q - Ring.inverse q), 1, 1, 0]
+      = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [rho, rA, rB, Ring.inverse_eq_inv'] <;> grind
+  fin_cases i <;> fin_cases j <;> simp [rho, rA, rB] <;> grind
 
-/-- **A turn has determinant `1` on the two-dimensional representation**, so with `trace_turn` its
-characteristic polynomial there is `x² − 2 c x + 1`. -/
-theorem det_turn {K : Type*} [Field K] {q : K} (hq : q ≠ 0) {s t : K}
-    (hc : s ^ 2 = 2 * t - ((q - q⁻¹) ^ 2 + 3) * t ^ 2) :
-    (rho q (turnNF (q - q⁻¹) s t)).det = 1 := by
-  have e := mul_inv_cancel₀ hq
-  rw [det_fin_two]
-  simp [rho, rA, rB, turnNF, Ring.inverse_eq_inv']
-  grind
+/-- **A turn is a rotation on the two-dimensional representation.** For a unit `q` and `(s, t)` on the
+conic, the turn `T` satisfies `T² − 2 c T + 1 = 0` there, with `c = 1 − (h² + 3) t`. -/
+theorem rho_turn_quadratic {R : Type*} [CommRing R] {q : R} (hq : IsUnit q) {s t : R}
+    (hc : s ^ 2 = 2 * t - ((q - Ring.inverse q) ^ 2 + 3) * t ^ 2) :
+    rho q (turnNF (q - Ring.inverse q) s t) * rho q (turnNF (q - Ring.inverse q) s t)
+      - (2 * (1 - ((q - Ring.inverse q) ^ 2 + 3) * t)) • rho q (turnNF (q - Ring.inverse q) s t)
+      + 1 = 0 := by
+  have k := rho_commutator_sq hq
+  have w : mulNF (q - Ring.inverse q) (turnNF (q - Ring.inverse q) s t)
+      (turnNF (q - Ring.inverse q) s t) =
+      fun i => 2 * (1 - ((q - Ring.inverse q) ^ 2 + 3) * t) * turnNF (q - Ring.inverse q) s t i
+        + 2 * t * ![(q - Ring.inverse q) ^ 2 + 1, -(q - Ring.inverse q), -(q - Ring.inverse q),
+          1, 1, 0] i - ![1, 0, 0, 0, 0, 0] i := by
+    generalize q - Ring.inverse q = h at hc
+    ext i
+    fin_cases i <;> simp [mulNF, mulσ₀, mulσ₁, turnNF] <;> grind
+  have l : ∀ (c d : R) (u v : Fin 6 → R),
+      rho q (fun i => c * u i + d * v i - ![1, 0, 0, 0, 0, 0] i) =
+        c • rho q u + d • rho q v - 1 := by
+    intro c d u v
+    simp [rho]
+    module
+  rw [← rho_mul q hq]
+  erw [w, l, k]
+  simp
 
 end TwoDim
 

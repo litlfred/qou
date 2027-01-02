@@ -52,7 +52,7 @@ The conjecture asked for an operator with eigenvalues exp(±iα) on V_(2,1), α 
 - Earlier work: no element of H₃(q) with coefficients rational in q has them (`no_hecke_element_trace_eq`), and no generator with real
   spectrum gives them. The notes of bean qou-pdix looked for a source of the imaginary unit at real q.
 - New: the commutator K = σ₀σ₁ − σ₁σ₀ supplies it. K² = −[3] on V_(2,1), so 1 + sK + tK² is a rotation there, by every angle
-  (`commutator_cube`, `turn_quadratic_eq`, `det_turn`, `exists_turn_trace_eq`). Many of these have rational coefficients (`conic_point`).
+  (`commutator_cube`, `rho_commutator_sq`, `rho_turn_quadratic`, `exists_turn_trace_eq`). Many of these have rational coefficients (`conic_point`).
 - So existence holds for α and for every other angle alike, and carries no information about α. The only content left is the value of the
   angle, which is a choice: `def:q-beta-transfer-eigenphase`. No accuracy row rests on it. Deriving the angle stays open, so bean qou-pdix stays open.
 
