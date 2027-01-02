@@ -44,7 +44,11 @@ The rules were committed in 12af0f344f before the script, the Lean and the secti
 
 **The steps 6 and 5** carry no information. `[ab] = [a] [b]`, the second in `q^a`, holds for all `a`, `b` (Lean `gear`), and `9 = 3 · 3`, `10 = 5 · 2` (Lean `nine_ten`). Every split of 9 and 10 into divisors works like this.
 - *Generations:* earlier notes already rejected this step (`nine-as-ticks-of-the-clock`, `nine-from-generations-and-charge-types`, `nine-as-a-body-of-weak-strands`, all 2027-01-02). The twist `q^6` of the adjoint of `W` tells colour states apart, not generations.
-- *Antimatter:* under either weight one of the five letters has weight 1, and then matter and antimatter have the same character (Lean `even_eq_odd`). A weight that multiplies over the levels and is the same number on all charged matter is 1 (Lean `no_common_shift`).
+- *Antimatter:* under either weight one of the five letters has weight 1, and then matter and antimatter have the same character (Lean `even_eq_odd`). A weight that comes from the levels of `W` and `V` and is the same number on all charged matter is 1 (Lean `no_common_shift`).
+- *A weight of the family does it, in one step* (found by the independent reader). Give generation `g` the weight `q^s` and its antimatter, the dual, `q^-s`. Then `[9][10]` comes out exactly for `|s| = 11, 5, 1`, that is `s = 11, 5, -1`. This weight multiplies and respects duals. Against it:
+  1. It tells the three copies apart. If the copies count the same, every coefficient of the sum is a multiple of 3. The first coefficient of `[9][10]` is 1. So *no* weight that treats the copies alike gives `[9][10]`.
+  2. The masses forbid it. One doublet and its dual, the Higgs field, give mass to the up and to the down quark (`sm-constituents-complete`, item 6). With the weight `h` of the doublet, `2s + h = 0` and `2s - h = 0`, so `s = 0`.
+  3. The neutral state then has a weight too. Leaving it out becomes a choice.
 - The line charges of a `V` and a `W` letter differ by `d + e = 5`. The two halves of `[10]` are 10 apart. Both come from `d + e`, but they are not the same step.
 
 With the weights of the axioms the sum is 6 times `[3][5]` at half steps. It equals `[9][10]` at `q = 1` only.
@@ -57,7 +61,7 @@ For the sum over states `χ(u)` of `u^charge`, the number of states is `χ(1)`. 
 
 - **Where each state counts once:** in the quantum trace, and in the energy of very hot matter (28 bosonic states and 7/8 of 90 fermionic ones, together 106.75, textbook). Neither is a coupling. An open channel counts `Q²`, and the empty vacuum has none (`2027-01-02-conductance-of-the-vacuum.md`).
 - **Neutrinos** are six of the 90. They have no electric charge. For alpha this is a serious objection.
-- **"Any charge"** is not used evenly. Before the vacuum's choice the gluons (16 states), the weak carriers (6) and the Higgs doublet (4) have a charge too. With them the number is 116.
+- **"Any charge"** is not used evenly. Before the vacuum's choice the gluons (16 states), the weak carriers (6) and the Higgs doublet (4) have a charge too. With them the number is 116, if a charge of any of the three forces counts and all states of a carrier are taken, also its neutral ones.
 - **Only electric charge:** 84 states of matter and antimatter, and 6 of `W⁺` and `W⁻`, are 90 again. This is a true count of a *different* set, which weakens both readings. It has no graded form that I could find: with the weights of `[9][10]` the six `W` states cannot take the places of the six neutrino states, for any shift up to 12 (script).
 - **Confined states:** 72 of the 90 are quarks. By the owner's principle a coupling at long distance does not see them one by one (`2027-01-02-what-the-photon-sees.md`).
 
@@ -73,14 +77,14 @@ Question of the manager: the 20 shortest curves carry the states with two letter
 1. The line weighs `q^(6Y)`.
 2. Matter only, no carriers and no Higgs.
 3. Any charge, not the electric charge.
-4. The step `q^6` between generations, against the equal copies of S2.
-5. The step `q^5` for antimatter.
+4. The family weight `q^11, q^5, q^-1`, which gives both steps. It is excluded by the masses, and it is against equal copies.
+5. The neutral state is left out although it then has a weight.
 6. Each state counts once, not with its squared charge.
 7. The strength is 1 over this number, without a further factor.
 8. The value belongs to long distance, though confined and heavy states are counted.
 9. The factor `q` and its direction.
 
-Nine, as many as the chain of curves has by the count in the work item. That the neutral state is left out is not on the list: it is the unit object, and no force acts on it. **This reading should not replace the chain.**
+Nine, as many as the chain of curves has by the count in the work item. Choices 3 and 6 have one cure: with squared electric charges the neutrinos drop out by themselves. **This reading should not replace the chain.**
 
 *What would reopen it:* a page that tells the three copies apart by `q^6`, and a quantity of light in which every charged state counts the same.
 

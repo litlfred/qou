@@ -99,6 +99,13 @@ steps = [(s, t) for s in range(13) for t in range(13)
          if mul(br(3), br(5), {s: 1, 0: 1, -s: 1} if s else {0: 3}, {t: 1, -t: 1} if t else {0: 2}) == TARGET]
 print("steps that give [9][10]:", steps)
 assert steps == [(6, 5)]
+# a weight q^s for each generation and q^-s for its antimatter
+one = mul(br(3), br(5))
+family = [c for c in combinations(range(18), 3)
+          if add(*[sh(e * v, one) for v in c for e in (1, -1)]) == TARGET]
+print("family weights |s| that give [9][10]:", family)
+assert family == [(1, 5, 11)]
+assert TARGET[max(TARGET)] == 1        # not a multiple of 3
 # a weight i a + j b of the levels that is the same number c on all charged matter positions
 positions = [(0, 2), (1, 1), (2, 0), (2, 2), (3, 1)]
 sol = [(a, b) for a in range(-30, 31) for b in range(-30, 31)
