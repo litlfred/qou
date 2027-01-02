@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T14:39:45Z",
- "generatedBy": "preview-index.yml run 53311676381",
+ "generatedAt": "2027-01-02T14:43:30Z",
+ "generatedBy": "preview-index.yml run 53312233663",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,84 @@
  },
  "prs": [
   {
+   "number": 22898,
+   "title": "Paper page and Lean: a basis of the operators that commute with all crossings",
+   "stage": "ready",
+   "labels": [],
+   "head": "c85afb9713c17088d6333f0e666ac500c65cce66",
+   "branch": "claude/braids-knots-kg-backfill-10-2027-01-02",
+   "updatedAt": "2027-01-02T14:43:05Z",
+   "createdAt": "2027-01-02T14:43:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22897,
+   "title": "Paper pages: the quantum Weyl element, its coproduct and the R-matrix",
+   "stage": "ready",
+   "labels": [],
+   "head": "915b2490fecdf1f709f006b0b311e8ead6a27500",
+   "branch": "claude/braids-knots-kg-backfill-9-2027-01-02",
+   "updatedAt": "2027-01-02T14:43:03Z",
+   "createdAt": "2027-01-02T14:43:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22890,
    "title": "Seventh cut: derived light-atom normal forms",
    "stage": "draft",
    "labels": [],
-   "head": "2ecd936dc84c8c15f2e1fca6768c9b99f5610bf4",
+   "head": "46709cf46d5e2df28c60cb03286fe1bbe0e1f892",
    "branch": "claude/move-light-atoms-2027-01-02",
-   "updatedAt": "2027-01-02T14:38:59Z",
+   "updatedAt": "2027-01-02T14:41:41Z",
    "createdAt": "2027-01-02T14:35:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22896,
+   "title": "Note and Lean: how long a meeting of two charges takes is free, and why",
+   "stage": "draft",
+   "labels": [],
+   "head": "3662d724fc8c0b3a7ce832814dfaff4c2c5a0d27",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T14:41:23Z",
+   "createdAt": "2027-01-02T14:41:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22864,
+   "title": "Foundations: a probe around a whole body does not see its inside",
+   "stage": "draft",
+   "labels": [],
+   "head": "dee9c080566f8c395fecafb93b69928a2f6214b4",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T14:40:47Z",
+   "createdAt": "2027-01-02T12:14:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22895,
+   "title": "The port cap becomes a definition; rows that use it name it",
+   "stage": "ready",
+   "labels": [],
+   "head": "a31c51b8c6d0c770b6830c8f817368bf18094302",
+   "branch": "claude/port-cap-definition-2027-01-02",
+   "updatedAt": "2027-01-02T14:40:39Z",
+   "createdAt": "2027-01-02T14:40:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -180,18 +246,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22864,
-   "title": "Draft text: a confined body seen from outside (proposition for the book)",
-   "stage": "draft",
-   "labels": [],
-   "head": "15ccba6ab098674241b3a57d7b8fcf6338483a4e",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T13:25:23Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22873,
