@@ -139,5 +139,6 @@ export default paper({
     chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
     chapterRef({ dir: "quantum-networks-and-entanglement" }), // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
     chapterRef({ dir: "surreal-and-period-foundations" }), // Non-Archimedean valuations, surreal gradings, and period algebra (qou-axp1 Tranche A13)
+    chapterRef({ dir: "measurement-observation" }), // Measurement and Observation: measurement as fibre-functor behaviour (moved from Volume 2, bean qou-v5c1)
   ],
 });

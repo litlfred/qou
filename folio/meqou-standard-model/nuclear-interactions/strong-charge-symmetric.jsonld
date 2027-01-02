@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-strong-charge-symmetric",
+  "@id": "papers/meqou-standard-model/blocks/def-strong-charge-symmetric",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:strong-charge-symmetric",
-  "kind": "conjecture",
+  "label": "def:strong-charge-symmetric",
+  "kind": "definition",
   "title": "The strong part of the binding is charge symmetric",
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"

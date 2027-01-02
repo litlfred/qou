@@ -299,6 +299,7 @@ def main() -> int:
 
     out = {
         "computation": "canonical-tr-m-via-rust",
+        "q0Anchor": "proton",
         "description": (
             "Canonical |tr_M(β_canonical(Z, N))| via Rust+Python: the "
             "Rust binary `hecke-canonical-chi` computes per-partition "
@@ -310,7 +311,8 @@ def main() -> int:
         ),
         "rows": rows,
     }
-    out_path = (
+    with mp.workdps(70):
+        out_path = (
         _save_silent_witness(WitnessBuilder.wrap_legacy(
             "canonical-tr-m-via-rust", out,
             script_path=__file__, engine="rust+mpmath",

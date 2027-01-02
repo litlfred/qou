@@ -113,13 +113,17 @@
     "scale_freedom_pct": "0.9914519137"
   },
   "provenance": {
-    "headSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+    "headSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
     "producer": "computations/qbeta/qbeta_tower_ruling_bound_probe.py",
-    "elapsed_s": 0.655
+    "elapsed_s": 1.239
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T00:07:57.028607+00:00",
   "scriptFile": "qbeta_tower_ruling_bound_probe.py",
-  "scriptHash": "155be15e1f9a",
-  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
+  "scriptHash": "955c719020e5",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T03:00:02.131299+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

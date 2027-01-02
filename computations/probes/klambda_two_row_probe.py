@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
-import numpy as np  # noqa: E402  (exact int64 arithmetic only)
+import numpy as np  # noqa: E402  # float64-ok: exact int64 arithmetic only
 from flint import acb, arb  # noqa: E402
 
 import mass_at_3A_proper as M  # noqa: E402
@@ -233,7 +233,10 @@ def main() -> int:
                 d[k] = {"count": len(d[k]), "first": d[k][:40]}
     out["post_hoc_sizes"] = post_sizes
     dst = HERE / "klambda-two-row.witness.json"
-    _awj(dst, q0_stamped(out, "proton"), indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="proton")
+    _awj(dst, _payload, indent=1)
     print(f"\nwrote {dst}")
     return 0
 

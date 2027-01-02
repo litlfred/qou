@@ -8,4 +8,4 @@ $$
 
 *Hence, if a lepton generation is a link $T(2,2k)$ whose components stay null-homologous on the aether, as every knot is in $S^3$, there are exactly three generations.*
 
-The bound uses only $g = 4$; the agreement with the orders of $S_5$ is a separate observation.
+In the Standard Model the number three is an axiom (S2 of [the Standard Model](#def:standard-model)); this proposition offers a reason for it. The bound uses only $g = 4$; the agreement with the orders of $S_5$ is a separate observation.

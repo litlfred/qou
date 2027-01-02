@@ -41,6 +41,21 @@
         "reviewed_at": "2026-12-22T11:39:37.746Z",
         "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
         "notes": "Only an added remark outside the italic statement (the bound uses only g = 4; the S5 match is a separate observation). Statement and Lean unchanged in content. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "87a9c0deb6c4",
+          "ts": "9e2236a1096b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd1b228f1ba777acc95d048a2dc1d8844ae17243",
+        "evidence": "three_generations_even_ladder proves for k >= 1 that the count ConfigBEssential 4 k holds exactly for k = 1, 2, 3, and exactly when S_5 has an element of order 2k. The proof on the page follows the same Euler characteristic count, 4 = (k-1) + h1 + h2 with h1, h2 >= 1. The step from the embedding to the count is the cited surface topology (Epstein 1966), not in Lean. The sentence on three lepton generations is conditional on null-homologous components, as the page says; that the number three is axiom S2 is a remark.",
+        "notes": "Read by the session that wrote neither page nor Lean (reviewer of #22664). Statement, proof and Lean source read whole; nothing compiled; the request changes no Lean file."
       }
     ]
   }

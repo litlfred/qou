@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-loop-value-at-a-level-is-rigid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:loop-value-at-a-level-is-rigid",
+  "kind": "proof",
+  "title": "Proof: The loop value at level $k$ is a simple root, and its slope is the sum of the squared dimensions",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-loop-value-at-a-level-is-rigid"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopValueRigidity.boundary_derivative_eq_globalDim",
+  "text": "loop-value-at-a-level-is-rigid-proof.md",
+  "provenance": "authored"
+}

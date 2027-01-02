@@ -15,7 +15,7 @@
   "title": "The trace of the closed tetrahedron forces the edge share one half",
   "uses": [
     "papers/meqou-standard-model/blocks/def-one-cell-edge-share-rule",
-    "papers/meqou-empirics/blocks/conj-edge-share-markov-power-uncapped"
+    "papers/meqou-empirics/blocks/def-edge-share-markov-power-uncapped"
   ],
   "tags": [
     "nuclear-binding",

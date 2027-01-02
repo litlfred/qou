@@ -1,4 +1,4 @@
-The [bi-filtration](#def:hq-bi-filtration) has two axes. Below are the axes, how the bi-filtration meets the Hopf and braid structures, and its first entries.
+The [bi-filtration](#meqou-geometry-and-mass:def:hq-bi-filtration) has two axes. Below are the axes, how the bi-filtration meets the Hopf and braid structures, and its first entries.
 
 **Axes and refinements**
 

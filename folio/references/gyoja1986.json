@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gyoja1986",
+  "type": "article-journal",
+  "title": "A q-analogue of Young symmetrizer",
+  "author": [
+    {
+      "family": "Gyoja",
+      "given": "Akihiko"
+    }
+  ],
+  "container-title": "Osaka Journal of Mathematics",
+  "volume": "23",
+  "page": "841-852",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/0644.20012"
+}

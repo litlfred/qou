@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-dominance-is-the-bruhat-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dominance-is-the-bruhat-order",
+  "kind": "proof",
+  "title": "Proof: Dominance of row-standard tableaux is the Bruhat order",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-dominance-is-the-bruhat-order",
+    "papers/meqou-foundations/blocks/prop-bruhat-order-by-ranks"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CompositionDominanceBruhat.dominates_iff_bruhatLe",
+  "text": "dominance-is-the-bruhat-order-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schachinger2023",
+  "type": "article-journal",
+  "title": "Asymptotics of some Plancherel averages via polynomiality results",
+  "author": [
+    {
+      "family": "Schachinger",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "La Matematica",
+  "volume": "2",
+  "page": "668-691",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.1007/s44007-023-00061-2",
+  "URL": "https://arxiv.org/abs/2308.16065",
+  "note": "arXiv:2308.16065. Metadata checked against the arXiv API, 2027-01-02."
+}

@@ -116,13 +116,17 @@
     "crossing_w1": "0.44801814497379492716"
   },
   "provenance": {
-    "headSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
+    "headSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
     "producer": "computations/qbeta/qbeta_bar_weight_family_probe.py",
-    "elapsed_s": 0.029
+    "elapsed_s": 0.114
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T06:47:44.874318+00:00",
   "scriptFile": "qbeta_bar_weight_family_probe.py",
-  "scriptHash": "241c762fdf6d",
-  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b"
+  "scriptHash": "d64c8098ee72",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T02:59:49.356361+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

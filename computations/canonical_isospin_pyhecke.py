@@ -11,6 +11,12 @@ H_{3A}(q), routing through the optimized backend
 
 Witness: canonical-isospin-pyhecke.witness.json
 """
+
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -62,7 +68,7 @@ def trace_atom(Z, N, include_inter=True, m_pp=1, m_pn=1, m_nn=1,
     t0 = time.time()
     try:
         tr = pyhecke.trace.markov_trace_symbolic_eval(
-            Z, N, include_inter, m_pp, m_pn, m_nn, float(Q0),
+            Z, N, include_inter, m_pp, m_pn, m_nn, float(Q0),  # float64-ok: pyhecke API takes float64 q0
             precision=precision)
         return tr, time.time() - t0, None
     except Exception as exc:
@@ -74,7 +80,7 @@ if __name__ == "__main__":
     start_time = time.monotonic()
     print("PYHECKE-OPTIMIZED CANONICAL MARKOV TRACE — T vs ³He vs others")
     print("=" * 80)
-    print(f"q_0 = {float(Q0):.6f}")
+    print(f"q_0 = {_df(Q0):.6f}")
     print(f"pyhecke version: {getattr(pyhecke, '__version__', '?')}")
     try:
         import pyhecke_native
@@ -107,10 +113,10 @@ if __name__ == "__main__":
         else:
             tr_real = tr if not hasattr(tr, 'imag') else (
                 tr.real if abs(tr.imag) < 1e-9 else tr)
-            print(f"  {label}: tr_M = {float(tr_real):+.10e}  ({dt:.3f}s)")
+            print(f"  {label}: tr_M = {_df(tr_real):+.10e}  ({dt:.3f}s)")
             results[label] = {
                 "Z": Z, "N": N, "include_inter": inter,
-                "tr_M_q0": float(tr_real),
+                "tr_M_q0": float(tr_real),  # float64-ok: frozen witness JSON float value
                 "walltime_sec": dt,
             }
 
@@ -127,8 +133,8 @@ if __name__ == "__main__":
         print(f"  diff      = {diff:+.6e}  ({100*ratio:.4f}% relative)")
         print()
         # Speedup vs SymbolicHeckeDivision baseline
-        speedup_T = 163.3 / max(T['walltime_sec'], 1e-6)
-        speedup_3He = 1500.0 / max(He3['walltime_sec'], 1e-6)
+        speedup_T = 163.3 / max(T['walltime_sec'], 1e-6)  # float64-ok: wall-clock speedup floor
+        speedup_3He = 1500.0 / max(He3['walltime_sec'], 1e-6)  # float64-ok: wall-clock speedup floor
         print(f"  Speedup vs SymbolicHeckeDivision:")
         print(f"    T:   {T['walltime_sec']:.3f}s  vs 163.3s baseline → "
               f"{speedup_T:.0f}× faster")
@@ -161,6 +167,7 @@ if __name__ == "__main__":
     # witness-provenance audit. Preserves every original key verbatim.
     sys.path.insert(0, str(Path(__file__).parent))
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(85)  # restore after pyhecke precision=30 call
     (_save_silent_witness(WitnessBuilder
         .wrap_legacy("canonical-isospin-pyhecke", witness,
                      script_path=__file__, engine="python",
