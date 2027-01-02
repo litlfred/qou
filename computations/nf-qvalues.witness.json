@@ -1,7 +1,7 @@
 {
   "computation": "nf-qvalues",
   "description": "NF-based Q-value computation (corrected Hecke \u03c3\u207b\u00b9 = \u03c3\u2212h). Stage 1: free neutron quark-level calibration of E_q. Stage 2: nucleon-level NF for \u03b2\u207b decay isotopes.",
-  "timestamp": "2026-12-23T02:55:32.429630+00:00",
+  "timestamp": "2027-01-02T00:41:06.741467+00:00",
   "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
   "HA": "0.2090602987956393154308462131296749438597574952630245553816960544589759",
   "crossing_convention": {
@@ -79,11 +79,11 @@
     "next_step": "Quark-level (L1) computation for \u00b3H and 14C via Rust hecke-engine with corrected crossing convention."
   },
   "scriptFile": "nf-qvalues.py",
-  "scriptHash": "f4ad2fbc7cf5",
-  "scriptCommitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
-  "commitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
+  "scriptHash": "e7537549b9b9",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "engine": "python",
-  "computedAt": "2026-12-23T02:55:32.446317+00:00",
+  "computedAt": "2027-01-02T00:41:06.855525+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
