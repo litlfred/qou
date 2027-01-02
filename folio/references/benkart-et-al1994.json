@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "benkart-et-al1994",
+  "type": "article-journal",
+  "title": "Tensor product representations of general linear groups and their connections with Brauer algebras",
+  "author": [
+    {
+      "family": "Benkart",
+      "given": "G."
+    },
+    {
+      "family": "Chakrabarti",
+      "given": "M."
+    },
+    {
+      "family": "Halverson",
+      "given": "T."
+    },
+    {
+      "family": "Leduc",
+      "given": "R."
+    },
+    {
+      "family": "Lee",
+      "given": "C. Y."
+    },
+    {
+      "family": "Stroomer",
+      "given": "J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "container-title": "Journal of Algebra",
+  "volume": "166",
+  "issue": "3",
+  "page": "529-567",
+  "note": "Cited after Dipper, Doty and Stoll, arXiv:0806.0264; the article itself was not read."
+}

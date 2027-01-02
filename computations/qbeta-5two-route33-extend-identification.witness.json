@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route33_extend_identification_probe.py",
   "probe": "qbeta_5two_route33_extend_identification",
   "bean": "qou-rstq",
   "cross_ref": "qou-trns",
@@ -122,5 +121,15 @@
     "proved_this_round": "the analytic core of the Landen leg -- the combination Li2(z) + Li2(z/(z-1)) + (1/2) log(1-z)^2 has zero derivative, with the branch condition isolated and shown load-bearing.",
     "still_open": "(a) for Landen, only the connectedness step -- its analytic core AND its base value Li2(-1) = -pi^2/12 are both now proved; (b) the INVERSION leg for x > 1, which needs boundary values of Li2 ON its cut -- new analytic infrastructure, and the sharper of the two. Exactly one of the six arguments needs it, w_1 = 2.24698, and it cannot be avoided.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route33_extend_identification_probe.py",
+  "scriptHash": "a0dde215f655",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:44:22.528495+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

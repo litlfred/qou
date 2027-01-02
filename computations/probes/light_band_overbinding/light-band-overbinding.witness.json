@@ -501,9 +501,13 @@
       "16": "-24.882"
     }
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T00:42:11.343689+00:00",
   "scriptFile": "light_band_overbinding_probe.py",
-  "scriptHash": "fb2e21e8377c",
-  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957"
+  "scriptHash": "0e90f5a510eb",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:44.282726+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

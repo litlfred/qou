@@ -7,6 +7,13 @@ tr(1) = 1, z = q^3/(q^2+1) (the corpus's value). Exact integer Laurent polynomia
 symbolic as powers. No measured value; nothing fitted.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import sys
@@ -138,7 +145,7 @@ def main():
     res["claims"]["A3"] = (len(minimisers) == 12 and all(len(r["word"]) == 3 and r["lkV"] == 0 for r in minimisers))
     res["allPassed"] = all(res["claims"].values())
     res.update({"q0Anchor": "independent", "q0AnchorReason": 'Laurent polynomials in a symbolic q with z kept symbolic; q is never evaluated, so q_0 is not read'})
-    Path(__file__).with_name("braid-word-doublet-least-action.witness.json").write_text(json.dumps(res, indent=1) + "\n")
+    Path(__file__).with_name("braid-word-doublet-least-action.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(res, script_path=__file__, engine=None, q0_anchor=False), indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("claims", "allPassed", "QL_degrees", "A2_offsets", "A3_minAction")}))
 
 

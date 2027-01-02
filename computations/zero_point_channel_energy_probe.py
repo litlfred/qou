@@ -32,6 +32,12 @@ verdicts reported scope-(a) either way.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402
 import json
 import sys
@@ -113,8 +119,8 @@ def main() -> int:
             "ratio_info_over_raw": mp.nstr(de_info / r_raw, 12) if r_raw != 0 else None,
             "ratio_cas_over_raw": mp.nstr(de_cas / r_raw, 12) if r_raw != 0 else None,
         }
-        print(f"  {iso:4s}| {float(de_info):8.3f}  {float(de_cas):9.3f} | "
-              f"{float(r_raw):10.3f}          {float(r_even):10.3f}")
+        print(f"  {iso:4s}| {_df(de_info):8.3f}  {_df(de_cas):9.3f} | "
+              f"{_df(r_raw):10.3f}          {_df(r_even):10.3f}")
 
     # structural verdict: does either candidate track the residual (sign AND ~scale,
     # ratio within a factor 2 across all four isotopes)?

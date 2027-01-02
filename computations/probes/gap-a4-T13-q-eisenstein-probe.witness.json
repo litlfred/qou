@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:43:56.244569+00:00",
-  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T23:57:11.243178+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "E_4_at_q_zero_is_one",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 9,
   "computation": "gap-a4-T13-q-eisenstein-probe",
   "scriptFile": "gap_a4_T13_q_eisenstein_probe.py",
-  "scriptHash": "9b965d593df3",
-  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "scriptHash": "0ac126ebd415",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,12 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

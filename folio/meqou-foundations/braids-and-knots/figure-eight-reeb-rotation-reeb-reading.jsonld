@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-figure-eight-reeb-rotation-reeb-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:figure-eight-reeb-rotation-reeb-reading",
+  "kind": "remark",
+  "title": "The figure-eight phase as a q-Reeb rotation between the two one-dimensional channels",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-figure-eight-reeb-rotation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-figure-eight-reeb-rotation",
+  "tags": [
+    "figure-eight",
+    "reeb-flow",
+    "interpretation"
+  ],
+  "text": "figure-eight-reeb-rotation-reeb-reading.md",
+  "provenance": "authored"
+}

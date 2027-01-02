@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T02:11:38.436329+00:00",
-  "commitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
+  "computedAt": "2026-12-30T22:44:46.183673+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "L2-constraint-symbolic-identity",
@@ -28,11 +28,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 12,
   "computation": "qbeta-markov-trace-step-4-ck-invariance",
   "scriptFile": "qbeta_markov_trace_step_4_ck_invariance.py",
-  "scriptHash": "42d321afc24e",
-  "scriptCommitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
+  "scriptHash": "3518b5540f70",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -42,12 +42,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -65,5 +68,8 @@
       "ck_extraction_site": "Taylor coefficients of S(q) = Q_β(q) / E_0(q) — upstream of any SDP norm choice.",
       "Markov_collapse_content": "Structural simplification of T_β-as-operator (scalar × identity instead of 6-channel spread), NOT a redirection of c_k extraction."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads tau_M(T_beta)(q0) from proton-anchored qbeta-decay-sdp-knot-operator.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

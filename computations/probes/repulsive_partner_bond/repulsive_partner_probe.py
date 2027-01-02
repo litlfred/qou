@@ -60,7 +60,10 @@ def main():
         print(k, v)
     print("needed c:", out["needed_c"], " hits:", out["hits_k'=3"], out["hits_k'=4"], " N=", N)
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "repulsive-partner.witness.json").write_text(json.dumps(q0_stamped(out, 'proton'), indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "repulsive-partner.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")
 
 
 main()

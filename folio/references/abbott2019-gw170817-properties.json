@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abbott2019-gw170817-properties",
+  "type": "article-journal",
+  "title": "Properties of the Binary Neutron Star Merger GW170817",
+  "author": [
+    {
+      "family": "Abbott",
+      "given": "B. P."
+    },
+    {
+      "literal": "LIGO Scientific Collaboration and Virgo Collaboration"
+    }
+  ],
+  "container-title": "Physical Review X",
+  "volume": "9",
+  "issue": "1",
+  "page": "011001",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevX.9.011001",
+  "note": "Checked against Crossref (doi:10.1103/PhysRevX.9.011001) on 2027-01-02: title, authors, journal, volume, pages and year. Not ingested into library/. Source of the 90% interval 300 (+420, -230) for the combined tidal deformability at low spin."
+}

@@ -129,7 +129,7 @@ def main() -> int:
     print(f"  z_mp()  (after)      {mp.nstr(zmp, 20)}")
     print(f"  z_mp()  (before)     {mp.nstr(Z_C_PRE_MIGRATION, 20)}   <- convention C")
     print(f"  |z - z_mp|           {mp.nstr(lockstep, 6)}   <- lockstep restored")
-    print(f"  pre-migration split  {float(abs(zmp - Z_C_PRE_MIGRATION) / Z_C_PRE_MIGRATION * 100):.4f} %")
+    print(f"  pre-migration split  {mp.nstr(abs(zmp - Z_C_PRE_MIGRATION) / Z_C_PRE_MIGRATION * 100, 6)} %")
 
     Gmp = g.gram_matrix_mp(DPS)
     # `g.G` IS float64 by design (it is the f64 path); mpmath ingests np.float64
@@ -196,7 +196,7 @@ def main() -> int:
             nrm = mp.sqrt(mp.fsum(t * t for t in nf))
             anch[name] = (rc, nrm, abs(rc) / nrm)
             print(f"    {name:<12} ||nf|| = {mp.nstr(nrm, 8):<12} "
-                  f"radical = {mp.nstr(rc, 8):<12} rel = {float(abs(rc)/nrm)*100:.2f} %")
+                  f"radical = {mp.nstr(rc, 8):<12} rel = {mp.nstr(abs(rc) / nrm * 100, 4)} %")
 
     print(f"""
 {'=' * 78}
@@ -280,7 +280,7 @@ def main() -> int:
         expected="1", tolerance=0,
         source=f"|z - z_mp()| = {mp.nstr(lockstep, 6)} (float64 epsilon scale) "
                f"while the pre-migration mp value differed from the f64 one by "
-               f"{float(abs(zmp - Z_C_PRE_MIGRATION) / Z_C_PRE_MIGRATION * 100):.4f} %. "
+               f"{__import__('decimal').Decimal(mp.nstr(abs(zmp - Z_C_PRE_MIGRATION) / Z_C_PRE_MIGRATION * 100, 15)):.4f} %. "
                "Both halves are asserted: the gap is closed now, AND it was "
                "genuinely open before -- so this cannot pass by the two paths "
                "having always agreed.",
@@ -323,8 +323,8 @@ def main() -> int:
         expected="1", tolerance=0,
         source="qbeta_braid_nf_sdp_offset_probe states 'Since G is invertible "
                "(rank 6), G x = nf fixes x* uniquely'. Under D both anchors carry "
-               f"a radical component of {float(anch['muon_4_1'][2])*100:.2f} % "
-               f"(muon) and {float(anch['proton_B_3'][2])*100:.2f} % (proton) of "
+               f"a radical component of {__import__('decimal').Decimal(mp.nstr(anch['muon_4_1'][2] * 100, 15)):.2f} % "
+               f"(muon) and {__import__('decimal').Decimal(mp.nstr(anch['proton_B_3'][2] * 100, 15)):.2f} % (proton) of "
                "their NF norm, so G x = nf is UNSATISFIABLE for both. The question "
                "is ill-posed under D, not merely harder; this probe deliberately "
                "does not re-solve it on the quotient and report an angle.",

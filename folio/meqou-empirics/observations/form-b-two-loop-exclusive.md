@@ -1,0 +1,1 @@
+Let $q > 1$ and $\alpha > 0$. There is no pair $(q, \alpha)$ that satisfies both [Form B](#def:em-coupling-form-b-additive) and the pinned [two-loop Bloch–Schwinger fixed point](#conj:alpha-em-two-loop-bloch-schwinger).

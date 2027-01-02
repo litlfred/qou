@@ -402,7 +402,13 @@ def main() -> int:
                   "(e.g. the descendant/derivative tower or the cyclotomic "
                   "expansion), not a row choice in this basis.")
                  + " auditOnly.") if ok else "A gate failed — inspect.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates 5_2 Masbaum block-row convergence at canonical proton "
+            "pin t = log(q_at(50))"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-masbaum-block-row.witness.json")

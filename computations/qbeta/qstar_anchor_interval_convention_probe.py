@@ -3,7 +3,7 @@
 """qstar_anchor_interval_convention_probe — is the q* landmark's position
 between the anchors a fact, or a convention?
 
-`folio/quantum-observable-universe/mass-archimedean-realisation/rem-qstar-decay-sector-q0.md`
+`folio/meqou-standard-model/mass-archimedean-realisation/rem-qstar-decay-sector-q0.md`
 states that the S-channel-zero landmark `q*` lies outside the `[proton, muon]`
 anchor interval for both choices of the weight `z`: about 5.44 anchor gaps below
 the proton anchor for `z = 1/(sqrt q + 1/sqrt q)`, and about 19,783 gaps above

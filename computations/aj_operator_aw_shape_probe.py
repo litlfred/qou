@@ -254,7 +254,13 @@ def main() -> int:
             source="J_N(4_1;q) = sum_k prod_j (Lambda_N - lam_j) verified per N; "
                    "expected is the number of N values probed",
         )
-        .save()
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "exact symbolic sympy test of the 4_1 Habiro-Le AJ ladder vs "
+                "Askey-Wilson three-term shape; no substrate q0 read"
+            ),
+        })
     )
     print(f"  Witness: {out}")
     return 0

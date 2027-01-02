@@ -1,60 +1,69 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.866Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:29
+msgctxt "title"
+msgid "A bar-invariant combination of the Hoefsmit coupling"
+msgstr ""
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:60
+msgctxt "title"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Канонический базис Люстига, AJ-соответствие и обратный предел"
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:4
 msgctxt "title"
 msgid "Stochastic Mechanics"
 msgstr "Стохастическая механика"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:40
 msgctxt "title"
-msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
-msgstr "Стохастические ядра Маркова, область применимости волны-пилота и цепное правило логарифмического среднего"
+msgid "The Markov closure of $\\sigma_1^2$"
+msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Markov braid-closure axioms and polynomial bar-involution tables"
-msgstr "Аксиомы замыкания кос Маркова и полиномиальные таблицы бар-инволюции"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
-msgstr "Бар-разложение Лейбница для $c_5$ и блуждания Браттели в алгебре Темперли--Либа"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The Markov closure map and $c_k$ extraction"
-msgstr "Отображение марковского замыкания и извлечение $c_k$"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
-msgstr "Функтор классического предела, схлопывание квантовой щели и деформационная башня Хохшильда"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Wigner obstruction reduction and twisted Hochschild tables"
-msgstr "Редукция препятствий Вигнера и скрученные таблицы Хохшильда"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:50
 msgctxt "title"
 msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
 msgstr "Инфинитезимал Риба и мотивно-галуазова коммутация кос"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:18
 msgctxt "title"
-msgid "Classical limit: implications"
-msgstr "Классический предел: следствия"
+msgid "The stochastic reading"
+msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
-msgstr "Канонический базис Люстига, AJ-соответствие и обратный предел"
+#~ msgctxt "title"
+#~ msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+#~ msgstr "Стохастические ядра Маркова, область применимости волны-пилота и цепное правило логарифмического среднего"
+
+#~ msgctxt "title"
+#~ msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+#~ msgstr "Аксиомы замыкания кос Маркова и полиномиальные таблицы бар-инволюции"
+
+#~ msgctxt "title"
+#~ msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+#~ msgstr "Бар-разложение Лейбница для $c_5$ и блуждания Браттели в алгебре Темперли--Либа"
+
+#~ msgctxt "title"
+#~ msgid "The Markov closure map and $c_k$ extraction"
+#~ msgstr "Отображение марковского замыкания и извлечение $c_k$"
+
+#~ msgctxt "title"
+#~ msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+#~ msgstr "Функтор классического предела, схлопывание квантовой щели и деформационная башня Хохшильда"
+
+#~ msgctxt "title"
+#~ msgid "Wigner obstruction reduction and twisted Hochschild tables"
+#~ msgstr "Редукция препятствий Вигнера и скрученные таблицы Хохшильда"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: implications"
+#~ msgstr "Классический предел: следствия"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

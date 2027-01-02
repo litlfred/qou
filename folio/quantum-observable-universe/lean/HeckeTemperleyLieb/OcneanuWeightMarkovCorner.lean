@@ -63,16 +63,15 @@ facts: row 0 to `[d+2] − 1 = x·[d+1]` and row 1 to `[d+1] = [d] + x^d`.
 
 ## Base ring (§7c)
 
-Generic `[Field K]`, matching `Seminormal.seminormalParam`.  Using the corpus's own definition
-rather than re-deriving the coefficient is the point — it ties these statements to the actual
-seminormal representation.
+Generic `[CommRing R]` with unit hypotheses (`IsUnit q`, `IsUnit (q² + 1)`, and
+`∀ i > 0, IsUnit (1 - (q²)^i)`), matching `Seminormal.seminormalParam`.  Using the corpus's own
+definition rather than re-deriving the coefficient is the point — it ties these statements to the
+actual seminormal representation.
 
 LaTeX label: `thm:ocneanu-markov-corner`
 -/
 
 namespace QOU.SchurWeyl
-
-variable {K : Type*} [Field K]
 
 open Finset YoungDiagram QOU.QBeta.WenzlWeight QOU.SchurWeyl.Seminormal
 
@@ -247,60 +246,5 @@ theorem markov_corner_row1_diag_ring (q : R) (hq : IsUnit q) (hq21 : IsUnit (q ^
       + 1)^2*(q^2 + 1)) * eu
 
 end Ring
-
-
-theorem seminormalParam_neg_nat (q : K) (d : ℕ) :
-    seminormalParam q (-(d : ℤ)) = (q - q⁻¹) / (1 - q ^ (2 * d)) := by
-  rw [seminormalParam_eq_div]
-  congr 2
-  rw [show (-2 : ℤ) * (-(d : ℤ)) = ((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
-
-theorem seminormalParam_pos_nat (q : K) (d : ℕ) :
-    seminormalParam q ((d : ℤ)) = (q - q⁻¹) / (1 - (q ^ (2 * d))⁻¹) := by
-  rw [seminormalParam_eq_div]
-  congr 2
-  rw [show (-2 : ℤ) * (d : ℤ) = -((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast]
-
-
-theorem markov_corner_row0 (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (hk : k < m) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
-        * seminormalParam q 1
-      + ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m (k + 1) (by omega))
-        * seminormalParam q ((k : ℤ) - (m : ℤ))
-      = (q ^ 3 / (q ^ 2 + 1)) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k hk.le) := by
-  have h := markov_corner_row0_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
-    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) hk
-  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
-
-theorem seminormalParam_pos_nat' (q : K) (hq : q ≠ 0) (j : ℕ) (hj : (q : K) ^ (2 * j) ≠ 1) :
-    seminormalParam q ((j : ℤ)) = (q ^ 2 - 1) * q ^ (2 * j) / (q * (q ^ (2 * j) - 1)) := by
-  have hz : (q : K) ^ (2 * j) ≠ 0 := pow_ne_zero _ hq
-  have hz1 : (q : K) ^ (2 * j) - 1 ≠ 0 := sub_ne_zero_of_ne hj
-  have e := mul_inv_cancel₀ hq
-  have ez := mul_inv_cancel₀ hz
-  have h1 : 1 - ((q : K) ^ (2 * j))⁻¹ ≠ 0 := fun h => hz1 (by linear_combination q ^ (2 * j) * h + ez)
-  rw [seminormalParam_pos_nat q j, div_eq_div_iff h1 (mul_ne_zero hq hz1)]
-  linear_combination (-(q ^ (2 * j) - 1)) * e + (q ^ 2 - 1) * ez
-
-theorem markov_corner_row1 (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (hk : k < m) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
-        * seminormalParam q ((m : ℤ) - (k : ℤ) + 2)
-      + ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m (k + 1) (by omega))
-        * seminormalParam q 1
-      = (q ^ 3 / (q ^ 2 + 1)) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k hk.le) := by
-  have h := markov_corner_row1_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
-    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) hk
-  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
-
-theorem markov_corner_row1_diag (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (m : ℕ) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) m (by omega))
-        * seminormalParam q 2
-      = (q ^ 3 / (q ^ 2 + 1)) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m m le_rfl) := by
-  have h := markov_corner_row1_diag_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
-    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) m
-  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
 
 end QOU.SchurWeyl

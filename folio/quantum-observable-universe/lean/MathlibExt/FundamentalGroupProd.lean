@@ -1,51 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Topology.Homotopy.Product
+import MathlibContrib.AlgebraicTopology.FundamentalGroupProd
 
 /-!
-# The fundamental group of a product
+# `MathlibExt.FundamentalGroupProd` (import shim)
 
-* `fundamentalGroupProd`: `π₁(X × Y, (x, y)) ≃* π₁(X, x) × π₁(Y, y)`, given by the two projections.
-* `fundamentalGroup_prod`: for path-connected `X` and `Y` this holds at any choice of base points.
-
-*Why it holds.* A loop in `X × Y` is a pair of loops, a homotopy is a pair of homotopies, and loops
-in a product are composed in each factor.
-
--- Ref: [hatcher2002] Proposition 1.12
+This module moved to `MathlibContrib.AlgebraicTopology.FundamentalGroupProd` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.FundamentalGroupProd` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open CategoryTheory
-
-namespace MathlibExt
-
-universe u v
-
-variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- **The fundamental group of a product**, at the base point `(x, y)`. A class goes to the pair of
-its projections. -/
-noncomputable def fundamentalGroupProd (x : X) (y : Y) :
-    FundamentalGroup (X × Y) (x, y) ≃* FundamentalGroup X x × FundamentalGroup Y y :=
-  MulEquiv.symm
-  { toFun := fun p => End.of (Path.Homotopic.prod p.1.asHom p.2.asHom)
-    invFun := fun p => (End.of (Path.Homotopic.projLeft p.asHom),
-      End.of (Path.Homotopic.projRight p.asHom))
-    left_inv := fun _ => Prod.ext (End.ext (Path.Homotopic.projLeft_prod _ _))
-      (End.ext (Path.Homotopic.projRight_prod _ _))
-    right_inv := fun p => End.ext (Path.Homotopic.prod_projLeft_projRight p.asHom)
-    map_mul' := fun p q => End.ext
-      (Path.Homotopic.comp_prod_eq_prod_comp q.1.asHom q.2.asHom p.1.asHom p.2.asHom).symm }
-
-/-- **The fundamental group of a product.** If `X` and `Y` are path-connected, then `π₁(X × Y)` is
-isomorphic to `π₁(X) × π₁(Y)`, for every choice of base points.
-
-Cited result: hatcher2002-algebraic-topology#proposition:1.12 -/
-theorem fundamentalGroup_prod [PathConnectedSpace X] [PathConnectedSpace Y] (z : X × Y) (x : X)
-    (y : Y) :
-    Nonempty (FundamentalGroup (X × Y) z ≃* FundamentalGroup X x × FundamentalGroup Y y) :=
-  ⟨(fundamentalGroupProd z.1 z.2).trans
-    ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z.1 x).prodCongr
-      (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z.2 y))⟩
-
-end MathlibExt

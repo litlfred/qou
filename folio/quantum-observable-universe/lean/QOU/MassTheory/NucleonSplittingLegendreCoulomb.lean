@@ -6,7 +6,9 @@ Authors: Quantum Observable Universe Formalization
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -16,8 +18,7 @@ import Mathlib.Tactic.FinCases
 # Nucleon Splitting Legendre–Coulomb Identities (`QOU.MassTheory.NucleonSplittingLegendreCoulomb`)
 
 Exact algebraic and matrix identities over commutative rings (§7c), with inverses written
-`Ring.inverse` and nonvanishing written `IsUnit`; the field forms are corollaries in the last
-section
+`Ring.inverse` and nonvanishing written `IsUnit`,
 governing the two-channel neutron–proton mass difference `Δm_np = m_n - m_p` and
 free-neutron beta-decay endpoint `Q_β(n) = Δm_np - m_e` (`qou-cds1`, `qou-15sj`, `qou-37y0`):
 
@@ -438,65 +439,5 @@ theorem two_channel_qbeta_and_strong_enhancement_of_cottingham
   exact ⟨h1, h2, h3, h4⟩
 
 end ConditionalTwoChannelModel
-
-/-! ## 5. Field forms
-
-Over a field `Ring.inverse` is `⁻¹` and `IsUnit` is `≠ 0`; the corollaries below restate the
-ring results in the original field notation. -/
-
-section FieldForms
-
-variable {K : Type*} [Field K]
-
-theorem reebHamiltonianCan_eq_div (a₂ a₁ a₀ p : K) :
-    reebHamiltonianCan a₂ a₁ a₀ p = (p - a₁) ^ 2 / (4 * a₂) - a₀ := by
-  simp [reebHamiltonianCan, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-theorem twoRowParam_eq_div (q : K) : twoRowParam q = q ^ 3 / (q ^ 2 + 1) := by
-  simp [twoRowParam, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- Field form of `legendre_duality_exact`. -/
-theorem legendre_duality_exact_field (a₂ a₁ a₀ p : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
-    let v := (p - a₁) / (2 * a₂)
-    reebCanonicalMomentum a₂ a₁ v = p ∧
-      p * v - reebLagrangianQuad a₂ a₁ a₀ v = (p - a₁) ^ 2 / (4 * a₂) - a₀ := by
-  have := legendre_duality_exact a₂ a₁ a₀ p h2.isUnit ha₂.isUnit
-  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv, reebHamiltonianCan_eq_div] using this
-
-/-- Field form of `cartan_qtrace_breaks_self_pair_degeneracy`. -/
-theorem cartan_qtrace_breaks_self_pair_degeneracy_field (q : K) (hq : q ≠ 0)
-    (h3 : (3 : K) ≠ 0) :
-    let deltaPair := (-1 / 3 : K) * q⁻¹ - q * 0
-    let deltaSelf := (2 / 3 : K) * q⁻¹ - q * 1
-    deltaSelf - deltaPair = -(q - q⁻¹) ∧
-      (deltaSelf = deltaPair ↔ q ^ 2 = 1) := by
-  have := cartan_qtrace_breaks_self_pair_degeneracy q hq.isUnit h3.isUnit
-  simp only [Ring.inverse_eq_inv'] at this
-  simpa only [neg_div, one_div, div_eq_mul_inv, neg_mul, one_mul] using this
-
-/-- Field form of `eps_flavour_eq_neg_three_q_sq_sub_one_mul_deltaT_allPairs`. -/
-theorem eps_flavour_eq_neg_three_q_sq_sub_one_mul_deltaT_allPairs_field
-    (q trV3 : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
-    let qdim3 := (q + q⁻¹) ^ 3
-    let epsFlavour := (q - q⁻¹) * trV3 / qdim3
-    let deltaTAllPairsRaw := (q⁻¹ * ((-1 / 3 : K) * trV3) - q * 0) / qdim3
-    let deltaTAllPairsConn :=
-      (q⁻¹ * ((-1 / 3 : K) * trV3 + (1 / 3 : K) * trV3) - q * 0) / qdim3
-    epsFlavour = -3 * (q ^ 2 - 1) * deltaTAllPairsRaw ∧ deltaTAllPairsConn = 0 := by
-  have := eps_flavour_eq_neg_three_q_sq_sub_one_mul_deltaT_allPairs q trV3 hq.isUnit h3.isUnit
-  simp only [Ring.inverse_eq_inv'] at this
-  simpa only [neg_div, one_div, div_eq_mul_inv, neg_mul, one_mul] using this
-
-/-- Field form of `two_row_z_bar_defect_and_n2_rung`. -/
-theorem two_row_z_bar_defect_and_n2_rung_field (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q⁻¹ ^ 3 / (q⁻¹ ^ 2 + 1) = q⁻¹ ^ 4 * (q ^ 3 / (q ^ 2 + 1)) ∧
-      q ^ 3 / (q ^ 2 + 1) - q⁻¹ ^ 3 / (q⁻¹ ^ 2 + 1) = q - q⁻¹ ∧
-      (q + q⁻¹) ^ 2 - (q ^ 2 + 1 + q⁻¹ ^ 2) = 1 ∧
-      1 - 1 / (q + q⁻¹) ^ 2 = (q ^ 2 + 1 + q⁻¹ ^ 2) / (q + q⁻¹) ^ 2 := by
-  have := two_row_z_bar_defect_and_n2_rung q hq.isUnit hq2.isUnit
-  simp only [Ring.inverse_eq_inv', twoRowParam_eq_div] at this
-  simpa only [one_div, div_eq_mul_inv, one_mul] using this
-
-end FieldForms
 
 end QOU.MassTheory.NucleonSplittingLegendreCoulomb

@@ -59,7 +59,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import mpmath as mp
 from _precision import set_compute_dps, fmt  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 set_compute_dps()
 G8 = 8 * mp.catalan  # 8 * Catalan constant = Vol(Borromean rings), full compute precision
@@ -97,8 +97,8 @@ def main() -> None:
         a, b, x = probe(N)
         rows_mp.append((N, a, b, x))
         rows.append({"N": N, "rate_max": fmt(a), "rate_sum": fmt(b), "argmax_x": fmt(x)})
-        print(f"N={N}: (2pi/N)max={float(a):.5f} (2pi/N)logSum={float(b):.5f} "
-              f"argmax l/N={float(x):.4f} target={float(G8):.5f}")
+        print(f"N={N}: (2pi/N)max={mp.nstr(a, 6)} (2pi/N)logSum={mp.nstr(b, 6)} "
+              f"argmax l/N={mp.nstr(x, 5)} target={mp.nstr(G8, 6)}")
 
     # P2: approach 8G from above, gap shrinking, final gap < 0.03
     gaps = [b - G8 for _, _, b, _ in rows_mp]
@@ -135,7 +135,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2, default=_mpf_strict_json_default) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"witness written: {out.name}; all assertions pass")
 
 

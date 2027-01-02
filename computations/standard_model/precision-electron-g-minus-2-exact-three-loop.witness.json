@@ -1,0 +1,331 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:24:27.342761+00:00",
+  "commitSha": "0416ccba12a3592921fc501ed72bcc6dd9aca92f",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 6 Stage-T2 ring identities in PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge.lean"
+    },
+    {
+      "name": "exact_1_2_3_loop_cleared_residuals_sub_1e145",
+      "computed": "0e-167",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact integer-cleared 144*C4 (Petermann-Sommerfield) and 25920*C6 (Laporta-Remiddi) residuals"
+    },
+    {
+      "name": "li4_and_li3_series_tail_bounds_sub_1e175",
+      "computed": "1.84716084290e-192",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-175",
+      "source": "Deterministic 560-term Li_4(1/2) and 2500-term Li_3(q0^{-2}) upper tail bounds (0 quadrature)"
+    },
+    {
+      "name": "strict_alternating_partial_sum_bracket_and_remainder",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < S2 < S4 < S5 < S3 < S1 and 0 < S3 - S5 < (-C8)*x^4 verified at QOU Form-C alpha(0)"
+    },
+    {
+      "name": "exact_5th_order_alpha_perturbation_transfer_sub_1e145",
+      "computed": "0e-158",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact 5th-order polynomial transfer a_univ(x*(1+dx)) - a_univ(x) across Rb->QOU and QOU->Cs"
+    },
+    {
+      "name": "strict_rb_codata_qou_cs_monotonic_bracketing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict ordering a_e(Rb 2020) < a_e(CODATA 2022) < a_e(QOU Form-C) < a_e(Cs 2018)"
+    },
+    {
+      "name": "cross_certification_alpha_formc_vs_21813_sub_1e80",
+      "computed": "3.22320493401e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of Form-C 1/alpha(0) against merged #21813 (85-dps stored value)"
+    },
+    {
+      "name": "cross_certification_ae_arms_vs_21813_sub_1e27",
+      "computed": "3.51024825450e-28",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-27",
+      "source": "Cross-certification of arms AE1/AE2/AE5/AE6/AE7 against merged #21813 (bounded by 14-sig serialization of a_e_EW_2L_QOU)"
+    },
+    {
+      "name": "dual_engine_flint170_vs_mpmath160_parity_sub_1e145",
+      "computed": "6.75532e-147",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Independent FLINT arb (170 dps) vs mpmath (160 dps) across 29 quantities (worst=rem_4loop_vs_5loop_AKN19)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 252,
+  "computation": "precision-electron-g-minus-2-exact-three-loop",
+  "scriptFile": "precision_electron_g_minus_2_exact_three_loop_probe.py",
+  "scriptHash": "3b0cd82a93a0",
+  "scriptCommitSha": "0416ccba12a3592921fc501ed72bcc6dd9aca92f",
+  "precisionMetadata": {
+    "compute_dps": 170,
+    "output_dps": 120,
+    "guard_digits": 50,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/precision_electron_g_minus_2_exact_three_loop_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/precision_electron_g_minus_2_exact_three_loop_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/StandardModel/PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge.lean",
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_analytic_derived": [
+      "C_2 = 1/2 (Schwinger 1948)",
+      "C_4 = 197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3) (Petermann-Sommerfield 1957)",
+      "C_6 exact 10-term polylog/zeta/pi/ln2 formula (Laporta-Remiddi 1996) via 560-term Li_4(1/2)",
+      "QOU Form-C 1/alpha(0) solved natively at 160/150 dps from q0 (proton anchor) with 0 fitted parameters",
+      "Exact Stage-T2 [CommRing R] alternating bracket, 3/4-loop remainder bounds, 5th-order perturbation transfer, and Rb < QOU < Cs monotonicity"
+    ],
+    "tier2_quarantined_external_or_numerical": [
+      "C_8 = -1.912245764926... (Laporta 2017 semi-analytic/numerical 4-loop QED)",
+      "C_10 = 6.737 +/- 0.159 (Aoyama-Kinoshita-Nio 2019) vs 5.891 +/- 0.126 (Volkov 2024)",
+      "Mass-dependent QED A2^(6)(e/mu, e/tau), A3^(6)(e/mu/tau), higher-order hadronic (-0.1584e-12), and 2-loop EW (3.588e-14 from #21813)",
+      "Experimental benchmarks (Fan 2023, Morel 2020 Rb, Parker 2018 Cs, CODATA 2022) strictly isolated in comparison_boundary_experimental"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "cleared_2_C2_eq_1": "0",
+    "cleared_144_C4_petermann_sommerfield": "0",
+    "cleared_25920_C6_laporta_remiddi": "0",
+    "qed_alpha_perturbation_transfer_exact": "0",
+    "qed_poly5_finite_difference_bracketing": "0",
+    "qed_3loop_remainder_exact": "0"
+  },
+  "pillar1_exact_closed_form_1_2_3_loop_qed": {
+    "Li4_half_terms": 600,
+    "Li4_half_tail_upper_bound": "1.84716084290e-192",
+    "Li4_half_120dps": "0.517479061673899386330758161898862945622377475141379258244319347977008281581864976936485777826560900647722864999993500396",
+    "zeta_3_120dps": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587360933525814619915779526071942",
+    "zeta_5_120dps": "1.03692775514336992633136548645703416805708091950191281197419267790380358978628148456004310655713333637962034146655660904",
+    "C2_Schwinger_exact": "0.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "C4_Petermann_Sommerfield_120dps": "-0.328478965579193784582172816964892392411119298679627821894527587511620674364493553240763141870160339051522256703746846040",
+    "C6_Laporta_Remiddi_120dps": "1.18124145658720000627475398221287785336878939093213166895720011578642274466166527809785623565768911031570031639302809618",
+    "cleared_144_C4_residual": "0e-167",
+    "cleared_25920_C6_residual": "0e-161",
+    "C8_Laporta2017_quarantined": "-1.912245764926445574152647167439830054060873390658725345",
+    "C10_AKN2019_quarantined": "6.737",
+    "C10_Volkov2024_quarantined": "5.891"
+  },
+  "pillar2_alternating_remainder_and_perturbation_transfer": {
+    "alpha0_inv_FormC_120dps": "137.035999173695760684870828881654900936967455230097130529063728614693573600186237489096776795065991839555929370980805792",
+    "Li3_q0_inv_sq_terms": 2600,
+    "Li3_q0_inv_sq_tail_upper_bound": "5.66340474274e-246",
+    "x_QOU_alpha_over_pi_120dps": "0.00232281946425133718156064518603859422441256751453937235010251419099484689502495747144044885406107761722538779636034301561",
+    "loop_terms": {
+      "T1_1loop_120dps": "0.00116140973212566859078032259301929711220628375726968617505125709549742344751247873572022442703053880861269389818017150781",
+      "T2_2loop_120dps": "-1.77230506054869109679394833896915901115643699731236524925229290622188181145031620692242800366314987722261483609020301121e-6",
+      "T3_3loop_120dps": "1.48042036326312410190745349360125835312799919902150937551977565381423241369749920003628209820601366318375287491633616519e-8",
+      "T4_4loop_120dps": "-5.56679891712318347654749962496634014682171074467296227080139282700337013229681324347616702203313108803786897069430692551e-11",
+      "T5_5loop_AKN19_120dps": "4.55558160099968064415792321390737580888463114822378280660835922224400747823200359017986205507269908573638044640086180221e-13",
+      "T5_5loop_Volkov24_120dps": "3.98351361310510890229097901931547437882430786614016691609467777619703845246619165054914166044727182931171399877504480879e-13"
+    },
+    "partial_sums": {
+      "S1_1loop_120dps": "0.00116140973212566859078032259301929711220628375726968617505125709549742344751247873572022442703053880861269389818017150781",
+      "S2_2loop_120dps": "0.00115963742706511989968352864468032795319512732027237380980200480259120156570102841951330199902687565873547128334408130480",
+      "S3_3loop_120dps": "0.00115965223126875253092454771921526396577865860026436402489576000034773970802516539450530236184785771887210312087283046816",
+      "S4_4loop_120dps": "0.00115965217560076335969271295374026771611525713204725657816613729233381143799146407153716992708618749854079224049414076121",
+      "S5_5loop_AKN19_120dps": "0.00115965217605632151979268101815606003750599471293571969298851557299464736021586481936037028610417370404806214906777880585",
+      "S5_5loop_Volkov24_120dps": "0.00115965217599911472100322384396936561804680456992968736478015398394327921561116791678378909214110166458551942342531216109"
+    },
+    "loop_remainder_budget": {
+      "S3_minus_S5_AKN19_120dps": "5.52124310111318667010592039282726638873286443319072444273530923478093005751449320757436840148240409718050516623029830749e-11",
+      "S3_minus_S5_AKN19_ppb": "47.6111994192",
+      "S3_minus_S5_ratio_to_Fan2023_unc": "424.711007778",
+      "S5_minus_S4_AKN19_120dps": "4.55558160099968064415792321390737580888463114822378280660835922224400747823200359017986205507269908573638044640086180221e-13",
+      "S5_minus_S4_AKN19_ppb": "0.392840344291",
+      "S5_minus_S4_ratio_to_Fan2023_unc": "3.50429353923",
+      "C10_AKN19_unc_ae": "1.07516323966e-14",
+      "C10_Volkov24_unc_ae": "8.52016152183e-15",
+      "C10_AKN19_minus_Volkov24_ae": "5.72067987895e-14",
+      "C10_AKN19_minus_Volkov24_sigma_Fan2023": "0.440052298380"
+    },
+    "perturbation_transfer": {
+      "elasticity_E_alpha_120dps": "0.998497082253624249398391535771268277665471573680939554030224105244111829133390776517224890560180614055991614258468185846",
+      "da_univ_d_alphainv_120dps": "-8.44967250359980901683715536507915403123313383647544417540236146414377509364426428196812823090850626686434909692099413290e-6",
+      "exact_5th_order_residual_Rb_to_QOU": "0e-158",
+      "exact_5th_order_residual_QOU_to_Cs": "0e-158"
+    }
+  },
+  "pillar3_12_digit_ae_and_rb_qou_cs_bracketing": {
+    "non_universal_contributions_at_QOU_FormC": {
+      "a_mass_mu_tau_120dps": "2.72093163133274575773605928487072819110761959415744373086737441938994662211413773634369466884180807448870809532719114755e-12",
+      "a_EW_2L_from_21813": "3.5884470118313e-14",
+      "a_HVP_LO_K1_from_21813": "1.8840686068628611179e-12",
+      "a_HVP_LO_ext_reference": "1.860e-12",
+      "a_had_HO_quarantined": "-0.1584e-12"
+    },
+    "cross_certification_vs_21813": {
+      "diff_alpha0_inv_FormC": "3.22320493401e-84",
+      "diff_AE1_FormC_AKN19_K1": "3.51024825450e-28",
+      "diff_AE2_FormC_Volkov24_K1": "3.51024825450e-28",
+      "diff_AE5_FormC_AKN19_extHVP": "3.51024825450e-28",
+      "diff_AE6_Rb2020_AKN19_K1": "3.51024825450e-28",
+      "diff_AE7_Cs2018_AKN19_K1": "3.51024825450e-28",
+      "max_diff_vs_21813": "3.51024825450e-28"
+    },
+    "strict_bracketing_verified": "a_e(Rb 2020) < a_e(CODATA 2022) < a_e(QOU Form-C) < a_e(Cs 2018)"
+  },
+  "dual_engine_cross_check_170_160_dps": {
+    "engine_1": "python-flint arb (170 dps)",
+    "engine_2": "mpmath (160 dps, scoped with mp.workdps)",
+    "quantities_checked": 29,
+    "max_relative_difference": "6.75532e-147",
+    "worst_quantity": "rem_4loop_vs_5loop_AKN19",
+    "per_quantity_relative_differences": {
+      "Li4_half": "5.15443e-161",
+      "C2_Schwinger": "0.0",
+      "C4_Petermann_Sommerfield": "4.06009e-161",
+      "C6_Laporta_Remiddi": "1.88171e-159",
+      "alpha0_inv_FormC": "2.46893e-156",
+      "x_QOU_alpha_over_pi": "1.9267e-156",
+      "T1_1loop": "1.9267e-156",
+      "T2_2loop": "7.42133e-157",
+      "T3_3loop": "1.62084e-155",
+      "T4_4loop": "8.45717e-158",
+      "T5_5loop_AKN19": "4.73972e-157",
+      "T5_5loop_Volkov24": "7.27801e-156",
+      "S1_partial": "1.9267e-156",
+      "S2_partial": "5.83252e-157",
+      "S3_partial": "3.90732e-156",
+      "S4_partial": "2.12483e-156",
+      "S5_partial_AKN19": "5.28917e-157",
+      "S5_partial_Volkov24": "1.72046e-156",
+      "rem_3loop_vs_5loop_AKN19": "7.09581e-149",
+      "rem_4loop_vs_5loop_AKN19": "6.75532e-147",
+      "elasticity_E_alpha": "5.05922e-157",
+      "da_univ_d_alphainv": "5.25012e-156",
+      "a_mass_QOU": "3.2244e-157",
+      "a_e_QOU_FormC_AKN19_K1": "1.52088e-156",
+      "a_e_QOU_FormC_Volkov24_K1": "7.28498e-157",
+      "a_e_QOU_FormC_AKN19_extHVP": "1.52089e-156",
+      "a_e_CODATA2022_AKN19_K1": "2.84517e-160",
+      "a_e_Rb2020_AKN19_K1": "2.69542e-160",
+      "a_e_Cs2018_AKN19_K1": "4.49237e-161"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "experimental_inputs": {
+      "a_e_Fan2023": {
+        "val": "0.00115965218059",
+        "unc": "0.00000000000013",
+        "source": "Fan et al., PRL 130, 071801 (2023) [0.11 ppb / 0.13e-12]"
+      },
+      "alpha_inv_CODATA2022": {
+        "val": "137.035999177",
+        "unc": "0.000000021",
+        "source": "CODATA 2022 (Mohr et al., RMP 97, 025002, 2025)"
+      },
+      "alpha_inv_Rb2020": {
+        "val": "137.035999206",
+        "unc": "0.000000011",
+        "source": "Morel et al., Nature 588, 61 (2020) [LKB Paris Rb-87 recoil]"
+      },
+      "alpha_inv_Cs2018": {
+        "val": "137.035999046",
+        "unc": "0.000000027",
+        "source": "Parker et al., Science 360, 191 (2018) [UC Berkeley Cs-133 recoil]"
+      }
+    },
+    "recoil_alpha_audit": {
+      "Rb2020_minus_Cs2018_alpha_inv": "1.60000000000e-7",
+      "Rb2020_vs_Cs2018_tension_sigma": "5.48795472456",
+      "QOU_FormC_vs_CODATA2022_ppb": "-0.0241121992394",
+      "QOU_FormC_vs_CODATA2022_sigma": "-0.157344729292",
+      "QOU_FormC_vs_Rb2020_sigma": "-2.93674902865",
+      "QOU_FormC_vs_Cs2018_sigma": "4.72947261796"
+    },
+    "electron_g_minus_2_arms_vs_Fan2023": {
+      "QOU_FormC_AKN19_QOU_HVP_K1": {
+        "a_e_120dps": "0.00115965218053880622810660089381643494959835034462636637415801566528597766927195454487670802244786837288987022355648690118",
+        "a_e_1e12_14sig": "1159652180.54",
+        "diff_vs_Fan2023": "-5.11937718934e-14",
+        "rel_ppb_vs_Fan2023": "-0.0441457988441",
+        "rel_ppt_vs_Fan2023": "-44.1457988441",
+        "sigma_vs_Fan2023": "-0.393798245334"
+      },
+      "QOU_FormC_Volkov24_QOU_HVP_K1": {
+        "a_e_120dps": "0.00115965218048159942931714371962974053013916020162033404594965407623460952466725764230012682848479633342732749791402025642",
+        "a_e_1e12_14sig": "1159652180.48",
+        "diff_vs_Fan2023": "-1.08400570683e-13",
+        "rel_ppb_vs_Fan2023": "-0.0934767963164",
+        "rel_ppt_vs_Fan2023": "-93.4767963164",
+        "sigma_vs_Fan2023": "-0.833850543714"
+      },
+      "QOU_FormC_AKN19_ext_HVP": {
+        "a_e_120dps": "0.00115965218051473762124373977589211932237672290404333928714595930386202177960581144147450802244786837288987022355648690118",
+        "a_e_1e12_14sig": "1159652180.51",
+        "diff_vs_Fan2023": "-7.52623787563e-14",
+        "rel_ppb_vs_Fan2023": "-0.0649008211393",
+        "rel_ppt_vs_Fan2023": "-64.9008211393",
+        "sigma_vs_Fan2023": "-0.578941375048"
+      },
+      "CODATA2022_AKN19_QOU_HVP_K1": {
+        "a_e_120dps": "0.00115965218051088648789194562009075136093411886612892508911994870037581383920449716094086296337322991526458189312872136522",
+        "a_e_1e12_14sig": "1159652180.51",
+        "diff_vs_Fan2023": "-7.91135121081e-14",
+        "rel_ppb_vs_Fan2023": "-0.0682217594484",
+        "rel_ppt_vs_Fan2023": "-68.2217594484",
+        "sigma_vs_Fan2023": "-0.608565477754"
+      },
+      "Rb2020_AKN19_QOU_HVP_K1": {
+        "a_e_120dps": "0.00115965218026584598421923655720815239523240893996700711234762079398823022779760757570916388208368906415452060172841837810",
+        "a_e_1e12_14sig": "1159652180.27",
+        "diff_vs_Fan2023": "-3.24154015781e-13",
+        "rel_ppb_vs_Fan2023": "-0.279526931615",
+        "rel_ppt_vs_Fan2023": "-279.526931615",
+        "sigma_vs_Fan2023": "-2.49349242908"
+      },
+      "Cs2018_AKN19_QOU_HVP_K1": {
+        "a_e_120dps": "0.00115965218161779359197982519841729985782794529460602720871125289958486837457566191768570831512888429674805901136030505243",
+        "a_e_1e12_14sig": "1159652181.62",
+        "diff_vs_Fan2023": "1.02779359198e-12",
+        "rel_ppb_vs_Fan2023": "0.886294709037",
+        "rel_ppt_vs_Fan2023": "886.294709037",
+        "sigma_vs_Fan2023": "7.90610455369"
+      }
+    }
+  }
+}

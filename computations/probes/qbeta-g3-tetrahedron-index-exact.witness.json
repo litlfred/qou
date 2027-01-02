@@ -1,8 +1,8 @@
 {
   "engine": "python-int+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:39:07.019857+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:24:37.070831+00:00",
+  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "assertions": [
     {
       "name": "triality_monomial_relation_all_pairs",
@@ -33,8 +33,8 @@
   "durationMs": 5,
   "computation": "qbeta-g3-tetrahedron-index-exact",
   "scriptFile": "qbeta_g3_tetrahedron_index_exact.py",
-  "scriptHash": "fadadeb08702",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "b86eb1c98bd7",
+  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -234,5 +235,8 @@
     },
     "pending_input": "m004 flux-sum gluing rule (DGG sec 4.3 / Garoufalidis arXiv:1208.1663 sec 4) — required for the 4_1 total index; NOT reconstructed from memory (anti-fabrication)",
     "verdict": "Exact-integer DGG tetrahedron index established: ℤ[[x]] series for 8 (m,e) pairs; EXACT triality certificate (all battery pairs satisfy a ±x^k monomial relation); cross-implementation agreement with an independent float evaluation to 4.5e-71; substrate evaluation I_Δ(0,0)(e^−t) = 0.192278982353 [12d] — the index converges AT the substrate (q = e^−t ≈ 0.90). Honest boundary: the m004 flux-sum gluing rule (DGG §4.3 / Garoufalidis 1208.1663 §4) is the named pending input — literature hosts proxy-blocked, rule NOT reconstructed from memory; the 4₁ total index and any Stokes constant remain unclaimed. Scope-(a); no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates exact tetrahedron index I_Delta(m,e)(e^-t) at canonical proton pin t = log(q_at(50))",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

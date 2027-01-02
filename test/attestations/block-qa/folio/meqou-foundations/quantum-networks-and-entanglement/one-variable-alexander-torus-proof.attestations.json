@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/one-variable-alexander-torus-proof",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/one-variable-alexander-torus-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93042d230a35",
+          "ts": "8c0d1d002030"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb75a5235004f981f3d6d42f2d7ff2a39b7580c7",
+        "evidence": "Compared item by item with MathlibExt/AlexanderOneVariable.lean. Item 1 = minorIdeal_const + isAlexander_const (any CommRing, any unit, no hypothesis). Item 2 = isAlexander_torus/minorIdeal_torus for b = true, false and every m; delta is the printed sum; even case = delta_even. Item 3 = cyc_mul and cyc_mul_of_dvd. Item 4 = isAlexander_three_four, isAlexander_three_five (same coefficients; 1-q+q^3-q^4+q^5-q^7+q^8 = Phi_15). Proof text follows the Lean: regular case over Z[T,T^-1], base change, two-row recurrence, full twist = q^{3k} I + s_k J, table = burauMinor_cyc_zero/one/two."
+      }
+    ]
+  }
+}

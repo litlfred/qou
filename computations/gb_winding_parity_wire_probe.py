@@ -197,7 +197,13 @@ def main() -> int:
     wb.add_assertion("q_grading_leading_sign_equals_winding_parity", str(bool(g2)), "True")
     wb.add_assertion("readout_is_framed_zero_writhe_family_stable", str(bool(g3)), "True")
     wb.add_assertion("tracker_ground_truth_sigma1_cubed", str(bool(g4)), "True")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic sympy test of q-grading winding-parity readout "
+            "on canonical braids; no substrate q0 read"
+        ),
+    })
     print("\nwitness → gb-winding-parity-wire.witness.json")
     ok = all([g1, g2, g3, g4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

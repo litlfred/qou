@@ -3,12 +3,12 @@
   "description": "Tests whether the Masbaum cyclotomic coefficient mixed-sign supplies the \u0394_\u03bb row-grading sign (-1)^{n(\u03bb)}. Identity sgn(w_0^{S_{\u03bb'}})=(-1)^{n(\u03bb)} confirmed; cyclotomic sign is per-integer-n while \u0394_\u03bb sign is per-partition \u2014 index-matching wall. scope-(a): needs GS-filtration refinement (qou-my68). No fit; no c_k.",
   "audit_only": true,
   "tier": "symbolic-exact (partition combinatorics)",
-  "computedAt": "2026-12-20T22:17:37.235284+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "computedAt": "2027-01-01T13:23:35.676044+00:00",
+  "commitSha": "93af4d80841f7b688f172d1f3b56fc0a965ca9a1",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "deltalambda_cyclotomic_sign_map_probe.py",
-  "scriptHash": "6c09f98e350d",
+  "scriptHash": "65685e8a202a",
   "assertions": [
     {
       "name": "chirality_sign_eq_row_grading",
@@ -88,7 +88,7 @@
     ],
     "relatedPrune": "Option-E PROBE-4 KL-positivity (QOU.BraidsAndKnots.deltaSign_mixed); Nakayama refutation (deltalambda-grho-nakayama-morphism)"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "e2a4e0fa9a3dbf2f2745a59e4c04e2e99ad942cc",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

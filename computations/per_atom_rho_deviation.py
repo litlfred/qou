@@ -17,7 +17,7 @@ through the α-cluster chain (`⁸Be, ¹²C, ¹⁶O, ²⁰Ne, ²⁴Mg, ⁴⁰Ca`
 second half of the script. Extending to a full mass-table-ppb sweep is
 a follow-up; this focused probe is enough to surface the
 +δρ = -([A]_q − A) / ρ_struct regularity that motivates the
-`conj:z-eq-n-rho-correction` block.
+`z-eq-n-rho-correction` (retired; record docs/audits/2026-10-11-retired-label-records.md §F) block.
 
 **No fitting.** All candidate forms for δρ are stated in advance from
 the substrate's standard q-anchors (η_q, ℏ_q, 1/c_q, d_H(q), low-order
@@ -59,7 +59,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
+import mpmath as mp
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -137,7 +137,7 @@ def qn(q: float, n: int) -> float:
     # Use isclose for the fast-path detection (q == Q0 by exact
     # float equality is brittle if q is computed rather than
     # imported — per Copilot review on PR #591).
-    if math.isclose(q, Q0, rel_tol=0.0, abs_tol=1e-15):
+    if abs(mp.mpf(q) - mp.mpf(Q0)) <= mp.mpf("1e-15"):
         return q_int(n)
     return (q ** n - q ** (-n)) / (q - 1 / q)
 
@@ -199,7 +199,7 @@ def decomposition_row(sym: str, knot: str, rho_struct: int, A: int,
         for sign in (+1, -1):
             for offset_label, offset in (("",       0.0),
                                           ("−1",    1.0),
-                                          ("−floor",math.floor(val))):
+                                          ("−floor",int(mp.floor(val)))):
                 cand = sign * (val - offset)
                 resid = drho - cand
                 best.append({

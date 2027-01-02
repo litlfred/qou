@@ -1,19 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-
-set_option autoImplicit false
+import MathlibContrib.Analysis.SpecialFunctions.DEigenphaseRealFactorLeOne
 
 /-!
-# Real Eigenphase Factor Bound (`cos φ ≤ 1`)
+# `QOU.Transcendental.Nuclear.DEigenphaseRealFactorLeOne` (import shim)
 
-Split from `QOU.Transcendental.Nuclear.DEigenphaseRealOrImaginary` (`qou-dk7p` / `qou-tnz0`).
-
-Archimedean step: T2 real_phase_factor_le_one
+This module moved to `MathlibContrib.Analysis.SpecialFunctions.DEigenphaseRealFactorLeOne` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Nuclear.DEigenphaseRealFactorLeOne` lines keep working.
 -/
-
-namespace QOU.QBeta.DEigenphase
-
-/-- A real eigenphase gives an `N = 1` factor at most `1`. -/
-theorem real_phase_factor_le_one (φ : ℝ) : Real.cos φ ≤ 1 :=
-  Real.cos_le_one φ
-
-end QOU.QBeta.DEigenphase

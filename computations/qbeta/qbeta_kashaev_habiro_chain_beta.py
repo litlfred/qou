@@ -36,6 +36,7 @@ Why this complements Family α (which landed NEGATIVE):
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +46,10 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from mpmath import mp, mpf, log  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -198,7 +203,7 @@ def main() -> int:
                     max_err_ppm = err_ppm
             print(f"    k={k}: K_k(q₀)  = {mp.nstr(value, 14):>22}  "
                   f"target = {mp.nstr(target, 14):>14}  "
-                  f"err = {_err_str(None if err_ppm is None else float(err_ppm), value)} ppm  {ok_str}")
+                  f"err = {_err_str(None if err_ppm is None else _d(err_ppm), value)} ppm  {ok_str}")
             # A non-finite `value` means the formula itself blew up; that is a
             # DIVERGENCE (marker), distinct from the undefined-relative-error
             # case above (null). Both were bare JSON tokens before.
@@ -215,9 +220,9 @@ def main() -> int:
         row["max_err_ppm"] = mp.nstr(max_err_ppm, 30) if mp.isfinite(max_err_ppm) else "inf"
         if passed_all:
             any_pass = True
-            print(f"    → ALL PASS (max err {float(max_err_ppm):.2f} ppm) — candidate Habiro element!")
+            print(f"    → ALL PASS (max err {_d(max_err_ppm):.2f} ppm) — candidate Habiro element!")
         else:
-            print(f"    → FAIL (max err {float(max_err_ppm):.2f} ppm)")
+            print(f"    → FAIL (max err {_d(max_err_ppm):.2f} ppm)")
         print()
         results[name] = row
 
@@ -261,7 +266,10 @@ def main() -> int:
            "(Option-E path), not Markov-projector or Kashaev-dilog.")
     ))
 
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Kashaev-tower Habiro Family beta variants at canonical proton anchor q_parameter.Q_MP",
+    })
     print()
     print(f"✓ Witness: {out.name}  ({len(wb.assertions)} assertions, "
           f"all {'passed' if all(a.passed for a in wb.assertions) else 'FAILED'})")

@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "85dps",
-  "computedAt": "2026-12-16T01:58:04.280898+00:00",
+  "computedAt": "2027-01-01T02:17:11.653227+00:00",
   "computation": "kaon-pion-ratio-7-8",
   "scriptFile": "kaon_pion_ratio_7_8_probe.py",
   "description": "EXPLORATORY numerical observation (NOT a derivation): m_K/m_π ≈ 7(q₀+q₀⁻¹)²/8 at 318 ppm. The 7/8 factor is a NUMEROLOGICAL FIT found by scanning fractions — no categorical derivation exists. Recorded for future investigation, not as a framework prediction. Per AGENTS.md: fits to PDG are forbidden as framework claims.",
@@ -36,9 +36,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "2ad7df7b02b7",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "3ea11bf12928",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

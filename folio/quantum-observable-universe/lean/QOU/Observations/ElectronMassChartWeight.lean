@@ -20,60 +20,60 @@ over a generic field:
 No measured value enters.
 -/
 import QOU.Observations.ElectronWeightAdditivity
+import QOU.Core.RingInverse
 
 namespace QOU.Observations.ElectronMassChartWeight
 
 open QOU.Observations.ElectronWeightAdditivity
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- The electron's energy-reading weight `w_e = q ∂_q log τ_e`, in closed form. -/
-def wE (q : R) : R := 3 + 4 * q ^ 2 * (q ^ 2 - 1) / ((q ^ 4 + 1) * (q ^ 2 + 1))
+/-- The electron's energy-reading weight `w_e = q ∂_q log τ_e`, in closed form (`/` as `Ring.inverse`). -/
+noncomputable def wE (q : R) : R :=
+  3 + 4 * q ^ 2 * (q ^ 2 - 1) * Ring.inverse ((q ^ 4 + 1) * (q ^ 2 + 1))
 
-/-- The derivative of `τ_e`, written out (quotient rule). -/
-def dTauE (q : R) : R :=
-  (3 * q ^ 2 * (q ^ 4 + 1) + q ^ 3 * (4 * q ^ 3)) / (q ^ 2 + 1) ^ 2 -
-    q ^ 3 * (q ^ 4 + 1) * (2 * (q ^ 2 + 1) * (2 * q)) / ((q ^ 2 + 1) ^ 2) ^ 2
+/-- The derivative of `τ_e`, written out (quotient rule, `/` as `Ring.inverse`). -/
+noncomputable def dTauE (q : R) : R :=
+  (3 * q ^ 2 * (q ^ 4 + 1) + q ^ 3 * (4 * q ^ 3)) * Ring.inverse ((q ^ 2 + 1) ^ 2) -
+    q ^ 3 * (q ^ 4 + 1) * (2 * (q ^ 2 + 1) * (2 * q)) * Ring.inverse (((q ^ 2 + 1) ^ 2) ^ 2)
 
-/-- **`q·τ_e' = τ_e·w_e`.** -/
-theorem q_mul_dTauE (q : R) (h4 : q ^ 4 + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+/-- **`q·τ_e' = τ_e·w_e`** over any commutative ring where `q⁴ + 1` and `q² + 1` are units. -/
+theorem q_mul_dTauE (q : R) (h4 : IsUnit (q ^ 4 + 1)) (h2 : IsUnit (q ^ 2 + 1)) :
     q * dTauE q = tauE q * wE q := by
   unfold dTauE tauE wE
-  simp only [Ring.inverse_eq_inv]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-4*q^5*(q ^ 2 + 1)⁻¹^2*(q^8*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - q^6*(q ^ 4
-      + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^4*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2
-      + 1)⁻¹^2 - q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 + q^2 - (q ^ 4
-      + 1)⁻¹*(q ^ 2 + 1)⁻¹^2 + (q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - (q ^ 2
-      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (4*q^5*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹^2*(q^4
-      + 1)*(q^6*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹
-      + q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - q^2 - (q ^ 4 + 1)⁻¹*(q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h2)
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have e2 := Ring.mul_inverse_cancel _ h2
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  set i4 := Ring.inverse (q ^ 4 + 1)
+  set i2 := Ring.inverse (q ^ 2 + 1)
+  clear_value i4 i2
+  linear_combination (-4*q^5*i2^2*(q^8*i4*i2^2 - q^6*i4*i2 - q^6*i2^2 + q^4*i4*i2 - q^4*i2^2
+      - q^2*i4*i2 - q^2*i2^2 + q^2 - i4*i2^2 + i4*i2 - i2^2)) * e4
+    + (4*q^5*i4*i2^2*(q^4 + 1)*(q^6*i4*i2 - q^4*i4*i2 - q^4*i2 + q^2*i4*i2 - q^2*i2 - q^2 - i4*i2)) * e2
 
-/-- **`w_e(1) = 3`**: the writhe. -/
-theorem wE_one [CharZero R] : wE (1 : R) = 3 := by
-  unfold wE; norm_num
+/-- **`w_e(1) = 3`**: the writhe, in every commutative ring. -/
+theorem wE_one : wE (1 : R) = 3 := by
+  unfold wE; simp
 
-/-- **Bar symmetry:** `w_e(q⁻¹) = 6 − w_e(q)`. -/
-theorem wE_bar (q : R) (hq : q ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    wE q⁻¹ = 6 - wE q := by
-  have hp : (q ^ 4 + 1) * (q ^ 2 + 1) ≠ 0 := mul_ne_zero h4 h2
-  have key : 4 * q⁻¹ ^ 2 * (q⁻¹ ^ 2 - 1) / ((q⁻¹ ^ 4 + 1) * (q⁻¹ ^ 2 + 1)) =
-      -(4 * q ^ 2 * (q ^ 2 - 1) / ((q ^ 4 + 1) * (q ^ 2 + 1))) := by
-    have e1 : 4 * q⁻¹ ^ 2 * (q⁻¹ ^ 2 - 1) = 4 * (1 - q ^ 2) / q ^ 4 := by
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination (4*q⁻¹^2*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
-    have e2 : (q⁻¹ ^ 4 + 1) * (q⁻¹ ^ 2 + 1) = (q ^ 4 + 1) * (q ^ 2 + 1) / q ^ 6 := by
-      rw [eq_div_iff (pow_ne_zero 6 hq)]
-      linear_combination ((q * q⁻¹) ^ 5 + (q * q⁻¹) ^ 4 + (q * q⁻¹) ^ 3 + (q * q⁻¹) ^ 2 + q * q⁻¹ + 1 +
-        q ^ 2 * ((q * q⁻¹) ^ 3 + (q * q⁻¹) ^ 2 + q * q⁻¹ + 1) + q ^ 4 * (q * q⁻¹ + 1)) *
-        mul_inv_cancel₀ hq
-    rw [e1, e2, div_div_eq_mul_div]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-4*q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹*(q - 1)*(q + 1)*(q*q⁻¹
-        + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
+/-- **Bar symmetry:** `w_e(q⁻¹) = 6 − w_e(q)` over any commutative ring where `q`, `q⁴ + 1`, `q² + 1`
+are units. -/
+theorem wE_bar (q : R) (hq : IsUnit q) (h4 : IsUnit (q ^ 4 + 1)) (h2 : IsUnit (q ^ 2 + 1)) :
+    wE (Ring.inverse q) = 6 - wE q := by
+  have eq1 := Ring.mul_inverse_cancel _ hq
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have e2 := Ring.mul_inverse_cancel _ h2
+  set qi := Ring.inverse q
+  set i4 := Ring.inverse (q ^ 4 + 1)
+  set i2 := Ring.inverse (q ^ 2 + 1)
+  have hinv_prod : Ring.inverse ((qi ^ 4 + 1) * (qi ^ 2 + 1)) = q ^ 6 * i4 * i2 := by
+    refine QOU.Core.RingInverse.inverse_eq_of_mul_eq_one ?_
+    grind
   unfold wE
-  rw [key]
-  ring
+  change 3 + 4 * qi ^ 2 * (qi ^ 2 - 1) * Ring.inverse ((qi ^ 4 + 1) * (qi ^ 2 + 1)) =
+    6 - (3 + 4 * q ^ 2 * (q ^ 2 - 1) * Ring.inverse ((q ^ 4 + 1) * (q ^ 2 + 1)))
+  rw [hinv_prod, Ring.mul_inverse_rev]
+  change 3 + 4 * qi ^ 2 * (qi ^ 2 - 1) * (q ^ 6 * i4 * i2) =
+    6 - (3 + 4 * q ^ 2 * (q ^ 2 - 1) * (i2 * i4))
+  grind
 
 end QOU.Observations.ElectronMassChartWeight

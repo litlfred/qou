@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T15:07:46.177825+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:10:55.356287+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_exact_4_stage_t2_neutral_kernel_burau_and_sweedler_locks",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "f18-sm-completeness-and-neutral-knot-kernel",
   "scriptFile": "f18_sm_completeness_and_neutral_knot_kernel_probe.py",
-  "scriptHash": "be37d3bfba3a",
-  "scriptCommitSha": "f1bda41ffd96b709dd04b0c3d3aa39414dd2d4f8",
+  "scriptHash": "66e6ebd53480",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -376,7 +376,7 @@
         },
         "pdg2024_electroweak_and_sm": {
           "citation": "Particle Data Group (2024), Phys. Rev. D 110, 030001 (Review of Particle Physics)",
-          "M_Z_GeV": "91.1876",
+          "M_Z_GeV": "91.1880",
           "m_H_GeV": "125.20",
           "m_p_GeV": "0.93827208816",
           "sm_massive_nu_operator_count": 27

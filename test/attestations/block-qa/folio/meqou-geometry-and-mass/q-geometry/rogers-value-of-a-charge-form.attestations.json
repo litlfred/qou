@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/rogers-value-of-a-charge-form",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/rogers-value-of-a-charge-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "84f6d7a9a703",
+          "ts": "f0024372def9",
+          "lean": "8e4d92f70595",
+          "lean_statement": "b1693d38e760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "485cf3555e55746b44e1177129e3343cf2862d7c",
+        "evidence": "The authoring agent on 2027-01-01 compared statement and proof with critical_value_eq_rogers and potential_critical_iff after they compiled (standard axioms only). The constants c_a in pi i Z are the hypothesis exp(2c)=1. The comparison found that a draft named the wrong group; the text now gives the relations of ExtPre and says what Compare.lean shows about Neumann's group. There was no independent review."
+      },
+      {
+        "field_hash": {
+          "md": "84f6d7a9a703",
+          "ts": "8aa169225787",
+          "lean": "66e3fd59b7d0",
+          "lean_statement": "1718cef14f1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b160e1202e7457fe7391ade1597f4d3f4ddd7f2",
+        "evidence": "The authoring agent on 2027-01-01 compared statement and proof with critical_value_eq_rogers and potential_critical_iff after they compiled (standard axioms only). The constants c_a in pi i Z are the hypothesis exp(2c)=1. The comparison found that a draft named the wrong group; the text now gives the relations of ExtPre and says what Compare.lean shows about Neumann's group. There was no independent review."
+      },
+      {
+        "field_hash": {
+          "md": "224ce6b5beae",
+          "ts": "437ed71b6f59",
+          "lean": "66e3fd59b7d0",
+          "lean_statement": "1718cef14f1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "43c581c792c996e9692b6957a82fd7859fb69270",
+        "evidence": "An independent review agent that did not write the page read it twice on 2027-01-01 against the Lean sources and recomputed the formulas; it did not rebuild the Lean, which the authoring agent compiled (standard axioms only). Statement and proof agree with critical_value_eq_rogers and potential_critical_iff. Fixed after the first reading: the Rogers dilogarithm is now defined, the critical points are called logarithms of solutions, and the dependence on the constants c_a is stated. The second reading passed."
+      }
+    ]
+  }
+}

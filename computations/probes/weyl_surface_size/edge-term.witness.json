@@ -1884,8 +1884,12 @@
  },
  "q0Anchor": "independent",
  "q0AnchorReason": "exact algebra from the complex; never reads q0",
- "engine": "python",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:45.186250+00:00",
  "scriptFile": "edge_term_probe.py",
- "scriptHash": "e7ea29ba72dc",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "b6846cf7a183",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

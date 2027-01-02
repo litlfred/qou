@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-frobenius-euler-polyjets-q-perturbations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-euler-polyjets-q-perturbations",
+  "kind": "proof",
+  "title": "Proof of thm:frobenius-euler-polyjets-q-perturbations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-frobenius-euler-polyjets-q-perturbations"
+  ],
+  "tags": [
+    "polyjets",
+    "kummer-decimation",
+    "eisenstein",
+    "q-bessel"
+  ],
+  "text": "frobenius-euler-polyjets-q-perturbations-proof.md",
+  "provenance": "authored"
+}

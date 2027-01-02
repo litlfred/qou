@@ -791,7 +791,11 @@ theorem twoRow_block_eq_zero_of_jimbo_eq_zero (q : L) (hq : q ≠ 0)
       rfl
     rw [htr] at h0
     exact (mul_eq_zero.mp h0).resolve_left
-      (ocneanuWeight_conventionD_ne_zero_of_two_rows q hq hq21 hgen _ hrow)
+      (by
+        have hne := ocneanuWeight_conventionD_ne_zero_of_two_rows q hq.isUnit hq21.isUnit
+          (fun k hk => (sub_ne_zero.mpr (hgen k hk).symm).isUnit) _ hrow
+        simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hne
+        exact hne)
   · intro lam _ hlam
     have hbz : heckeProduct q hq hq2 m b lam = 0 := by rw [hb]; simp [hlam]
     have hz : seminormalRep q hq hq2 m (partitionShapeEquiv (m + 1) lam).2 (x * b) = 0 := by

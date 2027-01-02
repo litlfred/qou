@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-junction-words-order-the-isospin-channels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:junction-words-order-the-isospin-channels",
+  "kind": "proposition",
+  "title": "Words at the junction of two nucleons order the isospin channels at q = 1",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-vertex-words-carry-no-strand-sign",
+    "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-junction-words-order-the-isospin-channels"
+  ],
+  "tags": [
+    "photon-vertex",
+    "isospin",
+    "two-nucleon",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.Nuclear.JunctionIsospinSign.jword_rT_le",
+  "text": "junction-words-order-the-isospin-channels.md",
+  "provenance": "authored"
+}

@@ -21,7 +21,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Group.Invertible.Basic
-import QOU.Core.RingInverse
+import MathlibContrib.Algebra.Ring.RingInverse
 
 namespace QOU.BraidKnot
 
@@ -180,77 +180,39 @@ it and of the ratio lemmas, each read off the ring form. -/
 
 section PnDeterminant
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-! The field forms of the three ratio lemmas (§7c: read off `RingForm`). -/
+/-! The named ring forms of the ratio lemmas and proton-neutron determinant (§7c). -/
 
 /-- `d = 0`: the ratio is `-q^2`. -/
-theorem symAltRatio_zero (q : K) (hq : q ≠ 0) :
-    (1 * q + 0) / (-(1 / q) + 0) = -q ^ 2 := by
-  simpa [div_eq_mul_inv, Ring.inverse_eq_inv'] using symAltRatio_zero_ring q hq.isUnit
+theorem symAltRatio_zero (q : K) (hq : IsUnit q) :
+    (1 * q + 0) * Ring.inverse (-Ring.inverse q + 0) = -q ^ 2 :=
+  symAltRatio_zero_ring q hq
 
-/-- `d = -h` with `h = q - q⁻¹`: the ratio is `-q⁻²`.
+/-- `d = -h` with `h = q - q⁻¹`: the ratio is `-q⁻²`. -/
+theorem symAltRatio_full (q : K) (hq : IsUnit q) :
+    (1 * q + -(q - Ring.inverse q))
+        * Ring.inverse (-Ring.inverse q + -(q - Ring.inverse q))
+      = -(Ring.inverse q ^ 2) :=
+  symAltRatio_full_ring q hq
 
-Both sides simplify first: `q - h = q⁻¹` and `-q⁻¹ - h = -q`. -/
-theorem symAltRatio_full (q : K) (hq : q ≠ 0) :
-    (1 * q + -(q - 1 / q)) / (-(1 / q) + -(q - 1 / q)) = -(1 / q ^ 2) := by
-  simpa [div_eq_mul_inv, Ring.inverse_eq_inv'] using symAltRatio_full_ring q hq.isUnit
+/-- `d = -h/2`: the ratio is `-1` whenever `q`, `2`, and `q ^ 2 + 1` are units. -/
+theorem symAltRatio_half [Invertible (2 : K)] (q : K) (hq : IsUnit q)
+    (hq1 : IsUnit (q ^ 2 + 1)) :
+    (1 * q + -((q - Ring.inverse q) * ⅟2))
+        * Ring.inverse (-Ring.inverse q + -((q - Ring.inverse q) * ⅟2)) = -1 :=
+  symAltRatio_half_ring q hq hq1
 
-/-- `d = -h/2`: the ratio is `-1`, because numerator and denominator differ
-only by sign — `q - h/2 = (q + q⁻¹)/2` and `-q⁻¹ - h/2 = -(q + q⁻¹)/2`.
-
-This is the factor carrying NO chirality: it contributes `0` to `Phi_3`, which
-is why the two `(1, -h/2)` factors present in every chain drop out of the count.
-
-Needs BOTH hypotheses, and neither is removable:
-* `(2 : K) ≠ 0` — in characteristic two `2⁻¹ = 0` and the halving identity
-  `q - h/2 = (q + q⁻¹)/2` is simply false;
-* `q ^ 2 + 1 ≠ 0` — where `q ^ 2 = -1` the denominator vanishes and the ratio
-  is undefined.
-Both hold in the substrate reading (`q` real, `q > 1`), but the ordering is not
-what makes them true, so they are carried as hypotheses rather than by
-specialising to `ℝ` — §7c. -/
-theorem symAltRatio_half (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0)
-    (hq1 : q ^ 2 + 1 ≠ 0) :
-    (1 * q + -((q - 1 / q) / 2)) / (-(1 / q) + -((q - 1 / q) / 2)) = -1 := by
-  haveI := invertibleOfNonzero h2
-  simpa [div_eq_mul_inv, Ring.inverse_eq_inv', invOf_eq_inv] using
-    symAltRatio_half_ring q hq.isUnit (Ne.isUnit hq1)
-
-/-- `d = -h/2` (the `pn` crossing, `c = 1`): `det = -(1 + h^2/4)`.
-
-THIS IS THE ONLY CROSSING OF THE SIX WITH `|det| ≠ 1`. Every other factor
-contributes `0` to `Phi_2 = sum ln|det M_i|`, so the whole invariant collapses
-to one term per proton-neutron pair:
-
-    Phi_2 = Z * N * log (1 + h^2/4).
-
-Equivalently `1 + h^2/4 = ((q + q⁻¹)/2)^2 = ([2]_q / 2)^2` when `h = q - q⁻¹`,
-which is the form used in the notation register.
-
-`h` is free — nothing here fixes `h = q - q⁻¹`, so the statement is independent
-of the substrate anchor AND of the Markov convention (no `z` occurs). That
-independence is the load-bearing part: it is why the C→D excision moves `Phi_1`
-and leaves `Phi_2` alone. -/
-theorem detT_half (h : K) (h2 : (2 : K) ≠ 0) :
-    (1 * h + -(h / 2)) * -(h / 2) - 1 ^ 2 = -(1 + h ^ 2 / 4) := by
-  haveI := invertibleOfNonzero h2
-  have := detT_half_ring (R := K) h
-  rw [invOf_eq_inv] at this
-  rw [div_eq_mul_inv, div_eq_mul_inv, show (4 : K)⁻¹ = (2⁻¹) ^ 2 by
-    rw [inv_pow]; norm_num]
-  exact this
+/-- `d = -h/2` (the `pn` crossing, `c = 1`): `det = -(1 + h^2 * (⅟2)^2)`. -/
+theorem detT_half [Invertible (2 : K)] (h : K) :
+    (1 * h + -(h * ⅟2)) * -(h * ⅟2) - 1 ^ 2 = -(1 + h ^ 2 * (⅟2) ^ 2) :=
+  detT_half_ring h
 
 /-- The `[2]_q` form of the same determinant, for `h = q - q⁻¹`:
-`1 + h^2/4 = ((q + q⁻¹)/2)^2`. -/
-theorem one_add_hSq_div_four (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    1 + (q - 1 / q) ^ 2 / 4 = ((q + 1 / q) / 2) ^ 2 := by
-  haveI := invertibleOfNonzero h2
-  have := one_add_hSq_div_four_ring (R := K) q hq.isUnit
-  rw [invOf_eq_inv, Ring.inverse_eq_inv'] at this
-  simp only [one_mul, div_eq_mul_inv]
-  rw [show (4 : K)⁻¹ = (2⁻¹) ^ 2 by rw [inv_pow]; norm_num]
-  exact this
+`1 + h^2 * (⅟2)^2 = ((q + q⁻¹) * ⅟2)^2`. -/
+theorem one_add_hSq_div_four [Invertible (2 : K)] (q : K) (hq : IsUnit q) :
+    1 + (q - Ring.inverse q) ^ 2 * (⅟2) ^ 2 = ((q + Ring.inverse q) * ⅟2) ^ 2 :=
+  one_add_hSq_div_four_ring q hq
 
 end PnDeterminant
 

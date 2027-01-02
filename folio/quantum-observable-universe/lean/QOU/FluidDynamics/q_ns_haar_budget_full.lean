@@ -1,6 +1,5 @@
 import QOU.FluidDynamics.q_ns_haar_field_invariance_full
 import QOU.FluidDynamics.q_ns_block_viscous_dissipation
-import Mathlib.Algebra.Field.IsField
 
 /-!
 # QOU.FluidDynamics.q_ns_haar_budget_full — the Haar budget identity on all of `O_q(SU(2))`
@@ -190,7 +189,7 @@ end Haar
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
 local notation "T" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
 
@@ -208,26 +207,26 @@ theorem fieldPlus_eq_star_fieldMinus {R : Type*} [CommRing R] (q : Rˣ) (u : OqS
   rw [hu, ← h3] at h1
   exact h1.trans (neg_smul (R := R) (M := OqSU2 R q) _ _).symm
 
-/-- **The pair term has a sign for every `q > 0`, `q ≠ 1`.** For self-adjoint `u` fixed by `T`,
-`h(X₊u · X₋u) = -q⁻² h((X₋u)* X₋u) ≤ 0`. No square root of `q` is used. -/
-theorem haarState_pair_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (u : OqSU2 K q)
+/-- **The pair term has a sign for every `q > 0` with `q^n - 1` (`n > 0`) a unit.** For
+self-adjoint `u` fixed by `T`, `h(X₊u · X₋u) = -q⁻² h((X₋u)* X₋u) ≤ 0`. No square root of `q` is used. -/
+theorem haarState_pair_nonpos (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (u : OqSU2 K q)
     (hu : compactStar q u = u) (hT : T u = u) :
     haarState q (fieldPlus q u * fieldMinus q u) ≤ 0 := by
   rw [fieldPlus_eq_star_fieldMinus q u hu hT, smul_mul_assoc, map_smul, smul_eq_mul]
   exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 (mul_self_nonneg _))
-    (haarState_star_mul_self_nonneg q hq0 hq1 _)
+    (haarState_star_mul_self_nonneg q hq0 hq _)
 
-theorem isUnit_pow_sub_one (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (n : ℕ) (hn : 0 < n) :
-    IsUnit ((q : K) ^ n - 1) :=
-  (sub_ne_zero.2 fun h => hq1 ((pow_eq_one_iff_of_nonneg hq0.le hn.ne').1 h)).isUnit
-
-/-- **Dissipation**, for self-adjoint `u` fixed by `T` and `σ`, for every `q > 0`, `q ≠ 1`. -/
-theorem energy_rate_full_dissipates (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (ν : K) (hν : 0 ≤ ν)
+/-- **Dissipation**, for self-adjoint `u` fixed by `T` and `σ`, over any strictly ordered
+commutative ring where `0 < q` and every `q^n - 1` (`n > 0`) is a unit. -/
+theorem energy_rate_full_dissipates (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (ν : K) (hν : 0 ≤ ν)
     (u : OqSU2 K q) (hu : compactStar q u = u) (hT : T u = u) (hσ : modularAut q u = u) :
     haarState q ((-ν) • lap q u * u) + haarState q (u * ((-ν) • lap q u)) ≤ 0 :=
-  (energy_rate_full_of_fixed q (isUnit_pow_sub_one q hq0 hq1) ν u hT hσ).trans_le
+  (energy_rate_full_of_fixed q hq ν u hT hσ).trans_le
     (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) (mul_self_nonneg _))
-      (haarState_pair_nonpos q hq0 hq1 u hu hT))
+      (haarState_pair_nonpos q hq0 hq u hu hT))
 
 /-- `K[βγ]` is fixed by every torus automorphism. -/
 theorem torus_ev_fixed {R : Type*} [CommRing R] (q u v : Rˣ) (P : Polynomial R) :
@@ -237,16 +236,19 @@ theorem torus_ev_fixed {R : Type*} [CommRing R] (q u v : Rˣ) (P : Polynomial R)
       simp [ev, zetaB, torusScaleAlgHom, smul_smul])
   exact AlgHom.congr_fun h P
 
-/-- `h(u · L u) ≥ 0` for `u = P(βγ)`, for every `q > 0`, `q ≠ 1`. -/
-theorem haarState_ev_lap_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (P : Polynomial K) :
+/-- `h(u · L u) ≥ 0` for `u = P(βγ)`, whenever `0 < q` and every `q^n - 1` (`n > 0`) is a unit. -/
+theorem haarState_ev_lap_nonneg (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (P : Polynomial K) :
     0 ≤ haarState q (ev q P * lap q (ev q P)) := by
-  rw [haarState_budget_full q (isUnit_pow_sub_one q hq0 hq1), torus_ev_fixed]
+  rw [haarState_budget_full q hq, torus_ev_fixed]
   exact mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.2 (mul_self_nonneg _))
-    (haarState_pair_nonpos q hq0 hq1 _ (BlockViscous.compactStar_ev q P) (torus_ev_fixed q _ _ P))
+    (haarState_pair_nonpos q hq0 hq _ (BlockViscous.compactStar_ev q P) (torus_ev_fixed q _ _ P))
 
 /-- **The Haar energy budget of `L = X₊ ∘ X₋` on `O_q(SU(2))`**, every item of
-`prop:haar-energy-budget-q-laplacian`. Items (a), (b), (c) hold over a commutative ring in which every
-`qⁿ - 1`, `n ≥ 1`, is a unit; item (d) over an ordered field for every `q > 0`, `q ≠ 1`. -/
+`prop:haar-energy-budget-q-laplacian`. Items (a), (b), (c) hold over any commutative ring in which
+every `qⁿ - 1`, `n ≥ 1`, is a unit; item (d) over any strictly ordered commutative ring with `0 < q`
+and the same unit hypothesis. -/
 theorem haar_energy_budget {R : Type*} [CommRing R] (q : Rˣ)
     (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : R) ^ n - 1)) :
     (∀ f g : OqSU2 R q,
@@ -264,7 +266,7 @@ theorem haar_energy_budget {R : Type*} [CommRing R] (q : Rˣ)
           (haarState q (fieldPlus q u * fieldMinus q (torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ u)) +
             haarState q (fieldPlus q u *
               fieldMinus q (torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ (modularAut q u))))) ∧
-    (∀ [LinearOrder R] [IsStrictOrderedRing R], IsField R → 0 < (q : R) → (q : R) ≠ 1 →
+    (∀ [LinearOrder R] [IsStrictOrderedRing R], 0 < (q : R) →
       (∀ (ν : R) (u : OqSU2 R q), 0 ≤ ν → compactStar q u = u →
         torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ u = u → modularAut q u = u →
         haarState q ((-ν) • lap q u * u) + haarState q (u * ((-ν) • lap q u)) =
@@ -273,12 +275,11 @@ theorem haar_energy_budget {R : Type*} [CommRing R] (q : Rˣ)
       ∀ P : Polynomial R, 0 ≤ haarState q (ev q P * lap q (ev q P))) := by
   refine ⟨fun f g => ⟨haarState_ibp_plus q hq f g, haarState_ibp_minus q hq f g,
     haarState_ibp_zero q hq f g⟩, haarState_budget_full q hq, energy_rate_full q hq, ?_⟩
-  intro _ _ hF hq0 hq1
-  letI := hF.toField
+  intro _ _ hq0
   refine ⟨fun ν u hν hu hT hσ => ⟨energy_rate_full_of_fixed q hq ν u hT hσ, ?_⟩,
-    haarState_ev_lap_nonneg q hq0 hq1⟩
+    haarState_ev_lap_nonneg q hq0 hq⟩
   exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) (mul_self_nonneg _))
-    (haarState_pair_nonpos q hq0 hq1 u hu hT)
+    (haarState_pair_nonpos q hq0 hq u hu hT)
 
 end Ordered
 

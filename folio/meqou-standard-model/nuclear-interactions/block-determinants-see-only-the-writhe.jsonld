@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-block-determinants-see-only-the-writhe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:block-determinants-see-only-the-writhe",
+  "kind": "proposition",
+  "title": "The determinant of a braid on a Hecke block depends only on its writhe",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-full-twist-two-row-isospin",
+    "papers/meqou-standard-model/blocks/prop-vertex-words-carry-no-strand-sign",
+    "papers/meqou-standard-model/blocks/prop-content-scaling-correspondence"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-block-determinants-see-only-the-writhe"
+  ],
+  "cites": [
+    "references/ram1997"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "determinant",
+    "writhe",
+    "isospin"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinTwistWrithe.seminormal_det_word_pow",
+  "text": "block-determinants-see-only-the-writhe.md",
+  "provenance": "authored"
+}

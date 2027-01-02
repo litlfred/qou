@@ -51,7 +51,7 @@ open QOU.Observations.QCltMarkovShift QOU.Observations.QCltMarkovGapFactor
 open QOU.Observations.QCltMarkovCumulants QOU.Observations.QCltMarkovCumulantsGeneral
 open QOU.Observations.QCltMarkovCumulantsAllOrders
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-! ## Splits preserve letter counts -/
 
@@ -274,14 +274,14 @@ theorem mom_level_zero (k : ℕ) : mom T 0 (k + 1) = 0 := by
   simp [mom, S]
 
 include T in
-theorem delta_mul_eps (hε : ε ≠ 0) : δ * ε = 1 := by
+theorem delta_mul_eps [IsDomain K] (hε : ε ≠ 0) : δ * ε = 1 := by
   have h := eps_mul_delta_eps_sub_one T
   rcases mul_eq_zero.mp h with h | h
   · exact absurd h hε
   · exact sub_eq_zero.mp h
 
 /-- The second difference of `κ₄` at `n = 0` is `−2(1 − ε²)`, i.e. `−2(δ² − 1)/δ²`. -/
-theorem kap_four_second_diff (hε : ε ≠ 0) :
+theorem kap_four_second_diff [IsDomain K] (hε : ε ≠ 0) :
     kap (mom T 2) 4 - 2 * kap (mom T 1) 4 + kap (mom T 0) 4 = -2 * (1 - ε ^ 2) := by
   have hde := delta_mul_eps T hε
   have h2 : mom T 2 4 = _ := mom_four T 1
@@ -293,7 +293,7 @@ theorem kap_four_second_diff (hε : ε ≠ 0) :
 
 /-- The second difference of `κ₅` at `n = 0` is `−10δ(1 − ε²)(1 − 2ε²)`, i.e.
 `−10(δ² − 1)(δ² − 2)/δ³`. -/
-theorem kap_five_second_diff (hε : ε ≠ 0) :
+theorem kap_five_second_diff [IsDomain K] (hε : ε ≠ 0) :
     kap (mom T 2) 5 - 2 * kap (mom T 1) 5 + kap (mom T 0) 5
       = -10 * δ * (1 - ε ^ 2) * (1 - 2 * ε ^ 2) := by
   have hde := delta_mul_eps T hε
@@ -311,14 +311,14 @@ theorem kap_five_second_diff (hε : ε ≠ 0) :
     (-5 * (2 * δ ^ 2 * ε - 5 * δ * ε ^ 2 + 2 * δ - ε ^ 3)) * hde
 
 include T in
-theorem eps_sq_ne_one (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) : 1 - ε ^ 2 ≠ 0 := by
+theorem eps_sq_ne_one [IsDomain K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) : 1 - ε ^ 2 ≠ 0 := by
   have hde := delta_mul_eps T hε
   intro h
   apply hδ
   linear_combination δ ^ 2 * h + (δ * ε + 1) * hde
 
 /-- **`κ₄` is not affine on `{0, 1, 2}`** at the Jones parameter, unless `δ² = 1`. -/
-theorem kap_four_not_affine [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) :
+theorem kap_four_not_affine [IsDomain K] [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) :
     ¬ ∃ c d : K, ∀ n : ℕ, n ≤ 2 → kap (mom T n) 4 = n * c + d := by
   rintro ⟨c, d, h⟩
   have h2 := kap_four_second_diff T hε
@@ -330,7 +330,8 @@ theorem kap_four_not_affine [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) :
   · exact eps_sq_ne_one T hε hδ h
 
 /-- **`κ₅` is not affine on `{0, 1, 2}`** at the Jones parameter, unless `δ² ∈ {1, 2}`. -/
-theorem kap_five_not_affine [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) (hδ2 : δ ^ 2 ≠ 2) :
+theorem kap_five_not_affine [IsDomain K] [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1)
+    (hδ2 : δ ^ 2 ≠ 2) :
     ¬ ∃ c d : K, ∀ n : ℕ, n ≤ 2 → kap (mom T n) 5 = n * c + d := by
   rintro ⟨c, d, h⟩
   have hde := delta_mul_eps T hε
@@ -441,7 +442,7 @@ theorem mom_two_six :
   ring
 
 /-- The second difference of `κ₆` at `n = 1` is `12(1 − ε²)`, i.e. `12(δ² − 1)/δ²`. -/
-theorem kap_six_second_diff (hε : ε ≠ 0) :
+theorem kap_six_second_diff [IsDomain K] (hε : ε ≠ 0) :
     kap (mom T 3) 6 - 2 * kap (mom T 2) 6 + kap (mom T 1) 6 = 12 * (1 - ε ^ 2) := by
   have hde := delta_mul_eps T hε
   have hs : kappa6 T 3 = kappa6 T 2 + slope6 δ ε := by
@@ -459,7 +460,7 @@ theorem kap_six_second_diff (hε : ε ≠ 0) :
     - 12 * ε ^ 2 + 12) * hde
 
 /-- **`κ₆` is not affine on `{1, 2, 3}`** at the Jones parameter, unless `δ² = 1`. -/
-theorem kap_six_not_affine [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) :
+theorem kap_six_not_affine [IsDomain K] [CharZero K] (hε : ε ≠ 0) (hδ : δ ^ 2 ≠ 1) :
     ¬ ∃ c d : K, ∀ n : ℕ, 1 ≤ n → n ≤ 3 → kap (mom T n) 6 = n * c + d := by
   rintro ⟨c, d, h⟩
   have h2 := kap_six_second_diff T hε

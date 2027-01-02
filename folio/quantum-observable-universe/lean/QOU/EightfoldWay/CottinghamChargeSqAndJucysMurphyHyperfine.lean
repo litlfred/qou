@@ -73,7 +73,7 @@ discipline `(Cal_e, Cal_q, Cal_pi)`:
 -- Ref: [dipper-james1986] R. Dipper and G. D. James, Proc. London Math. Soc. (3) 52 (1986) 20
 -- Ref: [murphy1992] G. E. Murphy, J. Algebra 152 (1992) 492
 -- Ref: [gasser-leutwyler1982] J. Gasser and H. Leutwyler, Phys. Rept. 87 (1982) 77
--- Ref: [borsanyi-bmw2015] Sz. Borsanyi et al. (BMW Collaboration), Science 347 (2015) 1452
+-- Ref: [borsanyi-et-al-2015] Sz. Borsanyi et al. (BMW Collaboration), Science 347 (2015) 1452
 -/
 
 namespace QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine

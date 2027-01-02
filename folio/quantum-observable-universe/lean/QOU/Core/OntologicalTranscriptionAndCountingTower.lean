@@ -849,6 +849,63 @@ theorem ontological_transcription_counting_ring :
       (distinguishable_iff_modelClass_ne P (O.tower.spec N) x y).mp
         (O.distinguishable_of_intervalsSeparatedAt hMN hsep)⟩
 
+/-- **Statement of `thm:ontological-transcription-counting-ring`.** Base-change naturality of
+transcription with the induced surjection of quotient models, and, in every constructive counting
+tower, monotone contraction of indistinguishability, permanent separation, surjectivity and
+functoriality of the coarse-graining maps, their non-injectivity when a blind pair is resolved,
+and strict refinement at every step of the dyadic and jet towers. -/
+theorem ontological_transcription_naturality_and_towers :
+    (∀ {A U R' R : Type u} [CommRing U] [CommRing R'] [CommRing R]
+        (P : AetherProcess A U) (ρ' : U →+* R') (ρ : U →+* R) (f : R' →+* R),
+        f.comp ρ' = ρ →
+          (∀ x : A, f (transcribe P ρ' x) = transcribe P ρ x) ∧
+          ∃ coarse : PhysicalModelIn P ρ' → PhysicalModelIn P ρ,
+            Function.Surjective coarse ∧ ∀ x : A, coarse (modelClass P ρ' x) = modelClass P ρ x) ∧
+    ((∀ {A U : Type u} [CommRing U] {P : AetherProcess A U} (T : ConstructiveCountingTower P)
+        {M N : ℕ} (hMN : M ≤ N) (x y : A),
+        (IndistinguishableIn P (T.spec N) x y → IndistinguishableIn P (T.spec M) x y) ∧
+        (¬ IndistinguishableIn P (T.spec M) x y → ¬ IndistinguishableIn P (T.spec N) x y) ∧
+        Function.Surjective (T.modelRefinementMap hMN) ∧
+        (IndistinguishableIn P (T.spec M) x y → ¬ IndistinguishableIn P (T.spec N) x y →
+          ¬ Function.Injective (T.modelRefinementMap hMN))) ∧
+      (∀ {A U : Type u} [CommRing U] {P : AetherProcess A U} (T : ConstructiveCountingTower P)
+        {K M N : ℕ} (hKM : K ≤ M) (hMN : M ≤ N),
+        (T.modelRefinementMap hKM) ∘ (T.modelRefinementMap hMN) =
+          T.modelRefinementMap (le_trans hKM hMN)) ∧
+      (∀ N : ℕ, ¬ Function.Injective (dyadicCountingTower.modelRefinementMap (Nat.le_succ N))) ∧
+      (∀ {R₀ : Type u} [CommRing R₀] [Nontrivial R₀] (N : ℕ),
+        ¬ Function.Injective ((jetCountingTower R₀).modelRefinementMap (Nat.le_succ N)))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro A U R' R _ _ _ P ρ' ρ f hf
+    exact ⟨transcription_naturality P ρ' ρ f hf, baseChangeModelMap P ρ' ρ f hf,
+      baseChangeModelMap_surjective P ρ' ρ f hf, fun _ => rfl⟩
+  · intro A U _ P T M N hMN x y
+    exact ⟨T.indistinguishable_antitone hMN, T.distinguishable_mono hMN,
+      T.modelRefinementMap_surjective hMN,
+      fun hb hr => T.modelRefinementMap_not_injective_of_newly_resolved hMN hb hr⟩
+  · intro A U _ P T K M N hKM hMN
+    exact T.modelRefinementMap_comp hKM hMN
+  · exact dyadicCountingTower_strict_refinement
+  · intro R₀ _ _ N
+    exact jetCountingTower_strict_refinement R₀ N
+
+/-- **Statement of `ex:dyadic-and-jet-blindness`.** Dyadic blindness at bit depth `k` resolved at
+`k + 1` and in `ℤ`, and jet blindness at order `N` resolved at order `N + 1`. -/
+theorem dyadic_and_jet_blindness :
+    (∀ (k : ℕ) (x : ℤ),
+        IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (Int.castRingHom (ZMod (2 ^ k))) x (x + (2 : ℤ) ^ k) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (Int.castRingHom (ZMod (2 ^ (k + 1)))) x (x + (2 : ℤ) ^ k) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (RingHom.id ℤ) x (x + (2 : ℤ) ^ k)) ∧
+      (∀ {R₀ : Type u} [CommRing R₀] (N : ℕ) (p : Polynomial R₀) (c : R₀), c ≠ 0 →
+        IndistinguishableIn (canonicalRingProcess (Polynomial R₀)).toAetherProcess
+            (jetSpec R₀ N) p (p + Polynomial.C c * Polynomial.X ^ (N + 1)) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess (Polynomial R₀)).toAetherProcess
+            (jetSpec R₀ (N + 1)) p (p + Polynomial.C c * Polynomial.X ^ (N + 1))) :=
+  ⟨dyadic_blind_at_k_resolved_at_succ, fun N p _ hc => jet_blind_at_N_resolved_at_succ N p hc⟩
+
 end BaseChangeAndBundle
 
 end QOU.Core.OntologicalTranscriptionAndCountingTower

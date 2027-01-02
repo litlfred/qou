@@ -257,7 +257,13 @@ def main() -> int:
                      tolerance="0.5",
                      source="the k_mu = 0 rows satisfy theta_mu < ln q0 < theta_p — "
                             "the necessary condition every measured reading failed")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates L = log(Q_MP)^2 against quantized 2*pi*k meridian "
+            "windings at canonical proton pin qou_substrate.constants.Q_MP"
+        ),
+    })
     print("  witness -> computations/probes/qbeta-qnnq-theta-is-im-u.witness.json")
     return 0
 

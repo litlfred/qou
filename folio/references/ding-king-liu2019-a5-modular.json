@@ -28,6 +28,7 @@
     ]
   },
   "DOI": "10.1103/PhysRevD.100.115005",
-  "URL": "https://arxiv.org/abs/1903.12588",
-  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 1903.12588 (DOI)). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'."
+  "URL": "https://doi.org/10.1103/PhysRevD.100.115005",
+  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 1903.12588 (DOI)). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'.",
+  "issue": "11"
 }

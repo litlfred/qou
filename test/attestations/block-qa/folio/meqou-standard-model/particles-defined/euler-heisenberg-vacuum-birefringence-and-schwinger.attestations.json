@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/euler-heisenberg-vacuum-birefringence-and-schwinger",
+    "path": "folio/meqou-standard-model/particles-defined/euler-heisenberg-vacuum-birefringence-and-schwinger"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "43f45bcef942",
+          "ts": "c20fee46ffbc",
+          "lean": "45bac51e98cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k12-review-response",
+          "version": "v1"
+        },
+        "reviewed_tree": "aa51690dacc76e98c505ade05672b46d34fa4351",
+        "evidence": "Re-verified after merge-lane review edits against QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.eh_vacuum_birefringence_lbl_and_schwinger_package: retitled strictly to algebraic scaling and upper-bound consequences of cleared Euler-Heisenberg birefringence, omega^6 cross-section, and Schwinger/mass-ratio premises; removed all A_4^* quartic-suppression claims (no A_4^* object occurs) and removed the hypothesis-restating f26_retired=false conclusion from both narrative and Lean package."
+      }
+    ]
+  }
+}

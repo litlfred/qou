@@ -81,4 +81,6 @@ assert all(checks.values())
 out = {"q0Anchor": "proton", "q0AnchorReason": "exact Fractions at the proton 50-digit pin",
        "issue": 8960, "mu_minus_1": mu, "rows": rows, "checks": checks,
        "note": "Production placement is ruled chirality, left entry: B = -0.862 keV."}
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
 atomic_write_json(os.path.join(HERE, "he4-sign-conventions.witness.json"), out, indent=1, ensure_ascii=True)

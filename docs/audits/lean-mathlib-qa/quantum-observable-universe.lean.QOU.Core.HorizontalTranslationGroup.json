@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/HorizontalTranslationGroup.lean",
+  "verdicts": {
+    "vadd_right_injective": {
+      "hash": "8e077ff29f4a",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `vadd_right_injective` (Mathlib/Algebra/AddTorsor/Defs.lean:99); the statements differ: local `theorem vadd_right_injective (g : Γ) : Function.Injective (fun p : Fin 3 → R => g +ᵥ p)`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

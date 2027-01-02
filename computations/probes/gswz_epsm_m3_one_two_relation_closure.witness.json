@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_m3_one_two_relation_closure_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_m3_one_two_relation_closure_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
  "beans": [
   "qou-w4gn",
   "qou-y3xv"
@@ -28,9 +28,15 @@
   "pair_search": {
    "pairs_examined": 307590,
    "combos_tested": 2460720,
-   "seconds": "9.3",
+   "seconds": "8.7",
    "solutions": 0
   }
  },
- "scope": "scope-(a): at m = 3 no element-level representative meeting BOTH conditions exists using ONE relation (exhaustive over 1097) or TWO relations sharing a non-special argument (exhaustive over the shared-element pair class). Disjoint pairs are excluded structurally: max in-relation repetition is 2 < 3, so mu* = 3 forces 3 | c and z_2's multiplicity stays 1 mod 3. OPEN and explicitly not searched: three or more relations forming a chain of shared non-special arguments. Says nothing about eps_m as a map, nor about a construction that PINS the roots."
+ "scope": "scope-(a): at m = 3 no element-level representative meeting BOTH conditions exists using ONE relation (exhaustive over 1097) or TWO relations sharing a non-special argument (exhaustive over the shared-element pair class). Disjoint pairs are excluded structurally: max in-relation repetition is 2 < 3, so mu* = 3 forces 3 | c and z_2's multiplicity stays 1 mod 3. OPEN and explicitly not searched: three or more relations forming a chain of shared non-special arguments. Says nothing about eps_m as a map, nor about a construction that PINS the roots.",
+ "scriptHash": "18f5f9886bea",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "computedAt": "2027-01-02T02:38:07.215612+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

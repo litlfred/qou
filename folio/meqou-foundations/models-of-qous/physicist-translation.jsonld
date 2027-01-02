@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-physicist-translation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:physicist-translation",
+  "kind": "remark",
+  "title": "Archimedean realization of the categorical action",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-qou-canonical-action",
+    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-qou-canonical-action",
+  "tags": [
+    "archimedean",
+    "physicist",
+    "realization",
+    "standard-model"
+  ],
+  "text": "physicist-translation.md",
+  "provenance": "authored"
+}

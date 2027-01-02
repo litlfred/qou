@@ -53,6 +53,17 @@ Output: `habiro-frobenius-probe.witness.json`
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+def _gcd(a, b):
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+
+
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -77,7 +88,6 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
-from math import gcd
 from pathlib import Path
 from typing import Any
 
@@ -321,7 +331,7 @@ def evaluate_at_root(habiro_coeffs: list[dict], p: int, u: sp.Symbol,
         frob_full_rep = frob_rep  # set above when denom_nonzero succeeded
 
     # Galois orbit: {ζ_{2p}^k : gcd(k, 2p) = 1}. |orbit| = φ(2p).
-    galois_ks = [k for k in range(1, n_2p) if gcd(k, n_2p) == 1]
+    galois_ks = [k for k in range(1, n_2p) if _gcd(k, n_2p) == 1]
 
     def galois_trace(rep: sp.Poly) -> sp.Poly:
         """Tr(rep) = Σ_σ σ(rep) over Gal(Q(ζ_{2p})/Q) — sum of
@@ -472,7 +482,7 @@ def main() -> int:
                        if row["galois_trace_full_int"] is not None else "—")
             print(f"    p = {p:>3}  m_trunc = "
                   f"{row['pochhammer_truncates_at_m']!s:>5}  "
-                  f"|Frob| = {float(row['abs_frob']):>9.4f}  "
+                  f"|Frob| = {_df(row['abs_frob']):>9.4f}  "
                   f"Tr(num) = {tr_num:>8} {num_pass}  "
                   f"Tr(full) = {tr_full:>8} {full_pass}")
             per_prime.append(row)

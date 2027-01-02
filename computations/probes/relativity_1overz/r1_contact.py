@@ -30,5 +30,7 @@ if __name__ == "__main__":
         out["lithium_like"]["%d%s" % (n, "spdf"[l])] = str(contact("1s2", n, l))
     for (n, l) in [(3, 0), (3, 1), (3, 2)]:
         out["sodium_like"]["%d%s" % (n, "spdf"[l])] = str(contact("ne", n, l))
-    atomic_write_json(Path(__file__).resolve().parent / "r1_contact.witness.json", q0_stamped(out, "independent",
-        reason="reads no value of q0: exact symbolic Breit-Pauli contact matrix elements on hydrogenic orbitals"), indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "independent", reason="reads no value of q0: exact symbolic Breit-Pauli contact matrix elements on hydrogenic orbitals")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+    atomic_write_json(Path(__file__).resolve().parent / "r1_contact.witness.json", _payload, indent=1)

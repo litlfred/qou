@@ -40,10 +40,15 @@ set_compute_dps(85)
 from codata_constants import M_K_PM_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import time
 from q_parameter import Q_50_DIGIT_STR
 from pathlib import Path
 from mpmath import mp, mpf, fabs, catalan
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 HERE = Path(__file__).resolve().parent
 
@@ -62,17 +67,17 @@ m_K_pred = m_pi * mk_mpi_pred
 
 err_ratio_mp = fabs(mk_mpi_pred - mk_mpi_pdg) / mk_mpi_pdg * mpf("1e6")
 err_mev_mp = fabs(m_K_pred - m_K_pdg)
-err_ratio = float(err_ratio_mp)
-err_mev = float(err_mev_mp)
+err_ratio = _d(err_ratio_mp)
+err_mev = _d(err_mev_mp)
 
 print("=" * 60)
 print("m_K/m_π = 7(q₀+q₀⁻¹)²/8")
 print("=" * 60)
-print(f"  q₀         = {float(q0):.10f}")
-print(f"  [2]_q      = q+q⁻¹   = {float(two_q):.10f}")
-print(f"  [2]_q²     = (q+q⁻¹)² = {float(two_q_sq):.10f}")
-print(f"  7/8 × [2]_q²          = {float(mk_mpi_pred):.10f}")
-print(f"  m_K/m_π (PDG)          = {float(mk_mpi_pdg):.10f}")
+print(f"  q₀         = {_d(q0):.10f}")
+print(f"  [2]_q      = q+q⁻¹   = {_d(two_q):.10f}")
+print(f"  [2]_q²     = (q+q⁻¹)² = {_d(two_q_sq):.10f}")
+print(f"  7/8 × [2]_q²          = {_d(mk_mpi_pred):.10f}")
+print(f"  m_K/m_π (PDG)          = {_d(mk_mpi_pdg):.10f}")
 print(f"  miss = {err_ratio:.0f} ppm ({err_mev:.3f} MeV)")
 print()
 
@@ -82,7 +87,7 @@ print("─── Cross-checks ───")
 # Q_β (derived from CAL-1+CAL-2)
 m_e = mpf('0.51099895069')
 Q_beta = m_e * fabs(q0**2 - 2*q0 - 1) * (q0 + 1) / (2 * q0**3)
-print(f"  Q_β (derived)  = {float(Q_beta):.6f} MeV  (vs 0.78233 CODATA, 1678 ppm)")
+print(f"  Q_β (derived)  = {_d(Q_beta):.6f} MeV  (vs 0.78233 CODATA, 1678 ppm)")
 
 # m_μ/m_e (by construction)
 vol_41 = 2 * mp.clsin(2, mp.pi/3)
@@ -96,19 +101,19 @@ hbar_q = 1 - qi
 lw = mpf(5)/2 + mpf(3)*mp.power(q0-qi, 2)/4
 geom_p = vol_b3 / hbar_q**2 * lw
 m_p_pred = m_e * geom_p
-print(f"  m_p (VolDensity)= {float(m_p_pred):.3f} MeV  (vs 938.272 CODATA, {float(fabs(m_p_pred-mpf(M_P_MEV_VALIDATION))/mpf(M_P_MEV_VALIDATION)*1e6):.0f} ppm)")
+print(f"  m_p (VolDensity)= {_d(m_p_pred):.3f} MeV  (vs 938.272 CODATA, {_d(fabs(m_p_pred-mpf(M_P_MEV_VALIDATION))/mpf(M_P_MEV_VALIDATION)*mpf('1e6')):.0f} ppm)")
 
 # m_K (this formula)
-print(f"  m_K (7/8×[2]²) = {float(m_K_pred):.3f} MeV  (vs {float(m_K_pdg):.3f} PDG, {err_ratio:.0f} ppm)")
+print(f"  m_K (7/8×[2]²) = {_d(m_K_pred):.3f} MeV  (vs {_d(m_K_pdg):.3f} PDG, {err_ratio:.0f} ppm)")
 print()
 
 # ── Summary table ────────────────────────────────────────────────
 print("─── Full prediction summary from (m_e, q₀, m_π) ───")
 print(f"  {'Observable':15s} {'Predicted':>12s} {'PDG/CODATA':>12s} {'miss':>10s}")
 print(f"  {'m_μ/m_e':15s} {'206.7683':>12s} {'206.7683':>12s} {'0 (exact)':>10s}")
-print(f"  {'Q_β':15s} {float(Q_beta):>12.6f} {'0.78233':>12s} {'1678 ppm':>10s}")
-print(f"  {'m_p':15s} {float(m_p_pred):>12.3f} {'938.272':>12s} {'29605 ppm':>10s}")
-print(f"  {'m_K':15s} {float(m_K_pred):>12.3f} {float(m_K_pdg):>12.3f} {f'{err_ratio:.0f} ppm':>10s}")
+print(f"  {'Q_β':15s} {_d(Q_beta):>12.6f} {'0.78233':>12s} {'1678 ppm':>10s}")
+print(f"  {'m_p':15s} {_d(m_p_pred):>12.3f} {'938.272':>12s} {'29605 ppm':>10s}")
+print(f"  {'m_K':15s} {_d(m_K_pred):>12.3f} {_d(m_K_pdg):>12.3f} {f'{err_ratio:.0f} ppm':>10s}")
 
 # ── Witness ──────────────────────────────────────────────────────
 witness = {
@@ -152,6 +157,9 @@ witness = {
 }
 
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+_sub_py = str(HERE.parent.parent / "tools" / "qou-substrate" / "python")
+if _sub_py not in _sys.path:
+    _sys.path.insert(0, _sub_py)
 _sys.path.insert(0, str(HERE.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402

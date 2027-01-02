@@ -17,5 +17,13 @@
   "E(V1^3)_not_scalar": true,
   "E(V0^3 V3^3)_eq_trM_V0^3": true
  },
- "all_pass": true
+ "all_pass": true,
+ "scriptHash": "9cbc2d13dd20",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T02:47:36.052254+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

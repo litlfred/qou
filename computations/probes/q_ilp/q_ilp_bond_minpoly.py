@@ -30,7 +30,10 @@ def main() -> int:
             rows.append({"block": li, "bond": i, "dim": n, "minpoly_vanishes": zero})
             assert zero
     out = {"q0": str(Q), "polynomial": "(B - 1)(B + q^2)(B + q^-2)", "rows": rows}
-    txt = json.dumps(q0_stamped(out, "proton"), indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python-flint", q0_anchor="proton")
+    txt = json.dumps(_payload, indent=1)
     print(txt)
     (_HERE / "q_ilp_bond_minpoly.witness.json").write_text(txt + "\n")
     return 0

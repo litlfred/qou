@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/quantum-integer-excess",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/quantum-integer-excess"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "665dc42def0d",
+          "ts": "e212411dd2a2"
+        },
+        "result": "pass",
+        "evidence": "Item 2 against dimensional_anomaly_and_qfactor_patch_monotonicity, conjuncts 1 and 2: A - [A]_1 = 0, and A - [A]_q is negative and does not increase from q1 to q2 for A = k + 2, over a strict ordered commutative ring with 1 < q1 <= q2 and positive inverses. In such a ring an inverse of a positive element is positive, so the page's hypotheses suffice. Its last two conjuncts are about other factors and are not on the page. Item 1 is qIntPoly_second_diff_eq_pressure_mul in the same module, for natural n. The narrative proof is the Lean induction on the steps [n+1]-[n].",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T15:56:00.000Z",
+        "reviewed_sha": "272540aa11797bef04e36190bd5b4801e2206438",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "665dc42def0d",
+          "ts": "e212411dd2a2"
+        },
+        "result": "pass",
+        "evidence": "Item 2 against dimensional_anomaly_and_qfactor_patch_monotonicity, conjuncts 1 and 2: A - [A]_1 = 0, and A - [A]_q is negative and does not increase from q1 to q2 for A = k + 2, over a strict ordered commutative ring with 1 < q1 <= q2 and positive inverses. In such a ring an inverse of a positive element is positive, so the page's hypotheses suffice. Its last two conjuncts are about other factors and are not on the page. Item 1 is qIntPoly_second_diff_eq_pressure_mul in the same module, for natural n. The narrative proof is the Lean induction on the steps [n+1]-[n].",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T15:56:00.000Z",
+        "reviewed_sha": "272540aa11797bef04e36190bd5b4801e2206438",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

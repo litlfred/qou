@@ -9,13 +9,17 @@
       "given": "Lothar"
     }
   ],
-  "container-title": "Journal für die reine und angewandte Mathematik",
+  "container-title": "J. Qufu Norm. Univ., Nat. Sci. Ed.",
   "issued": {
     "date-parts": [
       [
-        1937
+        1986
       ]
     ]
   },
-  "URL": "https://en.wikipedia.org/wiki/Collatz_conjecture"
+  "volume": "12",
+  "issue": "3",
+  "page": "9-11",
+  "language": "zh",
+  "note": "In Chinese. English translation in J. C. Lagarias (ed.), The Ultimate Challenge: The 3x+1 Problem, American Mathematical Society, 2010, pp. 241-247 (zbMATH Zbl 1230.11028). Bibliographic fields verified 2026-12-29 against zbMATH. The key's year 1937 is the year Collatz is said to have posed the problem, not the year of this paper."
 }

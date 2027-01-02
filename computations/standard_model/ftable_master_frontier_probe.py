@@ -19,6 +19,9 @@ Strict precision and anti-fit invariants:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -56,7 +59,7 @@ Q_PIN_DPS = 115
 
 # Strictly isolated empirical comparison boundary (NEVER enters any model formula)
 COMPARISON_BOUNDARY: dict[str, str] = {
-    "pdg2024_M_Z_gev": "91.1876",
+    "pdg2024_M_Z_gev": _NI.str("M_Z_GEV_PDG2024"),
     "pdg2024_m_H_gev": "125.20",
     "pdg2024_m_t_gev": "172.57",
     "pdg2024_v_weak_gev": "246.219650794",

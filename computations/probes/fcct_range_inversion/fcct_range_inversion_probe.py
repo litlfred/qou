@@ -48,7 +48,10 @@ def main() -> int:
                       "R1_no_menu_hit": not any(r["hit"] for r in rows.values()),
                       "R2_median_le_3p09pct": bool(med <= mp.mpf("0.0309"))}}
     print(json.dumps(out, indent=1))
-    (_HERE / "fcct-range-inversion.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "fcct-range-inversion.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")
     return 0
 
 

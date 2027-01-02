@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-black-hole-seeds-little-red-dots",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:black-hole-seeds-little-red-dots",
+  "kind": "remark",
+  "title": "Black-hole seeds and the abundance of little red dots",
+  "tags": [
+    "black-hole-seeds",
+    "high-redshift",
+    "comparison"
+  ],
+  "text": "black-hole-seeds-little-red-dots.md",
+  "provenance": "authored"
+}

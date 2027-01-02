@@ -16,7 +16,7 @@ set_option linter.unusedSectionVars false
 * `newton_ct`: Newton's identities between the closed turns and the closed rows `h_n`, `h*_n`;
 * `bcA_ct`: a change of rings respects the closed turns.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.OS

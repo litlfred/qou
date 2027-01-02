@@ -119,12 +119,14 @@ def hook_lengths(lam: tuple[int, ...]) -> list[int]:
 
 def ordinary_dim(lam: tuple[int, ...]) -> int:
     """f^λ = n! / Π hook lengths."""
-    import math
     n = sum(lam)
+    fact = 1
+    for k in range(2, n + 1):
+        fact *= k
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
-    return math.factorial(n) // prod
+    return fact // prod
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -292,13 +294,13 @@ def main() -> int:
     print("=" * 78)
     print("GAP-A-3 deuteron P_λ content-channel probe")
     print("=" * 78)
-    print(f"  Phase-4 A(D) at q₀         = {float(A_D):+.6f}")
+    print(f"  Phase-4 A(D) at q₀         = {mp.nstr(A_D, 8)}")
     print(f"  empirical |Δ_λ*(D)|        = 22.9594  (Phase-4 table)")
     print(f"  rel err A(D) vs |Δ_λ*(D)|  = "
-          f"{float(abs(A_D - mp.mpf('22.9594')) / mp.mpf('22.9594')):.3e}  "
+          f"{mp.nstr(abs(A_D - mp.mpf('22.9594')) / mp.mpf('22.9594'), 4)}  "
           f"(expect ≤ 0.07 %)")
-    print(f"  −B(D)/m_e                  = {float(target_signed):+.6f}")
-    print(f"  −B(D)/(m_e·A(D))           = {float(target_after_A):+.6f}  "
+    print(f"  −B(D)/m_e                  = {mp.nstr(target_signed, 8)}")
+    print(f"  −B(D)/(m_e·A(D))           = {mp.nstr(target_after_A, 8)}  "
           f"← P_λ probe target")
 
     w.add_parameter("q_0_50dps", Q_0_50DPS)
@@ -348,9 +350,9 @@ def main() -> int:
         is_control = (code == "C5")
         verdict = _verdict(rel_err, is_control=is_control, S_abs=abs(S))
         print(f"\n  {code} ({name}):  {formula}")
-        print(f"      S = {float(S):+.10f}  vs target "
-              f"{float(target_after_A):+.6f}  rel_err "
-              f"{float(rel_err):+.3e}  →  {verdict}")
+        print(f"      S = {mp.nstr(S, 11)}  vs target "
+              f"{mp.nstr(target_after_A, 8)}  rel_err "
+              f"{mp.nstr(rel_err, 4)}  →  {verdict}")
         results.append({
             "code": code,
             "name": name,
@@ -371,7 +373,7 @@ def main() -> int:
         "phase4_amplitude_A_D_misses_table",
         computed=A_rel_err,
         expected="0.7843",
-        tolerance=1e-3,
+        tolerance="0.001",
         source=(
             "NEGATIVE RESULT (bean qou-a3lh): on the closure volume, A(D) "
             "misses the tabulated |Δ_λ*(D)| = 22.9594 by 78 %. The former "
@@ -383,7 +385,7 @@ def main() -> int:
         "zero_control_C5_sums_to_zero",
         computed=abs(c5_S),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="C5 control with P_λ ≡ 0 must give |S| = 0 exactly.",
     )
 

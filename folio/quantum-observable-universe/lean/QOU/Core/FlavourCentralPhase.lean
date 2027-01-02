@@ -15,7 +15,7 @@ natural automorphism `z` of the identity functor, acting on `W` by a scalar `ω`
 
 * `phase_pow_of_volume` — **degree-`n` volume forces `ωⁿ = 1`**.  If `W^{⊗n} ↠ 𝟙` and
   `z_W = ω • 𝟙`, then `(ωⁿ - 1) • 𝟙_𝟙 = 0`.  Applied at `n = 3` (the flavour volume form)
-  the phase is a cube root of unity; at `n = 2` (condition (iii) for `V`) it is a square
+  the phase is a cube root of unity; at `n = 2` (axiom W2 for `V`) it is a square
   root of unity.  The phase is *not chosen*: the volume form fixes its order.
 * `not_selfDual_of_phase` — **phase gives non-self-duality**.  If `1 - ω²` acts without
   torsion on `Hom(𝟙, W ⊗ W)`, every morphism `𝟙 → W ⊗ W` is zero.
@@ -124,7 +124,7 @@ theorem not_selfDual_of_phase (z : CentralPhase C) {W : C} {ω : R}
   exact ⟨fun f g => by rw [key f, key g]⟩
 
 /-- **A central phase cannot separate a fundamental with a degree-2 volume form.**  If
-`V ⊗ V ↠ 𝟙` (condition (iii)) and `z_V = ω • 𝟙`, then `(ω² - 1) • 𝟙_𝟙 = 0`; whenever
+`V ⊗ V ↠ 𝟙` (axiom W2) and `z_V = ω • 𝟙`, then `(ω² - 1) • 𝟙_𝟙 = 0`; whenever
 `R` acts faithfully on `End 𝟙` this is `ω² = 1`, so `1 - ω² = 0` and the hypothesis of
 `not_selfDual_of_phase` fails for every nonzero hom-module. -/
 theorem fundamental_phase_cannot_separate (z : CentralPhase C) {V : C} {ω : R}

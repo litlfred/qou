@@ -5,12 +5,12 @@
   "title": "Statistical theory of equations of state and phase transitions. I. Theory of condensation",
   "author": [
     {
-      "family": "Lee",
-      "given": "Tsung-Dao"
-    },
-    {
       "family": "Yang",
       "given": "Chen-Ning"
+    },
+    {
+      "family": "Lee",
+      "given": "Tsung-Dao"
     }
   ],
   "container-title": "Physical Review",

@@ -51,6 +51,7 @@ set_compute_dps(85)
 import ast
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -250,7 +251,7 @@ def main() -> int:
         for sp in ("p", "n", "D", "T", "3He", "4He"):
             m, n = unified_mass(sp, w_form)
             full_mass[w_form][sp] = m
-            print(f"  {sp:<6} {n:>3} {w_form:<10} {float(m):>16.6f}")
+            print(f"  {sp:<6} {n:>3} {w_form:<10} {Decimal(mp.nstr(m, 20)):>16.6f}")
         print()
 
     builder.add_data("full_mass_per_species", {
@@ -276,8 +277,8 @@ def main() -> int:
                 # have written a binary64 value into the witness (NO-FLOAT64).
                 "ratio": fmt(ratio),
             }
-            print(f"  {atom:<6} {w_form:<10} {float(B_pred):>14.6f} "
-                  f"{float(B_emp):>12.6f} {float(ratio):>10.4f}")
+            print(f"  {atom:<6} {w_form:<10} {Decimal(mp.nstr(B_pred, 20)):>14.6f} "
+                  f"{Decimal(mp.nstr(B_emp, 20)):>12.6f} {Decimal(mp.nstr(ratio, 20)):>10.4f}")
         print()
 
     builder.add_data("binding_by_difference", results)
@@ -307,8 +308,8 @@ def main() -> int:
                 "max_over_min": fmt(mom),
                 "max_over_min_heavy_three_no_deuteron": fmt(mom_hv),
             }
-            print(f"  {w_form:<14} {float(rmin):>12.4f} {float(rmax):>12.4f} "
-                  f"{float(mom):>10.4f}   (T/³He/⁴He only: {float(mom_hv):.4f})")
+            print(f"  {w_form:<14} {Decimal(mp.nstr(rmin, 20)):>12.4f} {Decimal(mp.nstr(rmax, 20)):>12.4f} "
+                  f"{Decimal(mp.nstr(mom, 20)):>10.4f}   (T/³He/⁴He only: {Decimal(mp.nstr(mom_hv, 20)):.4f})")
     builder.add_data("variance_summary", summary)
 
     # Verdict
@@ -340,7 +341,10 @@ def main() -> int:
         source="AME 2020 deuteron binding",
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates unified mass differences using proton-anchored Q0 from q_parameter and Hoefsmit chi caches",
+    })
     return 0
 
 

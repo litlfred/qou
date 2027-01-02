@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-higgs",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-higgs",
+  "kind": "diagram",
+  "title": "The mass word of the Higgs boson",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-higgs-boson"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-higgs-figure.md",
+  "meta": {
+    "file": "figures/ribbon-higgs.pdf",
+    "altFile": "figures/ribbon-higgs.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-higgs.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

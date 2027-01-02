@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:52:25.237994+00:00",
-  "commitSha": "0038042636a93a32762d2707b86bdb66969f2308",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T23:52:12.326153+00:00",
+  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "assertions": [
     {
       "name": "dimension_claim_K_minus_3_over_2",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1967,
+  "durationMs": 280,
   "computation": "cyclotomic-depth3-dimension-synthesis-probe",
   "scriptFile": "cyclotomic_depth3_dimension_synthesis_probe.py",
-  "scriptHash": "08f9f1e19150",
-  "scriptCommitSha": "0038042636a93a32762d2707b86bdb66969f2308",
+  "scriptHash": "e57ed351980c",
+  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "precisionMetadata": {
     "compute_dps": 200,
     "output_dps": 60,
@@ -36,13 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -124,5 +126,7 @@
         "expected_relation_normalised": null
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure Clausen Cl_3(2*pi*j/K) and zeta(3) PSLQ integer-relation test at primes K in {5,7,11,13}; never evaluates q0"
 }

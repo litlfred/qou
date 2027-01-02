@@ -1,4 +1,4 @@
-import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2LieClebschGordan
 import MathlibExt.Sl2SymSquareSpinOne
 import MathlibExt.Sl2Classification
 import Mathlib.RingTheory.Nilpotent.Exp

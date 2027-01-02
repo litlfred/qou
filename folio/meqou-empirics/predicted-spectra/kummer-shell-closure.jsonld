@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-kummer-shell-closure",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kummer-shell-closure",
+  "kind": "remark",
+  "title": "Shell closure as $\\mu_n$ torsion in the Kummer tower",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-kummer-filtration-obstruction",
+    "papers/meqou-empirics/blocks/rem-groebner-nf-computation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
+  "tags": [
+    "kummer-tower",
+    "shell-closure",
+    "pauli-exclusion",
+    "torsion",
+    "normal-form",
+    "gm-torsion"
+  ],
+  "text": "kummer-shell-closure.md",
+  "provenance": "authored"
+}

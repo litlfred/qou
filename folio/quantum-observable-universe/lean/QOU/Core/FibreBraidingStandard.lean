@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 # The coform forces the standard fibre braiding (Temperley–Lieb premise, bean `qou-evbr`)
 
 Let `Q` be a quantum observable universe over a commutative ring, with free fibre and two-strand
-chirality (condition 5), and suppose the crossing of the fundamental object satisfies a Hecke
-relation `(B - p)(B + s⁻¹) = 0`, where `-s⁻¹` is the eigenvalue condition 5 puts on the volume form,
+chirality (axiom W3), and suppose the crossing of the fundamental object satisfies a Hecke
+relation `(B - p)(B + s⁻¹) = 0`, where `-s⁻¹` is the eigenvalue axiom W2 puts on the volume form,
 and `p⁴ - 1` is not a zero divisor. Then
 
 * `twistScalar_eq_cube`: `s = p³`;
@@ -43,7 +43,7 @@ namespace QuantumObservableUniverse
 variable (Q : QuantumObservableUniverse.{u, v, w} R)
 
 /-- **A Hecke relation on the fundamental crossing** with eigenvalues `p` and the volume-form
-eigenvalue `-s⁻¹` of condition 5. A hypothesis, not an axiom. -/
+eigenvalue `-s⁻¹` of axiom W2. A hypothesis, not an axiom. -/
 def HeckeCrossing (p : R) : Prop :=
   letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst
   letI := Q.braidedInst

@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import QOU.EightfoldWay.MesonThreeByFourCharacterization
@@ -113,10 +112,10 @@ theorem claspHecke21_trace_ratio_ne_qInt34_at_one [IsDomain K] (h11 : (11 : K) �
   intro h
   exact h11 (by linear_combination h)
 
-/-- `p34` is `q⁵ [3]_q [4]_q` wherever the balanced `q`-integers are defined (field form). -/
-theorem p34_eval_eq_qInt {F : Type*} [Field F] (q : F) (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+/-- `p34` is `q⁵ [3]_q [4]_q` wherever `q − q⁻¹` is a unit (`q⁻¹` as `Ring.inverse q`). -/
+theorem p34_eval_eq_qInt {F : Type*} [CommRing F] (q : F) (hqdiff : IsUnit (q - Ring.inverse q)) :
     (p34 F).eval q = q ^ 5 * (qIntBal q 3 * qIntBal q 4) :=
-  p34_eval_eq_qIntR q (by rw [Ring.inverse_eq_inv']; exact hqdiff.isUnit)
+  p34_eval_eq_qIntR q hqdiff
 
 end MesonRatioSelectionStatus
 end QOU.EightfoldWay

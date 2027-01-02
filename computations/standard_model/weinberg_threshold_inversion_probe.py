@@ -8,6 +8,9 @@ Inputs are all QOU-derived: alpha_em^-1(M_Z), alpha_s(M_Z) (upward-RG witness ar
 sin^2 theta_W(M_Z) is a prediction; PDG appears only at the comparison boundary.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -24,7 +27,7 @@ import weinberg_two_stage_chiral_threshold_probe as base  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-PDG_SIN2 = "0.23122"
+PDG_SIN2 = _NI.str("SIN2_THETA_W_MSBAR_PDG2024")
 PDG_SIN2_UNC = "0.00004"
 ALPHA_S_UNC = "0.0009"
 LR_MODELS = base.LR_MODELS if hasattr(base, "LR_MODELS") else {
@@ -164,7 +167,7 @@ def main():
             "role": "experimental_comparison_target_only",
             "owner_ruling": "#23 (2026-12-25): published PDG 2024 & LEP/SLD Z-pole gauge-coupling benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
             "benchmarks": {
-                "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                "sin2_thetaW_MSbar_MZ": {"value": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"), "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
                 "alpha_s_MZ": {"value": "0.1180", "uncertainty": "0.0009", "unit": "dimensionless", "citation": "PDG 2024 world average"},
                 "alpha_em_inv_MSbar_MZ": {"value": "127.951", "uncertainty": "0.009", "unit": "dimensionless", "citation": "PDG 2024"},
                 "M_Z_GeV": {"value": "91.1880", "uncertainty": "0.0020", "unit": "GeV", "citation": "PDG 2024 / LEP-1"},

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-09-07T18:23:42.880249+00:00",
-  "commitSha": "7d163803f3014674a15975a7a629c41601c1c088",
+  "computedAt": "2027-01-01T03:55:38.150715+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "S_crystal_4He_isobar_independent",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 16,
   "computation": "term7-alpha5-crystal-derivation",
   "scriptFile": "term7_alpha5_crystal_derivation.py",
-  "scriptHash": "7ba94d15db98",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "4bacb1696b4b",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1357,5 +1358,7 @@
         ]
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact crystal-limit (q->0) character and classical (q=1) Plancherel rational sum; reads no substrate q0"
 }

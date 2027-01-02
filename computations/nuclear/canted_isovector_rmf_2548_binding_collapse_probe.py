@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 95-dps working / 85-dps output proton-pinned zero-fit evaluation of the smooth closed-Td canted isovector H_2(q) + TL_4/TL_6 FCC binding decomposition, uniform-site Wigner-Madelung FCC Coulomb, and zero-fit N43 Walecka QHD-I RMF / Kenyon-Reeb Strutinsky-Nilsson shell+deformation collapse across all 2,548 AME2020 nuclides, 1,009 bare two-mass Q_beta^- transitions, 1,051 bare Q_alpha emitters, and 37 T = 1/2 mirror doublets.
+# polynomial_q_not_applicable: 95-dps working / 85-dps output proton-pinned evaluation of the smooth closed-Td canted isovector H_2(q) + TL_4/TL_6 FCC binding decomposition, uniform-site Wigner-Madelung FCC Coulomb, and N43 Walecka QHD-I RMF / Kenyon-Reeb Strutinsky-Nilsson shell+deformation collapse across all 2,548 AME2020 nuclides, 1,009 bare two-mass Q_beta^- transitions, 1,051 bare Q_alpha emitters, and 37 T = 1/2 mirror doublets.
 """
+STATUS (owner card 2027-01-01 15:48:48Z, "Keep, label as not derived"):
+  Not derived from QOU. Comparison only. The shell table uses a Strutinsky
+  smoothing of order 4 (Hermite-Gaussian) and width gamma = 6/5 hbar*omega_0.
+  Neither is derived from QOU, so under the owner ruling of 2026-12-15 ("No
+  standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") this probe, its witness, its audit page
+  and its Lean bridge are barred from use in any derivation. The earlier "zero fit"
+  claim is withdrawn: the chosen smoothing order and width are standard inputs, not
+  QOU outputs, and the probe also imports the Walecka QHD-I mean field (N43 was
+  reopened for that import).
+
 canted_isovector_rmf_2548_binding_collapse_probe.py — Certified 85-dps (95-dps mpmath +
 105-dps python-flint Arb ball-arithmetic), zero-float64 evaluator backing Stage-T2 Lean module
 `QOU.Nuclear.CantedIsovectorRmfBindingCollapse`.
@@ -718,6 +729,8 @@ def main() -> int:
     )
 
     # ── 4. Zero-Fit 95-dps Strutinsky + 105-dps Flint Arb PN3 Nilsson Tables ──
+    # Strutinsky width 6/5 hbar*omega_0 and order 4: standard choices, not derived from QOU
+    # (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     gamma_strut = six / five  # 1.2 * hbar*omega_0
     db_sph_rmf, strut_resid_rmf = _build_hermite4_strutinsky_95dps(c_so_rmf_qhd1, d_thomas, gamma_strut)
     db_sph_ck, strut_resid_ck = _build_hermite4_strutinsky_95dps(c_kenyon, d_thomas, gamma_strut)

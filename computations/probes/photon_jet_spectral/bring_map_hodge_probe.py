@@ -6,6 +6,13 @@ S*A of order 5. Vertices, edges, faces = orbits of <S>, <A>, <S*A>. Boundary map
 orientations; d1 o d2 = 0 is checked. The combinatorial Hodge Laplacian on 1-cochains,
 Delta_1 = d1^T d1 + d2 d2^T, has kernel of dimension b1 = 2g. Exact integer/rational ranks
 (Fraction Gaussian elimination), no floats. Never reads q0."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json
 from pathlib import Path
 from fractions import Fraction as Fr
@@ -111,5 +118,5 @@ if d2 is not None:
     out['harmonic_have_zero_vorticity'] = all(is_zero(matmul(T(d2), col(k))) for k in K)
     out['harmonic_are_coclosed'] = all(is_zero(matmul(d1, col(k))) for k in K)
     out['nonzero_eigen_gap_note'] = 'kernel = harmonic 1-cochains; every other eigenvalue of Delta_1 is > 0' 
-Path(__file__).with_name('bring-map-hodge.witness.json').write_text(json.dumps(out, indent=1))
+Path(__file__).with_name('bring-map-hodge.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1))
 print(out)

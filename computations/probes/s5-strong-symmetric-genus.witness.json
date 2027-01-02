@@ -1,5 +1,4 @@
 {
-  "scriptFile": "s5_strong_symmetric_genus_probe.py",
   "probe": "s5_strong_symmetric_genus_probe",
   "bean": "qou-qhcr",
   "arithmetic": "exact enumeration in S5",
@@ -19,5 +18,12 @@
     "bring_vectors_form_aut_orbits": true
   },
   "passed": 3,
-  "total": 3
+  "total": 3,
+  "scriptFile": "s5_strong_symmetric_genus_probe.py",
+  "scriptHash": "3bebbd8f02a4",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:23.621982+00:00",
+  "durationMs": 0
 }

@@ -1,0 +1,548 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:02:37.610385+00:00",
+  "commitSha": "dd5e3fff554e794267c6fd442f7ef588e9af7e3b",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic pillars of QCDDeconfinementChiralCondensateAndDarkPTBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.3360893519570306092e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max FLINT vs mpmath relative diff across 128 pure derived quantities"
+    },
+    {
+      "name": "flint_arb_ball_radius_tight",
+      "computed": "1.0538801257187916238e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max FLINT Arb relative ball radius across 128 pure derived quantities"
+    },
+    {
+      "name": "koszul_hrg_newton_root_certified",
+      "computed": "3.8069127559734738349e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max mpmath residual |R(T_half) - 1/2| across all 4 Koszul-HRG chiral melting solves"
+    },
+    {
+      "name": "lean_strict_orderings_verified_numerically",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c_LT7 < c_LT3 < c_NG, F_0 < f_pi, T_c_SB < T_d_YM, T_dark_ADM > T_dark_eq"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 365,
+  "computation": "qcd-tc-chiral-condensate-and-dark-pt",
+  "scriptFile": "qcd_tc_chiral_condensate_and_dark_pt_probe.py",
+  "scriptHash": "6654890458b0",
+  "scriptCommitSha": "dd5e3fff554e794267c6fd442f7ef588e9af7e3b",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qcd_tc_chiral_condensate_and_dark_pt_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qcd_tc_chiral_condensate_and_dark_pt_probe.py"
+  },
+  "description": "Certified 120/115/85-dps dual FLINT+mpmath + SymPy witness for QOU.MassTheory.QCDDeconfinementChiralCondensateAndDarkPTBridge: Nambu-Goto deconfinement, Lucini-Teper pure-YM SU(3)/SU(7) scaling, GMOR chiral condensate |<qbar q>|^(1/3), ideal QGP Stefan-Boltzmann & Koszul-HRG chiral crossover T_c, and SU(7)_dark first-order PT GW peak (0 measurement-based gates, selected='none', fake_retirements=0).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85,
+      "lean_module": "QOU.MassTheory.QCDDeconfinementChiralCondensateAndDarkPTBridge",
+      "upstream_continuity": [
+        "#21770",
+        "#21804",
+        "#21810",
+        "#21819",
+        "#21833",
+        "#21860",
+        "#21890"
+      ]
+    },
+    "sympy_stage_t2_certifications": {
+      "pillar1_nambu_goto_and_lucini_teper_defects": 0,
+      "pillar2_gmor_and_qgp_stefan_boltzmann_defects": 0,
+      "pillar3_su7_dark_dof_and_gw_scaling_defects": 0
+    },
+    "upstream_qou_anchors_85dps": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "qdim2_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qdim3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qdim7_85dps": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+      "m_p_MeV_85dps": "938.27208942732424736394",
+      "f_pi_QOU_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "F0_chiral_QOU_MeV_85dps": "87.70045833856996423733622080635916308534368780069892057410292383081241290879381780303",
+      "Delta_M0_sq_GeV2_85dps": "0.5816271387907810763928059747576968858823060960274855121499114468011492381737501341787",
+      "sigma_K_GeV2_85dps": "0.1851376683498973447004993316048833391978061677778085142865118477807503838234707832956",
+      "sqrt_sigma_K_MeV_85dps": "430.2762697963917980638846661346504412244461560512099376273119938497186770097075892809",
+      "sqrt_sigma_K_rho_MeV_85dps": "437.267658973280587421395298481236597879898405578232944859751524406868515892264549387",
+      "sqrt_sigma_YM_K_MeV_85dps": "475.6883143694538037915758741306507569629357749016422205622490871582630371460045490537"
+    },
+    "pillar1_gmor_chiral_condensate_2GeV": {
+      "epistemic_note": "GMOR identity f_pi^2 m_pi^2 = (m_u + m_d) Sigma is Tier-1 exact algebra; chiral-limit F_0 uses 1-loop ChPT renormalization lbar_4 = 4.3 (Tier-2) on QOU f_pi.",
+      "gmor_arms": [
+        {
+          "arm_id": "gmor_Tier1_Reeb_1_over_2q0_chiral_limit_F0_m_pi0",
+          "quark_mass_tier": "Tier-1 QOU Reeb m_u = m_d/(2 q_0)",
+          "decay_constant_tier": "1-loop ChPT chiral-limit F_0 from QOU f_pi",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.836568274813557107718622644216348647725986939373175692796089686961977184776186557593",
+          "Sigma_MeV3_85dps": "20496694.41912763631776409759466374055878918378702069750070449610582580001944234601942",
+          "Sigma_1_3_2GeV_MeV_85dps": "273.6704725669273379557342701742611449688989083292369615488663239276946981800866520372",
+          "pull_vs_FLAG24_Nf2p1_sigma": "0.33409451",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.53606641",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "0.61414433"
+        },
+        {
+          "arm_id": "gmor_Tier1_Reeb_1_over_2q0_chiral_limit_F0_m_pi_iso",
+          "quark_mass_tier": "Tier-1 QOU Reeb m_u = m_d/(2 q_0)",
+          "decay_constant_tier": "1-loop ChPT chiral-limit F_0 from QOU f_pi",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.836568274813557107718622644216348647725986939373175692796089686961977184776186557593",
+          "Sigma_MeV3_85dps": "21437315.33225555715572273979316250118403055381400838471756320771950728056491399717197",
+          "Sigma_1_3_2GeV_MeV_85dps": "277.7943864274593209536405954445400448901636807453653013272679811218685709889717514257",
+          "pull_vs_FLAG24_Nf2p1_sigma": "1.1588773",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.35676581",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "2.1302891"
+        },
+        {
+          "arm_id": "gmor_Tier1_Reeb_1_over_2q0_physical_f_pi_QOU_m_pi0",
+          "quark_mass_tier": "Tier-1 QOU Reeb m_u = m_d/(2 q_0)",
+          "decay_constant_tier": "Direct physical QOU f_pi = hbar_q * m_p",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.836568274813557107718622644216348647725986939373175692796089686961977184776186557593",
+          "Sigma_MeV3_85dps": "23031633.17923744844506724190296588587857512937414265859000712761278992147947737295764",
+          "Sigma_1_3_2GeV_MeV_85dps": "284.5170158732735159469390521471919185506624725780162372932466349895267361477541449099",
+          "pull_vs_FLAG24_Nf2p1_sigma": "2.5034032",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.064477571",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "4.6018441"
+        },
+        {
+          "arm_id": "gmor_Tier1_Reeb_1_over_2q0_physical_f_pi_QOU_m_pi_iso",
+          "quark_mass_tier": "Tier-1 QOU Reeb m_u = m_d/(2 q_0)",
+          "decay_constant_tier": "Direct physical QOU f_pi = hbar_q * m_p",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.836568274813557107718622644216348647725986939373175692796089686961977184776186557593",
+          "Sigma_MeV3_85dps": "24088585.84628139095492514179637398430668888075525133289901516961280967023173637552281",
+          "Sigma_1_3_2GeV_MeV_85dps": "288.8043752449720806192267582311061696038943226930192133068155676402591112624024664024",
+          "pull_vs_FLAG24_Nf2p1_sigma": "3.360875",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "0.12192936",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "6.1780791"
+        },
+        {
+          "arm_id": "gmor_Tier2_ChPT_eps_qdim2_chiral_limit_F0_m_pi0",
+          "quark_mass_tier": "Tier-2 QOU ChPT eps = [2]_q",
+          "decay_constant_tier": "1-loop ChPT chiral-limit F_0 from QOU f_pi",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.966014014542988946423865838887635264561604762766475847090426576877040076633305902881",
+          "Sigma_MeV3_85dps": "20115815.22974429998297131103718570028631684775594482708494856674302585060119205440991",
+          "Sigma_1_3_2GeV_MeV_85dps": "271.9647050410413952565438759830730939656132292905284470978118170827864752873399995707",
+          "pull_vs_FLAG24_Nf2p1_sigma": "-0.0070589918",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.61023022",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "-0.012976088"
+        },
+        {
+          "arm_id": "gmor_Tier2_ChPT_eps_qdim2_chiral_limit_F0_m_pi_iso",
+          "quark_mass_tier": "Tier-2 QOU ChPT eps = [2]_q",
+          "decay_constant_tier": "1-loop ChPT chiral-limit F_0 from QOU f_pi",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.966014014542988946423865838887635264561604762766475847090426576877040076633305902881",
+          "Sigma_MeV3_85dps": "21038957.0838794281571677952159395994200941698132887037124514020468458118848843317411",
+          "Sigma_1_3_2GeV_MeV_85dps": "276.0629148558395949583993108082914691603273476862429492057770192541141352911880336784",
+          "pull_vs_FLAG24_Nf2p1_sigma": "0.81258297",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.43204718",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "1.4937187"
+        },
+        {
+          "arm_id": "gmor_Tier2_ChPT_eps_qdim2_physical_f_pi_QOU_m_pi0",
+          "quark_mass_tier": "Tier-2 QOU ChPT eps = [2]_q",
+          "decay_constant_tier": "Direct physical QOU f_pi = hbar_q * m_p",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.966014014542988946423865838887635264561604762766475847090426576877040076633305902881",
+          "Sigma_MeV3_85dps": "22603648.56883627181084598544560482760818596198968009543154171217168508396271742476156",
+          "Sigma_1_3_2GeV_MeV_85dps": "282.7436426566218068249009560529674270655595751634874681327726850765669526763684054276",
+          "pull_vs_FLAG24_Nf2p1_sigma": "2.1487285",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "-0.14158075",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "3.9498686"
+        },
+        {
+          "arm_id": "gmor_Tier2_ChPT_eps_qdim2_physical_f_pi_QOU_m_pi_iso",
+          "quark_mass_tier": "Tier-2 QOU ChPT eps = [2]_q",
+          "decay_constant_tier": "Direct physical QOU f_pi = hbar_q * m_p",
+          "m_u_plus_m_d_2GeV_MeV_85dps": "6.966014014542988946423865838887635264561604762766475847090426576877040076633305902881",
+          "Sigma_MeV3_85dps": "23640960.44567237620609246989819189651987955128154034438366477983465461042952279314192",
+          "Sigma_1_3_2GeV_MeV_85dps": "287.004279238976491202292307454481647302411543998114556132872383914332158498430937159",
+          "pull_vs_FLAG24_Nf2p1_sigma": "3.0008558",
+          "pull_vs_FLAG24_Nf2p1p1_sigma": "0.043664315",
+          "rel_err_vs_FLAG24_Nf2p1_pct": "5.5162791"
+        }
+      ],
+      "kaon_channel_diagnostic": {
+        "f_K_QOU_MeV_85dps": "108.429649501607780858488143221705113344969633518006339580190990076058590930064686204",
+        "m_u_plus_m_s_2GeV_MeV_85dps": "97.9994098059803601254568964991450040483734246913996519710566037837504354678102215869",
+        "Sigma_K_1_3_2GeV_MeV_85dps": "308.8901915641985003007654808280954343494335353814291329379119097577612179109521184326"
+      }
+    },
+    "pillar2_pure_ym_td_and_qcd_crossover_tc": {
+      "nambu_goto_ratio_sqrt_3_over_2pi_85dps": "0.6909882989426709585304892920637793662787547406524866269734147097890313100403108149006",
+      "lucini_teper_su3_ratio_85dps": "0.6457888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+      "lucini_teper_su7_ratio_85dps": "0.6042469387755102040816326530612244897959183673469387755102040816326530612244897959184",
+      "pure_ym_su3_deconfinement_arms": [
+        {
+          "string_tension_arm": "sqrt_sigma_K_Koszul",
+          "sqrt_sigma_MeV_85dps": "430.2762697963917980638846661346504412244461560512099376273119938497186770097075892809",
+          "Td_NambuGoto_Tier1_MeV_85dps": "297.3158677420065187672114357010366675552076890581935478754090871801957228951027171378",
+          "Td_LuciniTeper_SU3_Tier2_MeV_85dps": "277.8676341870676410585671186712446477156226115094708087204111154948833247386801644066",
+          "Td_Boyd_SU3_Tier2_MeV_85dps": "270.6437737019304409821834549986951275301766321562110507675792441314730478391060736577"
+        },
+        {
+          "string_tension_arm": "sqrt_sigma_K_rho",
+          "sqrt_sigma_MeV_85dps": "437.267658973280587421395298481236597879898405578232944859751524406868515892264549387",
+          "Td_NambuGoto_Tier1_MeV_85dps": "302.1468358565911037974756646812028373423752336536223293933185508096619872595547848352",
+          "Td_LuciniTeper_SU3_Tier2_MeV_85dps": "282.3825956354004557946546238114216922819730581179164109799290927783511668019367541658",
+          "Td_Boyd_SU3_Tier2_MeV_85dps": "275.0413574941934894880576427446978200664560971087085223167837088519202964962344015644"
+        },
+        {
+          "string_tension_arm": "sqrt_sigma_YM_unscreened_11_over_9",
+          "sqrt_sigma_MeV_85dps": "475.6883143694538037915758741306507569629357749016422205622490871582630371460045490537",
+          "Td_NambuGoto_Tier1_MeV_85dps": "328.6950591730553863399727002932135318194514335197134765152590828981331526322872047677",
+          "Td_LuciniTeper_SU3_Tier2_MeV_85dps": "307.1942279940780503352242375594172516160310019228705277922053243858378442440325599505",
+          "Td_Boyd_SU3_Tier2_MeV_85dps": "299.2079497383864425849012248281793261296866024131329567336546758225474503648368613548"
+        }
+      ],
+      "qgp_stefan_boltzmann_dof_and_suppression": {
+        "g_YM_su3": 16,
+        "g_QGP_su3_Nf2": 37,
+        "two_g_QGP_su3_Nf3": 95,
+        "sb_ratio_Nf2_16_over_37_pow_1_4_85dps": "0.8109228996775397238526330938617597660702013390357020504215897665552665588804003758337",
+        "sb_ratio_Nf3_32_over_95_pow_1_4_85dps": "0.7618274083334159864506853410677304689850518230069359943691034131635908883735835482837",
+        "sb_screened_half_bag_factor_85dps": "0.5794607263738300969313501694847142468891834878569174845043867963332097328267999013899",
+        "Tc_SB_screened_LT_MeV_85dps": "161.0133811418159197211411575148272926384151506903269026087964237345303511842271013911"
+      },
+      "gasser_leutwyler_2loop_chiral_brackets": {
+        "Nf_2": {
+          "T_half_over_F_85dps": "1.926866088004570362348688700333273902060503512912217558203886605010199808631679363465",
+          "T_half_at_F0_MeV_85dps": "168.9870390750481093770492894614535611939602883160980008565391986994226811856250878455",
+          "T_half_at_fpi_MeV_85dps": "179.1322788258171821764942744477157546127556760099953332166269264226164553355694511805"
+        },
+        "Nf_3": {
+          "T_half_over_F_85dps": "1.477757146514124058034252945717861624361289296749254825822349841691148525042661959274",
+          "T_half_at_F0_MeV_85dps": "129.5999790623859676051775672707479302871243054449499913981891959626102441066779097189",
+          "T_half_at_fpi_MeV_85dps": "137.3805926909769586839473616972820639751313300741176742488899353076718091081606683133"
+        }
+      },
+      "koszul_hrg_chiral_melting_arms": [
+        {
+          "arm_id": "hrg_F0_chiral_QOU_ground_n_le_1",
+          "decay_constant_arm": "F0_chiral_QOU",
+          "koszul_shell_truncation": "ground_n_le_1",
+          "T_half_MeV_85dps": "175.8870761542056695302177583837972634768659014450059068092648687106242115396519111159",
+          "mpmath_root_residual": "2.5379418e-116",
+          "rel_err_vs_HotQCD_pct": "12.387908",
+          "pull_vs_HotQCD_sigma": "12.924717",
+          "rel_err_vs_WuppertalBudapest_pct": "11.320934",
+          "pull_vs_WuppertalBudapest_sigma": "29.811794"
+        },
+        {
+          "arm_id": "hrg_F0_chiral_QOU_koszul_tower_n_le_4",
+          "decay_constant_arm": "F0_chiral_QOU",
+          "koszul_shell_truncation": "koszul_tower_n_le_4",
+          "T_half_MeV_85dps": "160.229156491424978086205898585405653709733914952563815591157934726565489318335374407",
+          "mpmath_root_residual": "2.5379418e-116",
+          "rel_err_vs_HotQCD_pct": "2.3828476",
+          "pull_vs_HotQCD_sigma": "2.4861043",
+          "rel_err_vs_WuppertalBudapest_pct": "1.4108585",
+          "pull_vs_WuppertalBudapest_sigma": "3.7152608"
+        },
+        {
+          "arm_id": "hrg_f_pi_QOU_ground_n_le_1",
+          "decay_constant_arm": "f_pi_QOU",
+          "koszul_shell_truncation": "ground_n_le_1",
+          "T_half_MeV_85dps": "180.3950966546587835436142483417943176360357782052240574055325654759030245681910494527",
+          "mpmath_root_residual": "0.0",
+          "rel_err_vs_HotQCD_pct": "15.268432",
+          "pull_vs_HotQCD_sigma": "15.930064",
+          "rel_err_vs_WuppertalBudapest_pct": "14.174112",
+          "pull_vs_WuppertalBudapest_sigma": "37.325161"
+        },
+        {
+          "arm_id": "hrg_f_pi_QOU_koszul_tower_n_le_4",
+          "decay_constant_arm": "f_pi_QOU",
+          "koszul_shell_truncation": "koszul_tower_n_le_4",
+          "T_half_MeV_85dps": "163.2113300549367978338956562294211337277071752134135173396367488289407622375180319749",
+          "mpmath_root_residual": "3.8069128e-116",
+          "rel_err_vs_HotQCD_pct": "4.2883898",
+          "pull_vs_HotQCD_sigma": "4.47422",
+          "rel_err_vs_WuppertalBudapest_pct": "3.2983102",
+          "pull_vs_WuppertalBudapest_sigma": "8.6855501"
+        }
+      ]
+    },
+    "pillar3_su7_dark_first_order_pt_and_gw": {
+      "svetitsky_yaffe_order": "strongly_first_order_for_all_Nc_ge_3_pure_YM",
+      "g_YM_su7_dark": 96,
+      "g_YM_su7_over_su3": 6,
+      "g_star_SM_GeV": "75.75",
+      "g_star_total_thermalized": "171.75",
+      "panero_latent_heat_L_over_Tc4_su3_85dps": "2.556",
+      "panero_latent_heat_L_over_Tc4_su7_85dps": "16.316",
+      "su7_dark_transition_strength_alpha_PT_85dps": "0.2887609488748267386687052090357932150853306144196287669807785090629395007196215647993",
+      "su7_dark_scale_arms": [
+        {
+          "arm_id": "Equal_Lambda_k1",
+          "description": "Equal-Lambda baseline k = 1",
+          "scale_factor_k_85dps": "1.0",
+          "sqrt_sigma_dark_GeV_85dps": "0.4302762697963917980638846661346504412244461560512099376273119938497186770097075892809",
+          "Tc_dark_LuciniTeper_GeV_85dps": "0.2599931188522152652297000731302315046697453925097924276380248213286092971585943525344",
+          "Tc_dark_NambuGoto_GeV_85dps": "0.2973158677420065187672114357010366675552076890581935478754090871801957228951027171378",
+          "gw_peak_frequency_grid": {
+            "betaH_1": {
+              "f_peak_Hz_85dps": "0.00000004694563908725679647178175571159807567312300964943479802649255910381109791174913511894",
+              "f_peak_nHz": "46.945639",
+              "f_peak_uHz": "0.046945639",
+              "f_peak_mHz": "4.6945639e-5",
+              "f_sw_vw1_Hz_85dps": "0.00000005405861470653812927053656718305232956299013232359158560626415896802490062565051922787"
+            },
+            "betaH_10": {
+              "f_peak_Hz_85dps": "0.0000004694563908725679647178175571159807567312300964943479802649255910381109791174913511894",
+              "f_peak_nHz": "469.45639",
+              "f_peak_uHz": "0.46945639",
+              "f_peak_mHz": "0.00046945639",
+              "f_sw_vw1_Hz_85dps": "0.0000005405861470653812927053656718305232956299013232359158560626415896802490062565051922787"
+            },
+            "betaH_100": {
+              "f_peak_Hz_85dps": "0.000004694563908725679647178175571159807567312300964943479802649255910381109791174913511894",
+              "f_peak_nHz": "4694.5639",
+              "f_peak_uHz": "4.6945639",
+              "f_peak_mHz": "0.0046945639",
+              "f_sw_vw1_Hz_85dps": "0.000005405861470653812927053656718305232956299013232359158560626415896802490062565051922787"
+            },
+            "betaH_1000": {
+              "f_peak_Hz_85dps": "0.00004694563908725679647178175571159807567312300964943479802649255910381109791174913511894",
+              "f_peak_nHz": "46945.639",
+              "f_peak_uHz": "46.945639",
+              "f_peak_mHz": "0.046945639",
+              "f_sw_vw1_Hz_85dps": "0.00005405861470653812927053656718305232956299013232359158560626415896802490062565051922787"
+            },
+            "betaH_10000": {
+              "f_peak_Hz_85dps": "0.0004694563908725679647178175571159807567312300964943479802649255910381109791174913511894",
+              "f_peak_nHz": "469456.39",
+              "f_peak_uHz": "469.45639",
+              "f_peak_mHz": "0.46945639",
+              "f_sw_vw1_Hz_85dps": "0.0005405861470653812927053656718305232956299013232359158560626415896802490062565051922787"
+            }
+          }
+        },
+        {
+          "arm_id": "ADM_Ncov_ratio_14_over_3",
+          "description": "#21810 ADM cover-rank k = 56/12 = 14/3",
+          "scale_factor_k_85dps": "4.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "sqrt_sigma_dark_GeV_85dps": "2.007955925716495057631461775295035392380748728238979708927455971298687159378635416644",
+          "Tc_dark_LuciniTeper_GeV_85dps": "1.213301221310337904405267007941080355125478498379031328977449166200176720073440311827",
+          "Tc_dark_NambuGoto_GeV_85dps": "1.387474049462697087580320033271504448590969215604903223418575740174246706843812679977",
+          "gw_peak_frequency_grid": {
+            "betaH_1": {
+              "f_peak_Hz_85dps": "0.0000002190796490738650502016481933207910198079073783640290574569652758177851235881626305551",
+              "f_peak_nHz": "219.07965",
+              "f_peak_uHz": "0.21907965",
+              "f_peak_mHz": "0.00021907965",
+              "f_sw_vw1_Hz_85dps": "0.0000002522735352971779365958373135209108712939539508434273994958994085174495362530357563967"
+            },
+            "betaH_10": {
+              "f_peak_Hz_85dps": "0.000002190796490738650502016481933207910198079073783640290574569652758177851235881626305551",
+              "f_peak_nHz": "2190.7965",
+              "f_peak_uHz": "2.1907965",
+              "f_peak_mHz": "0.0021907965",
+              "f_sw_vw1_Hz_85dps": "0.000002522735352971779365958373135209108712939539508434273994958994085174495362530357563967"
+            },
+            "betaH_100": {
+              "f_peak_Hz_85dps": "0.00002190796490738650502016481933207910198079073783640290574569652758177851235881626305551",
+              "f_peak_nHz": "21907.965",
+              "f_peak_uHz": "21.907965",
+              "f_peak_mHz": "0.021907965",
+              "f_sw_vw1_Hz_85dps": "0.00002522735352971779365958373135209108712939539508434273994958994085174495362530357563967"
+            },
+            "betaH_1000": {
+              "f_peak_Hz_85dps": "0.0002190796490738650502016481933207910198079073783640290574569652758177851235881626305551",
+              "f_peak_nHz": "219079.65",
+              "f_peak_uHz": "219.07965",
+              "f_peak_mHz": "0.21907965",
+              "f_sw_vw1_Hz_85dps": "0.0002522735352971779365958373135209108712939539508434273994958994085174495362530357563967"
+            },
+            "betaH_10000": {
+              "f_peak_Hz_85dps": "0.002190796490738650502016481933207910198079073783640290574569652758177851235881626305551",
+              "f_peak_nHz": "2190796.5",
+              "f_peak_uHz": "2190.7965",
+              "f_peak_mHz": "2.1907965",
+              "f_sw_vw1_Hz_85dps": "0.002522735352971779365958373135209108712939539508434273994958994085174495362530357563967"
+            }
+          }
+        },
+        {
+          "arm_id": "ADM_qdim_ratio_2q7_over_q3",
+          "description": "#21810 ADM quantum-dim k = 2[7]_q/[3]_q",
+          "scale_factor_k_85dps": "5.010563776330398877711155428156709010410543948886147617929028775559517539474394023",
+          "sqrt_sigma_dark_GeV_85dps": "2.155926691256366435528877615581176357620779681989295088759843500212434649880680761277",
+          "Tc_dark_LuciniTeper_GeV_85dps": "1.302712103416073939995562476120184239062689936781780569745108619155914007288411919346",
+          "Tc_dark_NambuGoto_GeV_85dps": "1.489720117036337605518531069005783689722946637949055388484852738890595546401659304307",
+          "gw_peak_frequency_grid": {
+            "betaH_1": {
+              "f_peak_Hz_85dps": "0.0000002352241186672893940791768679762971164005107176697209932420621553561296348708760579416",
+              "f_peak_nHz": "235.22412",
+              "f_peak_uHz": "0.23522412",
+              "f_peak_mHz": "0.00023522412",
+              "f_sw_vw1_Hz_85dps": "0.0000002708641366471817265154157873666451643399820385287696285817685425313007916694936424782"
+            },
+            "betaH_10": {
+              "f_peak_Hz_85dps": "0.000002352241186672893940791768679762971164005107176697209932420621553561296348708760579416",
+              "f_peak_nHz": "2352.2412",
+              "f_peak_uHz": "2.3522412",
+              "f_peak_mHz": "0.0023522412",
+              "f_sw_vw1_Hz_85dps": "0.000002708641366471817265154157873666451643399820385287696285817685425313007916694936424782"
+            },
+            "betaH_100": {
+              "f_peak_Hz_85dps": "0.00002352241186672893940791768679762971164005107176697209932420621553561296348708760579416",
+              "f_peak_nHz": "23522.412",
+              "f_peak_uHz": "23.522412",
+              "f_peak_mHz": "0.023522412",
+              "f_sw_vw1_Hz_85dps": "0.00002708641366471817265154157873666451643399820385287696285817685425313007916694936424782"
+            },
+            "betaH_1000": {
+              "f_peak_Hz_85dps": "0.0002352241186672893940791768679762971164005107176697209932420621553561296348708760579416",
+              "f_peak_nHz": "235224.12",
+              "f_peak_uHz": "235.22412",
+              "f_peak_mHz": "0.23522412",
+              "f_sw_vw1_Hz_85dps": "0.0002708641366471817265154157873666451643399820385287696285817685425313007916694936424782"
+            },
+            "betaH_10000": {
+              "f_peak_Hz_85dps": "0.002352241186672893940791768679762971164005107176697209932420621553561296348708760579416",
+              "f_peak_nHz": "2352241.2",
+              "f_peak_uHz": "2352.2412",
+              "f_peak_mHz": "2.3522412",
+              "f_sw_vw1_Hz_85dps": "0.002708641366471817265154157873666451643399820385287696285817685425313007916694936424782"
+            }
+          }
+        },
+        {
+          "arm_id": "ADM_adjoint_ratio_k6",
+          "description": "#21810 ADM adjoint-dim k = 48/8 = 6",
+          "scale_factor_k_85dps": "6.0",
+          "sqrt_sigma_dark_GeV_85dps": "2.581657618778350788383307996807902647346676936307259625763871963098312062058245535685",
+          "Tc_dark_LuciniTeper_GeV_85dps": "1.559958713113291591378200438781389028018472355058754565828148927971655782951566115207",
+          "Tc_dark_NambuGoto_GeV_85dps": "1.783895206452039112603268614206220005331246134349161287252454523081174337370616302827",
+          "gw_peak_frequency_grid": {
+            "betaH_1": {
+              "f_peak_Hz_85dps": "0.0000002816738345235407788306905342695884540387380578966087881589553546228665874704948107136",
+              "f_peak_nHz": "281.67383",
+              "f_peak_uHz": "0.28167383",
+              "f_peak_mHz": "0.00028167383",
+              "f_sw_vw1_Hz_85dps": "0.0000003243516882392287756232194030983139773779407939415495136375849538081494037539031153672"
+            },
+            "betaH_10": {
+              "f_peak_Hz_85dps": "0.000002816738345235407788306905342695884540387380578966087881589553546228665874704948107136",
+              "f_peak_nHz": "2816.7383",
+              "f_peak_uHz": "2.8167383",
+              "f_peak_mHz": "0.0028167383",
+              "f_sw_vw1_Hz_85dps": "0.000003243516882392287756232194030983139773779407939415495136375849538081494037539031153672"
+            },
+            "betaH_100": {
+              "f_peak_Hz_85dps": "0.00002816738345235407788306905342695884540387380578966087881589553546228665874704948107136",
+              "f_peak_nHz": "28167.383",
+              "f_peak_uHz": "28.167383",
+              "f_peak_mHz": "0.028167383",
+              "f_sw_vw1_Hz_85dps": "0.00003243516882392287756232194030983139773779407939415495136375849538081494037539031153672"
+            },
+            "betaH_1000": {
+              "f_peak_Hz_85dps": "0.0002816738345235407788306905342695884540387380578966087881589553546228665874704948107136",
+              "f_peak_nHz": "281673.83",
+              "f_peak_uHz": "281.67383",
+              "f_peak_mHz": "0.28167383",
+              "f_sw_vw1_Hz_85dps": "0.0003243516882392287756232194030983139773779407939415495136375849538081494037539031153672"
+            },
+            "betaH_10000": {
+              "f_peak_Hz_85dps": "0.002816738345235407788306905342695884540387380578966087881589553546228665874704948107136",
+              "f_peak_nHz": "2816738.3",
+              "f_peak_uHz": "2816.7383",
+              "f_peak_mHz": "2.8167383",
+              "f_sw_vw1_Hz_85dps": "0.003243516882392287756232194030983139773779407939415495136375849538081494037539031153672"
+            }
+          }
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 128,
+      "max_rel_diff_flint_vs_mpmath": "1.33608935196e-113",
+      "worst_diff_quantity": "hrg_F0_chiral_QOU_koszul_tower_n_le_4_Thalf",
+      "max_flint_arb_rel_radius": "1.05388012572e-111",
+      "worst_rad_quantity": "hrg_F0_chiral_QOU_koszul_tower_n_le_4_Thalf",
+      "max_hrg_newton_root_residual": "3.80691275597e-116"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published FLAG 2024, HotQCD 2019, Wuppertal-Budapest 2020, Lucini-Teper 2004/2012, Panero 2009, and PTA/LISA/ET GW bands enter strictly as post-derivation comparison targets and never feed back into derivations or gates.",
+      "benchmarks": {
+        "flag2024_nf2p1_sigma_1_3_2GeV_MeV": "272",
+        "flag2024_nf2p1_sigma_1_3_unc_MeV": "5",
+        "flag2024_nf2p1p1_sigma_1_3_2GeV_MeV": "286",
+        "flag2024_nf2p1p1_sigma_1_3_unc_MeV": "23",
+        "flag2024_F0_chiral_MeV": "86.2",
+        "flag2024_F0_chiral_unc_MeV": "0.5",
+        "pdg2024_f_pi_MeV": "92.07",
+        "pdg2024_f_pi_unc_MeV": "0.85",
+        "hotqcd2019_Tc_MeV": "156.5",
+        "hotqcd2019_Tc_unc_MeV": "1.5",
+        "wuppertal_budapest2020_Tc_MeV": "158.0",
+        "wuppertal_budapest2020_Tc_unc_MeV": "0.6",
+        "lucini_teper_su3_Td_MeV_low": "270",
+        "lucini_teper_su3_Td_MeV_high": "300",
+        "lucini_teper_su3_ratio": "0.6458",
+        "boyd1996_su3_ratio": "0.629",
+        "lucini_teper_su_inf_ratio": "0.5949",
+        "nanograv_pta_band_Hz_low": "1e-9",
+        "nanograv_pta_band_Hz_high": "1e-7",
+        "muares_band_Hz_low": "1e-7",
+        "muares_band_Hz_high": "1e-4",
+        "lisa_band_Hz_low": "1e-4",
+        "lisa_band_Hz_high": "1e-1",
+        "einstein_telescope_band_Hz_low": "1",
+        "einstein_telescope_band_Hz_high": "1e4"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
+}

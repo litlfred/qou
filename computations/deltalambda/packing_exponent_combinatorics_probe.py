@@ -64,12 +64,13 @@ nothing is wired. EXPLORATORY, scope-limited (a), audit-only witness.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent          # computations/deltalambda/
 _COMP = _HERE.parent                             # computations/
-for _d in (_HERE, _COMP, _COMP / "substrate", _COMP / "hecke", _COMP / "habiro"):
-    _p = str(_d)
+for _dir in (_HERE, _COMP, _COMP / "substrate", _COMP / "hecke", _COMP / "habiro"):
+    _p = str(_dir)
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: E402, F401
@@ -93,6 +94,10 @@ except ImportError:
 
 set_compute_dps()
 q0 = Q_MP
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # The same 8 T_z mirror pairs as mirror_split_continuum_em_probe.py.
 PAIRS = [("3H/3He", 1, 2, 3), ("7Li/7Be", 3, 4, 7), ("11B/11C", 5, 6, 11),
@@ -144,9 +149,9 @@ def symbolic_prune() -> dict:
     k = 2
     witt = {n: sum(mobius(d) * k ** (n // d) for d in divisors(n)) // n
             for n in range(1, 13)}
-    ratios = {n: witt[n] * n / k ** n for n in range(6, 13)}
+    ratios = {n: mp.mpf(witt[n] * n) / mp.mpf(k ** n) for n in range(6, 13)}
     out["witt_dim_L_n_k2"] = witt
-    out["witt_harmonic_ratio_tail"] = {n: float(r) for n, r in ratios.items()}
+    out["witt_harmonic_ratio_tail"] = {n: _d(r) for n, r in ratios.items()}
     # harmonic normalization exponent: ln(1/n)/ln(n) = -1 exactly (integer).
     out["lcs_normalization_exponent"] = -1
     # Stirling tail exponent of (n!)^{1/n}: linear (n/e), sqrt correction.
@@ -227,7 +232,7 @@ def main() -> int:
         coeff = mp.e ** mean_ln
         shape[label] = {"scatter_ln": sd, "coefficient": coeff}
         shape_json[label] = {"scatter_ln": fmt(sd), "coefficient": fmt(coeff)}
-        print(f"  {label:<42}{float(sd):>12.4f}{float(coeff):>10.3f}")
+        print(f"  {label:<42}{_d(sd):>12.4f}{_d(coeff):>10.3f}")
 
     # ── measured effective exponent p* (OLS; a DATUM, not a wired constant) ─
     xs = [mp.log(mp.mpf(A)) for _, A, _, _ in data]
@@ -247,10 +252,10 @@ def main() -> int:
     sig_25 = abs(p_star - mp.mpf(2) / 5) / sigma_p
 
     print(f"\nMEASURED effective exponent (OLS over 8 pairs, A = 3–39):")
-    print(f"  p* = {float(p_star):.3f} ± {float(sigma_p):.3f}   "
-          f"(implied coefficient at p*: {float(coeff_star):.3f})")
-    print(f"  distance to 1/3: {float(sig_13):.1f}σ | to 1/4: {float(sig_14):.1f}σ "
-          f"| to 2/5: {float(sig_25):.1f}σ")
+    print(f"  p* = {_d(p_star):.3f} ± {_d(sigma_p):.3f}   "
+          f"(implied coefficient at p*: {_d(coeff_star):.3f})")
+    print(f"  distance to 1/3: {_d(sig_13):.1f}σ | to 1/4: {_d(sig_14):.1f}σ "
+          f"| to 2/5: {_d(sig_25):.1f}σ")
     print(f"  CAVEATS (honesty): 8 points, 6 dof; sigma is the OLS internal error")
     print(f"  and ignores correlated systematics (the uniform-sphere 3/5, omitted")
     print(f"  exchange/self-energy Coulomb corrections, Nolen–Schiffer CSB) whose")
@@ -262,8 +267,8 @@ def main() -> int:
     c14 = shape["A^(-1/4)"]["coefficient"]
     print(f"\nJOINT (shape + coefficient) reading:")
     print(f"  at p = 1/3 the pion-Compton unit predicts coefficient 1; measured "
-          f"{float(c13):.3f}.")
-    print(f"  at p = 1/4 the same unit needs coefficient {float(c14):.3f} — a new "
+          f"{_d(c13):.3f}.")
+    print(f"  at p = 1/4 the same unit needs coefficient {_d(c14):.3f} — a new "
           f"underived number.")
     print(f"  The shape alone mildly prefers p ≈ 1/4; the coefficient-1 property")
     print(f"  holds only at 1/3 — neither is a derivation of the exponent.\n")
@@ -311,12 +316,12 @@ def main() -> int:
          "test and the symbolic refutation (exponential class) is unchanged"),
         ("p_star_in_preregistered_band",
          int(mp.mpf("0.15") < p_star < mp.mpf("0.5")), 1,
-         f"measured effective exponent p* = {float(p_star):.3f} within the "
+         f"measured effective exponent p* = {_d(p_star):.3f} within the "
          "pre-registered (0.15, 0.5) band around the saturation law"),
         ("coefficient_one_only_at_one_third",
          int(abs(c13 - 1) < mp.mpf("0.05") and abs(c14 - 1) > mp.mpf("0.1")), 1,
          "the coefficient-1 property of the pion-Compton unit holds at p = 1/3 "
-         f"(|{float(c13):.3f}-1| < 0.05) and fails at p = 1/4 ({float(c14):.3f})"),
+         f"(|{_d(c13):.3f}-1| < 0.05) and fails at p = 1/4 ({_d(c14):.3f})"),
     ]
     for name, comp, exp, _src in checks:
         ok = ok and (comp == exp)
@@ -339,8 +344,8 @@ def main() -> int:
                 "holds only at p = 1/3. VERDICT: null hypothesis (d) stands — the "
                 "exponent is an empirical import (nuclear saturation-radius law), "
                 "now precisely located. Scope-(a); exploratory; nothing wired."
-                % (float(shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"]),
-                   float(c13), float(p_star), float(sigma_p), float(sig_13), float(sig_14)))
+                % (_d(shape["A^(-1/3) [empirical saturation law]"]["scatter_ln"]),
+                   _d(c13), _d(p_star), _d(sigma_p), _d(sig_13), _d(sig_14)))
             wb.add_data("symbolic_prune", {
                 "equipartition_exponents": sym["equipartition_exponents"],
                 "witt_dim_L_n_k2": {str(k): v for k, v in sym["witt_dim_L_n_k2"].items()},
@@ -361,7 +366,10 @@ def main() -> int:
             for name, comp, exp, src in checks:
                 wb.add_assertion(name=name, computed=str(comp), expected=str(exp),
                                  tolerance=0, source=src)
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "evaluates alpha_derived(q0) and [A]_q0 at proton-anchored Q_MP from q_parameter",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:  # pragma: no cover
             print(f"\n(witness skipped: {e})")

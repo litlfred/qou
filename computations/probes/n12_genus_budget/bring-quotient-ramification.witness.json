@@ -221,6 +221,13 @@
  ],
  "profile_123_found": false,
  "prediction_confirmed": true,
+ "scriptFile": "computations/probes/n12_genus_budget/bring_quotient_ramification.py",
  "q0Anchor": "independent",
- "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0"
+ "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0",
+ "engine": "python",
+ "computedAt": "2026-12-30T11:51:47.848088+00:00",
+ "scriptHash": "e16460a1b54f",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "durationMs": 0
 }

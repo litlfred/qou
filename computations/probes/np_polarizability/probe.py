@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 set_compute_dps(60)
@@ -84,5 +85,5 @@ out = {
         "beta_np_WLCM2012_1e4_fm3": "1.12 +- 0.40 (arXiv:1203.0254)",
     },
 }
-Path(__file__).with_name("result.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
-print(json.dumps(out, indent=2, ensure_ascii=False))
+Path(__file__).with_name("result.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
+print(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_strict_json_default))

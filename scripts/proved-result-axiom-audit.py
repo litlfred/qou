@@ -73,6 +73,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLIO = ROOT / "folio"
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+import mathlib_contrib_src as CONTRIB  # noqa: E402
+
+CONTRIB_MOD: dict[Path, str] = {}  # MathlibContrib source file -> module name
 BASE = ROOT / "docs/audits/proved-result-axiom-baseline.json"
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -166,6 +170,22 @@ class Tree:
             if bad:
                 self.bad[f] = bad
             self._decls(f, src)
+        # Modules moved to MathlibContrib (epic qou-tcvs) leave only an import shim here.
+        for mod, f in CONTRIB.modules(ROOT).items():
+            self.mod_file[mod] = f
+            CONTRIB_MOD[f] = mod
+            src = strip(f.read_text(errors="ignore"))
+            self.imports[f] = IMPORT_RE.findall(src)
+            bad = set()
+            if SORRY_RE.search(src):
+                bad.add("sorry")
+            if AXIOM_RE.search(src):
+                bad.add("axiom")
+            if NATIVE_RE.search(src):
+                bad.add("native-decide")
+            if bad:
+                self.bad[f] = bad
+            self._decls(f, src)
 
     def _decls(self, f: Path, src: str):
         events = [(m.start(), "ns", m) for m in NS_RE.finditer(src)]
@@ -222,6 +242,8 @@ class Tree:
 
     @staticmethod
     def module_of(f: Path) -> str | None:
+        if f in CONTRIB_MOD:
+            return CONTRIB_MOD[f]
         parts = f.with_suffix("").relative_to(FOLIO).parts
         return ".".join(parts[parts.index("lean") + 1:]) if "lean" in parts else None
 

@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-spectral-duality-clark-limit-diagram",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:spectral-duality-clark-limit-diagram",
+  "kind": "remark",
+  "title": "Pre-Archimedean to Archimedean spectral-duality diagram: cyclic Toeplitz compression, Cauchy--Clark resolvent jets, and exact saddle interlacing",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-spectral-duality-and-cleared-clark-saddles",
+    "papers/meqou-foundations/blocks/def-q-resolvent",
+    "papers/meqou-foundations/blocks/prop-q-laplacian-spectral-tower",
+    "papers/meqou-foundations/blocks/prop-spectral-chart-correspondence"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-spectral-duality-and-cleared-clark-saddles",
+  "cites": [
+    "references/cima-matheson-ross2006",
+    "references/cima-ross-wogen2008",
+    "references/cima-garcia-ross-wogen2010",
+    "references/wenzl1988",
+    "references/garcia-putinar2005"
+  ],
+  "tags": [
+    "resolvent",
+    "spectral-duality",
+    "cauchy-transform",
+    "clark-measures",
+    "truncated-toeplitz",
+    "commutative-diagram",
+    "q-laplacian"
+  ],
+  "text": "spectral-duality-clark-limit-diagram.md",
+  "provenance": "authored"
+}

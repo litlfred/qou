@@ -36,7 +36,18 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 from fractions import Fraction
-from math import factorial, prod
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def prod(xs, start=1):
+    r = start
+    for x in xs:
+        r *= x
+    return r
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

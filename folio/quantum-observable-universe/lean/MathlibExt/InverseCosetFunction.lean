@@ -1,23 +1,9 @@
-import Mathlib.GroupTheory.Coset.Defs
+import MathlibContrib.GroupTheory.Coset.InverseCosetFunction
 
 /-!
-# Functions on the units as functions on the cosets of a subgroup
+# `MathlibExt.InverseCosetFunction` (import shim)
 
-A function `T` on a monoid `A` with `T(b g) = T(g)` for `b` in a subgroup `Λ` of the units gives the
-function `a Λ ↦ T(a⁻¹)` on the cosets.
+This module moved to `MathlibContrib.GroupTheory.Coset.InverseCosetFunction` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.InverseCosetFunction` lines keep working.
 -/
-
-namespace MathlibExt.SquareIntegrableForms
-
-variable {A E : Type*} [Monoid A] {Λ : Subgroup Aˣ}
-
-/-- A function on the units as a function of the class of the inverse. -/
-noncomputable def ofInverse (Λ : Subgroup Aˣ) (T : A → E) (y : Aˣ ⧸ Λ) : E := T ↑y.out⁻¹
-
-theorem ofInverse_coe {T : A → E} (hT : ∀ b ∈ Λ, ∀ g : Aˣ, T (b * g) = T g) (a : Aˣ) :
-    ofInverse Λ T a = T ↑a⁻¹ := by
-  have h := hT _ (QuotientGroup.eq.1 (QuotientGroup.out_eq' (a : Aˣ ⧸ Λ))) a⁻¹
-  rw [← Units.val_mul, mul_inv_cancel_right] at h
-  exact h
-
-end MathlibExt.SquareIntegrableForms

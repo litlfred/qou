@@ -79,13 +79,14 @@ def main() -> int:
     f1 = x**2 - 3 * x + 1          # from (M^2−M−1)(M^2+M−1)
     f2 = x**2 + x + 1              # from (M^2−M+1)(M^2+M+1)
     geo_roots = sorted(
-        [complex(r) for r in list(sp.roots(f1, x)) + list(sp.roots(f2, x))],
+        [mp.mpc(str(sp.re(r).evalf(30)), str(sp.im(r).evalf(30)))
+         for r in list(sp.roots(f1, x)) + list(sp.roots(f2, x))],
         key=lambda r: abs(mp.log(r)),
     )
     print(f"\n disc_L A = {disc}")
     print(" geometric branch points x=M² and |u|=|log x| (u=log M²=log q₀), nearest first:")
     for r in geo_roots:
-        print(f"   x={r.real:+.5f}{r.imag:+.5f}i   |u| = {float(abs(mp.log(r))):.5f}")
+        print(f"   x={mp.nstr(r.real, 6)}{mp.nstr(r.imag, 6)}i   |u| = {mp.nstr(abs(mp.log(r)), 6)}")
 
     phi = (1 + mp.sqrt(5)) / 2
     R = abs(mp.log((3 + mp.sqrt(5)) / 2))          # nearest = φ²
@@ -148,7 +149,13 @@ def main() -> int:
     wb.add_assertion("radius_is_2_log_phi", str(bool(R_matches_golden)), "True")
     wb.add_assertion("on_anchor_singularity_refuted", str(bool(on_anchor_singularity_refuted)),
                      "True")
-    wb.save()
+    wb.save({
+        "q0Anchor": "muon",
+        "q0AnchorReason": (
+            "compares nearest A-polynomial branchpoint radius R=2*log(phi) "
+            "against muon anchor u_anchor = log(q_muon_at(50))"
+        ),
+    })
     print("\nwitness → qbeta-c3-uq0-radius-branchpoint.witness.json")
     ok = bool(completeness_ok and R_matches_golden and on_anchor_singularity_refuted)
     print("ALL ASSERTIONS PASS (decisive: on-anchor-singularity refuted)" if ok

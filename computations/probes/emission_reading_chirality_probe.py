@@ -8,6 +8,13 @@ Also checks W_corpus = q^-1 J and W_mirror = q J, J = P_+ - P_-.
 Exact sympy, no floats.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import pathlib
@@ -71,7 +78,7 @@ def main():
            "rows": rows}
     print(json.dumps(res, indent=1, ensure_ascii=False))
     pathlib.Path(__file__).with_name("emission-reading-chirality.witness.json").write_text(
-        json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(res, script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

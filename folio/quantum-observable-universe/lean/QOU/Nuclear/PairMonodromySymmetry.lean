@@ -676,7 +676,7 @@ theorem Δ_Ki (q : F) (hq : q ≠ 0) : Commute (Δ8 q) (K3i q) :=
   (commute_inv (Δ_K q hq).symm (K3_mul q hq) (K3i_mul q hq)).symm
 theorem Δ_cas (q h : F) (hq : q ≠ 0) :
     Commute (Δ8 q) (blockCas q h (e3 q) (f3 q) (K3 q) (K3i q)) := by
-  unfold blockCas
+  unfold blockCas blockCasR
   exact ((((Δ_f q hq).mul_right (Δ_e q hq)).smul_right _).add_right ((Δ_K q hq).smul_right _)).add_right
     ((Δ_Ki q hq).smul_right _)
 
@@ -695,7 +695,7 @@ theorem θ_cas (q : F) (hq : q ≠ 0) :
   have key : (q - q⁻¹) ^ 2 • (e3 q * f3 q)
       = (q - q⁻¹) ^ 2 • (f3 q * e3 q) + (q - q⁻¹) • (K3 q - K3i q) := by
     rw [← hrel]; simp only [smul_sub, smul_smul, ← sq]; abel
-  simp only [blockCas, θ_add, θ_smul, θ_mul, θ_e3, θ_f3, θ_K3 q hq, θ_K3i q hq, key]
+  simp only [blockCas, blockCasR, Ring.inverse_eq_inv, θ_add, θ_smul, θ_mul, θ_e3, θ_f3, θ_K3 q hq, θ_K3i q hq, key]
   simp only [sub_smul, smul_sub]; abel
 
 theorem sub_kron (A B C : Matrix ι ι F) : (A - B) ⊗ₖ C = A ⊗ₖ C - B ⊗ₖ C := by
@@ -722,7 +722,7 @@ theorem pair_efK (q : F) (hq : q ≠ 0) :
   abel
 
 /-- The two-nucleon pair operator `X = h²C_AB − h²C_A − h²C_B`, both blocks alike. -/
-def Xp (q : F) : Matrix S S F :=
+noncomputable def Xp (q : F) : Matrix S S F :=
   pairX q (q - q⁻¹) (e3 q) (f3 q) (K3 q) (K3i q) (e3 q) (f3 q) (K3 q) (K3i q)
 
 theorem Θ_X (q : F) (hq : q ≠ 0) : Θ (Xp q) = Xp q := by
@@ -731,8 +731,10 @@ theorem Θ_X (q : F) (hq : q ≠ 0) : Θ (Xp q) = Xp q := by
       = (q - q⁻¹) ^ 2 • ((f3 q ⊗ₖ 1 + K3i q ⊗ₖ f3 q) * (e3 q ⊗ₖ K3 q + 1 ⊗ₖ e3 q))
         + (q - q⁻¹) • (K3 q ⊗ₖ K3 q - K3i q ⊗ₖ K3i q) := by
     rw [← hrel]; simp only [smul_sub, smul_smul, ← sq]; abel
-  simp only [Xp, pairX, Θ_add, Θ_sub, Θ_smul, Θ_mul, Θ_kron, θ_one, θ_e3, θ_f3, θ_K3 q hq,
-    θ_K3i q hq, θ_cas q hq]
+  have hcas : θ (blockCasR q (q - q⁻¹) (e3 q) (f3 q) (K3 q) (K3i q))
+      = blockCasR q (q - q⁻¹) (e3 q) (f3 q) (K3 q) (K3i q) := θ_cas q hq
+  simp only [Xp, pairX, pairXR, Ring.inverse_eq_inv, Θ_add, Θ_sub, Θ_smul, Θ_mul, Θ_kron, θ_one,
+    θ_e3, θ_f3, θ_K3 q hq, θ_K3i q hq, hcas]
   rw [add_comm (1 ⊗ₖ e3 q) (e3 q ⊗ₖ K3 q), add_comm (K3i q ⊗ₖ f3 q) (f3 q ⊗ₖ 1), key]
   simp only [sub_smul, smul_sub]
   abel
@@ -752,7 +754,7 @@ theorem D_X (q : F) (hq : q ≠ 0) : Commute (Δ8 q ⊗ₖ Δ8 q) (Xp q) := by
   have t1 := ((kron_commute hf h1).add_right (kron_commute hKi hf)).mul_right
     ((kron_commute he hK).add_right (kron_commute h1 he))
   have t2 := ((t1.smul_right ((q - q⁻¹) ^ 2)).add_right ((kron_commute hK hK).smul_right q)).add_right
-    ((kron_commute hKi hKi).smul_right q⁻¹)
+    ((kron_commute hKi hKi).smul_right (Ring.inverse q))
   exact (t2.sub_right (kron_commute hC h1)).sub_right (kron_commute h1 hC)
 
 /-! ## The full twist commutes with `Δ ⊗ Δ` -/
@@ -817,7 +819,7 @@ theorem PKi_nn (q : F) (hq : q ≠ 0) :
   have hs := sector q hq false []
   rw [hs.commKi, hs.eigKi, hs.commK, hs.eigK, smul_smul]
   congr 1
-  simp only [kOf, Bool.false_eq_true, ↓reduceIte, inv_inv]
+  simp only [kOf, Bool.false_eq_true, ↓reduceIte, Ring.inverse_eq_inv, inv_inv]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-q) * (mul_inv_cancel₀ hq)
 

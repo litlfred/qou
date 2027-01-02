@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-muon-dressing-not-fixed",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:muon-dressing-not-fixed",
+  "kind": "proof",
+  "title": "Proof: what the dressing of the muon leaves open",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-muon-dressing-not-fixed"
+  ],
+  "text": "muon-dressing-not-fixed-proof.md",
+  "provenance": "authored"
+}

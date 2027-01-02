@@ -57,10 +57,16 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -90,7 +96,7 @@ def dim_int(lam):
     for i, row in enumerate(lam):
         for j in range(row):
             den *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // den
+    return _fact(n) // den
 
 
 def contains(lam, mu):
@@ -130,8 +136,8 @@ def skew(lam, mu):
     for i in range(ell):
         for j in range(ell):
             m = lam[i] - (i + 1) - mu[j] + (j + 1)   # λ_i − i − μ_j + j
-            M[i][j] = Fraction(1, math.factorial(m)) if m >= 0 else Fraction(0)
-    val = Fraction(math.factorial(n)) * _det_frac(M)
+            M[i][j] = Fraction(1, _fact(m)) if m >= 0 else Fraction(0)
+    val = Fraction(_fact(n)) * _det_frac(M)
     assert val.denominator == 1, f"non-integer skew count {val} for {lam}/{mu}"
     return int(val)
 
@@ -157,7 +163,7 @@ def main() -> int:
     rows = []
     for k in ks:
         parts = list(partitions_of(k))
-        kf = math.factorial(k)
+        kf = _fact(k)
         pk = len(parts)
         # (A) per-λ branching identity
         for l in parts:
@@ -196,7 +202,8 @@ def main() -> int:
     print(f"{'k':>3} {'w_std':>12} {'E[f^{λ/3}]':>12} {'Σ(fλ)³/k!':>13} "
           f"{'√(k!)/p^1.5':>12} {'w/cube':>8}")
     for (k, w, e3, cube, lb, frac) in rows:
-        print(f"{k:>3} {float(w):>12.4f} {float(e3):>12.4f} {float(cube):>13.4f} {float(lb):>12.4f} {float(frac):>8.4f}")
+        print(f"{k:>3} {mp.nstr(_f2mp(w), 6):>12} {mp.nstr(_f2mp(e3), 6):>12} "
+              f"{mp.nstr(_f2mp(cube), 6):>13} {mp.nstr(lb, 6):>12} {mp.nstr(_f2mp(frac), 5):>8}")
 
     # corroboration that the actual w_std is super-exponential: w_std/2^k is INCREASING in the
     # tail (so w_std beats the fixed exponential 2^k; matches the empirical growth probe).
@@ -252,7 +259,10 @@ def main() -> int:
                     "identity Σ(f^λ)³/k!=2w_std+2E[f^{λ/(3)}] (B, conj-sym), the rigorous cube bound "
                     "(C, max f^λ≥√(k!/p)), and the clean sub-lemma w_std≥E[f^{λ/(3)}] (D, verified "
                     "k≤12). Forces k(A)=O(log A); excludes k~A, k~bond-count; no fit; no c_k wired."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact S_k level-3 SYT branching and Plancherel cube-moment lower bound; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

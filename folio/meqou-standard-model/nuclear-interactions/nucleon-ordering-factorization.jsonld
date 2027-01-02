@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-nucleon-ordering-factorization",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nucleon-ordering-factorization",
+  "kind": "proposition",
+  "title": "Nucleon-level ordering factorization via jet-descended confinement",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-topological",
+    "papers/meqou-foundations/blocks/prop-ordering-jet-compatibility",
+    "papers/meqou-foundations/blocks/def-jet-stratified-reduction"
+  ],
+  "tags": [
+    "wedderburn-artin",
+    "transfer-matrix",
+    "ordering",
+    "jet-bundle",
+    "confinement",
+    "groebner-shirshov",
+    "optimization"
+  ],
+  "leanRef": "qou:QOU.Interactions.nucleon_ordering_factorization_statement",
+  "text": "nucleon-ordering-factorization.md",
+  "provenance": "authored"
+}

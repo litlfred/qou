@@ -163,9 +163,12 @@
  "Q4_uniform_j1_Z_full": "0.017550755652289505501",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-25T13:23:52.624345+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:18.033610+00:00",
  "scriptFile": "octahedral_coset_labels_probe.py",
- "scriptHash": "3eff3d8a00e1",
- "commitSha": "2d5b986f2513eb95e6bbdc6ee3edc60698d60f23"
+ "scriptHash": "8402fc820bd3",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

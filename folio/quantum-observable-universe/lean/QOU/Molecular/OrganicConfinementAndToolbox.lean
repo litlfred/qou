@@ -1355,4 +1355,40 @@ theorem organic_confinement_and_toolbox_package
     ⟨hpe.1, hhu.1.1, hhu.1.2, hhu.2.1.1, hhu.2.1.2.1⟩,
     ⟨hco.2.2.2.1, hwh.1⟩⟩
 
+/-! ### The bond scales are not fixed by the package
+
+Every hypothesis that `organic_confinement_and_toolbox_package` puts on the
+bond scales `(eSigma, ePi, wGem, wGauche)` is homogeneous of degree one.  So a
+positive rescaling of an admissible tuple is admissible, and the package holds
+for it with the same conclusions.  The scales are therefore a choice: nothing
+in the package fixes them.  No measured value enters. -/
+
+/-- **Scaling lemma.** The hypotheses of `organic_confinement_and_toolbox_package`
+on the bond scales are preserved by every positive rescaling `lam`. -/
+theorem organic_bond_scale_hyps_rescale
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (hbar eSigma ePi wGem wGauche lam : R) (hlam : 0 < lam)
+    (hSig : 0 < eSigma) (hPi_lo : hbar ^ 2 * eSigma < ePi) (hPi_hi : ePi < eSigma)
+    (hGauche : 0 < wGauche) (hGem : wGauche < wGem) :
+    0 < lam * eSigma ∧ hbar ^ 2 * (lam * eSigma) < lam * ePi ∧ lam * ePi < lam * eSigma ∧
+      0 < lam * wGauche ∧ lam * wGauche < lam * wGem := by
+  refine ⟨mul_pos hlam hSig, ?_, mul_lt_mul_of_pos_left hPi_hi hlam,
+    mul_pos hlam hGauche, mul_lt_mul_of_pos_left hGem hlam⟩
+  calc hbar ^ 2 * (lam * eSigma) = lam * (hbar ^ 2 * eSigma) := by ring
+    _ < lam * ePi := mul_lt_mul_of_pos_left hPi_lo hlam
+
+/-- **The σ-bond scale is not fixed.** If one tuple of bond scales meets the
+package's hypotheses, then so does its double, whose `eSigma` is different, so
+`organic_confinement_and_toolbox_package` holds for both tuples. -/
+theorem organic_bond_scale_not_fixed
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (hbar eSigma ePi wGem wGauche : R)
+    (hSig : 0 < eSigma) (hPi_lo : hbar ^ 2 * eSigma < ePi) (hPi_hi : ePi < eSigma)
+    (hGauche : 0 < wGauche) (hGem : wGauche < wGem) :
+    2 * eSigma ≠ eSigma ∧
+      (0 < 2 * eSigma ∧ hbar ^ 2 * (2 * eSigma) < 2 * ePi ∧ 2 * ePi < 2 * eSigma ∧
+        0 < 2 * wGauche ∧ 2 * wGauche < 2 * wGem) :=
+  ⟨by intro h; linarith,
+    organic_bond_scale_hyps_rescale _ _ _ _ _ 2 two_pos hSig hPi_lo hPi_hi hGauche hGem⟩
+
 end QOU.Molecular.OrganicConfinementAndToolbox

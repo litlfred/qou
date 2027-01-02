@@ -17,7 +17,7 @@ are invertible.
 Over the ring of the paper the skein is the polynomial algebra in `h_n`, `h*_n`, `n ≥ 1`
 (`annulus_polynomial`, Turaev's theorem in the form that the paper uses).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.5
 -/
 

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-letters-of-degree-three",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:letters-of-degree-three",
+  "kind": "proof",
+  "title": "Proof of three letters from degree three under N0 and N2",
+  "uses": [
+    "papers/meqou-foundations/blocks/cor-letters-of-degree-three",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
+  ],
+  "leanRef": "qou:MathlibExt.Noether.NoetherAxioms.letters_of_degree_three",
+  "leanVerified": true,
+  "text": "letters-of-degree-three-proof.md",
+  "provenance": "authored"
+}

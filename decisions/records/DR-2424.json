@@ -45,15 +45,15 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/fluid-dynamics/bring-enstrophy-gap.md"
+      "ref": "folio/meqou-geometry-and-mass/fluid-dynamics/bring-enstrophy-gap.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/fluid-dynamics/bring-enstrophy-gap-proof.md"
+      "ref": "folio/meqou-geometry-and-mass/fluid-dynamics/bring-enstrophy-gap-proof.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics-chapter-thread.md"
+      "ref": "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics-chapter-thread.md"
     }
   ],
   "decidedAt": "2026-12-22",

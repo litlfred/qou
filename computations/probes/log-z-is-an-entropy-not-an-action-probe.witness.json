@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:42:12.731495+00:00",
-  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:14:46.978131+00:00",
+  "commitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "assertions": [
     {
       "name": "normaliser_coefficients_are_the_binomial_coefficients",
@@ -49,11 +49,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 347,
+  "durationMs": 80,
   "computation": "log-z-is-an-entropy-not-an-action-probe",
   "scriptFile": "log_z_is_an_entropy_not_an_action_probe.py",
-  "scriptHash": "51f3e0259c79",
-  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "scriptHash": "e52007d4eae3",
+  "scriptCommitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -61,12 +61,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

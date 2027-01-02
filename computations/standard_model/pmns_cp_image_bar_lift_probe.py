@@ -51,8 +51,11 @@ def run():
                 "t_bar_minus_t": mp.nstr(mp.mnorm(t(i, 1 / q) - t(i, q), 1), 5),
                 "sigma_bar_minus_sigma": mp.nstr(mp.mnorm(sigma(i, 1 / q) - sigma(i, q), 1), 12),
                 "h": mp.nstr(abs(h), 12)})
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
     with open(_HERE / "pmns-cp-image-bar-lift.witness.json", "w") as f:
-        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(_payload, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     for r in out["rows"]:
         print(r)

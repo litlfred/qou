@@ -686,7 +686,9 @@ theorem prop1b : Prop1b := by
   unfold Prop1b
   simpa only [div_eq_mul_inv, one_mul] using this
 
-/-- **Gangl, Proposition 1**, with part (b) corrected, holds. -/
+/-- **Gangl, Proposition 1**, with part (b) corrected, holds.
+Cited result: arxiv-1609.05557v1#proposition:1 (corrected: part (b) holds for
+`I_{1,1,1} = -Li_{1,1,1}` and with `Li₃(y/(y - 1))`; the printed form fails) -/
 theorem prop1 : Prop1 := ⟨prop1a, prop1b⟩
 
 /-- The five arguments of the five-term combination `V₀(x, y)`. -/

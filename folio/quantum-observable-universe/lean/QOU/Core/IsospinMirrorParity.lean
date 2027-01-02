@@ -15,7 +15,7 @@ readout `T : V → W` that intertwines them, `T (σA x) = σR (T x)`. The Markov
 * `readout_diff_anti_of_mirror`: this holds when `σA n = p`, i.e. when the neutron is the
   isospin mirror of the proton (bar swaps `u ↔ d`).
 
-This is the decay half of `conj:bar-parity-split` reduced to one named condition on the
+This is the decay half of `rem:bar-parity-split-reading` reduced to one named condition on the
 nucleon element. Whether the ruled nucleon element meets it is a computation, not part of this
 file (it does not: the gluon pair `[u, u]` is not mirrored; see
 `/mnt/project-files/complex-volume-conjecture-2026-12-11/`). No analytic value enters.

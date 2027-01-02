@@ -1,0 +1,6 @@
+**Proposition.** *Let $R$ be a linearly ordered commutative ring, and let finitely many orbitals be sorted into shells indexed by a partially ordered set. Suppose that in shell $i$ the first electron of every orbital costs $\varepsilon_i$ and the second costs $\varepsilon_i + U_i$, with $U_i \ge 0$. Let $v$ be a shell with at least one orbital, and consider the optimal occupations of :ref[prop:shell-filling-exchange], for all electron counts.*
+
+1. *(Hund) The following are equivalent: $U_v > 0$; and, at every optimum at which some orbital of shell $v$ holds a second electron, every orbital of shell $v$ holds a full first one.*
+2. *(aufbau) The following are equivalent: $\varepsilon_i + U_i < \varepsilon_v$ for every shell $i < v$ that has an orbital; and, at every optimum that occupies shell $v$, every site of every shell $i < v$ is full.*
+
+So with equivalent orbitals [the pairing gap](#conj:shell-filling-pairing-gap) is the sign of one repulsion, and [cost separation](#conj:shell-filling-cost-separation) says that each inner repulsion is smaller than the distance to the valence level. The costs $\Phi_1^{(s)}$ are not known well enough to decide either, so both conjectures stay open.

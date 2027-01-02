@@ -1,0 +1,52 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter 18 — Stochastic Mechanics.
+ *
+ * The Markov trace $\mathrm{tr}_M$ that packages braid-word combinatorics
+ * also admits an interpretation as a transition kernel of a stochastic
+ * dynamics on the categorical state space. This chapter develops the
+ * stochastic mechanics that emerges from the Markov trace, bar-involution
+ * parity decompositions, Temperley--Lieb Bratteli walks, and the classical
+ * and reverse limits of the deformed Hopf machinery.
+ */
+export default chapter({
+  title: "Stochastic Mechanics",
+  label: "chap:stochastic-mechanics",
+  sections: [
+    section({
+      title: "The stochastic reading",
+      label: "sec:pilot-wave-scope",
+      renamedFrom: ["sec:stochastic-mechanics-intro"],
+      blocks: [
+        "stochastic-mechanics-intro",
+        "stochastic-mechanics-chapter-thread",
+      ],
+    }),
+    section({
+      title: "A bar-invariant combination of the Hoefsmit coupling",
+      label: "sec:bar-leibniz-c5-bratteli-walks",
+      renamedFrom: ["sec:markov-axioms-braid-link"],
+      blocks: [
+        "bar-involution-table3-data",
+      ],
+    }),
+    section({
+      title: "The Markov closure of $\\sigma_1^2$",
+      label: "sec:markov-axioms-braid-link-markov-closure-map",
+      blocks: [
+        "braid-group-n-strand-table2-data",
+      ],
+    }),
+    section({
+      title: "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
+      label: "sec:canonical-basis-reverse-limits",
+      renamedFrom: ["sec:stochastic-mechanics-orphan-reconnect", "sec:classical-limit-implications"],
+      blocks: [
+        "phi-q-aj-machinery-identification",
+        "phi-q-aj-machinery-identification-details",
+        "outro-stochastic-mechanics",
+      ],
+    }),
+  ],
+});

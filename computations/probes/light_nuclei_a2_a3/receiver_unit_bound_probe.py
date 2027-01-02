@@ -9,7 +9,6 @@ the A-dependence is pure counting (Lean: QOU.MassTheory.ReceiverUnitCount).
 from __future__ import annotations
 
 import itertools
-import math
 import os
 import time
 from fractions import Fraction
@@ -68,10 +67,12 @@ def main():
               "per_nucleon_complete_A56": mp.nstr(tot(56) / 56, 6),
               "per_nucleon_bounded_d12": mp.nstr(mp.binomial(12, 2) * (c2 + ct) + mp.binomial(12, 3) * c3, 6)}
     print(checks)
-    atomic_write_json(os.path.join(HERE, "receiver-unit-bound.witness.json"),
-                      {"q0Anchor": "proton", "description": __doc__.strip(),
-                       "engine": "python-flint exact rational, logs in mpmath 60 dps",
-                       "exploratory": True, "checks": checks, "rows": rows}, indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {"q0Anchor": "proton", "description": __doc__.strip(),
+                "engine": "python-flint exact rational, logs in mpmath 60 dps",
+                "exploratory": True, "checks": checks, "rows": rows}
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python-flint", q0_anchor="proton")
+    atomic_write_json(os.path.join(HERE, "receiver-unit-bound.witness.json"), _payload, indent=1)
 
 
 if __name__ == "__main__":

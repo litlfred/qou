@@ -57,6 +57,7 @@ the backstop either way.
 
 - **Automatic & manual `$TMPDIR` base-archive pruning:** Each extracted merge-base tree (`strangler-ratchet-base-v4-<sha>`) occupies `~587 MB`. `scripts/strangler-ratchet-diff.py` automatically garbage-collects stale `strangler-ratchet-base-*` directories untouched for `> 30` minutes before extracting a new base archive. During rapid swarm waves, coordinators/stewards may also sweep stale caches older than 20 minutes via `find "${TMPDIR:-/tmp}" /tmp -maxdepth 1 -name 'strangler-ratchet-base-*' -mmin +20 -exec rm -rf {} + 2>/dev/null || true` — **never** run an age-unbounded `rm -rf $TMPDIR/strangler-ratchet-base-*` while sibling workers are active, or an in-flight sibling ratchet run will lose its `.findings-*.json` memos mid-check. To isolate a single worker's run completely, set `TMPDIR=/tmp/w<slot>-ratchet-tmp` with an `EXIT` trap removing `/tmp/w<slot>-ratchet-tmp`.
 - **Refspec-scoped `--no-tags` fetches & `zsh` `${branch}` quoting:** Before running `strangler-ratchet-diff.py --base "$(git merge-base HEAD origin/main)"`, fetch strictly with `nice -n 15 git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"` (or `'+refs/heads/main:refs/remotes/origin/main'`). **Never** run bare `git fetch origin` (which pulls multi-GB `lake-cache/*` objects and tags), and **always** brace `${branch}` in `zsh` (`"$branch:refs/..."` triggers `zsh`'s `:r` rootname history modifier and corrupts `:refs` into `efs`).
+- **Rebase onto `origin/main` BEFORE running `strangler-ratchet-diff.py` across major folder moves & share `TMPDIR` (`2026-12-30`):** Across bulk directory splits or renames (such as `#21664`'s `34,726`-path split `folio/quantum-observable-universe/<chapter>/` → `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/<chapter>/`), running `strangler-ratchet-diff.py --base origin/main` from a pre-move merge-base triggers `N × git log --follow` rename-history lookups across tens of thousands of paths (multi-hour hangs), while per-worker private `TMPDIR`s extract duplicate `~587 MB–1.7 GB` merge-base trees (`N × 1.7 GB` disk exhaustion on shared `< 6 GB` hosts). **Always** `git rebase origin/main` onto post-move `origin/main` **first**, and on multi-worker hosts share `TMPDIR=/tmp/qou-ratchet-shared` under single-threaded throttling (`TMPDIR=/tmp/qou-ratchet-shared LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 python3 scripts/strangler-ratchet-diff.py --fast --jobs 1 --base origin/main`).
 
 ## Fixing a finding
 
@@ -82,7 +83,14 @@ the backstop either way.
   See `qou-lean-rules` §7e. A statement is archimedean when it uses an analytic token,
   names an analytic definition, raises to a real or complex exponent (`x ^ y` with
   y : ℝ/ℂ, `Real.rpow`, `cpow`) or takes a norm `‖·‖` (owner card 2026-12-14, "Teach the
-  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. Debt is
+  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. A name counts as
+  Lean resolves it (2026-12-29): bare `ball` / `sphere` under `open Metric`, `Integrable`
+  under `open MeasureTheory`, `Eventually` under `open Filter` count as their qualified
+  spelling; `closure`, `interior`, `Dense`, `Measurable`, `PartialHomeomorph` count as
+  topology or measure; and a one-letter definition (`d.D`, `(d m).γ`, `α m` inside
+  `namespace Fan`) is followed to its own body through field notation or the current and
+  opened namespaces. A structure field, a bound variable or a definition that unfolds to
+  ring arithmetic stays algebraic. Debt is
   algebraic + analytic-proof + (archimedean − 1), so a module with several archimedean
   statements still owes the split. `--selftest` runs the fixtures.
   Grown modules (owner 2026-12-11, card "Core moves, then split per

@@ -275,7 +275,7 @@ def main() -> int:
     if real_roots:
         print(f"      Real-root values:")
         for r in real_roots:
-            r_val = float(r) if r.is_number else None
+            from decimal import Decimal as _Dec; r_val = _Dec(str(r.evalf(18))) if r.is_number else None
             print(f"        {r_val:.6f}" if r_val is not None else f"        {r}")
 
     # ─── (5) Summary ────────────────────────────────────────────

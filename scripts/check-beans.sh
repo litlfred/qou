@@ -62,7 +62,8 @@ advisory = 0
 idfile: dict[str, str] = {}
 
 for path in sorted(defs_dir.glob("*.md")):
-    if not path.is_file():
+    # Skip subgraph-readmes.ts generated index (`beans/defs/README.md`).
+    if not path.is_file() or path.name == "README.md":
         continue
     f = f"beans/defs/{path.name}"
     total += 1

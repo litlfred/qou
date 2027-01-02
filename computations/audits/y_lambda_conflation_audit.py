@@ -124,7 +124,12 @@ _CONTRAST = re.compile(
     re.I,
 )
 
-_NAME_IS_Y = re.compile(r"y_(?:lambda|λ)", re.I)
+#: Case matters on the `y` (owner card 2026-12-26 15:47Z, "Make the detector
+#: case-sensitive"): `y_λ` / `y_lambda` is the Wenzl weight, and a screaming-case
+#: Python constant `Y_LAMBDA_*` names it too; `Y_Λ` / `Y_Lambda` is a different
+#: symbol (the Λ-hyperon population fraction beside `Y_p`, `Y_Xi_minus`; a matrix
+#: `Y_λ`; a spherical harmonic `Y_λμ`) and is not this gate's business.
+_NAME_IS_Y = re.compile(r"y_(?i:lambda|λ)|Y_LAMBDA")
 _WENZL_SOURCE = re.compile(r"wenzl|markov", re.I)
 
 TEXT_EXT = {".py", ".md", ".ts", ".lean", ".json"}
@@ -337,6 +342,8 @@ _QUIET_TXT = ("  the `y_lambda` column holds the quantum Plancherel measure "
 _FIRES_W = {"results": {"per_partition": [{"lambda": [2], "y_lambda": "0.5"}]}}
 _QUIET_W = {"results": {"per_partition": [{"lambda": [2], "y_lambda": "0.5"}],
                         "weight_family": "quantum_plancherel_dq2_over_n_factorial"}}
+_QUIET_HYPERON_W = {"eos": {"rows": [{"Y_p": "0.13", "Y_Lambda": "0.23",
+                                      "Y_Xi_minus": "0.06"}]}}
 
 
 def _selftest() -> None:
@@ -347,6 +354,7 @@ def _selftest() -> None:
         ("txt quiet", len(scan_text("<t>", _QUIET_TXT)), 0),
         ("witness fires", len(scan_witness("<t>", _FIRES_W)), 1),
         ("witness quiet", len(scan_witness("<t>", _QUIET_W)), 0),
+        ("witness quiet (hyperon Y_Lambda)", len(scan_witness("<t>", _QUIET_HYPERON_W)), 0),
     ]
     bad = [(n, got, want) for n, got, want in cases if got != want]
     if bad:
@@ -367,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     _selftest()
     if "--self-test" in argv:
-        print("  selftest: PASS (3 must-fire, 3 must-stay-quiet)")
+        print("  selftest: PASS (3 must-fire, 4 must-stay-quiet)")
         return 0
     rebaseline = "--rebaseline" in argv
     argv = [a for a in argv if a != "--rebaseline"]
@@ -426,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
               "drain count needs a whole-tree run")
     print(f"     new since baseline : {len(d_new)}"
           f"{'' if partial else f'      drained : {len(d_fixed)}'}")
-    print("  selftest : PASS (3 must-fire, 3 must-stay-quiet)")
+    print("  selftest : PASS (3 must-fire, 4 must-stay-quiet)")
     if tracked_only() is None:
         print("     ⚠ git unavailable — scanning the WORKING DIRECTORY, so "
               "untracked artifacts are counted and D is not reproducible")
