@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:52:31Z",
- "generatedBy": "preview-index.yml run 53280609745",
+ "generatedAt": "2027-01-02T09:55:48Z",
+ "generatedBy": "preview-index.yml run 53281089651",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,15 +64,42 @@
    "title": "Bond share: one rule for the group a bond is read on, in place of two choices",
    "stage": "ready",
    "labels": [],
-   "head": "3afddca7f900b85c16740d5e28413744b0caa0d9",
+   "head": "5ea009348b7c13cd2aa50189f2638ec452ddd068",
    "branch": "claude/bond-largest-group-page-2027-01-02",
-   "updatedAt": "2027-01-02T09:51:30Z",
+   "updatedAt": "2027-01-02T09:55:14Z",
    "createdAt": "2027-01-02T09:40:17Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f4e87b9e69cd67973cc0c5f81e083db5c1488ea9",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T09:54:54Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "16c9760eadd159fe734a7e0e19ef95ac2e12a8ed",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T09:54:06Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22785,
@@ -103,42 +130,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "fc6cdc5a9008c11f27315e1f3018f5622eb78f51",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T09:50:06Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22779,
-   "title": "Audit: a nucleon's colour Hamiltonian is central (row 19)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7996b50a59319a96238369190cdaee0fc9ae4ae4",
-   "branch": "claude/nucleon-colour-central-2027-01-02",
-   "updatedAt": "2027-01-02T09:50:02Z",
-   "createdAt": "2027-01-02T09:39:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3969a9374a454d457ef6cf1753e76b15f87e70ac",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T09:43:20Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22560,
@@ -186,21 +177,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22742,
-   "title": "Two-strand completeness: conditions that a braiding can meet",
-   "stage": "draft",
-   "labels": [],
-   "head": "a25057d85f32c9060bf3975287ef7053f57bb0af",
-   "branch": "claude/two-strand-completeness-conditions-2027-01-02",
-   "updatedAt": "2027-01-02T02:01:21Z",
-   "createdAt": "2027-01-02T01:49:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
