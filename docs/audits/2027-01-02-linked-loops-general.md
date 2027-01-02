@@ -23,7 +23,7 @@ Roles: session_01EucfRqUgHj8WssG2gQj3in does the number of steps between letters
 ## 2. Results in short
 
 1. **The general sum is proved for every m and n** (`linked_loop_sum`): {m}{2}·Σ_{k=1}^{n}[mk] = {mn}{m(n+1)}, with {x} = s^x − s^{−x} in the half-step ring and no division. At m = 2 it is [2] + [4] + … + [2n] = [n][n+1] (`linked_loop_sum_two`). The same sum holds in the vacuum ring itself, with [n] = chebU δ n as in `CoulombVacuumRing` (`vacuum_sum`, telescoping step `vacuum_step`).
-2. **Only m = 2 is a product of two loop values.** For m ≠ 2 the right side is a product of half-step brackets and is not [a][b] for whole a and b. So the general form of the sum is the Hopf sum of colour m, and the case m = 2 is the one the splitting page explains.
+2. **m = 2 is the case the splitting page explains.** For general m the sum is the Hopf sum of colour m, written with half-step brackets. Only at m = 2 is the right side the product [n][n+1] of the loop values of two neighbouring rows, which is what the splitting page decomposes. I do not claim that no other m gives a product of two loop values.
 3. **The general last colour is on a page, for every degree N.** `products-of-two-quantum-symmetric-powers` splits S^a ⊗ S^b for 𝔤𝔩_N into one part (a + b − i, i) for each i = 0, …, min(a, b). So the product of two loop values is the sum of the loop values of these parts, each with multiplicity 1, and the last part is i = min(a, b) (Pieri). At N = 2 with a = 8, b = 9 the parts have 18, 16, …, 2 states: the manager's triangle inequality, as the case N = 2.
 4. **Two states in general.** A strand of degree 2 has loop value [2]. A pair "charge and its opposite" has loop value d + d⁻¹, with d the loop value of the charge. This is [2] exactly when d = q^{±1}. Its Hopf link with a loop of k states is [2k] exactly when the charge turns round that loop by q^{±k} (`pair_hopf`). No page I found gives the charge's loop value or this turn. So the pair reading is general but needs one more statement; the strand of degree 2 needs none.
 5. **The premise.** The left side [9][10] of `CoulombChargeVacuum` is, in the vacuum ring, the sum of nine vacuum scalars u₂ + u₄ + … + u₁₈ (`vacuum_sum` at n = 9). By the splitting page, that is the value of two separate vacuum loops with 9 and 10 states, split into its parts. So the sum is a natural reading of the left side. The premise itself stays open, and 9 and 10 are put in by hand.
@@ -86,7 +86,7 @@ The script checks the general formula for m ≤ 6, n ≤ 8. The m = 2 sum is als
 |---|---|
 | {m}{2}Σ_{k=1}^{n}[mk] = {mn}{m(n+1)}, every m, n | proved |
 | m = 2: Σ[2k] = [n][n+1], also in the vacuum ring | proved |
-| only m = 2 gives a product of two loop values | script (and the form of the brackets) |
+| m = 2 is the case with the product of two neighbouring rows, [n][n+1] | proved (`linked_loop_sum_two`) |
 | Hopf value for general degree | no page; textbook S_{λμ}/S_{∅∅} cited; [ab] for degree 2 |
 | vacuum loop in every colour for generic q | cited (`rem:colour-tower-ladder` for degree 2); hook–content for general N, script |
 | weight 1 = multiplicity in a splitting; Kirby weight gives Σ[k]² | script |
