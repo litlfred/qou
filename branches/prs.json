@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:10:44Z",
- "generatedBy": "preview-index.yml run 53276301677",
+ "generatedAt": "2027-01-02T09:18:16Z",
+ "generatedBy": "preview-index.yml run 53277278113",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,161 @@
  },
  "prs": [
   {
+   "number": 22767,
+   "title": "Precision Wave 78: 23 bit-exact witness drains (-23 Q0_VALUE_MISSING, +21 provenance)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "25cafc4e8351b583a232d92b926f0e3e96117c99",
+   "branch": "claude/precision-wave-78-2027-01-02",
+   "updatedAt": "2027-01-02T09:17:49Z",
+   "createdAt": "2027-01-02T09:17:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22766,
+   "title": "Fine-structure formula: the numerator is an assumption, not a derivation",
+   "stage": "draft",
+   "labels": [],
+   "head": "98868209befb803506cab4269cb77dcaaa5bd5db",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T09:16:55Z",
+   "createdAt": "2027-01-02T09:16:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22744,
+   "title": "First move: the values of q at which a particle stays bound go to the speculations",
+   "stage": "ready",
+   "labels": [],
+   "head": "db8da5d329ffce38bfbf234df618ee98dfb187b1",
+   "branch": "claude/move-confinement-phases-2027-01-02",
+   "updatedAt": "2027-01-02T09:16:11Z",
+   "createdAt": "2027-01-02T01:54:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22738,
+   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
+   "stage": "draft",
+   "labels": [],
+   "head": "10cf84103ebac6d56cf70a5e2303715922bca970",
+   "branch": "claude/su2-from-strand-axioms-2027-01-02",
+   "updatedAt": "2027-01-02T09:15:37Z",
+   "createdAt": "2027-01-02T01:39:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22764,
+   "title": "Decay energy scale: say how premise H is applied (wording only)",
+   "stage": "ready",
+   "labels": [],
+   "head": "add9f415a5e354773bf5a96bd40f0e89797011b9",
+   "branch": "claude/decay-literal-h-2027-01-02",
+   "updatedAt": "2027-01-02T09:14:20Z",
+   "createdAt": "2027-01-02T09:14:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22763,
+   "title": "Lean: n_q is the maximum number of complete FCC cells; the quartet cell weight is not fixed by quartet-free data",
+   "stage": "ready",
+   "labels": [],
+   "head": "c82760707384b6e6ecae0c412a30633a61d63ba4",
+   "branch": "claude/h1e0-quartet-cells-2027-01-02",
+   "updatedAt": "2027-01-02T09:13:49Z",
+   "createdAt": "2027-01-02T09:13:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22759,
+   "title": "Axial coupling: a two-strand current makes the closure-trace factor free (Lean, exact check, audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "633d20200c864920246d6f00a3d1634756a3d5c5",
+   "branch": "claude/axial-two-strand-current-2027-01-02",
+   "updatedAt": "2027-01-02T09:13:46Z",
+   "createdAt": "2027-01-02T09:11:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22762,
+   "title": "Two sentences no longer rule out a fourth generation",
+   "stage": "draft",
+   "labels": [],
+   "head": "37ab70dc4aabc546afb9a0296bb6bdbdfbc569c7",
+   "branch": "claude/fourth-generation-wording-2027-01-02",
+   "updatedAt": "2027-01-02T09:13:18Z",
+   "createdAt": "2027-01-02T09:13:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22761,
+   "title": "ACCURACY [75]: name the neutrino ratio's one premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "f2bb3f15b3dab726df9e7639c248c3bc9b9b23a6",
+   "branch": "claude/neutrino-ratio-footnote-2027-01-02",
+   "updatedAt": "2027-01-02T09:12:58Z",
+   "createdAt": "2027-01-02T09:12:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22760,
+   "title": "Compare four bond choices with the closed-strand share (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "17b7171df449df17e2349ea325dc34546b00cd4e",
+   "branch": "claude/bond-choices-closed-reading-2027-01-02",
+   "updatedAt": "2027-01-02T09:12:54Z",
+   "createdAt": "2027-01-02T09:12:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22758,
+   "title": "Prove that the shell term's premises fix neither the order nor the width of its smoothing",
+   "stage": "ready",
+   "labels": [],
+   "head": "3a54a5f7360f5854b8b0a671d759329c0b699ac8",
+   "branch": "claude/shell-smoothing-free-2027-01-02",
+   "updatedAt": "2027-01-02T09:11:05Z",
+   "createdAt": "2027-01-02T09:11:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
    "number": 22757,
    "title": "Why a crossing is a phase times five tiles, and the exact Bloch classes of three links",
    "stage": "ready",
@@ -108,21 +263,6 @@
    }
   },
   {
-   "number": 22744,
-   "title": "First move: the values of q at which a particle stays bound go to the speculations",
-   "stage": "draft",
-   "labels": [],
-   "head": "637adb3d9d16e0aac3380738fcf0c0f82834ea00",
-   "branch": "claude/move-confinement-phases-2027-01-02",
-   "updatedAt": "2027-01-02T02:07:32Z",
-   "createdAt": "2027-01-02T01:54:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22546,
    "title": "Characters and weights of strands, the flavour weight, and N71: F coherent with W",
    "stage": "ready",
@@ -161,21 +301,6 @@
    "branch": "claude/two-strand-completeness-conditions-2027-01-02",
    "updatedAt": "2027-01-02T02:01:21Z",
    "createdAt": "2027-01-02T01:49:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22738,
-   "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
-   "stage": "draft",
-   "labels": [],
-   "head": "8873cd84dff718394dea3fac7459200e1642c042",
-   "branch": "claude/su2-from-strand-axioms-2027-01-02",
-   "updatedAt": "2027-01-02T02:01:20Z",
-   "createdAt": "2027-01-02T01:39:27Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -856,27 +981,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21530,
-   "title": "Precision gates: docstring labels, mpf encoder, q0 stamps (qou-rlqb)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3c6bb1da13af3d6d94b2dad0f3e5265e365a29ca",
-   "branch": "claude/rlqb-docstring-labels-2026-12-29",
-   "updatedAt": "2026-12-29T11:04:22Z",
-   "createdAt": "2026-12-29T10:30:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX"
    },
    "checks": {
     "preflight": "",
