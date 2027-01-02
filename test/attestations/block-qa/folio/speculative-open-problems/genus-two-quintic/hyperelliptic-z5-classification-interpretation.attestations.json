@@ -99,6 +99,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c6aa6344ede5",
+          "ts": "d6d87604e283"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2eef52c993acf87fb71ba2f0518e6424e6b5a36",
+        "evidence": "Tried to refute; read at ca19148ab4. Point 2 recomputed: the branch divisor is k free orbits of 5 and e of the 2 fixed points, 5k+e even, so the genera are 2, 4, 5, 7, 9, 10, ...; Bring's curve is a canonical curve in P^3, so not hyperelliptic. Point 3 follows from rem:bring-z5-descent.",
+        "notes": "Point 1 is unchanged."
       }
     ],
     "da-vacuous": [

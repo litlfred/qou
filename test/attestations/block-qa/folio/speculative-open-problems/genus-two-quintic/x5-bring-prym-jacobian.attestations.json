@@ -93,6 +93,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7d0f8a850f8a",
+          "ts": "e00c83c34265"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2eef52c993acf87fb71ba2f0518e6424e6b5a36",
+        "evidence": "Tried to refute; read at ca19148ab4. Recomputed the characters: on H^1 of Bring's surface the trace is 8 at 1 and -2 at each 5-cycle, so chi_1..chi_4 occur twice each and chi_0 does not occur. On X_5 each of the four occurs once. Over Q the four are one irreducible representation.",
+        "notes": "The period matrix statement is taken from the citations."
       }
     ],
     "da-vacuous": [

@@ -93,6 +93,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "31c76a314b04",
+          "ts": "be26715ed329"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2eef52c993acf87fb71ba2f0518e6424e6b5a36",
+        "evidence": "Tried to refute; read at ca19148ab4. Recomputed: a 5-cycle has 4 fixed points on Bring's curve and quotient genus 0; (01)(23) and a 3-cycle give genus 2. Jacobian of a quotient is an isogeny factor of E^4, so E^2. J(X_5) simple: if isogenous to E1 x E2, Q(zeta_5) of degree 4 embeds in the endomorphism algebra only for E1 ~ E2 with complex multiplication by K, and then, being its own centraliser, contains K; its only quadratic subfield is Q(sqrt 5), which is real. A non-constant map would make J(X_5) a factor of E^4.",
+        "notes": "J(Bring) ~ E^4 is taken from the citation; I did not reread the source."
       }
     ],
     "da-vacuous": [
