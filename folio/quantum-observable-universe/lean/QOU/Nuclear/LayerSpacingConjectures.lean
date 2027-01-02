@@ -130,6 +130,47 @@ theorem family_coeff {c₀ w : R} [h : LayerSpacingLaw ω c₀ w] (hA : IsAsymCo
   rw [twelve_asymCoeff hA]
   linear_combination h.law n hn
 
+omit [IsDomain R] [CharZero R] in
+/-- **What the family says.** Some constants `c₀, w` satisfy the law exactly when `(n + 2) ω n` grows
+by the same amount from each layer to the next. -/
+theorem exists_layerSpacingLaw_iff (ω : ℕ → R) :
+    (∃ c₀ w : R, LayerSpacingLaw ω c₀ w) ↔
+      ∀ n : ℕ, 1 ≤ n → ω (n + 2) * ((n : R) + 4) - ω (n + 1) * ((n : R) + 3)
+        = ω (n + 1) * ((n : R) + 3) - ω n * ((n : R) + 2) := by
+  constructor
+  · rintro ⟨c₀, w, h⟩ n hn
+    have h0 := h.law n hn
+    have h1 := h.law (n + 1) (by omega)
+    have h2 := h.law (n + 2) (by omega)
+    push_cast at h1 h2
+    linear_combination h2 - 2 * h1 + h0
+  · intro h
+    set w := ω 2 * 4 - ω 1 * 3 with hw
+    have step : ∀ n : ℕ, ω (n + 2) * ((n : R) + 4) - ω (n + 1) * ((n : R) + 3) = w := by
+      intro n
+      induction n with
+      | zero => rw [hw]; norm_num
+      | succ n ih =>
+        have := h (n + 1) (by omega)
+        push_cast at this ⊢
+        linear_combination this + ih
+    refine ⟨ω 1 * 3 - 3 * w, w, ⟨fun n hn => ?_⟩⟩
+    obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+    clear hn
+    induction k with
+    | zero => push_cast; ring
+    | succ k ih =>
+      have := step k
+      push_cast at ih ⊢
+      linear_combination this + ih
+
+omit [IsDomain R] [CharZero R] in
+/-- **The two constants are free.** If every `n + 2` has an inverse, each pair `c₀, w` has a ladder
+that obeys the law. -/
+theorem layerSpacing_exists (c₀ w : R) (r : ℕ → R) (hr : ∀ n : ℕ, r n * ((n : R) + 2) = 1) :
+    LayerSpacingLaw (fun n => c₀ * r n + w) c₀ w :=
+  ⟨fun n _ => by linear_combination c₀ * hr n⟩
+
 /-- The radius law is the instance `w = 0`. -/
 instance radius_instance {c : R} [h : RadiusSpacingLaw ω c] : LayerSpacingLaw ω c 0 where
   law n _ := by rw [← h.flat n]; ring

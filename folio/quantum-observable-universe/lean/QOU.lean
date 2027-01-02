@@ -6145,6 +6145,7 @@ import QOU.Nuclear.NucleonSplitScale
 import QOU.Nuclear.DecayScaleLiteralH
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
+import QOU.Nuclear.CellClosingGroup
 import QOU.Nuclear.NucleonSplitTwoScale
 import QOU.Nuclear.NucleusFlavourRankOneLedger
 import QOU.Nuclear.NucleusFlavourTerm
