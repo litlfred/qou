@@ -18,7 +18,7 @@ Links got the name of their volume in front. The old addresses are recorded, in 
 
 ## Why it can move
 
-No result, definition or example of the main volumes uses any of the five pages. I checked the declared dependencies and the links in the text. Only the opening of the section mentioned them.
+No result, definition or example of the main volumes uses any of the five pages. I checked the declared dependencies and the links in the text. Only the opening of the section mentioned them, and one sentence in the opening of the part on selection.
 
 ## What the main volume says now
 
@@ -31,6 +31,8 @@ The opening of the section, before:
 After:
 
 > The selection results so far hold at a fixed $q$. This subsection states the macroscopic cluster chamber, and proves that the selected optimum is stable and strongly dual. How the selection depends on $q$ is not treated here.
+
+In the opening of the part on selection, "The phase subsection shows that these results hold on open phases in $q$, states the macroscopic cluster chamber, and proves LP-dual stability" becomes "The chamber subsection states the macroscopic cluster chamber, and proves LP-dual stability".
 
 The title of the section loses the words "Phase stratification". The list of definitions and results in Annex F loses two rows.
 
