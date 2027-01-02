@@ -117,3 +117,46 @@ By section 3 and the page `h/e² = Z₀/(2α)` this says `α = 1/(q[9][10])`, no
 - **Lean** (compiled directly, standard axioms, no `sorry`): `QOU/Electromagnetism/SeriesRow.lean` with `row_sum`, `row_product`, `bypass`, `drop_is_channel`, `drop_over_short`, `drop_over_long`, for every `n` and any commutative ring with `q q' = 1`. The full library was not built.
 - **By hand:** the growth of `q[n][n+1]`, the shares of the sheet, and sections 6 to 8.
 - **Searched:** the pages for the Born rule, for `Z₀`, and for Landauer's conductance. A page with other words may have escaped me.
+
+## 10. Does the surface single out the step from nine to ten? (added later)
+
+Lead of the swarm manager: on genus 4 a row of loops closed by discs has at most `2g+1 = 9` loops (`2027-01-02-why-nine-states.md`, section 3a). So the tenth strand would be the first that does not fit. Target known, nothing here is blind. Rules S1 to S7 stay.
+
+**Answer.** As stated the lead fails, by a shift of one and by the parity. But the step *is* singled out by another property: it is the last one that fits, and the only one whose new loop can never be new on the surface. That gives no quantum.
+
+**The count** (ends from the rank of the table of crossings of the loops, exact; `n` strands have `n-1` loops):
+
+| Strands `n` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Loops | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Ends (holes) | 1 | 2 | 1 | 2 | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
+| Genus of the row | 0 | 0 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 | 5 |
+| Fits on genus 4 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+
+There is never a third hole.
+
+**Against the lead:**
+
+1. **Shift.** `[9]` and `[10]` belong to 8 and 9 loops, and 9 loops still fit. The first strand that does not fit is the *eleventh*.
+2. **Parity.** The step to ten strands opens a second end. So does every step from an odd to an even number. The step back to one end follows each time. So ends do not single out nine.
+3. **Sign.** In section 3 joining the strand *closes* a channel. Here joining it opens an end. If ends were channels, the sign would be the opposite one.
+
+**What counts as a channel** (question 2). On `transport-material-boundary` a channel is a mode of a wire, with a transmission `T` between 0 and 1 and the conductance `(e²/h) T` for each spin. So channels are counted by *states*, and neither by ends nor by loops. Ends are where a current can enter and leave. Two ends are needed for a conductance, but they do not say how many channels lie between them.
+
+**What does single out the step, for every genus `g`** (question 3).
+
+- It is the last step that fits: from `2g` to `2g+1` loops.
+- A surface of genus `g` has room for `2g` independent loops. Up to `2g` loops, each loop of such a row can be new. **The loop `2g+1` never is.** The loops number 1, 3, 5, …, `2g+1`, with suitable directions, together bound one half of the surface (a sphere with `g+1` holes), so their sum is zero. With that loop comes the second disc. The two cancel, and the surface stays as it was.
+
+So at this one step the row grows and the surface does not. This is a property without the number 9 in it; the 9 comes from `g = 4`.
+
+**Read as an opponent:**
+
+- *The genus is put in,* as before.
+- *The chain does not see it.* The dependence holds for the crossings with their signs, `V - Vᵀ`. In the formula of the book this is the value `q² = -1`. For real `q > 0` the form is `qV + q⁻¹Vᵀ`, up to the choice of the side, and its determinant for `2g+1` loops is `[2g+2]`, which is not zero. So in the circuit the ninth loop is as new as the others, and the drop is one of a smooth sequence.
+- *No quantum follows.* "The surface does not change" suggests a change of zero just as well as a change of one. No page links a loop with its disc to `e²/h`.
+- *Two other steps could claim the same.* The step to `2g` loops is the first that leaves only a disc. The step to `2g+2` is the first that does not fit.
+
+**So:** a real reason for a last step, and not for its size. The choices of section 8 stay: nine is exchanged for genus 4, and "this one step is one channel" is not touched.
+
+**Checks.** The table: exact, and the same counts are in `2027-01-02-fsc-phase7-synthesis.md` and in `why-nine-states`. The rest by hand. No Lean.
