@@ -23,7 +23,7 @@ The rules were committed in 87c9b2d796. They are not a blind test, since the out
 
 | Question | Answer |
 |---|---|
-| Equal weights | P1: **derived** for the copies. But the same axiom gives every copy the same T, so it speaks against the ticks. |
+| Equal weights | P1: **derived**, if the weight must not change when the copies are exchanged. S2 permits that exchange but does not demand it of every weight. But the same axiom gives every copy the same T, so it speaks against the ticks. |
 | Why W with W* | P2: **not supported** by physics. The model has no gap here: it says that generations are equal copies. |
 | Leptons | P3: one rule is possible, a tick of V. It gives [3][3]_(q^2) for a colour strand, **not [9]**. |
 | Another symmetry | P4: **selected**. A body of nine weak strands gives 9, 10 and the division together. Why this body is open. |
@@ -47,7 +47,7 @@ Textbook facts, from memory:
 - All generations have the same colour, weak and electric charge. They differ only in the coupling to the Higgs field, that is, in mass.
 
 If the step were a *process* through W and W*, gluons would change the generation. That is excluded.
-If the step is only a *label*, no generation changes. But then the three generations would meet colour with different phases, 1, q^6, q^12. Colour would act on them differently, against the second fact. The same holds for a tick of V. So neither tick has support as a property of the gauge forces.
+If the step is only a *label*, no generation changes. But then the three generations would meet colour with different factors, 1, q^6, q^12. Colour would act on them differently, against the second fact. The same holds for a tick of V. So neither tick has support as a property of the gauge forces.
 
 *A way out.* The label could belong to the mass side only, the coupling to the Higgs strand. That is where the book puts the lepton words. Then it does not enter a count of charges.
 
@@ -69,12 +69,14 @@ At q = 1 this is again 45. No [9] appears. With section 4, this closes the readi
 The body then has no colour and singles out no generation, and its weak part is symmetric. This state occurs exactly once (q = 1; exact count for n = 2, 3, 6, 9, 12, and for every n because all strands "up" is one state). So for r = N = 3:
 
 - the body of nine strands has weak spin 9/2 and **[10]** states;
-- with one strand removed, eight symmetric strands have **[9]** states.
+- with one strand removed, the weak part of eight symmetric strands has **[9]** states.
 
-*The division comes with it.* The cup and cap that joins the body of n strands, the body of n - 1 strands and one V has the value 1/([n][n+1]) (`2027-01-02-cup-cap-and-the-number-eight.md`, section 6). For n = 9 this is 1/([9][10]). No tenth strand is needed: one of the nine leaves or returns.
+This holds for the weak part only (pointed out by the independent checker). The body of nine is neutral inside. The body of eight is not: its inner part is the 8th exterior power of the nine inner states, of dimension 9, an antitriplet of colour times three for the generations. At q = 1 it has 9 x 9 = 81 states in all.
+
+*The division comes with it.* The cup and cap that joins the body of n strands, the body of n - 1 strands and one V has the value 1/([n][n+1]) (`2027-01-02-cup-cap-and-the-number-eight.md`, section 6). For n = 9 this is 1/([9][10]). It is the value of the weak strands alone. No tenth strand is needed: one of the nine leaves or returns.
 The same number is the difference of two steps of the symmetriser, [n]/[n+1] - [n-1]/[n] = 1/([n][n+1]) (exact, n up to 13). The Lean statement `SplittingOrder.inv_mul_succ` is a relative of it, with terms weighted by powers of q, not the same identity.
 
-So one body gives [rN], [rN + 1] and the division, for all r and N. None of the earlier readings did that.
+So the weak part of one body gives [rN], [rN + 1] and the division, for all r and N. None of the earlier readings did that.
 
 *What is missing.*
 
@@ -82,9 +84,10 @@ So one body gives [rN], [rN + 1] and the division, for all r and N. None of the 
 2. **Equal spin** of the nine is a choice. Other spins allow other weak states.
 3. **The generations.** The determinant over generations uses the symmetry between the copies, which S2 allows. Off q = 1 that symmetry carries no q. I did not prove that the quantum version selects the same state.
 4. **Why this symbol is the coupling of the photon.** The photon belongs to electric charge, and this body speaks of the weak strand.
-5. **The factor q.** In the symmetric state one crossing acts by q only without normalisation. With the trivial determinant of S1 it acts by q^(1/2), and one full meeting acts by q. So one meeting of two strands gives one factor q. Why there is exactly one is open. Across all eight other strands it would be q^8.
+5. **The inner part.** The removed quark and the eight that stay carry colour and generation. Why these do not enter the value is open. Counted in, they change it.
+6. **The factor q.** In the symmetric state one crossing acts by q only without normalisation. With the trivial determinant of S1 it acts by q^(1/2), and one full meeting acts by q. So one meeting of two strands gives one factor q. Why there is exactly one is open. Across all eight other strands it would be q^8.
 
-*What would close it:* a page of the book that takes the determinant over colour and generation as the source of the electric coupling, and one meeting of the leaving strand with one other.
+*What would close it:* a page of the book that takes the determinant over colour and generation as the source of the electric coupling, and one meeting of the leaving strand with one other. It would also have to say what happens to colour and generation when a strand leaves.
 
 ## 7. Limits
 
