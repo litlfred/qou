@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/time-decides-the-loop-value-proof",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/time-decides-the-loop-value-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3046cbdd3034",
+          "ts": "3884fc736c1b",
+          "lean": "497ac4d3ee16",
+          "lean_statement": "d39a77dbb394"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b05647f0bc2d80a466912a9a66730a7d1fe650d",
+        "evidence": "Independent review agent, 2027-01-02, compared statement and proof with two_eigenvalue_loop and two_twists, items 1 to 3 by hand and with sympy for 2 and 3 letters. It found no wrong formula. Its corrections (bilinear tensor product, the sum must cancel, the closing of the first strand in item 3, links and credit) were applied and not reviewed again. Item 4 and the sentence on axiom W2 were added after the review, from its hint, and checked by the author only. Items 3 and 4 are not in Lean; the note says so."
+      },
+      {
+        "field_hash": {
+          "md": "65f5d7c501e7",
+          "ts": "c6d57e22f882",
+          "lean": "497ac4d3ee16",
+          "lean_statement": "d39a77dbb394"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c30456d8c1057a034d3116a28ce66f766822b77",
+        "evidence": "Independent review agent, 2027-01-02, two rounds. It compared statement and proof with two_eigenvalue_loop, two_twists, degree_loop, degree_time and odd_degree_time, by hand and with small scripts, and found no mathematical error in the final version. Its three last wording changes (the note on Lean, the word sign only over a domain, the condition 2 not zero with an example) were applied and not reviewed again. What is not in Lean is listed in the note of the page."
+      }
+    ]
+  }
+}

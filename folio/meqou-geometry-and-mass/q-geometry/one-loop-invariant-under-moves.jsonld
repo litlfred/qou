@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-one-loop-invariant-under-moves",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:one-loop-invariant-under-moves",
+  "kind": "theorem",
+  "title": "The 1-loop invariant of an ideal triangulation does not change under 2–3 and 0–2 moves",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-two-three-move",
+    "papers/meqou-standard-model/blocks/prop-two-bridge-one-loop-torsion"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-one-loop-invariant-under-moves"
+  ],
+  "cites": [
+    "references/dimofte-garoufalidis-2013",
+    "references/pandey-wong-2023",
+    "references/kalelkar-schleimer-segerman2024",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "one-loop",
+    "ideal-triangulation",
+    "pachner-move",
+    "gluing-equations",
+    "figure-eight"
+  ],
+  "leanRef": "qou:OneLoopTorsion.CuspedSolution.hasOneLoop_iff_of_eqvGen",
+  "text": "one-loop-invariant-under-moves.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-time-decides-the-loop-value",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:time-decides-the-loop-value",
+  "kind": "proposition",
+  "title": "Time decides the loop value of a strand with two crossing eigenvalues",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/thm-curl-is-twist",
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-time-decides-the-loop-value"
+  ],
+  "cites": [
+    "references/joyal1993",
+    "references/turaev1994",
+    "references/freyd-etal1985",
+    "references/przytycki-traczyk1987"
+  ],
+  "tags": [
+    "ribbon",
+    "twist",
+    "time-operator",
+    "loop-value",
+    "hecke",
+    "skein-relation",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.RibbonTwoEigenvalueLoop.two_eigenvalue_loop",
+  "text": "time-decides-the-loop-value.md",
+  "provenance": "authored"
+}

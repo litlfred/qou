@@ -393,6 +393,7 @@ import BraidKnotOctonion.OneLoop.Datum
 import BraidKnotOctonion.TypeBMarkov.Definition
 import BraidKnotOctonion.Topology.OneLoop.ArcHessian
 import BraidKnotOctonion.Topology.OneLoop.FigureEightInvariant
+import BraidKnotOctonion.Topology.OneLoop.FigureEightThreeTetrahedra
 import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
 import BraidKnotOctonion.Topology.OneLoop.GluingDeterminant
 import BraidKnotOctonion.Topology.OneLoop.GluingJacobian
@@ -19176,6 +19177,8 @@ import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
 import BraidKnotOctonion.QuantumPlaneWZEveryItem
 import BraidKnotOctonion.ReducibleRepresentations
+import BraidKnotOctonion.RibbonStrandOfDegree
+import BraidKnotOctonion.RibbonTwoEigenvalueLoop
 import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.UqSl2PBWEveryRing

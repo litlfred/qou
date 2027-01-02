@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/one-loop-invariant-under-moves-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/one-loop-invariant-under-moves-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cc6cbaaf5199",
+          "ts": "7cf55ad5e328",
+          "lean": "63b4404f63db",
+          "lean_statement": "75057bdf1cf5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e775bbe0ed83bcfc7d085ba4b43403246d6c08d2",
+        "evidence": "Independent review agent, 2027-01-02: derived the formulas itself, checked the products and flattenings numerically and compared items 1 to 4 with the Lean theorems. No false statement; 13 gaps or wording points, all corrected and reread by the same agent. One last change in the proof (which half P is) is the reviewer's own text and was not reread. The .ts note lists what Lean does not prove."
+      }
+    ]
+  }
+}

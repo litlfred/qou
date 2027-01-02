@@ -282,6 +282,8 @@ export default chapter({
         "one-loop-prefactor-provenance-context",
         "two-bridge-one-loop-torsion",
         "two-bridge-one-loop-torsion-proof",
+        "two-bridge-holonomy-of-ideal-tetrahedra",
+        "two-bridge-holonomy-of-ideal-tetrahedra-proof",
         "figure-eight-one-loop-asymptotics",
         "figure-eight-one-loop-asymptotics-proof",
         "stokes-dt-bps-bridge",
