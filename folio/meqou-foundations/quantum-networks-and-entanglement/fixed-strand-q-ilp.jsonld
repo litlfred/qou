@@ -28,7 +28,8 @@
   ],
   "defines": [
     "fixed-strand-q-ilp",
-    "inactive-pair"
+    "inactive-pair",
+    "bound-piece"
   ],
   "leanRef": "qou:QOU.StandardModel.FixedStrandQILP.cost",
   "text": "fixed-strand-q-ilp.md",

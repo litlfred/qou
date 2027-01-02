@@ -5826,6 +5826,7 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.ExchangeQILP
 import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
@@ -5908,6 +5909,7 @@ import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
 import QOU.Nuclear.ChargedCurrentChiralitySelection
+import QOU.Nuclear.ClosureCurveShellProfile
 import QOU.Nuclear.ChiralHolonomyChargeSymmetry
 import QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness
 import QOU.Nuclear.ChiralityGradedCount
@@ -5985,6 +5987,7 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
