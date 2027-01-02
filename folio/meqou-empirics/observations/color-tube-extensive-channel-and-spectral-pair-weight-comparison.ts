@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:color-tube-extensive-channel-and-spectral-pair-weight",
   uses: [
     "meqou-standard-model:thm:color-tube-extensive-channel-and-spectral-pair-weight",
-    "meqou-standard-model:conj:inter-nucleon-color-tube",
+    "meqou-standard-model:def:inter-nucleon-color-tube",
     "meqou-standard-model:prop:level-3a-two-row-isobaric-parabola",
   ],
   cites: [
