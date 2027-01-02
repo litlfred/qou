@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T17:31:11Z",
- "generatedBy": "preview-index.yml run 53332213779",
+ "generatedAt": "2027-01-02T17:58:47Z",
+ "generatedBy": "preview-index.yml run 53335490189",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,16 +60,31 @@
  },
  "prs": [
   {
-   "number": 22998,
-   "title": "Stale Non-Lean Train 18p: salvage 9 clean non-Lean files from #20814 and #20817",
+   "number": 23002,
+   "title": "Chain response: determinant, response, step 1/(q[n+1][n+2]) (note, check, Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9ece08c7751d1ccc05ac1332e244851ba2006524",
+   "branch": "claude/chain-response-lean-2027-01-02",
+   "updatedAt": "2027-01-02T17:56:58Z",
+   "createdAt": "2027-01-02T17:51:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 23003,
+   "title": "Witness provenance refresh Wave P9: 8 bit-exact heavy 45s-150s computations/[g-z]* 0-float64-hit stale hex-SHA witnesses (100% <=150s pool exhausted, 0 .py edits)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3a71d7aeb9fee40a101500ba249d5ca912482d5e",
-   "branch": "claude/stale-nonlean-train-18p-2027-01-02",
-   "updatedAt": "2027-01-02T17:30:33Z",
-   "createdAt": "2027-01-02T17:30:31Z",
+   "head": "58a9584f948519c037990938505e4bda7bae1582",
+   "branch": "claude/witness-provenance-refresh-p9-2027-01-02",
+   "updatedAt": "2027-01-02T17:55:05Z",
+   "createdAt": "2027-01-02T17:55:03Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -77,16 +92,161 @@
    }
   },
   {
+   "number": 22954,
+   "title": "Volume 1: a closing chapter, Information",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "6c3b612dd06efb38598f883056d1278f6a79436f",
+   "branch": "claude/information-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T17:47:55Z",
+   "createdAt": "2027-01-02T16:25:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23001,
+   "title": "Dual networks, follow-up: items 7, 8, (c), t(n)=t(1)^(n^2), and the 2-3 move for weights that see the charge",
+   "stage": "draft",
+   "labels": [],
+   "head": "b87f18f22e33ccf4c06af0df14b6dc47bad165f1",
+   "branch": "claude/dual-networks-followup-2027-01-02",
+   "updatedAt": "2027-01-02T17:47:05Z",
+   "createdAt": "2027-01-02T17:47:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23000,
+   "title": "Stale Non-Lean Train 18q: port flint.fmpq speedup from #20814 to sequential_capture_variance_probe (+3 -> 0 float64)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "14e66f0a62a4e7c83ebbfd66ef9fa824d72e09c6",
+   "branch": "claude/stale-nonlean-train-18q-2027-01-02",
+   "updatedAt": "2027-01-02T17:47:01Z",
+   "createdAt": "2027-01-02T17:46:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "fa4011fde4a70fa9b992b31ef095b4d8c9aca5bd",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2027-01-02T17:41:20Z",
+   "createdAt": "2026-12-28T18:56:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   },
+   "preview": "claude-project-thread-ll301m"
+  },
+  {
    "number": 22997,
    "title": "Shortest curves in the letters of V and W, and networks with full exchange",
    "stage": "draft",
    "labels": [],
-   "head": "9cac17ef021190df6639dd0206aa188ab244a823",
+   "head": "f8a5b36b127ac0a4b737f90bdc98f641fa054b1f",
    "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T17:30:04Z",
+   "updatedAt": "2027-01-02T17:39:43Z",
    "createdAt": "2027-01-02T17:30:04Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22996,
+   "title": "Draft texts: the clock condition, and light as the turning of the line (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5a26086f720100378bc9c82a0279f33f2c357fb9",
+   "branch": "claude/clock-condition-drafts-2027-01-02",
+   "updatedAt": "2027-01-02T17:39:08Z",
+   "createdAt": "2027-01-02T17:29:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 20052,
+   "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "5894f9aa36e28f8038e1ebd6d26f3efb12a2df51",
+   "branch": "claude/project-thread-l02lr3",
+   "updatedAt": "2027-01-02T17:36:22Z",
+   "createdAt": "2026-12-26T16:29:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
+   },
+   "preview": "claude-project-thread-l02lr3"
+  },
+  {
+   "number": 22992,
+   "title": "Stokes page states the 3D index conjecture; states of a triangulation; lowest shell fillings",
+   "stage": "ready",
+   "labels": [],
+   "head": "944dfc322d6d5ac5a6a640e61d3a09ae03aa89b5",
+   "branch": "claude/shell-and-stokes-definitions-2027-01-02",
+   "updatedAt": "2027-01-02T17:33:32Z",
+   "createdAt": "2027-01-02T17:16:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7e88441639d3953b8962da515c0a10ece18646ef",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2027-01-02T17:33:28Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "cf057ec82bbb80fda57624dcab243101d474642e",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2027-01-02T17:32:28Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   },
+   "preview": "claude-project-thread-kgqssd"
   },
   {
    "number": 22994,
@@ -103,62 +263,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   }
-  },
-  {
-   "number": 22954,
-   "title": "Volume 1: a closing chapter, Information",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "6c3b612dd06efb38598f883056d1278f6a79436f",
-   "branch": "claude/information-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T17:29:16Z",
-   "createdAt": "2027-01-02T16:25:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22996,
-   "title": "Draft texts: the clock condition, and light as the turning of the line (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "da3cfa0db0d7d521010c0c0acbe9f64bcbc94ccc",
-   "branch": "claude/clock-condition-drafts-2027-01-02",
-   "updatedAt": "2027-01-02T17:29:06Z",
-   "createdAt": "2027-01-02T17:29:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22986,
-   "title": "docs+lean: repair the tau and beta decay pages against Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "09c22d8c9b46380e123ed17d18a43e887ffde6e4",
-   "branch": "claude/tau-beta-decay-pages-2027-01-02",
-   "updatedAt": "2027-01-02T17:28:06Z",
-   "createdAt": "2027-01-02T17:14:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22985,
-   "title": "docs: the genus-four pair, the choices behind 9 and 10, row 15 and the H2 channels",
-   "stage": "draft",
-   "labels": [],
-   "head": "ab0eab1fc45746e3e437ac71c320f8b5993d208f",
-   "branch": "claude/genus-four-pair-pages-2027-01-02",
-   "updatedAt": "2027-01-02T17:28:05Z",
-   "createdAt": "2027-01-02T17:14:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -210,21 +314,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22992,
-   "title": "Stokes page states the 3D index conjecture; states of a triangulation; lowest shell fillings",
-   "stage": "ready",
-   "labels": [],
-   "head": "d16c8b4d4fb57614fee9c3408fb805e37bde8ee1",
-   "branch": "claude/shell-and-stokes-definitions-2027-01-02",
-   "updatedAt": "2027-01-02T17:16:20Z",
-   "createdAt": "2027-01-02T17:16:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
    }
   },
   {
@@ -363,24 +452,6 @@
    }
   },
   {
-   "number": 21378,
-   "title": "Define the photon as a natural operator, with chart forms in one section",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "fa4011fde4a70fa9b992b31ef095b4d8c9aca5bd",
-   "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2027-01-02T16:26:51Z",
-   "createdAt": "2026-12-28T18:56:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
-   },
-   "preview": "claude-project-thread-ll301m"
-  },
-  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
@@ -394,24 +465,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "cf057ec82bbb80fda57624dcab243101d474642e",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2027-01-02T16:23:15Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   },
-   "preview": "claude-project-thread-kgqssd"
   },
   {
    "number": 21444,
@@ -439,39 +492,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
    }
-  },
-  {
-   "number": 20052,
-   "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "5894f9aa36e28f8038e1ebd6d26f3efb12a2df51",
-   "branch": "claude/project-thread-l02lr3",
-   "updatedAt": "2027-01-02T16:17:00Z",
-   "createdAt": "2026-12-26T16:29:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
-   },
-   "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2027-01-02T16:04:03Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 22776,
