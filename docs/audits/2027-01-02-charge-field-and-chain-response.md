@@ -21,11 +21,11 @@ Known before the checks, by hand: A is q times the matrix with [2] on the diagon
 
 1. **Charge is a flat field on Bring's surface.** For any five charges of the letters there is a linear function on the loops that gives the curve a → b the charge of a minus the charge of b. It is unique up to one common sign. So "light sees only charged curves" follows from a field. (**Lean**, given the computed intersection numbers; section 11.)
 2. **The change from eight to nine curves does not depend on the scale of the action**, if one reads the *share* A⁻¹V at the end and not the response A⁻¹. It is 1/(q[9][10]) for t = q² in every scale, also the balanced one. (**Lean**, for every length; section 12.)
-3. **One choice is left for the factor q: the direction.** For t = q^-2 the change is q/([9][10]). Nothing found fixes the direction.
+3. **One choice of two is left for the factor q: the direction.** The other value is q/([9][10]). It comes with t = q^-2, and also with t = q² at the *other end* of the chain, or if the end curve comes after its neighbour and not before. Nothing found fixes the direction (section 14).
 4. The charge field is not constant under one return, and the only constant field on nine curves does not change the determinant. So the strength of light does **not** come out as a second derivative of this action in a field.
-5. Not a derivation of the coupling. Seven choices are left (section 13).
+5. Not a derivation of the coupling. Seven choices are left (section 14).
 
-Sections 3 to 10 were written first and are kept in their order. Section 12 corrects section 3: the scale is not a choice for the share.
+Sections 3 to 10 were written first and are kept in their order. Section 12 corrects section 3: the scale is not a choice for the share. Section 4 speaks of the response A⁻¹, which is the same at both ends; the share is not.
 
 | Rule | Result |
 |---|---|
@@ -38,6 +38,7 @@ Sections 3 to 10 were written first and are kept in their order. Section 12 corr
 | L1 to L4, charged curves | L1 holds, L2 half, L3 half and better than expected, L4 answered |
 | N1, N2, field switched on | the natural field gives **zero** |
 | N3, N4, no scale | scale gone, direction left |
+| P1 to P3, the direction | the two ends give the two directions; no candidate fixes it |
 
 ## 3. The form and the factor q (H1, H2)
 
@@ -99,7 +100,7 @@ All with V + q²V^T.
 
 ## 8. Choices (H7)
 
-See section 13.
+See section 14.
 
 ## 9. Limits
 
@@ -211,13 +212,44 @@ The two add up to 1. A common factor of a and b drops out (**Lean** `share_scale
 
 *For the direction:* `def:coherent-strands` has t = q². *Against:* other pages use q^-2. And for q > 1 the sum over returns M^n converges only with cost q^-2. Then the change is q/([9][10]) if a return is M, and −1/(q[9][10]) if it is M^-1. So the question is: **does light go round with the surface or against it?**
 
-## 13. Choices
+## 13. The direction
+
+Questions of the swarm manager after the first version of this note, which had the sentence "both ends agree" for the share.
+
+Rules, fixed before the checks:
+
+- **P1.** Test the share at both ends, and for every way to order neighbouring curves (V_ij or V_ji is −1).
+- **P2.** A candidate fixes the direction only if it gives one of the two values without naming V or V^T. Candidates: out with the turn and back against it; the clock condition; charge and mirror image; positivity.
+- **P3.** Quantities that treat both directions alike are listed as formulas.
+
+**Answer.** Exact: `direction.py`. **Correction:** the first version of this note said that both ends agree. This is true for the response and false for the share.
+
+*P1.* Let t = q². The change of the share at an end depends only on the order of the end curve and its neighbour. It does not depend on the orders further in (all 2^7 orders checked, with both orders of the ninth curve).
+
+| End curve | Change from 8 to 9 |
+|---|---|
+| comes before its neighbour (reads V) | **+1/(q[9][10])** |
+| comes after its neighbour (reads V^T) | −q/([9][10]) |
+
+(**Lean** `share_step` and `other_step`, for every length, with the order along the chain.) In the order along the chain, one end is of the first kind and the other of the second. So t, the end and the order are not three choices for q. Together they are one choice of two.
+
+*P2. Candidates.*
+
+- **Out and back.** Out to the ninth curve meets no turn, and back meets eight, or the other way round. If one goes back against the turn, the product of both ways is q²/(q^18[10]²). It has no [9]. So it does not give the number.
+- **Clock condition.** It says that a turn costs q^-2. It does not say whether V or V^T is the turn. So each answer is possible.
+- **Two shares of one whole.** They add up to 1, so the minus sign needs no explanation: 1/(q[9][10]) moves from one share to the other. This holds for both directions.
+- **Positivity.** For q > 0 both shares lie between 0 and 1 in both directions, because q^±1[n+1] − [n] = q^±(n+1). It does not decide.
+- **Charge and mirror image.** The best candidate. The mirror image exchanges V and V^T and turns every arrow round. The chain of eight has an arrow V → W at one end and an arrow W → V at the other. So if the order follows the charge, for instance V → W before W → V, then the two ends are of the two kinds: one charge sees 1/(q[9][10]), and the opposite charge sees −q/([9][10]). This needs the order as a new premise. A chain of curves alone has no order, and no page gives one. It would also mean that the two charges do not see the same strength at the same q. So it is a question and not a result.
+
+*P3. Both directions alike.* The product is 1/([9][10])², its root is **1/([9][10])**, and the sum is [2]/([9][10]). None of them has the factor q alone. So if nature treats both directions alike, the factor q is lost.
+
+## 14. Choices
 
 1. The surface is Bring's with its tiling.
 2. Light follows the curves that the charge field sees, and the curves are crossings of strands.
-3. The direction: t = q² and not q^-2.
+3. The direction: t = q² with an end curve that comes before its neighbour. This is one choice of two.
 4. What counts is the share of the action at a curve.
-5. It is read at a free end (the least place; both ends agree).
+5. It is read at a free end (the least place for the response). Which end belongs to number 3.
 6. It is the change from eight to nine curves.
 7. This number is the coupling.
 

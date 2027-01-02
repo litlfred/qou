@@ -16,6 +16,9 @@ with no matrix.
 * `share_step`: at `t = q²`, in every scale, the share at the end changes by `1/(q [n+2][n+3])` when one
   more curve is added at the far end; cleared. `share_step_inv`: at `t = q⁻²` it is `q/([n+2][n+3])`.
 * `turn_step`: the other share `1 - x₀` changes by the same amount with the other sign.
+* `other_share`, `other_step`: if the end curve comes after its neighbour and not before (so the end reads
+  `Vᵀ` where the first reads `V`), the share changes by `-q/([n+2][n+3])` at the same `t = q²`. This is the
+  share at the other end of the chain.
 * `no_constant_field`: on an even number of curves a field that is the same after one return is zero.
 * `hole_field`: on an odd number of curves there is one, alternating.
 -/
@@ -97,6 +100,44 @@ theorem turn_step (q q' c c' : R) (h : q * q' = 1) (hc : c' * c = 1) (n : ℕ) (
     (hx : IsShare c (c * q ^ 2) n x) (hy : IsShare c (c * q ^ 2) (n + 1) y) :
     q * qnum q q' (n + 2) * qnum q q' (n + 3) * ((1 - y 0) - (1 - x 0)) = -1 := by
   linear_combination -share_step q q' c c' h hc n x y hx hy
+
+/-- `z` is the first column of `A⁻¹(aV)` with `V` and `Vᵀ` exchanged along the chain: the end curve comes after
+its neighbour. The column of `aV` is then `a e₀ - a e₁`. -/
+structure IsOtherShare (a b : R) (n : ℕ) (z : ℕ → R) : Prop where
+  first : (a + b) * z 0 - b * z 1 = a
+  rows : ∀ i, i < n → (a + b) * z (i + 1) - b * z (i + 2) - a * z i = if i = 0 then -a else 0
+  last : z (n + 1) = 0
+
+/-- The other share is one minus a share with the two weights exchanged. -/
+theorem other_share (a b : R) (n : ℕ) (z : ℕ → R) (h : IsOtherShare a b n z) :
+    IsShare b a n (fun i => (if i = 0 then 1 else 0) - z i) := by
+  refine ⟨?_, fun i hi => ?_, by simp [h.last]⟩
+  · have f := h.first
+    simp only [ite_true, one_ne_zero, ite_false]
+    linear_combination -f
+  · have r := h.rows i hi
+    rcases Nat.eq_zero_or_pos i with rfl | hp
+    · simp only [ite_true] at r
+      simp
+      linear_combination -r
+    · have hi0 : i ≠ 0 := by omega
+      simp only [hi0, ite_false] at r
+      simp [hi0]
+      linear_combination -r
+
+/-- **At the other end the direction is the other one:** the change is `-q/([n+2][n+3])` at `t = q²`. -/
+theorem other_step (q q' c c' : R) (h : q * q' = 1) (hc : c' * c = 1) (n : ℕ) (z w : ℕ → R)
+    (hz : IsOtherShare c (c * q ^ 2) n z) (hw : IsOtherShare c (c * q ^ 2) (n + 1) w) :
+    q' * qnum q q' (n + 2) * qnum q q' (n + 3) * (w 0 - z 0) = -1 := by
+  have e : c * q ^ 2 * q' ^ 2 = c := by linear_combination c * (q * q' + 1) * h
+  have d : c' * q' ^ 2 * (c * q ^ 2) = 1 := by
+    linear_combination c' * c * (q * q' + 1) * h + hc
+  have hx := other_share _ _ _ _ hz
+  have hy := other_share _ _ _ _ hw
+  have s := share_step_inv q q' (c * q ^ 2) (c' * q' ^ 2) h d n _ _
+    (by rw [e]; exact hx) (by rw [e]; exact hy)
+  simp only [ite_true] at s
+  linear_combination -s
 
 /-! ## Fields that are the same after one return
 
