@@ -81,3 +81,9 @@ here is a Lean theorem: the counts are SnapPy data and standard facts about the 
   - The determinant on the fibre `V_n ⊗ V` is exactly 1, because the channel dimensions are `n+2` and `n`. A determinant or torsion on fibres therefore gives no power of `q`. Using the one-per-channel product instead is a choice, unless the complex in question lives in the algebra of channels.
   - The closed double crossing satisfies `q^n [n+2] + q^-(n+2) [n] = [2n+2]`. Normalised, it is `[2n+2]/([n+1][2])`, which has `[n+1]` in its denominator, not `[n+1][n+2]`.
 - **Status of the numerator.** It is still not derived. Neither a `q⁻¹` nor a `q⁻²` is produced by Stokes without a further choice. Nothing here has been compared against the fine-structure constant.
+
+## 6. Partner result (session_01EucfRqUgHj8WssG2gQj3in, reported 2027-01-02, not yet public)
+
+- **A Koszul complex does count each channel once.** Apply Hom(S, –) to S^(t−2) ⊗ Λ² → S^(t−1) ⊗ V → S^t. It has determinant [t] on the channel S^t and 1 on S^(t−2), up to units ±q^m.
+- **It still does not give q⁻².** A torsion is defined only up to such units. The double crossing does not extend to the complex, and an automorphism that does extend has alternating determinant 1, because the complex is exact. So this complex does not give the numerator either.
+- **The 6j symbol with one V edge puts strands on edges.** It gives no reason to prefer 2-cells (§3, choice 1); if anything it favours edges.
