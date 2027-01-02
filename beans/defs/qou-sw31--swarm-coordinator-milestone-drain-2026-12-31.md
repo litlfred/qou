@@ -503,3 +503,8 @@ Owner: "keep pushing.  lean prove all you can and merge when green and ready". L
 Landed: #22862 (strength of the line from matter; checker PASS at b7b82528f1; f8828de16c), #22876 (rename only, name clash on main; merge by this entry's time).
 S1 clause, #22870 frozen at 8317dc9ba4, five contradicting pages changed in it, second readings running. Line for the owner's card: "In addition, V and W are bound to L with the charges y and x. This clause is an assumption of this paper."
 UNANSWERED owner questions (the card was closed three times by a restart of this session, nobody answered): (1) S1 wording, (2) how long one turn of two charges at distance r takes (recommended: leave open), (3) two test programs of #22803: admit or remove, (4) sixth cut #22860.
+
+## 2027-01-02, after the owner's card, swarm manager #2
+
+OWNER CARD ANSWERS, verbatim options: S1 clause "Yes, land it (Recommended)"; proposition on a probe around a whole body "Yes, nucleon as remark (Recommended)"; two test programs of #22803 "Admit as tests (Recommended)"; sixth cut #22860 "Yes, land it (Recommended)". #22860 merged at cd44131476.
+ALPHA: the one missing number is how long one turn of a pair at distance r takes. Excluded by arithmetic (swarm manager, sympy): the classical orbit of hydrogen cannot be one meeting, because potential energy x orbit time / hbar = 2 pi n and alpha drops out, while a meeting gives (3/2) ln q. Task with session_01EucfRqUgHj8WssG2gQj3in: which durations are left, and does one principle of the book fix it.
