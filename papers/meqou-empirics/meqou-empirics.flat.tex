@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3838,7 +3838,7 @@ This section uses \emph{Braids and Knots}, \emph{Nuclear Interactions and Bindin
 
 Some rows of the accuracy dashboard are conditional: the value has no fitted parameter, but its derivation passes through a hypothesis that is not proved. This section and the next three state each such hypothesis as a conjecture, so that every conditional row points to the exact statement it rests on. A proof of the conjecture discharges the row, and a refutation removes it.
 
-This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[conj:layer-spacing-law]{The layer-spacing law} is a conjecture, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Two conjectures give rival accounts of a bond's share of its pair weight: \hyperref[conj:edge-share-markov-power-uncapped]{the uncapped Markov power} and \hyperref[conj:closed-edge-carries-turnback]{the turnback}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[def:coulomb-cell-fibre-steps]{the Coulomb cell}, which is a choice of the model, follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
+This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[conj:layer-spacing-law]{The layer-spacing law} is a conjecture, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Two chosen rules give rival accounts of a bond's share of its pair weight: \hyperref[def:edge-share-markov-power-uncapped]{the uncapped Markov power} and \hyperref[def:closed-edge-carries-turnback]{the turnback}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[def:coulomb-cell-fibre-steps]{the Coulomb cell}, which is a choice of the model, follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
 
 The Coulomb part rests on one proved result, the FCC site sum and its ball limit. For two charges the lattice energy is known exactly, and \hyperref[prop:fcc-charge-pair-energy]{on the whole lattice it has no minimum}. Two readings apply it to light mirror nuclei with different lengths: \hyperref[rem:watson-fcc-thomson-blob-coulomb]{one pair with the annular blob} and \hyperref[rem:fcc-discrete-poisson-coulomb]{one rigid pair}. A closing proposition shows how \hyperref[prop:mirror-coulomb-error-cancellation]{two errors can cancel} in such a comparison.
 
@@ -3856,40 +3856,41 @@ The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_
 \textbf{Remark (eigenline reading of $[3]_q$, Conditional, not support).} In the two-dimensional block of $H_3(q)$ the four eigenlines of the adjacent generators $\sigma_1,\sigma_2$ have cross-ratio $-[3]_q$, the same $q$-dimension that multiplies $E_0$ in the scored spacing. This gives a reading of the factor $[3]_q$ as an eigenline quantity, with the unit $E_0$ supplied by the weak sector. It does not fix the spacing: the braid relation forces the angle between any two adjacent generators in every representation of $H_N(q)$, so the same $-[3]_q$ arises in every layer and no layer index enters through it; the dependence on $A$ comes only from the fold index $L(A)$. Replacing $E_0$ by the other weak-sector unit $U_1$ scores the same within the flat-coefficient null (Q-median 49.1 \% against 53.0 \%), so the data do not choose the unit either. The cross-ratio identity holds algebraically over any commutative ring.
 \end{conjecture}
 
-\phantomsection\label{rem:fold-level-ladder-how-it-fits}\begin{conjecture}[{Edge share as an uncapped Markov power of completed cells}]
-  \label{conj:edge-share-markov-power-uncapped}
-  \blockannot[drafted]{conj:edge-share-markov-power-uncapped}{QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped}{meqou-empirics/observations/edge-share-markov-power-uncapped.md}
+\phantomsection\label{rem:fold-level-ladder-how-it-fits}\begin{definition}[{Edge share as an uncapped Markov power of completed cells}]
+  \label{def:edge-share-markov-power-uncapped}
+  \blockannot[drafted]{def:edge-share-markov-power-uncapped}{QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped}{meqou-empirics/observations/edge-share-markov-power-uncapped.md}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 In the production complex with $n_e$ edges and $n_t$ triangles, every bond carries the share
 $s \;=\allowbreak{}\; z^{\,n_t/n_e},\qquad z =\allowbreak{} \frac{q^3}{q^2+1},$
 of its pair weight: the Markov weight raised to the number of completed cells per edge, with no cap. The capped form $z^{\min(1,\,n_t/n_e)}$ is the sibling hypothesis; it equals this one whenever $n_t \le n_e$.
 
 The exponent is a count, not a derived value (the Markov step per cell reduces to a cell count but does not fix it), and the rule was motivated by a trend in the best uniform share seen before the rule was written. On the 2542-nuclide AME2020 \cite{ame2020} table with the ball Coulomb ($c = q_0^2$) the uncapped rule lowers the mean error of the binding on that Coulomb from $6.52\%$ to $4.00\%$; the capped rule raises it to $7.89\%$.
-\end{conjecture}
+\end{definition}
 
-\begin{conjecture}[{A closed edge carries the turnback}]
-  \label{conj:closed-edge-carries-turnback}
-  \blockannot[drafted]{conj:closed-edge-carries-turnback}{QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback}{meqou-empirics/observations/closed-edge-carries-turnback.md}
+\begin{definition}[{A closed edge carries the turnback}]
+  \label{def:closed-edge-carries-turnback}
+  \blockannot[drafted]{def:closed-edge-carries-turnback}{QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback}{meqou-empirics/observations/closed-edge-carries-turnback.md}
   \uses{meqou-standard-model:def:one-cell-edge-share-rule}
-Let $\sigma$ be a Hecke generator, $E = q - \sigma$ the turnback, and $\mathrm{tr}$ the Markov trace with $\mathrm{tr}(\sigma) =\allowbreak{} z =\allowbreak{} q^3/(q^2+\allowbreak{}1)$. An edge of the tetrahedral complex that lies in at most one completed tetrahedron carries $\sigma$, and an edge that lies in two or more carries $E$. Its share of the pair weight is the trace of the element it carries:
-$s \;=\allowbreak{}\; \begin{cases} \mathrm{tr}(\sigma) = z, & t_e \le 1,\\[2pt] \mathrm{tr}(E) = \dfrac{q}{q^2+1} = \dfrac{1}{[2]_q}, & t_e \ge 2.\end{cases}$
+\emph{This definition records a choice of the model, not a derived statement.}
+\end{definition}
 
-The trace values are proved: $E^2 = [2]_q\,E$, $\mathrm{tr}(E) = 1/[2]_q$, and $\mathrm{tr}(\sigma) +\allowbreak{} \mathrm{tr}(E) =\allowbreak{} q$. Both shares equal $\tfrac12$ at $q = 1$, so the classical limit is the constant bulk value $\tfrac12$. The bulk value $1/[2]_q$ is invariant under $q \mapsto q^{-1}$, while $z$ is not, which is the mirror condition of the closed-link share. What is not derived is the assignment itself: that a closed edge carries $E$ and an open edge $\sigma$. The trace of the normalised idempotent $E/[2]_q$ is $1/[2]_q^2$, which is $\tfrac14$ at $q = 1$, the port-conservation share; the bulk value exceeds it by the loop value $[2]_q$, and that this loop factor uses no ports is also not derived.
-\end{conjecture}
+\begin{definition}[{A bond's share is the trace of its channel projector}]
+  \label{def:bond-share-is-projector-trace}
+  \blockannot[drafted]{def:bond-share-is-projector-trace}{QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace}{meqou-empirics/observations/bond-share-is-projector-trace.md}
+  \uses{def:closed-edge-carries-turnback}
+\emph{This definition records a choice of the model, not a derived statement.}
 
-\begin{conjecture}[{A bond's share is the trace of its channel projector}]
-  \label{conj:bond-share-is-projector-trace}
-  \blockannot[drafted]{conj:bond-share-is-projector-trace}{QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace}{meqou-empirics/observations/bond-share-is-projector-trace.md}
-  \uses{conj:closed-edge-carries-turnback}
-The bond between two nucleons is the cup–cap $e = q - \sigma$, and $e = [2]_q\,P_0$, where $P_0$ is the idempotent onto the $j = 0$ channel of two strands. The conjecture is that a bond's share of the pair weight is the Markov trace of this projector, that is, the probability that the bonded pair sits in the bond channel:
+The bond between two nucleons is the cup–cap $e = q - \sigma$, and $e = [2]_q\,P_0$, where $P_0$ is the idempotent onto the $j = 0$ channel of two strands. The rule adopted is that a bond's share of the pair weight is the Markov trace of this projector, that is, the probability that the bonded pair sits in the bond channel:
 $s \;=\allowbreak{}\; \mathrm{tr}(P_0) \;=\allowbreak{}\; \frac{1}{[2]_q^{\,2}} \;=\allowbreak{}\; \frac{q^2}{(q^2+1)^2}.$
 
 Why a projector and not $e$ itself: only the trace of an idempotent is a probability. The element $e$ satisfies $e^2 = [2]_q\, e$, so $\mathrm{tr}(e) = 1/[2]_q$ is $[2]_q$ times a probability. With $P_0$ the two channel shares add up to the whole bond, and the share respects port conservation at every $q$ (\hyperref[prop:projector-share-port-bound]{the port bound}). The value tends to $\tfrac14$ at $q = 1$, the saturated port share, and is the same on every edge, open or closed. What is not derived is the reading itself, that a share is a channel probability. Under it, edges carry about half of the production edge term, so the rest of the strong binding has to come from cell terms.
-\end{conjecture}
+\end{definition}
 
 \begin{proposition}[{The projector share is a partition of unity within the port bound}]
   \label{prop:projector-share-port-bound}
   \blockannot[drafted]{prop:projector-share-port-bound}{QOU.Nuclear.ProjectorBondShare.projector_share_port_bound_package}{meqou-empirics/observations/projector-share-port-bound.md}
-  \uses{conj:bond-share-is-projector-trace}
+  \uses{def:bond-share-is-projector-trace}
 Work over an ordered commutative ring. Let $s$ and $t$ satisfy $(q^2+1)^2\, s = q^2$ and $(q^2+1)^2\, t = q^4 + q^2 + 1$; these are the traces $1/[2]_q^2$ and $[3]_q/[2]_q^2$ of the two channel projectors on two strands. Let $u$ satisfy $(q^2+1)\,u = q$, the trace $1/[2]_q$ of the cup–cap. Then:
 
 \begin{enumerate}
@@ -3914,20 +3915,22 @@ All three parts come from one fact: the denominator $(q^2+1)^2$ is a sum of a sq
 (3) From the definition of $u$, $(q^2+1)(4u - 1) = 4q - (q^2+1)$, which is positive by hypothesis. Since $q^2 + 1 > 0$, the factor $4u - 1$ is positive. So the unnormalised cup–cap share exceeds the port bound wherever $q^2 + 1 < 4q$, which includes every $q$ near $1$: the loop value $[2]_q$ in $e = [2]_q P_0$ is what breaks the bound.
 \end{proof}
 
-\begin{conjecture}[{A bond's energy counts both of its ends}]
-  \label{conj:bond-energy-counts-both-ends}
-  \blockannot[drafted]{conj:bond-energy-counts-both-ends}{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{meqou-empirics/observations/bond-energy-counts-both-ends.md}
-  \uses{conj:bond-share-is-projector-trace}
-A bond joins two nucleons, and each nucleon has its own budget of ports. The conjecture is that a bond's share of the pair weight is the sum of the occupancies at its two ends, $u = s_a + s_b$, rather than one occupancy for the bond as a whole. With the projector occupancy $s = \mathrm{tr}(P_0) = 1/[2]_q^2$ at each end (\hyperref[conj:bond-share-is-projector-trace]{the projector share}), every bond carries
+\begin{definition}[{A bond's energy counts both of its ends}]
+  \label{def:bond-energy-counts-both-ends}
+  \blockannot[drafted]{def:bond-energy-counts-both-ends}{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{meqou-empirics/observations/bond-energy-counts-both-ends.md}
+  \uses{def:bond-share-is-projector-trace}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+A bond joins two nucleons, and each nucleon has its own budget of ports. The rule adopted is that a bond's share of the pair weight is the sum of the occupancies at its two ends, $u = s_a + s_b$, rather than one occupancy for the bond as a whole. With the projector occupancy $s = \mathrm{tr}(P_0) = 1/[2]_q^2$ at each end (\hyperref[def:bond-share-is-projector-trace]{the projector share}), every bond carries
 $u \;=\allowbreak{}\; \frac{2}{[2]_q^{\,2}} \;=\allowbreak{}\; \frac{2q^2}{(q^2+1)^2}.$
 
-Two counts that looked inconsistent then agree. The placement premises give each nucleon a budget of $3$ at the bulk degree $12$, counted per end, while a bond share of $\tfrac12$ needs a budget of $6$, counted per bond. Under this conjecture the per-bond count is twice the per-end count, so both describe the same saturated nucleus. The share is at most $\tfrac12$ for every $q$ and equals $\tfrac12$ only at $q = 1$ (\hyperref[prop:two-ended-share-half]{the two-ended bound}), so the production value $\tfrac12$ is its classical limit. What is not derived is the counting rule itself.
-\end{conjecture}
+Two counts that looked inconsistent then agree. The placement premises give each nucleon a budget of $3$ at the bulk degree $12$, counted per end, while a bond share of $\tfrac12$ needs a budget of $6$, counted per bond. Under this rule the per-bond count is twice the per-end count, so both describe the same saturated nucleus. The share is at most $\tfrac12$ for every $q$ and equals $\tfrac12$ only at $q = 1$ (\hyperref[prop:two-ended-share-half]{the two-ended bound}), so the production value $\tfrac12$ is its classical limit. What is not derived is the counting rule itself.
+\end{definition}
 
 \begin{proposition}[{The two-ended projector share is at most one half}]
   \label{prop:two-ended-share-half}
   \blockannot[drafted]{prop:two-ended-share-half}{QOU.Nuclear.TwoEndedProjectorShare.two_ended_share_le_half}{meqou-empirics/observations/two-ended-share-half.md}
-  \uses{conj:bond-energy-counts-both-ends, prop:projector-share-port-bound}
+  \uses{def:bond-energy-counts-both-ends, prop:projector-share-port-bound}
 Work over an ordered commutative ring, and let a bond's share be the sum of the occupancies at its two ends, $u = 2s$ when both ends have occupancy $s$. Then:
 
 \begin{enumerate}
@@ -3952,7 +3955,7 @@ Counting both ends doubles every share, so it doubles every budget, and the boun
 \begin{proposition}[{The quartet weight is not a reallocation of ports}]
   \label{prop:quartet-weight-not-port-share}
   \blockannot[stubbed]{prop:quartet-weight-not-port-share}{QOU.Nuclear.QuartetK4Share.quartet_reallocation_lt_w4}{meqou-empirics/observations/quartet-weight-not-port-share.md}
-  \uses{conj:bond-energy-counts-both-ends}
+  \uses{def:bond-energy-counts-both-ends}
 Work over an ordered commutative ring. Let each nucleon's end occupancies be nonnegative and sum to at most $3$, and count a bond's energy at both of its ends. Let $b > 0$ be the unlike pair weight and $w\,b$ the like one, and let a complete quartet's increment $w_4$ be the K₄ share on its six bonds, $2\,w_4 = (4 + 2w)\,b$. Then:
 
 \begin{enumerate}
@@ -3995,8 +3998,8 @@ The model chooses this term. It has to be a cell term and not a larger bond shar
 \begin{conjecture}[{A complete quartet closes its bonds' cup–caps into loops}]
   \label{conj:quartet-bonds-close-loop}
   \blockannot[drafted]{conj:quartet-bonds-close-loop}{QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop}{meqou-empirics/observations/quartet-bonds-close-loop.md}
-  \uses{conj:bond-energy-counts-both-ends, conj:bond-share-is-projector-trace, meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure}
-A bond is the cup–cap $e = q - \sigma = [2]_q P_0$. In the bulk each end of a bond sees the projector $P_0$, with occupancy $\mathrm{tr}\,P_0 = 1/[2]_q^2$, and the bond counts both ends (\hyperref[conj:bond-energy-counts-both-ends]{two ends}), so its share is $u_b = 2/[2]_q^2$.
+  \uses{def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace, meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure}
+A bond is the cup–cap $e = q - \sigma = [2]_q P_0$. In the bulk each end of a bond sees the projector $P_0$, with occupancy $\mathrm{tr}\,P_0 = 1/[2]_q^2$, and the bond counts both ends (\hyperref[def:bond-energy-counts-both-ends]{two ends}), so its share is $u_b = 2/[2]_q^2$.
 
 The conjecture is that inside a complete spin–isospin quartet, where all four strands are present, the cup–caps of the six bonds close into loops. An end then sees the whole cup–cap $e$, with occupancy $\mathrm{tr}\,e = 1/[2]_q$, and the quartet bond share is
 $u_Q \;=\allowbreak{}\; \frac{2}{[2]_q} \;=\allowbreak{}\; [2]_q\, u_b,$
@@ -4405,7 +4408,7 @@ The second group of conditional hypotheses moves from nuclear geometry to the el
 
 Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[conj:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
 
-The remaining statements concern the nine-strand core of neutron decay. \hyperref[def:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[def:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[conj:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
+The remaining statements concern the nine-strand core of neutron decay. \hyperref[def:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[def:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[def:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
 
 \begin{conjecture}[{Two-loop Bloch–Schwinger fixed point for the fine-structure constant}]
   \label{conj:alpha-em-two-loop-bloch-schwinger}
@@ -4460,6 +4463,8 @@ $\frac{5}{\vert V_{ud}\vert ^2} =\allowbreak{} 48\,g_A^{(0)} -\allowbreak{} 55,$
 so $g_A^{(0)} \ge \tfrac54$ whenever $0 < \vert V_{ud}\vert ^2 \le 1$.
 
 \textbf{Why it is a choice.} The $(2,1)$ reflection-block depletion and the assignment of the Cayley collision channels to $V_{ud}$ and $V_{us}$ are choices of which model quantities are read as the axial coupling and the Cabibbo weights. Nothing in the axioms selects them. The accuracy rows that rest on this definition are Selected.
+
+\textbf{The factor conflicts with the one-strand derivation of $\tfrac53$.} The $\tfrac53$ has a derivation at every $q$. Assume that the spin and flavour part of the nucleon is invariant under the mirror braid action, and that the axial and isospin currents are covariant operators on one strand at a time. Then the axial coupling per unit of isospin charge is $([3]_q^2 + 1)/([3]_q([3]_q - 1))$, which is $\tfrac53$ at $q^2 = 1$. Those premises fix $g_A$ completely, so under them the closure-trace factor $\hat\tau(f_2) = [3]_q/[2]_q^2$ would have to be $1$. A factor other than $1$ needs one of the premises of that derivation to fail: that spin braids at the same $q$ as the currents, that the nucleon has total spin $\tfrac12$ with no orbital motion, or that the binding of the quarks adds no current of its own. This definition does not say which premise fails, and the size of the factor is not derived from any of them. So the factor and the derivation cannot both hold as stated.
 \end{definition}
 
 \begin{proposition}[{The axial and Cabibbo values imply the skein excess, two-generation unitarity and a $q$-free sum rule}]
@@ -4667,13 +4672,15 @@ Here $P$ and $N$ stand for the projections to the $pp$ and $nn$ states of a pair
 With $B = F - E_C$, this is the claimed formula exactly when the two strong bindings are equal. The networks of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$ differ only in the conductance of the bond between like nucleons. These conductances agree by the first step, so the two networks are the same and $F$ has the same value on both.
 \end{proof}
 
-\phantomsection\label{rem:tritium-charge-symmetry-reading}\begin{conjecture}[{C9-Λe: the electron anchors the release temperature}]
-  \label{conj:nine-strand-electron-anchor}
-  \blockannot[drafted]{conj:nine-strand-electron-anchor}{QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor}{meqou-empirics/observations/nine-strand-electron-anchor.md}
+\phantomsection\label{rem:tritium-charge-symmetry-reading}\begin{definition}[{C9-Λe: the electron anchors the release temperature}]
+  \label{def:nine-strand-electron-anchor}
+  \blockannot[drafted]{def:nine-strand-electron-anchor}{QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor}{meqou-empirics/observations/nine-strand-electron-anchor.md}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 At the temperature $\Lambda$ of the nine-strand core transition, the $\mathrm{Cal}_e$ unit $m_e$ is the KMS free energy of the electron's weight $Z_e$: $m_e = -\Lambda\, L(Z_e)$.
 
-A scale can only be fixed by such an anchor: with any anchor, $\Lambda$ drops out of $Q_\beta/m_e$. Under C9-F, C9-H and C9-Λe, $Q_\beta\, L(Z_e) = -2\, m_e\, L(q)$. Which state anchors the temperature is the hypothesis.
-\end{conjecture}
+A scale can only be fixed by such an anchor: with any anchor, $\Lambda$ drops out of $Q_\beta/m_e$. Under C9-F, C9-H and C9-Λe, $Q_\beta\, L(Z_e) = -2\, m_e\, L(q)$. Which state anchors the temperature is the choice made here.
+\end{definition}
 
 \section{Conditional hypotheses: port budgets, weak $\beta$-functionals, and lepton relations}
 \label{sec:conditional-hypotheses-ports-beta-leptons}
@@ -4683,7 +4690,7 @@ This section uses \emph{Braids and Knots}, \emph{Particles}, \emph{Knots, Partic
 
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 
-\textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[conj:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
+\textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[def:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
 
 \textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
 
@@ -4713,13 +4720,15 @@ Each nucleon has three conjugate strand-pair ports and hands out at most three b
 The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is \hyperref[prop:min-rule-largest-local-budget]{the largest symmetric rule with weights at most one} that depends only on the two degrees and keeps every nucleon within its budget in every network. What is not derived is that bonds follow the largest such rule. Production instead uses the geometric mean, which keeps only the total bound $3A/2$ and lets a surface-adjacent nucleon hand out up to $3.98$ (A = 12). The binding row on this rule, a Conditional row, is more faithful to the colour-port count and has a mean error of about 44 \% against production's 31 \% on the same Coulomb term.
 \end{conjecture}
 
-\begin{conjecture}[{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}]
-  \label{conj:bond-share-is-contact-count}
-  \blockannot[drafted]{conj:bond-share-is-contact-count}{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{meqou-empirics/observations/bond-share-is-contact-count.md}
+\begin{definition}[{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}]
+  \label{def:bond-share-is-contact-count}
+  \blockannot[drafted]{def:bond-share-is-contact-count}{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{meqou-empirics/observations/bond-share-is-contact-count.md}
   \uses{meqou-standard-model:conj:three-strand-port-cap, meqou-standard-model:prop:bond-share-closed-strands}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 Every nuclear bond carries one share $s$, the same as in the bulk, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
 
-Under the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this conjecture a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
+Under the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this rule a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
 
 \textbf{What the trace decides.} Read as the factor a bond puts on the Markov trace of all the bonds together, degree independence is a theorem on every forest of bonds and false on a bond that closes a cycle (\href{../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md}{tree and cycle bonds}). Read one bond at a time, on a group of strands closed to the vacuum, it holds for every bond in groups of one size: the share depends only on the number of strands in the group, and not on $q$ or on the other bonds of the two nucleons. It is $\tfrac12$ exactly when the group has four strands.
 
@@ -4728,7 +4737,7 @@ Under the \href{../../meqou-standard-model/nuclear-interactions/three-strand-por
 A bond that lies in no tetrahedron is not covered: two strands alone give the share $1$. That the row gives it $\tfrac12$ as well is a second choice.
 
 \textbf{Port budgets.} In the FCC bulk a nucleon has twelve contacts, so the share $\tfrac12$ hands out six bonds' worth. Premises (P1) and (P2) of the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} force three instead: a saturated placement with equal shares has $12\,s = 3$, so $s = \tfrac14$, and no such placement realises $s = \tfrac12$. The row's edges (six) and its capped cells (three) therefore hand out different totals.
-\end{conjecture}
+\end{definition}
 
 \begin{conjecture}[{The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared}]
   \label{conj:hbar-derivative-reading}
@@ -5956,12 +5965,12 @@ ${}^{210}\mathrm{Bi} \to\allowbreak{} {}^{210}\mathrm{Po}$ & $1.1611549$ & $\app
   \caption{Weak-decay Fermi constants expressed in $q$-deformed Skein and $\mathrm{SU}_q(2)$ quantities}
   \label{tbl:hadron-half-life-verification-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.235\linewidth}l>{\raggedright\arraybackslash}p{0.505\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}l>{\raggedright\arraybackslash}p{0.399\linewidth}}
 \toprule
 Standard constant & $q$-decomposition & Source \\
 \midrule
 $m_e$ (electron mass) & $3m_e/3$ & Calibration input $\mathrm{Cal}_e$, not derived from the electron word $\sigma_0\sigma_1\sigma_0 \in B_3$; $m_e/3$ is only the unit in which $N_v$ is defined \\
-$s$ (Skein parameter) & $\check{q} - \check{q}^{-1}$ ($\check{q}^2 = q$) & Skein amplitude \\
+$s^2$ (single-crossing coupling) & $[2]_q - 2 = q - 2 + q^{-1}$ & Single-crossing decay coupling; the Skein coefficient is $q - q^{-1}$, the coefficient of $L_0$ in the Hecke relation $[L_+] - [L_-] = (q - q^{-1})[L_0]$ \\
 $[2]_q$ (vertex factor) & $q + q^{-1}$ & Categorical dim of $\mathrm{SU}_q(2)$ fund. rep. \\
 $v$ (weak scale) & $N_v \cdot m_e/3$ & Topological invariant $N_v := 3v/m_e$, open (\hyperref[conj:n-v-leading-order-derivation]{leading-order derivation}) \\
 $G_F$ (Fermi constant) & $1/(\sqrt{2}v^2)$ & Derived from weak scale \\
@@ -6754,7 +6763,7 @@ Classical color theory & QOU color space \\
 Three primaries $(r, g, b)$ & Three color tubes $(c_r, c_g, c_b) =\allowbreak{} (w_2 -\allowbreak{} z, w_3 -\allowbreak{} z, w_4 -\allowbreak{} z)$ \\
 Spectral colors (pure wavelengths) & Pure knot types in $\mathrm{Sk}_q$ \\
 Chromaticity diagram (2-simplex) & $q$-chromaticity triangle \\
-Negative coefficients needed & $-q^{-1}[L_-]$ in Skein relation \\
+Negative coefficients needed & $-(q - q^{-1})[L_0]$ in $[L_-] = [L_+] - (q - q^{-1})[L_0]$ \\
 No three primaries span all colors & No single color tube spans all Skein elements positively \\
 White = equal mix of all three & Color-neutral = $S_3$-invariant = hadron \\
 Visible gamut (convex hull) & Physical gamut (positive $\tau$-evaluation) \\
@@ -7977,7 +7986,7 @@ The Jiangmen Underground Neutrino Observatory (JUNO) \cite{an-juno2016} measures
 
 Across the infinite integer ladder $r_k(u) = 4u\,((4+u)/4)^k$ with $u = h_0^2$, the exponent $k = -1$ is the only integer that gives a strictly monotone, uniformly bounded linear mass ratio $m_2/m_3 = r_k$ on $q \in (1, \infty)$. Requiring this is a selection rule, adopted after the candidates $k \in \{-1, 0, 1\}$ had been compared with data, and it is not derived. With $m_1 = 0$, which is an assumption, it gives
 $r_{\mathrm{inv}}(q_0) \equiv\allowbreak{} \frac{m_2}{m_3} =\allowbreak{} \frac{16 h_0^2}{[2]_{q_0}^2} =\allowbreak{} 16\tanh^2(\ln q_0) =\allowbreak{} 0.172935, \qquad \frac{\Delta m_{21}^2}{\Delta m_{31}^2} =\allowbreak{} r_{\mathrm{inv}}^2 =\allowbreak{} 0.0299066.$
-The splitting ratio is $+0.13\sigma$ from the NuFIT 6.0 average \cite{esteban-nufit2024} and $+1.08\sigma$ from the JUNO value $0.02945$ \cite{juno2026}, which is formed here from the two published splittings with their correlation ignored. The candidates $k = 0$ and $k = 1$ are at $+2.61\sigma$ and $+4.19\sigma$. The absolute scale comes from the dimension-five seesaw, with the running of the Weinberg operator from the heavy mass down to $M_Z$ included. That scale is already excluded: it gives $m_3 = 43.56\;\mathrm{meV}$, and the measured $\Delta m_{31}^2$ requires about $50\;\mathrm{meV}$ \cite{esteban-nufit2024}. The ratio and the mixing angles do not use it, and the ordering is an assumption. With the Bring-surface $A_4$ PMNS weights $(\vert U_{e1}\vert ^2, \vert U_{e2}\vert ^2, \vert U_{e3}\vert ^2) =\allowbreak{} (0.68506, 0.29236, 0.022575)$, the model gives:
+The splitting ratio is $+0.13\sigma$ from the NuFIT 6.0 average \cite{esteban-nufit2024} and $+1.08\sigma$ from the JUNO value $0.02945$ \cite{juno2026}, which is formed here from the two published splittings with their correlation ignored. The candidates $k = 0$ and $k = 1$ are at $+2.61\sigma$ and $+4.19\sigma$. The absolute scale comes from the dimension-five seesaw, with the running of the Weinberg operator from the heavy mass down to $M_Z$ included. That scale is already excluded: it gives $m_3 = 43.56\;\mathrm{meV}$, and the measured $\Delta m_{31}^2$ requires about $50\;\mathrm{meV}$ \cite{esteban-nufit2024}. The paper carries two versions of this scale, which differ in the heavy mass and in how the Yukawa coupling is evaluated, and both are excluded: the second, used in the accuracy table, gives $m_3 = 0.04061\;\mathrm{eV}$ with running. Without running the two versions give $55.81\;\mathrm{meV}$ and $0.05053\;\mathrm{eV}$, but the running is part of the seesaw and cannot be left out. The ratio and the mixing angles do not use it, and the ordering is an assumption. With the Bring-surface $A_4$ PMNS weights $(\vert U_{e1}\vert ^2, \vert U_{e2}\vert ^2, \vert U_{e3}\vert ^2) =\allowbreak{} (0.68506, 0.29236, 0.022575)$, the model gives:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}}
@@ -8733,16 +8742,24 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (19 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (25 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries A}\par\nopagebreak
+\hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
+\hangindent=1em\hyperref[def:bond-share-is-projector-trace]{A bond's share is the trace of its channel projector}\dotfill\ref{def:bond-share-is-projector-trace}, p.\,\pageref{def:bond-share-is-projector-trace}\,\folioleanhref{QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace}{$\forall$}\par
+\hangindent=1em\hyperref[def:closed-edge-carries-turnback]{A closed edge carries the turnback}\dotfill\ref{def:closed-edge-carries-turnback}, p.\,\pageref{def:closed-edge-carries-turnback}\,\folioleanhref{QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback}{$\forall$}\par
+\hangindent=1em\hyperref[def:bond-share-is-contact-count]{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}\dotfill\ref{def:bond-share-is-contact-count}, p.\,\pageref{def:bond-share-is-contact-count}\,\folioleanhref{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{$\forall$}\par
 \par\medskip{\bfseries B}\par\nopagebreak
 \hangindent=1em\hyperref[def:n-v-tower-depth-ninety]{Brane-tower depth from $m_e$ to $v$: the selected value $90$}\dotfill\ref{def:n-v-tower-depth-ninety}, p.\,\pageref{def:n-v-tower-depth-ninety}\,\folioleanhref{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{$\forall$}\par
 \par\medskip{\bfseries C}\par\nopagebreak
 \hangindent=1em\hyperref[def:weyl-balanced-finite-qdilog-scale]{C9-Λ (Weyl-balanced): the nine-strand release scale (a choice of the model)}\dotfill\ref{def:weyl-balanced-finite-qdilog-scale}, p.\,\pageref{def:weyl-balanced-finite-qdilog-scale}\,\folioleanhref{QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale}{$\forall$}\par
+\hangindent=1em\hyperref[def:nine-strand-electron-anchor]{C9-Λe: the electron anchors the release temperature}\dotfill\ref{def:nine-strand-electron-anchor}, p.\,\pageref{def:nine-strand-electron-anchor}\,\folioleanhref{QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor}{$\forall$}\par
 \hangindent=1em\hyperref[def:nine-strand-saddle-factorises]{C9-F: the nine-strand release with pinned saddle weights (a choice of the model)}\dotfill\ref{def:nine-strand-saddle-factorises}, p.\,\pageref{def:nine-strand-saddle-factorises}\,\folioleanhref{QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises}{$\forall$}\par
 \hangindent=1em\hyperref[def:cs-gram-determinant-ratio]{Chern--Simons Gram-determinant ratio $\kappa$}\dotfill\ref{def:cs-gram-determinant-ratio}, p.\,\pageref{def:cs-gram-determinant-ratio}\,\folioleanhref{QOU.Archimedean.csGramDetRatio}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-h]{Coulomb radius law H: one density, read by its second moment}\dotfill\ref{def:coulomb-radius-law-h}, p.\,\pageref{def:coulomb-radius-law-h}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-l2]{Coulomb radius law L2: a linear skin}\dotfill\ref{def:coulomb-radius-law-l2}, p.\,\pageref{def:coulomb-radius-law-l2}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2}{$\forall$}\par
+\par\medskip{\bfseries E}\par\nopagebreak
+\hangindent=1em\hyperref[def:edge-share-markov-power-uncapped]{Edge share as an uncapped Markov power of completed cells}\dotfill\ref{def:edge-share-markov-power-uncapped}, p.\,\pageref{def:edge-share-markov-power-uncapped}\,\folioleanhref{QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:em-coupling-form-b-additive]{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}\dotfill\ref{def:em-coupling-form-b-additive}, p.\,\pageref{def:em-coupling-form-b-additive}\,\folioleanhref{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:alpha-preformation-unity]{Formation probability of an α cluster, taken to be one}\dotfill\ref{def:alpha-preformation-unity}, p.\,\pageref{def:alpha-preformation-unity}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity}{$\forall$}\par

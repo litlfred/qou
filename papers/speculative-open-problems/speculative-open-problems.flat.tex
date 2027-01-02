@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1787,7 +1787,7 @@ and inserting the three cases (trivial $\chi$; non-trivial $\chi$ of matching pa
 \phantomsection\label{rem:cyclotomic-l-value-decomposition-details}\begin{conjecture}[{3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories}]
   \label{conj:mirror-3d-3d-correspondence}
   \blockannot[spec]{conj:mirror-3d-3d-correspondence}{QOU.BraidsAndKnots.Mirror3d3dCorrespondence}{speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md}
-  \uses{meqou-standard-model:conj:borromean-bloch-group-element, meqou-standard-model:conj:kashaev-volume-conjecture}
+  \uses{meqou-standard-model:rem:borromean-bloch-group-element-significance, meqou-standard-model:conj:kashaev-volume-conjecture}
 The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. Applied to the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$, the 3d–3d theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ yields a partition function whose $h^4$ coefficient matches the framework's Markov-trace coefficient $h^4 = -3/4$.
 
 \textbf{Significance}
@@ -1868,8 +1868,8 @@ formalisation it would require has not been developed.
 \textbf{Cross-references}
 
 \begin{itemize}
-  \item Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$
-— K-theoretic regulator parallel
+  \item The Borromean complement as a Bloch-group class (cited facts)
+— the extended Bloch class and $\mathrm{Vol}(\mathcal{B}_3) = 8G$
   \item Kashaev–Murakami–Murakami volume conjecture
 — Volume Conjecture is the leading-order 3d–3d statement
   \item Dimofte–Gaiotto–Gukov \cite{dimofte-gaiotto-gukov2014}; Terashima–Yamazaki \cite{terashima-yamazaki2011}
@@ -1879,7 +1879,7 @@ formalisation it would require has not been developed.
 \begin{conjecture}[{Modular $S$-transform $q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)$ for Hecke parameter analytic continuation}]
   \label{conj:modular-s-transform-q-q-tilde}
   \blockannot[spec]{conj:modular-s-transform-q-q-tilde}{QOU.BraidsAndKnots.ModularSTransformQQTilde}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md}
-  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:hecke-normal-form, meqou-standard-model:rem:vol-as-motivic-period, meqou-geometry-and-mass:prop:descartes-elliptic-curve, meqou-standard-model:conj:borromean-bloch-group-element, meqou-standard-model:conj:kashaev-volume-conjecture}
+  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:hecke-normal-form, meqou-standard-model:rem:vol-as-motivic-period, meqou-geometry-and-mass:prop:descartes-elliptic-curve, meqou-standard-model:rem:borromean-bloch-group-element-significance, meqou-standard-model:conj:kashaev-volume-conjecture}
 The framework's $H_n(q)$ Hecke algebra carries a small-$q$
 $\leftrightarrow$ root-of-unity duality, and the conjecture below
 supplies its modular mechanism.
@@ -2019,7 +2019,7 @@ volume-conjecture asymptotic on $\tilde q_0$.
   \item The complex-$q$ lift: The pre-Archimedean aether is polymorphic in its base ring +
 Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra
   \item Volume Conjecture: Kashaev–Murakami–Murakami volume conjecture
-  \item The Bloch-group route: Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$
+  \item The Bloch-group class of the Borromean complement: The Borromean complement as a Bloch-group class (cited facts)
 \end{itemize}
 
 \textbf{Archimedean specialisation.} Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.
@@ -2071,6 +2071,38 @@ genuine contribution would be a computation inside the framework that
 matches a known quantity of quantum geometric Langlands, for example
 an Aganagic--Frenkel--Okounkov or Dimofte--Gaiotto--Gukov partition
 function. No such computation is recorded here.
+ \clearpage
+\chapter{Interactions on the Exceptional Divisor}
+\label{chap:exceptional-divisor-framing}
+
+\chapterannot{speculative-open-problems/exceptional-divisor-framing}{chap:exceptional-divisor-framing}
+\section{Vertex operators and the exceptional divisor}
+\label{sec:exceptional-divisor-framing}
+\sectionannot{sec:exceptional-divisor-framing}
+\phantomsection\label{sec:exceptional-divisor-framing-intro}
+This section uses the chapters \emph{Braids and Knots} and \emph{Quantum Observable Universes} of the monograph \cite{leitner2026}.
+
+In the monograph, every module map between strands is a linear combination of tangles. It does not say where a crossing takes place. The conjecture below places it on the exceptional divisor of a brane point. A small model then shows how much of this can be written down now, and what is missing.
+
+\begin{conjecture}[{Vertex operators factor through the exceptional divisor}]
+  \label{conj:vertex-is-exceptional-divisor}
+  \blockannot[drafted]{conj:vertex-is-exceptional-divisor}{QOU.vertex_is_exceptional_divisor}{speculative-open-problems/exceptional-divisor-framing/vertex-is-exceptional-divisor.md}
+  \uses{meqou-foundations:def:reeb-bundle, meqou-foundations:prop:braid-action-tensor}
+Let $\mathcal{S}$ be the state bundle of a QOU, and let
+\[
+  \mathcal{S}_p = \pi^{-1}(p) \cong \mathbb{P}^1(\mathbb{C})
+\]
+be the exceptional divisor at a brane point $p$, with $\mathcal{R}_p$ the Reeb bundle over $\mathcal{S}_p$.
+
+\begin{enumerate}
+  \item \textbf{Localisation.} Every Hecke generator $\sigma_i \in H_n(R, q)$ acting on $V^{\otimes n}$ factors through the fibre functor restricted to $\mathcal{S}_p$. The vertex operator $\sigma_i \colon V^{\otimes n} \to\allowbreak{} V^{\otimes n}$ is supported entirely on $\mathcal{S}_p$ and acts as the identity on the base algebra $A_0$.
+  \item \textbf{Confinement.} Every Skein resolution is evaluated within the Reeb bundle $\mathcal{R}_p$. The braid word $\beta \in B_n$ evaluates as a Markov trace over $\mathcal{R}_p$, projecting to $A_0$ via the blow-down map.
+\end{enumerate}
+
+\textbf{Why this is open.} The term "supported on $\mathcal{S}_p$" has no precise definition yet. The intended argument uses the braiding $\sigma_i = \tau_i \circ R_{i,i+1}$ (R-matrix braiding). Suppose that, under the fibre functor, $V$ is a module over $\mathcal{O}(G_q)$, read as the structure sheaf of $\mathcal{S}_p$. Then the $R$-matrix acts fibrewise and $\sigma_i$ never meets $A_0$, which is item 1. The Skein relation is the image of the Hecke relation under the Markov trace. If that trace is computed over $\mathcal{R}_p$, every Skein resolution stays in $\mathcal{R}_p$, which is item 2. Neither assumption is established.
+\end{conjecture}
+
+\phantomsection\label{rem:vertex-localisation-model-scope}%
  \clearpage
 \chapter{Yang--Mills Mass Gap Framing (Rung 3a)}
 \label{chap:yang-mills-framing}
@@ -2191,6 +2223,90 @@ This section uses the chapter \emph{Non-Archimedean Extensions, Divided-Power Se
 Separating QOU's proved $n \ge 2$ local quantum-pressure gap $2\Delta_{q(x)} =\allowbreak{} q(x)\,h_{q(x)}\,P(q(x)) >\allowbreak{} 0$ from the Clay Yang--Mills Millennium Problem isolates four concrete mathematical walls: signed-$n$-strand Hecke tower transport, physical $q(x) > 1$ aether patches versus flat-$\mathbb{R}^4$ continuum reconstruction (and $16$-fold naive Weyl fermion doubling), Bichon coamenability versus universal compact simple gauge groups $G$, and vanishing of the unrenormalised gap ratio $\Delta_{q(x)}/\hbar_{q(x)}^2 \to 0$ along conformal horizons $q(x) \to 1^+$. This section records the proved obstruction theorems behind each wall together with the shared $\mathbb{G}_m$-torsion coupling to Rung 3b ($q$-Navier--Stokes).
 
 \phantomsection\label{rem:ym-coamenability-and-continuum-walls}\phantomsection\label{rem:ym-ns-gm-torsion-coupling}\phantomsection\label{rem:yang-mills-surreal-bound}\phantomsection\label{rem:ym-open-bridge-problems}%
+ \clearpage
+\chapter{Solitons on the Cone over Bring's Surface}
+\label{chap:solitons-framing}
+
+\chapterannot{speculative-open-problems/solitons-framing}{chap:solitons-framing}
+\section{Where a self-dual field can live}
+\label{sec:solitons-framing}
+\sectionannot{sec:solitons-framing}
+\phantomsection\label{sec:solitons-framing-intro}
+This section uses the chapters \emph{Models of QOUs} and \emph{Bring's Surface} of the monograph \cite{leitner2026}.
+
+A field is self-dual when its curvature equals its own Hodge dual, and this needs four dimensions. The circle bundle $M$ over Bring's surface $S$ has three. The fourth can be the common scale $s = \log r$ of the coordinates, so that $M$ becomes the cone $C(S) \subset \mathbb{C}^5$ of vectors $r x$ with $x \in M$. This chapter asks which self-dual fields exist there. Fields that do not depend on $s$ carry no curvature. Fields that depend on $s$ do, and two are given explicitly. Whether either describes a particle is not claimed.
+
+Under a change of scale $g \mapsto u g$ the Hodge star on two-forms in dimension four does not change. So self-duality on the cone, with metric $dr^2 + r^2 g = e^{2s}(ds^2 + g)$, is the same condition as on the product $\mathbb{R} \times M$.
+
+\begin{proposition}[{A static self-dual field over a closed three-manifold is flat}]
+  \label{prop:no-static-field-on-closed-base}
+  \blockannot[drafted]{prop:no-static-field-on-closed-base}{Bogomolny.flat_of_bogomolny}{speculative-open-problems/solitons-framing/no-static-field-on-closed-base.md}
+Let $M$ be an oriented Riemannian three-manifold and take a connection on $\mathbb{R} \times M$ that does not depend on $s$. Write $\Phi$ for its component along $s$ and $D$, $F$ for the covariant derivative and curvature along $M$. The connection is self-dual or anti-self-dual exactly when it satisfies the Bogomolny equation $F = \mp {\star D\Phi}$.
+
+\textbf{Proposition.} \emph{Let $M$ be closed and let the gauge group be compact. If $F = \pm {\star D\Phi}$, then $F = 0$ and $D\Phi = 0$.}
+\end{proposition}
+
+\begin{proof}[{Proof that static self-dual fields are flat}]
+  \label{prf:no-static-field-on-closed-base}
+  \blockannot[drafted]{prf:no-static-field-on-closed-base}{}{speculative-open-problems/solitons-framing/no-static-field-on-closed-base-proof.md}
+  \uses{prop:no-static-field-on-closed-base}
+The energy of $\Phi$ is the integral of a total derivative, and on a closed manifold that is zero.
+
+The Bianchi identity says $DF = 0$. Since $F$ is $\star D\Phi$ up to sign, $D{\star D\Phi} = 0$. Stokes' theorem on the closed manifold $M$ moves one derivative:
+\[
+  \int_M \lvert D\Phi \rvert^2 = -\int_M \langle \Phi, D{\star D\Phi} \rangle = 0 .
+\]
+For a compact gauge group the pairing is definite, so $D\Phi = 0$, and then $F = \pm{\star D\Phi} = 0$.
+\end{proof}
+
+\begin{proposition}[{An abelian self-dual field on a circle bundle times a line}]
+  \label{prop:circle-bundle-field}
+  \blockannot[drafted]{prop:circle-bundle-field}{Bogomolny.circleBundle_dual_iff}{speculative-open-problems/solitons-framing/circle-bundle-field.md}
+\emph{Let $M \to S$ be a circle bundle over an oriented surface with area form $\omega$, and $\varTheta$ a connection form on it with $d\varTheta = \kappa\,\omega$ for a constant $\kappa$. Give $\mathbb{R} \times M$ the metric $ds^2 + \varTheta^2 + g_S$ and the orientation $ds \wedge \varTheta \wedge \omega$. Then the field $F = d(e^{\lambda s}\varTheta)$ is self-dual if and only if $\lambda = \kappa$, and anti-self-dual if and only if $\lambda = -\kappa$.}
+\end{proposition}
+
+\begin{proof}[{Proof for the abelian field on a circle bundle}]
+  \label{prf:circle-bundle-field}
+  \blockannot[drafted]{prf:circle-bundle-field}{}{speculative-open-problems/solitons-framing/circle-bundle-field-proof.md}
+  \uses{prop:circle-bundle-field}
+The field has one component along the fibre and one along the base, and the star exchanges the two planes. Differentiating,
+\[
+  F = e^{\lambda s}\,(\lambda\, ds \wedge \varTheta + \kappa\,\omega) .
+\]
+In the given metric and orientation $\star(ds \wedge \varTheta) = \omega$ and $\star\omega = ds \wedge \varTheta$, so $\star F =\allowbreak{} e^{\lambda s}(\kappa\, ds \wedge \varTheta +\allowbreak{} \lambda\,\omega)$. The two forms are linearly independent and $e^{\lambda s}$ is never zero. Comparing coefficients, $\star F = F$ means $\lambda = \kappa$ and $\star F = -F$ means $\lambda = -\kappa$.
+\end{proof}
+
+\phantomsection\label{rem:field-on-exceptional-divisor}\section{The cone seen from the pair coordinates}
+\label{sec:bring-cone-pair-coordinates}
+\sectionannot{sec:bring-cone-pair-coordinates}
+\begin{proposition}[{On the cone over Bring's surface the colour coordinates are the roots of a cubic}]
+  \label{prop:bring-cone-colour-roots}
+  \blockannot[compiled]{prop:bring-cone-colour-roots}{MathlibExt.PowerSumCone.cone_iff_prod}{speculative-open-problems/solitons-framing/bring-cone-colour-roots.md}
+  \uses{meqou-foundations:def:brings-surface}
+\emph{Let $R$ be a commutative ring in which $2$ and $3$ can be cancelled, and let $x_0, \dots, x_4 \in R$. Then}
+\[
+  \sum_j x_j = \sum_j x_j^2 = \sum_j x_j^3 = 0
+\]
+\emph{if and only if, as polynomials in $T$,}
+\[
+  T^3 + (x_0 + x_1)T^2 + (x_0^2 + x_0x_1 + x_1^2)T + (x_0 + x_1)(x_0^2 + x_1^2) = (T - x_2)(T - x_3)(T - x_4) .
+\]
+\end{proposition}
+
+\begin{proof}[{Proof that the colours are the roots of a cubic}]
+  \label{prf:bring-cone-colour-roots}
+  \blockannot[drafted]{prf:bring-cone-colour-roots}{}{speculative-open-problems/solitons-framing/bring-cone-colour-roots-proof.md}
+  \uses{prop:bring-cone-colour-roots}
+The three equations fix the first three power sums of the colours $x_2, x_3, x_4$ in terms of $x_0, x_1$, and power sums determine the coefficients of a cubic once $2$ and $3$ can be cancelled.
+
+Write $t$, $u$, $v$ for the sum, the sum of pairwise products, and the product of the colours. The first equation is $t = -(x_0 + x_1)$. Given it, the second says
+\[
+  2u = t^2 - (x_2^2 + x_3^2 + x_4^2) = (x_0 + x_1)^2 + x_0^2 + x_1^2 = 2(x_0^2 + x_0 x_1 + x_1^2),
+\]
+and cancelling $2$ gives $u$. For the third, use $x_2^3 +\allowbreak{} x_3^3 +\allowbreak{} x_4^3 =\allowbreak{} t^3 -\allowbreak{} 3tu +\allowbreak{} 3v$. Substituting $t$ and $u$ turns the equation into $3v = -3(x_0 + x_1)(x_0^2 + x_1^2)$, and cancelling $3$ gives $v$. These are the three coefficients of the cubic. In the other direction the same identities, read backwards, give the three equations, and nothing has to be cancelled.
+\end{proof}
+
+\phantomsection\label{rem:bring-cone-over-pair-plane}\phantomsection\label{rem:instanton-on-bring-cone}\phantomsection\label{rem:solitons-by-sector}%
  \clearpage
 \chapter{The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b \& Capstone)}
 \label{chap:cross-problem-unification}

@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 \end{center}
 
 \vspace{0.8em}
@@ -10471,7 +10471,7 @@ and on the green and blue sectors by the analogous equations with rate multiplie
 \begin{proposition}[{Six canonical knot operators as Reeb-flow trajectories ($S_3$ realisation)}]
   \label{prop:six-canonical-knot-operators}
   \blockannot[stubbed]{prop:six-canonical-knot-operators}{QOU.CategoricalReeb.six_canonical_knot_operators}{meqou-geometry-and-mass/brings-surface/six-canonical-knot-operators.md}
-  \uses{def:q-reeb-flow-on-color-coords, meqou-foundations:rem:rho-s3-holonomy-exposition, meqou-foundations:conj:vertex-is-exceptional-divisor}
+  \uses{def:q-reeb-flow-on-color-coords, meqou-foundations:rem:rho-s3-holonomy-exposition}
 \textbf{Conditional on \hyperref[def:q-reeb-flow-on-color-coords]{The $q$-Reeb flow in color-sector coordinates}.}
 \emph{Let $\mathcal{R}_p$ be the Reeb bundle over the exceptional divisor at brane point $p$. Read the $q$-Reeb flow so that the trajectory of a generator $\sigma_i$ exchanges the end-points of its two active colour tubes and leaves the spectator tube in place, and so that the trajectory of a braid word is the concatenation of the trajectories of its letters. For each of the six elements $w \in S_3$, the corresponding canonical braid word $\beta_w \in B_3$ (namely $\mathbf{1}$, $\sigma_1$, $\sigma_2$, $\sigma_1\sigma_2\sigma_1$, $\sigma_1\sigma_2$, $\sigma_2\sigma_1$) generates a trajectory across $\mathcal{R}_p$, unique for each starting point. Its boundary footprint is the image of $\beta_w$ under the permutation map $B_3 \to S_3$, which is $w$; the six footprints are pairwise distinct and exhaust $S_3$, so each $w$ is realised as a Galois permutation of the colour tubes.}
 
@@ -22753,19 +22753,19 @@ Sum of squared $q$-dimensions at $H_3$ & $u + 4 + u^{-1}$ \\
 
 \phantomsection\label{rem:hecke-algebra-type-scaffold}\phantomsection\label{rem:markov-trace-operator-construction}\phantomsection\label{rem:chi-v111-via-sign-substitution}\phantomsection\label{rem:chi-v21-hoefsmit-matrix-derivation}\phantomsection\label{rem:phi-d-syt-count-conjecture}\phantomsection\label{rem:categorical-chain-convergence-mechanisms}\begin{table}[htbp]
   \centering
-  \caption{Per-rung $c(K)$ brane-tower error ceilings for the $\mathfrak{Q}_\beta$ infinite product at $q_0$}
+  \caption{Values of the ceiling $\hbar_q^{2(N+1)}/(1 - \hbar_q^2)$ at $q_0$ (they bound no defined quantity)}
   \label{tbl:categorical-chain-convergence-mechanisms-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{rr>{\raggedright\arraybackslash}p{0.54\linewidth}}
+\begin{tabular}{r r}
 \toprule
-$N$ & c(K) ceiling at $q_0$ & physical interpretation \\
+$N$ & $\hbar_q^{2(N+1)}/(1 - \hbar_q^{2})$ at $q_0$ \\
 \midrule
-0 & 9914 ppm & bare Form A (NF counit) \\
-1 & 97 ppm & Kashiwara $b$ rung \\
-2 & 0.96 ppm & Kashiwara $b^2$ rung \\
-3 & \textbf{0.0094 ppm} & \textbf{Hopf--Jones rung ($9.4\;\mathrm{ppb}$ ceiling on $\mathfrak{Q}_\beta$)} \\
-4 & $9.2 \times 10^{-5}$ ppm & mixed rung ($0.092\;\mathrm{ppb}$, sub-ppb on $n$--$p$ split) \\
-5 & $9 \times 10^{-7}$ ppm & already below 1 ppt \\
+0 & 9914.5 ppm \\
+1 & 97 ppm \\
+2 & 0.96 ppm \\
+3 & 0.0094 ppm \\
+4 & $9.2 \times 10^{-5}$ ppm \\
+5 & $9 \times 10^{-7}$ ppm \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -26195,7 +26195,7 @@ These relations are polynomial identities in $q$ with real coefficients. The con
   \label{prop:kesten-fusion-gap}
   \blockannot[drafted]{prop:kesten-fusion-gap}{QOU.FluidDynamics.KestenFusionGap.kesten_fusion_gap}{meqou-geometry-and-mass/mechanics-of-the-aether/kesten-fusion-gap.md}
   \uses{prop:kesten-amenability, prop:discrete-quantum-pressure, rem:fusion-graph-reeb-laplacian}
-Kesten \cite{kesten1959} compared two numbers attached to a symmetric random walk on a group: the norm of the walk operator on $\ell^2$ and the number of steps it can take. The group is amenable exactly when they agree. Popa \cite{popa1994} found the same comparison for subfactors, and Banica \cite{banica1998-quantum-subfactors} for compact quantum groups (his Theorem 6.1). In braided monoidal form, with the fibre dimension as the second number, the comparison is the principle that the fibre functor preserves Frobenius–Perron dimension. This proposition does not use that principle. It measures the other side of the comparison: how far the categorical dimension $[2]_q$ lies above the norm $2$ of the fusion graph, and, citing the discrete quantum pressure, it reads this distance as the quantum pressure.
+Kesten \cite{kesten1959} compared two numbers attached to a symmetric random walk on a group: the norm of the walk operator on $\ell^2$ and the number of steps it can take. The group is amenable exactly when they agree. Popa \cite{popa1994} found the same comparison for subfactors, and Banica \cite{banica1998-quantum-subfactors} for compact quantum groups (his Theorem 6.1). In braided monoidal form, with the fibre dimension as the second number, the two agree exactly when the fibre ranks grow polynomially. This proposition does not use that result. It measures the other side of the comparison: how far the categorical dimension $[2]_q$ lies above the norm $2$ of the fusion graph, and, citing the discrete quantum pressure, it reads this distance as the quantum pressure.
 
 Let $X$ be a self-dual object, let $N_{AB}$ be the multiplicity of the simple object $B$ in $A \otimes X$, and let $d$ be a positive dimension function, so that $\sum_B N_{AB}\, d_B = d_X\, d_A$. Self-duality and Frobenius reciprocity make $N$ symmetric. The \textbf{Kesten comparison} sets the $\ell^2$ norm of $N$, acting on finitely supported vectors on the simple objects, against $d_X$.
 
@@ -26219,7 +26219,7 @@ so $\vert \langle x, Ax\rangle\vert  \le\allowbreak{} 2\lVert x\rVert^2$, and th
 
 \textbf{Proof.} Part (a) is the Schur test with the positive weight $d$. Write $x_A = y_A d_A$. For each pair, $2\,y_A y_B \le y_A^2 + y_B^2$; multiply by $N_{AB} d_A d_B \ge 0$ and sum. By the symmetry of $N$ the two halves are equal, and each is $\sum_A y_A^2 d_A \sum_B N_{AB}\, d_B \le\allowbreak{} d_X \sum_A y_A^2 d_A^2 =\allowbreak{} d_X \sum_A x_A^2$. This step needs no division. For an arbitrary $x$, apply it to $y_A = \vert x_A\vert \, d_A^{-1}$, so that $y_A d_A = \vert x_A\vert $, and use $\vert \sum N_{AB} x_A x_B\vert  \le\allowbreak{} \sum N_{AB} \vert x_A\vert \,\vert x_B\vert $, since $N_{AB} \ge 0$. Part (b) is induction on $n$: passing from $n$ to $n+1$ adds $2x_n x_{n+1} + x_{n+1}^2 - x_n^2$ to the left side and $2x_{n+1}^2$ to the right, and the difference is $(x_n - x_{n+1})^2 \ge 0$. Flipping the sign of every other coordinate keeps $\lVert x\rVert^2$ and negates $\langle x, Ax\rangle$, because the half-line is bipartite; so the same bound gives $\langle x, Ax\rangle \ge\allowbreak{} -2\lVert x\rVert^2$. For the all-ones vector, $2(n+1) - 2n = 2$, so the quotient falls short of $2$ by $2/(n+1)$. No limit is needed to name the norm. The Rayleigh quotients define a cut: a lower probe is a value that some vector reaches, an upper probe is a bound that holds for every vector. The probes $2 - 2/(n+1)$ and $2$ lie within $2/(n+1)$ of each other, which falls below any $\varepsilon > 0$, so the cut is located, with this rate. Every upper probe $b$ satisfies $2n \le b\,(n+1)$ for all $n$, so $b \ge 2$, and $2$ is the only point of the cut. Over the real numbers the supremum of the quotients lies in this cut, so it equals $2$. Part (c): $q\,(q + q^{-1} - 2) = q^2 - 2q + 1$ uses only $q\,q^{-1} = 1$. If $q > 0$ and $q \ne 1$, then $(q-1)^2 > 0$, so $[2]_q - 2 > 0$. Part (f) of \hyperref[prop:discrete-quantum-pressure]{the discrete quantum pressure} gives $Q_n = 2 - [2]_q$ for $n \ge 1$. Part (d): the two sides differ by $4 - 4\,q\,q^{-1} = 0$. $\square$
 
-By (b) and (c), the half-line bound $2$ is strictly below $d_X = [2]_q$ whenever $q > 0$ and $q \ne 1$. The quantum dimension $[2]_q$ is an eigenvalue of the half-line for the vector $d$, which is not in $\ell^2$, while every $\ell^2$ vector sees at most $2$. By \hyperref[prop:kesten-amenability]{Kesten's theorem for weighted graphs}, the dimension function $d$ on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ is therefore amenable only at $q = 1$. For $q \ne 1$, the amount by which the norm falls short of the dimension is the quantum pressure, up to sign. The dimension function of a fibre functor, by contrast, gives $V_1$ dimension $2$, equal to the norm. By part 6 of the same proposition $SU_q(2)$ has this fusion graph and is coamenable for every real $q \neq 0, \pm 1$; this is Banica's Corollary 6.2. That a fibre functor's dimension equals the norm in general, beyond this case, is the open principle that the fibre functor preserves Frobenius–Perron dimension. The norm in this proposition is the supremum of Rayleigh quotients over finitely supported vectors, which is the operator norm on $\ell^2$ by part 1 there.
+By (b) and (c), the half-line bound $2$ is strictly below $d_X = [2]_q$ whenever $q > 0$ and $q \ne 1$. The quantum dimension $[2]_q$ is an eigenvalue of the half-line for the vector $d$, which is not in $\ell^2$, while every $\ell^2$ vector sees at most $2$. By \hyperref[prop:kesten-amenability]{Kesten's theorem for weighted graphs}, the dimension function $d$ on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ is therefore amenable only at $q = 1$. For $q \ne 1$, the amount by which the norm falls short of the dimension is the quantum pressure, up to sign. The dimension function of a fibre functor, by contrast, gives $V_1$ dimension $2$, equal to the norm. By part 6 of the same proposition $SU_q(2)$ has this fusion graph and is coamenable for every real $q \neq 0, \pm 1$; this is Banica's Corollary 6.2. For a fibre functor of rank $n \ge 2$ on the Temperley–Lieb category, its dimension equals the norm exactly when $n = 2$, which is polynomial growth of the fibre ranks. The norm in this proposition is the supremum of Rayleigh quotients over finitely supported vectors, which is the operator norm on $\ell^2$ by part 1 there.
 
 The rest of this paragraph is a reading and is not formalised. On the plane-wave side the same numbers appear as momenta. The symbol of the path Laplacian's adjacency at real momentum $k$ is $2\cos k \le 2$, the bound of (b). At imaginary momentum $k = -i \ln q$ it is $q + q^{-1} = [2]_q$, the eigenvalue of the Reeb amplitudes $q^{\pm n}$ in \hyperref[rem:fusion-graph-reeb-laplacian]{the fusion-graph Laplacian remark}. The Kesten gap is the distance between these two values at $k = 0$. In (d), $\rho = 1/\cosh(\ln q)$ and $o = \tanh(\ln q)$.
 \end{proposition}
@@ -26473,6 +26473,13 @@ The first square measures compression and is zero here. The second is $\langle\o
 
 \emph{Total circulation.} Let $\mathbf 1 \in C^2$ be the constant cochain $1$. That the faces sum to a cycle means $d_1^{\mathsf T} \mathbf 1 = 0$: each edge is met once in each direction. Then $\sum_f \omega_f =\allowbreak{} \langle \mathbf 1, d_1 v\rangle =\allowbreak{} \langle d_1^{\mathsf T} \mathbf 1, v\rangle =\allowbreak{} 0$.
 \end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-discrete-stokes.pdf}
+  \label{fig:ribbon-discrete-stokes}
+  \caption{The Stokes identity used in the proposition, $\langle d\,x, y\rangle = \langle x, d^{\mathsf T} y\rangle$ for $x \in C^k$ and $y \in C^{k+1}$. The difference $d$ slides along the cap and becomes its transpose on the other leg. Generated with: Braids as woven ribbons (sim:braid-ribbons), view discrete-stokes, card = discrete-stokes; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 9db33250bedb; 2027-01-02.}
+\end{figure}
 
 \phantomsection\label{rem:discrete-energy-circulation-interpretation}\begin{proposition}[{Discrete vorticity is the abelian case of a face holonomy}]
   \label{prop:vorticity-as-face-holonomy}

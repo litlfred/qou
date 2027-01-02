@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/d15bb727815bdd6b491bcc60a258b019bacfe216}{\texttt{d15bb7278}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2073,6 +2073,13 @@ Let $(\mathbf{C}, \otimes, \emptystrand)$ be a monoidal category. Let $V$ be an 
 Together, $(\mathrm{ev}, \mathrm{coev})$ form an \defterm{exact-pairing}{exact pairing}.
 \end{definition}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-snake.pdf}
+  \label{fig:ribbon-snake}
+  \caption{The two snake identities. A strand that bends up, over and down again can be pulled straight. The cup is the coevaluation and the cap is the evaluation. The dual strand, written $V^*$ here, is pale. The picture is read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view snake, card = snake; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 9c8a3a939eaa; 2027-01-02.}
+\end{figure}
+
 \begin{definition}[{Rigid monoidal category}]
   \label{def:rigid-monoidal-category}
   \blockannot[compiled]{def:rigid-monoidal-category}{QOU.RigidMonoidalCategory}{meqou-foundations/quantum-universes/rigid-monoidal-category.md}
@@ -2109,6 +2116,13 @@ The category $\mathbf{C}$ is \emph{$R$-linear} for a commutative ring $R$ withou
 
 The category is \emph{braided monoidal} if it carries a natural isomorphism $c_{X,Y} \colon X \otimes Y \xrightarrow{\sim} Y \otimes X$ (also written $\beta_{X,Y}$ below) compatible with the associator and satisfying the hexagon axioms. The braiding is \emph{symmetric} when $c_{Y,X} \circ c_{X,Y} = \mathrm{id}$. Given a braiding, the \emph{exterior power} $\Lambda^k V$ is the image of the antisymmetriser $\mathrm{Alt}_k =\allowbreak{} \sum_{\pi \in S_k} \mathrm{sgn}(\pi)\pi$ acting on $V^{\otimes k}$, where permutations act via the braiding.
 \end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-hexagon.pdf}
+  \label{fig:ribbon-hexagon}
+  \caption{The two hexagon axioms. Top: to take $X$ past $Y \otimes Z$ in one move is to take it past $Y$ and then past $Z$. Bottom: to take $X \otimes Y$ past $Z$ is to take $Y$ past it and then $X$. The associators are left out. Words are read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view hexagon, card = hexagon; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 73c5798140a7; 2027-01-02.}
+\end{figure}
 
 \begin{example}[{$\mathbb{C}[z]$ and $\mathcal{O}(\mathrm{SU}(2))$}]
   \label{ex:rigid-monoidal-vect}
@@ -2670,6 +2684,13 @@ which is natural in $X$ by the naturality of $\delta$.
 No scalar ring, linearity, kernel, integral, or duality is assumed in this definition. Models $(\mathbf{C}, A, \tau)$ over a commutative ring, properties of invariant integrals, the equality of left and right traces, the translation into ordinary calculus, and the conceptual motivation for the axioms are developed separately below.
 \end{definition}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-time-of-a-pair.pdf}
+  \label{fig:ribbon-time-of-a-pair}
+  \caption{The Time axiom $T_{X \otimes Y} = M_{X,Y} \circ (T_X \otimes T_Y)$. One turn of the pair is one turn of each strand, drawn as a full twist of its ribbon, followed by the double crossing $M_{X,Y}$, drawn as two crossings. The picture is read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view time-of-a-pair, card = time-of-a-pair; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 b927fdc1eb42; 2027-01-02.}
+\end{figure}
+
 \begin{definition}[{Time in a balanced category}]
   \label{def:categorical-time}
   \blockannot[drafted]{def:categorical-time}{MathlibExt.CategoricalTime.clock}{meqou-foundations/quantum-universes/categorical-time.md}
@@ -3016,6 +3037,13 @@ The product $\int ab$ comes from the invariance of the pairing, and it enters wi
 
 \emph{Item 4.} If $T_A = \mathrm{id}$, the second hypothesis is braided symmetry itself. Conversely, let the pairing be braided symmetric. Then the braiding can be dropped from the second hypothesis, and what remains is $\int (Ta)\, b = \int ab$. Nondegeneracy gives $T_A = \mathrm{id}_A$, which is $d_T = 0$.
 \end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-time-by-parts.pdf}
+  \label{fig:ribbon-time-by-parts}
+  \caption{Integration by parts for one turn of time. Left: the turn does not change the integral, so $\int d_T a = 0$. Right: when $\int (Ta)\,b = \int a\,(Tb)$, a turn slides across the cap from one leg to the other, and so does the difference $d_T = T - 1$. Generated with: Braids as woven ribbons (sim:braid-ribbons), view time-by-parts, card = time-by-parts; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 7f30c16f932e; 2027-01-02.}
+\end{figure}
 
 \begin{proposition}[{The rate of a step is a derivation to first order}]
   \label{prop:time-difference-rate}
@@ -3590,6 +3618,13 @@ A \xrightarrow{\rho^{-1}} A \otimes \emptystrand
 \]
 and its mirror equal $\mathrm{id}_A$. The same definition applies to any subobject of $A$ by restricting the pairing. An aether of infinite rank admits no global coevaluation, and there the pairing is perfect on finite truncations. For $\mathbf{C} =\allowbreak{} \mathrm{Rep}(\mathrm{SU}(2))$ and $A = \mathcal{O}(\mathrm{SU}(2))$, this is the $L^2$ pairing of the Haar integral, under which the matrix coefficients of the spin-$j$ representation pair with weight $1/(2j+1)$, the inverse of its dimension.
 \end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-pairing.pdf}
+  \label{fig:ribbon-pairing}
+  \caption{The Frobenius pairing $\int ab$. Left: two strands of the aether $A$ are multiplied into one, and the integral ends it. Right: the same map drawn as a cap. Generated with: Braids as woven ribbons (sim:braid-ribbons), view pairing, card = pairing; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 794707040154; 2027-01-02.}
+\end{figure}
 
 \begin{proposition}[{Existence of the Frobenius pairing}]
   \label{prop:frobenius-pairing-exists}
@@ -6115,6 +6150,13 @@ Put $u = (\lambda - a)v$ into the first equation. This gives $(\lambda^2 - a\lam
 The snake identities are the whole content: the loop value $\delta$ is the only scalar that appears, and it is read off in $\mathrm{End}(\emptystrand)$. Placing $e$ at each pair of adjacent strands of $V^{\otimes n}$, with far commutativity $e_i e_j = e_j e_i$ for $\vert i-j\vert  \ge 2$ from the interchange law, and reading $e^2 =\allowbreak{} \mathrm{coev}\circ\delta\circ\mathrm{ev}$ as $\delta e$ through the unitors, gives the generators of the \hyperref[ex:universal-temperley-lieb-vacuum-ring]{universal Temperley–Lieb category} at loop value $\delta$ acting on $V^{\otimes n}$; only the $n = 3$ relations above are proved here. The converse direction of universality, that a functor out of $\mathrm{TL}(\delta)$ is determined by its value on the strand, is the universal property of the diagram category \cite{turaev1994} and is not restated here.
 \end{proposition}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-cap-and-cup.pdf}
+  \label{fig:ribbon-cap-and-cup}
+  \caption{The cap followed by the cup, $e = \mathrm{coev} \circ \mathrm{ev}$, and the relation $e_1 e_2 e_1 = e_1$ on three strands. The middle part of $e_1 e_2 e_1$ is a snake, and it pulls straight. Generated with: Braids as woven ribbons (sim:braid-ribbons), view cap-and-cup, card = cap-and-cup; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 37e9ebfbbc51; 2027-01-02.}
+\end{figure}
+
 \section{Forces, sectors and exterior states}
 \label{sec:vacuum-forces}
 \sectionannot{sec:vacuum-forces}
@@ -8008,6 +8050,13 @@ The same computation with the factors exchanged gives the second block. Substitu
 \textbf{Transparency.} If both monodromies are identities, item 1 reads $D_\beta \circ D_\beta =\allowbreak{} i_0 \circ p_0 +\allowbreak{} i_1 \circ p_1$. Conversely, suppose this equation holds. Composing both sides with $i_0$ on the right and $p_0$ on the left and using the biproduct relations, the left side becomes the block $\beta_{Y,X} \circ \beta_{X,Y}$ and the right side becomes $\mathrm{id}_{X \otimes Y}$; composing instead with $i_1$ and $p_1$ gives the other block. That is item 3.
 \end{proof}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-dirac-braiding.pdf}
+  \label{fig:ribbon-dirac-braiding}
+  \caption{The Dirac operator of a crossing. Top: $D_\beta$ consists of the crossing of $X$ with $Y$ and the crossing of $Y$ with $X$. Bottom: its square consists of the two double crossings, which is item 1 of the proposition. Generated with: Braids as woven ribbons (sim:braid-ribbons), view dirac-braiding, card = dirac-braiding; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 bc034bad7975; 2027-01-02.}
+\end{figure}
+
 \begin{definition}[{Categorical Dirac operator}]
   \label{def:categorical-dirac-operator}
   \blockannot[compiled]{def:categorical-dirac-operator}{QOU.CategoricalDiracOperatorWithContraction}{meqou-foundations/dynamics-of-the-vacuum/categorical-dirac-operator.md}
@@ -8028,6 +8077,13 @@ Its two weights $q^{-1}$ and $1 - q^{-1}$ sum to $1$, so $\mathcal{D}_\nabla$ in
 
 The same formula defines the operator on any left $A$-module $E$ with a \refterm{categorical-module-connection}{categorical module connection} $\nabla_E$ and a right action $r \colon E \otimes A \to E$: put $P =\allowbreak{} r \circ (1_E \otimes \iota) \circ \nabla_E$ and $\mathcal{D}_{\nabla_E} =\allowbreak{} q^{-1} N +\allowbreak{} (1 -\allowbreak{} q^{-1}) P$, with $N$ an endomorphism representative of $\nabla_E$. The regular module $E = A$ with $r = \mu$ gives the operator above. A gauge twist $\nabla_E^{a}$ by a one-form $a$ is defined only on a module, and it shifts $P$ by right multiplication by $\iota(a)$ (\hyperref[prop:module-connection-twist]{twist proposition}, item 4).
 \end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-dirac-connection.pdf}
+  \label{fig:ribbon-dirac-connection}
+  \caption{The Dirac operator of a connection, the weighted sum of $N$ and the Reeb term $P$ in the definition. In the first term the aether strand $A$ passes through $N$. In the second the connection gives off a one-form strand $\Omega$, the map $\iota$ turns it into an aether strand, and multiplication takes it back. The picture is read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view dirac-connection, card = dirac-connection; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 0afa05aa3f69; 2027-01-02.}
+\end{figure}
 
 \begin{proposition}[{Twists live on modules, not on the algebra}]
   \label{prop:module-connection-twist}
@@ -8065,6 +8121,13 @@ Items 2 and 3 together locate the twist. On a module the twist is always availab
 
 \textbf{Item 4.} The Reeb term is linear in the connection: $P(\nabla_E +\allowbreak{} t_a) =\allowbreak{} P(\nabla_E) +\allowbreak{} r \circ (1_E \otimes \iota) \circ t_a$. In the last term the one-form $a$ is attached and then contracted by $\iota$, which is $1_E \otimes (\iota \circ a)$ after the unitor, so it is right multiplication by the element $\iota(a) \colon \emptystrand \to A$. The Dirac operator is $q^{-1}N + (1 - q^{-1})P$, and with $N$ fixed only its second term moves, by $(1 - q^{-1})$ times this right multiplication.
 \end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-dirac-twisted.pdf}
+  \label{fig:ribbon-dirac-twisted}
+  \caption{The twist of a connection by a one-form $a$, item 4. The first term is the Reeb term of the connection $\nabla_E$ on the module $E$. In the second the one-form $a$ starts a strand of its own, the map $\iota$ turns it into an element of $A$, and $E$ takes it in by its right action. Generated with: Braids as woven ribbons (sim:braid-ribbons), view dirac-twisted, card = dirac-twisted; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 7158f551bc58; 2027-01-02.}
+\end{figure}
 
 \begin{proposition}[{Existence of the categorical Dirac operator}]
   \label{prop:categorical-dirac-operator-exists}
@@ -9071,6 +9134,13 @@ A full turn has no preferred end from which to read it, and that is why reading 
 \emph{(3)} The exponent sum is a homomorphism $B_n \to \mathbb{Z}$, and it takes the value $n(n-1)$ on $\Delta_n^2$. If $\Delta_n^{-2k} = \Delta_n^{2k}$, then $2k\,n(n-1) = 0$, which for $n \ge 2$ forces $k = 0$.
 \end{proof}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-full-twist.pdf}
+  \label{fig:ribbon-full-twist}
+  \caption{The full twist of three strands, $\Delta_3^2 = (\sigma_1\sigma_2)^3$: all three turn once around together. Right: the same word read backwards, $(\sigma_2\sigma_1)^3$, is the same braid, which is item 1 for $k = 1$. Words are read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view full-twist, card = full-twist; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 de2b66e8b887; 2027-01-02.}
+\end{figure}
+
 \phantomsection\label{sec:frobenius-integration}
 The Frobenius non-degeneracy provides the isomorphism $A \xrightarrow{ \sim } A^{\vee}$, which makes the categorical Haar measure precise.
 
@@ -9102,75 +9172,45 @@ The axioms of a \refterm{quantum-observable-universe}{quantum observable univers
 \phantomsection\label{prose:emergence-volume-rigidity-intro}
 Rigidity and a \refterm{frobenius-pairing}{Frobenius pairing} alone do not single out a group: a non-degenerate bilinear form on a fibre of any rank leaves a whole orthogonal or unitary group unbroken. This subsection shows how the categorical volume constraint $\Lambda^2 V \cong \emptystrand$ on the \refterm{fundamental-object}{fundamental object} cuts that group down, and isolates the places where a hypothesis beyond the axioms enters.
 
-The rank count comes first, because everything after it is a statement about $2 \times 2$ matrices. The \hyperref[thm:channel-ranks]{channel ranks} theorem supplies it: for a free fibre of finite rank the axioms give rank two, and the two channels of the fibre braiding have the ranks $3$ and $1$ of a symmetry. The rank does need such a condition: the Temperley--Lieb category alone has \hyperref[prop:fibre-functors-from-forms]{fibre functors of every rank $n \ge 3$}, over every ring and for every loop value. The conjecture on \hyperref[conj:fibre-polynomial-growth]{polynomial growth of the fibre} records the rank recursion of the Temperley--Lieb sector that the continuum axiom N0 controls. The \hyperref[lem:volume-from-rigidity]{volume lemma} shows that a skew pairing is alternating and that, for channel ranks of this kind, a rank-one antisymmetric channel forces rank two. The \hyperref[thm:su2-emergence]{emergence theorem} then intersects two independent restrictions on fibre automorphisms: \hyperref[lem:su2-emergence-volume-determinant]{preserving the volume form forces unit determinant}, and \hyperref[lem:su2-emergence-dagger-unitarity]{preserving the positive-definite dagger forces unitarity}. The result is $G \subseteq \mathrm{SU}(2)$. The rank conclusion assumes only that the fibre is free of finite rank; the subgroup conclusion assumes, rather than proves, that the gauge group acts on the fibre by such matrices.
+The rank count comes first, because everything after it is a statement about $2 \times 2$ matrices. The \hyperref[thm:channel-ranks]{channel ranks} theorem supplies it: for a free fibre of finite rank the axioms give rank two, and the two channels of the fibre braiding have the ranks $3$ and $1$ of a symmetry. The rank does need such a condition: the Temperley--Lieb category alone has \hyperref[prop:fibre-functors-from-forms]{fibre functors of every rank $n \ge 3$}, over every ring and for every loop value. \hyperref[prop:fibre-polynomial-growth]{Polynomial growth of the fibre} shows that the continuum axiom N0 excludes every one of them. The \hyperref[lem:volume-from-rigidity]{volume lemma} shows that a skew pairing is alternating and that, for channel ranks of this kind, a rank-one antisymmetric channel forces rank two. The \hyperref[thm:su2-emergence]{emergence theorem} then intersects two independent restrictions on fibre automorphisms: \hyperref[lem:su2-emergence-volume-determinant]{preserving the volume form forces unit determinant}, and \hyperref[lem:su2-emergence-dagger-unitarity]{preserving the positive-definite dagger forces unitarity}. The result is $G \subseteq \mathrm{SU}(2)$. The rank conclusion assumes only that the fibre is free of finite rank; the subgroup conclusion assumes, rather than proves, that the gauge group acts on the fibre by such matrices.
 
-\begin{conjecture}[{Polynomial growth of the fibre}]
-  \label{conj:fibre-polynomial-growth}
-  \blockannot[spec]{conj:fibre-polynomial-growth}{QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_five_way_equivalence}{meqou-foundations/quantum-observable-universes/fibre-polynomial-growth.md}
-  \uses{def:quantum-observable-universe}
-Let $(\mathbf{C}, A, \tau)$ be a model of a \hyperref[def:quantum-observable-universe]{quantum observable universe} over a commutative counting ring $R$ whose fundamental object $V = V_1$ has a free transcribed fibre $\tau(V) \cong R^n$ and generates a semisimple Temperley–Lieb sector at generic loop value $\delta$, with simple objects $V_k$, $V_0 = \emptystrand$, and Clebsch–Gordan rule $V_1 \otimes V_{k+1} \cong\allowbreak{} V_k \oplus\allowbreak{} V_{k+2}$. Write $d_k =\allowbreak{} \operatorname{rank}_R \tau(V_k)$. Because $\tau$ is additive and strong monoidal,
+\begin{proposition}[{Polynomial growth of the fibre}]
+  \label{prop:fibre-polynomial-growth}
+  \blockannot[compiled]{prop:fibre-polynomial-growth}{QOU.BraidsAndKnots.FibreCoamenability.fibreRanks_growth_dichotomy}{meqou-foundations/quantum-observable-universes/fibre-polynomial-growth.md}
+  \uses{def:quantum-observable-universe, prop:fibre-functors-from-forms}
+Let $(\mathbf{C}, A, \tau)$ be a model of a \hyperref[def:quantum-observable-universe]{quantum observable universe} over a nonzero commutative ring $R$. Suppose its fundamental object $V$ generates a semisimple Temperley–Lieb category with simple objects $V_0 = \emptystrand$, $V_1 = V$, $V_2, \dots$ and $V \otimes V_{k+1} \cong\allowbreak{} V_k \oplus\allowbreak{} V_{k+2}$, and that $\tau(V) \cong R^n$. Since $\tau$ is additive and monoidal, the ranks $d_k = \operatorname{rank} \tau(V_k)$ satisfy
 \[
   d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .
 \]
-Representing the rigid duality pairing $(\mathrm{ev}_V, \mathrm{coev}_V)$ on $\tau(V) \cong R^n$ by an invertible bilinear form $E \in \mathrm{GL}_n(R)$ with loop scalar $\delta =\allowbreak{} \operatorname{Tr}(E^{-1}E^{\mathsf{T}})$ \cite{bichon2003}, the modular matrix $M_E :=\allowbreak{} E^{-1}E^{\mathsf{T}} \in \mathrm{GL}_n(R)$, the analogue of the modular matrix of Woronowicz \cite{woronowicz1987}, defines the intrinsic modular gauge character
-\[
-  U_* := E^{-\mathsf{T}} E = M_E^{-1} \in \mathrm{Aut}^{\otimes}(\tau)(R) ,
-\]
-which satisfies $U_*^{\mathsf{T}} E U_* = E$ over $R$ itself and commutes with every bilinear-form automorphism ($U^{\mathsf{T}} E U =\allowbreak{} E \implies M_E U =\allowbreak{} U M_E$). Constructing $U_*$ requires neither an external torus, a field or eigenvalue-splitting assumption, a deformation parameter, a classical limit, nor an asymptotic limit $k \to \infty$: $U_*$ advances the fibre by one tick of its intrinsic modular clock.
+The \refterm{vacuum-algebra}{vacuum algebra} has rank $d_k$ in degree $k$ \cite{zhang1998}. Axiom N0 asks that these ranks grow at most polynomially: $d_k \le c(k+1)^m$ for some $c$, $m$ and every $k$.
 
-The transcribed \refterm{vacuum-algebra}{vacuum algebra} has rank $d_k$ in degree $k$ (Hilbert series $1/(1 - nt + t^2)$), and axiom N0 of the \hyperref[def:quantum-observable-universe]{quantum observable universe}, requiring these ranks to grow at most polynomially in $k$, holds for $n \ge 2$ if and only if $n = 2$ (\hyperref[prop:transcription-fibre-rank-two]{rank two from polynomial growth or a Noetherian vacuum algebra}, proved there over any nonzero commutative ring $R$; cf.\textbackslash\{\} \cite{zhang1998}). Every equivalent characterization below therefore follows directly from axiom N0: on the two-strand fibre $\tau(V \otimes V) \cong\allowbreak{} \tau(\emptystrand) \oplus\allowbreak{} \tau(V_2)$, the joint observer algebra $\mathrm{TL}_2(\delta) \cdot R[U_* \otimes U_*]$ generated by the two-strand Temperley–Lieb fusion process together with the diagonal modular clock $U_* \otimes U_*$ contains a complete set of commuting observables resolving $\tau(V \otimes V)$ without unresolved internal multiplicity; equivalently, there are constants $C$ and $m$ with $d_k \le C (k+1)^m$ for every $k$, so by the Peter–Weyl decomposition $\tau(A) \cong\allowbreak{} \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)$ the truncations $A_{\le J}$ have polynomially growing rank and $\tau(A)$ has finite Gelfand–Kirillov dimension \cite{walton-wang2016} \cite{chirvasitu-walton-wang2019}. Neither formulation mentions a deformation parameter or a classical limit.
-
-The following structural equivalences hold unconditionally for all admissible ranks $n \ge 2$.
+\textbf{Proposition.} \emph{Let $n \ge 2$.}
 
 \begin{enumerate}
-  \item \emph{Non-negativity bound.} Ranks are non-negative, so $n \ge 2$: for $n = 0$ one would have $d_2 = -1$, and for $n = 1$ one would have $d_3 = -1$. If $n = 2$, then $d_k = k + 1$ for every $k \ge 0$; if $n \ge 3$, then $d_k \ge 2^k$ for every $k \ge 0$.
-  \item \emph{Two-strand process-and-clock rank bound.} By Cayley–Hamilton on $R^n$, $R[U_*]$ is spanned over $R$ by $\{I_n, U_*, \dots, U_*^{n-1}\}$, so all two-strand modular clock powers $(U_* \otimes U_*)^m =\allowbreak{} U_*^m \otimes U_*^m$ lie inside the symmetric-square submodule $\mathrm{Sym}^2(R[U_*]) \subset \operatorname{End}_R(\tau(V \otimes V))$ generated by the $\binom{n+1}{2} = \frac{n(n+1)}{2}$ symmetrized operators $U_*^i \otimes U_*^i$ ($0 \le i < n$) and $U_*^i \otimes U_*^j +\allowbreak{} U_*^j \otimes U_*^i$ ($0 \le i < j < n$). Together with the central Temperley–Lieb singlet projector separating $\tau(\emptystrand)$ from $\tau(V_2)$, any commuting observable subalgebra inside $\mathrm{TL}_2(\delta) \cdot R[U_* \otimes U_*]$ has $R$-rank at most $1 + \frac{n(n+1)}{2}$, whereas $\operatorname{rank}_R \tau(V \otimes V) =\allowbreak{} n^2$ ($\operatorname{rank}_R \tau(V_2) =\allowbreak{} n^2 -\allowbreak{} 1$). Because
-\[
-  2n^2 - \bigl(2 + n(n + 1)\bigr) = (n - 2)(n + 1) ,
-\]
-two-strand process-and-clock completeness $1 + \frac{n(n+1)}{2} \ge n^2$ holds for $n \ge 2$ if and only if $n = 2$.
-  \item \emph{Weight multiplicity-freeness and tomographically dark states.} For any abelian weight assignment $w \colon \{1, \dots, n\} \to W$ on $\tau(V)$, commutativity $w(a) + w(b) = w(b) + w(a)$ bounds the number of distinct two-strand weights on $\tau(V \otimes V)$ by $\frac{n(n+1)}{2}$, tightened to $\lfloor n^2/2 \rfloor + 1$ when weights pair into opposite self-dual characters $(-\chi, +\chi)$ (plus $0$ for odd $n$) under $U^{\mathsf{T}} E U = E$. Thus $\tau(V_2)$ is weight multiplicity-free ($n^2 - 1 \le \frac{n(n+1)}{2}$) if and only if $n = 2$, where every simple sector $\tau(V_k)$ splits into $k + 1$ distinct weights $\{k, k - 2, \dots, -k\}$ of multiplicity one and $\sum_k (k +\allowbreak{} 1)\operatorname{rank}_R \mathrm{Mult}_k(m) =\allowbreak{} 2^m$ resolves every $m$-strand fibre alongside its Gelfand–Tsetlin fusion history with zero tomographically dark multiplicity (whereas $\tau(V_2)$ carries at least $8 - 5 = 3$ self-dual dark states at $n = 3$ and $15 - 9 = 6$ at $n = 4$).
-  \item \emph{Equivalence with polynomial growth, coend dimension, and modular–loop alignment.} For non-negative ranks ($n \ge 2$), two-strand process-and-clock completeness, weight multiplicity-freeness of $\tau(V_2)$, polynomial growth $d_k \le C(k+1)^m$, Kesten coamenability and preservation of Frobenius–Perron dimension (\hyperref[conj:fibre-preserves-fpdim]{Frobenius–Perron dimension preservation}), the single-level bound $d_k < 2^k$ for some $k \ge 2$, and cubic coend growth $6\sum_{k=0}^J d_k^2 =\allowbreak{} (J+\allowbreak{}1)(J+\allowbreak{}2)(2J+\allowbreak{}3)$ ($\operatorname{GKdim}\tau(A) = 3$, versus $4^J \le \sum_{k=0}^J d_k^2$ for $n \ge 3$) are all equivalent to $n = 2$. Likewise, modular–loop thermal alignment $M_E + M_E^{-1} = \delta I_n$ with $\operatorname{Tr}(M_E) =\allowbreak{} \operatorname{Tr}(M_E^{-1}) =\allowbreak{} \delta$ yields $(n - 2)\delta = 0$, forcing $n = 2$ whenever $\delta \neq 0$.
-  \item \emph{Division-free independence witness at rank three.} Over the integer Laurent polynomial ring $\mathbb{Z}[u, u^{-1}]$ in an invertible indeterminate $u$ (or any commutative ring $R$ with a unit $u$, adjoining no roots), the unimodular companion form
-\[
-  E = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & u + u^{-1} \end{pmatrix} \in \mathrm{SL}_3(\mathbb{Z}[u, u^{-1}]), \qquad
-  E^{-1} = \begin{pmatrix} 0 & -(u + u^{-1}) & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix},
-\]
-satisfies $\det E = 1$, $\operatorname{Tr}(E^{-1}E^{\mathsf{T}}) =\allowbreak{} -(u +\allowbreak{} u^{-1})$, unit-surjective evaluation, both planar snake identities, the Temperley–Lieb projector relations $e^2 = -(u + u^{-1})e$ and $e_1 e_2 e_1 = e_1$, $e_2 e_1 e_2 = e_2$, and the chiral quadratic braiding $\beta_E = u\,\mathrm{id} + e$ ($(\beta_E -\allowbreak{} u\,\mathrm{id})(\beta_E +\allowbreak{} u^{-1}\mathrm{id}) =\allowbreak{} 0$, $\beta_E -\allowbreak{} \beta_E^{-1} =\allowbreak{} (u -\allowbreak{} u^{-1})\,\mathrm{id}$, $\beta_1 \beta_2 \beta_1 =\allowbreak{} \beta_2 \beta_1 \beta_2$), meeting every axiom of a \hyperref[def:quantum-observable-universe]{quantum observable universe} except N0 at $n = 3$ with Fibonacci simple-object ranks $d_k = F_{2k+2}$ ($1, 3, 8, 21, 55, \dots$) \cite{bichon2003} \cite{bichon-derijdt-vaes2006}. It violates two-strand tomographic completeness already at two strands: $\operatorname{rank} \tau(V_2) = 8$ exceeds the five self-dual two-strand weights by three tomographically dark states (growing as $F_{2k+2} - \binom{k+2}{2}$ for $k \ge 2$), while $M_E = E^{-1}E^{\mathsf{T}}$ has characteristic polynomial $(x -\allowbreak{} 1)(x^2 +\allowbreak{} (u +\allowbreak{} u^{-1} +\allowbreak{} 1)x +\allowbreak{} 1)$ and fixes the neutral vector $(1, 1, 1)^{\mathsf{T}}$ ($U_*(1, 1, 1)^{\mathsf{T}} =\allowbreak{} (1, 1, 1)^{\mathsf{T}}$).
+  \item \emph{The ranks $d_k$ grow at most polynomially if and only if $n = 2$, and then $d_k = k + 1$.}
+  \item \emph{If $n \ge 3$, then $d_k \ge 2^k$ for every $k$.}
+  \item \emph{Let $C_k$ be the $k$-th Catalan number. There are $c$ and $m$ with $n^{2k} \le c(k+1)^m\, C_k$ for every $k$ if and only if $n = 2$.}
 \end{enumerate}
 
-The recurrence follows from the Clebsch–Gordan rule for any rank that is invariant under isomorphism, additive, multiplicative and one on the unit.
-\end{conjecture}
+The number of invariants $\dim \operatorname{Hom}(\emptystrand, V^{\otimes 2k})$ is $C_k$ \cite{kauffman1987} \cite{goodman-delaharpe-jones1989}, so item 3 says that axiom N0 holds exactly when $\tau$ preserves the Frobenius–Perron dimension of $V$. For Banica's free orthogonal quantum groups this is coamenability \cite{kyed2008} \cite{banicavergnioux2009}. The category alone does not fix $n$: it also has \hyperref[prop:fibre-functors-from-forms]{fibre functors of every rank} $n \ge 3$.
+\end{proposition}
 
-\begin{conjecture}[{The fibre functor preserves Frobenius–Perron dimension}]
-  \label{conj:fibre-preserves-fpdim}
-  \blockannot[spec]{conj:fibre-preserves-fpdim}{QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_discharges_preserves_FPdim}{meqou-foundations/quantum-observable-universes/fibre-preserves-fpdim.md}
-  \uses{conj:fibre-polynomial-growth, prop:fibre-functors-from-forms}
-Keep the setting of \hyperref[conj:fibre-polynomial-growth]{polynomial growth of the fibre}: $V$ generates the Temperley–Lieb category at generic $q$, and $n = \operatorname{rank} \tau(V)$. Write
+\begin{proof}[{Proof of the growth dichotomy for the fibre ranks}]
+  \label{prf:fibre-polynomial-growth}
+  \blockannot[drafted]{prf:fibre-polynomial-growth}{}{meqou-foundations/quantum-observable-universes/fibre-polynomial-growth-proof.md}
+  \uses{prop:fibre-polynomial-growth}
+The recurrence compares each rank with the two before it. At $n = 2$ it says that the differences are constant, and the ranks grow linearly. At $n \ge 3$ it makes each rank at least twice the previous one. No growth rate lies between the two, and this gap is what the proposition uses.
+
+\emph{Rank two.} If $n = 2$, the recurrence reads $d_{k+2} - d_{k+1} = d_{k+1} - d_k$, and the first difference is $d_1 - d_0 = 1$. So $d_k = k + 1$, which is a polynomial bound.
+
+\emph{Rank three and above.} Let $n \ge 3$. Then $d_k > 0$ and $d_{k+1} \ge 2 d_k$, by induction. For $k = 0$ this is $n \ge 2$. If it holds for $k$, then $d_{k+1} > 0$ and $d_k \le d_{k+1}$, so
 \[
-  m_k = \dim \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V^{\otimes 2k}).
+  d_{k+2} = n\, d_{k+1} - d_k \ge 3 d_{k+1} - d_{k+1} = 2 d_{k+1} .
 \]
-This is a count inside the braided monoidal category $\mathbf{C}$, with no reference to $\tau$. For the Temperley–Lieb category it is the number of non-crossing pairings of $2k$ points, the Catalan number $m_k = C_k$, at every generic $q$. The \textbf{Frobenius–Perron dimension} of $V$ is the growth rate $\operatorname{FPdim} V =\allowbreak{} \lim_k m_k^{1/2k}$ (cf. the Frobenius–Perron dimension of a fusion category \cite{egno2015}); here $\operatorname{FPdim} V = 2$.
+Starting from $d_0 = 1$ this gives $d_k \ge 2^k$, which is item 2. Since $2^k$ exceeds $c(k+1)^m$ for some $k$, whatever $c$ and $m$ are, no polynomial bounds $d_k$. With the case $n = 2$ this proves item 1.
 
-Through the integral $\int_A$ of the coend, $m_k = \int_A \chi_V^{2k}$, the $2k$-th moment of the character of $V$. Its growth rate is the quantity in the Kesten criterion for coamenability of a compact quantum group \cite{kyed2008}. The statement below uses only the integral, not a norm.
-
-\textbf{Principle (fibre functor preserves Frobenius–Perron dimension).} The fibre dimension is not exponentially larger than the hom counts: there are $C$ and $e$ with
-\[
-  n^{2k} \le C\,(k+1)^{e}\, m_k \qquad \text{for every } k,
-\]
-that is, $\operatorname{rank} \tau(V) =\allowbreak{} \operatorname{FPdim} V$.
-
-The following are proved.
-
-\begin{enumerate}
-  \item For any fibre functor, $m_k \le n^{2k}$, because $\tau$ sends $\operatorname{Hom}(\emptystrand, V^{\otimes 2k})$ into $\tau(V)^{\otimes 2k}$. So $\operatorname{FPdim} V \le\allowbreak{} \operatorname{rank} \tau(V)$ always, and the principle is the reverse bound.
-  \item With $m_k = C_k$, the inequality holds for some $C$, $e$ if and only if $n \le 2$. The bounds used are $4^k \le 2(k+1)^2 C_k$ and $C_k \le 4^k$; for $n \ge 3$, $n^{2k} \ge 2^k \cdot 4^k$ outgrows every polynomial multiple of $C_k$.
-  \item Since the ranks are non-negative, $n \ge 2$; so the principle gives $n = 2$.
-  \item On ranks $n \ge 2$, the principle, Kesten coamenability, \hyperref[conj:fibre-polynomial-growth]{polynomial growth} (axiom N0 on the vacuum algebra), and two-strand tomographic completeness are mutually equivalent and each force $n = 2$. In particular, under axiom N0 and the Temperley–Lieb Catalan hom-counts $m_k = C_k$, both Kesten coamenability and preservation of Frobenius–Perron dimension hold unconditionally, together with the volume form from rigidity, the rank half of $\mathrm{SU}(2)$ emergence, the Clebsch–Gordan ranks $d_k = k + 1$, and $\dim \mathfrak{su}(n) = 3$.
-\end{enumerate}
-
-In a fusion category, with finitely many simple objects, every fibre functor preserves Frobenius–Perron dimension, because the dimension function of a fibre functor is a positive character of the Grothendieck ring and $\operatorname{FPdim}$ is the only one \cite{egno2015}. The Temperley–Lieb category at generic $q$ has infinitely many simple objects, and without axiom N0 the uniqueness fails: the \hyperref[prop:fibre-functors-from-forms]{fibre functors of every rank} $n \ge 2$ each give a positive character. Axiom N0 selects the Frobenius–Perron character $n = 2$. For Banica's free orthogonal quantum groups this is coamenability, which holds exactly at $n = 2$ \cite{kyed2008} \cite{banicavergnioux2009}.
-\end{conjecture}
+\emph{The Catalan numbers.} They grow like $4^k$ up to a polynomial factor: $C_k \le 4^k \le 2(k+1)^2\, C_k$. Both bounds follow from $(k+1)\,C_k = \binom{2k}{k}$, because $\binom{2k}{k}$ is at most the sum $4^k$ of its row and at least $4^k/(2k+1)$, being the largest of $2k + 1$ terms. For $n = 2$ the upper estimate is the inequality of item 3, with $c = 2$ and $m = 2$. For $n \ge 3$, $n^{2k} \ge\allowbreak{} 8^k =\allowbreak{} 2^k \cdot 4^k \ge\allowbreak{} 2^k\, C_k$, and $2^k$ again outgrows $c(k+1)^m$. So the inequality fails, which proves item 3.
+\end{proof}
 
 \begin{lemma}[{Skew pairings are alternating; antisymmetric rank one forces rank two}]
   \label{lem:volume-from-rigidity}
@@ -10989,6 +11029,13 @@ Only the shape of $V \otimes V$ enters, not the hexagon or naturality of the bra
 \textbf{Symmetric case.} If $c^2 = \mathrm{id}$, its component on $S^2 V$ gives $q^2 \cdot \mathrm{id} = \mathrm{id}$, so $q^2 - 1$ annihilates $S^2 V$ and is zero. The endomorphism named after the statement has square the identity because $(-1)^2 = 1^2 = 1$, and the product of its scalars is $-1$.
 \end{proof}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-hecke-relation.pdf}
+  \label{fig:ribbon-hecke-relation}
+  \caption{The Hecke relation as a picture. The crossing minus its inverse is $q - q^{-1}$ times two strands that do not cross. This is $(T - q)(T + q^{-1}) = 0$ multiplied by $T^{-1}$. Generated with: Braids as woven ribbons (sim:braid-ribbons), view hecke-relation, card = hecke-relation; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 91bbc0bf1387; 2027-01-02.}
+\end{figure}
+
 \begin{proposition}[{Spectral--chart correspondence: the chart transition of $\mathbb{P}_q(V)$}]
   \label{prop:spectral-chart-correspondence}
   \blockannot[compiled]{prop:spectral-chart-correspondence}{QOU.SpectralChartCorrespondence.spectral_chart_correspondence}{meqou-foundations/quantum-observable-universes/spectral-chart-correspondence.md}
@@ -12127,7 +12174,7 @@ taken at $a = x_k$ for one of the points. The first term is a square times $1 - 
 \begin{proposition}[{Classical specialization forces fibre rank two and rational emergent unitarity}]
   \label{prop:transcription-fibre-rank-two}
   \blockannot[compiled]{prop:transcription-fibre-rank-two}{MathlibExt.TranscriptionFibreRankTwo.transcription_fibre_rank_two}{meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two.md}
-  \uses{def:quantum-observable-universe, lem:su2-emergence-dagger-unitarity, conj:fibre-polynomial-growth, prop:fibre-functors-from-forms, def:fundamental-object, def:strand-degree}
+  \uses{def:quantum-observable-universe, lem:su2-emergence-dagger-unitarity, prop:fibre-polynomial-growth, prop:fibre-functors-from-forms, def:fundamental-object, def:strand-degree}
 Let $(\mathbf{C}, A, \tau)$ be a model of a \hyperref[def:quantum-observable-universe]{quantum observable universe} equipped with a \hyperref[def:fundamental-object]{fundamental strand} $V_{\mathrm f}$ of \hyperref[def:strand-degree]{degree} two whose transcribed fibre $\tau(V_{\mathrm f}) \cong R^n$ is free of finite rank $n$.
 
 \begin{enumerate}
@@ -12146,7 +12193,7 @@ if and only if $L$ is free of rank one. This holds automatically whenever $R$ is
 If moreover $R$ is linearly ordered, the metric $H := (G G^{\mathsf{T}})^{-1}$ is positive definite: $v^{\mathsf{T}} H v > 0$ for all $0 \neq v \in R^2$. Positive-definite fibre unitarity (\hyperref[lem:su2-emergence-dagger-unitarity]{inner-product preservation}) therefore emerges algebraically from the rank-$2$ loop equation rather than entering as an independent axiom.
   \item \textbf{(Rank two from polynomial growth or a Noetherian vacuum algebra, no specialization)} Suppose the simple objects $W_k$, with $W_0 = \emptystrand$ and $W_1 = V_{\mathrm f}$ the fundamental strand, satisfy the Clebsch--Gordan rule $W_1 \otimes W_{k+1} \cong\allowbreak{} W_k \oplus\allowbreak{} W_{k+2}$, so that the fibre ranks $d_k = \operatorname{rank}\tau(W_k)$, which are additive and multiplicative under $\tau$, obey $d_0 = 1$, $d_1 = n$, and $d_{k+2} = n\,d_{k+1} - d_k$. Then $n = 2$ and $\operatorname{rank}\tau(W_k) =\allowbreak{} k +\allowbreak{} 1$ under either of the following conditions:
 \begin{itemize}
-  \item the ranks $d_k$ grow at most polynomially in $k$ (\hyperref[conj:fibre-polynomial-growth]{polynomial fibre-rank growth}); for $w = \tau(\eta)$ this is axiom \textbf{N0} on $V_{\mathrm f}$, because $d_k$ is the degree-$k$ rank of the vacuum algebra;
+  \item the ranks $d_k$ grow at most polynomially in $k$ (\hyperref[prop:fibre-polynomial-growth]{polynomial fibre-rank growth}); for $w = \tau(\eta)$ this is axiom \textbf{N0} on $V_{\mathrm f}$, because $d_k$ is the degree-$k$ rank of the vacuum algebra;
   \item $R \ne 0$ and, for some $w \in \tau(V_{\mathrm f}) \otimes \tau(V_{\mathrm f})$, the ring $R\langle \tau(V_{\mathrm f})\rangle/(w)$ is Noetherian.
 \end{itemize}
 The second condition can always be realised in rank two: let $R$ be a nonzero commutative Noetherian ring, $M$ a free $R$-module of rank $n$, and $w =\allowbreak{} \sum_{i,j} E_{ij}\, x_i \otimes x_j \in M \otimes M$ with $E$ invertible. Then $R\langle x_1, \dots, x_n\rangle/(\sum_{i,j} E_{ij}\, x_i x_j)$ is left and right Noetherian if and only if $n \le 2$, extending Zhang's theorem \cite{zhang1998} from field coefficients to every nonzero commutative Noetherian ring $R$. Neither a deformation parameter $q$, a classical limit, nor an inner product enters.
@@ -12158,7 +12205,7 @@ The second condition can always be realised in rank two: let $R$ be a nonzero co
 \begin{proof}[{Proof of fibre rank two from polynomial growth or classical specialization, and rational emergent unitarity}]
   \label{prf:transcription-fibre-rank-two}
   \blockannot[drafted]{prf:transcription-fibre-rank-two}{}{meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two-proof.md}
-  \uses{prop:transcription-fibre-rank-two, def:quantum-observable-universe, lem:su2-emergence-dagger-unitarity, conj:fibre-polynomial-growth}
+  \uses{prop:transcription-fibre-rank-two, def:quantum-observable-universe, lem:su2-emergence-dagger-unitarity, prop:fibre-polynomial-growth}
 The three items rest on different facts. Item 1 is a rank count after specialising to $q = 1$, where the braiding becomes the flip and the exterior square has its classical size. Item 2 is linear algebra of a single $2 \times 2$ matrix: the loop equation makes the determinant of $E + q^{-1}E^{\mathsf T}$ vanish, its kernel is an isotropic line of $E$, and a pair of such lines is a basis in which $E$ is standard. Item 3 bounds the rank by growth, or by exhibiting the vacuum algebra as a twist of a polynomial ring in rank two and by an infinite ascending chain in rank three and above.
 
 \emph{Item 1.} The argument counts ranks after specialising to $q = 1$, and the base-change hypothesis is what makes the count meaningful: it says that the antisymmetric volume quotient, formed over $R$ from the braiding, becomes after base change along $\varphi_1$ the quotient formed from the specialised braiding. That braiding is the flip on $S^n \otimes_S S^n$, so the quotient is the classical exterior square $\Lambda^2_S(S^n)$, free of rank $\binom n2$ on the wedges $e_i \wedge e_j$, $i < j$. The volume constraint makes the same quotient isomorphic to $\tau_1(\emptystrand) = S$, free of rank $1$. Over a nonzero commutative ring the rank of a free module is well defined, so $\binom n2 = 1$. This equation has the single natural-number solution $n = 2$: $\binom 02 = \binom 12 = 0$, $\binom 22 = 1$, and $\binom n2 \geq 3$ for $n \geq 3$. No inner product enters at any step.
@@ -13357,6 +13404,27 @@ The \textbf{\defterm{braid-group}{braid group on three strands}} has the present
      \big| \sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2\bigr\rangle.
 \end{equation}
 \end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-crossing.pdf}
+  \label{fig:ribbon-crossing}
+  \caption{A crossing and its inverse. In $\sigma_1$ the strand that rises to the right is in front, in $\sigma_1^{-1}$ the strand that rises to the left. Words are read from bottom to top. Below: $\sigma_1\sigma_1^{-1}$ is two straight strands. Generated with: Braids as woven ribbons (sim:braid-ribbons), view crossing, card = crossing; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 f2e77559489b; 2027-01-02.}
+\end{figure}
+
+\begin{remark}[{Braids as woven ribbons}]
+  \label{sim:braid-ribbons}
+  \blockannot{sim:braid-ribbons}{}{meqou-foundations/quantum-observable-universes/braid-ribbons-sim.md}
+  \uses{def:braid-group}
+The braids, operators and particles of the book as woven ribbons, one drawing for each figure. Words are read from bottom to top. The strand in front is the one that rises to the right for $\sigma_i$ and the one that rises to the left for $\sigma_i^{-1}$, with $\sigma_i$ the generators of the \hyperref[def:braid-group]{braid group}. The light lines along a strand count its degree. The drawings are also on the \href{https://litlfred.github.io/qou/simulators/braid_ribbons.html}{interactive page}.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ribbon-braid-relation.pdf}
+  \label{fig:ribbon-braid-relation}
+  \caption{The braid relation $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$. On both sides the strand from the left stays in front of the other two, and the strand from the right stays behind them. Words are read from bottom to top. Generated with: Braids as woven ribbons (sim:braid-ribbons), view braid-relation, card = braid-relation; simulators/braid\_ribbons.html at 40e4a25 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 c348f93edefb; 2027-01-02.}
+\end{figure}
 
 \begin{proposition}[{Braid-group action on tensor powers}]
   \label{prop:braid-action-tensor}
@@ -17441,7 +17509,7 @@ For clause (4), naturality of the fiber and dual reductions along $\pi_N \colon 
 \phantomsection\label{rem:internal-coend-reflection-equation-algebra}\begin{theorem}[{Categorical exterior-unit $\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$}]
   \label{thm:aether-coend-growth-and-tl-trace}
   \blockannot[compiled]{thm:aether-coend-growth-and-tl-trace}{QOU.BraidsAndKnots.FibreRankTwoAndE0Closure.fibre_rank_two_and_e0_closure_package}{meqou-foundations/quantum-observable-universes/aether-coend-growth-and-tl-trace.md}
-  \uses{def:quantum-observable-universe, thm:channel-ranks, conj:fibre-polynomial-growth, prop:transcription-fibre-rank-two, thm:aether-as-observer-colimit}
+  \uses{def:quantum-observable-universe, thm:channel-ranks, prop:fibre-polynomial-growth, prop:transcription-fibre-rank-two, thm:aether-as-observer-colimit}
 Let $R$ be a strictly linearly ordered integral domain, and let $q, q_i, a, a_i \in R$ satisfy $1 < q$, $1 \le a$, $q\, q_i = 1$, and $a\, a_i = 1$. Suppose $b_N, b_{N-1}, b_2 \in R$ satisfy the balanced quantum-integer relations
 \[
 b_N (q - q_i) = a - a_i, \qquad
@@ -17462,14 +17530,14 @@ Independently, on the transcribed fibre side, let $n, s \in \mathbb{N}$ and let 
 Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\mathrm{coendRank}(d, J)$ grows at most polynomially in $J$, then:
 
 \begin{enumerate}
-  \item \textbf{Unconditional categorical two-row Markov trace from $d_L = 1$ (independent of classical fibre rank):} Without invoking $n = 2$ or \hyperref[conj:fibre-polynomial-growth]{polynomial growth N46}, the categorical exterior-unit hypothesis $d_L = 1$ alone forces
+  \item \textbf{Unconditional categorical two-row Markov trace from $d_L = 1$ (independent of classical fibre rank):} Without invoking $n = 2$ or \hyperref[prop:fibre-polynomial-growth]{polynomial growth N46}, the categorical exterior-unit hypothesis $d_L = 1$ alone forces
 \[
 b_N = q + q_i, \qquad
 z (q + q_i) = q^2, \qquad
 y_{1^3} = 0, \qquad
 (q + q_i)^2 y_{2,1} = 1.
 \]
-  \item \textbf{Aether coend polynomial growth forces $n = 2$, the \hyperref[thm:channel-ranks]{channel ranks} $3$ and $1$, and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):} Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to \hyperref[conj:fibre-polynomial-growth]{polynomial growth} on $d_k$, which the \hyperref[def:fundamental-object]{continuum axiom} (axiom N0) implies, and forces (\hyperref[prop:transcription-fibre-rank-two]{classical specialization and polynomial growth}) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
+  \item \textbf{Aether coend polynomial growth forces $n = 2$, the \hyperref[thm:channel-ranks]{channel ranks} $3$ and $1$, and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):} Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to \hyperref[prop:fibre-polynomial-growth]{polynomial growth} on $d_k$, which the \hyperref[def:fundamental-object]{continuum axiom} (axiom N0) implies, and forces (\hyperref[prop:transcription-fibre-rank-two]{classical specialization and polynomial growth}) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
 \[
 n = 2, \qquad
 \binom{n}{2} = 1, \qquad
@@ -21389,9 +21457,9 @@ The main commutative diagram is stated in terms of instantons and contact geomet
 
 \begin{example}[{Instanton connection}]
   \label{ex:instanton}
-  \blockannot[compiled]{ex:instanton}{QOU.InstantonConnection}{meqou-foundations/models-of-qous/instanton.md}
+  \blockannot[drafted]{ex:instanton}{QOU.InstantonConnection}{meqou-foundations/models-of-qous/instanton.md}
   \uses{ex:c-quantum-universe, def:categorical-instanton}
-Specialising the categorical formalism to the archimedean setting recovers the classical gauge-theoretic object. In the archimedean \refterm{quantum-universe}{quantum universe}, a \refterm{categorical-instanton}{categorical instanton} specialises to an \emph{\refterm{categorical-instanton}{instanton} connection} on $P$. This is a connection $A$ whose curvature $F_A$, restricted to $H = \ker\varTheta$, is self-dual: $F_A\vert _H = {*_H}F_A\vert _H$. The $q$-Hodge star $\star_q$ specialises to the Tanaka–Webster Hodge star $*_H$ on $\Lambda^2 H^*$ \cite{tanaka1975,webster1978,dragomir-tomassini2006}. Consequently, $\star_q$-self-duality recovers classical $*_H$-self-duality.
+Specialising the categorical formalism to the archimedean setting recovers the classical gauge-theoretic object. In the archimedean \refterm{quantum-universe}{quantum universe}, a \refterm{categorical-instanton}{categorical instanton} specialises to an \emph{\refterm{categorical-instanton}{instanton} connection} on $P$. Let $\dim_{\mathbb{R}} H = 4$, where $H = \ker\varTheta$. An instanton connection is a connection $A$ whose curvature $F_A$, restricted to $H$, is self-dual: $F_A\vert _H = {*_H}F_A\vert _H$. Here $*_H$ is the Hodge star on $\Lambda^2 H^*$ of the Levi metric, with the orientation $(d\varTheta)^2$ \cite{tanaka1975,webster1978,dragomir-tomassini2006}. The dimension is part of the statement: $*_H$ maps $\Lambda^2 H^*$ to itself only when $H$ has rank four. On the three-dimensional $M$ of \hyperref[rem:archimedean-realisations]{the archimedean realisations}, $H$ has rank two and the equation is not defined.
 \end{example}
 
 \begin{example}[{Reeb decomposition}]
@@ -21955,7 +22023,7 @@ Let $X$ be a Calabi–Yau 2-fold (a K3 surface) with holonomy $\mathrm{SU}(2)$. 
 
 The strictly pseudoconvex CR structure on $M$ carries a contact form $\varTheta$, a pseudohermitian structure whose kernel is the CR distribution \cite{dragomir-tomassini2006}. A compact K3 surface has no global Kähler potential, so $\varTheta$ is not induced by one. On the link of a hyper-Kähler cone, by contrast, the contact forms are induced by the global potential $r^2/2$, and their Reeb vector fields are the restrictions of the Hamiltonian vector fields of $r^2/2$ for the three complex structures \cite{boyer-galicki1999}. The hyper-Kähler triple $(\omega_I, \omega_J, \omega_K)$ restricts to forms on $M$, inducing the \refterm{weight-decomposition}{weight decomposition}.
 
-The \refterm{categorical-instanton}{categorical instanton} condition reduces to the anti-self-duality equation $F_A^+ = 0$ on $X$. The moduli space of solutions is the classical \refterm{categorical-instanton}{instanton} moduli space on a K3 surface. The \refterm{aether-parameter}{aether deformation parameter} $q(p)$ interpolates between this instanton connection and the Reeb component.
+For the orientation of $X$ opposite to the complex one, the \refterm{categorical-instanton}{categorical instanton} condition is the anti-self-duality equation $F_A^+ = 0$ of the complex orientation. The moduli space of solutions is the classical \refterm{categorical-instanton}{instanton} moduli space on a K3 surface.
 
 This construction casts standard instanton moduli problems as special cases of the categorical framework.
 \end{example}
@@ -21990,7 +22058,7 @@ On a four-dimensional space, the Yang–Mills energy splits into a topological f
 
 In an archimedean \refterm{quantum-observable-universe}{quantum observable universe} with $\dim_{\mathbb{R}} H = 4$, categorical self-duality specialises: every instanton connection $A$ on $P$ satisfies $F_A\vert _H = {*_H}F_A\vert _H$, where $*_H$ denotes the Hodge star on the four-dimensional space $H$. Under the same specialisation, the categorical Yang–Mills functional $\int_A(\star_q(F_\nabla) \cdot F_\nabla)$ becomes the ordinary Yang–Mills energy $\int_M \lVert F_A\vert _H \rVert^2\varTheta \wedge (d\varTheta)^2$ of the restricted curvature $F_A\vert _H$ on the base $M$ with respect to the contact volume form $\varTheta \wedge (d\varTheta)^2$ \cite{blair2010,dragomir-tomassini2006}.
 
-The Bogomolny trick decomposes $\lVert F_A\vert _H \rVert^2 =\allowbreak{} \lVert F_A^+\allowbreak{} \rVert^2 +\allowbreak{} \lVert F_A^-\allowbreak{} \rVert^2$ into its self-dual and anti-self-dual pieces. The self-dual part $\int \lVert F_A^+ \rVert^2$ is a topological invariant (the second Chern number $c_2(P)$) and cannot be lowered. The anti-self-dual part carries energy with no such topological floor. Minimising the Yang–Mills functional forces $F_A^-\vert _H = 0$.
+The Bogomolny trick decomposes $\lVert F_A\vert _H \rVert^2 =\allowbreak{} \lVert F_A^+\allowbreak{} \rVert^2 +\allowbreak{} \lVert F_A^-\allowbreak{} \rVert^2$ into its self-dual and anti-self-dual pieces. Suppose $A$ is pulled back from a closed four-dimensional quotient $X$ of $M$ by the Reeb flow. Then the difference $k =\allowbreak{} \int \lVert F_A^+\allowbreak{} \rVert^2 -\allowbreak{} \int \lVert F_A^-\allowbreak{} \rVert^2$ is a topological invariant, a multiple of the second Chern number of the bundle on $X$, while neither integral is one by itself. The energy is $k + 2\int \lVert F_A^- \rVert^2$. So it is at least $k$, with equality exactly when $F_A^-\vert _H = 0$. If $k < 0$ the bound is $-k$, reached by the anti-self-dual connections.
 \end{example}
 
 \begin{example}[{Cosmological limits of $q$}]
@@ -22051,7 +22119,7 @@ Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature a
   \uses{ex:instanton, ex:self-dual-curvature}
 The abstract \refterm{aether-parameter}{aether deformation parameter} $q$ measures a connection's departure from classicality. Its concrete archimedean realisation follows.
 
-Let $A$ be an \refterm{categorical-instanton}{instanton} connection on $P$. Let $F_A^+$ be its self-dual curvature. Let $L_\varTheta(V, W) =\allowbreak{} -id\varTheta(V, \bar{W})$ be the Levi form. Because $\Lambda^{1,1} H^* \subset \Lambda^+\allowbreak{} H^*$ on the 4-dimensional distribution $H$, the Tanaka–Webster metric and Killing form define a natural contraction $\langle L_\varTheta, F_A^+\allowbreak{}\rangle_p \in \mathbb{R}$. The categorical aether deformation parameter over $\mathbb{C}$ or $\mathbb{R}$ evaluates to the smooth field
+Let $A$ be an \refterm{categorical-instanton}{instanton} connection on $P$. Let $F_A^+$ be its self-dual curvature. Let $L_\varTheta(V, W) =\allowbreak{} -id\varTheta(V, \bar{W})$ be the Levi form. When $H$ has rank four, $d\varTheta\vert _H$ is a self-dual form for the Levi metric and the orientation $(d\varTheta)^2$. Hence the Levi metric and the Killing form define a contraction $\langle L_\varTheta, F_A^+\allowbreak{}\rangle_p \in \mathbb{R}$. The categorical aether deformation parameter over $\mathbb{C}$ or $\mathbb{R}$ evaluates to the smooth field
 \[
   q(p) = 1 + \bigl\lvert\langle L_\varTheta, F_A^+ \rangle\bigr\rvert(p),
   \qquad p \in M.
@@ -27900,6 +27968,248 @@ So $\ell -\allowbreak{} n +\allowbreak{} 1 \le\allowbreak{} \deg \nabla \le\allo
 \]
 \end{proof}
 
+\begin{proposition}[{The Jones polynomial of a knot is one modulo $(1-t)(1-t^3)$}]
+  \label{prop:jones-polynomial-of-a-knot-near-one}
+  \blockannot[drafted]{prop:jones-polynomial-of-a-knot-near-one}{QOU.LinkCarrier.existsUnique_jonesW}{meqou-foundations/braids-and-knots/jones-polynomial-of-a-knot-near-one.md}
+  \uses{prop:markov-theorem}
+Let $s$ be a variable and $t = s^2$. By \hyperref[prop:markov-theorem]{Markov's theorem} a link type with at least one component is a class of braids, and an invariant of links is a function on these classes. The \emph{Jones polynomial} $V_L \in \mathbb{Z}[s, s^{-1}]$ is the only such function with $V = 1$ for the unknot and
+\[
+  t^{-1}\, V_{L_+} - t\, V_{L_-} = (s - s^{-1})\, V_{L_0}
+\]
+for links that differ only at one crossing, which is positive in $L_+$, negative in $L_-$ and smoothed in $L_0$ \cite{jones1985}. If the number of components is odd, in particular for a knot, $V_L$ is a Laurent polynomial in $t$.
+
+\emph{Let $K$ be a knot. Then there is exactly one Laurent polynomial $W_K \in \mathbb{Z}[t, t^{-1}]$ with}
+\[
+  V_K(t) = 1 - (1 - t)(1 - t^3)\, W_K(t) .
+\]
+
+\emph{For a link $L$ with $p$ components and total linking number $\mathrm{lk}$, the sum of the linking numbers of all pairs of components, the derivative in $t$ at $t = 1$, $s = 1$ is}
+\[
+  V_L'(1) = \tfrac{3}{2}\,(-2)^{p-1}\, \mathrm{lk} .
+\]
+
+So the Jones polynomial of a knot has no information at first order at $t = 1$: there $V_K(1) = 1$ and $V_K'(1) = 0$. For a link, the first order is the total linking number.
+
+\emph{Examples.} The trefoil that is the closure of $\sigma_1^3$ has $V = t + t^3 - t^4$ and $W = 1$. The figure-eight knot has $V = t^2 - t + 1 - t^{-1} + t^{-2}$ and $W = -t^{-2}$. The closure of $\sigma_1^2$ has $p = 2$ and $\mathrm{lk} = 1$, and $V'(1) = -3$.
+\end{proposition}
+
+\begin{proof}[{Proof: The Jones polynomial of a knot is one modulo $(1-t)(1-t^3)$}]
+  \label{prf:jones-polynomial-of-a-knot-near-one}
+  \blockannot[drafted]{prf:jones-polynomial-of-a-knot-near-one}{QOU.LinkCarrier.existsUnique_jonesW}{meqou-foundations/braids-and-knots/jones-polynomial-of-a-knot-near-one-proof.md}
+  \uses{prop:jones-polynomial-of-a-knot-near-one, rem:jones-invariant-base-change}
+The idea is that the three defining properties fix the Jones polynomial over every commutative ring. So to know $V$ at a special value of $s$ it is enough to find a function there with the same properties. Besides the crossing rule and the value $1$ at the unknot, $V$ gets the factor $-(s + s^{-1})$ when an unknotted, unlinked component is added. This follows from the crossing rule.
+
+These properties determine the values. Every link becomes an unlink when some of its crossings are changed. At each change the crossing rule gives $V_{L_+}$ from $V_{L_-}$ and $V_{L_0}$, or the other way round, because $t$ is a unit. By induction on the number of crossings, and then on the number of crossings to change, only the unlinks are left. So the values over a ring are \hyperref[rem:jones-invariant-base-change]{those of the polynomial}.
+
+\emph{Step 1: first order at $s = 1$.} Put $s = 1 + \varepsilon$ with $\varepsilon^2 = 0$, over $\mathbb{Q}$. Then $t^{\pm1} = 1 \pm 2\varepsilon$, $s - s^{-1} = 2\varepsilon$ and $s + s^{-1} = 2$. The claim is
+\[
+  V_L = (-2)^{p-1}\,(1 + 3\,\mathrm{lk}\,\varepsilon) .
+\]
+The right side is $1$ at the unknot and gets the factor $-2$ for a new unlinked component. For the crossing rule there are two cases.
+
+If the crossing is between two different components, then $L_+$ and $L_-$ have the same $p$, the linking number of $L_+$ is larger by $1$, and $L_0$ has $p - 1$ components. The left side is $(-2)^{p-1}(-4 + 3)\,\varepsilon$, and the right side is $2\varepsilon\,(-2)^{p-2}$. These are equal.
+
+If the crossing is of one component with itself, then $L_+$ and $L_-$ have the same $p$ and the same linking number, and $L_0$ has $p + 1$ components. The left side is $(-2)^{p-1}(-4)\,\varepsilon$, and the right side is $2\varepsilon\,(-2)^p$. These are equal.
+
+So the claim holds. Since $t = 1 + 2\varepsilon$, the coefficient of $\varepsilon$ is $2\,V_L'(1)$, which gives the formula for $V_L'(1)$. For a knot $\mathrm{lk} = 0$, so $1 - V_K$ has a zero of order at least two at $t = 1$.
+
+\emph{Step 2: third roots of unity.} Let $s^2 - s + 1 = 0$. Then $s + s^{-1} = 1$, and $t = s^2$ is a primitive third root of unity. The function $L \mapsto (-1)^{p-1}$ has the three properties: the factor for a new component is $-1$, and the crossing rule reads $(t^{-1} -\allowbreak{} t)(-1)^{p-1} =\allowbreak{} (s -\allowbreak{} s^{-1})(-1)^{p}$ in both cases, because smoothing changes $p$ by one and $t -\allowbreak{} t^{-1} =\allowbreak{} (s -\allowbreak{} s^{-1})(s +\allowbreak{} s^{-1}) =\allowbreak{} s -\allowbreak{} s^{-1}$. So $V_K = 1$ for a knot, at both primitive third roots of unity $t$.
+
+\emph{Step 3: division.} The function $(-1)^{p-1}\,V_L(-s)$ has the same defining properties as $V_L(s)$, so the two are equal. For odd $p$ only even powers of $s$ occur. So for a knot $1 - V_K$ is a Laurent polynomial in $t$ with integer coefficients. By steps 1 and 2 it is divisible over $\mathbb{Q}$ by $(1-t)^2(1 + t + t^2) = (1-t)(1-t^3)$. This polynomial has leading coefficient $1$, so the quotient has integer coefficients. It is unique because $\mathbb{Z}[t, t^{-1}]$ has no zero divisors.
+\end{proof}
+
+\begin{proposition}[{The Jones polynomial at $t = i$ is the sign of the Arf invariant}]
+  \label{prop:arf-invariant-from-the-jones-polynomial}
+  \blockannot[drafted]{prop:arf-invariant-from-the-jones-polynomial}{QOU.LinkCarrier.jones_theorem_19}{meqou-foundations/braids-and-knots/arf-invariant-from-the-jones-polynomial.md}
+  \uses{prop:jones-polynomial-of-a-knot-near-one, prop:positive-braid-genus}
+Let a knot $K$ be the closure of a braid word on $m + 1$ strands with $\ell$ letters. Letter $j$ is $\sigma_{c(j)}$ or $\sigma_{c(j)}^{-1}$, with $1 \le c(j) \le m$. Take one disc for each strand, and for each letter $j$ one band between the discs $c(j)$ and $c(j) + 1$. This is a connected surface with boundary $K$. Its genus $g$ satisfies $\ell = m + 2g$.
+
+The first homology of the surface modulo $2$ consists of the vectors $x \in \mathbb{F}_2^\ell$ for which the sum of the $x_j$ with $c(j) = i$ is $0$, for every $i$. It has $2^{2g}$ elements. The Seifert form of the surface gives on it the quadratic form
+\[
+  \theta(x) = \sum_{\substack{j < k \\ c(j) - c(k) \in \{0, 1\}}} x_j x_k \;+ \sum_{j \text{ negative}} x_j .
+\]
+The \emph{Arf invariant} $\mathrm{Arf}(K) \in \{0, 1\}$ is the value that $\theta$ takes more often.
+
+\emph{Let $V_K$ be the \hyperref[prop:jones-polynomial-of-a-knot-near-one]{Jones polynomial} and $W_K$ the Laurent polynomial with $V_K = 1 - (1-t)(1-t^3)\,W_K$. Then}
+\[
+  W_K(i) = \mathrm{Arf}(K), \qquad V_K(i) = (-1)^{\mathrm{Arf}(K)} .
+\]
+
+\emph{So the Arf invariant depends only on the knot. Let $\Delta_K$ be the Alexander polynomial with $\Delta_K(1) = 1$ and $\Delta_K(t^{-1}) = \Delta_K(t)$. Then $\Delta_K(-1)$ is $1$ modulo $8$ if $\mathrm{Arf}(K) = 0$, and $5$ modulo $8$ if $\mathrm{Arf}(K) = 1$.}
+
+These are Theorem 19 and Corollary 20 of \cite{jones1985}. The second part is older and due to Levine.
+
+\emph{Examples.} The Arf invariant is $1$ for the trefoil and for the figure-eight knot, with $\Delta(-1) = -3$ and $5$. It is $0$ for the closure of $\sigma_1^7$, with $\Delta(-1) = -7$.
+\end{proposition}
+
+\begin{proof}[{Proof: The Jones polynomial at $t = i$ is the sign of the Arf invariant}]
+  \label{prf:arf-invariant-from-the-jones-polynomial}
+  \blockannot[drafted]{prf:arf-invariant-from-the-jones-polynomial}{QOU.LinkCarrier.jones_theorem_19}{meqou-foundations/braids-and-knots/arf-invariant-from-the-jones-polynomial-proof.md}
+  \uses{prop:arf-invariant-from-the-jones-polynomial}
+The idea is that at $t = i$ the braid generators act in a Clifford algebra. The Jones polynomial is a trace there, and expanding the product of the letters gives the sum of the signs $(-1)^{\theta(x)}$.
+
+\emph{Step 1: the algebra.} Let $s^2 = t$ and $t^2 = -1$. Then $s^4 = -1$ and $(s + s^{-1})^2 = 2$. Let $\omega_1, \dots, \omega_m$ satisfy
+\[
+  \omega_i^2 = -1, \qquad \omega_i\omega_{i+1} = -\omega_{i+1}\omega_i, \qquad \omega_i\omega_j = \omega_j\omega_i \ \text{ for } |i - j| \ge 2 .
+\]
+The products of different $\omega_i$ in increasing order are a basis of this algebra. Let $T$ take the coefficient of $1$. Then $T(ab) = T(ba)$, because the product of two basis elements has a coefficient of $1$ only if they are equal. Put $c = -(s + s^{-1})/2$, so $2c^2 = 1$, and send
+\[
+  \sigma_i \mapsto c\,(1 + \omega_i), \qquad \sigma_i^{-1} \mapsto c\,(1 - \omega_i) .
+\]
+These are inverse to each other, and the braid relations hold.
+
+\emph{Step 2: the trace is the Jones polynomial.} For a braid $b$ on $m + 1$ strands let $F(b) =\allowbreak{} \bigl(-(s +\allowbreak{} s^{-1})\bigr)^m\, T(b)$. Since $t^{-1} = -t$,
+\[
+  t^{-1}\sigma_i - t\,\sigma_i^{-1} \mapsto -2tc = t\,(s + s^{-1}) = s^3 + s = s - s^{-1},
+\]
+which is the crossing rule. The function $F$ does not change under conjugation. If $b$ uses only $\sigma_1, \dots, \sigma_{m-1}$, then $T(b\,\sigma_m^{\pm1}) = c\,T(b)$, and $-(s + s^{-1})\,c = 1$, so $F$ does not change under stabilisation either. It is $1$ for one strand. By uniqueness of the Jones polynomial, $F(b)$ is the value of $V$ at $t$.
+
+\emph{Step 3: expand.} In the product over the letters of the word choose $\pm\omega_{c(j)}$ for the letters with $x_j = 1$ and $1$ for the others. The coefficient of $1$ is zero unless every $\omega_i$ is chosen an even number of times, that is, unless $x$ is in the homology modulo $2$. For such $x$ the sign is $(-1)^{\theta(x)}$. To see this, sort the chosen factors by their index.
+
+\begin{itemize}
+  \item Each negative letter gives one sign. This is the second sum of $\theta$.
+  \item A factor $\omega_{i+1}$ that stands before an $\omega_i$ gives one sign when they are exchanged. These are the pairs with $c(j) - c(k) = 1$.
+  \item After sorting, $2r$ equal factors multiply to $(-1)^r$. They form $r(2r - 1)$ pairs, which has the same parity as $r$. These are the pairs with $c(j) = c(k)$.
+\end{itemize}
+
+So $T(b) =\allowbreak{} c^\ell \sum_x (-1)^{\theta(x)}$. With $\ell = m + 2g$, $-(s + s^{-1})\,c = 1$ and $c^2 = 1/2$,
+\[
+  V_K(t) = 2^{-g} \sum_x (-1)^{\theta(x)} .
+\]
+
+\emph{Step 4: the sign.} The number $\theta(x)$ is the linking number modulo $2$ of $x$ with a copy of $x$ pushed off the surface. Two bands between the same discs, and two bands that interleave at a common disc, give the terms $x_jx_k$, and the half twist of a negative band gives the terms $x_j$. So the bilinear form of $\theta$ is the Seifert form plus its transpose, which modulo $2$ is the intersection form of the surface. The boundary is connected, so this form is non-degenerate on the $2g$-dimensional homology. The sum of signs of such a quadratic form is $\pm 2^g$: its square is $\sum_{x, y} (-1)^{\theta(x + y) + \theta(x)}$, and the sum over $x$ is zero unless $y = 0$, when it is $2^{2g}$. So $V_K(i) = 1$ if $\theta$ takes the value $0$ more often, and $-1$ if it takes the value $1$ more often. Since $(1 - i)(1 - i^3) = 2$, we have $V_K(i) = 1 - 2\,W_K(i)$, and $W_K(i) = \mathrm{Arf}(K)$.
+
+\emph{Step 5: the value at $-1$.} At $t = -1$, $s = i$ the crossing rule of $V$ is that of the \hyperref[prop:positive-braid-genus]{Conway polynomial} at $z = -2i$. For a knot the Conway polynomial has only even powers of $z$. So $V_K(-1) = \Delta_K(-1)$, and
+\[
+  \Delta_K(-1) = 1 - (1 + 1)(1 + 1)\,W_K(-1) = 1 - 4\,W_K(-1) .
+\]
+Since $-1 \equiv i$ modulo $1 + i$, the integers $W_K(-1)$ and $W_K(i)$ differ by a multiple of $1 + i$ in $\mathbb{Z}[i]$, hence by an even integer. So $\Delta_K(-1) \equiv\allowbreak{} 1 -\allowbreak{} 4\,\mathrm{Arf}(K)$ modulo $8$.
+\end{proof}
+
+\begin{proposition}[{The Alexander polynomial at $t = i$ of a knot that is a closed three-strand braid}]
+  \label{prop:alexander-values-of-closed-three-braids}
+  \blockannot[drafted]{prop:alexander-values-of-closed-three-braids}{QOU.LinkCarrier.conway_three_braid_knot_cases}{meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids.md}
+  \uses{prop:jones-polynomial-of-a-knot-near-one, prop:positive-braid-genus}
+Let $K$ be a knot and $\Delta_K$ its Alexander polynomial with $\Delta_K(1) = 1$ and $\Delta_K(t^{-1}) = \Delta_K(t)$.
+
+\emph{If $K$ is the closure of a braid on three strands, then}
+\[
+  \Delta_K(i) \in \{1, -1, 3, -3\} .
+\]
+
+\emph{So a knot with $\vert \Delta_K(i)\vert  > 3$ is not the closure of a braid on three strands.} This is Corollary 23 of \cite{jones1985}.
+
+\emph{Examples.} The trefoil has $\Delta = t - 1 + t^{-1}$ and $\Delta(i) = -1$. The figure-eight knot has $\Delta = -t + 3 - t^{-1}$ and $\Delta(i) = 3$. Both are closures of braids on three strands. The knot $6_1$, up to mirror image the closure of $\sigma_1^2\sigma_2\sigma_1^{-1}\sigma_3^{-1}\sigma_2\sigma_3^{-1}$ on four strands, has $\Delta = -2t + 5 - 2t^{-1}$ and $\Delta(i) = 5$. So neither it nor its mirror image is the closure of a braid on three strands.
+
+The test works in one direction only. A value in the list does not show that a knot is the closure of a braid on three strands.
+\end{proposition}
+
+\begin{proof}[{Proof: The Alexander polynomial at $t = i$ of a knot that is a closed three-strand braid}]
+  \label{prf:alexander-values-of-closed-three-braids}
+  \blockannot[drafted]{prf:alexander-values-of-closed-three-braids}{QOU.LinkCarrier.conway_three_braid_knot_cases}{meqou-foundations/braids-and-knots/alexander-values-of-closed-three-braids-proof.md}
+  \uses{prop:alexander-values-of-closed-three-braids}
+The idea is that at $t = i$ the braids on three strands act, up to scalars, through the group $S_4$ of permutations of four things. A knot needs a braid that permutes its strands in a cycle, and such braids become elements of order three in $S_4$.
+
+Let $b$ be a braid on three strands whose closure is the knot $K$, and let $e$ be its exponent sum. The permutation of $b$ is a cycle of length three, which is even, so $e$ is even. Let $s^2 = t$ with $t^2 = -1$, so $s^4 = -1$.
+
+\emph{Step 1: two formulas.} For every braid on three strands the \hyperref[prop:jones-polynomial-of-a-knot-near-one]{Jones polynomial} and the \hyperref[prop:positive-braid-genus]{Conway polynomial} $\nabla$ at $z = s - s^{-1}$ of the closure satisfy
+\[
+\begin{aligned}
+  t^{-e}\, V &= (s^2 + s^{-2})(-s)^{-e} + s^e \operatorname{tr} \psi(b), \\
+  t^{-e}\, V &= s^e + (t + 1 + t^{-1})\bigl((-s)^{-e} - \nabla\bigr) .
+\end{aligned}
+\]
+Here $\psi$ is the reduced Burau representation with $2 \times 2$ matrices, in which $\sigma_1$ and $\sigma_2$ have the eigenvalues $1$ and $x = -t^{-1}$. Both sides of each formula obey the same crossing rule and do not change under conjugation. With these two properties every braid is reduced to the braids $1$, $\sigma_1$, $\sigma_2$ and $\sigma_1\sigma_2$. There the formulas are checked directly, with the traces $2$, $1 + x$, $1 + x$ and $x$ of $\psi$.
+
+\emph{Step 2: the group.} At $t^2 = -1$ we have $x^2 = -1$. The matrix $\psi(\sigma_1\sigma_2)^3$ is a scalar, and $\psi(\sigma_1)^4 = 1$. So modulo scalars the images of $a = \sigma_1$ and $b' = \sigma_2$ satisfy $ab'a = b'ab'$, $(ab')^3 = 1$ and $a^4 = 1$. With $y = ab'a$ and $z = ab'$ these relations say $y^2 = z^3 = (z^{-1}y)^4 = 1$, which is a presentation of $S_4$. So $\psi$ modulo scalars factors through $S_4$. The map to the permutations of the three strands satisfies the same relations, so it factors through $S_4$ as well. It is the map $S_4 \to S_3$ whose kernel has the four elements $1$ and the double exchanges.
+
+The map from $S_4$ to matrices modulo scalars is injective. Every normal subgroup of $S_4$ other than $1$ contains the double exchanges, and $a^2$ is one of them, but $\psi(\sigma_1)^2$ has the eigenvalues $1$ and $-1$ and is not a scalar.
+
+\emph{Step 3: the trace.} The image of $b$ in $S_3$ is a cycle of length three, so its image in $S_4$ has order three. Hence $M = \psi(b)$ is not a scalar, but $M^3$ is. The eigenvalues of $M$ are $\lambda$ and $\lambda\zeta$ with $\zeta$ a primitive third root of unity, and since $1 + 2\zeta + \zeta^2 = \zeta$,
+\[
+  (\operatorname{tr} M)^2 = \lambda^2(1 + \zeta)^2 = \lambda^2\zeta = \det M = x^e .
+\]
+
+\emph{Step 4: the values.} At $t^2 = -1$ we have $s^2 + s^{-2} = 0$, so the first formula gives $V = t^e s^e \operatorname{tr} M$. Since $e$ is even, $V^2 =\allowbreak{} s^{6e}\,x^e =\allowbreak{} s^{6e}\,s^{-2e} =\allowbreak{} s^{4e} =\allowbreak{} (-1)^e =\allowbreak{} 1$. So $V = \pm 1$.
+
+Put $u = s^e$. As $e$ is even, $u^4 = 1$ and $(-s)^{-e} = u^{-1}$. Also $t + 1 + t^{-1} = 1$ and $t^{-e} = u^{-2}$. The second formula gives
+\[
+  \nabla = u + u^{-1} - u^{-2}\, V .
+\]
+If $u = \pm 1$, this is $\pm 2 - V$, which is one of $\pm1$, $\pm3$. If $u^2 = -1$, it is $V = \pm 1$. For a knot, $\nabla$ at $z = s - s^{-1}$ is $\Delta_K(t)$.
+\end{proof}
+
+\begin{proposition}[{A bound for the Alexander polynomial on the unit circle from the number of strands}]
+  \label{prop:alexander-bound-on-the-unit-circle}
+  \blockannot[drafted]{prop:alexander-bound-on-the-unit-circle}{QOU.LinkCarrier.qNat_mul_norm_conway_le}{meqou-foundations/braids-and-knots/alexander-bound-on-the-unit-circle.md}
+  \uses{prop:alexander-values-of-closed-three-braids, prop:positive-braid-genus}
+Let $n \ge 1$, let $0 < \theta < \pi/n$, and put $s = e^{i\theta}$ and $t = s^2$. Write
+\[
+  [n] = \frac{\sin n\theta}{\sin\theta} .
+\]
+
+\emph{Let $L$ be the closure of a braid on $n$ strands, and let $\nabla_L$ be its \hyperref[prop:positive-braid-genus]{Conway polynomial}. Then}
+\[
+  [n] \cdot \bigl|\nabla_L(s - s^{-1})\bigr| \;\le\; 2^{\,n-1} .
+\]
+
+The bound is Theorem 7.4 of \cite{stoimenow2006}, which has the same proof.
+
+\emph{For a knot $K$ with Alexander polynomial $\Delta_K$, normalised by $\Delta_K(1) = 1$ and $\Delta_K(t^{-1}) = \Delta_K(t)$, this is a bound for $\vert \Delta_K(t)\vert $. At $\theta = \pi/(n+1)$ the number $[n]$ is $1$, so}
+\[
+  \bigl|\Delta_K\bigl(e^{2\pi i/(n+1)}\bigr)\bigr| \;\le\; 2^{\,n-1}
+\]
+\emph{for every knot $K$ that is the closure of a braid on $n$ strands.}
+
+The left side is computed from the knot, and the right side depends only on the number of strands. So if $[n]\,\vert \Delta_K(t)\vert  >\allowbreak{} 2^{\,n-1}$ at one point of this arc of the unit circle, the knot needs more than $n$ strands.
+
+\emph{Example.} The figure-eight knot has $\Delta = 3 - t - t^{-1}$, which is $3 - 2\cos(2\pi/5) = 2.38\ldots$ at $t = e^{2\pi i/5}$. The Alexander polynomial of a connected sum is the product. The sum of three figure-eight knots therefore has the value $13.5\ldots > 2^3$, and it is not the closure of a braid on four strands.
+
+\emph{Four strands.} At $n = 4$ and $t = e^{2\pi i/5}$ the bound is $8$. A knot can come near to it. The closure of
+\[
+  \sigma_3^{-1}\sigma_1^{-1}\sigma_2\,\sigma_1^{-2}\sigma_3^{-1}\sigma_2^{-2}\sigma_3^{2}\,\sigma_2^{-1}\sigma_1^{-2}\sigma_2^{-2}
+\]
+is a knot, and its value is $\Delta(e^{2\pi i/5}) =\allowbreak{} 2 +\allowbreak{} 3\varphi =\allowbreak{} 6.854\ldots$, where $\varphi = (1 + \sqrt5)/2$.
+
+For $n = 3$ the bound at $t = i$ is $4$. The \hyperref[prop:alexander-values-of-closed-three-braids]{special values of closed three-strand braids} give the better bound $3$ there.
+\end{proposition}
+
+\begin{proof}[{Proof: A bound for the Alexander polynomial on the unit circle from the number of strands}]
+  \label{prf:alexander-bound-on-the-unit-circle}
+  \blockannot[drafted]{prf:alexander-bound-on-the-unit-circle}{QOU.LinkCarrier.qNat_mul_norm_conway_le}{meqou-foundations/braids-and-knots/alexander-bound-on-the-unit-circle-proof.md}
+  \uses{prop:alexander-bound-on-the-unit-circle, rem:burau-invariant-form-prior-art}
+The idea is that on this arc the reduced Burau matrices are unitary for a positive form, so the determinant that gives the Alexander polynomial is a product of $n - 1$ factors of absolute value at most $2$. This is the proof of Stoimenow \cite{stoimenow2006}.
+
+\emph{Step 1: the form.} Let $\beta$ be the reduced Burau representation, by $(n-1) \times (n-1)$ matrices. For $\vert s\vert  = 1$, after a change of the basis by powers of $s$, it \hyperref[rem:burau-invariant-form-prior-art]{preserves the Hermitian form} with the matrix \cite{squier1984}
+\[
+  J = \begin{pmatrix} s + s^{-1} & -1 & & \\ -1 & s + s^{-1} & -1 & \\ & -1 & \ddots & \ddots \\ & & \ddots & \ddots \end{pmatrix} .
+\]
+In this basis $\sigma_j$ acts by $v \mapsto v - s\,(e_j^* J v)\,e_j$. This map has the eigenvalues $1$ and $-s^2$, and it preserves $J$ because $s +\allowbreak{} \bar{s} =\allowbreak{} \vert s\vert ^2\,e_j^*Je_j$.
+
+Let $d_k$ be the determinant of the upper left $k \times k$ block. Expanding along the last row gives $d_{k+1} =\allowbreak{} (s +\allowbreak{} s^{-1})\,d_k -\allowbreak{} d_{k-1}$ with $d_0 = 1$ and $d_1 = s + s^{-1} = 2\cos\theta$. The numbers $[k+\allowbreak{}1] =\allowbreak{} \sin((k+\allowbreak{}1)\theta)/\sin\theta$ satisfy the same recursion with the same start, so $d_k = [k+1]$.
+
+Since $0 < \theta < \pi/n$, the numbers $[1], \dots, [n]$ are positive. So all $d_k$ with $1 \le k \le n - 1$ are positive, and $J$ is positive definite.
+
+\emph{Step 2: eigenvalues.} Each matrix $\beta(b)$ preserves a positive definite Hermitian form. So it can be diagonalised, and its eigenvalues $\lambda_1, \dots, \lambda_{n-1}$ have absolute value $1$.
+
+\emph{Step 3: the determinant.} For the closure $L$ of $b$,
+\[
+  \det\bigl(1 - \beta(b)\bigr) = \pm\, s^k\,[n]\;\nabla_L(s - s^{-1})
+\]
+for some integer $k$. This is Burau's formula for the Alexander polynomial. Hence
+\[
+  [n]\cdot\bigl|\nabla_L(s - s^{-1})\bigr| = \prod_{j=1}^{n-1} |1 - \lambda_j| \le 2^{\,n-1} .
+\]
+
+\emph{Step 4: the special angle.} At $\theta = \pi/(n+1)$ we have $\sin n\theta =\allowbreak{} \sin(\pi -\allowbreak{} \theta) =\allowbreak{} \sin\theta$, so $[n] = 1$.
+
+\emph{The knot on four strands.} The permutation of the word is a cycle of length four, so the closure is a knot. The determinant in step 3 gives
+\[
+  \Delta = t^5 - 4t^4 + 10t^3 - 12t^2 + 5t + 1 + 5t^{-1} - 12t^{-2} + 10t^{-3} - 4t^{-4} + t^{-5} .
+\]
+At $t = e^{2\pi i/5}$ we have $t^5 = 1$, $t + t^{-1} = \varphi - 1$ and $t^2 + t^{-2} = -\varphi$. The value is $3 +\allowbreak{} (5 -\allowbreak{} 4)(\varphi -\allowbreak{} 1) +\allowbreak{} (10 -\allowbreak{} 12)(-\varphi) =\allowbreak{} 2 +\allowbreak{} 3\varphi$.
+\end{proof}
+
 \begin{proposition}[{The triple linking number is defined exactly modulo the gcd of the linking numbers}]
   \label{prop:milnor-triple-number}
   \blockannot[drafted]{prop:milnor-triple-number}{BraidKnotOctonion.MilnorTriple.milnor_triple_number}{meqou-foundations/braids-and-knots/milnor-triple-number.md}
@@ -28911,7 +29221,7 @@ The positivity of $v_j \cdot v_j$ is the step that uses the geometry of real spa
 \sectionannot{sec:enveloping-algebras}
 The Hecke blocks of \hyperref[sec:categorical-braiding-knot-eigenbasis]{the eigenbasis section} are labelled by partitions, but their physical meaning comes from the \refterm{quantum-su2}{quantum group} $\mathcal{U}_q(\mathfrak{su}(2))$, constructed in \hyperref[sec:braiding-markov-vertex-operator]{the braiding and vertex-operator section}, whose centraliser on $V^{\otimes n}$ is $H_n(q)$ by \hyperref[prop:quantum-schur-weyl-duality]{quantum Schur–Weyl duality}. This section supplies the two pieces of that bridge used in computation: a central element that reads off spin, and the structure of each block.
 
-The first piece is the \hyperref[def:q-casimir]{$q$-Casimir}. It is central (\hyperref[prop:q-casimir-exists]{Proposition}), and when no $q^{2n} - 1$ with $n \ge 1$ is a zero divisor the whole centre is the polynomial ring in it (\hyperref[prop:q-casimir-centre]{Proposition}). Under the same condition it is the only element of the form $FE + \phi(K, K^{-1})$ acting on the highest-weight vector of every $V_j$ by $[j]_q[j+1]_q$ (\hyperref[prop:q-casimir-unique]{Proposition}), and that value tends to the classical $j(j+1)$ as $q \to 1$ (\hyperref[prop:q-casimir-classical-limit]{Proposition}); its eigenvalue and normalisation are discussed in two remarks. The second piece starts from Hoefsmit's \hyperref[prop:hoefsmit-seminormal-form]{seminormal form}, which writes each irreducible $H_n(q)$-module on standard tableaux with entries fixed by content differences, and adds Murphy's cellular basis of $H_n$ over any commutative ring (\hyperref[prop:murphy-basis]{Proposition}). With it, the simple modules of $H_n$ at every invertible $q$, roots of unity included, are classified by restricted partitions (\hyperref[prop:hecke-simple-modules-restricted]{Proposition}). In the seminormal basis, products of commuting generator idempotents decompose the identity by sym/alt pattern (\hyperref[thm:hoefsmit-ew-cell-content]{Theorem}). On three strands, $V^{\otimes 3}$ splits into its channels for every rank $N$ (\hyperref[prop:three-fold-quantum-schur-weyl-channels]{Proposition}). The section closes on the two-row decomposition of $V^{\otimes n}$ for the $R$-operator of $\mathrm{SU}_q(2)$ (\hyperref[lem:feynman-eigenbasis-decomposition]{Lemma}) and the resulting finite \hyperref[def:feynman-trace-collapse]{path-integral amplitude}; that vertex operators factor through the exceptional divisor is a conjecture whose terms are not yet precisely defined (\hyperref[conj:vertex-is-exceptional-divisor]{Conjecture}). A \hyperref[rem:vertex-localisation-model-scope]{remark} gives a one-crossing model and a limit on what braid words alone can produce.
+The first piece is the \hyperref[def:q-casimir]{$q$-Casimir}. It is central (\hyperref[prop:q-casimir-exists]{Proposition}), and when no $q^{2n} - 1$ with $n \ge 1$ is a zero divisor the whole centre is the polynomial ring in it (\hyperref[prop:q-casimir-centre]{Proposition}). Under the same condition it is the only element of the form $FE + \phi(K, K^{-1})$ acting on the highest-weight vector of every $V_j$ by $[j]_q[j+1]_q$ (\hyperref[prop:q-casimir-unique]{Proposition}), and that value tends to the classical $j(j+1)$ as $q \to 1$ (\hyperref[prop:q-casimir-classical-limit]{Proposition}); its eigenvalue and normalisation are discussed in two remarks. The second piece starts from Hoefsmit's \hyperref[prop:hoefsmit-seminormal-form]{seminormal form}, which writes each irreducible $H_n(q)$-module on standard tableaux with entries fixed by content differences, and adds Murphy's cellular basis of $H_n$ over any commutative ring (\hyperref[prop:murphy-basis]{Proposition}). With it, the simple modules of $H_n$ at every invertible $q$, roots of unity included, are classified by restricted partitions (\hyperref[prop:hecke-simple-modules-restricted]{Proposition}). In the seminormal basis, products of commuting generator idempotents decompose the identity by sym/alt pattern (\hyperref[thm:hoefsmit-ew-cell-content]{Theorem}). On three strands, $V^{\otimes 3}$ splits into its channels for every rank $N$ (\hyperref[prop:three-fold-quantum-schur-weyl-channels]{Proposition}). The section closes on the two-row decomposition of $V^{\otimes n}$ for the $R$-operator of $\mathrm{SU}_q(2)$ (\hyperref[lem:feynman-eigenbasis-decomposition]{Lemma}) and the resulting finite \hyperref[def:feynman-trace-collapse]{path-integral amplitude}. Maps between different numbers of strands need cups and caps as well, and \hyperref[prop:module-maps-are-tangles]{nothing more}.
 
 \begin{definition}[{The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$}]
   \label{def:q-casimir}
@@ -29899,28 +30209,18 @@ $2j = \lambda_1 - \lambda_2 = n - 2k$, so as $k$ runs from $0$ to $\lfloor n/2 \
 spin runs from $n/2$ down by steps of one to $(n \bmod 2)/2$, each value once.
 \end{proof}
 
-\begin{conjecture}[{Vertex operators factor through the exceptional divisor}]
-  \label{conj:vertex-is-exceptional-divisor}
-  \blockannot[spec]{conj:vertex-is-exceptional-divisor}{QOU.vertex_is_exceptional_divisor}{meqou-foundations/braids-and-knots/vertex-is-exceptional-divisor.md}
-  \uses{def:reeb-bundle, prop:braid-action-tensor}
-Let $\mathcal{S}$ be the \hyperref[ex:c-quantum-universe]{state bundle} of a QOU, and let
-\[
-  \mathcal{S}_p = \pi^{-1}(p) \cong \mathbb{P}^1(\mathbb{C})
-\]
-be the \refterm{exceptional-divisor}{exceptional divisor} at a brane point $p$, with $\mathcal{R}_p$ the \refterm{reeb-bundle}{Reeb bundle} over $\mathcal{S}_p$.
+\begin{proposition}[{Module maps between strands are linear combinations of tangles}]
+  \label{prop:module-maps-are-tangles}
+  \blockannot[drafted]{prop:module-maps-are-tangles}{QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality_sl2}{meqou-foundations/braids-and-knots/module-maps-are-tangles.md}
+  \uses{prop:quantum-schur-weyl-duality}
+\emph{Let $q \neq 0$ be not a root of unity and $V$ the two-dimensional representation of $U_q(\mathfrak{sl}_2)$. For all $m, n \ge 0$, every $U_q(\mathfrak{sl}_2)$-module map $V^{\otimes m} \to V^{\otimes n}$ is a linear combination of maps of tangles: composites of crossings, cups and caps.}
 
-\begin{enumerate}
-  \item \textbf{Localisation.} Every Hecke generator $\sigma_i \in H_n(R, q)$ acting on $V^{\otimes n}$ factors through the fibre functor restricted to $\mathcal{S}_p$. The \refterm{vertex-operator}{vertex operator} $\sigma_i \colon V^{\otimes n} \to\allowbreak{} V^{\otimes n}$ is supported entirely on $\mathcal{S}_p$ and acts as the identity on the base algebra $A_0$.
-  \item \textbf{Confinement.} Every Skein resolution is evaluated within the Reeb bundle $\mathcal{R}_p$. The braid word $\beta \in B_n$ evaluates as a Markov trace over $\mathcal{R}_p$, projecting to $A_0$ via the blow-down map.
-  \item \textbf{Completeness.} Call an \textbf{interaction at $p$} any $U_q(\mathfrak{sl}_2)$-module map $V^{\otimes m} \to V^{\otimes n}$, with $m, n \ge 0$. Every interaction at $p$ is a linear combination of the maps of tangles (braid crossings together with cups and caps) acting within $\mathcal{R}_p$, and no interaction requires external data.
-\end{enumerate}
+For $m = n$ crossings are enough, and this is \hyperref[prop:quantum-schur-weyl-duality]{Jimbo's theorem} \cite{jimbo1986} for two-dimensional $V$: the further central element of $\mathcal{U}_q(\mathfrak{gl}_2)$ acts on $V^{\otimes n}$ by a scalar, so it puts no further condition on a map. The general case follows by bending strands. Cups turn a map $V^{\otimes m} \to V^{\otimes n}$ into a map $V^{\otimes (m+n)} \to \emptystrand$, and caps turn it back. If $m + n$ is odd, the generator $K$ acts on $V^{\otimes (m+n)}$ with eigenvalues that are odd powers of $q$, none of which is $1$, so the map is zero. If $m + n = 2r$, bending $r$ strands the other way gives a map $V^{\otimes r} \to V^{\otimes r}$, which is the case already settled. In the language of diagrams these maps are spanned by Temperley–Lieb diagrams \cite{goodman-delaharpe-jones1989}, the states of Kauffman's bracket \cite{kauffman1987}.
 
-\textbf{Evidence.} The term "supported on $\mathcal{S}_p$" in items 1 and 2 is not yet given a precise definition, which is why the statement is a conjecture. Item 3 uses the definition of an interaction given there. The intended argument runs as follows. The braiding is given by the universal $R$-matrix (\hyperref[rem:r-matrix-braiding]{R-matrix braiding}), with $\sigma_i = \tau_i \circ R_{i,i+1}$; if, under the fibre functor, $V$ is a module over $\mathcal{O}(G_q)$ read as the structure sheaf of $\mathcal{S}_p$, the $R$-matrix acts fibrewise and $\sigma_i$ never meets the base algebra $A_0$, which is item 1. The Skein relation is the image of the Hecke relation under the Markov trace, so if that trace is computed over $\mathcal{R}_p$, every Skein resolution stays in $\mathcal{R}_p$, which is item 2. Item 3 then follows from items 1 and 2 together with the spanning theorem below. Every interaction is a combination of tangles, and a tangle is built from crossings, which act within $\mathcal{R}_p$ by items 1 and 2, and from cups and caps, the duality maps of $V$.
+Crossings alone are not enough for $m \neq n$: a braid word never changes the number of strands, and creating a pair $V^{\otimes m} \to V^{\otimes (m+2)}$ needs a cup.
+\end{proposition}
 
-\textbf{Item 3 and braid words alone.} With interactions defined as module maps, item 3 is the classical statement that, for $q$ not a root of unity, the $U_q(\mathfrak{sl}_2)$-module maps between tensor powers of $V$ are spanned by Temperley–Lieb diagrams \cite{jimbo1986} (see also \cite{goodman-delaharpe-jones1989}), that is, by tangles, the diagrams of Kauffman's bracket \cite{kauffman1987}. Braid words alone do not suffice. A braid word in $B_n$ maps $V^{\otimes n}$ to itself, so it never changes the number of strands, and a pair creation $V^{\otimes m} \to V^{\otimes (m+2)}$ needs a cup. A braid word also commutes with the action of $U_q(\mathfrak{sl}_2)$ \cite{jimbo1986}, so it preserves every weight space and every isotypic component: it changes no $U_q$ quantum number.
-\end{conjecture}
-
-\phantomsection\label{rem:vertex-localisation-model-scope}\begin{definition}[{Path-integral amplitude on the eigenbasis as a finite sum}]
+\begin{definition}[{Path-integral amplitude on the eigenbasis as a finite sum}]
   \label{def:feynman-trace-collapse}
   \blockannot[drafted]{def:feynman-trace-collapse}{QOU.FeynmanPathIntegrals.trace_collapse}{meqou-foundations/braids-and-knots/feynman-trace-collapse.md}
   \uses{lem:feynman-eigenbasis-decomposition}
@@ -36634,6 +36934,11 @@ Darin~R. Stephenson and James~J. Zhang.
 \newblock {Growth of graded Noetherian rings}.
 \newblock {\em Proceedings of the American Mathematical Society},
   125(6):1593--1605, 1997.
+
+\bibitem{stoimenow2006}
+A.~Stoimenow.
+\newblock {Properties of closed 3-braids}.
+\newblock 2006.
 
 \bibitem{suslin1991}
 A.~A. Suslin.
