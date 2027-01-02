@@ -56,7 +56,8 @@ The form is now natural: one entry of the dual of the photon. The open question 
 
 ## 6. Limits
 
-Script: `scripts/photon_dual_check.py`, exact; it tests its own multiplication for associativity and trace property. By hand: that the properties used in Lean describe the coefficient in the diagram basis. Jones-Wenzl projectors and their expansion: Wenzl; Frenkel and Khovanov; Morrison, from memory, not read here.
+Script: `scripts/photon_dual_check.py`, exact; it tests its own multiplication for associativity and trace property. By hand: that the properties used in Lean fix the coefficient in the diagram basis. A diagram with a cup at place i is e_i e_j times itself, with j next to i. So it gives 0 unless its only innermost cup is at the last place, and then it has no other cup. The same holds for the caps. What is left is c and 1. (Argument of the independent reader, checked there on all diagrams for n = 2 to 7.)
+Independent reading at b27458a669: PASS for this note and its four Lean files, each built alone; the library as a whole was not built. Jones-Wenzl projectors and their expansion: Wenzl; Frenkel and Khovanov; Morrison, from memory, not read here.
 
 ## 7. Can the nine edges of two joined tetrahedra be the strands of the photon?
 
@@ -68,7 +69,7 @@ Proposal of the swarm manager: (P1) the photon lives on all edges of the figure,
 - *The edges are not a line.* Two edges are neighbours when they share a corner. In the figure each of the nine edges has 5 or 6 neighbours (exact). The algebra of this relation is not TL_9. To number the edges is a choice.
 - *The book's three strands.* Three edges occur for (d, e) = (1, 2), (3, 1) and (0, 3). In none of them are the tips of degree 2. So the rule that gives 9 does not give the photon of the book.
 
-There is a second objection (Bring worker, `2027-01-02-share-of-one-pair.md` on #22803, not read here): the photon commutes with the symmetric projection, so a closed symmetric state does not see it at all. "Equal strands in the symmetric state" and "the photon acts on them" exclude each other.
+There is a second objection (Bring worker, `2027-01-02-share-of-one-pair.md` on #22803, not read here): the photon, acting by conjugation, commutes with the symmetric projection, so a closed symmetric state does not see it at all. "Equal strands in the symmetric state" and "the photon acts on them" exclude each other.
 
 *The choice of the face.* For general degrees the strand that gives the tips is a choice. In the Standard Model with W as the tips there are 7 edges before and 10 after, and the change of the weight is [3]/([7][10]) instead of 1/([9][10]). The general formula is [m]/([N][N+m]) for m missing edges (**Lean** `stepWeight_sub`).
 
@@ -89,7 +90,7 @@ None of them is a statement about the coupling.
 
 Owner, relayed: "[2]9 is large---> goes away b/c symmetric".
 
-**This is right in the following sense.** [2]^n counts *all* states of n strands, and [n+1] counts the *symmetric* ones. Both are values of the category's own trace, in which a loop is [2]. The closed symmetric state of total weight 1 in this trace is p_n/[n+1]. It is the same element as the dual of 1 in section 3 (**Lean** `dualOne`, `loop_dualOne_one`, `dual_entry`). So for a symmetric state one divides by [n+1], and [2]^n does not enter.
+**This is right in the following sense.** [2]^n is the quantum count of *all* states of n strands, and [n+1] is the quantum count of the *symmetric* ones. Both are values of the category's own trace, in which a loop is [2]. The closed symmetric state of total weight 1 in this trace is p_n/[n+1]. It is the same element as the dual of 1 in section 3 (**Lean** `dualOne`, `loop_dualOne_one`, `dual_entry`). So for a symmetric state one divides by [n+1], and [2]^n does not enter.
 
 Where the two factors come from:
 

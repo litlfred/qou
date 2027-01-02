@@ -186,7 +186,7 @@ theorem loop_dualOne_mul {n : ℕ} (hu : ∀ k ≤ n, IsUnit (qint δ (k + 1))) 
     loopTrace T n (dualOne δ n * (e K δ adjFin i * x)) = 0 := by
   rw [dualOne, smul_mul_assoc, ← mul_assoc, (jw_spec_of_isUnit δ n hu).1 i, zero_mul, smul_zero, map_zero]
 
-/-- **The entry of the dual form**, for the loop trace. -/
+/-- **The entry of the dual form**, for the loop trace. It has content when `[n+2]` is a unit too; otherwise both sides are `0`. -/
 theorem dual_entry {n : ℕ} (hu : ∀ k ≤ n, IsUnit (qint δ (k + 1))) {φ : TLFin K δ n →ₗ[K] K} (h : IsChainCoeff δ φ) :
     φ (dualOne δ n) = (-1) ^ n * (Ring.inverse (qint δ (n + 1)) * Ring.inverse (qint δ (n + 2))) := by
   rw [dualOne, map_smul, h.jw hu, smul_eq_mul]; ring
