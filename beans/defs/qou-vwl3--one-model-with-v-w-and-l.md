@@ -753,3 +753,7 @@ Cut 10 (#22920 at b90b680b64): second reader NOT YET, small text repairs. For th
 ## 2027-01-02, about 20:05Z, swarm manager #2
 
 OWNER: "can they accoutn for [9][10] or [3][3][2][5]?". By sympy, NOT independently read: the Alexander polynomial of T(2,n) at t = -q^2 is [n] up to sign and a power of q, odd and even n; so T(2,9) and T(2,10), the two two-strand members of genus 4, give [9] and [10]; T(3,5) does not give [10]. [9] = [3]_q [3]_(q^3), [10] = [2]_q [5]_(q^2); all at one q the product is 97.25, not 123.27. T(2,3)#T(2,3)#T(2,2)#T(2,5) has total genus 4 and determinant 90 (one of 66 products of genus 4 with at most five factors). [n] is the conductance of n parallel edges with weights q^(n-1) ... q^-(n-1). Open: why a product, why two strands, the factor q, the 0.155 %. Nothing selected. With session_01EucfRnEmnZw1188mv9C5Em.
+
+## 2027-01-02, about 20:15Z, swarm manager #2
+
+OWNER CARD: page bound-to-a-line, paragraph "At most two strands" with three_bound without the charge condition: "Yes, replace it (Recommended)"; by session_01EucfRoDDZKZe7AcLxLm1US. OWNER: "like total/product tubal reeb rotations per strand?". By hand, NOT read: [N]_q [k]_(q^N) = [N k]_q for N strands with k full turns each, T(N, N k). In genus <= 4 two strands allow k <= 5, which gives [10]; three strands allow k <= 2, which gives [6], not [9]. T(2,9) has 4 1/2 turns per strand. Nested gears give [90], side by side [9][10]. So the rule "as many full turns as fit" does not return the pair 9, 10. Nothing selected.
