@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T18:31:37Z",
- "generatedBy": "preview-index.yml run 53339561643",
+ "generatedAt": "2027-01-02T18:58:58Z",
+ "generatedBy": "preview-index.yml run 53342826631",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,36 @@
  },
  "prs": [
   {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8daa84a22c2806fcc815053acee9a52b43a03497",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T18:56:00Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7e88441639d3953b8962da515c0a10ece18646ef",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2027-01-02T18:34:20Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
    "number": 22994,
    "title": "Volume 1: a closing chapter on Computation",
    "stage": "draft",
@@ -75,18 +105,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
    }
-  },
-  {
-   "number": 23008,
-   "title": "Research note: charge as a field on Bring's loops, and the response of a chain of curves",
-   "stage": "draft",
-   "labels": [],
-   "head": "db558579b9657133004871b9627f69e018c4f0c4",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T18:25:46Z",
-   "createdAt": "2027-01-02T18:25:46Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 23007,
@@ -222,21 +240,6 @@
    "preview": "claude-project-thread-ll301m"
   },
   {
-   "number": 22996,
-   "title": "Draft texts: the clock condition, and light as the turning of the line (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5a26086f720100378bc9c82a0279f33f2c357fb9",
-   "branch": "claude/clock-condition-drafts-2027-01-02",
-   "updatedAt": "2027-01-02T17:39:08Z",
-   "createdAt": "2027-01-02T17:29:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
    "number": 20052,
    "title": "Frame coaction: adjoint on the aether; write-up of the energy derivation",
    "stage": "draft",
@@ -268,21 +271,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
    }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7e88441639d3953b8962da515c0a10ece18646ef",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2027-01-02T17:33:28Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21350,
@@ -366,21 +354,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8daa84a22c2806fcc815053acee9a52b43a03497",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T16:59:07Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
