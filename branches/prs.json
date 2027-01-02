@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T17:21:19Z",
- "generatedBy": "preview-index.yml run 53330987122",
+ "generatedAt": "2027-01-02T17:31:11Z",
+ "generatedBy": "preview-index.yml run 53332213779",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,142 @@
  },
  "prs": [
   {
+   "number": 22998,
+   "title": "Stale Non-Lean Train 18p: salvage 9 clean non-Lean files from #20814 and #20817",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3a71d7aeb9fee40a101500ba249d5ca912482d5e",
+   "branch": "claude/stale-nonlean-train-18p-2027-01-02",
+   "updatedAt": "2027-01-02T17:30:33Z",
+   "createdAt": "2027-01-02T17:30:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22997,
+   "title": "Shortest curves in the letters of V and W, and networks with full exchange",
+   "stage": "draft",
+   "labels": [],
+   "head": "9cac17ef021190df6639dd0206aa188ab244a823",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T17:30:04Z",
+   "createdAt": "2027-01-02T17:30:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22994,
+   "title": "Volume 1: a closing chapter on Computation",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7a36ea574801c38d3de854e7d932b2923424e16a",
+   "branch": "claude/computation-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T17:29:17Z",
+   "createdAt": "2027-01-02T17:18:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
+   }
+  },
+  {
+   "number": 22954,
+   "title": "Volume 1: a closing chapter, Information",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "6c3b612dd06efb38598f883056d1278f6a79436f",
+   "branch": "claude/information-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T17:29:16Z",
+   "createdAt": "2027-01-02T16:25:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22996,
+   "title": "Draft texts: the clock condition, and light as the turning of the line (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "da3cfa0db0d7d521010c0c0acbe9f64bcbc94ccc",
+   "branch": "claude/clock-condition-drafts-2027-01-02",
+   "updatedAt": "2027-01-02T17:29:06Z",
+   "createdAt": "2027-01-02T17:29:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22986,
+   "title": "docs+lean: repair the tau and beta decay pages against Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "09c22d8c9b46380e123ed17d18a43e887ffde6e4",
+   "branch": "claude/tau-beta-decay-pages-2027-01-02",
+   "updatedAt": "2027-01-02T17:28:06Z",
+   "createdAt": "2027-01-02T17:14:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22985,
    "title": "docs: the genus-four pair, the choices behind 9 and 10, row 15 and the H2 channels",
    "stage": "draft",
    "labels": [],
-   "head": "101547f270042b20dfe6fb9a0c45da32a3ada950",
+   "head": "ab0eab1fc45746e3e437ac71c320f8b5993d208f",
    "branch": "claude/genus-four-pair-pages-2027-01-02",
-   "updatedAt": "2027-01-02T17:20:36Z",
+   "updatedAt": "2027-01-02T17:28:05Z",
    "createdAt": "2027-01-02T17:14:00Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
+  },
+  {
+   "number": 20445,
+   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "18dd2e22e367451d50d0fad5873b6826e547b19a",
+   "branch": "claude/project-thread-rordpb",
+   "updatedAt": "2027-01-02T17:27:18Z",
+   "createdAt": "2026-12-27T04:35:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
+   },
+   "preview": "claude-project-thread-rordpb"
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "2f8410f2d0da205d701b0bee1dbe7a0c9ada0279",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2027-01-02T17:26:13Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
   },
   {
    "number": 22995,
@@ -88,52 +211,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
-  },
-  {
-   "number": 22984,
-   "title": "The photon in a chart and on the whole: three and nine strands from shortest curves",
-   "stage": "ready",
-   "labels": [],
-   "head": "e5e6a0cb295471293ee3c2a508d7cfa7a9ce99b5",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T17:20:08Z",
-   "createdAt": "2027-01-02T17:11:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22994,
-   "title": "Volume 1: a closing chapter on Computation",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7a859977f704b791ac87774035d00f6e45aa9860",
-   "branch": "claude/computation-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T17:18:37Z",
-   "createdAt": "2027-01-02T17:18:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   }
-  },
-  {
-   "number": 22954,
-   "title": "Volume 1: a closing chapter, Information",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7da89758c485b81741ad46917567ff8c2ce2d6a2",
-   "branch": "claude/information-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T17:18:28Z",
-   "createdAt": "2027-01-02T16:25:40Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22992,
@@ -166,30 +243,6 @@
    }
   },
   {
-   "number": 22986,
-   "title": "docs+lean: repair the tau and beta decay pages against Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "41f51aa9f047f4b46d06f439137334fedb95dd18",
-   "branch": "claude/tau-beta-decay-pages-2027-01-02",
-   "updatedAt": "2027-01-02T17:14:02Z",
-   "createdAt": "2027-01-02T17:14:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22977,
-   "title": "Kohno's theorem for so(N) and sp(N): the KZ monodromy is the R-matrix representation",
-   "stage": "ready",
-   "labels": [],
-   "head": "01d2810125a3cbaa55900f70ec02d34449e80713",
-   "branch": "claude/kz-monodromy-so-sp-2027-01-02",
-   "updatedAt": "2027-01-02T17:02:14Z",
-   "createdAt": "2027-01-02T17:02:14Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
@@ -203,18 +256,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22976,
-   "title": "Paper page: recursions for the coloured Jones polynomials of 3_1, 4_1, 5_2, 6_1",
-   "stage": "ready",
-   "labels": [],
-   "head": "2c6c0a4f94f8efcc1a17fd4986117ecb7291b9bb",
-   "branch": "claude/twist-knot-recursions-2027-01-02",
-   "updatedAt": "2027-01-02T16:57:22Z",
-   "createdAt": "2027-01-02T16:57:22Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22971,
@@ -322,24 +363,6 @@
    }
   },
   {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "2f8410f2d0da205d701b0bee1dbe7a0c9ada0279",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2027-01-02T16:27:22Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
-  },
-  {
    "number": 21378,
    "title": "Define the photon as a natural operator, with chart forms in one section",
    "stage": "draft",
@@ -416,24 +439,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
    }
-  },
-  {
-   "number": 20445,
-   "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "18dd2e22e367451d50d0fad5873b6826e547b19a",
-   "branch": "claude/project-thread-rordpb",
-   "updatedAt": "2027-01-02T16:17:02Z",
-   "createdAt": "2026-12-27T04:35:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
-   },
-   "preview": "claude-project-thread-rordpb"
   },
   {
    "number": 20052,
