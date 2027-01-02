@@ -1,12 +1,12 @@
 # Is there a bond rule that ignores the nucleons in between? (2027-01-02)
 
-Bean qou-6ldx. Continues [five nucleons and the allowed swaps](2027-01-02-five-nucleons-and-allowed-swaps.md). Research only: no page changes. No measured value is used.
+Bean qou-6ldx. Continues [five nucleons and the allowed swaps](2027-01-02-five-nucleons-and-allowed-swaps.md). The result is on the page `prop:no-spectator-free-bond`; the rest of this note is research. No measured value is used.
 
 Status words: **Lean** = proved in `QOU/Nuclear/SpectatorFreeBond.lean`; **numeric** = floating point at the values named; **by hand** = a short argument here.
 
 ## Answer
 
-1. **No, not for real `q > 0` other than 1,** if the energy is a real one (a symmetric, or Hermitian, operator) and the spin symmetry at `q` is kept. Four neutrons are enough to see it. (Algebra: Lean. The step from the rule to the algebra: by hand.)
+1. **No, not for real `q > 0` other than 1,** if the energy is a real one (a symmetric, or Hermitian, operator) and the spin symmetry at `q` is kept. Four neutrons are enough to see it. (Lean, from the conditions on the values of one and of two bonds on the plane of spin zero. That the bonds act on this plane, with these conditions: by hand.) The page is `prop:no-spectator-free-bond`.
 2. **At `q = 1` there is such a rule:** the plain exchange of two nucleons.
 3. **So one of four things must give way** for real `q > 0` other than 1, if neighbours keep their usual bond: bonds only between neighbours, or real energies, or independence of the nucleons in between, or the symmetry at the same `q`.
 4. **The reason is geometric.** In a plane, three lines can meet at equal angles only if the angle is at most 60 degrees. Two bonds that share a nucleon meet at 60 degrees at `q = 1`, and at a wider angle for every other real `q > 0`.
@@ -38,8 +38,8 @@ Take four neutrons in a row. Their isospin is fixed, so a bond acts on the spins
 
 So `ℓ₁₂`, `ℓ₂₃`, `ℓ₁₃` are three lines in a plane with the same overlap `C` in pairs.
 
-**Three lines in a plane.** Take unit vectors on them. Their Gram determinant is zero (Lean, `gram_zero`). With `x + iy` the product of the three inner products round the triangle, this reads `1 + 2x − 3C = 0` with `x² + y² = C³`. Hence `(C − 1)²(4C − 1) = 4y² ≥ 0`, so `C ≥ 1/4`, since `C ≠ 1`
-(Lean, `overlap_ge`). But `C = 1/[2]²`, and `[2] > 2` for real `q > 0` other than 1. So `q = 1` (Lean, `q_eq_one`). ∎
+**Three lines in a plane.** A line in a plane with complex coordinates is a unit vector in space (its Pauli vector), and two lines with overlap `C` have unit vectors with the product `2C − 1`. The sum of the three vectors has the square `3 + 6(2C − 1)`, which is not negative. So `C ≥ 1/4`. But `C = 1/[2]²`, and `[2] > 2` for real `q > 0` other than 1. So `q = 1`
+(Lean, `no_rule`. It assumes the values of one and of two bonds, `B₁₂ = B₃₄`, and the value for neighbours, and covers this section from "The third line" on. The value for neighbours comes from `cup_sum`; `B₁₂ = B₃₄` is by hand). ∎
 
 The plane may be complex, so a phase in the rule does not help.
 

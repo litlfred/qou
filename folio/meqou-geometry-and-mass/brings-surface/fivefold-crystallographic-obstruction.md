@@ -2,4 +2,4 @@ By the classical crystallographic restriction (Nicolas Bourbaki \cite[Ch.~VI, §
 
 See [Table 1](#tbl:fivefold-symmetry-table1-data).
 
-The $5$-fold symmetry of :refterm[Bring's surface]{#meqou-foundations:brings-surface} uniquely breaks periodicity. It is carried by $T_{3,5}$, the weak force mediator, which is the only force violating parity and utilizing massive carriers ($W^{\pm}$, $Z^0$). The $5$-fold symmetry confines the weak force to local, aperiodic interactions, accounting for its weakness.
+The $5$-fold symmetry of :refterm[Bring's surface]{#meqou-foundations:brings-surface} uniquely breaks periodicity. It is carried by $T_{3,5}$, read as the weak vertex. The weak force is the only force violating parity and utilizing massive carriers ($W^{\pm}$, $Z^0$). The $5$-fold symmetry confines the weak force to local, aperiodic interactions, accounting for its weakness.
