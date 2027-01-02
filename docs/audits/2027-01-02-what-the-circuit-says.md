@@ -135,9 +135,9 @@ Lean (`CircuitShares.lean`, for every n, q·q′ = 1): `all_ways` (the n(n+1) wa
 
 **(3) Weights above 1 and Landauer.** In the Landauer reading a channel transmits T with 0 ≤ T ≤ 1, and 1/α counts channels with T = 1 in the units of one open channel.
 - The ratio (all ways)/(one way) does not change when all weights are scaled, so the overall size is not the problem. The relative sizes are.
-- Take a mirror way as the open channel, T = 1. Then n(n+1)/2 of the ways weigh more than it (45 for n = 9), n weigh the same (9), and n(n−1)/2 weigh less (36), up to q^{2n} more than it (script). So 45 ways would have T > 1. That is not a Landauer count.
-- The only scale with every T ≤ 1 makes the heaviest way, i = j = 1 with weight q^{2n−1}, the open channel. Then T = q^{−2(i+j−2)}: each place moved costs a factor q^{−2}, a step of 2 ln q in the exponent, as for a potential barrier. This is a consistent set of transmissions, but its unit channel is the heaviest way, not a mirror way, and the ratio is [9][10]/q^{17}.
-- So the Landauer reading with a mirror way as the unit is refuted by the bound T ≤ 1. With the heaviest way as the unit it is consistent and gives another number. Neither is on a page.
+- Take a mirror way as the open channel, T = 1. For q > 1, n(n+1)/2 of the ways weigh more than it (45 for n = 9), n weigh the same (9), and n(n−1)/2 weigh less (36), up to q^{2n} more than it (script). So 45 ways would have T > 1. That is not a Landauer count. (For q < 1 the heavier and the lighter ways change places.)
+- Making the heaviest way, i = j = 1 with weight q^{2n−1}, the open channel gives T_ij = q^{−2(i+j−2)} ≤ 1 for every way: each place moved costs a factor q^{−2}, a step of 2 ln q in the exponent, as for a potential barrier. But T ≤ 1 for each way is necessary and not enough. If the ways i → j are the parts of the transmission out of place i, what leaves one place is at most 1: Σ_j T_ij ≤ 1, and all 90 together carry at most 9. With T = q^{−2(i+j−2)} the first place alone gives 1 + q^{−2} + … > 1, and at q = 1 the 90 ways would each have T = 1 against the bound 9 (the checker's point). So this set of transmissions is consistent only if the 90 ways are 90 separate channels, which is one more premise.
+- So the Landauer reading with a mirror way as the unit is refuted by T ≤ 1. With the heaviest way as the unit it is refuted by the bound on what leaves one place, unless the 90 ways are 90 separate channels, a premise no page gives; it would then give [9][10]/q^{17}. Neither version is on a page.
 
 **(4) One mirror way or nine.** All nine mirror ways have the same weight. In a Landauer count nine equal channels conduct nine units, so the ratio would be q[9][10]/9. I found no page that selects one of them; choosing one is a choice.
 
@@ -151,7 +151,7 @@ Lean (`CircuitShares.lean`, for every n, q·q′ = 1): `all_ways` (the n(n+1) wa
 - K⁻¹₁₁ = [n]/[n+1], a two-way cable.
 - a·(A⁻¹)₁₁ = q⁻¹·[n]/[n+1] (the share of `ChainShare`), √(ab)·(A⁻¹)₁₁ = [n]/[n+1], and b·(A⁻¹)₁₁ = q·[n]/[n+1].
 - So the brackets are two-way, and the factor q^{∓1} is √(a/b) or √(b/a): which of the two directed weights the share is measured in. It is not a scale: a common factor of a and b drops out (`share_scale`). It is the direction. The factor 1/q of 1/(q[9][10]) measures the share in the weight of V, the forward direction.
-- Both the leak [2] − 2 and this factor come from b/a alone. At a = b (q = 1) both vanish, and the step from 9 to 10 links is 1/90 (W-FSC's test, relayed by the manager): an ordinary divider, no Hall rotation.
+- Both the leak [2] − 2 and this factor come from b/a alone. At a = b (q = 1) the leak vanishes and the factor becomes 1, and the step from 9 to 10 links is 1/90 (W-FSC's test, relayed by the manager): an ordinary divider, no Hall rotation.
 - This corrects the wording of §2 item 3 only in emphasis: the end response is two-way, as §4 already says. The transfer responses stay one-way, (A⁻¹)ᵢⱼ/(A⁻¹)ⱼᵢ = q^{2(i−j)}.
 
 **(3) The leak and the grounded ends on a page.** `prop:colour-ladder-massive-kenyon-chain` item 1 has exactly K = Δ + m² with m² = [2] − 2 = (q − 1)²/q, Dirichlet ends, and Green function G_N(i, j) = [min(i,j)][N + 1 − max(i,j)]/[N + 1], so G_N(1,1) = [N]/[N+1]. The page calls m² the mass of the chain of the unknot colour ladder. It does not say that the leak is the mass of a charged pair, or that the grounded ends are the boundary of the surface; those are readings.
@@ -160,14 +160,22 @@ Lean (`CircuitShares.lean`, for every n, q·q′ = 1): `all_ways` (the n(n+1) wa
 
 ## 12. The choices, counted (E7)
 
-With the network of §3 fixed, the chain form 1/(q[9][10]) as a circuit needs:
+The two readings need different choices, so they are listed apart. With the network of §3 fixed:
+
+**The cable reading** (1/(q[9][10]) as the step of the end response):
 1. the chain of eight and nine curves (the genus-4 reading of `chain-response`);
-2. the response at the free end (not at the second curve);
-3. the share measured in the forward weight a (1/q), not in b (q) or √(ab) (1);
-4. in the mirror reading: the row where the charge lands (Δ₁₀) rather than the row it leaves (Δ₉), which is the same choice as 3, q^{−1} against q;
-5. one mirror way and not nine;
-6. the unit channel being a mirror way at all, which the Landauer bound T ≤ 1 forbids (§10 (3)).
-Choices 3 and 4 are one choice seen twice. So there are five, one of which (6) conflicts with the Landauer reading it was meant to supply. None is made here.
+2. the response at the free end, not at the second curve;
+3. the share measured in the forward weight a (factor 1/q), not in b (q) or √(ab) (1);
+4. missing, and on no page: that this number is the ratio of half the impedance of the vacuum to one quantum of resistance.
+
+**The mirror reading** (1/α as all ways over one way):
+1. the chain of eight and nine curves, as above;
+2. the row where the charge lands (Δ₁₀) rather than the row it leaves (Δ₉); this is choice 3 of the cable seen again, q^{−1} against q;
+3. one mirror way and not nine;
+4. a mirror way as the unit channel, which the Landauer bound T ≤ 1 forbids (§10 (3));
+5. missing, and on no page: that the vacuum conducts as the sum over all ways with these weights.
+
+None of these choices is made here.
 
 ## 13. Verdicts, part two
 
@@ -177,7 +185,8 @@ Choices 3 and 4 are one choice seen twice. So there are five, one of which (6) c
 | mirrors are the permutations of the half twists Δ₁₀ and Δ₉ | cited (page + Garside) |
 | q^{∓1} is the parity of the rows; the cap picks no sign | by hand, script |
 | vacuum = all ways, channel = one way | reading, no page |
-| Landauer with a mirror way as unit | refuted (45 ways would have T > 1) |
+| Landauer with a mirror way as unit | refuted (for q > 1, 45 ways would have T > 1) |
+| Landauer with the heaviest way as unit | refuted by Σ_j T_ij ≤ 1, unless the 90 ways are 90 separate channels (a premise no page gives) |
 | one mirror way rather than nine | choice |
 | chain ⇔ cable q·K after rescaling, equal corner, every n | proved |
 | share's q is the direction (√(a/b)), not scale | script, with `share_scale` |
