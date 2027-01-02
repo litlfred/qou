@@ -150,6 +150,8 @@ export default chapter({
         "vectors-hadrons-intro",
         "quantum-schur-weyl-duality",
         "quantum-schur-weyl-duality-proof",
+        "webs-span-the-maps-between-colour-strands",
+        "webs-span-the-maps-between-colour-strands-proof",
         "temperley-lieb-comodule-maps",
         "temperley-lieb-comodule-maps-proof",
         "temperley-lieb-crossing-is-the-r-matrix",
