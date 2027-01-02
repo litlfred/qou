@@ -37,7 +37,7 @@ export default remark({
     "prop:quantum-modules-no-symmetry",
     "meqou-foundations:prop:quantum-schur-weyl-duality",
     "meqou-foundations:prop:weyl-module-dimension",
-    "meqou-foundations:conj:fibre-polynomial-growth",
+    "meqou-foundations:prop:fibre-polynomial-growth",
     "def:standard-model",
     "prop:three-generations-even-ladder",
   ],

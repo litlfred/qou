@@ -10,7 +10,7 @@ export default theorem({
   uses: [
     "def:quantum-observable-universe",
     "thm:channel-ranks",
-    "conj:fibre-polynomial-growth",
+    "prop:fibre-polynomial-growth",
     "prop:transcription-fibre-rank-two",
     "thm:aether-as-observer-colimit",
   ],

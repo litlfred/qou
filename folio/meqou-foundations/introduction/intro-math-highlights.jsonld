@@ -14,7 +14,7 @@
   "kind": "prose",
   "title": "Results for mathematicians",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "text": "intro-math-highlights.md",
   "provenance": "authored"
