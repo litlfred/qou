@@ -561,3 +561,7 @@ Duality and loops, session_01EucfRm6QEdDzqJjxFoTDu5, #22862 head 14f49d6d44: one
 ## 2027-01-02 19:30Z, swarm manager #2
 
 TRACE FORM ON V, W, L (swarm manager, by hand and by enumeration for (d,e) = (2,3), (1,2), (2,5), (3,4), (3,3), (2,2); not yet checked by another session, no Lean): plain trace over Lambda(W + V), N = d + e: B = 2^(N-2) (sum c_i^2 + (sum c_i)^2); B_V = B_W = 2^(N-2)/2; B_L = 2^(N-2) (d+e)/(de). If strength = one common constant / B, then kappa = 2 B_W/B_L = de/(d+e): the clause "V and W bound to L". Premises: common constant; plain trace (the quantum trace gives another ratio); the twist acts on the whole exterior object by the charge. Same arithmetic as the known trace normalisation behind 3/8. It fixes ratios only. The common constant, and so the value of alpha, stays open; the ruling of 2026-08-02 forbids deriving q from it.
+
+## 2027-01-02 19:40Z, swarm manager #2
+
+Checker: #22857 PASS at aedbd7d035; #22862 Lean PASS, one number in the note to correct (1.50, not 1.63). Checker's identity, to be read by a second reader: the pair (letter of V, dual letter of W) is exterior with nothing left over EXACTLY when all charged strands have one scale, all degrees, positive q. So the owner's "by duality needs to match matter" and the clause "V and W bound to L" are one condition. Owner's decision on the clause is later than the gears card.
