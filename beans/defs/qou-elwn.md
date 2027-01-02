@@ -19,7 +19,7 @@ Pages whose Lean reference named one part only: nuclear-interactions/vertex-word
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (signed 2026-12-28 at 21cc4110e2, stands at 033b41214d); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 21cc4110e2, stands at ca88d0946419); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -53,3 +53,28 @@ The signature stands at 033b41214d (same reader). Since 21cc4110e2 this head has
 two proof edits, in `BondLetterPositiveBasisNoGo.lean` and `NucleonSplitScalesEveryItem.lean`; neither changes a theorem that a page names.
 The texts of the pages are unchanged. All 48 theorems of qou-elwn and qou-elwo compile here on the merged tree b08a7b2add, on
 the standard axioms only.
+
+## Comparison of PR 21501 at ca88d0946419, 2027-01-02 (thread "Prove cited formal-group results in Lean")
+
+This note is about the whole pull request, not only the pages of this bean. I compared the version signed at 189f25cd8f47 with ca88d0946419.
+
+**By script:** the statements of the 333 theorems that changed pages name. Two differ, `bond_letter_every_item` and `frobenius_pairing_every_item`. A third name,
+`hopf_trace_every_item`, moved to `MathlibExt.HopfTrace` with the same statement. The comparison is of the text of the statements. I did not compare the body of every
+definition below them.
+
+1. `bond_letter_every_item`: the same content over `Module.End K (Fin 2 -> K)`, the arbitrary family included, since `M_2(K)` and `End(K^2)` are the same algebra. New in the
+   statement is the action of `e_1` and `e_2` on vectors, which is the matrices of the page.
+2. `frobenius_pairing_every_item`: the second snake identity is now `sum x_i e(y_i b) = b` for the copairing `sum x_i (x) y_i`. Together with the first one,
+   `sum e(a x_i) y_i = a`, these are the two identities of the page, and the categorical part of the theorem has the same two. The earlier hypothesis
+   `sum e(x_i b) y_i = b` was a different one. I had not noticed this at 189f25cd8f47. The new statement is the right one.
+3. `two_component_seifert_every_item`, `hopf_trace_every_item`, `standard_part_functor_every_item`: compared line by line, no difference.
+
+**`prop:force-carrier-bring-uniqueness`**, read by me: statement, proof and theorem agree. For coprime `2 <= m <= n` the theorem has the genus formula, the equality with the genus of
+Bring's surface exactly for `(2,9)` and `(3,5)`, rank 8 for the first homology of every Seifert surface of least genus over every domain, and the free cohomology of rank 8 over every
+ring in which 30 is a unit. The crossing numbers in the last paragraph of the proof are not in this theorem; the page says that they add to the statement and links to part 4 of
+`prop:torus-knot-generators`. I did not write this page or its Lean file. Compared with main the page says "free of rank 8 where 30 is a unit" in place of
+`H_1(Sigma_4, Z) = Z^8` with its intersection form. That is the part that is proved; the change of wording belongs on the owner's card.
+
+How it was checked: on Lean 4.24, with older copies of the files that are now in MathlibContrib, `bond_letter_every_item`, `hopf_trace_every_item` and the algebra part of
+`frobenius_pairing_every_item` (`pairing_bijective`) compile on at most `propext`, `Classical.choice`, `Quot.sound`. I did not compile on Lean 4.35. This is a reading, not an approval to
+merge.
