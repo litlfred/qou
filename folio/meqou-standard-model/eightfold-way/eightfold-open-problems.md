@@ -30,7 +30,7 @@ the list cannot silently break the pointers.
 | Bring $\to$ Klein-quartic genus degeneration | **excluded** under its own three premises (a structural exclusion): the pinch supplies an $S_4$-stable pair of marked points, and $S_4$ has *no orbit of size $\le 2$* on $\mathbb{P}^2$, since the $3$-dimensional representation and its restriction to $A_4$ are both absolutely irreducible ([**proved**](#prop:octahedral-quartic-pencil)). No smooth plane quartic carries such a pair, and Klein is not :refterm[hyperelliptic]{#meqou-geometry-and-mass:hyperelliptic-quintic}. Rescue requires explicitly dropping one premise: hyperelliptic target, multi-node/separating pinch, or non-faithful $S_4$ | [colour from $G_2$](#prop:color-su3-from-g2) |
 | Octonionic $\mathbf{3}$ passes the $\mathrm{Sym}^2$ gate | **proved**: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every $J_6$-compatible $\mathfrak{su}(3)$-invariant bilinear form on the colour triplet vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and $\mathbf{3} \not\cong \bar{\mathbf{3}}$ | [Schur–Weyl](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels) |
 | The octonion algebra $\mathbb{O}$ and $G_2 = \mathrm{Aut}(\mathbb{O})$ | **established**: [definition](#def:octonion-algebra) in [the colour-algebra section](#sec:color-algebra), with $\mathrm{Der}(\mathbb{O}) = \mathfrak{g}_2$ (\cite{baez2002}) and the Baez-convention multiplication | [definition](#def:octonion-algebra) |
-| Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Open**: the continuous Lie group $G_2$ and the coset $S^6$ themselves — an infrastructure gap, not a structural one | item *Continuous $G_2$ completion* |
+| Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Proved** for the group: [the stabiliser $G_2$ of the $3$-form of the vector product acts transitively on $S^6$](#prop:four-homogeneous-nearly-kahler-models), and the stabiliser of a point is the group called $\mathrm{SU}(3)$ there. That these are $\mathrm{Aut}(\mathbb{O})$ and the unitary group $\mathrm{SU}(3)$ is classical \cite{baez2002} | item *Continuous $G_2$ completion* |
 | Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) \cite{greenberg1964} | **shared**: one $W$ serves both roles; $\mathrm{SU}(3)_{\mathrm{f}}$ is approximate and an exact flavour object is Open | item *Flavour versus colour separation* |
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
@@ -222,10 +222,14 @@ Gell-Mann--Nishijima relation.
    ($\mathrm{GL}(3, \mathbb{F}_2) \cong \mathrm{PSL}(2,7)$ Fano
    symmetry of the associator), and so is the Lie-algebra level:
    $\mathrm{Der}(\mathbb{O})$ has dimension $14$ and the stabilizer of
-   $e_1$ has dimension $8$, matching $\dim S^6 = 14 - 8$.  The continuous Lie-group completion
-   --- specifically the coset $S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$ --- not
-   constructed here: the continuous Lie group $G_2$ is not available.
-   This is an infrastructure obstruction, not a structural one.
+   $e_1$ has dimension $8$, matching $\dim S^6 = 14 - 8$.  The coset $S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$ is constructed for the
+   continuous group: with $G_2$ defined as the group of the linear maps of
+   $\mathbb{R}^7$ that preserve the $3$-form of the vector product,
+   [it acts transitively on $S^6$, and it preserves there a nearly Kähler
+   structure that is unique up to scale and sign](#prop:four-homogeneous-nearly-kahler-models).
+   That this group is $\mathrm{Aut}(\mathbb{O})$ \cite{baez2002}, and that the
+   stabiliser of a point is the unitary group $\mathrm{SU}(3)$, are classical
+   facts that are cited and not proved here.
 
 4. **Flavour versus colour separation.**
    The two are distinct. One object $W$
