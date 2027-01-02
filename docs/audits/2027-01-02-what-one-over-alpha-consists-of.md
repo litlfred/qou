@@ -70,7 +70,7 @@ With a rule of the form alpha = c ln q / ν one would have 1/alpha = ν/(c ln q)
 
 ν depends on how one counts a turn: 1, 2, π, 2π and 4π all occur in known theories for different definitions. At the book's q, c ln q is 0.078. So 1/alpha = 12.8 ν, and the values of ν just named spread it from 13 to 161. **A number obtained in this way says nothing until ν is derived.** This replaces the manager's rough estimate of 40, which is the case ν = π.
 
-**The behaviour for q → 1.** Every strength that comes from a turn goes to 0 there, because the crossing becomes a plain exchange and a full turn becomes trivial. So 1/alpha from a turn grows without bound. In the book's formula 1/alpha tends to 90. So the book's formula does not come from a turn, for any ν and any fixed c > 0. The part from matter fails in the same way (`2027-01-02-a-coupling-induced-by-matter.md`).
+**The behaviour for q → 1.** Every strength that comes from a turn goes to 0 there, because the crossing becomes a plain exchange and a full turn becomes trivial. So 1/alpha from a turn grows without bound. In the book's formula 1/alpha tends to 90. So the book's formula does not come from a turn, for any ν and any fixed c > 0. (If c were free as a function of q, it could be chosen to match, and that would be a fit.) The part from matter fails in the same way (`2027-01-02-a-coupling-induced-by-matter.md`).
 
 ## 6. The part from matter, and the length
 

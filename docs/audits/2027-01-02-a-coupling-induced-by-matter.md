@@ -32,7 +32,9 @@ The value is reported whatever it is. It is not compared with a measured number.
 
 **What was known before this commit.** From the growth for q → 1 in the note before this one I had a rough value of the sum near the book's q. So the value is not blind. C8 and C9 were chosen for the reasons given in the table.
 
-**Correction, added later.** C4 is not the book's own turn, which is the time operator T (`2027-01-02-the-closed-charged-line.md`). So the value below belongs to the rule as committed and not to the book's clock. T2 holds for the book's clock too.
+**This is a test and not a prediction.** The value 5.358 below belongs to nine chosen premises, and nothing in the book selects them.
+
+**Correction, added later.** C4 is not the book's own turn, which is the time operator T (`2027-01-02-the-closed-charged-line.md`). So the value below belongs to the rule as committed and not to the book's clock. T2 holds for the book's turn too, if the strength of the line is a fixed positive power of q.
 
 ## 2. Result
 

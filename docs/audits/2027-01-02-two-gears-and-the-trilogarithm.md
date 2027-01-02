@@ -16,7 +16,7 @@ Let T be the clock on a state space H of a charged strand, Z(n) the trace of T^n
 
 Nothing is compared with 1/alpha. The numbers 9 and 10 play no role.
 
-**Correction, added later.** The clock used below is the dilatation of the quantum plane. The book defines one turn differently, as the time operator T. With T the quantum plane gives no exact gears, and Li_2 in the limit. See `2027-01-02-the-closed-charged-line.md`. What is said below about the dilatation stays true.
+**Correction, added later.** The clock used below is the dilatation of the quantum plane. The book defines one turn differently, as the time operator T. That a closed line makes one turn each time it closes is a premise. Under it the quantum plane gives no exact gears, and Li_2 in the limit. See `2027-01-02-the-closed-charged-line.md`. What is said below about the dilatation stays true.
 
 ## 2. Answer in short
 
@@ -60,7 +60,7 @@ With Z(n) = 1/(q^n − q^-n)², let W(x) be the sum over the states of one gener
 | Item | Fixed? |
 |---|---|
 | State space H | **No.** The quantum plane is in the book. That each charged strand carries functions on it as further states is a premise |
-| Step of the clock | **Yes, as T** (see the correction at the top). For the dilatation used here: no. Λ⁻¹ alone, without the shift by one, gives 1/(1 − q^(−2n))², and then the sum at x = 1 diverges. The Laplacian and its square give two further steps |
+| Step of the clock | **Under a premise, as T** (see the correction at the top). For the dilatation used here: no. Λ⁻¹ alone, without the shift by one, gives 1/(1 − q^(−2n))², and then the sum at x = 1 diverges. The Laplacian and its square give two further steps |
 | Bosons or fermions | **No** for this sum. The earlier Form C note has the same choice as a premise |
 | Spin factor | **No** |
 | Factor in front (4π and the like) | **No.** It comes with the definition of alpha in a continuum theory |

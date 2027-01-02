@@ -19,6 +19,8 @@ No measured value appears.
 * `qInt_mono`: `[n]` does not fall.
 * `weight_anti`, `sum_anti`: the weights and their sum do not rise.
 * `not_integer_formula`: the two functions differ, whatever `C ≥ 0` and `K`.
+* `state_anti`, `states_not_integer_formula`: the same for a finite set of charged states, where a
+  state of charge `c` and twist `t = r ^ (2 m)` has the weight `c ^ 2 / (r ^ m - r ^ (-m)) ^ 2`.
 -/
 
 namespace QOU.Electromagnetism.MatterTermNotIntegerFormula
@@ -120,5 +122,43 @@ theorem not_integer_formula (hp : 0 ≤ p) (hp' : 0 ≤ p') (hq : 1 ≤ q) (hqq 
     mul_lt_mul k1 bm b0 (mul_pos q0 (a0.trans_le am)).le
   have := mul_le_mul_of_nonneg_left hs hC
   linarith
+
+/-- One charged state: a weight `w` with `w · (r ^ m - r ^ (-m)) ^ 2 = c ^ 2` does not rise with `r > 1`. -/
+theorem state_anti {r s r' s' : R} (hs : 0 ≤ s) (hs' : 0 ≤ s') (hr : 1 < r) (hrr : r ≤ r')
+    (h : r * s = 1) (h' : r' * s' = 1) {m : ℕ} (hm : 0 < m) {w w' c : R}
+    (hw : w * (r ^ m - s ^ m) ^ 2 = c ^ 2) (hw' : w' * (r' ^ m - s' ^ m) ^ 2 = c ^ 2) : w' ≤ w := by
+  have r0 : 0 < r := by linarith
+  have s1 : s ≤ 1 := by nlinarith
+  have ss : s' ≤ s := by
+    have : s' * r ≤ s * r := by nlinarith
+    exact le_of_mul_le_mul_right this r0
+  have a : r ^ m ≤ r' ^ m := pow_le_pow_left₀ r0.le hrr m
+  have b : s' ^ m ≤ s ^ m := pow_le_pow_left₀ hs' ss m
+  have d : 0 < r ^ m - s ^ m := by
+    have := one_lt_pow₀ hr hm.ne'
+    have := pow_le_one₀ (n := m) hs s1
+    linarith
+  have sq : (r ^ m - s ^ m) ^ 2 ≤ (r' ^ m - s' ^ m) ^ 2 := pow_le_pow_left₀ d.le (by linarith) 2
+  have d' : 0 < (r' ^ m - s' ^ m) ^ 2 := pow_pos (by linarith) 2
+  have w0 : 0 ≤ w' := nonneg_of_mul_nonneg_left (by rw [hw']; positivity) d'
+  have : w' * (r ^ m - s ^ m) ^ 2 ≤ w * (r ^ m - s ^ m) ^ 2 := by
+    rw [hw, ← hw']; exact mul_le_mul_of_nonneg_left sq w0
+  exact le_of_mul_le_mul_right this (pow_pos d 2)
+
+/-- **A finite set of charged states** whose twists are fixed positive powers of a root `r` of
+`q = r ^ k` does not give `q · [a] · [b]`, whatever the factor `C ≥ 0` and the constant `K`. -/
+theorem states_not_integer_formula {ι : Type*} (S : Finset ι) (c : ι → R) (m : ι → ℕ)
+    (hm : ∀ i ∈ S, 0 < m i) {r s r' s' : R} (hs : 0 ≤ s) (hs' : 0 ≤ s') (hr : 1 < r)
+    (hrr : r < r') (h : r * s = 1) (h' : r' * s' = 1) {k : ℕ} (hk : 0 < k) {w w' : ι → R}
+    (hw : ∀ i ∈ S, w i * (r ^ m i - s ^ m i) ^ 2 = c i ^ 2)
+    (hw' : ∀ i ∈ S, w' i * (r' ^ m i - s' ^ m i) ^ 2 = c i ^ 2)
+    {a b : ℕ} (ha : 0 < a) (hb : 0 < b) {C K : R} (hC : 0 ≤ C) :
+    ¬ (C * ∑ i ∈ S, w i + K = r ^ k * qIntSym (r ^ k) (s ^ k) a * qIntSym (r ^ k) (s ^ k) b ∧
+      C * ∑ i ∈ S, w' i + K =
+        r' ^ k * qIntSym (r' ^ k) (s' ^ k) a * qIntSym (r' ^ k) (s' ^ k) b) :=
+  not_integer_formula (pow_nonneg hs k) (pow_nonneg hs' k) (one_le_pow₀ hr.le)
+    (pow_lt_pow_left₀ hrr (by linarith) hk.ne') (by rw [← mul_pow, h, one_pow])
+    (by rw [← mul_pow, h', one_pow]) ha hb
+    (Finset.sum_le_sum fun i hi => state_anti hs hs' hr hrr.le h h' (hm i hi) (hw i hi) (hw' i hi)) hC
 
 end QOU.Electromagnetism.MatterTermNotIntegerFormula
