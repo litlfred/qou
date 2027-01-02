@@ -27,7 +27,7 @@
     "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",
     "papers/meqou-standard-model/blocks/def-decay-energy-scale",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger",
     "papers/meqou-annexes/blocks/alg-tetrahedral-simplicial-nuclear-binding"
   ],
   "tags": [

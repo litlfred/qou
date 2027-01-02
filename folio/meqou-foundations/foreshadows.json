@@ -19,7 +19,7 @@
         "conj:shared-denominator-cusp-holonomy"
       ]
     },
-    "conj:alpha-em-two-loop-bloch-schwinger": {
+    "def:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
         "def:em-coupling-form-b-additive",
         "def:proton-borromean-assembly"
@@ -1349,7 +1349,7 @@
     },
     "prose:accuracy-dashboard": {
       "derived": [
-        "conj:alpha-em-two-loop-bloch-schwinger",
+        "def:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
         "def:decay-energy-scale",
         "def:deuteron-counit-skein-binding",
@@ -1372,7 +1372,7 @@
       ],
       "declared": [],
       "effective": [
-        "conj:alpha-em-two-loop-bloch-schwinger",
+        "def:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
         "def:decay-energy-scale",
         "def:deuteron-counit-skein-binding",

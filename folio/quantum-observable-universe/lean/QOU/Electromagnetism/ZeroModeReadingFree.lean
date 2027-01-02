@@ -14,14 +14,14 @@ set_option autoImplicit false
 # The Bring zero mode of `1/α` and the two-loop coefficient: readings, not consequences
 
 Audit: `docs/audits/2027-01-02-em-conjectures-drain.md`. Three blocks:
-`conj:photon-ir-zero-mode-bring`, `conj:em-coupling-bring-zero-mode`,
-`conj:alpha-em-two-loop-bloch-schwinger`.
+`rem:photon-ir-zero-mode-bring`, `def:em-coupling-bring-zero-mode`,
+`def:alpha-em-two-loop-bloch-schwinger`.
 
 `π` is a ring element `p`; a density `z` of a count `n` over an area `A` is written as the cleared
 relation `z * A = n`, so nothing is divided. `area p g = 4 p (g - 1)` is the Gauss–Bonnet area of a
 closed hyperbolic surface of genus `g` (the same formula as `QOU.Archimedean.PhotonIRZeroMode.areaP`).
 
-## Which zero modes are counted (`conj:photon-ir-zero-mode-bring`)
+## Which zero modes are counted (`rem:photon-ir-zero-mode-bring`)
 
 The block reads the infrared correction to `1/α` as the density of harmonic `1`-forms,
 `b₁ / Area = 2g / (4π(g-1))`. The surface supplies several zero-mode counts, each canonical:
@@ -44,7 +44,7 @@ Proved:
 * `surface_product_agree`: the surface reading and the reading on `Σ₄ × S¹` (count `2g + 1 = 9`,
   volume `Area · 2π`) agree only if `16 p = 9`.
 
-## The additive constant is free (`conj:em-coupling-bring-zero-mode`)
+## The additive constant is free (`def:em-coupling-bring-zero-mode`)
 
 At leading order the block reads `1/α = T + z` with `T = q[9][10]` and `z` the zero-mode density,
 cleared as `α (T + z) = 1`.
@@ -57,7 +57,7 @@ cleared as `α (T + z) = 1`.
   different couplings. The `none` reading is the tree coupling, so the additive term is itself a
   choice, not a consequence of the tree formula.
 
-## The two-loop coefficient is free (`conj:alpha-em-two-loop-bloch-schwinger`)
+## The two-loop coefficient is free (`def:alpha-em-two-loop-bloch-schwinger`)
 
 The cleared two-loop relation is `α (T + α H (1 - h² α) + c α²) = 1`.
 

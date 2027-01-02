@@ -417,7 +417,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "alpha_form_c": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                      "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
                      "the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; "
-                     "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
+                     "the value c2 of the alpha^2 term is free (prop:two-loop-coefficient-free)"),
     "rydberg_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
                        "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
@@ -1098,6 +1098,10 @@ _ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "binding_contact_budget": ["def:bond-share-is-contact-count"],
     "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
     "q_beta_nine_strand": ["def:nine-strand-electron-anchor", "def:nine-strand-saddle-factorises"],
+    # Owner card tap 2027-01-02 10:12:37Z, "Relabel all three, choices as clauses": Form C is a
+    # definition with c2 as its choice, and the zero mode is the leading-order clause of Form B.
+    "alpha_form_c": ["def:alpha-em-two-loop-bloch-schwinger", "def:em-coupling-bring-zero-mode"],
+    "alpha_form_b": ["def:em-coupling-form-b-additive", "def:em-coupling-bring-zero-mode"],
 }
 _ONE_RULE_EXCERPT = "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected"
 # What each relabelled row was Conditional on before, kept for the record (the map below holds

@@ -116,9 +116,7 @@ export default chapter({
       blocks: [
         "em-bring-zero-mode-fixed-point-intro",
         "em-coupling-bring-zero-mode",
-        "em-coupling-bring-zero-mode-proof",
         "photon-ir-zero-mode-bring",
-        "photon-ir-zero-mode-bring-proof",
         "photon-ir-zero-mode-bring-mechanism",
         "alpha-em-derivation-open-problems",
         "em-coupling-projection-table1-data",
