@@ -10,6 +10,7 @@ export default definition({
     "prop:droplet-skin-ratio-free",
     "thm:droplet-isobaric-and-davies-nix-slope-laws",
     "def:prolate-fcc-quadrupole-wkb",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: ["davies-nix1976", "myers-swiatecki1969", "danielewicz2003", "bohr-wheeler1939"],

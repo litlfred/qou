@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-droplet-skin-ratio-free",
     "papers/meqou-standard-model/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
     "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "cites": [

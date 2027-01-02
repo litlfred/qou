@@ -33,7 +33,10 @@ row. The count of choices goes up by four, from 51 to 55. Four rows move from Co
 row "3D Nilsson Quadrupole Shell Attenuation", whose probe uses the same terms. 23 rows that were Selected already now name the ratio, the
 width, the damping and the deformation energy; they also name the polar placement, which their probes use and the rows did not say.
 
-**The deformation energy.** With C₂ = max(0, (2/5) a_s A^(2/3) − (1/5) E_C) the liquid drop makes deformation cost (5/4π) C₂ β₂². The
+**The deformation energy.** With C₂ = max(0, (2/5) a_s A^(2/3) − (1/5) E_C) the liquid drop makes deformation cost (5/4π) C₂ β₂².
+This is proved on main: item 4 of `prop:quadrupole-axisymmetric-jet-shape-factors` with α₂² = (5/4π) β₂². So the sign of this term is not free for the
+liquid drop: its part of the binding energy is −(5/4π) C₂ β₂². Where a calculation adds the term, it makes a choice that this result contradicts,
+unless a driving energy is added, and none is derived. The
 calculations treat this term in three ways. The droplet probe adds ½ C₂ β₂² to the binding energy. The production and atlas probes add
 (5/8π) C₂ β₂² in their binding energies and Q_α, but subtract (5/4π) C₂ β₂² in the composite Q_β step of bulk nuclei. The Nilsson and
 isobaric probes subtract (5/4π) C₂ β₂² in some versions and leave it out in others. The shared-(A−4) probe
@@ -43,8 +46,13 @@ liquid-drop deformation energy".
 
 **Left as it is.** The probe `davies_nix_droplet_qalpha_slope_probe.py` still calls the ratio a broken-bond ratio in a comment and in the name of a witness
 entry (`kappa_SS_fcc_111`); changing it would touch the witness. The droplet rows also use a pairing term 3w/(2√A), which is not the
-listed 3w/√A and is named on no row; the Nilsson, shared-cluster and atlas rows use 3w/√A without naming it. Whether the 23 rows also rest on choices about the bond shares and the shell scale that their code
-inherits was not checked.
+listed 3w/√A and is named on no row; the Nilsson, shared-cluster and atlas rows use 3w/√A without naming it. No new choice is needed for it: the multiple
+of w/√A is free (`pairing strength`, PR 22616), so the listed name covers both factors.
+
+**What the 27 rows inherit.** The ten probes behind these rows were searched for four listed choices. All ten use the electron unit
+(`b_pair = m_e * ...`), the star-homogenised binding and the nuclear length 3/2 (`r0_fcc_fm`). All but the Davies–Nix probe use the
+half-twist edge share (`z_markov * q_half_inv ** k`); the Davies–Nix probe uses the one-cell share. The rows now name them, and the pairing
+strength where it was missing. The count of choices does not change. The sphere formula for the Coulomb energy was not checked row by row.
 
 ## 2. `conj:q-beta-transfer-eigenphase`
 
