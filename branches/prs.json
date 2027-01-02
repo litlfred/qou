@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T18:01:44Z",
- "generatedBy": "preview-index.yml run 53335521227",
+ "generatedAt": "2027-01-02T18:31:37Z",
+ "generatedBy": "preview-index.yml run 53339561643",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,30 +60,99 @@
  },
  "prs": [
   {
-   "number": 23004,
-   "title": "Chains of shortest curves on Bring's surface, and the response at the end of a chain",
+   "number": 22994,
+   "title": "Volume 1: a closing chapter on Computation",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7a36ea574801c38d3de854e7d932b2923424e16a",
+   "branch": "claude/computation-chapter-2027-01-02",
+   "updatedAt": "2027-01-02T18:27:53Z",
+   "createdAt": "2027-01-02T17:18:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
+   }
+  },
+  {
+   "number": 23008,
+   "title": "Research note: charge as a field on Bring's loops, and the response of a chain of curves",
    "stage": "draft",
    "labels": [],
-   "head": "3235ccbcd2437c2d515cf4609df3ada6674b5da1",
-   "branch": "claude/shortest-curves-pages-2027-01-02",
-   "updatedAt": "2027-01-02T18:01:08Z",
-   "createdAt": "2027-01-02T17:59:24Z",
+   "head": "db558579b9657133004871b9627f69e018c4f0c4",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T18:25:46Z",
+   "createdAt": "2027-01-02T18:25:46Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 23002,
-   "title": "Chain response: determinant, response, step 1/(q[n+1][n+2]) (note, check, Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d1f852c481f0eacf20c827808bc01830f07cd223",
-   "branch": "claude/chain-response-lean-2027-01-02",
-   "updatedAt": "2027-01-02T18:00:22Z",
-   "createdAt": "2027-01-02T17:51:26Z",
+   "number": 23007,
+   "title": "lean: Stale Lean Cleanup Train 24 (#21501 final HeckeStarStructure + #19978/#21506 algebraic salvage)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1406cad28a51a62f281b650cab28ab6e19b2e3fd",
+   "branch": "claude/stale-lean-train-24-2027-01-02",
+   "updatedAt": "2027-01-02T18:21:27Z",
+   "createdAt": "2027-01-02T18:21:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 23006,
+   "title": "Site publish: free runner disk first, so the publish is not silently empty",
+   "stage": "ready",
+   "labels": [],
+   "head": "db9bce98615fbaf311472256c327149f03cf5d9d",
+   "branch": "claude/site-publish-disk-room-2027-01-02",
+   "updatedAt": "2027-01-02T18:21:23Z",
+   "createdAt": "2027-01-02T18:21:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMS5MCRy9Rkcu3jVfhPDKYaS"
+   }
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d9b2bf03a8ac0cd889edb927ac051f0b194a8989",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2027-01-02T18:13:20Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   },
+   "preview": "claude-project-thread-5nyo59"
+  },
+  {
+   "number": 23005,
+   "title": "precision(witness): Wave 98 \u2014 eliminate 6 float64 hits & wire q0 provenance on cluster_fusion + binding_energy_categorical_deuteron",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3f0237a3d341422c65cbe7fefe07c024a1cf7e92",
+   "branch": "claude/precision-wave-98-2027-01-02",
+   "updatedAt": "2027-01-02T18:07:46Z",
+   "createdAt": "2027-01-02T18:07:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -114,18 +183,6 @@
    "branch": "claude/information-chapter-2027-01-02",
    "updatedAt": "2027-01-02T17:47:55Z",
    "createdAt": "2027-01-02T16:25:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 23001,
-   "title": "Dual networks, follow-up: items 7, 8, (c), t(n)=t(1)^(n^2), and the 2-3 move for weights that see the charge",
-   "stage": "draft",
-   "labels": [],
-   "head": "b87f18f22e33ccf4c06af0df14b6dc47bad165f1",
-   "branch": "claude/dual-networks-followup-2027-01-02",
-   "updatedAt": "2027-01-02T17:47:05Z",
-   "createdAt": "2027-01-02T17:47:05Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -163,21 +220,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 22997,
-   "title": "Shortest curves in the letters of V and W, and networks with full exchange",
-   "stage": "draft",
-   "labels": [],
-   "head": "f8a5b36b127ac0a4b737f90bdc98f641fa054b1f",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T17:39:43Z",
-   "createdAt": "2027-01-02T17:30:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
   },
   {
    "number": 22996,
@@ -259,23 +301,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
    },
    "preview": "claude-project-thread-kgqssd"
-  },
-  {
-   "number": 22994,
-   "title": "Volume 1: a closing chapter on Computation",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7a36ea574801c38d3de854e7d932b2923424e16a",
-   "branch": "claude/computation-chapter-2027-01-02",
-   "updatedAt": "2027-01-02T17:29:17Z",
-   "createdAt": "2027-01-02T17:18:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   }
   },
   {
    "number": 20445,
@@ -402,24 +427,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
-  },
-  {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d9b2bf03a8ac0cd889edb927ac051f0b194a8989",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2027-01-02T16:49:19Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   },
-   "preview": "claude-project-thread-5nyo59"
   },
   {
    "number": 21410,
