@@ -422,3 +422,9 @@ Next: general-n proof of that entry; test whether nine edges can be nine equal s
 ## 2027-01-02 13:35Z, swarm manager #2
 
 Share of one pair, session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 dfca13673c (exact N = 2, 3, 4; general N by hand, not checked by a second reader): the trace-preserving conditional expectation from N + 1 to N - 1 strands takes the symmetric projection to q^-(2N-1)/([N][N+1]) times the smaller one. A process gives the pair, but with q^-(2N-1) instead of 1/q, and no charge enters. A closed symmetric state does not see the photon probe at any order (sigma_i e = q e). Each position has weight 1/N.
+
+## 2027-01-02 13:45Z, swarm manager #2
+
+Photon as an operator, session_01EucfRm6QEdDzqJjxFoTDu5, #22845 head a79e64635d, Lean no sorry, section 5 not yet read by a second session: between equal bodies the photon sees each body as one strand; conjugation inside one body is invisible from outside; it changes no trace. CONSEQUENCE: a coupling seen from outside cannot come from a photon acting inside one body, it must come from crossings between bodies. For the electric charge the inside drops out too, if all states of the body have the same electric charge.
+Photon stays at one chosen place, as in the book (owner: "no new defintions"); option "all places at once" not taken.
+Task given: full meeting of two bodies, charges as a product, coefficient without a choice; can a strand count [n][n+1] enter there at all?
