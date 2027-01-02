@@ -648,6 +648,8 @@ export default chapter({
         "aether-as-observer-colimit",
         "aether-as-observer-colimit-proof",
         "internal-coend-reflection-equation-algebra",
+        "aether-second-label",
+        "aether-second-label-proof",
         "aether-coend-growth-and-tl-trace",
         "aether-coend-growth-and-tl-trace-proof",
         "vacuum-restriction-braided",
