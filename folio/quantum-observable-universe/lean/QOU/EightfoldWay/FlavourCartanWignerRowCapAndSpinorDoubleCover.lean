@@ -11,6 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
 /-!
 # Stage-`T2` Extended Flavour Cartan Hypercharge (`36` States & Third-Grading Orthogonality), Wigner Row-Cap Coefficient Identities, and `D10` `SU(2) → SO(3)` vs `D11` Logical Independence
 
@@ -373,7 +374,8 @@ theorem staircase_321_suN_qdim_vanishes_at_N2_survives_N3_N4
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp [staircase321ContentNum, wQInt]
   · unfold staircase321ContentNum staircase321HookProd
-    simp only [wQInt]
+    have h1 : wQInt q qInv 1 = 1 := rfl
+    simp only [wQInt, h1]
     ring
   · unfold staircase321ContentNum staircase321HookProd
     ring
@@ -605,8 +607,8 @@ theorem sl2_mod5_minus_id_is_single_commutator
 
 /-- Pre-transcription Stage-`T2` pair of predicates separating `D10` (half-integer central
 spinor sign `-1` vs `SO(3)`-factored `+1`) from `D11` (supermultiplet row cap `4` vs single-fibre
-row cap `2`), together with caller-supplied cleared capacity parameters `(eGate, e0, logInvW)`
-mirroring `WignerSU4FromSpinIsospin`'s non-vacuity contract over `[CommRing R]`. -/
+row cap `2`), together with caller-supplied cleared capacity parameters `(eGate, e0, logInvW)` over
+`[CommRing R]`. -/
 structure SpinorAndSupermultipletModel (R : Type*) where
   halfSpinCentralSign : ℤ
   youngRowCap : ℕ

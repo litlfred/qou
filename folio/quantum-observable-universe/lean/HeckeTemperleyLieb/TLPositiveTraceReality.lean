@@ -222,7 +222,7 @@ theorem exists_null_or_four_le (r : F →+* K) (hr : ∀ x, 0 ≤ r x ↔ 0 ≤ 
       · rw [zero_add, normInt_one hdc] at h0; exact absurd h0 one_ne_zero
       · exact ⟨n, rfl⟩
     refine ⟨n, ?_, jw (r d) (n + 1), QOU.HeckeTemperleyLieb.TLSemisimpleQuotient.jw_ne_zero _ _, ?_⟩
-    · have hc : IsUnit (c ^ (n + 2)) := (isUnit_of_mul_eq_one c d (by rw [mul_comm, hdc])).pow _
+    · have hc : IsUnit (c ^ (n + 2)) := (IsUnit.of_mul_eq_one (a := c) d (by rw [mul_comm, hdc])).pow _
       have : qint d (n + 3) = 0 := (hc.mul_left_eq_zero).mp h0
       rw [← (map_qint r d (n + 3)).1, this, map_zero]
     · rw [step _ hm, h0, map_zero]

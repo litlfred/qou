@@ -20,5 +20,6 @@
   },
   "ISBN": "978-0521312059",
   "DOI": "10.1017/CBO9780511629143",
-  "note": "Sign-sequence presentation of $\\mathbf{No}$: every surreal number is a function $\\alpha \\to \\{+,-\\}$ for some ordinal $\\alpha$.  Provides the canonical grading used to lift braid words to surreals via Hecke eigenspace choices."
+  "note": "Sign-sequence presentation of $\\mathbf{No}$: every surreal number is a function $\\alpha \\to \\{+,-\\}$ for some ordinal $\\alpha$.  Provides the canonical grading used to lift braid words to surreals via Hecke eigenspace choices.",
+  "URL": "https://doi.org/10.1017/CBO9780511629143"
 }

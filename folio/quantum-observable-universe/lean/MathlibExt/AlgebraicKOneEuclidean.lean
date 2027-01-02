@@ -3,6 +3,8 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Pi
 
+open scoped commutatorElement
+
 /-!
 # `K₁` of a Euclidean domain is its group of units
 
@@ -29,7 +31,7 @@ noncomputable def incl (N : ℕ) : (Fin N → R) →ₗ[R] (ℕ →₀ R) :=
   ∑ i : Fin N, Finsupp.lsingle (i : ℕ) ∘ₗ LinearMap.proj i
 
 /-- The restriction to the first `N` coordinates. -/
-def restr (N : ℕ) : (ℕ →₀ R) →ₗ[R] (Fin N → R) := LinearMap.pi fun i => Finsupp.lapply (i : ℕ)
+noncomputable def restr (N : ℕ) : (ℕ →₀ R) →ₗ[R] (Fin N → R) := LinearMap.pi fun i => Finsupp.lapply (i : ℕ)
 
 theorem restr_apply (N : ℕ) (v : ℕ →₀ R) (i : Fin N) : restr N v i = v i := rfl
 

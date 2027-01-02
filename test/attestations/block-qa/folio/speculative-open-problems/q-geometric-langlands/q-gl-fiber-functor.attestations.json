@@ -890,6 +890,20 @@
         "severity": "major",
         "evidence": "Block-final: 'This uniqueness is the Tannakian rigidity of tau ... doing its work: any two equivalences ... are connected by a unique natural isomorphism.' Restates the opening ('the Tannakian rigidity of tau pins the correspondence: it forces tau to determine the equivalence L_q uniquely'), with a colloquial flourish ('doing its work') carrying the restatement.",
         "notes": "fix applied: '...rigidity of tau ([fibre-functor rigidity]) doing its work: any two...' -> '...rigidity of tau ([fibre-functor rigidity]): any two...'. NOTE the framing defect, reported as ANOMALY 3: this conjecture block states its own content in the indicative ('pins', 'forces'), and rem:fibre-functor-rigidity, which it leans on, is an unproved Lean CLASS (FibreFunctorRigidity, docstring: 'axiomatized ... the full proof requires Tannaka-Krein reconstruction for quantum groups, which is not in Mathlib')."
+      },
+      {
+        "field_hash": {
+          "md": "818fe2045b2a",
+          "ts": "d0467bd89f23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely restated and proved as prop:q-gl-fiber-functor (MathlibExt.ModuleCategoryRigidity.normalising_objects); the 'doing its work' closing restatement was removed."
       }
     ],
     "trap-performed-warmth": [

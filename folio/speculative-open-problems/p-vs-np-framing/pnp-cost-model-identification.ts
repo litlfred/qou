@@ -7,8 +7,8 @@ export default identification({
     "rem:pnp-hochschild-two-axis-split",
     "rem:pnp-toda-valiant-counting-barriers",
     "rem:pnp-transseries-grade-vs-cancelled-surreal",
-    "quantum-observable-universe:prop:bounded-width-trace-cost",
-    "quantum-observable-universe:prop:flw-jones-wenzl-density",
+    "meqou-standard-model:prop:bounded-width-trace-cost",
+    "meqou-geometry-and-mass:prop:flw-jones-wenzl-density",
   ],
   cites: ["jaeger1990", "freedman2003", "aharonov2009"],
   authorNotes: [

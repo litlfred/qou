@@ -35,7 +35,7 @@ theorem integral_inv_theta {ℓ : ℂ} (hℓ : 0 < ℓ.re) (a w : ℂ)
     obtain ⟨ε, hε, b, hb, h⟩ := theta_dom hℓ a w hw
     exact hb.mono' measurable_from_top.aestronglyMeasurable
       (.of_forall fun k => h k w (Metric.mem_ball_self hε))
-  rw [integral_countable' hi]
+  rw [integral_countable hi]
   simp only [Measure.real, Measure.count_singleton, ENNReal.toReal_one, one_smul, e]
   rw [tsum_mul_right]
   -- the sum is the theta function, in the opposite order

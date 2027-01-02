@@ -632,7 +632,7 @@ def main() -> None:
                          "2E(p) - 2E(p0) = sum_{i!=j} w_i w_j (d-e)^2 (d+2e)/(2 d e^3) + mu |sum v_i p_i|^2 "
                          "proves p0 is the global minimum over all collision-free unit-vector "
                          "configurations, unique up to isometry. Lean: "
-                         "folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.lean "
+                         "folio/meqou-standard-model/molecular-construction/weighted-repulsion-global-minimum.lean "
                          "(QOU.Molecular.pairEnergy_global_min, QOU.Molecular.pairEnergy_eq_imp_dist_eq)."),
             "statement": ("Each symmetric stationary point is the GLOBAL minimum of the full "
                           "energy on (S^2)^N (indeed on any sphere), unique up to isometry: PROVED "

@@ -4,6 +4,9 @@ Released under Apache 2.0 license.
 -/
 import QOU.LiftingDescent.OqSU2FRTCoend
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The coend of the cup and the cap is `O_q(SU(2))`: the full statement
 

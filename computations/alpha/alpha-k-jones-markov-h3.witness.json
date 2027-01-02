@@ -1,7 +1,7 @@
 {
   "computation": "alpha-k-jones-markov-h3",
   "description": "Solve for Jones-Markov weights y_λ at H_3 via constraints tr_M(1)=1, tr_M(σ_i)=z, tr_M(σ_iσ_j)=z².  Then explicitly compute α_k on each surviving E_∞ class with correct normalization.  Confirms α_2 = z² structurally derived; α_1 = 0 vanishes; α_3 has q-rational form related to z³.",
-  "timestamp_utc": "2026-12-16T00:12:55.788879+00:00",
+  "timestamp_utc": "2027-01-02T01:05:10.239722+00:00",
   "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
   "z": "0.612688037146465251595829863945899248026308391545064759724287",
   "jones_markov_weights": {
@@ -29,11 +29,11 @@
     }
   },
   "scriptFile": "alpha_k_jones_markov_h3.py",
-  "scriptHash": "eebb5056071a",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "217611938d30",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "mpmath",
-  "computedAt": "2026-12-16T00:12:55.864666+00:00",
+  "computedAt": "2027-01-02T01:05:10.269189+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",

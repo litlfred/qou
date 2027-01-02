@@ -74,7 +74,6 @@ theorem CuspSystem.cuspCore_props {Γ S M : Type} [Group Γ] [MulAction Γ S] [M
     have h4 : dist x (γ • w) < 1 / 2 := by rw [dist_comm]; exact hz
     have h5 : horo (cuspVec pt κ c) w < -((r + 1 : ℕ) : ℝ) := hw
     push_cast at h5
-    simp only at h1 h3
     linarith
 
 end QOU.HyperbolicVolume

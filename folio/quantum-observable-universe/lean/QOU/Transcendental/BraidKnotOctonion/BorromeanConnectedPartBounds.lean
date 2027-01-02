@@ -1,6 +1,7 @@
 import QOU.BraidsAndKnots.BorromeanConnectedPart
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Two-sided bounds for the three-party term of the Borromean rings

@@ -1,17 +1,17 @@
 {
   "engine": "python partition enumeration",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:43:53.525968+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T23:58:46.092934+00:00",
+  "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "durationMs": 0,
   "computation": "per-pair-wedderburn-enumeration",
   "scriptFile": "per_pair_wedderburn_enumeration.py",
-  "scriptHash": "5f7d3b4afc61",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "1464f5aeb1eb",
+  "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -179,5 +179,7 @@
     "LR-fused per-block χ_λ(β_X − β_Y) at q = ζ_8 for each pair — directly count Wedderburn partitions with non-zero χ_λ contribution AND first-column ≤ 3.",
     "Compare directly to mult(Φ_8). If exact match, the shell-closure ↔ Wedderburn freezing hypothesis is structurally confirmed at the pair-difference level.",
     "Currently blocked on LR-fused per-block character compute at A ≥ 2 (Rust LR bridge stub per markov_trace_via_wenzl_lr.py)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer partition enumeration of Wedderburn blocks; reads no numerical q0"
 }

@@ -35,14 +35,16 @@ theorem word_commutes (b : End W) (word : List (End W)) (h : ∀ c ∈ word, Com
 
 /-- Start from vacuum, apply a word, end in vacuum: the result commutes with every symmetry. -/
 theorem reduced_commutes (a : S → (N ⟶ N)) (b : S → End W) (i : N ⟶ W) (p : W ⟶ N)
-    (hi : ∀ s, a s ≫ i = i ≫ b s) (hp : ∀ s, b s ≫ p = p ≫ a s)
+    (hi : ∀ s, a s ≫ i = i ≫ (b s).asHom) (hp : ∀ s, (b s).asHom ≫ p = p ≫ a s)
     (word : List (End W)) (h : ∀ c ∈ word, ∀ s, Commute c (b s)) (s : S) :
-    a s ≫ i ≫ word.prod ≫ p = (i ≫ word.prod ≫ p) ≫ a s := by
-  have hw : b s ≫ word.prod = word.prod ≫ b s := word_commutes (b s) word fun c hc => h c hc s
-  calc a s ≫ i ≫ word.prod ≫ p = i ≫ (b s ≫ word.prod) ≫ p := by
+    a s ≫ i ≫ word.prod.asHom ≫ p = (i ≫ word.prod.asHom ≫ p) ≫ a s := by
+  have hw : (b s).asHom ≫ word.prod.asHom = word.prod.asHom ≫ (b s).asHom := by
+    have hc := congrArg End.asHom (word_commutes (b s) word fun c hc => h c hc s)
+    simpa [End.mul_asHom] using hc
+  calc a s ≫ i ≫ word.prod.asHom ≫ p = i ≫ ((b s).asHom ≫ word.prod.asHom) ≫ p := by
         rw [← Category.assoc, hi]; simp only [Category.assoc]
-    _ = i ≫ word.prod ≫ b s ≫ p := by rw [hw]; simp only [Category.assoc]
-    _ = (i ≫ word.prod ≫ p) ≫ a s := by rw [hp]; simp only [Category.assoc]
+    _ = i ≫ word.prod.asHom ≫ (b s).asHom ≫ p := by rw [hw]; simp only [Category.assoc]
+    _ = (i ≫ word.prod.asHom ≫ p) ≫ a s := by rw [hp]; simp only [Category.assoc]
 
 end Reduced
 

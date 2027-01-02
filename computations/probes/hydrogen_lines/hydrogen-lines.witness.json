@@ -53,5 +53,13 @@
  "pred3_holds": true,
  "status": "diagnostic, scope (a), nothing wired",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:49:09.811916+00:00",
+ "scriptFile": "hydrogen_lines_probe.py",
+ "scriptHash": "dbe4609a8201",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

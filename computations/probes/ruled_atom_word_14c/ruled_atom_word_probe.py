@@ -3,6 +3,13 @@
 Integers only. Preregistration: preregistration.md (same directory).
 Letters are (generator index i, sign ±1) meaning σ_i^{±1}; σ_i crosses positions i, i+1.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -77,7 +84,7 @@ def main():
         print(f"{'PASS' if v else 'FAIL'}  {k}")
     print(json.dumps({k: v for k, v in r.items()}, indent=1))
     Path(__file__).with_name("ruled-atom-word-14c.witness.json").write_text(
-        json.dumps(out, indent=1) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1) + "\n")
     sys.exit(0 if all(checks.values()) else 1)
 
 

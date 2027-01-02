@@ -221,7 +221,7 @@ def main():
         "q-deformation hypotheses against CODATA."
     )
     w.set_content_block("conj:proton-mass-substrate-identity")
-    best = min(candidates, key=lambda c: abs(float((c[1]-m_p_codata)/m_p_codata)))
+    best = min(candidates, key=lambda c: abs((c[1]-m_p_codata)/m_p_codata))
     w.add_data("best_q_deformed_formula", {
         "name": best[0],
         "m_p_MeV": str(mp.nstr(best[1], 15)),
@@ -229,11 +229,11 @@ def main():
     })
     w.add_assertion(
         name="q_deformation_improves",
-        computed=1 if abs(float((best[1]-m_p_codata)/m_p_codata)) < abs(float((2*m_mu*F-12*m_e-m_p_codata)/m_p_codata)) else 0,
+        computed=1 if abs((best[1]-m_p_codata)/m_p_codata) < abs((2*m_mu*F-12*m_e-m_p_codata)/m_p_codata) else 0,
         expected=1, tolerance=0,
         source="At least one q-deformed formula should beat the integer form"
     )
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"\n  Witness: {out}")
 
 

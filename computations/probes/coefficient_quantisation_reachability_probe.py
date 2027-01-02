@@ -65,10 +65,15 @@ from __future__ import annotations
 
 import sys
 import time
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -101,7 +106,7 @@ ROWS = [
 def best_rational(x: mp.mpf, qmax: int) -> Fraction:
     """Best rational approximation to x with denominator <= qmax (continued
     fractions, deterministic — no search over a tuned grid)."""
-    return Fraction(float(x)).limit_denominator(qmax)
+    return Fraction(Decimal(mp.nstr(x, 30))).limit_denominator(qmax)
 
 
 def count_admissible(x: mp.mpf, qmax: int, tol_rel: mp.mpf) -> int:
@@ -152,11 +157,11 @@ def main() -> int:
     elif all_reachable:
         verdict = (
             f"LIVE but UNINFORMATIVE: every required correction sits within "
-            f"{float(TOL_REL)*100:.0f}% of some rational with q<={Q_MAX}, but on "
+            f"{_d(TOL_REL)*100:.0f}% of some rational with q<={Q_MAX}, but on "
             f"average {mean_adm:.1f} distinct rationals qualify per nucleus — so "
             f"'it is a small rational' is expected by chance and carries NO "
             f"evidence that a quantised carrier supplies it. The correction "
-            f"spread is {float(spread):.2f}x and A-dependent; a single carrier "
+            f"spread is {_d(spread):.2f}x and A-dependent; a single carrier "
             f"ratio cannot track it. Scope-(a): the quantised carrier class is "
             f"not EXCLUDED here, but neither is it supported — this is a null "
             f"result, not a lead."
@@ -164,7 +169,7 @@ def main() -> int:
     else:
         verdict = (
             f"PRUNED (scope-(a)): at least one required correction is NOT within "
-            f"{float(TOL_REL)*100:.0f}% of any rational with denominator <= {Q_MAX}, "
+            f"{_d(TOL_REL)*100:.0f}% of any rational with denominator <= {Q_MAX}, "
             f"so a ratio of small integer crossing counts cannot supply it."
         )
 
@@ -201,7 +206,7 @@ def main() -> int:
     wb.save(extra={"auditOnly": True, "q0Anchor": "independent", "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal"})
 
     print("=== coefficient quantisation reachability (route-1 class prune) ===")
-    print(f"  rule fixed in advance: q <= {Q_MAX}, tol {float(TOL_REL)*100:.0f}%")
+    print(f"  rule fixed in advance: q <= {Q_MAX}, tol {_d(TOL_REL)*100:.0f}%")
     print(f"  {'atom':>5} {'req corr':>10} {'best p/q':>9} {'rel err':>9} {'#adm':>5}")
     for r in rows:
         print(f"  {r['atom']:>5} {r['required_correction']:>10} "

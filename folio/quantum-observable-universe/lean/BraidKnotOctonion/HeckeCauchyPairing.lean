@@ -1,6 +1,8 @@
 import BraidKnotOctonion.SchurWeylSeparatedRing
 import MathlibExt.SplitAlgebraInvolution
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Balanced tensors over the Hecke algebra, and the invariants of `S_n` in a tensor product
 
@@ -300,7 +302,7 @@ theorem groupEquiv_σ (i : Fin m) : groupEquiv R m (Hecke.σ R _ _ m i)
 
 /-- The algebra map `R[G] → R[G]ᵐᵒᵖ` with `g ↦ g⁻¹`. -/
 def invHom (Γ : Type*) [Group Γ] : MonoidAlgebra R Γ →ₐ[R] (MonoidAlgebra R Γ)ᵐᵒᵖ :=
-  MonoidAlgebra.lift R Γ _
+  MonoidAlgebra.lift R _ Γ
     { toFun := fun g => MulOpposite.op (MonoidAlgebra.of R Γ g⁻¹)
       map_one' := by rw [inv_one, map_one, MulOpposite.op_one]
       map_mul' := fun g g' => by rw [mul_inv_rev, map_mul, MulOpposite.op_mul] }
@@ -404,7 +406,7 @@ theorem balanced_eq_invariants : balanced (invRev R Γ) X Y = invariants R Γ X 
       ((LinearMap.applyₗ t).comp
         ((LinearMap.lTensorHom X).comp (Algebra.lsmul R R Y).toLinearMap)).comp (invRev R Γ)
     have key : φ = ψ := by
-      refine Finsupp.lhom_ext' fun g => LinearMap.ext_ring ?_
+      refine MonoidAlgebra.lhom_ext' fun g => LinearMap.ext_ring ?_
       show (Algebra.lsmul R R X (MonoidAlgebra.of R Γ g)).rTensor Y t
         = (Algebra.lsmul R R Y (invRev R Γ (MonoidAlgebra.of R Γ g))).lTensor X t
       rw [invRev_of, hl, hr]

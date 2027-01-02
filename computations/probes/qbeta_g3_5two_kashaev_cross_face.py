@@ -251,7 +251,13 @@ def main() -> int:
                      tolerance=0.5,
                      source="1/N^2 coefficient vs engine "
                             "(2 pi i)^2(c2 - c1^2/2) at xi_geo")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies 5_2 Kashaev 1/N^2 asymptotic cross-face coefficient at "
+            "the geometric saddle xi_geo; never evaluates physical q0"
+        ),
+    })
     return 0 if ok else 1
 
 

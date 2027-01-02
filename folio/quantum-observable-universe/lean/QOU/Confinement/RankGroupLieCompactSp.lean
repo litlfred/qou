@@ -28,6 +28,8 @@ namespace QOU.Atomicity.RankGroupLieCompactSp
 
 universe u
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] (σ : L ≃ₐ[K] L)
 variable {V : Type u} [AddCommGroup V] [Module L V]
 variable {l : Type*} [Fintype l] [DecidableEq l] (c : Basis (l ⊕ l) L V)
@@ -82,11 +84,13 @@ theorem Bsp_skew (x y : V) : Bsp c y x = -1 * Bsp c x y := by
 
 omit [Fintype l] in
 theorem Bsp_nondegenerate : (Bsp c).Nondegenerate := by
-  intro x hx
-  have h0 : J c x = 0 := form_nondegenerate c _ fun y => hx y
-  have := J_J c x
-  rw [h0, map_zero] at this
-  exact neg_eq_zero.mp this.symm
+  have hl : (Bsp c).SeparatingLeft := by
+    intro x hx
+    have h0 : J c x = 0 := (form_nondegenerate c).1 _ fun y => hx y
+    have := J_J c x
+    rw [h0, map_zero] at this
+    exact neg_eq_zero.mp this.symm
+  exact ⟨hl, fun x hx => hl x fun y => by rw [Bsp_skew, hx, mul_zero]⟩
 
 omit [Fintype l] in
 theorem isHyperbolic : IsHyperbolic (Bsp c) (-1) c := by

@@ -1,24 +1,24 @@
 {
   "engine": "python-int",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T12:04:12.587480+00:00",
-  "commitSha": "feba43ae5ecf8819426326f7d02a9ea928cead2f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T13:23:26.168065+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "assertions": [
     {
       "name": "trefoil_calibrator_pins_actions",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "source": "(C.9) annihilates delta(e,3m) only for the pinned action convention"
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "qbeta-g3-annihilator-certification",
   "scriptFile": "qbeta_g3_annihilator_certification.py",
-  "scriptHash": "89d1a6caf8ff",
-  "scriptCommitSha": "feba43ae5ecf8819426326f7d02a9ea928cead2f",
+  "scriptHash": "46c54d520adb",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,11 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -53,5 +57,7 @@
       "ruling": "owner, relayed 2026-10-10: keep only trefoil_calibrate(), drop the superseded FAIL, do not port"
     },
     "verdict": "Trefoil calibrator pins the operator actions (Mf=q^(m/2)f(m,e-1), lf=-q^(e/2)f(m+1,e)); it annihilates delta(e,3m) for that convention and for no other of the 16 combinations (passing: 1, unique: True). The annihilator-certification half of this probe is RETIRED -- see the module docstring: its two missing helpers are a corpus-adjudicated numerical bug, and the provider's own main() step [5] already certifies the assembly and records PASS. Exact integer arithmetic; scope-(a); no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact trefoil calibrator annihilator action-convention certification; no numeric q0 calibration pin enters the computation."
 }

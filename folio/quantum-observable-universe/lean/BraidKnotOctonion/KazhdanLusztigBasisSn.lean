@@ -160,25 +160,25 @@ variable (k : Type*) [CommRing k]
 
 /-- `q⁻¹ k[q⁻¹]`, the Laurent polynomials with terms in negative degrees only. -/
 def negPart : AddSubgroup k[T;T⁻¹] where
-  carrier := {a | ∀ m : ℤ, 0 ≤ m → a m = 0}
+  carrier := {a | ∀ m : ℤ, 0 ≤ m → a.coeff m = 0}
   zero_mem' := fun _ _ => rfl
   add_mem' := fun {a b} ha hb m hm => by
-    have : (a + b) m = a m + b m := Finsupp.add_apply _ _ _
+    have : (a + b).coeff m = a.coeff m + b.coeff m := Finsupp.add_apply _ _ _
     rw [this, ha m hm, hb m hm, add_zero]
   neg_mem' := fun {a} ha m hm => by
-    have : (-a) m = -a m := Finsupp.neg_apply _ _
+    have : (-a).coeff m = -a.coeff m := Finsupp.neg_apply _ _
     rw [this, ha m hm, neg_zero]
 
 variable {k}
 
-theorem mem_negPart {a : k[T;T⁻¹]} : a ∈ negPart k ↔ ∀ m : ℤ, 0 ≤ m → a m = 0 := Iff.rfl
+theorem mem_negPart {a : k[T;T⁻¹]} : a ∈ negPart k ↔ ∀ m : ℤ, 0 ≤ m → a.coeff m = 0 := Iff.rfl
 
 /-- A Laurent polynomial in negative degrees fixed by `q ↦ q⁻¹` is zero. -/
 theorem negPart_fixed (p : k[T;T⁻¹]) (hp : p ∈ negPart k) (h : invert p = p) : p = 0 := by
-  refine Finsupp.ext fun m => ?_
+  refine AddMonoidAlgebra.ext (Finsupp.ext fun m => ?_)
   rcases le_or_gt 0 m with hm | hm
   · exact hp m hm
-  · have := congrArg (fun f : k[T;T⁻¹] => f m) h
+  · have := congrArg (fun f : k[T;T⁻¹] => f.coeff m) h
     simp only [invert_apply] at this
     rw [← this]
     exact hp (-m) (by omega)
@@ -186,14 +186,17 @@ theorem negPart_fixed (p : k[T;T⁻¹]) (hp : p ∈ negPart k) (h : invert p = p
 /-- Over `ℤ`, a Laurent polynomial with `bar a = - a` is `b - bar b` with `b` in negative degrees. -/
 theorem negPart_split (a : ℤ[T;T⁻¹]) (h : invert a = -a) :
     ∃ b ∈ negPart ℤ, a = b - invert b := by
-  have hc : ∀ m : ℤ, a (-m) = -a m := fun m => by
-    have := congrArg (fun f : ℤ[T;T⁻¹] => f m) h
+  have hc : ∀ m : ℤ, a.coeff (-m) = -a.coeff m := fun m => by
+    have := congrArg (fun f : ℤ[T;T⁻¹] => f.coeff m) h
     simp only [invert_apply] at this
     exact this.trans (Finsupp.neg_apply _ _)
-  let b : ℤ[T;T⁻¹] := Finsupp.filter (fun m : ℤ => m < 0) a
-  have hb : ∀ m : ℤ, b m = if m < 0 then a m else 0 := fun m => Finsupp.filter_apply _ _ _
-  refine ⟨b, fun m hm => by rw [hb, if_neg (not_lt.mpr hm)], Finsupp.ext fun m => ?_⟩
-  have e : (b - invert b) m = b m - b (-m) := Finsupp.sub_apply _ _ _
+  let b : ℤ[T;T⁻¹] := .ofCoeff (Finsupp.filter (fun m : ℤ => m < 0) a.coeff)
+  have hb : ∀ m : ℤ, b.coeff m = if m < 0 then a.coeff m else 0 := fun m =>
+    Finsupp.filter_apply _ _ _
+  refine ⟨b, fun m hm => by rw [hb, if_neg (not_lt.mpr hm)],
+    AddMonoidAlgebra.ext (Finsupp.ext fun m => ?_)⟩
+  have e : (b - invert b).coeff m = b.coeff m - b.coeff (-m) := by
+    rw [← invert_apply]; exact Finsupp.sub_apply _ _ _
   rw [e, hb, hb]
   rcases lt_trichotomy m 0 with hm | rfl | hm
   · rw [if_pos hm, if_neg (by omega), sub_zero]
@@ -388,12 +391,13 @@ noncomputable def qUnit : (k[T;T⁻¹])ˣ :=
 
 /-- The value of an integer Laurent polynomial at `q ∈ k[q, q⁻¹]` is the same polynomial with
 coefficients read in `k`. -/
-theorem ev_qUnit (a : ℤ[T;T⁻¹]) (m : ℤ) : ev (qUnit k) a m = (a m : k) := by
+theorem ev_qUnit (a : ℤ[T;T⁻¹]) (m : ℤ) : (ev (qUnit k) a).coeff m = (a.coeff m : k) := by
   induction a using LaurentPolynomial.induction_on' with
   | add f g hf hg =>
-    have e1 : (ev (qUnit k) f + ev (qUnit k) g) m = ev (qUnit k) f m + ev (qUnit k) g m :=
+    have e1 : (ev (qUnit k) f + ev (qUnit k) g).coeff m =
+        (ev (qUnit k) f).coeff m + (ev (qUnit k) g).coeff m :=
       Finsupp.add_apply _ _ _
-    have e2 : (f + g) m = f m + g m := Finsupp.add_apply _ _ _
+    have e2 : (f + g).coeff m = f.coeff m + g.coeff m := Finsupp.add_apply _ _ _
     rw [map_add, e1, hf, hg, e2, Int.cast_add]
   | C_mul_T l a =>
     have hT : ((qUnit k) ^ l : (k[T;T⁻¹])ˣ).val = T l := by
@@ -417,8 +421,8 @@ theorem klAt_isKL (w : Perm (Fin (n + 1))) : IsKL k n w (klAt n (qUnit k) w) whe
   diag := (repr_klAt (qUnit k) w w).trans (by rw [klPoly_self, map_one])
   mem y hy m hm := by
     have e := repr_klAt (qUnit k) y w
-    refine (congrArg (fun f : k[T;T⁻¹] => f m) e).trans ?_
-    change ev (qUnit k) (klPoly y w) m = 0
+    refine (congrArg (fun f : k[T;T⁻¹] => f.coeff m) e).trans ?_
+    change (ev (qUnit k) (klPoly y w)).coeff m = 0
     rw [ev_qUnit, klPoly_mem hy m hm, Int.cast_zero]
   tri y hy h0 := by
     by_contra h
@@ -462,11 +466,11 @@ theorem klMult_eq_zero {y w : Perm (Fin (n + 1))} (h : y ≠ w) (hl : ninv w ≤
 noncomputable def klOne (w : Perm (Fin (n + 1))) : MonoidAlgebra R (Perm (Fin (n + 1))) :=
   ∑ y, (klMult y w : R) • MonoidAlgebra.of R _ y
 
-theorem klOne_apply (y w : Perm (Fin (n + 1))) : klOne R w y = (klMult y w : R) := by
-  have h : klOne R w = ∑ y, Finsupp.single y (klMult y w : R) :=
+theorem klOne_apply (y w : Perm (Fin (n + 1))) : (klOne R w).coeff y = (klMult y w : R) := by
+  have h : klOne R w = ∑ y, MonoidAlgebra.single y (klMult y w : R) :=
     Finset.sum_congr rfl fun y _ => by simp [MonoidAlgebra.of_apply]
-  rw [h]
-  exact (Finsupp.finset_sum_apply _ _ _).trans (by simp [Finsupp.single_apply])
+  rw [h, MonoidAlgebra.coeff_sum]
+  exact (Finsupp.finsetSum_apply _ _ _).trans (by simp [Finsupp.single_apply])
 
 theorem ev_one (a : ℤ[T;T⁻¹]) : ev (1 : Rˣ) a = ((ev (1 : ℤˣ) a : ℤ) : R) := by
   induction a using LaurentPolynomial.induction_on' with
@@ -495,13 +499,13 @@ theorem toGroupAlgebra_klAt (w : Perm (Fin (n + 1))) :
 /-- The map to the group algebra at `q = 1` is bijective. -/
 theorem toGroupAlgebra_bijective : Function.Bijective (toGroupAlgebra R n) := by
   let b : Module.Basis (Perm (Fin (n + 1))) R (MonoidAlgebra R (Perm (Fin (n + 1)))) :=
-    (Finsupp.basisSingleOne : Module.Basis _ R (Perm (Fin (n + 1)) →₀ R))
+    MonoidAlgebra.basis (Perm (Fin (n + 1))) R
   let e := (stdBasisAny ((1 : Rˣ) : R) (((1 : Rˣ)⁻¹ : Rˣ) : R) n).equiv b (Equiv.refl _)
   have h : (toGroupAlgebra R n).toLinearMap = (e : _ →ₗ[R] _) := by
     refine (stdBasisAny _ _ n).ext fun w => ?_
     refine Eq.trans ?_ ((stdBasisAny _ _ n).equiv_apply w b (Equiv.refl _)).symm
     rw [stdBasisAny_apply]
-    exact (toGroupAlgebra_stdElt R w).trans (congrFun Finsupp.coe_basisSingleOne w).symm
+    exact (toGroupAlgebra_stdElt R w).trans (MonoidAlgebra.basis_apply R w).symm
   have h' : ⇑(toGroupAlgebra R n) = ⇑e := funext fun x => LinearMap.congr_fun h x
   rw [h']
   exact e.bijective
@@ -510,12 +514,12 @@ variable (n) in
 /-- **The Kazhdan–Lusztig elements at `q = 1` form a basis of the group algebra `R[S_{n+1}]`.** -/
 noncomputable def klOneBasis :
     Module.Basis (Perm (Fin (n + 1))) R (MonoidAlgebra R (Perm (Fin (n + 1)))) :=
-  basisOfLeading (Finsupp.basisSingleOne : Module.Basis _ R (Perm (Fin (n + 1)) →₀ R)) ninv (klOne R)
+  basisOfLeading (MonoidAlgebra.basis (Perm (Fin (n + 1))) R) ninv (klOne R)
     (fun w => by
-      change klOne R w w = 1
+      change (klOne R w).coeff w = 1
       rw [klOne_apply, klMult_self, Int.cast_one])
     (fun w y hy h0 => by
-      change klOne R w y ≠ 0 at h0
+      change (klOne R w).coeff y ≠ 0 at h0
       by_contra h
       exact h0 (by rw [klOne_apply, klMult_eq_zero hy (not_lt.mp h), Int.cast_zero]))
 

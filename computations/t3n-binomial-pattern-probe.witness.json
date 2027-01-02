@@ -1,4 +1,5 @@
 {
+  "scriptFile": "t3n_binomial_pattern_probe.py",
   "compute": "t3n_binomial_pattern_probe",
   "description": "Searches for a T(3, n) analog of the proven T(2, 2m) binomial pattern c_{2j}(T(2, 2m)) = C(m+j, 2j)/2 by computing the (2,1)-irrep character \u03c7^{(2,1)}((\u03c3_0\u03c3_1)^n) symbolically in H_3(q), substituting q = e^\u03b7 to express in \u03b7, then re-substituting q = (h + \u221a(h\u00b2+4))/2 to expand as a polynomial in h = q \u2212 q\u207b\u00b9.",
   "method": "Build Hoefsmit (2,1) standard-rep matrices \u03c3_0, \u03c3_1 (from HeckeH3.lean \u00a71). Verify Hecke + braid relations symbolically. Compute tr((\u03c3_0\u03c3_1)^n) for n = 1..10. Substitute q = (h + \u221a(h\u00b2+4))/2 and series-expand in h. Inspect coefficient parity + closed-form.",

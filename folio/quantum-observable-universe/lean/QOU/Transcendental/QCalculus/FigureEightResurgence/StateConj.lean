@@ -27,7 +27,7 @@ theorem state_conj {G : ℂ → ℂ → ℂ} (hG : IsState G) {b : ℝ} (hb : 0 
   have hbi : 0 < b⁻¹ := inv_pos.2 hb
   have Q : ((b : ℂ) + (b : ℂ)⁻¹).re = b + b⁻¹ := by rw [← ofReal_inv, add_re, ofReal_re, ofReal_re]
   have aG : ∀ z, AnalyticAt ℂ (fun z => nrm b * G z b) z := fun z => analyticAt_const.mul
-    (AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z, (b : ℂ))) (hG.ana _ _ hbc)
+    (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z, (b : ℂ))) (hG.ana _ _ hbc)
       (analyticAt_id.prod analyticAt_const))
   have dG : Differentiable ℂ fun z => nrm b * G z b := fun z => (aG z).differentiableAt
   have d2 : Differentiable ℂ fun z => (starRingEnd ℂ) (nrm b * G (-(starRingEnd ℂ) z) b) := by

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "combined_probe.py",
  "P_MeV": "1.2785029219144",
  "dimq27": "29.42974218",
  "C1": {
@@ -30,5 +31,12 @@
  },
  "target_slope": "-0.2332",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:38.445935+00:00",
+ "scriptHash": "b0e1bcc6d2d9",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

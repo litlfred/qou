@@ -59,7 +59,7 @@ compute is wired up.  Two viable implementation paths:
 
 (b) **Wenzl 1988 LR-branching reduction.**  Apply the operator-
     valued branching identity from
-    `folio/quantum-observable-universe/braids-and-knots/
+    `folio/meqou-foundations/braids-and-knots/
      hecke-branching-trace-decomposition.md`:
 
          χ^λ(β_p · I · β_p · I · β_n · I · β_n)
@@ -168,6 +168,8 @@ def main() -> int:
         "pr": "follow-up to #564",
     }
 
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     out = (
         _save_silent_witness(WitnessBuilder.wrap_legacy(
             "canonical-tr-m-helium4",
@@ -196,6 +198,8 @@ def _save_silent_witness(_wb):
                     _payload[_k] = _v
         except Exception:
             pass
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = "exact algebraic/combinatorial Hecke-Wenzl branching stub; reads no numerical q0"
     if not _payload.get("assertions"):
         _payload.pop("allPassed", None)
         _payload.pop("assertions", None)

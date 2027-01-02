@@ -53,6 +53,7 @@ theorem mem_range_lift {f : E} (hf : f ∈ IntermediateField.adjoin k {x}) :
   obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff k f).1 hf
   refine ⟨algebraMap k[X] (RatFunc k) r / algebraMap k[X] (RatFunc k) s, ?_⟩
   rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap, hrs]
+  rfl
 
 variable [Finite G] (hx : ∀ σ ∈ G, σ x = x)
   (hgen : ∀ f : E, (∀ σ ∈ G, σ f = f) → f ∈ IntermediateField.adjoin k {x})
@@ -64,7 +65,9 @@ theorem mem_iff_fixes (σ : Rebase k E x ≃ₐ[k] Rebase k E x) :
       algebraMap (RatFunc k) (Rebase k E x) u := by
   constructor
   · intro hσ u
-    exact lift_fixed x (hx σ hσ) u
+    have h1 : ∀ σ' : E ≃ₐ[k] E, σ' x = x →
+        σ' (Rebase.lift (k := k) x u) = Rebase.lift (k := k) x u := fun _ h => lift_fixed x h u
+    exact h1 σ (hx σ hσ)
   · intro h
     have h' : ∀ y : FixedPoints.subfield G E,
         σ (algebraMap (FixedPoints.subfield G E) E y) = algebraMap (FixedPoints.subfield G E) E y :=
@@ -296,8 +299,9 @@ theorem exists_isBring (hg : genus k E = 4) (hG : Nat.card G = 60)
     inferInstanceAs (Module.Finite M E)
   haveI : IsGalois (Rebase k M xM) (Rebase k E (xM : E)) := inferInstanceAs (IsGalois M E)
   have hgM : genus k (Rebase k M xM) = 1 := by
-    have hq1 := isQuotientGenus_galois (k := k) (F := Rebase k M xM) (E := Rebase k E (xM : E))
-      (H := K) hKfix
+    have hgal := fun (H' : Subgroup (Rebase k E (xM : E) ≃ₐ[k] Rebase k E (xM : E))) h =>
+      isQuotientGenus_galois (k := k) (F := Rebase k M xM) (H := H') h
+    have hq1 := hgal K hKfix
     rw [show genus k (Rebase k E (xM : E)) = genus k E from
       (genus_congr (Rebase.equiv (k := k) (xM : E))).symm] at hq1
     exact hg1 _ hq1
@@ -324,7 +328,9 @@ theorem exists_isBring (hg : genus k E = 4) (hG : Nat.card G = 60)
   set z : Fin 5 → Rebase k E (xM : E) := fun i => (((e i).out : G) : E ≃ₐ[k] E) fE with hz
   have hzL : ∀ i, z i ∈ L k (Rebase k E (xM : E)) (cotraceDiv k (Rebase k E (xM : E)) W₀) := fun i =>
     smul_mem_L_cotraceDiv hH W₀ hfEL ((e i).out).2
-  have hz0 : ∀ i, z i ≠ 0 := fun i => (map_ne_zero_iff _ (AlgEquiv.injective _)).2 hfE0
+  have hz0 : ∀ i, z i ≠ 0 := fun i h =>
+    let σ : E ≃ₐ[k] E := ((e i).out : G)
+    hfE0 (σ.injective (Eq.trans h (map_zero σ).symm))
   -- the power sums lie in `k(x)` and vanish
   have hsum : ∀ j : ℕ, 1 ≤ j → j ≤ 3 → ∑ i, z i ^ j = 0 := by
     intro j hj1 hj3
@@ -415,8 +421,10 @@ theorem exists_isBring (hg : genus k E = 4) (hG : Nat.card G = 60)
     FiniteDimensional.left (RatFunc k) (Rebase k K₀ t) (Rebase k (Rebase k E (xM : E)) (t : Rebase k E (xM : E)))
   haveI : FiniteDimensional (Rebase k K₀ t) (Rebase k (Rebase k E (xM : E)) (t : Rebase k E (xM : E))) :=
     FiniteDimensional.right (RatFunc k) (Rebase k K₀ t) (Rebase k (Rebase k E (xM : E)) (t : Rebase k E (xM : E)))
+  let zt : Fin 5 → Rebase k K₀ t := z'
+  have hBt : IsBring k zt := hB
   have hgK : genus k (Rebase k K₀ t) = 4 :=
-    (IsBring.genus_eq (F := Rebase k K₀ t) (z := z') hB two_ne_zero (by norm_num)).1
+    (IsBring.genus_eq hBt two_ne_zero (by norm_num)).1
   have hRH := riemannHurwitz_functionField k (Rebase k K₀ t)
     (Rebase k (Rebase k E (xM : E)) (t : Rebase k E (xM : E)))
     (closed_of_isAlgClosed' (k := k) (F := Rebase k K₀ t))

@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.ReebFlow.AdaptedMetric.IsBoundedUnitBall
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # AdaptedMetric, step 2 of 2: `exists_metric`
 
@@ -47,7 +50,7 @@ theorem exists_metric (a : ∀ x, V x →L[ℝ] ℝ) (R : ∀ x, V x) (haR : ∀
       · exact add_pos_of_pos_of_nonneg (mul_pos hp (h2 v hv)) (mul_nonneg hq (h2' v hv).le)
     · simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, h3, h3']
       rw [← add_mul, hpq, one_mul]
-  obtain ⟨s, hs⟩ := exists_contMDiffOn_section_forall_mem_convex_of_local (n := (⊤ : ℕ∞)) I
+  obtain ⟨s, hs⟩ := exists_contMDiffSection_forall_mem_convex_of_local (n := (⊤ : ℕ∞)) (I := I)
     (F_fiber := F →L[ℝ] F →L[ℝ] ℝ) (fun x => V x →L[ℝ] V x →L[ℝ] ℝ) t ht (fun x₀ => by
       set e := trivializationAt F V x₀ with he
       let P : M → (F →L[ℝ] ℝ) × F := fun y => ((a y).comp (e.symmL ℝ y), e.continuousLinearMapAt ℝ y (R y))
@@ -68,7 +71,7 @@ theorem exists_metric (a : ∀ x, V x →L[ℝ] ℝ) (R : ∀ x, V x) (haR : ∀
         refine (inCoordinates_apply_eq₂ (E₃ := Bundle.Trivial M ℝ) hy hy h3).trans ?_
         have hsy : ∀ u, e.continuousLinearMapAt ℝ y (e.symm y u) = u := fun u => by
           have := e.continuousLinearMapAt_symmL (R := ℝ) hy u
-          simpa using this
+          rwa [e.symmL_apply hy] at this
         simp only [pull_apply, ← he, hsy]
         simp
       · have hP : (P y).1 (P y).2 = 1 := by

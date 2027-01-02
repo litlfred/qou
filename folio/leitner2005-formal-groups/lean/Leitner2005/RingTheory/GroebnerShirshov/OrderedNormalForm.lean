@@ -35,9 +35,11 @@ theorem word_append (u v : List A) : (word (u ++ v) : Poly A k) = word u * word 
 
 /-- A vector of the free module on `A`, as a polynomial of degree one. -/
 noncomputable def lin : (A →₀ k) →ₗ[k] Poly A k :=
-  Finsupp.lmapDomain k k fun a => FreeMonoid.ofList [a]
+  (MonoidAlgebra.coeffLinearEquiv k).symm.toLinearMap ∘ₗ
+    Finsupp.lmapDomain k k fun a => FreeMonoid.ofList [a]
 
 theorem lin_single (a : A) (c : k) : (lin (Finsupp.single a c) : Poly A k) = c • word [a] := by
+  refine MonoidAlgebra.coeff_injective ?_
   show Finsupp.mapDomain _ _ = c • Finsupp.single _ _
   rw [Finsupp.mapDomain_single, Finsupp.smul_single_one]
 
@@ -125,7 +127,8 @@ theorem nf_sorted {w : List A} (h : w.IsChain (· ≤ ·)) : nf br w = word w :=
 
 /-- The normal form of a polynomial. -/
 noncomputable def nfL : Poly A k →ₗ[k] Poly A k :=
-  Finsupp.linearCombination k fun w : FreeMonoid A => nf br w.toList
+  (Finsupp.linearCombination k fun w : FreeMonoid A => nf br w.toList) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 theorem nfL_word (w : List A) : nfL br (word w) = nf br w := by
   show Finsupp.linearCombination k _ (Finsupp.single _ _) = _

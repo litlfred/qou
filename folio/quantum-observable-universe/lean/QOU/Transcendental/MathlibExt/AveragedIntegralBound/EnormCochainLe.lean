@@ -41,7 +41,7 @@ theorem enorm_cochain_le [FiniteDimensional ℝ E] [ν.IsAddHaarMeasure]
   refine ⟨_, hC, hCU, c * M, fun t => ?_⟩
   refine (B.enorm_mean_le _ hC hCU (hKC _) hc₀ _).trans ?_
   rw [ENNReal.coe_mul, mul_assoc]
-  refine mul_le_mul_left' ((hM 0 t).trans_eq ?_) _
+  refine mul_le_mul_right ((hM 0 t).trans_eq ?_) _
   rw [Nat.zero_add]
 
 end AveragedCones

@@ -1,0 +1,18 @@
+== word a, W = 2, b <= 60, A = 3
+  top-0: no recursion of order <= 4 within K = 60 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-1: no recursion of order <= 4 within K = 60 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-2: no recursion of order <= 4 within K = 59 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-3: no recursion of order <= 4 within K = 58 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-4: no recursion of order <= 4 within K = 57 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+== word c, W = 3, b <= 60, A = 3
+  top-0: order 1, z-degree 4, nullity 1, held-out rows 49, K = 60
+  top-1: order 1, z-degree 8, nullity 1, held-out rows 41, K = 60
+  top-2: order 1, z-degree 12, nullity 1, held-out rows 32, K = 59
+  top-3: order 1, z-degree 21, nullity 1, held-out rows 14, K = 59
+  top-4: order 2, z-degree 13, nullity 1, held-out rows 14, K = 58
+== word d, W = 3, b <= 60, A = 3
+  top-0: no recursion of order <= 4 within K = 60 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-1: no recursion of order <= 4 within K = 60 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-2: no recursion of order <= 4 within K = 59 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-3: no recursion of order <= 4 within K = 59 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+  top-4: no recursion of order <= 4 within K = 58 (lower bound: none with (r+1)(D+1) <= K - r - 10)

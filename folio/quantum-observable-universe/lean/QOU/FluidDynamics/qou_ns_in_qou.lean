@@ -86,7 +86,7 @@ namespace QOU.FluidDynamics
     **internal** q-NS singularity observable at `q = 1` (categorical), *not* the
     classical `ℝ³` PDE. -/
 structure QOUFluidUniverse (k : Type*) [CommRing k] where
-  /-- **Observability axiom**: `Hom_𝐂(𝟙, Ad(A)) = 0` (condition (ii) of
+  /-- **Observability axiom**: `Hom_𝐂(𝟙, Ad(A)) = 0` (axiom N1 of
       `def:quantum-observable-universe`). Held by definition of a QOU. -/
   observability : Prop
   /-- A QOU satisfies its observability axiom by definition. -/

@@ -292,9 +292,9 @@ theorem weightZero_eq_adjoin :
     have h : Algebra.adjoin R {α q * β q, β q * γ q, γ q * δ q} ≤ S0 := by
       refine Algebra.adjoin_le ?_
       rintro x (rfl | rfl | rfl)
-      · simpa using wtSpan_mul_le q 1 (-1) (Submodule.mul_mem_mul (alpha_mem q) (beta_mem q))
-      · simpa using wtSpan_mul_le q (-1) 1 (Submodule.mul_mem_mul (beta_mem q) (gamma_mem q))
-      · simpa using wtSpan_mul_le q 1 (-1) (Submodule.mul_mem_mul (gamma_mem q) (delta_mem q))
+      · change _ ∈ F q 0; simpa using wtSpan_mul_le q 1 (-1) (Submodule.mul_mem_mul (alpha_mem q) (beta_mem q))
+      · change _ ∈ F q 0; simpa using wtSpan_mul_le q (-1) 1 (Submodule.mul_mem_mul (beta_mem q) (gamma_mem q))
+      · change _ ∈ F q 0; simpa using wtSpan_mul_le q 1 (-1) (Submodule.mul_mem_mul (gamma_mem q) (delta_mem q))
     exact h
 
 end OqSU2

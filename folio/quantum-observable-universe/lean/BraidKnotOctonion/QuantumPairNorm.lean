@@ -68,7 +68,7 @@ theorem isUnit_qfac (hu : ∀ r, IsUnit (qintOf q qi (r + 1))) (m : ℕ) : IsUni
 theorem isUnit_nrm₁ (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf q qi (r + 1))) (m : ℕ) :
     IsUnit (nrm₁ q qi m) := by
   rw [nrm₁_eq]
-  exact (isUnit_qfac hu m).mul ((isUnit_of_mul_eq_one _ _ hq).pow _)
+  exact (isUnit_qfac hu m).mul ((IsUnit.of_mul_eq_one (a := _) _ hq).pow _)
 
 theorem isUnit_nrm (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf q qi (r + 1)))
     (a : Fin (n + 1) → ℕ) : IsUnit (nrm q qi a) :=
@@ -137,7 +137,7 @@ theorem isUnit_pairForm_highVec (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf q 
   obtain ⟨B, rfl⟩ := Nat.exists_eq_add_of_le' h2
   have h := isUnit_qfac hu
   rw [pairForm_highVec hq hn]
-  refine (((isUnit_of_mul_eq_one _ _ hq).pow _).mul (((h i).pow 2).mul ((h A).mul (h B)))).mul ?_
+  refine (((IsUnit.of_mul_eq_one (a := _) _ hq).pow _).mul (((h i).pow 2).mul ((h A).mul (h B)))).mul ?_
   have h3 := hbin_mul (q := q) (qi := qi) (A + 1 + B) i
   exact isUnit_of_mul_isUnit_left (h3 ▸ h _)
 

@@ -27,5 +27,7 @@
   },
   "volume": "267",
   "page": "95-99",
-  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: DOI. Verdict: minimal Nelson-Barr model (one vector-like quark and a complex singlet) with real determinant and a CKM phase. Not used by QOU; nothing wired."
+  "note": "Phys. Lett. B 267(1) (1991), 95-99, DOI 10.1016/0370-2693(91)90530-4 (verified 2026-12-30 via doi.org CSL-JSON). ACCESS: journal record only; light ingest (owner 2026-12-04), nothing placed in library/. Minimal Nelson-Barr model (one vector-like quark and a complex singlet) with real determinant and a CKM phase.",
+  "issue": "1",
+  "DOI": "10.1016/0370-2693(91)90530-4"
 }

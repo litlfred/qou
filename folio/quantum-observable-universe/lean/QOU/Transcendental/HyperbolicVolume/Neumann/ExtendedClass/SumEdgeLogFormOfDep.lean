@@ -21,7 +21,7 @@ number `ω`. -/
 theorem LabelData.sum_edgeLog_form_of_dep (E : LabelData h Γ z) (hdep : ∀ C C' : (linkSides h).Curve, (linkSides h).Joined C.start C'.start →
       ∃ (ω : ℂ) (a b : ℤ), C.eval (linkCochain E.L.edgeLog) = a • ω ∧ C'.eval (linkCochain E.L.edgeLog) = b • ω) {A : Type*}
     [AddCommGroup A] (B : ℂ →+ ℂ →+ A) (hB0 : ∀ v, B v v = 0) : ∑ i, B (E.L.edgeLog (i, 0)) (E.L.edgeLog (i, 1)) = 0 := by
-  haveI : IsAddTorsionFree ℂ := IsAddTorsionFree.of_noZeroSMulDivisors_int inferInstance
+  haveI : IsAddTorsionFree ℂ := inferInstance
   exact sum_alternating_eq_zero_of_dep h B hB0 E.isTangent hdep
 
 end QOU.HyperbolicVolume.Neumann

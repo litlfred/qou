@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/trace-normal-form",
+    "path": "folio/meqou-foundations/quantum-universes/trace-normal-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "409407df7101",
+          "ts": "cd714cf3afa8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18316",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb6aed80bf60d62bd8cd93410a06b5f273f96fc6",
+        "evidence": "Compared statement and proof with QOU.PreTranscription.TraceMonoid.trace_normal_form part by part; same steps, no missing hypothesis.",
+        "notes": "Read by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "bb59db5d3b53",
+          "ts": "cd714cf3afa8",
+          "lean": "3bd503303c69",
+          "lean_statement": "2353db31b6c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

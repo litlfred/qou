@@ -34,24 +34,24 @@ LaTeX label: `def:birthday-grading`
 
 namespace QOU.AppendixSurreals
 
-universe u
+universe u v
 
-variable {K : Type u} [BirthdayField K]
+variable {K : Type u} [BirthdayField.{u, v} K]
 variable {H : Type u} [AddCommGroup H] [Module K H]
 
 /-- A **birthday grading** on a `K`-linear hom-space `H` is an
     ordinal-indexed filtration of `H` by `K`-submodules.
 
-    Relaxed from `[SurrealField K]` to `[BirthdayField K]` (`bday` audit): the structure
+    Relaxed from `[SurrealField K]` to `[BirthdayField.{u, v} K]` (`bday` audit): the structure
     consumes no Conway lower-bound axioms, and under `flatBirthday` its canonical scalar
     filtration collapses to `⊤` at day `1` (`BirthdayAxiomAudit.flatScalarGrading_collapses_at_one`). -/
 -- Ref: [conway1976] §0, [gonshor1986] §2
-structure BirthdayGrading (K : Type u) [BirthdayField K]
+structure BirthdayGrading (K : Type u) [BirthdayField.{u, v} K]
     (H : Type u) [AddCommGroup H] [Module K H] where
   /-- The birthday-`≤ α` submodule. -/
-  filter : Ordinal → Submodule K H
+  filter : Ordinal.{v} → Submodule K H
   /-- Filtration is monotone in α. -/
-  mono : ∀ {α β : Ordinal}, α ≤ β → filter α ≤ filter β
+  mono : ∀ {α β : Ordinal.{v}}, α ≤ β → filter α ≤ filter β
   /-- Filtration exhausts `H`. -/
   exhaustive : ⨆ α, filter α = ⊤
 
@@ -69,17 +69,17 @@ def firstOrderPart : Submodule K H := G.filter (Ordinal.omega0 + 1)
 theorem archimedeanPart_le_firstOrderPart :
     G.archimedeanPart ≤ G.firstOrderPart := by
   unfold archimedeanPart firstOrderPart
-  exact G.mono (Ordinal.le_add_right Ordinal.omega0 1)
+  exact G.mono le_self_add
 
 /-- Filter at any ordinal is contained in `⊤`. -/
-theorem filter_le_top (α : Ordinal) : G.filter α ≤ ⊤ := le_top
+theorem filter_le_top (α : Ordinal.{v}) : G.filter α ≤ ⊤ := le_top
 
 /-- The zero submodule is contained in every filter stage. -/
-theorem bot_le_filter (α : Ordinal) : ⊥ ≤ G.filter α := bot_le
+theorem bot_le_filter (α : Ordinal.{v}) : ⊥ ≤ G.filter α := bot_le
 
 /-- Every element of `H` lies in some filter stage. -/
 theorem exists_filter_mem (x : H) :
-    ∃ α : Ordinal, x ∈ G.filter α := by
+    ∃ α : Ordinal.{v}, x ∈ G.filter α := by
   have hx : x ∈ (⊤ : Submodule K H) := Submodule.mem_top
   rw [← G.exhaustive] at hx
   exact (Submodule.mem_iSup_of_directed _ (fun α β =>

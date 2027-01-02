@@ -231,7 +231,7 @@ theorem Triangles.TriSphere.eq_of_drum (hQ : Q.TriSphere) {B γ δ : Set (Fin 3 
           rcases (by decide : ∀ i j : Fin 3, i ≠ j → j = i + 1 ∨ i = j + 1) i j hij with rfl | rfl
           · exact hva (congrArg Prod.fst (@Q.coh (v, i) (a, k) (Prod.ext hi hj)))
           · exact hvb (congrArg Prod.fst (@Q.coh (v, j) (b, l) (Prod.ext (hj.trans h2) (hi.trans h1))))
-        have hcl : IsClosed (convexHull ℝ (Set.range (Q.P v))) := (Set.finite_range _).isCompact_convexHull.isClosed
+        have hcl : IsClosed (convexHull ℝ (Set.range (Q.P v))) := ((Set.finite_range _).isCompact_convexHull ℝ).isClosed
         filter_upwards [hcl.isOpen_compl.mem_nhds hv] with y hy _ _ using hy
       filter_upwards [this] with y hy hyA
       obtain ⟨v, -, hv⟩ := Set.mem_iUnion₂.1 hyA

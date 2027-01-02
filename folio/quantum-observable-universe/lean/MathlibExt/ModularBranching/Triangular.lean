@@ -136,7 +136,7 @@ theorem ann_triangular {f : End R M} (b : Basis ι R M) (r : ι → ℕ) (c : ι
         fun j (hj : r j < r i) => hj.trans (show r i < m from hi)) (hb i)
       have h2 := Submodule.smul_mem _ (c i) (Submodule.subset_span ⟨i, hi, rfl⟩ :
         b i ∈ Submodule.span R (b '' {j | r j < m}))
-      simpa using Submodule.add_mem _ h1 h2
+      (have hsf := Submodule.add_mem _ h1 h2; simp at hsf ⊢; exact hsf)
     exact this hv
   have h1 : ann S N = ann S 1 ^ N := by
     simp only [ann, pow_one, Finset.prod_pow]
@@ -152,7 +152,7 @@ theorem ann_triangular {f : End R M} (b : Basis ι R M) (r : ι → ℕ) (c : ι
       refine aeval_mem (V := Submodule.span R (b '' {j | r j < m})) (hst m) _ ?_
       have h3 := Submodule.span_mono (R := R) (Set.image_mono (f := b)
         fun j (hj : r j < r i) => lt_of_lt_of_le hj (Nat.lt_succ_iff.1 hi)) (hb i)
-      simpa [Module.algebraMap_end_apply] using h3
+      (have hsf := h3; simp [Module.algebraMap_end_apply] at hsf ⊢; exact hsf)
     exact this hv
   have h3 : ∀ m, ∀ v ∈ Submodule.span R (b '' {j | r j < m}), (aeval f (ann S 1) ^ m) v = 0 := by
     intro m

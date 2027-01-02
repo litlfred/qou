@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-gs-spectral-decomposition-existence",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gs-spectral-decomposition-existence",
+  "kind": "remark",
+  "title": "Spectral decomposition of the mass into descended trace and residue sum (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-no-nonzero-habiro-dilogarithm",
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
+    "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff"
+  ],
+  "tags": [
+    "reading",
+    "gs-filtration",
+    "spectral-sequence",
+    "mass",
+    "spectral-decomposition"
+  ],
+  "text": "gs-spectral-decomposition-existence.md",
+  "provenance": "authored"
+}

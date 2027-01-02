@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:17.125222+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-01T02:59:41.500136+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "candidate1_antisym_hecke_gives_negative_det",
@@ -21,8 +21,8 @@
   "durationMs": 0,
   "computation": "b4-antisym-hecke-exchange-derivation",
   "scriptFile": "b4_antisym_hecke_exchange_derivation.py",
-  "scriptHash": "ad04ae15d7e7",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptHash": "f7efc85e412c",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -72,7 +72,7 @@
     "spec": "docs/design/2026-07-06-gap-a4-b4-branching-projector-construction-spec.md",
     "status": "naive principled exchanges fail; correct entries = open derivation (writhe structure)"
   },
-  "auditOnly": true,
   "q0Anchor": "proton",
-  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "auditOnly": true
 }

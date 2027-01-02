@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:10:22.805453+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-02T14:23:32.196711+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "twisted_framings_match_closed_form",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 131,
+  "durationMs": 36,
   "computation": "one-loop-twisted-framing",
   "scriptFile": "one_loop_twisted_framing_probe.py",
-  "scriptHash": "d7bd6a63708e",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "df6e6d29b753",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -204,5 +204,7 @@
         "a_-2": "1088.0"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure SnapPy 1-loop torsion under peripheral curve reframing on L5a1 and L6a4; never reads q0"
 }

@@ -1,0 +1,94 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/complexified-cartan-modular-double-hitchin",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/complexified-cartan-modular-double-hitchin"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d0e339b4359f",
+          "ts": "152399e29040",
+          "lean": "47bb70888ce7",
+          "lean_statement": "3b6c94ed549c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:52.200Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: ComplexifiedCartanModularDoubleHitchinBridge.lean:229 'abbrev BringUnitTangentH1 := (Fin 8 -> Z) x ZMod 6' builds the H1 claim into a definition, so the exactness (:250-279) is trivial; items 1,3,4 not in the referenced decl.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "4a69d9c6d513",
+          "ts": "1d91564c523e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:04.584Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md items 1-4 vs ComplexifiedCartanModularDoubleHitchinBridge.lean:1172 complexified_cartan_statement: Cartan torus + polar split; no Delta+(2,4,5)->>A5; modular double cross-commutation, A-hat commute, swap involutive, nonempty model; cleared Casimirs commute; split-Higgs Milnor-Wood (section-degree and semistability inputs are the fields of SplitHiggsBundleDatum, as the proof explains); Fuchsian d=3,e=6; 13/7/6; 136/120. Compiled locally (needed private oleans for TetrahedronEdgeQWeylBridge); axioms standard. Minor: proof (3) says the shift-clock model is faithful, Lean shows only Nonempty."
+      },
+      {
+        "field_hash": {
+          "md": "4a69d9c6d513",
+          "ts": "1d91564c523e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:11.512Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "round 2 (f8b689380): proof (3) now says 'a representation ... faithfulness is not claimed', matching Nonempty (ModularDoubleQWeylTetrahedron R (Module.End R ((Z x Z) -> R)) ..) in ComplexifiedCartanModularDoubleHitchinBridge.lean:1197-1198; Lean file byte-identical to be3eb3e (compiled in round 1; not recompiled here: Mathlib PowerSeries.Derivative olean absent from the shared cache)"
+      },
+      {
+        "field_hash": {
+          "md": "61e7171d18c0",
+          "ts": "635c4a8e294d",
+          "lean": "a84bc273f349",
+          "lean_statement": "129bd3327f47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
+        "evidence": "ComplexifiedCartanModularDoubleHitchinBridge.lean complexified_cartan_statement now compiles (Mathlib PowerSeries.Trunc/Derivative built privately; axioms std). New item-4 sentence = last conjunct (∀ g ≥ 1, Nat.card of refinements with arf 0/1 = evenSpinCount/oddSpinCount = 2^{g−1}(2^g±1)) via spinCounts_eq_arf_counts / ThetaArfCount.card_arf_refinements_closed; symp is the standard symplectic form on (F2×F2)^g, IsRefinement is Q(x+y)=Q(x)+Q(y)+ω(x,y), arf = Σ Q(e_i)Q(f_i) as stated; 136/120 at g=4 with evenSpinCount 4 = 136 conjunct (bring_theta_arf_counts also). Theta-characteristic identification correctly left to the remark (cited). Observation, not blocking and pre-existing: item 2's 'φ(b)^2 = 1 and image order ≤ 10' are proved in the file (no_order_four_in_A5, imageSubgroup_subset_dihedralTen) but the bundle conjunct states only imageSubgroup ≠ ⊤; adding the two conjuncts would make the bundle cover item 2 verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "fd577518a3aa",
+          "ts": "55e99bf17415",
+          "lean": "a84bc273f349",
+          "lean_statement": "129bd3327f47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (129bd3327f47) is unchanged since prior pass (agent:fill-lean-review-R14-2026-12-26, md=61e7171d18c0), and the .md diff is purely non-mathematical citation/attribution prose."
+      }
+    ]
+  }
+}

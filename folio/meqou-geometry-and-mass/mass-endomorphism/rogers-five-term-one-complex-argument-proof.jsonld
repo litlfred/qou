@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-rogers-five-term-one-complex-argument",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rogers-five-term-one-complex-argument",
+  "kind": "proof",
+  "title": "Proof of the five-term relation with one complex argument",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-rogers-five-term-one-complex-argument",
+    "papers/meqou-geometry-and-mass/blocks/thm-rogers-abel-five-term",
+    "papers/meqou-geometry-and-mass/blocks/lem-rogers-dilogarithm-reflection"
+  ],
+  "text": "rogers-five-term-one-complex-argument-proof.md",
+  "provenance": "authored"
+}

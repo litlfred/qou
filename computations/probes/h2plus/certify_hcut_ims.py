@@ -38,7 +38,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -109,7 +109,8 @@ def run():
 
 if __name__ == "__main__":
     r = run()
-    f = lambda x: f"{float(x):.6g}"  # noqa: E731  (display only; every comparison is exact)
+    from decimal import Decimal
+    f = lambda x: str(Decimal(f"{Decimal(x.numerator) / Decimal(x.denominator):.6g}").normalize())  # noqa: E731  (display only; every comparison is exact)
     ok = all(r["checks"].values())
     out = {"computation": "h2plus-hcut-ims", "issue": 16411, "arithmetic": "exact rationals",
            "transitions": {"low": [str(x) for x in T_LO], "high": [str(x) for x in T_HI]},
@@ -124,10 +125,10 @@ if __name__ == "__main__":
            "open": "H_pos: W_par <= mu/2 and W_perp/R^2 <= mu/2 for R outside [3/5, 61/10]",
            "assertions": [{"name": k, "passed": v} for k, v in r["checks"].items()]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(q0_stamped(
+    WIT.write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(
         out,
         "independent",
         reason="reads no value of q0: certified H2+ IMS operator localisation cut bounds in atomic units",
-    ), indent=2) + "\n")
+    ), script_path=__file__, engine=None, q0_anchor=False), indent=2) + "\n")
     print(json.dumps(out, indent=2))
     sys.exit(0 if ok else 1)

@@ -27,7 +27,8 @@ theorem im_cLiTwo_anti {φ : ℝ} (h0 : 0 ≤ φ) (h1 : φ ≤ Real.pi) {a b : �
       ((hasDerivAt_id t).ofReal_comp.neg).add_const _
     have h3 := (hasDerivAt_cLiTwo_exp (w := -t + φ * I) (by simpa using ht)).comp t h2
     have h4 := Complex.imCLM.hasFDerivAt.comp_hasDerivAt t h3
-    simpa using h4
+    refine HasDerivAt.congr_deriv (f := fun t : ℝ => (cLiTwo (exp (-t + φ * I))).im) h4 ?_
+    simp
   refine antitoneOn_of_deriv_nonpos (convex_Ici a)
       (f := fun t : ℝ => (cLiTwo (exp (-t + φ * I))).im)
     (fun t ht => (hd t (ha.trans_le ht)).continuousAt.continuousWithinAt)

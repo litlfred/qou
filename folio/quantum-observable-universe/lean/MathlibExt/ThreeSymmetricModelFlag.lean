@@ -16,6 +16,8 @@ namespace MathlibExt.ThreeSymmetric
 
 open Module Commutant
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- A primitive cube root of unity in `ℂ`. -/
 theorem exists_cube_root_complex : ∃ ω : ℂ, ω * ω + ω + 1 = 0 ∧ star ω = ω * ω := by
   obtain ⟨s, hs⟩ := exists_sq_eq_three
@@ -100,12 +102,12 @@ theorem entry_shift (x : End ℂ (Fin 3 → ℂ)) (i j : Fin 3) :
   ring
 
 /-- The conjugation by `diag(1, ω, ω²)` on `𝔰𝔲(3)`. -/
-def shift : Su3 →ₗ⁅ℝ⁆ Su3 where
+noncomputable def shift : Su3 →ₗ⁅ℝ⁆ Su3 where
   toFun x := ⟨conj ℝ (unit hω hstar) x.1, fun i j => by
       rw [entry_shift, entry_shift, star_mul', x.2.1, star_mul', star_star]; ring, by
       rw [conj_apply, tr_mul_comm, Units.inv_mul_cancel_left, x.2.2]⟩
-  map_add' x y := Subtype.ext (LieHom.map_add _ x.1 y.1)
-  map_smul' c x := Subtype.ext (LieHom.map_smul _ c x.1)
+  map_add' x y := Subtype.ext (map_add _ x.1 y.1)
+  map_smul' c x := Subtype.ext (map_smul _ c x.1)
   map_lie' {x y} := Subtype.ext (LieHom.map_lie _ x.1 y.1)
 
 theorem coe_shift (x : Su3) (i j : Fin 3) : entry i j (shift hω hstar x).1 =

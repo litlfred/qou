@@ -23,7 +23,7 @@ lambda_{N,v}; that is checked against the C5.4c upper bounds (c54-levels.json).
 from __future__ import annotations
 
 import json
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -95,7 +95,8 @@ if __name__ == "__main__":
     R_first, R_last, off, small, tiny, tail = margins()
     gap = gap_check()
     proved = min(off, small, tiny, tail) > d and gap > 0
-    f = lambda x: f"{float(x):.6g}"  # noqa: E731  (display only; every comparison above is exact)
+    from decimal import Decimal
+    f = lambda x: str(Decimal(f"{Decimal(x.numerator) / Decimal(x.denominator):.6g}").normalize())  # noqa: E731  (display only; every comparison above is exact)
     out = {"computation": "h2plus-hcut-potential", "issue": 16411, "arithmetic": "exact rationals",
            "bounds": {"T_max": str(T), "V2_max": str(v2), "EminusV2_max": str(ev2),
                       "delta_Eh": f(d), "delta_exact": "114 alpha^2"},
@@ -107,6 +108,6 @@ if __name__ == "__main__":
            "open": "the mass correction W_par outside the window (c >= c_min) is not covered here",
            "assertions": [{"name": "margin_exceeds_delta_everywhere_off_window", "passed": proved}]}
     out["allPassed"] = proved
-    WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified H2+ asymptotic cut potential bounds in atomic units"), indent=2) + "\n")
+    WIT.write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ asymptotic cut potential bounds in atomic units"), script_path=__file__, engine=None, q0_anchor=False), indent=2) + "\n")
     print(json.dumps(out, indent=2))

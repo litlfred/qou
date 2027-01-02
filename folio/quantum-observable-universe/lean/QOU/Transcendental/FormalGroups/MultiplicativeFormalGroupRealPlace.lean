@@ -1,28 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import QOU.Core.MultiplicativeFormalGroupDomain
+import MathlibContrib.Analysis.FormalGroups.MultiplicativeFormalGroupRealPlace
 
 /-!
-# The real place of the multiplicative formal group domain: `log (1 + s)` is additive
+# `QOU.Transcendental.FormalGroups.MultiplicativeFormalGroupRealPlace` (import shim)
 
-The archimedean step of `QOU.Core.MultiplicativeFormalGroupDomain` (the algebraic domain
-statement `AdditiveOn` stays in Core): `x ↦ Real.log (1 + x)` is additive on `(-1, ∞)`.
+This module moved to `MathlibContrib.Analysis.FormalGroups.MultiplicativeFormalGroupRealPlace` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FormalGroups.MultiplicativeFormalGroupRealPlace` lines keep working.
 -/
-
-namespace QOU.Core.MultiplicativeFormalGroupDomain
-
-section RealPlace
-
-/-- At the real place the domain `(-1, ∞)` is a full group under `F`: `x ↦ log (1 + x)` is
-additive there. -/
-theorem log_one_add_additiveOn :
-    AdditiveOn (Set.Ioi (-1 : ℝ)) (fun s => Real.log (1 + s)) := by
-  intro x hx y hy _
-  have hx' : 0 < 1 + x := by have := Set.mem_Ioi.mp hx; linarith
-  have hy' : 0 < 1 + y := by have := Set.mem_Ioi.mp hy; linarith
-  simp only [one_add_F]
-  exact Real.log_mul hx'.ne' hy'.ne'
-
-end RealPlace
-
-end QOU.Core.MultiplicativeFormalGroupDomain

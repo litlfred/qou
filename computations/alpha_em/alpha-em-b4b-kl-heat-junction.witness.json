@@ -3,12 +3,12 @@
   "description": "Bean B4 brick b (qou-1p06): the KL<->heat junction. One loop = one KL insertion ([2]_q = KL eigenvalue on e+, exact); reality forces the equal split of any spectral trace across the conjugate pair (abstract hermitian model + flat-torus bijection, exact); assembly: GIVEN the B2 lift, per-channel weight = (1/2) a0 alpha = alpha/(8pi) with [2]_1 restoring the doubled total. The wall reduces to the single open B2 lift. 1/2 = conjugate-pair share, not 1/b1 (b1=8), not resolvent equal-weight. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-b4b-kl-heat-junction.md",
   "tier": "symbolic-exact (sympy) + exact-bijection numerics (numpy) + conditional assembly (B2 lift open)",
-  "computedAt": "2026-12-20T21:33:00.368755+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-01T19:27:57.853634+00:00",
+  "commitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "engine": "numpy+sympy",
-  "engineVersion": "2.5.3/1.14.0",
+  "engineVersion": "2.5.0/1.14.0",
   "scriptFile": "alpha_em_b4b_kl_heat_junction_probe.py",
-  "scriptHash": "1c0b5f41ed4b",
+  "scriptHash": "cd531edf3375",
   "assertions": [
     {
       "name": "one_loop_is_one_kl_insertion",
@@ -44,7 +44,7 @@
     "reduction": "wall = ONE open statement: the B2 functorial lift (qou-tq20) with its doubled-mode-space premise; everything else in (1/2)*a0 now has a conditional derivation route",
     "scope_guard": "derives nothing unconditionally; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

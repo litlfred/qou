@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.IsGaugeField
 
 /-!
@@ -69,7 +70,7 @@ theorem isGauge_len {G : Metric2 I M} (hG : IsMetric G) : IsGauge (len G) where
           (mfderiv 𝓘(ℝ, R3) I k.symm z v : KhesinCorrected.E3) := by
         rw [hsu]
         change fderiv ℝ (fun z => e (k.symm z)) z v = _
-        rw [← mfderiv_eq_fderiv]
+        rw [← mfderiv_eq_fderiv_model]
         exact congrArg (fun T => T v) (mfderiv_comp z h9 (hk.mdiff_symm z))
       rw [h10]
       exact chartVec_mfderiv (e.map_source h7) _

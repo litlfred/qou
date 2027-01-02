@@ -54,7 +54,7 @@ structure CasimirData (k A : Type*) [CommRing k] [Ring A] [Algebra k A] where
   symm : Algebra.TensorProduct.comm k A A t = t
   split_left : Algebra.TensorProduct.map Δ (AlgHom.id k A) t = leg13 t + leg23 t
   split_right :
-    (Algebra.TensorProduct.assoc k k A A A).symm (Algebra.TensorProduct.map (AlgHom.id k A) Δ t) =
+    (Algebra.TensorProduct.assoc k k k A A A).symm (Algebra.TensorProduct.map (AlgHom.id k A) Δ t) =
       leg12 t + leg13 t
 
 namespace CasimirData
@@ -69,7 +69,7 @@ theorem leg12_add (x y : A ⊗[k] A) : leg12 (x + y) = leg12 x + leg12 y := by
 
 /-- `x₂₃` is `(1 ⊗ x)` re-associated. -/
 theorem leg23_eq_assoc (x : A ⊗[k] A) :
-    leg23 x = (Algebra.TensorProduct.assoc k k A A A).symm ((1 : A) ⊗ₜ[k] x) := by
+    leg23 x = (Algebra.TensorProduct.assoc k k k A A A).symm ((1 : A) ⊗ₜ[k] x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul a b => simp [leg23, Algebra.TensorProduct.map_tmul,
@@ -92,7 +92,7 @@ theorem commute_leg12_mapLeft (X : A ⊗[k] A) :
 
 /-- `t₂₃` commutes with `(id ⊗ Δ)(X)`, re-associated, for every `X`. -/
 theorem commute_leg23_mapRight (X : A ⊗[k] A) :
-    Commute (leg23 D.t) ((Algebra.TensorProduct.assoc k k A A A).symm
+    Commute (leg23 D.t) ((Algebra.TensorProduct.assoc k k k A A A).symm
       (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ X)) := by
   rw [leg23_eq_assoc]
   apply Commute.map

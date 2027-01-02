@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:47:43.917556+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T20:04:30.842424+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "2/(3pi) = V(B^3)/Vol(S^3) exactly (Hopf 3-ball / 3-sphere)",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 221,
+  "durationMs": 170,
   "computation": "alpha-em-no-pi-4-3-source",
   "scriptFile": "alpha_em_no_pi_4_3_source.py",
-  "scriptHash": "8890b68d0c3d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "37e6e538ff7d",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -41,15 +41,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -77,5 +77,7 @@
       "two_over_3pi": "(H(1)^2/3) / |S^1| = (4/3)/|S^1|   (numerator 4/3)"
     },
     "finding": "The lone open numerator 4/3 of 2/(3pi) is sourced two exact ways: 2/(3pi) = V(B^3)/Vol(S^3) (Hopf 3-ball / 3-sphere; so all alpha_EM-correction pi are Hopf-fibration volumes) and 4/3 = H(1)^2/3 (the e_+ cosh-Habiro classical value squared / 3, the SAME H(1)=2 that sources alpha/(4pi)).  Unified: alpha/(4pi)=alpha/|S^2|, 2/(3pi)=(H(1)^2/3)/|S^1|. The 4/3 is no longer unexplained.  OPEN (not fitted): the categorical derivation of vacuum-polarization=[B^3]/[S^3] and of the '/3' (= trefoil T_{2,3} second index?), the deeper alpha_{basis-knot} frontier."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic Bring-curve genus-4 topological ratios and Casimir invariants; never reads q0"
 }

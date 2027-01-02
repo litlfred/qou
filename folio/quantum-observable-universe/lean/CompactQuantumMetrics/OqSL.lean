@@ -1,6 +1,9 @@
 import CompactQuantumMetrics.OqMatCofactor
 import MathlibExt.BialgebraConvolution
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `O_q(SL_n)` is a Hopf algebra, for every `n`
 
@@ -294,7 +297,7 @@ theorem slCoaction_top : slCoaction R q n (basis (Fin n) R (-(q : R)) Finset.uni
   · simp
 
 /-- The coaction is coassociative. -/
-theorem slCoaction_coassoc : ((Algebra.TensorProduct.assoc R R (OqSL R q n) (OqSL R q n) (Ext R q n)).toAlgHom.comp
+theorem slCoaction_coassoc : ((Algebra.TensorProduct.assoc R R R (OqSL R q n) (OqSL R q n) (Ext R q n)).toAlgHom.comp
     (Algebra.TensorProduct.map (Bialgebra.comulAlgHom R (OqSL R q n)) (AlgHom.id R _))).comp
       (slCoaction R q n) =
     (Algebra.TensorProduct.map (AlgHom.id R _) (slCoaction R q n)).comp (slCoaction R q n) := by

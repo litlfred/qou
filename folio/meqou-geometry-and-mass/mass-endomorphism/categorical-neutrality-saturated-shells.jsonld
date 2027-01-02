@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-neutrality-saturated-shells",
+  "kind": "remark",
+  "title": "Reading the saturated shells as neutral under the full twist",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-geometry-and-mass/blocks/prop-full-twist-block-support"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-full-twist-block-support",
+  "cites": [
+    "references/kassel1995",
+    "references/geckpfeiffer2000",
+    "references/ariki1996",
+    "references/jucys1974",
+    "references/murphy1992",
+    "references/mathas1999"
+  ],
+  "tags": [
+    "magic-numbers",
+    "shell-closure",
+    "full-twist",
+    "global-section",
+    "categorical-neutrality",
+    "ribbon-element",
+    "framing-anomaly"
+  ],
+  "leanRef": "qou:QOU.ShellNeutrality.SaturatedShellConjecture",
+  "text": "categorical-neutrality-saturated-shells.md",
+  "leanSource": "categorical-neutrality-saturated-shells.lean",
+  "provenance": "authored"
+}

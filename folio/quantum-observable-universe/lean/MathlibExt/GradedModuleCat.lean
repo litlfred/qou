@@ -70,7 +70,7 @@ def mkIso {X Y : GradedModuleCat R G} (e : X.mod ≅ Y.mod)
   inv_hom_id := hom_ext e.inv_hom_id
 
 /-- The module `M` placed in degree `d`. -/
-def single (d : G) (M : ModuleCat.{w} R) : GradedModuleCat R G where
+@[reducible] def single (d : G) (M : ModuleCat.{w} R) : GradedModuleCat R G where
   mod := M
   proj g := if g = d then LinearMap.id else 0
   proj_proj g h x := by
@@ -94,14 +94,23 @@ theorem tProj_tmul (X Y : GradedModuleCat R G) (g : G) (x : X.mod) (y : Y.mod) :
     tProj X Y g (x ⊗ₜ[R] y) = ∑ a, X.proj a x ⊗ₜ[R] Y.proj (a⁻¹ * g) y := by
   exact LinearMap.sum_apply _ _ _
 
+omit [CommGroup G] in
+@[elab_as_elim]
+private theorem tmul_ind {X Y : GradedModuleCat R G}
+    {P : (X.mod ⊗ Y.mod : ModuleCat.{w} R) → Prop}
+    (t : (X.mod ⊗ Y.mod : ModuleCat.{w} R))
+    (ht : ∀ (x : X.mod) (y : Y.mod), P (x ⊗ₜ[R] y))
+    (ha : ∀ s t, P s → P t → P (s + t)) : P t :=
+  TensorProduct.inductionOn (M := X.mod) (N := Y.mod) t ht ha
+
 /-- The tensor product of graded modules. -/
-noncomputable def tObj (X Y : GradedModuleCat R G) : GradedModuleCat R G where
+@[reducible] noncomputable def tObj (X Y : GradedModuleCat R G) : GradedModuleCat R G where
   mod := X.mod ⊗ Y.mod
   proj := tProj X Y
   proj_proj g h t := by
-    refine TensorProduct.induction_on t ?_ (fun x y => ?_) (fun s t hs ht => ?_)
-    · simp
-    · rw [tProj_tmul, map_sum]
+    induction t using tmul_ind with
+    | ht x y =>
+      rw [tProj_tmul, map_sum]
       simp only [tProj_tmul, X.proj_proj, Y.proj_proj]
       by_cases hgh : g = h
       · subst hgh
@@ -115,11 +124,12 @@ noncomputable def tObj (X Y : GradedModuleCat R G) : GradedModuleCat R G where
         · subst hb
           rw [if_neg (show ¬ b⁻¹ * g = b⁻¹ * h from fun h' => hgh (mul_left_cancel h')), tmul_zero]
         · rw [if_neg hb, zero_tmul]
-    · rw [map_add, map_add, hs, ht]; split_ifs <;> simp
+    | ha s t hs ht =>
+      rw [map_add, map_add, hs, ht]; split_ifs <;> simp
   sum_proj t := by
-    refine TensorProduct.induction_on t ?_ (fun x y => ?_) (fun s t hs ht => ?_)
-    · simp
-    · simp only [tProj_tmul]
+    induction t using tmul_ind with
+    | ht x y =>
+      simp only [tProj_tmul]
       rw [Finset.sum_comm]
       have : ∀ a, ∑ g, X.proj a x ⊗ₜ[R] Y.proj (a⁻¹ * g) y = X.proj a x ⊗ₜ[R] y := fun a => by
         rw [← tmul_sum]
@@ -127,7 +137,8 @@ noncomputable def tObj (X Y : GradedModuleCat R G) : GradedModuleCat R G where
           (fun g => Y.proj g y) (fun _ => rfl)).trans (Y.sum_proj y))
       simp only [this]
       rw [← sum_tmul, X.sum_proj]
-    · simp only [map_add, Finset.sum_add_distrib, hs, ht]
+    | ha s t hs ht =>
+      simp only [map_add, Finset.sum_add_distrib, hs, ht]
 
 theorem tObj_proj_tmul (X Y : GradedModuleCat R G) (g : G) (x : X.mod) (y : Y.mod) :
     (tObj X Y).proj g (x ⊗ₜ[R] y) = ∑ a, X.proj a x ⊗ₜ[R] Y.proj (a⁻¹ * g) y := tProj_tmul X Y g x y
@@ -138,9 +149,9 @@ theorem comm_of_tmul {X Y : GradedModuleCat R G} {Z : GradedModuleCat R G}
     (h : ∀ x y, f.hom ((tObj X Y).proj g (x ⊗ₜ[R] y)) = Z.proj g (f.hom (x ⊗ₜ[R] y)))
     (t : (X.mod ⊗ Y.mod : ModuleCat.{w} R)) :
     f.hom ((tObj X Y).proj g t) = Z.proj g (f.hom t) := by
-  refine TensorProduct.induction_on t ?_ h (fun s t hs ht => ?_)
-  · simp
-  · rw [map_add, map_add, hs, ht, map_add, map_add]
+  induction t using tmul_ind with
+  | ht x y => exact h x y
+  | ha s t hs ht => rw [map_add, map_add, hs, ht, map_add, map_add]
 
 /-- The tensor product of morphisms. -/
 noncomputable def tHom {X X' Y Y' : GradedModuleCat R G} (f : X ⟶ X') (f' : Y ⟶ Y') :
@@ -174,7 +185,7 @@ theorem assoc_comm (X Y Z : GradedModuleCat R G) (g : G) (x : X.mod) (y : Y.mod)
       (tObj X (tObj Y Z)).proj g (x ⊗ₜ[R] (y ⊗ₜ[R] z)) := by
   refine (congrArg _ (tObj_proj_tmul (tObj X Y) Z g _ _)).trans ?_
   refine Eq.trans ?_ (tObj_proj_tmul X (tObj Y Z) g _ _).symm
-  simp only [tObj_proj_tmul, sum_tmul, tmul_sum, map_sum]
+  simp only [tProj_tmul, sum_tmul, tmul_sum, map_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
   refine Fintype.sum_equiv (Equiv.mulLeft b⁻¹) _ _ fun a => ?_
@@ -185,10 +196,12 @@ theorem assoc_comm (X Y Z : GradedModuleCat R G) (g : G) (x : X.mod) (y : Y.mod)
 noncomputable def assoc (X Y Z : GradedModuleCat R G) :
     tObj (tObj X Y) Z ≅ tObj X (tObj Y Z) :=
   mkIso (α_ X.mod Y.mod Z.mod) fun g => comm_of_tmul (Z := tObj X (tObj Y Z)) _ g fun t z => by
-    refine TensorProduct.induction_on t ?_ (fun x y => assoc_comm X Y Z g x y z)
-      (fun s t hs ht => ?_)
-    · simp
-    · rw [add_tmul, map_add, map_add, hs, ht, map_add, map_add]
+    change (α_ X.mod Y.mod Z.mod).hom.hom ((tObj (tObj X Y) Z).proj g (t ⊗ₜ[R] z)) =
+      (tObj X (tObj Y Z)).proj g ((α_ X.mod Y.mod Z.mod).hom.hom (t ⊗ₜ[R] z))
+    induction t using tmul_ind with
+    | ht x y => exact assoc_comm X Y Z g x y z
+    | ha s t hs ht =>
+      rw [add_tmul, map_add, map_add, hs, ht, map_add, map_add]
 
 noncomputable def braid (X Y : GradedModuleCat R G) : tObj X Y ≅ tObj Y X :=
   mkIso (β_ X.mod Y.mod) fun g => comm_of_tmul (Z := tObj Y X) _ g fun x y => by
@@ -266,15 +279,16 @@ theorem tensor {X Y : GradedModuleCat R G} (hX : DegOne X) (hY : DegOne Y) :
     DegOne (X ⊗ Y) := by
   intro g t
   change (tObj X Y).proj g t = _
-  refine TensorProduct.induction_on t ?_ (fun x y => ?_) (fun s t hs ht => ?_)
-  · rw [map_zero]; split_ifs <;> rfl
-  · rw [tObj_proj_tmul, Finset.sum_eq_single 1
-      (fun a _ ha => by rw [hX, if_neg ha, zero_tmul]) (by simp), hX, if_pos rfl, inv_one, one_mul,
-      hY]
+  induction t using tmul_ind with
+  | ht x y =>
+    rw [tObj_proj_tmul, Finset.sum_eq_single 1
+      (fun a _ ha => by rw [hX, if_neg ha, zero_tmul]) (by simp),
+      hX, if_pos rfl, inv_one, one_mul, hY]
     split_ifs
     · rfl
     · exact tmul_zero _ _
-  · rw [map_add, hs, ht]
+  | ha s t hs ht =>
+    rw [map_add, hs, ht]
     split_ifs
     · rfl
     · exact add_zero _
@@ -297,8 +311,8 @@ theorem single_one_tObj_proj (M : ModuleCat.{w} R) (X : GradedModuleCat R G) (g 
       (m ⊗ₜ[R] X.proj g x : (M ⊗ X.mod : ModuleCat.{w} R)) := by
   refine (tObj_proj_tmul (single 1 M) X g m x).trans ?_
   rw [Finset.sum_eq_single 1
-    (fun a _ ha => by rw [single_proj, if_neg ha]; exact zero_tmul _ _) (by simp), single_proj,
-    if_pos rfl, inv_one, one_mul]
+    (fun a _ ha => by rw [single_proj, if_neg ha]; exact zero_tmul _ _)
+    (by simp), single_proj, if_pos rfl, inv_one, one_mul]
 
 omit [CommGroup G] in
 /-- A homogeneous map that is an isomorphism of modules is an isomorphism of graded modules. -/

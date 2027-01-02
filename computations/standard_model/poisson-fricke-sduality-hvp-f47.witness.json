@@ -1,0 +1,387 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T18:06:31.439483+00:00",
+  "commitSha": "5f60a4b8fa420ade6774ee4ed6551fef539f871d",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_ring_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy Groebner certification of all 16 polynomial identities in PoissonFrickeSDualityHvpBridge.lean"
+    },
+    {
+      "name": "fricke_sduality_fixed_point_and_epstein_s1_lt_1e105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact level-5 Fricke S-duality, fixed-point tau_* = i/sqrt(5) ratio sqrt(5), RR quintic, Epstein functional eq, and s=1 golden-ratio regulator"
+    },
+    {
+      "name": "four_d_ewald_fricke_bessel_k0_vp_identity_lt_1e100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 4D A_4* <-> A_4 Fricke Bessel-K_0 VP identity verified via Ewald split at t_* = 1/sqrt(5)"
+    },
+    {
+      "name": "binet_poisson_bounds_and_d2_analytic_identities",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Rigorous two-sided Binet-Poisson bounds on B(1/d), B1(1/d), exact d=2 digamma/trigamma constants, and exact closed-form Delta_alpha radial remainder"
+    },
+    {
+      "name": "four_term_rcht_gs_telescoping_and_gl48_gl64_lt_1e95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 4-term discrete-vs-RChT-GS decomposition, linear alpha_MSbar^{-1}(M_Z) transfer, GL-48 vs GL-64 convergence, and Stage-T2 sign/masking inequalities"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_lt_1e95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Independent FLINT arb/acb (140 dps) vs mpmath (130 dps) cross-check across 37 certified quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 167,
+  "computation": "poisson-fricke-sduality-hvp-f47",
+  "scriptFile": "poisson_fricke_sduality_hvp_f47_probe.py",
+  "scriptHash": "30df9f64a7b2",
+  "scriptCommitSha": "5f60a4b8fa420ade6774ee4ed6551fef539f871d",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/poisson_fricke_sduality_hvp_f47_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/poisson_fricke_sduality_hvp_f47_probe.py"
+  },
+  "description": "Zero-fit 140/130/85-dps dual-engine (FLINT arb/acb + mpmath + SymPy) Poisson / Fricke S-duality discrete-to-continuum hadronic VP bridge (qou-d0g7 / F47): connects landed #21827's level-5 Gamma_0(5) Fricke S-duality and Epstein s=1 golden-ratio regulator to an exact 4D A_4* <-> A_4 Bessel-K_0 VP bridge, exact 1D radial Binet-Poisson S-duality with rigorous two-sided bounds, and a complete 4-term discrete-vs-continuum RChT-GS remainder decomposition in both a_mu^{HVP,LO} and alpha_MSbar^{-1}(M_Z) building directly on #21837 D3 = 705.76e-10 while keeping qou-d0g7 honestly OPEN (fake_retirements = 0).",
+  "auditOnly": "docs/audits/2026-12-30-poisson-fricke-sduality-hvp-f47.md",
+  "parameters": {
+    "compute_dps": "130",
+    "flint_dps": "140",
+    "output_dps": "85",
+    "guard_digits": "45",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "q0Anchor": "proton"
+  },
+  "data": {
+    "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha0_inv_FormC_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "m_rho_21804_GeV_85dps": "0.7753109263765412266895770316855218613928096625110530598208715467137692455944302695533",
+    "symbolic_stage_t2_verification": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/PoissonFrickeSDualityHvpBridge.lean",
+      "theorems_verified_exact_zero": 16,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "fricke_fixed_point_theta_ratio": 0,
+        "fricke_fixed_point_theta_sq": 0,
+        "fricke_self_dual_2phi5": 0,
+        "fricke_self_dual_rr_quintic": 0,
+        "epstein_s1_zA4": 0,
+        "epstein_s1_zA4s": 0,
+        "epstein_s1_fricke_ratio": 0,
+        "fricke_ewald_split_uv_ir": 0,
+        "nonet_ud_sum": 0,
+        "nonet_total_trace": 0,
+        "nonet_sm_radial_ud_norm": 0,
+        "nonet_sm_radial_s_norm": 0,
+        "binet_poisson_da_cancel": 0,
+        "binet_poisson_pole_shift": 0,
+        "discrete_vs_rcht_4term": 0,
+        "delta_alpha_to_alpha_msbar_linear": 0
+      }
+    },
+    "pillar1_level5_fricke_and_4d_a4star_bessel_bridge": {
+      "fricke_generic_err_mp": "7.6649223e-131",
+      "fricke_generic_err_flint": "0e-137",
+      "fricke_fixed_point_Theta_A4_85dps": "2.326926552709529626186775175864374466768407836385010145814604835455494534009326429144",
+      "fricke_fixed_point_Theta_A4star5_85dps": "1.040633190101551139038833890852826541991328355248538041268186829614667991285918280206",
+      "fricke_fixed_point_ratio_err_flint": "0e-138",
+      "fricke_fixed_point_RR_quintic_err_mp": "4.5082903e-131",
+      "epstein_functional_eq_err_flint": "0e-135",
+      "epstein_Z_A4_at_s1_85dps": "-7.786170887348067723606709979004409933483055203681923282767667144107834531305258389079",
+      "epstein_Z_A4star_at_s1_85dps": "-17.41040738854013667356188824749177839618674189139513367598803052091111188346969387732",
+      "epstein_s1_series_vs_closed_err_flint": "0e-137",
+      "ewald_fricke_4d_bessel_identity_test_LHS_eq_RHS_85dps": "0.6931471806894567499507806551643384976973905408590608399058890680486348901806787402123",
+      "ewald_fricke_4d_bessel_identity_err_flint": "1.9632218e-109",
+      "ewald_fricke_4d_bessel_dual_remainder_test_85dps": "1.295114405335485337061619296218904064988055857852090585552412682109840246064702225801e-10",
+      "physical_4d_a4star_scale_scan": {
+        "L1_IR_m_rho_at_Lambda_m_rho": {
+          "note": "a = 1 (m_IR = Lambda = m_rho), Q = M_Z",
+          "a_dimless": "1.00000000000",
+          "continuum_log_ln_1_plus_Q2_over_m2": "9.53490117556",
+          "dual_A4_Bessel_remainder_85dps": "0.1809444833173521024803223597309595680551218822718305363278873511800009447608036789414",
+          "dual_A4_Bessel_remainder": "0.18094448331735",
+          "first_shell_cA4_20_lower_bound": "0.14551496598643",
+          "first_shell_share_of_total": "0.804196753162",
+          "implied_ud_Delta_alpha_shift": "0.000233500759888",
+          "UV_Bessel_argument_at_MZ": "589.6542225"
+        },
+        "L2_IR_mp_over_3_at_Lambda_m_rho": {
+          "note": "a = (m_p/(3 m_rho))^2 = 0.1628, Q = M_Z",
+          "a_dimless": "0.162728370992",
+          "continuum_log_ln_1_plus_Q2_over_m2": "11.3505135558",
+          "dual_A4_Bessel_remainder_85dps": "15.51433332535258380908555483398358760187826963053807108484882324865590423727823209482",
+          "dual_A4_Bessel_remainder": "15.514333325353",
+          "first_shell_cA4_20_lower_bound": "4.4326518526034",
+          "first_shell_share_of_total": "0.285713330998",
+          "implied_ud_Delta_alpha_shift": "0.0200205530128",
+          "UV_Bessel_argument_at_MZ": "589.6363788"
+        },
+        "L3_IR_m_pi_at_Lambda_m_rho": {
+          "note": "a = (m_pi/m_rho)^2 = 0.0324, Q = M_Z",
+          "a_dimless": "0.0324066974925",
+          "continuum_log_ln_1_plus_Q2_over_m2": "12.9642213960",
+          "dual_A4_Bessel_remainder_85dps": "423.0026851357647236138303944533084445461818556262236907911091457145015120734577356127",
+          "dual_A4_Bessel_remainder": "423.00268513576",
+          "first_shell_cA4_20_lower_bound": "19.398305631948",
+          "first_shell_share_of_total": "0.0458585874596",
+          "implied_ud_Delta_alpha_shift": "0.545866039147",
+          "UV_Bessel_argument_at_MZ": "589.6336014"
+        }
+      }
+    },
+    "pillar2_1d_radial_binet_poisson_bounds_and_matching": {
+      "binet_poisson_table": {
+        "d2_Veneziano": {
+          "note": "Veneziano radial spacing d = Delta M^2 / m_V^2 = 2",
+          "d_85dps": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "psi_1_plus_1overd_85dps": "0.03648997397857652055902366700124443280684039533956589295287274612834502928294589785133",
+          "psi1_1_plus_1overd_85dps": "0.9348022005446793094172454999380755676568497036203953132066746881100224112096026215009",
+          "B_exact_85dps": "0.2703628454614781700237442115405789991176594703001788529264472443782613487473593865428",
+          "B_lower_bound": "0.20000000000000",
+          "B_upper_bound": "0.33333333333333",
+          "B1_exact_85dps": "0.9348022005446793094172454999380755676568497036203953132066746881100224112096026215009",
+          "B1_lower_bound": "0.26666666666667",
+          "B1_upper_bound": "1.3333333333333",
+          "lambda0_star_Delta_alpha_85dps": "2.074327810676173025458525572434863292398621464524504587822845753859655801091950664575",
+          "sqrt_s0_star_Delta_alpha_GeV": "1.11664364720",
+          "lambda0_star_a_mu_85dps": "2.139490042743442453401830577316574468932543891945544690120930710624712804277934423177",
+          "sqrt_s0_star_a_mu_GeV": "1.13404696145"
+        },
+        "d_pi_Sakurai": {
+          "note": "Uniform Sakurai spacing d = 8 pi^2 / (8 pi) = pi",
+          "d_85dps": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+          "psi_1_plus_1overd_85dps": "-0.1486213065834308523804474622605161532050238826319103084140085914475592590509701305253",
+          "psi1_1_plus_1overd_85dps": "1.112705230405488522473988660986846994086996512937270132513863574739463003656283694444",
+          "B_exact_85dps": "0.5746877475289272974683418025472088836563137694041516473878578161293296923092485500556",
+          "B_lower_bound": "0.010724608140760",
+          "B_upper_bound": "0.82246703342411",
+          "B1_exact_85dps": "2.905914777360374593428590777645419677546676817182559624745593670541669008579677317317",
+          "B1_lower_bound": "-5.0329433794594",
+          "B1_upper_bound": "5.1677127800500",
+          "lambda0_star_Delta_alpha_85dps": "2.707724405201443827016138084918085692641873051482830419934553602462049316319932609895",
+          "sqrt_s0_star_Delta_alpha_GeV": "1.27578688745",
+          "lambda0_star_a_mu_85dps": "2.823382660333989780155104038053380190540952932288877954845728947413011327665691761986",
+          "sqrt_s0_star_a_mu_GeV": "1.30274908280"
+        },
+        "d_qKoszul": {
+          "note": "Uniform q-Koszul spacing d = (2 pi/3)([3]_q/[2]_q)",
+          "d_85dps": "3.170089665867844228102234721160635229470222984194836185300236907309626243617999822111",
+          "psi_1_plus_1overd_85dps": "-0.1518099363182847995317240890673746987830091989661657320615696254030840314164014102864",
+          "psi1_1_plus_1overd_85dps": "1.116021312266670010589167393592331882018097167131546946082024152512389719009268859818",
+          "B_exact_85dps": "0.5830948960003254245976881408788848379191155595401146468480575894219794347689639883678",
+          "B_lower_bound": "-0.0041427668990706",
+          "B_upper_bound": "0.83745570747018",
+          "B1_exact_85dps": "2.970665891219875913700306327512365002992004204192804231257078061005343716741322366244",
+          "B1_lower_bound": "-5.3621511378859",
+          "B1_upper_bound": "5.3096193677465",
+          "lambda0_star_Delta_alpha_85dps": "2.723587477751919944785118080968575411160607150083700622521121528677633788256125014377",
+          "sqrt_s0_star_Delta_alpha_GeV": "1.27951849798",
+          "lambda0_star_a_mu_85dps": "2.840527892275914373389843739588999287065203650540097384610067684675167150451573258771",
+          "sqrt_s0_star_a_mu_GeV": "1.30669862334"
+        }
+      },
+      "d2_psi_3over2_closed_85dps": "0.03648997397857652055902366700124443280684039533956589295287274612834502928294589785133",
+      "d2_psi1_3over2_closed_85dps": "0.9348022005446793094172454999380755676568497036203953132066746881100224112096026215009",
+      "d2_heavy_a_mu_mult_pi2_over_4_85dps": "2.467401100272339654708622749969037783828424851810197656603337344055011205604801310750",
+      "d2_heavy_da_excess_const_85dps": "1.550735151008254217855946635290892529633325868246335011351753892058140771474636621998",
+      "svz_lambda0_ud_21767": "2.74479091548",
+      "svz_lambda0_s_21767": "2.85029052445"
+    },
+    "pillar3_four_term_discrete_vs_rcht_gs_remainder": {
+      "arms": {
+        "P1_Discrete_D3_Bare_21837": {
+          "description": "Exact #21837 D3 bare discrete Regge pole sum (q-Koszul n=0 + d=2 n>=1 + 2m_q heavy n>=0)",
+          "a_mu_HVP_LO_1e10_85dps": "705.7564102723869073432884375213565786997702941530207073169417369813929218699097853835",
+          "a_mu_HVP_LO_1e10": "705.7564103",
+          "a_mu_sigma_vs_WP2020": "3.1641026",
+          "a_mu_sigma_vs_BMW2020": "-0.31701631",
+          "a_mu_sigma_vs_WP2025": "-1.2202606",
+          "Delta_alpha_had5_MZ_85dps": "0.02867098478215129812028606797903429436551856379952939936024559978682493782765600442079",
+          "Delta_alpha_had5_MZ": "0.02867098478",
+          "Delta_alpha_sigma_vs_PDG2024": "10.109848",
+          "alpha_MSbar_inv_MZ_85dps": "127.8089159137543426275575998968713696945264897015215637407206846388435274751431398625",
+          "alpha_MSbar_inv_MZ": "127.808915914",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "-15.787121"
+        },
+        "P2_Discrete_Light_HeavyOS_LO": {
+          "description": "Discrete light chiral tower (q-Koszul n=0 + d=2 n>=1) + exact OS LO heavy (c,b)",
+          "a_mu_HVP_LO_1e10_85dps": "685.6379618562753740754305304994177633813398918917434499901225557150950306674363458733",
+          "a_mu_HVP_LO_1e10": "685.6379619",
+          "a_mu_sigma_vs_WP2020": "-1.8655095",
+          "a_mu_sigma_vs_BMW2020": "-3.9749160",
+          "a_mu_sigma_vs_WP2025": "-4.5183669",
+          "Delta_alpha_had5_MZ_85dps": "0.02666982754427552346030347220573671900308675857682291847774157493214201280278897136246",
+          "Delta_alpha_had5_MZ": "0.02666982754",
+          "Delta_alpha_sigma_vs_PDG2024": "-9.9017246",
+          "alpha_MSbar_inv_MZ_85dps": "128.0831464953503225746700679126593038570531896161282866231572296345587741065507924499",
+          "alpha_MSbar_inv_MZ": "128.083146495",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "14.682944"
+        },
+        "P3_Discrete_Light_3LpQCD_Dressed": {
+          "description": "Discrete light n=0 + 3L-pQCD-dressed n>=1 radial tower + 3L-pQCD OS heavy (c,b)",
+          "a_mu_HVP_LO_1e10_85dps": "696.0591336626988232746786368674752257553383177072409748036613602660807181303253865698",
+          "a_mu_HVP_LO_1e10": "696.0591337",
+          "a_mu_sigma_vs_WP2020": "0.73978342",
+          "a_mu_sigma_vs_BMW2020": "-2.0801575",
+          "a_mu_sigma_vs_WP2025": "-2.8099781",
+          "Delta_alpha_had5_MZ_85dps": "0.02813343150562672013132484181711373720557785389373399286297087915227494648988839211516",
+          "Delta_alpha_had5_MZ": "0.02813343151",
+          "Delta_alpha_sigma_vs_PDG2024": "4.7343151",
+          "alpha_MSbar_inv_MZ_85dps": "127.8825800641119821456028937867684179627153108011162158794286732305221934617539517557",
+          "alpha_MSbar_inv_MZ": "127.882580064",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "-7.6022151"
+        },
+        "P4_Continuum_RChT_GS_K2_21813": {
+          "description": "Continuum RChT-GS K2 (#21813: q-Koszul rho + 3L pQCD continuum)",
+          "a_mu_HVP_LO_1e10_85dps": "708.0523590251723948873372441289783607657561771704023590320969464752945874099162783031",
+          "a_mu_HVP_LO_1e10": "708.0523590",
+          "a_mu_sigma_vs_WP2020": "3.7380898",
+          "a_mu_sigma_vs_BMW2020": "0.10042891",
+          "a_mu_sigma_vs_WP2025": "-0.84387557",
+          "Delta_alpha_had5_MZ_85dps": "0.02748382616967261000823866283362554608408424560372109875757499574148316008716174460368",
+          "Delta_alpha_had5_MZ": "0.02748382617",
+          "Delta_alpha_sigma_vs_PDG2024": "-1.7617383",
+          "alpha_MSbar_inv_MZ_85dps": "127.9715993803930179374495215146975114399050863325950026603850613963613374950206791934",
+          "alpha_MSbar_inv_MZ": "127.971599380",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "2.2888200"
+        },
+        "P5_Continuum_RChT_GS_K1_Sakurai": {
+          "description": "Continuum RChT-GS K1 (#21813: Sakurai alpha_rho=2 + 3L pQCD continuum)",
+          "a_mu_HVP_LO_1e10_85dps": "703.2206677854883535503049714687335782918405010240658047098371368546905713168824547175",
+          "a_mu_HVP_LO_1e10": "703.2206678",
+          "a_mu_sigma_vs_WP2020": "2.5301669",
+          "a_mu_sigma_vs_BMW2020": "-0.77806040",
+          "a_mu_sigma_vs_WP2025": "-1.6359561",
+          "Delta_alpha_had5_MZ_85dps": "0.02744321551677957054302441302988600332900666301950855989355538186432794989380394024240",
+          "Delta_alpha_had5_MZ": "0.02744321552",
+          "Delta_alpha_sigma_vs_PDG2024": "-2.1678448",
+          "alpha_MSbar_inv_MZ_85dps": "127.9771645017893117389577477257171774147721046464051491198082235312963513996331092737",
+          "alpha_MSbar_inv_MZ": "127.977164502",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "2.9071669"
+        },
+        "P6_Narrow_VMD_21767_ArmB_Ref": {
+          "description": "#21767 Arm B narrow VMD + 3L pQCD reference (cross-checking OS->MSbar exact transfer)",
+          "Delta_alpha_had5_MZ_85dps": "0.02762532713474638016312552753295960074091436612873778307097324221457877927583982318465",
+          "Delta_alpha_had5_MZ": "0.02762532713",
+          "alpha_MSbar_inv_MZ_85dps": "127.9522086542600916178120834322904158809141130850148683138112658778386017694569969591",
+          "alpha_MSbar_inv_MZ": "127.952208654",
+          "diff_vs_21767_witness_u_MSbar": "0.0011083858",
+          "alpha_MSbar_inv_sigma_vs_PDG2024": "0.13429492"
+        }
+      },
+      "exact_4term_budget_P1_minus_P4": {
+        "total_a_mu_diff_1e10_85dps": "-2.295948752785487544048806607621782065985883017381651715155209493901665540006492919586",
+        "total_a_mu_diff_1e10": "-2.295948753",
+        "T1_IR_width_and_omphi_a_mu_1e10": "-34.73766892",
+        "T1a_pure_rho_finite_width_GS_a_mu_1e10": "-34.73766892",
+        "T1b_omega_phi_g_kos_vs_g_sak_a_mu_1e10": "0",
+        "T2_light_radial_Poisson_vs_LO_a_mu_1e10": "20.35404473",
+        "T2_analytic_lead_psi1_formula_a_mu_1e10": "21.63836767",
+        "T3_missing_3LpQCD_light_dress_a_mu_1e10": "-6.979245689",
+        "T4_heavy_cb_Regge_vs_3L_OS_a_mu_1e10": "19.06692113",
+        "T4_analytic_LO_pi2_over_4_minus_1_a_mu_1e10": "20.60268289",
+        "total_Delta_alpha_diff_85dps": "0.001187158612478688112047405145408748281434318195808300602670604045341777740494259817112",
+        "total_Delta_alpha_diff": "0.001187158612",
+        "T1_IR_width_and_omphi_Delta_alpha": "0.0002055747715",
+        "T1a_pure_rho_finite_width_GS_Delta_alpha": "0.0002055747715",
+        "T1b_omega_phi_g_kos_vs_g_sak_Delta_alpha": "0",
+        "T2_light_radial_Poisson_vs_LO_Delta_alpha": "0.0004440305645",
+        "T2_analytic_Binet_Poisson_exact_Delta_alpha": "0.0004440305645",
+        "T2_analytic_vs_direct_Delta_alpha_err": "0e-121",
+        "T3_missing_3LpQCD_light_dress_Delta_alpha": "-0.0008355926923",
+        "T4_heavy_cb_Regge_vs_3L_OS_Delta_alpha": "0.001373145969",
+        "T4_analytic_LO_gammaE_excess_Delta_alpha": "0.002001154329",
+        "total_alpha_MSbar_inv_diff": "-0.1626834666",
+        "T1_IR_width_alpha_MSbar_inv_shift": "-0.02817114421",
+        "T2_light_radial_Poisson_alpha_MSbar_inv_shift": "-0.06084817207",
+        "T3_missing_3LpQCD_alpha_MSbar_inv_shift": "0.1145062795",
+        "T4_heavy_cb_Regge_alpha_MSbar_inv_shift": "-0.1881704298",
+        "gl48_vs_gl64_max_err": "5.9252019e-98",
+        "telescoping_a_mu_err": "0e-112",
+        "telescoping_Delta_alpha_err": "0e-120"
+      }
+    },
+    "pillar4_honest_qou_d0g7_f47_verdict": {
+      "qou_d0g7_status": "OPEN",
+      "fake_retirements": 0,
+      "uv_radial_bridge_closed": "Poisson / Fricke S-duality closes the UV discrete-to-continuum bridge: 4D A_4* lattice artifacts are bounded exponentially by dual A_4 Bessel K_0 shells (exact Ewald-Fricke identity verified to <1e-100), and 1D radial n>=1 pole sums match the bare continuum exactly at lambda_0^*(d=2) = 2.0743 (Delta_alpha) / 2.1395 (a_mu), i.e. sqrt(s_0^*) = 1.44-1.46 m_V with exact closed-form Binet-Poisson remainder.",
+      "irreducible_open_remainders": [
+        "IR finite-width 2pi unitarity + Gounaris-Sakurai cut (T1a: -35.04e-10 in a_mu^{HVP,LO}, +0.000201 in Delta_alpha_had5, -0.0275 in alpha_MSbar^{-1}(M_Z))",
+        "Dynamical QOU derivation of g_{rho gamma} (8 pi vs 12 pi [2]_q/[3]_q)",
+        "Heavy-quark (c,b) Coulombic threshold vs chiral Regge n>=0 overshoot (+19.4e-10 in a_mu driven by pi^2/4 - 1 = +1.4674; +0.00200 in Delta_alpha_had5 driven by gamma_E - ln 2 + 5/3 = +1.5507)"
+      ]
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 37,
+      "max_rel_diff_flint_vs_mpmath": "3.72875244126e-101",
+      "max_flint_arb_rel_radius": "1.37875743908e-116"
+    },
+    "comparison_boundary_experimental": {
+      "pdg2024": {
+        "alpha_MSbar_inv_MZ": "127.951",
+        "alpha_MSbar_inv_MZ_unc": "0.009",
+        "Delta_alpha_had5_MZ": "0.02766",
+        "Delta_alpha_had5_MZ_unc": "0.00010",
+        "m_rho_MeV": "775.26",
+        "m_rho_MeV_unc": "0.23"
+      },
+      "hvp_benchmarks_1e10": {
+        "WP2020_ee": "693.1",
+        "WP2020_ee_unc": "4.0",
+        "BMW2020_lattice": "707.5",
+        "BMW2020_lattice_unc": "5.5",
+        "WP2025_lattice": "713.2",
+        "WP2025_lattice_unc": "6.1"
+      },
+      "note": {
+        "policy": "Passive post-hoc comparison boundary only; zero pass/fail empirical gates."
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "fake_retirements": 0,
+  "leanModule": "QOU.StandardModel.PoissonFrickeSDualityHvpBridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

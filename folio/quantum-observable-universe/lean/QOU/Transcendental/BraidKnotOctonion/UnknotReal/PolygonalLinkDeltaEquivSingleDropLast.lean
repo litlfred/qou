@@ -37,11 +37,13 @@ theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon ℝ E) (c : E)
   set L' := L.dropLast (0 : Fin 1) M c h0 hT'
   have hk : L'.k = 1 := rfl
   have hm : L'.comp (Fin.cast hk.symm 0) = M := by
-    simp [L', PolygonalLink.dropLast]
+    simp only [L', PolygonalLink.dropLast]
+    exact (congrArg _ (Fin.ext rfl)).trans (Function.update_self _ _ _)
   refine ⟨hm ▸ L'.simple _, ?_⟩
   have := L.deltaEquiv_dropLast (0 : Fin 1) M c h0 hT'
   change DeltaEquiv L L' at this
   rw [L'.eq_single hk] at this
   convert this using 2
+  try exact hm.symm
 end general
 end QOU.MathlibExt.PL

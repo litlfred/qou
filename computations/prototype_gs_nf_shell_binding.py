@@ -301,7 +301,10 @@ def main() -> int:
         unit="rows",
         source="ATOMS table",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Combinatorial GS/NF shell-binding prototype; does not evaluate at substrate q_0.",
+    })
     print(f"Witness emitted: {out.name}")
     print()
     print(f"  L3-corrected ⁴He: B_AME = {mp.nstr(B_AME['4He'], 7)} MeV vs "

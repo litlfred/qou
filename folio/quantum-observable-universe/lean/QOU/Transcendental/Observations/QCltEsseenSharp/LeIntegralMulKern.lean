@@ -32,7 +32,7 @@ theorem le_integral_mul_kern (hT : 0 < T) {G : ℝ → ℝ} (hG : Measurable G) 
   have hlow : ∫ y, (-(2 * M) * kern T y + (2 * G x₀ + M) * (Ioc (-h) h).indicator (kern T) y)
       ≤ ∫ y, (G (c - y) + G (c + y)) * kern T y := by
     refine integral_mono ((hk.const_mul _).add
-      ((hk.indicator measurableSet_Ioc).const_mul _)) (by simpa [add_mul] using i1.add i2)
+      ((hk.indicator measurableSet_Ioc).const_mul _)) (by simpa only [add_mul] using! i1.add i2)
       fun y => ?_
     have hk0 := kern_nonneg hT y
     have a1 := abs_le.1 (hM (c - y))

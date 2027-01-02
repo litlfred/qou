@@ -35,7 +35,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import subprocess
 import sys
 from pathlib import Path
@@ -201,7 +201,7 @@ def _run_main() -> int:
         "checks": checks,
         "allPassed": all(checks.values()),
     }
-    atomic_write_json(HERE / "delta-tr-attribution.witness.json", out, indent=1, ensure_ascii=True)
+    atomic_write_json(HERE / "delta-tr-attribution.witness.json", _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=True)
     return 0 if out["allPassed"] else 1
 
 

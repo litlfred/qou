@@ -142,8 +142,8 @@ theorem no_order_252 (hg : genus k E = 4) {G : Subgroup (E ≃ₐ[k] E)} [Finite
     have e2 : ν₀ ∈ fixedBy (curvePoints k E) (c.1.1 : E ≃ₐ[k] E) := c.2
     rw [hμ, Set.mem_singleton_iff] at e1 e2
     rw [e1, e2]
-  have hN : (P : Subgroup G).normalizer ≤ Subgroup.centralizer (P : Set G) := by
-    have h1 : (P : Subgroup G).normalizer ≤ (P : Subgroup G) := fun n hn => by
+  have hN : Subgroup.normalizer (P : Set G) ≤ Subgroup.centralizer (P : Set G) := by
+    have h1 : Subgroup.normalizer (P : Set G) ≤ (P : Subgroup G) := fun n hn => by
       refine huniq (n • ν₀) ?_
       have h3 : n⁻¹ * c.1 * n ∈ (P : Subgroup G) :=
         (Subgroup.mem_normalizer_iff''.1 hn c.1).1 c.2

@@ -118,7 +118,15 @@ def main() -> int:
     P5 = sorted(feas) == sorted(feas_germ)
 
     # P6: Markov-trace (convention D, SU(2) hook-content) weight, exact at q0
-    from math import comb
+    def comb(n: int, k: int) -> int:
+        if k < 0 or k > n:
+            return 0
+        k = min(k, n - k)
+        num, den = 1, 1
+        for i in range(1, k + 1):
+            num *= n - k + i
+            den *= i
+        return num // den
     def qi(m, q):
         return (q ** m - q ** (-m)) / (q - 1 / q)
     def ylam(lam, q):
@@ -184,6 +192,14 @@ def main() -> int:
     }
     out["q0Anchor"] = "proton"
     out["q0AnchorReason"] = "feasibility and weights at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
+    out.setdefault("scriptFile", Path(__file__).name)
+    for _anc in Path(__file__).resolve().parents:
+        if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+            break
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="python-flint", q0_anchor="proton")
     print(json.dumps(out, indent=1))
     (_HERE / "q_ilp_partition_probe.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     assert P1

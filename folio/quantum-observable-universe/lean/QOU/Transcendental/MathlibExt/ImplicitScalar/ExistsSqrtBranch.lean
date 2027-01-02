@@ -38,7 +38,7 @@ theorem exists_sqrt_branch :
     have h2 : HasStrictFDerivAt (fun q : ℂ × ℂ => q.2 ^ 2)
         ((2 : ℂ) • ContinuousLinearMap.snd ℂ ℂ ℂ) ((1 : ℂ), (1 : ℂ)) := by
       simpa using (hasStrictFDerivAt_snd (𝕜 := ℂ) (p := ((1 : ℂ), (1 : ℂ)))).pow 2
-    simpa [hF'] using h2.sub hasStrictFDerivAt_fst
+    exact h2.sub hasStrictFDerivAt_fst
   have hB : F' (0, 1) ≠ 0 := by simp [hF']
   obtain ⟨g, hg0, hgeq, hgd⟩ :=
     exists_hasDerivAt_implicit hf (by norm_num) hB

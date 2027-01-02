@@ -51,7 +51,7 @@ theorem re_trace_bounds (h3 : Module.finrank ℂ V = 3) (U : V →L[ℂ] V)
     have h : U v = x • v := by
       rw [LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero, Module.algebraMap_end_apply] at hv
       exact hv.symm
-    have h2 : ‖U v‖ = ‖v‖ := unitary.norm_map (⟨U, hU⟩ : unitary (V →L[ℂ] V)) v
+    have h2 : ‖U v‖ = ‖v‖ := Unitary.norm_map (⟨U, hU⟩ : unitary (V →L[ℂ] V)) v
     rw [h, norm_smul] at h2
     exact mul_right_cancel₀ (norm_ne_zero_iff.2 hv0) (by rw [h2, one_mul])
   obtain ⟨x, y, z, hxyz⟩ := Multiset.card_eq_three.1 hcard

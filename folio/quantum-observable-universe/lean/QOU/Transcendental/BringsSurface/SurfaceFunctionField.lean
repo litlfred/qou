@@ -48,7 +48,7 @@ theorem bring_model (hX : IsCurve X bringEqs) :
   obtain ⟨h2, h3, h4⟩ := hF.field_and_points
   obtain ⟨Ψ, -, hΨ⟩ := biholo_equiv hF
   have hz : ∀ P ∈ bringEqs, aeval (fun i => hF.quot i l) P = 0 := aeval_eq_zero hF hI hl
-  refine ⟨F, fun i => hF.quot i l, (Equiv.ofInjective _ h3).trans (Equiv.setCongr h4), Ψ, hF, hI, ⟨?_, ?_, i, l, ?_⟩,
+  refine ⟨F, fun i => hF.quot i l, (Equiv.ofInjective _ h3).trans (Set.equivOfEq h4), Ψ, hF, hI, ⟨?_, ?_, i, l, ?_⟩,
     fun p => ?_, fun p => rfl, fun φ p => Subtype.ext (funext fun f => ?_)⟩
   · haveI : CharZero (MeroFun X.X) := charZero_of_injective_algebraMap (algebraMap ℂ (MeroFun X.X)).injective
     refine (bringEq_iff_powerSum (by norm_num) (by norm_num) _).2 ⟨?_, ?_, ?_⟩

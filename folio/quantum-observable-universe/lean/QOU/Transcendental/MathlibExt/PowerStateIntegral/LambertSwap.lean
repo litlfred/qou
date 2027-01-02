@@ -45,7 +45,8 @@ theorem lambert_swap {q : ℂ} (hq : ‖q‖ < 1) :
     simp only [F]
     rw [← pow_mul, ← pow_add]; congr 2; ring
   have r2 : ∀ k : ℕ, HasSum (fun n : ℕ => F (n, k)) (q ^ (k + 1) / (1 - q ^ (k + 1)) ^ 2) := fun k => by
-    have h := (hasSum_nat_add_iff' 1).2 (hasSum_coe_mul_geometric_of_norm_lt_one (lt k))
+    have h0 := hasSum_coe_mul_geometric_of_norm_lt_one (lt k)
+    have h := (hasSum_nat_add_iff' (f := fun n : ℕ => (n : ℂ) * (q ^ (k + 1)) ^ n) 1).2 h0
     simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, zero_mul, sub_zero] at h
     refine (h.congr_fun fun n => ?_)
     simp only [F]

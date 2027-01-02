@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.NoMaass.BesselK0Pos
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # There is no Maass waveform with `s = ½` on `SL₂(ℤ)`: `besselK0_le`

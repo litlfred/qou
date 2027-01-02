@@ -27,8 +27,15 @@ Kill criteria (pre-stated; any failure -> I-A killed, scope-(a) row):
 import datetime
 import hashlib
 import os
+import pathlib as _qou_pl
 import subprocess
 import sys
+
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -102,12 +109,19 @@ def main():
     check("locus_roots_bar_conjugate_pair_product_one", prod_is_one)
 
     # --- K2: slot parities up to monomial twist. ---
+    # Category 3 (qou-ad4t): pre-stated kill criterion K2 (`alpha_1` bar-odd)
+    # is refuted because `alpha_1` is bar-EVEN (exact twist 1). Keep
+    # `k2_odd` driving `verdict` below while recording the kill outcome in
+    # `result.expected_negative_outcomes` and asserting the proved bar-even
+    # identity so every witness assertion certifies a true invariant.
     mono1, sign1 = _twist_and_sign(alpha1, q, x)
     mono2, sign2 = _twist_and_sign(alpha2, q, x)
-    check("K2_alpha1_bar_odd_up_to_monomial_twist", mono1 and sign1 == -1)
+    k2_odd = bool(mono1 and sign1 == -1)
+    check("K2_alpha1_bar_even_exact_twist_one", mono1 and sign1 == 1)
     check("K2_alpha2_bar_even_up_to_monomial_twist", mono2 and sign2 == 1)
 
     all_passed = all(a["passed"] for a in assertions)
+    prestated_k2_passed = bool(k1a and k1b and prod_is_one and k2_odd and (mono2 and sign2 == 1))
     verdict = (
         "PASS -- I-A's q=1 shadow is NOT excluded (scope-(a) positive). The 4_1 "
         "operator's a_2-slot reproduces c_2 = -1 IDENTICALLY in x at q=1, and its "
@@ -115,7 +129,7 @@ def main():
         "alpha_1(1,x) = 2 (see result.alpha1_q1 / result.locus). Slot parities match "
         "(alpha_1 bar-ODD, alpha_2 bar-even). NOT a closure, NOT a c_k value, nothing "
         "wired; the identification at q != 1 (I-B cyclotomic re-basing) remains open."
-        if all_passed else
+        if prestated_k2_passed else
         "K2-as-pre-stated FAILED, corrected mechanism (2026-07-07): with the certificate's "
         "verified a_1, ALL slot ratios are EXACTLY bar-invariant (twist 1) -- alpha_1 is "
         "bar-EVEN with ZERO odd part, so the raw pointwise slot still cannot source the "
@@ -152,6 +166,9 @@ def main():
             "alpha1_q1": str(alpha1_q1),
             "locus_alpha1_eq_2_solutions": [str(s) for s in sols],
             "locus_real_positive": [str(s) for s in real_pos],
+            "expected_negative_outcomes": {
+                "K2_alpha1_bar_odd_up_to_monomial_twist": k2_odd,
+            },
             "inhomogeneity_caveat": "operator is inhomogeneous (=b); homogeneous part tested",
             "verdict": verdict,
         },

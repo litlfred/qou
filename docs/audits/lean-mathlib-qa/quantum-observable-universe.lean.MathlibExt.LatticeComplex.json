@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/LatticeComplex.lean",
+  "verdicts": {
+    "pow_smul_le": {
+      "hash": "7a52b4db5e60",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `pow_smul_le` (Mathlib/Algebra/Order/Group/Action.lean:53); the statements differ: local `theorem pow_smul_le (m : ℕ) (N : Submodule R V) : I ^ m • N ≤ N`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

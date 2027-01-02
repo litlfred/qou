@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.Abelian
-import Mathlib.Algebra.Module.Torsion
+import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 import MathlibExt.UqSl2Classification
 

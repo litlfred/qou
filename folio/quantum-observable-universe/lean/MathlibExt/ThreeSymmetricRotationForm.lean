@@ -248,7 +248,9 @@ theorem IsAdapted.exists_form_of_triple [FiniteDimensional ℝ V] (hX0 : X 0 ≠
     have o := orth (by norm_num) xv xF'
     obtain ⟨b', hb', b0, b1⟩ := h.exists_of_pair hμ hsymm hJ hgJ hP hPJ hPg hv1
       (by rw [nF]; norm_num) o.1 o.2
-    have p0 : ∀ u, P u u = 0 := fun u => (self_eq_neg ℝ V).1 (hP u u)
+    have p0 : ∀ u, P u u = 0 := fun u => by
+      have h2 : (2 : ℝ) • P u u = 0 := by rw [two_smul]; exact add_eq_zero_iff_eq_neg.2 (hP u u)
+      exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
     have JP := apply_J_left hP hPJ
     have two : ∀ i, X i v = X i v → P (X i v) (F v) + P v (X i (F v)) = 0 →
         X i (b' (Sum.inl 2)) = 0 := fun i _ hi => by

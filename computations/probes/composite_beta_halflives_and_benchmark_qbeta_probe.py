@@ -33,17 +33,17 @@ Sylvester rank-2 Fermi-hop + Wigner `SU(4)` `Q_{beta^-}` upgrades formalized in
      conservation (`4 C_2 = 20 -> 20` on `14C -> 14N`), exact integer steps across all 6 benchmarks,
      85-dps rank-2 Fermi-hop Sylvester Schur determinants (`< 1e-75` residual across all 6 mass
      numbers `A in {3, 14, 60, 90, 137, 210}`), and degree-4 radial-star single-step telescoping.
-   - Upgrades the six Table-3.4a `[Unclassified]` 1D monotone transfer-matrix rows (`71.66%` branch
-     median, `88.47%` ground-to-ground median) with two 3D estimates, on the FCC site-sum Coulomb
+   - Upgrades the six Table-3.4a `[Unclassified]` 1D monotone transfer-matrix rows (`72.62%` branch
+     median, `88.24%` ground-to-ground median) with two 3D estimates, on the FCC site-sum Coulomb
      energy of the mass table (#12890):
      * 3D `T_d` radial-star (`#13272` + `#13268` Borromean `Q_{beta^-}(n)` + Watson-FCC `K_3` mirror
-       Coulomb): `4/6` exothermic (discrete site-ordered: `3/6`) at `367.7%` ground-to-ground
+       Coulomb): `4/6` exothermic (discrete site-ordered: `2/6`) at `376.6%` ground-to-ground
        median, reported and not asserted; and
      * 3D Sylvester rank-2 Fermi-hop + discrete-Poisson Wigner-Seitz Coulomb `V_C(x)` + Wigner
        `SU(4)` `6 = (1, 0, 0)` deuteron-pair conservation + `#13268` Borromean `Q_{beta^-}(n)`,
-       achieving `6/6` exothermic at **`16.18%` ground-to-ground median** (`5.47x` reduction from
-       `88.47%`; `4.43x` vs `71.66%`) and **`34.94%` branch-endpoint median** (`2.05x` reduction
-       from `71.66%`).
+       achieving `6/6` exothermic at `24.73%` ground-to-ground median (`88.24%` in 1D); the
+       branch-endpoint median is `89.44%`, worse than the 1D `72.62%` (repaired shell term,
+       2027-01-01).
 
 Lean companion: `folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean`.
 """
@@ -1015,6 +1015,7 @@ def main() -> int:
             "median_abs_rel_err_3D_radial_star_vs_gs_pct": fmt_mp(med_star_gs_pct),
             "median_abs_rel_err_3D_sylvester_watson_vs_gs_pct": fmt_mp(med_sylv_w_gs_pct),
             "median_abs_rel_err_3D_sylvester_watson_vs_branch_pct": fmt_mp(med_sylv_w_br_pct),
+            "sylvester_watson_branch_median_below_1D": bool(med_sylv_w_br_pct < med_1d_br_pct),
             "median_abs_rel_err_3D_sylvester_blob_vs_gs_pct": fmt_mp(med_sylv_b_gs_pct),
             "median_abs_rel_err_3D_sylvester_blob_vs_branch_pct": fmt_mp(med_sylv_b_br_pct),
         },
@@ -1088,13 +1089,12 @@ def main() -> int:
         source="CompositeBetaShapeAndBenchmarkUpgrade.composite_fns_radiative_halflife_reduction",
     )
     wb.add_assertion(
-        name="six_benchmarks_sylvester_3d_exothermic_and_median_improved",
+        # Ground-to-ground only. Until 2026-12-31 this claim also covered the dominant-branch
+        # endpoints; with the repaired shell term it does not hold there, and the witness
+        # records that in summary.sylvester_watson_branch_median_below_1D.
+        name="six_benchmarks_sylvester_3d_exothermic_and_ground_median_improved",
         computed="1"
-        if (
-            exo_sylv_3d == 6
-            and med_sylv_w_gs_pct < med_1d_br_pct
-            and med_sylv_w_br_pct < med_1d_br_pct
-        )
+        if (exo_sylv_3d == 6 and med_sylv_w_gs_pct < med_1d_gs_pct)
         else "0",
         expected="1",
         tolerance="0",

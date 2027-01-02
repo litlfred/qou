@@ -22,6 +22,9 @@ namespace BringTritangentPlanes
 
 open Equiv Finset BringCyclicFixedPoints BringWeierstrassPoints
 
+private theorem perm_apply_inv_self' {α : Type*} (σ : Equiv.Perm α) (x : α) : σ (σ⁻¹ x) = x :=
+  σ.apply_symm_apply x
+
 variable {K : Type*} [Field K]
 
 /-- The plane `Σ lₖ xₖ = 0` in `{Σ xₖ = 0}`, as a set of vectors. -/
@@ -95,7 +98,7 @@ variable (h30 : (30 : K) ≠ 0) {α β γ : K} (h : IsRoots 1 α β γ)
 include h30 h
 
 theorem planeOne_ne (τ : Perm (Fin 5)) : ¬ ∃ m, ∀ k, planeOne β γ (τ k) = m :=
-  ((isTritangent_planeOne h30 h).comp τ).ne
+  ((isTritangent_planeOne h30 h (root_ne h30 (IsRoots.rotate (IsRoots.rotate h))).1.isUnit).comp τ).ne
 
 theorem valuesOne_injective : Function.Injective (valuesOne β γ) := by
   obtain ⟨b0, -⟩ := root_ne h30 (IsRoots.rotate h)
@@ -206,18 +209,18 @@ theorem planeTwo_iff (τ τ' : Perm (Fin 5)) :
   · intro e
     have ne : ¬ ∃ m, ∀ k, planeTwo α β γ (τ k) = m := fun ⟨m, hm⟩ => by
       have := (hm (τ⁻¹ 0)).trans (hm (τ⁻¹ 2)).symm
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self', perm_apply_inv_self'] at this
       exact absurd (valuesTwo_injective h30 h this) (by decide)
     obtain ⟨a, m, ham⟩ := exists_of_plane_eq ne e
     have hi := valuesTwo_injective h30 h
     have z : valuesTwo α β γ (slot (τ' (τ⁻¹ 0))) = m := by
       have := ham (τ⁻¹ 0)
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self'] at this
       have t : _ = a * 0 + m := this
       rw [t, mul_zero, zero_add]
     have z' : valuesTwo α β γ (slot (τ' (τ⁻¹ 1))) = m := by
       have := ham (τ⁻¹ 1)
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self'] at this
       have t : _ = a * 0 + m := this
       rw [t, mul_zero, zero_add]
     have s0 := slot_pair _ _ (τ'.injective.ne (τ⁻¹.injective.ne (by decide : (0 : Fin 5) ≠ 1)))
@@ -290,7 +293,7 @@ theorem planeOne_ne_planeTwo (τ τ' : Perm (Fin 5)) :
   have hi := valuesTwo_injective h30 h
   have z : ∀ i, slotOne i = 0 → valuesTwo α β γ (slot (τ' (τ⁻¹ i))) = m := fun i hi => by
     have := ham (τ⁻¹ i)
-    rw [planeTwo_eq, planeOne_eq, Perm.apply_inv_self, hi] at this
+    rw [planeTwo_eq, planeOne_eq, perm_apply_inv_self', hi] at this
     have t : _ = a * 0 + m := this
     rw [t, mul_zero, zero_add]
   have n : ∀ {i j : Fin 5}, i ≠ j → τ' (τ⁻¹ i) ≠ τ' (τ⁻¹ j) := fun h =>
@@ -431,13 +434,14 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
   have one : ∀ {α β γ : K}, IsRoots 1 α β γ → ∀ τ : Perm (Fin 5),
       ∃ w, IsTritangent (fun k => planeOne β γ (τ k)) w ∧ ∀ i, IsHyperflex (w i) := by
     intro α β γ h τ
-    have t := (isTritangent_planeOne h30 h).comp τ
+    have t := (isTritangent_planeOne h30 h
+      (root_ne h30 (IsRoots.rotate (IsRoots.rotate h))).1.isUnit).comp τ
     refine ⟨_, t, fun i => (isHyperflex_iff h30 (t.ne_zero i) (t.onBring i)).2 ?_⟩
     have n : ∀ {i j : Fin 5}, i ≠ j → τ⁻¹ i ≠ τ⁻¹ j := fun h => τ⁻¹.injective.ne h
     match i with
-    | 0 => exact ⟨τ⁻¹ 0, τ⁻¹ 1, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
-    | 1 => exact ⟨τ⁻¹ 0, τ⁻¹ 2, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
-    | 2 => exact ⟨τ⁻¹ 1, τ⁻¹ 2, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
+    | 0 => exact ⟨τ⁻¹ 0, τ⁻¹ 1, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
+    | 1 => exact ⟨τ⁻¹ 0, τ⁻¹ 2, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
+    | 2 => exact ⟨τ⁻¹ 1, τ⁻¹ 2, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
   have c1 := ncard_orbit_one h30 h
   have c2 := ncard_orbit_one h30 h'
   have c3 := ncard_orbit_one h30 h''
@@ -448,10 +452,17 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     · exact one h
     · exact one h'
     · exact one h''
-  · have t := (isTritangent_planeTwo h30 h huv huv').comp τ
+  · have hDU : IsUnit ((β - α) * (α * β - 1)) := by
+      obtain ⟨hab, -, -⟩ := h.ne (ten_ne h30) one_ne_zero
+      obtain ⟨-, -, rc⟩ := IsRoots.root h
+      refine (mul_ne_zero (sub_ne_zero.2 hab.symm) fun e => ?_).isUnit
+      have : γ = -4 := by linear_combination h.e3 - γ * e
+      rw [this] at rc
+      exact mul_ne_zero (four_ne h30) (ten_ne h30) (by linear_combination -rc)
+    have t := (isTritangent_planeTwo h30 h hDU huv huv').comp τ
     refine ⟨_, t, 0, (isHyperflex_iff h30 (t.ne_zero 0) (t.onBring 0)).2
       ⟨τ⁻¹ 0, τ⁻¹ 1, τ⁻¹.injective.ne (by decide),
-        by simp only [Perm.apply_inv_self]; rfl⟩, fun i hi => ?_⟩
+        by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩, fun i hi => ?_⟩
     obtain ⟨i', j', hij, e⟩ := (isHyperflex_iff h30 (t.ne_zero i) (t.onBring i)).1 hi
     match i, e with
     | 0, _ => rfl

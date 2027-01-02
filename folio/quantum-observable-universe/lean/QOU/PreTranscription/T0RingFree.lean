@@ -205,19 +205,19 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
   counit := 𝟙 (𝟙_ C)
   antipode := 𝟙 (𝟙_ C)
   haarIntegral := 𝟙 (𝟙_ C)
-  one_mul := by coherence
-  mul_one := by coherence
-  mul_assoc := by coherence
-  counit_comul := by coherence
-  comul_counit := by coherence
-  comul_assoc := by coherence
-  antipode_anti_mul := by rw [hβ]; coherence
-  antipode_anti_comul := by rw [hβ]; coherence
+  one_mul := by monoidal
+  mul_one := by monoidal
+  mul_assoc := by monoidal
+  counit_comul := by monoidal
+  comul_counit := by monoidal
+  comul_assoc := by monoidal
+  antipode_anti_mul := by rw [hβ]; monoidal
+  antipode_anti_comul := by rw [hβ]; monoidal
   antipode_unit := Category.id_comp _
   antipode_counit := Category.id_comp _
   antipode_haarIntegral := Category.id_comp _
-  haar_left_invariant := by coherence
-  haar_right_invariant := by coherence
+  haar_left_invariant := by monoidal
+  haar_right_invariant := by monoidal
   haar_normalisable := by infer_instance
 
 /-- Stage `T0` finite-rank self-dual Frobenius object datum `(A_J, μ_J, λ_J, coev_J)` with left and
@@ -293,11 +293,6 @@ structure RingFreeQuantumUniverse where
   /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
   coaction_counit : ∀ X : C,
     aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
-  /-- Universality of the frame coaction: every natural family `φ_X : X ⟶ B ⊗ X` factors through
-  `δ` by a unique morphism `A ⟶ B`. -/
-  coaction_universal : ∀ (B : C)
-    (φ : @NatTrans C catInst C catInst (𝟭 C) (@MonoidalCategory.tensorLeft C catInst monInst B)),
-    ∃! f : hopfHaar.obj ⟶ B, ∀ X : C, φ.app X = aetherCoaction.app X ≫ (f ▷ X)
 
 namespace RingFreeQuantumUniverse
 

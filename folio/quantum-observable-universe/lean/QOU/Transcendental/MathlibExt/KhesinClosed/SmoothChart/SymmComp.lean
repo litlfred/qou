@@ -34,6 +34,7 @@ lemma symm_comp {x : M} (hx : x ∈ k.source) (v : TangentSpace I x) :
   have h4 := mfderiv_comp x h2 h1
   have h5 : mfderiv I I (k.symm ∘ k) x = ContinuousLinearMap.id ℝ (TangentSpace I x) := by
     rw [show k.symm ∘ k = fun y => k.symm (k y) from rfl, h3.mfderiv_eq, mfderiv_id]
+    rfl
   have h6 := congrArg (fun T => T v) (h4.symm.trans h5)
   exact h6
 

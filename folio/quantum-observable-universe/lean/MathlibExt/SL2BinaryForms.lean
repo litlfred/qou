@@ -1,4 +1,4 @@
-import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2LieClebschGordan
 import MathlibExt.Sl2SymSquareSpinOne
 import MathlibExt.Sl2Classification
 import Mathlib.RingTheory.Nilpotent.Exp
@@ -206,8 +206,8 @@ lemma eV_pow_vn (n i : ℕ) (hi : i ≤ n) : ∀ k, k ≤ i →
       rw [show n - i + k + 1 = n - j by omega, Nat.cast_sub (by omega)]
     rw [h1, ← Nat.cast_mul]
     congr 1
-    have h2 := Nat.succ_mul_choose_eq (n - i + k) k
-    simp only [Nat.succ_eq_add_one] at h2
+    have h2 := Nat.add_one_mul_choose_eq (n - i + k) k
+    (try simp only [Nat.succ_eq_add_one] at h2)
     rw [Nat.factorial_succ, mul_assoc, mul_comm ((n - i + k).choose k), h2, ← add_assoc]
     ring
 
@@ -220,8 +220,8 @@ lemma fV_pow_vn (n i : ℕ) : ∀ k,
     congr 1
     rw [show ((i + k : ℕ) : K) + 1 = ((i + k + 1 : ℕ) : K) by push_cast; ring, ← Nat.cast_mul]
     congr 1
-    have h2 := Nat.succ_mul_choose_eq (i + k) k
-    simp only [Nat.succ_eq_add_one] at h2
+    have h2 := Nat.add_one_mul_choose_eq (i + k) k
+    (try simp only [Nat.succ_eq_add_one] at h2)
     rw [Nat.factorial_succ, mul_assoc, mul_comm ((i + k).choose k), h2]
     ring
 
@@ -284,7 +284,7 @@ theorem form_exp_e (n : ℕ) (t : K) (c : Fin (n + 1) → K) :
   have hc : ((n - i + k).choose k : K) * (n.choose (i - k) : K) = n.choose i * i.choose k := by
     norm_cast
     rw [show n - i + k = n - (i - k) by omega, mul_comm]
-    have := Nat.choose_mul hi (Nat.sub_le i k)
+    have := Nat.choose_mul (n := n) (Nat.sub_le i k)
     rw [show i - (i - k) = k by omega, Nat.choose_symm hk'] at this
     exact this.symm
   rw [mul_pow, show n - (i - k) = (n - i) + k by omega, pow_add]
@@ -306,7 +306,7 @@ theorem form_exp_f (n : ℕ) (t : K) (c : Fin (n + 1) → K) :
   have hc : ((i + k).choose k : K) * (n.choose (i + k) : K) = n.choose i * (n - i).choose k := by
     norm_cast
     rw [mul_comm]
-    have := Nat.choose_mul (n := n) (k := i + k) (s := i) (by omega) (by omega)
+    have := Nat.choose_mul (n := n) (k := i + k) (s := i) (by omega)
     rw [show i + k - i = k by omega] at this
     rw [← this, Nat.choose_symm_add]
   rw [mul_pow, show n - (i + k) = n - i - k by omega, pow_add]

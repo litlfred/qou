@@ -41,7 +41,7 @@ theorem fiveTwo_two_alpha_three_beta :
   have h := edge_two
   have hang : ((2 * tetAngle₁ y + 3 * tetAngle₂ y : ℝ) : Real.Angle) = 0 := by
     have := congrArg (fun w => (Complex.arg w : Real.Angle)) h
-    simp only at this
+    (try simp only at this)
     rw [Complex.arg_mul_coe_angle (pow_ne_zero 2 hy0) (pow_ne_zero 3 hb0),
       Complex.arg_pow_coe_angle, Complex.arg_pow_coe_angle, Complex.arg_one,
       Real.Angle.coe_zero] at this

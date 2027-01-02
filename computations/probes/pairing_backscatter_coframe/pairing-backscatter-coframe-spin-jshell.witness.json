@@ -1,0 +1,150 @@
+{
+  "computation": "pairing-backscatter-coframe-spin-jshell",
+  "scriptFile": "probe_spin_jshell.py",
+  "preregistration": [
+    "PREREGISTRATION_SPIN.md",
+    "PREREGISTRATION_JSHELL.md"
+  ],
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "T8": {
+    "A<40": {
+      "n": 44,
+      "measured": "0.377062"
+    },
+    "40-100": {
+      "n": 117,
+      "measured": "0.326756"
+    },
+    "100-150": {
+      "n": 128,
+      "measured": "0.246082"
+    },
+    ">=150": {
+      "n": 197,
+      "measured": "0.218283"
+    },
+    "S1": {
+      "w": "0.3763510566",
+      "prediction": "0.7425267971"
+    },
+    "S2": {
+      "w": "0.1236489434",
+      "prediction": "0.2329995397"
+    }
+  },
+  "T9": {
+    "B0": {
+      "qbeta_1009_median_pct": "11.966354",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "12.509463",
+      "ee_to_oo_median_pct": "14.165724"
+    },
+    "C1": {
+      "qbeta_1009_median_pct": "11.749899",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "11.164649",
+      "ee_to_oo_median_pct": "15.581542"
+    },
+    "S2": {
+      "qbeta_1009_median_pct": "11.928918",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "12.389561",
+      "ee_to_oo_median_pct": "13.809751"
+    },
+    "S2_passes": false
+  },
+  "T10": {
+    "A<40": {
+      "n": 44,
+      "measured": "0.377062",
+      "J1": {
+        "pred_median": "0.991842",
+        "same_n": 33,
+        "same_meas_median": "0.476653",
+        "diff_n": 11,
+        "diff_meas_median": "0.214978"
+      },
+      "J3": {
+        "pred_median": "-0.0163158",
+        "same_n": 18,
+        "same_meas_median": "0.513409",
+        "diff_n": 26,
+        "diff_meas_median": "0.280516"
+      }
+    },
+    "40-100": {
+      "n": 117,
+      "measured": "0.326756",
+      "J1": {
+        "pred_median": "0.991842",
+        "same_n": 61,
+        "same_meas_median": "0.373407",
+        "diff_n": 56,
+        "diff_meas_median": "0.292729"
+      },
+      "J3": {
+        "pred_median": "-0.0163158",
+        "same_n": 24,
+        "same_meas_median": "0.43701",
+        "diff_n": 93,
+        "diff_meas_median": "0.307543"
+      }
+    },
+    "100-150": {
+      "n": 128,
+      "measured": "0.246082",
+      "J1": {
+        "pred_median": "-0.0163158",
+        "same_n": 58,
+        "same_meas_median": "0.218193",
+        "diff_n": 70,
+        "diff_meas_median": "0.282872"
+      },
+      "J3": {
+        "pred_median": "-0.0163158",
+        "same_n": 1,
+        "same_meas_median": "0.221404",
+        "diff_n": 127,
+        "diff_meas_median": "0.247845"
+      }
+    },
+    ">=150": {
+      "n": 197,
+      "measured": "0.218283",
+      "J1": {
+        "pred_median": "-0.0163158",
+        "same_n": 29,
+        "same_meas_median": "0.138184",
+        "diff_n": 168,
+        "diff_meas_median": "0.241911"
+      },
+      "J3": {
+        "pred_median": "-0.0163158",
+        "same_n": 0,
+        "same_meas_median": null,
+        "diff_n": 197,
+        "diff_meas_median": "0.218283"
+      }
+    }
+  },
+  "passes": {
+    "S1": false,
+    "S2": false,
+    "J1": false,
+    "J3": false
+  },
+  "predictions": {
+    "S1": false,
+    "S2": false,
+    "J1": false,
+    "J3": false,
+    "T9_S2": false
+  },
+  "scope": "a: readings S1, S2, J1, J3 only",
+  "engine": "python",
+  "computedAt": "2026-12-29T19:20:27.784788+00:00",
+  "scriptHash": "2ece83d381e8",
+  "commitSha": "b967138a1e2b7155be805a6a967963082aa193c5"
+}

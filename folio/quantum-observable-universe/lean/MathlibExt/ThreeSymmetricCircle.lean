@@ -49,7 +49,7 @@ theorem commutator_of_form (h7 : finrank ℝ E = 7) {W : Submodule ℝ E} (hW : 
     (Submodule.span_le.2 (Set.singleton_subset_iff.2 ha))
   rw [hWa] at hsup
   letI := (coreOfForm B hB hpos).toNormedAddCommGroup
-  letI := InnerProductSpace.ofCore (coreOfForm B hB hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm B hB hpos).toCore
   refine ⟨(commutator_complement (br := br) anti jacobi inv h7 hsup).1, fun x hx hxy => ?_⟩
   exact congrArg Subtype.val ((isCompactBracket_commutator (br := br) anti jacobi inv).center
     ⟨x, hx⟩ fun y => Subtype.ext (hxy y y.2))
@@ -66,7 +66,7 @@ theorem standard_of_form (center : ∀ x, (∀ y, br x y = 0) → x = 0) (h6 : f
       ∃ m : ℝ, m ≠ 0 ∧ ∀ X Y, g X Y = m * (2 * dot ℝ (φ X).1 (φ Y).1 - dot ℝ (φ X).1 (φ Y).2 -
         dot ℝ (φ X).2 (φ Y).1 + 2 * dot ℝ (φ X).2 (φ Y).2) := by
   letI := (coreOfForm B hB hpos).toNormedAddCommGroup
-  letI := InnerProductSpace.ofCore (coreOfForm B hB hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm B hB hpos).toCore
   exact IsCompactBracket.nearlyKahler_standard (br := br) ⟨anti, jacobi, inv, center⟩ h6 hg hsymm
     hskew hK hΛ hnk
 

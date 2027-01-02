@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.Subdivision.SdDegGen
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdivision: `sdDeg_map`
 

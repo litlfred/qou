@@ -1,0 +1,49 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dumbrajs1983",
+  "type": "article-journal",
+  "title": "Compilation of coupling constants and low-energy parameters",
+  "author": [
+    {
+      "family": "Dumbrajs",
+      "given": "O."
+    },
+    {
+      "family": "Koch",
+      "given": "R."
+    },
+    {
+      "family": "Pilkuhn",
+      "given": "H."
+    },
+    {
+      "family": "Oades",
+      "given": "G.C."
+    },
+    {
+      "family": "Behrens",
+      "given": "H."
+    },
+    {
+      "family": "de Swart",
+      "given": "J.J."
+    },
+    {
+      "family": "Kroll",
+      "given": "P."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "216",
+  "issue": "2",
+  "page": "277-335",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1016/0550-3213(83)90288-2",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

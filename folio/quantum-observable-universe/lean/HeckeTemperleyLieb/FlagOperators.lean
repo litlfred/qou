@@ -2,6 +2,9 @@ import MathlibExt.MaximalChains.Exchange
 import HeckeTemperleyLieb.FunctionOperators
 import HeckeTemperleyLieb.PresTwBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hecke algebra as operators on the maximal chains of a modular lattice
 

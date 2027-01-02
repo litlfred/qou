@@ -1,0 +1,1508 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T23:25:56.552596+00:00",
+  "commitSha": "ddd088b566081a0c5eb3dd4519d549bfc887f5e3",
+  "assertions": [
+    {
+      "name": "plancherel_exhaustion_n2_r2",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_2(q_0) at rank r = 2"
+    },
+    {
+      "name": "plancherel_exhaustion_n2_r3",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_2(q_0) at rank r = 3"
+    },
+    {
+      "name": "plancherel_exhaustion_n2_r4",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_2(q_0) at rank r = 4"
+    },
+    {
+      "name": "plancherel_exhaustion_n2_r5",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_2(q_0) at rank r = 5"
+    },
+    {
+      "name": "plancherel_exhaustion_n2_r7",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_2(q_0) at rank r = 7"
+    },
+    {
+      "name": "plancherel_exhaustion_n3_r2",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_3(q_0) at rank r = 2"
+    },
+    {
+      "name": "plancherel_exhaustion_n3_r3",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_3(q_0) at rank r = 3"
+    },
+    {
+      "name": "plancherel_exhaustion_n3_r4",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_3(q_0) at rank r = 4"
+    },
+    {
+      "name": "plancherel_exhaustion_n3_r5",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_3(q_0) at rank r = 5"
+    },
+    {
+      "name": "plancherel_exhaustion_n3_r7",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_3(q_0) at rank r = 7"
+    },
+    {
+      "name": "plancherel_exhaustion_n4_r2",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_4(q_0) at rank r = 2"
+    },
+    {
+      "name": "plancherel_exhaustion_n4_r3",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_4(q_0) at rank r = 3"
+    },
+    {
+      "name": "plancherel_exhaustion_n4_r4",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_4(q_0) at rank r = 4"
+    },
+    {
+      "name": "plancherel_exhaustion_n4_r5",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_4(q_0) at rank r = 5"
+    },
+    {
+      "name": "plancherel_exhaustion_n4_r7",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_4(q_0) at rank r = 7"
+    },
+    {
+      "name": "plancherel_exhaustion_n5_r2",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_5(q_0) at rank r = 2"
+    },
+    {
+      "name": "plancherel_exhaustion_n5_r3",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_5(q_0) at rank r = 3"
+    },
+    {
+      "name": "plancherel_exhaustion_n5_r4",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_5(q_0) at rank r = 4"
+    },
+    {
+      "name": "plancherel_exhaustion_n5_r5",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_5(q_0) at rank r = 5"
+    },
+    {
+      "name": "plancherel_exhaustion_n5_r7",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact q-Schur / Ocneanu-Markov Plancherel sum for H_5(q_0) at rank r = 7"
+    },
+    {
+      "name": "sympy_all_10_exact_identities_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy polynomial & integer certification of all 10 Hecke exhaustion identities"
+    },
+    {
+      "name": "r3_adjoint_octet_equals_q3_sq_minus_1",
+      "computed": "3.09807353187945462e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Exact Cassini-adjoint identity dim_q S_{(2,1)}(3) = [3]_{q_0}^2 - 1"
+    },
+    {
+      "name": "r3_baryon_singlet_dim_q_equals_1",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Unique 1D antisymmetric baryon singlet dim_q Lambda^3(V_3) = 1"
+    },
+    {
+      "name": "r7_dark_baryon_singlet_dim_q_equals_1",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Unique 1D antisymmetric SU(7)_dark baryon singlet dim_q Lambda^7(V_7) = 1"
+    },
+    {
+      "name": "r2_lambda3_killed_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact exterior cutoff Lambda^3(V_2) = 0 (3 > 2)"
+    },
+    {
+      "name": "r3_lambda4_killed_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact exterior cutoff Lambda^4(V_3) = 0 (4 > 3)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "1.52705041361e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "120-dps FLINT arb vs 115-dps mpmath cross-engine parity across all quantum dims & Plancherel weights"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 192,
+  "computation": "generic-qou-hecke-sector-exhaustion",
+  "scriptFile": "generic_qou_hecke_sector_exhaustion_probe.py",
+  "scriptHash": "aa8282de058a",
+  "scriptCommitSha": "ddd088b566081a0c5eb3dd4519d549bfc887f5e3",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_hecke_sector_exhaustion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_hecke_sector_exhaustion_probe.py"
+  },
+  "mission": "Track-2 Pillar 6: Generic QOU Hecke-Algebra H_n(q) Irreducible-Sector Exhaustion & Plancherel Completeness",
+  "leanFile": "folio/quantum-observable-universe/lean/QOU/StandardModel/GenericQOUHeckeSectorExhaustionAndPlancherelCompletenessBridge.lean",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Anchor": "proton",
+  "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "x0_q_plus_qinv_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+  "precision": {
+    "flintDps": 120,
+    "mpmathWorkDps": 115,
+    "outputDps": 85,
+    "numericalQuadratureCalls": 0,
+    "maxRelDiffFlintVsMpmath": "1.52705041361e-114",
+    "maxFlintRelRad": "8.67849896758e-118",
+    "maxPlancherelSumErrArb": "0",
+    "maxPlancherelSumErrMp": "5.07588367463e-116"
+  },
+  "sympyExactChecks": {
+    "count": 10,
+    "allZero": true,
+    "identities": {
+      "sym_1_n2_plancherel_generic_r": "0",
+      "sym_2_n3_plancherel_generic_r": "0",
+      "sym_3_n4_plancherel_generic_r": "0",
+      "sym_4_n5_plancherel_generic_r": "0",
+      "sym_5_cassini_adjoint_r1_to_r7": "0",
+      "sym_6_burnside_and_hook_exhaustion_n2_to_n5": "0",
+      "sym_7_root_of_unity_collapse_and_real_q_positivity": "0",
+      "sym_8_exterior_cutoff_and_singlet_lock": "0",
+      "sym_9_r3_adjoint_octet_identity": "0",
+      "sym_10_classical_tensor_decompositions_5ranks": "0"
+    }
+  },
+  "semisimplicityQuantumFactorials": {
+    "q_integers_1_to_9": {
+      "qint_1": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qint_2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qint_3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qint_4": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "qint_5": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "qint_6": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+      "qint_7": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+      "qint_8": "8.945689817864391069818646559840249950035658998054519425669732732218641456581729724346",
+      "qint_9": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397"
+    },
+    "q_factorials_1_to_7": {
+      "n_1": {
+        "classical_factorial": "1",
+        "q_factorial_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "q_enhancement_ratio_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "n_2": {
+        "classical_factorial": "2",
+        "q_factorial_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "q_enhancement_ratio_85dps": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954"
+      },
+      "n_3": {
+        "classical_factorial": "6",
+        "q_factorial_85dps": "6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086",
+        "q_enhancement_ratio_85dps": "1.020096546319177243585510127864698843208928137845085989033138715277204366609963817348"
+      },
+      "n_4": {
+        "classical_factorial": "24",
+        "q_factorial_85dps": "25.15363700485133742542632280723513876823269438797306477193275879872099719704273859429",
+        "q_enhancement_ratio_85dps": "1.048068208535472392726096783634797448676362266165544365497198283280041549876780774762"
+      },
+      "n_5": {
+        "classical_factorial": "120",
+        "q_factorial_85dps": "131.3130848447159769259055211529846790360444031689585918829660297308287556351785023666",
+        "q_enhancement_ratio_85dps": "1.094275707039299807715879342941538991967036693074654932358050247756906296959820853055"
+      },
+      "n_6": {
+        "classical_factorial": "720",
+        "q_factorial_85dps": "838.8393566737276887543893721925975965803371862220744519032070093203790548711350626780",
+        "q_enhancement_ratio_85dps": "1.165054662046844012158874128045274439694912758641770072087787512944970909543243142608"
+      },
+      "n_7": {
+        "classical_factorial": "5040",
+        "q_factorial_85dps": "6396.437008845355900470341365397810562823146177960807408919728586794706633474758602936",
+        "q_enhancement_ratio_85dps": "1.269134327151856329458401064563057651353798844833493533515819164046568776483087024392"
+      }
+    },
+    "root_of_unity_obstructions": {
+      "x_eq_0_q_eq_i": "[2]_i = 0, [n]_i! = 0 for all n >= 2",
+      "x_eq_1_q_eq_exp_ipi3": "[3]_{exp(i pi/3)} = 0, [n]_q! = 0 for all n >= 3",
+      "real_q_gt_1_q0": "strictly positive [k]_{q_0} > 0 and [n]_{q_0}! > n! for all n >= 2 (Dipper-James semisimple for all n)"
+    }
+  },
+  "burnsideExhaustion": {
+    "n_2": {
+      "n": 2,
+      "n_factorial": 2,
+      "irrep_count": 2,
+      "mixed_sector_count": 0,
+      "burnside_sum_f_sq": 2,
+      "irreps": [
+        {
+          "partition": "(2)",
+          "f_lambda": 1,
+          "hook_product": 2,
+          "kind": "symmetric"
+        },
+        {
+          "partition": "(1,1)",
+          "f_lambda": 1,
+          "hook_product": 2,
+          "kind": "antisymmetric"
+        }
+      ]
+    },
+    "n_3": {
+      "n": 3,
+      "n_factorial": 6,
+      "irrep_count": 3,
+      "mixed_sector_count": 1,
+      "burnside_sum_f_sq": 6,
+      "irreps": [
+        {
+          "partition": "(3)",
+          "f_lambda": 1,
+          "hook_product": 6,
+          "kind": "symmetric"
+        },
+        {
+          "partition": "(2,1)",
+          "f_lambda": 2,
+          "hook_product": 3,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(1,1,1)",
+          "f_lambda": 1,
+          "hook_product": 6,
+          "kind": "antisymmetric"
+        }
+      ]
+    },
+    "n_4": {
+      "n": 4,
+      "n_factorial": 24,
+      "irrep_count": 5,
+      "mixed_sector_count": 3,
+      "burnside_sum_f_sq": 24,
+      "irreps": [
+        {
+          "partition": "(4)",
+          "f_lambda": 1,
+          "hook_product": 24,
+          "kind": "symmetric"
+        },
+        {
+          "partition": "(3,1)",
+          "f_lambda": 3,
+          "hook_product": 8,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(2,2)",
+          "f_lambda": 2,
+          "hook_product": 12,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(2,1,1)",
+          "f_lambda": 3,
+          "hook_product": 8,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(1,1,1,1)",
+          "f_lambda": 1,
+          "hook_product": 24,
+          "kind": "antisymmetric"
+        }
+      ]
+    },
+    "n_5": {
+      "n": 5,
+      "n_factorial": 120,
+      "irrep_count": 7,
+      "mixed_sector_count": 5,
+      "burnside_sum_f_sq": 120,
+      "irreps": [
+        {
+          "partition": "(5)",
+          "f_lambda": 1,
+          "hook_product": 120,
+          "kind": "symmetric"
+        },
+        {
+          "partition": "(4,1)",
+          "f_lambda": 4,
+          "hook_product": 30,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(3,2)",
+          "f_lambda": 5,
+          "hook_product": 24,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(3,1,1)",
+          "f_lambda": 6,
+          "hook_product": 20,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(2,2,1)",
+          "f_lambda": 5,
+          "hook_product": 24,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(2,1,1,1)",
+          "f_lambda": 4,
+          "hook_product": 30,
+          "kind": "mixed_symmetry"
+        },
+        {
+          "partition": "(1,1,1,1,1)",
+          "f_lambda": 1,
+          "hook_product": 120,
+          "kind": "antisymmetric"
+        }
+      ]
+    }
+  },
+  "plancherelExhaustionByNAndRank": {
+    "n_2": {
+      "r_2": {
+        "rank": 2,
+        "active_irreps": 2,
+        "killed_irreps": 0,
+        "classical_total_dim": 4,
+        "quantum_total_dim_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "1.93629595742e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(2)",
+            "f_lambda": 1,
+            "classical_dim": 3,
+            "classical_weight_exact": "3/4",
+            "quantum_dim_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "plancherel_weight_85dps": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+            "fate": "totally_symmetric_non_singlet (S^2, dim = 3)"
+          },
+          {
+            "partition": "(1,1)",
+            "f_lambda": 1,
+            "classical_dim": 1,
+            "classical_weight_exact": "1/4",
+            "quantum_dim_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "plancherel_weight_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+            "fate": "unique_1D_antisymmetric_baryon_singlet (Lambda^2)"
+          }
+        ]
+      },
+      "r_3": {
+        "rank": 3,
+        "active_irreps": 2,
+        "killed_irreps": 0,
+        "classical_total_dim": 9,
+        "quantum_total_dim_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "2.90444393614e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(2)",
+            "f_lambda": 1,
+            "classical_dim": 6,
+            "classical_weight_exact": "2/3",
+            "quantum_dim_85dps": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.6714531786291768167028362032381586362589623670665707557927666378047567553540713055504",
+            "fate": "totally_symmetric_non_singlet (S^2, dim = 6)"
+          },
+          {
+            "partition": "(1,1)",
+            "f_lambda": 1,
+            "classical_dim": 3,
+            "classical_weight_exact": "1/3",
+            "quantum_dim_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "plancherel_weight_85dps": "0.3285468213708231832971637967618413637410376329334292442072333621952432446459286944496",
+            "fate": "antisymmetric_non_singlet (Lambda^2, dim = 3)"
+          }
+        ]
+      },
+      "r_4": {
+        "rank": 4,
+        "active_irreps": 2,
+        "killed_irreps": 0,
+        "classical_total_dim": 16,
+        "quantum_total_dim_85dps": "16.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "2.90444393614e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(2)",
+            "f_lambda": 1,
+            "classical_dim": 10,
+            "classical_weight_exact": "5/8",
+            "quantum_dim_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+            "plancherel_weight_85dps": "0.6316974963869972157622184534340972297779652067281908369995644260933202330377948067566",
+            "fate": "totally_symmetric_non_singlet (S^2, dim = 10)"
+          },
+          {
+            "partition": "(1,1)",
+            "f_lambda": 1,
+            "classical_dim": 6,
+            "classical_weight_exact": "3/8",
+            "quantum_dim_85dps": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.3683025036130027842377815465659027702220347932718091630004355739066797669622051932434",
+            "fate": "antisymmetric_non_singlet (Lambda^2, dim = 6)"
+          }
+        ]
+      },
+      "r_5": {
+        "rank": 5,
+        "active_irreps": 2,
+        "killed_irreps": 0,
+        "classical_total_dim": 25,
+        "quantum_total_dim_85dps": "27.25300710913673180653987545418197234328080576014914555860079450225140113671178026648",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "3.87259191485e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(2)",
+            "f_lambda": 1,
+            "classical_dim": 15,
+            "classical_weight_exact": "3/5",
+            "quantum_dim_85dps": "16.58395886347171286043643848861202478728122193733588824329045014526530583095839201339",
+            "plancherel_weight_85dps": "0.6085184947503221607638080340456534185297270487619425267510836440235233730717907201458",
+            "fate": "totally_symmetric_non_singlet (S^2, dim = 15)"
+          },
+          {
+            "partition": "(1,1)",
+            "f_lambda": 1,
+            "classical_dim": 10,
+            "classical_weight_exact": "2/5",
+            "quantum_dim_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+            "plancherel_weight_85dps": "0.3914815052496778392361919659543465814702729512380574732489163559764766269282092798542",
+            "fate": "antisymmetric_non_singlet (Lambda^2, dim = 10)"
+          }
+        ]
+      },
+      "r_7": {
+        "rank": 7,
+        "active_irreps": 2,
+        "killed_irreps": 0,
+        "classical_total_dim": 49,
+        "quantum_total_dim_85dps": "58.14584118325997859643733286496041696578518098100296910003182762409764009292550989529",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "2.90444393614e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(2)",
+            "f_lambda": 1,
+            "classical_dim": 28,
+            "classical_weight_exact": "4/7",
+            "quantum_dim_85dps": "33.92214973759991077113617479907330686928012382197452322955822122432860059001635523951",
+            "plancherel_weight_85dps": "0.5833976953001068746641349665251995940973270701618417329961685720323615600610758853665",
+            "fate": "totally_symmetric_non_singlet (S^2, dim = 28)"
+          },
+          {
+            "partition": "(1,1)",
+            "f_lambda": 1,
+            "classical_dim": 21,
+            "classical_weight_exact": "3/7",
+            "quantum_dim_85dps": "24.22369144566006782530115806588711009650505715902844587047360639976903950290915465578",
+            "plancherel_weight_85dps": "0.4166023046998931253358650334748004059026729298381582670038314279676384399389241146335",
+            "fate": "antisymmetric_non_singlet (Lambda^2, dim = 21)"
+          }
+        ]
+      }
+    },
+    "n_3": {
+      "r_2": {
+        "rank": 2,
+        "active_irreps": 2,
+        "killed_irreps": 1,
+        "classical_total_dim": 8,
+        "quantum_total_dim_85dps": "8.131476144622185761265552745280055875142809575554648850962764717567848227890499043994",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "3.87259191485e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(3)",
+            "f_lambda": 1,
+            "classical_dim": 4,
+            "classical_weight_exact": "1/2",
+            "quantum_dim_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "plancherel_weight_85dps": "0.5054042265039308031875587032404722756603511977498093626520563142046495939809624130633",
+            "fate": "totally_symmetric_non_singlet (S^3, dim = 4)"
+          },
+          {
+            "partition": "(2,1)",
+            "f_lambda": 2,
+            "classical_dim": 2,
+            "classical_weight_exact": "1/2",
+            "quantum_dim_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+            "plancherel_weight_85dps": "0.4945957734960691968124412967595277243396488022501906373479436857953504060190375869367",
+            "fate": "mixed_symmetry_non_singlet_(2,1) (dim = 2; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 3 > r = 2)"
+          }
+        ]
+      },
+      "r_3": {
+        "rank": 3,
+        "active_irreps": 3,
+        "killed_irreps": 0,
+        "classical_total_dim": 27,
+        "quantum_total_dim_85dps": "28.19734321338385941482834214291252707800090834868657088096870959557628747741167649665",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "8.71333180841e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(3)",
+            "f_lambda": 1,
+            "classical_dim": 10,
+            "classical_weight_exact": "10/27",
+            "quantum_dim_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+            "plancherel_weight_85dps": "0.3783706913423303939672685062148334540981902215090201726391426904121452356958800608303",
+            "fate": "totally_symmetric_non_singlet (S^3, dim = 10)"
+          },
+          {
+            "partition": "(2,1)",
+            "f_lambda": 2,
+            "classical_dim": 8,
+            "classical_weight_exact": "16/27",
+            "quantum_dim_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+            "plancherel_weight_85dps": "0.5861649745736928454711353940466503643215442911151011663072478947852230393163824894403",
+            "fate": "mixed_color_octet_adjoint (dim = 8 = [3]^2 - 1; confined non-singlet)"
+          },
+          {
+            "partition": "(1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 1,
+            "classical_weight_exact": "1/27",
+            "quantum_dim_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "plancherel_weight_85dps": "0.03546433408397676056159609973851618158026548737587866105360941480263172498773744972947",
+            "fate": "unique_1D_antisymmetric_baryon_singlet (Lambda^3)"
+          }
+        ]
+      },
+      "r_4": {
+        "rank": 4,
+        "active_irreps": 3,
+        "killed_irreps": 0,
+        "classical_total_dim": 64,
+        "quantum_total_dim_85dps": "69.41043801870131742582172554058023711653493437856677248120207270003082801571443492650",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "8.71333180841e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(3)",
+            "f_lambda": 1,
+            "classical_dim": 20,
+            "classical_weight_exact": "5/16",
+            "quantum_dim_85dps": "22.39204423158356303167123174012717541336034414491385990300940409859644744837050681848",
+            "plancherel_weight_85dps": "0.3226034134167321375311207338250197588288716570012921127412634882227138944126638822980",
+            "fate": "totally_symmetric_non_singlet (S^3, dim = 20)"
+          },
+          {
+            "partition": "(2,1)",
+            "f_lambda": 2,
+            "classical_dim": 20,
+            "classical_weight_exact": "5/8",
+            "quantum_dim_85dps": "21.45435568795490661619496250567836572990513107753326478037888436783788819795743067192",
+            "plancherel_weight_85dps": "0.6181881659405301564621954392181549418981870994537974485166018757412126772502618489171",
+            "fate": "mixed_symmetry_non_singlet_(2,1) (dim = 20; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 4,
+            "classical_weight_exact": "1/16",
+            "quantum_dim_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "plancherel_weight_85dps": "0.05920842064273770600668382695682529927294124354491043874213463603607342833707426878484",
+            "fate": "antisymmetric_non_singlet (Lambda^3, dim = 4)"
+          }
+        ]
+      },
+      "r_5": {
+        "rank": 5,
+        "active_irreps": 3,
+        "killed_irreps": 0,
+        "classical_total_dim": 125,
+        "quantum_total_dim_85dps": "142.2727231893147845353370890095218863415485323040625013262575358763938031998096996205",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "5.80888787227e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(3)",
+            "f_lambda": 1,
+            "classical_dim": 35,
+            "classical_weight_exact": "7/25",
+            "quantum_dim_85dps": "41.54749177473240772783759242896586611551149368407427443583261478445940561540080559024",
+            "plancherel_weight_85dps": "0.2920271071176964741538902043134515640391679176774655893081060165435180585242929840076",
+            "fate": "totally_symmetric_non_singlet (S^3, dim = 35)"
+          },
+          {
+            "partition": "(2,1)",
+            "f_lambda": 2,
+            "classical_dim": 40,
+            "classical_weight_exact": "16/25",
+            "quantum_dim_85dps": "45.02809158445867893069802980749303633501872739858748478755728836747415113932775288858",
+            "plancherel_weight_85dps": "0.6329827752652513732198356594644037089811182621689538748859552549600106290949954722764",
+            "fate": "mixed_symmetry_non_singlet_(2,1) (dim = 40; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 10,
+            "classical_weight_exact": "2/25",
+            "quantum_dim_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+            "plancherel_weight_85dps": "0.07499011761705215262627413622214472697971382015358053580593872849647131238071154371596",
+            "fate": "antisymmetric_non_singlet (Lambda^3, dim = 10)"
+          }
+        ]
+      },
+      "r_7": {
+        "rank": 7,
+        "active_irreps": 3,
+        "killed_irreps": 0,
+        "classical_total_dim": 343,
+        "quantum_total_dim_85dps": "443.3819270591422824927597561628687877353390369940335840412193994487615251489894612335",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "3.87259191485e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(3)",
+            "f_lambda": 1,
+            "classical_dim": 84,
+            "classical_weight_exact": "12/49",
+            "quantum_dim_85dps": "115.5015534836375266262689177453144809828233598249700476118117144746304804168170733409",
+            "plancherel_weight_85dps": "0.2605012663681054531142510207364124117307579278431247496345651731231236587847356184048",
+            "fate": "totally_symmetric_non_singlet (S^3, dim = 84)"
+          },
+          {
+            "partition": "(2,1)",
+            "f_lambda": 2,
+            "classical_dim": 112,
+            "classical_weight_exact": "32/49",
+            "quantum_dim_85dps": "143.1664409003861740693266229942942203185020917424946309967875350948358195583857911512",
+            "plancherel_weight_85dps": "0.6457928578640028430997678915775743647331382846374339667232067978184758025526805339234",
+            "fate": "mixed_symmetry_non_singlet_(2,1) (dim = 112; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 35,
+            "classical_weight_exact": "5/49",
+            "quantum_dim_85dps": "41.54749177473240772783759242896586611551149368407427443583261478445940561540080559024",
+            "plancherel_weight_85dps": "0.09370587576789170378598108768601322353610378751944128364222802905840053866258384767184",
+            "fate": "antisymmetric_non_singlet (Lambda^3, dim = 35)"
+          }
+        ]
+      }
+    },
+    "n_4": {
+      "r_2": {
+        "rank": 2,
+        "active_irreps": 3,
+        "killed_irreps": 2,
+        "classical_total_dim": 16,
+        "quantum_total_dim_85dps": "16.35155990092446421316649126002606638053709018436366900090108421300567664656701992651",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "5.80888787227e-121",
+        "plancherel_sum_err_mp": "2.53794183732e-116",
+        "sectors": [
+          {
+            "partition": "(4)",
+            "f_lambda": 1,
+            "classical_dim": 5,
+            "classical_weight_exact": "5/16",
+            "quantum_dim_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.3192625845459399510223284864611940730632399305199579874430645396357832998618182412388",
+            "fate": "totally_symmetric_non_singlet (S^4, dim = 5)"
+          },
+          {
+            "partition": "(3,1)",
+            "f_lambda": 3,
+            "classical_dim": 3,
+            "classical_weight_exact": "9/16",
+            "quantum_dim_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "plancherel_weight_85dps": "0.5584249258739725564956906503378346077913338016895541256269753237065988823574325154735",
+            "fate": "mixed_symmetry_non_singlet_(3,1) (dim = 3; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2)",
+            "f_lambda": 2,
+            "classical_dim": 1,
+            "classical_weight_exact": "1/8",
+            "quantum_dim_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "plancherel_weight_85dps": "0.1223124895800874924819808632009713191454262677904878869299601366576178177807492432878",
+            "fate": "mixed_SU2_singlet_dim1 (2x2 box determinant square; two singlet couplings)"
+          },
+          {
+            "partition": "(2,1,1)",
+            "f_lambda": 3,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 3 > r = 2)"
+          },
+          {
+            "partition": "(1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 4 > r = 2)"
+          }
+        ]
+      },
+      "r_3": {
+        "rank": 3,
+        "active_irreps": 4,
+        "killed_irreps": 1,
+        "classical_total_dim": 81,
+        "quantum_total_dim_85dps": "85.82442860269882689175497365732353964074685679903193188529549471898849161662640157684",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "9.68147978712e-121",
+        "plancherel_sum_err_mp": "1.26897091866e-116",
+        "sectors": [
+          {
+            "partition": "(4)",
+            "f_lambda": 1,
+            "classical_dim": 15,
+            "classical_weight_exact": "5/27",
+            "quantum_dim_85dps": "16.58395886347171286043643848861202478728122193733588824329045014526530583095839201339",
+            "plancherel_weight_85dps": "0.1932312178883555684199775699469363593277517760276934404238861060822412979018396111970",
+            "fate": "totally_symmetric_non_singlet (S^4, dim = 15)"
+          },
+          {
+            "partition": "(3,1)",
+            "f_lambda": 3,
+            "classical_dim": 15,
+            "classical_weight_exact": "5/9",
+            "quantum_dim_85dps": "15.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+            "plancherel_weight_85dps": "0.5554184203619244766418728088036912843113153364439801966457697529897118133821213488999",
+            "fate": "mixed_4strand_channel_(3,1) (dim = 15; non-singlet; tetraquark uses V^2 x (V*)^2)"
+          },
+          {
+            "partition": "(2,2)",
+            "f_lambda": 2,
+            "classical_dim": 6,
+            "classical_weight_exact": "4/27",
+            "quantum_dim_85dps": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.1449573594977896732533613220338238116201364254006903797695158965201517137528266907147",
+            "fate": "mixed_4strand_channel_(2,2) (dim = 6; non-singlet; tetraquark uses V^2 x (V*)^2)"
+          },
+          {
+            "partition": "(2,1,1)",
+            "f_lambda": 3,
+            "classical_dim": 3,
+            "classical_weight_exact": "1/9",
+            "quantum_dim_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "plancherel_weight_85dps": "0.1063930022519302816847882992155485447407964621276359831608282444078951749632123491884",
+            "fate": "mixed_4strand_channel_(2,1,1) (dim = 3; non-singlet; tetraquark uses V^2 x (V*)^2)"
+          },
+          {
+            "partition": "(1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 4 > r = 3)"
+          }
+        ]
+      },
+      "r_4": {
+        "rank": 4,
+        "active_irreps": 5,
+        "killed_irreps": 0,
+        "classical_total_dim": 256,
+        "quantum_total_dim_85dps": "285.2548562796957804073460471280765129335925192958343505245339099642086541407415902402",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "9.68147978712e-121",
+        "plancherel_sum_err_mp": "3.80691275597e-116",
+        "sectors": [
+          {
+            "partition": "(4)",
+            "f_lambda": 1,
+            "classical_dim": 35,
+            "classical_weight_exact": "35/256",
+            "quantum_dim_85dps": "41.54749177473240772783759242896586611551149368407427443583261478445940561540080559024",
+            "plancherel_weight_85dps": "0.1456504275390656197300109328440121338655224257267400546875882536211025116142436236306",
+            "fate": "totally_symmetric_non_singlet (S^4, dim = 35)"
+          },
+          {
+            "partition": "(3,1)",
+            "f_lambda": 3,
+            "classical_dim": 45,
+            "classical_weight_exact": "135/256",
+            "quantum_dim_85dps": "50.47669855479679963184103352006908243978586291917759142907440090202044063962093492226",
+            "plancherel_weight_85dps": "0.5308589576329995534033294029430228748900476938236561741610257038048341483952607760022",
+            "fate": "mixed_symmetry_non_singlet_(3,1) (dim = 45; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2)",
+            "f_lambda": 2,
+            "classical_dim": 20,
+            "classical_weight_exact": "5/32",
+            "quantum_dim_85dps": "21.80440013879861110539687174160592623851367023955903891708368196770511163641859823280",
+            "plancherel_weight_85dps": "0.1528766270497364458611527361226258925917309116227822994800509946418378720371426416996",
+            "fate": "mixed_symmetry_non_singlet_(2,2) (dim = 20; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1)",
+            "f_lambda": 3,
+            "classical_dim": 15,
+            "classical_weight_exact": "45/256",
+            "quantum_dim_85dps": "15.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+            "plancherel_weight_85dps": "0.1671083507031910124982346517002706990696365879228665493938006178442280594244180348240",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1) (dim = 15; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 1,
+            "classical_weight_exact": "1/256",
+            "quantum_dim_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "plancherel_weight_85dps": "0.003505637075007368507272276390068399583062380903954922277534430087997408528934923843512",
+            "fate": "unique_1D_antisymmetric_baryon_singlet (Lambda^4)"
+          }
+        ]
+      },
+      "r_5": {
+        "rank": 5,
+        "active_irreps": 5,
+        "killed_irreps": 0,
+        "classical_total_dim": 625,
+        "quantum_total_dim_85dps": "742.7263964906572436723339724765114500301685836974914896100086999811916118442957663017",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "7.74518382970e-121",
+        "plancherel_sum_err_mp": "2.53794183732e-116",
+        "sectors": [
+          {
+            "partition": "(4)",
+            "f_lambda": 1,
+            "classical_dim": 70,
+            "classical_weight_exact": "14/125",
+            "quantum_dim_85dps": "90.43788228341094561164940310772273338035618429379261286479165149967761760977735953565",
+            "plancherel_weight_85dps": "0.1217647342422797058256674388233148161646163175723602773355625234099237526912399200405",
+            "fate": "totally_symmetric_non_singlet (S^4, dim = 70)"
+          },
+          {
+            "partition": "(3,1)",
+            "f_lambda": 3,
+            "classical_dim": 105,
+            "classical_weight_exact": "63/125",
+            "quantum_dim_85dps": "126.4583586637069199145509912401439286912123103670408754753181613645211478724923335242",
+            "plancherel_weight_85dps": "0.5107871186262503049846682964704102436236548003153159359176304794007829174991591919014",
+            "fate": "mixed_symmetry_non_singlet_(3,1) (dim = 105; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2)",
+            "f_lambda": 2,
+            "classical_dim": 50,
+            "classical_weight_exact": "4/25",
+            "quantum_dim_85dps": "58.13145063820412058827403091757789090279271562141016267912306492972471144635919760363",
+            "plancherel_weight_85dps": "0.1565353026710027699494596995698834307690672285756035421206770844336201772791168890726",
+            "fate": "mixed_symmetry_non_singlet_(2,2) (dim = 50; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1)",
+            "f_lambda": 3,
+            "classical_dim": 45,
+            "classical_weight_exact": "27/125",
+            "quantum_dim_85dps": "50.47669855479679963184103352006908243978586291917759142907440090202044063962093492226",
+            "plancherel_weight_85dps": "0.2038840902651225999208956433713701736944217500747095632302867763888027602246586829044",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1) (dim = 45; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 5,
+            "classical_weight_exact": "1/125",
+            "quantum_dim_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.007028754195344619319308921765021335748239903462010681395843136366870392305825316081166",
+            "fate": "antisymmetric_non_singlet (Lambda^4, dim = 5)"
+          }
+        ]
+      },
+      "r_7": {
+        "rank": 7,
+        "active_irreps": 5,
+        "killed_irreps": 0,
+        "classical_total_dim": 2401,
+        "quantum_total_dim_85dps": "3380.938846908892187847916401626795106532633150064074871763392734871471254891892501901",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "6.77703585099e-121",
+        "plancherel_sum_err_mp": "5.07588367463e-116",
+        "sectors": [
+          {
+            "partition": "(4)",
+            "f_lambda": 1,
+            "classical_dim": 210,
+            "classical_weight_exact": "30/343",
+            "quantum_dim_85dps": "334.2855065083410263626859088652531951358833245841939638159383052715353340100826137686",
+            "plancherel_weight_85dps": "0.09887357377492050844804190146524417840760666361446123697500020430718364971041955570557",
+            "fate": "totally_symmetric_non_singlet (S^4, dim = 210)"
+          },
+          {
+            "partition": "(3,1)",
+            "f_lambda": 3,
+            "classical_dim": 378,
+            "classical_weight_exact": "162/343",
+            "quantum_dim_85dps": "546.4533446245476014221772520633398614634749440336493571732340989762645477082183778536",
+            "plancherel_weight_85dps": "0.4848830777795548339986273578135046999694537926859905379786949064478200272229481880977",
+            "fate": "mixed_symmetry_non_singlet_(3,1) (dim = 378; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2)",
+            "f_lambda": 2,
+            "classical_dim": 196,
+            "classical_weight_exact": "8/49",
+            "quantum_dim_85dps": "269.9733916872610673991376503078733522180080415508392210867620653296846343917856212948",
+            "plancherel_weight_85dps": "0.1597032090267417796824671855273392147377886950531641626251840800743804154531213625606",
+            "fate": "mixed_symmetry_non_singlet_(2,2) (dim = 196; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1)",
+            "f_lambda": 3,
+            "classical_dim": 210,
+            "classical_weight_exact": "90/343",
+            "quantum_dim_85dps": "275.2663437925512715641952811756032521515991388643933732727984624091045344527275687971",
+            "plancherel_weight_85dps": "0.2442513954763367611273237012618480250235705916904141681683391701683230534263905689464",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1) (dim = 210; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 35,
+            "classical_weight_exact": "5/343",
+            "quantum_dim_85dps": "41.54749177473240772783759242896586611551149368407427443583261478445940561540080559024",
+            "plancherel_weight_85dps": "0.01228874394244611674353985393206388186158025695596989425278163900229285418712032468969",
+            "fate": "antisymmetric_non_singlet (Lambda^4, dim = 35)"
+          }
+        ]
+      }
+    },
+    "n_5": {
+      "r_2": {
+        "rank": 2,
+        "active_irreps": 3,
+        "killed_irreps": 4,
+        "classical_total_dim": 32,
+        "quantum_total_dim_85dps": "32.88130057054282823066799022549455777351941930917442607406958093651354736858576579974",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "7.74518382970e-121",
+        "plancherel_sum_err_mp": "0.0",
+        "sectors": [
+          {
+            "partition": "(5)",
+            "f_lambda": 1,
+            "classical_dim": 6,
+            "classical_weight_exact": "3/16",
+            "quantum_dim_85dps": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+            "plancherel_weight_85dps": "0.1942771873779928450980887012824015300388417971853505556990528333957259146330486910581",
+            "fate": "totally_symmetric_non_singlet (S^5, dim = 6)"
+          },
+          {
+            "partition": "(4,1)",
+            "f_lambda": 4,
+            "classical_dim": 4,
+            "classical_weight_exact": "1/2",
+            "quantum_dim_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "plancherel_weight_85dps": "0.4999415886717884236969591407151701720975925333384297269760468249602295409150782007225",
+            "fate": "mixed_symmetry_non_singlet_(4,1) (dim = 4; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,2)",
+            "f_lambda": 5,
+            "classical_dim": 2,
+            "classical_weight_exact": "5/16",
+            "quantum_dim_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+            "plancherel_weight_85dps": "0.3057812239502187312049521580024282978635656694762197173249003416440445444518731082194",
+            "fate": "mixed_symmetry_non_singlet_(3,2) (dim = 2; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,1,1)",
+            "f_lambda": 6,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 3 > r = 2)"
+          },
+          {
+            "partition": "(2,2,1)",
+            "f_lambda": 5,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 3 > r = 2)"
+          },
+          {
+            "partition": "(2,1,1,1)",
+            "f_lambda": 4,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 4 > r = 2)"
+          },
+          {
+            "partition": "(1,1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 5 > r = 2)"
+          }
+        ]
+      },
+      "r_3": {
+        "rank": 3,
+        "active_irreps": 5,
+        "killed_irreps": 2,
+        "classical_total_dim": 243,
+        "quantum_total_dim_85dps": "261.2243461817905804235527071717845947620242004417135026383338102248194358404301749126",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "1.25859237233e-120",
+        "plancherel_sum_err_mp": "1.26897091866e-116",
+        "sectors": [
+          {
+            "partition": "(5)",
+            "f_lambda": 1,
+            "classical_dim": 21,
+            "classical_weight_exact": "7/81",
+            "quantum_dim_85dps": "24.22369144566006782530115806588711009650505715902844587047360639976903950290915465578",
+            "plancherel_weight_85dps": "0.09273136979660532210311351229328081281234977644104225406564283318043076926447326956189",
+            "fate": "totally_symmetric_non_singlet (S^5, dim = 21)"
+          },
+          {
+            "partition": "(4,1)",
+            "f_lambda": 4,
+            "classical_dim": 24,
+            "classical_weight_exact": "32/81",
+            "quantum_dim_85dps": "26.25300710913673180653987545418197234328080576014914555860079450225140113671178026648",
+            "plancherel_weight_85dps": "0.4019993923670009852674562306146221860616079983466047454329730916072421145494653665403",
+            "fate": "mixed_5strand_channel_(4,1) (dim = 24; non-singlet; pentaquark uses V^4 x V*)"
+          },
+          {
+            "partition": "(3,2)",
+            "f_lambda": 5,
+            "classical_dim": 15,
+            "classical_weight_exact": "25/81",
+            "quantum_dim_85dps": "15.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+            "plancherel_weight_85dps": "0.3041349275678566382387785997315931812120979280478551867204046122138438526133750090653",
+            "fate": "mixed_5strand_channel_(3,2) (dim = 15; non-singlet; pentaquark uses V^4 x V*)"
+          },
+          {
+            "partition": "(3,1,1)",
+            "f_lambda": 6,
+            "classical_dim": 6,
+            "classical_weight_exact": "4/27",
+            "quantum_dim_85dps": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "plancherel_weight_85dps": "0.1428758390919195094960269520075374720757011617106270510775943339119478318039946371109",
+            "fate": "mixed_5strand_channel_(3,1,1) (dim = 6; non-singlet; pentaquark uses V^4 x V*)"
+          },
+          {
+            "partition": "(2,2,1)",
+            "f_lambda": 5,
+            "classical_dim": 3,
+            "classical_weight_exact": "5/81",
+            "quantum_dim_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "plancherel_weight_85dps": "0.05825847117661754489462470535296634783824313545387076270338512908653543176869171772154",
+            "fate": "mixed_5strand_channel_(2,2,1) (dim = 3; non-singlet; pentaquark uses V^4 x V*)"
+          },
+          {
+            "partition": "(2,1,1,1)",
+            "f_lambda": 4,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 4 > r = 3)"
+          },
+          {
+            "partition": "(1,1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 5 > r = 3)"
+          }
+        ]
+      },
+      "r_4": {
+        "rank": 4,
+        "active_irreps": 6,
+        "killed_irreps": 1,
+        "classical_total_dim": 1024,
+        "quantum_total_dim_85dps": "1172.306865564314871383632487001833634153076767344180042793523842190024181554235406393",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "1.35540717020e-120",
+        "plancherel_sum_err_mp": "1.26897091866e-116",
+        "sectors": [
+          {
+            "partition": "(5)",
+            "f_lambda": 1,
+            "classical_dim": 56,
+            "classical_weight_exact": "7/128",
+            "quantum_dim_85dps": "71.19531750766693841060286483974996138009310521079654134707418541287417360022294906908",
+            "plancherel_weight_85dps": "0.06073095671362084566804184449745668675654781224359306206191638079110625885225696276024",
+            "fate": "totally_symmetric_non_singlet (S^5, dim = 56)"
+          },
+          {
+            "partition": "(4,1)",
+            "f_lambda": 4,
+            "classical_dim": 84,
+            "classical_weight_exact": "21/64",
+            "quantum_dim_85dps": "99.55167866875744556804729666650771464178241808755473634750727388422090643911669776086",
+            "plancherel_weight_85dps": "0.3396778833017790962478763533862217884358984539325879705026874913199850110479466434815",
+            "fate": "mixed_symmetry_non_singlet_(4,1) (dim = 84; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,2)",
+            "f_lambda": 5,
+            "classical_dim": 60,
+            "classical_weight_exact": "75/256",
+            "quantum_dim_85dps": "68.15480404940573641123791901420407983669282784359765001781324166679762713452980430132",
+            "plancherel_weight_85dps": "0.2906867052109174941939445162976915601085589796644890524524077080811386369395012438726",
+            "fate": "mixed_symmetry_non_singlet_(3,2) (dim = 60; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,1,1)",
+            "f_lambda": 6,
+            "classical_dim": 36,
+            "classical_weight_exact": "27/128",
+            "quantum_dim_85dps": "39.73671750833052848610562545670921089990114714386074166595338860067573147489887072622",
+            "plancherel_weight_85dps": "0.2033770440602294694021108562494831949959769311510435296251309209323244158912000941351",
+            "fate": "mixed_symmetry_non_singlet_(3,1,1) (dim = 36; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2,1)",
+            "f_lambda": 5,
+            "classical_dim": 20,
+            "classical_weight_exact": "25/256",
+            "quantum_dim_85dps": "21.45435568795490661619496250567836572990513107753326478037888436783788819795743067192",
+            "plancherel_weight_85dps": "0.09150486241342362045893732400887317137076829939246669624771977852345604315335536037651",
+            "fate": "mixed_symmetry_non_singlet_(2,2,1) (dim = 20; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1,1)",
+            "f_lambda": 4,
+            "classical_dim": 4,
+            "classical_weight_exact": "1/64",
+            "quantum_dim_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "plancherel_weight_85dps": "0.01402254830002947402908910556027359833224952361581968911013772035198963411573969537405",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1,1) (dim = 4; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 0,
+            "classical_weight_exact": "0",
+            "quantum_dim_85dps": "0",
+            "plancherel_weight_85dps": "0",
+            "fate": "killed_by_rank_cutoff (height 5 > r = 4)"
+          }
+        ]
+      },
+      "r_5": {
+        "rank": 5,
+        "active_irreps": 7,
+        "killed_irreps": 0,
+        "classical_total_dim": 3125,
+        "quantum_total_dim_85dps": "3877.359536514638182243367589929420596229995165729292163701252661680594959027132448525",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "8.71333180841e-121",
+        "plancherel_sum_err_mp": "5.07588367463e-116",
+        "sectors": [
+          {
+            "partition": "(5)",
+            "f_lambda": 1,
+            "classical_dim": 126,
+            "classical_weight_exact": "126/3125",
+            "quantum_dim_85dps": "179.5355094038501217874882472001506188376518572570466082219704138300070167820082617591",
+            "plancherel_weight_85dps": "0.04630354954527501604847103428195820586175784578870009662401712963419931149483711470400",
+            "fate": "totally_symmetric_non_singlet (S^5, dim = 126)"
+          },
+          {
+            "partition": "(4,1)",
+            "f_lambda": 4,
+            "classical_dim": 224,
+            "classical_weight_exact": "896/3125",
+            "quantum_dim_85dps": "292.5901441216236114667317155386820081706055753894392018381574707937949005652192197316",
+            "plancherel_weight_85dps": "0.3018447387880187591087856181654264412114338871346407228461815751028977647856112213460",
+            "fate": "mixed_symmetry_non_singlet_(4,1) (dim = 224; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,2)",
+            "f_lambda": 5,
+            "classical_dim": 175,
+            "classical_weight_exact": "7/25",
+            "quantum_dim_85dps": "216.8962409471178655262003943478666620715684946608334883401098128641987654822696930599",
+            "plancherel_weight_85dps": "0.2796958070363602169486089791699864515261865782161418789935586988526916938382475493440",
+            "fate": "mixed_symmetry_non_singlet_(3,2) (dim = 175; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,1,1)",
+            "f_lambda": 6,
+            "classical_dim": 126,
+            "classical_weight_exact": "756/3125",
+            "quantum_dim_85dps": "150.6820501093669877398521493060310387877173675260693213457917677642901873754014881800",
+            "plancherel_weight_85dps": "0.2331721606268402109678273906886970835987348760693005327737181575239891552140044925709",
+            "fate": "mixed_symmetry_non_singlet_(3,1,1) (dim = 126; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2,1)",
+            "f_lambda": 5,
+            "classical_dim": 75,
+            "classical_weight_exact": "3/25",
+            "quantum_dim_85dps": "86.57558335919108665853562223645890245053022108266175922338990315193355675472855847882",
+            "plancherel_weight_85dps": "0.1116424496411467079250402697547221253964814932228669763081340122313587493595446733374",
+            "fate": "mixed_symmetry_non_singlet_(2,2,1) (dim = 75; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1,1)",
+            "f_lambda": 4,
+            "classical_dim": 24,
+            "classical_weight_exact": "96/3125",
+            "quantum_dim_85dps": "26.25300710913673180653987545418197234328080576014914555860079450225140113671178026648",
+            "plancherel_weight_85dps": "0.02708338688935262624261038156558447554288722147511881474472972038399057733590617682197",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1,1) (dim = 24; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 1,
+            "classical_weight_exact": "1/3125",
+            "quantum_dim_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "plancherel_weight_85dps": "0.0002579074730064627586563263736252168625180980932309777096607062708727479718487718756738",
+            "fate": "unique_1D_antisymmetric_baryon_singlet (Lambda^5)"
+          }
+        ]
+      },
+      "r_7": {
+        "rank": 7,
+        "active_irreps": 7,
+        "killed_irreps": 0,
+        "classical_total_dim": 16807,
+        "quantum_total_dim_85dps": "25780.81511430864721710664583721912239175547040281169620321530114283017283473698254316",
+        "plancherel_weight_sum_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plancherel_sum_err_arb": "6.77703585099e-121",
+        "plancherel_sum_err_mp": "2.53794183732e-116",
+        "sectors": [
+          {
+            "partition": "(5)",
+            "f_lambda": 1,
+            "classical_dim": 462,
+            "classical_weight_exact": "66/2401",
+            "quantum_dim_85dps": "867.9574251826923557051657130213922703679450066426648961134595907785679079373682390689",
+            "plancherel_weight_85dps": "0.03366679530240942842774765286542976142348411798083195976324296852850845286098624855010",
+            "fate": "totally_symmetric_non_singlet (S^5, dim = 462)"
+          },
+          {
+            "partition": "(4,1)",
+            "f_lambda": 4,
+            "classical_dim": 1008,
+            "classical_weight_exact": "576/2401",
+            "quantum_dim_85dps": "1681.083899999489376031695478361859773208907692973184810413644744079659781707908471448",
+            "plancherel_weight_85dps": "0.2608271138900443200811769943992576679364901825345171088470289431147007873977332286219",
+            "fate": "mixed_symmetry_non_singlet_(4,1) (dim = 1008; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,2)",
+            "f_lambda": 5,
+            "classical_dim": 882,
+            "classical_weight_exact": "90/343",
+            "quantum_dim_85dps": "1369.019667015175051929552599323429373034912993719707751659158685136715965750150398726",
+            "plancherel_weight_85dps": "0.2655113232349572765576208816970064089841936913880160013297618797942027740177169701462",
+            "fate": "mixed_symmetry_non_singlet_(3,2) (dim = 882; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(3,1,1)",
+            "f_lambda": 6,
+            "classical_dim": 756,
+            "classical_weight_exact": "648/2401",
+            "quantum_dim_85dps": "1116.790093082549784412864636437393101948086186346708018846376248353155915520070257677",
+            "plancherel_weight_85dps": "0.2599118968420944560063441659917152072531398819045862110911321424705455445280361690871",
+            "fate": "mixed_symmetry_non_singlet_(3,1,1) (dim = 756; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,2,1)",
+            "f_lambda": 5,
+            "classical_dim": 490,
+            "classical_weight_exact": "50/343",
+            "quantum_dim_85dps": "689.6197855249337754915038750576340817819770357761439881700216340711003672666041690048",
+            "plancherel_weight_85dps": "0.1337466993318971726485470821213416278602780462448944052331983203917482646150864362553",
+            "fate": "mixed_symmetry_non_singlet_(2,2,1) (dim = 490; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(2,1,1,1)",
+            "f_lambda": 4,
+            "classical_dim": 224,
+            "classical_weight_exact": "128/2401",
+            "quantum_dim_85dps": "292.5901441216236114667317155386820081706055753894392018381574707937949005652192197316",
+            "plancherel_weight_85dps": "0.04539656994153497271336449199091392624111176398824589264380547559733509652442749686626",
+            "fate": "mixed_symmetry_non_singlet_(2,1,1,1) (dim = 224; dynamical_confinement_open)"
+          },
+          {
+            "partition": "(1,1,1,1,1)",
+            "f_lambda": 1,
+            "classical_dim": 21,
+            "classical_weight_exact": "3/2401",
+            "quantum_dim_85dps": "24.22369144566006782530115806588711009650505715902844587047360639976903950290915465578",
+            "plancherel_weight_85dps": "0.0009396014570623735651987309343354003013023159589084210918302701029590800560134504731285",
+            "fate": "antisymmetric_non_singlet (Lambda^5, dim = 21)"
+          }
+        ]
+      }
+    }
+  },
+  "honestConfinementBoundary": {
+    "algebraicallyProved": [
+      "Dipper-James generic semisimplicity of H_n(q) for all real q > 1 and all n >= 1",
+      "Complete Burnside partition exhaustion for n = 2, 3, 4, 5 (2 + 3 + 5 + 7 = 17 irreps; 0, 1, 3, 5 mixed sectors)",
+      "Exact cleared q-Schur / Ocneanu-Markov Plancherel completeness for ALL r : N at n = 2, 3, 4, 5 (zero unaccounted states)",
+      "Exact exterior cutoff Lambda^k(V_r) = 0 iff k > r and unique 1D antisymmetric baryon singlet dim_q Lambda^r(V_r) = 1",
+      "Exact r = 3 adjoint octet identity dim_q S_{(2,1)}(3) = [3]_q^2 - 1"
+    ],
+    "honestlyOpenNonPerturbativePremise": "Algebraic Hecke representation theory proves every mixed-symmetry channel (e.g. (2,1) color octet, (3,1)/(2,2)/(2,1,1) 4-strand channels, and 5-strand channels) has strictly positive quantum dimension for r >= 3 and real q > 1. Selecting physical color-singlet hadrons and confining non-singlet channels remains a non-perturbative Yang-Mills / Wilson-loop dynamical premise (fake_retirements = 0)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

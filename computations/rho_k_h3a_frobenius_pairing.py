@@ -402,7 +402,7 @@ def main() -> int:
             name="frobenius_pairing_closure_at_50dps",
             computed=abs(residual),
             expected=0.0,
-            tolerance=1e-40,
+            tolerance="1e-40",
         )
         # Min-norm assertions encoded per Gemini + Copilot PR #611 review:
         # `add_assertion` checks abs(computed - expected) ≤ tolerance, so
@@ -415,14 +415,14 @@ def main() -> int:
             name="min_norm_vs_occam_singleton",
             computed=norm_G_sq,
             expected=min(norm_G_sq, norm_A_sq),
-            tolerance=1e-12,
+            tolerance="1e-12",
             source="‖δ^G‖² should be ≤ ‖δ^A‖² (min-norm property)",
         )
         .add_assertion(
             name="min_norm_vs_wenzl_bridge_constant",
             computed=norm_G_sq,
             expected=min(norm_G_sq, norm_F_sq),
-            tolerance=1e-12,
+            tolerance="1e-12",
             source="‖δ^G‖² should be ≤ ‖δ^F‖² (min-norm property)",
         )
     )

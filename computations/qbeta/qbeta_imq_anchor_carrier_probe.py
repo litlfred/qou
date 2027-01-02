@@ -39,6 +39,12 @@ MEASURES the gap between the reframe and #4293's proved dS/dphi and returns an
 honest verdict.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -145,9 +151,9 @@ print(f"[4] PER-ANCHOR Im(q) required:  eps_p={f(eps_p)} ({f(eps_p_rel,3)} of qr
 print(f"    opposite-sign (fig8 parity) = {sign_opposite}   |eps_p/eps_m| = {f(mag_ratio,4)}")
 print("-" * 74)
 print(f"VERDICT: {verdict}")
-print("  single global Im(q0) is ~{:.2e}x too small (order-mismatch wall);".format(float(order_mismatch)))
+print("  single global Im(q0) is ~{:.2e}x too small (order-mismatch wall);".format(_df(order_mismatch)))
 print("  reaching the swing needs a DIFFERENT Im(q) per anchor (opposite sign,")
-print("  ~{:.1f}x magnitude), a FREE O(1e-2) knob with no derived scale -> FIT.".format(float(mag_ratio)))
+print("  ~{:.1f}x magnitude), a FREE O(1e-2) knob with no derived scale -> FIT.".format(_df(mag_ratio)))
 print("=" * 74)
 
 # ---- witness -----------------------------------------------------------------

@@ -12,6 +12,13 @@ the trefoil (n = 3) has V = t + t^3 - t^4. Components: 2 if n is even, else 1; l
     python3 computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py               # witness
     python3 computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py --page D.json n  # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -72,7 +79,7 @@ def main():
                "construction": "closure of sigma_0^n in B_2, drawn as the torus link T(2, n) round S_p; base schematic",
                "illustrative": "n = 2 is the electron word (owner ruling 2026-12-13); other n are illustrative",
                "records": recs}
-    (HERE / "knot-exceptional-divisor.witness.json").write_text(json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "knot-exceptional-divisor.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; Hopf link and trefoil values verified")
 
 

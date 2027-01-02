@@ -76,8 +76,7 @@ theorem good_of_approx (hcl : ∀ A ∈ 𝒞, IsClosed A) (hint : ∀ A ∈ 𝒞
     obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 hy
     obtain ⟨hxA, -, hxf, hinj⟩ := hf x hx
     have h0 : restrictHS k (subset_biUnion_of_mem (u := f) hx) (n + 1) β = 0 := hinj (by
-      rw [restrict_restrict, map_zero, ← hα x hxA, restrict_restrict]
-      rfl)
+      rw [restrict_restrict, map_zero, ← hα x hxA, restrict_restrict])
     have := restrict_restrict (singleton_subset_iff.2 hyx) (subset_biUnion_of_mem (u := f) hx)
       (n + 1) β
     rw [h0, map_zero] at this

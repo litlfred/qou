@@ -33,6 +33,8 @@ namespace MathlibExt.ThreeSymmetric
 
 open Module So3
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section ring
 
 variable {R L L' M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L']

@@ -54,10 +54,10 @@ theorem Scatter.jn (ha : Scatter I P ν a) (hb : Scatter I P ν b) (h : ∀ p z,
     rcases le_or_gt t (1 / 2) with h3 | h3
     · simp_rw [jn_left _ _ h3]
       exact (h1 p _ ⟨by linarith [ht.1], by linarith⟩ A hA).trans
-        (mul_le_mul_right' (le_max_left _ _) _)
+        (mul_le_mul_left (le_max_left _ _) _)
     · simp_rw [KhesinClosed.jn, if_neg (not_le.2 h3)]
       exact (h2 p _ ⟨by linarith, by linarith [ht.2]⟩ A hA).trans
-        (mul_le_mul_right' (le_max_right _ _) _)
+        (mul_le_mul_left (le_max_right _ _) _)
   speed := fun ℓ hℓ => by
     obtain ⟨C, hC, h1⟩ := ha.speed ℓ hℓ
     obtain ⟨D, hD, h2⟩ := hb.speed ℓ hℓ

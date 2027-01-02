@@ -96,10 +96,10 @@ end Compare
 /-! ## Degrees -/
 
 /-- No power above `T ^ k` occurs in `p`. -/
-def DegLE (k : ℤ) (p : ℤ[T;T⁻¹]) : Prop := ∀ n, k < n → p n = 0
+def DegLE (k : ℤ) (p : ℤ[T;T⁻¹]) : Prop := ∀ n, k < n → p.coeff n = 0
 
-theorem T_mul_apply (j : ℤ) (p : ℤ[T;T⁻¹]) (n : ℤ) : (T j * p : ℤ[T;T⁻¹]) n = p (n - j) := by
-  have := AddMonoidAlgebra.single_mul_apply p (1 : ℤ) j n
+theorem T_mul_apply (j : ℤ) (p : ℤ[T;T⁻¹]) (n : ℤ) : (T j * p : ℤ[T;T⁻¹]).coeff n = p.coeff (n - j) := by
+  have := AddMonoidAlgebra.coeff_single_mul_apply p (1 : ℤ) j n
   rw [one_mul, neg_add_eq_sub] at this
   exact this
 
@@ -226,47 +226,50 @@ theorem degLE_jones (m : ℕ) (L : List (Fin m × Bool)) :
   rw [mul_assoc]
   intro n hn
   have h3 := h2 n (by rw [wordWrithe_eq]; push_cast; omega)
-  have h4 : ∀ (a : ℤ) (p : ℤ[T;T⁻¹]) , (LaurentPolynomial.C a * p) n = a * p n := fun a p =>
-    AddMonoidAlgebra.single_zero_mul_apply p a n
+  have h4 : ∀ (a : ℤ) (p : ℤ[T;T⁻¹]) , (LaurentPolynomial.C a * p).coeff n = a * p.coeff n := fun a p =>
+    AddMonoidAlgebra.coeff_single_zero_mul p a n
   rw [h4, h3, mul_zero]
 
 /-- The top degree of a product with the loop value. -/
 theorem DegLE.of_loop_mul {k : ℤ} {p : ℤ[T;T⁻¹]} (h : DegLE k (tlLoop ℤ[T;T⁻¹] sqrtT * p)) : DegLE (k - 2) p := by
   intro n hn
   by_contra hne
-  obtain ⟨N, hN, hmax⟩ := p.support.exists_max_image id ⟨n, Finsupp.mem_support_iff.2 hne⟩
+  obtain ⟨N, hN, hmax⟩ := p.coeff.support.exists_max_image id ⟨n, Finsupp.mem_support_iff.2 hne⟩
   have hNn : n ≤ N := hmax n (Finsupp.mem_support_iff.2 hne)
   have h1 := h (N + 2) (by omega)
-  have h2 : p (N + 4) = 0 := by
+  have h2 : p.coeff (N + 4) = 0 := by
     by_contra h'
     have := hmax (N + 4) (Finsupp.mem_support_iff.2 h')
     simp at this
   have e : tlLoop ℤ[T;T⁻¹] sqrtT * p = -(T 2 * p + T (-2) * p) := by
     rw [tlLoop, sqrtT_val, sqrtT_inv, T_pow, T_pow]; norm_num; ring
   rw [e] at h1
-  erw [Finsupp.neg_apply, Finsupp.add_apply, T_mul_apply, T_mul_apply] at h1
+  rw [AddMonoidAlgebra.coeff_neg, AddMonoidAlgebra.coeff_add, Finsupp.neg_apply, Finsupp.add_apply,
+    T_mul_apply, T_mul_apply] at h1
   rw [show N + 2 - 2 = N by ring, show N + 2 - -2 = N + 4 by ring, h2, add_zero, neg_eq_zero] at h1
   exact Finsupp.mem_support_iff.1 hN h1
 
 /-- `√t ↦ A⁻²`. -/
 noncomputable def toA : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹] := eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (sqrtT⁻¹ ^ 2)
 
-theorem toA_apply (p : ℤ[T;T⁻¹]) (j : ℤ) : toA p (-2 * j) = p j := by
+theorem toA_apply (p : ℤ[T;T⁻¹]) (j : ℤ) : (toA p).coeff (-2 * j) = p.coeff j := by
   induction p using LaurentPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; erw [Finsupp.add_apply, Finsupp.add_apply, hp, hq]
+  | add p q hp hq =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      Finsupp.add_apply, hp, hq]
   | C_mul_T k a =>
     have hT : (((sqrtT⁻¹ ^ 2) ^ k : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T (-2 * k) := by
       rw [← sqrtT_zpow, zpow_mul]; congr 2
     have e : toA (LaurentPolynomial.C a * T k) = LaurentPolynomial.C a * T (-2 * k) := by
       rw [toA, map_mul (eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (sqrtT⁻¹ ^ 2)), eval₂_C, eval₂_T, hT]
-    rw [e, ← single_eq_C_mul_T, ← single_eq_C_mul_T]
-    erw [Finsupp.single_apply, Finsupp.single_apply]
+    rw [e, ← single_eq_C_mul_T, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
+      AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
     simp
 
 /-- **Lower degree bound**: only `√t ^ j` with `b₊ − 3 b₋ − m ≤ j` occur in the Jones polynomial of the closure of a word
 on `m + 1` strands. -/
 theorem jones_lowDegree {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT V) (m : ℕ) (L : List (Fin m × Bool)) {j : ℤ}
-    (hj : j < posCount L - 3 * negCount L - m) : V (close ⟨m, ofWord L⟩) j = 0 := by
+    (hj : j < posCount L - 3 * negCount L - m) : (V (close ⟨m, ofWord L⟩)).coeff j = 0 := by
   have h1 := h.map toA
   have hs : Units.map toA.toMonoidHom sqrtT = sqrtT⁻¹ ^ 2 := by
     ext1
@@ -281,19 +284,21 @@ theorem jones_lowDegree {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT 
 /-- `√t ↦ 1/√t`. -/
 noncomputable def invT : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹] := eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) sqrtT⁻¹
 
-theorem invT_apply (p : ℤ[T;T⁻¹]) (j : ℤ) : invT p (-j) = p j := by
+theorem invT_apply (p : ℤ[T;T⁻¹]) (j : ℤ) : (invT p).coeff (-j) = p.coeff j := by
   induction p using LaurentPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; erw [Finsupp.add_apply, Finsupp.add_apply, hp, hq]
+  | add p q hp hq =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      Finsupp.add_apply, hp, hq]
   | C_mul_T k a =>
     have e : invT (LaurentPolynomial.C a * T k) = LaurentPolynomial.C a * T (-k) := by
       rw [invT, map_mul (eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) sqrtT⁻¹), eval₂_C, eval₂_T, inv_zpow', sqrtT_zpow]
-    rw [e, ← single_eq_C_mul_T, ← single_eq_C_mul_T]
-    erw [Finsupp.single_apply, Finsupp.single_apply]
+    rw [e, ← single_eq_C_mul_T, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
+      AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
     simp
 
 /-- The mirror image has the coefficients in the reverse order: `V(1/t)`. -/
 theorem jones_mirror_apply {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT V) (c : BraidClosure) (j : ℤ) :
-    V (mirror c) (-j) = V c j := by
+    (V (mirror c)).coeff (-j) = (V c).coeff j := by
   have hs : Units.map invT.toMonoidHom sqrtT = sqrtT⁻¹ := by
     ext1
     change eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) sqrtT⁻¹ (T 1) = _
@@ -332,7 +337,7 @@ theorem negCount_flipWord {m : ℕ} (L : List (Fin m × Bool)) : negCount (flipW
 
 /-- **Upper degree bound**: only `√t ^ j` with `j ≤ 3 b₊ − b₋ + m` occur. -/
 theorem jones_highDegree {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT V) (m : ℕ) (L : List (Fin m × Bool)) {j : ℤ}
-    (hj : 3 * posCount L - negCount L + m < j) : V (close ⟨m, ofWord L⟩) j = 0 := by
+    (hj : 3 * posCount L - negCount L + m < j) : (V (close ⟨m, ofWord L⟩)).coeff j = 0 := by
   rw [← jones_mirror_apply h, mirror_close, mirrorHom_ofWord]
   exact jones_lowDegree h m _ (by rw [posCount_flipWord, negCount_flipWord]; omega)
 

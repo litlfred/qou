@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-glued-octahedra-have-the-link-group",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:glued-octahedra-have-the-link-group",
+  "kind": "theorem",
+  "title": "The glued octahedra of a diagram have the link group as fundamental group",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-regions-are-octahedron-edges"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-glued-octahedra-have-the-link-group"
+  ],
+  "cites": [
+    "references/kim-kim-yoon2018",
+    "references/mcphail-snyder2022",
+    "references/mcphail-snyder2025"
+  ],
+  "tags": [
+    "link-diagram",
+    "gluing-equations",
+    "link-group",
+    "fundamental-group"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.Gluing.link_group",
+  "text": "glued-octahedra-have-the-link-group.md",
+  "provenance": "authored"
+}

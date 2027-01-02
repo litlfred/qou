@@ -1,27 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import MathlibExt.StarGramSchmidtTriangular
+import MathlibContrib.Analysis.GramSchmidtRCLike.InnerEqDot
 
 /-!
-# The Gram–Schmidt recursion over the real and the complex numbers, step 1 of 2: `inner_eq_dot`
+# `QOU.Transcendental.MathlibExt.GramSchmidtRCLike.InnerEqDot` (import shim)
 
-The overview is in `QOU.Transcendental.MathlibExt.GramSchmidtRCLike`.
-
-Archimedean step: T3 `GramCoordinates.inner_eq_dot`
+This module moved to `MathlibContrib.Analysis.GramSchmidtRCLike.InnerEqDot` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.GramSchmidtRCLike.InnerEqDot` lines keep working.
 -/
-
-namespace MathlibExt.GramCoordinates
-
-open StarDot
-open scoped InnerProductSpace
-
-variable {𝕜 : Type*} [RCLike 𝕜] {N : ℕ}
-
-/-- The product `dot` is the inner product. -/
-theorem inner_eq_dot (x y : EuclideanSpace 𝕜 (Fin N)) :
-    ⟪x, y⟫_𝕜 = dot (fun i => x i) (fun i => y i) := by
-  rw [PiLp.inner_apply, dot]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [RCLike.inner_apply, mul_comm]
-  rfl
-
-end MathlibExt.GramCoordinates

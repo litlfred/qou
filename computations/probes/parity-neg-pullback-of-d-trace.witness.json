@@ -66,5 +66,13 @@
   },
   "exact": true,
   "q0Anchor": "independent",
-  "q0AnchorReason": "exact symbolic computation over Q(q) in sympy; q stays a symbol and no q0 pin is ever read"
+  "q0AnchorReason": "exact symbolic computation over Q(q) in sympy; q stays a symbol and no q0 pin is ever read",
+  "scriptFile": "parity_neg_pullback_of_d_trace_probe.py",
+  "scriptHash": "555765bbbfe4",
+  "scriptCommitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T12:40:37.315676+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

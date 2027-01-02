@@ -99,7 +99,7 @@ theorem IsInvariant.map_zero {h : OqSU2 R q → R} (hh : IsInvariant q h) : h 0 
 theorem K_fieldMinus (y : OqSU2 R q) :
     K q (fieldMinus q y) = ((q : R) * q) • fieldMinus q (K q y) := by
   have := QOU.FluidDynamics.HaarFieldInvarianceFull.torus_fieldMinus q q⁻¹ q⁻¹⁻¹ y
-  simpa using this
+  simpa [K] using this
 
 /-- **`X₊X₋` moved across an invariant functional**: `h(x · X₊X₋ y) = q² h(X₋X₊ x · K² y)`. -/
 theorem IsInvariant.transpose {h : OqSU2 R q → R} (hh : IsInvariant q h) (x y : OqSU2 R q) :

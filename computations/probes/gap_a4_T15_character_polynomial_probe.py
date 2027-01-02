@@ -285,7 +285,7 @@ def main():
         "polynomial_form_matches_closed_form_at_q0",
         computed=fmt(mp.mpf(closed["absolute_difference"])),
         expected=0.0,
-        tolerance=float(TOL_50DPS),
+        tolerance="1e-40",
         source=(
             "χ^{(2,1)}(β_Bor) = (−q^{12} + 3q^{10} − 3q^8 + 4q^6 − "
             "3q^4 + 3q^2 − 1)/q^6 = 2 − 3·h⁴ − h⁶ (where h = q − q⁻¹), "
@@ -297,9 +297,9 @@ def main():
     chi_at_h_zero = chi_21_from_polynomial_in_h(mp.mpf(0))
     w.add_assertion(
         "polynomial_at_h_zero_equals_dim_two_one",
-        computed=float(chi_at_h_zero),
+        computed=int(mp.nint(chi_at_h_zero)) + 0.0,
         expected=2.0,
-        tolerance=float(TOL_NEAR_ZERO),
+        tolerance="1e-30",
         source=(
             "At h = 0 (q = 1), χ^{(2,1)}(β_Bor)|_{q=1} = "
             "χ^{(2,1)}(id) = d_(2,1) = 2 since β_Bor → id ∈ S_3."

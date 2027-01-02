@@ -34,7 +34,7 @@ theorem act_smul_base (T : HeckeQ) (g : AffineQ) (y : CosetSpace) :
     act T (Finsupp.single (g • base) 1) y = row T (g⁻¹ • y) := by
   rw [← translate_single, act_translate]
   conv_lhs => rw [← smul_inv_smul g y]
-  exact Finsupp.mapDomain_apply (MulAction.injective g) _ _
+  exact Finsupp.mapDomain_apply_of_injective (MulAction.injective g) _ _
 
 theorem wt_ratio (g : AffineQ) (y : CosetSpace) : (wt y : ℝ) / wt (g • base) = wt (g⁻¹ • y) := by
   have h1 : wt base = 1 := inv_one

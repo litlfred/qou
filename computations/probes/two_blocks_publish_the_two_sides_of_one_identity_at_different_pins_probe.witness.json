@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:08:36.070497+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T14:52:26.563837+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "h^2/(q*delta_9*delta_10) == 1/(q [9]_q [10]_q) identically — the two h cancel the h^2, so this holds at every pin",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe",
   "scriptFile": "two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py",
   "scriptHash": "d6036aee2288",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -59,7 +59,7 @@ theorem IsCentres.eq_permutations {n : ℕ} {F : Set (Fin 5 → K)} (hF : IsCent
   obtain ⟨a, τ, ha, hx'⟩ := hs x hx
   refine hF.proportional _ (hF.perm x hx (τ * τ'⁻¹)) y a b ha hb fun k => ?_
   obtain ⟨j, rfl⟩ := τ'.surjective k
-  rw [Perm.mul_apply, Perm.inv_apply_self, hx', hy]
+  rw [Perm.mul_apply, show τ'⁻¹ (τ' j) = j from τ'.symm_apply_apply j, hx', hy]
   ring
 
 theorem isCentres_permutations {n : ℕ} {p : Fin 5 → K} (hp : p ≠ 0) (hB : OnBring p)
@@ -68,7 +68,7 @@ theorem isCentres_permutations {n : ℕ} {p : Fin 5 → K} (hp : p ≠ 0) (hB : 
       ∃ c, ∀ k, y k = c * p k) : IsCentres n (permutations p) := by
   have e : ∀ (x : Fin 5 → K) (a : K) (τ : Perm (Fin 5)), (∀ k, x (τ k) = a * p k) →
       x = fun k => a * p (τ⁻¹ k) := fun x a τ h => by
-    funext k; rw [← h, Perm.apply_inv_self]
+    funext k; rw [← h, show τ (τ⁻¹ k) = k from τ.apply_symm_apply k]
   refine ⟨⟨p, 1, 1, one_ne_zero, by simp⟩, ?_, ?_, ?_, hr⟩
   · rintro x ⟨a, τ, ha, hx⟩
     refine ⟨fun h0 => hp (funext fun k => ?_), ?_⟩
@@ -84,7 +84,7 @@ theorem isCentres_permutations {n : ℕ} {p : Fin 5 → K} (hp : p ≠ 0) (hB : 
   · rintro x ⟨a, τ, ha, hx⟩ σ
     exact ⟨a, σ⁻¹ * τ, ha, fun k => by
       change x (σ (σ⁻¹ (τ k))) = _
-      rw [Perm.apply_inv_self, hx]⟩
+      rw [show σ (σ⁻¹ (τ k)) = τ k from σ.apply_symm_apply _, hx]⟩
 
 /-- A point fixed by an automorphism of order 4 is a permutation of `[1 : i : -1 : -i : 0]`, for
 a chosen `i`. -/

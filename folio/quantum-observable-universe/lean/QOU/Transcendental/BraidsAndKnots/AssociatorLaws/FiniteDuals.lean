@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.AssociatorLaws.Duals
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteCategory
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Drinfeld's category at finite order is rigid
 
@@ -30,7 +33,7 @@ variable (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 /-- The deformation of a rigid category by an associator on finite-dimensional algebras is rigid. -/
 noncomputable def finiteRigid (Ψ : Associator finiteClass.{v}) (I : InfBraiding C) (N : NilIdeal C)
-    (ht : ∀ X Y : C, I.t X Y ∈ N.J (X ⊗ Y) (X ⊗ Y)) :
+    (ht : ∀ X Y : C, (I.t X Y).asHom ∈ N.J (X ⊗ Y) (X ⊗ Y)) :
     RigidCategory (Deformed (finiteFamily C Ψ I N ht)) :=
   rigid _ (N := N) (by
     intro X A B hA hB

@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/formal-q-exponential-ladder-mode-obstructions",
+    "path": "folio/meqou-foundations/braids-and-knots/formal-q-exponential-ladder-mode-obstructions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5541bcd78a48",
+          "ts": "d80ce80df86b",
+          "lean": "2201d0f1f3b7",
+          "lean_statement": "2f6ffc9c08ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dfe598f666e604ff0b92c10d9053ab50787bbf9e",
+        "evidence": "QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints",
+        "notes": "Items 1-4 are the conjuncts (3 is the last clause of the second); the proof steps are depth_one_excluded, two_modes, two_odd_modes_excluded, qbessel_excluded."
+      },
+      {
+        "field_hash": {
+          "md": "b7b387ca4c66",
+          "ts": "d80ce80df86b",
+          "lean": "2201d0f1f3b7",
+          "lean_statement": "2f6ffc9c08ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd00b8787c61ca8eb6f026fa54159cccf5e939fb",
+        "evidence": "Items 1-4 and hypotheses unchanged since the last verdict; only the application paragraph changed, writing the prefactor of mu_lambda with a square root v of q",
+        "notes": "Same Lean declarations as in the last verdict"
+      },
+      {
+        "field_hash": {
+          "md": "b7b387ca4c66",
+          "ts": "08858e79557e",
+          "lean": "2201d0f1f3b7",
+          "lean_statement": "2f6ffc9c08ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "3084efb6b613",
+          "ts": "c8fb03861c18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints. Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "7170283ef7c7",
+          "ts": "ac903fb62a2a",
+          "lean": "2201d0f1f3b7",
+          "lean_statement": "2f6ffc9c08ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22385): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}

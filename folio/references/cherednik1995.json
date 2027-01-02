@@ -18,6 +18,8 @@
     ]
   },
   "volume": "141",
-  "URL": "https://arxiv.org/abs/q-alg/9412016",
-  "note": "arXiv:q-alg/9412016. DAHA proof of Macdonald's conjectures; Macdonald polynomials as eigenfunctions of DAHA difference operators. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
+  "note": "DAHA proof of Macdonald's conjectures; Macdonald polynomials as eigenfunctions of DAHA difference operators. DOI 10.2307/2118632 (Ann. of Math. 141(1), from p. 191), verified 2026-12-29 against the DOI record. arXiv:q-alg/9412016, recorded here before, is Cherednik's 'Macdonald's evaluation conjectures and difference Fourier transform', a different paper. HUMAN-REVIEW: unreviewed.",
+  "issue": "1",
+  "DOI": "10.2307/2118632",
+  "page": "191-216"
 }

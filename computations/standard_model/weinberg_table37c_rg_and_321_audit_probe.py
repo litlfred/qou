@@ -23,6 +23,9 @@ Audit report:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -54,7 +57,7 @@ OUT_DPS = 85
 
 # Isolated comparison-boundary reference strings (PDG 2024 Table 3.7c; never used upstream)
 COMPARISON_BOUNDARY: dict[str, str] = {
-    "pdg2024_sin2_theta_w_msbar_mz": "0.23122",
+    "pdg2024_sin2_theta_w_msbar_mz": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_sin2_theta_w_msbar_mz_unc": "0.00004",
     "pdg2024_alpha_s_mz": "0.1180",
     "legacy_close321_sin2_ref": "0.23129",
@@ -934,7 +937,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, An
                     "residual_vs_pdg2024_85dps": fmt(sin2_arm_a_desert - pdg_sin2, OUT_DPS),
                     "rel_err_pct_85dps": fmt(((sin2_arm_a_desert - pdg_sin2) / pdg_sin2) * mp.mpf(100), OUT_DPS),
                     "pull_sigma_85dps": fmt((sin2_arm_a_desert - pdg_sin2) / pdg_sin2_unc, OUT_DPS),
-                    "epistemic_status": "Scope-(a) single-desert 1HDM exclusion (~0.2076 vs 0.23122 at matched alpha_EM, alpha_s)",
+                    "epistemic_status": "Scope-(a) single-desert 1HDM exclusion (~0.2076 vs 0.23129 at matched alpha_EM, alpha_s)",
                 },
                 "arm_B_2HDM_single_desert": {
                     "triangle_law": "17 * invA2 = 3 * invA_EM + 9 * invA3",
@@ -943,7 +946,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, An
                     "residual_vs_pdg2024_85dps": fmt(sin2_arm_b_2hdm_desert - pdg_sin2, OUT_DPS),
                     "rel_err_pct_85dps": fmt(((sin2_arm_b_2hdm_desert - pdg_sin2) / pdg_sin2) * mp.mpf(100), OUT_DPS),
                     "pull_sigma_85dps": fmt((sin2_arm_b_2hdm_desert - pdg_sin2) / pdg_sin2_unc, OUT_DPS),
-                    "epistemic_status": "Scope-(a) single-desert 2HDM shift (+0.00397 upward vs 1HDM, still below 0.23122 without intermediate chiral threshold)",
+                    "epistemic_status": "Scope-(a) single-desert 2HDM shift (+0.00397 upward vs 1HDM, still below 0.23129 without intermediate chiral threshold)",
                 },
                 "arm_C_three_stage_H2_k2_LR_k14_cascade": {
                     "thresholds": "k_H = 2 (1HDM -> 2HDM), k_R = 14 (2HDM -> LR chiral parity N_Phi=1, N_Delta=1)",

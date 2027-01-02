@@ -42,6 +42,7 @@ theorem le_qInt (hu : 0 ≤ u) (hv : 0 ≤ v) {k : ℕ} (hk : 0 < k) : u ^ (k - 
   have h := single_le_sum (f := fun i => u ^ i * v ^ (k - 1 - i)) (s := range k)
     (fun i _ => mul_nonneg (pow_nonneg hu _) (pow_nonneg hv _))
     (mem_range.2 (Nat.sub_lt hk one_pos))
+  unfold qInt
   simpa using h
 
 theorem qInt_le (hu : 1 ≤ u) (hv : 0 ≤ v) (hv1 : v ≤ 1) (k : ℕ) : qInt u v k ≤ k * u ^ (k - 1) := by
@@ -62,14 +63,14 @@ theorem hookLength_le {μ : YoungDiagram} (c : ℕ × ℕ) : hookLength μ c ≤
 theorem pow_energy_le (hu : 0 ≤ u) (hv : 0 ≤ v) (μ : YoungDiagram) :
     u ^ energy μ ≤ hookProd u v μ := by
   rw [energy, ← QPlancherelSymmetry.prod_pow_hook, hookProd]
-  exact prod_le_prod (fun _ _ => pow_nonneg hu _) fun c hc =>
+  exact prod_le_prod₀ (fun _ _ => pow_nonneg hu _) fun c hc =>
     le_qInt hu hv (QPlancherelProcess.hookLength_pos hc)
 
 theorem hookProd_le (hu : 1 ≤ u) (hv : 0 ≤ v) (hv1 : v ≤ 1) (μ : YoungDiagram) :
     hookProd u v μ ≤ (μ.cells.card : R) ^ μ.cells.card * u ^ energy μ := by
   rw [energy, ← QPlancherelSymmetry.prod_pow_hook, hookProd, ← prod_const, ← prod_mul_distrib]
   have hu0 := zero_le_one.trans hu
-  refine prod_le_prod (fun c _ => sum_nonneg fun i _ =>
+  refine prod_le_prod₀ (fun c _ => sum_nonneg fun i _ =>
     mul_nonneg (pow_nonneg hu0 _) (pow_nonneg hv _)) fun c _ => (qInt_le hu hv hv1 _).trans ?_
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hookLength_le c)) (pow_nonneg hu0 _)
 

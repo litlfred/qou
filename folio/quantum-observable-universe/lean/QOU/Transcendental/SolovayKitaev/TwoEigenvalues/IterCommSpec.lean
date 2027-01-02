@@ -13,6 +13,7 @@ Archimedean step: T3 `iterComm_spec`
 namespace QOU.InformationTheory
 
 open Filter Topology
+open scoped commutatorElement
 
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡]
 
@@ -37,7 +38,7 @@ theorem iterComm_spec (hdc : ‖d - c‖ < 1) {x : unitary 𝓡} {μ : ℂ} (hx 
         ‖(iterComm u x j : 𝓡) - μ • 1‖ ≤ ‖d - c‖ ^ j := by
     intro j
     induction j with
-    | zero => exact ⟨h, μ, hx, by simpa using hx.le⟩
+    | zero => exact ⟨h, μ, hx, by rw [pow_zero]; exact hx.le⟩
     | succ j ih =>
       obtain ⟨h1, μ, h2, h3⟩ := ih
       have h4 := norm_commutator_sub_one_le hP hs hu (iterComm u x j) μ

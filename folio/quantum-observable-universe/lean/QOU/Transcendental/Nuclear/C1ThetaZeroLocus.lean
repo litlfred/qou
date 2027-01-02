@@ -1,6 +1,10 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Meromorphic.Order
 import QOU.Transcendental.Nuclear.C1ConnectionPoles
 import QOU.Transcendental.Nuclear.C1ConnectionPoles.ArgumentPrincipleAnnulusFinset
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The converse q-theta zero locus

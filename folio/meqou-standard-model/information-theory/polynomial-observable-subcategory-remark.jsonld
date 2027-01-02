@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-polynomial-observable-subcategory-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:polynomial-observable-subcategory-remark",
+  "kind": "remark",
+  "title": "The polynomial observable subcategory as a computational analogue",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-polynomial-observable-subcategory",
+    "papers/meqou-standard-model/blocks/def-observable-subcategory"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-polynomial-observable-subcategory",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "polynomial-observable-subcategory-remark.md",
+  "provenance": "authored"
+}

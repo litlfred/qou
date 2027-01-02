@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:45:36.341872+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2027-01-01T20:52:17.766742+00:00",
+  "commitSha": "bac0f884826af67117b31fd64d712fe706860015",
   "assertions": [
     {
       "name": "fast_integer_multiplicity_matches_direct_95dps_cell_sum",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 80,
+  "durationMs": 46,
   "computation": "state-keyed-tl46-fcc-2548-binding",
   "scriptFile": "state_keyed_tl46_fcc_2548_binding_probe.py",
   "scriptHash": "e41605305da9",
-  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "scriptCommitSha": "8d6d9e433f29ccbea6a5a5ccfb0a02179b64d295",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -51,10 +51,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -68,7 +69,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 5061
+    "duration_ms": 4072
   },
   "data": {
     "anti_fit_protocol": {
@@ -102,10 +103,10 @@
     },
     "table_3_2b_baseline_2542": {
       "n_2542": 2542,
-      "binding_2542_median_pct": "16.31544482675949958520392779927986764522087081635271134853291304018696699553207846648",
-      "binding_2542_mean_pct": "15.92240270578326875527502872137739969163066973617791836959742810817945373803422721634",
-      "rest_mass_2542_median_pct": "0.1418262314541667908976342907103222636374175161213088153477442827898781772120558154296",
-      "rest_mass_2542_mean_pct": "0.1365991363135609741976100081836057883805865398621733731816960425585782988333778659712"
+      "binding_2542_median_pct": "16.64912424359391476769449715685026531693230923506267806974141335599248660561874669412",
+      "binding_2542_mean_pct": "16.30464980017962075264143425879285392559736452765521877716226130813253185029294636391",
+      "rest_mass_2542_median_pct": "0.1442922167657092122686943318466591812555661086946380865522184352139039342238757280474",
+      "rest_mass_2542_mean_pct": "0.1398758791960735851757771735383648709528116999579851886155403525410927893873069454111"
     },
     "arms": {
       "arm_A_arm2b_mirror": {

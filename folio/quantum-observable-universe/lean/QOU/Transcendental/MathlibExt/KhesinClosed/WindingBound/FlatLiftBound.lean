@@ -101,7 +101,7 @@ theorem flat_lift_bound {θ : ℝ → ℝ} (hθ : ContinuousOn θ (Icc 0 1))
       · exact ordConnected_Icc.uIcc_subset hs htI (uIoc_subset_uIcc hr)
     have h18 : ∫ r in uIoc s t, g r = ∫ r in uIoc s t, 8 * Real.pi * |f r| :=
       setIntegral_congr_fun measurableSet_uIoc fun r hr => indicator_of_mem (hsub hr) _
-    rw [h18, abs_of_nonneg (integral_nonneg fun r =>
+    rw [h18, abs_of_nonneg (a := ∫ r in uIoc s t, 8 * Real.pi * |f r|) (integral_nonneg fun r =>
       mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le) (abs_nonneg _))]
     have h19 : |∫ r in uIoc s t, f r| ≤ ∫ r in uIoc s t, |f r| := abs_integral_le_integral_abs
     rw [integral_const_mul, integral_const_mul, abs_mul, abs_of_pos Real.two_pi_pos]

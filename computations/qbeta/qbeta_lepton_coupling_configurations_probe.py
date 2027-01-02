@@ -37,6 +37,13 @@ Expectations, written before running:
     (conditional).
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 from pathlib import Path
@@ -157,7 +164,7 @@ def _main() -> int:
             "tau_bare_if_q_deformed_s": mp.nstr(tau_bare * gt_classical / gt_q, 15),
         },
     }
-    WITNESS.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    WITNESS.write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, default=str) + "\n")
     print(json.dumps(out, indent=1, default=str)[:4000])
     return 0
 

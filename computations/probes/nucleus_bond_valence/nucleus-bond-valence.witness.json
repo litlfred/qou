@@ -712,8 +712,11 @@
   }
  ],
  "allPassed": true,
- "engine": "python",
- "computedAt": "2026-12-23T06:52:10.250316+00:00",
- "scriptHash": "72aabcc2ae81",
- "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
+ "scriptHash": "708a7bd0215e",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:49:05.644764+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

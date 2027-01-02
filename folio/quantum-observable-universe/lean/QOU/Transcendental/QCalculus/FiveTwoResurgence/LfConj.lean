@@ -31,7 +31,7 @@ theorem lf_conj {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {G G
   obtain ⟨a, c⟩ := st_conj hAD hA hD hG hG' m p b1
   constructor
   · have d1 : DifferentiableAt ℂ (fun τ => st G m (csq (-τ))) τ :=
-      ((a.comp' an).differentiableAt).comp τ (f := fun τ : ℂ => -τ) differentiableAt_id.neg
+      ((a.fun_comp an).differentiableAt).comp τ (f := fun τ : ℂ => -τ) differentiableAt_id.neg
     have d2 : DifferentiableAt ℂ (fun σ : ℂ => w / σ) τ := (differentiableAt_const _).div differentiableAt_id h0
     exact d1.mul d2.cexp
   · rw [lf, lf, map_mul, ← map_neg, cj, c, ← exp_conj, map_div₀, conj_conj]

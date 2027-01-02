@@ -77,10 +77,10 @@ theorem BringAut.section_move {φ : S5 ≃* (E ≃ₐ[k] E)} (hφ : BringAut k z
       have h3 : ¬ -K (φ π • ν) + 1 ≤ (φ π • ν).1 (z i) := fun h => hi (.inr h)
       have hi1 : z (π⁻¹ i) ≠ 0 := fun h => by
         have := hφ.apply π (π⁻¹ i) j
-        rw [h, zero_div, map_zero, Perm.apply_inv_self] at this
+        rw [h, zero_div, map_zero, show π (π⁻¹ i) = i from π.apply_symm_apply i] at this
         exact div_ne_zero hi0 hpj this.symm
       have h5 := place_smul (φ π) ν (z (π⁻¹ i) / z j)
-      rw [hφ.apply, Perm.apply_inv_self, place_div (φ π • ν) hi0 hpj, place_div ν hi1 hj0] at h5
+      rw [hφ.apply, show π (π⁻¹ i) = i from π.apply_symm_apply i, place_div (φ π • ν) hi0 hpj, place_div ν hi1 hj0] at h5
       have h6 := (hK.near ν (π⁻¹ i)).resolve_left hi1
       omega
     have hf : form z a ≠ 0 := fun h => by
@@ -103,6 +103,7 @@ theorem BringAut.section_move {φ : S5 ≃* (E ≃ₐ[k] E)} (hφ : BringAut k z
     exact (key (exists_hasPoint hφ.bring hv hB).choose).1
   · rw [move_apply, hD, ← (key ((φ π)⁻¹ • ν)).2, smul_inv_smul]
 
+set_option maxHeartbeats 1000000 in
 /-- The only linear relation between the coordinates is `Σ zᵢ = 0`. -/
 theorem IsBring.form_eq_zero (hz : IsBring k z) {u : Fin 5 → k} (hu : form z u = 0) : ∃ d : k, ∀ i, u i = d := by
   obtain ⟨ζ, hζ⟩ := exists_primitiveRoot (k := k) (by norm_num : 5 ≠ 0)

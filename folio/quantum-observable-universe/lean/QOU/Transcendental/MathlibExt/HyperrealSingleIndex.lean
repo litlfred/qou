@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Real.Hyperreal
+import QOU.Transcendental.MathlibExt.HyperrealInfiniteIndex
 
 /-!
 # The value at the single infinite index `ω` does not decide convergence

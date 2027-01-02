@@ -195,11 +195,13 @@ abbrev Hil : Type _ := Completion (Pre H)
 /-- The bounded operator of a bounded element. -/
 noncomputable def rep₀ (a : H) (ha : IsBdd a) : Hil H →L[ℂ] Hil H :=
   (Completion.toComplL.comp ((MathlibExt.GNS.act a : Pre H →ₗ[ℂ] Pre H).mkContinuousOfExistsBound ha)).extend
-    (Completion.toComplL (𝕜 := ℂ) (E := Pre H)) Completion.denseRange_coe
-    (Completion.isUniformInducing_coe _)
+    (Completion.toComplL : Pre H →L[ℂ] Hil H)
 
 theorem rep₀_coe (a : H) (ha : IsBdd a) (u : Pre H) : rep₀ a ha (u : Hil H) = (MathlibExt.GNS.act a u : Pre H) :=
-  ContinuousLinearMap.extend_eq _ _ Completion.denseRange_coe (Completion.isUniformInducing_coe _) u
+  by
+    unfold rep₀
+    exact ContinuousLinearMap.extend_eq _ Completion.denseRange_coe
+      (Completion.isUniformInducing_coe _) u
 
 /-- Two bounded operators agree if they agree on `Pre H` up to the form. -/
 theorem ext_hil {S T : Hil H →L[ℂ] Hil H}

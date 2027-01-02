@@ -164,10 +164,20 @@ def main() -> int:
             "eta_sq_is_u_series_through_ord": firstB is None,
         },
     }
-    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
-        "qbeta-eta-square-fibre-probe", witness,
-        script_path=__file__, engine="sympy", start_time=t0,
-    ))
+    out = _save_silent_witness(
+        WitnessBuilder.wrap_legacy(
+            "qbeta-eta-square-fibre-probe", witness,
+            script_path=__file__, engine="sympy", start_time=t0,
+        ),
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": Q_50_DIGIT_STR,
+            "q0AnchorReason": (
+                "orients dnet sign at canonical proton pin q_parameter.Q_MP "
+                "for ORD-17 eta-square fibre-descent check"
+            ),
+        },
+    )
     print(f"\n  Witness: {out}  ({time.monotonic()-t0:.0f}s total)")
     return 0
 

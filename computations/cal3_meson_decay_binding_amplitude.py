@@ -196,7 +196,7 @@ def main():
     w.add_data("b_squared_identity", "b² = [3]_q / [2]_q²")
     w.add_data("one_minus_b_squared", "1/[2]_q²")
     w.add_data("de_entanglement_energy_MeV", str(mp.nstr(E_bind, 15)))
-    w.add_assertion("b_sq_identity", computed=1 if abs(float(b_sq - q3_q/q2_sq)) < 1e-30 else 0,
+    w.add_assertion("b_sq_identity", computed=1 if abs(b_sq - q3_q/q2_sq) < mp.mpf("1e-30") else 0,
                      expected=1, tolerance=0,
                      source="b² = [3]_q/[2]_q² verified to machine precision")
     _w_out = w.save(extra={

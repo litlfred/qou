@@ -31,7 +31,7 @@ noncomputable def mkP (M : Fin 2 → Fin 2 → ℂ) : Plane :=
 theorem matEntry_mkP (M : Fin 2 → Fin 2 → ℂ) (i j : Fin 2) : matEntry (mkP M) i j = M i j := by
   change M i 0 * (EuclideanSpace.single j (1 : ℂ) : EuclideanSpace ℂ (Fin 2)) 0 +
     M i 1 * (EuclideanSpace.single j (1 : ℂ) : EuclideanSpace ℂ (Fin 2)) 1 = M i j
-  rw [EuclideanSpace.single_apply, EuclideanSpace.single_apply]
+  rw [PiLp.single_apply, PiLp.single_apply]
   fin_cases j <;> simp
 
 end MathlibExt.GeneralLinear

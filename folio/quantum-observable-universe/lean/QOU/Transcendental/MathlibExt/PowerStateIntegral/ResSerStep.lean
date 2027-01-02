@@ -29,7 +29,7 @@ theorem resSer_step {a : ℕ} (ha : a ≠ 0) {q : ℂ} (hq : ‖q‖ < 1) : ∃ 
   have h1 := (sm (q * X)).hasSum
   have h2 := (sm (q ^ 2 * X)).hasSum
   have h3 := (sm (q ^ 3 * X)).hasSum
-  have ht := (sm (q ^ a * X)).hasSum
+  have ht : HasSum _ (resSer a q (q ^ a * X) z) := (sm (q ^ a * X)).hasSum
   have L := ((h0.sub (h1.mul_left (3 * z))).add (h2.mul_left (3 * z ^ 2))).sub (h3.mul_left (z ^ 3))
   have R : HasSum (fun m => X ^ m * resCoef a q z m * (1 - q ^ m * z) ^ 3)
       ((-z) ^ a * q ^ a * X * resSer a q (q ^ a * X) z + (1 - z) ^ 3) := by

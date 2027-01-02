@@ -124,8 +124,8 @@ def main() -> int:
         })
         sign_str = "POS" if int(s) > 0 else "NEG"
         match_str = "MISMATCH" if mismatch else "match"
-        print(f"  {name:<8}{float(q):>12.7f}{float(q**3):>14.7f}"
-              f"{float(u2):>16.7f}{sign_str:>8}{match_str:>14}")
+        print(f"  {name:<8}{mp.nstr(q, 8):>12}{mp.nstr(q**3, 8):>14}"
+              f"{mp.nstr(u2, 8):>16}{sign_str:>8}{match_str:>14}")
 
     print()
     print("=" * 88)

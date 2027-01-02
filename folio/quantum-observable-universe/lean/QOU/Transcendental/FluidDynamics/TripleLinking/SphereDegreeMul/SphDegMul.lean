@@ -43,11 +43,11 @@ theorem sphDeg_mul {f g : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (hg : ContDif
     ((ContinuousLinearMap.apply ℝ ℍ[ℝ] (Pi.single i (1 : ℝ) : E3)).continuous.tendsto _).comp (hh x)
   have hC' := fun n i x => (norm_pDer_le (F n) i x).trans (hC n x)
   have hD' := fun n i x => (norm_pDer_le (G n) i x).trans (hD n x)
-  have dF := fun n x => (c1 (F2 n)).differentiable le_rfl x
-  have dG := fun n x => (c1 (G2 n)).differentiable le_rfl x
+  have dF := fun n x => (c1 (F2 n)).differentiable one_ne_zero x
+  have dG := fun n x => (c1 (G2 n)).differentiable one_ne_zero x
   have key := tendsto_sphDeg (G := fun n x => F n x * G n x) (f := fun x => f x * g x) (C := D + C) (fun n => (c1 (F2 n)).mul (c1 (G2 n)))
     (fun n x => by rw [norm_mul, F1, G1, one_mul]) (fun x => (t Fu x).mul (t Gu x)) (fun i x => by
-      simp only [pDer_mul (hf.differentiable le_rfl x) (hg.differentiable le_rfl x), fun n => pDer_mul (dF n x) (dG n x)]
+      simp only [pDer_mul (hf.differentiable one_ne_zero x) (hg.differentiable one_ne_zero x), fun n => pDer_mul (dF n x) (dG n x)]
       exact ((t Fu x).mul (e Gd i x)).add ((e Fd i x).mul (t Gu x))) fun n i x => by
       rw [pDer_mul (dF n x) (dG n x)]
       refine (norm_add_le _ _).trans (add_le_add ?_ ?_)

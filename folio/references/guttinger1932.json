@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "guttinger1932",
+  "type": "article-journal",
+  "title": "Das Verhalten von Atomen im magnetischen Drehfeld",
+  "author": [
+    {
+      "family": "Güttinger",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "73",
+  "issue": "3-4",
+  "page": "169-184",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01351211",
+  "URL": "https://doi.org/10.1007/BF01351211",
+  "note": "Checked 2026-12-29 against the reference list of the encyclopedia article on the Hellmann-Feynman theorem; full text not read."
+}

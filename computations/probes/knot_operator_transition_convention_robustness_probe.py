@@ -3,7 +3,7 @@
 
 # Why this exists
 
-`folio/quantum-observable-universe/mass-archimedean-realisation/knot-operator-transition.md`
+`folio/meqou-standard-model/mass-archimedean-realisation/knot-operator-transition.md`
 writes its five transition operators with the p-n factor `sigma - h/2`. That is
 `strict_averaged` (delta = 0); the owner ruling of 2026-08-15 (R3) makes the
 colour-tube-weighted `sigma - h(1/2 - delta/4)` canonical. Bean `qou-cblw`
@@ -139,7 +139,7 @@ def main() -> int:
         top_b, marg_b = dominant(ops, D_BLIND)
         top_c, marg_c = dominant(ops, D_CANON)
         same = top_b == top_c
-        margins.append(float(marg_b))
+        margins.append(marg_b)
         results[label] = {
             "dominant_blind": str(top_b),
             "dominant_canonical": str(top_c),
@@ -153,13 +153,13 @@ def main() -> int:
                         source=f"margin {sp.N(marg_b, 6)}x")
 
     lo, hi = min(margins), max(margins)
-    print(f"\nmargin band: {lo:.4g}x .. {hi:.4g}x   vs relative perturbation "
-          f"{float(rel_shift):.3g}", flush=True)
+    print(f"\nmargin band: {sp.N(lo, 4)}x .. {sp.N(hi, 4)}x   vs relative perturbation "
+          f"{sp.N(rel_shift, 3)}", flush=True)
     # The block states "4.7x to 9.6x"; pin that band so an edit to either side
     # of the pair (block prose, or this probe) shows up as a failure.
-    w.add_assertion("margin_min_is_4_7x", str(sp.N(sp.Float(lo), 6)), "4.73",
+    w.add_assertion("margin_min_is_4_7x", str(sp.N(lo, 6)), "4.73",
                     tolerance="0.05")
-    w.add_assertion("margin_max_is_9_6x", str(sp.N(sp.Float(hi), 6)), "9.57",
+    w.add_assertion("margin_max_is_9_6x", str(sp.N(hi, 6)), "9.57",
                     tolerance="0.05")
 
     w.add_data("results", results)

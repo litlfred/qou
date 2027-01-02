@@ -67,7 +67,7 @@ theorem d_eq_zero (hν : ν ≠ 0)
           (inner_self_eq_zero.1 h₄)).eventuallyEq.trans
         (Lp.coeFn_zero E 2 ν))
     obtain ⟨y, hy⟩ := h₅.exists
-    exact (smul_eq_zero.1 hy).resolve_left two_ne_zero
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero hy).resolve_left two_ne_zero
   refine (action A).eq_of_apply_eq _ one_mem_squares (fun x hx => action_transitive x hx) hξ
     (Submodule.zero_mem _) (ContinuousAlternatingMap.ext h₂)
 

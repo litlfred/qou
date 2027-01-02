@@ -42,4 +42,7 @@ for name, V, fv in (("control f=0,V=0", V0, 0), ("vector only", Vh, 0), ("tensor
     ser = sp.series(c.subs(m, 1/t), t, 0, 3).removeO()
     res[name] = {"sigmaL_eigenvalues": [str(e) for e in ev], "c_exact": str(c), "c_series_in_1_over_m": str(sp.simplify(ser))}
     print(name, ev, "\n  c =", c, "\n  series:", sp.simplify(ser))
-json.dump(q0_stamped(res, 'independent', 'exact sympy Dirac/Thomas-half algebra; never reads q0'), open(Path(__file__).parent / "thomas-half.witness.json", "w"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(res, "independent", "exact sympy Dirac/Thomas-half algebra; never reads q0")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+json.dump(_payload, open(Path(__file__).parent / "thomas-half.witness.json", "w"), indent=1)

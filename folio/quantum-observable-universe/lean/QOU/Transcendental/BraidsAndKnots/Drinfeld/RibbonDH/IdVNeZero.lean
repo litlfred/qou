@@ -28,8 +28,8 @@ variable [hc : Fact (Transcendental ℚ c)]
 omit hc in
 theorem id_V_ne_zero : 𝟙 (Vd Ψ c) ≠ 0 := by
   intro h
-  have := congrArg Subtype.val h
-  rw [id_val, zero_val] at this
+  have : (𝟙 Obj.V : Obj.V ⟶ Obj.V).1 = 0 := congrArg Subtype.val h
+  rw [id_val] at this
   exact one_ne_zero this
 end Dimension
 end QOU.KZ.Drinfeld

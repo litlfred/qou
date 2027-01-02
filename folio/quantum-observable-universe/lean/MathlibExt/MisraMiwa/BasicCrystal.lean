@@ -278,9 +278,10 @@ def basicL (he : e ≠ 1) : Submodule A (basic q he) := cycL A (signs he) q (fun
 
 variable (q t) in
 /-- The classes of the vectors of `basic` that are congruent to a restricted partition. -/
-def basicB (he : e ≠ 1) : Set (basic q he ⧸ tL t (basicL q A he)) :=
+def basicB (he : e ≠ 1) : Set (basic q he ⧸ tL (M := basic q he) t (basicL q A he)) :=
   {b | ∃ x : basic q he, ∃ l, Restricted e l ∧
-    (x : Rows →₀ R) - Finsupp.single l 1 ∈ tL t (L Rows A) ∧ (tL t (basicL q A he)).mkQ x = b}
+    (x : Rows →₀ R) - Finsupp.single l 1 ∈ tL t (L Rows A) ∧
+      (tL (M := basic q he) t (basicL q A he)).mkQ x = b}
 
 theorem basicB_eq (he : e ≠ 1) :
     basicB q t he = cycB A t (signs he) q (fun _ => 1) empty := by
@@ -289,7 +290,7 @@ theorem basicB_eq (he : e ≠ 1) :
 
 /-- `basic` is an integrable module. -/
 theorem basic_integrable (he : e ≠ 1) (hu : ∀ _ : ZMod e, Units' (q ^ 1)) :
-    Integrable q (fun _ => 1) (signs he).α (signs he).h
+    Integrable (M := (signs he).cyc q (fun _ => 1) empty) q (fun _ => 1) (signs he).α (signs he).h
       (fun μ => ((signs he).V R μ).comap (basic q he).subtype)
       (fun i => ((signs he).E q (fun _ => 1) i).restrict fun _ =>
         cyc_E ((signs he).integrable q _ hu) (raise_empty he) (fun _ _ => raise_lower_comm he) i)

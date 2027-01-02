@@ -121,7 +121,7 @@ theorem e_order {i j k l : Fin n} (h : e (i, j) < e (k, l)) : i < k ∨ (i = k �
 theorem lex_pair_lt {N : ℕ} {a b t t' : Fin N} (ha : t < a) (hb : t < b) (ht : t < t') :
     (MonomialOrder.lex).toSyn (single a 1 + single b 1) <
       (MonomialOrder.lex).toSyn (single t 1 + single t' 1) := by
-  rw [MonomialOrder.lex_lt_iff, Finsupp.lex_lt_iff]
+  rw [MonomialOrder.lex_lt_iff, Finsupp.Lex.lt_iff]
   refine ⟨t, fun j hj => ?_, ?_⟩
   · simp [(lt_trans hj ha).ne', (lt_trans hj hb).ne', hj.ne',
       (lt_trans hj ht).ne']
@@ -139,7 +139,7 @@ theorem isGRel : GAlgebra.IsGRel (R := R) (gen (n := n) q) (MonomialOrder.lex) :
       refine ⟨1, ?_⟩
       rw [rel_diag q i k j l hik hjl, Units.val_one, one_smul,
         show x q k l * x q i j - (x q k l * x q i j + kap q • (x q i l * x q k j)) =
-          (-kap q) • (x q i l * x q k j) by rw [sub_add_cancel_left]; exact (neg_smul _ _).symm,
+          (-kap q) • (x q i l * x q k j) by rw [sub_add_cancel_left]; exact (neg_smul (kap q) (x q i l * x q k j)).symm,
         ← gen_e, ← gen_e q k j, ← GAlgebra.mono_pair (gen q) (e_lt_of_row l j hik)]
       refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, ?_, rfl⟩)
       exact lex_pair_lt (e_lt_of_col i hjl) (e_lt_of_row j j hik) htt'

@@ -35,7 +35,7 @@ theorem integral_Ioi_one {a s : ℝ} (ha : 0 < a) (hs : s < 0) :
   have himg : Real.exp '' Ici 0 ⊆ Ioi 0 := by
     rintro _ ⟨x, _, rfl⟩
     exact Real.exp_pos x
-  have h := integral_comp_smul_deriv_Ioi (f := Real.exp) (f' := Real.exp) (a := 0)
+  have h := integral_deriv_smul_comp_Ioi (f := Real.exp) (f' := Real.exp) (a := 0)
     (g := fun t => t ^ (-s - 1) * Real.exp (-(a * t))) (by fun_prop) Real.tendsto_exp_atTop
     (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
     (fun t ht => by

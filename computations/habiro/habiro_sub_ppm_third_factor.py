@@ -282,7 +282,7 @@ def main():
                     expected=1, tolerance=0,
                     source="Third factor closes to < 1 ppm (sub-ppm milestone)")
 
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0Value': Q_50_DIGIT_STR})}")
 
 
 if __name__ == "__main__":

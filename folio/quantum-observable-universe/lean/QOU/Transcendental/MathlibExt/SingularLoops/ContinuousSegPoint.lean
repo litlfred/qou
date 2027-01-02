@@ -19,9 +19,9 @@ open SSet
 variable {n : ℕ} {Z : TopCat.{u}} {z : Z}
 
 theorem continuous_segPoint : Continuous segPoint.{u} := by
-  refine continuous_uliftUp.comp (Continuous.subtype_mk (continuous_pi fun i => ?_) _)
+  refine continuous_simplex_iff.mpr fun i => ?_
   fin_cases i
-  · exact Continuous.subtype_mk continuous_subtype_val _
-  · exact Continuous.subtype_mk (continuous_const.sub continuous_subtype_val) _
+  · exact continuous_subtype_val
+  · exact continuous_const.sub continuous_subtype_val
 
 end TopCat

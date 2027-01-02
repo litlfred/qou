@@ -12,7 +12,11 @@ Audit & Pre-registration:
 STRICT DISCIPLINE
 -----------------
 - mpmath at 80 dps (scoped working precision), zero float64, sympy exact symbolic identities over Q(q).
-- Zero fitted parameters (CAL-1 m_e and substrate q_0 only).
+- No continuous parameter is fitted (CAL-1 m_e and substrate q_0 only), but the two integer
+  powers are a FIT: k = 12 (Sweedler) and k = 3 (alpha_v^3 m_e) are the powers kept after
+  comparison with the measured mass windows below. They are not derived.
+- Most assertions check algebra or arithmetic only. They would still pass if the identification
+  of these powers with the neutrino mass were wrong, so passing them is no evidence for it.
 - Cross-anchor q0_comparison at BOTH proton (q_p = q_at(80)) and muon (q_mu = q_muon_at(80)) pins,
   with analytic logarithmic q-sensitivity d(ln m_nu)/d(ln q) cross-checked against finite differences
   and CODATA-2022 m_e uncertainty propagation.
@@ -347,7 +351,11 @@ def _run_main() -> int:
         "analytic q-elasticities and CODATA-2022 / PDG-2024 uncertainty propagation."
     )
     wb.add_parameter("working_dps", WORKING_DPS)
-    wb.add_parameter("zero_fitting", True)
+    wb.add_parameter("zero_fitting", False)
+    wb.add_parameter(
+        "fitted_choices",
+        "integer powers k = 12 (Sweedler) and k = 3 (alpha_v^3 m_e), kept by comparison with measured mass windows",
+    )
     wb.add_parameter("cal1_me_MeV", M_E_MEV_STR)
     wb.add_parameter("cal1_me_unc_MeV", me_entry.uncertainty_str)
 
@@ -387,7 +395,8 @@ def _run_main() -> int:
         tolerance="0",
         source=(
             "(q^2 - 1)^8 m_e = 4.296 eV and alpha_v^2 m_e = 7.420 eV both exceed Planck 0.12 eV "
-            "and KATRIN 0.45 eV, uniquely selecting k=12 (Sweedler) and k=3 (alpha_v^3 m_e)"
+            "and KATRIN 0.45 eV; k=12 (Sweedler) and k=3 (alpha_v^3 m_e) are kept by this "
+            "comparison with data, so they are a fit, not a derivation"
         ),
     )
     wb.add_assertion(

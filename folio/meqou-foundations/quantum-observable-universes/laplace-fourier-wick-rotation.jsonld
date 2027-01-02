@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-laplace-fourier-wick-rotation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:laplace-fourier-wick-rotation",
+  "kind": "remark",
+  "title": "Laplace and Fourier as Wick-rotated grouplike pairings",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-fourier",
+    "papers/meqou-foundations/blocks/def-q-exponential"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-fourier",
+  "tags": [
+    "laplace",
+    "fourier",
+    "wick-rotation",
+    "hopf-algebra",
+    "grouplike"
+  ],
+  "text": "laplace-fourier-wick-rotation.md",
+  "provenance": "authored"
+}

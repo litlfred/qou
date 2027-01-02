@@ -5,6 +5,9 @@ import BraidKnotOctonion.OS.Syntax
 import MathlibExt.PresentedMonoidal.BaseChange
 import MathlibExt.PresentedMonoidal.Functor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Oriented ribbon diagrams modulo the moves of Figure 1, and the four generators
 

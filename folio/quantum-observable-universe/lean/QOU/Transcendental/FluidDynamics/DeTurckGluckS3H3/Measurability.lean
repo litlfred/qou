@@ -45,7 +45,7 @@ theorem aestronglyMeasurable_biotSavartM {X : ConstCurvature3Space g}
       funext p
       simp [Function.uncurry, cross, cross_apply]
     rw [e]
-    refine (PiLp.continuous_toLp 2 _).measurable.comp (measurable_pi_lambda _ fun i => ?_)
+    refine (PiLp.continuous_toLp 2 _).measurable.comp (Measurable.of_eval fun i => ?_)
     fin_cases i
     · exact ((h1 1).mul (h2 2)).sub ((h1 2).mul (h2 1))
     · exact ((h1 2).mul (h2 0)).sub ((h1 0).mul (h2 2))
@@ -58,7 +58,7 @@ theorem aestronglyMeasurable_biotSavartM {X : ConstCurvature3Space g}
     hX.transport.comp_aemeasurable (measurable_swap.aemeasurable.prodMk hV2)
   have hG : Measurable fun p : X.M × X.M =>
       deriv (kernel g) (dist p.2 p.1) • X.gradDist p.2 p.1 :=
-    ((measurable_deriv _).comp (measurable_snd.dist measurable_fst)).smul
+    ((measurable_deriv _).comp (measurable_snd.dist measurable_fst)).fun_smul
       (hX.gradDist.comp measurable_swap)
   exact (hcross.comp_aemeasurable (hT.prodMk hG.aemeasurable)).aestronglyMeasurable.integral_prod_right'
 

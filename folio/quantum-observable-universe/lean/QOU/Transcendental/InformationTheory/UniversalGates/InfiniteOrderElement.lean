@@ -37,7 +37,7 @@ theorem exists_infinite_order (hG : ∀ g ∈ G, IsOrthogonal g.kernel) (hcn : c
   -- the rotation has finite order, so `c + i s` is a root of unity
   let z : ℂ := ⟨c, s⟩
   have hone : op (rotKernel (1 : ℝ) 0 (0 : Fin 2)) = 1 := by
-    ext1 Φ; funext x
+    ext1 Φ; refine PiLp.ext fun x => ?_
     change applyRealOp (rotKernel (1 : ℝ) 0 0) Φ x = _
     rw [← wireKernel_rot, applyRealOp_wireKernel, Fintype.sum_bool]
     cases hx : x 0 <;> simp [rotGate] <;> rw [← hx, Function.update_eq_self]
@@ -75,9 +75,9 @@ theorem exists_infinite_order (hG : ∀ g ∈ G, IsOrthogonal g.kernel) (hcn : c
         | zero => rfl
         | succ k ih => rw [pow_succ, pow_succ, ih]; rfl
       rw [h2, h1]; rfl
-    · have := congrFun h (b2 false false)
+    · have := congrArg (fun v : WireSpace 2 => v (b2 false false)) h
       simp [p, planeVec] at this
-    · funext x
+    · refine PiLp.ext fun x => ?_
       exact mix_recurrence hcs x
   have hre : (z ^ 2).re = 2 * c ^ 2 - 1 := by
     rw [pow_two, Complex.mul_re]; change c * c - s * s = _; linarith

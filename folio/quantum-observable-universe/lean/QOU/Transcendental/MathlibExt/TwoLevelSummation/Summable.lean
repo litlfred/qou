@@ -71,7 +71,7 @@ theorem square_summable_spiral {p c : ℂ} (hp : 1 < ‖p‖) (hc : c ≠ 0) (h1
   have hsum : ∀ (h : ℂ → ℂ) w, Integrable (fun k => L.K (L.ω k - w) * h (L.ω k)) Measure.count →
       HasSum (fun k : ℤ => h (L.ω k) / theta p⁻¹ (c * p ^ k / Complex.exp w)) (L.laplace h w) :=
           fun h w hi => by
-    rw [laplace, integral_countable' hi]
+    rw [laplace, integral_countable hi]
     simp only [Measure.real, Measure.count_singleton, ENNReal.toReal_one, one_smul]
     refine ((integrable_count_iff.1 hi).of_norm.hasSum).congr_fun fun k => ?_
     rw [eK, div_eq_inv_mul]

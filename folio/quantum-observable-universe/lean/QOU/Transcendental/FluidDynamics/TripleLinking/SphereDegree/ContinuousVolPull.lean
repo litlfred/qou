@@ -21,7 +21,7 @@ namespace QOU.TripleLinking
 
 lemma continuous_volPull {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) : Continuous (volPull f) := by
   have h : ∀ i, Continuous (logL f i) := fun i =>
-    hf.continuous.star.mul ((hf.continuous_fderiv le_rfl).clm_apply continuous_const)
+    hf.continuous.star.mul ((hf.continuous_fderiv one_ne_zero).clm_apply continuous_const)
   exact (Quaternion.continuous_re.comp (((h 0).mul (h 1)).mul (h 2))).neg
 
 end QOU.TripleLinking

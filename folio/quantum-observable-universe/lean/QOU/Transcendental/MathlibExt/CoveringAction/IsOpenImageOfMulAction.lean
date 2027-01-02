@@ -1,5 +1,5 @@
 import QOU.Transcendental.MathlibExt.IndiscreteSeparation
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.CategoryTheory.Endomorphism
 
 /-!

@@ -84,7 +84,14 @@ import os
 import sys
 from collections import Counter
 from itertools import combinations
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for _i in range(1, k + 1):
+        r = r * (n - k + _i) // _i
+    return r
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

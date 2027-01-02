@@ -85,6 +85,8 @@ structure Apart (E F H x : A) : Prop where
   F : F * x = x * F
   H : H * x = x * H
 
+-- Lean v4.35 port: `M × M →+ M × M` and `AddMonoid.End (M × M)` agree only past instance transparency.
+set_option backward.isDefEq.respectTransparency false in
 /-- Two copies of an additive group (in particular of a module) carry a spin strand, and every
 additive operator applied to both copies commutes with it. -/
 theorem spinStrand_prod (M : Type*) [AddCommGroup M] :

@@ -47,7 +47,7 @@ theorem exists_relation {φ : KhatR K ≃+* KhatR K} [Module.Finite (KhatR K) M]
   have hmem : b r ∈ Submodule.span (KhatR K) (Set.range fun i : Fin r => b i) := by
     by_contra h
     refine hr (linearIndependent_fin_succ'.mpr ⟨hli, ?_⟩)
-    simpa [Fin.init] using h
+    exact h
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hmem
   have hr0 : r ≠ 0 := by
     intro h0
@@ -57,7 +57,7 @@ theorem exists_relation {φ : KhatR K ≃+* KhatR K} [Module.Finite (KhatR K) M]
     have hi : i = (0 : Fin 1) := Fin.fin_one_eq_zero i
     subst hi
     have hg' : g (0 : Fin 1) • v = 0 := by simpa [b] using hg
-    exact (smul_eq_zero.mp hg').resolve_right hv
+    exact (smul_eq_zero.1 hg').resolve_right hv
   let l : ℕ → KhatR K := fun i => if h : i < r then -c ⟨i, h⟩ else 1
   have hlr : l r = 1 := by simp [l]
   have hsum : ∑ i ∈ range r, l i • b i = -b r := by
@@ -224,7 +224,7 @@ theorem exists_family [IsAlgClosed K] [DecidableEq K] [Module.Finite (KhatR K) M
   obtain ⟨ρ, hρ, hρm⟩ := hroot n hn S ⟨Units.mk0 x (hrt0 x hx), (hS _).mpr hx⟩
   obtain ⟨y, hy0, hy⟩ := exists_scalar_solution r b (p n : K) (ρ : K)
     (by rw [← hPe]; exact (hS ρ).mp hρ)
-    (fun m hm h => hρm m hm ((hS _).mpr (by rw [hPe]; simpa using h)))
+    (fun m hm => Ne.isUnit (fun h => hρm m hm ((hS _).mpr (by rw [hPe]; simpa using h))))
   set Y := ofPowerSeries ℤ K y with hYdef
   let s := sser n hn (p n) ρ t l Y
   have hsr : s r = 0 := by

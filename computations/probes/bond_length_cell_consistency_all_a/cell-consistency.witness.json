@@ -150,8 +150,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:43.128237+00:00",
+ "computedAt": "2027-01-02T12:20:51.532219+00:00",
  "scriptFile": "cell_consistency_probe.py",
- "scriptHash": "02cb5e4185e8",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "97c0bfd96f6c",
+ "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "durationMs": 0
 }

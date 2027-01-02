@@ -40,8 +40,9 @@ theorem functional2_v_decay {u v : ℝ} (hu0 : 0 ≤ u) (hu : u ≤ 2 * π) (hv0
       simpa using this.const_mul c
     have hsum := ((h1.const_mul 2).const_add (clausen u)).sub (h2.const_mul 2) |>.add h3
     convert hsum using 1
-    simp only [hφ']
-    ring
+    · funext x; simp only [hφ, whiteheadFunctional2, Pi.add_apply, Pi.sub_apply,
+          Function.comp_apply]
+    · (try simp only [hφ']); ring
   have hφ'_def : ∀ w, φ' w = 2 * (Real.log (2 * Real.sin (w / 2 + u / 2))
       - Real.log (2 * Real.sin (w / 2))) + c * (2 * (w - vs)) := by
     intro w; simp only [hφ']; ring_nf

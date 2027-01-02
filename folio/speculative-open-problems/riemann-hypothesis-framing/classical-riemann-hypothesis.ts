@@ -9,7 +9,7 @@ export default conjecture({
     validation: "stub",
   },
   uses: [
-    "quantum-observable-universe:def:classical-riemann-zeta",
+    "meqou-geometry-and-mass:def:classical-riemann-zeta",
   ],
   tags: ["tier:famous", "riemann-hypothesis", "zeta-function", "millennium"],
 });

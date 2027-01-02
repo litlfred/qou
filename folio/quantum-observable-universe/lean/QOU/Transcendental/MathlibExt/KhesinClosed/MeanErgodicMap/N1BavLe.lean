@@ -29,7 +29,7 @@ lemma n1_bav_le (hφ : MeasurePreserving φ μ μ) (hf : AEStronglyMeasurable f 
       Finset.card_range, nsmul_eq_mul]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
-  refine (mul_le_mul_left' h1 _).trans (le_of_eq ?_)
+  refine (mul_le_mul_right h1 _).trans (le_of_eq ?_)
   have hn' : (0 : ℝ) < n := Nat.cast_pos.2 hn
   rw [← mul_assoc, Real.enorm_eq_ofReal (inv_nonneg.2 hn'.le), ← ENNReal.ofReal_natCast,
     ← ENNReal.ofReal_mul (inv_nonneg.2 hn'.le), inv_mul_cancel₀ hn'.ne', ENNReal.ofReal_one,

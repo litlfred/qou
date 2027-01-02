@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:01:38.922136+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T14:19:17.528559+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "my y_(1^3) numerator / q^2 IS QOU.QBeta.AdmissibleRoots.wtNumer",
@@ -45,11 +45,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 13,
   "computation": "qbeta-decay-counit-hypothesis",
   "scriptFile": "qbeta_decay_counit_hypothesis_probe.py",
   "scriptHash": "3d85d05f72ac",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptCommitSha": "0001cba43b0d778767d6354f9e326d24660afc0d",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

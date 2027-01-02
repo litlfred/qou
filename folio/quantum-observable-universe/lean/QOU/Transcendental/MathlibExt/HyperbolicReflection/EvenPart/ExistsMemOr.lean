@@ -31,9 +31,9 @@ theorem IsEvenPart.exists_mem_or (w : M.Group) : letI := h.action
   obtain ⟨k, hk, h2⟩ := hΓ.exists_mem i
   rcases h1 with h1 | h1
   · refine ⟨g * k, mul_mem hg hk, Or.inr fun z => ?_⟩
-    rw [MulAction.mul_smul, MulAction.mul_smul, h1, h.simple_smul, ← h2, h.r_r]
+    rw [mul_smul, mul_smul, h1, h.simple_smul, ← h2, h.r_r]
   · refine ⟨g * k⁻¹, mul_mem hg (inv_mem hk), Or.inl fun z => ?_⟩
-    rw [MulAction.mul_smul, MulAction.mul_smul, h1, h.simple_smul]
+    rw [mul_smul, mul_smul, h1, h.simple_smul]
     congr 1
     rw [eq_inv_smul_iff, ← h2, h.r_r, h.r_r]
 

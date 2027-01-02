@@ -91,7 +91,7 @@ theorem pullback_form {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding F) {
     rw [hHu]
     have e : (F (φ p) (φ p) ∘ π) ∘ ⇑(π⁻¹ * σ) = F (φ p) (φ p) ∘ σ := funext fun i => by
       show F (φ p) (φ p) (π (π⁻¹ (σ i))) = _
-      rw [Equiv.Perm.apply_inv_self]; rfl
+      exact congrArg _ (π.apply_symm_apply (σ i))
     rwa [e]
   have h5 : ∑ i, a i * F (φ p) (φ p) i = c₀ * ∑ i, a (π i) * F p p i := by
     rw [← Equiv.sum_comp π, Finset.mul_sum]

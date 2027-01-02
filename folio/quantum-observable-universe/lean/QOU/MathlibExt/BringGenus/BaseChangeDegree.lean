@@ -102,7 +102,7 @@ theorem rank_baseChange_le
     have h1 : Cardinal.lift.{v} (Module.rank A B') ≤ d := by
       rw [← hAB']; exact (Cardinal.lift_le.2 hd).trans_eq (Cardinal.lift_natCast _)
     have h2 := (Cardinal.lift_le.{v}.1 (h1.trans_eq (Cardinal.lift_natCast.{v} d).symm))
-    exact h2.trans_lt (Cardinal.nat_lt_aleph0 d)
+    exact h2.trans_lt Cardinal.natCast_lt_aleph0
   haveI : FiniteDimensional A B' := Module.rank_lt_aleph0_iff.1 hfin
   haveI : Algebra.IsAlgebraic A B' := Algebra.IsAlgebraic.of_finite A B'
   have hle := IntermediateField.adjoin_rank_le_of_isAlgebraic_right E B'

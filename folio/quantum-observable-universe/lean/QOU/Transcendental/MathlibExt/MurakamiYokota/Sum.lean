@@ -34,7 +34,7 @@ theorem abs_realJones_le {t : ℝ} (ht : 0 < t) (ht1 : t < 1 / 20) {N p : ℕ} (
     have hkN := Finset.mem_range.1 hk
     rw [Finset.abs_prod]
     rcases lt_or_ge k p with hkp | hkp
-    · refine (Finset.prod_le_one (fun _ _ => abs_nonneg _) fun j hj => ?_).trans (by norm_num)
+    · refine (Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) fun j hj => ?_).trans (by norm_num)
       have hjk := Finset.mem_range.1 hj
       have hjp : (j : ℝ) + 1 ≤ p := by exact_mod_cast (by omega : j + 1 ≤ p)
       have ht3 : 0 ≤ 2 * Real.pi * (1 - t) := by nlinarith
@@ -49,7 +49,7 @@ theorem abs_realJones_le {t : ℝ} (ht : 0 < t) (ht1 : t < 1 / 20) {N p : ℕ} (
         rw [fac, hcast, ← mul_sub, abs_mul, abs_two]
         exact mul_le_mul_of_nonneg_left ((abs_cos_sub_cos_le _ _).trans h) (by norm_num)
       have h2 : ∏ j ∈ (Finset.range k).erase (p - 1), |fac t N j| ≤ 4 ^ N := by
-        refine (Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun j _ => abs_fac_le t N j).trans ?_
+        refine (Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun j _ => abs_fac_le t N j).trans ?_
         rw [Finset.prod_const]
         refine pow_le_pow_right₀ (by norm_num) ?_
         rw [Finset.card_erase_of_mem hmem, Finset.card_range]; omega

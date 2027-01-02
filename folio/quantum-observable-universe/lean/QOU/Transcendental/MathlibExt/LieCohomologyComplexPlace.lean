@@ -1,6 +1,8 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import MathlibExt.LieCohomology.SemilinearInvolution
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # The cohomology of `𝔤𝔩_N(ℂ)` relative to `U(N)`
 
@@ -70,7 +72,7 @@ noncomputable def unitaryConj (g : unitary (Module.End ℂ V)) :
     have h : ∀ A B : Module.End ℂ V, star (g : Module.End ℂ V) * (A * B) * g =
         star (g : Module.End ℂ V) * A * g * (star (g : Module.End ℂ V) * B * g) := fun A B => by
       calc _ = star (g : Module.End ℂ V) * A * 1 * B * g := by noncomm_ring
-        _ = _ := by rw [← unitary.coe_mul_star_self g]; noncomm_ring
+        _ = _ := by rw [← Unitary.coe_mul_star_self g]; noncomm_ring
     change star (g : Module.End ℂ V) * (X * Y - Y * X) * g = _ - _
     rw [mul_sub, sub_mul, h, h]
 
@@ -97,8 +99,8 @@ noncomputable def relCohomologyComplexEquiv (n : ℕ) (hn : n ≤ Module.finrank
       change star (g : Module.End ℂ V) * (-star X) * g =
         -star (star (g : Module.End ℂ V) * X * g)
       simp only [star_mul, star_star, mul_neg, neg_mul, mul_assoc])
-    (fun g => ⟨⟨star (g : Module.End ℂ V), g, unitary.coe_star_mul_self g,
-      unitary.coe_mul_star_self g⟩, fun _ => rfl⟩)
+    (fun g => ⟨⟨star (g : Module.End ℂ V), g, Unitary.coe_star_mul_self g,
+      Unitary.coe_mul_star_self g⟩, fun _ => rfl⟩)
     fun _ _ => rfl
 
 end LieCohomology

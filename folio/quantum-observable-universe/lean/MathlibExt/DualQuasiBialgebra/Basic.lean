@@ -84,11 +84,9 @@ theorem actR_tmul (f : Functional R C) (g : Functional R D) (h : Functional R (C
   generalize (comul (R := R) c) = s
   generalize (comul (R := R) d) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
   | tmul d₁ d₂ =>
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul c₁ c₂ =>
       change h (c₂ ⊗ₜ d₂) • (c₁ ⊗ₜ[R] d₁) = (f c₂ • c₁) ⊗ₜ[R] (g d₂ • d₁)
@@ -101,11 +99,9 @@ theorem actL_tmul (f : Functional R C) (g : Functional R D) (h : Functional R (C
   generalize (comul (R := R) c) = s
   generalize (comul (R := R) d) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
   | tmul d₁ d₂ =>
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul c₁ c₂ =>
       change h (c₁ ⊗ₜ d₁) • (c₂ ⊗ₜ[R] d₂) = (f c₁ • c₂) ⊗ₜ[R] (g d₁ • d₂)

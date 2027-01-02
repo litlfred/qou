@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/introduction/intro-named-choices",
+    "path": "folio/meqou-foundations/introduction/intro-named-choices"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "51eeeeda0479",
+          "ts": "e80a926a3a18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb58657fab16ee1ae69340c5d372f9caa275614b",
+        "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording and this branch's link to the proof; statement, proof and Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "ccba000a04c7",
+          "ts": "4be031c254ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
+      }
+    ]
+  }
+}

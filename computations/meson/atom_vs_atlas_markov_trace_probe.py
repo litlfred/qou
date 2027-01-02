@@ -186,7 +186,10 @@ def main() -> None:
         unit="bool",
         source=("They share an atlas knot, so Vol is shared; the p-n "
                 "difference has to come from rho. It does."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure symbolic Laurent polynomial identity in formal q comparing atomic and atlas Markov traces; independent of q0.",
+    })
 
     print(f"tr_M(Borromean braid) = {sp.factor(tr_bor)}\n")
     for r in rows:

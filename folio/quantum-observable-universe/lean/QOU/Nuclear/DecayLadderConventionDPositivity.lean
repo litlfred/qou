@@ -96,6 +96,7 @@
        computations/qbeta/qbeta_d_frame_ladder_structure_probe.py
 -/
 
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
@@ -237,15 +238,26 @@ hypothesis under test (S2's front, PR #5185, corank data at `n = 3, 4, 5`
 only); this lemma is one algebraic input to that question and settles none
 of it.  See the audit doc §6.
 
-Stated over a generic field per AGENTS.md §7c — no ordering, no `Real.sqrt`,
-nothing archimedean is involved.  The `ℝ` corollary is the specialisation.
+Stated over a generic commutative ring with unit hypotheses per AGENTS.md §7c —
+no ordering, no `Real.sqrt`, nothing archimedean is involved.  The `ℝ` corollary
+is the specialisation.
 (The convention-C mirror is stated above in the square-root variable `t`.) -/
-theorem zD_eq_qsq_div_bracketTwo {R : Type*} [Field R] (q : R)
-    (hq : q ≠ 0) (hden : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) = q ^ 2 / (q + q⁻¹) := by
-  have h : q + q⁻¹ = (q ^ 2 + 1) * q⁻¹ := by
-    linear_combination (-q) * mul_inv_cancel₀ hq
-  rw [h, div_eq_mul_inv, div_eq_mul_inv, mul_inv, inv_inv]
+theorem zD_eq_qsq_div_bracketTwo {R : Type*} [CommRing R] (q : R)
+    (hq : IsUnit q) (hden : IsUnit (q ^ 2 + 1)) :
+    q ^ 3 * Ring.inverse (q ^ 2 + 1) = q ^ 2 * Ring.inverse (q + Ring.inverse q) := by
+  have e1 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (q ^ 2 + 1) hden
+  have hsum : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+    linear_combination (-q) * e1
+  have hqi : IsUnit (Ring.inverse q) := IsUnit.of_mul_eq_one_right q e1
+  have hsumU : IsUnit (q + Ring.inverse q) := by rw [hsum]; exact hden.mul hqi
+  have e3 : (q ^ 2 + 1) * Ring.inverse q * Ring.inverse (q + Ring.inverse q) = 1 := by
+    rw [← hsum]; exact Ring.mul_inverse_cancel _ hsumU
+  have hsi : Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (q ^ 2 + 1) := by
+    linear_combination q * Ring.inverse (q ^ 2 + 1) * e3
+      - Ring.inverse (q + Ring.inverse q) * e2
+      - (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) * Ring.inverse (q + Ring.inverse q) * e1
+  rw [hsi]
   ring
 
 /-- **`z_D(q) = q²/[2]_q`** — the archimedean specialisation of
@@ -253,6 +265,7 @@ theorem zD_eq_qsq_div_bracketTwo {R : Type*} [Field R] (q : R)
 theorem zD_eq_qsq_div_bracketTwo_real (q : ℝ) (hq : 0 < q) :
     zD q = q ^ 2 / (q + q⁻¹) := by
   have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  exact zD_eq_qsq_div_bracketTwo q (ne_of_gt hq) hden
+  simpa only [zD, div_eq_mul_inv, Ring.inverse_eq_inv'] using
+    zD_eq_qsq_div_bracketTwo q (ne_of_gt hq).isUnit hden.isUnit
 
 end QOU.QBeta.DecayLadderConventionDPositivity

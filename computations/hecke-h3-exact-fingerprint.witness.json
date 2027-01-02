@@ -1,4 +1,5 @@
 {
+ "scriptFile": "hecke_h3_exact_fingerprint.py",
  "module": "computations/hecke_h3_exact_fingerprint.py",
  "compares": "computations/r5_full_canonical_knot_solver.chi_fingerprint (q0, 8 decimals)",
  "arithmetic": "exact integers (Laurent coefficients)",

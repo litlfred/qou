@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-nucleon-compton",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-nucleon-compton",
+  "kind": "prose",
+  "title": "Compton scattering on a nucleon",
+  "cites": [
+    "references/pdg2024"
+  ],
+  "text": "smc-nucleon-compton.md",
+  "provenance": "authored"
+}

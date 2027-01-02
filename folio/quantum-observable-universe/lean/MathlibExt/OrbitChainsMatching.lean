@@ -32,7 +32,7 @@ theorem Similar.symm {s t : Fin m → X} : Similar G s t → Similar G t s := by
   rintro ⟨g, π, rfl⟩
   refine ⟨g⁻¹, π⁻¹, funext fun i => ?_⟩
   show s i = g⁻¹ • g • s (π (π⁻¹ i))
-  rw [inv_smul_smul, Perm.apply_inv_self]
+  rw [inv_smul_smul, Perm.coe_inv, Equiv.apply_symm_apply]
 
 theorem Similar.trans {s t u : Fin m → X} : Similar G s t → Similar G t u → Similar G s u := by
   rintro ⟨g, π, rfl⟩ ⟨g', π', rfl⟩
@@ -46,7 +46,7 @@ theorem exists_count {s : Fin m → X} (hs : Function.Injective s) (H : ∀ (g :
     have h1 : (g'⁻¹ * g) • s = s ∘ ⇑(π' * π⁻¹) := funext fun i => by
       have h2 := congrFun h (π⁻¹ i)
       change g • s (π (π⁻¹ i)) = g' • s (π' (π⁻¹ i)) at h2
-      rw [Perm.apply_inv_self] at h2
+      rw [show π (π⁻¹ i) = i from π.apply_symm_apply i] at h2
       show (g'⁻¹ * g) • s i = s (π' (π⁻¹ i))
       rw [mul_smul, h2, inv_smul_smul]
     exact (mul_inv_eq_one.1 (H _ _ h1)).symm
@@ -66,7 +66,7 @@ theorem exists_count {s : Fin m → X} (hs : Function.Injective s) (H : ∀ (g :
       ring
     · rw [h2 _ ht, h2 _ fun h => ht (h.trans ⟨1, π⁻¹, funext fun i => ?_⟩), mul_zero]
       show t i = (1 : G) • t (π (π⁻¹ i))
-      rw [one_smul, Perm.apply_inv_self]
+      rw [one_smul, Perm.coe_inv, Equiv.apply_symm_apply]
   have hsmul : ∀ (t : Fin m → X) (g : G), χ (g • t) = χ t := fun t g => by
     by_cases ht : Similar G s t
     · obtain ⟨g', π', rfl⟩ := ht
@@ -133,7 +133,7 @@ theorem exists_matching [CharZero R] {Φ : Type} [Fintype Φ] {t : Φ → Fin m 
         have e2 := congrFun (hg f) ((π f)⁻¹ (π f' i))
         change t f' i = g f' • t (Quotient.mk S f').out (π f' i) at e1
         change _ = g f • t (Quotient.mk S f).out (π f ((π f)⁻¹ (π f' i))) at e2
-        rw [Perm.apply_inv_self] at e2
+        rw [show π f ((π f)⁻¹ (π f' i)) = π f' i from (π f).apply_symm_apply _] at e2
         show t f' i = (g f' * (g f)⁻¹) • t f ((π f)⁻¹ (π f' i))
         rw [e1, hq, e2, mul_smul, inv_smul_smul]
       · have e3 : e f' * Perm.sign (π f') = -(e f * Perm.sign (π f)) := hs'

@@ -47,7 +47,7 @@ theorem bump_tendsto_zero {t : ℝ} {y : V}
         = cfc (fun s => bump t (n + 1) s * (-t + 1 * s)) K z := by
       rw [← cfc_mul_apply (bump_continuous t _) hl, cfc_linear hK]; simp [sub_eq_add_neg, add_comm]
     refine le_of_sq_le_sq ?_ (norm_nonneg _)
-    rw [mul_pow, e, norm_cfc_sq hρ ((bump_continuous t _).mul hl), ← mass hK hρ,
+    rw [mul_pow, e, norm_cfc_sq hρ ((bump_continuous t _).fun_mul hl), ← mass hK hρ,
       ← integral_const_mul]
     calc _ ≤ ∫ _, (1 : ℝ) ∂ρ := by
           refine integral_mono (hρ.integrable

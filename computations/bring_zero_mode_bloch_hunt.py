@@ -163,7 +163,7 @@ def main() -> int:
     # required the hardcoded "is_simple_rational_approx" string be
     # replaced with a script-verified result.
     from fractions import Fraction
-    rational_q30 = Fraction(float(theta_star_over_pi)).limit_denominator(30)
+    rational_q30 = Fraction(mp.nstr(theta_star_over_pi, 30)).limit_denominator(30)
     rational_q30_diff = abs(
         theta_star_over_pi - mp.mpf(rational_q30.numerator)
         / mp.mpf(rational_q30.denominator)

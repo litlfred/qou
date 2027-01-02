@@ -1,16 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "seiberg-witten1994b",
-  "library": {
-    "docId": "arxiv-hep-th-9408099v1",
-    "dir": "library/arxiv-hep-th-9408099v1",
-    "pdf": "library/arxiv-hep-th-9408099v1/9408099v1.pdf",
-    "stage": "candidates",
-    "pages": 88,
-    "sections": 26,
-    "arxiv": "hep-th/9408099v1"
-  },
-  "type": "article",
+  "type": "article-journal",
   "title": "Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD",
   "author": [
     {
@@ -30,5 +21,20 @@
     ]
   },
   "URL": "https://arxiv.org/abs/hep-th/9408099",
-  "note": "PDF library/arxiv-hep-th-9408099v1/ - The second Seiberg-Witten paper. Agent-written summary in the narrative of library/arxiv-hep-th-9408099v1/manifest.jsonld."
+  "note": "PDF library/arxiv-hep-th-9408099v1/ - The second Seiberg-Witten paper. Agent-written summary in the narrative of library/arxiv-hep-th-9408099v1/manifest.jsonld.",
+  "container-title": "Nuclear Physics B",
+  "volume": "431",
+  "issue": "3",
+  "page": "484-550",
+  "publisher": "Elsevier",
+  "DOI": "10.1016/0550-3213(94)90214-3",
+  "library": {
+    "docId": "arxiv-hep-th-9408099v1",
+    "dir": "library/arxiv-hep-th-9408099v1",
+    "pdf": "library/arxiv-hep-th-9408099v1/9408099v1.pdf",
+    "stage": "candidates",
+    "pages": 88,
+    "sections": 26,
+    "arxiv": "hep-th/9408099v1"
+  }
 }
