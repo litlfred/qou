@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/prop-two-loop-coefficient-free"
   ],
-  "leanRef": "qou:QOU.Archimedean.FormCTwoLoopIndependence.independent",
+  "leanRef": "qou:QOU.Archimedean.FormCTwoLoopIndependence.two_loop_coefficient_free",
   "text": "two-loop-coefficient-free-proof.md",
   "provenance": "authored"
 }

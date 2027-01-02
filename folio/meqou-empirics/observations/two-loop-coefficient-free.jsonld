@@ -25,7 +25,7 @@
     "two-loop",
     "independence"
   ],
-  "leanRef": "qou:QOU.Archimedean.FormCTwoLoopIndependence.independent",
+  "leanRef": "qou:QOU.Archimedean.FormCTwoLoopIndependence.two_loop_coefficient_free",
   "text": "two-loop-coefficient-free.md",
   "provenance": "authored"
 }
