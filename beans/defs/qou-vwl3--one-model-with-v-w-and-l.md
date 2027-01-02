@@ -1131,3 +1131,8 @@ JOINED then bound: #23017 at b3b53eded6, with the checker; only x = 0 and 1; coh
 ## 2027-01-03, about 05:10Z, swarm manager #2
 
 CHECKER on #23010 at 494cd97b28: Lean PASS, note not yet. The premise gives the form V + tV^T with t = q^2, the chain, and excludes E8. It does NOT give the factor 1/q: with the scale of bound strands, s^5 = 1/q, the change of the RESPONSE is q^(1/5)/([9][10]). (The SHARE and the probability p_1(9) p_10(10) have no scale; manager's remark, to be tested.) "Five letters give genus 4" is a fit, if the arrows span the loops. Count NINE, since "one different letter" is a choice.
+
+## 2027-01-03, about 05:30Z, swarm manager #2
+
+#23010 PASS at 13ff816f4d, landing when green. #23017 (joined, then bound): Lean PASS, corrections open. #23012 (clock, light): corrections open.
+By session_01EucfRqUgHj8WssG2gQj3in, exact, NOT read: (A) one rule in both symmetric sectors, but a shared V letter here and a shared W letter there is not one chain (Lean); the quark chain is dropped. (B) PROBABILITY holds: a charge on strand 1 of n passes to an added strand with 1/(q[n][n+1]), real q only, no scale. Against: [9] comes only from naming strand 1; without it 1/(q^9[10]); the added strand is V or W, not the photon; the photon's dual entry is a product of two amplitudes 1/[n], 1/[n+1], this one of two probabilities; alpha is defined by a force, and the factor (4 pi) is not given: the one large gap. (C) CORRECTION of the manager's table: 1/(q[2N-1][2N]) does NOT hold for every N; chains of 2N-2 arrows exist for N = 4, 5, 8, not 2, 3, 6, 7 (Arf invariant, N = 0 or 1 mod 4). V alone does not give [3][4]. NINE choices.
