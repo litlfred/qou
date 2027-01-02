@@ -113,7 +113,7 @@ def main() -> None:
     if sp.simplify(s_sym_exact - q_sym ** 3) != 0:
         raise RuntimeError(f"s on (3) is not q^3: {s_sym_exact}")
     s_sym_mp = q ** 3
-    print(f"      s on the SYMMETRIC (self-dual) block: {s_sym_exact} = {float(s_sym_mp):.4f} "
+    print(f"      s on the SYMMETRIC (self-dual) block: {s_sym_exact} = {mp.nstr(s_sym_mp, 5)} "
           f"(real ⇒ the q² block the C₂ᵥ projector selects)")
 
     # (B) penetration gap ∝ inner-shell count = size ⇒ discrete flip

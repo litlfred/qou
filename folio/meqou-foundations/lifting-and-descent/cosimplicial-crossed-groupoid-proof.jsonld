@@ -12,14 +12,13 @@
   ],
   "label": "prf:cosimplicial-crossed-groupoid",
   "kind": "proof",
-  "title": "Partial argument for the cosimplicial crossed groupoid",
+  "title": "Proof: the iterates of a monad carry every descent datum",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid",
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
     "papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities",
     "papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure",
-    "papers/meqou-foundations/blocks/def-yekutieli-triple",
     "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group",
-    "papers/meqou-foundations/blocks/prop-twisted-cocycle-lift"
+    "papers/meqou-foundations/blocks/def-yekutieli-triple"
   ],
   "text": "cosimplicial-crossed-groupoid-proof.md",
   "provenance": "authored"

@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "parekh-thompson2021" },
   { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
@@ -1184,6 +1185,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gaitsgory-raskin2024-glc1" },
   { id: "laumon1996" },
   { id: "benzvi-nadler2016-betti" },
+  { id: "gaitsgory-lysenko2018-metaplectic" },
+  { id: "finkelberg-lysenko2010-twisted-satake" },
   { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
@@ -2372,6 +2375,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "calegari-garoufalidis-zagier2017" },
   { id: "cho2013-optimistic" },
   { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
   { id: "gruen2022-symmetric-r-matrix" },

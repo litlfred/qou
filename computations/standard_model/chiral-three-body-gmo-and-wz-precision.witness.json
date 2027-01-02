@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:04:14.763459+00:00",
-  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "computedAt": "2027-01-02T14:53:51.649289+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 18,
   "computation": "chiral-three-body-gmo-and-wz-precision",
   "scriptFile": "chiral_three_body_gmo_and_wz_precision_probe.py",
   "scriptHash": "3a840a0325c0",
-  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,

@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Three-nucleon $K_3$ central $\\Delta(1232)$ Pauli cancellation, Blatt--Blin-Stoyle--Schiavilla Gamow--Teller quenching, Pauling hybrid ceiling, and Rydberg-scaled water latent-heat factorization",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-fujita-miyazawa-3n-bbn-qvalues",
     "papers/meqou-standard-model/blocks/prop-inner-gamma-w-radiative-box-beta-shift"
   ],
   "proofs": [
