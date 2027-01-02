@@ -56,16 +56,22 @@ def generation(k):
 
 
 assert generation(1) == mul(br(3), br(5)) == generation(-1)
+# exponents doubled, so that half steps are allowed: [n] in q^(s/2)
+double = lambda f: {2 * k: v for k, v in f.items()}
+
+
+def half(n, s):
+    return dict(Counter(s * (n - 1 - 2 * i) for i in range(n)))
+
+
 products = {}
-for a in range(1, 16):
-    if 15 % a == 0:
-        b = 15 // a
-        if a <= b:
-            for s, t in product(range(1, 9), repeat=2):
-                products.setdefault(tuple(sorted(mul(br(a, s), br(b, t)).items())), (a, s, b, t))
-hit = {k: products[tuple(sorted(generation(k).items()))] for k in range(-8, 9)
-       if tuple(sorted(generation(k).items())) in products}
-print("line weight q^(k 6Y), k = -8..8, that give [a]_(q^s)[b]_(q^t):", hit)
+for a, b in ((1, 15), (3, 5)):
+    for s, t in product(range(1, 17), repeat=2):
+        products.setdefault(tuple(sorted(mul(half(a, s), half(b, t)).items())), (a, s / 2, b, t / 2))
+hit = {k: products[tuple(sorted(double(generation(k)).items()))] for k in range(-8, 9)
+       if tuple(sorted(double(generation(k)).items())) in products}
+print("line weight q^(6kY), k = -8..8, that give [a]_(q^s)[b]_(q^t), as k: (a, s, b, t):", hit)
+assert hit == {-1: (3, 1, 5, 1), 0: (3, .5, 5, .5), 1: (3, 1, 5, 1)}
 print("k = 0:", dict(sorted(generation(0).items())))
 
 # 2. general degrees: with the charges of S1 the letters of W and V make one string

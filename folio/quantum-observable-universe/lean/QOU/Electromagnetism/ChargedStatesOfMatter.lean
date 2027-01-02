@@ -19,6 +19,7 @@ Everything is over a commutative ring. `[n]` is `qIntSym x y n`, the sum of `x^i
 * `string_of_letters`: with the charges `e` on the letters of a strand of degree `d`, and `-d` on
   those of a strand of degree `e`, the weighted letters form one string, `[d + e]`.
 * `generation_character`: the 15 charged states of one generation add up to `[3][5]`.
+* `generation_line_one`: if the line has weight 1, they add up to `[3][5]` at half steps.
 * `gear`: `[a b] = [a] [b]`, the second in `x^a, y^a`, for all `a` and `b`.
 * `nine_ten`: `[9][10] = [3][5] (x^6 + x^3 y^3 + y^6) (x^5 + y^5)`; the two steps come from `gear`.
 * `even_eq_odd`: if one letter has weight one, the even and the odd exterior states have the same
@@ -60,6 +61,15 @@ theorem generation_character {x y : R} (h : x * y = 1) :
   simp only [qIntSym, sum_range_succ, sum_range_zero]
   linear_combination
     (-2 * x * y ^ 3 - y ^ 4 - 2 * x ^ 4 - 3 * x ^ 3 * y - 3 * x ^ 2 * y ^ 2) * h
+
+/-- **The line with weight 1.** Then the same 15 states add up to `[3][5]` at half steps: here `x` and
+`y` are square roots of `q` and `q⁻¹`. -/
+theorem generation_line_one {x y : R} (h : x * y = 1) :
+    qIntSym (x ^ 2) (y ^ 2) 3 * qIntSym (x ^ 2) (y ^ 2) 2 + 2 * qIntSym (x ^ 2) (y ^ 2) 3
+      + qIntSym (x ^ 2) (y ^ 2) 2 + 1 = qIntSym x y 3 * qIntSym x y 5 := by
+  simp only [qIntSym, sum_range_succ, sum_range_zero]
+  linear_combination
+    ((-1) * x ^ 1 * y ^ 3 + (-1) * x ^ 3 * y ^ 1 + (-2) * x ^ 0 * y ^ 4 + (-3) * x ^ 2 * y ^ 2 + (-2) * x ^ 4 * y ^ 0 + (-1) * x ^ 1 * y ^ 1 + (-1) * x ^ 0 * y ^ 2 + (-1) * x ^ 2 * y ^ 0 + (-1) * x ^ 0 * y ^ 0) * h
 
 /-- **The gear.** `[a b] = [a] [b]`, the second factor in `x^a, y^a`. -/
 theorem gear (x y : R) (a b : ℕ) :
