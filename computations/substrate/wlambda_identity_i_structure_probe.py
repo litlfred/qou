@@ -33,7 +33,22 @@ No fit; sympy symbolic in q + exact rationals; (a)/(b)-scoped per AGENTS.md.
 """
 import json, os, sys
 from fractions import Fraction
-from math import comb, factorial
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num, den = 1, 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -254,7 +269,10 @@ _b.add_assertion("qplancherel_sum_dq2_eq_qfact",
                          "the corpus's own detector for the defect recorded "
                          "in docs/audits/2026-09-04-plancherel-convention-"
                          "gap.md. Do not 'fix' it by lowering expected."))
-out = _b.save()
+out = _b.save({
+    "q0Anchor": "independent",
+    "q0AnchorReason": "Exact symbolic Q(q) and Young-diagram combinatorial equalities; no numeric q0 calibration pin enters the computation.",
+})
 
 print(f"(A) Identity I  M(n)=n(3n−1)/2  for n=2..14: {identity_I_holds}")
 print(f"(B) E[Σ content²] = C(n,2): {content2_eq_binom}")

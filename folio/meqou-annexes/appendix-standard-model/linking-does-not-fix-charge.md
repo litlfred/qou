@@ -1,8 +1,8 @@
 Over the three-strand words of the corpus, with linking sum
 $\mathrm{linkSum} = 2\,\mathrm{lk}$ [counted on $V$](#meqou-standard-model:def:electron-knot):
 
-1. the leptons $e = \sigma_1\sigma_2\sigma_1$, $\mu = \sigma_1^2\sigma_2^{-1}$,
-   $\tau = \sigma_1^4\sigma_2^{-1}$ have linking sums $2, 2, 4$ and all carry charge $-1$;
+1. the leptons $e = \sigma_1\sigma_2\sigma_1$, $\mu = \sigma_1^4\sigma_2^{-1}$,
+   $\tau = \sigma_1^6\sigma_2^{-1}$ have linking sums $2, 4, 6$ and all carry charge $-1$;
 2. the three-strand block word $(\sigma_1\sigma_2^{-1})^3$ and the neutral $4_1 = (\sigma_1\sigma_2^{-1})^2$ both
    have linking sum $0$, with charges $+1$ and $0$, so electric charge is not a function of
    the linking sum;
@@ -24,11 +24,11 @@ which pair crosses and with which sign.
 1. $e = \sigma_1\sigma_2\sigma_1$: the crossings are $(a,b)^+$, $(a,c)^+$, $(b,c)^+$ and the
    permutation is $(1\,3)$, so the components are $\{a,c\}$ and $\{b\}$. The inter-component
    crossings are $(a,b)^+$ and $(b,c)^+$, so $\mathrm{linkSum}=2$. For
-   $\mu = \sigma_1^2\sigma_2^{-1}$ the crossings are $(a,b)^+$ twice and $(b,c)^-$, the
-   permutation is $(2\,3)$, the components are $\{a\}$ and $\{b,c\}$, and only the two
-   $(a,b)^+$ crossings count: $\mathrm{linkSum}=2$. For $\tau = \sigma_1^4\sigma_2^{-1}$ the
-   same analysis gives four $(a,b)^+$ crossings and one intra-component $(b,c)^-$:
-   $\mathrm{linkSum}=4$. The charges are part of the particle assignment, not computed
+   $\mu = \sigma_1^4\sigma_2^{-1}$ the crossings are $(a,b)^+$ four times and $(b,c)^-$, the
+   permutation is $(2\,3)$, the components are $\{a\}$ and $\{b,c\}$, and only the four
+   $(a,b)^+$ crossings count: $\mathrm{linkSum}=4$. For $\tau = \sigma_1^6\sigma_2^{-1}$ the
+   same analysis gives six $(a,b)^+$ crossings and one intra-component $(b,c)^-$:
+   $\mathrm{linkSum}=6$. The charges are part of the particle assignment, not computed
    from the words: the three leptons carry $-1$.
 2. For $(\sigma_1\sigma_2^{-1})^3$ the six crossings are, in order,
    $(a,b)^+,(a,c)^-,(b,c)^+,(a,b)^-,(a,c)^+,(b,c)^-$ and the permutation is the identity, so

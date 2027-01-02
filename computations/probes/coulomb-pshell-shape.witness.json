@@ -44,8 +44,11 @@
     "Z=7: cumulative sum = Lean double sum": true,
     "Z=8: cumulative sum = Lean double sum": true
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T17:34:20.943317+00:00",
-  "scriptHash": "ad89153192af",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5"
+  "scriptHash": "ed1ab2115e48",
+  "scriptCommitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T12:40:49.246046+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

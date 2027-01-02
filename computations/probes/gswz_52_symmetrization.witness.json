@@ -21,10 +21,10 @@
  "scope": "scope-(a): 5_2 symmetrization + gluing digit vs printed data; (287) Psi-division capstone and eps_m (m>1) queued",
  "scriptFile": "gswz_52_symmetrization_probe.py",
  "scriptHash": "e2e0e62864b5",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "3eb6af6cad398feeb7fbab4a55a0ecc2400481d7",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
  "engine": "python",
- "computedAt": "2026-12-19T05:17:41.510377+00:00",
+ "computedAt": "2027-01-02T13:46:59.243500+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

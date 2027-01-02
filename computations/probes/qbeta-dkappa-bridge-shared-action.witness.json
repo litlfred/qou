@@ -3,8 +3,8 @@
   "description": "Formalize-first pruning of the d\u2194\u03ba normalization bridge: the \u03ba-ladder one-instanton Borel action converges to Vol(4\u2081)/\u03c0 and its finite-order estimate matches the #3898 corpus tower singularity Re=0.6310 \u2014 so the bridge needs no new action (shared Vol/\u03c0), only a \u221a3-graded Stokes constant (the tower Im). scope-(a).",
   "audit_only": true,
   "tier": "numerical (large-order asymptotics; formalize-first pruning)",
-  "computedAt": "2026-12-19T12:35:51.517076+00:00",
-  "commitSha": "922374b2545b31fad3bd7d9218cc54d3e2d8ebdb",
+  "computedAt": "2027-01-02T13:56:21.264897+00:00",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_dkappa_bridge_shared_action_probe.py",
@@ -56,7 +56,7 @@
     "even_channel_band": "qbeta-borel-conformal-pade (C1)",
     "open_remainder": "the \u221a3-graded bar-odd Stokes constant (tower Im); meridian\u2194Q_\u03b2 map = conj:algebraic-geometric-dilog-equivalence"
   },
-  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "scriptCommitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

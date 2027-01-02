@@ -25,7 +25,7 @@ from pathlib import Path
 import sys
 from functools import lru_cache
 
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 from qou_substrate.witness import atomic_write_json  # writes the witness itself (I14 scriptFile)
 import sympy as sp
 from sympy import Rational as Q, S
@@ -286,10 +286,10 @@ if __name__ == "__main__":
            "sodium_like": run("ne", [(3, 0), (3, 1), (3, 2)])}
     atomic_write_json(
         Path(__file__).resolve().parent / "r1_coulomb.witness.json",
-        q0_stamped(
+        _WB.stamp_staleness_metadata(q0_stamped(
             res,
             "independent",
             reason="reads no value of q0: exact symbolic Dirac-Coulomb alpha^2 Z^3 centroid coefficients",
-        ),
+        ), script_path=__file__, engine="sympy", q0_anchor=False),
         indent=1,
     )

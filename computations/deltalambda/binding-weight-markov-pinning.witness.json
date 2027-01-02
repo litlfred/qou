@@ -65,11 +65,11 @@
     "bean": "qou-3q7t",
     "no_fit": true
   },
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "scriptFile": "binding_weight_markov_pinning_probe.py",
-  "commitSha": "81f9832e2f9a05922ec175646733e69a0dd72b71",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "computedAt": "2026-08-29T04:22:33.820019+00:00",
+  "computedAt": "2027-01-02T13:31:30.218443+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

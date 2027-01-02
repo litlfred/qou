@@ -38,43 +38,17 @@ This file is split into a chain under `LiouvilleThird/` (strangler ratchet
 holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
 Names and namespaces are unchanged.
 
+The lattice coordinates and reduction (`sc`, `tc`, `red`, `decomp`, `sc_lin`, `tc_lin`, `red_eq`,
+`red_add`) and the integer-power windows (`zpow_eq_zero_of_bounds`, `exists_zpow_window`) are
+algebraic and live in `QOU.MathlibExt.LiouvilleThirdLattice` (names unchanged).
+
 -/
 
 open Filter Topology Complex Metric
 namespace LiouvilleThird
 section Coords
-variable (ω₁ ω₂ : ℂ)
 
-variable {ω₁ ω₂}
-
-theorem decomp (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) :
-    z = (sc ω₁ ω₂ z : ℂ) * ω₁ + (tc ω₁ ω₂ z : ℂ) * ω₂ := by
-  have key : z / ω₁ = (sc ω₁ ω₂ z : ℂ) + (tc ω₁ ω₂ z : ℂ) * (ω₂ / ω₁) := by
-    apply Complex.ext
-    · simp [sc, tc]
-    · simp [sc, tc]; field_simp
-  calc z = (z / ω₁) * ω₁ := by field_simp
-    _ = _ := by rw [key]; field_simp
-
-theorem tc_lin (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (s t : ℝ) :
-    tc ω₁ ω₂ ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) = t := by
-  have : ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) / ω₁ = s + t * (ω₂ / ω₁) := by field_simp
-  simp only [tc, this]
-  simp; field_simp
-
-theorem sc_lin (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (s t : ℝ) :
-    sc ω₁ ω₂ ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) = s := by
-  have : ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) / ω₁ = s + t * (ω₂ / ω₁) := by field_simp
-  rw [sc, tc_lin hω him, this]
-  simp
-
-theorem red_eq (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) :
-    red ω₁ ω₂ z = ((Int.fract (sc ω₁ ω₂ z) : ℝ) : ℂ) * ω₁
-      + ((Int.fract (tc ω₁ ω₂ z) : ℝ) : ℂ) * ω₂ := by
-  unfold red
-  conv_lhs => arg 1; arg 1; rw [decomp hω him z]
-  simp only [Int.fract, Complex.ofReal_sub, Complex.ofReal_intCast]
-  ring
+variable {ω₁ ω₂ : ℂ}
 
 theorem red_mem (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) :
     red ω₁ ω₂ z ∈ EllipticDivisorDegree.fundamentalParallelogram ω₁ ω₂ :=
@@ -89,14 +63,6 @@ theorem red_of_mem (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) {z : ℂ
   rw [red_eq hω him, sc_lin hω him, tc_lin hω him, Int.fract_eq_self.mpr hs,
     Int.fract_eq_self.mpr ht]
 
-theorem red_add (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) (m n : ℤ) :
-    red ω₁ ω₂ (z + (m : ℂ) * ω₁ + (n : ℂ) * ω₂) = red ω₁ ω₂ z := by
-  have hz : z + (m : ℂ) * ω₁ + (n : ℂ) * ω₂
-      = (((sc ω₁ ω₂ z + m : ℝ)) : ℂ) * ω₁ + ((tc ω₁ ω₂ z + n : ℝ) : ℂ) * ω₂ := by
-    conv_lhs => rw [decomp hω him z]
-    push_cast; ring
-  rw [red_eq hω him, red_eq hω him, hz, sc_lin hω him, tc_lin hω him,
-    Int.fract_add_intCast, Int.fract_add_intCast]
 end Coords
 open EllipticDivisorDegree EllipticAnnulusDescent EllipticAnnulusWinding
   ArgumentPrincipleAnnulus
@@ -115,34 +81,6 @@ theorem divisor_red {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω�
   have : red ω₁ ω₂ z = z + ((-⌊sc ω₁ ω₂ z⌋ : ℤ) : ℂ) * ω₁ + ((-⌊tc ω₁ ω₂ z⌋ : ℤ) : ℂ) * ω₂ := by
     simp only [red]; push_cast; ring
   rw [this, divisor_lattice hf]
-
-theorem zpow_eq_zero_of_bounds {P ρ x y : ℝ} (hP : 1 < P) (hρ : 0 < ρ) {k : ℤ}
-    (h : x = y * P ^ k) (hx1 : ρ < x) (hx2 : x < P * ρ) (hy1 : ρ < y) (hy2 : y < P * ρ) :
-    k = 0 := by
-  have hP0 : 0 < P := by linarith
-  have hy0 : 0 < y := by linarith
-  by_contra hk
-  rcases lt_or_gt_of_ne hk with hk | hk
-  · have h1 : P ^ k ≤ P ^ (-1 : ℤ) := zpow_le_zpow_right₀ hP.le (by omega)
-    have h2 : x ≤ y * P⁻¹ := by
-      rw [h, ← zpow_neg_one]; exact mul_le_mul_of_nonneg_left h1 hy0.le
-    have h3 : y * P⁻¹ < ρ := by rw [← div_eq_mul_inv, div_lt_iff₀ hP0]; linarith
-    linarith
-  · have h1 : P ^ (1 : ℤ) ≤ P ^ k := zpow_le_zpow_right₀ hP.le (by omega)
-    rw [zpow_one] at h1
-    have h2 : y * P ≤ x := by rw [h]; exact mul_le_mul_of_nonneg_left h1 hy0.le
-    nlinarith
-
-theorem exists_zpow_window {x ρ P : ℝ} (hx : 0 < x) (hρ : 0 < ρ) (hP : 1 < P) :
-    ∃ k : ℤ, ρ < x * P ^ (-k) ∧ x * P ^ (-k) ≤ P * ρ := by
-  obtain ⟨k, hk1, hk2⟩ := exists_mem_Ioc_zpow (div_pos hx hρ) hP
-  have hP0 : 0 < P := by linarith
-  have hpk : 0 < P ^ k := zpow_pos hP0 k
-  refine ⟨k, ?_, ?_⟩
-  · rw [zpow_neg, ← div_eq_mul_inv, lt_div_iff₀ hpk]
-    rw [lt_div_iff₀ hρ] at hk1; linarith
-  · rw [zpow_neg, ← div_eq_mul_inv, div_le_iff₀ hpk]
-    rw [div_le_iff₀ hρ, zpow_add_one₀ hP0.ne'] at hk2; linarith
 
 set_option maxHeartbeats 1000000 in
 /-- **Liouville's third theorem.** The divisor of an elliptic function sums to

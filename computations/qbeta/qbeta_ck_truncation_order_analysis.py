@@ -345,7 +345,12 @@ def main() -> int:
                "near-match status (q₀-dependent) is a SEPARATE fact from the "
                "experimental match — both reported, neither suppressed.",
     )
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR, q_muon_at as _q_muon_at  # noqa: E402
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {"proton": _Q_PROTON_STR, "muon": mp.nstr(_q_muon_at(50), 50, strip_zeros=False)},
+        "q0AnchorReason": "Compares c_k truncation-order sensitivity between the proton-pin and muon-pin q0 anchors.",
+    })
     return 0
 
 
