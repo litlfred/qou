@@ -3643,6 +3643,7 @@ import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
+import QOU.Confinement.ConfinedNucleonTwoDimCharacter
 import QOU.Confinement.ConfinementLPHomogeneity
 import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.ElectronHalfTwistDressing
@@ -6509,10 +6510,12 @@ import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
+import QOU.Observations.QuotientAtomPowerCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.ShellFillingEquivalentOrbitals
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem

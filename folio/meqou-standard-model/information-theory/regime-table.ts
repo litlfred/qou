@@ -18,7 +18,7 @@ export default remark({
     "meqou-geometry-and-mass:rem:hausdorff-dimension-recurrence",
     "meqou-geometry-and-mass:def:gravitational-constant",
     "rem:dsr-planck-scale-phenomenology",
-    "conj:dispersion-suppression-scale",
+    "rem:dispersion-suppression-scale",
   ],
   authorNotes: [
     {
