@@ -489,3 +489,7 @@ Owner cards: electron crossings are counted on V, charge kept apart; an observat
 ## 2027-01-02 15:00Z, swarm manager #2
 
 Landed on the owner's cards: #22840 (charge symmetry) and #22837 (fifth cut: section on discrete symmetries of the atomic braid; pages confirmed in the Recycle Bin, retired-blocks/2027-01-02-braid-mass-discrete-symmetries). Next cut asked of session_01EucfRoTHPt78uvVaWdj8Qg. Owner-rulings rows to collect: #22844 (four), #22840 (with the #22811 row), #22837, besides the earlier ones.
+
+## 2027-01-02 18:10Z, swarm manager #2
+
+OWNER DECISION: "change SM axioms so V and W bound to L. where does that get us?". session_01EucfRm6QEdDzqJjxFoTDu5 prepares the page change (definition "bound to a charge line", one clause in S1, consequences with Lean, proof that the clause is not redundant, consistency model, list of pages that say otherwise). Checker first, then the exact wording to the owner by card. Consequences: u^(de(d+e)) = q, SM u^30 = q; electric turn exponent 3/4 (was a named reading, F8); sin^2 theta_W = 3/8 (was under a premise). Not fixed by it: the step from a turn to a coupling, the length at which it holds, the value of alpha.
