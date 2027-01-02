@@ -12,7 +12,7 @@
   ],
   "label": "prop:categorical-fourier-peter-weyl",
   "kind": "proposition",
-  "title": "Peter–Weyl for an aether with a normalised integral",
+  "title": "Peter–Weyl for a Hopf algebra with a normalised integral",
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-integer-peter-weyl",
     "papers/meqou-foundations/blocks/def-categorical-fourier",
@@ -24,7 +24,6 @@
   ],
   "cites": [
     "references/woronowicz1987",
-    "references/larson-sweedler1969",
     "references/sweedler1969",
     "references/klimyk-schmudgen1997"
   ],
