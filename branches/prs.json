@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:38:28Z",
- "generatedBy": "preview-index.yml run 53223828770",
+ "generatedAt": "2027-01-02T00:41:31Z",
+ "generatedBy": "preview-index.yml run 53224230273",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,23 +64,6 @@
   }
  },
  "prs": [
-  {
-   "number": 22717,
-   "title": "chore(salvage): Merge Train 18h \u2014 non-Lean owner-approved salvage (#22453, #22456, #22472, #22516)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "76079ea1dcb8a8b4518630c5013d3df547cf60fa",
-   "branch": "claude/stale-cleanup-train-18h-2027-01-01",
-   "updatedAt": "2027-01-02T00:38:00Z",
-   "createdAt": "2027-01-02T00:37:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
   {
    "number": 21508,
    "title": "Page: clock version of Huygens for the q-spiral",
@@ -459,18 +442,6 @@
    }
   },
   {
-   "number": 22516,
-   "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d39b7899b1b2a99143e0509517227362d5547e02",
-   "branch": "claude/trilog-imag-tate-rows-2027-01-01",
-   "updatedAt": "2027-01-01T20:05:47Z",
-   "createdAt": "2027-01-01T17:15:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22558,
    "title": "Proposal: Schur\u2013Weyl duality as one general statement (no page changes)",
    "stage": "draft",
@@ -588,18 +559,6 @@
    "thread": {}
   },
   {
-   "number": 22472,
-   "title": "owner-rulings: three rows for the owner card of 2027-01-01 13:30Z",
-   "stage": "draft",
-   "labels": [],
-   "head": "380589a0bc7191642faa3cf4eed186a2a331d988",
-   "branch": "claude/owner-rulings-card-2027-01-01-1330",
-   "updatedAt": "2027-01-01T13:53:32Z",
-   "createdAt": "2027-01-01T13:53:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22390,
    "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
    "stage": "draft",
@@ -650,30 +609,6 @@
    "branch": "claude/habiro-augmentation-filtration-2027-01-01",
    "updatedAt": "2027-01-01T13:45:04Z",
    "createdAt": "2027-01-01T13:45:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22456,
-   "title": "Hain 1994 locator for prop:dilogarithm-heisenberg-simplex-integral",
-   "stage": "draft",
-   "labels": [],
-   "head": "8425b32544078e6936be60fea5aab3887eea4e27",
-   "branch": "claude/hain-locator-dilog-heisenberg-2027-01-01",
-   "updatedAt": "2027-01-01T13:36:19Z",
-   "createdAt": "2027-01-01T13:36:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22453,
-   "title": "Probe: quotient-atom word-length histograms are palindromes for Z = 1..6 (counterexample at Z = 5)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4143eb6d89d46f0280559c8a8e3285965faf5f68",
-   "branch": "claude/palindromicity-z5-check-2027-01-01",
-   "updatedAt": "2027-01-01T13:33:20Z",
-   "createdAt": "2027-01-01T13:33:20Z",
    "author": "litlfred",
    "thread": {}
   },
