@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
         "evidence": "Item 1 is the first two clauses of seifert_gram_jacobian (determinant identity for every unit s, and product 1 at s = 1); Lean allows any second map in place of the transpose. Item 2 is the third clause; the case k = 8 follows when q is not a root of unity. That the two knots have such pairings is the hypothesis in both."
+      },
+      {
+        "field_hash": {
+          "md": "922375df00de",
+          "ts": "7a5d71c68d75",
+          "lean": "371f8def0006",
+          "lean_statement": "87f7525bad78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ec814d29816fcddb6202d21e240e83b96215edd",
+        "evidence": "Item 1 is the first two clauses of seifert_gram_jacobian (determinant identity for every unit s, and product 1 at s = 1); Lean is more general: the pairings are elements of any algebra over the ring, det is any multiplicative map that is s^8 on scalars, which the determinant on rank 8 is, and the second element need not be the transpose. Item 2 is the third clause; the case k = 8 follows when q is not a root of unity. That the two knots have such pairings is the hypothesis in both."
       }
     ]
   }

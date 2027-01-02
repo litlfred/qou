@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
         "evidence": "The three items are the clauses of hbar_slope_statement: the limit for any sequence with a log asymptotic, the instance at the figure-eight knot, and the values 1, 5, 13 with the failure of the exact law on [2 pi/3, 2 pi]. The proof uses the same step length, the same substitution and the same contradiction 16875 = 10816."
+      },
+      {
+        "field_hash": {
+          "md": "866ee32d3a03",
+          "ts": "0abf81c43ecf",
+          "lean": "458b563b162d",
+          "lean_statement": "08c10212f111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ec814d29816fcddb6202d21e240e83b96215edd",
+        "evidence": "The three items are the clauses of hbar_slope_statement: the limit for any sequence with a log asymptotic, the instance at the figure-eight knot, and the values 1, 5, 13 with the failure of the exact law on [2 pi/3, 2 pi]. The proof uses the same step length, the same substitution and the same contradiction 16875 = 10816."
       }
     ]
   }
