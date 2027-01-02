@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T09:21:23Z",
- "generatedBy": "preview-index.yml run 53277555836",
+ "generatedAt": "2027-01-02T09:24:20Z",
+ "generatedBy": "preview-index.yml run 53277737892",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,18 @@
  },
  "prs": [
   {
+   "number": 22762,
+   "title": "Two sentences no longer rule out a fourth generation",
+   "stage": "ready",
+   "labels": [],
+   "head": "37ab70dc4aabc546afb9a0296bb6bdbdfbc569c7",
+   "branch": "claude/fourth-generation-wording-2027-01-02",
+   "updatedAt": "2027-01-02T09:22:51Z",
+   "createdAt": "2027-01-02T09:13:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22772,
    "title": "Second move: algebraic primality and the phase of beta decay go to the speculations",
    "stage": "draft",
@@ -84,23 +96,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22771,
-   "title": "Non-Lean Cleanup Train 18n: salvage 12 more #20017 atomic_write_json ports (75/91 total)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "07aba84d6432212eef976686477941c2e0e59e12",
-   "branch": "claude/non-lean-cleanup-train-18n-2027-01-02",
-   "updatedAt": "2027-01-02T09:20:33Z",
-   "createdAt": "2027-01-02T09:20:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -207,18 +202,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22762,
-   "title": "Two sentences no longer rule out a fourth generation",
-   "stage": "draft",
-   "labels": [],
-   "head": "37ab70dc4aabc546afb9a0296bb6bdbdfbc569c7",
-   "branch": "claude/fourth-generation-wording-2027-01-02",
-   "updatedAt": "2027-01-02T09:13:18Z",
-   "createdAt": "2027-01-02T09:13:18Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22761,
