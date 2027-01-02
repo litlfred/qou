@@ -26,7 +26,7 @@
     "gauge-channel",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand",
+  "leanRef": "qou:QOU.Archimedean.EmSpectral.em_spectral_completeness_hecke",
   "text": "em-spectral-completeness.md",
   "leanSource": "em-spectral-completeness.lean",
   "provenance": "authored"

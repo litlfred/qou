@@ -1,5 +1,0 @@
-*This definition records a choice of the model, not a derived statement.*
-
-Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$ for real $q > 0$. The **$\beta$-decay turn** $M_\beta$ is the element $T_\theta$ of $H_3(q)$ of [the proposition on three strands](#prop:three-strands-turn-by-every-angle) at the angle $\theta = \alpha(q)$. On the two-dimensional representation $V_{(2,1)}$ it has eigenvalues $e^{+i\alpha(q)}$ and $e^{-i\alpha(q)}$, so half its trace there is the factor $\cos\alpha$ of [the cosine resummation](#prop:q-beta-cos-resummation).
-
-The choice is the angle. Three strands supply a turn for every angle, and none of the relations of $H_3(q)$ prefers $\alpha$. The coefficients of $M_\beta$ are real functions of $q$, and [they cannot all be rational](#prop:q-beta-eigenphase-hecke-obstruction). The [transfer matrices of $\beta$ decay](#prop:beta-decay-transfer-matrix), whose entries are rational in $q$, therefore do not give $M_\beta$. A derivation of $\alpha$ would have to come from a further principle that fixes how far the strands turn.
