@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
         "evidence": "neutron_normal_form_support with N = m + 1: non-zero coefficient iff the permutation is Below the crossing word (Lean stores the word reversed, last letter first), prefix-closed, empty word and generators non-zero. Generic q is the ring of Laurent polynomials over Q. The proof follows below_swap, the support bound, the specialisation at q^-2 = 0 and the prefix step."
+      },
+      {
+        "field_hash": {
+          "md": "6da9e8fa4655",
+          "ts": "dc34dc8d7c02",
+          "lean": "16de1ac31d00",
+          "lean_statement": "705c13029115"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "74a134903e20f750c7fd0a01a6bb6d5d533ad9e9",
+        "evidence": "neutron_normal_form_support with N = m + 1: non-zero coefficient iff the permutation is Below the crossing word (Lean stores the word reversed, last letter first), prefix-closed, empty word and generators non-zero. Generic q is the ring of Laurent polynomials over Q. The proof follows below_swap, the support bound, the specialisation at q^-2 = 0 and the prefix step."
       }
     ]
   }

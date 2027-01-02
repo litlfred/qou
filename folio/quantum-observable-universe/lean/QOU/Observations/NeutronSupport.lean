@@ -105,7 +105,6 @@ variable [Algebra ℚ K]
 /-- **Every nucleus is supported below its crossing word.** -/
 theorem build_support (l : List (Fin m × ℚ)) : ∃ c : Perm (Fin (m + 1)) → K,
     build q qi l.reverse = ∑ u, c u • stdElt m u ∧ ∀ u, c u ≠ 0 → Below (l.map Prod.fst) u := by
-  classical
   induction l with
   | nil =>
       refine ⟨fun u => if u = 1 then 1 else 0, ?_, fun u h => ?_⟩
@@ -130,7 +129,6 @@ theorem build_degenerate (l : List (Fin m × ℚ)) (h1 : ∀ p ∈ l, p.2 = 1) :
     ∃ c : Perm (Fin (m + 1)) → ℚ, build (1 : ℚ) 0 l.reverse = ∑ u, c u • stdElt m u ∧
       ∀ u, (Below (l.map Prod.fst) u → c u = e * ((Perm.sign u : ℤ) : ℚ)) ∧
         (¬ Below (l.map Prod.fst) u → c u = 0) := by
-  classical
   induction l with
   | nil =>
       refine ⟨1, one_ne_zero, fun u => if u = 1 then 1 else 0, ?_, fun u => ⟨?_, fun h => ite_eq_right h⟩⟩
