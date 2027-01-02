@@ -27,7 +27,7 @@ These rules were written after the swarm manager's small cases and after my firs
 2. **The fourth power is the first that sees light, and there it is exactly one turn for each face.** For cells with any number of corners, tr D⁴ = 4 Σ (2 − H − 1/H) + a number without phases. In general k turns round a face appear first in D^(4k), with the weight 4·(−1)^k, whatever the neighbours and the first corners are.
 3. **Why the action stops at D⁴ is not derived.** The action in the book has D² only, and light is not in it. The argument with the step of a heat kernel needs dimension four. The book takes that as a choice, and its own page on heat dimension gives zero for every fixed q > 1. What remains is a rule: *take the first power that sees light.* It picks D⁴ without a step and without a dimension, but it is a choice.
 4. **Higher powers are not simply small corrections.** More turns fall away with the step. But from D⁶ on the result depends on which corner of a face is called the first. D⁴ does not.
-5. **A touch of light costs ħ_q.** The proposal that ħ_q cancels needs a connection that is 1 at rest, and the page says 0.
+5. **A touch of light costs ħ_q.** The proposal that ħ_q cancels needs a connection that is 1 at rest. The page gives 0 on the unit of the algebra, and no state at rest for a module.
 6. **D⁴ does not give the constant 2/(3π).** In the book this constant counts harmonic directions on Bring's surface. They are flat, so H = 1 at every face, and D⁴ gives exactly zero for them. The weight of D⁴ is also free.
 
 So D⁴ gives a clean meaning to "one turn", and no number for α.
