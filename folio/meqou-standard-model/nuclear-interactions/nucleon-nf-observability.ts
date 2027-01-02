@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:nuclear-groebner-reduction",
+  interprets: "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
   label: "rem:nucleon-nf-observability",
   uses: ["meqou-geometry-and-mass:def:color-tube-fibers", "def:categorical-neutron", "def:categorical-proton"],
   title:

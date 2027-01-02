@@ -9,7 +9,7 @@ export default remark({
     "meqou-geometry-and-mass:def:quantum-entropy",
     "meqou-geometry-and-mass:def:quantum-temperature",
     "meqou-geometry-and-mass:def:quantum-pressure",
-    "prop:q-game-of-life",
+    "meqou-geometry-and-mass:prop:q-game-of-life",
     "meqou-geometry-and-mass:rem:markov-trace-gibbs-free-energy",
     "prop:weak-kms-passivity-and-neutron-lifetime",
   ],

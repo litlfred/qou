@@ -227,22 +227,11 @@ export default chapter({
 
     // ── §6. Confinement level and the cemetery group ──────────────
     section({
-      title: "Confinement level and the cemetery group",
+      title: "Confinement level of atoms and nuclei",
       label: "sec:confinement-level",
       blocks: [
         "intro-confinement-level",
-        "confinement-level",
-        "confinement-local-constancy",
-        "confinement-local-constancy-proof",
-        "confinement-level-exists",
-        "confinement-level-exists-proof",
-        "confinement-level-unique",
-        "confinement-level-unique-proof",
-        "confinement-level-all-braids",
-        "confinement-level-all-braids-proof",
-        "cemetery-group",
-        "cemetery-group-emergence",
-        "cemetery-group-emergence-proof",
+        "confinement-level-nuclear-reading",
       ],
     }),
 
@@ -529,9 +518,6 @@ export default chapter({
         "averages-of-a-nucleon-remark",
         "nucleon-block-spectral-coordinates-remark",
         "shell-transition-knot-interpretation",
-        "confinement-level-properties",
-        "confinement-level-unique-local-constancy",
-        "cemetery-group-remark",
         "lepton-seifert-cutoff-and-boson-bar-plancherel-order",
         "lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof",
         "borromean-pure-braid-uniqueness-and-neutron-orientation",

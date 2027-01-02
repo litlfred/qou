@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "meqou-standard-model:def:beta-decay-skein",
     "meqou-standard-model:def:stable-nucleus",
-    "meqou-standard-model:prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
     "meqou-standard-model:def:categorical-proton",
     "meqou-standard-model:def:categorical-neutron",
     "meqou-standard-model:def:Q-value-transition",

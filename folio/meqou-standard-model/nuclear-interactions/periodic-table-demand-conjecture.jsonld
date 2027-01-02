@@ -15,9 +15,9 @@
   "title": "The valley of stability is the demand-minimizing locus in $(Z, N)$-space",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-demand-stability",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis",
-    "papers/meqou-standard-model/blocks/def-lp-confined"
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis",
+    "papers/meqou-geometry-and-mass/blocks/def-lp-confined"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-demand-stability",
   "tags": [

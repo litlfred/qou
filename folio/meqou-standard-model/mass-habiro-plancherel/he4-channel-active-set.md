@@ -16,7 +16,7 @@ This measures the binding that the magic-shell coupling must explain beyond the 
 
 **LP formulation**
 
-Apply the [Knot operator selection as linear program with LP duality](#prop:operator-selection-lp) canonical form. The vector $t \in \mathbb{R}^3$ holds the residuals. The matrix $G = I_3$ because the channels are orthogonal at leading order. Sub-braid corrections are sub-percent. The binding target is:
+Apply the [Knot operator selection as linear program with LP duality](#meqou-geometry-and-mass:prop:operator-selection-lp) canonical form. The vector $t \in \mathbb{R}^3$ holds the residuals. The matrix $G = I_3$ because the channels are orthogonal at leading order. Sub-braid corrections are sub-percent. The binding target is:
 $$
   n_\mathrm{target} \;=\; \Delta_\mathrm{coupling}(2, 2)
   \;=\; \Delta_\mathrm{cat}({}^4\mathrm{He}) - 2\,\Delta_\mathrm{cat}({}^3\mathrm{He})

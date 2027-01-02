@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Each residue is the holonomy of a braid loop around a singular fibre",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum"
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum",
   "tags": [
     "holonomy",
     "residue",

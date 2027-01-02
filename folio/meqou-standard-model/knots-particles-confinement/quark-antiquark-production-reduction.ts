@@ -20,7 +20,7 @@ export default remark({
     "def:down-quark",
     "def:categorical-meson",
     "def:four-term-pair-nucleon",
-    "prop:confinement-operator-selection",
+    "meqou-geometry-and-mass:prop:confinement-operator-selection",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([photon](#def:photon))" },

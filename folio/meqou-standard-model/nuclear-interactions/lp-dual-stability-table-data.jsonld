@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Frobenius Gram-product vectors $Gx$ and LP-stability margins for nucleons and quarks at $q_0$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-lp-dual-stability"
+    "papers/meqou-geometry-and-mass/blocks/prop-lp-dual-stability"
   ],
   "tags": [
     "extracted-table"

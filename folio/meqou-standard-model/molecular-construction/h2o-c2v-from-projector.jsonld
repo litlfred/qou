@@ -15,7 +15,7 @@
   "title": "$C_{2v}$ as the stabiliser of the H₂O assembly projector",
   "uses": [
     "papers/meqou-standard-model/blocks/def-h2o-molecular-braid",
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector"
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-h2o-molecular-braid",
   "tags": [

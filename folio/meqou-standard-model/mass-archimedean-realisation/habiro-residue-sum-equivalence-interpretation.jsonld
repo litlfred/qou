@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-habiro-residue-sum-equivalence",
     "papers/meqou-standard-model/blocks/cor-habiro-expansion-atomic",
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum",
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum",
     "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-habiro-residue-sum-equivalence",

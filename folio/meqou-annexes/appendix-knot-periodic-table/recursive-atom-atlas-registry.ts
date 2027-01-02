@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "def:recursive-atom-atlas",
     "meqou-standard-model:def:confined-particle",
-    "meqou-standard-model:prop:confinement-sdp",
+    "meqou-geometry-and-mass:prop:confinement-sdp",
     "meqou-standard-model:prop:fermion-boson-knot-link",
   ],
   cites: ["wenzl1988", "ame2020", "pdg2024", "codata2022"],

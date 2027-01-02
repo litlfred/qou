@@ -31,7 +31,7 @@ algorithm ([derivation chain](#meqou-standard-model:prose:pre-archimedean-deriva
    Candidates are built by pair production from photons, and a
    semidefinite program over the :refterm[Frobenius pairing]{#frobenius-pairing} selects among them;
    its dual variables record which blocks the selected state saturates
-   ([confinement program](#meqou-standard-model:prop:confinement-sdp)). Where this selection
+   ([confinement program](#meqou-geometry-and-mass:prop:confinement-sdp)). Where this selection
    is complete and where it is still open is recorded composite by
    composite in the nuclear and mass chapters.
 

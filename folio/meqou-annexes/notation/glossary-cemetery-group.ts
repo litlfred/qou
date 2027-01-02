@@ -4,6 +4,6 @@ export default remark({
   label: "rem:glossary-cemetery-group",
   title: "Cemetery group",
   tags: ["glossary", "cemetery-group", "klr", "observation-frame"],
-  uses: ["meqou-standard-model:def:cemetery-group"],
+  uses: ["meqou-geometry-and-mass:def:cemetery-group"],
   cites: ["khovanovlauda2009"],
 });

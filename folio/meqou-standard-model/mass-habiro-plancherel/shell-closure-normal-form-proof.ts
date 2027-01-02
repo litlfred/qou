@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:shell-closure-normal-form",
     "meqou-foundations:def:hecke-normal-form",
-    "prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
     "thm:groebner-shirshov-energy",
   ],
   authorNotes: [

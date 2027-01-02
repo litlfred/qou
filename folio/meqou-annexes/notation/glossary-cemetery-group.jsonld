@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Cemetery group",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-cemetery-group"
+    "papers/meqou-geometry-and-mass/blocks/def-cemetery-group"
   ],
   "cites": [
     "references/khovanovlauda2009"

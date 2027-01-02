@@ -9,7 +9,7 @@ export default proposition({
   },
   uses: [
     "rem:q-integer-mass-formula",
-    "prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
     "prop:wedderburn-weight-canonical",
   ],
   cites: ["schrijver1986theory"],

@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/rem-benzene-assembly-spine",
     "papers/meqou-foundations/blocks/def-hecke-normal-form"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-lp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-lp",
   "tags": [
     "assembly-spine",
     "normal-form",

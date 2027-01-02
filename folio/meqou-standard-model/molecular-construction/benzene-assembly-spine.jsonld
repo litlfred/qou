@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The $\\gamma\\gamma$-from-light assembly spine to benzene",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+    "papers/meqou-geometry-and-mass/blocks/def-molecular-assembly-projector",
     "papers/meqou-foundations/blocks/def-embeddable-knot-operator",
     "papers/meqou-standard-model/blocks/def-quark-antiquark-production",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"

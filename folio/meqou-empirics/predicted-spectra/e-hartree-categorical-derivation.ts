@@ -37,7 +37,7 @@ export default remark({
     "prop:alpha-em-shift-multiplicative-chain",
     "meqou-standard-model:prop:h2-lp-dual-binding",
     "meqou-standard-model:rem:ilp-covalent-bond",
-    "meqou-standard-model:prop:lp-dual-stability",
+    "meqou-geometry-and-mass:prop:lp-dual-stability",
     "meqou-geometry-and-mass:prop:spectral-sequence-collapse",
     "meqou-standard-model:cor:commutative-chirality-vanishes",
     "rem:bohr-radius-categorical",

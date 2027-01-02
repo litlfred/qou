@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Confinement reading of the LP-dual stability criterion",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-lp-dual-stability"
+    "papers/meqou-geometry-and-mass/blocks/prop-lp-dual-stability"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-lp-dual-stability",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-lp-dual-stability",
   "tags": [
     "lp-duality",
     "confinement",

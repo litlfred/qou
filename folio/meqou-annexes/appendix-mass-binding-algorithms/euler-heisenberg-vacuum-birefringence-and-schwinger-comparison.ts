@@ -8,7 +8,7 @@ export default remark({
     "meqou-standard-model:thm:euler-heisenberg-vacuum-birefringence-and-schwinger",
   uses: [
     "meqou-standard-model:thm:euler-heisenberg-vacuum-birefringence-and-schwinger",
-    "alg:rationalized-dual-slack-certificate",
+    "meqou-geometry-and-mass:alg:rationalized-dual-slack-certificate",
   ],
   cites: [
     "schwinger1951",

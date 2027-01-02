@@ -19,10 +19,10 @@
     "papers/meqou-standard-model/blocks/def-co2-molecular-braid",
     "papers/meqou-standard-model/blocks/def-ch4-molecular-braid",
     "papers/meqou-standard-model/blocks/def-h2o-molecular-braid",
-    "papers/meqou-standard-model/blocks/def-iterated-confinement-layer",
-    "papers/meqou-standard-model/blocks/thm-toric-diophantine-stoichiometry"
+    "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer",
+    "papers/meqou-geometry-and-mass/blocks/thm-toric-diophantine-stoichiometry"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-toric-diophantine-stoichiometry",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-toric-diophantine-stoichiometry",
   "cites": [
     "references/deloera-hemmecke-koeppe2013",
     "references/graver1975",

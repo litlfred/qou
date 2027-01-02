@@ -14,7 +14,7 @@
   "kind": "diagram",
   "title": "Jet tower of exp_q at illustrative q = 3/2, levels N = 0..4",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+    "papers/meqou-geometry-and-mass/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
     "papers/meqou-geometry-and-mass/blocks/prop-q-exponential-taylor"
   ],
   "tags": [

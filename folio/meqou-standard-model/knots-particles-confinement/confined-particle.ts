@@ -15,7 +15,7 @@ export default definition({
     "tbl:knot-particle-dictionary-table1-data",
     "def:borromean-baryon",
     "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
-    "def:confinement-level",
+    "meqou-geometry-and-mass:def:confinement-level",
   ],
   tags: [
     "confinement",

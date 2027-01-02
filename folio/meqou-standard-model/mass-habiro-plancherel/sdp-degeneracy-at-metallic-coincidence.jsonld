@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "SDP degeneracy at cost-coincidence detects the metallic-ratio ladder",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
-    "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp",
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp",
     "papers/meqou-standard-model/blocks/rem-color-superconductivity-borromean"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp",
   "tags": [
     "metallic-ratio",
     "lp-degeneracy",

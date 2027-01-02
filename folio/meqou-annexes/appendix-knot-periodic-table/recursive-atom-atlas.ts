@@ -13,7 +13,7 @@ export default definition({
   uses: [
     "meqou-standard-model:def:confined-particle",
     "meqou-standard-model:prop:fermion-boson-knot-link",
-    "meqou-standard-model:prop:confinement-sdp",
+    "meqou-geometry-and-mass:prop:confinement-sdp",
   ],
   cites: ["wenzl1988", "ame2020"],
   computation: {

@@ -22,7 +22,7 @@ export default table({
     "meqou-annexes:rem:sm-gauge-truncation",
     "prop:transcription-fibre-rank-two",
     "prop:split-bundle-five-unique",
-    "meqou-standard-model:prop:confinement-sdp",
+    "meqou-geometry-and-mass:prop:confinement-sdp",
     "meqou-annexes:prop:even-strand-generation",
     "prop:exclusion-channel-exterior-square",
     "meqou-annexes:prop:strand-slot-separates-gen1",

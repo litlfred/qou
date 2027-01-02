@@ -27,7 +27,7 @@ The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $
 
 **Rigorous results**
 
-1. **The bare LP/SDP framework.** Strong duality for the [operator-selection LP](#meqou-standard-model:prop:operator-selection-lp) (classical, and holding when the feasible set is non-empty, as recorded in [its degeneracy remark](#meqou-standard-model:rem:operator-selection-lp-degeneracy)) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
+1. **The bare LP/SDP framework.** Strong duality for the [operator-selection LP](#meqou-geometry-and-mass:prop:operator-selection-lp) (classical, and holding when the feasible set is non-empty, as recorded in [its degeneracy remark](#meqou-geometry-and-mass:rem:operator-selection-lp-degeneracy)) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
 
 2. **The Frobenius / curvature-rank decomposition.** The Gröbner–Shirshov spectral sequence collapses at $E_1$ ([spectral sequence collapse](#meqou-geometry-and-mass:prop:spectral-sequence-collapse)). The curvature rank does not decompose the molecular operator further, since [every standard basis word has rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank). The covalent bond shares two electrons through two crossings.
 
@@ -41,7 +41,7 @@ A covalent bond shares exactly two electrons via Pauli exclusion and singlet pai
 
 **Mechanism B: quadratic-form structure of the Frobenius LP**
 
-The molecular SDP is a quadratic program over the Frobenius Gram matrix on the quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$, where the induced pairing is non-degenerate (on $H_n$ itself $\det G = 0$ because the $(1^3)$ block lies in the radical; see the dual program of [Knot operator selection as linear program with LP duality](#meqou-standard-model:prop:operator-selection-lp)). A single perturbation $\varepsilon$ turns on the covalent constraint in the quadratic primal. The Legendre/Schur-complement dual is $y_{\mathrm{cov}}(\varepsilon) = \tfrac{1}{2}\varepsilon^{2}\,(G^{-1})_{\mathrm{cov,cov}} + O(\varepsilon^{4})$. If $\varepsilon \propto \alpha_{EM}$, this gives $y_{\mathrm{cov}} \propto \alpha_{EM}^{2}$ with no linear term.
+The molecular SDP is a quadratic program over the Frobenius Gram matrix on the quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$, where the induced pairing is non-degenerate (on $H_n$ itself $\det G = 0$ because the $(1^3)$ block lies in the radical; see the dual program of [Knot operator selection as linear program with LP duality](#meqou-geometry-and-mass:prop:operator-selection-lp)). A single perturbation $\varepsilon$ turns on the covalent constraint in the quadratic primal. The Legendre/Schur-complement dual is $y_{\mathrm{cov}}(\varepsilon) = \tfrac{1}{2}\varepsilon^{2}\,(G^{-1})_{\mathrm{cov,cov}} + O(\varepsilon^{4})$. If $\varepsilon \propto \alpha_{EM}$, this gives $y_{\mathrm{cov}} \propto \alpha_{EM}^{2}$ with no linear term.
 
 **Gap.** The bare separated-atom configuration must be a smooth interior point. The covalent constraint must be active at $\varepsilon = 0$ as an equality. In practice, the activation is a kink. The dual $y_{\mathrm{cov}}$ jumps non-smoothly. The linear coefficient is generically non-zero. A rigorous version requires the bare atoms to saturate the Frobenius-pairing equality. This is not verified. It is the source of the refutation of the $y_{\mathrm{cov}}$ form.
 

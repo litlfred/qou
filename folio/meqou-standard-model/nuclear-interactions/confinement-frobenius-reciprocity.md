@@ -4,7 +4,7 @@ $$
   A^*(T) \;=\; \{\, i \in \{1, \ldots, d\} \;:\; y_i^* > 0 \,\}.
 $$
 
-*For every observable $O \in H_n(q)$, the physical expectation value of $O$ in the bound state $T$ is identified with the Frobenius pairing of $O$ with the primal optimum, $\langle O \rangle_T = \sum_j x_j^* \langle O, b_j \rangle$. When the optimum is stationary, $x^*_j = \sum_{i \in A^*(T)} (G^{-1})_{ji} u^*_i$ on $A^*(T)$ and $x^*_j = 0$ off it, [the stationarity proposition](#prop:gram-inverse-active-pairing-under-stationarity) turns this into the **Gram-inverse dual pairing weighted by LP-active shadow prices**:*
+*For every observable $O \in H_n(q)$, the physical expectation value of $O$ in the bound state $T$ is identified with the Frobenius pairing of $O$ with the primal optimum, $\langle O \rangle_T = \sum_j x_j^* \langle O, b_j \rangle$. When the optimum is stationary, $x^*_j = \sum_{i \in A^*(T)} (G^{-1})_{ji} u^*_i$ on $A^*(T)$ and $x^*_j = 0$ off it, [the stationarity proposition](#meqou-geometry-and-mass:prop:gram-inverse-active-pairing-under-stationarity) turns this into the **Gram-inverse dual pairing weighted by LP-active shadow prices**:*
 
 $$
   \boxed{\;

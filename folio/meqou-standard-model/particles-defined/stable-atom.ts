@@ -12,7 +12,7 @@ export default definition({
   },
   uses: [
     "def:atom-word",
-    "def:lp-stable",
+    "meqou-geometry-and-mass:def:lp-stable",
   ],
   cites: [],
   tags: [

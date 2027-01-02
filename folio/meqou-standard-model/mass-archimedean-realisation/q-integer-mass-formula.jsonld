@@ -15,7 +15,7 @@
   "title": "Liquid-drop coefficients written with quantum integers (fitted)",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
-    "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
+    "papers/meqou-geometry-and-mass/blocks/prop-operator-selection-lp",
     "papers/meqou-standard-model/blocks/prop-palindromicity-orbital-type"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",

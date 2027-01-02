@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The five-layer iterated confinement tower as zero-counterterm algebraic renormalization",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-iterated-confinement-layer",
-    "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability",
+    "papers/meqou-geometry-and-mass/blocks/def-iterated-confinement-layer",
+    "papers/meqou-geometry-and-mass/blocks/thm-adiabatic-confinement-gap-stability",
     "papers/meqou-standard-model/blocks/rem-shell-filling-electronegativity-ilp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-adiabatic-confinement-gap-stability",
   "cites": [
     "references/wilson1971",
     "references/weinberg1990",

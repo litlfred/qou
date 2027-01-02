@@ -5,7 +5,7 @@ export default definition({
   defines: ["h2o-molecular-braid"],
   title: "Water $H_2O$ as a molecular braid",
   lean: { ref: "qou:QOU.Molecular.waterParts", validation: "not_checked" },
-  uses: ["def:molecular-assembly-projector", "def:molecular-strand-partition"],
+  uses: ["meqou-geometry-and-mass:def:molecular-assembly-projector", "meqou-geometry-and-mass:def:molecular-strand-partition"],
   tags: [
     "water",
     "H2O",

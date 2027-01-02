@@ -11,7 +11,7 @@ export default remark({
   interprets: "def:stable-atom",
   uses: [
     "def:stable-atom",
-    "def:confinement-level",
+    "meqou-geometry-and-mass:def:confinement-level",
     "ident:mass-endomorphism-tower",
   ],
   tags: [

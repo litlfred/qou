@@ -20,7 +20,7 @@ export default remark({
     // the atomic braid. (No quotation marks in comments inside these
     // arrays: the manifest parsers extract every quoted string in the
     // array region, so quoted prose becomes a phantom entry.)
-    "meqou-standard-model:prop:gb-residue-spectral-sum",
+    "meqou-geometry-and-mass:prop:gb-residue-spectral-sum",
     "rem:bw-mass-decomposition-dictionary",
     // The factorisation of H_q(lambda) behind the magic-number enhancement.
     "meqou-standard-model:prop:shell-schur-weyl-self-duality",

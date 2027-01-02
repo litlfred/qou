@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Topological selection of the confinement operator",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection",
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection",
     "papers/meqou-geometry-and-mass/blocks/prop-borromean-brunnian-unlinking",
     "papers/meqou-geometry-and-mass/blocks/prop-frobenius-gram-matrix",
     "papers/meqou-standard-model/blocks/rem-confinement-operator-selection-interpretation"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-operator-selection",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection",
   "cites": [
     "references/kawauchi1996"
   ],

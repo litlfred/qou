@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Prior art for symmetry-reduced bootstrap programs and machine-checked dual certificates",
   "uses": [
-    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+    "papers/meqou-geometry-and-mass/blocks/alg-rationalized-dual-slack-certificate"
   ],
-  "interprets": "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/alg-rationalized-dual-slack-certificate",
   "cites": [
     "references/farkas1902",
     "references/kantorovich1939",

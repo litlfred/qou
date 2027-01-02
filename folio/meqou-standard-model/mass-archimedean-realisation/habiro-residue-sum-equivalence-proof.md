@@ -6,7 +6,7 @@ polynomial part and its principal parts. Both are exact identities of integer po
 after clearing the denominator, so they remain equal after evaluation at any $u_0$ at
 which $u_0$ and $u_0^4 + 1$ are invertible.
 
-**Step 1: the cleared numerator.** By [the residue spectral sum](#prop:gb-residue-spectral-sum),
+**Step 1: the cleared numerator.** By [the residue spectral sum](#meqou-geometry-and-mass:prop:gb-residue-spectral-sum),
 Step 2, which rests on [the pole structure of the mass trace](#prop:full-pole-structure-mass-trace),
 there are $e \ge 0$ and $\widetilde N \in \mathbb{Z}[u]$ with
 $$

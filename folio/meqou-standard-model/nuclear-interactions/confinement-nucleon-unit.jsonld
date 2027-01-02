@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-lp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-lp",
   "tags": [
     "confinement",
     "nucleon",

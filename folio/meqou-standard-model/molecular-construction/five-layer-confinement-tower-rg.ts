@@ -9,14 +9,14 @@ export default remark({
   label: "rem:five-layer-confinement-tower-rg",
   title:
     "The five-layer iterated confinement tower as zero-counterterm algebraic renormalization",
-  interprets: "thm:adiabatic-confinement-gap-stability",
+  interprets: "meqou-geometry-and-mass:thm:adiabatic-confinement-gap-stability",
   lean: {
     ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.neutron_star_electron_capture_threshold",
     validation: "not_checked",
   },
   uses: [
-    "def:iterated-confinement-layer",
-    "thm:adiabatic-confinement-gap-stability",
+    "meqou-geometry-and-mass:def:iterated-confinement-layer",
+    "meqou-geometry-and-mass:thm:adiabatic-confinement-gap-stability",
     "rem:shell-filling-electronegativity-ilp",
   ],
   cites: [

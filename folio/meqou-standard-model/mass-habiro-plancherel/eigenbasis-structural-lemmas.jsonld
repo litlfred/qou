@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Content–twist eigenbasis: parity, conjugation duality, and framing rationality of Wedderburn characters",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-categorical"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-categorical",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-categorical",
   "cites": [
     "references/bokut2001",
     "references/casselman1994",

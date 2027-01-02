@@ -15,7 +15,7 @@
   "title": "The Mittag-Leffler residue sum as a heuristic shadow of the Habiro expansion",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace",
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum"
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-full-pole-structure-mass-trace",
   "text": "full-pole-structure-mass-trace-interpretation.md",

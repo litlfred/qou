@@ -13,7 +13,7 @@ $\widetilde N$ has two exact rewritings:*
 2. *the **partial-fraction (Mittag-Leffler) decomposition**
    $f_w = P(u) + A(u)\,u^{-e} + B(u)/(u^4+1)^{n-1}$ with $P, A, B \in \mathbb{Z}[u]$,
    $\deg A < e$, $\deg B < 4(n-1)$: the entire part, the principal part at $u = 0$, and the
-   cyclotomic part of the [residue spectral sum](#prop:gb-residue-spectral-sum).*
+   cyclotomic part of the [residue spectral sum](#meqou-geometry-and-mass:prop:gb-residue-spectral-sum).*
 
 *For every $q_0 > 0$, with $u_0 > 0$ satisfying $u_0^2 = q_0$, the two values agree:*
 

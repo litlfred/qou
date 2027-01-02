@@ -11,5 +11,5 @@ export default remark({
     "assembly-projector",
     "molecular-symmetry",
   ],
-  uses: ["def:h2o-molecular-braid", "def:molecular-assembly-projector"],
+  uses: ["def:h2o-molecular-braid", "meqou-geometry-and-mass:def:molecular-assembly-projector"],
 });

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Location of the aether binding energies in the physical chamber",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis"
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-nuclear-chamber-groebner-basis",
   "text": "nuclear-chamber-groebner-basis-aether-location.md",
   "provenance": "authored"
 }

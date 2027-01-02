@@ -30,7 +30,7 @@ the level-1 $\hat{V}$ model is.
 
 The level-1 $\hat V^{(1)}$ baseline entering this proposition is
 produced by the SDP-feasible confinement operator of
-[the confinement semidefinite program](#prop:confinement-sdp).  When the confinement
+[the confinement semidefinite program](#meqou-geometry-and-mass:prop:confinement-sdp).  When the confinement
 SDP is at a rank-1 solution (scalar LP regime) the baseline $\hat V$
 is a real braid-word product and the boundedness hypothesis
 $|\Delta^{(n)}| \le \Delta_{\max}$ holds empirically (numerically,

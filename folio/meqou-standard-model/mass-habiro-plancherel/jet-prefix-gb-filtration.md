@@ -1,4 +1,4 @@
-Let $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) = H_n(R, q)$ be the [confinement filtration](#def:confinement-level) at generic $q$, an increasing chain of sums of whole Wedderburn blocks, and let $e_\lambda$, $\lambda \vdash n$, be the central primitive idempotents. For each level $j$ put
+Let $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) = H_n(R, q)$ be the [confinement filtration](#meqou-geometry-and-mass:def:confinement-level) at generic $q$, an increasing chain of sums of whole Wedderburn blocks, and let $e_\lambda$, $\lambda \vdash n$, be the central primitive idempotents. For each level $j$ put
 
 ```tex
 \[

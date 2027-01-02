@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of Toffoli LP-stability with measurement",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability"
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
   "text": "toffoli-lp-stability-comparison.md",
   "provenance": "authored"
 }

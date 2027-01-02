@@ -1,4 +1,4 @@
-The [proposition](#prop:confinement-operator-selection) is a statement about braid words. This remark records how the model uses it and how it relates to the link-theoretic statement and to the operator-space data.
+The [proposition](#meqou-geometry-and-mass:prop:confinement-operator-selection) is a statement about braid words. This remark records how the model uses it and how it relates to the link-theoretic statement and to the operator-space data.
 
 **The selection principle.** The model encodes confinement, the requirement that no proper subset of the three quarks can be isolated, as the requirement that the braid closure be a nontrivial three-component Brunnian link. Among three-strand braid closures, the Borromean braid $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ is selected as the confinement operator by crossing-minimal Brunnian nontriviality. This is a modelling choice, not a theorem.
 

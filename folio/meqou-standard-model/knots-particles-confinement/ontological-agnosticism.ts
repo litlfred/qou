@@ -7,7 +7,7 @@ export default remark({
     "Crystal-limit observables transport flatly to the generic fibre",
   uses: [
     "meqou-geometry-and-mass:prop:gb-spectral-sequence",
-    "def:cemetery-group",
+    "meqou-geometry-and-mass:def:cemetery-group",
     "meqou-foundations:def:exceptional-divisor",
   ],
   cites: [

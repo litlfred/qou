@@ -16,7 +16,7 @@ export default remark({
     "ident:confinement-frobenius-reciprocity",
     "def:knot-factor-frobenius-pairing",
     "meqou-foundations:rem:yekutieli-stokes",
-    "prop:confinement-operator-selection",
+    "meqou-geometry-and-mass:prop:confinement-operator-selection",
   ],
   authorNotes: [
     {

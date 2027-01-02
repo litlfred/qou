@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "The flip amplitude with two proton controls, read against the Toffoli gate",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
-    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part",
-    "papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
+    "papers/meqou-geometry-and-mass/blocks/prop-flip-amplitude-and-part",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-circuits-reversible-functions",
     "papers/meqou-geometry-and-mass/blocks/prop-flw-jones-wenzl-density"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
   "tags": [
     "toffoli",
     "planck-time",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-groebner-shirshov-energy",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/unital-groebner-bases/blocks/thm-ugb-main"
   ],
   "cites": [

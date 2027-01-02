@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:operator-selection-lp",
+  interprets: "meqou-geometry-and-mass:prop:operator-selection-lp",
   label: "rem:sdp-degeneracy-at-metallic-coincidence",
   title:
     "SDP degeneracy at cost-coincidence detects the metallic-ratio ladder",
@@ -15,8 +15,8 @@ export default remark({
     "lean-proved",
   ],
   uses: [
-    "prop:operator-selection-lp",
-    "prop:confinement-sdp",
+    "meqou-geometry-and-mass:prop:operator-selection-lp",
+    "meqou-geometry-and-mass:prop:confinement-sdp",
     "rem:color-superconductivity-borromean",
   ],
   cites: [],

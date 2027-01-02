@@ -405,8 +405,6 @@ export default chapter({
         "two-strand-singlet-unit-trace",
         "borromean-brunnian-unlinking",
         "borromean-brunnian-unlinking-proof",
-        "gs-normal-form-crystal-readings",
-        "gs-normal-form-crystal-readings-proof",
         "braid-exclusion-symmetric-character-ratio",
         "braid-exclusion-symmetric-character-ratio-proof",
       ],

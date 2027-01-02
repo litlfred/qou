@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Deterministic cellular-automaton models of Peña et al. and 't Hooft",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-q-game-of-life",
-    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
+    "papers/meqou-geometry-and-mass/blocks/prop-flip-amplitude-and-part"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-q-game-of-life",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
   "cites": [
     "references/pena2022",
     "references/thooft2016"

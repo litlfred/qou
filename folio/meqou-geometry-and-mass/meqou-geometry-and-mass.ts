@@ -56,5 +56,6 @@ export default paper({
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
     chapterRef({ dir: "fluid-dynamics" }), // Fluid dynamics of the brane (moved from Vol 2 to Vol 1, bean qou-v5c1)
     chapterRef({ dir: "information" }), // Information: horizons, derivations, incompleteness, entropy and channels, coordinate-free (owner 2026-12-28, DR-3662)
+    chapterRef({ dir: "computation" }), // Computation: normal forms, confinement levels and programs, assembly of blocks, circuits, in the tile transcription (owner 2026-12-28, DR-3662)
   ],
 });

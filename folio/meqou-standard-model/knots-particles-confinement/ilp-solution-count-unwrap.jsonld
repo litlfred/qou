@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-stable-atom-decidable"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-confinement-level",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-confinement-level",
   "tags": [
     "ilp",
     "solution-count",

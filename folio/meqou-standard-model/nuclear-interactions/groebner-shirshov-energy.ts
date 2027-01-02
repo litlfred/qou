@@ -18,7 +18,7 @@ export default theorem({
   },
   uses: [
     "unital-groebner-bases:thm:ugb-main",
-    "prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
     "meqou-geometry-and-mass:def:habiro-ring",
     "def:archimedean-realization-functor",
   ],

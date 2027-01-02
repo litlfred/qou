@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:operator-selection-lp",
+  interprets: "meqou-geometry-and-mass:prop:operator-selection-lp",
   label: "rem:operator-selection-lp-interpretation",
   title: "Economic reading of the LP dual variables",
   authorNotes: [
@@ -26,5 +26,5 @@ export default remark({
         "intent (bean `qou-v7qj`).",
     },
   ],
-  uses: ["prop:operator-selection-lp"],
+  uses: ["meqou-geometry-and-mass:prop:operator-selection-lp"],
 });

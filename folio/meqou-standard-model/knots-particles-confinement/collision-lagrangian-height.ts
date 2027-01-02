@@ -9,7 +9,7 @@ export default remark({
     "prop:collision-gap-threshold",
     "prop:collision-no-metastability",
     "def:confined-particle",
-    "meqou-annexes:alg:collision-height-sdp-certificate",
+    "meqou-geometry-and-mass:alg:collision-height-sdp-certificate",
     "prop:live-blocks-audible",
   ],
   computation: {

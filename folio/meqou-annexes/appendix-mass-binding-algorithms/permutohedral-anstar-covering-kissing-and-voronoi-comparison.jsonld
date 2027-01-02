@@ -15,7 +15,7 @@
   "title": "90-dps lattice-geometry audit and $n = 1 \\dots 8$ covering-versus-packing comparison for permutohedral $A_n^*$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
-    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+    "papers/meqou-geometry-and-mass/blocks/alg-rationalized-dual-slack-certificate"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
   "cites": [

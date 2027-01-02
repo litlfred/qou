@@ -15,13 +15,13 @@
   "title": "Aether-independence of computation",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-toffoli-q-and",
-    "papers/meqou-standard-model/blocks/prop-toffoli-lp-stability",
-    "papers/meqou-standard-model/blocks/prop-q-game-of-life",
-    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part",
-    "papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-lp-stability",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-game-of-life",
+    "papers/meqou-geometry-and-mass/blocks/prop-flip-amplitude-and-part",
+    "papers/meqou-geometry-and-mass/blocks/prop-toffoli-circuits-reversible-functions",
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-toffoli-transfer-matrix",
   "cites": [
     "references/thooft2016"
   ],

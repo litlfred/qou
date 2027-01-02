@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Strutinsky's shell correction as the categorical residue sum",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-gb-residue-spectral-sum",
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-residue-spectral-sum",
     "papers/meqou-empirics/blocks/rem-bw-mass-decomposition-dictionary",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],

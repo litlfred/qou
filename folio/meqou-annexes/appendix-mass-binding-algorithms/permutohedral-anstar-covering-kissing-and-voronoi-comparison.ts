@@ -8,7 +8,7 @@ export default remark({
     "meqou-geometry-and-mass:thm:permutohedral-anstar-covering-kissing-and-voronoi",
   uses: [
     "meqou-geometry-and-mass:thm:permutohedral-anstar-covering-kissing-and-voronoi",
-    "alg:rationalized-dual-slack-certificate",
+    "meqou-geometry-and-mass:alg:rationalized-dual-slack-certificate",
   ],
   cites: [
     "conway-sloane1991",

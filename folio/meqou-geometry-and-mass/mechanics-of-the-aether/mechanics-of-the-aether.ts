@@ -231,12 +231,10 @@ export default chapter({
       ],
     }),
     section({
-      title: "Computation",
+      title: "A Braid as a Program",
       label: "sec:aether-computation",
       blocks: [
         "aether-computation-intro",
-        "toffoli-hadamard-universality",
-        "flw-jones-wenzl-density",
         "skein-turing-machine",
         "jvw-tractable-orders",
         "jvw-tractable-orders-proof",

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Candidate three-strand confinement operators of exponent sum zero: $(2,1)$ character and Markov trace on the proton",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
   "tags": [
     "extracted-table"

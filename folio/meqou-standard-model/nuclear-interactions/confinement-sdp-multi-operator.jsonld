@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Which blocks carry the optimum",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-sdp"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-confinement-sdp",
   "tags": [
     "interpretation",
     "complementary-slackness",

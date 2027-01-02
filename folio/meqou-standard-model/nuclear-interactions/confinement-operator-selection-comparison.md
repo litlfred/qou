@@ -1,4 +1,4 @@
-These evaluations at the aether deformation parameter illustrate, but do not enter, [the selection of the confinement operator](#prop:confinement-operator-selection).
+These evaluations at the aether deformation parameter illustrate, but do not enter, [the selection of the confinement operator](#meqou-geometry-and-mass:prop:confinement-operator-selection).
 
 At the aether deformation parameter $q_0$, in $H_3(q_0)$, the unconfined proton quarks $(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ yield the product of typed crossing elements:
 

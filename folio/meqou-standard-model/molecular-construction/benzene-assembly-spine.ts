@@ -22,7 +22,7 @@ export default remark({
     ],
   },
   uses: [
-    "def:molecular-assembly-projector",
+    "meqou-geometry-and-mass:def:molecular-assembly-projector",
     "meqou-foundations:def:embeddable-knot-operator",
     "def:quark-antiquark-production",
     "meqou-foundations:def:f-bor-borromean-observable",

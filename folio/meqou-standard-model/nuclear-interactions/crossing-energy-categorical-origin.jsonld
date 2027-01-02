@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-foundations/blocks/rem-r-matrix-braiding"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-crossing-energy",

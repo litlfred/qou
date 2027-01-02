@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-nucleon-word-characters",
     "papers/meqou-standard-model/blocks/prop-nucleon-word-two-dim-character",
     "papers/meqou-standard-model/blocks/def-quark-antiquark-production",
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
   "tags": [
     "pair-production",

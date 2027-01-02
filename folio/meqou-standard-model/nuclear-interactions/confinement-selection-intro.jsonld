@@ -13,7 +13,7 @@
   "label": "sec:confinement-selection-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement"
   ],
   "cites": [

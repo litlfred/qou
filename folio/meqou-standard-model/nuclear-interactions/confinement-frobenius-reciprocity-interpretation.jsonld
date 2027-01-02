@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
     "papers/meqou-standard-model/blocks/def-knot-factor-frobenius-pairing",
     "papers/meqou-foundations/blocks/rem-yekutieli-stokes",
-    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+    "papers/meqou-geometry-and-mass/blocks/prop-confinement-operator-selection"
   ],
   "interprets": "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
   "tags": [

@@ -19,7 +19,7 @@ export default definition({
     "prop:nucleon-word-characters",
     "prop:nucleon-word-two-dim-character",
     "def:quark-antiquark-production",
-    "prop:confinement-operator-selection",
+    "meqou-geometry-and-mass:prop:confinement-operator-selection",
   ],
   authorNotes: [
     { kind: "status", date: "2027-01-02", body: "Conjecture to definition (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBjvCYijFwVBJ5Dw7VYHYcJ). The flavours are input and the independence of the photon coefficients holds by construction, so the block names a construction. The selection of B_3 by minimum action is stated as not proved. chi_(2,1) does have a product form: prop:nucleon-word-two-dim-character. Bean qou-0ho8.", see: "docs/audits/2027-01-02-particle-and-molecule-conjectures.md" },

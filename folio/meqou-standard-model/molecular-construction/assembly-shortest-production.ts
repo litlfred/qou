@@ -9,7 +9,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:assembly-shortest-production",
   title: "The assembly path is canonical: shortest word up to symmetry",
-  interprets: "prop:confinement-lp",
+  interprets: "meqou-geometry-and-mass:prop:confinement-lp",
   uses: [
     "rem:benzene-assembly-spine",
     "meqou-foundations:def:hecke-normal-form",

@@ -19,8 +19,8 @@ export default remark({
   ],
   uses: [
     "prop:demand-stability",
-    "prop:nuclear-groebner-reduction",
-    "prop:nuclear-chamber-groebner-basis",
-    "def:lp-confined",
+    "meqou-geometry-and-mass:prop:nuclear-groebner-reduction",
+    "meqou-geometry-and-mass:prop:nuclear-chamber-groebner-basis",
+    "meqou-geometry-and-mass:def:lp-confined",
   ],
 });
