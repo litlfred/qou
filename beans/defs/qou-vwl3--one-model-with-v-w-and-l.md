@@ -616,3 +616,7 @@ OWNER, in reply to three numbered options on alpha, sent all three back verbatim
 ## 2027-01-02, about 14:50Z, swarm manager #2
 
 CORRECTION of option 2 on alpha: the book ALREADY assumes the photon's term (named choice N64: gauge action at quadratic order, couplings in the vacuum ring), and N76 sets the value q[9][10]. Checked on main. So nothing is added to the action and there is no fourth input; text B only writes out that part of N64. Draft texts: #22896 head 9f9234d5a1. Page request for A (open-problems page) and B (N64 details) by session_01EucfRqUgHj8WssG2gQj3in, lands after #22870, wording card first.
+
+## 2027-01-02, about 14:55Z, swarm manager #2
+
+SEARCH FOR THE ONE NUMBER (session_01EucfRpmx5vQ5s5BZrP4uTV, #22869 head after 3173ba4c2f, exact sympy, checker not yet). 2-3 move with a turn phi on the new edge, with cells: change of tr D^2 = 24, of tr D^4 = 144 + 36(2 - 2 cos phi). Unchanged for every phi only if the weight of D^4 is 0: re-gluing forbids the light term, it does not fix its weight. Refinement: in four dimensions every weight is a classical fixed point. Expected and under proof: invariance under all re-gluing means no local degrees of freedom, so no 1/r. Self-dual point of compact U(1) (e g = 2 pi, by hand, normalisation to be checked): alpha = 1/2 for every q, excluded as the vacuum's value. Scope-limited negatives; alpha stays one free number.
