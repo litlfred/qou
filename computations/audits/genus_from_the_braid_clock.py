@@ -110,6 +110,33 @@ for N in range(4, 8):
     print(f"N = {N}: three-point covers with genus at most {tower[N]}:",
           sorted(found.items(), key=lambda kv: (kv[1], kv[0])))
 
+
+
+def marked(N, k):
+    """genus of the cover given by k ordered letters"""
+    points = list(permutations(range(N), k))
+    drop = 0
+    d, e = clock(N)
+    for g in (crossing(N, 0), e, d):
+        seen = set()
+        for x in points:
+            if x not in seen:
+                drop -= 1
+                while x not in seen:
+                    seen.add(x)
+                    x = tuple(g[i] for i in x)
+        drop += len(points)
+    two = -2 * len(points) + drop + 2
+    assert two % 2 == 0
+    return two // 2
+
+
+print("N = 5, genus with k marked letters:", {k: marked(5, k) for k in range(1, 6)})
+assert marked(5, 4) == 4 and all(marked(N, 1) == 0 for N in range(3, 12))
+# four or more branch points: 2 g - 2 >= N!/6
+bound = {N: factorial(N) // 12 + 1 for N in (5, 6, 7)}
+print("covers that are not of the three-point kind have genus at least", bound)
+assert bound[5] > 4 and bound[6] > 49 and bound[7] > 169
 print("strand of degree 3 alone:", tower[3], "; degree 2 alone:", genus(2, (2, 1, 2)))
 print("five letters and one line counted as a letter: N = 6, genus", tower[6])
 print("all checks pass")

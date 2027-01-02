@@ -24,9 +24,9 @@ The rules were committed in 20c7e1415d before the work below.
 ## 2. Answer
 
 1. **The mathematics holds, for every number of strands.** One crossing and the two roots of the full turn fix one surface with the symmetry of all permutations of `N` letters. It is the curve on which the first `N − 2` power sums vanish: the same surface, not only the same genus. For `N = 5` it is Bring's surface, with genus 4.
-2. **It does not derive genus 4 from the axioms.** Three premises stay chosen: letters of different strands may change places; only a one-parameter family of positions is used; and the base curve of the model is this surface. The first is against what independent strands allow.
+2. **It does not derive genus 4 from the axioms.** Four premises stay chosen: letters of different strands may change places; all letters are marked at once; only a one-parameter family of positions is used; and the base curve of the model is this surface. The first is against what independent strands allow. The second decides the genus: with one marked letter the same crossing and roots give a sphere.
 3. **With the moves that the strands do allow, each strand on its own gives a sphere:** genus 0 for degree 3 and for degree 2.
-4. **What is gained.** "Least genus", the second choice on the page `chi-minus-six-chain`, can be replaced by "one crossing and the two roots of the full turn". The number of choices stays the same. For `N = 5` and `N = 6` the two rules agree among covers with three branch points. For `N = 7` they do not: 481 here, while 169 also occurs.
+4. **What is gained.** "Least genus", the second choice on the page `chi-minus-six-chain`, can be replaced by "one crossing and the two roots of the full turn". The number of choices stays the same. For `N = 5` and `N = 6` the two rules agree. For `N = 7` they do not: 481 here, while the least genus is 169.
 5. **The surface does not see the strands.** It depends only on `N = ∑ d_i`. Degrees 3 and 2 give the same surface as one strand of degree 5.
 
 ## 3. The braid side
@@ -64,18 +64,31 @@ The loops around the three points move the roots as `σ`, `ε` and `δ` do, up t
 
 | Step | Status |
 |---|---|
-| strands `V_i` have `N = ∑ d_i` letters | proved (degrees in the axioms) |
+| strands `V_i` have the total degree `N = ∑ d_i` | proved (degrees in the axioms) |
+| `N` letters: a basis of each strand | **chosen.** The axioms give the strand and its degree, not letters |
 | letters read as the `N` moving points of a braid | **chosen.** The braids of the model exchange strands. Here they exchange basis letters inside the strands |
 | letters of different strands change places | **chosen, and not a symmetry of the axioms.** `δ` runs through all letters. A full cycle keeps no proper block (Lean `full_cycle_keeps_no_block`), so it is not in the product of the `S_{d_i}` |
 | one crossing and two roots describe the braid group | proved |
+| all letters are marked at once, so that all permutations act on the surface | **chosen, and it decides the genus.** See "How many letters are marked" below |
 | a family with one parameter | **chosen.** `N` points up to shift and scale have `N − 2` parameters. Only for `N = 3` is that one. For `N = 5` the curve is one slice of a space of dimension 3 |
 | go to permutations: a crossing counts as its own inverse | **chosen,** but harmless for the genus (below) |
 | uniqueness, genus, same curve as the power sums | proved, with the cited theorem of Riemann |
 | the base curve `M_0` of the model is this surface | **chosen.** No axiom connects the two |
 
-**The crossing of order 2.** The crossing of the model, without its scale, obeys `σ² = (q − 1/q)σ + 1`. Its square is a plain number only if `q = 1/q`, that is `q² = 1`, since `σ` itself is no number. At other `q` the crossing gives no cone point. But the surface does not need one: leave the branch point of the crossing out, take the cover given by the permutations, and fill the holes. The result is the same surface. So the premise is "only the places of the letters count". It is not a condition on `q`.
+**How many letters are marked.** The family `x^N + ax + b` has the same three branch points for every cover. The cover is a choice: mark `k` of the roots, in order. For `N = 5` (script):
 
-**Compared with the page.** Step 5 of `chi-minus-six-chain` has two choices: `S_5` acts freely on a map, and the genus is the least possible. The first remains here. It is the exchange of unlike letters together with "only places count". The second is replaced by the one-parameter family.
+| marked letters | sheets | genus |
+|---|---|---|
+| 1 | 5 | 0 |
+| 2 | 20 | 0 |
+| 3 | 60 | 1 |
+| 4 or 5 (all) | 120 | 4, Bring's surface |
+
+With one marked letter the genus is 0 for every `N`: `−2N + 1 + (N−2) + (N−1) = −2`. In words of the model the premise is: the full symmetry of all letters acts on the surface.
+
+**The crossing of order 2.** The crossing of the model, without its scale, obeys `σ² = (q − 1/q)σ + 1`. Its square is a plain number only if `q = 1/q`, that is `q² = 1`, since `σ` itself is no number. Up to scale it has a finite order exactly when `−q²` is a root of unity other than 1. For real `q > 0` that is `q = 1` only, so at the real `q` of the model the crossing gives no cone point. But the surface does not need one: leave the branch point of the crossing out, take the cover given by the permutations, and fill the holes. The result is the same surface. So the premise is "only the places of the letters count". It is not a condition on `q`.
+
+**Compared with the page.** Step 5 of `chi-minus-six-chain` has two choices: `S_5` acts freely on a map, and the genus is the least possible. The first remains here. It is the exchange of unlike letters, with all letters marked, together with "only places count". The second is replaced by the one-parameter family.
 
 ## 6. Rivals
 
@@ -85,11 +98,14 @@ The loops around the three points move the roots as `σ`, `ε` and `δ` do, up t
 | moves inside each strand, on the common curve | a family of curves; for degrees 3 and 2 it has two parameters (draft note #22926, not checked here) |
 | all letters, the line not counted | `N = 5`, genus 4 |
 | all letters, the line counted as a letter | `N = 6`, genus 49 |
-| least genus of a cover with three branch points and all permutations | `N = 4, 5, 6`: the same as the clock. `N = 7`: 169, from the orders 2, 3, 10, against 481 |
+| the same family with fewer marked letters | `N = 5`: genus 0, 0, 1 for one, two, three letters |
+| least genus of a surface on which all permutations act, keeping the orientation | `N = 4, 5, 6`: the same as the clock. `N = 7`: 169, from the orders 2, 3, 10, against 481 |
+
+*Why these are the least.* The script searches all covers of the sphere with three branch points. All others have a larger genus for `N ≥ 5`. With four or more branch points on a sphere, `2g − 2` is at least `N!/6` (orders 2, 2, 2, 3; the orders 2, 2, 2, 2 would give a torus, on which only solvable groups act). Over a base of genus 1 or more it is at least `N!/2`, since a cover of a torus without branch points has a commutative group. So `g ≥ 11, 61, 421` for `N = 5, 6, 7`.
 
 The line is not a letter in the axioms: its charges shift the letters of the strands. So leaving it out is the better reading. I note it because it changes the result.
 
-For `N = 5` the orders 2, 4, 5 are the only ones with genus at most 4. This agrees with the Lean in `S5GenusFourSignature`, where they follow from genus 4. So for `N = 5` every rule of this kind ends at Bring's surface. What has to be explained is the exchange of unlike letters, not the genus.
+For `N = 5` the orders 2, 4, 5 are the only ones with genus at most 4. This agrees with the Lean in `S5GenusFourSignature`, where they follow from genus 4. So for `N = 5`, once all permutations act on the surface, these rules all end at Bring's surface. What has to be explained is that symmetry, which exchanges unlike letters, and not the genus.
 
 ## 7. Which statement in the book is right?
 
@@ -104,7 +120,8 @@ The line of `chi-minus-six-chain` itself needs no change. One sentence could be 
 ## 8. Checks and limits
 
 - Lean: [`QOU/BringsSurface/GenusFromTheBraidClock.lean`](../../folio/quantum-observable-universe/lean/QOU/BringsSurface/GenusFromTheBraidClock.lean), no `sorry`. It does not construct the surface.
-- `python3 computations/audits/genus_from_the_braid_clock.py`: integers only; checks the triple for `N` = 3 to 7 and searches all covers with three branch points for `N` = 4 to 7. Covers with more branch points were not searched, so 169 is not claimed to be the least genus for `N = 7`.
-- By hand: section 4, "the same curve"; the remark on filled holes.
+- `python3 computations/audits/genus_from_the_braid_clock.py`: integers only; checks the triple for `N` = 3 to 7 and searches all covers with three branch points for `N` = 4 to 7. Covers with more branch points are excluded by hand in section 6. It also computes the covers with fewer marked letters.
+- By hand: section 4, "the same curve"; the remark on filled holes; the bound in section 6.
+- The independent reader found the missing premise on marked letters and the bound that makes 169 the least.
 - **Literature.** A curve given by vanishing power sums for general `N` is studied in Korchmáros, Lia and Timpanella, *A generalization of Bring's curve in any characteristic* (arXiv 2112.10886). I know it from a search result only; the site could not be reached from here, so its theorems are not used. I found no source that states the link to the orders 2, `N − 1`, `N` for general `N`, and I do not claim that it is new. In the corpus: the page `generalized-bring-tower-and-n5-uniqueness` and its audit of 2026-12-30 name the curve as the cover belonging to `x^N + ax + b`.
 - Not treated: knots for general `V_i`, `L_i`, and light counting crossings.
