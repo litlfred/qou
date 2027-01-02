@@ -1,7 +1,7 @@
 *Stated over $\mathbb{R}$ (archimedean regime); the combinatorial content is a finite non-negative sum.*
 
 **Proposition (monotonicity of the body-order binding in its cutoff).**
-*Write the jet-filtration binding of [Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration) as*
+*Write the jet-filtration binding of [the many-body binding series as a jet-order filtration](#rem:binding-manybody-eq-jet-filtration) as*
 
 $$
   B(M) \;=\; \sum_{n=2}^{M} \mathfrak{m}_e \, a_D^{(n)} \, w_n ,
