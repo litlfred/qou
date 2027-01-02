@@ -549,6 +549,8 @@ export default chapter({
         "young-symmetrisers-over-any-ring-proof",
         "bruhat-order-by-ranks",
         "bruhat-order-by-ranks-proof",
+        "dominance-is-the-bruhat-order",
+        "dominance-is-the-bruhat-order-proof",
         "hecke-families-are-rigid",
         "hecke-families-are-rigid-proof",
         "three-strand-hecke-at-two-fano-flags",

@@ -132,6 +132,8 @@ export default chapter({
         "hecke-algebra-from-braiding",
         "hecke-standard-basis",
         "hecke-standard-basis-proof",
+        "hecke-basis-for-every-coxeter-group",
+        "hecke-basis-for-every-coxeter-group-proof",
         "hoefsmit-seminormal-form",
         "hoefsmit-seminormal-form-proof",
         "hecke-semisimple-criterion",
