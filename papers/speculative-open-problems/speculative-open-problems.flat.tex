@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1157,7 +1157,7 @@ The moduli stack of $q$-opers is denoted $\mathrm{Op}_{\check{G}_q}(X)$.
 \phantomsection\label{rem:q-oper-remark}\begin{conjecture}[{$q$-Geometric Langlands correspondence}]
   \label{conj:q-geometric-langlands}
   \blockannot[drafted]{conj:q-geometric-langlands}{}{speculative-open-problems/q-geometric-langlands/q-gl-conjecture.md}
-  \uses{def:q-hecke-eigensheaf, def:q-langlands-dual}
+  \uses{def:q-hecke-eigensheaf, def:q-langlands-dual, def:dq-module-bun-g, prop:dq-module-support, def:q-hecke-operator, prop:normalised-linear-equivalence}
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with
 brane curve $X$, quantum gauge group $G_q$, and $q$-Langlands dual
 $\check{G}_q$ (\hyperref[def:q-langlands-dual]{q-Langlands dual}).
@@ -1183,16 +1183,18 @@ an equivalence of $\infty$-categories:
 This equivalence is parametrised by the non-torsion locus $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ and satisfies five properties:
 
 \begin{enumerate}
-  \item \textbf{Hecke compatibility}: For every $q$-Hecke operator $\mathbf{T}_{x,\lambda}^{(q)}$ (\hyperref[def:q-hecke-operator]{q-Hecke operator}), $\mathbb{L}_q$ intertwines the action on the left with the action of $V_\lambda^{(q)}$ on $\mathrm{LocSys}_{\check{G}_q}(X)$:
+  \item \textbf{Hecke compatibility}: Let $\kappa$ be the level of the \hyperref[def:dq-module-bun-g]{$\mathcal{D}_q$-modules}, $\Lambda$ the cocharacter lattice, and
+\[
+  \Lambda^\sharp(q, \kappa) = \{\lambda \in \Lambda : q^{\kappa(\lambda, \mu)} = 1 \text{ for all } \mu \in \Lambda\}.
+\]
+For every point $x$ and every dominant $\lambda \in \Lambda^\sharp(q, \kappa)$, $\mathbb{L}_q$ intertwines the Hecke functor $\mathbf{T}_{x,\lambda}^{(q)}$ (\hyperref[def:q-hecke-operator]{q-Hecke operator}), with kernel the twisted intersection complex of the stratum $\lambda$ of the affine Grassmannian, with tensoring by the tautological bundle $V_\lambda^\sharp(-)_x$ of the metaplectic dual group $H$, whose weight lattice is $\Lambda^\sharp(q, \kappa)$ \cite{finkelberg-lysenko2010-twisted-satake, gaitsgory-lysenko2018-metaplectic}:
 \[
   \mathbb{L}_q \circ \mathbf{T}_{x,\lambda}^{(q)}
   \simeq
-  V_\lambda^{(q)}(-)_x \otimes \mathbb{L}_q.
+  V_\lambda^\sharp(-)_x \otimes \mathbb{L}_q.
 \]
-This is the eigensheaf-matching condition: intertwining the
-$q$-Hecke action with tensoring by $V_\lambda^{(q)}$ is what makes
-$\mathbb{L}_q$ a Langlands correspondence rather than an arbitrary
-equivalence of categories.
+This presupposes that $\mathrm{Rep}(H)$ acts on the spectral side. Only these $\lambda$ give Hecke functors: twisted intersection complexes exist exactly on the strata with $\lambda \in \Lambda^\sharp(q, \kappa)$ \cite{finkelberg-lysenko2010-twisted-satake}. The same lattice governs the stalks on $\mathrm{Bun}_G(X)$: at a bundle induced from a degree $\lambda$ every $\mathcal{D}_q$-module has stalk zero as soon as $q^{\kappa(\lambda, \mu)} - 1$ is a unit for some $\mu$ (\hyperref[prop:dq-module-support]{support}), which over a field means $\lambda \notin \Lambda^\sharp(q, \kappa)$. If $q^n - 1$ is a unit for every $n \neq 0$, then $\Lambda^\sharp(q, \kappa)$ is the radical of $\kappa$, so for a non-degenerate level only $\lambda = 0$ is left and the condition is empty. For comparison, outside the locus of the conjecture: if $q$ has finite order $N$, then $\Lambda^\sharp(q, \kappa)$ consists of the $\lambda$ with $N \mid \kappa(\lambda, \mu)$ for all $\mu$.
+\textbf{Normalisation.} Where the Hecke condition is empty, it is completed by a Whittaker normalisation: $\mathbb{L}_q$ sends the Poincaré sheaf to the structure sheaf \cite{benzvi-nadler2016-betti, bogdanova2026-quantum-betti}. If, in addition, a monoidal category of spectral origin acts on the automorphic side and $\mathbb{L}_q$ is linear for that action, then an equivalence normalised in this way is unique, by the \hyperref[prop:normalised-linear-equivalence]{uniqueness of a normalised linear equivalence}; at generic $q$ the Hecke functors do not supply such an action, so it is a further presupposition.
   \item \textbf{Fibre-functor factorisation}: the equivalence factors through
 the fibre functor $\tau$:
 \[
@@ -1603,7 +1605,7 @@ The partial sums converge to a morphism $f$, because $\mathrm{Hom}(A, B)$ is com
 \begin{conjecture}[{Classical limit of the $q$-Geometric Langlands correspondence}]
   \label{conj:q-gl-classical-limit}
   \blockannot[drafted]{conj:q-gl-classical-limit}{}{speculative-open-problems/q-geometric-langlands/q-gl-classical-limit.md}
-  \uses{conj:q-geometric-langlands, prop:q-gl-torus-line, thm:q-gl-betti-torus, prop:linear-deformation-equivalence, prop:normalised-linear-equivalence}
+  \uses{conj:q-geometric-langlands, prop:q-gl-torus-line, thm:q-gl-betti-torus, prop:linear-deformation-equivalence, prop:normalised-linear-equivalence, def:dq-module-bun-g, prop:dq-module-support}
 Let $G$ be the classical group of $G_q$. As $q \to 1$ in the $\mathbb{G}_m$-family, the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands correspondence} specialises to the classical one.
 
 \begin{enumerate}
@@ -1632,6 +1634,8 @@ The degeneration has three parts:
 \end{enumerate}
 
 These limits concern the ingredients one at a time. They do not show that the family $\mathbb{L}_q$ has a limit. The point $q = 1$ is torsion, so it lies outside the locus on which the \hyperref[conj:q-geometric-langlands]{conjecture} defines $\mathbb{L}_q$, and the limit is a separate statement. If a limit exists, is linear for the Hecke action and sends the vacuum Poincaré sheaf to $\mathcal{O}$, then for a torus it is the classical equivalence, by the \hyperref[prop:normalised-linear-equivalence]{uniqueness of a normalised linear equivalence}. In the other direction, a formal family of functors around $q = 1$ is \hyperref[prop:linear-deformation-equivalence]{an equivalence as soon as its value at $q = 1$ is one}, under conditions on its morphisms.
+
+\textbf{With the twist definition of $\mathcal{D}_q$-modules.} Under the \hyperref[def:dq-module-bun-g]{definition} the value $q = 1$ lies in the family of categories, and there it gives the sheaves on $\mathrm{Bun}_G(X)$ with nilpotent singular support (\hyperref[prop:dq-module-support]{support}, item 3). Its derived category is the automorphic side of the Betti form of the classical correspondence \cite{benzvi-nadler2016-betti}, not the category of $\mathcal{D}$-modules in item 2. The abelian categories do not vary continuously at $q = 1$. On $\mathbb{P}^1$ with a non-degenerate level and generic $q$ the category is that of $R$-modules, while at $q = 1$ every bundle contributes. In a formal family $q = 1 + \hbar$ over a ring containing $\mathbb{Q}$, each $q^n - 1$ with $n \neq 0$ is a nonzero polynomial in $\hbar$ that vanishes at $\hbar = 0$: it is a unit once $\hbar$ is inverted, and not at $\hbar = 0$. So the vanishing of stalks holds on the generic fibre and not at $q = 1$, and the limit cannot be read as a limit of the categories for generic $q$. A formal version does not follow directly from the \hyperref[prop:linear-deformation-equivalence]{deformation criterion} either: over $R[[\hbar]]$ the stalks away from the open points are killed by $q^n - 1 \in \hbar R[[\hbar]]$, so they are $\hbar$-torsion, and that criterion assumes there is no such torsion.
 \end{conjecture}
 
 \phantomsection\label{rem:q-gl-obstruction-classical-compatibility}\phantomsection\label{rem:q-gl-physical-interpretation}\phantomsection\label{rem:q-gl-automorphic-observability}\section{Spectral trace and Tannaka--Krein duality}
@@ -1675,7 +1679,7 @@ function} over the geometry:
 \phantomsection\label{rem:q-chebyshev-function-remark}\begin{conjecture}[{Tannaka--Krein duality for the aether}]
   \label{conj:tannaka-krein-isomorphism}
   \blockannot[spec]{conj:tannaka-krein-isomorphism}{QOU.AlgebraicSubstrate.IsTannakaKreinDual}{speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md}
-  \uses{meqou-foundations:def:categorical-reeb-derivation, meqou-geometry-and-mass:def:local-cohomology-group}
+  \uses{meqou-foundations:def:categorical-reeb-derivation, meqou-geometry-and-mass:def:local-cohomology-group, def:dq-module-bun-g}
 Tannaka--Krein duality establishes a self-duality between two perspectives on the aether:
 \[
 \mathrm{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
@@ -1687,6 +1691,8 @@ Here, $\mathrm{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module r
 \textbf{Compatibility with $\tau$ is part of the statement, not a decoration.} An equivalence that did not commute with the fibre functors would not be the duality claimed here: many inequivalent Hopf algebras have equivalent comodule categories, and it is precisely $\tau$ that separates them. The statement therefore carries the equivalence and its compatibility as a single condition --- $\tau_{\mathbf{Comod}} \circ e \cong\allowbreak{} \tau_{\mathrm{Rep}}$ for the same $e$ --- rather than as two independent assertions, which would permit an equivalence and an unrelated natural isomorphism.
 
 \textbf{What is open.} The two categories above are different categories, and nothing in the framework relates them. The condition, stated over arbitrary parameter categories, is satisfiable --- a category is dual to itself over its own fibre functor --- but that witness is the identity equivalence and establishes only that the condition is satisfiable in principle. No instance is supplied for $\mathrm{Rep}_{\mathrm{loc}}(A)$ and $\mathbf{Comod}(\mathcal{H}_\xi)$; supplying one is the conjecture.
+
+\textbf{The smallest missing premises.} Over a field $R$, a rigid abelian $R$-linear monoidal category with an exact faithful $R$-linear monoidal functor $\tau$ to finite-dimensional vector spaces is equivalent, over $\tau$, to the finite-dimensional comodules of the Hopf algebra $H_\tau$, the coend of $\tau$ \cite{ulbrich1990, joyal-street1991}. No symmetry is needed, and $H_\tau$ need not be commutative; with a symmetry compatible with $\tau$ this is the Tannakian case \cite{saavedra-rivano1972, deligne1990}, which gives a group scheme and does not fit a quantum group. So the statement follows from two premises: that $\mathrm{Rep}_{\mathrm{loc}}(A)$, with a tensor product, is such a category with fibre functor $\tau$, and that $H_\tau$ is isomorphic to $\mathcal{H}_\xi$ as a Hopf algebra. Neither object is defined yet, and the \hyperref[def:dq-module-bun-g]{definition of $\mathcal{D}_q$-modules} does not bear on them: it concerns $\mathrm{Bun}_G(X)$, not the aether.
 \end{conjecture}
 
 \phantomsection\label{ex:tannaka-krein-su2}\begin{conjecture}[{Explicit formula as a spectral--geometric trace identity}]
@@ -2392,7 +2398,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \phantomsection\label{sec:nuclear-questions-intro}
 This chapter uses the chapter \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
 
-It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. The third reads \hyperref[rem:gram-weighted-qvalue]{the energy of a beta decay as a loss of length}. Then come \hyperref[rem:atomic-lp-stability-dressing]{a test for the stability of atoms} that turns out to say nothing, and a reading of \hyperref[rem:color-pairing-binding]{pairs of colours} as binding. \hyperref[conj:c-from-color-flavor-swap]{A conjecture} says how the force between nucleons behaves when every quark becomes an antiquark, and \hyperref[rem:isovector-chiral-residue]{a remark} tests a constant that would tell mirror nuclei apart. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
+It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. The third reads \hyperref[rem:gram-weighted-qvalue]{the energy of a beta decay as a loss of length}. The fourth is a group of three attempts to compute the binding of \hyperref[sec:few-body-nuclei]{nuclei of two, three and four nucleons}. Then come \hyperref[rem:atomic-lp-stability-dressing]{a test for the stability of atoms} that turns out to say nothing, and a reading of \hyperref[rem:color-pairing-binding]{pairs of colours} as binding. \hyperref[conj:c-from-color-flavor-swap]{A conjecture} says how the force between nucleons behaves when every quark becomes an antiquark, and \hyperref[rem:isovector-chiral-residue]{a remark} tests a constant that would tell mirror nuclei apart. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
 
 \begin{definition}[{Algebraic primality of a strand count}]
   \label{def:algebraic-primality}
@@ -2564,6 +2570,47 @@ The braid relation $aba = bab$ and the quadratic relations reduce each term: $(a
 \emph{Item 4.} For real $q \ne 0$ the number $m = h^2 + 3$ is positive, so $\sqrt m$ exists. With $s = \sin\theta/\sqrt m$ and $t = (1 - \cos\theta)/m$ one finds $2t -\allowbreak{} mt^2 =\allowbreak{} (1 -\allowbreak{} \cos^2\theta)/m =\allowbreak{} s^2$ and $1 - mt = \cos\theta$. By item 2 the turn has trace $2\cos\theta$ on $V_{(2,1)}$ and satisfies $T^2 - 2\cos\theta\,T + 1 = 0$. The Cayley–Hamilton identity $T^2 - 2\cos\theta\,T + \det T = 0$ then gives $\det T = 1$. So the characteristic polynomial is $x^2 - 2x\cos\theta + 1$, whose roots are $e^{i\theta}$ and $e^{-i\theta}$.
 \end{proof}
 
+\begin{proposition}[{A reversal-odd generator with rational coefficients turns by a rational multiple of $\sqrt{[3]_q}$}]
+  \label{prop:reversal-odd-generator-angle}
+  \blockannot[drafted]{prop:reversal-odd-generator-angle}{QOU.QBeta.EigenphaseReversalOdd.reversal_odd_angle_zero}{speculative-open-problems/nuclear-questions/reversal-odd-generator-angle.md}
+  \uses{prop:three-strands-turn-by-every-angle, meqou-foundations:def:hecke-normal-form}
+Let $\sigma_0, \sigma_1$ be the crossings of $H_3(q)$, $h = q - q^{-1}$, $K =\allowbreak{} \sigma_0\sigma_1 -\allowbreak{} \sigma_1\sigma_0$ and $[3]_q = h^2 + 3$. Let $x \mapsto x^{\mathrm r}$ be the linear map that reads braid words backwards. It fixes $1, \sigma_0, \sigma_1, \sigma_0\sigma_1\sigma_0$, exchanges $\sigma_0\sigma_1$ and $\sigma_1\sigma_0$, and satisfies $(xy)^{\mathrm r} =\allowbreak{} y^{\mathrm r}x^{\mathrm r}$. Call $x$ \textbf{reversal-odd} when $x^{\mathrm r} = -x$.
+
+\begin{enumerate}
+  \item \emph{Only the commutator.} Over a commutative ring in which $2$ is not a zero divisor, the reversal-odd elements of $H_3(q)$ are exactly the multiples $rK$.
+  \item \emph{Their square.} On the two-dimensional representation $V_{(2,1)}$, for $q$ a unit, $(rK)^2 = -r^2[3]_q$.
+  \item \emph{No rational angle.} Let $r$ and $\theta$ be rational functions of $q$ with rational coefficients. If $\theta^2 = r^2[3]_q$, then $r = \theta = 0$.
+  \item \emph{Without the condition there is no restriction.} The algebra $H_3(q)$ has an element $Y$ with coefficients in $\mathbb{Z}[q, q^{-1}]$ that is not reversal-odd and satisfies $Y^2 = -4N^2$ on $V_{(2,1)}$, where $N = [2]_q^2[3]_q$. So $J = Y/(2N)$ satisfies $J^2 = -1$ there, and for every rational function $\theta$ the element $\theta J$ has rational coefficients and square $-\theta^2$ there.
+\end{enumerate}
+
+\emph{What this says about beta decay.} An operator $X$ with $X^2 = -\theta^2$ generates the turn $e^X =\allowbreak{} \cos\theta +\allowbreak{} X\,\sin\theta/\theta$ by the angle $\theta$. The angle of \hyperref[def:q-beta-transfer-eigenphase]{the $\beta$-decay turn} is $\alpha = (z-1)h/2$ with $z = q^3/(q^2+1)$, a rational function of $q$ that is not zero. By item 3 no reversal-odd generator with rational coefficients has the angle $\alpha$. So a derivation of $\alpha$ through a generator needs one of two further premises: a generator that is not reversal-odd, or the generator $\pm\alpha K/\sqrt{[3]_q}$, in which $K$ is first scaled to square $-1$. Neither premise by itself gives the value of $\alpha$.
+\end{proposition}
+
+\begin{proof}[{Proof: The quantum integer three is not a square}]
+  \label{prf:reversal-odd-generator-angle}
+  \blockannot[drafted]{prf:reversal-odd-generator-angle}{QOU.QBeta.EigenphaseReversalOdd.three_not_square_ratio}{speculative-open-problems/nuclear-questions/reversal-odd-generator-angle-proof.md}
+  \uses{prop:three-strands-turn-by-every-angle}
+The point is that $[3]_q$ is not the square of a rational function of $q$, and the reason is visible at $q = 1$, where it is the number $3$.
+
+\emph{Reversal.} The relations $\sigma_i^2 = h\sigma_i + 1$ and $\sigma_0\sigma_1\sigma_0 =\allowbreak{} \sigma_1\sigma_0\sigma_1$ read the same backwards, so reading backwards is well defined on $H_3(q)$ and reverses products.
+
+\emph{Item 1.} If $x^{\mathrm r} = -x$, the coefficient of each of the four fixed basis elements equals its own negative, so twice it is zero and it vanishes. The coefficients of $\sigma_0\sigma_1$ and $\sigma_1\sigma_0$ are exchanged, so they are $r$ and $-r$. What remains is $rK$. Conversely $K^{\mathrm r} =\allowbreak{} \sigma_1\sigma_0 -\allowbreak{} \sigma_0\sigma_1 =\allowbreak{} -K$.
+
+\emph{Item 2.} This is $K^2 = -[3]_q$ on $V_{(2,1)}$, from \hyperref[prop:three-strands-turn-by-every-angle]{the commutator as a generator of turns}, multiplied by $r^2$.
+
+\emph{Item 3.} Clear denominators in $\theta^2 = r^2[3]_q$ and use $q^2[3]_q = q^4 + q^2 + 1$. This gives polynomials $A, B$ with integer coefficients and $A^2(q^4 + q^2 + 1) = B^2$, and it is enough to show $A = 0$. Suppose not, and take such a pair with $A$ of least degree. At $q = 1$ the equation reads $3A(1)^2 = B(1)^2$. In a square the prime $3$ occurs to an even power, and on the left to an odd one, so $A(1) = 0$, and then $B(1) = 0$. So $q - 1$ divides both $A$ and $B$. Dividing the equation by $(q-1)^2$ gives a pair with $A$ of smaller degree, a contradiction. Hence $r = 0$, and then $\theta = 0$.
+
+\emph{Item 4.} Put $d = [2]_q$ and $m = [3]_q$, so that $N = d^2m$, and
+\[
+  P = 2\sigma_0 - h + K, \qquad Q = m(2\sigma_0 - h) + d^2K .
+\]
+On $V_{(2,1)}$ one computes $P^2 = 1$, $Q^2 = -N$ and $QP = -PQ$. Take $Y = (N+1)Q + (N-1)PQ$. Since $(PQ)^2 = -P^2Q^2 = N$ and $Q$ anticommutes with $PQ$, the mixed terms cancel and
+\[
+  Y^2 = -N(N+1)^2 + N(N-1)^2 = -4N^2 .
+\]
+It is not reversal-odd: by item 2 a reversal-odd $Y = rK$ would give $r^2[3]_q = (2N)^2$ with $r$ rational, and item 3 would force $N = 0$.
+\end{proof}
+
 \begin{definition}[{The $\beta$-decay turn $M_\beta$, with eigenvalues $e^{\pm i(z-1)h/2}$ on $V_{(2,1)}$}]
   \label{def:q-beta-transfer-eigenphase}
   \blockannot[drafted]{def:q-beta-transfer-eigenphase}{QOU.Transcendental.EigenphaseEveryAngle.exists_turn_trace_eq}{speculative-open-problems/nuclear-questions/q-beta-transfer-eigenphase.md}
@@ -2572,10 +2619,238 @@ The braid relation $aba = bab$ and the quadratic relations reduce each term: $(a
 
 Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$ for real $q > 0$. The \textbf{$\beta$-decay turn} $M_\beta$ is the element $T_\theta$ of $H_3(q)$ of \hyperref[prop:three-strands-turn-by-every-angle]{the proposition on three strands} at the angle $\theta = \alpha(q)$. On the two-dimensional representation $V_{(2,1)}$ it has eigenvalues $e^{+i\alpha(q)}$ and $e^{-i\alpha(q)}$, so half its trace there is the factor $\cos\alpha$ of \hyperref[prop:q-beta-cos-resummation]{the cosine resummation}.
 
-The choice is the angle. Three strands supply a turn for every angle, and none of the relations of $H_3(q)$ prefers $\alpha$. The coefficients of $M_\beta$ are real functions of $q$, and \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{they cannot all be rational}. The transfer matrices of $\beta$ decay, whose entries are rational in $q$, therefore do not give $M_\beta$. A derivation of $\alpha$ would have to come from a further principle that fixes how far the strands turn.
+The choice is the angle. Three strands supply a turn for every angle, and none of the relations of $H_3(q)$ prefers $\alpha$. The coefficients of $M_\beta$ are real functions of $q$, and \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{they cannot all be rational}. The transfer matrices of $\beta$ decay, whose entries are rational in $q$, therefore do not give $M_\beta$. A derivation of $\alpha$ would have to come from a further principle that fixes how far the strands turn. The generator that changes sign when braid words are read backwards does not supply one: with rational coefficients \hyperref[prop:reversal-odd-generator-angle]{its angle is a rational function of $q$ times $\sqrt{[3]_q}$}, and $\alpha$ is itself a rational function, not zero.
 \end{definition}
 
-\phantomsection\label{sec:beta-decay-length}\phantomsection\label{rem:gram-weighted-qvalue}\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
+\phantomsection\label{sec:beta-decay-length}\phantomsection\label{rem:gram-weighted-qvalue}\section{Nuclei of two, three and four nucleons}
+\label{sec:few-body-nuclei}
+\sectionannot{sec:few-body-nuclei}
+\phantomsection\label{sec:few-body-nuclei-intro}
+Nuclei of two and three nucleons bind much less per nucleon than larger ones. This section collects three attempts to compute their binding. Each proposition below proves identities. The step from the identities to a nucleus is a choice or is open.
+
+The first attempt compares braids. \hyperref[prop:light-nuclei-v3-bond-deficit]{The bond deficit} starts from the Borromean core, three strands braided so that no two of them are linked. Each braid has a number, its trace. The bond deficit is the exact relative loss of trace when a second core is joined to the first. It depends only on $q$, and at the scale of the model it gives an energy far below the binding of the deuteron.
+
+The second attempt treats each nucleon as a port of an electrical network. \hyperref[prop:kirchhoff-tellegen-ckm-light-binding]{The determinants of the port matrices} are computed exactly. That these matrices are what remains of the quark strands is \hyperref[rem:kirchhoff-tellegen-port-reduction-reading]{a reading}, not a proved statement. Granting it, and with strengths chosen for the couplings, \hyperref[rem:kirchhoff-tellegen-light-binding-signs]{two neutrons do not bind, while a proton and a neutron do}.
+
+The third attempt takes the force between nucleons from the exchange of pions. \hyperref[prop:deuteron-and-hall-post-three-body]{One proposition} makes the coupled equations of the deuteron symmetric and bounds three nucleons by their pairs. \hyperref[prop:fujita-miyazawa-3n-bbn-qvalues]{Another} treats a force among three nucleons and the energies released by fusion in the early universe. A comparison with measured nuclei follows \hyperref[rem:few-body-tensor-hall-post-comparison]{the first} and \hyperref[rem:fujita-miyazawa-3n-bbn-qvalues-comparison]{the second}. Each computes several versions and selects none.
+
+\begin{proposition}[{Closed form of the two-core $V^3$ Markov bond deficit $1 - r_2$ and its $h^4, h^6$ expansion}]
+  \label{prop:light-nuclei-v3-bond-deficit}
+  \blockannot[compiled]{prop:light-nuclei-v3-bond-deficit}{QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package}{speculative-open-problems/nuclear-questions/light-nuclei-v3-bond-deficit.md}
+  \uses{meqou-foundations:def:quantum-observable-universe, meqou-geometry-and-mass:def:mass-identity, meqou-standard-model:prop:markov-stabilisation-needs-a-fresh-generator, meqou-standard-model:prop:binding-functional-is-the-log}
+Let $R$ be a commutative ring, let $z, h \in R$, and let $\mathrm{tr}_m \colon H_m(q) \to R$ denote the normalized Ocneanu--Markov trace on the $m$-strand Iwahori--Hecke algebra ($\sigma_i^2 = h\,\sigma_i + 1$, $\sigma_i^{-1} = \sigma_i - h$), normalized by $\mathrm{tr}_m(1) = 1$ and top-strand stabilisation $\mathrm{tr}_{m+1}(w\,\sigma_{m-1}) =\allowbreak{} z\,\mathrm{tr}_m(w)$ (Markov stabilisation) \cite{jones1987,wenzl1988}. For $k \in \{0, 1\}$, let $V_k^3 :=\allowbreak{} (\sigma_k \sigma_{k+1}^{-1})^3$ be the three-strand Borromean core on strands $\{k, k+1, k+2\}$ entering the categorical mass identity:
+
+\begin{enumerate}
+  \item \emph{Generic-$(z, h)$ permutation-basis Markov traces.} Over every commutative ring $R$, the three-strand core trace $t_3(z, h) := \mathrm{tr}_3(V_0^3)$ and the four-strand two-core bonded trace $t_4(z, h) :=\allowbreak{} \mathrm{tr}_4(V_1^3 V_0^3)$ evaluate to
+\end{enumerate}
+\[
+t_3(z, h) = 1 + h^4 (z^2 - h z - 1), \qquad t_4(z, h) = 1 + h^4 (2 + h^2)(z^2 - h z - 1),
+\]
+with difference $t_3(z, h) -\allowbreak{} t_4(z, h) =\allowbreak{} -h^4(1 +\allowbreak{} h^2)(z^2 -\allowbreak{} h z -\allowbreak{} 1)$. In particular, both traces equal $1$ identically on the one-row Hecke quadratic locus $z^2 - h z - 1 = 0$.
+2. \emph{Two-row Markov rational closed form and $h^4, h^6$ expansion.} Whenever $q, q^{-1}, z, h \in R$ satisfy $q \cdot q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $h = q - q^{-1}$, the $[2]_q^2 = h^2 + 4$-cleared Hecke quadratic defect equals $(h^2 +\allowbreak{} 4)(z^2 -\allowbreak{} h z -\allowbreak{} 1) =\allowbreak{} -(3 +\allowbreak{} h^2)$, whence
+\[
+(h^2 + 4)\,t_3(z, h) = 4 + h^2 - 3h^4 - h^6, \qquad (h^2 + 4)\,t_4(z, h) = 4 + h^2 - 6h^4 - 5h^6 - h^8,
+\]
+and $(h^2 +\allowbreak{} 4)\bigl(t_3(z, h) -\allowbreak{} t_4(z, h)\bigr) =\allowbreak{} h^4(1 +\allowbreak{} h^2)(3 +\allowbreak{} h^2)$. Over any field $F$ with $q \ne 0$, $q^2 + 1 \ne 0$, and $4 + h^2 - 3h^4 - h^6 \ne 0$, the two-core Markov ratio $r_2 := t_4(z, h) / t_3(z, h)$ at $z = q^3 / (q^2 + 1)$ satisfies
+\[
+1 - r_2 = \frac{h^4 (1 + h^2)(3 + h^2)}{4 + h^2 - 3h^4 - h^6} = \frac{3}{4} h^4 + \frac{h^6 (13 + 13h^2 + 3h^4)}{4(4 + h^2 - 3h^4 - h^6)}
+\]
+(the second equality when $4 \ne 0$ in $F$), with leading Taylor coefficients $\frac{3}{4} h^4 + \frac{13}{16} h^6$.
+
+\textbf{Evaluation at the input $q_0$.} The aether deformation parameter $q_0$ is an input, so the following values are an evaluation of the closed form in item 2, not part of the proposition. At $q = q_0$, the ratio $r_2$ at $h = q - q^{-1}$ and $z = q^3 / (q^2 + 1)$ satisfies $0 < r_2 < 1$ and
+\[
+\frac{1501}{1000000} < 1 - r_2 < \frac{1504}{1000000}, \qquad \frac{1503}{1000000} < \frac{1 - r_2}{r_2} < \frac{1507}{1000000} < \frac{21}{10000}.
+\]
+Consequently, for every positive energy scale $E > 0$ in $K$ and every binding readout $L \colon K \to K$ bounded above on $(0, 1]$ by the convex tangent envelope $L(1 / r_2) \le (1 - r_2) / r_2$ (including both the linear readout $1 - r_2$ and the extensive logarithmic binding functional $\ln(1 / r_2) = 0.0015039698\dots$), the single-bond energy $B_2 := E\,L(1 / r_2)$ obeys $B_2 <\allowbreak{} \frac{21}{10000}\,E =\allowbreak{} 0.0021\,E$: an unactivated single-channel $V^3$ Markov ratio alone yields keV-scale shifts ($6.30\,\mathrm{keV}$ at $E_0(q_0) = 4.186\,\mathrm{MeV}$) and cannot reach MeV-scale nuclear saturation without multi-channel loop-current activation and three-dimensional simplicial coordination.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the closed-form two-core $V^3$ Markov bond deficit and $0.0021\,E$ ceiling}]
+  \label{prf:light-nuclei-v3-bond-deficit}
+  \blockannot[drafted]{prf:light-nuclei-v3-bond-deficit}{QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package}{speculative-open-problems/nuclear-questions/light-nuclei-v3-bond-deficit-proof.md}
+  \uses{prop:light-nuclei-v3-bond-deficit, meqou-foundations:def:quantum-observable-universe, meqou-geometry-and-mass:def:mass-identity, meqou-standard-model:prop:markov-stabilisation-needs-a-fresh-generator, meqou-standard-model:prop:binding-functional-is-the-log}
+\emph{Item 1.} In the permutation basis $\{T_w : w \in S_N\}$ of $H_N(q)$ (categorical mass identity), right multiplication by $\sigma_i$ sends $T_w$ to $T_{w s_i}$ if $w(i) < w(i + 1)$ and to $h T_w + T_{w s_i}$ if $w(i) > w(i + 1)$, while the recursive Ocneanu--Markov peel $\mathrm{tr}_N$ strips the top letter via Markov stabilisation ($\mathrm{tr}_{m+1}(T_w) =\allowbreak{} \mathrm{tr}_m(T_{w\vert _{m}})$ if $w(m) = m$, and $z\,\mathrm{tr}_m(T_{w'} T_c)$ otherwise). Collecting like permutation terms after each affine letter $\sigma_i + b$ ($b \in \{0, -h\}$) preserves the unmerged expansion over arbitrary commutative rings $R$. Expanding the $6$-letter word $V_0^3 = (\sigma_0(\sigma_1 - h))^3$ in $H_3$ ($6$ basis permutations) and the $12$-letter word $V_1^3 V_0^3 =\allowbreak{} (\sigma_1(\sigma_2 -\allowbreak{} h))^3(\sigma_0(\sigma_1 -\allowbreak{} h))^3$ in $H_4$ ($24$ basis permutations) yields $t_3(z, h) =\allowbreak{} 1 -\allowbreak{} h^4 -\allowbreak{} h^5 z +\allowbreak{} h^4 z^2 =\allowbreak{} 1 +\allowbreak{} h^4(z^2 -\allowbreak{} h z -\allowbreak{} 1)$ and $t_4(z, h) =\allowbreak{} 1 -\allowbreak{} 2h^4 -\allowbreak{} 2h^5 z -\allowbreak{} h^6 +\allowbreak{} h^4(2 +\allowbreak{} h^2)z^2 -\allowbreak{} h^7 z =\allowbreak{} 1 +\allowbreak{} h^4(2 +\allowbreak{} h^2)(z^2 -\allowbreak{} h z -\allowbreak{} 1)$; subtracting gives $-h^4(1 + h^2)(z^2 - h z - 1)$.
+
+\emph{Item 2.} Given $g_1 := q\cdot q^{-1} - 1 = 0$, $g_2 := z(q^2 + 1) - q^3 = 0$, and $g_3 := h - (q - q^{-1}) = 0$ in $R$, the explicit polynomial identity
+
+\[
+\begin{aligned}
+(h^2 + 4)(z^2 - h z - 1) + (3 + h^2) &= \bigl(h^2 q^2 q^{-1} z - h^2 q q^{-1} z^2 + h^2 q z - h^2 z^2 + h q^2 (q^{-1})^2 z - h q (q^{-1})^2 z^2 + h q q^{-1} z \\
+&\qquad - 2h q^{-1} z^2 + 2h z + q^2 (q^{-1})^2 + 2q^2 q^{-1} z - q(q^{-1})^2 z - 2q q^{-1} z^2 + q q^{-1} \\
+&\qquad + 2q z - 2q^{-1} z - 4z^2 + 1\bigr)\,g_1 \\
+&\quad + (q^{-1})^2(h^2 z + h q^{-1} z + q^{-1} + 2z)\,g_2 + z(-h^2 - h(q^{-1})^2 z + h q^{-1} - (q^{-1})^2 - 2q^{-1} z - 2)\,g_3
+\end{aligned}
+\]
+proves $(h^2 +\allowbreak{} 4)(z^2 -\allowbreak{} h z -\allowbreak{} 1) =\allowbreak{} -(3 +\allowbreak{} h^2)$ without division. Multiplying the generic-$(z, h)$ identities of Item 1 by $h^2 + 4$ gives $(h^2 +\allowbreak{} 4) t_3 =\allowbreak{} (h^2 +\allowbreak{} 4) -\allowbreak{} h^4(3 +\allowbreak{} h^2) =\allowbreak{} 4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6$ and $(h^2 +\allowbreak{} 4) t_4 =\allowbreak{} (h^2 +\allowbreak{} 4) -\allowbreak{} h^4(2 +\allowbreak{} h^2)(3 +\allowbreak{} h^2) =\allowbreak{} 4 +\allowbreak{} h^2 -\allowbreak{} 6h^4 -\allowbreak{} 5h^6 -\allowbreak{} h^8$. Over a field $F$ where $h^2 + 4 = (q^2 + 1)^2 / q^2 \ne 0$ and $4 + h^2 - 3h^4 - h^6 \ne 0$, cancelling $h^2 + 4$ in $1 - t_4 / t_3 = (t_3 - t_4) / t_3$ gives $h^4(1 +\allowbreak{} h^2)(3 +\allowbreak{} h^2) / (4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6)$, and clearing $4(4 + h^2 - 3h^4 - h^6)$ establishes the $h^6$ remainder.
+
+\emph{Evaluation at the input $q_0$.} The values quoted after the statement are an evaluation at the input $q_0$ and are not part of the proof. They follow from the closed form of item 2 by direct rational arithmetic: at $q_0$, $\frac{20904}{100000} <\allowbreak{} h <\allowbreak{} \frac{20907}{100000}$, and monotone termwise bounding of $N(x) := x^2(1 + x)(3 + x)$, $D_{\mathrm{free}}(x) :=\allowbreak{} 4 +\allowbreak{} x -\allowbreak{} 3x^2 -\allowbreak{} x^3$ and $D_{\mathrm{bond}}(x) :=\allowbreak{} 4 +\allowbreak{} x -\allowbreak{} 6x^2 -\allowbreak{} 5x^3 -\allowbreak{} x^4$ at $x = h^2$ gives the two enclosures; multiplying $L(1 / r_2) \le (1 - r_2) / r_2$ (logarithmic binding functional) by $E > 0$ gives the ceiling.
+\end{proof}
+
+\begin{proposition}[{Kirchhoff--Tellegen port determinants for $A \in \{2, 3, 4\}$: dineutron unbinding, deuteron gyrator boost, $P_3$ versus $K_3$ three-body residual dichotomy, and FCC Gershgorin positivity}]
+  \label{prop:kirchhoff-tellegen-ckm-light-binding}
+  \blockannot[compiled]{prop:kirchhoff-tellegen-ckm-light-binding}{QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_light_binding_items}{speculative-open-problems/nuclear-questions/kirchhoff-tellegen-ckm-light-binding.md}
+Let $R$ be a commutative ring and let $K$ be a strict ordered field.
+
+\begin{enumerate}
+  \item \textbf{Dineutron ($A = 2$, $S = 0$ reciprocal port) and FCC Gershgorin positivity.} For every $q \in K$ with $q > 0$ and $q \neq 1$, $(q - 1)^2 > 0$ implies $q + q^{-1} > 2$, so the singlet susceptibility $\chi_{nn}(q) :=\allowbreak{} \frac{2}{q + q^{-1}}$ satisfies $0 < \chi_{nn}(q) < 1$ and $\delta\chi_{nn}(q) :=\allowbreak{} \chi_{nn}(q) -\allowbreak{} 1 =\allowbreak{} -\frac{(q - 1)^2}{q^2 + 1} <\allowbreak{} 0$, with $2 \times 2$ port determinant $\det \mathcal{L}_{2n} =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{nn}(q) <\allowbreak{} 1$. Whenever moreover $q + q^{-1} < \frac{48}{23}$ (a neighbourhood of $q = 1$), $\chi_{nn}(q) > \frac{23}{24}$, so $-\frac{1}{24} <\allowbreak{} \delta\chi_{nn}(q) <\allowbreak{} 0$, and every lattice vertex of coordination degree $d \le 12$ satisfies strict Gershgorin diagonal dominance $(1 +\allowbreak{} d\,\delta\chi_{nn}(q)) -\allowbreak{} d\,(-\delta\chi_{nn}(q)) =\allowbreak{} 1 +\allowbreak{} 2 d\,\delta\chi_{nn}(q) >\allowbreak{} 0$.
+  \item \textbf{Deuteron ($A = 2$, $S = 1, T = 0$ Tellegen gyrator port).} Over $R$, the skew-symmetric two-port Tellegen gyrator $G_{\mathrm{gyr}}(g) =\allowbreak{} \begin{pmatrix} 0 & g \\ -g & 0 \end{pmatrix}$ satisfies $G_{\mathrm{gyr}}(g)^T =\allowbreak{} -G_{\mathrm{gyr}}(g)$, lossless zero power $x^T G_{\mathrm{gyr}}(g) x = 0$, $\det(I_2 +\allowbreak{} G_{\mathrm{gyr}}(g)) =\allowbreak{} 1 +\allowbreak{} g^2$, and $\det \mathcal{L}_{2\mathrm{H}} =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{np} +\allowbreak{} g_{np}^2$ [foster1924]. Over $K$, every $g_{np} \neq 0$ with $\delta\chi_{np} \ge 0$ gives $\det \mathcal{L}_{2\mathrm{H}} > 1$.
+  \item \textbf{Three-body residual $b_3$ sign dichotomy ($P_3$ versus $K_3$) and tetrahedral $K_4$ Pfaffian.} Over $R$:
+\begin{itemize}
+  \item On the open $2$-edge chain $P_3$ (no closed $3$-cycle), $\det(I_3 +\allowbreak{} G_{P_3}(g_{12}, g_{23})) =\allowbreak{} 1 +\allowbreak{} g_{12}^2 +\allowbreak{} g_{23}^2 =\allowbreak{} (1 +\allowbreak{} g_{12}^2)(1 +\allowbreak{} g_{23}^2) -\allowbreak{} g_{12}^2 g_{23}^2$, and for the full Laplacian-plus-gyrator chain matrix $\mathcal{L}_{3,\mathrm{chain}}$,
+\end{itemize}
+\end{enumerate}
+\[
+\det \mathcal{L}_{3,\mathrm{chain}} - (\det \mathcal{L}_{2\mathrm{H}})^2 = -\delta\chi_{np}^2 - g_{np}^4 - 2\delta\chi_{np} g_{np}^2 = -(\delta\chi_{np} + g_{np}^2)^2.
+\]
+
+\begin{itemize}
+  \item On the closed triangle $K_3$, because $(1, 1, 1)^T$ lies in the kernel of both the graph Laplacian and the cyclic Tellegen circulation $G_\triangle(g_{\mathrm{tri}})$, all $\delta\chi \cdot g_{\mathrm{tri}}^2$ cross-terms cancel identically:
+\end{itemize}
+\[
+\det \mathcal{L}_{K_3} = (1 + 2\delta\chi_{nn} + \delta\chi_{np})(1 + 3\delta\chi_{np}) + 3 g_{\mathrm{tri}}^2.
+\]
+
+At orthogonal Borromean cheek quadrature $k^2 = 2$ ($g_{\mathrm{tri}}^2 = 2 g_{np}^2$), $(1 +\allowbreak{} 4 g_{np}^2) -\allowbreak{} (1 +\allowbreak{} g_{np}^2)^2 =\allowbreak{} g_{np}^2(2 -\allowbreak{} g_{np}^2) >\allowbreak{} 0$ for $0 < g_{np}^2 < 2$ over $K$.
+
+\begin{itemize}
+  \item On the tetrahedral graph $K_4$, $\det(I_4 +\allowbreak{} G_{K_4}) =\allowbreak{} 1 +\allowbreak{} \sum_{0 \le i < j \le 3} g_{ij}^2 +\allowbreak{} (g_{01} g_{23} -\allowbreak{} g_{02} g_{13} +\allowbreak{} g_{03} g_{12})^2$ [weyl1923, cautis-kamnitzer-morrison2014].
+\end{itemize}
+
+The evaluation at the input $q_0$, the light-binding signs conditional on \hyperref[rem:kirchhoff-tellegen-port-reduction-reading]{the port-reduction reading} and the comparison with experiment are in \hyperref[rem:kirchhoff-tellegen-light-binding-signs]{Conditional light-binding signs}.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the Kirchhoff--Tellegen port-determinant light-binding proposition}]
+  \label{prf:kirchhoff-tellegen-ckm-light-binding}
+  \blockannot[compiled]{prf:kirchhoff-tellegen-ckm-light-binding}{QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_light_binding_items}{speculative-open-problems/nuclear-questions/kirchhoff-tellegen-ckm-light-binding-proof.md}
+  \uses{prop:kirchhoff-tellegen-ckm-light-binding}
+Every item is the determinant of a small port matrix, and two kinds of entry behave differently. A Laplacian (reciprocal) coupling $\delta\chi$ enters symmetrically, with each row summing to its diagonal excess, so on its own it can only move the determinant by the sign of $\delta\chi$; for the dineutron $\delta\chi_{nn} < 0$ pushes the determinant below $1$. A Tellegen gyrator $g$ enters skew-symmetrically, so it does no work on any port vector, and in a determinant the two skew entries multiply to $+g^2$, which always pushes the determinant up. Items 1 and 2 are these two effects on two ports; item 3 shows how they combine on three and four ports, where an open chain loses the product term $g_{12}^2 g_{23}^2$ while a closed triangle cancels every mixed term because the all-ones vector is in the kernel of both pieces.
+
+\emph{Item 1.} For $q > 0$ with $q \neq 1$, $(q - 1)^2 > 0$ and $(q + q^{-1} - 2)q = (q - 1)^2$ force $q + q^{-1} > 2$, whence $0 < \frac{2}{q + q^{-1}} < 1$ and $\delta\chi_{nn}(q) =\allowbreak{} \frac{2 q - (q^2 + 1)}{q^2 + 1} =\allowbreak{} -\frac{(q - 1)^2}{q^2 + 1} <\allowbreak{} 0$. Expanding $\det \begin{pmatrix} 1 + \delta\chi_{nn} & -\delta\chi_{nn} \\ -\delta\chi_{nn} & 1 + \delta\chi_{nn} \end{pmatrix} = (1 +\allowbreak{} \delta\chi_{nn})^2 -\allowbreak{} \delta\chi_{nn}^2 =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{nn} <\allowbreak{} 1$. If $23(q + q^{-1}) < 48$, then $\chi_{nn}(q) =\allowbreak{} \frac{2}{q + q^{-1}} >\allowbreak{} \frac{46}{48} =\allowbreak{} \frac{23}{24}$, so $0 < 1 - \chi_{nn}(q) < \frac{1}{24}$ and $1 +\allowbreak{} 2 d\,\delta\chi_{nn}(q) \ge\allowbreak{} 1 -\allowbreak{} 24(1 -\allowbreak{} \chi_{nn}(q)) >\allowbreak{} 0$ for all $0 \le d \le 12$.
+
+\emph{Item 2.} Direct $2 \times 2$ matrix calculation gives $G_{\mathrm{gyr}}(g)^T =\allowbreak{} -G_{\mathrm{gyr}}(g)$, $x_0(g x_1) + x_1(-g x_0) = 0$, and $\det \mathcal{L}_{2\mathrm{H}} =\allowbreak{} (1 +\allowbreak{} \delta\chi_{np})^2 -\allowbreak{} (-\delta\chi_{np} +\allowbreak{} g_{np})(-\delta\chi_{np} -\allowbreak{} g_{np}) =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{np} +\allowbreak{} g_{np}^2 >\allowbreak{} 1$ when $\delta\chi_{np} \ge 0$ and $g_{np}^2 > 0$.
+
+\emph{Item 3.} Cofactor expansion of the $3 \times 3$ open-chain matrix gives $\det \mathcal{L}_{3,\mathrm{chain}} =\allowbreak{} (1 +\allowbreak{} \delta\chi_{np})(1 +\allowbreak{} 3\delta\chi_{np} +\allowbreak{} 2 g_{np}^2)$, so subtracting $(1 + 2\delta\chi_{np} + g_{np}^2)^2$ leaves $-\delta\chi_{np}^2 -\allowbreak{} 2\delta\chi_{np} g_{np}^2 -\allowbreak{} g_{np}^4 =\allowbreak{} -(\delta\chi_{np} +\allowbreak{} g_{np}^2)^2$. Expanding $\det \mathcal{L}_{K_3}$ cancels every $\delta\chi \cdot g_{\mathrm{tri}}^2$ monomial by polynomial ring arithmetic, leaving $(1 +\allowbreak{} 2\delta\chi_{nn} +\allowbreak{} \delta\chi_{np})(1 +\allowbreak{} 3\delta\chi_{np}) +\allowbreak{} 3 g_{\mathrm{tri}}^2$, while $(1 +\allowbreak{} 4 g_{np}^2) -\allowbreak{} (1 +\allowbreak{} g_{np}^2)^2 =\allowbreak{} g_{np}^2(2 -\allowbreak{} g_{np}^2) >\allowbreak{} 0$ for $0 < g_{np}^2 < 2$. Laplace expansion along row $0$ of $I_4 + G_{K_4}$ yields $1 +\allowbreak{} \sum_{i < j} g_{ij}^2 +\allowbreak{} (g_{01} g_{23} -\allowbreak{} g_{02} g_{13} +\allowbreak{} g_{03} g_{12})^2$.
+\end{proof}
+
+\phantomsection\label{rem:kirchhoff-tellegen-port-reduction-reading}\phantomsection\label{rem:kirchhoff-tellegen-light-binding-signs}\begin{proposition}[{Radical-free $G = \mathrm{diag}(8, 1)$ coupled ${}^3S_1\text{--}{}^3D_1$ tensor self-adjointness, dipole-regularized one-pion-exchange origin pole cancellation, discrete Reeb $q$-grid Sturm--Liouville symmetry, and Hall--Post $K_3$ three-body kinetic decomposition}]
+  \label{prop:deuteron-and-hall-post-three-body}
+  \blockannot[compiled]{prop:deuteron-and-hall-post-three-body}{QOU.Nuclear.DeuteronAndHallPostThreeBody.deuteron_and_hall_post_three_body_package}{speculative-open-problems/nuclear-questions/deuteron-and-hall-post-three-body.md}
+  \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:aether-parameter, meqou-standard-model:prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb, meqou-standard-model:prop:jucys-murphy-four-row-wigner-cusp}
+Let $R$ be a commutative ring. In the unsaturated pre-$\alpha$ few-body regime ($A \in \{2, 3\}$), define on $R \times R$ the diagonal rational Gram bilinear form $\langle (u_1, \tilde w_1), (u_2, \tilde w_2)\rangle_G :=\allowbreak{} 8 u_1 u_2 +\allowbreak{} \tilde w_1 \tilde w_2$ and the radical-free ${}^3S_1\text{--}{}^3D_1$ integer tensor endomorphism $T(u, \tilde w) :=\allowbreak{} (\tilde w, 8 u -\allowbreak{} 2\tilde w)$ [@ericson-weise1988]:
+
+\begin{enumerate}
+  \item \emph{Radical-free $G = \mathrm{diag}(8, 1)$ tensor self-adjointness, spectral decomposition, and quadrupole clearing.} For all $u_1, \tilde w_1, u_2, \tilde w_2 \in R$ and local central, centrifugal, and tensor coefficients $v_C, v_{\mathrm{cent}}, v_T \in R$, the tensor endomorphism $T$ and the coupled local action $L_{\mathrm{loc}}(u, \tilde w) :=\allowbreak{} \bigl(v_C u +\allowbreak{} v_T \tilde w,\, 8 v_T u +\allowbreak{} (v_{\mathrm{cent}} +\allowbreak{} v_C -\allowbreak{} 2 v_T)\tilde w\bigr)$ are symmetric with respect to $\langle \cdot, \cdot \rangle_G$:
+\end{enumerate}
+\[
+\bigl\langle (u_1, \tilde w_1),\, T(u_2, \tilde w_2)\bigr\rangle_G = \bigl\langle T(u_1, \tilde w_1),\, (u_2, \tilde w_2)\bigr\rangle_G, \qquad
+\bigl\langle (u_1, \tilde w_1),\, L_{\mathrm{loc}}(u_2, \tilde w_2)\bigr\rangle_G = \bigl\langle L_{\mathrm{loc}}(u_1, \tilde w_1),\, (u_2, \tilde w_2)\bigr\rangle_G.
+\]
+Moreover, $T$ satisfies the factored Cayley--Hamilton identity $(T -\allowbreak{} 2I)(T +\allowbreak{} 4I)(u, \tilde w) =\allowbreak{} (0, 0)$, admits $\langle \cdot, \cdot \rangle_G$-orthogonal eigenmodes $(1, 2)$ and $(1, -4)$ with eigenvalues $+2$ and $-4$ ($\langle (1, 2), (1, -4)\rangle_G =\allowbreak{} 0$) spanning $6(u, \tilde w) =\allowbreak{} (4u +\allowbreak{} \tilde w)(1, 2) +\allowbreak{} (2u -\allowbreak{} \tilde w)(1, -4)$, and clears every square root from the impulse-approximation electric quadrupole integrand via $r^2(8 u \tilde w - \tilde w^2)$ (which vanishes identically whenever $\tilde w = 0$), while $0 \le\allowbreak{} \tilde w^2 \le\allowbreak{} \langle (u, \tilde w), (u, \tilde w)\rangle_G$ holds whenever $R$ is a strict linearly ordered commutative ring.
+
+\begin{enumerate}
+  \item \emph{Dipole-regularized one-pion-exchange partial-fraction and four-order origin pole cancellation.} For all $q^2, m_\pi^2, \Lambda^2 \in R$, the cleared two-vertex monopole form-factor numerator obeys [@machleidt-holinde-elster1987]
+\end{enumerate}
+\[
+(q^2 + \Lambda^2)^2 - (q^2 + m_\pi^2)(q^2 + \Lambda^2) - (\Lambda^2 - m_\pi^2)(q^2 + m_\pi^2) = (\Lambda^2 - m_\pi^2)^2.
+\]
+Substituting the cleared degree-$4$ exponential jet $E_4(z) :=\allowbreak{} 24 -\allowbreak{} 24z +\allowbreak{} 12z^2 -\allowbreak{} 4z^3 +\allowbreak{} z^4 \in R[z]$ into the cleared tensor and scalar combinations for $x, \eta \in R$ cancels all four low-order powers $x^0, x^1, x^2, x^3$ in the tensor numerator and both $x^0$ and $x^2$ in the scalar numerator:
+\[
+2(x^2 + 3x + 3)E_4(x) - 2(\eta^2 x^2 + 3\eta x + 3)E_4(\eta x) - (\eta^2 - 1)(\eta x^3 + x^2)E_4(\eta x) = 6(\eta^2 - 1)^2 x^4 + (-6\eta^5 + 8\eta^3 - 2)x^5 + (\eta^6 - 3\eta^4 + 2)x^6 - (\eta^2 - 1)\eta^5 x^7,
+\]
+\[
+2\eta\bigl(E_4(x) - E_4(\eta x)\bigr) - (\eta^2 - 1)x\,E_4(\eta x) = 24(\eta - 1)^2 x - 4\eta(\eta - 1)^2(\eta + 2)x^3 + 2\eta(\eta^2 - 1)^2 x^4 - (\eta^2 - 1)\eta^4 x^5.
+\]
+Over a strict linearly ordered commutative ring with $\bar\lambda_p > 0$, $r_{\mathrm{core}} = 2\bar\lambda_p$, $r_p = 4\bar\lambda_p$, $\bar\lambda_p m_p = \hbar c$, and $r_p^2 \Lambda_D^2 = 12(\hbar c)^2$, one has $2 r_{\mathrm{core}} = r_p$, $r_{\mathrm{core}} < r_p$, and $r_p^2(4\Lambda_D^2 - 3 m_p^2) = 0$.
+
+\begin{enumerate}
+  \item \emph{Manifestly symmetric discrete Sturm--Liouville and geometric Reeb $q$-grid coupled operator.} For any $M \in \mathbb{N}$, interval-conductance sequence $c \colon \mathbb{N} \to R$, and grid sequences $u, v \colon \mathbb{N} \to R$, the divergence-form second difference $(\mathcal{L}_c v)_{k+1} :=\allowbreak{} c_k(v_{k+1} -\allowbreak{} v_k) -\allowbreak{} c_{k+1}(v_{k+2} -\allowbreak{} v_{k+1})$ satisfies the discrete Green identity
+\end{enumerate}
+\[
+\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1} + u_{M+1} c_M (v_{M+1} - v_M) - u_0 c_0 (v_1 - v_0) = \sum_{k=0}^{M} c_k (u_{k+1} - u_k)(v_{k+1} - v_k).
+\]
+When $u_0 = u_{M+1} = v_0 = v_{M+1} = 0$, $\mathcal{L}_c$ is symmetric ($\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1} =\allowbreak{} \sum_{k=0}^{M-1} (\mathcal{L}_c u)_{k+1} v_{k+1}$), nonnegative whenever $c_k \ge 0$ in a strict ordered ring, clears geometric Reeb step lengths $(h_0 q^k)(c_0 q_{\mathrm{inv}}^k) =\allowbreak{} h_0 c_0$ whenever $q \cdot q_{\mathrm{inv}} = 1$ (whereas an unweighted two-node non-uniform difference carries skew-symmetric defect $(c_0 - c_1)(u_1 v_2 - u_2 v_1)$), and induces an identically symmetric coupled $G = \mathrm{diag}(8, 1)$ bilinear form across any dual-cell weight sequence $w_{\mathrm{cell}} \colon \mathbb{N} \to\allowbreak{} R$ and site potentials $(v_{C,k}, v_{\mathrm{cent},k}, v_{T,k})$.
+
+\begin{enumerate}
+  \item \emph{Hall--Post $K_3$ three-body translation-invariant kinetic decomposition and $\mathrm{SU}(4)$ channel bounds.} For all three-dimensional momentum vectors $\mathbf{p}_a =\allowbreak{} (p_{a,x}, p_{a,y}, p_{a,z}) \in R^3$ ($a \in \{1, 2, 3\}$), subtracting the total momentum norm squared leaves the symmetric sum of pairwise relative squares [@hall-post1967]:
+\end{enumerate}
+\[
+3\bigl(\lVert\mathbf{p}_1\rVert^2 + \lVert\mathbf{p}_2\rVert^2 + \lVert\mathbf{p}_3\rVert^2\bigr) - \lVert\mathbf{p}_1 + \mathbf{p}_2 + \mathbf{p}_3\rVert^2 = \lVert\mathbf{p}_1 - \mathbf{p}_2\rVert^2 + \lVert\mathbf{p}_2 - \mathbf{p}_3\rVert^2 + \lVert\mathbf{p}_3 - \mathbf{p}_1\rVert^2,
+\]
+with orthogonal Jacobi identity $6(p_1^2 +\allowbreak{} p_2^2 +\allowbreak{} p_3^2) =\allowbreak{} 2(p_1 +\allowbreak{} p_2 +\allowbreak{} p_3)^2 +\allowbreak{} 3(p_1 -\allowbreak{} p_2)^2 +\allowbreak{} (2p_3 -\allowbreak{} p_1 -\allowbreak{} p_2)^2$. Over a strict linearly ordered commutative ring, whenever $3 E_3 =\allowbreak{} 2(t_{12} +\allowbreak{} t_{23} +\allowbreak{} t_{31}) +\allowbreak{} 3(v_{12} +\allowbreak{} v_{23} +\allowbreak{} v_{31})$ and $E_{\mathrm{pair}}^{\min} \le\allowbreak{} 2 t_{ij} +\allowbreak{} 3 v_{ij}$ for each pair $(ij) \in \{(12), (23), (31)\}$, one has $E_{\mathrm{pair}}^{\min} \le E_3$; under equal $(1 : 1)$ spin-triplet and spin-singlet pair decomposition $2 E_3 =\allowbreak{} \sum_{i < j}(h_{ij}^{\mathrm{trip}} +\allowbreak{} h_{ij}^{\mathrm{sing}})$ with $E_{\mathrm{trip}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{trip}}$ and $E_{\mathrm{sing}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{sing}}$, one has $3(E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min}) \le\allowbreak{} 2 E_3$; and whenever strong three-body binding is charge-symmetric ($B_{\mathrm{strong}}({}^3\mathrm{He}) =\allowbreak{} B_{\mathrm{strong}}({}^3\mathrm{H})$), $B({}^3\mathrm{H}) -\allowbreak{} \bigl(B_{\mathrm{strong}}({}^3\mathrm{He}) -\allowbreak{} E_C({}^3\mathrm{He})\bigr) =\allowbreak{} E_C({}^3\mathrm{He})$.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:deuteron-and-hall-post-three-body}
+  \blockannot[drafted]{prf:deuteron-and-hall-post-three-body}{}{speculative-open-problems/nuclear-questions/deuteron-and-hall-post-three-body-proof.md}
+For Item 1, expanding $\langle (u_1, \tilde w_1), T(u_2, \tilde w_2)\rangle_G$ in the commutative ring $R$ gives $8 u_1 \tilde w_2 +\allowbreak{} \tilde w_1(8 u_2 -\allowbreak{} 2\tilde w_2) =\allowbreak{} 8 \tilde w_1 u_2 +\allowbreak{} (8 u_1 -\allowbreak{} 2\tilde w_1)\tilde w_2 =\allowbreak{} \langle T(u_1, \tilde w_1), (u_2, \tilde w_2)\rangle_G$. Because diagonal multiplication $(u, \tilde w) \mapsto\allowbreak{} \bigl(v_C u, (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w\bigr)$ satisfies $8 u_1 (v_C u_2) +\allowbreak{} \tilde w_1 (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w_2 =\allowbreak{} 8 (v_C u_1) u_2 +\allowbreak{} (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w_1 \tilde w_2$, adding $v_T T$ preserves $\langle \cdot, \cdot \rangle_G$-symmetry. Writing $(u_1, \tilde w_1) :=\allowbreak{} T(u, \tilde w) =\allowbreak{} (\tilde w, 8u -\allowbreak{} 2\tilde w)$, one has $(T +\allowbreak{} 4I)(u, \tilde w) =\allowbreak{} (\tilde w +\allowbreak{} 4u, 8u +\allowbreak{} 2\tilde w)$, and applying $T - 2I$ yields
+\[
+\bigl((8u + 2\tilde w) - 2(\tilde w + 4u),\, 8(\tilde w + 4u) - 4(8u + 2\tilde w)\bigr) = (0, 0).
+\]
+Direct evaluation gives $T(1, 2) = (2, 4) = 2(1, 2)$, $T(1, -4) = (-4, 16) = -4(1, -4)$, $\langle (1, 2), (1, -4)\rangle_G =\allowbreak{} 8(1)(1) +\allowbreak{} 2(-4) =\allowbreak{} 0$, $(4u +\allowbreak{} \tilde w) +\allowbreak{} (2u -\allowbreak{} \tilde w) =\allowbreak{} 6u$, and $2(4u +\allowbreak{} \tilde w) -\allowbreak{} 4(2u -\allowbreak{} \tilde w) =\allowbreak{} 6\tilde w$. At $\tilde w = 0$, $r^2(8 u \cdot 0 - 0^2) = 0$; over a strict linearly ordered commutative ring, $u^2 \ge 0$ and $\tilde w^2 \ge 0$ imply $8 u^2 \ge 0$ and $0 \le\allowbreak{} \tilde w^2 \le\allowbreak{} 8 u^2 +\allowbreak{} \tilde w^2$.
+
+For Item 2, expanding $(q^2 +\allowbreak{} \Lambda^2)^2 -\allowbreak{} (q^2 +\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} \Lambda^2) -\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} m_\pi^2)$ in $R$ factors as $(q^2 +\allowbreak{} \Lambda^2)(\Lambda^2 -\allowbreak{} m_\pi^2) -\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} m_\pi^2) =\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)^2$. Substituting $E_4(z) =\allowbreak{} 24 -\allowbreak{} 24z +\allowbreak{} 12z^2 -\allowbreak{} 4z^3 +\allowbreak{} z^4$ into $2(x^2 +\allowbreak{} 3x +\allowbreak{} 3)E_4(x) -\allowbreak{} 2(\eta^2 x^2 +\allowbreak{} 3\eta x +\allowbreak{} 3)E_4(\eta x) -\allowbreak{} (\eta^2 -\allowbreak{} 1)(\eta x^3 +\allowbreak{} x^2)E_4(\eta x)$ cancels the coefficients of $1$ ($144 - 144 = 0$), $x$ ($0 - 0 = 0$), $x^2$ ($-24 + 24\eta^2 - 24(\eta^2 - 1) = 0$), and $x^3$ ($0 -\allowbreak{} 0 +\allowbreak{} (24\eta -\allowbreak{} 24\eta)(\eta^2 -\allowbreak{} 1) =\allowbreak{} 0$), leaving the polynomial in $x^4, x^5, x^6, x^7$. Similarly, in $2\eta\bigl(E_4(x) -\allowbreak{} E_4(\eta x)\bigr) -\allowbreak{} (\eta^2 -\allowbreak{} 1)x\,E_4(\eta x)$, the constant term $2\eta(24 - 24) = 0$ and the $x^2$ coefficient $2\eta(12 -\allowbreak{} 12\eta^2) +\allowbreak{} 24\eta(\eta^2 -\allowbreak{} 1) =\allowbreak{} 0$ vanish identically, while the linear coefficient is $2\eta(-24 +\allowbreak{} 24\eta) -\allowbreak{} 24(\eta^2 -\allowbreak{} 1) =\allowbreak{} 24(\eta -\allowbreak{} 1)^2$. Over a strict ordered ring with $\bar\lambda_p > 0$, $r_{\mathrm{core}} = 2\bar\lambda_p$ and $r_p = 4\bar\lambda_p$ yield $2 r_{\mathrm{core}} = r_p$ and $r_p -\allowbreak{} r_{\mathrm{core}} =\allowbreak{} 2\bar\lambda_p >\allowbreak{} 0$, while $r_p m_p =\allowbreak{} 4\bar\lambda_p m_p =\allowbreak{} 4\hbar c$ gives $r_p^2(4\Lambda_D^2 -\allowbreak{} 3 m_p^2) =\allowbreak{} 4(r_p^2 \Lambda_D^2) -\allowbreak{} 3(r_p m_p)^2 =\allowbreak{} 48(\hbar c)^2 -\allowbreak{} 48(\hbar c)^2 =\allowbreak{} 0$.
+
+For Item 3, induction on $M \in \mathbb{N}$ establishes the discrete Green identity: at $M = 0$, the empty interior sum vanishes and $u_1 c_0 (v_1 -\allowbreak{} v_0) -\allowbreak{} u_0 c_0 (v_1 -\allowbreak{} v_0) =\allowbreak{} c_0(u_1 -\allowbreak{} u_0)(v_1 -\allowbreak{} v_0)$; advancing from $M$ to $M + 1$ adds $u_{M+1}\bigl(c_M(v_{M+1} -\allowbreak{} v_M) -\allowbreak{} c_{M+1}(v_{M+2} -\allowbreak{} v_{M+1})\bigr) +\allowbreak{} u_{M+2} c_{M+1}(v_{M+2} -\allowbreak{} v_{M+1}) -\allowbreak{} u_{M+1} c_M(v_{M+1} -\allowbreak{} v_M) =\allowbreak{} c_{M+1}(u_{M+2} -\allowbreak{} u_{M+1})(v_{M+2} -\allowbreak{} v_{M+1})$. Setting $u_0 = u_{M+1} = v_0 = v_{M+1} = 0$ equates both $\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1}$ and $\sum_{k=0}^{M-1} (\mathcal{L}_c u)_{k+1} v_{k+1}$ to the symmetric Dirichlet form $\sum_{k=0}^{M} c_k (u_{k+1} -\allowbreak{} u_k)(v_{k+1} -\allowbreak{} v_k)$, which is a sum of nonnegative squares $c_k (u_{k+1} - u_k)^2 \ge 0$ when $c_k \ge 0$. When $q \cdot q_{\mathrm{inv}} = 1$, $(q \cdot q_{\mathrm{inv}})^k = 1$ gives $(h_0 q^k)(c_0 q_{\mathrm{inv}}^k) =\allowbreak{} h_0 c_0$, whereas expanding the two-node unweighted difference gives $(c_0 - c_1)(u_1 v_2 - u_2 v_1)$. Combining the symmetric kinetic pairings $8\sum u_{1,k+1}(\mathcal{L}_c u_2)_{k+1} +\allowbreak{} \sum \tilde w_{1,k+1}(\mathcal{L}_c \tilde w_2)_{k+1}$ with the pointwise $\langle \cdot, \cdot \rangle_G$-symmetric local blocks $w_{\mathrm{cell},k}\langle (u_{1,k+1}, \tilde w_{1,k+1}), L_{\mathrm{loc},k}(u_{2,k+1}, \tilde w_{2,k+1})\rangle_G$ yields symmetry of the coupled grid bilinear form.
+
+For Item 4, in each Cartesian component $c \in \{x, y, z\}$, expanding $3(p_{1,c}^2 +\allowbreak{} p_{2,c}^2 +\allowbreak{} p_{3,c}^2) -\allowbreak{} (p_{1,c} +\allowbreak{} p_{2,c} +\allowbreak{} p_{3,c})^2$ and $(p_{1,c} -\allowbreak{} p_{2,c})^2 +\allowbreak{} (p_{2,c} -\allowbreak{} p_{3,c})^2 +\allowbreak{} (p_{3,c} -\allowbreak{} p_{1,c})^2$ gives $2(p_{1,c}^2 +\allowbreak{} p_{2,c}^2 +\allowbreak{} p_{3,c}^2 -\allowbreak{} p_{1,c} p_{2,c} -\allowbreak{} p_{2,c} p_{3,c} -\allowbreak{} p_{3,c} p_{1,c})$, and summing over $c \in \{x, y, z\}$ yields the three-dimensional identity; likewise $2(p_1 +\allowbreak{} p_2 +\allowbreak{} p_3)^2 +\allowbreak{} 3(p_1 -\allowbreak{} p_2)^2 +\allowbreak{} (2p_3 -\allowbreak{} p_1 -\allowbreak{} p_2)^2 =\allowbreak{} 6(p_1^2 +\allowbreak{} p_2^2 +\allowbreak{} p_3^2)$. Summing $E_{\mathrm{pair}}^{\min} \le\allowbreak{} 2 t_{ij} +\allowbreak{} 3 v_{ij}$ across the three pairs gives $3 E_{\mathrm{pair}}^{\min} \le\allowbreak{} 3 E_3$, so $E_{\mathrm{pair}}^{\min} \le E_3$ in any strict ordered ring; summing $E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{trip}} +\allowbreak{} h_{ij}^{\mathrm{sing}}$ across the three pairs gives $3(E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min}) \le\allowbreak{} 2 E_3$; and substituting $B_{\mathrm{strong}}({}^3\mathrm{He}) =\allowbreak{} B_{\mathrm{strong}}({}^3\mathrm{H})$ gives $B_{\mathrm{strong}}({}^3\mathrm{H}) -\allowbreak{} \bigl(B_{\mathrm{strong}}({}^3\mathrm{He}) -\allowbreak{} E_C({}^3\mathrm{He})\bigr) =\allowbreak{} E_C({}^3\mathrm{He})$.
+\end{proof}
+
+\phantomsection\label{rem:few-body-tensor-hall-post-comparison}\begin{proposition}[{Simplicial three-clique Tjon-line scaling, cleared Fujita--Miyazawa $\Delta(1232)$ two-pion-exchange propagator positivity and equilateral $S$-wave quartet trace, Ikeda $N_\alpha$ cluster additivity, and primordial nucleosynthesis mirror-branch $Q$-value identities}]
+  \label{prop:fujita-miyazawa-3n-bbn-qvalues}
+  \blockannot[compiled]{prop:fujita-miyazawa-3n-bbn-qvalues}{QOU.Nuclear.FujitaMiyazawaThreeBodyAndBbnQValues.fujita_miyazawa_three_body_and_bbn_qvalues_package}{speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues.md}
+  \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:aether-parameter, meqou-standard-model:prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb, prop:deuteron-and-hall-post-three-body}
+Let $R$ be a strict linearly ordered commutative ring. Define on $R$ the cleared three-body simplicial triple polynomial $T_6(A) := A(A - 1)(A - 2)$, the balanced Laurent polynomials $[2]_q := q + q_{\mathrm{inv}}$ and $[5]_q :=\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q_{\mathrm{inv}}^2 +\allowbreak{} q_{\mathrm{inv}}^4$, the cleared three-vertex $S$-wave tensor--tensor angular trace $\mathcal{T}_{\mathrm{FM}}(c^2) :=\allowbreak{} 3\bigl(4 \cdot 12(1 -\allowbreak{} 3c^2) +\allowbreak{} 24(1 -\allowbreak{} 3c^2)\bigr)$ [@fujita-miyazawa1957], the cleared localized $N_\alpha$-cluster functional
+\[
+\mathcal{B}_{\alpha,2}(N_\alpha; B_{4,0}, W_{\mathrm{tri}}, H_{\mathrm{pair}}, W_{\mathrm{br}}, V_C) := 2 N_\alpha(B_{4,0} + 4 W_{\mathrm{tri}}) + N_\alpha(N_\alpha - 1)(H_{\mathrm{pair}} + W_{\mathrm{br}} - V_C),
+\]
+and the constituent rest-mass linear form $M(m_p, m_n; Z, N, B) :=\allowbreak{} Z m_p +\allowbreak{} N m_n -\allowbreak{} B$:
+
+\begin{enumerate}
+  \item \emph{Simplicial three-clique \texttt{0 :\allowbreak{} 1 :\allowbreak{} 4} Tjon-line scaling.} The cleared triple count evaluates to
+\end{enumerate}
+\[
+T_6(2) = 0, \qquad T_6(3) = 6, \qquad T_6(4) = 24, \qquad T_6(4) = 4\,T_6(3).
+\]
+
+\begin{enumerate}
+  \item \emph{Cleared Fujita--Miyazawa $\Delta(1232)$ two-pion propagator positivity and equilateral $S$-wave quartet trace.} Whenever $q, q_{\mathrm{inv}}, m_p, c^2 \in R$ satisfy $q \cdot q_{\mathrm{inv}} = 1$, $m_p > 0$, and $4 c^2 = 1$, the decuplet--octet excitation numerator $[5]_q - [2]_q^2$ and equilateral three-vertex angular trace $\mathcal{T}_{\mathrm{FM}}(c^2)$ satisfy [@fujita-miyazawa1957; @ericson-weise1988]
+\end{enumerate}
+\[
+[5]_q - [2]_q^2 = (q^2 - q_{\mathrm{inv}}^2)^2 + 1, \qquad
+9 m_p \le 9\bigl([5]_q - [2]_q^2\bigr)m_p, \qquad
+\mathcal{T}_{\mathrm{FM}}(c^2) = 54 > 0.
+\]
+
+\begin{enumerate}
+  \item \emph{Ikeda $4\alpha$-over-$3\alpha$ cluster-separation additivity.} For all $B_{4,0}, W_{\mathrm{tri}}, H_{\mathrm{pair}}, W_{\mathrm{br}}, V_C \in R$, the localized four-tetrahedron excess over four isolated $K_4$ clusters is exactly twice the three-tetrahedron excess over three isolated $K_4$ clusters:
+\end{enumerate}
+\[
+\mathcal{B}_{\alpha,2}(4) - 4\,\mathcal{B}_{\alpha,2}(1) = 2\bigl(\mathcal{B}_{\alpha,2}(3) - 3\,\mathcal{B}_{\alpha,2}(1)\bigr).
+\]
+
+\begin{enumerate}
+  \item \emph{Mirror-branch $d + d$ kinetic $Q$-value cancellation versus bound heavy-product rest-mass split.} For all $m_p, m_n, B_d, B_t, B_{{}^3\mathrm{He}} \in R$, writing $M_d := M(m_p, m_n; 1, 1, B_d)$, $M_t := M(m_p, m_n; 1, 2, B_t)$, and $M_{{}^3\mathrm{He}} :=\allowbreak{} M(m_p, m_n; 2, 1, B_{{}^3\mathrm{He}})$, the reaction kinetic-energy release difference eliminates $B_d$, $m_p$, and $m_n$ identically, whereas omitting the outgoing free nucleon rest-mass difference subtracts $m_n - m_p$ [@hall-post1967]:
+\end{enumerate}
+\[
+\bigl(2 M_d - (M_t + m_p)\bigr) - \bigl(2 M_d - (M_{{}^3\mathrm{He}} + m_n)\bigr) = B_t - B_{{}^3\mathrm{He}},
+\]
+\[
+(2 M_d - M_t) - (2 M_d - M_{{}^3\mathrm{He}}) = (B_t - B_{{}^3\mathrm{He}}) - (m_n - m_p).
+\]
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:fujita-miyazawa-3n-bbn-qvalues}
+  \blockannot[drafted]{prf:fujita-miyazawa-3n-bbn-qvalues}{}{speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues-proof.md}
+For Item 1, direct polynomial expansion in $R$ gives $T_6(2) = 2(2 - 1)(2 - 2) = 0$, $T_6(3) = 3(3 - 1)(3 - 2) = 6$, and $T_6(4) =\allowbreak{} 4(4 -\allowbreak{} 1)(4 -\allowbreak{} 2) =\allowbreak{} 24 =\allowbreak{} 4 \cdot 6 =\allowbreak{} 4\,T_6(3)$.
+
+For Item 2, expanding $[5]_q - [2]_q^2$ in $R$ yields $(q^4 +\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q_{\mathrm{inv}}^2 +\allowbreak{} q_{\mathrm{inv}}^4) -\allowbreak{} (q^2 +\allowbreak{} 2 q q_{\mathrm{inv}} +\allowbreak{} q_{\mathrm{inv}}^2) =\allowbreak{} q^4 +\allowbreak{} 1 +\allowbreak{} q_{\mathrm{inv}}^4 -\allowbreak{} 2 q q_{\mathrm{inv}}$. Comparing against $(q^2 -\allowbreak{} q_{\mathrm{inv}}^2)^2 +\allowbreak{} 1 =\allowbreak{} q^4 -\allowbreak{} 2 q^2 q_{\mathrm{inv}}^2 +\allowbreak{} q_{\mathrm{inv}}^4 +\allowbreak{} 1$, the difference is $2 q q_{\mathrm{inv}}(q q_{\mathrm{inv}} -\allowbreak{} 1) =\allowbreak{} 0$ by $q \cdot q_{\mathrm{inv}} = 1$. Because $(q^2 - q_{\mathrm{inv}}^2)^2 \ge 0$ in any strict linearly ordered commutative ring $R$, it follows that $[5]_q -\allowbreak{} [2]_q^2 -\allowbreak{} 1 =\allowbreak{} (q^2 -\allowbreak{} q_{\mathrm{inv}}^2)^2 \ge\allowbreak{} 0$, and multiplying by $9 m_p > 0$ gives $9 m_p \le\allowbreak{} 9\bigl([5]_q -\allowbreak{} [2]_q^2\bigr)m_p$. Expanding $\mathcal{T}_{\mathrm{FM}}(c^2) =\allowbreak{} 3(72 -\allowbreak{} 216 c^2) =\allowbreak{} 216 -\allowbreak{} 162(4 c^2)$ and substituting $4 c^2 = 1$ yields $\mathcal{T}_{\mathrm{FM}}(c^2) =\allowbreak{} 216 -\allowbreak{} 162 =\allowbreak{} 54 >\allowbreak{} 0$.
+
+For Item 3, evaluating $\mathcal{B}_{\alpha,2}(N_\alpha)$ at $N_\alpha \in \{1, 3, 4\}$ gives $\mathcal{B}_{\alpha,2}(1) =\allowbreak{} 2(B_{4,0} +\allowbreak{} 4 W_{\mathrm{tri}})$, $\mathcal{B}_{\alpha,2}(3) -\allowbreak{} 3\,\mathcal{B}_{\alpha,2}(1) =\allowbreak{} 6(H_{\mathrm{pair}} +\allowbreak{} W_{\mathrm{br}} -\allowbreak{} V_C)$, and $\mathcal{B}_{\alpha,2}(4) -\allowbreak{} 4\,\mathcal{B}_{\alpha,2}(1) =\allowbreak{} 12(H_{\mathrm{pair}} +\allowbreak{} W_{\mathrm{br}} -\allowbreak{} V_C) =\allowbreak{} 2\bigl(\mathcal{B}_{\alpha,2}(3) -\allowbreak{} 3\,\mathcal{B}_{\alpha,2}(1)\bigr)$.
+
+For Item 4, substituting $M_d = m_p + m_n - B_d$, $M_t = m_p + 2 m_n - B_t$, and $M_{{}^3\mathrm{He}} =\allowbreak{} 2 m_p +\allowbreak{} m_n -\allowbreak{} B_{{}^3\mathrm{He}}$ into the kinetic reaction releases gives $2 M_d -\allowbreak{} (M_t +\allowbreak{} m_p) =\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} 2 B_d) -\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} B_t) =\allowbreak{} B_t -\allowbreak{} 2 B_d$ and $2 M_d -\allowbreak{} (M_{{}^3\mathrm{He}} +\allowbreak{} m_n) =\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} 2 B_d) -\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} B_{{}^3\mathrm{He}}) =\allowbreak{} B_{{}^3\mathrm{He}} -\allowbreak{} 2 B_d$, whose difference is $(B_t -\allowbreak{} 2 B_d) -\allowbreak{} (B_{{}^3\mathrm{He}} -\allowbreak{} 2 B_d) =\allowbreak{} B_t -\allowbreak{} B_{{}^3\mathrm{He}}$. Without the outgoing free nucleon masses, $(2 M_d -\allowbreak{} M_t) -\allowbreak{} (2 M_d -\allowbreak{} M_{{}^3\mathrm{He}}) =\allowbreak{} M_{{}^3\mathrm{He}} -\allowbreak{} M_t =\allowbreak{} (2 m_p +\allowbreak{} m_n -\allowbreak{} B_{{}^3\mathrm{He}}) -\allowbreak{} (m_p +\allowbreak{} 2 m_n -\allowbreak{} B_t) =\allowbreak{} (B_t -\allowbreak{} B_{{}^3\mathrm{He}}) -\allowbreak{} (m_n -\allowbreak{} m_p)$.
+\end{proof}
+
+\phantomsection\label{rem:fujita-miyazawa-3n-bbn-qvalues-comparison}\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
 \label{sec:antiquarks-and-mirror-nuclei}
 \sectionannot{sec:antiquarks-and-mirror-nuclei}
 \begin{conjecture}[{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$}]
@@ -2595,6 +2870,86 @@ The choice is the angle. Three strands supply a turn for every angle, and none o
 \end{conjecture}
 
 \phantomsection\label{rem:isovector-chiral-residue}\phantomsection\label{sec:dipole-resonances-and-neutron-stars}\phantomsection\label{rem:giant-dipole-resonances}\phantomsection\label{rem:neutron-stars-five-equations} \clearpage
+\chapter{Open Questions on a Dark Sector}
+\label{chap:dark-sector-questions}
+
+\chapterannot{speculative-open-problems/dark-sector-questions}{chap:dark-sector-questions}
+\section{The sum over all particles}
+\label{sec:sum-over-all-particles}
+\sectionannot{sec:sum-over-all-particles}
+\phantomsection\label{sec:dark-sector-questions-intro}
+This section uses the chapter \emph{Mass Analysis} of the monograph \cite{leitner2026}.
+
+A dark sector is a family of particles that do not feel the forces of the Standard Model. The model does not derive one. This chapter adds one by hand and asks what follows. No result of the monograph depends on it.
+
+The question here is a count. Add one for every state of a boson and subtract one for every state of a fermion. In the Standard Model the result is negative. \hyperref[thm:generic-qou-supertrace-diophantine-and-veltman]{The theorem} finds the dark sectors that bring it to zero, if the strong force of the dark sector has $r_D$ colours and $n_f$ kinds of matter. With right-handed neutrinos and without gravitons there are two: seven colours with one kind of matter, and thirty-five colours with seventeen. With right-handed neutrinos and the two states of a graviton there is none. The theorem also rewrites a second sum, Veltman's combination of the squared masses of the Higgs particle, the W, the Z and the top quark.
+
+Two points are open. The first is the dark sector itself: its number of colours and its matter are choices. The pages of the monograph do not agree on the matter. One gives the sector with seven colours one kind of matter, another gives it none. A theorem of the monograph makes the same count with none. Without matter the sum is $28$ and not zero, with right-handed neutrinos and without gravitons. The second is the use of the count. A sum of zero is a condition in the first order of approximation only, and it does not explain why the energy of the vacuum is small.
+
+\begin{theorem}[{Degree-of-freedom supertrace Diophantine solutions, mod-$4$ graviton obstruction, and Veltman mass-to-coupling identities}]
+  \label{thm:generic-qou-supertrace-diophantine-and-veltman}
+  \blockannot[compiled]{thm:generic-qou-supertrace-diophantine-and-veltman}{QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion.generic_qou_supertrace_diophantine_and_veltman_package}{speculative-open-problems/dark-sector-questions/generic-qou-supertrace-diophantine-and-veltman.md}
+  \uses{meqou-standard-model:def:standard-model, meqou-foundations:def:aether-parameter}
+Let $R$ be a strictly ordered commutative ring. Enter as counting definitions for elements $r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}} \in R$ (or in $\mathbb{Z}$) the on-shell visible bosonic formula $\mathrm{visibleBosonDof}(r_V, N_H) :=\allowbreak{} 2(r_V^2 -\allowbreak{} 1) +\allowbreak{} 2 +\allowbreak{} 9 +\allowbreak{} (4 N_H -\allowbreak{} 3)$, the visible fermionic formulas $\mathrm{visibleFermionDofNoNuR}(r_V, N_g) :=\allowbreak{} 2 N_g(4 r_V +\allowbreak{} 3)$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) :=\allowbreak{} 2 N_g(4 r_V +\allowbreak{} 4)$, the dark bosonic and fermionic formulas $\mathrm{darkBosonDof}(r_D) :=\allowbreak{} 2(r_D^2 -\allowbreak{} 1)$ and $\mathrm{darkFermionDof}(r_D, n_f^{\mathrm{dark}}) :=\allowbreak{} 4 r_D n_f^{\mathrm{dark}}$, and the total vacuum-energy supertrace
+\[
+\mathrm{totalSupertrace1}(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}})
+:= \bigl(\mathrm{visibleBosonDof}(r_V, N_H) + \mathrm{darkBosonDof}(r_D) + n_{\mathrm{grav}}\bigr)
+- \bigl(\mathrm{visibleFermionDofNoNuR}(r_V, N_g) + 2 N_g n_{\nu_R} + \mathrm{darkFermionDof}(r_D, n_f^{\mathrm{dark}})\bigr).
+\]
+
+Enter also the generic-$r_V$ one-loop Veltman mass sum $\mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2) :=\allowbreak{} 3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 -\allowbreak{} 4 r_V m_t^2$ and cleared coupling sum $\mathrm{veltmanCouplingSum4}(r_V, \lambda, g_2^2, g_1^2, y_t^2) :=\allowbreak{} 24 \lambda +\allowbreak{} 9 g_2^2 +\allowbreak{} 3 g_1^2 -\allowbreak{} 8 r_V y_t^2$ \cite{veltman1977,coleman-weinberg1973,weinberg1972}. Then the following algebraic, Diophantine, and sum-rule identities hold over $R$ and $\mathbb{Z}$:
+
+\begin{enumerate}
+  \item \emph{Visible degree-of-freedom identities and Standard Model non-cancellation.}
+\begin{itemize}
+  \item For all $r_V, N_g, N_H \in R$, $\mathrm{visibleBosonDof}(r_V, N_H) =\allowbreak{} 2 r_V^2 +\allowbreak{} 4 N_H +\allowbreak{} 6$ and $\mathrm{visibleFermionDofWithNuR}(r_V, N_g) -\allowbreak{} \mathrm{visibleFermionDofNoNuR}(r_V, N_g) =\allowbreak{} 2 N_g$.
+  \item Over $\mathbb{Z}$ at $(r_V, N_g, N_H) = (3, 3, 1)$ with trivial dark sector $(r_D = 1, n_f^{\mathrm{dark}} = 0)$, $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) =\allowbreak{} 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) =\allowbreak{} 96$, and the supertraces at $(n_{\nu_R}, n_{\mathrm{grav}}) =\allowbreak{} (1, 0), (0, 0), (1, 2), (0, 2)$ equal $-68$, $-62$, $-66$, and $-60$, respectively.
+\end{itemize}
+  \item \emph{Diophantine factorization, $\mathrm{SU}(7)_{\mathrm{dark}}$ / $\mathrm{SU}(35)_{\mathrm{dark}}$ integer solutions, parity-mod-$4$ graviton obstruction, and odd-rank exclusions.}
+\begin{itemize}
+  \item For all $r_D, n_f^{\mathrm{dark}} \in R$,
+\[
+\mathrm{totalSupertrace1}(3, 3, 1, r_D, n_f^{\mathrm{dark}}, 1, 0) = 2\bigl(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 35\bigr),
+\qquad
+\mathrm{totalSupertrace1}(3, 3, 1, r_D, n_f^{\mathrm{dark}}, 1, 2) = 2\bigl(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 34\bigr),
+\]
+with exact cross-sector swap $\mathrm{darkBosonDof}(7) =\allowbreak{} \mathrm{visibleFermionDofWithNuR}(3, 3)$, $\mathrm{darkFermionDof}(7, 1) =\allowbreak{} \mathrm{visibleBosonDof}(3, 1)$, $\mathrm{totalSupertrace1}(3, 3, 1, 7, 1, 1, 0) =\allowbreak{} 0$, and $\mathrm{totalSupertrace1}(3, 3, 1, 7, 1, 1, 2) =\allowbreak{} 2$.
+  \item For every $(r_D, n_f^{\mathrm{dark}}) \in \mathbb{Z} \times \mathbb{Z}$, $\mathrm{totalSupertrace1}(3, 3, 1, r_D, n_f^{\mathrm{dark}}, 1, 2) \ne 0$.
+  \item For all integers $r_D \ge 2$ and $n_f^{\mathrm{dark}} \ge 0$,
+\[
+\mathrm{totalSupertrace1}(3, 3, 1, r_D, n_f^{\mathrm{dark}}, 1, 0) = 0
+\iff (r_D = 7 \land n_f^{\mathrm{dark}} = 1) \lor (r_D = 35 \land n_f^{\mathrm{dark}} = 17).
+\]
+  \item For every integer $n_f^{\mathrm{dark}} \ge 0$, $\mathrm{totalSupertrace1}(3, 3, 1, 3, n_f^{\mathrm{dark}}, 1, 0) <\allowbreak{} 0$, $\mathrm{totalSupertrace1}(3, 3, 1, 5, n_f^{\mathrm{dark}}, 1, 0) <\allowbreak{} 0$, and $\mathrm{totalSupertrace1}(3, 3, 1, 9, n_f^{\mathrm{dark}}, 1, 0) \ne 0$.
+\end{itemize}
+  \item \emph{Generic-$r_V$ Veltman mass-to-coupling equivalence and top-dominance inequalities.}
+\begin{itemize}
+  \item For all $r_V, m_H^2, m_W^2, m_Z^2, m_t^2, \lambda, g_2^2, g_1^2, y_t^2, v^2 \in R$ satisfying the tree-level mass-coupling hypotheses $m_H^2 = 2\lambda v^2$, $4 m_W^2 = g_2^2 v^2$, $4 m_Z^2 = (g_2^2 + g_1^2) v^2$, and $2 m_t^2 = y_t^2 v^2$,
+\[
+4\,\mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2) = \mathrm{veltmanCouplingSum4}(r_V, \lambda, g_2^2, g_1^2, y_t^2)\,v^2.
+\]
+  \item For all $r_V, r_V', m_H^2, m_W^2, m_Z^2, m_t^2 \in R$: if $3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 <\allowbreak{} 4 r_V m_t^2$, then $\mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2) <\allowbreak{} 0$; $\mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2) =\allowbreak{} 0 \iff 3 m_H^2 =\allowbreak{} 4 r_V m_t^2 -\allowbreak{} 6 m_W^2 -\allowbreak{} 3 m_Z^2$; and whenever $r_V < r_V'$ and $0 < m_t^2$, $\mathrm{veltmanMassSum}(r_V', m_H^2, m_W^2, m_Z^2, m_t^2) <\allowbreak{} \mathrm{veltmanMassSum}(r_V, m_H^2, m_W^2, m_Z^2, m_t^2)$.
+\end{itemize}
+\end{enumerate}
+
+\emph{Scope.} The degree-of-freedom and Veltman formulas above are entered counting definitions; one-loop vanishing $\mathrm{Str}(1) = 0$ or $\mathrm{Str}(M^2) = 0$ leaves quartic $\mathrm{Str}(M^4)$ and higher-loop terms untouched, so the cosmological constant ($a_0$) and quadratic Higgs hierarchy ($a_2$) remain open.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:generic-qou-supertrace-diophantine-and-veltman}
+  \blockannot[drafted]{prf:generic-qou-supertrace-diophantine-and-veltman}{}{speculative-open-problems/dark-sector-questions/generic-qou-supertrace-diophantine-and-veltman-proof.md}
+  \uses{thm:generic-qou-supertrace-diophantine-and-veltman}
+The entire vacuum-energy supertrace classification reduces to a single quadratic Diophantine form $r_D(r_D - 2 n_f^{\mathrm{dark}})$ over a strictly ordered commutative ring $R$ and $\mathbb{Z}$: modulo $4$ this quadratic form can never equal $2$, immediately ruling out every graviton-inclusive solution, while factoring $35 = 7 \cdot 5 = 35 \cdot 1$ exhausts all graviton-free integer solutions. Clearing factors of $4$ converts the generic-$r_V$ Veltman sum rule into an exact polynomial identity.
+
+For Item 1, expanding $2(r_V^2 -\allowbreak{} 1) +\allowbreak{} 2 +\allowbreak{} 9 +\allowbreak{} (4 N_H -\allowbreak{} 3) =\allowbreak{} 2 r_V^2 +\allowbreak{} 4 N_H +\allowbreak{} 6$ and $2 N_g(4 r_V +\allowbreak{} 4) -\allowbreak{} 2 N_g(4 r_V +\allowbreak{} 3) =\allowbreak{} 2 N_g$ verifies both closed forms in $R$. Evaluating the definitions at $(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}) =\allowbreak{} (3, 3, 1, 1, 0)$ in $\mathbb{Z}$ gives $\mathrm{visibleBosonDof}(3, 1) = 28$, $\mathrm{visibleFermionDofNoNuR}(3, 3) =\allowbreak{} 90$, $\mathrm{visibleFermionDofWithNuR}(3, 3) =\allowbreak{} 96$, and $\mathrm{totalSupertrace1} =\allowbreak{} 28 +\allowbreak{} n_{\mathrm{grav}} -\allowbreak{} (90 +\allowbreak{} 6 n_{\nu_R}) \in \{-\allowbreak{}68, -62, -66, -60\}$.
+
+For Item 2, substituting $(r_V, N_g, N_H) = (3, 3, 1)$ and $n_{\nu_R} = 1$ in $R$ gives $(28 +\allowbreak{} 2(r_D^2 -\allowbreak{} 1) +\allowbreak{} n_{\mathrm{grav}}) -\allowbreak{} (96 +\allowbreak{} 4 r_D n_f^{\mathrm{dark}}) =\allowbreak{} 2(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 35) +\allowbreak{} n_{\mathrm{grav}}$, which evaluates to $2(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 35)$ for $n_{\mathrm{grav}} = 0$ and $2(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 34)$ for $n_{\mathrm{grav}} = 2$. At $(r_D, n_f^{\mathrm{dark}}) = (7, 1)$, $\mathrm{darkBosonDof}(7) =\allowbreak{} 96 =\allowbreak{} \mathrm{visibleFermionDofWithNuR}(3, 3)$ and $\mathrm{darkFermionDof}(7, 1) =\allowbreak{} 28 =\allowbreak{} \mathrm{visibleBosonDof}(3, 1)$, giving total supertraces $0$ ($n_{\mathrm{grav}} = 0$) and $2$ ($n_{\mathrm{grav}} = 2$). For $n_{\mathrm{grav}} = 2$ over $\mathbb{Z}$, vanishing requires $r_D^2 -\allowbreak{} 2 r_D n_f^{\mathrm{dark}} =\allowbreak{} 34 \equiv\allowbreak{} 2 \pmod{4}$; however, if $r_D = 2k$ is even then $r_D^2 -\allowbreak{} 2 r_D n_f^{\mathrm{dark}} =\allowbreak{} 4(k^2 -\allowbreak{} k n_f^{\mathrm{dark}}) \equiv\allowbreak{} 0 \pmod{4}$, and if $r_D = 2k + 1$ is odd then $r_D^2 -\allowbreak{} 2 r_D n_f^{\mathrm{dark}} =\allowbreak{} 2(2k^2 +\allowbreak{} 2k -\allowbreak{} 2k n_f^{\mathrm{dark}} -\allowbreak{} n_f^{\mathrm{dark}}) +\allowbreak{} 1$ is odd, yielding a contradiction in every case. For $n_{\mathrm{grav}} = 0$ with $r_D \ge 2$ and $n_f^{\mathrm{dark}} \ge 0$, vanishing is equivalent to $r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) =\allowbreak{} 35$, which forces $r_D \ge 6$ (since $r_D - 2 n_f^{\mathrm{dark}} \le r_D$) and therefore $1 \le\allowbreak{} r_D -\allowbreak{} 2 n_f^{\mathrm{dark}} \le\allowbreak{} 5$; checking the five divisors $1, 2, 3, 4, 5$ selects exclusively $(r_D, r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) =\allowbreak{} (35, 1)$ (giving $n_f^{\mathrm{dark}} = 17$) and $(7, 5)$ (giving $n_f^{\mathrm{dark}} = 1$). Substituting $r_D \in \{3, 5, 9\}$ with $n_f^{\mathrm{dark}} \ge 0$ into $2(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 35)$ yields $2(9 -\allowbreak{} 6 n_f^{\mathrm{dark}} -\allowbreak{} 35) <\allowbreak{} 0$, $2(25 -\allowbreak{} 10 n_f^{\mathrm{dark}} -\allowbreak{} 35) <\allowbreak{} 0$, and $2(81 -\allowbreak{} 18 n_f^{\mathrm{dark}} -\allowbreak{} 35) =\allowbreak{} 92 -\allowbreak{} 36 n_f^{\mathrm{dark}} \ne 0$ (since $92$ is not divisible by $36$).
+
+For Item 3, rewriting $4(3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 -\allowbreak{} 4 r_V m_t^2) =\allowbreak{} 12 m_H^2 +\allowbreak{} 6(4 m_W^2) +\allowbreak{} 3(4 m_Z^2) -\allowbreak{} 8 r_V(2 m_t^2)$ and substituting $m_H^2 = 2\lambda v^2$, $4 m_W^2 = g_2^2 v^2$, $4 m_Z^2 = (g_2^2 + g_1^2) v^2$, and $2 m_t^2 = y_t^2 v^2$ yields $(24\lambda +\allowbreak{} 9 g_2^2 +\allowbreak{} 3 g_1^2 -\allowbreak{} 8 r_V y_t^2) v^2$. Rearranging $3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 -\allowbreak{} 4 r_V m_t^2$ directly proves the negativity condition and the equivalence for vanishing; for $r_V < r_V'$ and $0 < m_t^2$, subtracting gives $\mathrm{veltmanMassSum}(r_V) -\allowbreak{} \mathrm{veltmanMassSum}(r_V') =\allowbreak{} 4(r_V' -\allowbreak{} r_V) m_t^2 >\allowbreak{} 0$.
+\end{proof}
+
+\phantomsection\label{rem:generic-qou-supertrace-diophantine-and-veltman-comparison}%
+ \clearpage
 \chapter{Bring's Surface and the Curve $y^2 = x^5 - 1$}
 \label{chap:genus-two-quintic}
 
@@ -2853,6 +3208,12 @@ Tim~D. Cochran.
 \newblock {Concordance invariance of coefficients of Conway's link polynomial}.
 \newblock {\em Inventiones Mathematicae}, 82(3):527--541, 1985.
 
+\bibitem{coleman-weinberg1973}
+Sidney Coleman and Erick Weinberg.
+\newblock {Radiative Corrections as the Origin of Spontaneous Symmetry
+  Breaking}.
+\newblock {\em Physical Review D}, 7(6):1888--1910, 1973.
+
 \bibitem{collatz1937}
 Lothar Collatz.
 \newblock {On the motivation and origin of the $(3n+1)$-problem}.
@@ -2876,10 +3237,22 @@ Stephen~A. Cook.
 \newblock In {\em Proceedings of the Third Annual ACM Symposium on Theory of
   Computing}, pages 151--158, 1971.
 
+\bibitem{deligne1990}
+Pierre Deligne.
+\newblock {Cat{\'{e}}gories tannakiennes}.
+\newblock In {\em The Grothendieck Festschrift}, volume~87 of {\em Progress in
+  Mathematics}, pages 111--195. Birkh{\"a}user, 1990.
+
 \bibitem{dimofte-gaiotto-gukov2014}
 Tudor Dimofte, Davide Gaiotto, and Sergei Gukov.
 \newblock {Gauge Theories Labelled by Three-Manifolds}.
 \newblock {\em Communications in Mathematical Physics}, 325(2):367--419, 2014.
+
+\bibitem{finkelberg-lysenko2010-twisted-satake}
+Michael Finkelberg and Sergey Lysenko.
+\newblock {Twisted geometric Satake equivalence}.
+\newblock {\em Journal of the Institute of Mathematics of Jussieu}, 9:719--739,
+  2010.
 
 \bibitem{freedman2003}
 M.~H. Freedman, A.~Kitaev, M.~J. Larsen, and Z.~Wang.
@@ -2903,6 +3276,12 @@ Edward Frenkel, Peter Koroteev, Daniel~S. Sage, and Anton~M. Zeitlin.
 Edward Frenkel and Nikolai Reshetikhin.
 \newblock {Deformations of W-algebras associated to simple Lie algebras}.
 \newblock {\em Communications in Mathematical Physics}, 197(1):1--32, 1998.
+
+\bibitem{gaitsgory-lysenko2018-metaplectic}
+Dennis Gaitsgory and Sergey Lysenko.
+\newblock {Parameters and duality for the metaplectic geometric Langlands
+  theory}.
+\newblock {\em Selecta Mathematica (N.S.)}, 24:227--301, 2018.
 
 \bibitem{gaitsgory-raskin2024-glc1}
 Dennis Gaitsgory and Sam Raskin.
@@ -2966,6 +3345,16 @@ Arthur Jaffe and Edward Witten.
 \newblock {Quantum Yang–Mills Theory}.
 \newblock In {\em The Millennium Prize Problems}, pages 129--152. Clay
   Mathematics Institute / American Mathematical Society, 2006.
+
+\bibitem{jones1987}
+V.~F.~R. Jones.
+\newblock {Hecke algebra representations of braid groups and link polynomials}.
+\newblock {\em Annals of Mathematics}, 126(2):335--388, 1987.
+
+\bibitem{joyal-street1991}
+Andr{\'{e}} Joyal and Ross Street.
+\newblock {The geometry of tensor calculus, I}.
+\newblock {\em Advances in Mathematics}, 88(1):55--112, 1991.
 
 \bibitem{kashaev1997}
 Rinat~M. Kashaev.
@@ -3049,6 +3438,12 @@ A.~A. Razborov and S.~Rudich.
 \newblock {Natural Proofs}.
 \newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
 
+\bibitem{saavedra-rivano1972}
+Neantro Saavedra~Rivano.
+\newblock {\em {Cat{\'{e}}gories Tannakiennes}}, volume 265 of {\em Lecture
+  Notes in Mathematics}.
+\newblock Springer, 1972.
+
 \bibitem{schneider1935}
 Theodor Schneider.
 \newblock {Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz
@@ -3066,6 +3461,11 @@ Yuji Terashima and Masahito Yamazaki.
 \newblock {SL(2,R) Chern-Simons, Liouville, and Gauge Theory on Duality Walls}.
 \newblock {\em Journal of High Energy Physics}, 2011(8):135, 2011.
 
+\bibitem{ulbrich1990}
+Karl-Heinz Ulbrich.
+\newblock {On Hopf algebras and rigid monoidal categories}.
+\newblock {\em Israel Journal of Mathematics}, 72(1-2):252--256, 1990.
+
 \bibitem{ulmer2002}
 Douglas Ulmer.
 \newblock {Elliptic curves with large rank over function fields}.
@@ -3076,6 +3476,11 @@ Douglas Ulmer.
 \newblock {Elliptic curves over function fields}.
 \newblock In {\em Arithmetic of L-functions}, number~18 in IAS/Park City
   Mathematics Series, pages 211--280. American Mathematical Society, 2011.
+
+\bibitem{veltman1977}
+M.~J.~G. Veltman.
+\newblock {Limit on mass differences in the Weinberg model}.
+\newblock {\em Nuclear Physics B}, 123:89--99, 1977.
 
 \bibitem{vertigan2005}
 Dirk Vertigan.
@@ -3104,6 +3509,17 @@ Andr{\'{e}} Weil.
   premiers}.
 \newblock {\em Communications du S{\'{e}}minaire Math{\'{e}}matique de
   l'Universit{\'{e}} de Lund, tome suppl{\'{e}}mentaire}, pages 252--265, 1952.
+
+\bibitem{weinberg1972}
+Steven Weinberg.
+\newblock {Mixing angle in renormalizable theories of weak and electromagnetic
+  interactions}.
+\newblock {\em Physical Review D}, 5:1962--1967, 1972.
+
+\bibitem{wenzl1988}
+Hans Wenzl.
+\newblock {Hecke algebras of type $A_n$ and subfactors}.
+\newblock {\em Inventiones Mathematicae}, 92(2):349--383, 1988.
 
 \bibitem{zagier1986}
 Don Zagier.

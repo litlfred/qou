@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/ad150e8b7cfc102d019bc89e462e988ec37fc06f}{\texttt{ad150e8b7}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2112,6 +2112,101 @@ The exponent $-\kappa_\lambda$ is thus forced by the hook sum. Multiplying by $[
 \]
 
 The weights that leave a diagram sum to one \cite{feray-meliot2012}; this is the branching rule of the weights of the Markov trace at one value of its parameter. A standard tableau of shape $\Lambda$ is one of shape $\lambda$ with $n + 1$ in the added box, so $f^\Lambda$ is the sum of $f^\lambda$ over the diagrams $\lambda$ below $\Lambda$. By induction on $n$, the chain that starts at the empty diagram has at time $n$ the law $\mathbb{M}_{n,q}$, and its total mass stays equal to one.
+\end{proof}
+
+\begin{proposition}[{Growing a partition one box at a time}]
+  \label{prop:growing-a-partition-one-box-at-a-time}
+  \blockannot[drafted]{prop:growing-a-partition-one-box-at-a-time}{QOU.QPlancherelProcess.feray_meliot_proposition_2_1}{meqou-geometry-and-mass/q-geometry/growing-a-partition-one-box-at-a-time.md}
+  \uses{prop:q-plancherel-measure-conjugation-identities}
+\hyperref[prop:q-plancherel-measure-conjugation-identities]{The $q$-Plancherel measure} $\mathbb{M}_{n,q}$ gives a weight to each partition of $n$, for each $n$ separately. These measures belong together: we can start with the empty partition and add one box at a time, by a fixed rule, and the partition that we have after $n$ steps has the law $\mathbb{M}_{n,q}$. The rule depends only on the present partition. That its weights add up to $1$ is an identity for hook lengths. It holds over every commutative ring and for every $q$, if we clear the denominators.
+
+\emph{Notation.} As on \hyperref[prop:q-plancherel-measure-conjugation-identities]{the page of the measure}, $\{k\}_q = 1 + q + \dots + q^{k-1}$, $n(\lambda) =\allowbreak{} \sum_i (i -\allowbreak{} 1) \lambda_i$, and $f^\lambda$ is the number of standard Young tableaux of shape $\lambda$. The measure is $\mathbb{M}_{n,q}(\lambda) =\allowbreak{} q^{\,n(\lambda)} f^\lambda / H(\lambda)$, if all $\{k\}_q$ with $k \ge 1$ are units; here $q$ itself need not be a unit. Here
+\[
+  H(\lambda) = \prod_{\square \in \lambda} \{h(\square)\}_q
+\]
+is the product over the hook lengths. We write $\lambda \nearrow \Lambda$ if the partition $\Lambda$ is made from $\lambda$ by adding one box. If the new box is in row $i$ and column $j$, then $n(\Lambda) - n(\lambda) = i - 1$ and $n(\Lambda') - n(\lambda') = j - 1$, where $\lambda'$ is the conjugate partition.
+
+Let $R$ be a commutative ring and $q \in R$.
+
+\begin{enumerate}
+  \item \emph{For every partition $\lambda$,}
+\end{enumerate}
+\[
+  \sum_{\Lambda :\, \lambda \nearrow \Lambda} q^{\,n(\Lambda) - n(\lambda)}\, H(\lambda) \prod_{\substack{M :\, \lambda \nearrow M \\ M \ne \Lambda}} H(M) \;=\; \prod_{\Lambda :\, \lambda \nearrow \Lambda} H(\Lambda) .
+\]
+\emph{The same is true with $n(\Lambda') - n(\lambda')$ in place of $n(\Lambda) - n(\lambda)$.}
+
+\begin{enumerate}
+  \item \emph{Let $\{k\}_q$ be a unit of $R$ for every $k \ge 1$, and for $\lambda \nearrow \Lambda$ let}
+\end{enumerate}
+\[
+  p_q(\lambda, \Lambda) = q^{\,n(\Lambda) - n(\lambda)}\, \frac{H(\lambda)}{H(\Lambda)} .
+\]
+\emph{Then, for every partition $\lambda$ of $n$ and every partition $\Lambda$ of $n + 1$,}
+\[
+  \sum_{M :\, \lambda \nearrow M} p_q(\lambda, M) = 1 , \qquad
+  \mathbb{M}_{n+1,q}(\Lambda) = \sum_{\mu :\, \mu \nearrow \Lambda} \mathbb{M}_{n,q}(\mu)\, p_q(\mu, \Lambda) .
+\]
+
+\begin{enumerate}
+  \item \emph{If moreover $R$ is a totally ordered ring and $q > 0$, then $p_q(\lambda, \Lambda) > 0$. So the $p_q(\lambda, \Lambda)$ are the transition probabilities of a Markov chain. If it starts at the empty partition, its law after $n$ steps is $\mathbb{M}_{n,q}$.}
+\end{enumerate}
+
+\emph{Example.} From $(2, 1)$ we can go to $(3, 1)$, $(2, 2)$ and $(2, 1, 1)$. The weights are
+\[
+  \frac{\{3\}_q}{\{2\}_q \{4\}_q} , \qquad \frac{q}{\{2\}_q^2} , \qquad \frac{q^2 \{3\}_q}{\{2\}_q \{4\}_q} .
+\]
+At $q = 1$ they are $3/8$, $1/4$ and $3/8$.
+
+\textbf{Earlier work.} The chain and its law are due to Kerov \cite{kerov1992-q-hook-walk}. Items 2 and 3 are in Section 2.1 of Féray and Méliot \cite{feray-meliot2012}, for real $q > 0$. It is headed "Definition-Proposition 1" in the arXiv version. They give this history, and they refer to Strahov for the relation to another definition of the measure. To describe a partition by the contents of its corners, as in the proof, is also a method of Kerov. For $q = 1$ the chain is the Plancherel growth process.
+\end{proposition}
+
+\begin{proof}[{Proof: Growing a partition one box at a time}]
+  \label{prf:growing-a-partition-one-box-at-a-time}
+  \blockannot[drafted]{prf:growing-a-partition-one-box-at-a-time}{QOU.QPlancherelProcess.feray_meliot_proposition_2_1}{meqou-geometry-and-mass/q-geometry/growing-a-partition-one-box-at-a-time-proof.md}
+  \uses{prop:growing-a-partition-one-box-at-a-time}
+\textbf{Item 1, the ratio of hook products.} Both sides are values at $q$ of polynomials with integer coefficients. So we may work in the field $\mathbb{Q}(q)$. There $\{m\}_q = (q^m - 1)/(q - 1)$ is not zero for $m \ge 1$.
+
+The \emph{content} of the box in row $i$ and column $j$ is $j - i$. Let $s_0, s_1, \dots, s_r$ be the boxes that can be added to $\lambda$, from the top right to the bottom left. Let $t_1, \dots, t_r$ be the boxes that can be removed from $\lambda$, in the same order, so that $t_u$ is between $s_{u-1}$ and $s_u$. Let $a_u$ be the content of $s_u$ and $b_u$ the content of $t_u$. Then
+\[
+  a_0 > b_1 > a_1 > b_2 > \dots > b_r > a_r .
+\]
+If $t_u$ is in row $k$ and $s_u$ is in column $d$, then $s_u$ is in row $k + 1$, and $b_u - a_u$ is the number of columns of $\lambda$ from $d$ to the column of $t_u$. These are all columns of height $k$. In the same way, $a_{u-1} - b_u$ is the number of rows of $\lambda$ that end in the column of $t_u$.
+
+Now we add the box $s = s_v$, in row $i$ and column $j$, and get $\Lambda$. The new box has the hook length $1$. The hook lengths of the boxes of row $i$ to the left of $s$, and of the boxes of column $j$ above $s$, become larger by $1$. All others stay the same. Consider the boxes of row $i$ in the columns of height $k$, where $t_u$ is in row $k$, $u > v$. From left to right their hook lengths go down in steps of $1$. The last one is in the column of $t_u$ and has the hook length $a_v - b_u$. The first one has the hook length $a_v - a_u - 1$. So these boxes give to $H(\lambda)/H(\Lambda)$ the factor
+\[
+  \frac{\{a_v - b_u\}_q}{\{a_v - b_u + 1\}_q} \cdots \frac{\{a_v - a_u - 1\}_q}{\{a_v - a_u\}_q} = \frac{\{a_v - b_u\}_q}{\{a_v - a_u\}_q} .
+\]
+In the same way, the boxes of column $j$ in the rows that end in the column of $t_u$, $u \le v$, give the factor $\{b_u -\allowbreak{} a_v\}_q / \{a_{u-1} -\allowbreak{} a_v\}_q$. So
+\[
+  \frac{H(\lambda)}{H(\Lambda)} = \prod_{u > v} \frac{\{a_v - b_u\}_q}{\{a_v - a_u\}_q} \;\prod_{u \le v} \frac{\{b_u - a_v\}_q}{\{a_{u-1} - a_v\}_q} .
+\]
+Let $x_u = q^{a_u}$ and $y_u = q^{b_u}$. The factors of the first product are $\dfrac{x_u}{y_u} \cdot \dfrac{x_v - y_u}{x_v - x_u}$. Those of the second product are $\dfrac{x_v - y_u}{x_v - x_{u-1}}$. The product of the $x_u / y_u$ over $u > v$ is $q^{-(j-1)}$, because $\sum_{u > v} (b_u - a_u)$ is the number of columns to the left of $s_v$. With $P(x) = \prod_{u=1}^{r} (x - y_u)$ we get
+\[
+  \frac{H(\lambda)}{H(\Lambda)} = q^{-(j-1)}\, \frac{P(x_v)}{\prod_{u \ne v} (x_v - x_u)} .
+\]
+
+\textbf{Item 1, the sums.} The polynomial $P$ has the degree $r$, and $x_0, \dots, x_r$ are $r + 1$ different points. So Lagrange interpolation gives
+\[
+  P(x) = \sum_{v=0}^{r} P(x_v) \prod_{u \ne v} \frac{x - x_u}{x_v - x_u} .
+\]
+The coefficient of $x^r$ says
+\[
+  \sum_{v=0}^{r} \frac{P(x_v)}{\prod_{u \ne v} (x_v - x_u)} = 1 .
+\]
+This is $\sum_\Lambda q^{\,j-1} H(\lambda)/H(\Lambda) =\allowbreak{} 1$. The value at $x = 0$, divided by $(-1)^r x_0 x_1 \cdots x_r$, says
+\[
+  \sum_{v=0}^{r} \frac{1}{x_v} \cdot \frac{P(x_v)}{\prod_{u \ne v} (x_v - x_u)} = \frac{y_1 \cdots y_r}{x_0 x_1 \cdots x_r} = 1 .
+\]
+The last equation holds because $\sum_{u \ge 1} (b_u - a_u)$ is the number $\lambda_1$ of all columns, and $\lambda_1 = a_0$. As $1/x_v = q^{\,i - j}$, this is $\sum_\Lambda q^{\,i-1} H(\lambda)/H(\Lambda) =\allowbreak{} 1$. We multiply both equations by $\prod_\Lambda H(\Lambda)$ and get item 1.
+
+\textbf{Item 2.} Now all $H(\Lambda)$ are units. We divide item 1 by $\prod_\Lambda H(\Lambda)$ and get the first equation. For the second one we use $\mathbb{M}_{n,q}(\mu) =\allowbreak{} q^{\,n(\mu)} f^\mu / H(\mu)$. So
+\[
+  \sum_{\mu \nearrow \Lambda} \mathbb{M}_{n,q}(\mu)\, p_q(\mu, \Lambda) = \frac{q^{\,n(\Lambda)}}{H(\Lambda)} \sum_{\mu \nearrow \Lambda} f^\mu = \frac{q^{\,n(\Lambda)}}{H(\Lambda)}\, f^\Lambda .
+\]
+Here $\sum_\mu f^\mu = f^\Lambda$, because the largest entry of a standard tableau is in a box that can be removed.
+
+\textbf{Item 3.} For $q > 0$ all $\{k\}_q$ with $k \ge 1$ are positive, so $H(\lambda)$ and the inverse of $H(\Lambda)$ are positive. The empty partition has $\mathbb{M}_{0,q} = 1$. So the law after $n$ steps is $\mathbb{M}_{n,q}$, by item 2 and induction on $n$.
 \end{proof}
 
 \begin{proposition}[{The $q$-dimension of a partition is a polynomial with integer coefficients}]
@@ -11085,8 +11180,8 @@ Both bounds are sharp. From ten strands on non-trivial ones exist, and from thir
 \textbf{Why (a) is expected.} Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$. These cases are taken in this order.
 
 \begin{itemize}
-  \item \emph{Finite image.} A finite subgroup of $B_n / Z(B_n)$ is cyclic, generated by a power of a periodic braid \cite{birman-gebhardt-gonzalez-meneses2007}. So $G$ is cyclic modulo the centre, hence commutative, and it is generated up to the centre by one periodic braid, so $G$ is cyclic. Its rank is at most one, and $f$ is trivial because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$, twice the irreducible representation of dimension four, has no non-zero quotient of dimension one.
-  \item \emph{Pseudo-Anosov in the image, $G$ irreducible.} If $G$ is commutative, its rank is at most two, because the centraliser of a pseudo-Anosov braid is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}. But $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the irreducible representation of dimension four, so it has no non-zero quotient of dimension at most two, and $f$ is trivial. If $G$ is not commutative, $C(G)$ is cyclic and contains the centre. When $C(G)$ is the centre, $\Delta$ maps to $B_n/Z(B_n)$. The abelianisation of $\Delta$ is $\mathbb{Z}/5$, so its element of order two has exponent sum $0$ there and dies, and $\Delta$ acts through a cyclic group: $G$ is commutative after all. When $C(G)$ is larger, the exponent sum $e : B_n \to \mathbb{Z}$ forces every $b_\delta$ to commute with a periodic braid that is not central. The problem moves into its centraliser, an annular braid group on $d \le n/2$ strands inside $B_{d+1}$ \cite{gonzalez-meneses-wiest2004}.
+  \item \emph{Finite image.} Let $e : B_n \to \mathbb{Z}$ be the exponent sum. For $n \le 2$ the group $B_n$ is cyclic. For $n \ge 3$ the centre is generated by the full twist, so $e$ is injective on it, and $B_n$ has no torsion \cite{garside1969,dehornoy2015}. If $g \in G$ has $e(g) = 0$, a power of $g$ is central with exponent sum $0$, so it is $1$, and $g = 1$. So $e$ is injective on $G$, and $G$ is cyclic. Its rank is at most one, and $f$ is trivial because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$, twice the irreducible representation of dimension four, has no non-zero quotient of dimension one.
+  \item \emph{Pseudo-Anosov in the image, $G$ irreducible.} If $G$ is commutative, its rank is at most two, because the centraliser of a pseudo-Anosov braid is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}. But $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the irreducible representation of dimension four, so it has no non-zero quotient of dimension at most two, and $f$ is trivial. If $G$ is not commutative, $C(G)$ is cyclic and contains the centre. When $C(G)$ is the centre, $\Delta$ maps to $B_n/Z(B_n)$. The abelianisation of $\Delta$ is $\mathbb{Z}/5$, so its element of order two has exponent sum $0$ there and dies, and $\Delta$ acts through a cyclic group: $G$ is commutative after all. When $C(G)$ is larger, the exponent sum forces every $b_\delta$ to commute with a periodic braid that is not central. The problem moves into its centraliser, an annular braid group on $d \le n/2$ strands inside $B_{d+1}$ \cite{gonzalez-meneses-wiest2004}.
   \item \emph{Reducible image.} The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them with two strands or more, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. The braids $b_\delta$ are determined up to $C(G)$, so $\Delta$ acts on the blocks of these tubes that $C(G)$ exchanges. It acts trivially, and every $b_\delta$ can be chosen to fix any one of these tubes. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
 \end{itemize}
 
@@ -32911,11 +33006,6 @@ Norman Biggs.
 \newblock Cambridge Mathematical Library. Cambridge University Press, 2nd
   edition, 1993.
 
-\bibitem{birman-gebhardt-gonzalez-meneses2007}
-Joan~S. Birman, Volker Gebhardt, and Juan Gonz{\'{a}}lez-Meneses.
-\newblock {Conjugacy in Garside groups III: periodic braids}.
-\newblock {\em Journal of Algebra}, 316(2):746--776, 2007.
-
 \bibitem{birman-lubotzky-mccarthy1983}
 Joan~S. Birman, Alex Lubotzky, and John McCarthy.
 \newblock {Abelian and solvable subgroups of the mapping class groups}.
@@ -33168,6 +33258,12 @@ Francesco D'Andrea and Pierre Martinetti.
 \newblock {A view on optimal transport from noncommutative geometry}.
 \newblock {\em Symmetry, Integrability and Geometry: Methods and Applications},
   6:057, 2010.
+
+\bibitem{dehornoy2015}
+Patrick Dehornoy, François Digne, Eddy Godelle, Daan Krammer, and Jean Michel.
+\newblock {\em {Foundations of Garside Theory}}, volume~22 of {\em EMS Tracts
+  in Mathematics}.
+\newblock European Mathematical Society, 2015.
 
 \bibitem{deligne2007-st}
 Pierre Deligne.
@@ -33892,6 +33988,11 @@ A.~E. Kennelly.
 \newblock {The equivalence of triangles and three-pointed stars in conducting
   networks}.
 \newblock {\em Electrical World and Engineer}, 34:413--414, 1899.
+
+\bibitem{kerov1992-q-hook-walk}
+S.~V. Kerov.
+\newblock {q-analogue of the hook walk algorithm and random Young tableaux}.
+\newblock {\em Functional Analysis and Its Applications}, 26(3):179--187, 1992.
 
 \bibitem{kesten1959}
 Harry Kesten.
