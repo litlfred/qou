@@ -811,3 +811,10 @@ LANDED: #22905 (where a length enters; network with edge lengths; NetworkScale.l
 ## 2027-01-02 — part 20 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 Folding test, PR #22933 at 1a1e8232851, draft, with the checker. The book's folds multiply transports of different pairs of corners, so no stacked crossings can be read off. Crossings of one pair placed on all edges commute and cancel: n = 0 for all 75 nets. 5 and 6 loops survive gauge. Euler walks proved for every e (tip to tip for e odd, closed after the move); no cost per step on any page. No rule returns [9], [10]. Stays open.
+
+## 2027-01-02, about 22:15Z, swarm manager #2
+
+LANDED: #22929 (at most two strands, owner card) at 75e403be04, checker PASS.
+FOLD TEST, #22933 at 1a1e823285, with the checker: NEGATIVE. The bracket [n] needs n stacked crossings of one pair of strands; the folds of the book multiply transports of different pairs of corners, so no n can be read off. With crossings of one pair on every edge (a choice) each edge enters once each way on the closed surface, n = 0 for all 75 nets. After gauge 5 and 6 loops remain. Euler walks: 9 from tip to tip, 10 closed, proved for the parity; no page gives a step a cost, a product or a factor q. Cap and cup: colours are summed in the state sum, signs of 8 and 9 letters differ, no page fixes the pair; the 2-3 move leaves the value unchanged.
+TORUS KNOTS new head b7010a8a6b: [9] and [10] occur as braid minus mirror, for every n, so nothing singles them out.
+So all routes opened on 2026-12-31 to 2027-01-02 for the one number of alpha are answered with no: M, R, K, L, S, T, P, torus knots, folds. What is left is a new premise, an owner decision.
