@@ -39,7 +39,7 @@ So D⁴ gives a clean meaning to "one turn", and no number for α.
 
 D acts on corners, edges and faces together. The steps along edges carry phases. The face map carries the transport from the first corner of the face, and d′ has the inverse phases.
 
-**Proved in Lean** (`QOU.Electromagnetism.OneTurnPerFace`), over every commutative ring:
+**Proved in Lean** (`QOU.Electromagnetism.OneTurnPerFace`), over every commutative ring. The trace of a power is written as the sum over the closed walks on the cells:
 
 - `face_map`: round a face with any number p of corners, d² is (H − 1) times the value at the first corner. The sum telescopes, and so p drops out.
 - `trace_dirac_square`: tr D² has no phase.
@@ -143,7 +143,7 @@ To get a strength of light from it: (6) which letters go round, V and the opposi
 
 ## 12. Literature and limits
 
-- In the repository: `2027-01-02-twisted-dirac-yang-mills-gap.md` (the 4, with conditions), `QOU.BraidsAndKnots.TwistedDiracPlaquette` (the law behind the 4, used here), `QOU.Electromagnetism.HolonomyInTraces` (one square, powers up to four), `2027-01-02-d4-weight-from-the-two-three-move.md`.
+- In the repository: `2027-01-02-twisted-dirac-yang-mills-gap.md` (the 4, with conditions), `QOU.BraidsAndKnots.TwistedDiracPlaquette` (the law behind the 4, for any cyclic trace; proved again here for closed walks), `QOU.Electromagnetism.HolonomyInTraces` (one square, powers up to four), `2027-01-02-d4-weight-from-the-two-three-move.md`.
 - General knowledge, not looked up here: the first closed turn of a lattice field appears at the fourth order in the steps; the heat kernel and the spectral action; closed lines and the exponential.
-- By hand, not in Lean: the law n ≥ 4k and its weight; the weights of cells (one exact check on a triangle); the step argument; the reading of the matrix d from the sum in `face_map`.
+- By hand, not in Lean: the law n ≥ 4k and its weight; the weights of cells (one exact check on a triangle); the step argument; the step from the sum in `face_map` to the entries of d².
 - Script: `computations/probes/ribbon_genus_four/one_turn_in_dirac_powers.py`, whole numbers and a prime field. The full Lean library was not built. Not yet read by a second session.
