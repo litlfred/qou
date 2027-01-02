@@ -280,6 +280,8 @@ export default chapter({
         "gain-for-neutral-bonds-proof",
         "network-prefers-swaps",
         "network-prefers-swaps-proof",
+        "no-spectator-free-bond",
+        "no-spectator-free-bond-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",
