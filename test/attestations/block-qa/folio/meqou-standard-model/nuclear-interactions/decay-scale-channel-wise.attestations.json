@@ -56,6 +56,22 @@
           "id": "agent:cold-reviewer-lean-verifier",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a80872fd5630",
+          "ts": "7ecd218dceea"
+        },
+        "result": "pass",
+        "evidence": "The page's hypotheses are those of c3_contradicts_literal_H one for one, and the proof follows the Lean step by step. The electron's kappa[4]q^-3 is now called the framing-corrected form, which is what def:mass-identity calls it; the earlier citation objection is settled. The closing sentence, H read channel-wise, is a reading and not in Lean. Compiled from source: QOU/Nuclear/DecayScaleLiteralH.lean, exit 0, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22734 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-02T01:29:56.000Z",
+        "reviewed_sha": "079b8ee169c5b196023585474b6e84052499cf26",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
