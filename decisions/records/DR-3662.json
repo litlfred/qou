@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3662",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Close Volume I with an Information chapter and a Computation chapter",
+  "decides": "Approve this plan for two closing chapters in Volume 1?",
+  "statement": "Volume I ends with two chapters. Information states 16 results without coordinates, before transcription. Computation states 82 results on normal forms, duality, confinement, binding, networks and circuits. Volume II keeps each braid word and one line naming the Volume I theorem. The definition of an electrical network stays where it is. The approval covers draft pull requests for these moves, one step at a time, Information first.",
+  "topics": [
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:information-computation-thread",
+      "name": "Information and computation thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Approve, Information first",
+      "chosen": true
+    },
+    {
+      "label": "Approve, plus all Volume 2 maths",
+      "chosen": false
+    },
+    {
+      "label": "Change the plan first",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2WBYQMLBgGLBzVLuhquEaC"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Close Volume I with an Information chapter and a Computation chapter",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "information-computation-thread",
+        "displayName": "Information and computation thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

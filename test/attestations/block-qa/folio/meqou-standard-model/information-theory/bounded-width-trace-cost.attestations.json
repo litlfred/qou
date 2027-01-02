@@ -22,6 +22,20 @@
         "reviewed_at": "2026-12-09T23:26:54.367Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Information.WordEval.bounded_width_trace_cost (QOU/InformationTheory/WordEvalCost.lean:70, sorry-free over [CommSemiring K]): traceCost returns Matrix.trace l.prod, counts d * c * d^2 <= d^3 * c multiplications, and is not SuperPolynomial at fixed d."
+      },
+      {
+        "field_hash": {
+          "md": "46702fac6a39",
+          "ts": "b1103b8c646f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b3adf97913d0e91348cd2128defcbfba3dc5105",
+        "evidence": "Only the address of one link changed: the computational horizon moved to the chapter Information of Volume 1, and its label gained the volume in front. The words of the statement and the Lean are unchanged since the last pass."
       }
     ]
   }

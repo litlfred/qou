@@ -11,8 +11,8 @@ export default proof({
   },
   uses: [
     "thm:graded-observational-completeness-and-inner-outer-ca",
-    "thm:geometry-of-incompleteness",
-    "def:jet-horizon",
+    "meqou-geometry-and-mass:thm:geometry-of-incompleteness",
+    "meqou-geometry-and-mass:def:jet-horizon",
   ],
   cites: [
     "goedel1930",

@@ -14,13 +14,13 @@
   "kind": "remark",
   "title": "Incompleteness as degree-$0$ opacity: the Turing--Gödel--horizon triangle",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
+    "papers/meqou-geometry-and-mass/blocks/prop-incompleteness-implies-horizon",
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
     "papers/meqou-geometry-and-mass/blocks/prop-flw-jones-wenzl-density",
-    "papers/meqou-standard-model/blocks/def-computational-horizon",
-    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness"
+    "papers/meqou-geometry-and-mass/blocks/def-computational-horizon",
+    "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-incompleteness-implies-horizon",
   "cites": [
     "references/goedel1931",
     "references/turing1936",

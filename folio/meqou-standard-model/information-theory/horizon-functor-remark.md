@@ -1,4 +1,4 @@
-Every element of $\partial(\mathcal{A})$ defines a :refterm[jet horizon]{#jet-horizon}.
+Every element of $\partial(\mathcal{A})$ defines a :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon}.
 
 **Functoriality.**
 If $\mathcal{A} \hookrightarrow \mathcal{A}'$ is an inclusion of connected components, then $\mathcal{A} = \mathcal{A}'$ by maximality, and $\partial$ acts as the identity. For adjacent aeons $\mathcal{A}$ and $\mathcal{A}'$, the intersection $\partial(\mathcal{A}) \cap \partial(\mathcal{A}') \neq \varnothing$. These shared boundary objects are the loci where the CCC transition occurs.

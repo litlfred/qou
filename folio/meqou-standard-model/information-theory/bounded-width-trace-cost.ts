@@ -14,5 +14,5 @@ export default proposition({
     },
   ],
   tags: ["transfer-matrix", "computational-horizon", "matrix-trace"],
-  uses: ["def:computational-horizon", "prop:skein-polynomial-transfer-matrix"],
+  uses: ["meqou-geometry-and-mass:def:computational-horizon", "prop:skein-polynomial-transfer-matrix"],
 });

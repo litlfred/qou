@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Crossing a jet horizon",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-jet-horizon"
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-jet-horizon",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-jet-horizon",
   "tags": [
     "definition-commentary"
   ],

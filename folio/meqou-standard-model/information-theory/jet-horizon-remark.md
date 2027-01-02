@@ -10,4 +10,4 @@ The horizon ideal lives strictly in $A_0$. The quotient algebras $A_k / A_0$ for
 | $2$ | Curvature (linking number) | Yes |
 | $\geq 3$ | Higher-order topology | Yes |
 
-The information that leaks through a :refterm[jet horizon]{#jet-horizon} is exactly the degree $\geq 1$ jet data: the Taylor coefficients of the energy function beyond the constant term. This leakage is thermal in character. It carries no particle identity (degree $0$), only statistical correlations (degrees $1$ and $2$).
+The information that leaks through a :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon} is exactly the degree $\geq 1$ jet data: the Taylor coefficients of the energy function beyond the constant term. This leakage is thermal in character. It carries no particle identity (degree $0$), only statistical correlations (degrees $1$ and $2$).

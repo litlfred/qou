@@ -55,5 +55,6 @@ export default paper({
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
     chapterRef({ dir: "fluid-dynamics" }), // Fluid dynamics of the brane (moved from Vol 2 to Vol 1, bean qou-v5c1)
+    chapterRef({ dir: "information" }), // Information: horizons, derivations, incompleteness, entropy and channels, coordinate-free (owner 2026-12-28, DR-3662)
   ],
 });

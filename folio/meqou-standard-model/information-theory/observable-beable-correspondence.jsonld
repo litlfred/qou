@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Beable-algebra correspondence: degree-$0$ algebra as 't Hooft's beable algebra",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-observable-subcategory",
+    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
     "papers/meqou-foundations/blocks/def-observation",
     "papers/meqou-standard-model/blocks/def-aeon",
-    "papers/meqou-standard-model/blocks/def-jet-horizon"
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-observable-subcategory",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
   "cites": [
     "references/thooft2016"
   ],

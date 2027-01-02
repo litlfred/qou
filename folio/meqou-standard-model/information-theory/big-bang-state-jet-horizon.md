@@ -1,4 +1,4 @@
-**Relation to the :refterm[jet horizon]{#jet-horizon}.**
+**Relation to the :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon}.**
 A :refterm[big bang state]{#meqou-geometry-and-mass:big-bang-state} is algebraically identical to the data on one side of a jet horizon. Both are characterised by the vanishing of $A_0$. The difference is purely contextual:
 
 | Concept | Algebraic condition | Role |

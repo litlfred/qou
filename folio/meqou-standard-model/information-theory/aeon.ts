@@ -12,8 +12,8 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "def:observable-subcategory",
-    "def:jet-horizon",
+    "meqou-geometry-and-mass:def:observable-subcategory",
+    "meqou-geometry-and-mass:def:jet-horizon",
     "meqou-geometry-and-mass:def:big-bang-state",
   ],
 });

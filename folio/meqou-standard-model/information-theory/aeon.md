@@ -1,1 +1,1 @@
-Let $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ be the :refterm[observable subcategory]{#observable-subcategory} of the category of finite bundles over the projective line. An **:defterm[aeon]{#aeon}** is a connected component of $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$.
+Let $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ be the :refterm[observable subcategory]{#meqou-geometry-and-mass:observable-subcategory} of the category of finite bundles over the projective line. An **:defterm[aeon]{#aeon}** is a connected component of $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$.

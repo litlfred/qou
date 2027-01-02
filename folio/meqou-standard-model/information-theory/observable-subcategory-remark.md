@@ -5,4 +5,4 @@ One requires a non-degenerate :refterm[Frobenius pairing]{#meqou-foundations:fro
 The complement $\mathrm{Bun}(\mathbb{P}(V)) \setminus \mathrm{Bun}^{\circ}(\mathbb{P}(V))$ consists of configurations with $A_0 = 0$. These are the jet horizons and big bang states.
 
 **Connected components.**
-The connected components $\pi_0(\mathrm{Bun}^{\circ})$ are the aeons. Each :refterm[aeon]{#aeon} is a maximal connected full subcategory of $\mathrm{Bun}^{\circ}$. It encompasses all light cones accessible without crossing a :refterm[jet horizon]{#jet-horizon}.
+The connected components $\pi_0(\mathrm{Bun}^{\circ})$ are the aeons. Each :refterm[aeon]{#aeon} is a maximal connected full subcategory of $\mathrm{Bun}^{\circ}$. It encompasses all light cones accessible without crossing a :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon}.

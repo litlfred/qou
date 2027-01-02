@@ -21,11 +21,11 @@ export default theorem({
     "observer-back-action",
   ],
   uses: [
-    "def:computational-horizon",
-    "thm:geometry-of-incompleteness",
-    "prop:incompleteness-implies-horizon",
-    "def:jet-horizon",
-    "def:observable-subcategory",
+    "meqou-geometry-and-mass:def:computational-horizon",
+    "meqou-geometry-and-mass:thm:geometry-of-incompleteness",
+    "meqou-geometry-and-mass:prop:incompleteness-implies-horizon",
+    "meqou-geometry-and-mass:def:jet-horizon",
+    "meqou-geometry-and-mass:def:observable-subcategory",
     "def:horizon-functor",
   ],
   cites: [

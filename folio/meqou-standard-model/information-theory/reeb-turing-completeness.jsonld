@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
     "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
-    "papers/meqou-standard-model/blocks/def-computational-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-computational-horizon",
     "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
     "papers/meqou-geometry-and-mass/blocks/rem-skein-turing-machine"
   ],

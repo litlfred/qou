@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "def:observable-subcategory",
+  interprets: "meqou-geometry-and-mass:def:observable-subcategory",
   label: "rem:observable-beable-correspondence",
   title: "Beable-algebra correspondence: degree-$0$ algebra as 't Hooft's beable algebra",
   tags: [
@@ -13,10 +13,10 @@ export default remark({
     "superselection",
   ],
   uses: [
-    "def:observable-subcategory",
+    "meqou-geometry-and-mass:def:observable-subcategory",
     "meqou-foundations:def:observation",
     "def:aeon",
-    "def:jet-horizon",
+    "meqou-geometry-and-mass:def:jet-horizon",
   ],
   cites: ["thooft2016"],
 });

@@ -15,7 +15,7 @@
   "title": "Big bang state versus jet horizon: same vanishing $A_0$, different role; existence is dynamical",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-big-bang-state",
-    "papers/meqou-standard-model/blocks/def-jet-horizon"
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/def-big-bang-state",
   "tags": [

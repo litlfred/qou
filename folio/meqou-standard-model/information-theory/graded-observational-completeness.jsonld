@@ -14,11 +14,11 @@
   "kind": "theorem",
   "title": "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded completeness across accuracy orders",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-computational-horizon",
-    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
-    "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
-    "papers/meqou-standard-model/blocks/def-jet-horizon",
-    "papers/meqou-standard-model/blocks/def-observable-subcategory",
+    "papers/meqou-geometry-and-mass/blocks/def-computational-horizon",
+    "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-geometry-and-mass/blocks/prop-incompleteness-implies-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
     "papers/meqou-standard-model/blocks/def-horizon-functor"
   ],
   "proofs": [

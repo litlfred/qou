@@ -1,4 +1,4 @@
-| :refterm[Computational horizon]{#computational-horizon} | Statistical mechanics |
+| :refterm[Computational horizon]{#meqou-geometry-and-mass:computational-horizon} | Statistical mechanics |
 |---|---|
 | Resolution tree ($3^c$ paths) | Microstate space ($N!$ braid configs) |
 | Degree-$0$ answer ($P_L(q)$) | Equation of state ($P_q V_q = N T_q$) |
