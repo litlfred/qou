@@ -207,6 +207,8 @@ export default chapter({
             "markov-traces-solid-torus-proof",
             "markov-trace-framed-braids",
             "markov-trace-framed-braids-proof",
+            "markov-traces-at-roots-of-unity",
+            "markov-traces-at-roots-of-unity-proof",
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",
             "chi-sym-alt-atomic-word-remark",
