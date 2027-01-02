@@ -15,9 +15,9 @@
   "title": "Consequence for internal NS-singularity and its curve-restriction limit",
   "uses": [
     "papers/meqou-foundations/blocks/thm-qu-to-qou",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation"
+    "papers/meqou-geometry-and-mass/blocks/prop-ns-kummer-specialisation"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-ns-kummer-specialisation",
   "tags": [
     "kummer",
     "obstruction",

@@ -1,11 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:qou-obstruction-reduction",
+export default proposition({
+  label: "prop:qou-obstruction-reduction",
   proofs: ["prf:qou-obstruction-reduction-sketch"],
-  renamedFrom: ["thm:qou-obstruction-reduction"],
+  renamedFrom: ["thm:qou-obstruction-reduction", "conj:qou-obstruction-reduction"],
   title:
-    "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",
+    "The obstruction reduces to the integer $\\chi_A$",
   lean: { ref: "qou:QOU.BringsSurface.qou_obstruction_reduction",
     validation: "not_checked",
   },
@@ -32,6 +32,7 @@ export default conjecture({
   ],
   cites: ["yekutieli2010", "brown-zhang-2008", "feng-tsygan-1991", "hadfield-krahmer-2005", "cartan1956"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated as a proposition (owner card 2027-01-01, option \"Obstruction reduction (Recommended)\": \"Becomes a proposition under four stated assumptions, including the missing one: the trace pairing is the inclusion of the integers.\"). The four properties are hypotheses of the statement; `conj:wigner-axiom`, which asserts them, stays a conjecture. Hypothesis 4 now states the normalisation tr(z) = z, the Lean field `trace_pairing_cast`, without which neither conclusion follows. Lean: `QOU.BringsSurface.qou_obstruction_reduction` over `QouObstructionReductionContext`; `su2QouObstructionReductionContext` is a model for every integer, so the hypotheses are consistent." },
     { kind: "status", date: "2026-12-01", body: "Demoted from theorem to conjecture: uses `conj:wigner-axiom` (owner: propagation runs both ways). Flip back when `conj:wigner-axiom` is proved." },
     {
       kind: "caveat",

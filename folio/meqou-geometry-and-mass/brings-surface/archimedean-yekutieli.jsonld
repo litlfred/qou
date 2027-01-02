@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/rem-mass-geometric-drag",
     "papers/meqou-geometry-and-mass/blocks/rem-chirality-trefoil",
     "papers/meqou-foundations/blocks/rem-kummer-tower",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation"
+    "papers/meqou-geometry-and-mass/blocks/prop-ns-kummer-specialisation"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-qu-to-qou",
   "tags": [

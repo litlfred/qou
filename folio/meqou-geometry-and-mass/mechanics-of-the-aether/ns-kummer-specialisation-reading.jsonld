@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-ns-kummer-specialisation-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ns-kummer-specialisation-reading",
+  "kind": "remark",
+  "title": "Reading the Kummer class as the $q = 1$ specialisation of the NS obstruction",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-ns-kummer-specialisation",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou",
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-cone-reeb-quaternionic-twist",
+    "papers/meqou-foundations/blocks/def-reeb-bundle",
+    "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
+    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation",
+    "papers/meqou-geometry-and-mass/blocks/thm-ns-singularity-descartes"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-ns-kummer-specialisation",
+  "tags": [
+    "kummer",
+    "specialisation",
+    "obstruction",
+    "navier-stokes",
+    "reading"
+  ],
+  "text": "ns-kummer-specialisation-reading.md",
+  "provenance": "authored"
+}

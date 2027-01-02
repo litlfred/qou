@@ -15,7 +15,7 @@ export default conjecture({
     "meqou-foundations:def:reeb-bundle",
     "meqou-foundations:prop:q-affine-syracuse-lift",
     "meqou-foundations:prop:q-affine-balanced-holonomy",
-    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
   cites: [
     "collatz1937",

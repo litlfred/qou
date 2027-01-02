@@ -5,7 +5,7 @@ export default theorem({
   lean: { ref: "qou:QOU.FluidDynamics.descartes_kummer_root_levels", validation: "leanok" },
   title:
     "Topology of the Reeb bundle of the Descartes universe",
-  // `conj:ns-kummer-specialisation` removed 2026-08-15 to break an editorial
+  // `prop:ns-kummer-specialisation` removed 2026-08-15 to break an editorial
   // cycle: it lists this theorem in its own `uses[]`, and its narrative links
   // here while this one never links there. The dependency runs
   // specialisation -> theorem, not both ways.

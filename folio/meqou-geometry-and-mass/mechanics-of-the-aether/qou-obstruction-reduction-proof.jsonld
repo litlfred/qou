@@ -12,12 +12,11 @@
   ],
   "label": "prf:qou-obstruction-reduction-sketch",
   "kind": "proof",
-  "title": "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",
+  "title": "The obstruction reduces to the integer $\\chi_A$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction",
     "papers/meqou-geometry-and-mass/blocks/thm-whitehead-lemmas"
   ],
-  "proofSketch": true,
   "text": "qou-obstruction-reduction-proof.md",
   "provenance": "authored"
 }

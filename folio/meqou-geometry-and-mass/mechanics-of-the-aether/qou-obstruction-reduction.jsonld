@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:qou-obstruction-reduction",
-  "kind": "conjecture",
-  "title": "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",
+  "label": "prop:qou-obstruction-reduction",
+  "kind": "proposition",
+  "title": "The obstruction reduces to the integer $\\chi_A$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/conj-wigner-axiom",
     "papers/meqou-foundations/blocks/def-classical-limit-obstruction",

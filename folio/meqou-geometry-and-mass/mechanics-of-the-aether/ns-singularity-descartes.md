@@ -10,7 +10,7 @@ Let $(\mathbf{C}, A, \tau)$ be the Descartes :refterm[quantum universe]{#meqou-f
 
 Item 1: by the [structural properties of a QOU](#meqou-foundations:thm:qu-to-qou), item 2, $e(\xi) = c_1(\xi) = \chi(\mathcal{S}) = -6$ for the unit tangent bundle. A section would trivialise $\xi$ and force $e(\xi) = 0$.
 
-Item 2: by the [structural properties of a QOU](#meqou-foundations:thm:qu-to-qou), item 3, $\xi$ has an $n$-th root if and only if $n \mid \chi(\mathcal{S}) = -6$, with obstruction $-6 \bmod n$; see also the [Kummer specialisation](#conj:ns-kummer-specialisation). The theorem above then lists the levels.
+Item 2: by the [structural properties of a QOU](#meqou-foundations:thm:qu-to-qou), item 3, $\xi$ has an $n$-th root if and only if $n \mid \chi(\mathcal{S}) = -6$, with obstruction $-6 \bmod n$; see also the [Kummer specialisation](#prop:ns-kummer-specialisation). The theorem above then lists the levels.
 
 Item 3: $\Sigma$ has dimension $1$, so $H^2(\Sigma, M) = 0$ for every coefficient group $M$ (Godement II.5.12).
 

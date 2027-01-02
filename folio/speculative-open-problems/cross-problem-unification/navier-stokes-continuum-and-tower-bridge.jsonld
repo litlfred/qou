@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-qns-unit-layers",
     "papers/meqou-geometry-and-mass/blocks/conj-q-ns-wellposedness",
     "papers/meqou-geometry-and-mass/blocks/conj-regularity-breakdown",
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction"
   ],
   "cites": [
     "references/leitner2026"

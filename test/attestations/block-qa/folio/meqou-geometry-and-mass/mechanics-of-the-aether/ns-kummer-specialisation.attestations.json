@@ -194,7 +194,7 @@
         },
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
-        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:ns-kummer-specialisation, renamed from prop:ns-kummer-specialisation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (prop:ns-kummer-specialisation, renamed from prop:ns-kummer-specialisation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

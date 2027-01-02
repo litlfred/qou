@@ -17,7 +17,7 @@ export default remark({
   uses: [
     "conj:qou-p-neq-np",
     "rem:collatz-substrate-and-kummer-clearance",
-    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
   tags: ["obstruction", "hochschild", "kummer", "millennium-problem"],
 });
