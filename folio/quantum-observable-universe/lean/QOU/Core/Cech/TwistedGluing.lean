@@ -353,7 +353,7 @@ theorem exists_gauge_step (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T),
     (fun i j T T' hT hT' f p q => by rw [← Λ.gr_map hT hT' f p (hh _ _ hT' _ _), map_defect])
     fun i j k T hT p q r => by
       rw [hL]
-      dsimp only
+      try dsimp only
       rw [← defect_cocycle b b' h i j k p q r (hb _ _ _ _ _ _) (hb' _ _ _ _ _ _),
         Λ.gr_mul hT p (Λ.conj_mem p _ (Λ.φ_mem p q (hh _ _ hT _ _))) (hh _ _ hT _ _),
         Λ.gr_conj hT p _ (Λ.φ_mem p q (hh _ _ hT _ _)), Λ.gr_φ hT p q (hh _ _ hT _ _)]

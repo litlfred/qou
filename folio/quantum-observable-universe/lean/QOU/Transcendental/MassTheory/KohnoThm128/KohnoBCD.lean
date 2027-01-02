@@ -44,6 +44,8 @@ set_option autoImplicit false
 
 namespace QOU.Mass.KohnoThm128
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open QOU.KohnoBCD QOU.KohnoBCD.BMWTensor QOU.KohnoBCD.RMatrixBraid
 open HeckeTemperleyLieb.YangBaxterBraidAction
 

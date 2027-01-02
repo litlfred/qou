@@ -50,7 +50,7 @@ theorem mean_kap_edge (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
           (lintegral_map (hkm p) hm1).symm
       _ ≤ ∫⁻ x, kap k R x p ∂(C • ν) := lintegral_mono' (h π hπ z₁ hz t ht) le_rfl
       _ = C * ∫⁻ x, kap k R x p ∂ν := by rw [lintegral_smul_measure, smul_eq_mul]
-      _ ≤ _ := mul_le_mul_left' (h2 p) _
+      _ ≤ _ := mul_le_mul_right (h2 p) _
   refine ⟨C * D, ENNReal.mul_ne_top hC hD, fun π π' _ _ hπ hπ' p t ht => ?_⟩
   have hm2 : Measurable fun v : M × M => kap k R (cseg l (coo l ρ v.1) (coo l ρ v.2) t) p :=
     (hkm p).comp (hm t)

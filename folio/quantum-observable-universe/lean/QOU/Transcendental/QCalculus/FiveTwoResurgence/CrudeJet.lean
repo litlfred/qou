@@ -53,7 +53,7 @@ theorem crude_jet {a : ℕ} (ha : a ≠ 0) (ha2 : a ≤ 2) {y : ℝ} (hy : 0 < y
     rw [norm_mul, norm_mul, norm_mul, norm_mul, Complex.norm_ofNat]
     have h1 := mul_le_mul s0 j1 (norm_nonneg _) (by positivity)
     have h2 := mul_le_mul k j0 (norm_nonneg _) (by positivity)
-    have y2 : Y ^ 2 * W ≤ Y ^ 4 * W := by gcongr; exact Y1; norm_num
+    have y2 : Y ^ 2 * W ≤ Y ^ 4 * W := by gcongr; norm_num
     have y4 : W ≤ Y ^ 4 * W := le_mul_of_one_le_left W0 (one_le_pow₀ Y1)
     linarith
 

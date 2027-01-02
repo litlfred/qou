@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-sm-fc-handedness",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-fc-handedness",
+  "kind": "prose",
+  "title": "Left and right",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
+  ],
+  "cites": [
+    "references/tong-sm-lectures"
+  ],
+  "text": "sm-fc-handedness.md",
+  "provenance": "authored"
+}

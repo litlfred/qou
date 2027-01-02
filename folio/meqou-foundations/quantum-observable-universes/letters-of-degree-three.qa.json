@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25a26b414e27",
+          "ts": "e5c254733c33",
+          "proof_md": "736fed0bbabf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T09:28:49.000Z",
+        "reviewed_sha": "0464c8ba98413d68881cbb201c915f9b29d50c4c",
+        "evidence": "PASS. The page and MathlibExt.Noether.NoetherAxioms.letters_of_degree_three have the same hypotheses: a nonzero commutative ring, a strong monoidal functor to modules, a volume form of degree three with N0 and N2, a fibre free of rank n. N2 includes, on the page as in Lean (one_P), that the form is not zero over every residue field. Both conclude n = 3 and that no pairing and coform satisfy the snake identities. The proof follows the Lean: pass to a residue field, N0 and N2 force three letters, a self-pairing would force at most two. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2027-01-02T09:28:49.000Z"
+}

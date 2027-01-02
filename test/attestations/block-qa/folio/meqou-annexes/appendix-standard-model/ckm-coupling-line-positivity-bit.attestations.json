@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/ckm-coupling-line-positivity-bit",
+    "path": "folio/meqou-annexes/appendix-standard-model/ckm-coupling-line-positivity-bit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "810141e9e731",
+          "ts": "d91bbb8557bd",
+          "lean": "37ede06b757b",
+          "lean_statement": "0702fe6f2c52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "414e438bc5db1ef7c9dd6a7a3eb889857df99251",
+        "notes": "Narrative parts 1-4 match CkmCouplingLinePositivity.lean: trace_sum/trace_prod/trace_galois_swap/exactly_one_trace_positive/positivity_not_galois_invariant (part 1), marks_one_line (2), swap_and_reverse_fix_line/swap_moves_line (3), no_*_leaves_two/galois_moves_line/galois_orbit_full (4)."
+      }
+    ]
+  }
+}

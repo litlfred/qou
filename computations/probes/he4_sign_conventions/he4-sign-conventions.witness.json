@@ -67,9 +67,13 @@
   "right_entry_chain_law_2nucleon": true
  },
  "note": "Production placement is ruled chirality, left entry: B = -0.862 keV.",
- "engine": "python",
- "computedAt": "2026-12-26T15:51:34.940165+00:00",
  "scriptFile": "he4_sign_conventions_probe.py",
- "scriptHash": "d9669d09173e",
- "commitSha": "e09b3379f5d198dba4580f629615ea75fe84302b"
+ "scriptHash": "eadd2989f9c8",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T02:46:59.398221+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

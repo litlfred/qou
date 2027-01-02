@@ -45,7 +45,8 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "loop-half-rows.witness.json"), "w"), indent=1, default=str)
+        from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402 -- provenance stamp: the staleness gate needs scriptHash (bean qou-agvb)
+        json.dump(_WB.stamp_staleness_metadata(_str_f64(out), script_path=__file__, engine=None, q0_anchor="proton"), open(os.path.join(H, "loop-half-rows.witness.json"), "w"), indent=1, default=str)
         for k in bands: print(k, {a: (round(v["mean_abs_pct"], 3), round(v["median_signed_pct"], 3)) for a, v in p[k].items()})
         print("Delta", out["Delta"], "dev%", out["Delta_rel_dev_from_half_pct"], "pred1", out["pred1"], "pred2", out["pred2"])
 

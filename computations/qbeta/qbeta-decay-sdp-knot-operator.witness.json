@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:13:34.482047+00:00",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "computedAt": "2027-01-01T02:01:31.767626+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "tau_M_T_beta_matches_target_at_q0",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 79,
+  "durationMs": 16,
   "computation": "qbeta-decay-sdp-knot-operator",
   "scriptFile": "qbeta_decay_sdp_solver.py",
-  "scriptHash": "992958d59886",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "a6374fd5347c",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-general-tower-clifford-bott-and-anomaly-parity-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:general-tower-clifford-bott-and-anomaly-parity-comparison",
+  "kind": "remark",
+  "title": "130-dps parity-predicate census and Tier-2 continuum index comparison across $d = 1 \\dots 9$",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-general-tower-clifford-bott-and-anomaly-parity",
+    "papers/meqou-annexes/blocks/rem-witness-computation-method"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-general-tower-clifford-bott-and-anomaly-parity",
+  "cites": [
+    "references/atiyah1971",
+    "references/witten1984",
+    "references/alvarez-gaume-moore-vafa1986"
+  ],
+  "tags": [
+    "clifford-algebra",
+    "bott-periodicity",
+    "anomaly-parity",
+    "witness",
+    "comparison",
+    "appendix"
+  ],
+  "text": "general-tower-clifford-bott-and-anomaly-parity-comparison.md",
+  "provenance": "authored"
+}

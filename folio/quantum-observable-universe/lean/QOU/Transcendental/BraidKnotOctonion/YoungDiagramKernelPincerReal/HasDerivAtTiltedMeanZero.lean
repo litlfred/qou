@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal.HasDerivAtTiltOmegaZero
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # `YoungDiagramKernelPincerReal`, step 20 of 33: `hasDerivAt_tiltedMean_zero`

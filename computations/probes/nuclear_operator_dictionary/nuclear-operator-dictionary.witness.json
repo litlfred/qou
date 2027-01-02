@@ -93,7 +93,12 @@
    "pass": true
   }
  },
+ "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "computedAt": "2027-01-02T12:20:26.132849+00:00",
  "description": "Exact Q(q) signatures of edge changes on H_3 Tower observables and 2x2 transfer matrices; preregistered in PREREGISTRATION.md",
+ "durationMs": 0,
+ "engine": "sympy",
+ "engineVersion": "sympy 1.14.0",
  "interleaving_blindness": {
   "delta_chars": {
    "[1^3]": "0",
@@ -106,6 +111,9 @@
  "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0",
  "rep_21_sigma1": "Matrix([[-1/(q**3 + q), (q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)], [1, q**3/(q**2 + 1)]])",
  "schur_weyl_R_check": "A",
+ "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "scriptFile": "nuclear_operator_dictionary_probe.py",
+ "scriptHash": "142361c68bd2",
  "signatures": {
   "electron": {
    "C1_relabel_to_inverse": {

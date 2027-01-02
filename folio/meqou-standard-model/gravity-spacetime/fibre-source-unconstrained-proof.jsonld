@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-fibre-source-unconstrained",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fibre-source-unconstrained",
+  "kind": "proof",
+  "title": "Proof that the source is unconstrained",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-fibre-source-unconstrained"
+  ],
+  "text": "fibre-source-unconstrained-proof.md",
+  "provenance": "authored"
+}

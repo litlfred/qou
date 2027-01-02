@@ -34,6 +34,7 @@ theorem hasMFDerivAt_smul (h : G) (x : C.Space) :
   change C.φ ((C.sec (h • x))⁻¹ • h • ((chartAt E6 x).symm v)) =
     C.φ (((C.sec (h • x))⁻¹ * h * C.sec x) • C.φ.symm v)
   rw [chartAt_symm_apply, mul_smul, mul_smul]
+  rfl
 
 end ChartedAction
 

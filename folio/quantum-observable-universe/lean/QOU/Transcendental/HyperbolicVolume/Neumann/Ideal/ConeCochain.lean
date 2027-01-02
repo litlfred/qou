@@ -69,7 +69,10 @@ theorem ConeLabel.cochain_props (T : ConeLabel Q.L' M) {κ : (Fin 3 → ℝ) →
       rw [← map_zsmul]; congr 1
       rw [zsmul_eq_mul]; push_cast; ring
     unfold ConeLabel.cochain Labelling.cochain
-    simp only [smul_add, Finset.sum_add_distrib]
+    refine (Finset.sum_congr rfl fun (j : Fin 4) _ => smul_add ((-1 : ℤ) ^ (j : ℕ))
+      (cls (-wint κ (lift ∘ (Fin.cons (.inr (some T.z)) (fun i => .inl (Q.e (u (j.succAbove i)))) : Fin 4 → H3 ⊕ Option ℂ))))
+      (rogQuad (labelP T.sys.x) T.sys.c none (some (u (j.succAbove 0))) (some (u (j.succAbove 1))) (some (u (j.succAbove 2))))).trans ?_
+    rw [Finset.sum_add_distrib]
     refine congrArg₂ (· + ·) h3 ?_
     rw [← hR, Fin.sum_univ_four]
     simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_smul, neg_smul, even_two, Even.neg_pow, one_pow,

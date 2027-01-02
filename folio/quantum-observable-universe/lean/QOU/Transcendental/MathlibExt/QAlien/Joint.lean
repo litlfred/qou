@@ -28,7 +28,7 @@ theorem laurentCoeff [CompleteSpace E] (hD : IsOpen D) {f : ℂ → ℂ → E} (
     (by positivity) ?_ fun t => ?_) _
   · have h1 : Continuous fun t => deriv (circleMap 0 1) t • (circleMap 0 1 t) ^ (-n - 1) := by
       simp only [deriv_circleMap]
-      exact Continuous.smul (by fun_prop)
+      exact Continuous.smul (f := fun t => circleMap 0 1 t * Complex.I) (by fun_prop)
         (Continuous.zpow₀ (by fun_prop) _ fun t => Or.inl (h0 t))
     have h2 := (h1.comp_continuousOn (continuousOn_snd (s := D ×ˢ (univ : Set ℝ)))).smul
       (hf.cont.comp (f := fun p : ℂ × ℝ => (p.1, circleMap 0 1 p.2)) (by fun_prop)

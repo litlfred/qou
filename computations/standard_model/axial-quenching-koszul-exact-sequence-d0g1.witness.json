@@ -1,0 +1,252 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T13:55:25.740389+00:00",
+  "commitSha": "74b31015a0bf2ffb65a57e8e2df66bf2b21427c9",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 Stage-T2 identities matching AxialQuenchingKoszulExactSequenceBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e80",
+      "computed": "4.01722955723e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Max python-flint arb radius and |flint - mpmath| diff across all 5 K_0 arms"
+    },
+    {
+      "name": "uq_sl2_coproduct_invariance_exact",
+      "computed": "9.834907368e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Standard & opposite coproduct L=1 kernel axial flip == -1/[3]_{q_0}"
+    },
+    {
+      "name": "q_deformed_axial_and_scalar_sum_rules_exact",
+      "computed": "9.816463069e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "[3]_q Q_A + [2]_q^2 P_L = [3]_q and [2]_q^2 (1 - g_S) = 2 [3]_q (1 - Q_A) across all 5 arms"
+    },
+    {
+      "name": "all_five_k0_arms_collapse_axial_gap_10x_and_bracket_flag_pdg",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 5 pure-postulate K_0 arms cut +30.65% axial error >10x, obey K2<K1<K3<K5, and bracket FLAG & PDG"
+    },
+    {
+      "name": "coupled_vw_k3_and_k4_within_0p5_sigma_flag2024",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Coupled (V, W) arms K3 (-0.39085745s) & K4 (-0.45068743s) within <0.5s FLAG 2024"
+    },
+    {
+      "name": "zero_fake_retirements_and_selected_none",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Honest boundary enforcement (zero fake retirements, selected=none, fitted_parameters=0)"
+    },
+    {
+      "name": "zero_raw_float64_and_proton_anchor",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Precision hygiene (raw_floats=0) & q0Anchor=proton enforcement"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "axial-quenching-koszul-exact-sequence-d0g1",
+  "scriptFile": "axial_quenching_koszul_exact_sequence_d0g1_probe.py",
+  "scriptHash": "914102f52c22",
+  "scriptCommitSha": "74b31015a0bf2ffb65a57e8e2df66bf2b21427c9",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/axial_quenching_koszul_exact_sequence_d0g1_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/axial_quenching_koszul_exact_sequence_d0g1_probe.py --write"
+  },
+  "description": "85-dps proton-pinned dual-engine (flint.arb + mpmath) + exact SymPy witness for qou-d0g1 (F41): pure U_q(sl_2) derivation of the q-deformed axial quenching law [3]_q Q_A + [2]_q^2 P_L = [3]_q (coproduct-invariant, zero 3D spherical harmonics) and 5-arm coupled (V_spinor, W_quark) K_0 homological bracket for P_L without any 3D MIT bag BC (fitted_parameters=0, selected=none, fake_retirements=0).",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "anti_fit_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "qou_d0g1_status": "open_dynamical_weight_selection_premise",
+      "uses_3d_spherical_cavity_bc": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/AxialQuenchingKoszulExactSequenceBridge.lean",
+      "preregistration_file": "computations/standard_model/PREREGISTRATION_axial_quenching_koszul_exact_sequence_d0g1.md",
+      "honest_boundary_note": "The q-deformed axial quenching law [3]_q Q_A + [2]_q^2 P_L = [3]_q is derived from pure U_q(sl_2) algebra (zero 3D spherical harmonics). All five pure-postulate coupled (V, W) K_0 weights K1..K5 collapse the +30.65% axial gap by 13x-99x without any 3D MIT bag BC, but qou-d0g1 (F41) remains honestly open via zero-global-instance AxialKoszulExactSequencePremise until substrate dynamics uniquely selects which K_0 weight is realized."
+    },
+    "stage_t2_sympy_verification": {
+      "total_defects": 0,
+      "identities": {
+        "qTwo_sq_eq_qThree_add_one": 0,
+        "lower_kernel_cg_norm_sum": 0,
+        "lower_kernel_covariant_axial_flip_coproduct_inv": 0,
+        "exact_sequence_q_axial_quenching_law": 0,
+        "exact_sequence_q_scalar_sum_rule": 0,
+        "exact_sequence_q_axial_hierarchy_id": 0,
+        "k3_lt_k5_global_positive_poly": 0,
+        "k5_reproduces_closure_weight": 0
+      }
+    },
+    "dual_engine_precision_audit": {
+      "work_dps": 110,
+      "output_dps": 85,
+      "max_flint_arb_radius": "4.017229557e-110",
+      "max_flint_vs_mpmath_diff": "3.49285768126e-110",
+      "coproduct_invariance_resid": "9.834907368e-111",
+      "max_sum_rule_resid": "9.816463069e-110"
+    },
+    "uq_sl2_exact_quenching_coefficients_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q2_int": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_int": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "G_cov_static_q0": "1.650067419585118756841521092742241992807452737903616770446565247636125417183854491587",
+      "G_cov_static_rel_pct_vs_FLAG2024": "30.646668",
+      "L1_kernel_covariant_axial_flip_neg_1_over_q3": "-0.3285468213708231832971637967618413637410376329334292442072333621952432446459286944496",
+      "q_deformed_axial_coeff_q2sq_over_q3": "1.328546821370823183297163796761841363741037632933429244207233362195243244645928694450"
+    },
+    "coupled_vw_k0_arms": {
+      "selected": "none",
+      "strict_ordering_K2_lt_K1_lt_K3_lt_K5": true,
+      "brackets_both_FLAG2024_and_PDG2024": true,
+      "arms": {
+        "K1_mirror_equipart_x_L1_kernel": {
+          "label": "mirror_fixed_unique equipartition (1/2) x L=1 CG kernel (1/[3]_q) = 1/(2[3]_q)",
+          "uses_3d_spherical_cavity_bc": false,
+          "P_L_85dps": "0.1642734106854115916485818983809206818705188164667146221036166810976216223229643472248",
+          "P_L_short": "0.1642734107",
+          "Q_A_q_deformed_85dps": "0.7817550823981526097572797212413652744343143334951734524271996373710245867449602552318",
+          "Q_A_q_deformed_short": "0.7817550824",
+          "g_A_q_deformed_85dps": "1.289948591560271569117656709005606860050985260230877803568788751561645066680983867176",
+          "g_A_q_deformed_short": "1.289948592",
+          "g_A_classical_4over3_short": "1.288651149",
+          "g_S_bare_1_minus_2PL_short": "0.6714531786",
+          "rel_err_pct_vs_FLAG2024": "2.1336969",
+          "pull_sigma_vs_FLAG2024": "2.6948592",
+          "rel_err_pct_vs_PDG2024": "1.1407081",
+          "pull_sigma_vs_PDG2024": "11.191224",
+          "error_collapse_factor_vs_static_covariant": "14.363178"
+        },
+        "K2_qdim_V_x_L1_kernel": {
+          "label": "Quantum-traced V x L=1 kernel = 1/([2]_q [3]_q)",
+          "uses_3d_spherical_cavity_bc": false,
+          "P_L_85dps": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "P_L_short": "0.1633832281",
+          "Q_A_q_deformed_85dps": "0.7829377317005549452499646322804068088702680889599899244964702560758735124864729409063",
+          "Q_A_q_deformed_short": "0.7829377317",
+          "g_A_q_deformed_85dps": "1.291900042642960731633244540232305638820815762023805492717746069750726752340909525463",
+          "g_A_q_deformed_short": "1.291900043",
+          "g_A_classical_4over3_short": "1.290609631",
+          "g_S_bare_1_minus_2PL_short": "0.6732335439",
+          "rel_err_pct_vs_FLAG2024": "2.2882061",
+          "pull_sigma_vs_FLAG2024": "2.8900043",
+          "rel_err_pct_vs_PDG2024": "1.2937151",
+          "pull_sigma_vs_PDG2024": "12.692340",
+          "error_collapse_factor_vs_static_covariant": "13.393317"
+        },
+        "K3_coupled_VW_augmentation_kernel": {
+          "label": "Coupled (V, W) exact-sequence K_0 weight [2]_q / ([2]_q + [3]_q^2)",
+          "uses_3d_spherical_cavity_bc": false,
+          "P_L_85dps": "0.1783493531540813677827189689427049453175692232705715963936201932391928418884881871262",
+          "P_L_short": "0.1783493532",
+          "Q_A_q_deformed_85dps": "0.7630545337736028007813503818993048067271304277707210125220332196489990687207028209356",
+          "Q_A_q_deformed_short": "0.7630545338",
+          "g_A_q_deformed_85dps": "1.259091425546534624020350949509633991244237206949510604481894269572864433927083925658",
+          "g_A_q_deformed_short": "1.259091426",
+          "g_A_classical_4over3_short": "1.257682810",
+          "g_S_bare_1_minus_2PL_short": "0.6433012937",
+          "rel_err_pct_vs_FLAG2024": "-0.30946749",
+          "pull_sigma_vs_FLAG2024": "-0.39085745",
+          "rel_err_pct_vs_PDG2024": "-1.2787027",
+          "pull_sigma_vs_PDG2024": "-12.545057",
+          "error_collapse_factor_vs_static_covariant": "99.030330"
+        },
+        "K4_koszul_p_graded_augmentation": {
+          "label": "Coupled Koszul p-graded augmentation weight p_0 / (1 + [2]_q^2)",
+          "uses_3d_spherical_cavity_bc": false,
+          "P_L_85dps": "0.1786222762998453383020901112884250497084937929418275887953360792152939461459223051597",
+          "P_L_short": "0.1786222763",
+          "Q_A_q_deformed_85dps": "0.7626919425958195519017944604238291019786596964548561859490094540227023890896555592464",
+          "Q_A_q_deformed_short": "0.7626919426",
+          "g_A_q_deformed_85dps": "1.258493125657445489501041230748238112571754118712507866255347389952904976103816260379",
+          "g_A_q_deformed_short": "1.258493126",
+          "g_A_classical_4over3_short": "1.257082355",
+          "g_S_bare_1_minus_2PL_short": "0.6427554474",
+          "rel_err_pct_vs_FLAG2024": "-0.35683882",
+          "pull_sigma_vs_FLAG2024": "-0.45068743",
+          "rel_err_pct_vs_PDG2024": "-1.3256135",
+          "pull_sigma_vs_PDG2024": "-13.005288",
+          "error_collapse_factor_vs_static_covariant": "85.883783"
+        },
+        "K5_N_spectral_up_channel_weight": {
+          "label": "Exact N-spectral up-channel closure weight P_L = [3]_q / [2]_q^4 (Q_A = [3]_q/[2]_q^2)",
+          "uses_3d_spherical_cavity_bc": false,
+          "P_L_85dps": "0.1861416419579908521652302167792782025971112672298513752089917745688662941191441718245",
+          "P_L_short": "0.1861416420",
+          "Q_A_q_deformed_85dps": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+          "Q_A_q_deformed_short": "0.7527021133",
+          "g_A_q_deformed_85dps": "1.242009233729936371663121796372277816104420784293427688652927462018009127905372799550",
+          "g_A_q_deformed_short": "1.242009234",
+          "g_A_classical_4over3_short": "1.240539074",
+          "g_S_bare_1_minus_2PL_short": "0.6277167161",
+          "rel_err_pct_vs_FLAG2024": "-1.6619767",
+          "pull_sigma_vs_FLAG2024": "-2.0990766",
+          "rel_err_pct_vs_PDG2024": "-2.6180623",
+          "pull_sigma_vs_PDG2024": "-25.685205",
+          "error_collapse_factor_vs_static_covariant": "18.439890"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "flag2024_gA_qcd": "1.2630",
+      "flag2024_gA_unc": "0.0100",
+      "pdg2024_lambda_beta": "1.2754",
+      "pdg2024_lambda_unc": "0.0013",
+      "flag2024_pndme_gS_2GeV": "1.02",
+      "flag2024_pndme_gS_unc": "0.10"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "All U_q(sl_2) quantum integers and coupled (V, W) K_0 weights use proton-pinned q_0 = q_at(110)."
+}

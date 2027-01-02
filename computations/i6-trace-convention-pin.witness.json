@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T04:23:43.209251+00:00",
-  "commitSha": "81f9832e2f9a05922ec175646733e69a0dd72b71",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T02:38:11.131562+00:00",
+  "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
   "assertions": [
     {
       "name": "Fbor_implied_trM_beta_Bor_near_unity",
@@ -30,8 +30,8 @@
   "durationMs": 0,
   "computation": "i6-trace-convention-pin",
   "scriptFile": "i6_trace_convention_pin.py",
-  "scriptHash": "ef7ceec913a8",
-  "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
+  "scriptHash": "50a9d97b0478",
+  "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -83,7 +84,7 @@
     "lean": "qou:QOU.MassTheory.TraceConventionGate",
     "facade": "computations/canonical_mass.py (F_Bor); _li_2_q_util.per_knot_density_per_block (chi-cache)"
   },
-  "auditOnly": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "auditOnly": true
 }

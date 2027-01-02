@@ -45,6 +45,9 @@ variable {R : Type u} [CommRing R] {s si : R} {hsi : s * si = 1}
 /-- Polynomials in `x₀, …, x_n`, with basis the exponents. -/
 abbrev Fock (R : Type u) [CommRing R] (n : ℕ) : Type u := (Fin (n + 1) → ℕ) →₀ R
 
+noncomputable instance (R : Type u) [CommRing R] (n : ℕ) : AddCommGroup (Fock R n) :=
+  Finsupp.instAddCommGroup
+
 variable {n : ℕ}
 
 /-- The operator `x^a ↦ c(a) x^{f(a)}`. -/

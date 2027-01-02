@@ -563,6 +563,20 @@
         "severity": "major",
         "evidence": "Block-final: 'This multiplicative integral provides the precise formulation of the quantum Li(x).' - a quotable closer restating the block's opening sentence.",
         "notes": "fix applied: sentence deleted."
+      },
+      {
+        "field_hash": {
+          "md": "178879709a16",
+          "ts": "3ff7bfa93478"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'This multiplicative integral provides the precise formulation of the quantum Li(x).' was deleted."
       }
     ],
     "trap-meta-commentary": [
@@ -600,6 +614,20 @@
         "severity": "major",
         "evidence": "Same sentence: the block opens 'The spectral trace over Reeb eigenvalues acts as a matrix-valued promotion of the classical logarithmic integral Li(x)', which the closer restates.",
         "notes": "fix applied - sentence deleted."
+      },
+      {
+        "field_hash": {
+          "md": "178879709a16",
+          "ts": "3ff7bfa93478"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant closing restatement sentence was deleted."
       }
     ],
     "trap-performed-warmth": [
@@ -637,6 +665,35 @@
         "severity": "minor",
         "evidence": "'purely abelian', 'the **precise** formulation', 'the **full** nonabelian transport'.",
         "notes": "fix applied: 'It captures the full nonabelian transport' -> 'It captures the nonabelian transport'; the 'precise formulation' sentence deleted with the closer. 'purely abelian' kept - it is technically accurate. Separately: 'The q-integer is the trace of the holonomy matrix in the fundamental representation' is false as stated - reported as ANOMALY 33."
+      },
+      {
+        "field_hash": {
+          "md": "178879709a16",
+          "ts": "3ff7bfa93478"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while 'precise formulation' and 'full nonabelian transport' were removed, yekutieli-quantum-li.md:20 still asserts 'The q-integer is the trace of the holonomy matrix in the fundamental representation' ([rho]_q = (q^rho - q^{-rho})/(q - q^{-1}) is a difference divided by q - q^{-1}, not tr diag(q^rho, q^{-rho}) = q^rho + q^{-rho})."
+      },
+      {
+        "field_hash": {
+          "md": "6157b9d76b62",
+          "ts": "3ff7bfa93478"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Corrected table row and line 20: replaced 'trace of the holonomy matrix in the fundamental representation' with symmetric q-integer [rho]_q = (q^rho - q^{-rho})/(q - q^{-1}), the rho-dimensional character at diag(q^{1/2}, q^{-1/2})."
       }
     ],
     "trap-nonspeakable": [

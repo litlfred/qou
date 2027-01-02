@@ -1,0 +1,439 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:12:37.428537+00:00",
+  "commitSha": "75583eeddee92b5aba88a6cb88969d5bd141d95a",
+  "assertions": [
+    {
+      "name": "d1_no_bulk_bec",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d2_no_bulk_bec_HMW",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d2_vortex_core_dim_0D_BKT",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d3_bulk_bec_exists",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d3_vortex_core_dim_1D_filament",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "unique_dimension_with_bulk_bec_and_1d_filaments_is_3",
+      "computed": "3",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d3_CV_continuous_at_Tc",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d4_CV_continuous_at_Tc",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d5_CV_discontinuous_jump_at_Tc",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d6_CV_discontinuous_jump_at_Tc",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "d4_zeta2_equals_pi_sq_over_6",
+      "computed": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+      "expected": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d3_zeta_d_over_2_dual_engine_parity",
+      "computed": "2.61237534868548834334856756792407163057080065240006340757332824881492776768827286099624387",
+      "expected": "2.61237534868548834334856756792407163057080065240006340757332824881492776768827286099624387",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d3_Tc_prefactor_dual_engine_parity",
+      "computed": "3.31250200939562076915060126503391257361624115406520870003649063976832208034515022690684125",
+      "expected": "3.31250200939562076915060126503391257361624115406520870003649063976832208034515022690684125",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d3_CV_Tc_minus_dual_engine_parity",
+      "computed": "1.92567167548195449340478960354544919073434534204069104045697602511216688458208296619882929",
+      "expected": "1.92567167548195449340478960354544919073434534204069104045697602511216688458208296619882929",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d4_zeta_d_over_2_dual_engine_parity",
+      "computed": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+      "expected": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d4_Tc_prefactor_dual_engine_parity",
+      "computed": "4.89897948556635619639456814941178278393189496131334025686538513450192075491463005307971887",
+      "expected": "4.89897948556635619639456814941178278393189496131334025686538513450192075491463005307971887",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d4_CV_Tc_minus_dual_engine_parity",
+      "computed": "4.38457781640863099235622038784628783716806963047624682042795213970144578407091340960242022",
+      "expected": "4.38457781640863099235622038784628783716806963047624682042795213970144578407091340960242022",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d5_zeta_d_over_2_dual_engine_parity",
+      "computed": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176109",
+      "expected": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176109",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d5_Tc_prefactor_dual_engine_parity",
+      "computed": "5.58657003627325858409348113192031867032864044507210100321752709104967575792692622072061820",
+      "expected": "5.58657003627325858409348113192031867032864044507210100321752709104967575792692622072061820",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d5_CV_Tc_minus_dual_engine_parity",
+      "computed": "7.34924710297132050940546919198015664808847381471313531880979328020737115690652202846766609",
+      "expected": "7.34924710297132050940546919198015664808847381471313531880979328020737115690652202846766609",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d6_zeta_d_over_2_dual_engine_parity",
+      "computed": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587",
+      "expected": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d6_Tc_prefactor_dual_engine_parity",
+      "computed": "5.90932931133656808696239062409160296931956256870827186075529950031641496557261806210775443",
+      "expected": "5.90932931133656808696239062409160296931956256870827186075529950031641496557261806210775443",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d6_CV_Tc_minus_dual_engine_parity",
+      "computed": "10.8047121316762555845389049222285819466378806850496883850884126016715581393703238822380069",
+      "expected": "10.8047121316762555845389049222285819466378806850496883850884126016715581393703238822380069",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d5_CV_jump_dual_engine_parity",
+      "computed": "3.20945279246992415567464933924241531789057557006781840076162670852027814097013827699804882",
+      "expected": "3.20945279246992415567464933924241531789057557006781840076162670852027814097013827699804882",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "d6_CV_jump_dual_engine_parity",
+      "computed": "6.57686672461294648853433058176943175575210444571437023064192820955216867610637011440363033",
+      "expected": "6.57686672461294648853433058176943175575210444571437023064192820955216867610637011440363033",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "bogoliubov_crossover_x_sqrt2_v_phase_parity",
+      "computed": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753",
+      "expected": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "bogoliubov_crossover_x_sqrt2_v_group_parity",
+      "computed": "2.12132034355964257320253308631454711785450781306542210976501960698609871769316055827558130",
+      "expected": "2.12132034355964257320253308631454711785450781306542210976501960698609871769316055827558130",
+      "passed": true,
+      "tolerance": "1e-125"
+    },
+    {
+      "name": "qou_healing_length_sqrt6_dual_engine_parity",
+      "computed": "2.44948974278317809819728407470589139196594748065667012843269256725096037745731502653985943",
+      "expected": "2.44948974278317809819728407470589139196594748065667012843269256725096037745731502653985943",
+      "passed": true,
+      "tolerance": "1e-125"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "general-tower-superfluid-bec-vortex-filament",
+  "scriptFile": "standard_model/general_tower_superfluid_bec_vortex_filament_probe.py",
+  "scriptHash": "a6f75bf51db2",
+  "scriptCommitSha": "75583eeddee92b5aba88a6cb88969d5bd141d95a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 90,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_superfluid_bec_vortex_filament_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_superfluid_bec_vortex_filament_probe.py"
+  },
+  "description": "General-Tower Pillar T22: d-dimensional BEC critical dimension (T_c > 0 <-> d >= 3 via zeta(d/2)), condensate fraction & specific-heat jump threshold (d >= 5), Bogoliubov dispersion & Landau critical velocity v_L = c_s, and unique d = 3 knotted 1D vortex filament lock at 135-dps dual FLINT+mpmath precision.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "General-Tower Pillar T22 certifies dimension-dependent Bose-Einstein condensation, Bogoliubov superfluid dispersion, and codimension-2 vortex core topology across d = 1..6; no substrate q_0 value is read.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "parameters": {
+    "work_dps": 135,
+    "output_dps": 90,
+    "flint_prec_bits": 500,
+    "spatial_rungs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "bec_condensation_and_vortex_ladder": {
+    "rungs_d1_to_d6": [
+      {
+        "d_spatial": 1,
+        "ir_integrand_exponent_d_minus_3": -2,
+        "bulk_free_space_bec_exists": false,
+        "vortex_core_dimension_d_minus_2": null,
+        "vortex_topology": "phase_slip_instanton_no_static_vortex",
+        "bulk_bec_and_1d_knotted_filaments": false,
+        "specific_heat_exponent_below_Tc": "1/2",
+        "zeta_d_over_2_status": "IR_linear_divergence_T_c_zero",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d": "0",
+        "specific_heat_jump_at_Tc": "no_bulk_BEC"
+      },
+      {
+        "d_spatial": 2,
+        "ir_integrand_exponent_d_minus_3": -1,
+        "bulk_free_space_bec_exists": false,
+        "vortex_core_dimension_d_minus_2": 0,
+        "vortex_topology": "0D_point_vortices_BKT_pairs_no_1D_knots",
+        "bulk_bec_and_1d_knotted_filaments": false,
+        "specific_heat_exponent_below_Tc": "1",
+        "zeta_d_over_2_status": "IR_log_divergence_zeta_1_inf_Hohenberg_Mermin_Wagner_BKT_only",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d": "0",
+        "specific_heat_jump_at_Tc": "no_bulk_BEC"
+      },
+      {
+        "d_spatial": 3,
+        "ir_integrand_exponent_d_minus_3": 0,
+        "bulk_free_space_bec_exists": true,
+        "vortex_core_dimension_d_minus_2": 1,
+        "vortex_topology": "1D_knotted_linked_vortex_filaments_UNIQUE",
+        "bulk_bec_and_1d_knotted_filaments": true,
+        "specific_heat_exponent_below_Tc": "3/2",
+        "zeta_d_over_2_mp": "2.61237534868548834334856756792407163057080065240006340757332824881492776768827286099624387",
+        "zeta_d_over_2_arb": "2.61237534868548834334856756792407163057080065240006340757332824881492776768827286099624387",
+        "zeta_d_over_2_plus_1_mp": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176109",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_mp": "3.31250200939562076915060126503391257361624115406520870003649063976832208034515022690684125",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_arb": "3.31250200939562076915060126503391257361624115406520870003649063976832208034515022690684125",
+        "condensate_fraction_at_half_Tc_mp": "0.646446609406726237799577818947575480357582031155762981705830065502316880384473240287403116",
+        "condensate_fraction_at_half_Tc_arb": "0.646446609406726237799577818947575480357582031155762981705830065502316880384473240287403116",
+        "CV_at_Tc_minus_over_NkB_mp": "1.92567167548195449340478960354544919073434534204069104045697602511216688458208296619882929",
+        "CV_at_Tc_minus_over_NkB_arb": "1.92567167548195449340478960354544919073434534204069104045697602511216688458208296619882929",
+        "specific_heat_jump_DeltaCV_over_NkB_mp": "0",
+        "specific_heat_continuous_at_Tc": true,
+        "max_rung_rel_diff": "2.44744712542e-147"
+      },
+      {
+        "d_spatial": 4,
+        "ir_integrand_exponent_d_minus_3": 1,
+        "bulk_free_space_bec_exists": true,
+        "vortex_core_dimension_d_minus_2": 2,
+        "vortex_topology": "2D_vortex_sheets_membranes",
+        "bulk_bec_and_1d_knotted_filaments": false,
+        "specific_heat_exponent_below_Tc": "2",
+        "zeta_d_over_2_mp": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+        "zeta_d_over_2_arb": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+        "zeta_d_over_2_plus_1_mp": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_mp": "4.89897948556635619639456814941178278393189496131334025686538513450192075491463005307971887",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_arb": "4.89897948556635619639456814941178278393189496131334025686538513450192075491463005307971887",
+        "condensate_fraction_at_half_Tc_mp": "0.750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "condensate_fraction_at_half_Tc_arb": "0.750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "CV_at_Tc_minus_over_NkB_mp": "4.38457781640863099235622038784628783716806963047624682042795213970144578407091340960242022",
+        "CV_at_Tc_minus_over_NkB_arb": "4.38457781640863099235622038784628783716806963047624682042795213970144578407091340960242022",
+        "specific_heat_jump_DeltaCV_over_NkB_mp": "0",
+        "specific_heat_continuous_at_Tc": true,
+        "max_rung_rel_diff": "2.32276843988e-147"
+      },
+      {
+        "d_spatial": 5,
+        "ir_integrand_exponent_d_minus_3": 2,
+        "bulk_free_space_bec_exists": true,
+        "vortex_core_dimension_d_minus_2": 3,
+        "vortex_topology": "3D_vortex_volumes",
+        "bulk_bec_and_1d_knotted_filaments": false,
+        "specific_heat_exponent_below_Tc": "5/2",
+        "zeta_d_over_2_mp": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176109",
+        "zeta_d_over_2_arb": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176109",
+        "zeta_d_over_2_plus_1_mp": "1.12673386731705664642781249185498427222199695740360296384239603863667833758432104687240416",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_mp": "5.58657003627325858409348113192031867032864044507210100321752709104967575792692622072061820",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_arb": "5.58657003627325858409348113192031867032864044507210100321752709104967575792692622072061820",
+        "condensate_fraction_at_half_Tc_mp": "0.823223304703363118899788909473787740178791015577881490852915032751158440192236620143701558",
+        "condensate_fraction_at_half_Tc_arb": "0.823223304703363118899788909473787740178791015577881490852915032751158440192236620143701558",
+        "CV_at_Tc_minus_over_NkB_mp": "7.34924710297132050940546919198015664808847381471313531880979328020737115690652202846766609",
+        "CV_at_Tc_minus_over_NkB_arb": "7.34924710297132050940546919198015664808847381471313531880979328020737115690652202846766609",
+        "specific_heat_jump_DeltaCV_over_NkB_mp": "3.20945279246992415567464933924241531789057557006781840076162670852027814097013827699804882",
+        "specific_heat_jump_DeltaCV_over_NkB_arb": "3.20945279246992415567464933924241531789057557006781840076162670852027814097013827699804882",
+        "specific_heat_continuous_at_Tc": false,
+        "max_rung_rel_diff": "3.58385951374e-147"
+      },
+      {
+        "d_spatial": 6,
+        "ir_integrand_exponent_d_minus_3": 3,
+        "bulk_free_space_bec_exists": true,
+        "vortex_core_dimension_d_minus_2": 4,
+        "vortex_topology": "4D_vortex_4_branes",
+        "bulk_bec_and_1d_knotted_filaments": false,
+        "specific_heat_exponent_below_Tc": "3",
+        "zeta_d_over_2_mp": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587",
+        "zeta_d_over_2_arb": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587",
+        "zeta_d_over_2_plus_1_mp": "1.08232323371113819151600369654116790277475095191872690768297621544412061618696884655690964",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_mp": "5.90932931133656808696239062409160296931956256870827186075529950031641496557261806210775443",
+        "Tc_prefactor_2pi_over_zeta_pow_2_over_d_arb": "5.90932931133656808696239062409160296931956256870827186075529950031641496557261806210775443",
+        "condensate_fraction_at_half_Tc_mp": "0.875000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "condensate_fraction_at_half_Tc_arb": "0.875000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "CV_at_Tc_minus_over_NkB_mp": "10.8047121316762555845389049222285819466378806850496883850884126016715581393703238822380069",
+        "CV_at_Tc_minus_over_NkB_arb": "10.8047121316762555845389049222285819466378806850496883850884126016715581393703238822380069",
+        "specific_heat_jump_DeltaCV_over_NkB_mp": "6.57686672461294648853433058176943175575210444571437023064192820955216867610637011440363033",
+        "specific_heat_jump_DeltaCV_over_NkB_arb": "6.57686672461294648853433058176943175575210444571437023064192820955216867610637011440363033",
+        "specific_heat_continuous_at_Tc": false,
+        "max_rung_rel_diff": "4.35749604183e-147"
+      }
+    ],
+    "minimal_bulk_bec_dimension": 3,
+    "unique_bulk_bec_and_1d_knotted_vortex_dimension": 3,
+    "d4_zeta2_closed_form": {
+      "pi_sq_over_6_mp": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890",
+      "pi_sq_over_6_arb": "1.64493406684822643647241516664602518921894990120679843773555822937000747040320087383362890"
+    }
+  },
+  "bogoliubov_dispersion_and_landau_velocity": {
+    "bogoliubov_dispersion_table": [
+      {
+        "regime": "phonon_deep_x_1e_2",
+        "x_k_xi_GP_exact": "1/100",
+        "v_phase_over_cs_mp": "1.00002499968750781225586791960145301767709001808207667261643218906616961696840700612578303",
+        "v_phase_over_cs_arb": "1.00002499968750781225586791960145301767709001808207667261643218906616961696840700612578303",
+        "v_group_over_cs_mp": "1.00007499843755468530282836497516440475861979609408017627488008828066220082006284368421140",
+        "v_group_over_cs_arb": "1.00007499843755468530282836497516440475861979609408017627488008828066220082006284368421140",
+        "exceeds_landau_cs": true,
+        "max_rel_diff": "4.17792422119e-147"
+      },
+      {
+        "regime": "phonon_x_1e_1",
+        "x_k_xi_GP_exact": "1/10",
+        "v_phase_over_cs_mp": "1.00249688278817106753793692512258051601875061112750906337599578780660604756608832369756085",
+        "v_phase_over_cs_arb": "1.00249688278817106753793692512258051601875061112750906337599578780660604756608832369756085",
+        "v_group_over_cs_mp": "1.00748442946870923205305103917791673749148071367043199403955795590514637616094448451197657",
+        "v_group_over_cs_arb": "1.00748442946870923205305103917791673749148071367043199403955795590514637616094448451197657",
+        "exceeds_landau_cs": true,
+        "max_rel_diff": "1.65192808804e-147"
+      },
+      {
+        "regime": "healing_x_1",
+        "x_k_xi_GP_exact": "1",
+        "v_phase_over_cs_mp": "1.22474487139158904909864203735294569598297374032833506421634628362548018872865751326992972",
+        "v_phase_over_cs_arb": "1.22474487139158904909864203735294569598297374032833506421634628362548018872865751326992972",
+        "v_group_over_cs_mp": "1.63299316185545206546485604980392759464396498710444675228846171150064025163821001769323962",
+        "v_group_over_cs_arb": "1.63299316185545206546485604980392759464396498710444675228846171150064025163821001769323962",
+        "exceeds_landau_cs": true,
+        "max_rel_diff": "3.57736604926e-147"
+      },
+      {
+        "regime": "exact_crossover_x_sqrt2",
+        "x_k_xi_GP_exact": "sqrt(2)",
+        "v_phase_over_cs_mp": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753",
+        "v_phase_over_cs_arb": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753",
+        "v_group_over_cs_mp": "2.12132034355964257320253308631454711785450781306542210976501960698609871769316055827558130",
+        "v_group_over_cs_arb": "2.12132034355964257320253308631454711785450781306542210976501960698609871769316055827558130",
+        "exceeds_landau_cs": true,
+        "max_rel_diff": "2.05065503879e-147"
+      },
+      {
+        "regime": "free_particle_x_10",
+        "x_k_xi_GP_exact": "10",
+        "v_phase_over_cs_mp": "7.14142842854284999799939981136726527876617115990273383320843088276582040644002188625898821",
+        "v_phase_over_cs_arb": "7.14142842854284999799939981136726527876617115990273383320843088276582040644002188625898821",
+        "v_group_over_cs_mp": "14.1428288486828990156458702146685057481447703362779630814519905717519188441263178531795649",
+        "v_group_over_cs_arb": "14.1428288486828990156458702146685057481447703362779630814519905717519188441263178531795649",
+        "exceeds_landau_cs": true,
+        "max_rel_diff": "2.13210537146e-147"
+      }
+    ],
+    "landau_critical_velocity_over_cs": "1",
+    "qou_aether_healing_length_ref_21924": {
+      "xi_GP_over_a0_exact": "sqrt(6)",
+      "xi_GP_over_a0_mp": "2.44948974278317809819728407470589139196594748065667012843269256725096037745731502653985943",
+      "xi_GP_over_a0_arb": "2.44948974278317809819728407470589139196594748065667012843269256725096037745731502653985943",
+      "rel_diff": "5.05116853878e-148"
+    }
+  },
+  "tier2_quarantine": {
+    "hohenberg_1967_interacting_bose_proof": "EXPLICIT_TIER2_PREMISE",
+    "bkt_2d_quasi_long_range_order": "EXPLICIT_TIER2_PREMISE",
+    "qou_aether_healing_length_21924": "EXPLICIT_TIER2_PREMISE",
+    "fake_retirements": 0
+  },
+  "max_dual_engine_rel_diff": "4.35749604183e-147"
+}

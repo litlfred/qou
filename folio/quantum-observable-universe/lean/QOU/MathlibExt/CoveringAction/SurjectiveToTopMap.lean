@@ -22,15 +22,15 @@ variable {G : Type v} [Group G] {E K : SSet.{u}} {D : Type u} (ρ : G →* End E
 
 /-- The action on the realization. -/
 @[reducible] noncomputable def realizationAction : MulAction G (toTop.obj E) where
-  smul g x := toTop.map (ρ g) x
+  smul g x := toTop.map (ρ g).asHom x
   one_smul x := by
-    change toTop.map (ρ 1) x = x
+    change toTop.map (ρ 1).asHom x = x
     rw [map_one]
     exact ConcreteCategory.congr_hom (toTop.map_id E) x
   mul_smul g h x := by
-    change toTop.map (ρ (g * h)) x = toTop.map (ρ g) (toTop.map (ρ h) x)
+    change toTop.map (ρ (g * h)).asHom x = toTop.map (ρ g).asHom (toTop.map (ρ h).asHom x)
     rw [map_mul]
-    exact ConcreteCategory.congr_hom (toTop.map_comp (ρ h) (ρ g)) x
+    exact ConcreteCategory.congr_hom (toTop.map_comp (ρ h).asHom (ρ g).asHom) x
 
 variable {ρ} {p : E ⟶ K}
 
@@ -42,8 +42,8 @@ theorem surjective_toTop_map (h : ∀ n, Function.Surjective (p.app (op ⦋n⦌)
 
 theorem isQuotientMap_toTop_map (h : ∀ n, Function.Surjective (p.app (op ⦋n⦌))) :
     IsQuotientMap (toTop.map p) := by
-  refine isQuotientMap_iff.mpr ⟨surjective_toTop_map h, fun U =>
-    ⟨fun hU => hU.preimage (toTop.map p).hom.continuous, fun hU => ?_⟩⟩
+  refine ⟨isCoinducing_iff.mpr fun U =>
+    ⟨fun hU => ?_, fun hU => hU.preimage (toTop.map p).hom.continuous⟩, surjective_toTop_map h⟩
   rw [isOpen_iff] at hU ⊢
   intro n x
   obtain ⟨y, rfl⟩ := h n x
@@ -54,7 +54,7 @@ theorem isQuotientMap_toTop_map (h : ∀ n, Function.Surjective (p.app (op ⦋n�
 section
 
 variable (surj : ∀ n, Function.Surjective (p.app (op ⦋n⦌)))
-  (orb : ∀ n (x y : E _⦋n⦌), p.app _ x = p.app _ y ↔ ∃ g, (ρ g).app _ x = y)
+  (orb : ∀ n (x y : E _⦋n⦌), p.app _ x = p.app _ y ↔ ∃ g, (ρ g).asHom.app _ x = y)
 
 include surj orb
 
@@ -66,13 +66,13 @@ theorem nonDegenerate_of_orbits {n : ℕ} {y : E _⦋n⦌} (hy : y ∈ E.nonDege
   rw [mem_degenerate_iff] at h ⊢
   obtain ⟨m, hm, σ, hσ, z, hz⟩ := h
   obtain ⟨w, rfl⟩ := surj m z
-  rw [← FunctorToTypes.naturality] at hz
+  rw [← NatTrans.naturality_apply] at hz
   obtain ⟨g, hg⟩ := (orb n _ _).mp hz
-  exact ⟨m, hm, σ, hσ, (ρ g).app _ w, (FunctorToTypes.naturality _ _ (ρ g) σ.op w).symm.trans hg⟩
+  exact ⟨m, hm, σ, hσ, (ρ g).asHom.app _ w, (NatTrans.naturality_apply (ρ g).asHom σ.op w).symm.trans hg⟩
 
 /-- The fibres of the realization are the orbits. -/
 theorem toTop_map_eq_iff (a b : toTop.obj E) :
-    toTop.map p a = toTop.map p b ↔ ∃ g, toTop.map (ρ g) a = b := by
+    toTop.map p a = toTop.map p b ↔ ∃ g, toTop.map (ρ g).asHom a = b := by
   constructor
   · intro h
     obtain ⟨n, y, s, hy, hs, rfl⟩ := exists_normalForm a

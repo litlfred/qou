@@ -31,7 +31,7 @@ theorem absGauss_cseg_le {k : OpenPartialHomeomorph M R3} (hk : k.target = univ)
   refine le_trans ?_ (lintegral_lines_le p' p (q' - p') (q - p))
   unfold absGauss lineL
   refine (setLIntegral_le_lintegral _ _).trans (lintegral_mono fun s => ?_)
-  refine (indicator_le_self' (fun _ _ => zero_le _) _).trans ?_
+  refine (indicator_le_self' (fun _ _ => zero_le) _).trans ?_
   unfold gaussL lineL
   refine (setLIntegral_le_lintegral _ _).trans (lintegral_mono fun t => ?_)
   beta_reduce

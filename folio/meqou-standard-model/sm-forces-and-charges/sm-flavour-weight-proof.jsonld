@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-sm-flavour-weight",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-flavour-weight",
+  "kind": "proof",
+  "title": "Proof of the flavour weight of the sixteen states",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-sm-flavour-weight",
+    "papers/meqou-foundations/blocks/prop-characters-and-weights"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FlavourWeightFromStrands.flavour_weight_from_strands",
+  "leanVerified": true,
+  "text": "sm-flavour-weight-proof.md",
+  "provenance": "authored"
+}

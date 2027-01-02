@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "costantino-le2019",
+  "type": "article",
+  "title": "Stated skein algebras of surfaces",
+  "author": [
+    {
+      "family": "Costantino",
+      "given": "Francesco"
+    },
+    {
+      "family": "Lê",
+      "given": "Thang T. Q."
+    }
+  ],
+  "publisher": "arXiv",
+  "number": "arXiv:1907.11400",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1907.11400",
+  "note": "arXiv:1907.11400; to appear in the Journal of the European Mathematical Society according to the arXiv record. Metadata and Theorem 3.5 checked against arXiv, 2027-01-02."
+}

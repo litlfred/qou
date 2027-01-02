@@ -121,7 +121,7 @@ theorem pieces {r A a : ℝ} {L U D : ℂ → ℂ} (S : Sectors r A a L U D) (i 
   · obtain ⟨C, hC⟩ := S.jumpNegI
     have e : ∀ t : ℝ, -((t : ℂ) * I) = t * -I := fun t => by ring
     have := ray (fun t => (D (t * -I) - L (t * -I)) * -I) (-I) A C (by simp) (by simp) ?_ fun t ht => ?_
-    · simpa only [← e] using this
+    · simp only [← e] at this; exact this
     · refine ((co D (-I) fun t ht => S.diffD _ (mul_ne_zero (q0 t ht) (neg_ne_zero.2 I_ne_zero)) ?_
         (by simp) (by simpa using ht.1.le)).sub
         (co L (-I) fun t ht => S.diffL _ (mul_ne_zero (q0 t ht) (neg_ne_zero.2 I_ne_zero)) ?_
@@ -130,7 +130,7 @@ theorem pieces {r A a : ℝ} {L U D : ℂ → ℂ} (S : Sectors r A a L U D) (i 
     · rw [norm_mul, norm_neg, norm_I, mul_one, ← e]; exact hC t ht
   · obtain ⟨C, hC⟩ := S.jumpPos
     have := ray (fun t => U (t * 1) - D (t * 1)) 1 a C (by simp) (by simp) ?_ fun t ht => ?_
-    · simpa only [mul_one] using this
+    · simp only [mul_one] at this; exact this
     · exact (co U 1 fun t ht => S.diffU _ (by simpa using ht.1.ne') (by simpa using qn t ht)
         (by simpa using ht.1.le) (by simp)).sub
         (co D 1 fun t ht => S.diffD _ (by simpa using ht.1.ne') (by simpa using qn t ht)

@@ -50,8 +50,9 @@ theorem IsNKHomothetyNear.in_chart [IsManifold 𝓘(ℝ, E6) ∞ N] [IsManifold 
     ((mdiff_chart y).mdifferentiableAt_symm h1).hasMFDerivAt
   have d2 := (k1.mdifferentiableAt (by simp)).hasMFDerivAt
   have d3 := ((mdiff_chart x).mdifferentiableAt h3).hasMFDerivAt
-  have d4 : fderiv ℝ (inChart y x f) u = _ :=
-    (hasMFDerivAt_iff_hasFDerivAt.mp (d3.comp u (d2.comp u d1))).fderiv
+  have key : ∀ A B C : E6 →L[ℝ] E6, HasFDerivAt (inChart y x f) (A.comp (B.comp C)) u →
+      fderiv ℝ (inChart y x f) u = A.comp (B.comp C) := fun _ _ _ h => h.fderiv
+  have d4 := key _ _ _ (hasMFDerivAt_iff_hasFDerivAt.mp (d3.comp u (d2.comp u d1)))
   have e (v : E6) : dChartSymm x (inChart y x f u) (fderiv ℝ (inChart y x f) u v) =
       mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) f ((chartAt E6 y).symm u) (dChartSymm y u v) := by
     rw [d4]

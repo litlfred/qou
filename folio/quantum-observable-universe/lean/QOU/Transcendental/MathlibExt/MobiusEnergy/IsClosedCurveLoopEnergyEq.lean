@@ -27,7 +27,7 @@ theorem IsClosedCurve.loopEnergy_eq {p : ℝ} {γ : ℝ → E} (h : IsClosedCurv
     loopEnergy p γ = ENNReal.ofReal (energy p γ) := by
   have hp := h.pos
   have hlip : LipschitzWith 1 γ := lipschitzWith_of_nnnorm_deriv_le
-    (fun t => (h.smooth.differentiable one_le_two).differentiableAt) fun t => by
+    (fun t => (h.smooth.differentiable two_ne_zero).differentiableAt) fun t => by
       rw [← NNReal.coe_le_coe, coe_nnnorm, h1]; simp
   have hA (s : ℝ) : arcLength γ s = s := by
     rw [arcLength]; simp only [h1]; simp

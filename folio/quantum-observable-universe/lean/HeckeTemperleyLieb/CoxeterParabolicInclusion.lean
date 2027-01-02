@@ -46,6 +46,9 @@ Nothing wired; `1/(8π)` stays phase-4. Base ring: generic
 import HeckeTemperleyLieb.CoxeterParabolicCoset
 import HeckeTemperleyLieb.HeckeMonodromyJordan
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List
@@ -118,12 +121,12 @@ theorem iotaPar_mulStep {l : B} (hl : l ∈ J) (h : R)
   · have hstep : w * σ l ∈ parabolic cs J :=
       mul_simple_mem_parabolic cs J hl hw
     simp only [mulStep, iotaPar, descentRight, descentParabolic,
-      dif_pos hw, dif_pos hstep]
+      hw, hstep, ↓reduceDIte]
   · have hstep : ¬ (w * σ l ∈ parabolic cs J) := by
       rw [mul_simple_mem_parabolic_iff cs J hl]
       exact hw
     simp only [mulStep, iotaPar, descentRight, descentParabolic,
-      dif_neg hw, dif_neg hstep, mul_zero, add_zero, ite_self]
+      hw, hstep, ↓reduceDIte, mul_zero, add_zero, ite_self]
 
 /-- **The NILPOTENT square at every rank** (over `ℂ`, at the monodromy
 point `q = i`): the inclusion intertwines the Jordan nilpotents,

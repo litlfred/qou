@@ -45,7 +45,7 @@ theorem isBorelLaplaceSum_superposition {m a : ℝ → ℂ} (hm : Continuous m) 
       (fun n => .of_forall fun x _ => hbn n x u)
       (.of_forall fun x _ => (Real.summable_pow_div_factorial _).mul_left M)
       intervalIntegrable_const (.of_forall fun x _ => ?_)
-    have := (NormedSpace.expSeries_div_hasSum_exp ℂ (a x * u)).mul_left (m x)
+    have := (NormedSpace.expSeries_div_hasSum_exp (a x * u)).mul_left (m x)
     rw [← exp_eq_exp_ℂ] at this
     exact this.congr_fun fun n => by rw [mul_pow]; ring
   have hBd : Differentiable ℂ B := fun u => by

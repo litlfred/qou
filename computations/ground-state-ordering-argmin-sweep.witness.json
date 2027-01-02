@@ -6374,7 +6374,7 @@
       ]
     }
   ],
-  "wall_seconds": "19.1",
+  "wall_seconds": "26.7",
   "lean_bridge": {
     "lean_module": "QOU.MassTheory.GroundStateOrderingRefutation",
     "t_eq_sqrt_q0": "1.053555211059857464170469",
@@ -6394,10 +6394,10 @@
   "q0Value": "1.109978582751380807591669",
   "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): q0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key.",
   "scriptFile": "ground_state_ordering_argmin_sweep.py",
-  "scriptHash": "f920c4257a32",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "scriptHash": "a3f52435e4bd",
+  "scriptCommitSha": "8f1f7267383d192b488053602cad837062967f95",
+  "commitSha": "8f1f7267383d192b488053602cad837062967f95",
   "engine": "python",
-  "computedAt": "2026-12-22T22:11:51.012962+00:00",
+  "computedAt": "2027-01-02T15:25:58.636012+00:00",
   "durationMs": 0
 }

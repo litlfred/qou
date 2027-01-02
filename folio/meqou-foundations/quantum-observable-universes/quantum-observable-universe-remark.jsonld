@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-quantum-observable-universe-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-observable-universe-remark",
+  "kind": "remark",
+  "title": "Braiding, rigidity and the strength of the volume constraint",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "tags": [
+    "quantum",
+    "observable",
+    "category-theory"
+  ],
+  "text": "quantum-observable-universe-remark.md",
+  "provenance": "authored"
+}

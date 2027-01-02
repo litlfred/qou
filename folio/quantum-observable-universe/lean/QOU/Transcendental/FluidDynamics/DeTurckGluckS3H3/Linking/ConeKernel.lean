@@ -12,5 +12,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.ConeKernel.Inte
   `1 / |ρ A - (1-ρ) B|²` is `(π - α) / sin α` (`integral_quad`).
 * `integral_flat` is the integral that gives Gauss's kernel `1/r³`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/

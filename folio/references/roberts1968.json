@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "roberts1968",
+  "type": "article-journal",
+  "title": "Upper- and Lower-Bound Energy Calculations for Atoms and Molecules in the Thomas-Fermi Theory",
+  "author": [
+    {
+      "family": "Roberts",
+      "given": "Robert E."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "170",
+  "issue": "1",
+  "page": "8-11",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.170.8",
+  "note": "Cited for a variational trial-density constant of the Thomas–Fermi functional. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/. The attribution of the constant 1225/(144(12π)^{2/3}) to this paper is as stated in bean qou-au7c item 4; the paper itself was not read in this session."
+}

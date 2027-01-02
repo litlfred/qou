@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/jackson-q-calculus-geometric-grid",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/jackson-q-calculus-geometric-grid"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "26951d3fb314",
+          "ts": "b5db396a9475",
+          "lean": "e7bbcbdf2908",
+          "lean_statement": "7672212aab80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "2f82152b0d47",
+          "ts": "dd4ed1273528",
+          "lean": "9aa0be3bcf3f",
+          "lean_statement": "094c1fa5aac7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "2f82152b0d47",
+          "ts": "86c113427c85",
+          "lean": "5af1db96d744",
+          "lean_statement": "1475096238d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "64dad98d4078feabd29c331355bdb1b22eb76160",
+        "evidence": "The Lean theorem named by lean.ref (bean qou-pgbd) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
+      }
+    ]
+  }
+}

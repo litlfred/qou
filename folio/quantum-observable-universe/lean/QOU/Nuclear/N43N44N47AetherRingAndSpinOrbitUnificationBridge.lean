@@ -229,14 +229,14 @@ theorem cauchyProd_at_min_deg {R : Type*} [CommRing R] (p q : ℕ → R) (lp lq 
   unfold cauchyProd
   have hsingle := sumRange_eq_single (fun i => p i * q (lp + lq - i)) lp (lp + lq + 1) (by omega)
     (fun i _ hne => by
-      dsimp only
+      try dsimp only
       rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
       · rw [hp i hlt, zero_mul]
       · have hj : lp + lq - i < lq := by omega
         rw [hq (lp + lq - i) hj, mul_zero])
   have hsub : lp + lq - lp = lq := by omega
   rw [hsingle]
-  dsimp only
+  try dsimp only
   rw [hsub]
 
 /-- At the maximum degree `up + uq`, the Cauchy product equals `p up * q uq`. -/
@@ -246,14 +246,14 @@ theorem cauchyProd_at_max_deg {R : Type*} [CommRing R] (p q : ℕ → R) (up uq 
   unfold cauchyProd
   have hsingle := sumRange_eq_single (fun i => p i * q (up + uq - i)) up (up + uq + 1) (by omega)
     (fun i _ hne => by
-      dsimp only
+      try dsimp only
       rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
       · have hj : uq < up + uq - i := by omega
         rw [hq (up + uq - i) hj, mul_zero]
       · rw [hp i hgt, zero_mul])
   have hsub : up + uq - up = uq := by omega
   rw [hsingle]
-  dsimp only
+  try dsimp only
   rw [hsub]
 
 /-- **Constructive Laurent-Unit Monomiality Theorem (Discharging `N44`'s Monomial Premise):**

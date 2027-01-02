@@ -86,7 +86,7 @@ theorem geodesic_limit {A B : R3} {Q : M × M → ℝ} (hQ : Integrable Q (ν.pr
   have hsum := tN.add b1
   simp only [add_zero] at hsum
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [mN, mN', large_pos, f1, f2, hex, hN'] with T m1 m2 ⟨p1, p2⟩ h1 h2 h3 h4
   have h5 := cmp T.1 T.2 p1 p2 h1 h2 (N T) (N' T) m1 m2 (h3.mono fun p ⟨n, hn⟩ =>
     ⟨n, hn, hN T p p2 n hn⟩) h4
@@ -97,7 +97,7 @@ theorem geodesic_limit {A B : R3} {Q : M × M → ℝ} (hQ : Integrable Q (ν.pr
   refine (n1_add_le (((continuous_id.div_const _).comp_aestronglyMeasurable m1).sub hQ.1)).trans
       (add_le_add le_rfl ?_)
   rw [n1_const_mul, Real.enorm_eq_ofReal (by positivity)]
-  refine (mul_le_mul_left' h5 _).trans (le_of_eq ?_)
+  refine (mul_le_mul_right h5 _).trans (le_of_eq ?_)
   rw [div_eq_inv_mul, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul ENNReal.toReal_nonneg,
     ENNReal.ofReal_toReal hK]
 

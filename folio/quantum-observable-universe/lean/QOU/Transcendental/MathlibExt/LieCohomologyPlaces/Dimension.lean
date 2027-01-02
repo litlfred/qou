@@ -20,6 +20,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 variable {ι₁ ι₂ : Type} (V : ι₁ → Type u) (W : ι₂ → Type u)

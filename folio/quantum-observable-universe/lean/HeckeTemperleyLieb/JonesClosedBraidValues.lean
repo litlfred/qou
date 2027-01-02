@@ -118,16 +118,17 @@ theorem sqrtT_zpow (k : ℤ) : ((sqrtT ^ k : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) =
   | pred k ih => rw [zpow_sub_one, Units.val_mul, ih, sub_eq_add_neg, T_add]; rfl
 
 theorem laurent_eval_neg_apply (p : ℤ[T;T⁻¹]) (n : ℤ) :
-    eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT) p n = (n.negOnePow : ℤ) * p n := by
+    (eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT) p).coeff n = (n.negOnePow : ℤ) * p.coeff n := by
   induction p using LaurentPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; erw [Finsupp.add_apply, Finsupp.add_apply, hp, hq]; ring
+  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      Finsupp.add_apply, hp, hq]; ring
   | C_mul_T k a =>
     have hT : (((-sqrtT) ^ k : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = LaurentPolynomial.C (k.negOnePow : ℤ) * T k := by
       have h1 : (-1 : ℤ[T;T⁻¹]ˣ) = Units.map (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]).toMonoidHom (-1) := by
         ext; simp
       rw [neg_eq_neg_one_mul, mul_zpow, Units.val_mul, sqrtT_zpow, h1, ← map_zpow]; rfl
     rw [map_mul, eval₂_C, eval₂_T, hT, ← mul_assoc, ← map_mul, ← single_eq_C_mul_T, ← single_eq_C_mul_T]
-    erw [Finsupp.single_apply, Finsupp.single_apply]
+    rw [AddMonoidAlgebra.coeff_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
     split_ifs with e
     · rw [e]; ring
     · simp
@@ -135,17 +136,17 @@ theorem laurent_eval_neg_apply (p : ℤ[T;T⁻¹]) (n : ℤ) :
 /-- **Jones 1985, Theorem 2, on closed braids.** Over `ℤ[√t, 1/√t]`, only the powers `√t ^ n` with `n ≡ p − 1` modulo
 `2` occur in the Jones polynomial, `p` the number of components. -/
 theorem jones_coeff_eq_zero {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT V) (c : BraidClosure) {n : ℤ}
-    (hn : ¬ Even (n - (components c - 1))) : V c n = 0 := by
+    (hn : ¬ Even (n - (components c - 1))) : (V c).coeff n = 0 := by
   have hs : Units.map (eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT)).toMonoidHom sqrtT = -sqrtT := by
     ext1
     change eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT) (T 1) = _
     rw [eval₂_T, zpow_one]
   have h1 := h.map (eval₂ (LaurentPolynomial.C : ℤ →+* ℤ[T;T⁻¹]) (-sqrtT))
   rw [hs] at h1
-  have h2 := congrArg (fun p : ℤ[T;T⁻¹] => p n) (congrFun (h1.unique h.neg) c)
+  have h2 := congrArg (fun p : ℤ[T;T⁻¹] => p.coeff n) (congrFun (h1.unique h.neg) c)
   simp only [laurent_eval_neg_apply, closureSign_eq] at h2
   rw [← zsmul_eq_mul] at h2
-  erw [Finsupp.smul_apply] at h2
+  rw [AddMonoidAlgebra.coeff_smul_apply] at h2
   have hp := components_pos c
   rcases Int.even_or_odd n with e | e <;> rcases Nat.even_or_odd (components c - 1) with e' | e'
   · exact absurd (by rw [← Nat.cast_pred hp]; exact e.sub ((Int.even_coe_nat _).2 e')) hn
@@ -162,11 +163,11 @@ theorem ofT_C_mul_T (a n : ℤ) : ofT (LaurentPolynomial.C a * T n) = LaurentPol
   rw [ofT, map_mul, eval₂_C, eval₂_T, ← zpow_natCast, ← zpow_mul, sqrtT_zpow]; rfl
 
 /-- A Laurent polynomial in `√t` with even powers only is a Laurent polynomial in `t`. -/
-theorem exists_ofT_eq {p : ℤ[T;T⁻¹]} (hp : ∀ n, ¬ Even n → p n = 0) : ∃ w, ofT w = p := by
-  refine ⟨∑ n ∈ p.support, LaurentPolynomial.C (p n) * T (n / 2), ?_⟩
+theorem exists_ofT_eq {p : ℤ[T;T⁻¹]} (hp : ∀ n, ¬ Even n → p.coeff n = 0) : ∃ w, ofT w = p := by
+  refine ⟨∑ n ∈ p.coeff.support, LaurentPolynomial.C (p.coeff n) * T (n / 2), ?_⟩
   rw [map_sum]
-  have e : p = ∑ n ∈ p.support, LaurentPolynomial.C (p n) * T n := by
-    simp only [← single_eq_C_mul_T]; exact (Finsupp.sum_single p).symm
+  have e : p = ∑ n ∈ p.coeff.support, LaurentPolynomial.C (p.coeff n) * T n := by
+    simp only [← single_eq_C_mul_T]; exact (AddMonoidAlgebra.sum_coeff_single p).symm
   conv_rhs => rw [e]
   refine Finset.sum_congr rfl fun n hn => ?_
   have h2 : Even n := by
@@ -182,8 +183,8 @@ theorem jones_eq_ofT {V : BraidClosure → ℤ[T;T⁻¹]} (h : IsJones sqrtT V) 
       have := h'.add ((Int.odd_coe_nat _).2 hc |>.sub_odd odd_one)
       rwa [sub_add_cancel] at this)
     exact ⟨w, hw.symm⟩
-  · have e : ∀ n, (T (-1) * V c : ℤ[T;T⁻¹]) n = V c (n + 1) := fun n => by
-      have := AddMonoidAlgebra.single_mul_apply (V c) (1 : ℤ) (-1 : ℤ) n
+  · have e : ∀ n, (T (-1) * V c : ℤ[T;T⁻¹]).coeff n = (V c).coeff (n + 1) := fun n => by
+      have := AddMonoidAlgebra.coeff_single_mul_apply (V c) (1 : ℤ) (-1 : ℤ) n
       rw [one_mul, neg_neg, add_comm] at this
       exact this
     obtain ⟨w, hw⟩ := exists_ofT_eq (p := T (-1) * V c) fun n hn => by

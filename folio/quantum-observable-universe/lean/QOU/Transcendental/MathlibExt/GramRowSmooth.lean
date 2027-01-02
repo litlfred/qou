@@ -29,7 +29,7 @@ theorem contDiffAt_gramRow_extend [CompleteSpace A] {N i : ℕ} (hi : i < N) (j 
   refine contDiffAt_gramRow (fun k l => ?_) i j fun k hk => ?_
   · by_cases h : k < N ∧ l < N
     · simp only [extend, dif_pos h]
-      exact (contDiff_apply_apply ℝ A _ _).contDiffAt
+      exact (contDiff_apply_apply (𝕜 := ℝ) (E := A) _ _).contDiffAt
     · simp only [extend, dif_neg h]
       exact contDiffAt_const
   · rw [gramRow_extend_one (hk.trans hi) (hk.trans hi), if_pos rfl]

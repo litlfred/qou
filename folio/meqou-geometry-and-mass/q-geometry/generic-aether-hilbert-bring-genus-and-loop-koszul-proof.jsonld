@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-generic-aether-hilbert-bring-genus-and-loop-koszul",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-aether-hilbert-bring-genus-and-loop-koszul",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul"
+  ],
+  "text": "generic-aether-hilbert-bring-genus-and-loop-koszul-proof.md",
+  "provenance": "authored"
+}

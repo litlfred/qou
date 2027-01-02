@@ -7,6 +7,10 @@ import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import Mathlib.GroupTheory.PresentedGroup
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # `QOU.BringsSurface.HurwitzBoundAndTriangleGroups` — Triangle-Signature Classification, Von Dyck Groups `Δ⁺(p, q, r)`, Hurwitz's `84(g - 1)` Theorem, & Genus-4 Bring `120` Optimality
 
@@ -659,8 +663,8 @@ theorem vonDyck237ToPerm8_orders_and_42_dvd :
       (⟨kleinPermA * kleinPermB, hab_mem⟩ : vonDyck237ToPerm8.range)
     rwa [Subgroup.orderOf_mk, ho7] at hd
   have hd6 : 6 ∣ Nat.card vonDyck237ToPerm8.range := by
-    simpa using Nat.lcm_dvd hd2 hd3
-  simpa using Nat.lcm_dvd hd6 hd7
+    exact (by norm_num : Nat.lcm 2 3 = 6) ▸ Nat.lcm_dvd hd2 hd3
+  exact (by norm_num : Nat.lcm 6 7 = 42) ▸ Nat.lcm_dvd hd6 hd7
 
 end VonDyckTriangleGroups
 
@@ -806,7 +810,7 @@ theorem exists_branchedRH_of_orientable_surface
     simp only [ms, stabs, List.mem_filter, decide_eq_true_eq, List.mem_map] at hm
     rcases hm with ⟨⟨ω, _, rfl⟩, _⟩
     refine ⟨ω.out, bary_vertices_cyclic hσ hα hfree ω.out, ?_⟩
-    exact Nat.card_eq_fintype_card
+    rw [Nat.card_eq_fintype_card]
 
 /-- For `1 ≤ N`, `2 ≤ m`, and `m ∣ N`, `1 ≤ N / m` and `N ≤ 2 * (N - N / m)`. -/
 private lemma branch_term_bounds {N m : ℕ} (hN : 1 ≤ N) (hm : 2 ≤ m) (hdvd : m ∣ N) :

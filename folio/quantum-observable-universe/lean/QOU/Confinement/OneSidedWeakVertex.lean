@@ -194,125 +194,141 @@ theorem two_smul_oneSidedR_eq_mirrorR (hq : IsUnit q) (hq2 : IsUnit (q + ri q))
 
 end AbstractRing
 
-/-! ### Field forms (each specialises the ring statement above; `q ≠ 0` is `IsUnit q`) -/
+/-! ### Ring forms (aliases matching the historical field names; `q ≠ 0` is `IsUnit q`) -/
 
 section Abstract
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
-private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+local notation "ri" => Ring.inverse
 
-private theorem unit_or_zero (q : K) : IsUnit q ∨ q = 0 := by
-  rcases eq_or_ne q 0 with h | h
-  · exact Or.inr h
-  · exact Or.inl h.isUnit
+theorem Pm_mul_Pp (hq : IsUnit q) (hs : IsLetter q s) : Pm q s * Pp q s = 0 :=
+  Pm_mul_PpR hq hs
 
-theorem Pm_mul_Pp (hq : q ≠ 0) (hs : IsLetter q s) : Pm q s * Pp q s = 0 :=
-  Pm_mul_PpR hq.isUnit hs
-
-theorem Pm_idem (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem Pm_idem (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     Pm q s * Pm q s = Pm q s :=
-  Pm_idemR hq.isUnit (isUnit_add_inv hq2) hs
+  Pm_idemR hq hq2 hs
 
-theorem Pp_eigen_right (hq : q ≠ 0) (hs : IsLetter q s) : Pp q s * s = q • Pp q s :=
-  Pp_eigen_rightR hq.isUnit hs
+theorem Pp_eigen_right (hq : IsUnit q) (hs : IsLetter q s) : Pp q s * s = q • Pp q s :=
+  Pp_eigen_rightR hq hs
 
-theorem Pm_eigen_right (hq : q ≠ 0) (hs : IsLetter q s) : Pm q s * s = (-q⁻¹) • Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using Pm_eigen_rightR hq.isUnit hs
+theorem Pm_eigen_right (hq : IsUnit q) (hs : IsLetter q s) : Pm q s * s = (-ri q) • Pm q s :=
+  Pm_eigen_rightR hq hs
 
 /-- **Uniqueness.** An element is determined by its action on the two eigenlines. -/
-theorem eq_of_eigen_action (hq2 : q + q⁻¹ ≠ 0) {x : A} {a b : K}
+theorem eq_of_eigen_action (hq2 : IsUnit (q + ri q)) {x : A} {a b : K}
     (ha : x * Pp q s = a • Pp q s) (hb : x * Pm q s = b • Pm q s) :
     x = a • Pp q s + b • Pm q s :=
-  eq_of_eigen_actionR (isUnit_add_inv hq2) ha hb
+  eq_of_eigen_actionR hq2 ha hb
 
-theorem grading_sq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem grading_sq (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     grading q s * grading q s = 1 :=
-  grading_sqR hq.isUnit (isUnit_add_inv hq2) hs
+  grading_sqR hq hq2 hs
 
 /-- `[2]·J = s + s⁻¹`. -/
-theorem two_smul_grading (hq2 : q + q⁻¹ ≠ 0) :
-    (q + q⁻¹) • grading q s = s + flip q s := by
-  simpa only [Ring.inverse_eq_inv'] using two_smul_gradingR (s := s) (isUnit_add_inv hq2)
+theorem two_smul_grading (hq2 : IsUnit (q + ri q)) :
+    (q + ri q) • grading q s = s + flip q s :=
+  two_smul_gradingR hq2
 
 /-- The grading is bar-invariant: the orientation flip fixes it. -/
-theorem grading_flip : grading q⁻¹ (flip q s) = grading q s := by
-  simpa only [Ring.inverse_eq_inv'] using grading_flipR (s := s) (unit_or_zero q)
+theorem grading_flip (hq : IsUnit q ∨ q = 0) : grading (ri q) (flip q s) = grading q s :=
+  grading_flipR hq
 
-theorem grading_mul_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem grading_mul_Pp (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     grading q s * Pp q s = Pp q s :=
-  grading_mul_PpR hq.isUnit (isUnit_add_inv hq2) hs
+  grading_mul_PpR hq hq2 hs
 
-theorem grading_mul_Pm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem grading_mul_Pm (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     grading q s * Pm q s = -Pm q s :=
-  grading_mul_PmR hq.isUnit (isUnit_add_inv hq2) hs
+  grading_mul_PmR hq hq2 hs
 
-theorem flip_mul_Pp_right (hq : q ≠ 0) (hs : IsLetter q s) :
-    Pp q s * flip q s = q⁻¹ • Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using flip_mul_Pp_rightR hq.isUnit hs
+theorem flip_mul_Pp_right (hq : IsUnit q) (hs : IsLetter q s) :
+    Pp q s * flip q s = ri q • Pp q s :=
+  flip_mul_Pp_rightR hq hs
 
-theorem flip_mul_Pm_right (hq : q ≠ 0) (hs : IsLetter q s) :
+theorem flip_mul_Pm_right (hq : IsUnit q) (hs : IsLetter q s) :
     Pm q s * flip q s = (-q) • Pm q s :=
-  flip_mul_Pm_rightR hq.isUnit hs
+  flip_mul_Pm_rightR hq hs
 
 /-- **The L-only flip is `q⁻¹ J`.** -/
-theorem oneSidedL_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    oneSidedL q s = q⁻¹ • grading q s := by
-  simpa only [Ring.inverse_eq_inv'] using oneSidedL_eqR hq.isUnit (isUnit_add_inv hq2) hs
+theorem oneSidedL_eq (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    oneSidedL q s = ri q • grading q s :=
+  oneSidedL_eqR hq hq2 hs
 
 /-- **The R-only flip is `q J`.** -/
-theorem oneSidedR_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem oneSidedR_eq (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     oneSidedR q s = q • grading q s :=
-  oneSidedR_eqR hq.isUnit (isUnit_add_inv hq2) hs
+  oneSidedR_eqR hq hq2 hs
 
-theorem oneSidedL_mul_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    oneSidedL q s * Pp q s = q⁻¹ • Pp q s := by
-  simpa only [Ring.inverse_eq_inv'] using oneSidedL_mul_PpR hq.isUnit (isUnit_add_inv hq2) hs
+theorem oneSidedL_mul_Pp (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    oneSidedL q s * Pp q s = ri q • Pp q s :=
+  oneSidedL_mul_PpR hq hq2 hs
 
-theorem oneSidedL_mul_Pm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    oneSidedL q s * Pm q s = (-q⁻¹) • Pm q s := by
-  simpa only [Ring.inverse_eq_inv'] using oneSidedL_mul_PmR hq.isUnit (isUnit_add_inv hq2) hs
+theorem oneSidedL_mul_Pm (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    oneSidedL q s * Pm q s = (-ri q) • Pm q s :=
+  oneSidedL_mul_PmR hq hq2 hs
 
-theorem oneSidedR_mul_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem oneSidedR_mul_Pp (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     oneSidedR q s * Pp q s = q • Pp q s :=
-  oneSidedR_mul_PpR hq.isUnit (isUnit_add_inv hq2) hs
+  oneSidedR_mul_PpR hq hq2 hs
 
-theorem oneSidedR_mul_Pm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem oneSidedR_mul_Pm (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     oneSidedR q s * Pm q s = (-q) • Pm q s :=
-  oneSidedR_mul_PmR hq.isUnit (isUnit_add_inv hq2) hs
+  oneSidedR_mul_PmR hq hq2 hs
 
-/-- **The L-only flip is not a letter** at any parameter, unless `q² = 1`
-(via `no_one_sided_letter`). -/
-theorem oneSidedL_not_letter (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
+/-- **The L-only flip is not a letter** at any parameter, unless `q² = 1`. -/
+theorem oneSidedL_not_letter [NoZeroSMulDivisors K A] (h2 : IsUnit (2 : K))
+    (hq : IsUnit q) (hq2 : IsUnit (q + ri q))
     (hs : IsLetter q s) (hPp : Pp q s ≠ 0) (hPm : Pm q s ≠ 0) {p : K}
-    (hx : IsLetter p (oneSidedL q s)) : q ^ 2 = 1 :=
-  no_one_sided_letter h2 hq hPp hPm (oneSidedL_mul_Pp hq hq2 hs)
-    (oneSidedL_mul_Pm hq hq2 hs) hx
+    (hx : IsLetter p (oneSidedL q s)) : q ^ 2 = 1 := by
+  have hxp := oneSidedL_mul_Pp hq hq2 hs
+  have hxm := oneSidedL_mul_Pm hq hq2 hs
+  unfold IsLetter at hx
+  have ep : (ri q * ri q - (p - ri p) * ri q - 1) • Pp q s = 0 := by
+    have := congrArg (· * Pp q s) hx
+    simp only [mul_assoc, hxp, mul_smul_comm, smul_mul_assoc, add_mul, one_mul, smul_smul]
+      at this
+    rw [sub_smul, sub_smul, this]; module
+  have em : (ri q * ri q + (p - ri p) * ri q - 1) • Pm q s = 0 := by
+    have := congrArg (· * Pm q s) hx
+    simp only [mul_assoc, hxm, mul_smul_comm, smul_mul_assoc, add_mul, one_mul, smul_smul,
+      neg_mul, mul_neg, neg_neg] at this
+    rw [sub_smul, add_smul, this]; module
+  have cp : ri q * ri q - (p - ri p) * ri q - 1 = 0 :=
+    (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero ep).resolve_right hPp
+  have cm : ri q * ri q + (p - ri p) * ri q - 1 = 0 :=
+    (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero em).resolve_right hPm
+  have c2 : (2 : K) * ri 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have cq : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  linear_combination (-q ^ 2 * ri 2) * (cp + cm)
+    + (q ^ 2 * (ri q ^ 2 - 1)) * c2
+    + (q * ri q + 1) * cq
 
 /-- The two one-sided flips are mutually inverse. -/
-theorem oneSidedL_mul_oneSidedR (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+theorem oneSidedL_mul_oneSidedR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
     oneSidedL q s * oneSidedR q s = 1 :=
-  oneSidedL_mul_oneSidedRR hq.isUnit (isUnit_add_inv hq2) hs
+  oneSidedL_mul_oneSidedRR hq hq2 hs
 
 /-- **The bar involution exchanges the two one-sided flips**: the L-only flip of the
 flipped letter (at `q⁻¹`) is the R-only flip of the original. -/
-theorem oneSidedL_flip (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    oneSidedL q⁻¹ (flip q s) = oneSidedR q s := by
-  simpa only [Ring.inverse_eq_inv'] using oneSidedL_flipR hq.isUnit (isUnit_add_inv hq2) hs
+theorem oneSidedL_flip (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    oneSidedL (ri q) (flip q s) = oneSidedR q s :=
+  oneSidedL_flipR hq hq2 hs
 
 /-- **The mixed `ud` crossing letter of the nucleon word is `([2]/2)·J`.** -/
-theorem ud_letter_eq_grading (h2 : (2 : K) ≠ 0) (hq2 : q + q⁻¹ ≠ 0) :
-    s - ((q - q⁻¹) / 2) • (1 : A) = ((q + q⁻¹) / 2) • grading q s := by
-  rw [div_eq_mul_inv, div_eq_mul_inv, mul_comm (q + q⁻¹), ← smul_smul (2 : K)⁻¹,
-    two_smul_grading hq2, mul_comm, ← smul_smul]
+theorem ud_letter_eq_grading (h2 : IsUnit (2 : K)) (hq2 : IsUnit (q + ri q)) :
+    s - ((q - ri q) * ri 2) • (1 : A) = ((q + ri q) * ri 2) • grading q s := by
+  rw [mul_comm (q + ri q), ← smul_smul (ri (2 : K)), two_smul_grading hq2, mul_comm,
+    ← smul_smul (ri (2 : K))]
   unfold Helicity.flip
-  rw [Ring.inverse_eq_inv']
-  have : (s : A) = (2 : K)⁻¹ • ((2 : K) • s) := by rw [smul_smul, inv_mul_cancel₀ h2, one_smul]
-  conv_lhs => rw [this]
-  rw [← smul_sub, two_smul]
-  congr 1; abel
+  have hs : (s : A) = ri (2 : K) • ((2 : K) • s) := by
+    rw [smul_smul, Ring.inverse_mul_cancel _ h2, one_smul]
+  conv_lhs => rw [hs]
+  rw [← smul_sub]
+  congr 1
+  rw [show (2 : K) • s = s + s by rw [two_smul]]
+  abel
 
 /-! ### The one-sided flip IS the letter corrected by the corpus skein difference
 
@@ -322,16 +338,14 @@ normalised MIRROR difference. Which side is "one-sided" is exactly which crossin
 the weight `q`: the L/R bit reduces to that weighting convention. -/
 
 /-- `[2]·W_L = [2]·s − (q s − q⁻¹ s⁻¹)`. -/
-theorem two_smul_oneSidedL_eq_skein (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    (q + q⁻¹) • oneSidedL q s = (q + q⁻¹) • s - (q • s - q⁻¹ • Helicity.flip q s) := by
-  simpa only [Ring.inverse_eq_inv'] using
-    two_smul_oneSidedL_eq_skeinR hq.isUnit (isUnit_add_inv hq2) hs
+theorem two_smul_oneSidedL_eq_skein (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    (q + ri q) • oneSidedL q s = (q + ri q) • s - (q • s - ri q • Helicity.flip q s) :=
+  two_smul_oneSidedL_eq_skeinR hq hq2 hs
 
 /-- `[2]·W_R = [2]·s − (q⁻¹ s − q s⁻¹)`: the mirror weighting gives the other side. -/
-theorem two_smul_oneSidedR_eq_mirror (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    (q + q⁻¹) • oneSidedR q s = (q + q⁻¹) • s - (q⁻¹ • s - q • Helicity.flip q s) := by
-  simpa only [Ring.inverse_eq_inv'] using
-    two_smul_oneSidedR_eq_mirrorR hq.isUnit (isUnit_add_inv hq2) hs
+theorem two_smul_oneSidedR_eq_mirror (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    (q + ri q) • oneSidedR q s = (q + ri q) • s - (ri q • s - q • Helicity.flip q s) :=
+  two_smul_oneSidedR_eq_mirrorR hq hq2 hs
 
 end Abstract
 

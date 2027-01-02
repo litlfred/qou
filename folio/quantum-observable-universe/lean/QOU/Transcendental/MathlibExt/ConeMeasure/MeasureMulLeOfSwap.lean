@@ -31,7 +31,7 @@ theorem measure_mul_le_of_swap {X Y : Type*} [MeasurableSpace X] [MeasurableSpac
     _ = D * ∫⁻ g in W, (∫⁻ x in B, f (g, x) ∂ν) ∂μ := lintegral_const_mul' _ _ ENNReal.coe_ne_top
     _ = D * ∫⁻ x in B, (∫⁻ g in W, f (g, x) ∂μ) ∂ν := by
         rw [lintegral_lintegral_swap (f := fun g x => f (g, x)) hf.aemeasurable]
-    _ ≤ D * ∫⁻ _ in B, I ∂ν := mul_le_mul_left' (setLIntegral_mono' hB h₂) _
+    _ ≤ D * ∫⁻ _ in B, I ∂ν := mul_le_mul_right (setLIntegral_mono' hB h₂) _
     _ = _ := by rw [setLIntegral_const, mul_comm (ν B)]
 
 end MathlibExt.HermitianSquares

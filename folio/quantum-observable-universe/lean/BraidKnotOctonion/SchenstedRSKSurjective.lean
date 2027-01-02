@@ -77,7 +77,7 @@ insertion tableau is `P` by brick 27; its recording tableau is `Q` because its r
 `Q`'s position list (brick 29) and replaying that list rebuilds `Q` (brick 31). -/
 theorem insertWordRec_uninsertSteps_of_standard {P Q : List (List ℕ)}
     (hPs : RowsSorted P) (hPc : ColStrict P) (hPn : NoEmptyRows P)
-    (hQc : ColStrict Q) (hQstrict : ∀ row ∈ Q, row.Sorted (· < ·)) (hQnd : Q.flatten.Nodup)
+    (hQc : ColStrict Q) (hQstrict : ∀ row ∈ Q, row.Pairwise (· < ·)) (hQnd : Q.flatten.Nodup)
     (hQn : NoEmptyRows Q) {n : ℕ}
     (hrange : ∀ t, t < n → t ∈ Q.flatten) (hlt : ∀ a ∈ Q.flatten, a < n)
     (hshape : tableauShape P = addCellSteps [] (qPositions Q n)) :

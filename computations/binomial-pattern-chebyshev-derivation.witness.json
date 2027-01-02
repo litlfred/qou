@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T03:44:00.584146+00:00",
-  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "computedAt": "2026-12-30T23:20:47.275356+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "chebyshev_load_bearing_identity_verified_count",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 790,
+  "durationMs": 535,
   "computation": "binomial-pattern-chebyshev-derivation",
   "scriptFile": "binomial_pattern_chebyshev_derivation.py",
-  "scriptHash": "ba9769e5e01c",
-  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+  "scriptHash": "c352d747e41e",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,12 +32,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -117,5 +120,8 @@
     "binomial-pattern",
     "categorical-vs-empirical",
     "hecke-trace"
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "verifies symbolic Chebyshev binomial identity and evaluates numerical cross-check at canonical proton pin q_parameter.Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

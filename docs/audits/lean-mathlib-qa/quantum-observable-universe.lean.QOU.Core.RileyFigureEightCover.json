@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/RileyFigureEightCover.lean",
+  "verdicts": {
+    "neg_one_sq": {
+      "hash": "4080f2a5c8c3",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `neg_one_sq` (Mathlib/Algebra/Ring/Commute.lean:150); the statements differ: local `theorem neg_one_sq : (-1 : SQ) * (-1) = 1`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

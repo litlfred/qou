@@ -51,7 +51,7 @@ theorem winding_particles (Δ : InvariantOperator 𝕜 q wt sum_wt)
     intro W _ hW a ha
     letI : NormedAddCommGroup (OqSL 𝕜 q 2) :=
       @InnerProductSpace.Core.toNormedAddCommGroup 𝕜 _ _ _ _ B
-    letI : InnerProductSpace 𝕜 (OqSL 𝕜 q 2) := InnerProductSpace.ofCore B
+    letI : InnerProductSpace 𝕜 (OqSL 𝕜 q 2) := InnerProductSpace.ofCore B.toCore
     have hT' : Δ.toFun.IsSymmetric := hΔ
     have hS : (Δ.toFun.restrict hW).IsSymmetric := hT'.restrict_invariant hW
     let b := hS.eigenvectorBasis rfl

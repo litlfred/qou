@@ -143,6 +143,8 @@ theorem weierstrass_generic {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t
   have hs := cyclo_five hζ
   have hν := isNormVal_pord p
   have hk := pord_const' (k := k) (F := F) p
+  have hli := eig_independent hm
+  have heigind := Fintype.linearIndependent_iff.1 hli
   set x := algebraMap k[X] F X with hxdef
   have hb0 : b ≠ 0 := by
     rintro rfl
@@ -242,7 +244,8 @@ theorem weierstrass_generic {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t
   · rintro ⟨l, hl, hl4⟩
     obtain ⟨m', hm', hsum⟩ := exists_eig_of_form (F := F) hs h5 l
     refine ⟨m', fun h0 => hl (hm' ?_), by rw [← hsum]; exact hl4⟩
-    exact funext fun i => Fintype.linearIndependent_iff.1 (eig_independent hm) m'
-      (by simpa only [Algebra.smul_def] using h0) i
+    refine funext (heigind m' ?_)
+    simp only [Algebra.smul_def]
+    exact h0
 
 end RiemannRoch

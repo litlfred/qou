@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buttiker1986-series",
+  "type": "article-journal",
+  "title": "Role of quantum coherence in series resistors",
+  "author": [
+    {
+      "family": "Büttiker",
+      "given": "Markus"
+    }
+  ],
+  "container-title": "Physical Review B",
+  "volume": "33",
+  "issue": "5",
+  "page": "3020-3026",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevB.33.3020",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex).",
+  "publisher": "American Physical Society",
+  "URL": "https://doi.org/10.1103/PhysRevB.33.3020"
+}

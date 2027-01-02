@@ -32,8 +32,10 @@ theorem nerveEquiv_cross (k : Type u) [CommRing k] {G H : Type u} [Group G] [Gro
     (nerveEquiv G k p).symm_apply_apply x
   refine Eq.trans ?_ (congrArg (fun t => (HomologicalComplex.homologyMap (Φ k G H) n).hom (ChainTensor.cross h t))
     (congrArg₂ (· ⊗ₜ[k] ·) (e G p x) (e H q y))).symm
-  rw [Φ, HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp]
-  rfl
+  have hΦ := (HomologicalComplex.homologyMap_comp ((SSet.EZ.aw k).app (N G, N H))
+    ((SSet.chains k).map (inv (prodNerve G H)) ≫ (nerveIso k (G × H)).hom) n).trans
+      (congrArg (_ ≫ ·) (HomologicalComplex.homologyMap_comp _ _ n))
+  exact (ConcreteCategory.congr_hom hΦ _).symm
 
 end groupHomology
 

@@ -45,7 +45,7 @@
       "qou:QOU.BraidKnot.frobenius_codim_tau_invariant",
       "qou:QOU.BraidKnot.codim_block_contribution"
     ],
-    "narrative_md": "folio/quantum-observable-universe/braids-and-knots/frobenius-codim-universal.md",
+    "narrative_md": "folio/meqou-foundations/braids-and-knots/frobenius-codim-universal.md",
     "rationale": "C_dim_q = Σ_λ [1/(dim_q(λ)·τ(p_λ))]·p_λ is in Z(H_n(q)). Restricting to the λ-isotypic (multiplying by 1_λ = p_λ) and tracing telescopes the τ(p_λ) factors: tr_M(C_dim_q · p_λ) = [1/(dim_q·τ(p_λ))]·τ(p_λ) = 1/dim_q. The Lean lemma ``codim_block_contribution`` captures this exact identity.  ``frobenius_codim_tau_invariant`` shows the value does NOT depend on the choice of Frobenius pairing τ (Plancherel-A vs Wenzl-Schur both give 1/dim_q)."
   },
   "parameters": {

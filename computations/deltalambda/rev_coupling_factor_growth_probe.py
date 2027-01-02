@@ -46,6 +46,8 @@ Exact integer configurations; mpmath at 40 dps for the eps sums. No float64.
 
 from __future__ import annotations
 
+from fractions import Fraction
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -197,7 +199,7 @@ def main() -> int:
     print(f"  {'l':>4} {'W':>4} {'brute P_min':>13} {'local search':>14} {'match':>7}")
     mism, cal = [], []
     for ell in range(4, 9):
-        W = int(round(1.7 * ell))
+        W = int(round(Fraction(17, 10) * ell))
         bm, _ = brute_min(ell, W)
         ls, _ = descend(ell, W, restarts=8, seed=ell)
         ok = abs(ls - bm) < mp.mpf("1e-30")
@@ -226,7 +228,7 @@ def main() -> int:
     print(f"  {'l':>5} {'W':>5} {'Jensen':>12} {'E (upper bd)':>14} {'ratio <=':>9}")
     rows, ratios = [], []
     for ell in [8, 12, 16, 22, 30, 40, 50, 60]:
-        W = int(round(1.7 * ell))
+        W = int(round(Fraction(17, 10) * ell))
         e, _p = descend(ell, W, restarts=6, seed=ell)
         j = J_jensen(ell, W)
         r = e / j
@@ -310,8 +312,9 @@ def main() -> int:
         "checks_passed": n_ok,
         "checks_total": len(results),
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
     out = os.path.join(_COMPUTATIONS, "rev-coupling-factor-growth.witness.json")
-    atomic_write_json(out, json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), indent=2, ensure_ascii=True)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, ensure_ascii=True)
     print(f"witness -> {out}")
     return 0 if n_ok == len(results) else 1
 

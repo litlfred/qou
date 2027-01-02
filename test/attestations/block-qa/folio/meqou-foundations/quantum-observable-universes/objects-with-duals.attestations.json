@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/objects-with-duals",
+    "path": "folio/meqou-foundations/quantum-observable-universes/objects-with-duals"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2008b32353ff",
+          "ts": "c82b969cf1e9",
+          "lean": "8b2066243b31",
+          "lean_statement": "fbb4961fdcaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "author-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
+        "evidence": "Item 1 = first conjunct of QOU.Core.FunctorialModels.objects_with_duals (dual basis from the coevaluation, MathlibExt.DualizableFibre); item 2 = second conjunct (item 1 and the field rigid of QOUModel); item 3 = third conjunct (PBW basis, not_finite_oqSU2). The left dual is turned into a right dual by the braiding in both.",
+        "notes": "Author review by the session that wrote the change, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "3b0ba468b6c9",
+          "ts": "6f8b802e1f4c",
+          "lean": "8b2066243b31",
+          "lean_statement": "fbb4961fdcaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent reviews 2026-12-29 (three rounds, separate reviewing agents): earlier rounds FAILED it on the authorNote only; corrected. Last round PASS: objects_with_duals states the three items; the chosen frame and normalised integral in Lean are disclosed and not used."
+      }
+    ]
+  }
+}

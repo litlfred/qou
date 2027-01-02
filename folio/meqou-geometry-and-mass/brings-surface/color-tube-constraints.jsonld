@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-color-tube-constraints",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:color-tube-constraints",
+  "kind": "remark",
+  "title": "Constraint equations in color tube coordinates",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-aggregate-color-quantities",
+    "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-color-tube-coordinates",
+  "text": "color-tube-constraints.md",
+  "provenance": "authored"
+}

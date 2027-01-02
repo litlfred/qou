@@ -213,7 +213,7 @@ theorem card_points_sq_le {d m : ℕ} (hd : 2 ≤ d) (hcop : Nat.Coprime m d)
         (Finset.mem_filter.1 (Finset.mem_of_mem_erase hζ)).2).trans ?_
       rw [Finset.sum_const, Finset.card_erase_of_mem h1μ, hμ, smul_eq_mul]
     rw [← Finset.add_sum_erase _ _ h1μ] at hsum
-    have hcard := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ)
+    have hcard := Finset.card_filter_add_card_filter_not (s := Finset.univ)
       (fun x : F => g.eval x = 0)
     rw [Finset.card_univ] at hcard
     have hCge : d * (m + levelConst d m) ≤ stepanovConst d m := by unfold stepanovConst; omega

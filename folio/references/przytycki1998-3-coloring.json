@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "przytycki1998-3-coloring",
+  "type": "article-journal",
+  "title": "3-coloring and other elementary invariants of knots",
+  "author": [
+    {
+      "family": "Przytycki",
+      "given": "Józef H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "container-title": "Banach Center Publications",
+  "volume": "42",
+  "page": "275-295",
+  "number": "arXiv:math/0608172",
+  "URL": "https://arxiv.org/abs/math/0608172",
+  "note": "arXiv:math/0608172. Theorem 3.6: the core group of a link is the free product of the fundamental group of the cyclic branched double cover with the infinite cyclic group. Locator checked in the arXiv PDF on 2027-01-02."
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Observations/RingMassLinkingThreeStrand.lean",
+  "verdicts": {
+    "swap_mul_self": {
+      "hash": "1f2c1f961c03",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `swap_mul_self` (Mathlib/Algebra/Group/End.lean:516); the statements differ: local `theorem swap_mul_self (t : S3) (u v : Fin 3) (h : IsSwap t u v) : t * t = e`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

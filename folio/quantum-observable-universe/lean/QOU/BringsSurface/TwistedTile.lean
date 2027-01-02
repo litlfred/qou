@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Group.Hom.End
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring

@@ -118,7 +118,7 @@ theorem free_of_double {q h : R} (hh : ∀ x, h * x = 0 → x = 0)
   have invol : ∀ (i : Fin n) a, move (nb i) (move (nb i) a) = a := by
     intro i a
     rw [move_move, nb, ← Equiv.Perm.mul_def, Equiv.swap_mul_self]
-    ext x; simp [move]
+    ext x; simp [move, Equiv.Perm.one_def, Equiv.refl_symm, Equiv.refl_apply]
   have gen : ∀ (i : Fin n) a, D (move (nb i) a) = D a := by
     intro i a
     by_cases h1 : i.castSucc ∈ a <;> by_cases h2 : i.succ ∈ a
@@ -133,7 +133,7 @@ theorem free_of_double {q h : R} (hh : ∀ x, h * x = 0 → x = 0)
     rw [Equiv.Perm.mclosure_swap_castSucc_succ]; trivial
   induction hσ using Submonoid.closure_induction with
   | mem x hx => obtain ⟨i, rfl⟩ := hx; exact gen i
-  | one => intro c; congr 1; ext x; simp [move]
+  | one => intro c; congr 1; ext x; simp [move, Equiv.Perm.one_def, Equiv.refl_symm, Equiv.refl_apply]
   | mul x y _ _ hx hy =>
     intro c
     rw [Equiv.Perm.mul_def, ← move_move, hx, hy]

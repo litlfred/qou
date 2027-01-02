@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-23T08:14:27.780832+00:00",
-  "commitSha": "6a3edc637b3328eb9d826f381b49547ccd41372a",
+  "computedAt": "2027-01-01T22:54:06.564385+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "durationMs": 0,
   "computation": "convergence-safe-vhat-tower",
   "scriptFile": "convergence_safe_vhat_tower.py",
-  "scriptHash": "daca75be76c0",
-  "scriptCommitSha": "6085f21fdcfc7839831eefcfafb6eb7c14e9591e",
+  "scriptHash": "79b00ee11e45",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -37,7 +37,7 @@
   "z_markov": "0.612688037146465251595829863945899248026308391545064759724287",
   "h": "0.209060298795639315430846213129674943859757495263024555381696",
   "radius_li2q": "1.10997858275138080759166909561076887987449912187357873607281",
-  "generated": "2026-12-23T08:14:26.582612+00:00",
+  "generated": "2027-01-01T22:54:05.952701+00:00",
   "vhat_std_derived": {
     "proton": {
       "g0": "1.28242047007382048125115237083781333579645016139859692579595",

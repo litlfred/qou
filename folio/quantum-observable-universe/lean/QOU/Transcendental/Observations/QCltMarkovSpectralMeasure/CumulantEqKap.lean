@@ -45,7 +45,7 @@ theorem cumulant_eq_kap (μ : Measure ℝ) [IsProbabilityMeasure μ]
   · simp [cumulant, cgf_zero]
   · simp
   · intro r
-    dsimp only
+    (try dsimp only)
     rw [← hmom, iteratedDeriv_succ', hdM, iteratedDeriv_eq_iterate,
       iterate_deriv_mul hdK hM r]
     refine sum_congr rfl fun ⟨i, j⟩ _ => ?_

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alexander1928",
+  "type": "article-journal",
+  "title": "Topological invariants of knots and links",
+  "author": [
+    {
+      "family": "Alexander",
+      "given": "J. W."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "30",
+  "issue": "2",
+  "page": "275-306",
+  "issued": {
+    "date-parts": [
+      [
+        1928
+      ]
+    ]
+  },
+  "DOI": "10.1090/s0002-9947-1928-1501429-1",
+  "note": "Checked against Crossref (doi:10.1090/s0002-9947-1928-1501429-1) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

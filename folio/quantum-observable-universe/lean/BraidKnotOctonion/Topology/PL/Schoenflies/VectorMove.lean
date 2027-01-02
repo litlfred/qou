@@ -157,7 +157,7 @@ theorem exists_vector_move (h : ∀ i j, MeetsProperly p (s i) (s j)) (d : V →
   · change realize p w + (fun a => t * lattice (b a) (realize p w)) = _
     ext a
     rw [Pi.add_apply, hb a k w hw]
-    simp only [realize, sum_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, mul_add, sum_add_distrib, mul_sum]
+    simp only [realize, Finset.sum_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, mul_add, sum_add_distrib, mul_sum]
     congr 1
     exact sum_congr rfl fun v _ => by ring
 

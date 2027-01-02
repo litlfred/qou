@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T12:43:30.032038+00:00",
-  "commitSha": "beace099b364c4b14392c1f3e3ffe0a0e07110b0",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:38:17.258228+00:00",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "assertions": [
     {
       "name": "em_correction_reproduces_bare12_residual_within_one_percent",
@@ -36,8 +36,8 @@
   "durationMs": 4,
   "computation": "ocneanu-12-em-correction-candidate",
   "scriptFile": "ocneanu_12_em_correction_candidate.py",
-  "scriptHash": "7ce16390e99b",
-  "scriptCommitSha": "6ef4d277d06c1575f41e990798b2a4309906c641",
+  "scriptHash": "12a8c5a3da7a",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,15 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

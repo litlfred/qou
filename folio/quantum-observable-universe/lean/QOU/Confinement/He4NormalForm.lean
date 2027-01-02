@@ -94,7 +94,7 @@ theorem le_ev {M : ℤ} (hM : 0 < M) {s : R} (h0 : 0 ≤ s) (h1 : M * s ≤ 1) (
       rcases le_total 0 (lower M P) with hb | hb
       · have h3 : min 0 (lower M P / M) = 0 := min_eq_left (Int.ediv_nonneg hb hM.le)
         rw [h3, Int.cast_zero]
-        exact mul_nonneg h0 ((Int.cast_nonneg.2 hb).trans ih)
+        exact mul_nonneg h0 ((Int.cast_nonneg hb).trans ih)
       · have h3 : lower M P / M ≤ 0 := Int.ediv_nonpos_of_nonpos_of_neg hb hM
         rw [min_eq_right h3]
         have h4 : M * (lower M P / M) ≤ lower M P := Int.mul_ediv_self_le hM.ne'
@@ -103,7 +103,7 @@ theorem le_ev {M : ℤ} (hM : 0 < M) {s : R} (h0 : 0 ≤ s) (h1 : M * s ≤ 1) (
         nlinarith [mul_le_mul_of_nonneg_left (h5.trans ih) h0,
           mul_nonneg (sub_nonneg.2 h1) (neg_nonneg.2 h6)]
     simp only [lower, ev, Int.cast_add]
-    exact add_le_add_left h2 _
+    exact add_le_add le_rfl h2
 
 /-- An upper bound for a polynomial on `[1/M, ∞)`, valid when all its values are at most zero. -/
 def upper (M : ℤ) : List ℤ → ℤ
@@ -130,7 +130,7 @@ theorem ev_le {M : ℤ} (hM : 0 < M) {s : R} (h0 : 0 ≤ s) (h1 : 1 ≤ M * s) (
       nlinarith [mul_le_mul_of_nonneg_left (ih hP.2) h0, mul_le_mul_of_nonneg_left h5 h0,
         mul_nonneg (sub_nonneg.2 h1) h6]
     simp only [upper, ev, Int.cast_add]
-    exact add_le_add_left h7 _
+    exact add_le_add le_rfl h7
 
 end Lists
 
@@ -212,7 +212,7 @@ theorem prod_eq_comb (ha : a * a = (2 * t) • a + 1) (hb : b * b = (2 * t) • 
       rw [List.map_cons, List.prod_cons, ← mul_assoc, comb_mul_factor ha hb hab, ih]
       rfl
   have h0 := h ⟨[1], [], [], [], [], []⟩
-  simpa [comb, ev] using h0
+  simpa [comb, ev, normalForm] using h0
 
 end Hecke
 
@@ -250,8 +250,8 @@ theorem ev_nonneg {M : ℤ} (hM : 0 < M) (h0 : 0 ≤ t) (h1 : M * t ^ 2 ≤ 1) {
     (hP : 0 ≤ lower M (split P).1 ∧ 0 ≤ lower M (split P).2) : 0 ≤ ev P t := by
   rw [ev_split]
   have hs := sq_nonneg t
-  exact add_nonneg ((Int.cast_nonneg.2 hP.1).trans (le_ev hM hs h1 _))
-    (mul_nonneg h0 ((Int.cast_nonneg.2 hP.2).trans (le_ev hM hs h1 _)))
+  exact add_nonneg ((Int.cast_nonneg hP.1).trans (le_ev hM hs h1 _))
+    (mul_nonneg h0 ((Int.cast_nonneg hP.2).trans (le_ev hM hs h1 _)))
 
 theorem he4_coeffs_nonneg (h0 : 0 ≤ t) (h1 : 10 * t ^ 2 ≤ 1) :
     0 ≤ ev (normalForm he4).c0 t ∧ 0 ≤ ev (normalForm he4).c1 t ∧ 0 ≤ ev (normalForm he4).c2 t ∧
@@ -278,7 +278,7 @@ theorem he4LPlus_coeff_neg (h0 : 0 < t) (h1 : 28 * t ^ 2 ≤ 1) :
   have key : ∀ P : List ℤ, 0 ≤ lower 28 ((split P).1.map (-1 * ·)) → (split P).2.head? = some 0 →
       0 < lower 28 ((split P).2.tail.map (-1 * ·)) → ev P t < 0 := by
     intro P hP1 hP2 hP3
-    have e1 := (Int.cast_nonneg.2 hP1).trans (le_ev (by norm_num) hs.le h1' _)
+    have e1 := (Int.cast_nonneg hP1).trans (le_ev (by norm_num) hs.le h1' _)
     have e2 := (Int.cast_pos.2 hP3).trans_le (le_ev (by norm_num) hs.le h1' _)
     rw [ev_map, Int.cast_neg, Int.cast_one, neg_one_mul] at e1 e2
     rw [ev_split, ← List.cons_head?_tail (Option.mem_def.2 hP2), ev, Int.cast_zero, zero_add]

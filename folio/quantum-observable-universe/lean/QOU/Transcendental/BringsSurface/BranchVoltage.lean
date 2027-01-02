@@ -100,14 +100,15 @@ theorem exists_branch_voltage [T2Space M] [ConnectedSpace M] {G : Type v} [Group
     { toFun := fun t => ⟨ψ.symm (z t), hreg t⟩
       continuous_toFun := hcont
       source' := rfl
-      target' := Subtype.ext (by simpa using h1) }
+      target' := Subtype.ext (by exact h1.trans rfl) }
   refine ⟨x₀, σ, by simp [hx₀, h0], fun t => rfl, ?_⟩
   rw [MathlibExt.CoveringVoltage.voltage_eq_iff]
   have hl := ((RegularLocusCovering.regularLocus_covering G M hhol).2.2.eq_liftPath_iff'
     (γ := (σ.map continuous_quotient_mk').toContinuousMap) (e := x₀) (γ_0 := by simp; rfl)
     (Γ := σ.toContinuousMap)).2 ⟨rfl, by simp⟩
   show (h : G) • x₀ = MathlibExt.CoveringMonodromy.lift _ _ _ 1
-  rw [MathlibExt.CoveringMonodromy.lift, ← hl]
+  unfold MathlibExt.CoveringMonodromy.lift
+  rw [← hl]
   simp
 
 end QOU.BringsSurface.BranchVoltage

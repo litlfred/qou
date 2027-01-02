@@ -20,9 +20,9 @@ variable {S : Type*} [MeasurableSpace S] {μ : Measure S} {L : LaplaceKernel S �
 theorem Bdd.laplace {h : ℂ → ℂ} (hh : L.Bdd h) (n : ℕ) : L.Bdd fun u =>
     L.laplace h (u + n * L.ℓ) := by
   have hc : ContinuousOn (L.laplace h) L.D := (differentiableOn_laplace hh).continuousOn
-  have h1 : L.D.restrict (L.D.indicator (L.laplace h)) = L.D.restrict (L.laplace h) :=
+  have h1 : L.D.domRestrict (L.D.indicator (L.laplace h)) = L.D.domRestrict (L.laplace h) :=
     funext fun x => Set.indicator_of_mem x.2 _
-  have h0 : L.Dᶜ.restrict (L.D.indicator (L.laplace h)) = fun _ => 0 :=
+  have h0 : L.Dᶜ.domRestrict (L.D.indicator (L.laplace h)) = fun _ => 0 :=
     funext fun x => Set.indicator_of_notMem x.2 _
   have hm : Measurable (L.D.indicator (L.laplace h)) :=
     measurable_of_restrict_of_restrict_compl L.D_open.measurableSet

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns",
+    "path": "folio/meqou-foundations/braids-and-knots/quantum-weyl-element-of-the-rows-is-the-r-matrix-of-the-columns"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "38b8bea4a66b",
+          "ts": "74dde9dafe0b",
+          "lean": "5d0d1e6caeff",
+          "lean_statement": "1e5a992e8d28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c7b7d337c0d98f6399c40add9cf39c0d8e44ca",
+        "evidence": "An independent review agent compared the statement with weylOp_eq_columnR, rowRepn, rootVec and columnR and found it the same, checked the whole written proof by hand, checked the formula for two, three and four columns by computation modulo a prime, and compared the credit with section 6 of Toledano Laredo. It found one gap: the operator T was not defined on the whole of P tensor P, which has infinitely many weights. It is now defined on each column degree. The coproduct for the R-matrix, the meaning of the diagonal factor and the description of the earlier proof were made precise. These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

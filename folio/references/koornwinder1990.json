@@ -26,7 +26,9 @@
     ]
   },
   "page": "257-292",
-  "collection-title": "NATO ASI Series C",
-  "collection-number": 294,
-  "note": "Survey of the SU_q(2) ↔ little-q-Jacobi-polynomial matrix-coefficient dictionary and the SU_q(2)→E_q(2) contraction sending little-q-Jacobi → q-Bessel (the quantum Mehler–Heine limit). Grounds the QOU home-grown-object ↔ q-special-function dictionary."
+  "collection-title": "NATO ASI Series C: Mathematical and Physical Sciences",
+  "collection-number": "294",
+  "note": "Survey of the SU_q(2) ↔ little-q-Jacobi-polynomial matrix-coefficient dictionary and the SU_q(2)→E_q(2) contraction sending little-q-Jacobi → q-Bessel (the quantum Mehler–Heine limit). Grounds the QOU home-grown-object ↔ q-special-function dictionary.",
+  "DOI": "10.1007/978-94-009-0555-9_13",
+  "URL": "https://doi.org/10.1007/978-94-009-0555-9_13"
 }

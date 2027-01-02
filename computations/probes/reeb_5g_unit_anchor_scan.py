@@ -26,9 +26,14 @@ from __future__ import annotations
 import os
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -123,10 +128,14 @@ def main() -> int:
                      computed=str(all(mp.fabs(1 - val / e_needed) > mp.mpf("0.01")
                                       for val in candidates.values())),
                      expected="True")
-    wb.save(extra={"auditOnly": True})
+    wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "proton",
+        "q0AnchorReason": "audits canonical framework energy units against 5*g_reeb at proton-anchored load_q_50dps()",
+    })
 
     print("=== 5g unit-anchor bounded scan ===")
-    print(f"  5g = {float(five_g):.6f}; needed E_unit = {float(e_needed):.6f} MeV")
+    print(f"  5g = {_d(five_g):.6f}; needed E_unit = {_d(e_needed):.6f} MeV")
     for r in rows:
         print(f"  {r['candidate']:>24}: {r['E_unit_MeV']:>10} MeV  "
               f"(err vs AME {r['err_vs_AME_pct']:>8} %)")

@@ -36,13 +36,13 @@ theorem logDiff_basePt_swap (j : Fin m) (a b : Fin (m + 1)) :
   by_cases hp : (a = j.castSucc ∧ b = j.succ) ∨ (a = j.succ ∧ b = j.castSucc)
   · rw [if_pos hp]
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ j
+    · have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ (i := j)
       have hs : ¬ adjSwap j j.castSucc < adjSwap j j.succ := by
         rw [adjSwap, Equiv.swap_apply_left, Equiv.swap_apply_right]; exact hlt.not_gt
       rw [if_neg hs, if_pos hlt, hcj, hsj]
       push_cast
       rw [e1, e2]; ring
-    · have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ j
+    · have hlt : j.castSucc < j.succ := Fin.castSucc_lt_succ (i := j)
       have hs : adjSwap j j.succ < adjSwap j j.castSucc := by
         rw [adjSwap, Equiv.swap_apply_left, Equiv.swap_apply_right]; exact hlt
       rw [if_pos hs, if_neg hlt.not_gt, hcj, hsj]

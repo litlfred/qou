@@ -44,8 +44,8 @@ theorem extDeriv_add {s : WithTop ℕ∞} {ω₁ ω₂ : ManifoldForm I M F k}
     (ω₁ + ω₂).extDeriv = ω₁.extDeriv + ω₂.extDeriv := by
   funext x
   have hmem := (isOpen_extChartAt_target (I := I) x).mem_nhds (mem_extChartAt_target x)
-  exact extDeriv_add_apply (((h₁ x).differentiableOn hs).differentiableAt hmem)
-    (((h₂ x).differentiableOn hs).differentiableAt hmem)
+  exact extDeriv_add_apply (((h₁ x).differentiableOn (zero_lt_one.trans_le hs).ne').differentiableAt hmem)
+    (((h₂ x).differentiableOn (zero_lt_one.trans_le hs).ne').differentiableAt hmem)
 
 
 end ManifoldForm

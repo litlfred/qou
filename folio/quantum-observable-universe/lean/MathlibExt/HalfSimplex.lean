@@ -37,7 +37,7 @@ theorem lin_half (t : Δ 3) (j : Fin 4) : (lin half t).1 j = 1 / 8 + t.1 j / 2 :
   rw [sum_coord, one_mul, mul_one_div]
 
 theorem lin_half_ne (t : Δ 3) (j : Fin 4) : (lin half t).1 j ≠ 1 := by
-  have h1 : t.1 j ≤ 1 := (Finset.single_le_sum (f := t.1) (fun _ _ => zero_le _) (Finset.mem_univ j)).trans_eq (sum_coord t)
+  have h1 : t.1 j ≤ 1 := (Finset.single_le_sum (f := t.1) (fun _ _ => zero_le) (Finset.mem_univ j)).trans_eq (sum_coord t)
   have h2 : 1 / 8 + t.1 j / 2 < 1 := calc
     1 / 8 + t.1 j / 2 ≤ 1 / 8 + 1 / 2 := by gcongr
     _ < 1 := by rw [← NNReal.coe_lt_coe]; push_cast; norm_num

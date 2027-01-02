@@ -1,6 +1,7 @@
 import MathlibExt.HochschildCochainCupAndGerstenhaber
 import Mathlib.LinearAlgebra.Multilinear.Curry
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Hochschild cohomology of a separable algebra
@@ -99,7 +100,7 @@ theorem evalNat_coboundary (n : ℕ) (f : HochschildCochain R A n) (y : ℕ → 
         (-1 : R) ^ (n + 1) • (evalNat f y * y n) := by
   have hsum : hochschildCoboundary R A n f =
       ∑ i : Fin (n + 2), ((-1 : R) ^ (i : ℕ)) • hochschildCoface R A n i f := by
-    simp only [hochschildCoboundary, LinearMap.coeFn_sum, Finset.sum_apply,
+    simp only [hochschildCoboundary, LinearMap.sum_apply, FunLike.coe_sum, Finset.sum_apply,
       LinearMap.smul_apply]
   rw [hsum, evalNat_sum (R := R)]
   simp only [evalNat_smul]
@@ -278,7 +279,7 @@ theorem end_isSeparabilityFamily {m : Type*} [Fintype m] [DecidableEq m] (i₀ :
   constructor
   · apply LinearMap.ext
     intro v
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.mul_apply, elemEnd_apply,
+    simp only [LinearMap.sum_apply, FunLike.coe_sum, Finset.sum_apply, Module.End.mul_apply, elemEnd_apply,
       Pi.single_eq_same, Module.End.one_apply]
     exact Finset.univ_sum_single v
   · intro x

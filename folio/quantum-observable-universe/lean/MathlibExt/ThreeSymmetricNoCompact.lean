@@ -31,6 +31,8 @@ namespace MathlibExt.ThreeSymmetric
 open Module So3
 open scoped TensorProduct
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section Ring
 
 variable {R M : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
@@ -77,9 +79,9 @@ theorem trace_derivation_of_perfect (h : IsAdapted g J (nablaJ Λ J) μ b)
     | mem x hx =>
       obtain ⟨x, y, rfl⟩ := hx
       rw [LieHom.map_lie, Ring.lie_def, map_sub, LinearMap.trace_mul_comm, sub_self]
-    | zero => rw [LieHom.map_zero, map_zero]
-    | add x y _ _ hx hy => rw [LieHom.map_add, map_add, hx, hy, add_zero]
-    | smul c x _ hx => rw [LieHom.map_smul, map_smul, hx, smul_zero]
+    | zero => rw [map_zero, map_zero]
+    | add x y _ _ hx hy => rw [map_add, map_add, hx, hy, add_zero]
+    | smul c x _ hx => rw [map_smul, map_smul, hx, smul_zero]
   have hu : ∑ s, Λ (b s) (b s) = 0 := h.bijective.1 (by
     rw [map_zero]
     refine LinearMap.ext fun v => ?_

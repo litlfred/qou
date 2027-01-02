@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-isospin-from-colour",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-isospin-from-colour",
+  "kind": "proposition",
+  "title": "Isospin from colour, and the $q$ of the nuclear bond",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-isospin-from-colour"
+  ],
+  "cites": [
+    "references/miller-nefkens-slaus1990"
+  ],
+  "tags": [
+    "isospin",
+    "colour",
+    "nuclear-bond",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:QOU.StandardModel.IsospinFromColour.isospin_from_colour",
+  "text": "sm-isospin-from-colour.md",
+  "provenance": "authored"
+}

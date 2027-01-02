@@ -27,7 +27,7 @@ theorem isAsymptoticAt_of_large {g : ℂ → ℂ} {x : ℝ} {φ : PowerSeries �
       simp [mul_pow])
   have h2 : (fun t : ℝ => ∑ n ∈ Finset.range ℓ, PowerSeries.coeff (k + n) φ * (I * t) ^ (k + n))
       =O[𝓝[>] 0] fun t : ℝ => (t : ℂ) ^ k :=
-    IsBigO.sum fun n _ => pow_isBigO (Nat.le_add_right k n) _
+    IsBigO.fun_sum fun n _ => pow_isBigO (Nat.le_add_right k n) _
   refine (h1.add h2).congr_left fun t => ?_
   rw [Finset.sum_range_add]; ring
 

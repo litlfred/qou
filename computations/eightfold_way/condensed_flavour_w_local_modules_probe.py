@@ -18,7 +18,7 @@ are checked by rank and exact quantum dimension.
 """
 import json, os, sys
 from fractions import Fraction
-from math import gcd
+from qou_substrate.witness import WitnessBuilder as _WB
 
 import sympy as sp
 
@@ -294,6 +294,7 @@ def main():
         "D_type": d, "E_type": e,
         "allPassed": all(ok for _, ok in checks),
     }
+    _WB.stamp_staleness_metadata(wit, script_path=__file__, engine=None, q0_anchor=False)
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "condensed-flavour-w-local-modules.witness.json")
     with open(path, "w") as fh:

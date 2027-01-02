@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/sim-folded-ribbons",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:folded-ribbons",
+  "kind": "simulator",
+  "title": "Particles folded on tetrahedra",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-neutrino-knot",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-muon",
+    "papers/meqou-standard-model/blocks/def-categorical-proton",
+    "papers/meqou-standard-model/blocks/def-categorical-neutron",
+    "papers/meqou-standard-model/blocks/def-higgs-field"
+  ],
+  "tags": [
+    "ribbon",
+    "tetrahedron",
+    "simulation"
+  ],
+  "text": "folded-ribbons-sim.md",
+  "provenance": "authored"
+}

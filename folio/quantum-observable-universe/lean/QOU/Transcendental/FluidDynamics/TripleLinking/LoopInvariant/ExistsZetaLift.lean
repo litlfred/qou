@@ -20,6 +20,7 @@ open MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 open QOU.FluidDynamics.KhesinHelicityR3 QOU.FluidDynamics QOU.FluidDynamics.S3
 open scoped Quaternion
 
+open scoped commutatorElement
 namespace QOU.TripleLinking
 
 /-- **The integer `ζ` exists**, with the lifts `x`, `y` of the two loops and a lift of every loop that computes it. -/

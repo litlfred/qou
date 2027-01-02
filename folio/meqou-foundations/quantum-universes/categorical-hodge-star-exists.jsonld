@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-hodge-star-exists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-hodge-star-exists",
+  "kind": "proposition",
+  "title": "Existence of the categorical Hodge star",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-hodge-star",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-hodge-star-exists"
+  ],
+  "tags": [
+    "existence",
+    "hodge-star"
+  ],
+  "leanRef": "qou:QOU.CategoricalHodgeStar.existsUnique_of_exactPairing",
+  "text": "categorical-hodge-star-exists.md",
+  "leanSource": "categorical-hodge-star-exists.lean",
+  "provenance": "authored"
+}

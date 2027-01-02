@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-p-shell-term-ratio-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:p-shell-term-ratio-comparison",
+  "kind": "remark",
+  "title": "Carbon and oxygen term ratios at first order in 1/Z, against NIST",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-p-shell-term-ratio",
+    "papers/meqou-standard-model/blocks/prop-rydberg-scale-balance"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-p-shell-term-ratio",
+  "cites": [
+    "references/condon-shortley1935",
+    "references/fock1935",
+    "references/layzer1959",
+    "references/sansonetti-martin2005"
+  ],
+  "tags": [
+    "atomic-spectra",
+    "term-energies",
+    "carbon",
+    "oxygen",
+    "comparison",
+    "zero-fit",
+    "preregistered"
+  ],
+  "text": "p-shell-term-ratio-comparison.md",
+  "provenance": "authored"
+}

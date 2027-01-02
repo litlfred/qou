@@ -27,7 +27,7 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (R ι) in
 /-- The ideal of the squares of the variables. -/
-def sqIdeal : Ideal (MvPolynomial ι R) := Ideal.span (Set.range fun a => MvPolynomial.X a ^ 2)
+noncomputable def sqIdeal : Ideal (MvPolynomial ι R) := Ideal.span (Set.range fun a => MvPolynomial.X a ^ 2)
 
 variable (R ι) in
 /-- The truncated polynomial algebra `R[X_a] / (X_a²)`. -/
@@ -85,8 +85,10 @@ omit [Fintype ι] in
 /-- The map from the truncated polynomial algebra. -/
 theorem exists_hom : ∃ φ : Trunc R ι →ₐ[R] Algebra.adjoin R (Set.range x),
     (∀ a, (φ (v a) : B) = x a) ∧ ∀ s : Finset ι, (φ (∏ a ∈ s, v a) : B) = y s := by
+  haveI hcomm : IsMulCommutative (Algebra.adjoin R (Set.range x)) :=
+    Algebra.isMulCommutative_adjoin R (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ -; exact h.comm a b)
   letI : CommRing (Algebra.adjoin R (Set.range x)) :=
-    Algebra.adjoinCommRingOfComm R (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; exact h.comm a b)
+    { (Algebra.adjoin R (Set.range x)).toRing with mul_comm := fun x y => hcomm.is_comm.comm x y }
   let ψ : MvPolynomial ι R →ₐ[R] Algebra.adjoin R (Set.range x) :=
     MvPolynomial.aeval fun a => ⟨x a, Algebra.subset_adjoin ⟨a, rfl⟩⟩
   have hψ : ∀ p ∈ sqIdeal R ι, ψ p = 0 := fun p hp => by

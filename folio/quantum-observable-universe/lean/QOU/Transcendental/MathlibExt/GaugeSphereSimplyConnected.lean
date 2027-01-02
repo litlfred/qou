@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.GaugeSphereContractible
 import QOU.Transcendental.MathlibExt.SimplyConnectedCover
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # A sphere of dimension at least two is simply connected

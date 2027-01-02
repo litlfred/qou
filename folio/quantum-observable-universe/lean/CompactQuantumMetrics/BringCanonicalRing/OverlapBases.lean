@@ -91,7 +91,7 @@ theorem ovTop_apply (b : Overlap k) : ovTop k b = top₁ _ _ (top₂ _ _ (ovLT k
 
 /-- **The residue** of `b η`: the coefficient of `u⁻¹ x₀² x₁` in `b`. -/
 noncomputable def residue : Overlap k →ₗ[k] k where
-  toFun b := ovTop k b (-1)
+  toFun b := (ovTop k b).coeff (-1)
   map_add' a b := by rw [map_add]; rfl
   map_smul' c b := by
     have : ovTop k (c • b) = C c * ovTop k b := by
@@ -218,7 +218,7 @@ theorem residue_dual (i j : Idx) : residue k (xfam k i * yfam k j) = if i = j th
     · rw [mul_one, (perfectForm_top₁ (A := k[T;T⁻¹]) (T 1) 1).map_mul', top₁_dual, if_neg h2,
         mul_zero]
     · rw [mul_zero, map_zero]
-  change ovTop k _ (-1) = _
+  change (ovTop k _).coeff (-1) = _
   rw [h2]
   by_cases h1 : b = b'
   · by_cases h3 : a = a'

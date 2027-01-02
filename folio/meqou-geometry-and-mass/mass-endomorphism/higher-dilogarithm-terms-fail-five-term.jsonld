@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-higher-dilogarithm-terms-fail-five-term",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higher-dilogarithm-terms-fail-five-term",
+  "kind": "proposition",
+  "title": "No non-zero higher term of the quantum dilogarithm satisfies the five-term relation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-rogers-abel-five-term",
+    "papers/meqou-geometry-and-mass/blocks/lem-rogers-dilogarithm-reflection",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-pochhammer-todd-series"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-higher-dilogarithm-terms-fail-five-term"
+  ],
+  "cites": [
+    "references/suslin1991"
+  ],
+  "tags": [
+    "dilogarithm",
+    "five-term-relation",
+    "quantum-dilogarithm",
+    "bloch-group"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FiveTermPoleExclusion.polynomial_eq_zero_of_fiveTerm",
+  "text": "higher-dilogarithm-terms-fail-five-term.md",
+  "provenance": "authored"
+}

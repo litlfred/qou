@@ -1,18 +1,20 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T12:01:11.136035+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 60337,
+  "computedAt": "2027-01-02T13:20:57.336023+00:00",
+  "commitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
+  "durationMs": 59730,
   "computation": "lever1-qholonomic-order3-fit",
   "scriptFile": "lever1_qholonomic_order3_fit.py",
-  "scriptHash": "c6b42a2e1ddb",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "aae283927708",
+  "scriptCommitSha": "f21eb984349fe0ca56566f26801636a4c409b35f",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.12",
@@ -33,6 +35,8 @@
   },
   "description": "Stage 4: raises the q-shift order to 3 for the binding period S(m)=Σ_{λ⊢m} dim_q(λ), Σ_{j=0..3} P_j(q,q^m) S(m-j)=0, bar-symmetric bounded-bidegree guess-and-verify with held-out falsification (order-2 re-run as regression). Follows the order-2 negative (Stage 3).",
   "auditOnly": "docs/audits/2026-06-27-lever1-qinvolution-cyclotomic-kernel.md",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic sympy order-3 q-holonomic recurrence search over Q(q); no numeric q0 calibration pin enters the computation.",
   "discipline": "no fit; sympy symbolic exact in q to S(11); held-out m never used in the fit; (a)/(b)-scoped per AGENTS.md.",
   "results": {
     "order2_regression": {

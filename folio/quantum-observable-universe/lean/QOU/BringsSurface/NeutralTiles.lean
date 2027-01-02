@@ -15,6 +15,7 @@ subgroup is the braids with zero linking numbers, and `⁅a, b⁆` is the Borrom
 Paper: `prop:neutral-braids-from-borromean`. -/
 
 set_option autoImplicit false
+open scoped commutatorElement
 namespace QOU.BringsSurface.NeutralTiles
 variable {G : Type*} [Group G]
 
@@ -125,8 +126,9 @@ theorem commutator_twists (h : x * y * x = y * x * y) :
         | mul u v _ _ hu hv => exact hu.mul_right hv
         | inv u _ hu => exact hu.inv_right
       exact this
-    · have := Subgroup.closure_closure_coe_preimage (k := ({x ^ 2, y ^ 2, (x * y) ^ 3} : Set G))
-      rw [← this]
+    · have htop : Subgroup.closure (Subtype.val ⁻¹' ({x ^ 2, y ^ 2, (x * y) ^ 3} : Set G) : Set (twists x y)) = ⊤ :=
+        Subgroup.closure_closure_coe_preimage (k := ({x ^ 2, y ^ 2, (x * y) ^ 3} : Set G))
+      refine Eq.trans ?_ htop
       congr 1
       ext ⟨g, hg⟩
       simp [a, b, z, Subtype.ext_iff]

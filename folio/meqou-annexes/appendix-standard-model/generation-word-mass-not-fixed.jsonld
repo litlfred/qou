@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-generation-word-mass-not-fixed",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generation-word-mass-not-fixed",
+  "kind": "remark",
+  "title": "The generation word does not fix the quark word masses",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-quark-word-mass-determinant",
+    "papers/meqou-annexes/blocks/prop-charm-lock-coefficient-from-bar-even-mass",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary"
+  ],
+  "tags": [
+    "standard-model",
+    "quarks",
+    "generations",
+    "scope",
+    "negative"
+  ],
+  "text": "generation-word-mass-not-fixed.md",
+  "provenance": "authored"
+}

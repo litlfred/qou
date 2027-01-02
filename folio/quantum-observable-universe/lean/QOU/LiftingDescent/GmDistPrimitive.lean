@@ -108,7 +108,7 @@ theorem coeff_dOne_mulLaw_pow (n k : ℕ) :
 /-- **The `X¹ Yⁿ` coefficient of `f(X + Y + XY)` is the `tⁿ` coefficient of `(1 + t) f′`.** -/
 theorem coeff_subst_mulLaw (f : PowerSeries R) (n : ℕ) :
     coeff (dOne n) (PowerSeries.subst (xx + yy + xx * yy : S) f) =
-      PowerSeries.coeff n ((1 + PowerSeries.X) * PowerSeries.derivative R f) := by
+      PowerSeries.coeff n ((1 + PowerSeries.X) * PowerSeries.derivative f) := by
   have hs : PowerSeries.HasSubst (xx + yy + xx * yy : S) :=
     PowerSeries.HasSubst.of_constantCoeff_zero (by simp)
   rw [PowerSeries.coeff_subst hs]
@@ -143,7 +143,7 @@ def deltaOne : Dist R Unit := Finsupp.single (Finsupp.single () 1) 1
 /-- **Left convolution by `δ₁` is the invariant derivation `(1 + t) d/dt` of `Ĝ_m`.** -/
 theorem pair_conv_deltaOne (μ : Dist R Unit) (f : PowerSeries R) :
     pair (conv (multiplicative (R := R)) deltaOne μ) f =
-      pair μ ((1 + PowerSeries.X) * PowerSeries.derivative R f) := by
+      pair μ ((1 + PowerSeries.X) * PowerSeries.derivative f) := by
   rw [pair_conv, tensor2, pair_tensor, deltaOne, Finsupp.sum_single_index (by simp), pair]
   refine Finsupp.sum_congr fun d _ => ?_
   rw [one_mul, Finsupp.mapDomain_single, Finsupp.unique_single d, Finsupp.mapDomain_single]

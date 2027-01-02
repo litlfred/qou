@@ -42,7 +42,8 @@ for A in (2, 3):
     out[A] = {"E_plus": mm.nstr(Ep, 10), "restore_target": mm.nstr(restore, 8), "needed_vs_AME": mm.nstr(ame[A] / prod[A][1], 8),
               "F_framing": mm.nstr(F, 8), "F_vs_restore_pct": mm.nstr((F / restore - 1) * 100, 5), "words": rows}
     print(A, json.dumps(out[A], indent=1, default=J))
-Path(HERE / "light-nuclei-twist.witness.json").write_text(json.dumps(
-    {"schema": "witness/v1", "scriptFile": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py", "audit_only": True,
-     "free_parameters": 0, "q0Anchor": "proton", "convention": "D", "reads_measured_values": "comparison column only", "result": out},
-    indent=1, default=J) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"schema": "witness/v1", "scriptFile": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py", "audit_only": True,
+            "free_parameters": 0, "q0Anchor": "proton", "convention": "D", "reads_measured_values": "comparison column only", "result": out}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy+mpmath", q0_anchor="proton")
+Path(HERE / "light-nuclei-twist.witness.json").write_text(json.dumps(_payload, indent=1, default=J) + "\n")

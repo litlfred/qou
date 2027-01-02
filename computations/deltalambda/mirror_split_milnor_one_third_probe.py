@@ -164,7 +164,7 @@ def main() -> int:
     # equal-weight limit: both A=3 mirrors get 3·⟨ε⟩ ⇒ split ≡ 0 there
     eqw_split = (2 * eps["pn"] + eps["nn"]) - (eps["pp"] + 2 * eps["pn"]) \
         - (eps["nn"] - eps["pp"])   # identically 0 by construction — shown explicitly
-    print(f"S2 nucleon bond spread ε_nn/ε_pp = {float(spread):.4f}× (≠1: equal-weight"
+    print(f"S2 nucleon bond spread ε_nn/ε_pp = {spread:.4f}× (≠1: equal-weight"
           f" FAILS at nucleon level; bond-extensivity-equal-weight)")
     print("   equal-weight limit ⇒ mirror split ≡ 0 (both mirrors 3·⟨ε⟩): the")
     print("   equal-weight witness does NOT supply 'pp carries 1/3 ⇒ split=B_pp/3'.")
@@ -173,8 +173,8 @@ def main() -> int:
     # ── inputs with provenance ───────────────────────────────────────────────
     B_pp = E0 * (per_block(2, 0, False) - per_block(2, 0, True))
     split = mp.mpf(str(_ame_binding_mev(1, 3))) - mp.mpf(str(_ame_binding_mev(2, 3)))
-    print(f"B_pp (per-block H₆ diproton, canonical route) = {float(B_pp):.6f} MeV")
-    print(f"AME split B(³H)−B(³He)                        = {float(split):.6f} MeV")
+    print(f"B_pp (per-block H₆ diproton, canonical route) = {B_pp:.6f} MeV")
+    print(f"AME split B(³H)−B(³He)                        = {split:.6f} MeV")
 
     # ── the two candidate scales ─────────────────────────────────────────────
     r = split / B_pp
@@ -182,15 +182,15 @@ def main() -> int:
     tanh_ratio = mp.tanh(mp.log(q0))
     cover_tanh = tanh_ratio * B_pp / split      # derived route coverage
     cover_third = (B_pp / 3) / split            # 1/3 route coverage
-    print(f"\nsplit/B_pp        = {float(r):.6f}   (1/3 = 0.333333…)")
-    print(f"split·3/B_pp      = {float(3 * r):.6f}   deviation from 1: "
-          f"{float(dev_third) * 100:+.3f}%")
-    print(f"tanh(ln q₀)       = {float(tanh_ratio):.6f}")
-    print(f"coverage — derived tanh route: {float(cover_tanh) * 100:.2f}%   "
-          f"1/3 route: {float(cover_third) * 100:.2f}%")
+    print(f"\nsplit/B_pp        = {r:.6f}   (1/3 = 0.333333…)")
+    print(f"split·3/B_pp      = {3 * r:.6f}   deviation from 1: "
+          f"{dev_third * 100:+.3f}%")
+    print(f"tanh(ln q₀)       = {tanh_ratio:.6f}")
+    print(f"coverage — derived tanh route: {cover_tanh * 100:.2f}%   "
+          f"1/3 route: {cover_third * 100:.2f}%")
     both = cover_tanh + cover_third
     print(f"TENSION: the routes are COMPETING, not additive — together "
-          f"{float(both) * 100:.1f}% (>100%); they cannot both be the full story.")
+          f"{both * 100:.1f}% (>100%); they cannot both be the full story.")
 
     # ── numerology-guard datum: tanh(ln √2) = 1/3 exactly ────────────────────
     tanh_sqrt2 = mp.tanh(mp.log(mp.sqrt(2)))
@@ -212,7 +212,7 @@ def main() -> int:
     print("  'split = B_pp/3, alone, is not derived as-is' — it measures the open")
     print("  EM-linking magnitude; a near-match is not a derivation. No wiring.")
 
-    ok = bool(s1_ok and abs(float(dev_third)) < 0.005 and id_err < mp.mpf("1e-40"))
+    ok = bool(s1_ok and abs(dev_third) < mp.mpf("0.005") and id_err < mp.mpf("1e-40"))
 
     if _HAVE_WB:
         try:
@@ -269,7 +269,7 @@ def main() -> int:
                         "channel is structurally zero for the Borromean A=3 link"))
             wb.add_assertion(
                 name="one_third_datum_within_0p3pct",
-                computed=fmt(3 * r), expected="1", tolerance=0.005,
+                computed=fmt(3 * r), expected="1", tolerance="0.005",
                 source=("split·3/B_pp with B_pp recomputed per-block (H₆) and split "
                         "from AME2020 codata_constants — the guarded datum, 0.23% off"))
             wb.add_assertion(
@@ -280,7 +280,7 @@ def main() -> int:
                         "the 1/3 route would have to SUPERSEDE the derived ratio"))
             wb.add_assertion(
                 name="tanh_ln_sqrt2_equals_one_third_exactly",
-                computed=fmt(id_err), expected="0", tolerance=1e-40,
+                computed=fmt(id_err), expected="0", tolerance="1e-40",
                 source=("numerology-guard datum: tanh(ln √2)=(2−1)/(2+1)=1/3 exact; "
                         "√2 = 1/x* (target-2 Borel coupling). Reported, not identified."))
             out = wb.save()

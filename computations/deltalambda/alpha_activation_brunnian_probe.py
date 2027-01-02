@@ -81,6 +81,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
+from decimal import Decimal
 import json
 import sys
 from pathlib import Path
@@ -101,6 +102,10 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 import binding_mn_milnor_linking as MILNOR  # noqa: E402  (validated Magnus mu-bar)
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 Q = Q_MP
 M_E = mp.mpf(str(M_E_MEV))
@@ -151,7 +156,7 @@ def main() -> int:
     B_LIN = mp.mpf(str(
         W_BOND["characterization"]["linear_in_A_light_mean_MeV_per_nucleon"]))
     print(f"\n[0] committed deficits reproduce from vendored AME2020 to "
-          f"{float(max_dev):.2e} MeV;\n    b = {mp.nstr(B_LIN, 6)} MeV/nucleon "
+          f"{_d(max_dev):.2e} MeV;\n    b = {mp.nstr(B_LIN, 6)} MeV/nucleon "
           f"(R5-a committed characterization, GUARDED 3-point mean — reused,"
           f" not re-fit).")
 
@@ -188,15 +193,15 @@ def main() -> int:
     for name, (u12, u16) in per.items():
         r = u12 / u16
         flat[name] = r
-        print(f"    {name:34s} 12C {float(u12):6.3f}  16O {float(u16):6.3f} "
-              f" MeV/unit   ratio {float(r):5.2f}")
+        print(f"    {name:34s} 12C {_d(u12):6.3f}  16O {_d(u16):6.3f} "
+              f" MeV/unit   ratio {_d(r):5.2f}")
     ca_ratio = flat["C-a triple-sum C(k,3)"]
     cb_ratio = flat["C-b spectator-additive 3*C(k,3)"]
     cc_ratio = flat["C-c Boolean-gated pairs C(k,2)"]
     counting_verdict = (abs(cc_ratio - 1) < mp.mpf("0.02")
                         and ca_ratio > mp.mpf("1.9") and cb_ratio > mp.mpf("1.9"))
     print("    -> C-a and C-b are ~2x NON-flat (refuted); C-c is flat to "
-          f"{float(abs(cc_ratio - 1)) * 100:.1f}%.")
+          f"{_d(abs(cc_ratio - 1) * 100):.1f}%.")
     print("    The gate SATURATES: value independent of spectator count.")
     print("    Consistent with coupling through |mu_bar| (mu_bar^2 in {0,1},")
     print("    idempotent; Lean D2 sign-rep obstruction,")
@@ -206,10 +211,10 @@ def main() -> int:
     # 8Be structural zero (I1)
     aa_flat = (d12 / 3 + d16 / 6) / 2          # 2.4155 — the k>=3 per-pair value
     disc_8be = aa_flat / abs(d8)
-    print(f"\n    8Be (k=2): deficit {float(d8):+.3f} MeV vs structural-zero "
+    print(f"\n    8Be (k=2): deficit {_d(d8):+.3f} MeV vs structural-zero "
           f"prediction 0 —\n    |residual| = 0.16% of B_AME; a universal pair "
-          f"quantum would predict {float(aa_flat):.3f}\n    (discrimination "
-          f"factor x{float(disc_8be):.0f}). The small NEGATIVE (2-alpha threshold,")
+          f"quantum would predict {_d(aa_flat):.3f}\n    (discrimination "
+          f"factor x{_d(disc_8be):.0f}). The small NEGATIVE (2-alpha threshold,")
     print("    -92 keV unbound) is NOT derived — the mechanism gives 0, not")
     print("    the sign of the residual (Coulomb-scale physics, open).")
 
@@ -220,23 +225,23 @@ def main() -> int:
     r9 = gate_alpha_only_pred / d9 - 1
     print("\n[3] 9Be (alpha+alpha+n) GATE adjudication:")
     print(f"    gate=any (n activates): alpha.alpha = 3b = "
-          f"{float(3 * B_LIN):.3f} -> forced alpha.n = "
-          f"{float(gate_any_alpha_n):+.3f} MeV each: NEGATIVE, sign-"
+          f"{_d(3 * B_LIN):.3f} -> forced alpha.n = "
+          f"{_d(gate_any_alpha_n):+.3f} MeV each: NEGATIVE, sign-"
           f"inconsistent. REFUTED.")
     print(f"    gate=alpha-only (I3): alpha.alpha = 0; pred = 2b = "
-          f"{float(gate_alpha_only_pred):.3f} vs deficit {float(d9):.3f} "
-          f"({float(r9) * 100:+.2f}%).")
+          f"{_d(gate_alpha_only_pred):.3f} vs deficit {_d(d9):.3f} "
+          f"({_d(r9 * 100):+.2f}%).")
     print("    -> the Milnor-indeterminacy gate PREDICTED the alpha-only rule")
     print("    (I3, stated before the check); 9Be passes at -0.6%.")
 
     # ── [4] unification check: is the flat per-pair value 3*b? ───────────────
     three_b = 3 * B_LIN
     uni_dev = three_b / aa_flat - 1
-    print(f"\n[4] UNIFICATION: flat per-pair value {float(aa_flat):.4f} MeV vs "
-          f"3*b = {float(three_b):.4f} MeV")
-    print(f"    deviation {float(uni_dev) * 100:+.2f}% (one-bond family scatter about "
-          f"b: max 5.8%); ratio\n    per-pair/b = {float(aa_flat / B_LIN):.3f} "
-          f"vs 3 ({(float(aa_flat / B_LIN) / 3 - 1) * 100:+.1f}%). "
+    print(f"\n[4] UNIFICATION: flat per-pair value {_d(aa_flat):.4f} MeV vs "
+          f"3*b = {_d(three_b):.4f} MeV")
+    print(f"    deviation {_d(uni_dev * 100):+.2f}% (one-bond family scatter about "
+          f"b: max 5.8%); ratio\n    per-pair/b = {_d(aa_flat / B_LIN):.3f} "
+          f"vs 3 ({_d((aa_flat / B_LIN / 3 - 1) * 100):+.1f}%). "
           f"CONSISTENT within scatter.")
     print("    Genuinely out-of-sample: b is calibrated on the MIXED one-bond")
     print("    family (6Li/7Li/9Be) only; 12C/16O are pure-alpha predictions.")
@@ -288,9 +293,9 @@ def main() -> int:
             "additivity_rel_err": fmt(add_rel_err),
         }
         (closed if abs(b_lvl) < mp.mpf("0.005") else not_closed).append(iso)
-        print(f"    {iso:5s} {lab:28s} {float(pred):>7.3f} {float(deficit):>+8.3f} "
-              f"{float(resid):>+7.3f} {float(def_lvl) * 100:>+7.1f}% {float(b_lvl) * 100:>+6.2f}% "
-              f"{float(add_rel_err) * 100:>+8.2f}%")
+        print(f"    {iso:5s} {lab:28s} {_d(pred):>7.3f} {_d(deficit):>+8.3f} "
+              f"{_d(resid):>+7.3f} {_d(def_lvl * 100):>+7.1f}% {_d(b_lvl * 100):>+6.2f}% "
+              f"{_d(add_rel_err * 100):>+8.2f}%")
     print(f"\n    closed to < 0.5% of B: {', '.join(closed)}")
     print(f"    NOT closed:            {', '.join(not_closed)}")
     print("    In-sample caveat: 6Li/7Li/9Be calibrate b (their residuals are")
@@ -316,14 +321,14 @@ def main() -> int:
         "alpha_der*m_pi": alpha_der * M_PI,
     }
     print("\n[6] magnitude candidates vs the flat per-pair value "
-          f"{float(aa_flat):.4f} MeV (pre-registered):")
+          f"{_d(aa_flat):.4f} MeV (pre-registered):")
     cand_rows = {}
     cand_devs = {}
     for name, v in cands.items():
         dev = v / aa_flat - 1
         cand_devs[name] = dev
         cand_rows[name] = {"value_MeV": fmt(v), "dev": fmt(dev)}
-        print(f"    {name:34s} {float(v):7.4f}  ({float(dev) * 100:+6.1f}%)")
+        print(f"    {name:34s} {_d(v):7.4f}  ({_d(dev * 100):+6.1f}%)")
     others_far = all(abs(d) > mp.mpf("0.05") for n, d in cand_devs.items()
                      if not n.startswith("3*b"))
     print("    -> only 3*b lands within 5%; every other candidate deviates")
@@ -456,10 +461,10 @@ def main() -> int:
     wit["allPassed"] = all(a["passed"] for a in wit["assertions"])
     out = _HERE / "alpha-activation-brunnian.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    _dir = _os.path.dirname(_os.path.abspath(__file__))
+    while _dir != _os.path.dirname(_dir) and not _os.path.isdir(_os.path.join(_dir, "substrate")):
+        _dir = _os.path.dirname(_dir)
+    _sys.path.insert(0, _os.path.join(_dir, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath")
     wit["scriptFile"] = _os.path.basename(__file__)

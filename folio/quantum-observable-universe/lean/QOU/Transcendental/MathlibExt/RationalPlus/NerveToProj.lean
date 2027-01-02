@@ -26,9 +26,20 @@ theorem nerveTo_proj : nerveTo a h ≫ toSSet.map (proj a h) = nmap π.ker.subty
   have e₂ : toTop.map (nerveCover.ofKer π) ≫ toTop.map (nerveCover.proj π) =
       toTop.map (nmap π.ker.subtype) := (toTop.map_comp _ _).symm
   have e₃ := sSetTopAdj.unit.naturality (nmap π.ker.subtype)
-  rw [nerveTo]
-  simp only [Category.assoc, ← Functor.map_comp]
-  rw [e₁, reassoc_of% e₂, Functor.map_comp, ← Category.assoc, ← Category.assoc]
-  exact congrArg (· ≫ toSSet.map (mappingCone.incl (classifyingSpace.map a))) e₃.symm
+  have e₄ : (toTop.map (nerveCover.ofKer π) ≫ incl a h) ≫ proj a h =
+      toTop.map (nmap π.ker.subtype) ≫ mappingCone.incl (classifyingSpace.map a) :=
+    (Category.assoc _ _ _).trans ((congrArg (toTop.map (nerveCover.ofKer π) ≫ ·) e₁).trans
+      ((Category.assoc _ _ _).symm.trans
+        (congrArg (· ≫ mappingCone.incl (classifyingSpace.map a)) e₂)))
+  have e₅ : toSSet.map (toTop.map (nerveCover.ofKer π)) ≫ toSSet.map (incl a h) ≫
+      toSSet.map (proj a h) = toSSet.map (toTop.map (nmap π.ker.subtype)) ≫
+        toSSet.map (mappingCone.incl (classifyingSpace.map a)) :=
+    (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ toSSet.map (proj a h))
+      (toSSet.map_comp _ _).symm).trans ((toSSet.map_comp _ _).symm.trans
+        ((congrArg (fun f => toSSet.map f) e₄).trans (toSSet.map_comp _ _))))
+  refine (Category.assoc _ _ _).trans ((congrArg (sSetTopAdj.unit.app _ ≫ ·)
+    ((Category.assoc _ _ _).trans e₅)).trans ((Category.assoc _ _ _).symm.trans ?_))
+  exact (congrArg (· ≫ toSSet.map (mappingCone.incl (classifyingSpace.map a))) e₃.symm).trans
+    (Category.assoc _ _ _)
 
 end TopCat.coneCover

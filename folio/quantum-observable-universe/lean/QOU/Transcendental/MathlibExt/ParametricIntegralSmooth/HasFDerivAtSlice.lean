@@ -25,7 +25,7 @@ theorem hasFDerivAt_slice {W : Set (E × ℝ)} (hW : IsOpen W) {f : E × ℝ →
     (hf : ContDiffOn ℝ 1 f W) {x : E} {t : ℝ} (hx : (x, t) ∈ W) :
     HasFDerivAt (fun y => f (y, t)) (fderivFst f (x, t)) x := by
   have h : HasFDerivAt f (fderiv ℝ f (x, t)) (x, t) :=
-    ((hf.differentiableOn le_rfl).differentiableAt (hW.mem_nhds hx)).hasFDerivAt
+    ((hf.differentiableOn (by simp)).differentiableAt (hW.mem_nhds hx)).hasFDerivAt
   exact h.comp x (hasFDerivAt_prodMk_left x t)
 
 end Derivative

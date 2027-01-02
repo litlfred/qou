@@ -41,7 +41,8 @@ noncomputable def powBasis : ∀ n, Module.Basis (Idx N n) K (TPow K (Fin N → 
 lemma powForm_powBasis : ∀ n (i j : Idx N n),
     powForm (stdForm K N) n (powBasis K N n i) (powBasis K N n j) = if i = j then 1 else 0
   | 0, i, j => by
-    rw [if_pos (Subsingleton.elim (α := Unit) i j)]
+    have hij : i = j := Subsingleton.elim (α := Unit) i j
+    refine Eq.trans ?_ (if_pos hij).symm
     exact (congrArg₂ (· * ·) (Module.Basis.singleton_apply Unit K i)
       (Module.Basis.singleton_apply Unit K j)).trans (mul_one 1)
   | n + 1, (i, i'), (j, j') => by

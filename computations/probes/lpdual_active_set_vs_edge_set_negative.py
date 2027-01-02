@@ -69,7 +69,7 @@ def main():
                           "chirality": chir, "y_star": ystar_str[i],
                           "y_star_str": ystar_str[i], "active": act,
                           "self_conjugate": lam == conj(lam)})
-        print(f"{str(list(lam)):<16}{r:>4}{c:>5}{n:>5}{chir:>+5}{float(ystar_dec[i]):>9.3f}"
+        print(f"{str(list(lam)):<16}{r:>4}{c:>5}{n:>5}{chir:>+5}{ystar_dec[i]:>9.3f}"
               f"{'YES' if act else 'no':>7}")
 
     # separating-rule tests
@@ -91,7 +91,7 @@ def main():
         print(f"  {k:10s}: active={s['active_values']}  inactive={s['inactive_values']}  "
               f"clean={s['cleanly_separates']}")
     print(f"\n  Pauli endpoints consistent ([6] active & [1⁶] inactive): {pauli_endpoints_ok}")
-    print(f"  most-active block: {most_active['block']} (y_star {float(Decimal(most_active['y_star_str'])):.1f}, "
+    print(f"  most-active block: {most_active['block']} (y_star {Decimal(most_active['y_star_str']):.1f}, "
           f"n(λ)={most_active['n_lambda']}) — near-antisymmetric yet most active ⇒ "
           f"no symmetry gradient")
     print(f"  deuteron LP duality_gap = {dgap_str} (≫0 ⇒ degenerate; shadow-price magnitudes unreliable)")
@@ -117,7 +117,7 @@ def main():
         + (" — consistent with lever-2's Pauli reading. " if pauli_endpoints_ok else
            " — the Pauli-endpoint agreement does NOT hold on this LP. ")
         + f"The most active block is {most_active['block']} "
-        f"(y_star {float(Decimal(most_active['y_star_str'])):.3f}). (4) The recorded LP duality_gap is "
+        f"(y_star {Decimal(most_active['y_star_str']):.3f}). (4) The recorded LP duality_gap is "
         f"{dgap_str}, so shadow-price magnitudes are not relied on. The block active set "
         "is NOT lever-2's bond-occupancy answer."
     )

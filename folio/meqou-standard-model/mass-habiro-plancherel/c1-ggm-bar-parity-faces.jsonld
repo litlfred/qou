@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-stokes-morphism-to-binding-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-stokes-morphism-to-binding-square",
+  "kind": "proposition",
+  "title": "The Stokes module has no morphism to a twist of the tensor square of the binding module",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-binding-genfun-qdifference"
+  ],
+  "cites": [
+    "references/mcspirit-rolen2025"
+  ],
+  "tags": [
+    "q-difference",
+    "binding",
+    "stokes",
+    "colored-jones"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BindingStokesNoMorphism.binding_tensor_square",
+  "text": "c1-ggm-bar-parity-faces.md",
+  "provenance": "authored"
+}

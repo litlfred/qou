@@ -1,5 +1,8 @@
 import MathlibExt.ModifiedTrace.Isotopy
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The invariant of closed ribbon graphs that a modified trace defines
 

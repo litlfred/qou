@@ -65,7 +65,8 @@ theorem exists_integral_pathResidue {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ)
     linear_combination (2 * Real.pi * ((G x 0 0).re * (pathDeriv G x 0 0).im - (G x 0 0).im * (pathDeriv G x 0 0).re -
         ((G x 0 1).re * (pathDeriv G x 0 1).im - (G x 0 1).im * (pathDeriv G x 0 1).re)) : ℂ) * Complex.I_sq
   have hc1 : Continuous fun x => -(2 * Real.pi * Complex.I) * formH (E x) (pathDeriv E x) := continuous_const.mul (continuous_formH_path hE)
-  have hc2 := (continuous_pathResidue hψ.continuous hE hG).sub hc1
+  have hc2 : Continuous fun x => pathResidue ψ E G x - -(2 * Real.pi * Complex.I) * formH (E x) (pathDeriv E x) :=
+    (continuous_pathResidue hψ.continuous hE hG).sub hc1
   have e2 : ∀ x, pathResidue ψ E G x = -(2 * Real.pi * Complex.I) * formH (E x) (pathDeriv E x) +
       (pathResidue ψ E G x - -(2 * Real.pi * Complex.I) * formH (E x) (pathDeriv E x)) := fun x => by ring
   rw [intervalIntegral.integral_congr fun x _ => e2 x, intervalIntegral.integral_add (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _),

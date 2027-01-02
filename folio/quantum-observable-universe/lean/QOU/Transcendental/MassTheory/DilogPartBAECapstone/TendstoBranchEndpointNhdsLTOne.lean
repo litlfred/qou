@@ -27,7 +27,7 @@ theorem tendsto_branch_endpoint_nhdsLT_one {x : ℝ} (hx : x ∈ Set.Ioo (0 : �
   refine ⟨?_, ?_⟩
   · have hlogq : Tendsto (fun m : ℕ => Real.log (qSeqBC m)) atTop (𝓝 0) := by
       have hc := (Real.continuousAt_log (by norm_num : (1 : ℝ) ≠ 0)).tendsto.comp tendsto_qSeqBC_one
-      simpa [Real.log_one] using hc
+      simpa [Real.log_one, Function.comp_def] using hc
     have hpos_arg :
         Tendsto (fun m : ℕ =>
           (brS x (qSeqBC m) - (Nat.floor (brS x (qSeqBC m)) : ℝ)) * Real.log (qSeqBC m))
@@ -55,7 +55,7 @@ theorem tendsto_branch_endpoint_nhdsLT_one {x : ℝ} (hx : x ∈ Set.Ioo (0 : �
           Real.exp (((Nat.floor (brS x (qSeqBC m)) : ℝ) - brS x (qSeqBC m)) *
             Real.log (qSeqBC m))) atTop (𝓝 1) := by
       have hc := (Real.continuous_exp.tendsto 0).comp hneg_arg
-      simpa [Real.exp_zero] using hc
+      simpa [Real.exp_zero, Function.comp_def] using hc
     exact hexp.congr fun m => (branch_endpoint_eq hx.1 (one_lt_qSeqBC m)).symm
   · filter_upwards [hev] with m hm
     simp only [Set.mem_Iio]

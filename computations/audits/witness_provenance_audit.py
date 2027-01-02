@@ -89,7 +89,7 @@ sys.path.insert(0, str(HERE.parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from mpmath import mpf  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 
 REQUIRED_FIELDS = ("engine", "scriptFile", "commitSha")
@@ -273,14 +273,14 @@ def write_baseline(current: set[str], prev: set[str],
         for g in grown:
             print(f"  + {g}")
         return 1
-    path.write_text(json.dumps({
+    atomic_write_json(path, {
         "description": (
             "PROV_MISSING witnesses tolerated by witness_provenance_audit.py "
             "--ratchet (bean qou-7aum). Paths relative to computations/. "
             "Drains, never grows: route the producer through WitnessBuilder "
             "and re-run, then --rebaseline."),
         "prov_missing": sorted(current),
-    }, indent=1, default=_mpf_strict_json_default) + "\n")
+    }, indent=1, ensure_ascii=True)
     print(f"baseline written: {len(current)} entries "
           f"({len(prev - current)} drained)")
     return 0
@@ -388,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  PROV_EXEMPT_ACKNOWLEDGED: {n_ack}")
     print(f"  PROV_MISSING           : {n_missing}")
     print(f"  PROV_PARSE_ERROR       : {n_parse_err}")
-    print(f"  completeness ratio     : {float(completeness_ratio):.3f}")
+    print(f"  completeness ratio     : {fmt(completeness_ratio, 4)}")
     print(f"  legacy_removed_skipped: {len(legacy_removed)}")
     if n_missing:
         print()

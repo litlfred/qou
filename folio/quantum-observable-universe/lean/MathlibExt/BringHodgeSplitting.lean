@@ -84,7 +84,7 @@ theorem sum_stdR (σ : Dart) (w : Fin 4 → R) (i : Fin 4) :
     rw [Finset.sum_eq_single (σ⁻¹ i.castSucc)]
     · simp
     · intro l _ hl
-      rw [if_neg fun e => hl (by rw [← e, Perm.inv_apply_self]), zero_mul]
+      rw [if_neg fun e => hl (by rw [← e, Perm.inv_def, Equiv.symm_apply_apply]), zero_mul]
     · intro hi; exact absurd (Finset.mem_univ _) hi
   rw [h (ofFour w).1, Fin.sum_univ_castSucc (n := 4), ofFour_last, mul_neg, Finset.mul_sum, ← sub_eq_add_neg,
     ← Finset.sum_sub_distrib]

@@ -4,6 +4,13 @@
 Exact over Q(sqrt) with q^(1/2) = 21/20, and at q = 1. Proton p, R-check and coproduct as in
 braid_mixing_probe.py (test F, PR #10994). No measured value enters.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sympy as sp
 from functools import reduce
@@ -107,6 +114,9 @@ for label, s in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)))
     out[label] = res
 k = "q=1"
 check("q=1: joint odd part vanishes on p (prediction: mirror-odd is O(h))", out[k]["p_joint_odd_part"] == "0")
-json.dump({"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_G_axial_edge.md", "results": out, "checks": checks},
-          open("axial-edge.witness.json", "w"), indent=1, default=str)
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+with (_HERE / "axial-edge.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(_WB.stamp_staleness_metadata({"scriptFile": Path(__file__).name, "q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_G_axial_edge.md", "results": out, "checks": checks}, script_path=__file__, engine="sympy", q0_anchor=False),
+              _wf, indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

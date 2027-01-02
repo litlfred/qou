@@ -86,13 +86,13 @@ theorem density_turn {β β' : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h�
   obtain ⟨l', hl', el'⟩ := hlog hβ' hx'
   obtain ⟨w1, w2⟩ := div_wedge_grad hl' hl
   have hDd : ∀ {β : (Fin 3 → ℝ) → SL2C}, (∀ i j, ContDiffAt ℝ 2 (fun q => β q i j) p) → ∀ k, DifferentiableAt ℝ (fun q => diagForm β q k) p := fun hβ k =>
-    ((IsLift.of_contDiffAt hβ).contDiffAt_logDeriv k 0).differentiableAt le_rfl
+    ((IsLift.of_contDiffAt hβ).contDiffAt_logDeriv k 0).differentiableAt one_ne_zero
   have hw : ∀ {a b : (Fin 3 → ℝ) → Fin 3 → ℂ}, (∀ k, DifferentiableAt ℝ (fun q => a q k) p) → (∀ k, DifferentiableAt ℝ (fun q => b q k) p) →
       ∀ i, DifferentiableAt ℝ (fun q => wedge (a q) (b q) i) p := fun {a b} ha hb i => by
     fin_cases i
     exacts [((ha 1).mul (hb 2)).sub ((ha 2).mul (hb 1)), ((ha 2).mul (hb 0)).sub ((ha 0).mul (hb 2)), ((ha 0).mul (hb 1)).sub ((ha 1).mul (hb 0))]
   have hdg : ∀ {l : (Fin 3 → ℝ) → ℂ}, ContDiffAt ℝ 2 l p → ∀ k, DifferentiableAt ℝ (fun q => grad l q k) p := fun hl k =>
-    (((hl.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt le_rfl)
+    (((hl.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt one_ne_zero)
   have hW := hw (hDd hβ') (hDd hβ)
   have hS := hw (hDd hβ) (hdg hl)
   refine ⟨hW, ?_⟩

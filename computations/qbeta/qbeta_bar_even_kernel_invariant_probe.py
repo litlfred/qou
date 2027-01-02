@@ -288,7 +288,13 @@ def main() -> int:
                 "kernel; that engine produces the next c_k from it."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "symbolic verification of bar-even kernel invariance over Z[q, q^-1]; "
+            "never evaluates numerical q0"
+        ),
+    })
     print(f"  Witness: qbeta-bar-even-kernel-invariant-probe.witness.json")
     return 0 if all_ok else 1
 

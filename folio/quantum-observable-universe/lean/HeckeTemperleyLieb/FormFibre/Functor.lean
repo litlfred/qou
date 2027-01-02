@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import HeckeTemperleyLieb.FormFibre.Linear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The functor of a bilinear form from the Temperley–Lieb category
 
@@ -168,7 +171,7 @@ theorem good_Cap (N : ℕ) : Good E X (dg (δ := δ) (TLRect.Cap N)) :=
     rw [rho_mul_Cap, pow_zero, one_smul]
 
 include h1 h2 hδ in
-theorem good_toEnd (n : ℕ) (x : TLFin K δ n) : Good E X (toEnd δ n x) := by
+theorem good_toEnd (n : ℕ) (x : TLFin K δ n) : Good E X (toEnd δ n x).asHom := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -191,7 +194,9 @@ theorem good_square (N : ℕ) (d : TLDiagram N N) : Good E X (dg (δ := δ) d) :
     rw [this, ← id_eq_dg]; exact good_id 0
   | succ n =>
     obtain ⟨x, hx⟩ := dg_mem_range δ n d
-    rw [← hx]; exact good_toEnd h1 h2 hδ n x
+    have h := good_toEnd h1 h2 hδ n x
+    have hx' : toEnd δ n x = End.of (dg d) := hx
+    rw [hx'] at h; exact h
 
 include h1 h2 hδ in
 /-- **The cup is good**: `∩ ≫ ∪ = U_N`, both `∩` and `U_N` are good, and `ρ(∩)` cancels on the

@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.RationalAssociator.AssociatorInduction
 import Mathlib.Algebra.Algebra.Hom.Rat
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Formal associators satisfy the associator laws
 
@@ -111,7 +114,6 @@ theorem formal_commute (hΦ : AssocU4 N E Φ) {S : AddSubgroup R} (hS : WordsVan
     · exact Commute.zero_left _
   rw [hc.eq] at p
   have p' := congrArg (fun x => eval b 0 Φ * x * eval 0 a Φ) p
-  simp only at p'
   calc eval a b Φ = eval b 0 Φ * (eval 0 b Φ * eval a b Φ * eval a 0 Φ) * eval 0 a Φ := by
         rw [show eval b 0 Φ * (eval 0 b Φ * eval a b Φ * eval a 0 Φ) * eval 0 a Φ =
           (eval b 0 Φ * eval 0 b Φ) * eval a b Φ * (eval a 0 Φ * eval 0 a Φ) by noncomm_ring,
@@ -294,9 +296,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℚ C]
 
 /-- Evaluation intertwines morphisms. -/
 theorem eval_comp {X Y : C} (f : X ⟶ Y) {A B : End X} {A' B' : End Y}
-    (hA : (show X ⟶ X from A) ≫ f = f ≫ (show Y ⟶ Y from A'))
-    (hB : (show X ⟶ X from B) ≫ f = f ≫ (show Y ⟶ Y from B')) (p : FreeAlgebra ℚ (Fin 2)) :
-    (show X ⟶ X from eval A B p) ≫ f = f ≫ (show Y ⟶ Y from eval A' B' p) := by
+    (hA : A.asHom ≫ f = f ≫ A'.asHom)
+    (hB : B.asHom ≫ f = f ≫ B'.asHom) (p : FreeAlgebra ℚ (Fin 2)) :
+    (eval A B p).asHom ≫ f = f ≫ (eval A' B' p).asHom := by
   induction p using FreeAlgebra.induction with
   | grade0 r =>
     rw [AlgHom.commutes, AlgHom.commutes, Algebra.algebraMap_eq_smul_one,
@@ -311,14 +313,15 @@ theorem eval_comp {X Y : C} (f : X ⟶ Y) {A B : End X} {A' B' : End Y}
   | add p q hp hq =>
     rw [map_add, map_add]
     change (_ + _) ≫ f = f ≫ (_ + _)
-    rw [Preadditive.add_comp, Preadditive.comp_add, hp, hq]
+    rw [Preadditive.add_comp, Preadditive.comp_add]
+    exact congrArg₂ (· + ·) hp hq
 
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 
 /-- The endomorphisms in a tensor ideal, when their `N`-fold products vanish. -/
 def NilFamily.ofIdeal {N : ℕ} (J : AssociatorLaws.NilIdeal C)
-    (hJ : ∀ X : C, WordsVanish (R := End X) N (J.J X X)) : NilFamily (endClass C) N where
-  S X := J.J X X
+    (hJ : ∀ X : C, WordsVanish (R := End X) N ((J.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl))) : NilFamily (endClass C) N where
+  S X := (J.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)
   map_mem _ hf _ hA := by
     cases hf with
     | right X Z => exact J.whisker_right Z hA
@@ -345,6 +348,7 @@ def CatAssociator.rev (Ψ : CatAssociator C) : CatAssociator C where
   Joint := Ψ.Joint
   e_comp f A A' hA hA' h :=
     Ψ.e_comp f (-A) (-A') (neg_mem hA) (neg_mem hA') (by
+      change (-A.asHom) ≫ f = f ≫ (-A'.asHom)
       rw [Preadditive.neg_comp, Preadditive.comp_neg, h])
   Φ_comp := Ψ.Φ_comp
 
@@ -359,10 +363,10 @@ def AdmFamily.rev {Ψ : CatAssociator C} {I : InfBraiding C} (F : AdmFamily Ψ I
 associator modulo words of length `N`, for every infinitesimal braiding in the ideal. -/
 def AdmFamily.formal {N : ℕ} {E Φ : FreeAlgebra ℚ (Fin 2)}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 N E Φ) (I : InfBraiding C)
-    (J : AssociatorLaws.NilIdeal C) (hJ : ∀ X : C, WordsVanish (R := End X) N (J.J X X))
-    (ht : ∀ X Y : C, I.t X Y ∈ J.J (X ⊗ Y) (X ⊗ Y)) :
+    (J : AssociatorLaws.NilIdeal C) (hJ : ∀ X : C, WordsVanish (R := End X) N ((J.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)))
+    (ht : ∀ X Y : C, (I.t X Y).asHom ∈ J.J (X ⊗ Y) (X ⊗ Y)) :
     AdmFamily (CatAssociator.formal hE hΦ (.ofIdeal J hJ)) I where
-  S X := J.J X X
+  S X := (J.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)
   adm h := h
   joint _ _ := trivial
   t_mem := ht
@@ -381,23 +385,24 @@ variable {K : Type w} [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- If `ħ ^ N = 0`, the `N`-fold products of multiples of `ħ` vanish. -/
 theorem NilIdeal.ofNilpotent_words {N : ℕ} {h : K} (hN : h ^ N = 0) (X : C) :
-    WordsVanish (R := End X) N ((NilIdeal.ofNilpotent C h ⟨N, hN⟩).J X X) := by
+    WordsVanish (R := End X) N (((NilIdeal.ofNilpotent C h ⟨N, hN⟩).J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)) := by
   intro l hl hm
-  have p : ∀ l : List (End X), (∀ a ∈ l, ∃ g : X ⟶ X, a = h • g) →
-      ∃ g : X ⟶ X, l.prod = (h ^ l.length • g : X ⟶ X) := by
+  have p : ∀ l : List (End X), (∀ a ∈ l, ∃ g : X ⟶ X, a.asHom = h • g) →
+      ∃ g : X ⟶ X, l.prod.asHom = h ^ l.length • g := by
     intro l
     induction l with
-    | nil => intro _; exact ⟨𝟙 X, by simp⟩
+    | nil => intro _; exact ⟨𝟙 X, by rw [List.length_nil, pow_zero, one_smul]; rfl⟩
     | cons a l ih =>
       intro H
-      obtain ⟨g, rfl⟩ := H a (by simp)
+      obtain ⟨g, hg⟩ := H a (by simp)
       obtain ⟨g', e⟩ := ih fun b hb => H b (by simp [hb])
       refine ⟨g' ≫ g, ?_⟩
-      rw [List.prod_cons, e]
-      change (h ^ l.length • g') ≫ (h • g) = _
-      rw [Linear.smul_comp, Linear.comp_smul, smul_smul, List.length_cons, pow_succ]
+      rw [List.prod_cons]
+      change l.prod.asHom ≫ a.asHom = _
+      rw [e, hg, Linear.smul_comp, Linear.comp_smul, smul_smul, List.length_cons, pow_succ]
   obtain ⟨g, e⟩ := p l hm
-  rw [e, hl, hN, zero_smul]
+  refine End.ext ?_
+  rw [e, hl, hN, zero_smul]; rfl
 
 variable [Linear ℚ C] [SymmetricCategory C]
 

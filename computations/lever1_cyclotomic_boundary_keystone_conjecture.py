@@ -281,7 +281,10 @@ def main() -> int:
                     "McKay-mark structure exits at A₆ (n=6), where D(6) leaves the cyclotomic ring. "
                     "n=6 is also the unique exceptional S₆ (outer automorphism). Correlation; "
                     "causation open."))
-        out = wb.save()
+        out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic cyclotomic polynomial factorization of lever-1 binding periods over Z[q]; no numeric q0 calibration pin enters the computation.",
+    })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

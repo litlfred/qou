@@ -62,6 +62,7 @@ STRUCTURAL KEY (read FIRST):
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -79,6 +80,10 @@ from closed_form_cuts import li2q_pochhammer  # noqa: E402
 from experimental_constants import M_E_MEV as _M_E_MEV_CAL1  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 _START = time.monotonic()
 
@@ -525,40 +530,40 @@ def _main():
     print(f"\nWrote {wpath}")
     print("\n=== genuine derived V̂_i (std) ===")
     for n, v in vhat.items():
-        print(f"  {n:9s}: g0={float(v[0]):+.6f} g1={float(v[1]):+.6f} "
-              f"∏={float(v[0]*v[1]):.6f}  |g0|={float(mp.fabs(v[0])):.4f} "
-              f"|g1|={float(mp.fabs(v[1])):.4f}  (q₀={float(q):.5f})")
+        print(f"  {n:9s}: g0={_d(v[0]):+.6f} g1={_d(v[1]):+.6f} "
+              f"∏={_d(v[0]*v[1]):.6f}  |g0|={_d(mp.fabs(v[0])):.4f} "
+              f"|g1|={_d(mp.fabs(v[1])):.4f}  (q₀={_d(q):.5f})")
     print(f"  p/n g0 signal (raw V̂): "
-          f"{float(out['pn_signal_g0_relative_raw_vhat'])*100:+.2f}%")
+          f"{_d(mp.mpf(out['pn_signal_g0_relative_raw_vhat']) * 100):+.2f}%")
 
     print("\n=== full COMPLEX tower (+i0), per term ===")
     for n, t in towers_plus.items():
         print(f"  {n}:")
         for k in ("T1", "T2", "T3", "total"):
             c = mp.mpc(t[k])
-            print(f"    {k:6s} = {float(mp.re(c)):+.6f} {float(mp.im(c)):+.6f} i")
+            print(f"    {k:6s} = {_d(mp.re(c)):+.6f} {_d(mp.im(c)):+.6f} i")
 
     print("\n=== mechanism (a) Im across generators ===")
     for n, d in mech_a.items():
-        print(f"  {n:9s} Σ Im(T2 gen)={float(mp.mpf(d['sum_im_T2_generators'])):+.6f}"
-              f"  Im(total)={float(mp.mpf(d['im_total_tower'])):+.6f}"
+        print(f"  {n:9s} Σ Im(T2 gen)={_d(mp.mpf(d['sum_im_T2_generators'])):+.6f}"
+              f"  Im(total)={_d(mp.mpf(d['im_total_tower'])):+.6f}"
               f"  cancels={d['cancels_within_particle']}")
 
     print("\n=== mechanism (b) m_e normalisation ratio ===")
     for n, d in mech_b.items():
-        print(f"  {n:9s} ratio K/e: re={float(mp.mpf(d['ratio_K_over_electron']['re'])):+.6f}"
-              f" im={float(mp.mpf(d['ratio_K_over_electron']['im'])):+.6f}"
+        print(f"  {n:9s} ratio K/e: re={_d(mp.mpf(d['ratio_K_over_electron']['re'])):+.6f}"
+              f" im={_d(mp.mpf(d['ratio_K_over_electron']['im'])):+.6f}"
               f"  real={d['ratio_is_real']}")
 
     print("\n=== mechanism (d) branch average ===")
     for n, d in mech_d.items():
-        print(f"  {n:9s} avg: re={float(mp.mpf(d['average']['re'])):+.6f}"
-              f" im={float(mp.mpf(d['average']['im'])):+.2e}"
+        print(f"  {n:9s} avg: re={_d(mp.mpf(d['average']['re'])):+.6f}"
+              f" im={_d(mp.mpf(d['average']['im'])):+.2e}"
               f"  real={d['average_is_real']}")
 
     print("\n=== p/n signal under real projections ===")
     for proj, d in pn.items():
-        print(f"  {proj:24s} p/n={float(mp.mpf(d['pn_relative']))*100:+.3f}%")
+        print(f"  {proj:24s} p/n={_d(mp.mpf(d['pn_relative']) * 100):+.3f}%")
 
     print("\n=== raw m_p (MeV) per projection ===")
     for k, vv in raw_mp.items():

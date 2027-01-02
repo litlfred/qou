@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/hexadecapole-axisymmetric-jet-shape-factors",
+    "path": "folio/meqou-foundations/quantum-observable-universes/hexadecapole-axisymmetric-jet-shape-factors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70593f07b0e6",
+          "ts": "eb28e5f4e12a",
+          "lean": "d2edd32b5f7f",
+          "lean_statement": "160dfb1330ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "derive-selected-choices-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae836384ce484786a7c1d59b292ff7a48f814929",
+        "evidence": "Read statement, narrative proof and QOU/Nuclear/HexadecapoleShapeCost.lean together. Item 1 = volume_b2_eq_zero_iff; item 2 = surface_root, surface_integrand_jet, surface_shape_factor; item 3 = coulomb_shape_factor with the layer decomposition cited (coulombJet45); item 4 = deformation_energy_b2, deformation_energy_pos_iff; item 5 = quadrupole_cross_mean, quadrupole_cross_gradient_mean. The integral enters Lean through its even moments only, and the statement says so. Compiled, no sorry, standard axioms."
+      }
+    ]
+  }
+}

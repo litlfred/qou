@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/q-plancherel-bring-habiro-foundations-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "q-plancherel-bring-habiro-foundations-intro",
+  "kind": "prose",
+  "title": "$q$-Plancherel concentration, Bring lattices, and Habiro quotient obstructions",
+  "tags": [
+    "q-plancherel",
+    "brings-surface",
+    "habiro-ring",
+    "hyperbolic-volume",
+    "foundations"
+  ],
+  "text": "q-plancherel-bring-habiro-foundations-intro.md",
+  "provenance": "authored"
+}

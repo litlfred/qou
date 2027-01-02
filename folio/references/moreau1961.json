@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "moreau1961",
+  "type": "article-journal",
+  "title": "Constantes d'un îlot tourbillonnaire en fluide parfait barotrope",
+  "author": [
+    {
+      "family": "Moreau",
+      "given": "Jean-Jacques"
+    }
+  ],
+  "container-title": "Comptes Rendus hebdomadaires des séances de l'Académie des Sciences",
+  "volume": "252",
+  "page": "2810-2812",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "URL": "https://comptes-rendus.academie-sciences.fr/mecanique/articles/10.1016/j.crme.2017.12.006/",
+  "note": "Checked 2026-12-29 against the reference list of the 2018 Comptes Rendus Mécanique article on Moreau and helicity (10.1016/j.crme.2017.12.006); full text not read. Conservation of helicity, before moffatt1969."
+}

@@ -38,7 +38,7 @@ theorem braidTrace_eq_kz_of_intertwiner (c κ : ℂ) (hκ : GenericParameter.Not
             (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)))) := by
   rw [siteWeight_trace_kz_eq_jimbo_of_intertwiner c κ hκ]
   simp only [jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-  rw [← map_mul, trace_toEnd, jimboRep_eq_jimbo, JimboActionKernel.jimbo_apply,
+  erw [← map_mul]; rw [trace_toEnd, jimboRep_eq_jimbo, JimboActionKernel.jimbo_apply,
     AlgEquiv.apply_symm_apply, braidTrace, QOU.IwahoriHecke.MarkovNormalized.markovTr,
     QOU.IwahoriHecke.QuantumTrace.qTrace]
 

@@ -648,13 +648,14 @@ if __name__ == "__main__":
           f"n={summary['demazure_growth_demo']['n']}, "
           f"full crystal = "
           f"{summary['demazure_growth_demo']['full_crystal_size']} verts):")
+    from decimal import Decimal
     for row in summary["demazure_growth_demo"]["by_reduced_word_length"]:
-        frac_f = float(row["fraction_of_full"])
-        bar = "█" * int(frac_f * 20)
+        frac_d = Decimal(row["fraction_of_full"])
+        bar = "█" * int(frac_d * 20)
         print(
             f"    ℓ(w)={row['reduced_word_length']:2d}  "
             f"|B_w(λ)|={row['subcrystal_size']:3d}  "
-            f"({frac_f:.1%})  {bar}"
+            f"({frac_d * 100:.1f}%)  {bar}"
         )
 
     if summary["all_passed"]:
@@ -689,5 +690,12 @@ if __name__ == "__main__":
             source="Weyl dimension formula; "
                    "Bump-Schilling, Crystal Bases (2017) §3.1",
         )
-    out_path = w.save()
+    out_path = w.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure integer Kashiwara crystal operators, SSYT BFS, and Demazure subcrystals; never reads q0"
+            ),
+        }
+    )
     print(f"\n  Witness written → {out_path.name}")

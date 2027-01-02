@@ -17,7 +17,7 @@ namespace MathlibExt.EisensteinHalf
 theorem tendsto_log_add (a s : ℂ) (hs : s ∈ slitPlane) :
     Tendsto (fun N : ℕ => log (a + s * N) - (Real.log N : ℂ)) atTop (𝓝 (log s)) := by
   have h1 : Tendsto (fun N : ℕ => a * ((N : ℂ))⁻¹ + s) atTop (𝓝 (a * 0 + s)) :=
-    (RCLike.tendsto_inverse_atTop_nhds_zero_nat ℂ).const_mul a |>.add_const s
+    (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).const_mul a |>.add_const s
   rw [mul_zero, zero_add] at h1
   refine ((continuousAt_clog hs).tendsto.comp h1).congr' ?_
   filter_upwards [eventually_gt_atTop 0, h1.eventually_ne (slitPlane_ne_zero hs)] with N hN hne

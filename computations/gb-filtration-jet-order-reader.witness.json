@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:50:02.646611+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T18:04:03.328955+00:00",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "assertions": [
     {
       "name": "gb_reader_knot_named_rows_have_single_component",
@@ -16,8 +16,8 @@
   "durationMs": 0,
   "computation": "gb-filtration-jet-order-reader",
   "scriptFile": "gb_filtration_jet_order_reader.py",
-  "scriptHash": "0ec774812049",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "scriptHash": "ac4ae3be4fe5",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -145,5 +145,7 @@
     }
   ],
   "audit_reference": "AUDIT-DEEP-2026-05.md §5 P6, docs/coordination/1ppb.md",
-  "pr": "#564"
+  "pr": "#564",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "structural GB-filtration jet-order sparsity pattern reader; never reads q0"
 }

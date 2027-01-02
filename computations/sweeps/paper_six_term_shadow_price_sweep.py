@@ -274,7 +274,7 @@ def isospin_mirror_test(label_a, Z_a, N_a, label_b, Z_b, N_b):
     tot_b, _ = shadow_price_total(Z_b, N_b)
     dt_b = time.time() - t0
     diff = tot_a - tot_b
-    rel = abs(diff) / max(abs(tot_a), abs(tot_b), 1e-30)
+    rel = abs(diff) / max(abs(tot_a), abs(tot_b), mp.mpf("1e-30"))
     print(f"  {label_a}: B_shadow = {mp.nstr(tot_a, 7)}  ({dt_a:.2f}s)")
     print(f"  {label_b}: B_shadow = {mp.nstr(tot_b, 7)}  ({dt_b:.2f}s)")
     print(f"  diff      = {mp.nstr(diff, 7)}  ({mp.nstr(100 * rel, 5)}% relative)")
@@ -284,7 +284,8 @@ def isospin_mirror_test(label_a, Z_a, N_a, label_b, Z_b, N_b):
 if __name__ == "__main__":
     print("BW SHADOW-PRICE DECOMPOSITION SWEEP")
     print("=" * 80)
-    print(f"q_0 = {float(Q0):.6f}")
+    from decimal import Decimal as _Dec
+    print(f"q_0 = {_Dec(mp.nstr(mp.mpf(Q0), 18)):.6f}")
     print()
     print("Each isotope's binding decomposed as:")
     print("    B = m_e · Σ_λ C_λ(q) · S_λ(Z, N, A)")
@@ -330,7 +331,7 @@ if __name__ == "__main__":
         tot_T = T["B_shadow"]
         tot_3He = He3["B_shadow"]
         diff = tot_T - tot_3He
-        rel = abs(diff) / max(abs(tot_T), abs(tot_3He), 1e-30) * 100
+        rel = abs(diff) / max(abs(tot_T), abs(tot_3He), mp.mpf("1e-30")) * 100
         print(f"  T:   B_shadow = {mp.nstr(tot_T, 7)}")
         print(f"  ³He: B_shadow = {mp.nstr(tot_3He, 7)}")
         print(f"  diff = {mp.nstr(diff, 7)}  ({mp.nstr(rel, 5)}% relative)")

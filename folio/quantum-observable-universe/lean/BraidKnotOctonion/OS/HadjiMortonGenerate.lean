@@ -15,7 +15,7 @@ that turn `j` times around the annulus, `j` a non-zero integer. The proof of Mor
 theorem gives the same statement for the closed powers of the turn (`annulus_mem_zero`). By
 `closed_turn_mem` these are polynomials in the closed rows `h_n` and `h*_n` (`adjoin_rows`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -42,13 +42,14 @@ theorem adjoin_rows :
   letI := pairEF (good hδ)
   rw [eq_top_iff]
   intro x _
-  have hx := annulus_mem_zero (good hδ) x
+  have hx := annulus_mem_zero (good hδ) x.asHom
   refine Algebra.adjoin_le (S := rows (skein_E (good hδ)) (skein_F (good hδ)) H) ?_ hx
   rintro _ ⟨j, rfl⟩
   have comm := morton_annulus_comm (good hδ)
   let a : (End (⟨OSCat.E _ _ _ _⟩ : HTr R (T s v δ)))ˣ :=
-    ⟨tE R (OSCat.E _ _ _ _), bendA R (OSCat.E _ _ _ _) (OSCat.F _ _ _ _) (turn R (OSCat.F _ _ _ _)),
-      (comm _ _).trans turn_bend, turn_bend⟩
+    ⟨tE R (OSCat.E _ _ _ _), bendA R (OSCat.E _ _ _ _) (OSCat.F _ _ _ _)
+        (End.of (turn R (OSCat.F _ _ _ _))),
+      (comm _ _).trans (End.ext turn_bend), End.ext turn_bend⟩
   have key := closed_turn_mem (skein_E (good hδ)) (skein_F (good hδ)) hH comm
     (loopE (dim_loop (good hδ))) (loopE_E (cup_frame (good hδ)))
     (loopE_F (cup_frame (good hδ)) (cap_frame (good hδ)))
@@ -56,16 +57,26 @@ theorem adjoin_rows :
       (v : R) • incl.map (cupE v (OSCat.E (s : R) ((s⁻¹ : Rˣ) : R) ((v⁻¹ : Rˣ) : R) δ) (OSCat.F _ _ _ _)) := by
     rw [← incl_smul, cupE, smul_smul, v.mul_inv, one_smul]; rfl
   have e := (tr_turn (annulusStrand (good hδ)) a rfl j).trans
-    ((congrArg (· ≫ _) hcup).trans (Linear.smul_comp _ _ _ _ _ _))
+    (End.ext ((congrArg (· ≫ _) hcup).trans (Linear.smul_comp _ _ _ _ _ _)))
   refine (congrArg (· ∈ rows (skein_E (good hδ)) (skein_F (good hδ)) H) e).mpr
     ((rows _ _ H).smul_mem ?_ _)
   cases j with
   | ofNat k => 
+    have hk : ((a ^ Int.ofNat k : (End (⟨OSCat.E _ _ _ _⟩ : HTr R (T s v δ)))ˣ) :
+        End (⟨OSCat.E _ _ _ _⟩ : HTr R (T s v δ))) = tE R (OSCat.E _ _ _ _) ^ k := by
+      rw [Int.ofNat_eq_natCast, zpow_natCast, Units.val_pow_eq_pow_val]
     have := (key k).1
-    simpa using this
+    rw [← hk] at this
+    exact this
   | negSucc k =>
-    rw [zpow_negSucc, ← inv_pow]
-    simpa using (key (k + 1)).2
+    have hk : ((a ^ Int.negSucc k : (End (⟨OSCat.E _ _ _ _⟩ : HTr R (T s v δ)))ˣ) :
+        End (⟨OSCat.E _ _ _ _⟩ : HTr R (T s v δ))) =
+        bendA R (OSCat.E _ _ _ _) (OSCat.F _ _ _ _) (End.of (turn R (OSCat.F _ _ _ _))) ^ (k + 1) := by
+      rw [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
+      rfl
+    have := (key (k + 1)).2
+    rw [← hk] at this
+    exact this
 
 end
 

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "he4_all_bonds_modular.py",
  "case": "4He tetrahedron, all 54 bonds, lexicographic, positive band",
  "T_laurent": {
   "60": "1",

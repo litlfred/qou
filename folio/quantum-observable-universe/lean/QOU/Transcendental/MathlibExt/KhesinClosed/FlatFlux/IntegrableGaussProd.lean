@@ -56,7 +56,7 @@ lemma integrable_gauss_prod (hη : ClosedCurve 1 η) {J : R3 → R3} (hJ : Conti
       _ = ENNReal.ofReal (6 * (C * B)) * ∫⁻ x in D, ENNReal.ofReal (ker (x - η t)) := by
           rw [lintegral_indicator hD, lintegral_const_mul]
           exact (measurable_ker.comp (measurable_id.sub_const _)).ennreal_ofReal
-      _ ≤ _ := mul_le_mul_left' (lintegral_ker_le _ _) _
+      _ ≤ _ := mul_le_mul_right (lintegral_ker_le _ _) _
   rw [HasFiniteIntegral, lintegral_prod_symm _ hm.enorm]
   refine lt_of_le_of_lt (lintegral_mono_ae (hB.mono fun t ht => hb t ht)) ?_
   rw [lintegral_const, Measure.restrict_apply_univ, Real.volume_Ioc]

@@ -108,7 +108,6 @@ theorem edge_move (hΦ : ∀ y ∈ edgeDom, HasDerivAt (fun s => Φ (shift y s))
             exact_mod_cast this
           rw [if_pos rfl, if_pos rfl]
           rw [d2] at m2
-          dsimp only
           rw [d1, d2]
           exact rec_dom i0 a0 m0 m2
         · have d1 : u (n + 1) = u (n + 2) + 2 := by
@@ -119,12 +118,12 @@ theorem edge_move (hΦ : ∀ y ∈ edgeDom, HasDerivAt (fun s => Φ (shift y s))
             exact_mod_cast this
           rw [if_neg (by norm_num), if_neg (by norm_num)]
           rw [d2] at m0
-          dsimp only
           rw [d1, d2]
           exact rec_dom i0 a2 m2 m0)
       (by rw [yp 0 (by omega)]; exact k0) (by rw [yp 1 (by omega)]; exact k1) N le_rfl
     rw [yp N (by omega)] at this
-    refine (show |gerr Φ (h i) (x i, M i)| ≤ _ by simpa only [huN] using this).trans_lt ?_
+    refine (show |gerr Φ (h i) (x i, M i)| ≤
+      C * (max |gerr Φ (h i) (v i, M i)| |gerr Φ (h i) (v i + 2, M i)| + h i) by rw [← huN]; exact this).trans_lt ?_
     have : max |gerr Φ (h i) (v i, M i)| |gerr Φ (h i) (v i + 2, M i)| < ε / (4 * C) := max_lt e0 e1
     calc C * (_ + h i) < C * (ε / (4 * C) + ε / (4 * C)) := by gcongr
       _ = ε / 2 := by field_simp; ring

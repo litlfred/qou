@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.TLRectDiagrams
 import HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate
 import Mathlib.CategoryTheory.Linear.Basic
 
+
 /-!
 # The rectangular Temperley–Lieb category `TLCat K δ` (milestones M4a and M4c)
 
@@ -168,25 +169,28 @@ section Bridge
 variable (δ)
 
 /-- The generator family `eᵢ ↦ Uᵢ` on `n + 1` strands. -/
-abbrev gen (n : ℕ) (i : Fin n) : End (obj δ (n + 1)) := Uh (n + 1) i.val (by omega)
+abbrev gen (n : ℕ) (i : Fin n) : End (obj δ (n + 1)) := End.of (Uh (n + 1) i.val (by omega))
 
 theorem gen_sq (n : ℕ) (i : Fin n) :
     gen δ n i * gen δ n i = algebraMap K (End (obj δ (n + 1))) δ * gen δ n i := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  ext
   exact Uh_sq _
 
 theorem gen_adj (n : ℕ) (i j : Fin n) (hij : adjFin i j) :
     gen δ n i * gen δ n j * gen δ n i = gen δ n i := by
-  show gen δ n i ≫ gen δ n j ≫ gen δ n i = gen δ n i
+  ext
+  change (gen δ n i).asHom ≫ (gen δ n j).asHom ≫ (gen δ n i).asHom = (gen δ n i).asHom
   rcases hij with h | h
-  · rw [show gen δ n j = Uh (n + 1) (i.val + 1) (by omega) from Uh_congr h.symm _ _]
+  · rw [show (gen δ n j).asHom = Uh (n + 1) (i.val + 1) (by omega) from Uh_congr h.symm _ _]
     exact Uh_adj (by omega)
-  · rw [show gen δ n i = Uh (n + 1) (j.val + 1) (by omega) from Uh_congr h.symm _ _]
+  · rw [show (gen δ n i).asHom = Uh (n + 1) (j.val + 1) (by omega) from Uh_congr h.symm _ _]
     exact Uh_adj' (by omega)
 
 theorem gen_comm (n : ℕ) (i j : Fin n) (hij : ¬ adjFin i j) :
     gen δ n i * gen δ n j = gen δ n j * gen δ n i := by
-  show gen δ n j ≫ gen δ n i = gen δ n i ≫ gen δ n j
+  ext
+  change (gen δ n j).asHom ≫ (gen δ n i).asHom = (gen δ n i).asHom ≫ (gen δ n j).asHom
   simp only [adjFin, not_or] at hij
   rcases lt_trichotomy i.val j.val with h | h | h
   · exact (Uh_far (by omega) (by omega)).symm
@@ -203,10 +207,14 @@ noncomputable def toEnd (n : ℕ) : TLFin K δ n →ₐ[K] End (obj δ (n + 1)) 
 @[simp] theorem toEnd_e (n : ℕ) (i : Fin n) : toEnd δ n (e K δ adjFin i) = gen δ n i :=
   lift_e _ _ _ _ _ _ _ i
 
-theorem toEnd_mul (n : ℕ) (x y : TLFin K δ n) : toEnd δ n (x * y) = toEnd δ n y ≫ toEnd δ n x :=
-  map_mul _ _ _
+theorem toEnd_mul (n : ℕ) (x y : TLFin K δ n) :
+    (toEnd δ n (x * y)).asHom = (toEnd δ n y).asHom ≫ (toEnd δ n x).asHom := by
+  rw [map_mul]; rfl
 
-theorem toEnd_one (n : ℕ) : toEnd δ n 1 = 𝟙 _ := map_one _
+theorem toEnd_one (n : ℕ) : (toEnd δ n 1).asHom = 𝟙 _ := by rw [map_one]; rfl
+
+/-- Addition in `End` is addition of the underlying morphisms. -/
+theorem toEnd_add_asHom {n : ℕ} (a b : End (obj δ n)) : (a + b).asHom = a.asHom + b.asHom := rfl
 
 end Bridge
 
@@ -227,7 +235,7 @@ theorem cupH_capH (n : ℕ) : cupH (δ := δ) n ≫ capH n = δ • 𝟙 _ := by
 /-- **Cap then cup is the last generator:** `capH ≫ cupH = toEnd(e_{n})` on `n + 2` strands,
 i.e. `Uₙ` joining the strands `n, n + 1`. -/
 theorem capH_cupH (n : ℕ) :
-    capH (δ := δ) n ≫ cupH n = toEnd δ (n + 1) (e K δ adjFin (Fin.last n)) := by
+    capH (δ := δ) n ≫ cupH n = (toEnd δ (n + 1) (e K δ adjFin (Fin.last n))).asHom := by
   rw [toEnd_e, dg_comp Cap_comp_Cup, pow_zero, one_smul]
   rfl
 
@@ -255,7 +263,7 @@ On generators this is `Uh_cupH`; both sides are additive, `K`-linear and multipl
 (in the sense `x y ↦ (y ≫ x)`), so the set of `x` where it holds is a subalgebra containing the
 generators, hence everything (`mem_adjoin_e`). -/
 theorem toEnd_comp_cupH (m : ℕ) (x : TLFin K δ m) :
-    toEnd δ m x ≫ cupH (m + 1) = cupH (m + 1) ≫ toEnd δ (m + 2) (incl2 m x) := by
+    (toEnd δ m x).asHom ≫ cupH (m + 1) = cupH (m + 1) ≫ (toEnd δ (m + 2) (incl2 m x)).asHom := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -267,14 +275,15 @@ theorem toEnd_comp_cupH (m : ℕ) (x : TLFin K δ m) :
     change (r • 𝟙 (obj δ (m + 1))) ≫ cupH (m + 1) = cupH (m + 1) ≫ (r • 𝟙 (obj δ (m + 3)))
     rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
+    rw [map_add, map_add, map_add, toEnd_add_asHom, toEnd_add_asHom, Preadditive.add_comp,
+      Preadditive.comp_add, hy, hz]
   | mul y z _ _ hy hz =>
     rw [toEnd_mul, map_mul (incl2 m), toEnd_mul, Category.assoc, hy, ← Category.assoc, hz,
       Category.assoc]
 
 /-- **Naturality of the cap.** `toEnd (ι² x) ≫ cap = cap ≫ toEnd x`. -/
 theorem toEnd_comp_capH (m : ℕ) (x : TLFin K δ m) :
-    toEnd δ (m + 2) (incl2 m x) ≫ capH (m + 1) = capH (m + 1) ≫ toEnd δ m x := by
+    (toEnd δ (m + 2) (incl2 m x)).asHom ≫ capH (m + 1) = capH (m + 1) ≫ (toEnd δ m x).asHom := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -286,7 +295,8 @@ theorem toEnd_comp_capH (m : ℕ) (x : TLFin K δ m) :
     change (r • 𝟙 (obj δ (m + 3))) ≫ capH (m + 1) = capH (m + 1) ≫ (r • 𝟙 (obj δ (m + 1)))
     rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
+    rw [map_add, map_add, map_add, toEnd_add_asHom, toEnd_add_asHom, Preadditive.add_comp,
+      Preadditive.comp_add, hy, hz]
   | mul y z _ _ hy hz =>
     rw [map_mul (incl2 m), toEnd_mul, toEnd_mul, Category.assoc, hy, ← Category.assoc, hz,
       Category.assoc]

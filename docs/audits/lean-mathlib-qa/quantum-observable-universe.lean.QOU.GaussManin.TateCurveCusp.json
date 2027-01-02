@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/GaussManin/TateCurveCusp.lean",
+  "verdicts": {
+    "coeff_intCast_mul": {
+      "hash": "07962200bb63",
+      "reuse": {
+        "result": "unsure",
+        "evidence": "Polynomial.coeff_intCast_mul exists; a PowerSeries version was not found by name at the pinned rev; check PowerSeries.coeff_mul_C / map lemmas"
+      },
+      "contribute": {
+        "result": "unsure",
+        "evidence": "If no PowerSeries.coeff_intCast_mul exists upstream, this one-liner is a small mathlib4 candidate; not checked against current mathlib4 master."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

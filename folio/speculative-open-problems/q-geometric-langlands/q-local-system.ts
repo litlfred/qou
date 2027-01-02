@@ -6,7 +6,7 @@ export default definition({
   lean: { ref: "qou:QOU.QLanglands.gaugeAction", validation: "leanok" },
   title: "$q$-Local system",
   uses: [
-    "quantum-observable-universe:def:aether-parameter",
+    "meqou-foundations:def:aether-parameter",
   ],
   cites: ["aganagic2018", "birkhoff1913", "vanderput-reversat2007"],
   authorNotes: [

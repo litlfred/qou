@@ -24,5 +24,5 @@ The statement. The source asks four properties of the operator `BS` on smooth, c
   functional `λ` that vanishes on gradients and on fields without divergence, and is not zero. If `W ≠ 0` is a field of compact support
   without divergence, then `V ↦ BS(V) - λ(V) W` has the four properties, but it is not `BS`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
 -/

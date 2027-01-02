@@ -23,6 +23,6 @@ theorem summable_pow_mono {b : ℕ → ℂ} {ℓ n : ℕ} (h : ℓ ≤ n)
   · simp
   have : (1 : ℝ) ≤ m := by exact_mod_cast h0
   gcongr
-  exact this
+  try exact this
 
 end QOU.MassTheory.McSpiritRolenModularResurgence

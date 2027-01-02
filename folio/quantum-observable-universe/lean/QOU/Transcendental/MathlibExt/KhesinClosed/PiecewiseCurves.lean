@@ -88,7 +88,7 @@ theorem exists_crossing_disc (hI : ∀ x : M, extChartAt I x x ∈ interior (ran
   have hnh := Icc_mem_nhds ht'.1 ht'.2
   have hbs : b j t ∈ (k i).source := hks i t htp'
   have hcd : DifferentiableAt ℝ (fun t => k i (b j t)) t :=
-    ((hkc i).contDiffAt hnh).differentiableAt le_rfl
+    ((hkc i).contDiffAt hnh).differentiableAt one_ne_zero
   have hbm : MDifferentiableAt 𝓘(ℝ, ℝ) I (b j) t := by
     have h5 : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s => (k i).symm (k i (b j s))) t :=
       ((hk i).mdiff_symm _).comp t (mdifferentiableAt_iff_differentiableAt.2 hcd)

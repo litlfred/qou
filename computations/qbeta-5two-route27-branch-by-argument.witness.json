@@ -58,5 +58,14 @@
     "ruled_out": "G6: Re(1 - x y_j) > 0 does NOT hold on the arc -- it fails near the endpoint. Recorded so the route is not retried.",
     "still_open": "the three inequalities themselves. This probe does not prove them; it measures them and prices the trade.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route27_branch_by_argument_probe.py",
+  "scriptHash": "0235fe4540a9",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:03:59.324370+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact 5_2 knot argument-branch complex-volume geometry; no q0 calibration pin enters the computation."
 }

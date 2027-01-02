@@ -132,7 +132,7 @@ theorem balanced_ratio {R : Type*} [CommRing R] (qi : R) (trW : ℕ × ℕ × �
 reads only which block weights are nonzero, is unchanged. -/
 theorem balanced_ne_zero_iff {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
     (trW : ℕ × ℕ × ℕ → R) (l : ℕ × ℕ × ℕ) : balanced qi trW l ≠ 0 ↔ trW l ≠ 0 := by
-  have hu : IsUnit (qi ^ (2 * psize l)) := (isUnit_of_mul_eq_one_right q qi hqi).pow _
+  have hu : IsUnit (qi ^ (2 * psize l)) := (IsUnit.of_mul_eq_one_right (b := qi) q hqi).pow _
   simp only [balanced, ne_eq, hu.mul_right_eq_zero]
 
 variable {R : Type*} [CommRing R] {qi : R} {trW : ℕ × ℕ × ℕ → R}

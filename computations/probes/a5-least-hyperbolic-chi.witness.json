@@ -218,5 +218,12 @@
     "subdivision_54_180_120_chi_minus_6": true
   },
   "passed": 14,
-  "total": 14
+  "total": 14,
+  "scriptFile": "a5_least_hyperbolic_chi_probe.py",
+  "scriptHash": "1e4360922dc8",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:42.380276+00:00",
+  "durationMs": 0
 }

@@ -1,4 +1,4 @@
-"""Generator of folio/quantum-observable-universe/lean/MathlibExt/Electrical/FacetSqrt3Flip.lean (issue #11170, bean qou-fvb0).
+"""Generator of folio/quantum-observable-universe/lean/QOU/Electrical/FacetSqrt3Flip.lean (issue #11170, bean qou-fvb0).
 Exact sympy: writes each of the 18 sqrt3-flip weights with q = p^2, n = sqrt(p^4+p^2+1), m = sqrt((p^2+1)(p^4+1)),
 checks it is r^-1 times a monomial, and emits the Lean ideal-membership certificate (division by the Groebner basis
 {n^2 - (p^4+p^2+1), m^2 - (p^2+1)(p^4+1)}, leading terms coprime). The Lean file it writes is then checked by lean."""
@@ -137,4 +137,4 @@ theorem all_weights_pos (p n : K) (hp : 0 < p) (hn : 0 < n) :
 
 end MathlibExt.Electrical.FacetSqrt3Flip
 ''')
-open(pathlib.Path(__file__).resolve().parents[3]/'folio/quantum-observable-universe/lean/MathlibExt/Electrical/FacetSqrt3Flip.lean','w').write("\n".join(s))
+open(pathlib.Path(__file__).resolve().parents[3]/'folio/quantum-observable-universe/lean/QOU/Electrical/FacetSqrt3Flip.lean','w').write("\n".join(s))

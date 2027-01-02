@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-hodge-laplacian-relation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hodge-laplacian-relation",
+  "kind": "remark",
+  "title": "Self-adjointness of the $q$-Laplacian",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-harmonic-form",
+    "papers/meqou-foundations/blocks/def-q-hodge-star",
+    "papers/meqou-foundations/blocks/rem-q-codifferential-formula"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-harmonic-form",
+  "tags": [
+    "hodge",
+    "laplacian",
+    "self-adjoint"
+  ],
+  "text": "hodge-laplacian-relation.md",
+  "provenance": "authored"
+}

@@ -74,7 +74,8 @@ theorem isComod_iff_isCoMap (p : Kˣ) {n m : ℕ}
     (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)) :
     IsComod (OqSU2 K p) (oqMatrix p) F ↔
       IsCoMap (tpow (fund p) n) (tpow (fund p) m) (coeff F) := by
-  rw [isComod_iff, oqMatrix_eq_fund]
+  refine (isComod_iff _).trans ?_
+  rw [oqMatrix_eq_fund]
   rfl
 
 /-- **M9b in Temperley–Lieb form.** Under the generic hypotheses (`q` a unit, `δ = −(q + q⁻¹)`,

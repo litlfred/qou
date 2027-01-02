@@ -5,7 +5,7 @@ and Monotonic `StagedCut` Observational Accuracy.
 
 Pairs with:
   - `folio/quantum-observable-universe/lean/QOU/Core/OntologicalTranscriptionAndCountingTower.lean`
-  - `folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.{ts,md}`
+  - `folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring.{ts,md}`
 
 Evaluates at `WORK_DPS = 95`, `OUT_DPS = 85`, strictly proton-pinned `q_0^{(p)} = q_at(95)`
 (`q0Anchor = "proton"`, muon pin on hold per `2026-11-28` owner ruling; zero `float64`;

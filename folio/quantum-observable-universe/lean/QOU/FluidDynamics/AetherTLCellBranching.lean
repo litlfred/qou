@@ -509,8 +509,7 @@ theorem sum_resLS_none (Q : LS L → Prop) [DecidablePred Q] (g : LS L → M) :
     simp only [mem_filter, mem_univ, true_and] at hu
     have he : resLS ⟨extD u.1, extD_isLS u.2⟩ = u := LS.ext (res_extD u.1)
     refine ⟨⟨extD u.1, extD_isLS u.2⟩, ?_, he⟩
-    simp only [mem_filter, mem_univ, true_and]
-    exact ⟨extD_last _, by rw [he]; exact hu⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, extD_last _, by rw [he]; exact hu⟩
 
 /-- `nd` counts the defects. -/
 theorem nd_eq_card (u : Conf L) : nd u = (univ.filter fun k => u k = none).card := by

@@ -276,49 +276,52 @@ end TropicalNewtonProfile
 
 section ConventionDKnotFactor
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Pullback of the proved Convention-D Ocneanu trace `SeminormalRep.wtrace` (`z_D = q^3/(q^2+1)`)
-along any `K`-algebra homomorphism `B : IwahoriHecke K q m →ₐ[K] SchurWeyl.Hecke K q q⁻¹ n`. -/
-noncomputable def pullbackConventionDTrace {q : K} {m n : ℕ}
-    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q q⁻¹ n) :
+/-- Pullback of the proved Convention-D Ocneanu trace `SeminormalRep.wtraceOf`
+(`z_D = q^3 · (q^2 + 1)⁻¹`) along any `K`-algebra homomorphism
+`B : IwahoriHecke K q m →ₐ[K] SchurWeyl.Hecke K q qi n`. -/
+noncomputable def pullbackConventionDTrace {q qi : K} {m n : ℕ}
+    (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q qi n) :
     QOU.Hecke.IwahoriHecke K q m →ₗ[K] K :=
-  (SeminormalRep.wtrace q hq0 hq2 n).comp B.toLinearMap
+  (SeminormalRep.wtraceOf q qi hqi hq2 n).comp B.toLinearMap
 
-theorem pullbackConventionDTrace_cyclic {q : K} {m n : ℕ}
-    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q q⁻¹ n)
+theorem pullbackConventionDTrace_cyclic {q qi : K} {m n : ℕ}
+    (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
+    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q qi n)
     (x y : QOU.Hecke.IwahoriHecke K q m) :
-    pullbackConventionDTrace hq0 hq2 B (x * y) = pullbackConventionDTrace hq0 hq2 B (y * x) := by
+    pullbackConventionDTrace hqi hq2 B (x * y) = pullbackConventionDTrace hqi hq2 B (y * x) := by
   simp only [pullbackConventionDTrace, LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_mul]
-  exact SeminormalRep.wtrace_cyclic q hq0 hq2 n (B x) (B y)
+  exact SeminormalRep.wtraceOf_cyclic q qi hqi hq2 n (B x) (B y)
 
-/-- **`KnotFactorFrobeniusPairing` instantiated at Convention D (`z_D = q^3/(q^2+1)`) via `ofHecke`.**
-Given a Wedderburn splitting `E` of `IwahoriHecke K q m` and a Hecke-model homomorphism `B` into
-`SchurWeyl.Hecke`, the Convention-D Ocneanu trace factors uniquely as `τ(x · κ_D)`. -/
-noncomputable def ofHeckeConventionD {q : K} {m n : ℕ}
+/-- **`KnotFactorFrobeniusPairing` instantiated at Convention D (`z_D = q^3 · (q^2 + 1)⁻¹`) via
+`ofHecke`.** Given a Wedderburn splitting `E` of `IwahoriHecke K q m` and a Hecke-model
+homomorphism `B` into `SchurWeyl.Hecke`, the Convention-D Ocneanu trace factors uniquely as
+`τ(x · κ_D)`. -/
+noncomputable def ofHeckeConventionD {q qi : K} {m n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (E : QOU.Hecke.IwahoriHecke K q m ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i)
-    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q q⁻¹ n) :
+    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q qi n) :
     KnotFactorFrobeniusPairing K (QOU.Hecke.IwahoriHecke K q m) :=
-  ofHecke hq0.isUnit E a (pullbackConventionDTrace hq0 hq2 B) (pullbackConventionDTrace_cyclic hq0 hq2 B)
+  ofHecke (IsUnit.of_mul_eq_one (a := q) qi hqi) E a
+    (pullbackConventionDTrace hqi hq2 B) (pullbackConventionDTrace_cyclic hqi hq2 B)
 
-theorem ofHeckeConventionD_factors {q : K} {m n : ℕ}
+theorem ofHeckeConventionD_factors {q qi : K} {m n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (E : QOU.Hecke.IwahoriHecke K q m ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i)
-    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q q⁻¹ n)
+    (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q qi n)
     (x : QOU.Hecke.IwahoriHecke K q m) :
-    SeminormalRep.wtrace q hq0 hq2 n (B x) =
-      (ofHeckeConventionD hq0 hq2 E a B).pairingTrace
-        (x * (ofHeckeConventionD hq0 hq2 E a B).knotFactor) :=
-  (ofHeckeConventionD hq0 hq2 E a B).factorisation_holds x
+    SeminormalRep.wtraceOf q qi hqi hq2 n (B x) =
+      (ofHeckeConventionD hqi hq2 E a B).pairingTrace
+        (x * (ofHeckeConventionD hqi hq2 E a B).knotFactor) :=
+  (ofHeckeConventionD hqi hq2 E a B).factorisation_holds x
 
 end ConventionDKnotFactor
 

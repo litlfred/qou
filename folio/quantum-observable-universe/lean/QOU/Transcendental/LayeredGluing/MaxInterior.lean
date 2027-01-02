@@ -87,7 +87,7 @@ theorem pos_of_isBendMax {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool
           constructor <;> intro h j <;> fin_cases j
           exacts [a ▸ h 0, c ▸ h 2, b ▸ h 1, a.symm ▸ h 0, b.symm ▸ h 2, c.symm ▸ h 1]
       have hσ' : ∀ i j : Fin m, Relation.ReflTransGen (fun a b => σ.symm a = b) i j := fun i j => by
-        refine Relation.reflTransGen_swap.1 ((hσ j i).mono fun a b e => ?_)
+        refine Relation.reflTransGen_swap.1 (Relation.ReflTransGen.mono (fun a b e => ?_) _ _ (hσ j i))
         show σ.symm b = a
         rw [← e, Equiv.symm_apply_apply]
       refine hflat ((sym W h).1 (no_flat_after_fan hone hσ' (isBendMax_symmetry hW).2 (fun i hi => (sym U i).2 (hU i hi))

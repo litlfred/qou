@@ -18,5 +18,10 @@
       ]
     ]
   },
-  "note": "Two of pi, Gamma(1/5), Gamma(2/5) are algebraically independent. Cited as the class GrinspanFifths in QOU/Transcendental/Zeta/GammaKnownCases.lean. Title checked via MaRDI portal Item:Q1609540 (2026-12-04); pages not checked."
+  "note": "Two of pi, Gamma(1/5), Gamma(2/5) are algebraically independent. Cited as the class GrinspanFifths in QOU/Transcendental/Zeta/GammaKnownCases.lean. Title checked via MaRDI portal Item:Q1609540 (2026-12-04); pages not checked.",
+  "issue": "1",
+  "page": "136-176",
+  "publisher": "Elsevier",
+  "DOI": "10.1006/jnth.2001.2733",
+  "URL": "https://doi.org/10.1006/jnth.2001.2733"
 }

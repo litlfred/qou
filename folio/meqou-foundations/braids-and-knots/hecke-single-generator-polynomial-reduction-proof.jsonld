@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-single-generator-polynomial-reduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-single-generator-polynomial-reduction",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-single-generator-polynomial-reduction",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "cayley-hamilton",
+    "polynomial-reduction"
+  ],
+  "text": "hecke-single-generator-polynomial-reduction-proof.md",
+  "provenance": "authored"
+}

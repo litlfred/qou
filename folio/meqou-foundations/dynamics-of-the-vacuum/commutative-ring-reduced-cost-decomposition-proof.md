@@ -1,0 +1,1 @@
+Expanding the finite sum $\sum_{j=1}^m z_j \bigl(c_j - \sum_{i=1}^d A_{ij} y_i\bigr) = \sum_{j=1}^m z_j c_j - \sum_{i=1}^d \bigl(\sum_{j=1}^m A_{ij} z_j\bigr) y_i$ by distributivity and Fubini interchange of finite sums over $K$ yields $\mathrm{configCost}(c, z) - \mathrm{dualObj}(A z, y)$ directly, with no field or order assumptions on $K$. $\square$

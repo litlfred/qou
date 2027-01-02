@@ -35,11 +35,11 @@ theorem differentiableOn_laplace {h : ℂ → ℂ} (hh : L.Bdd h) : Differentiab
   have hD : ∀ s, ∀ v ∈ Metric.ball w (r + r), HasDerivAt (fun v => L.K (L.ω s - v))
       (-deriv L.K (L.ω s - v)) v := fun s v hv => by
     have h1 := (L.K_diff v (hδD (Metric.ball_subset_ball hr2 hv)) s).hasDerivAt
-    simpa using h1.scomp v ((hasDerivAt_id v).const_sub (L.ω s))
+    simpa [Function.comp_def] using h1.scomp v ((hasDerivAt_id v).const_sub (L.ω s))
   refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (𝕜 := ℂ)
     (F := fun v s => L.K (L.ω s - v) * h (L.ω s))
     (F' := fun v s => -deriv L.K (L.ω s - v) * h (L.ω s)) (bound := fun s => b s / r * C)
-    hr0 ?_ ?_ ?_ ?_ ((hb.div_const r).mul_const C) ?_).2.differentiableAt.differentiableWithinAt
+    (Metric.ball_mem_nhds w hr0) ?_ ?_ ?_ ?_ ((hb.div_const r).mul_const C) ?_).2.differentiableAt.differentiableWithinAt
   · exact .of_forall fun v => (L.K_meas.comp (L.ω_meas.sub_const v)).aestronglyMeasurable.mul hm
   · exact integrable_K_mul hw ⟨hm, C, hC⟩
   · exact ((measurable_deriv L.K).comp (L.ω_meas.sub_const w)).neg.aestronglyMeasurable.mul hm

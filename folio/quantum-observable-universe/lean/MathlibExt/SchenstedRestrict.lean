@@ -71,9 +71,9 @@ theorem rowInsert_filter_ge {j x : ℕ} (hx : j ≤ x) : ∀ (r : List ℕ),
         rw [rowInsert_filter_ge hx r]
 
 /-- In a weakly increasing row, the entries past the first one `≥ j` are all `≥ j`. -/
-theorem filter_lt_eq_nil_of_sorted {j a : ℕ} {r : List ℕ} (hs : (a :: r).Sorted (· ≤ ·))
+theorem filter_lt_eq_nil_of_sorted {j a : ℕ} {r : List ℕ} (hs : (a :: r).Pairwise (· ≤ ·))
     (ha : j ≤ a) : r.filter (· < j) = [] := by
-  rw [List.sorted_cons] at hs
+  rw [List.pairwise_cons] at hs
   rw [List.filter_eq_nil_iff]
   intro b hb
   simpa using le_trans ha (hs.1 b hb)
@@ -81,7 +81,7 @@ theorem filter_lt_eq_nil_of_sorted {j a : ℕ} {r : List ℕ} (hs : (a :: r).Sor
 /-- **A small letter commutes with the cut.** For `x < j` and a weakly increasing row `r`, the cut
 of the new row is the new row of the cut, and the cut row bumps what the full row bumps when that
 is small, and nothing otherwise. -/
-theorem rowInsert_filter_lt {j x : ℕ} (hx : x < j) : ∀ (r : List ℕ), r.Sorted (· ≤ ·) →
+theorem rowInsert_filter_lt {j x : ℕ} (hx : x < j) : ∀ (r : List ℕ), r.Pairwise (· ≤ ·) →
     (rowInsert r x).1.filter (· < j) = (rowInsert (r.filter (· < j)) x).1 ∧
     ((rowInsert r x).2 = none → (rowInsert (r.filter (· < j)) x).2 = none) ∧
     (∀ y, (rowInsert r x).2 = some y → y < j → (rowInsert (r.filter (· < j)) x).2 = some y) ∧
@@ -103,7 +103,7 @@ theorem rowInsert_filter_lt {j x : ℕ} (hx : x < j) : ∀ (r : List ℕ), r.Sor
           exact absurd (hy ▸ hyj) haj
       · have haj : a < j := lt_of_le_of_lt (not_lt.mp hxa) hx
         have hf : (a :: r).filter (· < j) = a :: r.filter (· < j) := by simp [haj]
-        have ih := rowInsert_filter_lt hx r (List.sorted_cons.mp hs).2
+        have ih := rowInsert_filter_lt hx r (List.pairwise_cons.mp hs).2
         rw [hf, rowInsert_cons, rowInsert_cons, if_neg hxa, if_neg hxa]
         refine ⟨?_, ih.2.1, ih.2.2.1, ih.2.2.2⟩
         simp only [List.filter_cons, haj, decide_true, if_true]
@@ -176,7 +176,7 @@ theorem insert_restrict_lt {j : ℕ} : ∀ (T : List (List ℕ)), RowsSorted T �
       | zero => simp [insert, hx]
       | succ k => simp [insert]
   | row :: rest, hT, x, hx, k => by
-      have hrow : row.Sorted (· ≤ ·) := hT row (List.mem_cons_self ..)
+      have hrow : row.Pairwise (· ≤ ·) := hT row (List.mem_cons_self ..)
       have hrest : RowsSorted rest := fun r hr => hT r (List.mem_cons_of_mem _ hr)
       have hR := rowInsert_filter_lt hx row hrow
       have hmap : ∀ k, rowAt (rest.map (List.filter (· < j))) k = (rowAt rest k).filter (· < j) :=

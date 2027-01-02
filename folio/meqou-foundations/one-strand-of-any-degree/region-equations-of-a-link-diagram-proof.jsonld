@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-region-equations-of-a-link-diagram",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:region-equations-of-a-link-diagram",
+  "kind": "proof",
+  "title": "Proof that the phases cancel at the peak",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram"
+  ],
+  "text": "region-equations-of-a-link-diagram-proof.md",
+  "provenance": "authored"
+}

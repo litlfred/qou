@@ -5,6 +5,8 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Tactic.NoncommRing
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Link
+import Mathlib.RingTheory.TensorProduct.Maps
+
 
 /-!
 # The Friedrichs criterion for `ℚ⟨X, Y⟩`
@@ -39,6 +41,8 @@ namespace QOU.BraidsAndKnots.RationalAssociator.Friedrichs
 open TensorProduct
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The generator `ι i` of `ℚ⟨X, Y⟩`. -/
 abbrev g (i : Fin 2) : F2 := FreeAlgebra.ι ℚ i

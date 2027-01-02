@@ -251,10 +251,11 @@ def load_wenzl_weights(n: int) -> dict:
 
 def syt_count(shape: tuple) -> int:
     """Number of standard Young tableaux of given shape."""
-    import math
     n = sum(shape)
     hk = young_hooks(shape)
-    fact = math.factorial(n)
+    fact = 1
+    for k in range(2, n + 1):
+        fact *= k
     prod_h = 1
     for h in hk:
         prod_h *= h
@@ -474,11 +475,11 @@ def main():
         for r in per_lambda_mp:
             mark = "  ←★" if r["lambda"] == analysis["dominant_lambda"] else "    "
             print(f"  λ = {tuple(r['lambda'])!s:11s}  "
-                  f"χ = {float(r['chi']):+8.4f}   "
-                  f"y = {float(r['y_wenzl']):7.4f}   "
-                  f"|y·χ| = {float(r['y_times_chi_abs']):7.4f}   "
+                  f"χ = {mp.nstr(mp.mpf(str(r['chi'])), 6):>8s}   "
+                  f"y = {mp.nstr(mp.mpf(str(r['y_wenzl'])), 6):>7s}   "
+                  f"|y·χ| = {mp.nstr(mp.mpf(str(r['y_times_chi_abs'])), 6):>7s}   "
                   f"d_λ = {r['d_lambda_syt_count']}   "
-                  f"dim_q = {float(r['dim_q']):6.4f}   {mark}")
+                  f"dim_q = {mp.nstr(mp.mpf(str(r['dim_q'])), 6):>6s}   {mark}")
         for rk, rv in analysis["candidate_rules"].items():
             tick = "✓" if rv["matches_obs"] else "✗"
             print(f"    {tick}  {rk:30s} → ρ_pred = {rv['rho_predicted']!s:6s} (matches ρ_obs = {atom['observed_rho']}? {rv['matches_obs']})")

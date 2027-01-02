@@ -41,6 +41,8 @@ theorem integral_turnPart {ψ : ℝ → ℝ} (hψ : Continuous ψ) (k : SL2C) {b
   simp only [h1]
   rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hle,
     intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
+      (g := fun θ => 4 * ((torusForm ψ ((k * g ![x, 0, 0]) 0 0) ((k * g ![x, 0, 0]) 0 1)
+        (partialDeriv (fun q => k * g q) ![x, 0, 0] 0 0 0) (partialDeriv (fun q => k * g q) ![x, 0, 0] 0 0 1) (halfTurn θ) : ℝ) : ℂ))
       ((continuous_const.mul hc').intervalIntegrable _ _), intervalIntegral.integral_const,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_ofReal, pathResidue]
   have e1 : formH (b ![x, 0, 0]) (pathDeriv (fun x => b ![x, 0, 0]) x) = logDeriv b ![x, 0, 0] 0 0 := by

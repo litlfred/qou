@@ -73,9 +73,10 @@ local notation "F" => FractionRing ℤ[X][X]
 /-- At `X = Q^r` the two-variable product is the level-`r` principal specialisation. -/
 theorem hookContent_pow {Q : F} (hQ : Q ≠ 0) (r : ℕ) (ν : YoungDiagram) :
     hookContent (Q ^ r) Q ν = schurPrincipal r Q ν := by
-  rw [schurPrincipal_def, nPart, ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
+  rw [schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]), nPart,
+    ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
   refine prod_congr rfl fun x _ => ?_
-  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
+  rw [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
   congr 1
   rw [mul_sub, mul_one, QOU.QBeta.WenzlWeight.content, ← zpow_natCast Q x.1, ← zpow_add₀ hQ,
     ← pow_add, ← zpow_natCast Q (r + x.2)]
@@ -124,7 +125,7 @@ end Universal
 /-! ## The universal case and its specialisations -/
 
 /-- The products of elements `1 − Q^h` of `ℤ[Q][X]`, for `1 ≤ h ≤ n`. -/
-def hookDenoms (n : ℕ) : Submonoid ℤ[X][X] :=
+noncomputable def hookDenoms (n : ℕ) : Submonoid ℤ[X][X] :=
   Submonoid.closure {d | ∃ h : ℕ, 1 ≤ h ∧ h ≤ n ∧ d = 1 - C X ^ h}
 
 theorem X_pow_ne_one {h : ℕ} (hh : h ≠ 0) : (C X : ℤ[X][X]) ^ h ≠ 1 := by

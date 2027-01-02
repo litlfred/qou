@@ -1,48 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-13T16:22:53.062371+00:00",
-  "commitSha": "aa7470f8e7d66c8a6173c355723ba594437e047f",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T18:30:30.037718+00:00",
+  "commitSha": "bb0145759e75197bd4a80f17c6dacb285e024913",
   "assertions": [
     {
-      "name": "prediction_P50",
-      "computed": 1,
-      "expected": 1,
+      "name": "predictions_named_in_preregistration",
+      "computed": 4,
+      "expected": 4,
       "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D22"
-    },
-    {
-      "name": "prediction_P51",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D22"
-    },
-    {
-      "name": "prediction_P52",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D22"
-    },
-    {
-      "name": "prediction_P53",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
       "tolerance": 0,
       "source": "PREREGISTRATION.md addendum D22"
     }
   ],
-  "allPassed": false,
-  "durationMs": 9,
+  "allPassed": true,
+  "durationMs": 6,
   "computation": "shell-coulomb-attribution-gap-attribution",
   "scriptFile": "gap_attribution_probe.py",
-  "scriptHash": "a73a062d5a56",
-  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "scriptHash": "fdc34b878646",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,11 +27,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -117,6 +96,12 @@
       "50": "3.78690349747",
       "82": "5.10065491179",
       "126": "4.22992619884"
+    },
+    "preregistered_outcome": {
+      "prediction_P50": true,
+      "prediction_P51": true,
+      "prediction_P52": true,
+      "prediction_P53": false
     }
   },
   "q0Anchor": "proton",

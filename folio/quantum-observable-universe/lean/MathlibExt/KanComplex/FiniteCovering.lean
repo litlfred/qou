@@ -59,8 +59,8 @@ section Twist
 variable {G Q : Type u} [Group G] [Group Q]
 
 /-- Conjugation by a different element at each vertex. -/
-def twist (G : Type u) [Group G] : N G ⊗ indiscrete G ⟶ N G where
-  app Δ z :=
+def twist (G : Type u) [Group G] : groupHomology.N G ⊗ indiscrete G ⟶ groupHomology.N G where
+  app Δ := TypeCat.ofHom fun z =>
     { obj := fun _ => SingleObj.star G
       map := fun {i j} h => (z.2 j * (show G from z.1.map h) * (z.2 i)⁻¹ : G)
       map_id := fun i => by
@@ -74,14 +74,14 @@ def twist (G : Type u) [Group G] : N G ⊗ indiscrete G ⟶ N G where
         group }
   naturality _ _ _ := rfl
 
-theorem edge_twist {n : ℕ} (x : (N G) _⦋n⦌) (γ : (indiscrete G) _⦋n⦌) (i j : Fin (n + 1)) (h : i ≤ j) :
+theorem edge_twist {n : ℕ} (x : (groupHomology.N G) _⦋n⦌) (γ : (indiscrete G) _⦋n⦌) (i j : Fin (n + 1)) (h : i ≤ j) :
     edge ((twist G).app _ (x, γ)) i j h = γ i * edge x i j h * (γ j)⁻¹ := by
   change (γ j * _ * (γ i)⁻¹ : G)⁻¹ = γ i * (_ : G)⁻¹ * (γ j)⁻¹
   rw [mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
 
 theorem atVertex_twist (g : G) :
-    atVertex (N G) (L := indiscrete G) (fun _ => g) ≫ twist G = nmap (MulAut.conj g).toMonoidHom := by
-  refine NatTrans.ext (funext fun ⟨Δ⟩ => funext fun x => ?_)
+    atVertex (groupHomology.N G) (L := indiscrete G) (fun _ => g) ≫ twist G = nmap (MulAut.conj g).toMonoidHom := by
+  refine NatTrans.ext (funext fun ⟨Δ⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction Δ using SimplexCategory.rec with
   | _ n =>
     refine ext_BG fun i j h => ?_
@@ -90,7 +90,7 @@ theorem atVertex_twist (g : G) :
 /-- **Conjugation is the identity on homology.** -/
 theorem hm_nmap_conj {k : Type u} [CommRing k] (g : G) (n : ℕ) :
     hm ((chains k).map (nmap (MulAut.conj g).toMonoidHom)) n = LinearMap.id := by
-  have h : nmap (MulAut.conj (1 : G)).toMonoidHom = 𝟙 (N G) := by
+  have h : nmap (MulAut.conj (1 : G)).toMonoidHom = 𝟙 (groupHomology.N G) := by
     rw [map_one]
     rfl
   rw [← atVertex_twist, hm_eq_of_homotopy (twist G) g 1, atVertex_twist, h, CategoryTheory.Functor.map_id, hm_id]
@@ -99,7 +99,7 @@ variable (π : G →* Q)
 
 /-- The same homotopy on the covering. -/
 def twistCover : cover π ⊗ indiscrete G ⟶ cover π where
-  app Δ z := ⟨((twist G).app Δ (z.1.1.1, z.2), fun i => (show Q from z.1.1.2 i) * (π (z.2 i))⁻¹), by
+  app Δ := TypeCat.ofHom fun z => ⟨((twist G).app Δ (z.1.1.1, z.2), fun i => (show Q from z.1.1.2 i) * (π (z.2 i))⁻¹), by
     obtain ⟨⟨⟨x, v⟩, hv⟩, γ⟩ := z
     obtain ⟨Δ⟩ := Δ
     induction Δ using SimplexCategory.rec with
@@ -124,8 +124,8 @@ variable {k : Type u} [CommRing k] {Q : Type u} [Group Q] [Fintype Q] {X Y : SSe
 /-- The action of one element. -/
 def actBy (X : SSet.{u}) [∀ Δ, MulAction ((constGroup Q).obj Δ) (X.obj Δ)]
     [IsSimplicialAction (constGroup Q) X] (q : Q) : X ⟶ X where
-  app Δ x := (show (constGroup Q).obj Δ from q) • x
-  naturality _ _ f := funext fun x => (IsSimplicialAction.map_smul (G := constGroup Q) f q x).symm
+  app Δ := TypeCat.ofHom fun x => (show (constGroup Q).obj Δ from q) • x
+  naturality _ _ f := ConcreteCategory.hom_ext _ _ fun x => (IsSimplicialAction.map_smul (G := constGroup Q) f q x).symm
 
 variable (k) in
 /-- The free simplicial module. -/
@@ -152,15 +152,16 @@ noncomputable def transferMod : freeMod k Y ⟶ freeMod k X where
       one_smul, Finsupp.mapDomain_finset_sum]
     refine (sum_fibre hp (x' := X.map f (Function.surjInv (hp.surjective Δ) y)) ?_).trans
       (Finset.sum_congr rfl fun q _ => ?_)
-    · exact (Function.surjInv_eq (hp.surjective Δ') _).trans ((congrFun (p.naturality f) _).trans
+    · exact (Function.surjInv_eq (hp.surjective Δ') _).trans ((ConcreteCategory.congr_hom (p.naturality f) _).trans
         (congrArg (Y.map f) (Function.surjInv_eq (hp.surjective Δ) y))).symm
     · rw [Finsupp.mapDomain_single]
-      exact congrArg (Finsupp.single · (1 : k)) (congrFun ((actBy X q).naturality f) _)
+      exact congrArg (Finsupp.single · (1 : k)) (ConcreteCategory.congr_hom ((actBy X q).naturality f) _)
 
 theorem transferMod_single {Δ : SimplexCategoryᵒᵖ} (x : X.obj Δ) :
     ((transferMod (k := k) hp).app Δ).hom (Finsupp.single (p.app Δ x) 1) =
       ∑ q : Q, Finsupp.single ((actBy X q).app Δ x) (1 : k) := by
-  refine (Finsupp.linearCombination_single _ _ _).trans ((one_smul _ _).trans (sum_fibre hp ?_))
+  refine (Finsupp.linearCombination_single (M := X.obj Δ →₀ k) _ _ _).trans
+    ((one_smul k (_ : X.obj Δ →₀ k)).trans (sum_fibre hp ?_))
   exact Function.surjInv_eq _ _
 
 /-- The transfer on chains. -/
@@ -171,8 +172,7 @@ theorem hm_sum {A B : ChainComplex (ModuleCat.{u} k) ℕ} {ι : Type*} (s : Fins
     (x : A.homology n) : hm (∑ i ∈ s, f i) n x = ∑ i ∈ s, hm (f i) n x := by
   have h := (HomologicalComplex.homologyFunctor (ModuleCat.{u} k) (ComplexShape.down ℕ) n).map_sum f s
   refine (congrArg (fun φ => φ.hom x) h).trans ?_
-  rw [ModuleCat.hom_sum, LinearMap.sum_apply]
-  rfl
+  exact (LinearMap.congr_fun (ModuleCat.hom_sum _ _) x).trans (LinearMap.sum_apply _ _ _)
 
 theorem sum_f_hom {A B : ChainComplex (ModuleCat.{u} k) ℕ} {ι : Type*} (s : Finset ι) (f : ι → (A ⟶ B)) (n : ℕ)
     (x : A.X n) : ((∑ i ∈ s, f i).f n).hom x = ∑ i ∈ s, ((f i).f n).hom x := by
@@ -226,13 +226,15 @@ omit [Fintype Q] in
 theorem kerToCover_twistCover (g : G) :
     kerToCover π ≫ atVertex (cover π) (L := indiscrete G) (fun _ => g) ≫ twistCover π =
       nmap (MulAut.conjNormal g : MulAut π.ker).toMonoidHom ≫ kerToCover π ≫ actBy (cover π) (π g)⁻¹ := by
-  refine NatTrans.ext (funext fun ⟨Δ⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨Δ⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction Δ using SimplexCategory.rec with
   | _ n =>
     refine Subtype.ext (Prod.ext (ext_BG fun i j h => ?_) (funext fun i => ?_))
     · refine (edge_twist ((nmap π.ker.subtype).app _ x) (fun _ => g) i j h).trans ?_
       refine Eq.trans ?_ (edge_nmap π.ker.subtype _ i j h).symm
-      rw [edge_nmap, edge_nmap]
+      rw [edge_nmap]
+      refine Eq.trans ?_ (congrArg π.ker.subtype
+        (edge_nmap (MulAut.conjNormal g : MulAut π.ker).toMonoidHom x i j h)).symm
       rfl
     · exact (one_mul _).trans (mul_one _).symm
 
@@ -246,7 +248,7 @@ theorem nmap_ker_bijective (hπ : Function.Surjective π) (hQ : IsUnit (Fintype.
     refine LinearMap.ext fun y => ?_
     obtain ⟨x, rfl⟩ := (kerToCover_bijective (k := k) π hπ n).2 y
     have e₁ : atVertex (cover π) (L := indiscrete G) (fun _ => (1 : G)) ≫ twistCover π = 𝟙 _ := by
-      refine NatTrans.ext (funext fun ⟨Δ⟩ => funext fun z => ?_)
+      refine NatTrans.ext (funext fun ⟨Δ⟩ => ConcreteCategory.hom_ext _ _ fun z => ?_)
       induction Δ using SimplexCategory.rec with
       | _ n =>
         refine Subtype.ext (Prod.ext (ext_BG fun i j h => ?_) (funext fun i => ?_))

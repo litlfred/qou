@@ -59,6 +59,7 @@ theorem integral_gradient_box [T2Space M] [MeasurableSpace M] [BorelSpace M] {μ
         T := (((continuousOn_density hμ x₀).mono hO.sub).inv₀ hq0).mul
       (continuousOn_finset_sum _ fun i _ => (hci hYc i).mul (hci hθc.continuousOn i))
     refine h1.congr fun u hu => ?_
+    beta_reduce
     rw [← hFe u hu, inv_mul_cancel_left₀ (hq0 u hu)]
   obtain ⟨h1, h2⟩ := integral_box hμ hν hO hK hKO (F := fun x => θ x (ξ x)) hFc fun x hx => by
     change θ x (ξ x) = 0

@@ -297,6 +297,7 @@ theorem aut_pt {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) {ζ : k}
   · linear_combination h1
   · linear_combination h2
 
+set_option maxHeartbeats 800000 in
 theorem pt_independent {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) (c : Fin 4 → k)
     (h : ∑ i, algebraMap k F (c i) * fourierPt (algebraMap k[X] F X) t i = 0) : c = 0 := by
   have h1 := Fintype.linearIndependent_iff.1 (eig_independent hm) ![c 0, c 2, c 3, -c 1] (by

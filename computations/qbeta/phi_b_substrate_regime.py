@@ -86,7 +86,14 @@ def _repo_head_sha():
 
 
 def _relerr(a, c):
-    return float(mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-40")))
+    return mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-40"))
+
+
+def _fe(x, spec=".1e"):
+    from decimal import Decimal
+    import re as _re
+    d = Decimal(mp.nstr(x, 15))
+    return _re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(d, spec))
 
 
 def b_substrate(q0, branch=+1):
@@ -142,28 +149,29 @@ def main() -> int:
         qt_p = mp.e ** (-two_pi_i / bp ** 2)
         print(f"  b_+ = {mp.nstr(bp, 10)}   |q| = {mp.nstr(mp.fabs(qq_p), 10)}"
               f"   |q̃| = {mp.nstr(mp.fabs(qt_p), 4)}")
-        check("bmap_q_is_inverse_q0", _relerr(mp.fabs(qq_p), 1 / q_p) < 1e-35,
-              f"|e^(2pi i b_+^2)| = 1/q0  (rel {_relerr(mp.fabs(qq_p), 1 / q_p):.1e})")
+        from decimal import Decimal
+        check("bmap_q_is_inverse_q0", _relerr(mp.fabs(qq_p), 1 / q_p) < mp.mpf("1e-35"),
+              f"|e^(2pi i b_+^2)| = 1/q0  (rel {_fe(_relerr(mp.fabs(qq_p), 1 / q_p))})")
         dual_log10 = mp.log10(mp.fabs(qt_p))
         check("dual_suppression_scale", -170 < dual_log10 < -155,
-              f"log10|q~| = {float(dual_log10):.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
+              f"log10|q~| = {Decimal(mp.nstr(dual_log10, 15)):.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
 
         # ---- S1: Φ_b(0) vs closed form (measured V4 constant at z = 0) ----
         cb = mp.mpc(0, 1) * (bp + 1 / bp) / 2
         phi0_sq_closed = mp.e ** (-mp.mpc(0, 1) * mp.pi * (1 + 2 * cb ** 2) / 6)
         L0 = log_phi_b(mp.mpf(0), bp)
         e_s1 = _relerr(mp.e ** (2 * L0), phi0_sq_closed)
-        check("S1_phi0_closed_form", e_s1 < 1e-25,
-              f"phi(0)^2 vs e^(-i pi (1+2c_b^2)/6): rel {e_s1:.1e}")
+        check("S1_phi0_closed_form", e_s1 < mp.mpf("1e-25"),
+              f"phi(0)^2 vs e^(-i pi (1+2c_b^2)/6): rel {_fe(e_s1)}")
 
         # ---- S1b: branch relation  log Φ_{b_−}(z) = −conj(log Φ_{b_+}(z)) ----
         zt = mp.mpf("0.008")
         e_s1b = max(
-            float(mp.fabs(log_phi_b(z, bm) + mp.conj(log_phi_b(z, bp))))
+            mp.fabs(log_phi_b(z, bm) + mp.conj(log_phi_b(z, bp)))
             for z in (mp.mpf(0), zt))
-        check("S1b_branch_relation_neg_conj", e_s1b < 1e-30,
-              f"log Phi_(b_-)(z) = -conj(log Phi_(b_+)(z)) at z in {{0, {float(zt)}}}: "
-              f"abs resid {e_s1b:.1e} (same phase, inverted modulus)")
+        check("S1b_branch_relation_neg_conj", e_s1b < mp.mpf("1e-30"),
+              f"log Phi_(b_-)(z) = -conj(log Phi_(b_+)(z)) at z in {{0, {mp.nstr(zt, 4)}}}: "
+              f"abs resid {_fe(e_s1b)} (same phase, inverted modulus)")
 
         # ---- S2: shift equation in b at substrate-scale real z ----
         sub_p = substrate_ladder_quantities(q_p)
@@ -171,8 +179,8 @@ def main() -> int:
         lhs = phi_b(u_p - mp.mpc(0, 1) * bp / 2, bp) / phi_b(u_p + mp.mpc(0, 1) * bp / 2, bp)
         tgt = 1 + mp.e ** (2 * mp.pi * bp * u_p)
         e_s2 = _relerr(lhs, tgt)
-        check("S2_shift_in_b", e_s2 < 1e-20,
-              f"Phi(u-ib/2)/Phi(u+ib/2) = 1+e^(2 pi b u): rel {e_s2:.1e}")
+        check("S2_shift_in_b", e_s2 < mp.mpf("1e-20"),
+              f"Phi(u-ib/2)/Phi(u+ib/2) = 1+e^(2 pi b u): rel {_fe(e_s2)}")
 
         # ---- S5 first (product == contour), since S3 leans on the product ----
         e_s5 = []
@@ -183,9 +191,9 @@ def main() -> int:
             F = phi_b(z0, b0)
             e = _relerr(P, F)
             e_s5.append(e)
-            print(f"       double product vs contour @ {tag}: rel {e:.1e}")
-        check("S5_double_product_equals_contour", max(e_s5) < 1e-25,
-              f"P/Phi = 1 at both anchors (worst rel {max(e_s5):.1e}, kmax={KMAX})")
+            print(f"       double product vs contour @ {tag}: rel {_fe(e)}")
+        check("S5_double_product_equals_contour", max(e_s5) < mp.mpf("1e-25"),
+              f"P/Phi = 1 at both anchors (worst rel {_fe(max(e_s5))}, kmax={KMAX})")
 
         # ---- S3: shift in 1/b via the (now-validated) product form ----
         zq = mp.mpf("0.02")
@@ -194,21 +202,21 @@ def main() -> int:
         Pp = phi_b_double_product(zq + sh, bp, kmax=KMAX)
         tgt3 = 1 + mp.e ** (2 * mp.pi * zq / bp)
         e_s3 = _relerr(Pm / Pp, tgt3)
-        check("S3_shift_in_inv_b_via_product", e_s3 < 1e-25,
-              f"P(z-i/(2b))/P(z+i/(2b)) = 1+e^(2 pi z / b): rel {e_s3:.1e}")
+        check("S3_shift_in_inv_b_via_product", e_s3 < mp.mpf("1e-25"),
+              f"P(z-i/(2b))/P(z+i/(2b)) = 1+e^(2 pi z / b): rel {_fe(e_s3)}")
 
         # ---- S4: modular invariance b ↔ 1/b (contour) ----
         e_s4 = _relerr(phi_b(zq, 1 / bp), phi_b(zq, bp))
-        check("S4_modular_invariance", e_s4 < 1e-25, f"Phi_b = Phi_(1/b): rel {e_s4:.1e}")
+        check("S4_modular_invariance", e_s4 < mp.mpf("1e-25"), f"Phi_b = Phi_(1/b): rel {_fe(e_s4)}")
 
         # ---- S6: dual-face suppression at real substrate-scale z ----
         Pc = compact_half_product(u_p, bp, kmax=KMAX)
         e_s6 = _relerr(Pc, phi_b(u_p, bp))
         # |q̃|^(1/2) ≈ 1e-82 is the leading dropped term; the residual must sit at
         # (numerical zero given dps=40) — i.e. the compact half IS Φ_b to 40 dps.
-        check("S6_dual_face_suppressed_at_real_z", e_s6 < 1e-35,
-              f"compact half-product vs Phi_b at z=u: rel {e_s6:.1e} "
-              f"(dual half ~ |q~|^(1/2) ~ 1e{int(float(dual_log10) // 2)})")
+        check("S6_dual_face_suppressed_at_real_z", e_s6 < mp.mpf("1e-35"),
+              f"compact half-product vs Phi_b at z=u: rel {_fe(e_s6)} "
+              f"(dual half ~ |q~|^(1/2) ~ 1e{int(mp.floor(dual_log10 / 2))})")
 
         # ---- S7: anchor measurement at z = u (for the argument-scan probe) ----
         s7 = {}

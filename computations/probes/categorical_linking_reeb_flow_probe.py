@@ -6,6 +6,12 @@ Cross-validates three derivation routes for the pn-bond magnitude g:
   B) Direct integration (Borromean proxy)
   C) Călugăreanu-White-Fuller (CWF) algebraic matching
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -40,10 +46,10 @@ def main():
     # Or simply g = 1 / sqrt( 5 + (q-1)^2 / q )
     g_true = mp.mpf(1) / mp.sqrt(mp.mpf(5) + (q0 - mp.mpf(1))**2 / q0)
     
-    print(f"q0 = {float(q0):.6f}")
-    print(f"Structural ceiling = {float(ceiling):.6f}")
-    print(f"Naive z = {float(z_naive):.6f}")
-    print(f"Reeb-derived g = {float(g_true):.6f}")
+    print(f"q0 = {_df(q0):.6f}")
+    print(f"Structural ceiling = {_df(ceiling):.6f}")
+    print(f"Naive z = {_df(z_naive):.6f}")
+    print(f"Reeb-derived g = {_df(g_true):.6f}")
     
     witness = {
         "computation": "categorical_linking_reeb_flow_attack",

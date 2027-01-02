@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-conjugation-on-multiplicative-group",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-conjugation-on-multiplicative-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c38c09242f8f",
+          "ts": "de0275f1e7df",
+          "lean": "524130a76eea",
+          "lean_statement": "de34dce35978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "BringConjugationOnGm.lean:59 (bring_conjugation_on_gm): (∀ q : ℂ, normSq q = 1 → starRingEnd ℂ q = q⁻¹) ∧ (∀ q : ℝ, 1 < q → starRingEnd ℂ (q : ℂ) = q ∧ (q : ℂ) ≠ (q : ℂ)⁻¹).",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: Both items (|q|² = 1 → c(q) = q⁻¹ on ℂ, and q ∈ ℝ, q > 1 → c(q) = q ∧ q ≠ q⁻¹) match bring_conjugation_on_gm exactly. RT3: Proof companion matches q⁻¹ = conj(q)/|q|², conj_real, and q² = 1 contradiction for q > 1."
+      },
+      {
+        "field_hash": {
+          "md": "405bc7c9e6cc",
+          "ts": "bef7eb5737d3",
+          "lean": "524130a76eea",
+          "lean_statement": "de34dce35978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
+      }
+    ]
+  }
+}

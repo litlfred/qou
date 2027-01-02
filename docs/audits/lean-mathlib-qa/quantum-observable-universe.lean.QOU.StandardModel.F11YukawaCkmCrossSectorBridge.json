@@ -1,0 +1,20 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F11YukawaCkmCrossSectorBridge.lean",
+  "verdicts": {
+    "inv_lt_one_of_one_lt": {
+      "hash": "9645ef483b50",
+      "reuse": {
+        "result": "no",
+        "evidence": "Name collides with Mathlib's inv_lt_one_of_one_lt (ordered group, 1 < a -> a^-1 < 1) but the local private lemma states p*q = 1, 1 < q -> 0 < p and p < 1 and 0 < q - p over an ordered comm ring; different statement. A rename would avoid the borrowed-name confusion."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Three-line consequence of Mathlib order lemmas (inv_lt_one_of_one_lt0 after p = q^-1); too small for a Mathlib PR."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-28",
+      "followup": "rename to avoid shadowing a Mathlib name"
+    }
+  }
+}

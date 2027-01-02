@@ -329,18 +329,18 @@ end Hecke
 
 Over a field the ring inverse is `q⁻¹` and "`q` is a unit" is `q ≠ 0`. -/
 
-section HeckeField
+section HeckeRingUnit
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **THE DEUTERON RESULT, field form** (`q ≠ 0`). -/
-theorem deuteron_transversePairing_eq_zero_of_ne_zero {n : ℕ} (q : K) (hq : q ≠ 0)
+/-- **THE DEUTERON RESULT, explicit-unit form** (`IsUnit q`). -/
+theorem deuteron_transversePairing_eq_zero_of_ne_zero {n : ℕ} (q : K) (hq : IsUnit q)
     (J : Fin n → Fin n → K) (k : Fin n → ℕ) :
     ∑ i : Fin n, ∑ j : Fin n,
-        J i j • comm (transported (heckeUnit1 q hq.isUnit) germCurvature (k i))
-          (transported (heckeUnit1 q hq.isUnit) germCurvature (k j)) = 0 :=
-  deuteron_transversePairing_eq_zero q hq.isUnit J k
+        J i j • comm (transported (heckeUnit1 q hq) germCurvature (k i))
+          (transported (heckeUnit1 q hq) germCurvature (k j)) = 0 :=
+  deuteron_transversePairing_eq_zero q hq J k
 
-end HeckeField
+end HeckeRingUnit
 
 end QOU.MassTheory.GermRootVectorGauge

@@ -9,5 +9,5 @@ direction `i` is not close to the radius. For `i = 0` and `i = 1` together these
 integrable, at least one of the two fields `BS(V 0)`, `BS(V 1)` has infinite energy. So property (1) of the source does not hold for all
 smooth fields of compact support.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2 (1).
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2 (1).
 -/

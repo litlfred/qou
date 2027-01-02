@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "engine": "python+sympy",
   "scriptFile": "qbeta_ek_qpochhammer_closed_form.py",
-  "commitSha": "4d855d2458ebb7ed7f76eafb6d4b322eea98cc9f",
+  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
   "description": "Exact closed form e_k(q,q^3,q^5,...) = q^{k^2}/(q^2;q^2)_k for the tetraplectic single-lattice product coefficients (c3 Faddeev reduction, bean qou-5843). Symbolic (sympy), no floating point.",
   "computation": {
     "script": "computations/qbeta/qbeta_ek_qpochhammer_closed_form.py",
-    "scriptCommitSha": "4d855d2458ebb7ed7f76eafb6d4b322eea98cc9f",
-    "scriptHash": "45bae0f1acbe",
+    "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+    "scriptHash": "a630f55903f7",
     "method": "finite-product coefficient vs q-series of q^{k^2}/(q^2;q^2)_k"
   },
   "parameters": {
@@ -84,5 +84,11 @@
   ],
   "verdict": "CONFIRMED: e_k = q^{k^2}/(q^2;q^2)_k exact for k=1..6 (q-series agree to order q^60).",
   "all_ok": true,
-  "scope": "Structural reduction coefficient only. Does NOT evaluate the c3 carrier S = c3 + Vol(4_1); the z(q0) argument map is transcendental (not combinatorial) and is beaned separately. No fit; nothing wired."
+  "scope": "Structural reduction coefficient only. Does NOT evaluate the c3 carrier S = c3 + Vol(4_1); the z(q0) argument map is transcendental (not combinatorial) and is beaned separately. No fit; nothing wired.",
+  "scriptHash": "a630f55903f7",
+  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2026-12-30T13:53:05.099264+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -40,7 +40,7 @@ theorem good_widen {n : ℕ} {B : Set ℂ} {β : ℂ → ℂ} {a : ℕ → ℂ �
   · have := h.wide b hb; have := pos b hb; show _ < u b + _; linarith
   · change ζ.re < u b + (β b).re at h2
     have aβ : AnalyticAt ℂ (fun p : ℂ × ℂ => β p.2) (ζ, b) :=
-      AnalyticAt.comp' (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
+      AnalyticAt.fun_comp (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
     have cu : ContinuousAt (fun p : ℂ × ℂ => u p.2) (ζ, b) :=
       ContinuousAt.comp (g := u) (f := fun p : ℂ × ℂ => p.2) (h.contu b hb) continuousAt_snd
     have cl : ContinuousAt (fun p : ℂ × ℂ => l p.2) (ζ, b) :=
@@ -57,13 +57,13 @@ theorem good_widen {n : ℕ} {B : Set ℂ} {β : ℂ → ℂ} {a : ℕ → ℂ �
         F (p.1 - n * β p.2 + k * β p.2) p.2) (Finset.range n) fun k hk => ?_).congr ?_
       · have := kn b hb k hk
         have k0 : 0 ≤ (k : ℝ) * (β b).re := mul_nonneg (Nat.cast_nonneg k) (pos b hb).le
-        refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ => a k p.1 p.2) (f := fun p : ℂ × ℂ => (p.1 - n * β p.2, p.2))
+        refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => a k p.1 p.2) (f := fun p : ℂ × ℂ => (p.1 - n * β p.2, p.2))
           (ha k _ b hb) (e0.prod analyticAt_snd)).fun_mul ?_
-        exact AnalyticAt.comp' (g := fun p : ℂ × ℂ => F p.1 p.2)
+        exact AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => F p.1 p.2)
           (f := fun p : ℂ × ℂ => (p.1 - n * β p.2 + k * β p.2, p.2))
           (h.an _ b hb (by rw [sr']; linarith) (by rw [sr']; linarith))
           ((e0.add (analyticAt_const.mul aβ)).prod analyticAt_snd)
-      · filter_upwards [(cl.add (cR.const_mul (n : ℝ))).eventually_lt cz (by linarith),
+      · filter_upwards [(cl.fun_add (cR.const_mul (n : ℝ))).eventually_lt cz (by linarith),
           continuousAt_snd.eventually (hB.mem_nhds hb)] with p h4 h5
         exact (right _ _ h5 h4).symm
   · change ζ.re + n * (β b).re < u b + (β b).re at h2

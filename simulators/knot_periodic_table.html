@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <title>Knot Periodic Table — Interactive Simulator</title>
 <style>
 /* System font stacks — no external requests needed */
@@ -113,6 +115,15 @@ svg text{font-family:'SF Mono','Cascadia Code','Consolas','DejaVu Sans Mono',mon
 <div id="title">Knot Periodic Table</div>
 <div id="subtitle">QOU particle-knot correspondence &middot; nuclear topology &middot; beta decay braids</div>
 <button id="theme-btn" onclick="document.body.classList.toggle('light')">&#9685;</button>
+<script>
+// Start in the site's scheme (lib/qou-theme.js: ?theme, the site switch, the
+// OS) and follow it; the button above still flips this page by hand.
+(function () {
+  function set(t) { document.body.classList.toggle('light', t === 'light'); if (window.buildTable) setTimeout(buildTable, 0); }
+  set(window.QouTheme ? QouTheme.get() : 'dark');
+  window.addEventListener('qou-theme', function (e) { set(e.detail); });
+})();
+</script>
 <div id="top-bar">
   <label>Color: <select id="color-mode" onchange="buildTable()">
     <option value="block">Electron block</option>

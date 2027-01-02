@@ -58,15 +58,13 @@
   statements (`s > 1`, substrate side of the wall) use
   `[Field F] [LinearOrder F] [IsStrictOrderedRing F]`.
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import MathlibExt.ZBarParity
+import Mathlib.Tactic.Ring
 import HeckeTemperleyLieb.MarkovTraceTLUniqueness
 
 namespace QOU.QBeta
-open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R]
 
@@ -141,25 +139,33 @@ theorem eigenphase_bar_defect_of_fullBar (hk z zbar hbar : R)
 
 section Ordered
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **`z_C` fails the full-bar condition on the substrate side.**  In the
 half-power coordinate `s = √q` with `s > 1` (every substrate anchor has
-`q > 1`):  `bar(z_C) ≠ z_C − h`, written out with `bar` acting as `s ↦ s⁻¹`
-and `h = q − q⁻¹ = s² − s⁻²`.  Uses `z_bar_invariant_field` (bar-evenness of
-`z_C`); the failure is then exactly `h ≠ 0`. -/
-theorem zC_fails_fullBar (s : F) (hs : 1 < s) :
-    s⁻¹ / (1 + s⁻¹ ^ 2) ≠ s / (1 + s ^ 2) - (s ^ 2 - s⁻¹ ^ 2) := by
-  have hs0 : (0 : F) < s := lt_trans one_pos hs
-  have hsne : s ≠ 0 := ne_of_gt hs0
-  rw [z_bar_invariant_field s hsne]
+`q > 1`): `bar(z_C) ≠ z_C − h`, written with `s⁻¹` as `Ring.inverse s` and
+`/` as `* Ring.inverse`. -/
+theorem zC_fails_fullBar (s : F) (hs : 1 < s) (hsU : IsUnit s)
+    (hd : IsUnit (1 + s ^ 2)) (hdi : IsUnit (1 + Ring.inverse s ^ 2)) :
+    Ring.inverse s * Ring.inverse (1 + Ring.inverse s ^ 2) ≠
+      s * Ring.inverse (1 + s ^ 2) - (s ^ 2 - Ring.inverse s ^ 2) := by
+  have hinv : s * Ring.inverse s = 1 := Ring.mul_inverse_cancel s hsU
+  have hd_eq : s * Ring.inverse (1 + s ^ 2) =
+      Ring.inverse s * Ring.inverse (1 + Ring.inverse s ^ 2) := by
+    have hmul : (1 + s ^ 2) * (1 + Ring.inverse s ^ 2) * (s * Ring.inverse (1 + s ^ 2)) =
+        (1 + s ^ 2) * (1 + Ring.inverse s ^ 2) *
+          (Ring.inverse s * Ring.inverse (1 + Ring.inverse s ^ 2)) := by
+      have e1 := Ring.mul_inverse_cancel _ hd
+      have e2 := Ring.mul_inverse_cancel _ hdi
+      grind
+    exact (hd.mul hdi).mul_left_cancel hmul
+  rw [← hd_eq]
   intro hcontra
-  have hx : s ^ 2 = s⁻¹ ^ 2 := by linarith
-  have hinv : s * s⁻¹ = 1 := mul_inv_cancel₀ hsne
+  have hx : s ^ 2 = Ring.inverse s ^ 2 := by linarith
   have h4 : s ^ 4 = 1 := by
     calc s ^ 4 = s ^ 2 * s ^ 2 := by ring
-      _ = s ^ 2 * s⁻¹ ^ 2 := by rw [← hx]
-      _ = (s * s⁻¹) ^ 2 := by ring
+      _ = s ^ 2 * Ring.inverse s ^ 2 := by rw [← hx]
+      _ = (s * Ring.inverse s) ^ 2 := by ring
       _ = 1 := by rw [hinv, one_pow]
   have h2 : 1 < s ^ 2 := by nlinarith
   have hlt : 1 < s ^ 4 := by nlinarith
@@ -167,65 +173,43 @@ theorem zC_fails_fullBar (s : F) (hs : 1 < s) :
   exact lt_irrefl 1 hlt
 
 /-- **The decay ladder's parameter fails the Jones/TL pin.**  For `s > 1`, a
-parameter `z` with `z·(s + s⁻¹) = 1` (i.e. `z = z_C = 1/(√q + 1/√q)`, the
-value hard-coded in `qbeta_utils.markov_parameter` and the KC21/KC22 ladder
-core) does NOT satisfy `z·[2]_q = q²` (`q = s²`).  Denominator-cleared, the
-coincidence locus is `s⁷ + s⁵ = s⁴ + 1`, which is impossible for `s > 1`
-(each `s > 1` has `s⁷ > s⁴` and `s⁵ > 1`). -/
-theorem decayLadder_zC_not_jones (s z : F) (hs : 1 < s)
-    (hz : z * (s + s⁻¹) = 1) :
-    z * (s ^ 2 + s⁻¹ ^ 2) ≠ (s ^ 2) ^ 2 := by
+parameter `z` with `z·(s + s⁻¹) = 1` does NOT satisfy `z·[2]_q = q²` (`q = s²`). -/
+theorem decayLadder_zC_not_jones (s z : F) (hs : 1 < s) (hsU : IsUnit s)
+    (hz : z * (s + Ring.inverse s) = 1) :
+    z * (s ^ 2 + Ring.inverse s ^ 2) ≠ (s ^ 2) ^ 2 := by
   have hs0 : (0 : F) < s := lt_trans one_pos hs
-  have hsne : s ≠ 0 := ne_of_gt hs0
-  have hinv : s * s⁻¹ = 1 := mul_inv_cancel₀ hsne
+  have hinv : s * Ring.inverse s = 1 := Ring.mul_inverse_cancel s hsU
   intro hcontra
-  -- Multiply the coincidence by `(s + s⁻¹)` and use `hz` to eliminate `z`.
-  have h1 : s ^ 2 + s⁻¹ ^ 2 = s ^ 4 * (s + s⁻¹) := by
-    have hmul : z * (s + s⁻¹) * (s ^ 2 + s⁻¹ ^ 2) = s ^ 4 * (s + s⁻¹) := by
-      calc z * (s + s⁻¹) * (s ^ 2 + s⁻¹ ^ 2)
-          = (z * (s ^ 2 + s⁻¹ ^ 2)) * (s + s⁻¹) := by ring
-        _ = (s ^ 2) ^ 2 * (s + s⁻¹) := by rw [hcontra]
-        _ = s ^ 4 * (s + s⁻¹) := by ring
+  have h1 : s ^ 2 + Ring.inverse s ^ 2 = s ^ 4 * (s + Ring.inverse s) := by
+    have hmul : z * (s + Ring.inverse s) * (s ^ 2 + Ring.inverse s ^ 2) =
+        s ^ 4 * (s + Ring.inverse s) := by
+      calc z * (s + Ring.inverse s) * (s ^ 2 + Ring.inverse s ^ 2)
+          = (z * (s ^ 2 + Ring.inverse s ^ 2)) * (s + Ring.inverse s) := by ring
+        _ = (s ^ 2) ^ 2 * (s + Ring.inverse s) := by rw [hcontra]
+        _ = s ^ 4 * (s + Ring.inverse s) := by ring
     rw [hz, one_mul] at hmul
     exact hmul
-  -- Clear the residual inverses: the coincidence locus is `s⁴ + 1 = s⁷ + s⁵`.
   have h3 : s ^ 4 + 1 = s ^ 7 + s ^ 5 := by
-    linear_combination s ^ 2 * h1 + (s ^ 5 - 1 - s * s⁻¹) * hinv
-  -- Impossible for `s > 1`.
+    linear_combination s ^ 2 * h1 + (s ^ 5 - 1 - s * Ring.inverse s) * hinv
   have h2 : 1 < s ^ 2 := by nlinarith
   have h3' : 1 < s ^ 3 := by nlinarith
   have h5' : 1 < s ^ 5 := by nlinarith
   have h7' : s ^ 4 < s ^ 7 := by nlinarith [mul_pos (pow_pos hs0 4) (sub_pos.mpr h3')]
   linarith
 
-/-- **Mutual exclusivity: the C-frame decay ladder and the two-row forcing.**
-ANY faithful normalised Markov trace on `H₃(q)` (the three Markov equations
-against the `H₃(q)` character table, `y_(2,1) ≠ 0`) whose Ocneanu parameter is
-the decay ladder's `z_C` (`z·(s + s⁻¹) = 1`, `q = s²`, `s > 1`) carries a
-NONZERO three-row weight `y_(1³)` — it does not factor through Temperley–Lieb.
-
-Consequence for bean `qou-b3nk`: the mass channel's forcing
-(`y_(1³) = 0 ⟹ z = z_D`, `markovWeights_eq_jones_of_threeRow_eq_zero`) cannot
-"transfer" to the Q_β channel while the ladder keeps `z_C` — if the decay
-decomposition kills the third row, the decay trace is `z_D` and the existing
-C-frame ladder is not that trace (re-derivation, not substitution); if the
-ladder's parameter is retained, the third row is forcibly present.  Which horn
-is the decay channel's is NOT decided here: no corpus block derives the decay
-fibre, and the channel is registered `disputed`. -/
-theorem decayLadder_zC_threeRow_ne_zero (s z y₃ y₂₁ y₁₃ : F) (hs : 1 < s)
-    (hz : z * (s + s⁻¹) = 1)
+/-- **Mutual exclusivity: the C-frame decay ladder and the two-row forcing.** -/
+theorem decayLadder_zC_threeRow_ne_zero (s z y₃ y₂₁ y₁₃ : F) (hs : 1 < s) (hsU : IsUnit s)
+    (hz : z * (s + Ring.inverse s) = 1)
     (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (hsigma : s ^ 2 * y₃ + (s ^ 2 - s⁻¹ ^ 2) * y₂₁ + (-(s⁻¹ ^ 2)) * y₁₃ = z)
+    (hsigma : s ^ 2 * y₃ + (s ^ 2 - Ring.inverse s ^ 2) * y₂₁ + (-(Ring.inverse s ^ 2)) * y₁₃ = z)
     (hsigmasigma :
-      (s ^ 2) ^ 2 * y₃ + (-1) * y₂₁ + (s⁻¹ ^ 2) ^ 2 * y₁₃ = z ^ 2)
+      (s ^ 2) ^ 2 * y₃ + (-1) * y₂₁ + (Ring.inverse s ^ 2) ^ 2 * y₁₃ = z ^ 2)
     (hfaith : y₂₁ ≠ 0) : y₁₃ ≠ 0 := by
-  have hs0 : (0 : F) < s := lt_trans one_pos hs
-  have hsne : s ≠ 0 := ne_of_gt hs0
-  have hqqi : s ^ 2 * s⁻¹ ^ 2 = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hsne, one_pow]
+  have hqqi : s ^ 2 * Ring.inverse s ^ 2 = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel s hsU, one_pow]
   exact QOU.BraidsAndKnots.threeRow_ne_zero_of_ocneanu_ne
-    (s ^ 2) (s⁻¹ ^ 2) z y₃ y₂₁ y₁₃ hqqi hnorm hsigma hsigmasigma hfaith
-    (decayLadder_zC_not_jones s z hs hz)
+    (s ^ 2) (Ring.inverse s ^ 2) z y₃ y₂₁ y₁₃ hqqi hnorm hsigma hsigmasigma hfaith
+    (decayLadder_zC_not_jones s z hs hsU hz)
 
 end Ordered
 

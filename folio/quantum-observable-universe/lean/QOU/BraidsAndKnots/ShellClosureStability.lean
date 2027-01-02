@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.ElectronShell
 import QOU.BraidsAndKnots.DressedParticle
 import QOU.Confinement.ConfinementSDP
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Shell-Closure Stability
 
@@ -113,7 +116,7 @@ theorem dualLift_positive_multiplier_tightens {M : Type*} [AddCommGroup M]
     aBlock ≤ 0 := by
   calc
     aBlock = aBlock + 0 := (add_zero aBlock).symm
-    _ ≤ aBlock + pNew := add_le_add_left hp aBlock
+    _ ≤ aBlock + pNew := add_le_add le_rfl hp
     _ ≤ 0 := hfeas
 
 /-- **Shell-closure dual-lift monotonicity witness (`Pattern 4`).**

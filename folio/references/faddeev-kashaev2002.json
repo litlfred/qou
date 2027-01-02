@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "faddeev-kashaev2002",
+  "type": "article-journal",
+  "title": "Strongly coupled quantum discrete Liouville theory. II. Geometric interpretation of the evolution operator",
+  "author": [
+    {
+      "family": "Faddeev",
+      "given": "Ludwig D."
+    },
+    {
+      "family": "Kashaev",
+      "given": "Rinat M."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and General",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "volume": "35",
+  "issue": "18",
+  "page": "4043-4048",
+  "DOI": "10.1088/0305-4470/35/18/304",
+  "URL": "https://arxiv.org/abs/hep-th/0201049",
+  "note": "arXiv:hep-th/0201049."
+}

@@ -101,9 +101,6 @@ theorem exists_annP : ∃ Λ : Finset ℝ, aeval (sMatP hA hν heig n) (Lagrange
     rw [transpose_apply, LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply]
     have h := isSymm_repE_S (n := n) hA (mul_inv_nu hν) heig δ⁻¹ b a
     simp only [entry] at h
-    have e : ∀ c : Path A n, (fun j' => if j' = c then (1 : ℝ) else 0) = Pi.single c 1 :=
-      fun c => funext fun j' => by simp [Pi.single_apply]
-    rw [e, e]
     exact h.symm
   obtain ⟨Λ, h⟩ := exists_nodal_eq_zero hT
   refine ⟨Λ, LinearMap.toMatrixAlgEquiv'.injective ?_⟩

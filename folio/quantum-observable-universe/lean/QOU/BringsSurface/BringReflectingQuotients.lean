@@ -2,6 +2,10 @@ import QOU.BringsSurface.BringQuotientClassification
 import QOU.BringsSurface.BringReflectionParity
 import MathlibExt.MirrorComplex
 import Mathlib.GroupTheory.Coset.Defs
+import Mathlib.Tactic.Group
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The reflecting quotients of Bring's surface, for every subgroup of `S₅`
@@ -430,11 +434,13 @@ theorem exists_equiv {H : Subgroup (Perm (Fin 5))} {i : Fin 19} {y : Perm (Fin 5
       exact x_r i k t
     have h2 := H.inv_mem ((hy _).1 h1)
     convert h2 using 1
+    group
   refine ⟨Equiv.ofBijective φ ⟨fun s t h => ?_, fun v => ?_⟩, hφ⟩
   · refine x_inj i s t ?_
     rw [← hx, ← hx, ← SubgroupsS5.code_inv, ← SubgroupsS5.code_mul, ← SubgroupsS5.mem_rep_iff, hy]
     have h1 : y * x t * (y * x s)⁻¹ ∈ H := tri_eq_iff.1 h
     convert h1 using 1
+    group
   · have key : ∀ g, ∃ t, φ t = tri H (y * g, 1) := by
       refine refl_induction ⟨0, ?_⟩ ?_
       · have : x 0 = 1 := SubgroupsS5.code_injective (by

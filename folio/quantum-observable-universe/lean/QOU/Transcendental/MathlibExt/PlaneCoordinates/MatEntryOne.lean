@@ -17,6 +17,6 @@ open HermitianSquares StandardForm SmoothForms
 /-- The entries of the identity. -/
 theorem matEntry_one (i j : Fin 2) : matEntry 1 i j = if i = j then 1 else 0 := by
   change (EuclideanSpace.single j (1 : ℂ) : EuclideanSpace ℂ (Fin 2)) i = _
-  rw [EuclideanSpace.single_apply]
+  rw [PiLp.single_apply]
 
 end MathlibExt.GeneralLinear

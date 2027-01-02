@@ -36,9 +36,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
-import json
-import subprocess
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json  # noqa: E402
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -123,18 +121,9 @@ def main() -> int:
         f" term matches the earlier probe's measured limit ({term_matches_old})."
     )
 
-    try:
-        commit_sha = subprocess.run(
-            ["git", "log", "-1", "--format=%H"],
-            capture_output=True, text=True, cwd=Path(__file__).parent, check=True,
-        ).stdout.strip()
-    except Exception:
-        commit_sha = "unknown"
-
     witness = {
         "engine": "mpmath",
         "scriptFile": "logsine_sharp_constant_check.py",
-        "commitSha": commit_sha,
         "description": (
             "Statement-level check of QOU.Knot.FigureEightVolume."
             "phi_smooth_defect_sharp: the proved inequality holds numerically, "
@@ -153,15 +142,8 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     out = Path(__file__).with_name("logsine-sharp-constant-check.witness.json")
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
+        witness, script_path=__file__, engine="mpmath", q0_anchor=False)
     atomic_write_json(out, witness, indent=1, ensure_ascii=True)
     print(f"  witness -> {out.name}")
     return 0 if (all_hold and order_two and term_matches_old) else 1

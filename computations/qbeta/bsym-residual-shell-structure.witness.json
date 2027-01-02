@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T11:32:39.753994+00:00",
-  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T10:21:08.105371+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "assertions": [
     {
       "name": "deuteron_over_binds_H1",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5514,
+  "durationMs": 901,
   "computation": "bsym-residual-shell-structure",
   "scriptFile": "bsym_residual_shell_structure.py",
-  "scriptHash": "81c4567275ce",
-  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "scriptHash": "c1deb59cac4e",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,12 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -187,5 +190,7 @@
     "interpretation": "B_sym = generic hyperbolic binding; residual deviations are the SEMF pairing term (deuteron over-binding) below and shell-closure (⁴He doubly-magic under-binding) above; cleanest (~1) at A=3.",
     "followup": "second doubly-magic ¹⁶O (8,8) to confirm H3 recurs at the next shell closure (needs AME ¹⁶O + A=16 trace)",
     "discipline": "exploratory; derive-or-refute; no fit; NOT wired"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

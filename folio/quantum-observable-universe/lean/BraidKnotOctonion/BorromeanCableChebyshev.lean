@@ -115,7 +115,7 @@ theorem bor_chebyshev_eq_borTr (hs : UnitGeneric (A : K)) (a b c : ℕ) :
     simp only [s3]
     rw [Polynomial.sum_def, ← Finset.mul_sum, ← Polynomial.sum_def (Chebyshev.S K b) fun m y => y * ((-1) ^ m * bT A (cabW A l) (cabW A m) (irr A.mul_inv c)), e2]
     ring
-  rw [bor]
+  unfold bor
   simp only [s2]
   rw [Polynomial.sum_def, ← Finset.mul_sum, ← Polynomial.sum_def (Chebyshev.S K a) fun l x => x * ((-1) ^ l * bT A (cabW A l) (irr A.mul_inv b) (irr A.mul_inv c)), e1,
     pow_add, pow_add]

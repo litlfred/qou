@@ -50,6 +50,12 @@ Status: EXPLORATORY.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -195,7 +201,7 @@ def evaluate_variant(name: str, geom_leading_fn, description: str) -> dict:
 
 def main() -> None:
     print("T5: alternative `Geom_leading` form q-locality probe")
-    print(f"50-dps mpmath; Q_0 = {Q_0}; tolerance = {float(TOLERANCE_PPM_PER_Q)} ppm/q")
+    print(f"50-dps mpmath; Q_0 = {Q_0}; tolerance = {_df(TOLERANCE_PPM_PER_Q)} ppm/q")
     print("Linking weight held FIXED at Family A = 5/2 + (3/4)·h²")
     print("=" * 60)
 
@@ -222,12 +228,12 @@ def main() -> None:
         results.append(r)
         verdict = "PASS" if r["all_pass_q_locality"] else "FAIL"
         print(f"\n{name:<35} | {desc}")
-        print(f"  Geom_leading(q_0) = {float(mpf(r['geom_leading_at_q0'])):.4f}")
-        print(f"  LW_target(q_0)    = {float(mpf(r['lw_target_at_q0'])):.6f}")
-        print(f"  gap (target − A)  = {float(mpf(r['gap_target_minus_family_a_ppm_at_q0'])):+.1f} ppm")
-        print(f"  m_p_pred          = {float(mpf(r['m_p_pred_MeV_with_family_a_lw'])):.4f} MeV "
-              f"({float(mpf(r['relative_error_pct'])):+.3f}%)")
-        print(f"  max|slope|        = {float(mpf(r['max_abs_slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
+        print(f"  Geom_leading(q_0) = {_df(mpf(r['geom_leading_at_q0'])):.4f}")
+        print(f"  LW_target(q_0)    = {_df(mpf(r['lw_target_at_q0'])):.6f}")
+        print(f"  gap (target − A)  = {_df(mpf(r['gap_target_minus_family_a_ppm_at_q0'])):+.1f} ppm")
+        print(f"  m_p_pred          = {_df(mpf(r['m_p_pred_MeV_with_family_a_lw'])):.4f} MeV "
+              f"({_df(mpf(r['relative_error_pct'])):+.3f}%)")
+        print(f"  max|slope|        = {_df(mpf(r['max_abs_slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
 
     print("\n" + "=" * 60)
     print("VERDICT SUMMARY")
@@ -236,7 +242,7 @@ def main() -> None:
     print("-" * 64)
     for r in results:
         verdict = "PASS ✓" if r["all_pass_q_locality"] else "FAIL"
-        print(f"{r['name']:<35} {float(mpf(r['max_abs_slope_ppm_per_q'])):>+15.3e} {verdict:>12}")
+        print(f"{r['name']:<35} {_df(mpf(r['max_abs_slope_ppm_per_q'])):>+15.3e} {verdict:>12}")
 
     pass_variants = [r["name"] for r in results if r["all_pass_q_locality"]]
     print(f"\nVariants passing q-locality: {len(pass_variants)} of {len(results)}")

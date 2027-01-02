@@ -69,5 +69,13 @@
   "P4_I2_same_verdict_P1_P2": true
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "exact rational arithmetic on AME2020 binding energies; no q pin is read"
+ "q0AnchorReason": "exact rational arithmetic on AME2020 binding energies; no q pin is read",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:10:32.115375+00:00",
+ "scriptFile": "isospin_probe.py",
+ "scriptHash": "f78e40651823",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

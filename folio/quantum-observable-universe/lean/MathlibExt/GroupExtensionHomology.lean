@@ -33,7 +33,8 @@ theorem homologyMap_bijective_iff (f : G →* G') (n : ℕ) :
       homologyMap k f n ∘ hm (groupHomology.nerveIso k G).hom n := funext fun x => by
     rw [Function.comp_apply, ← hm_comp, groupHomology.nerveIso_naturality, hm_comp]
     rfl
-  rw [← Function.Bijective.of_comp_iff _ (b G), ← c, Function.Bijective.of_comp_iff' (b G')]
+  exact (Function.Bijective.of_comp_iff _ (b G)).symm.trans
+    ((Iff.of_eq (congrArg Function.Bijective c.symm)).trans (Function.Bijective.of_comp_iff' (b G') _))
 
 theorem homologyMap_eq_id_iff (f : G →* G) (n : ℕ) :
     homologyMap k f n = LinearMap.id ↔ hm ((chains k).map (nmap f)) n = LinearMap.id := by

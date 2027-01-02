@@ -156,7 +156,6 @@ theorem writhe_walk {n : ℕ} {q : ℕ → V} (hq : Walk (D.next A) n q) (h₀ :
       rw [s0, zero_add, s1]; exact hq.close
   have W := sum_cr_path (fun j => D.r (q j)) n (by simp only [hq.close]) (by
     simp only [← hq.step, hq.close])
-  simp only at W
   -- the right side
   have R : ∑ j ∈ Finset.range n, (up (D.r (q j)) (D.r (q (j + 1))) (D.r (q 0)) - dn (D.r (q j)) (D.r (q (j + 1))) (D.r (q 0))) +
       ∑ j ∈ Finset.range n, (dn (D.r (q j)) (D.r (q (j + 1))) (D.r (q (j + 2))) -

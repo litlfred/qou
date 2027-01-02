@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pancharatnam1956",
+  "type": "article-journal",
+  "title": "Generalized theory of interference, and its applications: Part I. Coherent pencils",
+  "author": [
+    {
+      "family": "Pancharatnam",
+      "given": "S."
+    }
+  ],
+  "container-title": "Proceedings of the Indian Academy of Sciences, Section A",
+  "volume": "44",
+  "issue": "5",
+  "page": "247-262",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF03046050",
+  "URL": "https://doi.org/10.1007/BF03046050",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

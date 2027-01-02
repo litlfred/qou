@@ -50,7 +50,7 @@ theorem V1_apply (q : K) (x : Fin 6 → K) :
   fin_cases i <;> simp [V1, S1, S2, hh, QStep.stepTwo, kop_apply, Fin.sum_univ_succ] <;> ring
 
 private theorem inverse_eq {q p : K} (e : q * p = 1) : Ring.inverse q = p := by
-  have hu : IsUnit q := isUnit_of_mul_eq_one q p e
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) p e
   calc Ring.inverse q = Ring.inverse q * (q * p) := by rw [e, mul_one]
     _ = p := by rw [← mul_assoc, Ring.inverse_mul_cancel q hu, one_mul]
 

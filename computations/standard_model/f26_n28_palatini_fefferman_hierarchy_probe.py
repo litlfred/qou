@@ -40,6 +40,9 @@ All CODATA 2022 / PDG 2024 / Fefferman 1976 references live strictly inside
 `comparison_boundary_experimental` with `"role": "experimental_comparison_target_only"`.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import os
@@ -97,7 +100,7 @@ EXPERIMENTAL_BENCHMARKS: dict[str, Any] = {
     "si2019_c_m_s": "299792458",
     "si2019_e_C": "1.602176634e-19",
     "pdg2024_m_p_GeV": "0.93827208943",
-    "pdg2024_M_Z_GeV": "91.1876",
+    "pdg2024_M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
 }
 
 

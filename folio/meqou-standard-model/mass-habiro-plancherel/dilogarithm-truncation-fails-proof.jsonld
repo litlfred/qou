@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-dilogarithm-truncation-fails",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dilogarithm-truncation-fails",
+  "kind": "proof",
+  "title": "Proof that no truncated $q$-product gives the trace of the quantum dilogarithm",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-dilogarithm-truncation-fails"
+  ],
+  "text": "dilogarithm-truncation-fails-proof.md",
+  "provenance": "authored"
+}

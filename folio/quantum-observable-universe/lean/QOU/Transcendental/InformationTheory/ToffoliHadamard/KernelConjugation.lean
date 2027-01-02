@@ -20,7 +20,7 @@ theorem kernelOp_conj {s : ℝ} (hs : 2 * s ^ 2 = 1) (C : THCircuit 3) (κ : Bit
   set U := ((C.reverse.map (gateU hs)).prod : unitary (WireOp 3)) with hU
   have hUv : ∀ v : WireSpace 3, U.1 v = evalTHCircuit s C v := prod_gateU_apply hs C
   ext1 v
-  funext x
+  ext x
   have hadj : ∀ w : WireSpace 3, ∑ y, evalTHCircuit s C w y * v y = ∑ y, w y * (star U.1 v) y := by
     intro w
     have h := ContinuousLinearMap.adjoint_inner_right U.1 w v
@@ -34,12 +34,12 @@ theorem kernelOp_conj {s : ℝ} (hs : 2 * s ^ 2 = 1) (C : THCircuit 3) (κ : Bit
       ∑ y, evalTHCircuit s C (fun x' => F x' y) x * a y =
         evalTHCircuit s C (fun x' => ∑ y, F x' y * a y) x := by
     intro F a
-    let w : BitVec 3 → WireSpace 3 := fun y => (fun x' => F x' y : BitVec 3 → ℝ)
+    let w : BitVec 3 → WireSpace 3 := fun y => WithLp.toLp 2 fun x' => F x' y
     have h1 : U.1 (∑ y, a y • w y) = ∑ y, a y • U.1 (w y) := by simp [map_sum]
-    have h2 := congrFun h1 x
+    have h2 := congrArg (fun v : WireSpace 3 => v x) h1
     rw [hUv] at h2
-    have e1 : (∑ y, a y • w y : WireSpace 3) = (fun x' => ∑ y, F x' y * a y : BitVec 3 → ℝ) := by
-      funext x'
+    have e1 : (∑ y, a y • w y : WireSpace 3) = WithLp.toLp 2 fun x' => ∑ y, F x' y * a y := by
+      ext x'
       rw [hsum]
       exact Finset.sum_congr rfl fun y _ => mul_comm _ _
     rw [e1] at h2
@@ -54,6 +54,6 @@ theorem kernelOp_conj {s : ℝ} (hs : 2 * s ^ 2 = 1) (C : THCircuit 3) (κ : Bit
   rw [hUv]
   congr 1
   funext x'
-  exact hadj (κ x')
+  exact hadj (WithLp.toLp 2 (κ x'))
 
 end QOU.InformationTheory.ToffoliHadamard

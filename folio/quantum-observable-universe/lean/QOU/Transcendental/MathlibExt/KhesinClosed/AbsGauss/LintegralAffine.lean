@@ -44,7 +44,7 @@ lemma lintegral_affine (hF : Homog F) (c : ℝ → M) {α β : ℝ} (hα : α �
   have h2 : (volume : Measure ℝ).map φ = ENNReal.ofReal |α⁻¹| • volume := by
     have h3 : (φ : ℝ → ℝ) = (fun t => t + β) ∘ fun t => α * t := rfl
     rw [h3, ← Measure.map_map (by fun_prop) (by fun_prop), Real.map_volume_mul_left hα,
-      Measure.map_smul, (measurePreserving_add_right volume β).map_eq]
+      Measure.map_smul _ (by fun_prop), (measurePreserving_add_right volume β).map_eq]
   have h4 : (volume : Measure ℝ) = ENNReal.ofReal |α| • (volume : Measure ℝ).map φ := by
     rw [h2, smul_smul, ← ENNReal.ofReal_mul (abs_nonneg _), ← abs_mul, mul_inv_cancel₀ hα, abs_one,
       ENNReal.ofReal_one, one_smul]

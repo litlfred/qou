@@ -112,7 +112,7 @@ noncomputable def frameRows (x : C3) (s t : ℝ) : Fin 2 → Fin 2 → ℍ[ℝ] 
       (-(t * (x 0 * star (x 1) - x 2)))],
     ![ofCC (s * x 1) (s * x 2), ofCC (t * lenA x) 0]]
 
-theorem mem_iff : ∀ A, A ∈ Sp2 ↔ star A * A = 1 ∧ A * star A = 1 := fun _ => unitary.mem_iff
+theorem mem_iff : ∀ A, A ∈ Sp2 ↔ star A * A = 1 ∧ A * star A = 1 := fun _ => Unitary.mem_iff
 
 theorem lenA_cast (x : C3) : (lenA x : ℂ) = 1 + x 0 * star (x 0) := by
   rw [lenA, Complex.ofReal_add, ← Complex.mul_conj, Complex.ofReal_one]; rfl

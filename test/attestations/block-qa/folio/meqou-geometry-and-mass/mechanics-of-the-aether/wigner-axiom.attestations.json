@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/wigner-axiom",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/wigner-axiom"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e6b8af1d5444",
+          "ts": "000d38c84579",
+          "lean": "2853e423c3a5",
+          "lean_statement": "fc4bbdcd372c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2b78ab443e082576b11b6643f7607352ec507c3",
+        "evidence": "Only the citation of Whitehead's lemmas became a link to thm:whitehead-lemmas; the rest is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "53c1d28f6f33",
+          "ts": "d70a2fd81fe2",
+          "lean": "2853e423c3a5",
+          "lean_statement": "fc4bbdcd372c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ab8bb0abc5d6aef22f3d294d2f587504fef058f",
+        "evidence": "Statement, proof and Lean (LieCohomology.whitehead_two and the modules named in authorNotes) agree; the example over the integers is marked as prose only. Read again after the citation change."
+      }
+    ]
+  }
+}
