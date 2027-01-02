@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:42:46Z
+updated_at: 2027-01-02T15:54:35Z
 parent: qou-x2v3
 ---
 
@@ -807,3 +807,7 @@ TORUS KNOT OPERATORS: note, Lean and script in draft #22783 at a319d7f38b, with 
 ## 2027-01-02, about 22:05Z, swarm manager #2
 
 LANDED: #22905 (where a length enters; network with edge lengths; NetworkScale.lean) at 3b47c42272, second reader PASS, preflight green. #22926 (surface): NOT YET; p_1 from S1, p_2 and p_3 chosen, two free parameters and determinant 1 all confirmed; correction: on Bring's surface the loops of the line meet 6 times, not once, so in whole loops the start is 4.5 or 9.2 and the bound at most about 28, still excluded; the unit of charge is a premise; one direction can be large on a thin surface.
+
+## 2027-01-02 — part 20 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Folding test, PR #22933 at 1a1e8232851, draft, with the checker. The book's folds multiply transports of different pairs of corners, so no stacked crossings can be read off. Crossings of one pair placed on all edges commute and cancel: n = 0 for all 75 nets. 5 and 6 loops survive gauge. Euler walks proved for every e (tip to tip for e odd, closed after the move); no cost per step on any page. No rule returns [9], [10]. Stays open.
