@@ -24,6 +24,8 @@ export default chapter({
         "q-beta-cos-resummation-proof",
         "q-beta-eigenphase-hecke-obstruction",
         "q-beta-eigenphase-hecke-obstruction-proof",
+        "three-strands-turn-by-every-angle",
+        "three-strands-turn-by-every-angle-proof",
         "q-beta-transfer-eigenphase",
       ],
     }),
@@ -35,6 +37,15 @@ export default chapter({
         "color-pairing-binding",
       ],
     }),
+    section({
+      title: "Antiquarks and mirror nuclei",
+      label: "sec:antiquarks-and-mirror-nuclei",
+      blocks: [
+        "c-from-color-flavor-swap",
+        "isovector-chiral-residue",
+      ],
+    }),
+
     section({
       title: "Dipole resonances and neutron stars",
       label: "sec:dipole-resonances-and-neutron-stars",

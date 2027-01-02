@@ -218,6 +218,22 @@
           "id": "agent:cold-reviewer-lean-verifier",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1a1d96e23431",
+          "ts": "cbf9e867275a"
+        },
+        "result": "pass",
+        "evidence": "The proposition (crystal base at the opposite point, bijection, commutation with both Kashiwara operators, weights preserved) is the five conjuncts of QuantumStrings.reverse_crystal; the only change is a link turned into words in the paragraph marked as interpretation, which the Lean does not cover. Lean read, not compiled.",
+        "notes": "Independent read at 688ccd0704; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T11:30:18.000Z",
+        "reviewed_sha": "688ccd0704b791ac71d0861923b6c8d97becdefd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "voice-scholarly-default": [

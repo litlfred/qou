@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-co-lp-dual-binding",
     "papers/meqou-standard-model/blocks/def-co-molecular-braid",
     "papers/meqou-standard-model/blocks/prop-h2-lp-dual-binding",
-    "papers/meqou-standard-model/blocks/conj-q-integer-mass-formula"
+    "papers/meqou-standard-model/blocks/rem-q-integer-mass-formula"
   ],
   "cites": [
     "references/bertsimas1997"

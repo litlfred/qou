@@ -6,11 +6,15 @@ import Mathlib.NumberTheory.Real.Irrational
 /-!
 # QOU.MassTheory.ReebLinkingCWF
 
-Conjecture carrier for the CWF linking normalization
+The normalised amplitude
 ([reeb-linking-cwf-normalization.md](reeb-linking-cwf-normalization.md)):
-the physical pn-bond linking amplitude is the unit-normalized
-exchange-channel component of the bond direction `(1, z)` — square-root
-free: `ℓ(z)² · (1 + z²) = z²`.
+a function `ℓ` with `ℓ(z)² · (1 + z²) = z²` for every `z`, that is,
+the second component of the unit vector in the direction `(1, z)`,
+written without a square root.
+
+`linking_normalization` is the statement of the page: a solution over the reals, none over the
+rationals, and the criticality equation as a consequence. That the physical pn-bond amplitude is
+this `ℓ` is a reading (`rem:reeb-linking-amplitude-reading`) and not formalised.
 
 **Primary conjecture** (§3b-tax): no other conjecture class appears as a
 hypothesis, the class field carries the conjecture's *content* (a
@@ -39,11 +43,10 @@ strictly more general than before, not weaker.
 namespace QOU
 namespace MassTheory
 
-/-- **Conjecture (CWF linking normalization).**  A linking-amplitude
+/-- **Normalised amplitude.**  A linking-amplitude
 assignment on bond factors whose square is the unit-normalized transverse
-component: `ℓ(z)²·(1+z²) = z²` for every bond factor `z`.  The physical
-claim is that the Reeb linking amplitude of the pn bond is this `ℓ`
-evaluated at the Markov bond factor.  No instance is provided (open). -/
+component: `ℓ(z)²·(1+z²) = z²` for every bond factor `z`.  Whether one
+exists depends on the base ring only. -/
 class ReebLinkingCWF (K : Type*) [CommRing K] where
   /-- The linking amplitude as a function of the bond factor. -/
   amplitude : K → K
@@ -101,6 +104,20 @@ theorem not_nonempty_reebLinkingCWF_rat : ¬ Nonempty (ReebLinkingCWF ℚ) := by
     rw [← hbR, Real.sqrt_sq_eq_abs]
   apply irrational_sqrt_two.ne_rat |2 * a|
   rw [habs]; push_cast; rfl
+
+/-- **The normalisation is solvable over `ℝ`, not over `ℚ`, and forces criticality.** Over `ℝ` the
+amplitude `z / √(1 + z²)` solves `ℓ(z)² (1 + z²) = z²`; over `ℚ` no function does; and over every
+commutative ring a solution `ℓ` satisfies `ℓ(t⁻¹)² (1 + t²) = 1` for every unit `t`. -/
+theorem linking_normalization :
+    (∀ z : ℝ, (z / Real.sqrt (1 + z ^ 2)) ^ 2 * (1 + z ^ 2) = z ^ 2) ∧
+    (¬ ∃ ℓ : ℚ → ℚ, ∀ z, ℓ z ^ 2 * (1 + z ^ 2) = z ^ 2) ∧
+    ∀ (K : Type*) [CommRing K] (ℓ : K → K), (∀ z, ℓ z ^ 2 * (1 + z ^ 2) = z ^ 2) →
+      ∀ t : Kˣ, ℓ (↑t⁻¹ : K) ^ 2 * (1 + (t : K) ^ 2) = 1 := by
+  refine ⟨fun z => ?_, fun ⟨ℓ, h⟩ => not_nonempty_reebLinkingCWF_rat ⟨⟨ℓ, h⟩⟩,
+    fun K _ ℓ h t => @amplitude_bond_criticality K _ ⟨ℓ, h⟩ t⟩
+  have hpos : 0 < 1 + z ^ 2 := by positivity
+  rw [div_pow, Real.sq_sqrt hpos.le]
+  field_simp
 
 end MassTheory
 end QOU

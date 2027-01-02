@@ -1,6 +1,6 @@
 import QOU.Nuclear.FoldedYukawaShellTerm
 import Mathlib.Algebra.Polynomial.Inductions
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # The order and width of the shell-term smoothing are not supplied by the model
@@ -23,7 +23,7 @@ section Positive
 
 open Polynomial
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
 
 /-- If a functional is nonnegative on squares and zero on `X ^ 2`, it is zero on multiples of `X`. -/
 theorem map_X_mul_eq_zero_of_nonneg (L : K[X] →ₗ[K] K) (hpos : ∀ p, 0 ≤ L (p * p))
@@ -37,10 +37,15 @@ theorem map_X_mul_eq_zero_of_nonneg (L : K[X] →ₗ[K] K) (hpos : ∀ p, 0 ≤ 
     have := hpos (p + t • X)
     rw [e, map_add, map_add, map_smul, map_smul, h2] at this
     simpa [hb] using this
-  have := key (-(L (p * p) + 1) / (2 * b))
-  have e : 2 * (-(L (p * p) + 1) / (2 * b)) * b = -(L (p * p) + 1) := by field_simp
-  rw [e] at this
-  linarith
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · obtain ⟨n, hn⟩ := Archimedean.arch (L (p * p) + 1) (by linarith : (0 : K) < 2 * (-b))
+    have hkn := key (n : K)
+    rw [nsmul_eq_mul] at hn
+    nlinarith
+  · obtain ⟨n, hn⟩ := Archimedean.arch (L (p * p) + 1) (by linarith : (0 : K) < 2 * b)
+    have hkn := key (-(n : K))
+    rw [nsmul_eq_mul] at hn
+    nlinarith
 
 /-- A normalised functional, nonnegative on squares and zero on `X ^ 2`, is evaluation at `0`:
 it smooths nothing. -/

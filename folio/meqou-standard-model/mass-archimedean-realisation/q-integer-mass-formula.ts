@@ -1,22 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
- * The seven-term atomic mass-formula coefficients are q-integer products.
- *
- * All seven coefficients are derivable from the substrate parameter q₀
- * alone as products of quantum integers
- * [n]_q = (q^n - q^{-n})/(q - q^{-1}) times m_e.  The two additional
- * terms (exchange Coulomb and shell correction) are derived from Hecke
- * representation theory and the shell closure / palindromicity
- * conjectures.
+ * Five products of quantum integers chosen to match the coefficients of the
+ * semi-empirical mass formula. A fitted table, not a result.
  */
-export default conjecture({
-  label: "conj:q-integer-mass-formula",
-  title: "Seven-term atomic mass formula with $q$-integer coefficients",
-  lean: {
-    ref: "qou:QOU.Interactions.binding_energy_bw",
-    validation: "not_checked",
-  },
+export default remark({
+  label: "rem:q-integer-mass-formula",
+  renamedFrom: ["conj:q-integer-mass-formula"],
+  title: "Liquid-drop coefficients written with quantum integers (fitted)",
+  interprets: "rem:wedderburn-functional-atomic-reading",
+  lean: { ref: "qou:QOU.MassTheory.MassFormulaConjectureTriage.bw_coefficient_ratios", validation: "not_checked" },
   uses: [
     "rem:wedderburn-functional-atomic-reading",
     "prop:operator-selection-lp",
@@ -25,13 +18,14 @@ export default conjecture({
   tags: [
     "mass-formula",
     "q-integer",
-    "zero-parameters",
+    "fitted",
     "Wedderburn",
     "exchange-coulomb",
     "shell-correction",
     "exceptional-divisor",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to a labelled fitted table: the five products were chosen to match the coefficients of the semi-empirical mass formula (conjecture audit M2, 2026-11-28). The Lean reference is the pair of ratios, the only relations the table imposes (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "status", date: "2026-12-24", body: "Lean now links the formula itself, `binding_energy_bw`. The conjecture class `QIntegerMassFormula` (both copies), `IsAMEValue` and `fits_AME_conditional` are in the Recycle Bin (fsh-guts `retired-lean/qou-szd6-2026-12-24`; owner card 2026-12-24, \"Bin three, fix the crystal one\"): the accuracy field held for every q and m_e, which is false, and `IsAMEValue.fits_bound` asserted the claim. The comparison with measured binding energies is not in Lean; it needs a pinned q and a measured table, so it is a comparison, not a theorem." },
     {
       kind: "deprecated",

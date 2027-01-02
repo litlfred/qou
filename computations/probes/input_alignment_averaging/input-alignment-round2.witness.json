@@ -260,9 +260,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2027-01-01T23:23:48.530121+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:47.686117+00:00",
  "scriptFile": "input_alignment_round2_probe.py",
- "scriptHash": "f1e05e0ee952",
- "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a"
+ "scriptHash": "77d1feb26f9b",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -1,5 +1,4 @@
 {
- "scriptFile": "bond_length_outside_probe.py",
  "premise_mN_over_mpi": "6.72",
  "rows": {
   "m_pi": {
@@ -36,5 +35,12 @@
   "K4_c_3over2_k4": "10.0428"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2027-01-02T12:20:57.064621+00:00",
+ "scriptFile": "bond_length_outside_probe.py",
+ "scriptHash": "3b4b61626c50",
+ "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "durationMs": 0
 }

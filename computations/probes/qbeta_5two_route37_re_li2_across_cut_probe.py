@@ -465,7 +465,8 @@ def main() -> int:
     from qou_substrate.witness import WitnessBuilder as _WB
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        out, script_path=__file__, engine=None, q0_anchor=False)
+        out, script_path=__file__, engine=None, q0_anchor="independent",
+        q0_anchor_reason="Exact 5_2 knot dilogarithm branch-cut continuation; no q0 calibration pin enters the computation.")
     atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']:>3}  pass={g['pass']}  {g['claim'][:80]}")
