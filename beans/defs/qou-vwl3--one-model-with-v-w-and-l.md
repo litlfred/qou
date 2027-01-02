@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:13:05Z
+updated_at: 2027-01-02T11:23:39Z
 parent: qou-x2v3
 ---
 
@@ -351,3 +351,7 @@ _2027-01-02T11:13:05Z_ — 2027-01-02, same branch, note 2027-01-02-gears-the-li
 New lead on 9 and 10, NOT CHECKED (with session_01EucfRqUgHj8WssG2gQj3in): Noether's sequence on a non-hyperelliptic curve, Sym^2 H^0(K) -> H^0(2K), for Bring's curve (genus 4) has dimensions 10 -> 9 with one relation, the S5-invariant quadric. Pairs of photon zero modes: 10 as bosons, 9 on the surface. Neighbouring integers occur for g >= 3 only at g = 4. It uses the surface already in the 2/(3 pi) term, no knots and no quarks. Open: why q-integers (the q-count of pairs of four modes is [7]+[3], not [10]); why the product; the integers were attached to genus 4 before, so this is an explanation after the fact.
 Factor q: the double crossing of two weak strands in the symmetric state, at the scale fixed by trivial determinant, is exactly q (singlet: q^-3, the case em-coupling-projection discusses).
 Turn route (turn = Coulomb phase with one common scale): refuted by known running; 1/alpha = 40.1 would need ln(M_X/M_Z) = 150, available up to the Planck mass 39.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 6: #22803 §17 (9f0352a9933). On triangulated tori, the flat-twist second-order response of W is an exact definite quadratic form on H^1, of rank 2. g=1 cannot test the Sym^2 H^0(K) -> H^0(2K) relation. q-grading: no for the U(1) twisted Hodge-Dirac operator (it has no q). Next: a genus-3 triangulation, its period matrix, and the Hermitian/Sym^2 split.
