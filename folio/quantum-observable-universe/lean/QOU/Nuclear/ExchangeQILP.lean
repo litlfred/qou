@@ -15,9 +15,9 @@ does not, when it is bound and closes particle by particle after some crossings 
 * `removes_one_particle`: with one particle nothing can be removed, so the problem is the one of today.
 * `least_iff`: the cheapest states are exactly those of today, whatever the action is.
 * `Unbound`: the word has the value of a word on one particle's places followed by a word on the other's.
-* `unbound_exchanges_nothing`: then no strand ends in the other particle. `pieces_unique`: the two pieces are unique.
+* `unbound_exchanges_nothing`: then no strand ends in the other particle. `pieces_unique`: the two words are unique.
+* `separate_pieces_exchange_nothing`: the same for a closed braid.
 * `stray_unbound`: an unbound word whose pieces are not nucleons, so `Allowed` asks exchanges to be bound.
-* `unbound_closes`: with that condition an unbound state closes particle by particle, as today.
 * `two_nucleons`: at `q = 1`, of all exchanges on six strands only "none" and "two swaps" pass the positivity rows.
 * `two_homes_balanced`: between two nucleons every exchange is balanced anyway, so neutrality is a condition only from three
   nucleons on.
@@ -71,29 +71,30 @@ variable {n p : ℕ} {N R : Type*} [Preorder R]
 
 /-- The proposed constraint. `closes` is the constraint of today that concerns only the word: the strands of each
 particle close to a confined link. `other` stands for the constraints that are kept: positivity of the word and a colour
-singlet on the active strands. `unbound w` says that the normal form of `w` factors into words on the particles' own
-strands. A state that does not close particle by particle must be bound, and must close after some crossings between
-particles are removed. -/
-def Allowed (home : Fin (totalStrands n p) → Option N) (unbound closes : BraidWord (totalStrands n p) → Prop)
+singlet on the active strands. `bound w` stands for: each separate piece of the closed braid of `w` holds whole
+particles, and some piece holds more than one. A state that does not close particle by particle must be bound, and must
+close after some crossings between particles are removed. The theorems below hold for every predicate `bound`. -/
+def Allowed (home : Fin (totalStrands n p) → Option N) (bound closes : BraidWord (totalStrands n p) → Prop)
     (other : State n p → Prop) (s : State n p) : Prop :=
   other s ∧ (closes s.word ∨
-    ¬ unbound s.word ∧ ∃ v, Removes home s.word v ∧ closes v ∧ other ⟨v, s.active⟩)
+    bound s.word ∧ ∃ v, Removes home s.word v ∧ closes v ∧ other ⟨v, s.active⟩)
 
 /-- Whatever is allowed today stays allowed. -/
 theorem allowed_of_today {home : Fin (totalStrands n p) → Option N}
-    {unbound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p} (ho : other s)
-    (hc : closes s.word) : Allowed home unbound closes other s := ⟨ho, .inl hc⟩
+    {bound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p} (ho : other s)
+    (hc : closes s.word) : Allowed home bound closes other s := ⟨ho, .inl hc⟩
 
-/-- **An unbound state that is allowed is a state of today**: each particle closes to its own confined link. -/
+/-- An allowed state that is not bound is a state of today: each particle closes to its own confined link. This only
+unfolds the definition; `stray_unbound` shows why the definition asks for it. -/
 theorem unbound_closes {home : Fin (totalStrands n p) → Option N}
-    {unbound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p}
-    (h : Allowed home unbound closes other s) (hu : unbound s.word) : other s ∧ closes s.word :=
-  ⟨h.1, h.2.resolve_right fun h' => h'.1 hu⟩
+    {bound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p}
+    (h : Allowed home bound closes other s) (hu : ¬ bound s.word) : other s ∧ closes s.word :=
+  ⟨h.1, h.2.resolve_right fun h' => hu h'.1⟩
 
 /-- A state that is new costs strictly more than some state of today. -/
 theorem today_or_cheaper (S : State n p → R) {home : Fin (totalStrands n p) → Option N}
-    {unbound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p}
-    (h : Allowed home unbound closes other s) :
+    {bound closes : BraidWord (totalStrands n p) → Prop} {other : State n p → Prop} {s : State n p}
+    (h : Allowed home bound closes other s) :
     (other s ∧ closes s.word) ∨ ∃ t, (other t ∧ closes t.word) ∧ cost S t < cost S s := by
   obtain ⟨ho, hc | ⟨_, v, hr, hc, hv⟩⟩ := h
   · exact .inl ⟨ho, hc⟩
@@ -103,8 +104,8 @@ theorem today_or_cheaper (S : State n p → R) {home : Fin (totalStrands n p) �
 
 /-- **The cheapest states are exactly those of today**, for every action `S`. -/
 theorem least_iff (S : State n p → R) (home : Fin (totalStrands n p) → Option N)
-    (unbound closes : BraidWord (totalStrands n p) → Prop) (other : State n p → Prop) (s : State n p) :
-    (Allowed home unbound closes other s ∧ ∀ t, Allowed home unbound closes other t → ¬ cost S t < cost S s) ↔
+    (bound closes : BraidWord (totalStrands n p) → Prop) (other : State n p → Prop) (s : State n p) :
+    (Allowed home bound closes other s ∧ ∀ t, Allowed home bound closes other t → ¬ cost S t < cost S s) ↔
       ((other s ∧ closes s.word) ∧ ∀ t, other t ∧ closes t.word → ¬ cost S t < cost S s) := by
   constructor
   · rintro ⟨h, hm⟩
@@ -134,7 +135,7 @@ def value (f : BraidCrossing n → M) (w : BraidWord n) : M := (w.map f).prod
 def On (home : Fin n → N) (x : N) (a : BraidWord n) : Prop :=
   ∀ c ∈ a, home (loIdx c.gen) = x ∧ home (hiIdx c.gen) = x
 
-/-- **Unbound**: `w` has the value of a word on the places of `x` followed by a word on the places of `y`. Nothing is
+/-- **Unbound, for a word**: `w` has the value of a word on the places of `x` followed by a word on the places of `y`. Nothing is
 asked of the two words. -/
 def Unbound (f : BraidCrossing n → M) (home : Fin n → N) (x y : N) (w : BraidWord n) : Prop :=
   ∃ a b, On home x a ∧ On home y b ∧ value f w = value f (a ++ b)
@@ -178,7 +179,7 @@ theorem unbound_exchanges_nothing {f : BraidCrossing n → M} (ε : M →* Monoi
   · exact (ha c hc).1.trans (ha c hc).2.symm
   · exact (hb c hc).1.trans (hb c hc).2.symm
 
-/-- **The two pieces are unique**: if only `1` lies in both subgroups, `a b = a' b'` gives `a = a'` and `b = b'`. -/
+/-- The two pieces are unique, given that the two subgroups meet only in `1`: if only `1` lies in both subgroups, `a b = a' b'` gives `a = a'` and `b = b'`. -/
 theorem pieces_unique {G : Type*} [Group G] {P Q : Subgroup G} (h : P ⊓ Q = ⊥) {a a' b b' : G} (ha : a ∈ P)
     (ha' : a' ∈ P) (hb : b ∈ Q) (hb' : b' ∈ Q) (e : a * b = a' * b') : a = a' ∧ b = b' := by
   have h1 : a'⁻¹ * a = b' * b⁻¹ := by rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, ← e, mul_inv_cancel_right]
@@ -186,6 +187,14 @@ theorem pieces_unique {G : Type*} [Group G] {P Q : Subgroup G} (h : P ⊓ Q = �
   rw [h, Subgroup.mem_bot] at h2
   have e1 : a = a' := (inv_mul_eq_one.mp h2).symm
   exact ⟨e1, by rw [e1] at e; exact mul_left_cancel e⟩
+
+/-- **The same for a closed braid.** `piece i` is the separate piece of the closed braid that holds strand `i`. A loop lies
+in one piece. If different particles lie in different pieces, no strand ends in another particle. -/
+theorem separate_pieces_exchange_nothing {P : Type*} {home : Fin n → N} {piece : Fin n → P} {w : BraidWord n}
+    (hloop : ∀ i, piece (closurePerm w i) = piece i) (hsep : ∀ i j, home i ≠ home j → piece i ≠ piece j) (i : Fin n) :
+    home (closurePerm w i) = home i := by
+  by_contra h
+  exact hsep _ _ h (hloop i)
 
 end Unbound
 

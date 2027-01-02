@@ -1,7 +1,7 @@
 # Bound or not, for two cores with up to two inserted crossings of different nucleons (any place for the second).
 # A closed braid that splits into separate pieces has det(1 - Burau) = 0. The reduced Burau matrix of w at t = q^-2 is
 # q^(-writhe) times the (5,1) block. So a determinant that is not 0 proves that the closed braid does not split.
-# Then: for which q do all rows stay nonnegative. Exact rationals.
+# Then (loops of three on the coarser grid 104, 108, ...): for which q do all rows stay nonnegative. Exact rationals.
 import itertools,collections,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from inserted_crossings import A,B,Rep,ctype,perm,words
@@ -18,12 +18,13 @@ for p in W:
     M=R.seg((5,1),()) 
     for a in p: M=M*R.seg((5,1),a)
     d=(R.seg((5,1),())-q**(-s)*M).det(); split[k,'det 0' if d==0 else 'does not split']+=1
-    if k[1]!=(3,): cl[k].append(p)
+    cl[k].append(p)
 for k in sorted(split,key=str): print(k,split[k])
-grid=[fmpq(a,100) for a in range(102,152,4)]; n={k:[] for k in cl}
+grid=[fmpq(a,100) for a in range(102,154,2)]; n={k:[] for k in cl}
 for r in grid:
     R=Rep(r)
-    for k in cl: n[k].append(sum(min(R.chars(p))>=0 for p in cl[k]))
+    for k in cl:
+        if k[1]!=(3,) or round(100*int(r.p)/int(r.q))%4==0: n[k].append(sum(min(R.chars(p))>=0 for p in cl[k]))
 print('q*100',[int(100*int(r.p)/int(r.q)+.5) for r in grid])
 for k in n: print(k,'of',len(cl[k]),'pass',n[k])
 # The words with determinant 0 and two swaps. Delete one of the two strands that do not move, by turns: if both remaining

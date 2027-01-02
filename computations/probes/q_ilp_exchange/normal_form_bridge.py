@@ -18,14 +18,15 @@ def nf(w):
     for i,e in w: x=rmul(x,i,e)
     return x
 inpar=lambda w:set(w[:3])=={0,1,2}
-core=nf(sum(next(words(0)),()))
+cores=[nf(tuple((A*2)[a:a+6]+(B*2)[b:b+6])) for a in range(2) for b in range(2)]
 c=collections.Counter()
-seen={}
 for k in (0,1,2):
     for p in words(k):
-        w=sum(p,()); key=tuple(w)
-        if key in seen: continue
-        seen[key]=1; x=nf(w); t=ctype(perm(w)); br=not all(inpar(u) for u in x)
-        if k==2 and t==() and sum(e for _,e in w)==0 and c[(k,t,0,br)]<3: print(' ex',br,w)
-        c[(k,t,sum(e for _,e in w),br)]+=1
+        w=sum(p,()); x=nf(w); br=not all(inpar(u) for u in x)
+        c[len(w)-12,ctype(perm(w)),sum(e for _,e in w),'joining letter' if br else 'the two cores' if x in cores else 'OTHER']+=1
 for a in sorted(c,key=str): print(a,c[a])
+# the word with 20 crossings that factors into two pieces that are not nucleons
+g=((2,1),(1,1),(3,1),(2,1)); gi=tuple((i,-e) for i,e in reversed(g)); a=((0,1),(1,-1)); b=((3,1),(4,-1))
+stray=((0,1),)+g+((1,-1),)+gi+a*2+b*3
+print(len(stray),'factors:',nf(stray)==nf(((0,1),)+a*2+((3,-1),)+b*3),'exchange',ctype(perm(stray)),
+  'rows pass at',[r for r in (101,111,120) if min(Rep(fmpq(r,100)).chars((stray,)))>=0])
