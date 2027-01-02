@@ -31,7 +31,7 @@
     "thermal-circle",
     "ordered-ring"
   ],
-  "leanRef": "qou:QOU.Core.ThermalPoissonField.thermal_field",
+  "leanRef": "qou:CompactQuantumMetrics.OqSU2ThermalField.thermal_field",
   "text": "os-reflection-positivity-from-reeb.md",
   "provenance": "authored"
 }
