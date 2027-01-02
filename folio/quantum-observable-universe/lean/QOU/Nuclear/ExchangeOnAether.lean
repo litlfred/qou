@@ -1,63 +1,116 @@
 import Mathlib.Algebra.Algebra.Basic
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
-import QOU.Nuclear.AetherSecondLabel
 
 /-!
-# An exchange that acts on the aether inverts the crossing on the second label
+# An exchange of strands moves the second label by the inverse crossing
 
-A coefficient `π φ x` has two labels. An exchange moves the functional by the crossing `c` and the
-state by some map `h`. Here it is only asked that the exchange is *well defined on the aether*: the new
-coefficient depends on the old coefficient alone, through some map `Φ`.
-It is not asked that the coefficient stays the same.
+A pair of labels on the strands `X` is the object `Xᘁ ⊗ X`, a functional and a state. The aether `A` receives
+a map `j : Xᘁ ⊗ X ⟶ A`, and its relation says that `j` does not tell a map of strands on the
+functional from the same map on the state. Everything in the first section is in a monoidal category with duals.
 
-* `central_of_acts`: then `h` followed by `c` commutes with every endomorphism of the strands.
-* `acts_of_central`: conversely such a pair is compatible with the relation of the aether.
+* `transport`: an isomorphism of strands acts on the pair, on the state by itself and on the functional by the
+  dual of its inverse. This action does not change the element of the aether. So where one label crosses by `c`, the other
+  crosses by the inverse.
+* `mirror_trace`: the trace of the inverse of a word is the trace of its mirror word.
+* `central_of_acts`: if one label moves by `c`, the other by any `h`, and the exchange is well defined on the
+  aether, then `h` with `c` commutes with every endomorphism of the strands.
+* `acts_of_central`: conversely such a pair respects the relation of the aether.
 * `three_strands`: if `h` is made from the two exchanged strands only and a third strand is present, then `h` is the
-  inverse crossing up to a scale, when `[3]` can be cancelled.
+  inverse crossing up to a scale, when `[3]` can be cancelled. Rank two only.
 * `same_crossing`: the same crossing on both labels then needs `(q² - 1)[3] = 0` on the cup after cap.
 * `two_strands`: on two strands alone every `h` passes, so the third strand is needed.
 
 Audit: `docs/audits/2027-01-02-spin-exchange-from-the-aether.md`.
 -/
 
-open CategoryTheory
+open CategoryTheory MonoidalCategory
 
 namespace QOU.Nuclear.ExchangeOnAether
 
 section Category
 
-variable {C : Type*} [Category C] {I J X : C} {A : Type*} {π : (X ⟶ J) → (I ⟶ X) → A}
+variable {C : Type*} [Category C] [MonoidalCategory C] {X Y A : C} [HasRightDual X] [HasRightDual Y]
 
-/-- **An exchange that acts on the aether is central.** `ε` is the counit; states and functionals
-separate the endomorphisms of the strands. -/
-theorem central_of_acts (hπ : AetherSecondLabel.Moves π) (ε : A → (I ⟶ J))
-    (hε : ∀ φ x, ε (π φ x) = x ≫ φ)
-    (sep : ∀ f g : X ⟶ X, (∀ (x : I ⟶ X) (φ : X ⟶ J), x ≫ f ≫ φ = x ≫ g ≫ φ) → f = g)
-    (c h : X ⟶ X) (Φ : A → A) (hΦ : ∀ φ x, π (c ≫ φ) (x ≫ h) = Φ (π φ x)) (f : X ⟶ X) :
+/-- The relation of the aether for a map of strands `f : X ⟶ Y`. -/
+def Relation (jX : Xᘁ ⊗ X ⟶ A) (jY : Yᘁ ⊗ Y ⟶ A) (f : X ⟶ Y) : Prop :=
+  (fᘁ ▷ X) ≫ jX = (Yᘁ ◁ f) ≫ jY
+
+/-- The action of an isomorphism of strands on a pair of labels: itself on the state, the dual of
+the inverse on the functional. -/
+def move (w : X ≅ Y) : Xᘁ ⊗ X ⟶ Yᘁ ⊗ Y := (w.invᘁ) ⊗ₘ w.hom
+
+/-- **An exchange of strands does not change the element of the aether.** -/
+theorem transport {jX : Xᘁ ⊗ X ⟶ A} {jY : Yᘁ ⊗ Y ⟶ A} (w : X ≅ Y) (h : Relation jX jY w.hom) :
+    move w ≫ jY = jX := by
+  have e : (w.invᘁ) ≫ (w.homᘁ) = 𝟙 (Xᘁ) := by rw [← comp_rightAdjointMate, w.hom_inv_id, rightAdjointMate_id]
+  rw [move, tensorHom_def, Category.assoc, ← h, ← Category.assoc, ← comp_whiskerRight, e]
+  simp
+
+/-- Two exchanges one after the other act as their composite. -/
+theorem move_comp {Z : C} [HasRightDual Z] (w : X ≅ Y) (v : Y ≅ Z) : move w ≫ move v = move (w ≪≫ v) := by
+  simp [move, comp_rightAdjointMate]
+
+/-- The pairing of a functional with a state determines the map between them. -/
+theorem pairing_faithful {f g : X ⟶ X} (h : (Xᘁ ◁ f) ≫ ε_ X (Xᘁ) = (Xᘁ ◁ g) ≫ ε_ X (Xᘁ)) : f = g := by
+  have k : ∀ f : X ⟶ X, (Xᘁ ◁ f) ≫ ε_ X (Xᘁ)
+      = (tensorLeftHomEquiv X X (Xᘁ) (𝟙_ C)).symm (f ≫ (ρ_ X).inv) := fun f => by
+    rw [tensorLeftHomEquiv_symm_naturality]; simp [tensorLeftHomEquiv, ← unitors_inv_equal]
+  rw [k, k] at h
+  exact (cancel_mono _).mp ((tensorLeftHomEquiv X X (Xᘁ) (𝟙_ C)).symm.injective h)
+
+/-- **An exchange that acts on the aether is central.** One label moves by `c`, the other by `h`; `e` is the counit. -/
+theorem central_of_acts {j : Xᘁ ⊗ X ⟶ A} (hj : ∀ f : X ⟶ X, Relation j j f) (e : A ⟶ 𝟙_ C)
+    (he : j ≫ e = ε_ X (Xᘁ)) (c h : X ⟶ X) (Φ : A ⟶ A) (hΦ : (cᘁ ⊗ₘ h) ≫ j = j ≫ Φ) (f : X ⟶ X) :
     (h ≫ c) ≫ f = f ≫ h ≫ c := by
-  apply sep
-  intro x φ
-  have e : π (c ≫ f ≫ φ) (x ≫ h) = π (c ≫ φ) ((x ≫ f) ≫ h) := by rw [hΦ, hΦ, hπ]
-  have e' := congrArg ε e
-  rw [hε, hε] at e'
-  simpa only [Category.assoc] using e'
+  have a : ∀ a b : X ⟶ X, (aᘁ ⊗ₘ b) ≫ j = (Xᘁ ◁ (b ≫ a)) ≫ j := fun a b => by
+    rw [tensorHom_def', Category.assoc, hj a, whiskerLeft_comp, Category.assoc]
+  have l : (fᘁ ▷ X) ≫ (cᘁ ⊗ₘ h) ≫ j = (Xᘁ ◁ f) ≫ (cᘁ ⊗ₘ h) ≫ j := by
+    rw [hΦ, ← Category.assoc, hj f, Category.assoc]
+  have l1 : (fᘁ ▷ X) ≫ (cᘁ ⊗ₘ h) = ((c ≫ f)ᘁ ⊗ₘ h) := by
+    rw [comp_rightAdjointMate]; simp [tensorHom_def]
+  have l2 : (Xᘁ ◁ f) ≫ (cᘁ ⊗ₘ h) = (cᘁ ⊗ₘ (f ≫ h)) := by simp [tensorHom_def']
+  rw [← Category.assoc, l1, ← Category.assoc, l2, a, a] at l
+  apply pairing_faithful
+  have l3 := congrArg (· ≫ e) l
+  simp only [Category.assoc, he] at l3
+  simpa only [Category.assoc] using l3
 
-/-- **Conversely** a central pair respects the relation that defines the aether. -/
-theorem acts_of_central (hπ : AetherSecondLabel.Moves π) (c h : X ⟶ X)
-    (hc : ∀ f : X ⟶ X, (h ≫ c) ≫ f = f ≫ h ≫ c) :
-    AetherSecondLabel.Moves (fun φ x => π (c ≫ φ) (x ≫ h)) := by
-  intro φ f x
-  have e := hc f
-  show π (c ≫ f ≫ φ) (x ≫ h) = π (c ≫ φ) ((x ≫ f) ≫ h)
-  have l : π (c ≫ f ≫ φ) (x ≫ h) = π φ (((x ≫ h) ≫ c) ≫ f) := by
-    rw [← Category.assoc c f φ, hπ, Category.assoc (x ≫ h) c f]
-  rw [l, hπ]
-  simp only [Category.assoc] at e ⊢
-  rw [e]
+/-- **Conversely** a central pair respects the relation of the aether. -/
+theorem acts_of_central {j : Xᘁ ⊗ X ⟶ A} (hj : ∀ f : X ⟶ X, Relation j j f) (c h : X ⟶ X)
+    (hc : ∀ f : X ⟶ X, (h ≫ c) ≫ f = f ≫ h ≫ c) (f : X ⟶ X) :
+    Relation ((cᘁ ⊗ₘ h) ≫ j) ((cᘁ ⊗ₘ h) ≫ j) f := by
+  have a : ∀ a b : X ⟶ X, (aᘁ ⊗ₘ b) ≫ j = (Xᘁ ◁ (b ≫ a)) ≫ j := fun a b => by
+    rw [tensorHom_def', Category.assoc, hj a, whiskerLeft_comp, Category.assoc]
+  have l1 : (fᘁ ▷ X) ≫ (cᘁ ⊗ₘ h) = ((c ≫ f)ᘁ ⊗ₘ h) := by
+    rw [comp_rightAdjointMate]; simp [tensorHom_def]
+  have l2 : (Xᘁ ◁ f) ≫ (cᘁ ⊗ₘ h) = (cᘁ ⊗ₘ (f ≫ h)) := by simp [tensorHom_def']
+  rw [Relation, ← Category.assoc, l1, ← Category.assoc, l2, a, a]
+  have := hc f
+  simp only [Category.assoc] at this ⊢
+  rw [this]
 
 end Category
+
+section Mirror
+
+/-- **The inverse word has the trace of the mirror word.** `ρ` reads a word backwards and fixes each inverse
+crossing; the trace does not change under `ρ`. The mirror word has the same crossings in the same order, each inverted. -/
+theorem mirror_trace {E T : Type*} [Monoid E] (tr : E → T) (ρ : E → E) (h1 : ρ 1 = 1)
+    (hρ : ∀ a b, ρ (a * b) = ρ b * ρ a) (ht : ∀ a, tr (ρ a) = tr a) (w : List Eˣ)
+    (hw : ∀ c ∈ w, ρ ((c⁻¹ : Eˣ) : E) = ((c⁻¹ : Eˣ) : E)) :
+    tr ((w.prod⁻¹ : Eˣ) : E) = tr (((w.map (·⁻¹)).prod : Eˣ) : E) := by
+  have : ρ (((w.map (·⁻¹)).prod : Eˣ) : E) = ((w.prod⁻¹ : Eˣ) : E) := by
+    induction w with
+    | nil => simpa using h1
+    | cons c w ih =>
+      rw [List.map_cons, List.prod_cons, List.prod_cons, mul_inv_rev, Units.val_mul, Units.val_mul, hρ,
+        ih fun d hd => hw d (List.mem_cons_of_mem _ hd), hw c List.mem_cons_self]
+  rw [← this, ht]
+
+end Mirror
 
 section Strands
 

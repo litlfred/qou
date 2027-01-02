@@ -41,32 +41,32 @@ theorem retract {R : Type w} {tr : ∀ X : C, (X ⟶ X) → R} (h : Cyclic tr) {
     tr A (p ≫ f ≫ i) = tr X f := by
   rw [h A X p (f ≫ i), Category.assoc, hip, Category.comp_id]
 
-variable {I J X : C} {A : Type w} {π : (X ⟶ J) → (I ⟶ X) → A}
+variable {I J X : C} {A : Type w} {S : (X ⟶ X) → Prop} {π : (X ⟶ J) → (I ⟶ X) → A}
 
-/-- If moving the first label by `f` gives a map of the aether, `f` commutes with every
-endomorphism of `X`. States and functionals are assumed to separate maps. -/
-theorem central_of_seen (h : AetherSecondLabel.Moves π) (ε : A → (I ⟶ J))
+/-- If moving the first label by `f` gives a map of the aether, `f` commutes with every map of strands `g`
+on `X`, that is, every `g` in `S`. States and functionals are assumed to separate maps. -/
+theorem central_of_seen (h : AetherSecondLabel.Moves S π) (ε : A → (I ⟶ J))
     (hε : ∀ φ x, ε (π φ x) = x ≫ φ)
     (sep : ∀ f g : X ⟶ X, (∀ (x : I ⟶ X) (φ : X ⟶ J), x ≫ f ≫ φ = x ≫ g ≫ φ) → f = g)
-    (f : X ⟶ X) (T : A → A) (hT : ∀ φ x, T (π φ x) = π (f ≫ φ) x) (g : X ⟶ X) :
-    f ≫ g = g ≫ f := by
+    (f : X ⟶ X) (T : A → A) (hT : ∀ φ x, T (π φ x) = π (f ≫ φ) x) (g : X ⟶ X)
+    (hg : S g) : f ≫ g = g ≫ f := by
   refine sep _ _ fun x φ => ?_
   have h1 : π (f ≫ g ≫ φ) x = π (g ≫ f ≫ φ) x := by
-    rw [← hT, h φ g x, hT, ← h (f ≫ φ) g x]
+    rw [← hT, h φ g x hg, hT, ← h (f ≫ φ) g x hg]
   have h2 := congrArg ε h1
   rw [hε, hε] at h2
   simpa using h2
 
-/-- The converse: a map that commutes with every endomorphism acts on the first label alone.
+/-- The converse: a map that commutes with every map of strands acts on the first label alone.
 `univ` is the universal property of the aether: a function of two labels that respects the relation
 is a function on the aether. -/
-theorem seen_of_central (h : AetherSecondLabel.Moves π)
-    (univ : ∀ b : (X ⟶ J) → (I ⟶ X) → A, AetherSecondLabel.Moves b →
+theorem seen_of_central (h : AetherSecondLabel.Moves S π)
+    (univ : ∀ b : (X ⟶ J) → (I ⟶ X) → A, AetherSecondLabel.Moves S b →
       ∃ T : A → A, ∀ φ x, T (π φ x) = b φ x)
-    (f : X ⟶ X) (hf : ∀ g : X ⟶ X, f ≫ g = g ≫ f) :
+    (f : X ⟶ X) (hf : ∀ g : X ⟶ X, S g → f ≫ g = g ≫ f) :
     ∃ T : A → A, ∀ φ x, T (π φ x) = π (f ≫ φ) x := by
-  refine univ _ fun φ g x => ?_
-  rw [← Category.assoc, hf g, Category.assoc, h (f ≫ φ) g x]
+  refine univ _ fun φ g x hg => ?_
+  rw [← Category.assoc, hf g hg, Category.assoc, h (f ≫ φ) g x hg]
 
 end Category
 
