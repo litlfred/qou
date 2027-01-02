@@ -1,5 +1,4 @@
 {
- "scriptFile": "gs_graph_moves.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "q0 appears only as a sympy symbol in the Hecke relations; no value of q0 is read",
@@ -255,5 +254,13 @@
   "quadratic0": true,
   "quadratic1": true,
   "braid": true
- }
+ },
+ "scriptFile": "gs_graph_moves.py",
+ "scriptHash": "d02d40b0f358",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:44.436264+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }
