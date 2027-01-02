@@ -124,3 +124,6 @@ and at most 4 at 20Ne (B1 pass, B2 fail). With faces carried by the mean of thei
 P fits at 12C, 20Ne and 40Ca but not at 8Be (26/3) or 16O (20) (B3 fail). No nucleus-independent
 reading tested reproduces P. Open: the edge rule, the even split (F38), and whether a budget of
 about 15/4 bonds is a choice.
+
+## 2027-01-02 neutral nucleons allow six bonds; the cap becomes a definition
+PR 22893 (merged): neutral nucleons alone allow six bonds. PR 22895 (open): def:three-strand-port-cap, three choices counted. PR 22911 (open, after 22895): at a fixed even number of moved strands the fewest crossings make every bond neutral, so at most three bonds. What pays for a bond: thread "Find what pays for a nuclear bond".

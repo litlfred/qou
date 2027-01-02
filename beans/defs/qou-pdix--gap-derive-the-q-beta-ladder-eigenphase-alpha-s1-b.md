@@ -3580,3 +3580,6 @@ Sorting this conjecture under the owner's 2027-01-01 rule (choice or programme -
 
 ## 2027-01-02 existence settled, angle still open (PR 22842, merged 12:21Z)
 K = s0 s1 - s1 s0 has K^2 = -[3] on V_(2,1), so it supplies the imaginary unit at real q: for every real angle theta there is an element with eigenvalues e^{+-i theta}, with coefficients that are real functions of q (prop:three-strands-turn-by-every-angle, Lean exists_turn_trace_eq). Existence therefore says nothing about alpha. The conjecture is now def:q-beta-transfer-eigenphase, and the angle alpha = (z-1)h/2 is a choice. This bean stays open for a derivation of that angle.
+
+## 2027-01-02 reversal-odd generators excluded (PR 22893, merged 15:00Z)
+A generator with rational coefficients that is odd under strand reversal turns only by rational multiples of sqrt [3], so it cannot give the rational angle (prop:reversal-odd-generator-angle). Missing premise: the decay acts by a generator scaled to square -1, and its angle is half of counit minus trace. Stays open.

@@ -99,3 +99,6 @@ Both conjectures stay open. Missing step: a definition of the Hecke site cost an
 
 ## 2027-01-02 (thread "Settle the particle and molecule conjectures", PR 22796)
 With equivalent orbitals both conjectures reduce to signs (Lean `equivalent_orbitals`): Hund iff the valence repulsion is positive, aufbau iff each inner repulsion is smaller than the distance to the valence level. Still missing: a definition of the site cost. Stays open.
+
+## 2027-01-02 Hund's rule from a positive repulsion (PR 22893, merged 15:00Z)
+Holds at every electron count when every two different orbitals repel equally; without that, three orbitals are a counterexample (prop:hund-from-positive-repulsion). Still missing: a definition of the site cost. Cost separation also needs the inner repulsion below the distance to the valence level. Stays open.
