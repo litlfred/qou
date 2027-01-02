@@ -183,14 +183,20 @@ theorem empty_edge_square (δ : R) {M a b : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt
         (faceInv δ a b x * racahSum δ ![a, b, s, s] ![s, s, a + b]) ^ 2 := by ring
     _ = 1 := by rw [ha, hb, r]; ring
 
-/-- **The shares add up to one**: orthogonality with the empty edge. -/
-theorem shares (δ : R) {M a b N : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt δ (n + 1))) (hN : a + b < N) (hab : a + b ≤ M)
-    (ha : a + a ≤ M) (hb : b + b ≤ M) : ∑ x ∈ range N, loopVal δ x * square δ a b x = 1 := by
-  have o := racah_orthogonality δ (a := a) (b := a) (c := b) (d := b) (j := 0) (j' := 0) hu (by unfold Face; omega)
-    (by unfold Face; omega) hN hab hab ha hb
-  have l0 : loopVal δ 0 = 1 := by simp [loopVal, qInt]
-  rw [ite_eq_left rfl, l0, one_mul, mul_sum] at o
-  rw [← o]
-  exact sum_congr rfl fun x _ => by unfold square; ring
+/-- **The shares add up to one**: orthogonality with the empty edge, here from the flip with a vacuum triangle, so that only
+`[1], …, [a + b + 1]` have to be units. -/
+theorem shares (δ : R) {M a b N : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt δ (n + 1))) (hN : a + b < N) (hM : a + b ≤ M) :
+    ∑ x ∈ range N, loopVal δ x * square δ a b x = 1 := by
+  have u : ∀ c ≤ M, IsUnit (loopVal δ c) := fun c hc => by
+    unfold loopVal; exact ((isUnit_one.neg).pow c).mul (hu c hc)
+  refine ((u a (by omega)).mul (u b (by omega))).mul_left_cancel ?_
+  rw [mul_one, mul_sum]
+  refine Eq.trans (sum_congr rfl fun x _ => ?_) (vacuum_triangle δ hu hN hM).2
+  by_cases h : Face a b x
+  · rw [ite_eq_left h]
+    linear_combination loopVal δ x * empty_edge_square δ hu hM h
+  · rw [ite_eq_right h]
+    have : tetra δ a 0 b a x b = 0 := by unfold tetra Faces; exact ite_eq_right (by tauto)
+    unfold square; rw [this]; ring
 
 end MathlibExt.QuantumSixJ
