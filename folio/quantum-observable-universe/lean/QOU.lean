@@ -7126,6 +7126,7 @@ import QOU.StandardModel.InvolutionBridgeN12
 import QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge
 import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.StandardModel.JointVolumeFormBox
+import QOU.StandardModel.JoinedThenBound
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
 import QOU.StandardModel.KaonDecaysAndVectorMesonKSRFBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
