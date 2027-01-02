@@ -1,0 +1,370 @@
+nuclear-interactions-chapter-thread|S|200|one opening for the shorter chapter
+particle-interactions-intro|S|100|section opening
+confinement-selection-intro|S|100|section opening
+nuclear-groebner-reduction|S|450|claim 1 needs it; the normal form of a nuclear braid
+crossing-energy-categorical-origin|I|60|prop:nuclear-groebner-reduction; where the weights of a crossing come from, and over which ring
+nuclear-groebner-reduction-scope|I|60|prop:nuclear-groebner-reduction; where the weights of a crossing come from, and over which ring
+groebner-shirshov-energy|S|350|the trace and the length of the normal form do not depend on the order of reduction
+groebner-shirshov-energy-scope|I|40|thm:groebner-shirshov-energy; what the length is and is not
+groebner-shirshov-energy-interpretation|I|40|thm:groebner-shirshov-energy; what the length is and is not
+inductive-gb-reduction|I|120|prop:nuclear-groebner-reduction; it can be computed nucleon by nucleon
+inductive-gb-reduction-separation|I|30|prop:nuclear-groebner-reduction; when no term splits
+separated-support-count|M||counting terms of products with separate supports; general
+nucleon-ordering-factorization|S|300|the trace of a nuclear word factorises over its nucleons
+nucleon-ordering-factorization-channels|I|60|prop:nucleon-ordering-factorization; the three channels
+symmetry-preserving-leptons|V||a reading without a user
+cosmological-chirality-flip|V||a reading without a user
+cmb-q-torsion|V||a reading without a user
+electron-immortality|V||a reading without a user
+box-braid-irreducibility-interpretation|V||a reading without a user
+generator-volume-decomposition-jet-reading|V||a reading without a user
+color-pairing-binding|V||a reading without a user
+soft-confinement-at-q0|V||a reading without a user
+soft-confinement-at-q0-table-data|V||a reading without a user
+categorical-quantity-map|V||a reading without a user
+unimodular-td-cometric-viscosity-reconciliation|V||a reading without a user
+negative-debt-confinement|V||a reading without a user
+confinement-selection-lp-intro|R||section opening; the section goes or is joined to another
+confinement-selection-confinement-sdp-vs-preamble|R||section opening; the section goes or is joined to another
+algebraic-primality-qbeta-parity-intro|R||section opening; the section goes or is joined to another
+wigner-cusp-monopole-electroweak-intro|R||section opening; the section goes or is joined to another
+intro-casimir-on-n-strands|R||section opening; the section goes or is joined to another
+kirchhoff-port-few-body-bbn-intro|R||section opening; the section goes or is joined to another
+derived-atoms-intro|R||section opening; the section goes or is joined to another
+garside-gram-intro|R||section opening; the section goes or is joined to another
+transfer-beta-decay-q-beta-spectral-preamble|R||section opening; the section goes or is joined to another
+gamow-teller-typeb-radiative-splits-intro|R||section opening; the section goes or is joined to another
+cabibbo-shape-cottingham-mec-intro|R||section opening; the section goes or is joined to another
+atomic-braid-mass-intro|R||section opening; the section goes or is joined to another
+atomic-braid-mass-crossing-locality-cpt-preamble|R||section opening; the section goes or is joined to another
+branching-qvalue-intro|R||section opening; the section goes or is joined to another
+intro-level-filling-pairs-isospin|R||section opening; the section goes or is joined to another
+intro-crossings-mirrors-and-colour|R||section opening; the section goes or is joined to another
+intro-words-of-photon-vertices|R||section opening; the section goes or is joined to another
+intro-nucleon-sectors-strands-and-counting|R||section opening; the section goes or is joined to another
+intro-coulomb-isospin-tensor|R||section opening; the section goes or is joined to another
+intro-traces-and-isospin-weights|R||section opening; the section goes or is joined to another
+intro-q-hankel-lattice-transform|R||section opening; the section goes or is joined to another
+frobenius-positivity-seniority-qalpha-intro|R||section opening; the section goes or is joined to another
+alpha-halo-simplicial-droplet-slopes-intro|R||section opening; the section goes or is joined to another
+intro-fcc-cells-and-shells|R||section opening; the section goes or is joined to another
+color-tube-bstarstar-isobaric-rearrangement-intro|R||section opening; the section goes or is joined to another
+varying-euler|R||section opening; the section goes or is joined to another
+confinement-phase-chamber-duality-intro|R||section opening; the section goes or is joined to another
+isospin-interface-wigner-crystal-intro|R||section opening; the section goes or is joined to another
+confinement-lp|S|450|claim 1 needs it; which braid is confined, as a linear program
+confinement-lp-dual|I|60|prop:confinement-lp; its dual and its quadratic form
+confinement-lp-quadratic|I|60|prop:confinement-lp; its dual and its quadratic form
+confinement-nucleon-unit|I|30|prop:confinement-lp; a nucleon as one unit
+confinement-operator-selection|S|350|claim 1 needs it; what singles out the Borromean word
+confinement-operator-selection-topological|I|60|prop:confinement-operator-selection; how the model uses it
+confinement-operator-selection-interpretation|I|60|prop:confinement-operator-selection; how the model uses it
+confinement-operator-selection-comparison|I|20|prop:confinement-operator-selection; its comparison, with the corrected flavour rule
+confinement-operator-selection-table1-data|R||table of numbers for candidates
+confinement-operator-selection-table2-data|R||table of numbers for candidates
+lp-dual-stability-table-data|R||table of numbers for candidates
+q-beta-form-a-n1-symbolic-table-data|R||table of numbers for candidates
+ground-state-ordering-table2-data|R||table of numbers for candidates
+commutative-crossing-energy-table2-data|R||table of numbers for candidates
+gram-inverse-active-pairing-under-stationarity|V||goes with the reading of bound states through the inverse of the trace matrix
+confinement-frobenius-reciprocity|V||goes with the reading of bound states through the inverse of the trace matrix
+confinement-frobenius-reciprocity-interpretation|V||goes with the reading of bound states through the inverse of the trace matrix
+confinement-sdp-spectral-gap|V||a note on the semidefinite program that no result uses
+confinement-sdp-multi-operator|V||a note on the semidefinite program that no result uses
+confinement-sdp-vs-lp|V||a note on the semidefinite program that no result uses
+confinement-misdp|V||a note on the semidefinite program that no result uses
+b3-local-minimum|V||a note on the semidefinite program that no result uses
+confinement-topological|S|250|two strands of length two do not commute, which confinement needs
+confinement-topological-interpretation|I|40|prop:confinement-topological; its meaning
+shell-closure-stability|V||shells as chains of dressings; no claim needs them
+shell-closure-tight-blocks|V||shells as chains of dressings; no claim needs them
+shell-closure-stability-interprets|V||shells as chains of dressings; no claim needs them
+level-sufficiency|V||shells as chains of dressings; no claim needs them
+level-sufficiency-interprets|V||shells as chains of dressings; no claim needs them
+inter-shell-operator|V||shells as chains of dressings; no claim needs them
+confinement-phase-stratification|V||the region of q in which a particle is confined; goes with its conjecture
+confinement-phase-stratification-interpretation|V||the region of q in which a particle is confined; goes with its conjecture
+phase-scoped-applicability|V||the region of q in which a particle is confined; goes with its conjecture
+confinement-phase-boundaries|V||conjecture, stays open there
+q-beta-transfer-eigenphase|V||conjecture, stays open there
+framing-spin-orbit-and-yukawa-mirror-coulomb|V||conjecture, stays open there
+star-homogenized-one-cell-kinetic-binding|V||conjecture, stays open there
+pauli-ladder-fermi-spacing|V||conjecture, stays open there
+t1-interface-pairing|V||conjecture, stays open there
+tfcg-half-twist-k2-pion-sphere-unification|V||conjecture, stays open there
+qbeta-cvc-ward-reading|V||conjecture, stays open there
+archimedean-remainder-exponential-decay|V||conjecture, stays open there
+composite-beta-fns-and-3d-benchmark-qbeta|V||conjecture, stays open there
+triton-axial-mec-and-zerofit-h2o-lvap-hypothesis|V||conjecture, stays open there
+c-from-color-flavor-swap|V||conjecture, stays open there
+lipkin-nogami-shared-core-qbeta-qalpha@conj|V||conjecture, stays open there
+deformed-level-pairing-shell|V||conjecture, stays open there
+prolate-fcc-quadrupole-wkb|V||conjecture, stays open there
+droplet-isobaric-and-davies-nix-slope|V||conjecture, stays open there
+unified-2548-nuclide-topological-atlas-weld@conj|V||conjecture, stays open there
+hecke-anyonic-aether|V||conjecture, stays open there
+inter-nucleon-color-tube|V||conjecture, stays open there
+isobaric-qbeta-wigner-tfs|V||conjecture, stays open there
+shared-cluster-octupole-alpha-and-gm-qbeta|V||conjecture, stays open there
+q-zero-stokes-region-identification|V||conjecture, stays open there
+three-strand-port-cap|S|180|a choice of the production model, still a conjecture: how many strands a nucleon gives to its bonds
+strong-charge-symmetric|V||conjecture, stays open there
+qbeta-trace-counit-convergence|V||conjecture; the flavour audit proposes the Recycle Bin, but a conjecture is not dropped without the owner
+periodic-table-demand|V||conjecture; the flavour audit proposes the Recycle Bin, but a conjecture is not dropped without the owner
+q-chromaticity|S|300|claim 1 needs it; the three colour tubes
+strangelet-crossing-energy|S|200|claim 1 needs it; strange matter as the same word
+deconfinement-golden-threshold|S|250|claim 1 needs it; where confinement ends
+lp-stable|K||claim 1 needs it; the test for a stable element
+lp-confined|K||the same with no stable part
+nuclear-chamber-groebner-basis|V||cluster chambers of the lightest nuclei; an annex uses them
+nuclear-chamber-graver-enumeration|V||cluster chambers of the lightest nuclei; an annex uses them
+nuclear-chamber-groebner-basis-aether-location|V||cluster chambers of the lightest nuclei; an annex uses them
+lp-dual-stability|S|250|what the prices of the dual say about stability
+lp-dual-stability-confinement-reading|I|40|prop:lp-dual-stability; on three strands
+algebraic-primality|V||a surrogate for magic numbers that no result uses
+algebraic-primality-remark|V||a surrogate for magic numbers that no result uses
+n-equals-1-vacuous-magic|V||a surrogate for magic numbers that no result uses
+q-beta-cos-resummation|V||goes with its conjecture on the operator of beta decay; the flavour audit proposes the Recycle Bin for the identity
+q-beta-eigenphase-hecke-obstruction|V||goes with its conjecture on the operator of beta decay
+nn-isospin-interface-intro|S|150|section opening: two nucleons
+isospin-singlet-binds-more|S|350|two nucleons bind more in the isospin singlet; the plainest result on binding here
+isospin-singlet-binds-more-two-nucleon-reading|I|40|prop:isospin-singlet-binds-more; its reading
+content-keyed-interface-refuted|S|200|binding cannot depend only on which nucleons meet; a negative worth keeping
+content-keyed-interface-boundness-data|R||a datum for one line of a proof
+markov-stabilisation-needs-a-fresh-generator|S|250|a new bond needs a new strand
+cauchy-log-uniqueness|M||Cauchy's functional equation
+binding-functional-is-the-log|S|300|a binding energy that adds up is a logarithm of the trace
+nucleon-pair-isospin-channel|S|200|the isospin channels of a pair
+isospin-selection-class-inhabited|I|30|def:nucleon-pair-isospin-channel; that the rule can be met
+interface-band-between-isospin-weights|I|80|prop:isospin-singlet-binds-more; the same for every admissible bond
+colour-tube-floor-overshoots-deuteron|V||a candidate that does not fit
+spin-not-from-so3-frame|S|180|spin does not come from the frame of colours; a negative worth keeping
+spin-isospin-group-in-su4|S|250|spin and isospin together: four states fill one shell
+wigner-spin-isospin-singlet|I|40|prop:spin-isospin-group-in-su4; the filled shell
+alpha-wigner-supermultiplet-context|I|40|prop:spin-isospin-group-in-su4; the filled shell
+kashiwara-crystal-a3-d3-and-watson-fcc-coulomb|V||many algebraic identities for one nuclear mass formula; no claim needs them
+jucys-murphy-four-row-wigner-cusp|V||many algebraic identities for one nuclear mass formula; no claim needs them
+otsuka-monopole-tensor-iron-peak|V||many algebraic identities for one nuclear mass formula; no claim needs them
+light-nuclei-v3-bond-deficit|V||many algebraic identities for one nuclear mass formula; no claim needs them
+kirchhoff-tellegen-ckm-light-binding|V||many algebraic identities for one nuclear mass formula; no claim needs them
+kirchhoff-tellegen-port-reduction-reading|V||many algebraic identities for one nuclear mass formula; no claim needs them
+kirchhoff-tellegen-light-binding-signs|V||many algebraic identities for one nuclear mass formula; no claim needs them
+deuteron-and-hall-post-three-body|V||many algebraic identities for one nuclear mass formula; no claim needs them
+fujita-miyazawa-3n-bbn-qvalues|V||many algebraic identities for one nuclear mass formula; no claim needs them
+framing-spin-orbit-belt-scale|V||many algebraic identities for one nuclear mass formula; no claim needs them
+framing-spin-orbit-shell-and-yukawa-mirror-coulomb|V||many algebraic identities for one nuclear mass formula; no claim needs them
+yukawa-resolvent-formfactor-a3-coulomb-shape|V||many algebraic identities for one nuclear mass formula; no claim needs them
+nilsson-deformed-shell-and-oddodd-pairing|V||many algebraic identities for one nuclear mass formula; no claim needs them
+equatorial-polar-kinetic-and-simplicial-hodge|V||many algebraic identities for one nuclear mass formula; no claim needs them
+equatorial-polar-simplicial-hodge-trace-reading|V||many algebraic identities for one nuclear mass formula; no claim needs them
+half-twist-dihedral-framing-and-pion-sphere-ladder|V||many algebraic identities for one nuclear mass formula; no claim needs them
+fold-level-ladder-scaling|V||many algebraic identities for one nuclear mass formula; no claim needs them
+neutron-proton-isospin-two-row-em-bridge|V||many algebraic identities for one nuclear mass formula; no claim needs them
+fcc-gamow-teller-selection|V||many algebraic identities for one nuclear mass formula; no claim needs them
+type-b-higgs-pole-split|V||many algebraic identities for one nuclear mass formula; no claim needs them
+borromean-diquark-quadrupole-split|V||many algebraic identities for one nuclear mass formula; no claim needs them
+inner-gamma-w-radiative-box-beta-shift|V||many algebraic identities for one nuclear mass formula; no claim needs them
+cabibbo-flavor-breaking-and-exchange-moment|V||many algebraic identities for one nuclear mass formula; no claim needs them
+composite-beta-shape-and-benchmark-upgrade|V||many algebraic identities for one nuclear mass formula; no claim needs them
+cottingham-np-split|V||many algebraic identities for one nuclear mass formula; no claim needs them
+triton-axial-mec-and-zerofit-h2o-lvap|V||many algebraic identities for one nuclear mass formula; no claim needs them
+weak-kms-passivity-and-neutron-lifetime|V||many algebraic identities for one nuclear mass formula; no claim needs them
+lipkin-nogami-shared-core-qbeta-qalpha@thm|V||many algebraic identities for one nuclear mass formula; no claim needs them
+nuclear-pairing-odd-even-staggering-and-bcs-gap|V||many algebraic identities for one nuclear mass formula; no claim needs them
+seniority-alpha-preformation-and-qalpha-split|V||many algebraic identities for one nuclear mass formula; no claim needs them
+radial-star-self-consistent-qalpha-and-prolate-wkb|V||many algebraic identities for one nuclear mass formula; no claim needs them
+alpha-cluster-dumbbell-and-halo-geometry|V||many algebraic identities for one nuclear mass formula; no claim needs them
+simplicial-jm4-topological-regime-boundary|V||many algebraic identities for one nuclear mass formula; no claim needs them
+droplet-isobaric-and-davies-nix-slope-laws|V||many algebraic identities for one nuclear mass formula; no claim needs them
+unified-2548-nuclide-topological-atlas-weld@thm|V||many algebraic identities for one nuclear mass formula; no claim needs them
+color-tube-extensive-channel-and-spectral-pair-weight|V||many algebraic identities for one nuclear mass formula; no claim needs them
+bstarstar-exact-difference-laws|V||many algebraic identities for one nuclear mass formula; no claim needs them
+isobaric-perturbation-wigner-and-atomic-rearrangement|V||many algebraic identities for one nuclear mass formula; no claim needs them
+shared-cluster-octupole-alpha-and-spin-projected-beta|V||many algebraic identities for one nuclear mass formula; no claim needs them
+fcc-simplicial-dihedral-closure-and-geometric-ratios|V||many algebraic identities for one nuclear mass formula; no claim needs them
+level-3a-two-row-isobaric-parabola|V||many algebraic identities for one nuclear mass formula; no claim needs them
+electroweak-unitarity-triangle-and-weinberg-rg|V||many algebraic identities for one nuclear mass formula; no claim needs them
+nuclear-pairing-odd-even-staggering-and-bcs-gap-comparison|R||numerical comparison of a statement that leaves
+nine-strand-conditional-discharge-comparison|R||numerical comparison of a statement that leaves
+young-content-asymmetry-energy|V||one term of a nuclear mass formula; no claim needs it
+spin-isospin-edge-channel-split|V||one term of a nuclear mass formula; no claim needs it
+wigner-coefficient-from-channel-split|V||one term of a nuclear mass formula; no claim needs it
+level-filling-symmetry-energy|V||one term of a nuclear mass formula; no claim needs it
+wigner-term-range-active-orbitals|V||one term of a nuclear mass formula; no claim needs it
+most-frequent-isospin|V||one term of a nuclear mass formula; no claim needs it
+log-count-of-isospin-states|V||one term of a nuclear mass formula; no claim needs it
+binding-per-nucleon-single-maximum|V||one term of a nuclear mass formula; no claim needs it
+isobaric-line-with-wigner-term|V||one term of a nuclear mass formula; no claim needs it
+polar-cap-hexadecapole-sign|V||one term of a nuclear mass formula; no claim needs it
+odd-even-difference-misses-parity-term|V||one term of a nuclear mass formula; no claim needs it
+alpha-q-value-isospin-blind|V||one term of a nuclear mass formula; no claim needs it
+two-weight-pair-sum-casimir|M||pairs, seniority and Casimir operators over any ring; general
+isospin-zero-pairs-exchange-count|M||pairs, seniority and Casimir operators over any ring; general
+quasi-spin-seniority-energy|M||pairs, seniority and Casimir operators over any ring; general
+quasi-spin-pairing-gap|M||pairs, seniority and Casimir operators over any ring; general
+isovector-pairing-isospin-energy|M||pairs, seniority and Casimir operators over any ring; general
+coherent-pair-overlap|M||pairs, seniority and Casimir operators over any ring; general
+tensor-operator-triangle-selection|M||pairs, seniority and Casimir operators over any ring; general
+uqsu4-casimir-from-full-twist|M||contents of Young diagrams and their sums; general
+two-row-content-spin-casimir|M||contents of Young diagrams and their sums; general
+raising-a-box-raises-the-content-sum|M||contents of Young diagrams and their sums; general
+q-content-sum-shifted-rows|M||contents of Young diagrams and their sums; general
+four-row-plancherel-hankel|M||contents of Young diagrams and their sums; general
+jucys-murphy-power-sums-casimir|M||contents of Young diagrams and their sums; general
+full-twist-two-row-isospin|S|300|the full turn of all strands measures isospin; the plainest link between braids and isospin
+pair-counts-miss-supermultiplet-term|S|200|counting pairs misses a term that real nuclei have; a negative worth keeping
+weinberg-angle-categorical|S|350|claim 1 needs it; the weak mixing angle as a ratio of traces
+jucys-murphy-sum-is-casimir|S|350|the sum of the Jucys–Murphy elements is the Casimir operator of isospin
+casimir-quadratic-one-more-strand|M||the Casimir operator of quantum SU(2) on many strands; general
+casimir-polynomial-n-strands|M||the Casimir operator of quantum SU(2) on many strands; general
+lowering-inverse-opposite-weights|M||the Casimir operator of quantum SU(2) on many strands; general
+bond-sum-trace-isospin|I|80|prop:jucys-murphy-sum-is-casimir; the trace of all bonds
+nuclear-binding-intro|S|120|section opening
+transfer-beta-decay-intro|S|120|section opening
+neutron-proton-split-exact-intro|S|120|section opening
+intro-limits-from-braids-and-chains|S|120|section opening
+intro-beta-stability-closure|S|120|section opening
+demand-profile|S|40|used by the chapter on particles
+demand-stability|R||rests on the old rule for a proton next to a neutron (flavour audit)
+demand-stability-beta-scaling|R||rests on the old rule for a proton next to a neutron (flavour audit)
+hydrogen-derived-nf|R||rests on the old rule for a proton next to a neutron (flavour audit)
+hydrogen-derived-nf-table1-data|R||rests on the old rule for a proton next to a neutron (flavour audit)
+hydrogen-derived-nf-table2-data|R||rests on the old rule for a proton next to a neutron (flavour audit)
+helium4-derived-nf|R||rests on the old rule for a proton next to a neutron (flavour audit)
+li6-derived-nf|R||rests on the old rule for a proton next to a neutron (flavour audit)
+li6-derived-nf-table-data|R||rests on the old rule for a proton next to a neutron (flavour audit)
+o16-derived-nf|R||rests on the old rule for a proton next to a neutron (flavour audit)
+typed-garside-element|R||rests on the old rule for a proton next to a neutron (flavour audit)
+typed-garside-element-adjacent-comparison|R||rests on the old rule for a proton next to a neutron (flavour audit)
+gram-weighted-qvalue|R||rests on the old rule for a proton next to a neutron (flavour audit)
+gram-weight-eigenstructure|R||rests on the old rule for a proton next to a neutron (flavour audit)
+neutron-qvalue-symbolic|R||rests on the old rule for a proton next to a neutron (flavour audit)
+deuteron-binding-dressing-proton-net|R||rests on the old rule for a proton next to a neutron (flavour audit)
+qbeta-counit-closed-form|R||rests on the old rule for a proton next to a neutron (flavour audit)
+nucleon-nf-observability|R||rests on the old rule for a proton next to a neutron (flavour audit)
+beta-decay-energy-scale|R||rests on the old rule for a proton next to a neutron (flavour audit)
+mirror-baseline-cancellation|R||rests on the old rule for a proton next to a neutron (flavour audit)
+beta-decay-braid|R||rests on the old rule for a proton next to a neutron (flavour audit)
+nuclear-operator-regimes|S|150|three regimes of binding; corrected rule needed (flavour audit)
+nuclear-operator-regimes-interpretation|I|30|rem:nuclear-operator-regimes; their reading
+nuclear-regimes-shadow-price-kinks-prior-art|V||earlier work on such transitions
+site-packed-charge|S|180|a choice of the production model: the charge of a nucleus
+one-nuclear-density|S|150|a choice of the production model: one density
+one-nuclear-density-reading|I|40|def:one-nuclear-density; why one
+one-cell-edge-share-rule|S|130|a choice of the production model: how an edge is shared
+edge-share-closed-tetrahedron|I|60|def:one-cell-edge-share-rule; where the share comes from
+linear-spectral-measure|S|200|a choice of the production model: its unit of current
+decay-energy-scale|S|150|a choice of the production model that rows of the accuracy table rest on: the scale of the nucleon mass split
+nucleon-split-readings-exclusive|I|60|def:decay-energy-scale; two readings exclude each other
+nucleon-elements-gamma-gamma-base|S|70|a choice of the production model: the elements of proton and neutron
+nuclear-length-unit|K||the unit of length of the production model
+uniform-sphere-fcc-charge|V||a second model of the charge, for comparison
+uniform-ball-against-separated-charges|V||a second model of the charge, for comparison
+nuclear-cell-catalogue|S|450|the production model compared cell by cell with the trace; the honest summary of what it is
+equal-occupation-mirror-law|S|250|mirror nuclei under any pair energy
+hecke-weight-trace-charge-symmetric|S|350|no Hecke trace tells a nucleus from its mirror; a negative worth keeping
+chiral-holonomy-charge-symmetry@prop|I|60|prop:hecke-weight-trace-charge-symmetric; the same for three strands and for averaged crossings
+colour-averaged-crossing-is-charge-symmetric|I|60|prop:hecke-weight-trace-charge-symmetric; the same for three strands and for averaged crossings
+chiral-holonomy-charge-symmetry@rem|I|20|prop:hecke-weight-trace-charge-symmetric; its reading
+nucleon-charm-and-virial-scope|I|20|prop:hecke-weight-trace-charge-symmetric; its reading
+bond-factor-tree-vs-cycle|S|350|a bond in a tree multiplies the trace; a bond that closes a loop does not
+bond-share-closed-strands|S|200|the share of a bond among closed strands
+bonded-tree-trace|I|100|prop:bond-factor-tree-vs-cycle; the trace of a whole tree
+closed-bond-cycle-negative-trace|I|80|prop:bond-factor-tree-vs-cycle; a closed loop can have a negative trace
+bond-network-trace-lower-bound|S|250|a network of bonds has a least trace
+no-positive-basis-for-bond-letter|V||a limit of the bond letter that no claim needs
+strand-merges-of-bond-words|M||cycles of permutations and mergers of strands; general
+fixed-occupation-no-hopping|S|150|a network with one nucleon on each site has no motion; a negative worth keeping
+fcc-site-sum-ball-limit|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+fcc-tetrahedron-two-proton-sites|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+four-states-on-every-close-packing|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+straight-contacts-force-fcc|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+borromean-point-reflection-fcc|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+fcc-up-tetrahedra-count|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+fcc-octahedral-holes|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+closed-layer-edge-classes|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+closed-shell-mean-index|M||the face-centred cubic lattice: counts, holes, layers and sums; general
+helium-hopf-diagram|S|200|claim 1 needs it; the two electrons of helium as a Hopf link
+tau-decay-q-value|V||the energy of the decay of a tau as a difference of actions; no claim needs it
+energy-scale-planck|I|80|prose:nuclear-interactions-chapter-thread; the candidate scales, named as candidates
+neutron-qvalue-comparison|I|30|def:decay-energy-scale; the comparison, with the corrected rule
+categorical-chain-convergence-mechanisms-neutron-truncation|V||a note on the depth of the tower
+delta-pre-archimedean|I|40|def:Q-value-transition; the scalar fold does not change a difference
+hadron-half-life|S|180|how long a nucleus lives, as a definition of the model
+hadron-q-self-correction|V||a hadron that changes q around itself; no claim needs it
+hadron-q-self-correction-sign|V||a hadron that changes q around itself; no claim needs it
+lowering-operator-pivotal-weight|S|180|what the lowering operator does to the weight; the scale of beta decay must carry it
+reversal-forces-bar-invariant-factor|I|50|prop:lowering-operator-pivotal-weight; what reversal allows
+Q-value-transition|S|200|claim 1 needs it; the energy of a decay
+beta-decay-interpretation|I|40|def:Q-value-transition; corrected reading (flavour audit)
+markov-property-forces-strand-weight|S|220|the two quark weights have the ratio q squared; the Markov condition forces it
+nucleon-word-sector-trace|S|200|the nucleon word has the same trace on proton and neutron
+nucleon-split-sign-is-label|S|200|which nucleon is heavier is decided by a label, and not by the word
+vertex-words-carry-no-strand-sign|S|200|words of photon vertices have no net sign
+nucleon-charge-sums-sector|S|180|the electric part of the split
+magnetic-term-opposes-coulomb|I|60|prop:nucleon-charge-sums-sector; the magnetic part has the other sign
+nucleon-split-one-or-two-scales|I|50|prop:nucleon-charge-sums-sector; one scale or two
+atomic-lp-stability|I|100|prop:confinement-lp; on two strands
+atomic-lp-stability-dressing|V||a note that goes with the numerical atoms
+atomic-nf-witness|V||a note that goes with the numerical atoms
+gram-matrix-h3-symbolic|S|300|the matrix of traces on three strands, on which the programs rest
+type-b-fold-not-parity|S|180|folding the strands is not parity; a negative worth keeping
+bar-involution-plancherel|I|40|prop:hecke-weight-trace-charge-symmetric; q and its inverse give the same block weights
+isovector-chiral-residue|V||the isovector part of binding, under an identification
+per-nucleon-channel-decomposition@def|V||the decay energy as a product over channels, and which of three formulas is used
+per-nucleon-channel-decomposition@ex|V||the decay energy as a product over channels, and which of three formulas is used
+per-nucleon-channel-decomposition-remark|V||the decay energy as a product over channels, and which of three formulas is used
+spectator-normalization|V||the decay energy as a product over channels, and which of three formulas is used
+spectator-normalization-remark|V||the decay energy as a product over channels, and which of three formulas is used
+parity-regime-selection|V||the decay energy as a product over channels, and which of three formulas is used
+parity-regime-dispatch|V||the decay energy as a product over channels, and which of three formulas is used
+frobenius-positivity-filter|V||the decay energy as a product over channels, and which of three formulas is used
+frobenius-positivity-filter-context|V||the decay energy as a product over channels, and which of three formulas is used
+averaged-crossing-is-not-a-braid|S|200|the mean of a crossing and its inverse is no braid; a negative worth keeping
+two-nucleon-trace-mirror|S|300|two nucleons, and the mirror that exchanges protons with neutrons
+two-block-full-twist-mirror|I|80|prop:two-nucleon-trace-mirror; with the full turn of each
+colour-factor-of-borromean-core|S|250|colour multiplies proton and neutron by the same number
+charge-phase-breaks-braid-relation|S|200|an electric phase on a crossing breaks the braid relation; a negative worth keeping
+chain-cumulants-no-surface-term|S|300|a chain of crossings has no surface energy; a negative worth keeping
+symmetric-antisymmetric-weight-gap|M||an identity for the block weights on three strands; general
+lepton-pair-word-reduces-to-four-crossings|V||a word for a pair of leptons
+block-determinants-see-only-the-writhe|S|250|the determinant of a block sees only the sum of the signs
+junction-words-order-the-isospin-channels|S|280|which isospin a word on six strands prefers
+strand-spin-on-the-mixed-block|V||a statement on sectors that no claim needs
+added-strand-keeps-the-sector-ratio|V||a statement on sectors that no claim needs
+isospin-loop-on-the-nucleon-sectors|V||a statement on sectors that no claim needs
+twelve-quarks-fill-the-lowest-level|S|200|twelve quarks, which are four nucleons, fill the lowest level
+quark-charge-pairs-isobaric-line|V||electrostatic identities for nuclei; no claim needs them
+mirror-splitting-of-a-pair-energy|V||electrostatic identities for nuclei; no claim needs them
+charged-shells-shape-factor|V||electrostatic identities for nuclei; no claim needs them
+tensor-force-misses-spin-singlet|S|130|the tensor force vanishes in the spin singlet
+tower-trace-weights-quantum-dimensions|M||weights of a trace on a tower; general
+lattice-jacobi-window-identity|M||the q-Hankel transform; general
+q-hankel-kernel-orthogonality|M||the q-Hankel transform; general
+q-hankel-inversion-plancherel|M||the q-Hankel transform; general
+tetrahedral-simplicial-network-saturation|S|700|claim 1 needs it; the bonds of a nucleus as a tetrahedral network
+intro-pair-production-anyon|S|120|section opening
+gamma-gamma-two-nucleon-tower-vertex|S|350|what pairs of photons can make on many strands
+gamma-gamma-two-nucleon-tower-scope|I|80|prop:gamma-gamma-two-nucleon-tower-vertex; what it leaves open
+nine-strand-conditional-discharge|V||a discharge of conditions on nine strands; no claim needs it
+root-of-unity-anyon-reading|V||goes with its conjecture on anyons
+anyon-observation-collapse|V||goes with its conjecture on anyons
+hecke-braid-generators-generate|M||the crossings generate the Hecke algebra; general
+root-of-unity-mtc-truncation|S|200|at a root of unity only finitely many blocks remain
+skein-binding-lagrangian|S|350|claim 1 needs it; the binding energy
+skein-binding-lagrangian-derivation|I|40|def:skein-binding-lagrangian; its link to the action
+beta-stability|S|450|claim 1 needs it; the line of stable nuclei, under an assumed shape
+beta-stability-interpretation|I|40|prop:beta-stability; its reading
+coulomb-asymmetry-factors-not-hook-products|V||how sensitive the line of stability is to q
+neutron-excess-raises-q-sensitivity|V||how sensitive the line of stability is to q
+integer-stability|I|120|prop:beta-stability; in whole numbers
+hyperelliptic-z5-classification-interpretation|V||a note on covers of Bring's surface without a user here
+bring-z5-descent|V||a note on covers of Bring's surface without a user here
+x5-bring-prym-jacobian|V||a note on covers of Bring's surface without a user here
+branch-phase-mass-tower-witness|V||a note on covers of Bring's surface without a user here
+weight-identification-consequences|V||a note on covers of Bring's surface without a user here
+e-minus-one|V||a note on covers of Bring's surface without a user here
+tetrahedron-compact-vs-noncompact-duality|V||a note on covers of Bring's surface without a user here
+u1-phase-tube|S|80|a phase and the three tubes; a page that theme A needs links it
+tetrahedron-edge-q-weyl-bridge|M||quantum gluing of tetrahedra; general
+outro-particle-interactions|R||chapter closing; the opening says it

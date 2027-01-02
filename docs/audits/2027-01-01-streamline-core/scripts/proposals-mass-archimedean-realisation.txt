@@ -1,0 +1,420 @@
+intro-archimedean-realization-kashaev|S|200|one opening for the shorter chapter
+pre-tau-vs-post-tau|S|120|which statements are algebra and which use real numbers; the reader needs this once
+vol-as-motivic-period|I|40|conj:kashaev-volume-conjecture; the volume as a period, in one sentence
+kashaev-as-archimedean-realization|I|40|conj:kashaev-volume-conjecture; one needed page links it, and can link the conjecture
+phi-q-tower-algebraic-stratification|V||goes with the tower of logarithms
+mass-endomorphism-tower-phi-q-history|V||goes with the tower of logarithms
+mass-endomorphism-tower-sketch|V||goes with the tower of logarithms
+phi-q-resums-trace-series|V||goes with the tower of logarithms
+phi-q-resums-trace-series-table-data|V||goes with the tower of logarithms
+mtower-derivation-gap|V||goes with the tower of logarithms
+rho-k-h3a-refinement|V||goes with the tower of logarithms
+rho-k-h3a-refinement-interpretation|V||goes with the tower of logarithms
+photon-channel-wedderburn-chain|V||a reading of the colour cubic
+mass-endomorphism-tower|V||a model of the mass as a tower of logarithms; the claims use the slot cost instead
+quantum-dilog-convergence-scope|M||goes with the convergence of the infinite product
+kashaev-volume-conjecture|S|350|the conjecture that links coloured Jones polynomials to volume; cited, and named wherever a volume is used
+volume-conjecture-five-two|M||the volume conjecture for one knot; general, and needed in the chapter on q-geometry through its citation
+volume-conjecture-well-posed|M||general theorem on links and their volumes
+coloured-jones-five-two-braid|M||general theorem on links and their volumes
+coloured-jones-connected-sum-volume|M||general theorem on links and their volumes
+finite-volume-relative-simplicial-volume|M||general theorem on links and their volumes
+hyperbolic-volume-topological-invariant|M||general theorem on links and their volumes
+kashaev-volume-density|R||marked as superseded on the page itself
+frobenius-packing-density|R||marked as superseded on the page itself
+two-tier-scaling-pq|S|200|what is scale and what is topology in a mass
+vol-through-tau|S|300|how a volume enters through the last step, under the volume conjecture
+vol-through-tau-exclusivity|I|60|prop:vol-through-tau; that this is the only way is not proved
+dilog-saddle-regime|V||a picture of the saddle point; one page links it
+figure-8-archimedean-illustration|S|200|the plainest example: the figure-eight knot
+gb-depth-period-correspondence|V||conjecture, stays open there
+bring-figure-eight-depth-2-witness|V||conjecture, stays open there
+hecke-monodromy-step-two|V||conjecture, stays open there
+bridge-a-factorizable-action|V||conjecture, stays open there
+categorical-higgs-mechanism|V||conjecture, stays open there
+borromean-bloch-group-element|V||conjecture, stays open there
+per-braid-mass-tower|V||conjecture, stays open there
+stokes-dt-bps-bridge|V||conjecture, stays open there
+jet-tower-uniform-delta-max|V||conjecture, stays open there
+homological-shell-condensation|V||conjecture, stays open there
+tau-M-asymptotic-rep-theory|V||conjecture, stays open there
+cyclotomic-depth3-dimension-synthesis|V||conjecture, stays open there
+cyclotomic-dimension-synthesis-all-depths|V||conjecture, stays open there
+canonical-closure-torus-chain|V||conjecture, stays open there
+reeb-linking-cwf-normalization|V||conjecture, stays open there
+knot-factor-frobenius-pairing|V||conjecture, stays open there
+hook-weight-derivation|V||conjecture, stays open there
+joint-tower-sdp-confinement|V||conjecture, stays open there
+dim-master-pentagon|V||conjecture, stays open there
+terms-2-6-higher-operations|V||conjecture, stays open there
+canonical-knot-id-sdp|V||conjecture, stays open there
+rho-k-pair-gen-canonical-form|V||conjecture, stays open there
+mass-formula-regime-switching|V||conjecture, stays open there
+six-term-per-derivation-weights|V||conjecture, stays open there
+atomic-q-reeb-universal-rho|V||conjecture, stays open there
+crystal-basis-resolves-mass-tower-open-problems|V||conjecture, stays open there
+archimedean-realisation-volume-compatibility|V||conjecture, stays open there
+isospin-from-canonical-bowtie|V||conjecture about a proton next to a neutron; the flavour audit proposes the Recycle Bin, but a conjecture is not dropped without the owner, so it goes here with a note that its rule was corrected
+hecke-burau-cusp-elliptic-monodromy|V||goes with its conjecture
+homological-shell-condensation-motivation|V||goes with its conjecture
+homological-shell-condensation-interpretation|V||goes with its conjecture
+tau-M-asymptotic-rep-theory-interpretation|V||goes with its conjecture
+cyclotomic-depth3-dimension-synthesis-table1-data|V||goes with its conjecture
+cyclotomic-depth3-dimension-synthesis-table2-data|V||goes with its conjecture
+joint-tower-sdp-confinement-table1-data|V||goes with its conjecture
+joint-tower-sdp-confinement-table2-data|V||goes with its conjecture
+terms-2-6-higher-operations-table1-data|V||goes with its conjecture
+terms-2-6-higher-operations-table2-data|V||goes with its conjecture
+mass-formula-regime-switching-table1-data|V||goes with its conjecture
+mass-formula-regime-switching-table2-data|V||goes with its conjecture
+six-term-per-derivation-weights-table1-data|V||goes with its conjecture
+six-term-per-derivation-weights-table2-data|V||goes with its conjecture
+six-term-per-derivation-weights-table3-data|V||goes with its conjecture
+six-term-per-derivation-weights-argument|V||goes with its conjecture
+crystal-basis-resolves-mass-tower-open-problems-context|V||goes with its conjecture
+borromean-bloch-group-element-significance|V||goes with its conjecture
+categorical-linking-operation|V||goes with its conjecture
+categorical-linking-operation-ewsb|V||goes with its conjecture
+categorical-linking-operation-interpretation|V||goes with its conjecture
+aomega-fourone-dt-count|V||goes with its conjecture
+dt-spectrum-bar-eigenspace|V||goes with its conjecture
+torus-chain-pages-on-bring|V||goes with its conjecture
+frenet-framing-is-not-an-invariant|V||goes with its conjecture
+pair-graph-regime-trichotomy|V||goes with its conjecture
+descent-rate-probe|V||goes with its conjecture
+multi-level-jet-sum|V||goes with its conjecture
+cl3-zeta5-geometric-realization|V||values of the trilogarithm read as masses; no claim needs them
+crossed-module-euler-characteristic|I|60|thm:borromean-complement; the sum of the six crossings
+borromean-trace-convolution|I|60|thm:borromean-complement; the sum of the six crossings
+geom-bridge-status|V||the status of a conjectured bridge
+quantum-integer-excess|V||an inequality for quantum integers that no result uses
+mtower-slot-ratio-rothe-intro|S|100|section opening
+mtower-framed-colour-k0-states-intro|S|100|section opening
+mtower-slot-ratio|K||the ratio from which the cost of a slot is made
+mtower-pairing-telescope|S|180|the product of all ratios is the trace itself
+mtower-q-base|K||the weights of the slots as a geometric series
+mtower-q-base-product-form|I|30|prop:mtower-q-base; the same as a product
+mtower-radial-trace-log|S|300|the cost as the logarithm of a trace
+mtower-verma-bar-and-framing-selection|S|400|inversion of q and framing select the form of that logarithm
+mtower-jackson-nodes-and-dot-action|I|30|prop:mtower-radial-trace-log; where its nodes lie
+mtower-radial-trace-log-premise|S|200|what those identities prove about mass and what is assumed
+mtower-jacobi-triple-product-rothe|M||the finite Jacobi triple product over any ring
+mtower-verma-origin|K||the slot as a Verma module
+mtower-verma-reading|S|120|what one more assumption would fix
+verma-cube-lambda-minus-one|M||an exterior cube of a Verma module; general
+verma-cube-fixed-q-exceptions|M||an exterior cube of a Verma module; general
+verma-cube-bad-q-algebraic-units|M||an exterior cube of a Verma module; general
+mtower-markov-moves|S|250|the ratios do not change under the two moves of braids, which a mass needs
+mtower-two-slot-cumulant-vanishes|I|40|prop:mtower-markov-moves; two neighbouring slots are independent
+ursell-pair-regrouping|V||goes with the tower of logarithms
+mtower-markov-moves-failures|I|40|prop:mtower-markov-moves; what fails
+mtower-framed-colour-tower|S|300|the same for every colour
+mtower-network-reading|V||a reading without a user
+mtower-ladder-log-det|V||a reading without a user
+nucleon-colour-trace-habiro|V||a reading without a user
+slot-fock-trace-factorises|V||a reading without a user
+mtower-gamma-gamma-bond|V||a reading without a user
+mtower-nucleon-colour-recurrence-and-jtp|V||recurrences and data for one word
+mtower-nucleon-colour-symbolic-data|V||recurrences and data for one word
+mass-tower-colour-fidelity|S|900|the chart that turns a braid word into a mass
+slot-cost|K||the cost of one slot, the heart of the mass
+mtower-assumed-principles|S|900|the assumptions of the mass; 1,900 words now
+mass-tower-su-q2-valued|K||the mass with values in the representations
+mass-states-classification|K||which readings of that value are possible
+mass-roles-as-states|I|80|prop:mass-states-classification; the three traces of a mass
+generic-qou-discrete-symmetry-cpt-exhaustion-comparison|R||numerical check, not a statement
+q-rogers-pentagon-archimedean-comparison|R||numerical check, not a statement
+qcd-running-alpha-s-cks-and-r-ratio-comparison|R||numerical check, not a statement
+borromean-complement|S|700|the two octahedra of the Borromean rings; the volume of the nucleon rests on this
+rogers-abel-state-integral-polyjets-intro|R||section opening; the section goes
+reeb-complement-cocentre-descent-intro|R||section opening; the section goes
+intro-mutant-jones-bloch-group|R||section opening; the section goes
+intro-phi-q-markov-schur-weyl-tower|R||section opening; the section goes
+phi-q-schur-weyl-positivity-intro|R||section opening; the section goes
+phi-q-markov-residue-habiro-preamble|R||section opening; the section goes
+habiro-residue-equivalence-pochhammer-bridge-intro|R||section opening; the section goes
+intro-cyclotomic-depth-3-trilog|R||section opening; the section goes
+jonquiere-tate-rationality-all-depth-orbits-intro|R||section opening; the section goes
+cyclotomic-strand-doubling-verlinde-zeta8-intro|R||section opening; the section goes
+light-isotope-mass-formula-wigner-pairing-intro|R||section opening; the section goes
+exchange-criticality-frobenius-lp-duality-intro|R||section opening; the section goes
+canonical-closure-as-link-intro|R||section opening; the section goes
+intro-lp-dual-jucys-murphy|R||section opening; the section goes
+plancherel-knot-factor-mass-tower-preamble|R||section opening; the section goes
+intro-alpha-k-procedure|R||section opening; the section goes
+alpha-k-procedure-atom-word-mass-preamble|R||section opening; the section goes
+intro-wenzl-bridge-cyclotomic|R||section opening; the section goes
+wenzl-bridge-cyclotomic-lr-tensor-character-preamble|R||section opening; the section goes
+derivation-audit-preamble|R||section opening; the section goes
+intro-parity-classification-discrepancy|R||section opening; the section goes
+parity-classification-discrepancy-partition-sum-proton-preamble|R||section opening; the section goes
+intro-six-term-crystal-isospin-chirality|R||section opening; the section goes
+six-term-crystal-isospin-chirality-option-e-isospin-preamble|R||section opening; the section goes
+meson-seifert-ratios-muon-connector-intro|R||section opening; the section goes
+three-channel-binding-atomic-mass-atlas-intro|R||section opening; the section goes
+mass-open-problems-intro|R||section opening; the section goes
+outro-mass-theory|R||section opening; the section goes
+mass-complements-vassiliev-intro|R||section opening; the section goes
+mass-complements-jucys-murphy-intro|R||section opening; the section goes
+mass-complements-crystal-intro|R||section opening; the section goes
+jet-tower-tail-bound-pair-commutation-intro|R||section opening; the section goes
+state-integral-lattice-finite-rank|M||general theorem; no page of the narrative uses it
+cl2-pentagon-and-faddeev-partial|M||general theorem; no page of the narrative uses it
+q-product-zeros-not-cusps|M||general theorem; no page of the narrative uses it
+link-complement-first-homology|M||general theorem; no page of the narrative uses it
+torus-knot-seifert-alexander|M||general theorem; no page of the narrative uses it
+torus-knot-inflections|M||general theorem; no page of the narrative uses it
+no-crossing-graded-mass|S|250|a mass has no pole at q = 1, so no crossing can multiply it by a term with one
+twisted-legendre-picard-fuchs|M||classical families of elliptic curves, over any ring
+weierstrass-gauss-manin-connection|M||classical families of elliptic curves, over any ring
+tate-curve-cusp|M||classical families of elliptic curves, over any ring
+vertex-operator-dictionary|V||a dictionary to vertex algebras without a user
+vertex-operator-dictionary-table-data|V||a dictionary to vertex algebras without a user
+centre-cocentre-descent|S|350|a trace only sees the centre; general, and the reason why a mass is a trace
+mass-categorical-descent|I|120|thm:centre-cocentre-descent; the same for a mass
+atom-word-additive-readout|I|80|thm:centre-cocentre-descent; a product over nucleons gives a sum
+wedderburn-trace-identity-context|I|40|prop:wedderburn-bratteli-recursion; the normalisation of its weights
+descended-counted-once|V||goes with the brane tower
+descended-level-zero|V||goes with the brane tower
+descended-level-zero-commutative-model|V||goes with the brane tower
+jet-tower-convergence|V||goes with the brane tower
+jet-tower-convergence-context|V||goes with the brane tower
+vhat-pair-commutation-trace|V||goes with the brane tower
+jet-degree-operator|V||goes with the brane tower
+pentagon-uv-commutation-significance|V||goes with the brane tower
+delta-max-uniform-bound|V||goes with the brane tower
+delta-max-uniform-bound-context|V||goes with the brane tower
+mass-tower-syt-cells|V||goes with the brane tower
+tower-pair-equality-fixed-level|V||goes with the brane tower
+short-smoothings-volume-zero|V||goes with the brane tower
+vassiliev-filtration-mass-tower|V||goes with the brane tower
+markov-pair-z2|S|400|the trace of two strands, and what it forces
+knot-indexed-convolution-grid|V||a table of operations by depth; no result uses it
+knot-indexed-convolution-grid-hoefsmit|V||a table of operations by depth; no result uses it
+knot-indexed-convolution-grid-context|V||a table of operations by depth; no result uses it
+knot-indexed-convolution-grid-table1-data|V||a table of operations by depth; no result uses it
+knot-indexed-convolution-grid-table2-data|V||a table of operations by depth; no result uses it
+wedderburn-as-noncomm-fourier-context|I|40|thm:centre-cocentre-descent; the trace as a sum over blocks
+pieri-photon-shift-borromean-bloch-intro|S|100|section opening
+degree-one-braid-trivial-volume|S|400|a braid that uses every crossing once has no volume
+closed-braid-simplicial-volume-remark|I|20|lem:hyperbolic-volume-not-linear; which volume is meant
+hyperbolic-volume-not-linear|S|200|volume is not a linear function of the braid
+pieri-photon-shift|S|300|which blocks a photon can reach
+pieri-photon-shift-interpretation|I|30|prop:pieri-photon-shift; its picture
+faddeev-function-decay-phase|V||a proposal for the phase of a decay
+im-q-physical-role|V||a proposal for the phase of a decay
+ohtsuki-tower-bar-parity|V||a proposal for the phase of a decay
+degree-two-baryon-weight|V||a coefficient chosen for a mass formula
+degree-two-baryon-weight-comparison|V||a coefficient chosen for a mass formula
+markov-axiom-recursive-ascent|V||a definition or note that goes with the recursive trace
+markov-axiom-recursive-ascent-remark|V||a definition or note that goes with the recursive trace
+qcd-running-alpha-s-cks-and-r-ratio|V||polynomials of perturbation theory read as definitions; no claim needs them
+phi-q-lepton-mass-tower-intro|S|100|section opening
+koide-fibre-generation-weight|S|350|Koide's relation is the equal split of a vector over two blocks
+koide-fibre-generation-weight-layers|I|60|prop:koide-fibre-generation-weight; where its weights come from
+koide-fibre-generation-weight-readings|I|60|prop:koide-fibre-generation-weight; where its weights come from
+koide-fibre-generation-weight-comparison|S|100|the comparison with the three measured masses
+lepton-mass-tower-canonical|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+lepton-bring-surface-h3-3channel|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+lepton-tower-h-n-plus-1-branching|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+three-halves-structural-factor|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+three-halves-structural-factor-role|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+h3-character-sum-of-sigma-power|V||the lepton masses as a tower of volumes; the claims use the period relation instead
+atom-braid-word-commutative|V||commuting crossings give a truncated polynomial algebra, not an exterior one; no claim needs it
+dominant-blocks|V||which block of a nuclear braid is largest; no claim needs it
+psd-trace-orthogonality|V||which block of a nuclear braid is largest; no claim needs it
+im-q-vs-p-skew|S|250|two ways of losing information, which the reader should not confuse
+one-loop-prefactor-provenance|M||the one-loop term of the volume conjecture; general
+one-loop-prefactor-provenance-context|M||the one-loop term of the volume conjecture; general
+two-bridge-one-loop-torsion|M||the one-loop term of the volume conjecture; general
+figure-eight-one-loop-asymptotics|M||the one-loop term of the volume conjecture; general
+adjoint-torsion-derivative-duality-prior-art|M||the one-loop term of the volume conjecture; general
+categorical-mass-positivity|V||a reading of masses as graded dimensions
+mass-spectrum-generating-function|V||a reading of masses as graded dimensions
+graded-markov-trace-from-gs-filtration|V||the trace sorted by the steps of a normal form
+residue-at-root|V||the trace sorted by the steps of a normal form
+graded-trace-residue-split|V||the trace sorted by the steps of a normal form
+graded-trace-strutinsky-interpretation|V||the trace sorted by the steps of a normal form
+residue-as-braid-holonomy|V||the trace sorted by the steps of a normal form
+cyclotomic-principal-part|I|150|prop:full-pole-structure-mass-trace; the trace as a sum over its poles
+gb-residue-spectral-sum|I|150|prop:full-pole-structure-mass-trace; the trace as a sum over its poles
+habiro-residue-sum-equivalence|I|150|prop:full-pole-structure-mass-trace; the trace as a sum over its poles
+full-pole-structure-no-global-continuation|I|40|prop:full-pole-structure-mass-trace; what the sum does not say
+full-pole-structure-mass-trace-interpretation|I|40|prop:full-pole-structure-mass-trace; what the sum does not say
+habiro-residue-sum-equivalence-interpretation|I|40|prop:full-pole-structure-mass-trace; what the sum does not say
+topological-mass-formula-algebraic|I|60|prop:full-pole-structure-mass-trace; the algebraic part of a mass
+borromean-h4-categorical-derivation|S|250|one coefficient of the trace of the Borromean rings, with both its factors explained
+borromean-h4-categorical-derivation-context|I|40|prop:borromean-h4-categorical-derivation; its two factors
+habiro-precision-ladder-equivalence|V||an expansion of the trace compared with a ladder
+habiro-precision-ladder-equivalence-context|V||an expansion of the trace compared with a ladder
+habiro-pochhammer-bridge|V||an expansion of the trace compared with a ladder
+bring-trilog-imaginary-tate-rational|M||values of polylogarithms at roots of unity; general number theory
+cl3-zeta5-orbit-sum-identity|M||values of polylogarithms at roots of unity; general number theory
+cl3-zeta5-pslq-independence|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-trilog-imaginary-closed-form|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-trilog-imaginary-closed-form-table-data|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-cl3-orbit-sum-general|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-cl3-orbit-sum-general-table-data|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-dimension-upper-bound|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-orbit-sum-all-depths|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-orbit-sum-all-depths-table1-data|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-orbit-sum-all-depths-table2-data|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-dimension-upper-bound-open|M||values of polylogarithms at roots of unity; general number theory
+cyclotomic-orbit-sum-all-depths-dimension|M||values of polylogarithms at roots of unity; general number theory
+cl3-zeta5-orbit-sum-identity-numerical|R||numerical check of a proved identity
+habiro-expansion-atomic-numerical|R||numerical check of a proved identity
+cyclotomic-strand-doubling|V||an observation about coefficients of one trace
+cyclotomic-strand-doubling-habiro-observation|V||an observation about coefficients of one trace
+a-8-partition-function-identity|V||an observation about coefficients of one trace
+a8-partition-function-identity-interpretation|V||an observation about coefficients of one trace
+zeta8-level2-verlinde-reading|V||an observation about coefficients of one trace
+nuclear-binding-beta-stability-intro|S|100|section opening for the atom word and its closure
+molecular-bond-binding-from-trefoil-insertion|V||a model of the chemical bond that no claim needs
+canonical-nuclear-word-components|S|250|the components of the closed atom word
+canonical-closure-nucleon-chain|S|450|the closed atom word is a chain of its nucleons; the plainest statement about nuclei here
+canonical-trace-factorises-over-chain|I|150|prop:canonical-closure-nucleon-chain; the trace factorises in the same way
+wigner-np-pairing|V||a reading of one block as the pairing energy
+wigner-np-pairing-comparison|V||a reading of one block as the pairing energy
+wigner-2-coefficient-interpretation|V||a reading of one block as the pairing energy
+spin-involution-lp-dual-invariance-comparison|V||a reading of one block as the pairing energy
+spin-involution-lp-dual-invariance-interpretation|V||a reading of one block as the pairing energy
+derived-mass-formula-light-isotopes|S|120|claim 1 needs it; the mass formula for light nuclei
+derived-mass-formula-light-isotopes-table2-data|I|40|def:derived-mass-formula-light-isotopes; its four values
+derived-mass-formula-light-isotopes-context|I|40|def:derived-mass-formula-light-isotopes; its four values
+derived-mass-formula-light-isotopes-provenance|I|40|def:derived-mass-formula-light-isotopes; its four values
+markov-chain-fluctuations|V||error bounds for a sampling that is not used
+reeb-pn-magnitude-criticality|V||an exchange model for two neighbouring nucleons
+q-integer-mass-formula|S|130|claim 1 needs it; the five coefficients of the liquid drop as quantum integers
+partition-shadow-prices|S|300|the dual of the selection program, block by block
+unstable-atom-decay-channel|V||which way an unstable word decays, under a selection hypothesis
+unstable-atom-decay-phase|V||which way an unstable word decays, under a selection hypothesis
+markov-quotient-frobenius-self-duality|S|350|the trace is a perfect pairing once its radical is divided out
+frobenius-self-duality-forces-lp-dual-extraction|V||the dual price read off the trace; no claim needs it
+frobenius-self-duality-forces-lp-dual-extraction-interpretation|V||the dual price read off the trace; no claim needs it
+spin-involution-lp-dual-invariance|V||the dual price read off the trace; no claim needs it
+rigid-monoidal-structural-gap-invariance|V||the dual price read off the trace; no claim needs it
+rigid-monoidal-structural-gap-invariance-comparison|V||the dual price read off the trace; no claim needs it
+lp-dual-scaling-conjecture|V||the dual price read off the trace; no claim needs it
+subset-cumulant-recursion|S|350|what is genuinely due to several nucleons together
+operator-multipole-and-port-completeness|V||goes with the list of operators by order
+operator-multipole-and-port-completeness-context|V||goes with the list of operators by order
+body-number-expansion-classical-floor|V||goes with the list of operators by order
+wigner-2-coefficient|V||the trace of one crossing in a self-conjugate block
+jucys-murphy-central-elements-qou-comparison|V||Jucys–Murphy elements as shell corrections
+jucys-murphy-central-elements-qou-interpretation|V||Jucys–Murphy elements as shell corrections
+knot-factor-shell-closed|V||a factor for each knot fitted into a mass formula
+knot-factor-spectral-summary|V||a factor for each knot fitted into a mass formula
+pauli-factor-wedderburn|V||a factor for each knot fitted into a mass formula
+mass-tower-coefficient-stratification-table1-data|V||a factor for each knot fitted into a mass formula
+mass-tower-coefficient-stratification-table2-data|V||a factor for each knot fitted into a mass formula
+mass-tower-coefficient-stratification-comparison|V||a factor for each knot fitted into a mass formula
+lambda-scale-aether-form|I|40|ident:borromean-baryon-mass-formula; the exact form of its scale
+s4-s3-half-symmetric-projection|V||a factor for each knot fitted into a mass formula
+flavor-dressing-functor|V||dressed quark masses; conditional, and the masses are chosen
+flavor-dressed-mass-from-aether-split|V||dressed quark masses; conditional, and the masses are chosen
+flavor-mass-splitting-bound|V||dressed quark masses; conditional, and the masses are chosen
+flavor-split-habiro-derivation|V||dressed quark masses; conditional, and the masses are chosen
+jones-markov-weights-unique|I|150|prop:wedderburn-bratteli-recursion; the weights are the only solution
+markov-prefactor-resummation|I|80|prop:wedderburn-bratteli-recursion; the weights from the trace of one crossing
+y-lambda-cyclotomic-factorization|I|80|prop:wedderburn-bratteli-recursion; the same weights, factorised
+markov-weight-vanishing-order|I|80|prop:wedderburn-bratteli-recursion; the same weights, factorised
+y-lambda-sign-pattern|I|80|prop:wedderburn-bratteli-recursion; the same weights, factorised
+chi-lambda-w0-sign-weighting|R||rests on the old rule for a proton next to a neutron (flavour audit)
+chi-lambda-w0-sign-weighting-comparison|R||rests on the old rule for a proton next to a neutron (flavour audit)
+delta-skein-aether-identity|R||rests on the old rule for a proton next to a neutron (flavour audit)
+spectral-decomposition-qvalue|R||rests on the old rule for a proton next to a neutron (flavour audit)
+pn-bond-cannot-be-extremal|R||rests on the old rule for a proton next to a neutron (flavour audit)
+knot-operator-transition|V||operators that add a nucleon; no claim needs them
+knot-operator-transition-closures|V||operators that add a nucleon; no claim needs them
+knot-operator-bring-action|V||operators that add a nucleon; no claim needs them
+staircase-shell-weight|V||the weight of staircase shapes
+hecke-level-one-klr|M||quiver Hecke algebras over any ring; general
+graded-hecke-energy-degree-bound|V||a bound on degrees that goes with the graded reading
+demazure-standard-columns|M||Demazure characters; general
+demazure-character-formula|M||Demazure characters; general
+demazure-fiber-share|V||goes with the crystal reading of the mass
+qmn-recursive-memoized|V||goes with the crystal reading of the mass
+frobenius-cocasimir-refuted-deuteron|V||goes with the crystal reading of the mass
+mn-classical-parity-blind|V||goes with the crystal reading of the mass
+mn-classical-parity-blind-table-data|V||goes with the crystal reading of the mass
+q-character-closes-parity-gap|V||goes with the crystal reading of the mass
+option-e-isospin-test|V||goes with the crystal reading of the mass
+crystal-bases-path-a|V||goes with the crystal reading of the mass
+crystal-bases-path-a-table1-data|R||computing times and sizes
+crystal-bases-path-a-table2-data|R||computing times and sizes
+crystal-bases-path-a-table3-data|R||computing times and sizes
+wenzl-bridge-jimbo-model|M||a trace in any ribbon category, and its matrix model
+wenzl-bridge-ribbon-trace|M||a trace in any ribbon category, and its matrix model
+operator-valued-magnitude-budget|V||a size estimate for one interface
+wenzl-qmn-synergy|I|60|prop:wedderburn-bratteli-recursion; the trace from the characters
+wedderburn-bratteli-recursion|S|350|the weight of each block: zero from three rows on, a quotient of quantum integers on two
+pre-archimedean-derivation-chain|S|250|the steps from the action to a mass, in one place
+pre-archimedean-derivation-chain-table2-data|V||goes with the chain of steps
+pre-archimedean-derivation-chain-table1-data|I|30|prose:pre-archimedean-derivation-chain; the three calibrations
+rho-k-graded-expansion|V||a graded expansion of the nuclear mass and its tables
+rho-k-graded-expansion-table1-data|V||a graded expansion of the nuclear mass and its tables
+rho-k-graded-expansion-table2-data|V||a graded expansion of the nuclear mass and its tables
+rho-k-graded-expansion-accuracy|V||a graded expansion of the nuclear mass and its tables
+six-term-mass-expression|V||a mass as six terms; the claims use the slot cost instead
+six-term-mass-formula-complete-table-data|V||goes with the mass as six terms
+chirality-dual-space-derivation-table2-data|V||goes with the mass as six terms
+chirality-dual-space-derivation-table3-data|V||goes with the mass as six terms
+term6-binding-density|V||goes with the mass as six terms
+term6-binding-density-table1-data|V||goes with the mass as six terms
+term6-binding-density-table2-data|V||goes with the mass as six terms
+unified-iterative-correction|V||goes with the mass as six terms
+frobenius-antipode-unifies-chirality-and-tower|V||goes with the mass as six terms
+frobenius-antipode-unifies-chirality-and-tower-interpretation|V||goes with the mass as six terms
+frobenius-antipode-neutron-tower-closure|V||goes with the mass as six terms
+chirality-residue-mass-term-comparison|V||goes with the mass as six terms
+content-scaling-correspondence|S|300|the place of a box in a diagram is an eigenvalue of a Jucys–Murphy element; one nuclear result uses it
+content-scaling-dictionary|I|40|prop:content-scaling-correspondence; its dictionary
+h3-frobenius-casimir-markov-trace|V||a sum of inverse dimensions on three strands
+partition-sum-proton-residual-table2-data|V||a sum of inverse dimensions on three strands
+partition-sum-proton-residual-table3-data|V||a sum of inverse dimensions on three strands
+frobenius-codim-universal-interpretation|V||a sum of inverse dimensions on three strands
+frobenius-limits-aether-cost|V||a sum of inverse dimensions on three strands
+proton-residual-not-partition-sum|I|80|prop:proton-identity-second-mass-functional; the 12 is not that sum
+proton-residual-constant-fitted|I|80|prop:proton-identity-second-mass-functional; that the 12 is fitted
+proton-twelve-weight-zero-search|I|80|prop:proton-identity-second-mass-functional; that the 12 is fitted
+np-discrepancy-resolution|V||an explanation of the neutron mass by a pole; the flavour audit asks for a shorter, corrected text
+isospin-mass-split-em-localisation|V||an explanation of the neutron mass by a pole; corrected rule needed (flavour audit)
+crystal-isospin-degeneracy|S|250|a block and its conjugate under the exchange of the two signs of a crossing
+crystal-isospin-degeneracy-table-data|R||numbers for two-row fractions
+kl-bar-hecke-anti-involution|S|450|inverting every crossing and q together
+mass-physical-face-intro|S|120|section opening for the proton
+borromean-baryon-mass-formula|S|100|the common scale of all baryons, an identification; the Hopf term goes (#22664)
+topological-mass-trefoil|I|80|lem:degree-one-braid-trivial-volume; the trefoil as the example: no volume, so no mass from volume
+crossing-energy-trefoil|V||one example of crossing energy; the chapter on particles has others
+proton-identity-second-mass-functional|S|300|the pole term and the 12 are two different kinds of number; the proton relation says so openly
+proton-twelve-koszul-augmentation-and-cusp-neutrality|V||a route to the 12 that does not close
+muon-n5-connector-and-frechet|S|350|the braid that leads from the electron to the muon
+type-b-muon-equipartition-discharge|V||equal shares as a condition on the muon; no claim needs it
+tower-binding-energy|V||a mass table of the tower of logarithms
+tower-binding-energy-table-data|V||a mass table of the tower of logarithms
+mass-table-z1-20|V||a mass table of the tower of logarithms
+mass-table-z1-20-table-data|V||a mass table of the tower of logarithms
+mass-from-generators|I|40|lem:degree-one-braid-trivial-volume; a bare torus knot has no volume
+mass-tower-open-problems-classes|I|60|prose:intro-archimedean-realization-kashaev; the open questions of the chapter
+chern-simons-as-knot-invariant|V||a comparison with Chern–Simons theory
+archimedean-image-table|V||a table of correspondences without a user
+archimedean-image-table-table1-data|V||a table of correspondences without a user
+archimedean-image-table-table2-data|V||a table of correspondences without a user
+mass-tower-exact-chain-trace|I|40|thm:centre-cocentre-descent; the trace of a product along a chain
+motivic-mass-rationale|V||an outlook or source note without a user
+archimedean-functor-uniqueness-context|V||an outlook or source note without a user
+vc-as-depth-2-instance|V||an outlook or source note without a user
+hecke-baer-star-generic-interpretation|V||an outlook or source note without a user
+hyperbolic-knot-positive-volume-via-reeb|V||an outlook or source note without a user
+hyperbolic-volume-degeneracy-prior-art|V||an outlook or source note without a user
+jones-faithfulness-crossing-8|V||an outlook or source note without a user
+ks-multiplicativity-via-markov|V||an outlook or source note without a user
+hecke-quandle|V||an outlook or source note without a user
+delta-lambda-value-vs-magnitude|V||an outlook or source note without a user
+tjon-universality-external|V||an outlook or source note without a user
+antiquark-channel-ledger|V||an outlook or source note without a user
+conway-kt-vol-injectivity-test|V||a test that a conditional statement of an annex uses
+bond-log-ratio-is-a-free-energy|S|350|the bond as a free energy; corrected rule needed (flavour audit)
+atomic-mass-gb-nf-interpretation|V||three forms of one nuclear formula; its definition is in the chapter on particles
+skein-finiteness-bound|V||when a factorial passes a power; no claim needs it
+archimedean-period-factorisation-borromean-trace-intro|R||section opening; the section goes
