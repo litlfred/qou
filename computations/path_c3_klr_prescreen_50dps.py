@@ -94,7 +94,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps(70)
     w = WitnessBuilder(
         "path-c3-klr-prescreen-50dps",
         engine="python",
@@ -201,7 +201,7 @@ def main() -> int:
     })
     w.add_data("verdict", (
         f"K-theory regulator prediction c_4 = -3/4 gives m_p residual "
-        f"~{mp.nstr(abs(ppm_with_ktheory), 4)} ppm, ~{mp.nstr(abs(ppm_with_ktheory)/5.62, 4)}× "
+        f"~{mp.nstr(abs(ppm_with_ktheory), 4)} ppm, ~{mp.nstr(abs(ppm_with_ktheory) / mp.mpf('5.62'), 4)}× "
         f"WORSE than Reading-A alone. The audit-2026-05-24 §4 "
         f"K-theory regulator hypothesis (r_2^(2) = -6G → c_4 = -3/4) "
         f"is RULED OUT as the direct source of the h⁴ correction. "
