@@ -24,7 +24,7 @@ The rulings settle equal quarks (`σ`) and proton-neutron pairs (the average). T
 
 The numbers are listed so that the cost is visible. They are not a reason for A or B.
 
-Without an answer the pages with quark letters stay as they are.
+**Answer, 2027-01-02:** the owner leaves it open, with A as the working answer: *"prbably first, keep open"*. [The note on the average according to characters](2027-01-02-character-average-of-a-crossing.md) is the investigation they asked for. The pages with quark letters stay as they are.
 
 ### 1.1 `def:typed-crossing-operator`
 
