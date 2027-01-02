@@ -1,7 +1,7 @@
 {
   "name": "low-isotope-binding-sweep",
   "description": "Low-isotope (Z = 1..10) binding-energy sweep using the mass-volume factorization framework (Ch 11 \u00a78).  Three strategies applied in order: (A) census-knot match for A \u2264 3, (B) \u03b1-cluster unfolding for Z = N, A = 4n, (C) partial-shell linear interpolation for odd-A and non-N=Z atoms.  Zero free parameters per strategy.",
-  "timestamp": "2026-12-23T03:24:41.898419+00:00",
+  "timestamp": "2027-01-02T22:15:39.842231+00:00",
   "framework_refs": [
     "conj:mass-volume-factorization",
     "conj:crossing-graded-mass-expansion",
@@ -39,7 +39,7 @@
       "N": 1,
       "A": 2,
       "B_AME_MeV": "2.22456620000000000000000000000000000000000000000000000000000",
-      "B_pred_MeV": "2.24882079790130906476295047207288596968336570965084699645138",
+      "B_pred_MeV": "2.24882079790130906476295047207288596968336570965084699645139",
       "residual_MeV": "0.0242545979013090647629504720728859696833657096508469964513850",
       "error_pct": "1.09030686078522027184223477246422109997741176013763925979748",
       "strategy": "census:6_2,\u03c1=m_e"
@@ -294,11 +294,11 @@
     }
   },
   "scriptFile": "low_isotope_binding_sweep.py",
-  "scriptHash": "dbac299af831",
-  "scriptCommitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
-  "commitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
+  "scriptHash": "fa6a283a3ac1",
+  "scriptCommitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
+  "commitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "engine": "python",
-  "computedAt": "2026-12-23T03:24:41.920780+00:00",
+  "computedAt": "2027-01-02T22:15:39.877089+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
