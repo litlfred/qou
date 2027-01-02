@@ -8,9 +8,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NUC = HERE.parents[1] / "nuclear"
 PROD = NUC / "davies_nix_droplet_qalpha_slope_probe.py"
-for p in (HERE.parents[2] / "tools" / "qou-substrate" / "python", NUC):
+for p in (HERE.parents[2] / "tools" / "qou-substrate" / "python", NUC.parent, NUC):
     sys.path.insert(0, str(p))
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 H: dict = {}
@@ -22,7 +23,7 @@ exec(compile(src, str(PROD), "exec"), g)  # noqa: S102
 g["main"]()
 from shared_alpha_octupole_and_gm_spin_qbeta_probe import octupole_intruder_envelope  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 M = mp.mpf
 L = H
 R0, AD, E2, ALPHA = L["r0_pi_fm"], L["a_diff_fm"], L["e2_mev_fm"], L["alpha_q"]

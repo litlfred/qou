@@ -36,13 +36,13 @@ Nuclear decay energy in MeV, and in brackets the error of the half-life in power
 | ²²⁶Ra | 6.47 (-8.34) | 6.62 (-8.61) | 5.66 (-4.19) | 4.87 |
 | ²³⁸U | 6.05 (-11.50) | 5.72 (-9.16) | 4.91 (-4.16) | 4.27 |
 
-The lower median of "A and B" is a shift of all six energies downwards by 0.7 to 1.1 MeV. It helps the three heavy emitters and hurts the three poloniums.
+The lower median of "A and B" is a shift of all six energies downwards by 0.7 to 1.2 MeV. It helps the three heavy emitters and hurts the three poloniums.
 
 Signs expected beforehand: all came out as written (A1 and B1 lower the decay energy, A3 and B4 raise it, and A2 only raises bindings).
 
 ## Where the error is instead
 
-The sum of the smooth terms and the constant ones (pairing, ⁴He) gives nearly the same decay energy for all six emitters. The differences between them come mostly from the shell energy. This table compares after the fact, so it is a diagnosis and not a test.
+The sum of the smooth terms and the constant ones (pairing, ⁴He) gives decay energies between 3.2 and 4.4 MeV for all six emitters, while the measured ones run from 4.3 to 9.0. The differences between them come mostly from the shell energy. This table compares after the fact, so it is a diagnosis and not a test.
 
 | Emitter | Everything but the shell energy | Shell energy | Shell energy that the measurement would need |
 |---|---|---|---|
