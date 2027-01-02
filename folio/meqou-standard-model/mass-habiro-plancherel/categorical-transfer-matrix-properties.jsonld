@@ -20,10 +20,10 @@
     "papers/meqou-foundations/blocks/def-exceptional-divisor",
     "papers/meqou-standard-model/blocks/rem-knot-factorization",
     "papers/meqou-foundations/blocks/def-vertex-operator",
-    "papers/meqou-standard-model/blocks/rem-observation-braid",
+    "papers/meqou-foundations/blocks/rem-observation-braid",
     "papers/meqou-foundations/blocks/prop-jet-prolongation",
     "papers/meqou-standard-model/blocks/rem-jet-planck-steps",
-    "papers/meqou-standard-model/blocks/def-bundle-initial-conditions",
+    "papers/meqou-foundations/blocks/def-bundle-initial-conditions",
     "papers/meqou-geometry-and-mass/blocks/def-operational-entropy",
     "papers/meqou-geometry-and-mass/blocks/thm-markov-trace-product",
     "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted"
