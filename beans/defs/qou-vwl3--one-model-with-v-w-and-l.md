@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:31:11Z
+updated_at: 2027-01-02T11:33:38Z
 parent: qou-x2v3
 ---
 
@@ -387,3 +387,5 @@ Owner: the photon operator is in Volume 0 (def:observation, rem:observation-phot
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 8: charged Dirac on the sphere (#22803, 555b849b60e). From the book's q-Casimir, FE on weight mu = [j-mu][j+mu+1] = [k][k+N] with N = 2mu+1 (Lean ChargedSphereLevels). Unit charge gives [k][k+1]. The q of L = X+X- is a scale choice of X_pm, not from the Dirac square. Charge Q gives [k][k+Q], which contradicts coupling ~ Q^2. The level-9 choice by D^2/D^4 is selected. No page puts the electron on P(V). Quantum literature (Dabrowski-Sitarz, Landi-Zampini, Hajac-Majid) is not in library/.
+
+_2027-01-02T11:33:38Z_ — 2027-01-02: #22840 (draft) holds the charge symmetry (renamed from photon stabiliser) and the gears; result: it commutes with the clock but is not one of its turns. New branch claude/confined-body-from-outside-2027-01-02: inside of a confined body cancels for a probe around the whole (Lean ConfinedFromOutside.lean). Not the reason the sums for 1/alpha are finite. Open: vacuum loops of confined strands; turn to coupling; independence of V, W, L. Draft: #22845.
