@@ -35,4 +35,7 @@ for k in ("T1_tanh_half_lambda", "T2_max_split_over_mean_spacing", "T2_min_nonze
         out[k + "_in_window"] = bool(mp.mpf("0.05") <= v <= mp.mpf("0.08"))
         out[k + "_equals_premise"] = bool(abs(v - prem) < mp.mpf(10)**-20)
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(__import__('qou_substrate.witness',fromlist=['q0_stamped']).q0_stamped(out, 'proton'), indent=1, default=_mpf_strict_json_default))
+from qou_substrate.witness import WitnessBuilder as _WB, q0_stamped as _q0s
+_payload = _q0s(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default))

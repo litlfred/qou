@@ -15,9 +15,10 @@ upright and two are upside down, so the class of the diagram is the sum over the
   `MathlibExt.TileIntegral.braiding_entry`, and every point has a class in the extended Bloch group.
 * `two_smul_bigon`: the class of the two crossings of the second Reidemeister move is zero, up to `2`. The shapes cancel
   in pairs `z`, `1/z`.
-* `figureEight_diagramClass`: **the twenty tiles of the closed braid `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` have the class of two regular ideal
-  tetrahedra**, up to `2` and the orientation: `2 (class + 2 [ω]) = 0` for `ω² - ω + 1 = 0`. This holds over every
-  commutative ring in which `6` is a unit. One five-term relation is enough, at `(1/2, ω/2)`.
+* `figureEight_diagramClass`: **the twenty tiles of the closed braid `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` have the class `[1 - ω] - [ω]`**, for
+  `ω² - ω + 1 = 0`, over every commutative ring in which `6` is a unit. This is `-2 [ω] + c` with `c = [ω] + [1 - ω]`: up to
+  `c`, two regular ideal tetrahedra with the same orientation. The equality is exact. One five-term relation is enough, at `(-ω, ω)`, next to the
+  relations for `1 - z` and `1/z` (`inv_mul`: `[z] + [1/z]` is multiplicative).
 
 -- Ref: [cho-murakami2013] Cho, Murakami, Optimistic limits of the colored Jones polynomials, J. Korean Math. Soc. 50 (2013) 641-693.
 -/
@@ -78,33 +79,24 @@ theorem crossingClass_eq {κ : Type*} {c : Crossing κ} {w : κ → F} {b l r u�
 
 theorem unit_of {x y : F} (h : x * y = 1) : IsUnit x := IsUnit.of_mul_eq_one _ h
 
-/-- `2 ([x] + [1 - x]) = 0`, if `x - ω` is a unit. -/
-theorem refl_two {ω x y z t : F} (h : ω ^ 2 - ω + 1 = 0) (h2 : IsUnit (2 : F)) (h3 : IsUnit (1 + ω)) (hx : x * y = 1)
-    (hx1 : (1 - x) * z = 1) (hd : (x - ω) * t = 1) {x' : F} (e : 1 - x = x') : (2 : ℕ) • (cls x + cls x') = 0 := by
-  have hω : ω * (1 - ω) = 1 := by linear_combination -h
-  have h1 : reflSum x = reflSum ω :=
-    reflSum_eq ⟨unit_of hx, unit_of hx1, unit_of hω, unit_of (y := ω) (by linear_combination hω), unit_of hd⟩
-  have := two_smul_reflSum_of_phi6 h (a := -1) (isUnit_one.neg) (by convert h2 using 1; ring) (by convert h3 using 1; ring)
-  rw [← h1] at this
-  rw [← e]; exact this
-
 /-- `[x] + [1 - x]` does not depend on `x`. -/
 theorem refl_eq {x y x' y' : F} (hx : IsUnit x) (hx1 : IsUnit (1 - x)) (hy : IsUnit y) (hy1 : IsUnit (1 - y))
     (hd : IsUnit (x - y)) (ex : 1 - x = x') (ey : 1 - y = y') : cls x + cls x' = cls y + cls y' := by
   rw [← ex, ← ey]; exact reflSum_eq ⟨hx, hx1, hy, hy1, hd⟩
-
-/-- `6 ([x] + [1 - x]) = 0`. -/
-theorem refl_six {x x' y : F} (hx : x * x' = 1) (h2 : IsUnit (1 - x * x)) (h3 : IsUnit (1 - (1 - x) * (1 - x)))
-    (h4 : IsUnit (1 - (1 - x') * (1 - x'))) (ey : 1 - x = y) : (6 : ℕ) • (cls x + cls y) = 0 := by
-  rw [← ey]
-  exact six_smul_reflSum (unit_of hx) (by rwa [pow_two]) (by rwa [pow_two])
-    (by rwa [inverse_eq_of_mul_eq_one hx, pow_two])
 
 /-- `2 ([b] + [1/b]) = 0`. -/
 theorem inv_two {a b b' : F} (ha : IsUnit a) (ha1 : IsUnit (1 - a)) (hb : b * b' = 1) (hb1 : IsUnit (1 - b))
     (hab : IsUnit (1 - a * b)) : (2 : ℕ) • (cls b + cls b') = 0 := by
   have := two_smul_invSum_of_aux ha (unit_of hb) ha1 hb1 hab
   rwa [invSum_eq hb] at this
+
+/-- `[z] + [1/z]` is multiplicative in `z`. -/
+theorem inv_mul {a b a' b' p p' : F} (ha : a * a' = 1) (hb : b * b' = 1) (ha1 : IsUnit (1 - a)) (hb1 : IsUnit (1 - b))
+    (hab : IsUnit (1 - a * b)) (e : a * b = p) (e' : a' * b' = p') :
+    cls a + cls a' + (cls b + cls b') = cls p + cls p' := by
+  have m := invSum_mul (unit_of ha) (unit_of hb) ha1 hb1 hab
+  rw [invSum_eq ha, invSum_eq hb, invSum_eq (show a * b * (a' * b') = 1 by linear_combination b * b' * ha + hb)] at m
+  rw [← e, ← e', m]
 
 /-- **The second move on the class**: two crossings of opposite signs, one above the other, have class zero up to `2`. -/
 theorem two_smul_bigon {w : Fin 5 → F} (h : w 0 = w 4) (hu : ∀ i, IsUnit (w i)) (h1 : IsUnit (w 0 ^ 2 - w 1 ^ 2))
@@ -133,111 +125,115 @@ theorem two_smul_bigon {w : Fin 5 → F} (h : w 0 = w 4) (hu : ∀ i, IsUnit (w 
   simp only [crossingClass, bigon_zero, bigon_one, ← h, mul_comm (w 2) (w 0)]
   linear_combination (norm := module) k1 + k2 - k3 - k4
 
-/-- **The figure-eight knot from its braid word.** The twenty tiles of the diagram have the class of the two regular ideal
-tetrahedra with the other orientation, up to `2`. -/
-theorem figureEight_diagramClass {ω : F} (h : ω ^ 2 - ω + 1 = 0) (h6 : IsUnit (6 : F)) :
-    (2 : ℕ) • (diagramClass figureEight (figureEightPoint ω) + fig8Class ω) = 0 := by
-  obtain ⟨c, hc0⟩ := h6.exists_right_inv
+/-! ## The figure-eight knot -/
+
+private theorem figureEight_c0 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    crossingClass (figureEight 0) (figureEightPoint ω) = cls (-1) + cls ((3 - 3*ω) * c ^ 1) + cls (2*ω - 1) - cls (1 - 2*ω) - cls ((3*ω + 3) * c ^ 1) := by
+  refine crossingClass_eq (b := (3 - 3*ω) * c ^ 1) (l := 1) (r := (3*ω - 3) * c ^ 1) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · simp only [figureEight_0, figureEightPoint_1]; linear_combination (-6*c) * h + (1) * hc
+  · simp only [figureEight_0, figureEightPoint_0]; ring
+  · simp only [figureEight_0, figureEightPoint_3]; linear_combination (-6*c) * h + (1) * hc
+  · simp only [figureEight_0, figureEightPoint_3]; linear_combination (6*c) * h + (-1) * hc
+  · simp only [figureEight_0, figureEightPoint_0]; ring
+  · simp only [figureEight_0, figureEightPoint_1, figureEightPoint_2]; linear_combination (-12*ω*c + 6*c) * h + (2*ω - 1) * hc
+  · simp only [figureEight_0, figureEightPoint_2]; ring
+  · simp only [figureEight_0, figureEightPoint_2]; linear_combination (-6*c) * h
+
+private theorem figureEight_c1 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    crossingClass (figureEight 1) (figureEightPoint ω) = cls ((3*ω) * c ^ 1) + cls ((3*ω + 3) * c ^ 1) + cls (2*ω) - cls (ω - 1) - cls (2*ω - 1) := by
+  refine crossingClass_eq (b := (3*ω - 3) * c ^ 1) (l := (4*ω - 2) * c ^ 1) (r := ω) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · simp only [figureEight_1, figureEightPoint_3]; linear_combination (-6*c) * h + (1) * hc
+  · simp only [figureEight_1, figureEightPoint_2]; linear_combination (-8*c) * h + (1) * hc
+  · simp only [figureEight_1, figureEightPoint_5]; linear_combination (-1) * h
+  · simp only [figureEight_1, figureEightPoint_5]; linear_combination (-3*c) * h
+  · simp only [figureEight_1, figureEightPoint_2]; linear_combination (-6*c) * h
+  · simp only [figureEight_1, figureEightPoint_3, figureEightPoint_4]; linear_combination (-8*ω^2*c - 12*ω*c) * h + (2*ω) * hc
+  · simp only [figureEight_1, figureEightPoint_4]; linear_combination (4*c) * h + (ω - 1) * hc
+  · simp only [figureEight_1, figureEightPoint_4]; linear_combination (1) * h
+
+private theorem figureEight_c2 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    crossingClass (figureEight 2) (figureEightPoint ω) = cls (ω - 1) + cls ((4*ω - 2) * c ^ 1) + cls (2 - 2*ω) - cls (2*ω) - cls ((4*ω + 4) * c ^ 1) := by
+  refine crossingClass_eq (b := (4*ω - 2) * c ^ 1) (l := 1) (r := (4 - 2*ω) * c ^ 1) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · simp only [figureEight_2, figureEightPoint_2]; linear_combination (-8*c) * h + (1) * hc
+  · simp only [figureEight_2, figureEightPoint_0]; ring
+  · simp only [figureEight_2, figureEightPoint_4]; linear_combination (-2*c) * h + (1) * hc
+  · simp only [figureEight_2, figureEightPoint_4]; linear_combination (4*c) * h + (ω - 1) * hc
+  · simp only [figureEight_2, figureEightPoint_0]; ring
+  · simp only [figureEight_2, figureEightPoint_1, figureEightPoint_2]; linear_combination (8*ω*c - 12*c) * h + (2 - 2*ω) * hc
+  · simp only [figureEight_2, figureEightPoint_1]; ring
+  · simp only [figureEight_2, figureEightPoint_1]; linear_combination (-4*c) * h
+
+private theorem figureEight_c3 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    crossingClass (figureEight 3) (figureEightPoint ω) = cls ((2 - 4*ω) * c ^ 1) + cls ((4*ω + 4) * c ^ 1) + cls (1 - 2*ω) - cls (-1) - cls (2 - 2*ω) := by
+  refine crossingClass_eq (b := (4 - 2*ω) * c ^ 1) (l := (3 - 3*ω) * c ^ 1) (r := ω) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · simp only [figureEight_3, figureEightPoint_4]; linear_combination (-2*c) * h + (1) * hc
+  · simp only [figureEight_3, figureEightPoint_1]; linear_combination (-6*c) * h + (1) * hc
+  · simp only [figureEight_3, figureEightPoint_5]; linear_combination (-1) * h
+  · simp only [figureEight_3, figureEightPoint_5]; linear_combination (2*c) * h
+  · simp only [figureEight_3, figureEightPoint_1]; linear_combination (-4*c) * h
+  · simp only [figureEight_3, figureEightPoint_3, figureEightPoint_4]; linear_combination (6*ω^2*c + 6*ω*c - 6*c) * h + (1 - 2*ω) * hc
+  · simp only [figureEight_3, figureEightPoint_3]; linear_combination (6*c) * h + (-1) * hc
+  · simp only [figureEight_3, figureEightPoint_3]; linear_combination (-2) * h
+
+private theorem figureEight_f0 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (-ω) + cls (-1) + cls (2*ω - 1) = cls (ω) + cls (1 - 2*ω) := by
+  have e := five_term (x := -ω) (y := ω) (t := -1) (s := 2*ω - 1)
+    ⟨(unit_of (y := ω - 1) (by linear_combination (-1) * h)), (unit_of (y := (4 - 2*ω) * c ^ 1) (by linear_combination (-2*c) * h + (1) * hc)),
+      (unit_of (y := 1 - ω) (by linear_combination (-1) * h)), (unit_of (y := ω) (by linear_combination (-1) * h)), (unit_of (y := (3*ω - 3) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc))⟩
+    (by ring) (by linear_combination (-2) * h)
+  rwa [show (-1) * (2*ω - 1) = 1 - 2*ω by ring] at e
+
+private theorem figureEight_i0 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    (2 : ℕ) • (cls ((3*ω + 3) * c ^ 1) + cls ((8 - 4*ω) * c ^ 1)) = 0 :=
+  inv_two (a := 2*ω) (unit_of (y := (3 - 3*ω) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := (4*ω - 2) * c ^ 1) (by linear_combination (-8*c) * h + (1) * hc)) (by linear_combination (-12*c^2) * h + (6*c + 1) * hc)
+    (unit_of (y := 2*ω) (by linear_combination (-6*c) * h + (1 - 2*ω) * hc)) (unit_of (y := (3*ω) * c ^ 1) (by linear_combination (-18*ω*c^2 - 36*c^2) * h + (-3*ω*c + 6*c + 1) * hc))
+
+private theorem figureEight_r0 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (2*ω) + cls (1 - 2*ω) = cls (2*ω - 1) + cls (2 - 2*ω) :=
+  refl_eq (unit_of (y := (3 - 3*ω) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := (4*ω - 2) * c ^ 1) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := (2 - 4*ω) * c ^ 1) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := (3*ω) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := 1) (by ring))
+    (by ring) (by ring)
+
+private theorem figureEight_r1 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (2*ω) + cls (1 - 2*ω) = cls ((8 - 4*ω) * c ^ 1) + cls ((4*ω - 2) * c ^ 1) :=
+  refl_eq (unit_of (y := (3 - 3*ω) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := (4*ω - 2) * c ^ 1) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := (3*ω + 3) * c ^ 1) (by linear_combination (-12*c^2) * h + (6*c + 1) * hc)) (unit_of (y := 1 - 2*ω) (by linear_combination (-8*c) * h + (2*ω) * hc)) (unit_of (y := (9 - 18*ω) * c ^ 2) (by linear_combination (-72*c^3 - 36*c^2) * h + (18*ω*c^2 + 6*c + 1) * hc))
+    (by ring) (by linear_combination (-1) * hc)
+
+private theorem figureEight_r2 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (2*ω - 1) + cls (2 - 2*ω) = cls ((2 - 4*ω) * c ^ 1) + cls ((4*ω + 4) * c ^ 1) :=
+  refl_eq (unit_of (y := (2 - 4*ω) * c ^ 1) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := (3*ω) * c ^ 1) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := 2*ω - 1) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := (6 - 3*ω) * c ^ 1) (by linear_combination (-12*c^2) * h + (3*ω*c + 1) * hc)) (unit_of (y := (9 - 18*ω) * c ^ 2) (by linear_combination (-72*c^3 - 36*c^2) * h + (9*c^2 + 6*c + 1) * hc))
+    (by ring) (by linear_combination (-1) * hc)
+
+private theorem figureEight_m0 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (-1) + cls (-1) + (cls (ω - 1) + cls (-ω)) = cls (1 - ω) + cls (ω) :=
+  inv_mul (by ring) (by linear_combination (-1) * h)
+    (unit_of (y := (3) * c ^ 1) (by linear_combination (1) * hc)) (unit_of (y := (2*ω + 2) * c ^ 1) (by linear_combination (-2*c) * h + (1) * hc)) (unit_of (y := 1 - ω) (by linear_combination (-1) * h))
+    (by ring) (by ring)
+
+private theorem figureEight_m1 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (-1) + cls (-1) + (cls ((2 - 4*ω) * c ^ 1) + cls (2*ω - 1)) = cls ((4*ω - 2) * c ^ 1) + cls (1 - 2*ω) :=
+  inv_mul (by ring) (by linear_combination (-8*c) * h + (1) * hc)
+    (unit_of (y := (3) * c ^ 1) (by linear_combination (1) * hc)) (unit_of (y := (6 - 3*ω) * c ^ 1) (by linear_combination (-12*c^2) * h + (3*ω*c + 1) * hc)) (unit_of (y := (3*ω + 3) * c ^ 1) (by linear_combination (-12*c^2) * h + (-3*ω*c + 3*c + 1) * hc))
+    (by ring) (by ring)
+
+private theorem figureEight_m2 {ω c : F} (h : ω ^ 2 - ω + 1 = 0) (hc : 6 * c - 1 = 0) :
+    cls (ω - 1) + cls (-ω) + (cls ((3 - 3*ω) * c ^ 1) + cls (2*ω)) = cls ((3*ω) * c ^ 1) + cls (2 - 2*ω) :=
+  inv_mul (by linear_combination (-1) * h) (by linear_combination (-6*c) * h + (1) * hc)
+    (unit_of (y := (2*ω + 2) * c ^ 1) (by linear_combination (-2*c) * h + (1) * hc)) (unit_of (y := (8 - 4*ω) * c ^ 1) (by linear_combination (-12*c^2) * h + (4*ω*c - 2*c + 1) * hc)) (unit_of (y := (4*ω + 4) * c ^ 1) (by linear_combination (12*ω*c^2) * h + (-4*ω*c + 2*c + 1) * hc))
+    (by linear_combination (-3*c) * h) (by linear_combination (-2) * h)
+
+/-- **The class of the diagram**: the class of the twenty tiles is `[1 - ω] - [ω]`, if `6` is a unit. The other root `1 - ω` has the opposite class. -/
+theorem figureEight_diagramClass {ω : F} (h : ω ^ 2 - ω + 1 = 0) (hu : IsUnit (6 : F)) :
+    diagramClass figureEight (figureEightPoint ω) = cls (1 - ω) - cls ω := by
+  obtain ⟨c, hc0⟩ := hu.exists_right_inv
   have hc : 6 * c - 1 = 0 := by linear_combination hc0
-  have u2 : IsUnit (2 : F) := unit_of (y := 3 * c) (by linear_combination hc)
-  have u3 : IsUnit (1 + ω) := (unit_of (y := c*(4 - 2*ω)) (by linear_combination (-2*c) * h + (1) * hc))
-  have c0 : crossingClass (figureEight 0) (figureEightPoint ω) = cls (-1) + cls (c*(3 - 3*ω)) + cls (2*ω - 1) - cls (1 - 2*ω) - cls (c*(3*ω + 3)) := by
-    refine crossingClass_eq (b := c*(3 - 3*ω)) (l := 1) (r := c*(3*ω - 3)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (6*c) * h + (-1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-12*ω*c + 6*c) * h + (2*ω - 1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (0) * hc
-  have c1 : crossingClass (figureEight 1) (figureEightPoint ω) = cls (3*ω*c) + cls (c*(3*ω + 3)) + cls (2*ω) - cls (ω - 1) - cls (2*ω - 1) := by
-    refine crossingClass_eq (b := c*(3*ω - 3)) (l := c*(4*ω - 2)) (r := ω) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-8*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-1) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-3*c) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-8*ω^2*c - 12*ω*c) * h + (2*ω) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (4*c) * h + (ω - 1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (1) * h + (0) * hc
-  have c2 : crossingClass (figureEight 2) (figureEightPoint ω) = cls (ω - 1) + cls (c*(4*ω - 2)) + cls (2 - 2*ω) - cls (2*ω) - cls (c*(4*ω + 4)) := by
-    refine crossingClass_eq (b := c*(4*ω - 2)) (l := 1) (r := c*(4 - 2*ω)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-8*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-2*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (4*c) * h + (ω - 1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (8*ω*c - 12*c) * h + (2 - 2*ω) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; ring
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-4*c) * h + (0) * hc
-  have c3 : crossingClass (figureEight 3) (figureEightPoint ω) = cls (c*(2 - 4*ω)) + cls (c*(4*ω + 4)) + cls (1 - 2*ω) - cls (-1) - cls (2 - 2*ω) := by
-    refine crossingClass_eq (b := c*(4 - 2*ω)) (l := c*(3 - 3*ω)) (r := ω) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-2*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-6*c) * h + (1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-1) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (2*c) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-4*c) * h + (0) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (6*ω^2*c + 6*ω*c - 6*c) * h + (1 - 2*ω) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (6*c) * h + (-1) * hc
-    · simp only [figureEight_0, figureEight_1, figureEight_2, figureEight_3, figureEightPoint_0, figureEightPoint_1, figureEightPoint_2, figureEightPoint_3, figureEightPoint_4, figureEightPoint_5]; linear_combination (-2) * h + (0) * hc
-  have i1 : (2 : ℕ) • (cls (2*ω) + cls (c*(3 - 3*ω))) = 0 :=
-    inv_two (a := 3*c) (unit_of (y := 2) (by linear_combination (0) * h + (1) * hc)) (unit_of (y := 2) (by linear_combination (0) * h + (-1) * hc)) (by linear_combination (-6*c) * h + (1) * hc)
-      (unit_of (y := c*(4*ω - 2)) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := ω) (by linear_combination (-6*c) * h + (1 - ω) * hc))
-  have i2 : (2 : ℕ) • (cls (2 - 2*ω) + cls (3*ω*c)) = 0 :=
-    inv_two (a := 3*c) (unit_of (y := 2) (by linear_combination (0) * h + (1) * hc)) (unit_of (y := 2) (by linear_combination (0) * h + (-1) * hc)) (by linear_combination (-6*c) * h + (1) * hc)
-      (unit_of (y := c*(2 - 4*ω)) (by linear_combination (-8*c) * h + (1) * hc)) (unit_of (y := 1 - ω) (by linear_combination (-6*c) * h + (ω) * hc))
-  have i3 : (2 : ℕ) • (cls (2*ω - 1) + cls (c*(2 - 4*ω))) = 0 :=
-    inv_two (a := -1) (unit_of (y := -1) (by ring)) (unit_of (y := 3*c) (by linear_combination (0) * h + (1) * hc)) (by linear_combination (-8*c) * h + (1) * hc)
-      (unit_of (y := 3*ω*c) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := c*(3 - 3*ω)) (by linear_combination (-6*c) * h + (1) * hc))
-  have i4 : (2 : ℕ) • (cls (1 - 2*ω) + cls (c*(4*ω - 2))) = 0 :=
-    inv_two (a := -1) (unit_of (y := -1) (by ring)) (unit_of (y := 3*c) (by linear_combination (0) * h + (1) * hc)) (by linear_combination (-8*c) * h + (1) * hc)
-      (unit_of (y := c*(3 - 3*ω)) (by linear_combination (-6*c) * h + (1) * hc)) (unit_of (y := 3*ω*c) (by linear_combination (-6*c) * h + (1) * hc))
-  have i5 : (2 : ℕ) • (cls (2 - ω) + cls (c*(2*ω + 2))) = 0 :=
-    inv_two (a := 3*c) (unit_of (y := 2) (by linear_combination (0) * h + (1) * hc)) (unit_of (y := 2) (by linear_combination (0) * h + (-1) * hc)) (by linear_combination (-2*c) * h + (1) * hc)
-      (unit_of (y := -ω) (by linear_combination (-1) * h + (0) * hc)) (unit_of (y := 2 - 2*ω) (by linear_combination (-6*c) * h + (2*ω - 1) * hc))
-  have r1 : (2 : ℕ) • (cls (c*(3*ω + 3)) + cls (c*(3 - 3*ω))) = 0 :=
-    refl_two h u2 u3 (y := c*(8 - 4*ω)) (z := 2*ω) (t := 2*ω) (by linear_combination (-12*c^2) * h + (6*c + 1) * hc)
-      (by linear_combination (-6*c) * h + (1 - 2*ω) * hc) (by linear_combination (6*c - 2) * h + (2*ω - 1) * hc) (by linear_combination (0) * h + (-1) * hc)
-  have r2 : (2 : ℕ) • (cls (1 - 2*ω) + cls (2*ω)) = 0 :=
-    refl_two (ω := 1 - ω) (by linear_combination h) u2 (unit_of (y := c*(2*ω + 2)) (by linear_combination (-2*c) * h + (1) * hc)) (y := c*(4*ω - 2)) (z := c*(3 - 3*ω)) (t := ω - 1) (by linear_combination (-8*c) * h + (1) * hc)
-      (by linear_combination (-6*c) * h + (1) * hc) (by linear_combination (-1) * h + (0) * hc) (by ring)
-  have r3 : (2 : ℕ) • (cls (2*ω - 1) + cls (2 - 2*ω)) = 0 :=
-    refl_two h u2 u3 (y := c*(2 - 4*ω)) (z := 3*ω*c) (t := -ω) (by linear_combination (-8*c) * h + (1) * hc)
-      (by linear_combination (-6*c) * h + (1) * hc) (by linear_combination (-1) * h + (0) * hc) (by ring)
-  have r4 : (2 : ℕ) • (cls (c*(4*ω + 4)) + cls (c*(2 - 4*ω))) = 0 :=
-    refl_two h u2 u3 (y := c*(6 - 3*ω)) (z := 2*ω - 1) (t := ω + 1) (by linear_combination (-12*c^2) * h + (6*c + 1) * hc)
-      (by linear_combination (-8*c) * h + (2 - 2*ω) * hc) (by linear_combination (4*c - 1) * h + (2*ω) * hc) (by linear_combination (0) * h + (-1) * hc)
-  have r5 : (2 : ℕ) • (cls (2 - ω) + cls (ω - 1)) = 0 :=
-    refl_two h u2 u3 (y := c*(2*ω + 2)) (z := -ω) (t := 3*ω*c) (by linear_combination (-2*c) * h + (1) * hc)
-      (by linear_combination (-1) * h + (0) * hc) (by linear_combination (-6*c) * h + (1) * hc) (by ring)
-  have r6 : (2 : ℕ) • (cls (3*c) + cls (3*c)) = 0 :=
-    refl_two h u2 u3 (y := 2) (z := 2) (t := c*(8*ω - 4)) (by linear_combination (0) * h + (1) * hc)
-      (by linear_combination (0) * h + (-1) * hc) (by linear_combination (-8*c) * h + (4*ω*c - 2*c + 1) * hc) (by linear_combination (0) * h + (-1) * hc)
-  have f : cls (3*c) + cls ω + cls (c*(2*ω + 2)) = cls (3*ω*c) + cls (c*(4*ω - 2)) := by
-    have e := five_term (x := 3*c) (y := 3*ω*c) (t := ω) (s := c*(2*ω + 2))
-      ⟨(unit_of (y := 2) (by linear_combination (0) * h + (1) * hc)), (unit_of (y := 2) (by linear_combination (0) * h + (-1) * hc)), (unit_of (y := 2 - 2*ω) (by linear_combination (-6*c) * h + (1) * hc)), (unit_of (y := c*(4*ω + 4)) (by linear_combination (-12*c^2) * h + (-4*ω*c + 2*c + 1) * hc)), (unit_of (y := 2*ω) (by linear_combination (-6*c) * h + (1) * hc))⟩
-      (by ring) (by linear_combination (-6*c^2) * h + (-2*ω*c + c + 1) * hc)
-    rwa [show ω * (c*(2*ω + 2)) = c*(4*ω - 2) by linear_combination (2*c) * h + (0) * hc] at e
-  have m : (2 : ℕ) • (cls (-1 : F) + cls (-1)) = 0 := by
-    have e1 := invSum_mul (a := (2 : F)) (b := -1) u2 isUnit_one.neg (by rw [show (1 - 2 : F) = -1 by ring]; exact isUnit_one.neg)
-      (by rw [show (1 - -1 : F) = 2 by ring]; exact u2) (unit_of (y := 2 * c) (by linear_combination hc))
-    have e2 := invSum_mul (a := (2 : F) * -1) (b := -1) (u2.mul isUnit_one.neg) isUnit_one.neg
-      (unit_of (y := 2 * c) (by linear_combination hc)) (by rw [show (1 - -1 : F) = 2 by ring]; exact u2)
-      (by rw [show (1 - 2 * -1 * -1 : F) = -1 by ring]; exact isUnit_one.neg)
-    rw [show (2 : F) * -1 * -1 = 2 by ring] at e2
-    have e3 : invSum (-1 : F) = cls (-1) + cls (-1) := invSum_eq (by ring)
-    rw [← e3]
-    linear_combination (norm := module) e1 + e2
   have hs : diagramClass figureEight (figureEightPoint ω) =
-      crossingClass (figureEight 0) (figureEightPoint ω) - crossingClass (figureEight 1) (figureEightPoint ω) +
-        crossingClass (figureEight 2) (figureEightPoint ω) - crossingClass (figureEight 3) (figureEightPoint ω) := by
-    simp only [diagramClass, Fin.sum_univ_four]
-    simp [figureEight_0, figureEight_1, figureEight_2, figureEight_3, sub_eq_add_neg]
-  rw [hs, c0, c1, c2, c3]
-  change (2 : ℕ) • (_ + (2 : ℕ) • cls ω) = 0
-  linear_combination (norm := module) (4 : ℤ) • f + m - r6 + (3 : ℤ) • i1 + i2 + i3 + (3 : ℤ) • i4 - (2 : ℤ) • i5 -
-    (2 : ℤ) • r1 - (5 : ℤ) • r2 + r3 - (2 : ℤ) • r4 + (2 : ℤ) • r5
+      crossingClass (figureEight 0) (figureEightPoint ω) - crossingClass (figureEight 1) (figureEightPoint ω) + crossingClass (figureEight 2) (figureEightPoint ω) - crossingClass (figureEight 3) (figureEightPoint ω) := by
+    simp only [diagramClass, Fin.sum_univ_succ, Fin.sum_univ_zero]
+    simp [figureEight_0, figureEight_1, figureEight_2, figureEight_3, sub_eq_add_neg, add_assoc]
+  rw [hs, figureEight_c0 h hc, figureEight_c1 h hc, figureEight_c2 h hc, figureEight_c3 h hc]
+  linear_combination (norm := module) (-2 : ℤ) • figureEight_f0 h hc + (-1 : ℤ) • figureEight_i0 h hc + (-1 : ℤ) • figureEight_r0 h hc +
+    (-2 : ℤ) • figureEight_r1 h hc + (2 : ℤ) • figureEight_r2 h hc + (1 : ℤ) • figureEight_m0 h hc +
+    (1 : ℤ) • figureEight_m1 h hc + (1 : ℤ) • figureEight_m2 h hc
 
 end
 
