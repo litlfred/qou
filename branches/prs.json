@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:07:53Z",
- "generatedBy": "preview-index.yml run 53282082453",
+ "generatedAt": "2027-01-02T10:18:43Z",
+ "generatedBy": "preview-index.yml run 53283555604",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,18 +60,72 @@
  },
  "prs": [
   {
-   "number": 22796,
-   "title": "Particle and molecule conjectures: four results, nine verdicts",
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5143f870814473e18c0dfa4f9b664eb83fba260d",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T10:17:27Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22794,
+   "title": "Settle three observation conjectures: two definitions and a remark",
    "stage": "ready",
    "labels": [],
-   "head": "b56cd0184afb53d6be7fa28ec98df668d4354287",
-   "branch": "claude/particle-molecule-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:07:34Z",
-   "createdAt": "2027-01-02T10:07:32Z",
+   "head": "19e1cd592cb4ec2a61eb55e4eaa5c3a64ff33921",
+   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
+   "updatedAt": "2027-01-02T10:17:22Z",
+   "createdAt": "2027-01-02T10:03:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22799,
+   "title": "Notes: what the axioms can produce of q[9][10], and what they cannot",
+   "stage": "draft",
+   "labels": [],
+   "head": "2518bab6c93793af93641b44c5eec3d0aff903df",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T10:15:42Z",
+   "createdAt": "2027-01-02T10:09:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22801,
+   "title": "Two pages: the curve y^2 = x^5 - 1 is not embedded in Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "40d16586d4c6d0fba4571b10e432dc0948c3f2aa",
+   "branch": "claude/quintic-not-embedded-2027-01-02",
+   "updatedAt": "2027-01-02T10:14:38Z",
+   "createdAt": "2027-01-02T10:14:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "af9f4f5eabb64a5086edd7a152341d1ea9a15dce",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:13:18Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -79,24 +133,96 @@
    "title": "Third move: dissolve the last section of the nuclear chapter; correct three pages on Bring's surface",
    "stage": "draft",
    "labels": [],
-   "head": "637b34b8553e6167e65f8ed54366736fadf66eb3",
+   "head": "c832738d90f90f743320d449482240ac60e0498f",
    "branch": "claude/move-genus-two-quintic-2027-01-02",
-   "updatedAt": "2027-01-02T10:06:33Z",
+   "updatedAt": "2027-01-02T10:12:35Z",
    "createdAt": "2027-01-02T09:59:31Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22800,
+   "title": "Link diagrams with strands of any degree, octahedron edges, and finite colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "d3773c5726d7be45d0910b7b6f1ba5d49fcd0c6b",
+   "branch": "claude/link-diagram-last-gaps-2027-01-02",
+   "updatedAt": "2027-01-02T10:12:20Z",
+   "createdAt": "2027-01-02T10:12:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
   },
   {
    "number": 22791,
    "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
    "stage": "draft",
    "labels": [],
-   "head": "8412b944cef6cc96507fbe7a9a51ebc6d46f856f",
+   "head": "ee67d920f6c6d6b314df9716e3691ee5dca03c6f",
    "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:04:34Z",
+   "updatedAt": "2027-01-02T10:11:18Z",
    "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22798,
+   "title": "beans: verdicts on the particle and molecule conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "fce2fff508eb81b0d6a34fbd8c271b357a82fe67",
+   "branch": "claude/beans-particle-molecule-2027-01-02",
+   "updatedAt": "2027-01-02T10:09:40Z",
+   "createdAt": "2027-01-02T10:09:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
+   }
+  },
+  {
+   "number": 22797,
+   "title": "heavy-quark-yukawa-boundary-locks: the conjecture becomes a definition (one-rule ruling)",
+   "stage": "ready",
+   "labels": [],
+   "head": "77105337a6fb809d6a6bbe3f56f7055aba34c2e6",
+   "branch": "claude/heavy-quark-locks-definition-2027-01-02",
+   "updatedAt": "2027-01-02T10:09:29Z",
+   "createdAt": "2027-01-02T10:07:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22776,
+   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ced868be23429310d873ab2c5d1bcf905dbb3161",
+   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
+   "updatedAt": "2027-01-02T10:09:20Z",
+   "createdAt": "2027-01-02T09:34:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22796,
+   "title": "Particle and molecule conjectures: four results, nine verdicts",
+   "stage": "ready",
+   "labels": [],
+   "head": "5034450d121c7d55dfad7335b4e72bf8e43c3f52",
+   "branch": "claude/particle-molecule-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:08:34Z",
+   "createdAt": "2027-01-02T10:07:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
+   }
   },
   {
    "number": 22795,
@@ -112,33 +238,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22794,
-   "title": "Settle three observation conjectures: two definitions and a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "e642e960395c5a831b5d8f3fe1d3c9c6b89d2a02",
-   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
-   "updatedAt": "2027-01-02T10:03:19Z",
-   "createdAt": "2027-01-02T10:03:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22776,
-   "title": "qou-vwl3: Bring's canonical ring and the figure-eight cusp cells do not derive [9][10] (two notes, one Lean no-go)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d52840f6593e18044622e7b98e982688e28fa24d",
-   "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
-   "updatedAt": "2027-01-02T10:03:06Z",
-   "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22793,
@@ -165,21 +264,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQK5kSuzKbeDctFbKLG1VJw"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4299ecb986aadbf6f88bb16d0a7a1b38b2bb12c4",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T09:59:39Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
