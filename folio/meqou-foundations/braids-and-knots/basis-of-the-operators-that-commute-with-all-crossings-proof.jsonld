@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-basis-of-the-operators-that-commute-with-all-crossings",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:basis-of-the-operators-that-commute-with-all-crossings",
+  "kind": "proof",
+  "title": "Proof: A basis of the operators that commute with all crossings",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-basis-of-the-operators-that-commute-with-all-crossings",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QSchurStandardBasis.qSchur_standard_basis",
+  "text": "basis-of-the-operators-that-commute-with-all-crossings-proof.md",
+  "provenance": "authored"
+}

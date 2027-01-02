@@ -273,6 +273,7 @@ import BraidKnotOctonion.QRogersPentagonArchimedean
 import BraidKnotOctonion.QSchurDividedPower
 import BraidKnotOctonion.QSchurFreeBasis
 import BraidKnotOctonion.QSchurMoves
+import BraidKnotOctonion.QSchurStandardBasis
 import BraidKnotOctonion.QSchurUpperBound
 import BraidKnotOctonion.QSchurWeightIdempotent
 import BraidKnotOctonion.QuantumGLHighestWeight
