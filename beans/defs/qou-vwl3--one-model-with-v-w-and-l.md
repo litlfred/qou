@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:56:49Z
+updated_at: 2027-01-02T12:04:41Z
 parent: qou-x2v3
 ---
 
@@ -511,3 +511,7 @@ Owner: "strength of the line L.....   by duality needs to match matter". Reading
 
 Owner: "strength of the line L.needs to match matter..... that should be a condquence of a QOU axiom.   if not then there is an issue".
 FOUND (read from the pages, sympy for general d, e; not yet checked by a second session): it is NOT a consequence. def:exterior-states-of-a-sum allows two antisymmetry scalars c, c' for W_x and V_y, and def:coherent-strands asks only for one q. So S1 leaves the line's strength kappa free. With c = c' for the two charged strands: kappa = de/(d+e) (d != e), common scale q^(-1/(d+e)); SM 6/5, EM exponent c = 3/4, sin^2 theta_W = 3/8. Weaker than the one-channel premise (like pairs only, no label trading); it would replace the named reading of the ruling of 2026-12-13 (a = 3/4, F8). The duality in S1 (top power trivial) does not force it: the top power has charge zero, so it crosses trivially for every kappa (hand computation). Lean, consistency and a one-sentence proposal for S1: session_01EucfRm6QEdDzqJjxFoTDu5. Owner card after the checker.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 13 (#22803 head d0a40c0b284). Green -q^-2 proved by hand: the nearest-neighbour identity matches for every power, using lam(m) = q[m][m+1] and subd(m-1) = q[m]^2, then the sum over links. Share note corrected in place (coset reading, symmetrising trace as a choice). Gears: log det(1 - x Lambda^-1) on a ring with l letters = -(q-1/q)^-l sum (q^l x)^n/(n[n]^l). The book's quantum plane (2 letters, q-C^2) gives the Li_3 shape. T = Lambda^-1 is my choice, and the book leaves the gauge dimension a choice.
