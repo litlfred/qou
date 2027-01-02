@@ -12,37 +12,32 @@
   ],
   "label": "conj:stokes-dt-bps-bridge",
   "kind": "conjecture",
-  "title": "Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)",
+  "title": "The Stokes matrix of a hyperbolic knot is the matrix of its rotated 3D indices",
   "uses": [
-    "papers/meqou-standard-model/blocks/rem-im-q-physical-role"
+    "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-index-stokes-entry",
+    "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-constants-from-index",
+    "papers/meqou-geometry-and-mass/blocks/prop-triangulation-states-euler"
   ],
   "cites": [
-    "references/garoufalidis-kashaev2017",
-    "references/bridgeland2016",
     "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2014",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015",
+    "references/beem-dimofte-pasquetti2014",
+    "references/fantini-wheeler2024",
     "references/gukov-pei-putrov-vafa2017",
-    "references/dimofte-gaiotto-gukov2013",
-    "references/dimofte-gaiotto2011",
-    "references/murakami-y2022",
     "references/gukov-stosic2012",
     "references/kucharski-reineke-stosic-sulkowski2017",
-    "references/singh-physrevd108106023",
-    "references/garoufalidis-kashaev2015",
-    "references/garoufalidis-zagier2023",
-    "references/mario2023"
+    "references/singh-physrevd108106023"
   ],
   "tags": [
     "tier:famous",
     "stokes-constant",
+    "3d-index",
     "donaldson-thomas",
     "bps-states",
     "3d-3d-correspondence",
-    "a-omega",
-    "conditional-adoption",
-    "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QBeta.StokesDTBPSBridge",
   "text": "stokes-dt-bps-bridge.md",
   "provenance": "authored"
 }
