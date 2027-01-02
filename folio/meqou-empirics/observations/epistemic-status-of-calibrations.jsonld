@@ -15,7 +15,7 @@
   "title": "Epistemic status of $\\mathrm{Cal}_e$, $\\mathrm{Cal}_q$, and $\\mathrm{Cal}_\\pi$: what is genuinely derived versus what is pinned",
   "uses": [
     "papers/meqou-annexes/blocks/rem-glossary-estimate-status",
-    "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
+    "papers/meqou-standard-model/blocks/rem-three-calibration-inputs",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-standard-model/blocks/prop-self-dual-higgs-real-volume",
     "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"

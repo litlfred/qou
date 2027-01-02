@@ -13,7 +13,7 @@
   "label": "rem:bring-curve-weyl-e8-prior-art",
   "kind": "remark",
   "title": "Prior art: the classical $W(E_8)$ symmetry of Bring's curve is a different $E_8$",
-  "interprets": "papers/meqou-standard-model/blocks/conj-cyclotomic-boundary-at-keystone",
+  "interprets": "papers/meqou-standard-model/blocks/rem-cyclotomic-boundary-at-keystone",
   "cites": [
     "references/yang2017"
   ],

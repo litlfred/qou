@@ -3347,6 +3347,7 @@ import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.BraidsAndKnots.StellarTetrahedron
 import QOU.BraidsAndKnots.StrandDeletion
 import QOU.BraidsAndKnots.StrandOrderAbsorption
+import QOU.BraidsAndKnots.SumOverJoinings
 import QOU.BraidsAndKnots.StrangeStrandOctet
 import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
@@ -6647,6 +6648,7 @@ import QOU.QBeta.HabiroDigitExpansion
 import QOU.QBeta.LadderKernelConstraints
 import QOU.QBeta.QDifferenceLadder
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
+import QOU.QGeometricLanglands.BringTwistedAveragesVanish
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.QuantumGroup.CayleyBranchCuts
