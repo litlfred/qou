@@ -19,6 +19,7 @@ export default remark({
     "rem:force-knot-identification",
     "rem:electron-immortality",
     "rem:unmapped-torus-knots",
+    "def:beta-decay-skein",
   ],
   authorNotes: [
     {

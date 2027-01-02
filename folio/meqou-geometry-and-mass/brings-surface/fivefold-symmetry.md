@@ -2,4 +2,4 @@
 
 See [Table 2](#tbl:fivefold-symmetry-table2-data).
 
-**Reading.** The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) are the symmetries of odd prime order of Bring's surface, which is itself irreducible. Mediated by $T_{3,5}$, the strong force binds periodically, the weak force transforms aperiodically, and the electromagnetic force measures the interface.
+**Reading.** The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) are the symmetries of odd prime order of Bring's surface, which is itself irreducible. In this reading the strong force binds periodically, the weak force, whose vertex is read as $T_{3,5}$, transforms aperiodically, and the electromagnetic force measures the interface.
