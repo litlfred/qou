@@ -160,3 +160,17 @@ One of these, and each is a choice or an open theorem, not a repair:
 ## 8. What this note does not show
 
 It does not show that no such ratio can exist. It shows that the pages searched contain none that passes the rules, and that the strand axioms alone cannot give one, because they contain no length. The hydrogen statements are proved in Lean. The two scaling counts and the Maxwell check are by hand.
+
+# Part two: the network with edge lengths
+
+## 9. Rules for part two, fixed before the network pages are read for this
+
+The owner asked, in order: "add edge length. shoudl be ther ein electrical networsk"; "is it a propertly of L, the conductance?"; "if no conductance classical, all collapses?".
+
+- **P1. Property of `L`.** A quantity is a property of `L` if two models with the same strands, the same charges and the same double crossing of `L` with itself always have the same value. Two such models with different values show that it is not.
+- **P2. Scale.** A network law fixes the scale of the conductances only if multiplying all of them by one unit `t` can break it. A law that survives every `t` does not fix it.
+- **P3. Edge lengths.** They count as present if a page puts a length on an edge of a cell. Whether the length is derived or chosen is stated.
+- **P4. Re-gluing.** "Unchanged" means that the energy as a function of the outer potentials is the same, with inner potentials eliminated. New conductances are allowed, and are then stated.
+- **P5. Equality of two conductances.** If no page gives it, it may be written only as an added axiom. The formula is written for every `q` and committed before any number. Every normalisation that the formula depends on is listed. If two normalisations are possible, both are written, and neither is picked.
+- **P6. Comparison.** Once, at the end, and only for a formula with no free choice left. Otherwise none.
+- **P7. Sources.** Each statement says whether it comes from a page, from Lean here, by hand, or from the literature.
