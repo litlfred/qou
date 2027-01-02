@@ -130,7 +130,7 @@ The framing corrections of isospin and spin cancel, because their crossings are 
 - On `def:fixed-strand-q-ilp`: the constraints include the rows of the second label, and a remark says that the q-ILP is not derived from the categorical action, with points 1 to 4 of section 3.
 - No number changes: two nucleons apart pass the new rows and stay the cheapest state.
 
-## 6. Draft text (for the owner; on no page yet)
+## 6. First draft of the text (superseded by the pages `def:quark-spin`, `prop:aether-second-label` and `def:fixed-strand-q-ilp`)
 
 **Named choice.** *Spin of a quark.* A quark strand is W ⊠ F ⊠ F′, where F′ is the second label of F in the aether, and its weight is the spin of the quark. Two quarks with antisymmetric colours are exchanged as coefficients of the aether: the exchange leaves their isospin and spin
 together unchanged. Only the second label of F counts, and not that of W. Leptons are not covered.

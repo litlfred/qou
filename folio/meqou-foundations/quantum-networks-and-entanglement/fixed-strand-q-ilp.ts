@@ -30,7 +30,7 @@ export default definition({
       kind: "status",
       date: "2027-01-02",
       body:
-        "Draft, not approved for a PR (owner tap 2027-01-02 17:19:36Z, \"Yes, draft the pages\"): spin condition added (two-row blocks of the mirror word; a word of odd length on three quark strands then has character 0 on (2,1)), the full-trace action defined, with smaller first, and the statement that the problem is not derived from the categorical action. No cheapest state changes; among states with an active pair the spin triplet ties with the isospin triplet (rem:active-pair-order, by hand): particles apart pass the spin rows at the tested q (two nucleons, q = 1.01 to 1.38). Audit: docs/audits/2027-01-02-spin-from-the-action.md.",
+        "Owner card tap 2027-01-02 19:00:53Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM8Yso94aGFsUiYK2nQeBgdK), verbatim option \"Open it, count goes to 14\": spin condition added (two-row blocks of the mirror word; a word of odd length on three quark strands then has character 0 on (2,1)), the full-trace action defined, with smaller first, and the statement that the problem is not derived from the categorical action. No cheapest state changes; among states with an active pair the spin triplet ties with the isospin triplet (rem:active-pair-order, by hand): particles apart pass the spin rows at the tested q (two nucleons, q = 1.01 to 1.38). Audit: docs/audits/2027-01-02-spin-from-the-action.md. Old wording: fsh-guts retired-blocks/spin-in-the-q-ilp-2027-01-02.",
     },
   ],
 });
