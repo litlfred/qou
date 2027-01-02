@@ -35,7 +35,7 @@ This removes one failure of the gear. Ticks of one object all have the same colo
 
 ## 3. What holds
 
-- **T1.** T on the adjoint of W is q^(2r). A second time operator for the same braiding differs by a factor that multiplies over tensor products (`prop:categorical-time-calculus`, item 6). On W it is a number c, on W* then 1/c, and on the adjoint, which lies in W x W*, it is 1. So this value has no freedom.
+- **T1.** T on the adjoint of W is q^(2r). A second time operator for the same braiding differs by a factor that multiplies over tensor products (`prop:categorical-time-calculus`, item 6). On W it is a number c, on W* then 1/c, and on the adjoint, which lies in W x W*, it is 1. So this value has no freedom once the braiding is fixed. The reversed braiding gives q^(-2r), so the direction is a choice.
   It is also the ratio of the two values of the meeting of W with W*, adjoint against vacuum.
 - **The count.** [r] (1 + T + ... + T^(N-1)) = q^(r(N-1)) [rN], for all r and N. N need not equal r. For r = N = 3 this is q^6 [9].
 
@@ -52,11 +52,13 @@ The step from one generation to the next tends to q^2. The q^4 is the ratio of t
 
 *T4.* The sum over ticks is the trace of diag(1, T, T^2) on three copies. One can write it, but the book has no rule that puts it into the loop of a photon. Symmetric ticks -1, 0, 1 give [9] without the power q^6. So that power is also a choice.
 
-*T5.* The clock runs over all integers. That there are three generations is axiom S2.
+*T5.* The clock runs over all integers. That there are three generations is axiom S2. The owner accepts this (2027-01-02), so it is no objection, only an input.
+
+Physics and the equal weights are treated in `2027-01-02-nine-as-a-body-of-weak-strands.md`: they speak against this reading.
 
 *T6.* One more tick adds r, so it leads from 9 to 12 and not to 10. The power q^(r(N-1)) is q^6 here, and it is q for no r > 1 and N > 1. So it is not the missing factor.
 
-*The whole sum.* Take all charged strands of one family, with colour ticking by q^6, the weak doublet alone by q^4, and a strand without V and W not at all:
+*The whole sum.* Take all strands of one family, the neutrino of the lepton doublet included (the rule in section 1 says "charged"; with charged ones only the sum is 42). Let colour tick by q^6, also in the quark doublet, which could as well tick with V by q^4. Let the weak doublet alone tick by q^4, and a strand without V and W not at all:
 [2][9] for the quark doublet, 2 [9] for the two antiquark singlets, [6] for the lepton doublet, 3 for the charged singlet, up to powers of q. At q = 1 this is 45 = 15 x 3.
 The [9] is the part of one colour strand. To keep only that part is a choice.
 
