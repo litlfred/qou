@@ -1,7 +1,7 @@
 {
   "description": "Door-v bar-parity GUARDRAIL: STRUCTURAL CONFIRMATION that a bar-even (mass/binding, cosh, non-negative-cone) quantity and a bar-odd (Q_beta/decay, sinh, (-1)^m alternating) quantity have OPPOSITE (-1)^m parity and cannot be gauge/transform-related. Verifies the parity relationship on model bar-even/bar-odd corpus objects and exposes check_parity_derivable() to FLAG any future compute that tries to derive a bar-odd observable from a bar-even one by a parity-preserving map. Adds NO new physical number.",
   "computation": "mpmath dps=50; bar-even sector = tensor-square carriers f+^2, f-^2 (real squares, pointwise >= 0) of the C1 kernel; bar-odd sector = growing GGM/eq-49 solution modelled by its (-1)^m sign character. Checks: (i) both squares classify bar-even (no consecutive flip); (ii) GGM classifies bar-odd (genuine flip); (iii) guardrail check_parity_derivable([f+^2,f-^2], GGM) returns violation=True (parity wall fires); (iv) negative control (bar-even target) returns violation=False. Sampled at q in {0.9,1.05,1.10998} to show q-independence. SIGN structure only \u2014 no magnitude, no fit, no data.",
-  "generated": "2026-12-22T18:38:25.610829+00:00",
+  "generated": "2027-01-02T16:27:55.057390+00:00",
   "framing": "structural-confirmation",
   "adds_new_number": false,
   "parameters": {
@@ -66,10 +66,10 @@
   },
   "scriptFile": "doorv_barparity_guardrail.py",
   "scriptHash": "4c453498b4f4",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "engine": "python",
-  "computedAt": "2026-12-22T18:38:25.818314+00:00",
+  "computedAt": "2027-01-02T16:27:57.731716+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
