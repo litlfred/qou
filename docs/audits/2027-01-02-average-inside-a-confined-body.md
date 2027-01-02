@@ -85,7 +85,7 @@ All of this assumes that the flavour label `F` of N71 crosses like `V`, and leav
 
 - Lean: [`QOU/StandardModel/ConfinedBodyAverage.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/ConfinedBodyAverage.lean), over a commutative ring; the statements of section 2 hold in any braided category.
 - `python3 computations/audits/confined_body_average.py`: rational numbers at `q = 3/2, 2, 5/3`.
-- **Not in Lean:** that two bodies with a two-dimensional endomorphism ring give `a + bS` (used as a hypothesis); the formulas for `a` and `b`; that the sums for `n ≥ 3` strands are projections; that the alpha particle is a copy of the empty strand.
+- **Not in Lean:** that two bodies with a two-dimensional endomorphism ring give `a + bS` (used as a hypothesis); the formulas for `a` and `b`; that the alpha particle is a copy of the empty strand.
 
 ## Literature
 
