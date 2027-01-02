@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:08:25Z",
- "generatedBy": "preview-index.yml run 53322141728",
+ "generatedAt": "2027-01-02T16:11:28Z",
+ "generatedBy": "preview-index.yml run 53322438432",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,37 +60,18 @@
  },
  "prs": [
   {
-   "number": 22939,
-   "title": "Precision Wave Q0V-1: stamp q0Value + provenance on 10 bit-exact witnesses (Q0_VALUE_MISSING 90 -> 80)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c025f99cfe4aa642fa30d0e47b97bd9ca97f0d6c",
-   "branch": "claude/precision-q0-value-missing-1-2027-01-02",
-   "updatedAt": "2027-01-02T16:08:13Z",
-   "createdAt": "2027-01-02T16:08:10Z",
+   "number": 22940,
+   "title": "Audit: which torus knot operators are active, with Lean and script (no page changes)",
+   "stage": "ready",
+   "labels": [],
+   "head": "eb3d2a0ec3622e1c948986a4845490c35b0ccd62",
+   "branch": "claude/torus-knot-operators-2027-01-02",
+   "updatedAt": "2027-01-02T16:10:09Z",
+   "createdAt": "2027-01-02T16:09:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22938,
-   "title": "precision(wave95): 16 bit-exact drains (structure_probe 3->0 float64 + 15 a-m stale-SHA)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "395b04b8cf5043d23867a2cbf0494d7e661222de",
-   "branch": "claude/precision-wave-95-2027-01-02",
-   "updatedAt": "2027-01-02T16:06:45Z",
-   "createdAt": "2027-01-02T16:06:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -115,23 +96,6 @@
     "qa": "skip",
     "build": "ok",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22937,
-   "title": "Witness provenance refresh Wave P7: 27 bit-exact Z->N 0-float64-hit stale hex-SHA witnesses (100% <=45s pool exhausted, 0 .py edits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2a79bb409f203dfd1c58d27e378811e9b6b10d16",
-   "branch": "claude/witness-provenance-refresh-p7-2027-01-02",
-   "updatedAt": "2027-01-02T16:05:54Z",
-   "createdAt": "2027-01-02T16:05:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -187,36 +151,6 @@
    "createdAt": "2027-01-02T15:56:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22926,
-   "title": "Surface of the strands: the datum gives one linear equation, not Bring's curve (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a781d28f4eec7ebc28df00e48862404d2779090d",
-   "branch": "claude/surface-of-the-strands-2027-01-02",
-   "updatedAt": "2027-01-02T15:59:34Z",
-   "createdAt": "2027-01-02T15:39:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22915,
-   "title": "Cell weights and pairing-level spin\u2013orbit strength: listed as choices, with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "9af38c65ff011dfd8a9de4322e8fbf0e1f91bbf5",
-   "branch": "claude/two-unsettled-choices-2027-01-02",
-   "updatedAt": "2027-01-02T15:58:08Z",
-   "createdAt": "2027-01-02T15:17:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
   },
   {
    "number": 22930,
