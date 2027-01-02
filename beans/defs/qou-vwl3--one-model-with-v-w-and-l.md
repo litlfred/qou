@@ -355,3 +355,12 @@ Turn route (turn = Coulomb phase with one common scale): refuted by known runnin
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 6: #22803 §17 (9f0352a9933). On triangulated tori, the flat-twist second-order response of W is an exact definite quadratic form on H^1, of rank 2. g=1 cannot test the Sym^2 H^0(K) -> H^0(2K) relation. q-grading: no for the U(1) twisted Hodge-Dirac operator (it has no q). Next: a genus-3 triangulation, its period matrix, and the Hermitian/Sym^2 split.
+
+## 2027-01-02 11:45Z, swarm manager #2
+
+Owner: "there is a spectral/dual operator at play", "photon is an operator on QU". Worker result (#22828, head 4aa6d38c12, checker asked, not read yet): the operator L = X_+ X_- on the quantum sphere, already in the corpus (OqSU2LittleQJacobiBasis.Lp_jacobiPoly), has levels q[n][n+1]; Lean sphere_level. So q[9][10] is level 9 of L, factor q included, normalisation fixed on other pages. SELECTED: nothing picks level 9, nor the inverse of one level; X_- X_+ gives q^-1.
+Inner edges of a body cancel exactly (sum of weights 1 for every n), the owner's "should all cancel out"; counting quarks for 9 is excluded under stated hypotheses (argument).
+Photon pairs on Bring's surface: natural q-count is [3][3] and [3][3]+1, not [9] and [10]. Second order response cannot see 9 of 10 by S5 symmetry; a pointwise fourth-order term could (asked: does the book's photon enter D that way?). The Hodge-Dirac operator has no q.
+Solid cells need a transport rule the book lacks; on surfaces it has one.
+Charge symmetry (#22840, draft): not the photon; the line part is the plain e_V/2 - e_W/3.
+Idea asked: top level of the operators on a body with n+1 states.
