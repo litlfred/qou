@@ -1354,3 +1354,7 @@ Still open: no step derives alpha.
 
 OPEN with the checker, NOT read: #23040 (common tick, 36df799261) and #23039 (tetrahedral flip, session_01EucfRm6QEdDzqJjxFoTDu5).
 FLIP: light as curvature squared with one weight per face does not allow the 2-3 move, for any weights (Lean, every commutative ring); the move with one new corner inside is allowed and passes an overall factor, so no strength is fixed. The 6j network without an extra term is light of strength zero; the strength sits in the term that breaks the flip. GAIN: with an outer triangle of the vacuum colour the flip gives [a+1][b+1] = the sum over the colours of the new edge, one loop each; spokes n-1 and n: [n][n+1]. Open: why a vacuum triangle (asked: is it cap and cup?), why 8 and 9, the factor q. tr D^4 of the twisted operator does not allow the flip.
+
+## 2027-01-02, about 20:45 UTC, swarm manager #2
+
+CHEMICAL POTENTIAL OF L (session_01EucfRqUgHj8WssG2gQj3in, #23040 at bb2ce47664, with the checker, NOT read): the page conditions fix it and give ZERO, by three ways: unique Haar state, ribbon condition (lambda^2 = 1), neutral vacuum with equal numbers of each strand and its dual (lambda = 1/lambda). At zero no even ladder. So closing by the page's cap and cup never sees the line; Wick time is closed as a way to the nine on V and W. The line can enter only by a tick or turn before closing (CT1).
