@@ -428,3 +428,7 @@ Share of one pair, session_01EucfRpmx5vQ5s5BZrP4uTV, #22803 dfca13673c (exact N 
 Photon as an operator, session_01EucfRm6QEdDzqJjxFoTDu5, #22845 head a79e64635d, Lean no sorry, section 5 not yet read by a second session: between equal bodies the photon sees each body as one strand; conjugation inside one body is invisible from outside; it changes no trace. CONSEQUENCE: a coupling seen from outside cannot come from a photon acting inside one body, it must come from crossings between bodies. For the electric charge the inside drops out too, if all states of the body have the same electric charge.
 Photon stays at one chosen place, as in the book (owner: "no new defintions"); option "all places at once" not taken.
 Task given: full meeting of two bodies, charges as a product, coefficient without a choice; can a strand count [n][n+1] enter there at all?
+
+## 2027-01-02 13:50Z, swarm manager #2
+
+Checker on #22828 6c460e49d1: ten edges PASS; ten legs: 10 is a count without a choice, 90 is not (45 two-leg operators, ordering is a choice). Dual of the photon trace: proved by hand for all n, but with the book's trace t(1) = 1 the entry is [2]^n/([n][n+1]); the bare pair needs the loop normalisation, a choice. CORRECTS the 13:25Z entry above, which states the bare entry as belonging to the photon.
