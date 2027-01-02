@@ -72,3 +72,12 @@ decomposition; maximal cusp area 2√3 = 8 · √3/4). Getting [9] and [10] from
 figure-eight complement to be chosen for every charged particle. The numerator is not produced. Nothing
 here is a Lean theorem: the counts are SnapPy data and standard facts about the canonical decompositions
 (Thurston's notes for the octahedral examples).
+
+## 5. Braiding in non-abelian Stokes, and the double crossing (added 2026-01-02, after the owner's "braiding for NA-stokes")
+
+- **Braiding.** Non-abelian Stokes writes the boundary holonomy as an ordered product of face terms, each carried to a base point along its own path. Swapping two neighbours is the Hurwitz move `(a, b) ↦ (a b a⁻¹, a)`. This is a braid-group action that leaves the ordered product unchanged. So the braiding is already part of Stokes, and `n` faces give `n` strands. This is consistent with §2 but adds no reason to pick 2-cells over edges.
+- **Double crossing of `V` round `V_n`** (scale `r² q = 1`). It acts as `q^n` on `V_{n+1}` and as `q^-(n+2)` on `V_{n-1}`. Three facts are proved for every `n` in [`DoubleCrossingChannels.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DoubleCrossingChannels.lean) (lean-direct exit 0; axioms `propext` and `Quot.sound` only):
+  - The product of the two channel values, each counted once, is `q⁻²`. For a single crossing the two values multiply to `−q⁻¹`.
+  - The determinant on the fibre `V_n ⊗ V` is exactly 1, because the channel dimensions are `n+2` and `n`. A determinant or torsion on fibres therefore gives no power of `q`. Using the one-per-channel product instead is a choice, unless the complex in question lives in the algebra of channels.
+  - The closed double crossing satisfies `q^n [n+2] + q^-(n+2) [n] = [2n+2]`. Normalised, it is `[2n+2]/([n+1][2])`, which has `[n+1]` in its denominator, not `[n+1][n+2]`.
+- **Status of the numerator.** It is still not derived. Neither a `q⁻¹` nor a `q⁻²` is produced by Stokes without a further choice. Nothing here has been compared against the fine-structure constant.
