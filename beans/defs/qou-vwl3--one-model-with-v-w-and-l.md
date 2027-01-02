@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T15:07:59Z
+updated_at: 2027-01-02T15:13:00Z
 parent: qou-x2v3
 ---
 
@@ -687,3 +687,5 @@ OWNER: "if no conductance classical, all collapses?". Swarm manager's reading, u
 ## 2027-01-02, about 16:45Z, swarm manager #2
 
 LANDED: #22870 (V and W bound to L in S1, matter without roots), merge d48275d16d at 9fe771925b; #22864 (confined body from outside, nucleon remark), merge 6142a68357 at 3437568fe3. Both by owner card, second reader's PASS and record at the exact head, checker's PASS for the same texts, CI preflight green (the preview step of #22870 was still pending). Cut 8 (#22906): three text repairs asked by the second reader (helium-4 is not weakly bound). #22783 not ready, author runs a trial merge.
+
+_2027-01-02T15:13:00Z_ — 2027-01-02: option L (where a length enters), draft #22905 head c663079746. No derived ratio of two lengths, one of L and one of light, in the pages searched. Hydrogen: 2 r_n |E_n| = kappa on every level (Lean), so length over time is alpha c/2, the mass drops out, and it is the input again. No page change.
