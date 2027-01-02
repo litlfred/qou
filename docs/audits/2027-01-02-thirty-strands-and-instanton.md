@@ -46,34 +46,40 @@ index six, from the action on cosets. This replaces the Riemann–Hurwitz formul
 The page `conj:categorical-instanton-bpst` asks for instantons on SU_q(2)-bundles over the CR realisation, and says that the bundle and the star operator are not fixed.
 Nothing on that page is changed here.
 
-**An obstruction first.** The CR realisation of rank two has dimension three. There the star operator sends two-forms to one-forms, so ⋆F = F has no meaning
-(the page `hodge-su2` says so). Self-duality needs dimension four. The natural choice is the cylinder over M, and for M = SU(2) the cylinder is ℝ⁴ without the origin,
+**An obstruction first.** The CR realisation of rank two has dimension three. With a three-dimensional calculus the star operator sends two-forms to one-forms, so ⋆F = F has no meaning
+(the page `hodge-su2` says so). The four-dimensional bicovariant calculus on SU_q(2) has a star on two-forms, but at q = 1 its fourth one-form drops out of the differential of every function, so it does not deform the calculus of SU(2). Self-duality needs dimension four. The natural choice is the cylinder over M, and for M = SU(2) the cylinder is ℝ⁴ without the origin,
 where the classical instanton lives; the star on two-forms is conformally invariant, so nothing is lost.
 
 **Proposed definitions.** Let R be a commutative ring, A a Hopf algebra over R, and Ω(A) a left-covariant differential calculus on A with invariant one-forms V and two-forms W.
 
 1. *The space.* The cylinder over A. Its functions are P ⊗ A with P = R[s, w]/(w(1 + s) − 1), where s stands for r². Its forms are P ⊗ (1, T) ⊗ Ω(A), where T stands for dr/r, with ds = 2sT, dT = 0 and T odd.
 2. *The bundle.* The trivial bundle with structure quantum group A. A connection is a linear map 𝒜 : A → Ω¹ with 𝒜(1) = 0, and its curvature is F(h) = d𝒜(h) + Σ 𝒜(h₁)𝒜(h₂).
-3. *The star operator.* On invariant two-forms TV ⊕ W it is the linear map of square one with **⋆(2Tθ) = dθ** for θ in V. It is extended linearly over the functions. It exists, and is unique, when 2 is invertible and d : V → W is bijective.
+3. *The star operator.* On invariant two-forms TV ⊕ W it is the linear map of square one with **⋆(2Tθ) = dθ** for θ in V. It is extended **left**-linearly over the functions. It exists, and is unique, when 2 is invertible and d : V → W is bijective, and Ω² of the cylinder is free on TV ⊕ W as a left module.
 
 For q = 1 and A = 𝒪(SU(2)) this is the usual star of flat ℝ⁴ up to orientation, since dθ₁ = ±2 θ₂θ₃ for the invariant forms of the unit sphere.
 For Woronowicz's three-dimensional calculus on SU_q(2) one has dω₋₁ = (q² + q⁴)ω₀ω₋₁, dω₀ = −ω₁ω₋₁, dω₁ = (q² + q⁴)ω₁ω₀ (as in Neshveyev–Tuset, math/0309275),
-so d is bijective when q and 1 + q² are invertible. The four-dimensional calculus does not qualify: there dω₀ and dω_z are proportional (Zampini, arXiv:1009.3738, (2.27)).
+so d is bijective when q and 1 + q² are invertible. The four-dimensional calculus does not qualify: there dω₀ and dω_z are proportional (Landi–Zampini, arXiv:1009.3738, (2.27)).
 
-**Theorem** (Lean, `CompactQuantumMetrics/MaurerCartanInstanton.lean`, for every Hopf algebra and every calculus). Let ω(h) = Σ S(h₁) d h₂ be the Maurer–Cartan form. Then dω = −ω∗ω, and the
+**Theorem** (Lean, `CompactQuantumMetrics/MaurerCartanInstanton.lean`). Let A be any Hopf algebra with any calculus, and let ω(h) = Σ S(h₁) d h₂ be the Maurer–Cartan form. Then dω = −ω∗ω, and the
 connection 𝒜 = s w ω has curvature
 
   F(h) = s w² (2T ω(h) + dω(h)),
 
-which is self-dual for the star above (`maurer_cartan`, `curvature_eq`, `self_dual`, `exists_star`). For A = 𝒪(SU(2)) this is the instanton of Belavin, Polyakov, Schwartz and Tyupkin with f = r²/(1 + r²).
+(`maurer_cartan`, `curvature_eq`). It is fixed by every star on the forms that is left-linear over s w² and exchanges 2T ω(h) with dω(h) (`self_dual`). On invariant forms such a star exists and is unique
+(`exists_star`, under the hypotheses of 3). That it extends to all two-forms is the freeness in 3, by hand. For A = 𝒪(SU(2)) this is the instanton of Belavin, Polyakov, Schwartz and Tyupkin with f = r²/(1 + r²).
 By hand: for SU_q(2) with the three-dimensional calculus F is not zero, because Ω²(A) is free on W and dω(h) ≠ 0 for some h.
 
-**What the conjecture becomes.** With these definitions its existence statement is a theorem: the classical instanton deforms to SU_q(2), on the cylinder, with non-zero curvature.
+**What the conjecture becomes.** After this change of base space, calculus and star, its existence statement is settled: the classical instanton deforms to SU_q(2), on the cylinder, with non-zero curvature (Lean for the formula and self-duality, by hand for the star on all two-forms and for F ≠ 0).
 What is left is global. As s goes to 0 the connection goes to 0, and as s goes to infinity it goes to the pure gauge ω. So the trivial bundles over the two ends are glued by the identity map of A, and the question is the class of the glued bundle.
 Proposed new wording of the open part: *the bundle over the suspension of SU_q(2) that is glued by the identity of A has topological charge ±1, and is related to the bundle of Landi, Pagani and Reina over their quantum four-sphere.* The first half should follow from the fact that the fundamental unitary generates K₁ of C(SU_q(2)); we have not written this out.
 
+**Limits of the proposal.**
+- The star is only left-linear when q² ≠ 1: Tω₁ and ω₁ω₀ commute with functions in different ways. So self-duality need not survive a gauge transformation F ↦ g∗F∗g⁻¹. Fiore's star on ℝ⁴_q is linear on both sides. This is the strongest reason to hesitate.
+- A connection here is any linear map 𝒜 with 𝒜(1) = 0, which is the universal calculus on the fibre. Compatibility with the ∗-structure is not checked.
+- T = dr/r is singular at s = 0, and P does not invert s. At that end the forms are those with logarithmic poles.
+
 **What is a choice.** The radial function s commutes with all forms here. In Fiore's instanton on the quantum Euclidean space ℝ⁴_q the radius does not commute with the forms, and the curvature has factors at q²r² and r².
-So the two are different deformations of the same classical field. In the present one the algebra of the cylinder is a product, and q enters only through A. The name "descent" on the page fits neither construction exactly: what happens is a deformation.
+So the two constructions differ; whether they are equivalent in some sense is not decided. In the present one the algebra of the cylinder is a product, and q enters only through A. The name "descent" on the page fits neither construction exactly: what happens is a deformation.
 The definition `def:categorical-instanton` uses a connection ∇ on A with a Leibniz rule and a star on two-forms of A itself; it would need the sentence "with forms on the cylinder over A".
 
 ## 3. Literature
@@ -82,9 +88,13 @@ The definition `def:categorical-instanton` uses a connection ∇ on A with a Lei
 - G. Landi, C. Pagani, C. Reina, arXiv:math/0407342 (introduction read): a non-trivial SU_q(2)-bundle over a quantum four-sphere, charge −1.
 - F. D'Andrea, G. Landi, *Anti-selfdual connections on the quantum projective plane: instantons*, arXiv:1305.1246 (title and abstract only).
 - S. Neshveyev, L. Tuset, *A local index formula for the quantum sphere*, arXiv:math/0309275 (the relations of the three-dimensional calculus).
-- A. Zampini, *Calculi, Hodge operators and Laplacians*, arXiv:1009.3738 (section 2, the four-dimensional calculus).
+- G. Landi, A. Zampini, *Calculi, Hodge operators and Laplacians on a quantum Hopf fibration*, arXiv:1009.3738 (section 2, the four-dimensional calculus).
 - For section 1: the references of the proposition. None was newly read here; (R) is our summary of them.
 
 ## 4. Independent check
 
-To be filled after the review.
+A second agent read the pages, the Lean statements and this note on the same day, without running Lean. It found the Lean structure for (R) true for the braid groups, in
+every field and for small n, and consistent with the existing labellings on 10 and 30 strands. It recomputed the words for index five. It found one false sentence on the page: (R) had said that π always replaces
+tubes by strands, which fails for the centraliser of δ² in B₄, where there are no tubes. In section 2 it found that the star is only left-linear, that the dimension argument had ignored the four-dimensional calculus, and that the
+theorem was stated too broadly; one reference had the wrong authors. All points are repaired above and on the page. The repairs were not reviewed again.
+Not checked by it: the cited braid papers, the words for index six outside Lean, and the charge of the glued bundle.
