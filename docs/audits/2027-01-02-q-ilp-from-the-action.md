@@ -10,7 +10,7 @@ The owner asked on 2027-01-02, 16:52:42Z, why spin is a separate choice in the q
 
 1. **The trace.** If the strands of a state are put into the aether by a retraction, the trace of a braid word on the strands is the trace of an endomorphism of the aether. The paper gives no such retraction. Of the words themselves, only those that commute with all endomorphisms of the strands act on one label of the aether.
 2. **Crossings first.** For a reduced alternating diagram the q-degree of isospin times spin is `2c + 2k`, with c crossings and k pieces. So among such states with the same number of pieces, least degree is fewest crossings. This is a consequence and not a choice. The mirror word of spin makes the rule independent of the signs of the crossings and of framing.
-3. **Joined nucleons.** There the action and "crossings first" disagree. All 256 words tested, which exchange two strands with two more crossings, are allowed states at q = 1.11. Their action is between 230 and 365, against 21634 for two nucleons apart. The q-ILP keeps the nucleons apart. Least action does not.
+3. **Joined nucleons.** There the action and "crossings first" disagree. All 256 words tested, which exchange two strands with two more crossings, are allowed states at q = 1.11. Their action is between 214 and 392, against 21634 for two nucleons apart. The q-ILP keeps the nucleons apart. Least action does not.
 4. **Active pairs.** The action adds the cost of an active pair to that of the crossings. The q-ILP compares the two one after the other.
 
 So the q-ILP as defined is not the least-action problem of its own full-trace action, and the main difference found is the exchange of strands between nucleons. That least action joins nucleons is not a model of nuclei: `2027-01-02-whole-braid-action.md` shows that it also joins neutrons, and that no price per crossing tried there gives the light nuclei.
@@ -73,13 +73,13 @@ Each clasp word reaches the bound and costs more in isospin and spin.
 | 64 of the 256 | 28 | 42 |
 | 16 words with 16 crossings | 20 to 32 | 22 to 48 |
 
-**Value.** The degree is the action for large q, and there these states are not allowed. So the degree is only a formal cost here. The value at the q where they are allowed says the same (`value.py`):
+**Value.** The degree is the action for large q, and there these states are not allowed. So the degree is only a formal cost here. The value at the q where they are allowed says the same (`value.py`). The colour crossing is scaled as in `def:labelled-mass-trace`, by q^{−1/3} for each positive crossing. The degrees with colour above are without this scale, which moves those of words with two more crossings of one sign by 2/3:
 
 | q | Apart | Joined words allowed | Their values | Price of a crossing that keeps them apart |
 |---|---|---|---|---|
 | 1 | 20480 | 256 of 256 | 256 | t ≥ 8.94 |
-| 1.01 | 20492 | 256 | 251 to 262 | t ≥ 9.03 |
-| 1.11 | 21634 | 256 | 230 to 365 | t ≥ 9.70 |
+| 1.01 | 20492 | 256 | 249 to 264 | t ≥ 9.06 |
+| 1.11 | 21634 | 256 | 214 to 392 | t ≥ 10.04 |
 | 1.3 | 19300 | 64 | 538 | t ≥ 5.99 |
 | 1.4 | 9467 | 0 | | |
 
@@ -108,7 +108,7 @@ So the action adds a cost for each pair. With 8 for a pair and the same number o
 2. **The reading.** *States are compared by the degree of the action, or by its value.* Crossings first comes from the degree. The full-trace action in the q-ILP is compared by value.
 3. **The order.** To get crossings first one needs one more rule. Either
    - *states are reduced alternating diagrams.* This is a new constraint. It excludes the joined words, and the colour trace still has to be treated. Or
-   - *each crossing costs a further factor t.* Against the words above t ≥ 9.70 is necessary at q = 1.11. Nothing gives such a price.
+   - *each crossing costs a further factor t.* Against the words above t ≥ 10.04 is necessary at q = 1.11. Nothing gives such a price.
 
 The other way round would be to replace the q-ILP by least action. This changes a definition, and it joins nucleons of every kind.
 

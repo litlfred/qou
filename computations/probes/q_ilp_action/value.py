@@ -4,7 +4,9 @@ import itertools, math
 from collections import Counter
 from degrees import chi, full2, mirror, value, apart
 from joined import inserted, perm, ctype, passes, data
-S = lambda w, q: value(full2(w, 6), q) * value(full2(mirror(w), 6), q) * value(chi(w, (2, 2, 2)), q)
+# Colour crossing scaled as in the labelled mass: each positive crossing carries q^(-1/3).
+wr = lambda w: sum(e for _, e in w)
+S = lambda w, q: q ** (-wr(w) / 3) * value(full2(w, 6), q) * value(full2(mirror(w), 6), q) * value(chi(w, (2, 2, 2)), q)
 if __name__ == "__main__":
     two = sorted({sum(p, ()) for p in inserted(2) if ctype(perm(sum(p, ()))) == (2, 2)})
     reps = {}

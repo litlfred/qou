@@ -8,7 +8,7 @@ Status words: **Lean** = `QOU/Nuclear/ExchangeOnAether.lean`, no `sorry`; **by h
 
 ## Answer
 
-The named choice N77 has three parts: (a) the second label of the isospin strand F is the spin; (b) the second label of colour does not count; (c) the two labels are exchanged as in O_q(SU(2)).
+Before the rewording of section 8, the named choice N77 had three parts: (a) the second label of the isospin strand F is the spin; (b) the second label of colour does not count; (c) the two labels are exchanged as in O_q(SU(2)).
 
 **Part (c) can be replaced by a statement that names neither O_q(SU(2)) nor a direction:**
 

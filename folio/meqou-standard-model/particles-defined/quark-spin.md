@@ -1,4 +1,4 @@
-Each matrix coefficient in the aether has [two labels](#meqou-foundations:prop:aether-second-label), a functional and a state. Take the strand $F$ that carries the [isospin](#def:nuclear-isospin) of a quark. Its isospin label is the state. Call the module of the other label, the functional, $F'$. It is the dual of $F$, so it has rank two as well, and after transcription it has a weight $\pm\tfrac12$ of its own. A quark strand carries the colour $W$, the label $F$ and the label $F'$:
+Each matrix coefficient in the aether has [two labels](#meqou-foundations:prop:aether-second-label), a functional and a state. Take the strand $F$ that carries the [isospin](#def:nuclear-isospin) of a quark. Its isospin label is the state. The other label, the functional, is called the *second label* of $F$ here, although the proposition writes it first. Call its module $F'$. It is the dual of $F$, so it has rank two as well, and after transcription it has a weight $\pm\tfrac12$ of its own. A quark strand carries the colour $W$, the label $F$ and the label $F'$:
 
 $$
   W \boxtimes F \boxtimes F' .
