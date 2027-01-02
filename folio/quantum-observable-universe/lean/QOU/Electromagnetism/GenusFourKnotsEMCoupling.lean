@@ -97,7 +97,7 @@ theorem two_mul_seifertGenus {m n : ℕ} (hcop : Nat.Coprime m n) :
   · simp
   have hodd : m % 2 = 1 ∨ n % 2 = 1 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h2 : 2 ∣ Nat.gcd m n :=
       Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero (by omega)) (Nat.dvd_of_mod_eq_zero (by omega))
     rw [hcop.gcd_eq_one] at h2
