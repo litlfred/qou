@@ -798,3 +798,8 @@ OWNER CARD, eleventh cut (13 pages, nuclear section "Semidefinite selection, she
 ## 2027-01-02, about 21:35Z, swarm manager #2
 
 Cut 9 (theorem twisted-koszul-and-parametric-width-pullback, options split / move / keep) was carded earlier and the owner moved on: NOT asked again, nothing moves. Full text of the choice: recommended split, photon identity stays in Foundations under the same label (covered by photon_twisted_koszul_charged_doublet_exact and photon_twisted_koszul_neutral_untwisted, read, not compiled); charge rule, Z width and the comparison page to speculations; order of four weights to the Recycle Bin.
+
+## 2027-01-02, about 21:50Z, swarm manager #2
+
+TORUS KNOT OPERATORS: note, Lean and script in draft #22783 at a319d7f38b, with the second reader; then a request of its own (three files and one import line). Result: nothing derives q[9][10]. Four members of genus 4 (Lean). [9], [10] need the chosen place t = -q^2; the crossing's own place is q^2. Symmetric weights on the graphs of Bring's surface are excluded (tree number divisible by 4, Lean). My claim "cannot act between unlike bodies" was too strong: sigma^9 maps X tensor Y to Y tensor X. The 66 sums have 46 determinants, so 90 is weak evidence. Pages disagree on T(3,5) (section 6, draft corrections in section 7). AFTER the reading: one owner card, (a) the draft corrections, (b) T(3,5) as vertex of beta decay or of gg to c cbar.
+#22929 (at most two strands) at 75e403be04, with the checker.
