@@ -3464,6 +3464,7 @@ import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.MISWAbelianisationDiscrete
+import QOU.BringsSurface.ChainResponse
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
@@ -4774,6 +4775,7 @@ import QOU.Electromagnetism.PhotonSurface
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.Electromagnetism.ZeroModeReadingFree
+import QOU.Electromagnetism.ZigzagLetters
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
