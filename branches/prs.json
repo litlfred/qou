@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T08:20:12Z",
- "generatedBy": "preview-index.yml run 53271309007",
+ "generatedAt": "2027-01-02T09:07:30Z",
+ "generatedBy": "preview-index.yml run 53276140160",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,20 +60,18 @@
  },
  "prs": [
   {
-   "number": 22755,
-   "title": "lean: Stale Lean Cleanup Train 18 (#21501 Wave 3 \u2014 45 clean non-Transcendental modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b29e3b4a74f52ae4dd23419adba172df47273e00",
-   "branch": "claude/stale-lean-rescue-train-18-2027-01-02",
-   "updatedAt": "2027-01-02T03:27:21Z",
-   "createdAt": "2027-01-02T03:27:18Z",
+   "number": 22757,
+   "title": "Why a crossing is a phase times five tiles, and the exact Bloch classes of three links",
+   "stage": "ready",
+   "labels": [],
+   "head": "4f0849a59d7e5f9669a20c7c4c3dd987460cf48b",
+   "branch": "claude/exact-link-classes-2027-01-02",
+   "updatedAt": "2027-01-02T09:06:28Z",
+   "createdAt": "2027-01-02T09:06:24Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -193,18 +191,6 @@
    "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
    "updatedAt": "2027-01-02T01:38:05Z",
    "createdAt": "2027-01-01T03:37:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22735,
-   "title": "Folded proton and neutron with five light lines",
-   "stage": "draft",
-   "labels": [],
-   "head": "868af9db5e3d40219fa514dc7f33a6fbeaa6523b",
-   "branch": "claude/folded-strips-five-lines-2027-01-02",
-   "updatedAt": "2027-01-02T01:30:58Z",
-   "createdAt": "2027-01-02T01:30:58Z",
    "author": "litlfred",
    "thread": {}
   },
