@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Algebra.Basic
 
 /-!
 # Levels of `F E` on a weight sector: `[j][j+1] − [μ][μ+1] = [j−μ][j+μ+1]`
@@ -39,5 +40,16 @@ theorem cleared_product (x q : Rˣ) :
   have hx : (x : R) * (x⁻¹ : Rˣ) = 1 := x.mul_inv
   have hq : (q : R) * (q⁻¹ : Rˣ) = 1 := q.mul_inv
   linear_combination (-(q : R) - ((q⁻¹ : Rˣ) : R)) * hx
+
+/-- With the star `E* = q⁻¹ F K` (forced up to the scale of `E` by the book's coproduct
+`ΔE = E ⊗ K + 1 ⊗ E`), `E* E = q⁻¹ F K E = q F E K`: on weight `μ` (`K = q^(2μ)`) this is
+`q^(2μ+1) F E`, so unit charge (`μ = 0`) gives `q [k][k+1]`. Any ring; `q` a central unit
+given as an element of a commutative ring acting by scalars. -/
+theorem star_level {A S : Type*} [Ring A] [CommRing S] [Algebra S A] (q : Sˣ) (E F K : A)
+    (hKE : K * E = ((q : S) ^ 2) • (E * K)) :
+    ((q⁻¹ : Sˣ) : S) • (F * K * E) = (q : S) • (F * E * K) := by
+  rw [mul_assoc F K E, hKE, mul_smul_comm, smul_smul, ← mul_assoc]
+  congr 1
+  rw [pow_two, ← mul_assoc, Units.inv_mul, one_mul]
 
 end QOU.BraidsAndKnots.ChargedSphereLevels

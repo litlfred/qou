@@ -159,3 +159,47 @@ the strand V, gives E* = q⁻¹FK, and that a self-adjoint D built from E then h
 - **S4.** Give the levels of E*E and F*F on weight 0 and on weight μ, and say which factor of q appears.
   Give the same for the other coproducts (E⊗1 + K⊗E, and E⊗K⁻¹ + 1⊗E).
 - **S5.** Level 9 and the charge-Q result of §5 are not re-decided here.
+
+## 11. Result of the re-check: §9's verdict was wrong, and the checker is right with one refinement
+
+**Correction of §9.** §9 said "the book has made no such choice" of ∗-structure. That is wrong:
+`prop:oq-su2-star-bialgebra` gives the star on the dual side, O_q(SU(2)). §9 also gave "E* = FK" for a
+twisted convention. That misses the factor q⁻¹. The verdict "no reason for the factor q comes from a
+self-adjoint D of the book" is withdrawn. Replacement below.
+
+- **S1 (derived by hand, checked in S3).** Write E* = aFK^s with K* = K. Compatibility with the book's
+  coproduct needs (Δ E)* = E*⊗K + 1⊗E* = Δ(aFK^s) = a(FK^s⊗K^s + K^(s−1)⊗FK^s), so s = 1. Then
+  F* = a⁻¹K⁻¹E. The relation EF − FE = c(K − K⁻¹) is respected for every a. **The coproduct fixes the
+  power of K but not the scale a.**
+- **S2.** On the strand V with orthonormal basis v± (the book's star makes the matrix of V unitary),
+  write E v₋ = x v₊ and F v₊ = y v₋. The relation gives xy = 1, and E* = aFK on V gives a = x²/q. So
+  E* = (x²/q) FK. The scale x is a genuine freedom: E ↦ λE, F ↦ F/λ is an automorphism of U_q that keeps
+  the relations *and* the coproduct, so nothing in U_q fixes λ. The determinant does not fix it
+  either: det K = 1 on V for every x.
+  - The book's matrix M in `prop:uq-sl2-bialgebra`, item 2, has E and F as entries with coefficient 1.
+    That suggests x = 1. But the pairing of M with the matrix of O_q is not on a page I have read. So
+    x = 1 is a convention, well motivated but not derived.
+- **S3, exact at q = 3/2** (`scripts/star_factor_q_check.py`): on V^⊗2, V^⊗3 and V^⊗4 with the book's
+  coproduct, the transpose of E equals (x²/q)FK, for x = 1 and x = 2.
+- **S4, levels.**
+  - E*E = (x²/q)FKE = x² q^(2μ+1) FE on weight μ (**Lean** `ChargedSphereLevels.star_level`: q⁻¹FKE = qFEK
+    from KE = q²EK).
+  - So with x = 1, unit charge (μ = 0) gives **q[k][k+1]**: measured 13/4 = q[1][2] and
+    1729/144 = q[2][3] on V^⊗4 at q = 3/2. With x = 2 the levels are 4 times these. Charge N gives the
+    factor x² q^N.
+  - F*F = (q/x²)K⁻¹EF gives q[k][k+1] on weight 0 as well, for x = 1.
+  - So charge +1 and charge −1 give the **same** factor q, not q and 1/q.
+  - The coproduct E⊗1 + K⊗E gives the same as the book's (E* = (x²/q)FK again; checked). Only the
+    coproduct E⊗K⁻¹ + 1⊗E, which has K⁻¹, gives E* = qx²FK⁻¹ and the levels q⁻¹[k][k+1] (13/9 measured).
+    The factor q or 1/q follows whether the coproduct of E carries K or K⁻¹, which is the exchange
+    q ↔ q⁻¹.
+  - I found no page that ties this choice to q > 1 being the physical value. The formula holds for any
+    q; at q < 1 it gives a factor below 1.
+- **S5.** Level 9 is not selected by any of this. The charge-Q result of §5 is unchanged: the levels
+  are [k][k+Q], up to the factor x² q^Q.
+
+**Verdict.** With the book's star (dual side), the book's coproduct, and E with coefficient 1 on one
+strand, the self-adjoint operator built from E has, for unit charge, exactly the levels q[k][k+1],
+including the factor q of L. What remains a choice is the scale of E (x = 1), which no structure on
+U_q fixes, and the pairing of U_q with O_q, which is done by hand here. The self-adjoint D itself is
+still not on a page.

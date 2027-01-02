@@ -81,3 +81,17 @@ front, it would have to come from somewhere else.
 So a process gives the share: the conditional expectation of the book's symmetrising trace, from N + 1 to
 N − 1 strands, on the symmetric state. It comes with q^−(2N−1) and no charge. Whether that power of q can
 be removed or matched, and where Q₁Q₂ could enter, is open.
+
+## 8. Correction from the checker (2027-01-02): which trace
+
+- **The trace is a choice.** The book has two traces. The share comes from the *symmetrising* trace
+  τ(σ_w) = δ_{w,1}, the one whose Schur elements are on `f-bor-borromean-observable-normaliser`. The photon
+  is heard through the **Markov trace** (`prop:photons-cannot-hear-tl-kernel`: t(1) = 1,
+  t(σ_i) = q²/[2]). With the conditional expectation of the Markov trace, the same projection gives
+  [N + 2]/([N][2]²), not the share (checker, exact for N = 2, 3, 4; not re-checked by me). So §2's
+  "with the book's own trace" should read "with the book's symmetrising trace". What one hears through
+  the photon's own trace is a different number. This weakens "a process gives the share".
+- **The reading.** 1/index is the probability that all N + 1 strands are symmetric, given that the first
+  N − 1 are. That is the share of one coset of S_{N−1} in S_{N+1}, not the share of one ordered pair among
+  the strands. The counts agree; the meanings differ.
+- **Candidate (1).** "Does not see the photon probe" holds for conjugation, the book's action of a probe.
