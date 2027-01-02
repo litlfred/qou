@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 `T = [3]_q`. On the mirror-invariant nucleon, with covariant currents, the one-strand axial
 coupling per unit of isospin charge is `g` with `T (T - 1) g = T² + 1`
 (`NucleonCovariantAxial.axial_over_charge`). A covariant two-strand axial current (spin on one
-strand, isospin on another) has the element `-1/T` per unit of charge, for every transport
+strand, isospin on another) has the element `-1/T` per unit of charge, for each of the four braid transports
 (exact symbolic check `computations/probes/nucleon_covariant_one_body/two_strand_check.py`). With strength `κ` the coupling is `gA`,
 `T gA = T g - κ`.
 
@@ -19,10 +19,13 @@ strand, isospin on another) has the element `-1/T` per unit of charge, for every
 Everything is over a commutative ring.
 -/
 
+set_option autoImplicit false
+
 namespace QOU.StandardModel.AxialTwoStrandCurrent
 
 variable {R : Type*} [CommRing R]
 
+/-- The coupling equals the one-strand value exactly when the two-strand strength is zero. -/
 theorem factor_one_iff (T g gA κ : R) (hT : ∀ c : R, T * c = 0 → c = 0)
     (h : T * gA = T * g - κ) : gA = g ↔ κ = 0 := by
   constructor
@@ -33,9 +36,11 @@ theorem factor_one_iff (T g gA κ : R) (hT : ∀ c : R, T * c = 0 → c = 0)
     rw [hk] at h
     linear_combination h
 
+/-- Every value of the coupling occurs for some two-strand strength. -/
 theorem every_value (T g t : R) : ∃ κ : R, T * t = T * g - κ :=
   ⟨T * g - T * t, by ring⟩
 
+/-- The closure-trace factor `T/(T + 1) = [3]/[2]²` needs `(T² - 1) κ = T² + 1`. -/
 theorem kappa_of_closure_factor (T g gA κ : R) (hg : T * (T - 1) * g = T ^ 2 + 1)
     (hc : (T + 1) * gA = T * g) (h : T * gA = T * g - κ) :
     (T ^ 2 - 1) * κ = T ^ 2 + 1 := by
