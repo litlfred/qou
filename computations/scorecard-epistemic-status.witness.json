@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T01:23:42.738141+00:00",
-  "commitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
+  "computedAt": "2027-01-02T09:49:17.592612+00:00",
+  "commitSha": "819bb26310f77b45a558beb4eafc2d53bbf2baf4",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0af0064f92ac",
-  "scriptCommitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
+  "scriptHash": "9f79e013ad23",
+  "scriptCommitSha": "23b31ecd7a373c77fa1350b37f210575dd2a0d4d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1214,13 +1214,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem radial_node_count_and_inner_p_shell_dichotomy",
-        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on conj:h2s-angle-s3-braid-holonomy and Row3CoreValenceOrthogonalityPremise",
+        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on the premise named in rem:core-valence-koszul-hybridization-and-bond-angles-comparison (Row3CoreValenceOrthogonalityPremise)",
         "conjectures": [
           {
-            "label": "conj:h2s-angle-s3-braid-holonomy",
-            "md": "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.md",
-            "lean_ref": "qou:QOU.Molecular.H2SAngleS3HolonomyConjecture",
-            "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy"
+            "label": "rem:core-valence-koszul-hybridization-and-bond-angles-comparison",
+            "md": "folio/meqou-empirics/observations/core-valence-koszul-hybridization-and-bond-angles-comparison.md",
+            "lean_ref": "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
+            "title": "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps"
           }
         ]
       },

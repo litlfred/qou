@@ -1,21 +1,22 @@
 # Thirteen open conjectures on particles, molecules and information: verdicts (2027-01-02)
 
 Scope: the open conjectures of the Standard Model annex (5), `molecular-construction` (4), `information-theory` (2)
-and `knots-particles-confinement` (2). This note and the Lean change no page. The page changes wait for the owner's tap.
+and `knots-particles-confinement` (2). The owner approved the nine page changes by card tap on 2027-01-02 at
+09:47:17Z ("Yes, all nine"), and the pages are changed as described.
 
 ## 1. Verdicts
 
-| Block | What was found | Proposed |
+| Block | What was found | Now |
 |---|---|---|
 | `shell-closure-nf-term-count` | Exact for all but finitely many crossing powers, for each fixed number of electrons (proved). Exact for Z ≤ 14 (computed) | Stays open; add the proved result |
 | `shell-filling-pairing-gap` | With equivalent orbitals it is one inequality: the valence repulsion is positive (proved) | Stays open; add the reduction |
 | `shell-filling-cost-separation` | With equivalent orbitals it says each inner repulsion is smaller than the distance to the valence level (proved) | Stays open; add the reduction |
-| `four-term-pair-nucleon` | The page says χ₍₂,₁₎ has no product form. It has one, for both words (proved). The flavours are input and the independence of the photon coefficients holds by construction | Definition of the two words; the new values go to `nucleon-word-characters` |
+| `four-term-pair-nucleon` | The page says χ₍₂,₁₎ has no product form. It has one, for both words (proved). The flavours are input and the independence of the photon coefficients holds by construction | Definition of the two words; the new values are `nucleon-word-two-dim-character` |
 | `sm-colour-stabilizer-action` | Axiom S0 now supplies a separate colour strand of degree three, and for that strand the statement is proved at q = 1 | Proposition for the S0 strand; the tensor-product readings become a remark |
 | `g-action-on-aether` | On the strand-pair slots constraint (G-2) is false, (G-3) contains a measured value, and the Lean class is satisfied trivially | Remark |
 | `dispersion-suppression-scale` | A requirement for agreement with an observed bound, with no mechanism defined | Remark |
 | `p-bandwidth-bound` | At fixed q the bandwidth is a constant, so the condition only says "polynomial time" | Remark |
-| `h2s-angle-s3-braid-holonomy` | The formula is a fit to two measured angles, its parity premise fails in the convention in use, and the page already has a route with no fit | Recycle Bin |
+| `h2s-angle-s3-braid-holonomy` | The formula is a fit to two measured angles, its parity premise fails in the convention in use, and the page already has a route with no fit | Recycle Bin; the accuracy row, which never used this formula, now names the premise it rests on |
 | `physics-sm-completeness-against-qou` | Restated on 2027-01-01; it rests on faithfulness questions for Hecke and Burau representations, which are open | Stays open |
 | `ckm-hodge-dual-coupling`, `ckm-three-plus-one-lines`, `common-scale-skew-cayley-ckm-texture` | Named premises that the owner chose to keep; other work is in progress on quark mixing | Not touched |
 
@@ -47,7 +48,7 @@ commutative ring (`two_dim_characters`):
 
 * 4χ₍₂,₁₎(𝔭) = h (h² + 2)(h⁶ + 4h⁴ + 3h² − 1),
 * 4χ₍₂,₁₎(𝔫) = h (h² + 4)(h⁶ + 4h⁴ + 3h² − 1),
-* (q + q⁻¹)² χ₍₂,₁₎(𝔭) = (q² + q⁻²) χ₍₂,₁₎(𝔫).
+* (q + q⁻¹)² · 4χ₍₂,₁₎(𝔭) = (q² + q⁻²) · 4χ₍₂,₁₎(𝔫).
 
 This is for the words printed on the page, with the crossings at σ₀, σ₀, σ₁. Unlike the one-dimensional characters,
 these values depend on that placement. At the value of q in use they are −0.0920 and −0.1820, the numbers in the

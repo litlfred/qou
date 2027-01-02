@@ -107,4 +107,18 @@ theorem aufbau_iff_levels {O ι R : Type*} [Fintype O] [DecidableEq O] [Preorder
   (inner_full_iff_costSeparation (levelCost shell ε U) (fun s : O × Fin 2 => shell s.1) nval).trans
     (costSeparation_iff_levels shell ε U h₀ hU)
 
+/-- **`prop:shell-filling-equivalent-orbitals`**: both rules together, for levels `ε` and repulsions
+`U ≥ 0`, with a valence shell that has an orbital. -/
+theorem equivalent_orbitals {O ι R : Type*} [Fintype O] [DecidableEq O] [Preorder ι] [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R] (shell : O → ι) (ε U : ι → R) {nval : ι} {o₀ : O}
+    (h₀ : shell o₀ = nval) (hU : ∀ i, 0 ≤ U i) :
+    ((∀ (Z : R) (x : O × Fin 2 → R), IsOptimal (levelCost shell ε U) Z x →
+      ∀ o, shell o = nval → 0 < x (o, 1) → ∀ o', shell o' = nval → x (o', 0) = 1) ↔
+      0 < U nval) ∧
+    ((∀ (Z : R) (x : O × Fin 2 → R), IsOptimal (levelCost shell ε U) Z x →
+      ∀ t : O × Fin 2, shell t.1 = nval → 0 < x t →
+        ∀ s : O × Fin 2, shell s.1 < nval → x s = 1) ↔
+      ∀ o, shell o < nval → ε (shell o) + U (shell o) < ε nval) :=
+  ⟨hund_iff_repulsion_pos shell ε U h₀, aufbau_iff_levels shell ε U h₀ hU⟩
+
 end QOU.Molecular.ShellFillingExchange
