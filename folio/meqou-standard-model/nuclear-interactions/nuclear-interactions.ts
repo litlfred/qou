@@ -295,22 +295,6 @@ export default chapter({
       ],
     }),
 
-    section({
-      title: "Derived Light-Atom Normal Forms",
-      label: "sec:derived-atoms",
-      blocks: [
-        "derived-atoms-intro",
-        "hydrogen-derived-nf",
-        "hydrogen-derived-nf-table1-data",
-        "hydrogen-derived-nf-table2-data",
-        "helium-hopf-diagram",
-        "helium4-derived-nf",
-        "li6-derived-nf",
-        "li6-derived-nf-table-data",
-        "o16-derived-nf",
-      ],
-    }),
-
     // ── §4. Transfer matrices and beta-decay transitions ─────────
     // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1):
     // these blocks use nuclear words, so they stay with the nuclei.
@@ -325,6 +309,8 @@ export default chapter({
         "three-strand-port-cap",
         "port-cap-network-saturation",
         "port-cap-network-saturation-proof",
+        "port-budget-neutral-nucleons",
+        "port-budget-neutral-nucleons-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",

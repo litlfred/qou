@@ -15,6 +15,7 @@
   "title": "Beyond the Standard Model: what four rows add",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
     "papers/meqou-foundations/blocks/prop-strand-degree-properties",
     "papers/meqou-standard-model/blocks/prop-sm-handedness",
