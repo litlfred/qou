@@ -11,7 +11,7 @@ It is not a derivation. The following is chosen:
 3. the form on the chain, with a phase $t = q^2$ at each of the nine branch points, where the homology of the surface has $t = -1$;
 4. the direction of the phase, and the scale of the form and of the push: $t = q^{-2}$ gives $q/([9]_q[10]_q)$, and the balanced form, which is the same form divided by $q$, gives $1/([9]_q[10]_q)$ without a factor;
 5. that the response is read at the end of the chain;
-6. that one reads its change when a ninth curve is added; this curve runs through the disc that closes the hole of the chain, and it is not a shortest curve;
+6. that one reads its change when a ninth curve is added; this curve runs through the disc that closes the hole of the chain, and it is not a shortest curve. Nine curves need a tenth branch point in that disc, and it must have the same phase $t$. For a free $t$ the closed surface does not give this, since it would force $t^{10} = 1$;
 7. that this number is the coupling.
 
 Which element is the :refterm[photon]{#meqou-standard-model:photon} on nine strands is open as well. The form was found when the target $q[9]_q[10]_q$ was known, and so the agreement is not a test.
