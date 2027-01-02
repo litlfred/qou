@@ -146,7 +146,7 @@ There is never a third hole.
 **What does single out the step, for every genus `g`** (question 3).
 
 - It is the last step that fits: from `2g` to `2g+1` loops.
-- A surface of genus `g` has room for `2g` independent loops. Up to `2g` loops, each loop of such a row can be new. **The loop `2g+1` never is.** The loops number 1, 3, 5, …, `2g+1`, with suitable directions, together bound a disc. With that loop comes the second disc. The two cancel, and the surface stays as it was.
+- A surface of genus `g` has room for `2g` independent loops. Up to `2g` loops, each loop of such a row can be new. **The loop `2g+1` never is.** The loops number 1, 3, 5, …, `2g+1`, with suitable directions, together bound one half of the surface (a sphere with `g+1` holes), so their sum is zero. With that loop comes the second disc. The two cancel, and the surface stays as it was.
 
 So at this one step the row grows and the surface does not. This is a property without the number 9 in it; the 9 comes from `g = 4`.
 
