@@ -64,13 +64,13 @@ Owner, relayed: *"cap cup observer on the exceoption divisor... wick time is hap
 **The orders are right.** On the divisor with weights `(3,2)` the order of `x³` is 9 and of `y⁵` is 10. It is one of the four divisors that resolve the curve; on them `x³ - y⁵` has the orders 3, 5, 9, 15.
 
 **But the nine heights have only the number in common with it.**
-- *General `t`.* The same divisor, the last but one, has the weights `(2t-3, t-1)`. The orders are `(2t-3)t` and `(t-1)(2t-1)`. The first is the number `4t-3` of passes only for `t = 3` (Lean `neighbour_orders`).
+- *General `t`.* The same divisor, for `t ≥ 3` the last but one, has the weights `(2t-3, t-1)`. The orders are `(2t-3)t` and `(t-1)(2t-1)`. The first is the number `4t-3` of passes only for `t = 3` (Lean `neighbour_orders`).
 - *Control.* For `T(n,s)` with `n < s < 2n` and `s < 16` the number of passes is an order on some divisor in 4 of 35 cases. For `T(4,5)`, also with nine passes, there is none.
 - *Different places.* The thread crosses only the last divisor, the one with order 15. It does not come near the one with order 9.
 
 **What the order 9 really is.** It is a true grading, but not one with nine levels.
 - *Along the radius, Wick time in the owner's reading:* if the radius grows by one factor `λ`, `x³ - y⁵` grows by `λ⁹` to leading order. So 9 is the *rate* of one step, and it gives `q⁹` and not the sum `[9]`.
-- *Around the divisor:* the fibre surface `x³ - y⁵ = ε` has nine sheets over a point of it. They lie on a circle and are carried into each other by the turn. They are equal, so they have no heights either.
+- *Around the divisor:* the fibre surface `x³ - y⁵ = ε` has nine sheets over a point of it, away from the crossings with other divisors. They lie on a circle and are carried into each other by the turn. They are equal, so they have no heights either.
 
 **One thing is better here than with passes and crossings.** The two orders are neighbours for *every* `t`: `(t-1)(2t-1) = (2t-3)t + 1`. And `(t-1)(2t-1)` is the number of crossings for every `t`. So "`n` and `n+1`" is general in the blow-up, and not special to degrees 2 and 3. The difference 1 is the usual one for neighbouring divisors. Still chosen are this divisor, the step from orders to brackets, and the product.
 
