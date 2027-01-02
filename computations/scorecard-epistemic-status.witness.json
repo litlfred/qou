@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T15:55:41.080634+00:00",
-  "commitSha": "f2af6c223e979f90fa6b6edfe50a85f60c7844c4",
+  "computedAt": "2027-01-02T16:55:36.199570+00:00",
+  "commitSha": "eb8e7de3aad0b9f6b8542d4de2f348de3d3fc5fe",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "1da38e1d6c2d",
-  "scriptCommitSha": "5c01e498dbcb868744c9c3c3d8e5fc88bef1b771",
+  "scriptCommitSha": "b83491bf507124a7e35272c3e2307ee8234c8a02",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,19 +29,18 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py",
-      "--write"
+      "computations/scorecard_epistemic_status.py"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / SM axioms / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {

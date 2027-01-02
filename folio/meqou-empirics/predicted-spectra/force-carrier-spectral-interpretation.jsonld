@@ -12,15 +12,17 @@
   ],
   "label": "rem:force-carrier-spectral-interpretation",
   "kind": "remark",
-  "title": "Force-carrier sector has no degrees of freedom",
+  "title": "What is fixed once the genus-four pair is chosen",
   "uses": [
-    "papers/meqou-standard-model/blocks/rem-force-knot-identification"
+    "papers/meqou-standard-model/blocks/rem-force-knot-identification",
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
+    "papers/meqou-geometry-and-mass/blocks/ex-chi-minus-six-derivation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
   "tags": [
     "interpretation",
     "force-carrier",
-    "topological-invariant",
     "no-fitting"
   ],
   "text": "force-carrier-spectral-interpretation.md",
