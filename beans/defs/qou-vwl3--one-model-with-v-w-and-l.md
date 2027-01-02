@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:05:49Z
+updated_at: 2027-01-02T11:13:05Z
 parent: qou-x2v3
 ---
 
@@ -333,3 +333,5 @@ Merged on the owner's word: #22811 (charge line), #22791 (action pages, 618fe4a9
 - Still waiting for the owner: wording on force-carrier-spectral-interpretation, hydrogen-knot-structure, one link label in notation-collisions.
 
 _2027-01-02T11:05:49Z_ — 2027-01-02: #22811 merged (owner card, 'Yes, land it'). New branch claude/photon-stabiliser-2027-01-02, no PR yet: the photon of a general QOU is the group of tensor automorphisms of the transcription that fix the vacuum; one parameter for one weight, one line, one vacuum, acting by det(h,x) (Lean PhotonStabiliser). So additivity and the neutral neutrino are derived. Q = m - i/3 (upper V letters minus a third of the W strands). Observation is conjugation: no process changed, no strand cut, commutator to first order. Not the photon of def:photon, which is made of processes; the two commute. No coupling follows. Not shown: independence of the automorphisms of V, W, L from the axioms. Stays open.
+
+_2027-01-02T11:13:05Z_ — 2027-01-02, same branch, note 2027-01-02-gears-the-line-and-the-photon-part-of-a-turn.md and Lean PhotonPartOfATurn. Bare strands of coprime degrees do not meet. Charged ones meet by u^(-2dek^2); under the one-scale premise this is q^(-2/(d+e)). Under that premise the photon part of a full turn is q^(2ab/(Q,Q)), 3ab/2 for the Standard Model. The line sees V W* (5k), not W W*. The line charge is not the combination of quantum trace 0. Open: the step from a turn to a coupling; the classical rule contradicts q^(-1)/([9][10]) at q = 1 and in its direction in q. Stays open.
