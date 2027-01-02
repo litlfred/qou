@@ -24,8 +24,9 @@ A morphism from `G` to a `q`-difference module `M` is an element `u ∈ M` with
 
 ## Base ring (§7c)
 
-`q`-difference modules over the field of rational functions in `q^m`; the field is the object of the
-statement.  No order on `k`, nothing archimedean: the valuation is the degree in `t`.
+`eq_zero_of_pure` and `eq_zero_of_gauge` hold over any commutative ring with a valuation that vanishes
+only at `0`.  The recurrences themselves are `q`-difference modules over the field of rational
+functions in `q^m`, so `k` is a field there.  No order on `k`, nothing archimedean: the valuation is the degree in `t`.
 -/
 
 namespace QOU.MassTheory.BindingStokesNoMorphism
@@ -34,7 +35,7 @@ open Finset
 
 section Pure
 
-variable {F Γ ι : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ] [Fintype ι]
+variable {F Γ ι : Type*} [CommRing F] [LinearOrderedCommGroupWithZero Γ] [Fintype ι]
   (v : Valuation F Γ)
 
 /-- The sup norm of a vector. -/
@@ -46,15 +47,15 @@ theorem le_supNorm (u : ι → F) (i : ι) : v (u i) ≤ supNorm v u :=
 theorem supNorm_le {u : ι → F} {c : Γ} (h : ∀ i, v (u i) ≤ c) : supNorm v u ≤ c :=
   Finset.sup_le fun i _ => h i
 
-theorem supNorm_eq_zero {u : ι → F} (h : supNorm v u = 0) : u = 0 := by
+theorem supNorm_eq_zero (hv : ∀ a, v a = 0 → a = 0) {u : ι → F} (h : supNorm v u = 0) :
+    u = 0 := by
   funext i
-  exact v.zero_iff.1 (le_antisymm (h ▸ le_supNorm v u i) zero_le)
+  exact hv _ (le_antisymm (h ▸ le_supNorm v u i) zero_le)
 
 theorem supNorm_smul (c : F) (u : ι → F) : supNorm v (fun i => c * u i) = v c * supNorm v u := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp only [zero_mul, map_zero]
-    exact le_antisymm (supNorm_le v fun i => by simp) zero_le
-  have hv : v c ≠ 0 := (Valuation.ne_zero_iff v).2 hc
+  rcases eq_or_ne (v c) 0 with hc | hv
+  · rw [hc, zero_mul]
+    exact le_antisymm (supNorm_le v fun i => by rw [map_mul, hc, zero_mul]) zero_le
   refine le_antisymm (supNorm_le v fun i => ?_) ?_
   · rw [map_mul]; exact mul_le_mul_right (le_supNorm v u i) _
   · rw [← le_inv_mul_iff₀ (zero_lt_iff.2 hv)]
@@ -138,8 +139,8 @@ theorem tensor_integral [DecidableEq ι] {V W : ι → ι → F} (hV : ∀ i j, 
 
 /-- **A module with one slope receives no morphism from `Φ² = g Φ - 1`**, when `g` has a pole at the
 place `v` and that recurrence has no rank-one submodule. -/
-theorem eq_zero_of_pure [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} (hg : 1 < v g)
-    (hric : ∀ r : F, σ r * r ≠ g * r - 1) {l : F} {V W : ι → ι → F}
+theorem eq_zero_of_pure [DecidableEq ι] (hv : ∀ a, v a = 0 → a = 0) (hσ : ∀ a, v (σ a) = v a)
+    {g : F} (hg : 1 < v g) (hric : ∀ P Q : F, σ P * P = g * P * σ Q - Q * σ Q → Q = 0) {l : F} {V W : ι → ι → F}
     (hV : ∀ i j, v (V i j) ≤ 1) (hW : ∀ i j, v (W i j) ≤ 1)
     (hWV : ∀ i k, ∑ j, W i j * V j k = if i = k then 1 else 0) {u : ι → F}
     (hu : ∀ i, shiftOp σ l V (shiftOp σ l V u) i = g * shiftOp σ l V u i - u i) : u = 0 := by
@@ -151,25 +152,21 @@ theorem eq_zero_of_pure [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} (
     exact h
   set w := minors u (shiftOp σ l V u) with hw
   by_contra hne
-  have hN : supNorm v u ≠ 0 := fun h => hne (supNorm_eq_zero v h)
+  have hN : supNorm v u ≠ 0 := fun h => hne (supNorm_eq_zero v hv h)
   by_cases hw0 : w = 0
-  · -- the minors vanish: `Φ u = r u`, a rank-one submodule
-    obtain ⟨i, hi⟩ : ∃ i, u i ≠ 0 := by
-      by_contra h; push Not at h; exact hne (funext h)
-    set r := shiftOp σ l V u i / u i with hr
-    have hru : ∀ j, shiftOp σ l V u j = r * u j := fun j => by
+  · -- the minors vanish: `u` spans a submodule of rank one
+    refine hne (funext fun i => hric (shiftOp σ l V u i) (u i) ?_)
+    have hru : ∀ j, u i * shiftOp σ l V u j = shiftOp σ l V u i * u j := fun j => by
       have h := congrFun hw0 (i, j)
       simp only [hw, minors, Pi.zero_apply] at h
-      rw [hr, div_mul_eq_mul_div, eq_div_iff hi]
       linear_combination h
-    have h2 : shiftOp σ l V (shiftOp σ l V u) i = σ r * shiftOp σ l V u i := by
-      have : shiftOp σ l V u = fun j => r * u j := funext hru
-      conv_lhs => rw [this]
+    have hlin : ∀ (a : F) (y : ι → F), shiftOp σ l V (fun j => a * y j) i
+        = σ a * shiftOp σ l V y i := fun a y => by
       simp only [shiftOp, map_mul, mul_sum]
       exact sum_congr rfl fun _ _ => by ring
-    have h3 := hu i
-    rw [h2, hru i] at h3
-    exact hric r (mul_right_cancel₀ hi (by linear_combination h3))
+    have h2 := congrArg (fun y => shiftOp σ l V y i) (funext hru)
+    simp only [hlin] at h2
+    linear_combination σ (u i) * hu i - h2
   · -- the minors are fixed by the exterior square, so `v l = 1`, and then `g` has no room
     have hfix : minors (shiftOp σ l V u) (shiftOp σ l V (shiftOp σ l V u)) = w := by
       funext a
@@ -179,7 +176,7 @@ theorem eq_zero_of_pure [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} (
       conv_lhs => rw [← hfix, minors_shiftOp, supNorm_smul,
         supNorm_apply v (V := fun a b : ι × ι => V a.1 b.1 * V a.2 b.2)
           (W := fun a b : ι × ι => W a.1 b.1 * W a.2 b.2) hVV hWW hWV2, hσN]
-    have hNw : supNorm v w ≠ 0 := fun h => hw0 (supNorm_eq_zero v h)
+    have hNw : supNorm v w ≠ 0 := fun h => hw0 (supNorm_eq_zero v hv h)
     have hl1 : v l = 1 := by
       have h1 : v l * v l = 1 := by
         rw [map_mul] at hw2
@@ -204,10 +201,11 @@ theorem eq_zero_of_pure [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} (
     exact absurd hg (not_lt.2 h2)
 
 /-- The same after a diagonal change of basis `D`: `A σ(D) = D · l V`. -/
-theorem eq_zero_of_gauge [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} (hg : 1 < v g)
-    (hric : ∀ r : F, σ r * r ≠ g * r - 1) {V W A : ι → ι → F} {D : ι → F} {l χ : F}
+theorem eq_zero_of_gauge [DecidableEq ι] (hv : ∀ a, v a = 0 → a = 0) (hσ : ∀ a, v (σ a) = v a)
+    {g : F} (hg : 1 < v g) (hric : ∀ P Q : F, σ P * P = g * P * σ Q - Q * σ Q → Q = 0)
+    {V W A : ι → ι → F} {D D' : ι → F} {l χ : F}
     (hV : ∀ i j, v (V i j) ≤ 1) (hW : ∀ i j, v (W i j) ≤ 1)
-    (hWV : ∀ i k, ∑ j, W i j * V j k = if i = k then 1 else 0) (hD : ∀ i, D i ≠ 0)
+    (hWV : ∀ i k, ∑ j, W i j * V j k = if i = k then 1 else 0) (hD : ∀ i, D i * D' i = 1)
     (hG : ∀ i j, χ * A i j * σ (D j) = D i * (l * V i j)) {u : ι → F}
     (hu : ∀ i, shiftOp σ χ A (shiftOp σ χ A u) i = g * shiftOp σ χ A u i - u i) : u = 0 := by
   have key : ∀ y : ι → F, shiftOp σ χ A (fun i => D i * y i) = fun i => D i * shiftOp σ l V y i := by
@@ -215,12 +213,15 @@ theorem eq_zero_of_gauge [DecidableEq ι] (hσ : ∀ a, v (σ a) = v a) {g : F} 
     funext i
     simp only [shiftOp, mul_sum, map_mul]
     exact sum_congr rfl fun j _ => by linear_combination σ (y j) * hG i j
-  have huD : u = fun i => D i * (u i / D i) := funext fun i => (mul_div_cancel₀ _ (hD i)).symm
-  have h0 : (fun i => u i / D i) = 0 := by
-    refine eq_zero_of_pure v σ hσ hg hric (l := l) hV hW hWV fun i => ?_
+  have huD : u = fun i => D i * (D' i * u i) :=
+    funext fun i => by rw [← mul_assoc, hD, one_mul]
+  have h0 : (fun i => D' i * u i) = 0 := by
+    refine eq_zero_of_pure v σ hv hσ hg hric (l := l) hV hW hWV fun i => ?_
     have h := hu i
     rw [huD, key, key] at h
-    exact mul_left_cancel₀ (hD i) (by linear_combination h)
+    have hc : ∀ a b : F, D i * a = D i * b → a = b := fun a b e => by
+      linear_combination D' i * e - (a - b) * hD i
+    exact hc _ _ (by linear_combination h)
   rw [huD]
   funext i
   have := congrFun h0 i
@@ -294,15 +295,22 @@ theorem riccati (s : k[X] ≃+* k[X]) (hs : ∀ P, (s P).natDegree = P.natDegree
   simp only [map_mul, map_sub, ← e1, ← e2]
   linear_combination (algebraMap k[X] (RatFunc k) r.denom * algebraMap k[X] (RatFunc k) (s r.denom)) * h
 
-end Riccati
+/-- The same without a quotient: `σ(P) P = g P σ(Q) - Q σ(Q)` forces `Q = 0`. -/
+theorem riccati_homogeneous (s : k[X] ≃+* k[X]) (hs : ∀ P, (s P).natDegree = P.natDegree)
+    {g : k[X]} (hg : 0 < g.natDegree) (P Q : RatFunc k)
+    (h : ratAut s P * P = algebraMap k[X] (RatFunc k) g * P * ratAut s Q - Q * ratAut s Q) :
+    Q = 0 := by
+  by_contra hQ
+  have hsQ : ratAut s Q ≠ 0 := (map_ne_zero_iff _ (ratAut s).injective).2 hQ
+  refine riccati s hs hg (P / Q) ?_
+  have e : ratAut s (P / Q) * (P / Q) = (ratAut s P * P) / (ratAut s Q * Q) := by
+    rw [map_div₀, div_mul_div_comm]
+  rw [e, h, sub_div, mul_comm Q, div_self (mul_ne_zero hsQ hQ), mul_comm (ratAut s Q) Q,
+    mul_div_mul_right _ _ hsQ, mul_div_assoc]
 
 /-! ## The binding recurrence -/
 
-section Binding
-
-open Polynomial WithZero
-
-variable {k : Type*} [Field k]
+open WithZero
 
 variable [DecidableEq (RatFunc k)]
 
@@ -375,7 +383,6 @@ theorem binding_tensor_square {p : kˣ} (hp : (p : k) ^ 2 - ((p : k) ^ 2)⁻¹ �
       = (2 - RatFunc.C ((p : k) ^ 2) * RatFunc.X ^ 2)
           * shiftOp (shift p) χ (fun a b => bindingMat p a.1 b.1 * bindingMat p a.2 b.2) u a
         - u a) : u = 0 := by
-  classical
   have hc := infty_qIntShiftTwo hp
   set c := (qIntShiftTwo p)⁻¹ with hcdef
   have hvc : RatFunc.inftyValuation k c = exp (-2) := by rw [hcdef, map_inv₀, hc, ← exp_neg]
@@ -414,8 +421,9 @@ theorem binding_tensor_square {p : kˣ} (hp : (p : k) ^ 2 - ((p : k) ^ 2)⁻¹ �
       = (![1, RatFunc.X] : Fin 2 → RatFunc k) i * (RatFunc.X⁻¹ * V i j) := by
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp [bindingMat, hVdef, shift_X, hδ, ← hcdef] <;> field_simp
-  have hD : ∀ i, (![1, RatFunc.X] : Fin 2 → RatFunc k) i ≠ 0 := by
+      simp [bindingMat, hVdef, shift_X, hδ, ← hcdef, hX, mul_comm, mul_left_comm] <;> ring
+  have hD : ∀ i, (![1, RatFunc.X] : Fin 2 → RatFunc k) i
+      * (![1, RatFunc.X⁻¹] : Fin 2 → RatFunc k) i = 1 := by
     intro i; fin_cases i <;> simp [hX]
   have hgdeg : (2 - C ((p : k) ^ 2) * X ^ 2 : k[X]).natDegree = 2 := by
     have : (2 : k[X]) = C 2 := rfl
@@ -426,20 +434,24 @@ theorem binding_tensor_square {p : kˣ} (hp : (p : k) ^ 2 - ((p : k) ^ 2)⁻¹ �
       = algebraMap k[X] (RatFunc k) (2 - C ((p : k) ^ 2) * X ^ 2) := by
     rw [map_sub, map_mul, map_pow (algebraMap k[X] (RatFunc k)), RatFunc.algebraMap_X,
       RatFunc.algebraMap_C, map_ofNat]
-  refine eq_zero_of_gauge (RatFunc.inftyValuation k) (shift p) (infty_shift p) ?_ ?_
+  refine eq_zero_of_gauge (RatFunc.inftyValuation k) (shift p)
+    (fun _ h => (Valuation.zero_iff _).1 h) (infty_shift p) ?_ ?_
     (D := fun a => (![1, RatFunc.X] : Fin 2 → RatFunc k) a.1
       * (![1, RatFunc.X] : Fin 2 → RatFunc k) a.2)
-    (l := χ * (RatFunc.X⁻¹ * RatFunc.X⁻¹)) h1 h2 h3 (fun a => mul_ne_zero (hD _) (hD _))
+    (D' := fun a => (![1, RatFunc.X⁻¹] : Fin 2 → RatFunc k) a.1
+      * (![1, RatFunc.X⁻¹] : Fin 2 → RatFunc k) a.2)
+    (l := χ * (RatFunc.X⁻¹ * RatFunc.X⁻¹)) h1 h2 h3 (fun a => by
+      rw [mul_mul_mul_comm, hD, hD, one_mul])
     (fun a b => ?_) hu
   · rw [hgmap, infty_polynomial (ne_zero_of_natDegree_gt (n := 0)
       (by rw [hgdeg]; exact Nat.zero_lt_two)), hgdeg, ← exp_zero, exp_lt_exp]
     decide
   · rw [hgmap]
-    exact riccati (scaleAut p) (natDegree_scaleAut p) (by rw [hgdeg]; exact Nat.zero_lt_two)
+    exact riccati_homogeneous (scaleAut p) (natDegree_scaleAut p) (by rw [hgdeg]; exact Nat.zero_lt_two)
   · rw [map_mul]
     linear_combination (χ * bindingMat p a.1 b.1 * shift p ((![1, RatFunc.X] : Fin 2 → RatFunc k) b.1)) * hG1 a.2 b.2
       + (χ * ((![1, RatFunc.X] : Fin 2 → RatFunc k) a.2 * (RatFunc.X⁻¹ * V a.2 b.2))) * hG1 a.1 b.1
 
-end Binding
+end Riccati
 
 end QOU.MassTheory.BindingStokesNoMorphism
