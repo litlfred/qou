@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/oq-su2-particle-calculus",
+    "path": "folio/meqou-foundations/quantum-observable-universes/oq-su2-particle-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a36b139e4b7",
+          "ts": "908551b25a3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21fbb5045a74cc57222363aa24c27207bcbfeeba",
+        "evidence": "act_mul, counit_field and act_two are the passage from fields to comodules. k_xp, k_xm and comm use the weight relations and comm_rel of the fields, which the prose proves by the same twisted product rule and values on generators. comodule_calculus multiplies by q - q^-1 and cancels, as in the prose. Same hypotheses on both sides; the prose adds that q^2 - 1 is a unit in the comodule universe."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-oq-su2-particle-calculus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-particle-calculus",
+  "kind": "proposition",
+  "title": "Every comodule of $\\mathcal{O}_q(\\mathrm{SU}(2))$ satisfies the third relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group",
+    "papers/meqou-foundations/blocks/lem-oq-su2-twisted-derivation-relations",
+    "papers/meqou-foundations/blocks/prop-oq-su2-hopf-bijective-antipode",
+    "papers/meqou-foundations/blocks/thm-comodule-universe",
+    "papers/meqou-foundations/blocks/thm-woronowicz-3d-kostant-quillen-bismut-spinor",
+    "papers/meqou-foundations/blocks/prop-q-kostant-square-casimir",
+    "papers/meqou-foundations/blocks/prop-q-kostant-relation-quantum-group",
+    "papers/meqou-foundations/blocks/prop-quantum-observable-universe-exists"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-oq-su2-particle-calculus"
+  ],
+  "tags": [
+    "time",
+    "dirac",
+    "quantum-group",
+    "comodule",
+    "q-deformation"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.OqSU2ParticleCalculus.oq_su2_particle_calculus",
+  "text": "oq-su2-particle-calculus.md",
+  "provenance": "authored"
+}
