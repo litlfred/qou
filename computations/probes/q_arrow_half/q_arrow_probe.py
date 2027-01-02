@@ -33,4 +33,7 @@ out["H1"] = "SUPPORTED" if all(out["indicators"][k] for k in ("a_Dplus_gt_Dminus
 gives_half = any(r["identical_to_P"] for r in rows.values())
 out["H2"] = "gives the 1/2" if gives_half else ("only the (q-1)/(q+1) factor: P = T (q+1)/2" if sp.simplify(P / T - (q + 1) / 2) == 0 else "inconclusive")
 print(json.dumps({k: v for k, v in out.items() if k != "candidates"}, indent=1, default=_mpf_strict_json_default))
-json.dump(q0_stamped(out, 'proton'), open(Path(__file__).parent / "q-arrow.witness.json", "w"), indent=1, default=_mpf_strict_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy+mpmath", q0_anchor="proton")
+json.dump(_payload, open(Path(__file__).parent / "q-arrow.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

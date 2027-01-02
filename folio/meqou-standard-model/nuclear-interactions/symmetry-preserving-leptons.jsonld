@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "Symmetry-preserving versus symmetry-broken lepton generators",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots"
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots",
   "tags": [

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-algebra-basis",
+  "kind": "proposition",
+  "title": "A basis of the Ariki–Koike algebra over every ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-power-sums-of-murphy-operators"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-algebra-basis"
+  ],
+  "cites": [
+    "references/ariki-koike1994"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "hecke-algebra",
+    "complex-reflection-group"
+  ],
+  "leanRef": "qou:ArikiKoike.words_independent",
+  "text": "ariki-koike-algebra-basis.md",
+  "provenance": "authored"
+}

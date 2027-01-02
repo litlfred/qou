@@ -1,0 +1,3 @@
+This section uses the chapters [*Knots, Particles, and Confinement*](#meqou-standard-model:chap:knots-particles-confinement) and [*Nuclear Interactions and Binding*](#meqou-standard-model:chap:nuclear-interactions) of the monograph \cite{leitner2026}.
+
+The confinement results of the monograph are stated at a fixed value of $q$. This chapter asks what happens to a bound particle when $q$ changes. It proves two things. The set of values at which the particle is bound is open, and the blocks that hold it together do not change along a connected piece of that set, as long as the optimum is strictly complementary. What happens at the edge of the set is a conjecture, and open. No result of the monograph depends on this chapter.

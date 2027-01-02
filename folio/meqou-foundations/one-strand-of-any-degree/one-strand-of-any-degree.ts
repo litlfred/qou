@@ -98,6 +98,8 @@ export default chapter({
         "link-diagram-intro",
         "crossing-is-a-phase-times-five-tiles",
         "crossing-is-a-phase-times-five-tiles-proof",
+        "one-quantum-gives-five-tiles",
+        "one-quantum-gives-five-tiles-proof",
         "link-diagram-integral",
         "region-equations-of-a-link-diagram",
         "region-equations-of-a-link-diagram-proof",
