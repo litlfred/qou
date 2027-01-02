@@ -26,3 +26,60 @@ letters), so light and matter count with the same weight and only λμ is free. 
   coupling size", and whether it is a choice of vertex.
 - **B6.** One comparison with a measured number is allowed, only after these rules are committed, and only
   if a number comes out.
+
+## 2. Results
+
+**B1, the quantum count is one q-number of the total degree.** The book's Koszul pair (`def:koszul-pair`)
+is built from the letters of **one** strand Y. K^{p,j} is a quotient of M = τ(Y)^{⊗n}: p strands in the
+symmetric part, j in the exterior part, and d and ∂ move one strand from one part to the other, with
+coefficient 1. `prop:koszul-dirac` (Lean `MathlibExt.KoszulPair.koszul_dirac`, any commutative ring) gives
+(d + ∂)² = ⟨N⟩ = a^{N−1} + a^{N−2}b + … + b^{N−1} on the part with N = p + j strands, where a and −b are the
+two eigenvalues of the crossing. For a Hecke strand, a = rq and b = rq⁻¹, so ⟨N⟩ = r^{N−1}[N]_q. There are no
+separate weights for light and for matter: the count depends only on the total N. At q = r = 1 it is N, the
+swarm manager's λμ·(light + matter) with λμ = 1.
+
+**B2, the rescaling does not arise in the book, and no page gives a star on the pair.** In the book's pair,
+the "light" (symmetric) and "matter" (exterior) letters are the same letters of Y, so x ↦ tx cannot be
+applied to one kind alone. The equal weight is forced by the construction, not by a star structure. What
+is left free is the overall scale: r in ⟨N⟩ = r^{N−1}[N]_q, the scale of the crossing. I found no page that
+puts an inner product or a star on K^{p,j} making ∂ the adjoint of d (searched: the Koszul pages and the
+pages that mention both "Koszul" and "adjoint" or "star"). So B2's "which norm of x follows" has no answer
+on the pages, and the relative weight does not need one.
+
+**B3, neutral light: the theorem does not transfer.** `prop:koszul-dirac` needs a strand whose crossing has
+two eigenvalues (`prop:two-eigenvalue-strand`).
+- V*⊗V = 1 ⊕ (adjoint) has a crossing with more than two eigenvalues, so the theorem does not apply to it.
+  The equal weight for a neutral light object built this way is not given by the book.
+- The line L has Λ²L = 0, so only j ≤ 1 occurs, and the pair degenerates.
+- A "mixed" reading (one letter of each kind, K^{p,1}) is still made of the letters of one strand; it does
+  not make the light letter neutral.
+So the equal weight survives only where light and matter are the symmetric and exterior parts of the same
+charged strand. That is not the photon.
+
+**B4, a norm of a light letter is not K.** The Koszul operator is algebraic: it acts on tensor powers at one
+place, with no position, no connection and no curvature. Its square is the scalar ⟨N⟩ on each part. So
+anything it fixes is a normalisation of letters at one place, with no length. K is the coefficient of ∫F∧⋆F
+at long wavelength, and it needs a connection and a derivative. It stops exactly there: the pair has no
+curvature term to carry K. This agrees with today's re-gluing result (`d4-weight-from-the-two-three-move`)
+and option M (`k-from-matter`).
+
+**B5, the "exact electromagnetic coupling size" of the 2026-12-30 note is a choice, and internally
+inconsistent.**
+- Its K_γ(p) = (1 − pV_γ)(1 − pV_γ⁻¹) contains the Koszul variable p, which is free.
+- Its charge-Q form, K_γ(Q; p) = (1 − p)² + Q²h²p, is stated *when* V_γ(Q) + V_γ(Q)⁻¹ = 2 − Q²h². That is an
+  assumption: it chooses how a charge Q enters the vertex.
+- At Q = 1 that assumption disagrees with the same note's item 1. There, the Hecke doublet has
+  V_γ + V_γ⁻¹ = −1 − h², so the gap is (3 + h²)p = [3]_q p. The charge-Q form at Q = 1 gives h²p. The two differ
+  by 3p, so the "size" depends on which of the two is used.
+- So the note does not derive a coupling size. It fixes one by a choice of vertex, and its two choices
+  disagree.
+
+## 3. Answer
+
+Option K gives the relative weight of light and matter for free only when both are the symmetric and
+exterior parts of one strand. There the book's pair forces equal weight, with one q-number ⟨N⟩ of the total
+degree. It does not give it for a neutral light object, because the two-eigenvalue theorem does not apply.
+It fixes no norm of a light letter through a star (no page gives one), and any normalisation it gives
+would be at one place, with no length, so it is not K. The "exact coupling size" of the 2026-12-30 note is
+a choice of vertex, and its two formulas disagree at Q = 1. No number comes out, so no comparison is made
+(B6).
