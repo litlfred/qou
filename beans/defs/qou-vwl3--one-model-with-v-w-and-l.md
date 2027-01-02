@@ -1368,3 +1368,8 @@ GENERAL: candidate without power sums: sphere P(V), sheets = letters of W, (d-1)
 
 CHECKER: common tick (#23040 at bb2ce47664): Lean PASS, main result right, light never sees one even ladder; note needs two points: only the SUM V + W gives q^12[5] (two strands closed side by side give a product), and the right-handed electron is not the only neighbour of the ladder, the right up quark stands on the other side. Flip (#23039 at a6f6ee28ac): Lean PASS, main result right, two wordings. Heights (#22783 at fcddb19cdc): Lean PASS, answer "no" right, one count to add. "Every pair meets once": PASS at fcddb19cdc, to be carried over.
 CORRECTION of mine: for six letters the sheet surface has genus 10 with FIVE sheets (degrees 5 and 1), not four; the formula (d-1)(N-1)/2 needs d and N without a common factor.
+
+## 2027-01-02, about 21:05 UTC, swarm manager #2
+
+Corrected heads, back with the checker: #23040 at a6e45d017a; heights note (#22783) at 6336b5e569.
+BLOW-UP, from session_01EucfRnEmnZw1188mv9C5Em (Lean, NOT read): on the divisor before the last the orders for T(t, 2t-1) are t(2t-3) and (t-1)(2t-1), neighbours for every t, and the larger is the number of crossings of the braid. So n, n+1 is general. OBJECTION: an order is the rate of one radial step, it gives q^9 and not [9]; the divisor and the product are still chosen. That the nine heights equal the order 9 is chance (t = 3 only).
