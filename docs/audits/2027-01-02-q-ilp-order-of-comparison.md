@@ -42,7 +42,7 @@ scripts in `computations/probes/q_ilp_order/`; **by hand** = a short argument he
 | `prop:q-ilp-crystal-limit` | No. It weighs a state by q^(−cost), so large q picks the least cost, but the cost is put in by hand |
 | `rem:knot-operator-selection-postulate` | It minimises the size of the trace, and is stated as a postulate |
 | `prop:priced-least-action` | Only after a price is put in. It says so itself: "The price is an input." Its item 4 orders crossings first near q = 1 if the values differ only at second order; exchanges break that, since 1 and 1/4 differ at q = 1 |
-| `super-time-open-remark`, item 2 | It says that least action gives this order "once each crossing has a price". With exchanges that fails at the price q, so the sentence needs the limit "for states without exchange" |
+| `super-time-open-remark`, item 2 | It says that least action gives this order "once each crossing has a price". With exchanges that fails at the price q, so the sentence now carries the limit to states without exchange |
 | The confinement programs (`prop:confinement-lp`) | They minimise the trace itself and do not count crossings. So the paper already uses two different rules |
 | `prop:markov-trace-gibbs-free-energy`, `prop:bond-log-ratio-is-a-free-energy` (KMS, free energy) | No order, and the opposite sign from least action; see section 3 |
 | `gluon-candidate-trace-order` | It compares five words under these rules, finds that they disagree, and leaves open which rule is physical |
@@ -70,8 +70,8 @@ nucleons that is put in gives one swap. Crossings that only link leave the trace
 These two items for general q are about one join. The value of two swaps between two nucleons at q ≠ 1 is not a
 product of two such factors, though at q = 1.11 it is close to one for some words.
 
-The owner's remark that an exchange "does not meet least action principles" is therefore true with crossings first and with a price
-above 2. It is false near q = 1 for the trace alone or with the price q.
+The owner's remark that an exchange "does not meet least action principles" is therefore true with crossings first and at q = 1, with a
+price above 2 (about 2.5 for inverse joins at q = 1.11). It is false near q = 1 for the trace alone or with the price q.
 
 ## 3. Trace as a weight: the free-energy reading
 
@@ -95,7 +95,7 @@ A price of about 1.06 for each crossing reverses the first two at q = 1.11.
 - The two pages do not say the same. `markov-trace-gibbs-free-energy` calls the reading a formal analogy and concludes that the trace
   "cannot occupy the partition-function slot": it satisfies KMS at β = 0, no dynamics is given, and one summand is negative.
   `bond-log-ratio-is-a-free-energy` calls the logarithm "a free-energy difference in the standard sense", of a signed observable,
-  and then says that this does not lead to a binding energy. Neither derives an order.
+  and leaves open whether it is the binding energy. Neither derives an order.
 - Weighing a permutation by 2^(loops) is standard: it is Tóth's representation of the spin-½ Heisenberg *ferromagnet*
   (Lett. Math. Phys. 28, 1993). There the number of transpositions is random, with a weight for each, and the trace is a weight.
   The source was found through Goldschmidt, Ueltschi and Windridge, arXiv:1104.0983; Tóth's paper was not read.
@@ -105,7 +105,7 @@ A price of about 1.06 for each crossing reverses the first two at q = 1.11.
 | | Crossings first | Trace alone as a cost | Trace as a weight |
 |---|---|---|---|
 | Two nucleons, near q = 1 | apart | two swaps, trace 1/4 | no exchange at q = 1; for q > 1 without a price, linked |
-| Proton–neutron against neutron–neutron | no difference | both join; isospin 0 falls further | no exchange in either |
+| Proton–neutron against neutron–neutron | no difference | both join; isospin 0 falls further | no exchange in either, at q = 1 |
 | Larger nuclei | apart, whatever Z and N are | everything joins into one body | no exchange at q = 1 |
 
 **Isospin** (exact, q = 1). With each nucleon a colour singlet of isospin ½, the values are 4 apart, and 2/9 (isospin 0) or 14/27

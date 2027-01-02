@@ -15,7 +15,8 @@ one factor `t` for each crossing, on states that exchange strands.
 * `apart_weighs_most`: read as a weight, the same number is largest when nothing is exchanged, at every price `t ≥ 1`.
 * `join_price`: for every `q`, joining a fresh strand breaks even at the price `q + q⁻¹`, for both signs of the crossing,
   once the framing factor is removed.
-* `price_q_below`, `inverse_join_at_price_q`, `positive_join_at_price_q`: the price `q` is below that.
+* `price_q_below`, `inverse_join_at_price_q`, `positive_join_at_price_q`: the price `q` is below `q + q⁻¹`. With the
+  framing kept it is too low for an inverse join at every `q > 0`, and for a positive one when `q⁴ < q² + 1`.
 -/
 
 namespace QOU.Nuclear.ExchangeOrderPrice
