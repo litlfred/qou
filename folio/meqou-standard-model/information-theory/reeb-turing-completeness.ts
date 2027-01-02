@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:quantum-computational-universality",
+  interprets: "meqou-geometry-and-mass:prop:reeb-turing-completeness-classical",
   label: "rem:reeb-turing-completeness",
   title:
     "Universal computation in 3D contact geometry: Cardona–Miranda–Peralta-Salas–Presas",

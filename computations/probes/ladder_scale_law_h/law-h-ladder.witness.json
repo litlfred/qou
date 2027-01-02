@@ -37,8 +37,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-22T22:09:33.790001+00:00",
+ "computedAt": "2027-01-02T00:33:01.294531+00:00",
  "scriptFile": "law_h_ladder_probe.py",
- "scriptHash": "f41d12f71df5",
- "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+ "scriptHash": "ed051334fcc8",
+ "commitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c"
 }

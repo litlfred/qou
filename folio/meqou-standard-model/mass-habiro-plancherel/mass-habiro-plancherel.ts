@@ -408,7 +408,6 @@ export default chapter({
         "birkhoff-qdifference-riemann-problem-prior-art",
         "square-series-multisummability-prior-art",
         "electron-period-base-cohomology",
-        "calibration-cohomology-alignment-proof",
         "wenzl-A-operator-remark",
       ],
     }),
