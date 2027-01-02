@@ -12,10 +12,13 @@
   ],
   "label": "def:lp-stable",
   "kind": "definition",
-  "title": "LP-stable element of $H_3(q)$",
+  "title": "LP-stable element of $H_n(q)$",
+  "cites": [
+    "references/elrifai-morton1994"
+  ],
   "tags": [
     "lp-stability",
-    "gram-matrix",
+    "permutation-braid",
     "confinement",
     "hecke-algebra"
   ],

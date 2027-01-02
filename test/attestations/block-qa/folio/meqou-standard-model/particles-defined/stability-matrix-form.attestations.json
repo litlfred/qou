@@ -1,0 +1,79 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/stability-matrix-form",
+    "path": "folio/meqou-standard-model/particles-defined/stability-matrix-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f098e224843",
+          "ts": "afbdd1c0d65a",
+          "lean": "882c181ea4a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page, proof page and Lean term by term. Item 1 = stableElt_iff_reduced (reduced: length equals the number of inversions); item 2 = stableElt_iff_coord (coordinates in stdBasisAny, table tr (T_v T_w)). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      },
+      {
+        "field_hash": {
+          "md": "9d99eca254db",
+          "ts": "afbdd1c0d65a",
+          "lean": "882c181ea4a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b2641a6c2cbdcb6f188f7248191b306a76234b73",
+        "evidence": "Lean compiles on 4.35 with the standard axioms; the page and the Lean state the same items. Only a chart comment changed since the last term-by-term reading.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "9f098e224843",
+          "ts": "afbdd1c0d65a",
+          "lean": "882c181ea4a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page, proof page and Lean term by term. Item 1 = stableElt_iff_reduced (reduced: length equals the number of inversions); item 2 = stableElt_iff_coord (coordinates in stdBasisAny, table tr (T_v T_w)). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      },
+      {
+        "field_hash": {
+          "md": "9d99eca254db",
+          "ts": "afbdd1c0d65a",
+          "lean": "882c181ea4a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b2641a6c2cbdcb6f188f7248191b306a76234b73",
+        "evidence": "Lean compiles on 4.35 with the standard axioms; the page and the Lean state the same items. Only a chart comment changed since the last term-by-term reading.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ]
+  }
+}

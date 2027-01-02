@@ -4,15 +4,16 @@ export default definition({
   label: "def:lp-stable",
   defines: ["lp-stable"],
   authorNotes: [
-    { kind: "note", body: "Archimedean specialisation (moved from the definition prose 2026-11-19): What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs \u2014 real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here." },
+    { kind: "status", date: "2026-12-28", body: "Owner tap 2026-12-28 22:26:50Z \"By the word, same test\" (bean qou-kvok, epic qou-x2v3, PR 21410): the test is stated without a basis, on every number of strands and over any ordered commutative ring. The old form G x >= 0 with the Gram matrix is prop:stability-matrix-form." },
   ],
   lean: { ref: "qou:QOU.ParticleInteractions.LPStable", validation: "not_checked" },
-  title: "LP-stable element of $H_3(q)$",
+  title: "LP-stable element of $H_n(q)$",
   tags: [
     "lp-stability",
-    "gram-matrix",
+    "permutation-braid",
     "confinement",
     "hecke-algebra",
   ],
   uses: [],
+  cites: ["elrifai-morton1994"],
 });

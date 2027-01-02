@@ -4,7 +4,7 @@ export default definition({
   label: "def:lp-confined",
   defines: ["lp-confined"],
   authorNotes: [
-    { kind: "note", body: "Archimedean specialisation (moved from the definition prose 2026-11-19): What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here." },
+    { kind: "note", date: "2026-12-28", body: "The Lean statement follows def:lp-stable: it holds over any ordered commutative ring and names no basis." },
   ],
   lean: { ref: "qou:QOU.ParticleInteractions.LPConfined", validation: "not_checked" },
   title: "LP-confined element of $H_3(q)$",

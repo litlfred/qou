@@ -24,6 +24,8 @@ export default chapter({
         "electrical-networks-kron-intro",
         "electrical-network",
         "electrical-network-passive-properties",
+        "network-response-elimination",
+        "network-response-elimination-proof",
         "vacuum-network-principles",
         "vacuum-network-principles-proof",
         "reduced-mass-series-conductance-remark",

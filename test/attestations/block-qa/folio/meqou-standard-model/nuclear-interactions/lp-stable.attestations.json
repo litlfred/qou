@@ -32,6 +32,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76e52e66399d",
+          "ts": "fdf8487877b2",
+          "lean": "d7adb49a1468"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. LPStable z x = StableElt z x: 0 <= tr (T_v x) for every permutation v, T_v = stdElt n v, any commutative ring with an order relation. The page asks an ordered ring; Lean needs less. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-statement-integrity": [
@@ -47,6 +63,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76e52e66399d",
+          "ts": "fdf8487877b2",
+          "lean": "d7adb49a1468"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. LPStable z x = StableElt z x: 0 <= tr (T_v x) for every permutation v, T_v = stdElt n v, any commutative ring with an order relation. The page asks an ordered ring; Lean needs less. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-no-self-assuming-projection": [

@@ -16,7 +16,7 @@ export default proposition({
     "hadron",
     "quark",
   ],
-  uses: ["rem:confinement-nucleon-unit", "def:lp-stable", "def:lp-confined"],
+  uses: ["rem:confinement-nucleon-unit", "def:lp-stable", "def:lp-confined", "prop:stability-matrix-form"],
   computation: {
     engine: "python",
     script: "computations/confinement-operator-selection.py",

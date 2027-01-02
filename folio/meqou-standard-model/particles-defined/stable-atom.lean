@@ -1,29 +1,26 @@
-import QOU.Core.Basic
-import QOU.Confinement.AtomWord
-
+import QOU.Confinement.WordStability
 
 /-!
-# QOU.BraidKnot.StableAtom — stability via ILP feasibility
+# QOU.BraidKnot.StableAtom — a stable atom word
 
-K is stable at q iff ∃ x ∈ ℤ_{≥0}^N with G(q) x ≥ 0.
+An atom word is stable at `q` when `0 ≤ tr (T_v T_K)` for every permutation braid `T_v`. A letter
+carries weights for `σᵢ` and `σᵢ⁻¹`, so trace-averaged connectors are included.
 
-LaTeX: `\label{def:stable-atom}`
+LaTeX label: `def:stable-atom`
 -/
 
 namespace QOU.BraidKnot
 
-universe u
+open QOU.SchurWeyl QOU.SchurWeyl.HeckeCoset QOU.SchurWeyl.OcneanuTraceAnyRing
 
-/-- **Stable atom predicate** at substrate parameter `q : R`.
+variable {K : Type*} [CommRing K] {n : ℕ}
 
-    Records ILP feasibility of the Frobenius positivity constraints
-    in the confinement filtration `J^ℓ(q)`. -/
-structure StableAtom (R : Type u) [CommRing R] where
-  /-- The atom-word. -/
-  knot : AtomWord
-  /-- Substrate parameter. -/
-  q : R
-  /-- Boolean: ILP feasible at q. -/
-  feasible : Bool
+/-- **Stable atom.** The element of the word `w` is stable at `q` (with `q * qi = 1`) for the
+Markov parameter `z`. -/
+def StableAtom [LE K] (q qi z : K) (w : List (Letter K n)) : Prop := StableWord q qi z w
+
+/-- The definition, written out. -/
+theorem stableAtom_iff [LE K] (q qi z : K) (w : List (Letter K n)) :
+    StableAtom q qi z w ↔ ∀ v, 0 ≤ tr q qi z n (stdElt n v * wordElt q qi w) := Iff.rfl
 
 end QOU.BraidKnot

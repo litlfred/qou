@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   proofs: ["prf:frobenius-positivity-separation"],
-  uses: ["def:stable-atom"],
+  uses: ["def:stable-atom", "prop:stability-matrix-form"],
   cites: [],
   tags: ["stability", "gram-matrix", "frobenius-positivity", "idempotent"],
   authorNotes: [

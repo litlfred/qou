@@ -1477,6 +1477,7 @@ import MathlibExt.Electrical.NetworkVector
 import MathlibExt.Electrical.NoncrossingVectors
 import MathlibExt.Electrical.OrbitDensity
 import MathlibExt.Electrical.PositiveForm
+import MathlibExt.Electrical.ResistanceReading
 import MathlibExt.Electrical.SeriesParallel
 import MathlibExt.Electrical.SerreAlgebra
 import MathlibExt.Electrical.SerreRoots
@@ -3660,6 +3661,7 @@ import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.WordStability
 import QOU.Confinement.ChiralityStrandParity
 import QOU.Confinement.HiggsDoubletStrand
 import QOU.Confinement.IsospinUnderInsertion
