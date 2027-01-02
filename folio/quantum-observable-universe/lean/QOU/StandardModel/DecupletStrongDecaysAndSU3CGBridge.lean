@@ -74,15 +74,6 @@ private lemma sq_lt_sq_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrict
   have hid : b ^ 2 - a ^ 2 = (b - a) * (b + a) := by ring
   linarith only [h1, hid]
 
-/-- Helper: strict order from squares on positive elements of an ordered commutative ring. -/
-private lemma lt_of_sq_lt_sq_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  by_contra h
-  have hba : b ≤ a := le_of_not_gt h
-  rcases lt_or_eq_of_le hba with hlt | heq
-  · exact not_lt_of_gt (sq_lt_sq_of_pos hb hlt) hsq
-  · rw [heq] at hsq; exact lt_irrefl _ hsq
-
 /-- Helper: strict cube comparison on positive elements of an ordered commutative ring. -/
 private lemma cube_lt_cube_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 < a) (hab : a < b) : a ^ 3 < b ^ 3 := by
@@ -292,7 +283,7 @@ theorem sigma_star_coupling_free_branching_ratio_and_suppression
     linarith only [h, hid]
   have hpsq : pS ^ 2 < pL ^ 2 :=
     lt_of_mul_lt_mul_pos_left h4M2 (by linarith only [hpSsq, hpLsq, hk_lt])
-  have hp_lt : pS < pL := lt_of_sq_lt_sq_of_pos hpS hpL hpsq
+  have hp_lt : pS < pL := lt_of_pow_lt_pow_left₀ 2 hpL.le hpsq
   have hp3_lt : pS ^ 3 < pL ^ 3 := cube_lt_cube_of_pos hpS hp_lt
   have hst_lt : 3 * GammaS_st < 2 * GammaL_st := by
     have hmul : pref * pS ^ 3 < pref * pL ^ 3 := mul_lt_mul_of_pos_left hp3_lt hpref

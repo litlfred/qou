@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cho-murakami2015",
+  "type": "article",
+  "title": "Reidemeister transformations of the potential function and the solution",
+  "author": [
+    {
+      "family": "Cho",
+      "given": "Jinseok"
+    },
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1509.02378",
+  "note": "arXiv:1509.02378. How the potential of a diagram and its saddle point change under Reidemeister moves. Title, authors and abstract read on arXiv; journal data not checked."
+}

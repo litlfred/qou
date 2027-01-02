@@ -3,6 +3,9 @@ import QOU.GrobnerShirshov.QSerreStandard
 import Mathlib.Algebra.RingQuot
 import Mathlib.LinearAlgebra.Isomorphisms
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Thm. 3.7 of [leitner2006]: the basis of the integration quotient `U = T / J`
 
@@ -165,7 +168,7 @@ theorem br_lift (X Y : MA G k) : M.Br X Y := by
 
 omit hs in
 /-- The composite `MA G k → A → A / J`. -/
-def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
+noncomputable def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
   (RingQuot.mkAlgHom k (IntRel M.br)).comp M.q
 
 theorem Q_surjective : Function.Surjective M.Q :=
@@ -313,7 +316,7 @@ inductive QRel (d : QuadData G k ord) : MA G k → MA G k → Prop
 /-- Two algebra maps out of the free algebra agree when they agree on letters. -/
 theorem MA_algHom_ext {B : Type*} [Semiring B] [Algebra k B] {f g : MA G k →ₐ[k] B}
     (h : ∀ a, f (ofW [a]) = g (ofW [a])) : f = g :=
-  MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun a => h a)
+  MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun a => h a) (Subsingleton.elim _ _)
 
 /-- The span of the rules in context lies in the ideal predicate `InId`. -/
 theorem inId_of_mem_ctxSpan (sys : RewritingSystem G k) {X : MA G k}

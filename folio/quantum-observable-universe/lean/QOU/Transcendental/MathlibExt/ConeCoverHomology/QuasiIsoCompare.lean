@@ -32,6 +32,8 @@ theorem quasiIso_compare (hπ : Function.Surjective π) (hA : Group.IsAcyclic A)
     QuasiIso (compare k a h) := by
   have := quasiIso_toTop (k := k) _ (nerveCover.quasiIso_ofKer hπ)
   have := quasiIso_incl (k := k) a h hA
-  rw [compare]; infer_instance
+  have h := quasiIso_comp (hφ := ‹QuasiIso ((chains k).map (toTop.map (nerveCover.ofKer π)))›)
+    (hφ' := ‹QuasiIso ((chains k).map (incl a h))›)
+  exact quasiIso_comp (hφ := inferInstance) (hφ' := h)
 
 end TopCat.coneCover

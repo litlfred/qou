@@ -36,6 +36,14 @@ lemmas **constrain** it without deriving it:
      values differ (`50/77 ≠ 175/288`), so no single `b` lets the bridge hit
      `-2`. The surviving `f` is non-linear in `Δtr_M`.
 
+**Which recursion this is about.** Items 1–6 concern a recursion with constant coefficients for
+the Taylor coefficients `f_n` themselves. The conjecture is now a recursion for the numbers
+`N_n = (q;q)_n · f_n`; a finite sum of `q`-exponentials gives constant coefficients for the `N_n`
+and in general none for the `f_n` (`QOU.QBeta.QDifferenceLadder`). The constraints for the
+corrected recursion are `QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints`:
+the product of two rates is `(1 - q)(1 - q²)`, their sum is `-(1 - q³) c₃`, and
+`(1 - q³)(1 - q⁴) c₄ = (1 - q)(1 - q²) - (1 - q³)² c₃²`.
+
 LaTeX label: `prop:qbeta-ck-recursion-kernel-constraints`
 
 ## References

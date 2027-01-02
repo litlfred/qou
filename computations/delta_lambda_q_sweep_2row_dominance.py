@@ -26,6 +26,12 @@ Markov traces.
 Output: `delta-lambda-q-sweep-2row.witness.json`.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -70,7 +76,7 @@ set_compute_dps()
 
 from q_parameter import Q_MP  # noqa: E402
 
-Q0_FLOAT = float(Q_MP)
+Q0_FLOAT = float(Q_MP)  # float64-ok: Hoefsmit numpy float64 q-sweep probe
 
 
 def split_2row_vs_gt(rows: list[dict]) -> tuple[float, float, list[dict]]:
@@ -79,7 +85,7 @@ def split_2row_vs_gt(rows: list[dict]) -> tuple[float, float, list[dict]]:
     m2 = 0.0
     mgt = 0.0
     for r in rows:
-        c = abs(float(r["chi_q_at_q0"]) * float(r["y_at_q0"]))
+        c = abs(float(r["chi_q_at_q0"]) * float(r["y_at_q0"]))  # float64-ok: frozen witness JSON float field
         n_rows = len(r["partition"])
         if n_rows <= 2:
             m2 += c
@@ -112,7 +118,7 @@ def main() -> int:
     from wedderburn_jones_markov import global_wedderburn_sum_q_hecke_seminormal
 
     # Test points: small q-1 values approaching 1 + the substrate q_0
-    q_values = [1 + 1e-3, 1.01, 1.05, 1.10, Q0_FLOAT]
+    q_values = [1 + 1e-3, 1.01, 1.05, 1.10, Q0_FLOAT]  # float64-ok: Hoefsmit numpy float64 q-sweep grid
 
     # Deuteron only (n=6, fast).
     Z, N = 1, 1
@@ -132,7 +138,7 @@ def main() -> int:
             print(f"  q={q}: ERROR {type(exc).__name__}: {exc}")
             continue
         elapsed = time.time() - t0
-        abs_tr_M = abs(float(tr_M_total))
+        abs_tr_M = abs(float(tr_M_total))  # float64-ok: frozen witness JSON float field
         m2, mgt, _ = split_2row_vs_gt(terms)
         mass_total = m2 + mgt
         frac_gt = mgt / mass_total if mass_total > 0 else 0
@@ -148,8 +154,8 @@ def main() -> int:
             "elapsed_sec": elapsed,
             "per_partition": [
                 {"partition": r["partition"],
-                 "y": float(r["y_at_q0"]),
-                 "chi": float(r["chi_q_at_q0"]),
+                 "y": float(r["y_at_q0"]),  # float64-ok: frozen witness JSON float field
+                 "chi": float(r["chi_q_at_q0"]),  # float64-ok: frozen witness JSON float field
                  "n_rows": len(r["partition"])}
                 for r in terms
             ],
@@ -173,13 +179,13 @@ def main() -> int:
 
         # Compute scaling exponent: log(mass_gt) / log(q-1)
         if smallest_entry["mass_gt_2row"] > 1e-30 and smallest_entry["q_minus_1"] > 0:
-            from math import log
+            from mpmath import log  # exact high-dps log for print-only scaling exponent
             ratio_mass = log(largest_entry["mass_gt_2row"] /
                              smallest_entry["mass_gt_2row"])
             ratio_qm1 = log(largest_entry["q_minus_1"] /
                             smallest_entry["q_minus_1"])
             if abs(ratio_qm1) > 1e-9:
-                scaling_exp = ratio_mass / ratio_qm1
+                scaling_exp = _df(ratio_mass / ratio_qm1)
                 print(f"\n    Empirical scaling: > 2-row mass ∝ (q-1)^{scaling_exp:.3f}")
                 print(f"      (positive exponent ⇒ vanishes at q=1; ")
                 print(f"       negative ⇒ stays finite or grows)")
@@ -216,7 +222,12 @@ def main() -> int:
         "prop:rho-k-h3a-refinement",
         "prop:categorical-mass-markov",
     ])
-    out = _save_silent_witness(w)
+    # bean qou-6irj: the sweep's only pin is its last point, Q_MP (proton);
+    # the payload-first resolver cannot read a float, so declare it here.
+    from q_parameter import Q_50_DIGIT_STR  # noqa: PLC0415
+    out = _save_silent_witness(w, extra={
+        "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR,
+        "q0AnchorReason": "q sweep 1.001 to q0; the only pin evaluated is the proton q0 (Q_MP)"})
     print(f"\n  Witness: {out}")
     return 0
 

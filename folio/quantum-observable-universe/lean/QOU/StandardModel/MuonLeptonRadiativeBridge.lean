@@ -8,6 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -84,7 +85,7 @@ Gap #5 (the `+211.206 ppb` / `+9.49σ` muon-to-electron mass ratio tension in
 -- Ref: [melnikov2000] K. Melnikov, T. van Ritbergen, Phys. Lett. B 482 (2000) 99
 -- Ref: [lima2006] N. Li, B.-Q. Ma, Phys. Lett. B 637 (2006) 250
 -- Ref: [xing2006] Z.-z. Xing, H. Zhang, Phys. Lett. B 635 (2006) 107
--- Ref: [sumino2009] Y. Sumino, Phys. Lett. B 671 (2009) 477
+-- Ref: [sumino2009family] Y. Sumino, Phys. Lett. B 671 (2009) 477
 -/
 
 namespace QOU.StandardModel.MuonLeptonRadiativeBridge
@@ -309,18 +310,6 @@ def alphaTreeLogDeriv {R : Type*} [CommRing R] (q qi : R) : R :=
     q * qInt9LogDeriv q qi * qInt10 q qi +
     q * qInt9 q qi * qInt10LogDeriv q qi
 
-/-- For `1 < q` and `q * qi = 1`, we have `0 < qi < 1 < q`. -/
-theorem qi_pos_and_lt_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq0.le
-  have hdiff : 0 < q * (1 - qi) := by
-    have : q * (1 - qi) = q - 1 := by linear_combination -hinv
-    rw [this]; exact sub_pos.mpr hq
-  have h1m : 0 < 1 - qi := pos_of_mul_pos_right hdiff hq0.le
-  exact ⟨hqi_pos, sub_pos.mp h1m⟩
-
 /-- Strictly positive symmetric power pair `q^k + qi^k > 0` for `0 < q, 0 < qi`. -/
 theorem qSymPair_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (hq : 0 < q) (hqi : 0 < qi) (k : ℕ) :
@@ -333,7 +322,7 @@ theorem qi_pow_lt_q_pow {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrdere
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     ∀ k : ℕ, 0 < k → qi ^ k < q ^ k := by
   intro k hk
-  rcases qi_pos_and_lt_one q qi hq hinv with ⟨hqi_pos, hqi_lt⟩
+  rcases UnitGtOneDichotomy.pos_and_lt_one hinv hq with ⟨hqi_pos, hqi_lt⟩
   have hlt : qi < q := lt_trans hqi_lt hq
   induction k with
   | zero => exact absurd hk (lt_irrefl 0)
@@ -364,7 +353,7 @@ theorem alpha_tree_slope_gt_self {R : Type*} [CommRing R] [LinearOrder R] [IsStr
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     0 < alphaTree q qi ∧ alphaTree q qi < alphaTreeLogDeriv q qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one q qi hq hinv).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hinv hq).1
   have h9 : 0 < qInt9 q qi := by
     unfold qInt9
     have p2 := qSymPair_pos q qi hq0 hqi0 2
@@ -809,7 +798,7 @@ theorem koide_pivotal_strictly_below_two_thirds {R : Type*} [CommRing R] [Linear
     [IsStrictOrderedRing R] (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     let h : R := q - qi
     0 < h ∧ h ^ 2 + 4 < 2 * (h ^ 2 + 2) ∧ (q ^ 2 + 1) ^ 2 < 2 * (q ^ 4 + 1) := by
-  have hqi_lt : qi < 1 := (qi_pos_and_lt_one q qi hq hinv).2
+  have hqi_lt : qi < 1 := (UnitGtOneDichotomy.pos_and_lt_one hinv hq).2
   have hh : 0 < q - qi := sub_pos.mpr (lt_trans hqi_lt hq)
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   rcases koide_pivotal_h_sq_identity q qi hinv with ⟨_, _, hd1, hd2⟩

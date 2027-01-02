@@ -104,7 +104,8 @@ theorem lapX_mem (k : ℕ) : lapX q k ∈ degreeLT K (k + 1) := by
   | succ k =>
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
-private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+/-- A submodule that contains `1, X, …, X^{n−1}` contains every polynomial of degree below `n`. -/
+theorem degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
     (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
   intro P hP
   have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by

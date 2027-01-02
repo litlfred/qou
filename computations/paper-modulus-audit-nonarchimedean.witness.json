@@ -1,8 +1,8 @@
 {
   "engine": "python+regex",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:54:00.730328+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T10:21:11.666306+00:00",
+  "commitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "assertions": [
     {
       "name": "found_non_arch_misuse_sites",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "paper-modulus-audit-nonarchimedean",
   "scriptFile": "paper_modulus_audit_nonarchimedean.py",
-  "scriptHash": "f9225840b1b5",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "61923a25a24f",
+  "scriptCommitSha": "b250f96bdca78293b3aa21919ec488652676308d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +71,7 @@
       "limitation": "regex-based; some misuse may classify as AMBIGUOUS if context lacks clear hints"
     },
     "recommendation": "Found 0 sites with |...| in contexts that read as categorical / pre-τ rather than archimedean. Per user 2026-06-01: refactor these to use signed tr_M (or χ, etc.) in the categorical statement, with archimedean specialization adding |...| ONLY where convergence requires it. The fact that sites like conj:im-q-physical-role use |tr_M| at the conjecture level — a conjecture about Im(q) — is itself self-contradictory and a candidate for the first refactor pass."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "static text audit of non-archimedean manuscript sections; never reads q0"
 }

@@ -29,5 +29,12 @@
   "page": "007",
   "DOI": "10.1088/1126-6708/1998/07/007",
   "URL": "https://doi.org/10.1088/1126-6708/1998/07/007",
-  "note": "arXiv:hep-ph/9806462"
+  "note": "arXiv:hep-ph/9806462",
+  "library": {
+    "docId": "arxiv-hep-ph-9806462v1",
+    "dir": "library/arxiv-hep-ph-9806462v1",
+    "stage": "candidates"
+  },
+  "issue": "07",
+  "publisher": "IOP Publishing"
 }

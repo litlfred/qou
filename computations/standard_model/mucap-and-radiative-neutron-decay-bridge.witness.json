@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T16:40:52.211369+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T13:40:51.023138+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -92,7 +92,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Pathway A1 collapses pre-swarm R2 RDK-II BGO branching-ratio error by 486.315x"
+      "source": "Pathway A1 collapses pre-swarm R2 RDK-II BGO branching-ratio error by 486.309x"
     },
     {
       "name": "rdk_BGO_14p1_782keV_matches_QED_theory_3p08e_3_within_1pct",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "mucap-and-radiative-neutron-decay-bridge",
   "scriptFile": "mucap_and_radiative_neutron_decay_bridge_probe.py",
   "scriptHash": "778b982f3b53",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -148,11 +148,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -166,7 +163,7 @@
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
     "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
     "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
-    "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+    "dm_np_Pathway_A1_MeV": "1.293367883795872363179643112620248136714914189330672229925259983272380864286837750337",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
     "g_P_PCAC_rA_R_Bor_q3": "8.1084768444109",
     "fitted_parameters": 0,
@@ -210,16 +207,16 @@
       }
     },
     "mucap_hydrogen_capture": {
-      "E_nu_MeV": "99.1481588031",
-      "Q2_GeV2": "0.00978797447261",
+      "E_nu_MeV": "99.1481588027",
+      "Q2_GeV2": "0.00978797447251",
       "Q2_over_mmu2": "0.8767685635",
       "Delta_RC_QOU_Weinberg_plus_outer": "0.028236878",
-      "hyperfine_ratio_weak_invariance_diff": "[+/- 9.76e-112]",
+      "hyperfine_ratio_weak_invariance_diff": "[+/- 9.36e-112]",
       "arms": {
         "qou_full_zero_fit_CB_gP_q3_Stage3A": {
           "note": "100% zero-fit QOU: Cloudy Bag g_A=1.26562, #18958 g_P=8.1085, #18924 mu_p/mu_n, #18949 r_E^p/M_A, #18907 Weinberg ln3 + 0.35% outer RC",
           "Lam_S_tree_s_inv": "693.2869728",
-          "Lam_S_RC_s_inv_85dps": "712.8632323683628740600383410295851030144697119614298296128640885008586762637437776675",
+          "Lam_S_RC_s_inv_85dps": "712.8632323625882393326572470482425706055667903031219704892256462130724226997352317037",
           "Lam_S_RC_short_s_inv": "712.863232",
           "Lam_T_RC_short_s_inv": "11.998266",
           "hyperfine_ratio_LamS_over_LamT": "59.413856",
@@ -230,7 +227,7 @@
         "qou_full_zero_fit_CB_gP_m3_Stage3A": {
           "note": "100% zero-fit QOU: GT r_E^p=0.8376 fm + #18958 g_P(m3)=8.1237 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "693.2873557",
-          "Lam_S_RC_s_inv_85dps": "712.8636261066267552522427421873672704359095800011159151548007296722261929321101701059",
+          "Lam_S_RC_s_inv_85dps": "712.8636261008507631846775768106270381996572278425498199061933038996397463936519084385",
           "Lam_S_RC_short_s_inv": "712.863626",
           "Lam_T_RC_short_s_inv": "12.016500",
           "hyperfine_ratio_LamS_over_LamT": "59.323731",
@@ -241,7 +238,7 @@
         "qou_full_zero_fit_CB_gP_dGT_Stage3A": {
           "note": "100% zero-fit QOU: #18958 g_P(+dGT)=8.3812 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "689.2005635",
-          "Lam_S_RC_s_inv_85dps": "708.6614356573964823287505373963741982986502236949534010946052777268642565481657786635",
+          "Lam_S_RC_s_inv_85dps": "708.6614356516763923882386319087276465251684094217714045039804295136622375923226316587",
           "Lam_S_RC_short_s_inv": "708.661436",
           "Lam_T_RC_short_s_inv": "12.390143",
           "hyperfine_ratio_LamS_over_LamT": "57.195583",
@@ -252,7 +249,7 @@
         "qou_gP_q3_PDG_gA_Stage3A": {
           "note": "QOU #18958 g_P=8.1085 + PDG 2024 g_A=1.2754 + QOU Stage 3A electroweak",
           "Lam_S_tree_s_inv": "701.6709144",
-          "Lam_S_RC_s_inv_85dps": "721.4839102985863358105034269057587359212008546092419171480041637938450394930593593361",
+          "Lam_S_RC_s_inv_85dps": "721.4839102927421416139361393772561433080840248410401990114060881308108171231335433953",
           "Lam_S_RC_short_s_inv": "721.483910",
           "Lam_T_RC_short_s_inv": "12.145300",
           "hyperfine_ratio_LamS_over_LamT": "59.404369",
@@ -262,8 +259,8 @@
         },
         "cms2007_PDG_benchmark": {
           "note": "CMS (2007, PRL 99, 032003) reference benchmark (g_A=1.2695, g_P=8.2, Delta_RC=2.80%)",
-          "Lam_S_tree_s_inv": "694.3859410",
-          "Lam_S_RC_s_inv_85dps": "713.8287473001164655234461655325558377147075358853223733677050077934072522991412297597",
+          "Lam_S_tree_s_inv": "694.3859409",
+          "Lam_S_RC_s_inv_85dps": "713.8287472943443432458800696878796068060887619369379278000232765038113348726941820989",
           "Lam_S_RC_short_s_inv": "713.828747",
           "Lam_T_RC_short_s_inv": "12.104655",
           "hyperfine_ratio_LamS_over_LamT": "58.971426",
@@ -274,7 +271,7 @@
         "qou_gP_zero_pseudoscalar_ablation": {
           "note": "Ablation g_P = 0 demonstrating ~140 s^-1 pseudoscalar suppression",
           "Lam_S_tree_s_inv": "820.3195451",
-          "Lam_S_RC_s_inv_85dps": "843.4828078426088421965156225094445116892589395298167363822464676204706896798097026753",
+          "Lam_S_RC_s_inv_85dps": "843.4828078351108126693418393618884069378319909351817654136253532728153780468257757112",
           "Lam_S_RC_short_s_inv": "843.482808",
           "Lam_T_RC_short_s_inv": "6.0210772",
           "hyperfine_ratio_LamS_over_LamT": "140.08836",
@@ -285,14 +282,14 @@
       }
     },
     "radiative_neutron_decay_rdk2": {
-      "BR_BGO_14p1_782keV_Pathway_A1_Coulomb_85dps": "0.003139516025952157975929669277638918860964453167226149925538715919479307462596353813730",
+      "BR_BGO_14p1_782keV_Pathway_A1_Coulomb_85dps": "0.003139516028690604026215093572735310232756797224544832442097975863846012136528606125755",
       "BR_BGO_14p1_782keV_Pathway_A1_Sirlin_outer_RC_1e3": "3.0929669",
       "BR_BGO_14p1_782keV_Pathway_A1_Coulomb_1e3": "3.139516",
       "BR_BGO_14p1_782keV_Pathway_A1_bare_1e3": "3.1482820",
       "BR_BGO_14p1_782keV_R2_Coulomb_1e3": "3.0409712",
       "BR_BGO_14p1_782keV_pull_sigma_vs_RDK2": "-1.60646",
-      "BR_BGO_Pathway_A1_vs_R2_collapse_factor": "486.31521",
-      "BR_APD_0p4_14p1keV_Pathway_A1_Coulomb_85dps": "0.005274732795048735963176330129445285571051628915199529145346962601939089288104665887587",
+      "BR_BGO_Pathway_A1_vs_R2_collapse_factor": "486.30862",
+      "BR_APD_0p4_14p1keV_Pathway_A1_Coulomb_85dps": "0.005274732798113353496748382526362001180126401211415462204238575919059173852875973343637",
       "BR_APD_0p4_14p1keV_Pathway_A1_Sirlin_outer_RC_1e3": "5.1965251",
       "BR_APD_0p4_14p1keV_Pathway_A1_Coulomb_1e3": "5.2747328",
       "BR_APD_0p4_14p1keV_Pathway_A1_bare_1e3": "5.2962528",
@@ -304,9 +301,9 @@
     },
     "flint_arb_ball_certification": {
       "arb_working_dps": 115,
-      "max_rdk_acb_integral_ball_rad": "[8.858734463573084541601661971216204890101949906985623123766277365002940565731755255252525611609204880287339101130827e-103 +/- 5.10e-219]",
+      "max_rdk_acb_integral_ball_rad": "[8.858734430307773291537984471918910231919849530059086136964077357775986723181686280677899546882354226167363304661367e-103 +/- 2.22e-218]",
       "rdk_window_additivity_diff": "[+/- 2.19e-102]",
-      "mucap_hyperfine_ratio_invariance_diff": "[+/- 9.76e-112]"
+      "mucap_hyperfine_ratio_invariance_diff": "[+/- 9.36e-112]"
     }
   },
   "q0Anchor": "proton",

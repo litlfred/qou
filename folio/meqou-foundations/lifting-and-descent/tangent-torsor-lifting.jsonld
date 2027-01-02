@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-tangent-torsor-lifting",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tangent-torsor-lifting",
+  "kind": "proposition",
+  "title": "Torsors lift through the brane tower",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-recursive-brane-tower",
+    "papers/meqou-foundations/blocks/prop-jet-prolongation"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-tangent-torsor-lifting"
+  ],
+  "tags": [
+    "lifting",
+    "brane-tower",
+    "torsor",
+    "jet-bundle"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.tower_torsor_lifting",
+  "text": "tangent-torsor-lifting.md",
+  "provenance": "authored"
+}

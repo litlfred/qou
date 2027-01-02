@@ -43,6 +43,19 @@ audit_only, parameter-free, no fit, no production consumer.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
+
 import sys
 from pathlib import Path
 
@@ -146,19 +159,19 @@ def main() -> int:
         script_path=__file__, engine="python+mpmath", output_dir=COMP,
     )
     wb.add_assertion("Fbor_implied_trM_beta_Bor_near_unity",
-                     computed=mp.nstr(trM_bor_Fbor, 8), expected="0.998562", tolerance=1e-4)
+                     computed=mp.nstr(trM_bor_Fbor, 8), expected="0.998562", tolerance=1e-4)  # float64-ok: WitnessBuilder assertion tolerance
     wb.add_assertion("chicache_trM_p_over_n_asymmetric",
-                     computed=mp.nstr(trm_asym, 8), expected="1.15392", tolerance=1e-3)
+                     computed=mp.nstr(trm_asym, 8), expected="1.15392", tolerance=1e-3)  # float64-ok: WitnessBuilder assertion tolerance
     wb.add_assertion("conventions_distinct_factor_R_p_gt_1",
-                     computed=mp.nstr(R_p, 8), expected="1.0668", tolerance=1e-3)
+                     computed=mp.nstr(R_p, 8), expected="1.0668", tolerance=1e-3)  # float64-ok: WitnessBuilder assertion tolerance
     out = wb.save(extra={"auditOnly": True})
 
     print("=== I-6 trace-convention pin ===")
-    print(f"  (A) F_Bor         : |tr_M(β_Bor)| = {float(trM_bor_Fbor):.6f}  "
-          f"(F_Bor={float(FB):.5f}, [3]_q!/q³={float(framing):.5f})")
-    print(f"  (B) chi-cache     : tr_M(p) = {float(trM_p):.4f}  tr_M(n) = {float(trM_n):.4f}  "
-          f"(p/n = {float(trm_asym):.5f})")
-    print(f"  relating factor R_p = tr_M(p)/|tr_M(β_Bor)| = {float(R_p):.5f}")
+    print(f"  (A) F_Bor         : |tr_M(β_Bor)| = {_df(trM_bor_Fbor):.6f}  "
+          f"(F_Bor={_df(FB):.5f}, [3]_q!/q³={_df(framing):.5f})")
+    print(f"  (B) chi-cache     : tr_M(p) = {_df(trM_p):.4f}  tr_M(n) = {_df(trM_n):.4f}  "
+          f"(p/n = {_df(trm_asym):.5f})")
+    print(f"  relating factor R_p = tr_M(p)/|tr_M(β_Bor)| = {_df(R_p):.5f}")
     print("  PIN: canonical ρ(K) = (B) dim-λ-normalised chi-cache; (A) = abs-mass facade.")
     print("witness ->", out)
     return 0

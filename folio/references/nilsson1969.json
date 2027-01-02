@@ -1,0 +1,56 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nilsson1969",
+  "type": "article-journal",
+  "title": "On the nuclear structure and stability of heavy and superheavy elements",
+  "author": [
+    {
+      "family": "Nilsson",
+      "given": "Sven Gösta"
+    },
+    {
+      "family": "Tsang",
+      "given": "Chin Fu"
+    },
+    {
+      "family": "Sobiczewski",
+      "given": "Adam"
+    },
+    {
+      "family": "Szymanski",
+      "given": "Zdzislaw"
+    },
+    {
+      "family": "Wycech",
+      "given": "Slawomir"
+    },
+    {
+      "family": "Gustafson",
+      "given": "Christer"
+    },
+    {
+      "family": "Lamm",
+      "given": "Inger-Lena"
+    },
+    {
+      "family": "Möller",
+      "given": "Peter"
+    },
+    {
+      "family": "Nilsson",
+      "given": "Björn"
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "volume": "131",
+  "page": "1-66",
+  "URL": "https://lup.lub.lu.se/record/2966407",
+  "note": "verified 2026-12-27 on the Lund University publication record 2966407 (title, nine authors, Nuclear Physics A, number 131, pages 1-66, 1969). The record lists 131 as the issue/number; it is the volume. No DOI was checked."
+}

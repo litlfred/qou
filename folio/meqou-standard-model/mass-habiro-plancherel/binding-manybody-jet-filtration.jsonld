@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-binding-manybody-eq-jet-filtration",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:binding-manybody-eq-jet-filtration",
+  "kind": "remark",
+  "title": "The many-body binding series as a jet-order filtration (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-binding-series-one-body-order",
+    "papers/meqou-geometry-and-mass/blocks/prop-sw-period-residue-sum",
+    "papers/meqou-geometry-and-mass/blocks/prop-mi-sw-abelianisation",
+    "papers/meqou-standard-model/blocks/rem-magic-A-binding-formula"
+  ],
+  "tags": [
+    "reading",
+    "binding",
+    "many-body",
+    "jet-order-filtration",
+    "seiberg-witten",
+    "q-difference",
+    "step-9b"
+  ],
+  "leanRef": "qou:QOU.Mass.BindingManyBodyJetFiltration",
+  "text": "binding-manybody-jet-filtration.md",
+  "leanSource": "binding-manybody-jet-filtration.lean",
+  "provenance": "authored"
+}

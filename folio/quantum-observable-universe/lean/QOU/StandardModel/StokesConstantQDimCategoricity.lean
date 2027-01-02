@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
@@ -41,6 +42,8 @@ Ref: manuscript, mass-theory/stokes-orbit-magnitude-qdim; GGM arXiv:2012.00062.
 -/
 
 namespace QOU.Resurgence
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
 
 open Finset
 
@@ -107,12 +110,9 @@ section Positivity
 
 open Polynomial
 
-/-- The quantum-integer polynomial `[n]_q = ∑_{i<n} qⁱ` over `ℤ`. -/
-noncomputable def qIntPoly (n : ℕ) : Polynomial ℤ := ∑ i ∈ range n, X ^ i
-
 /-- Its `k`-th coefficient is `1` if `k < n`, else `0`. -/
 theorem qIntPoly_coeff (n k : ℕ) :
-    (qIntPoly n).coeff k = if k < n then 1 else 0 := by
+    (qIntPoly (X : Polynomial ℤ) n).coeff k = if k < n then 1 else 0 := by
   simp only [qIntPoly, finset_sum_coeff, coeff_X_pow]
   rw [Finset.sum_ite_eq (range n) k (fun _ => (1 : ℤ))]
   simp [Finset.mem_range]
@@ -120,7 +120,7 @@ theorem qIntPoly_coeff (n k : ℕ) :
 /-- **Positivity invariant.**  Every coefficient of a quantum-integer polynomial
 is non-negative (indeed `∈ {0,1}`).  The categorical q-dimensions inherit this:
 they are `ℕ`-combinations of such objects. -/
-theorem qIntPoly_coeff_nonneg (n k : ℕ) : 0 ≤ (qIntPoly n).coeff k := by
+theorem qIntPoly_coeff_nonneg (n k : ℕ) : 0 ≤ (qIntPoly (X : Polynomial ℤ) n).coeff k := by
   rw [qIntPoly_coeff]; split <;> norm_num
 
 /-- The GGM `4₁` Stokes **descendant series** (leading terms, exact integers):
@@ -146,7 +146,7 @@ theorem stokes_not_nonneg_combination {p : Polynomial ℤ}
   norm_num at this
 
 /-- In particular the Stokes series is **not** any quantum integer `[n]_q`. -/
-theorem stokesDesc_ne_qIntPoly (n : ℕ) : stokesDesc ≠ qIntPoly n :=
+theorem stokesDesc_ne_qIntPoly (n : ℕ) : stokesDesc ≠ qIntPoly (X : Polynomial ℤ) n :=
   fun h => stokes_not_nonneg_combination (qIntPoly_coeff_nonneg n) h.symm
 
 end Positivity
@@ -170,7 +170,7 @@ identification.  Content-bearing: the field is a genuine `q`-series equality, no
 `True`. -/
 structure OrbitMagnitudesAreQDims {ι : Type*} (mag : ι → Polynomial ℤ) : Prop where
   /-- Each orbit magnitude is *some* quantum integer as a full `q`-series. -/
-  isQDim : ∀ i, ∃ n : ℕ, mag i = qIntPoly n
+  isQDim : ∀ i, ∃ n : ℕ, mag i = qIntPoly (Polynomial.X : Polynomial ℤ) n
 
 end OpenCarrier
 

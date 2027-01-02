@@ -50,8 +50,6 @@ def _save_silent_witness(_wb, extra=None):
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
-import math
-import numpy as np
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -156,6 +154,8 @@ for name, Z, N in ATOMS:
     print()
 
 # Witness
+from _precision import set_compute_dps
+set_compute_dps(70)
 w = WitnessBuilder("nf-transition-lifting", engine="python")
 w.set_description(
     "NF transition lifting: per-step Wedderburn channel decomposition "

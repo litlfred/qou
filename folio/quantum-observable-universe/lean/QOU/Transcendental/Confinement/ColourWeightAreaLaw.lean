@@ -71,7 +71,12 @@ noncomputable def trialityCentre : CentralHom 3 Torus where
 
 /-- The loop observable of a finite family of weights. -/
 noncomputable def loopObs {ι : Type*} [Fintype ι] (w : ι → Wt) : C(Torus, ℝ) :=
-  ⟨fun g => (∑ i, (char (w i) g : ℂ)).re, by unfold char; fun_prop⟩
+  ⟨fun g => (∑ i, (char (w i) g : ℂ)).re, by
+    have h : ∀ n : ℤ, Continuous fun z : Circle => z ^ n := fun n => continuous_zpow n
+    unfold char
+    exact Complex.continuous_re.comp (continuous_finset_sum _ fun i _ => continuous_subtype_val.comp
+      ((((h _).comp (continuous_fst.comp continuous_fst)).mul ((h _).comp (continuous_snd.comp continuous_fst))).mul
+        (((h _).comp (continuous_fst.comp continuous_snd)).mul ((h _).comp (continuous_snd.comp continuous_snd)))))⟩
 
 /-- **Area law for a loop whose weights have nonzero triality.** -/
 theorem weight_area_law {ι : Type*} [Fintype ι] (w : ι → Wt) (hw : ∀ i, triality (w i) ≠ 0)

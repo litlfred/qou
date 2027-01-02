@@ -24,10 +24,10 @@
     "papers/speculative-open-problems/blocks/conj-p-vs-np-qou",
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
     "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
-    "papers/quantum-observable-universe/blocks/rem-ns-surreal-bound",
-    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
-    "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus",
-    "papers/quantum-observable-universe/blocks/rem-conway-normal-form"
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-surreal-bound",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
   "cites": [

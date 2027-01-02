@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import HeckeTemperleyLieb.TLGluedHopfLink
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -118,14 +121,15 @@ variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ 
 /-- Every endomorphism of `[n]` comes from `TL_{n+1}`. -/
 theorem exists_glE (n : ℕ) (f : (GObj.mk n : GObj T hε) ⟶ GObj.mk n) :
     ∃ x : TLFin K δ n, f = glE T hε n x := by
-  obtain ⟨φ, hφ⟩ := (endEquiv T hε n).surjective f
+  obtain ⟨φ, hφ⟩ := (endEquiv T hε n).surjective (End.of f)
   obtain ⟨x, rfl⟩ := coe_surj T φ
-  exact ⟨x, hφ.symm⟩
+  exact ⟨x, (congrArg End.asHom hφ).symm⟩
 
 /-- Two elements of `TL_{n+1}` with the same morphism differ by a negligible element. -/
 theorem glE_eq_iff (n : ℕ) (x y : TLFin K δ n) :
     glE T hε n x = glE T hε n y ↔ (x : Q T n) = (y : Q T n) :=
-  (endEquiv T hε n).injective.eq_iff (a := (x : Q T n)) (b := (y : Q T n))
+  ⟨fun h => (endEquiv T hε n).injective (End.ext h),
+    fun h => congrArg End.asHom (congrArg (endEquiv T hε n) h)⟩
 
 /-- **`p_n` has only scalar endomorphisms.** -/
 theorem end_jw (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) (f : jwM T hε n hg ⟶ jwM T hε n hg) :
@@ -150,8 +154,8 @@ theorem corner_scalar_injective (n : ℕ) (x : TLFin K δ n) (hx : x * x = x) (h
 
 /-- The trace of the vacuum idempotent `δ⁻¹ e_0` is the unit `ε²`. -/
 theorem isUnit_tau_vacTL (hε : δ * ε = 1) : IsUnit (T.τ 1 (vacTL δ)) := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
-  have hε' : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
+  have hε' : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   have h := T.tr_markov 0 1
   rw [map_one, one_mul, T.tr_one, mul_one] at h
   have hg : gen δ 1 0 = e K δ adjFin (Fin.last 0) := gen_of_lt (by norm_num)
@@ -160,7 +164,7 @@ theorem isUnit_tau_vacTL (hε : δ * ε = 1) : IsUnit (T.τ 1 (vacTL δ)) := by
 
 theorem unit_scalar_injective :
     Function.Injective fun r : K => r • 𝟙 (𝟙_ (TLMonObj T hε)) :=
-  corner_scalar_injective 1 (vacTL δ) (vacTL_idem (isUnit_of_mul_eq_one δ ε hε))
+  corner_scalar_injective 1 (vacTL δ) (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε))
     (isUnit_tau_vacTL hε)
 
 /-! ## A one-strand circle around `p_n` -/
@@ -186,7 +190,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
   have hs := sR_eq_smul_dimR hc
   rw [dimR_jw hA hδ hι n hg', smul_smul] at hs
   have hAB : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel A hA
-  have hιu : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hιu : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have huw : A ^ 2 * Ring.inverse A ^ 2 = 1 := by rw [← mul_pow, hAB, one_pow]
   set B := Ring.inverse A with hB
   have hbal := qint_balance huw (n + 1)
@@ -208,7 +212,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
         rw [show (0 + 1 + 1) * (0 + 1 + 1) = 2 * 2 from rfl, pow_mul, hι]; norm_num
       have h5 : θjw A 0 * A ^ 3 = (A ^ 2) ^ (0 + 1 + 2) := by simp only [θjw]; ring
       rw [h4, h5, ← mul_pow, huw, one_pow, one_mul]
-    simp only at h
+    (try simp only at h)
     rw [e1] at h
     simp only [circ]
     rw [qint_one] at hbal
@@ -224,7 +228,7 @@ theorem openHopf_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)
       have : θjw A (m + 1) * A ^ 3 = θjw A m * (A ^ 2) ^ (m + 1 + 1 + 2) := by
         simp only [θjw]; ring
       rw [this, mul_assoc, ← mul_pow, huw, one_pow, mul_one]
-    simp only at h
+    (try simp only at h)
     rw [e1, e2] at h
     simp only [circ]
     linear_combination h + ι ^ ((m + 1 + 1 + 1) * (m + 1 + 1 + 1)) * θjw A (m + 1) * A ^ 3 * hbal
@@ -264,7 +268,7 @@ theorem isSplit_jw_zero (hg : ∀ k ≤ 1, IsUnit (qint δ (k + 1)))
     (hg' : ∀ k ≤ 0, IsUnit (qint δ (k + 1))) :
     IsSplit (jwM T hε 0 hg' ⊗ strand T hε) (jwM T hε 1 hg) (𝟙_ (TLMonObj T hε)) :=
   (isSplit_capI 0 hg hg').congr (Iso.refl _) (Iso.refl _)
-    (eqToIso ((cornerM_congr _ (vacTL_idem (isUnit_of_mul_eq_one δ ε hε)) (capI_zero hg)).trans
+    (eqToIso ((cornerM_congr _ (vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)) (capI_zero hg)).trans
       cornerM_vacTL))
 
 /-- **`p_{m+1} ⊗ V ≅ p_{m+2} ⊕ p_m`.** -/

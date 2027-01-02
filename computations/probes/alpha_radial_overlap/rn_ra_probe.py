@@ -7,7 +7,7 @@ Half-lives (comparison only), NNDC ENSDF/NuDat:
   216Ra 172 ns,  %α 100 (K. Auranen, E. A. McCutchan, NDS 168, 117 (2020))"""
 from __future__ import annotations
 import json
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -37,7 +37,7 @@ def main() -> int:
     m_n = P.codata("proton mass energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
     r0 = cf * lam
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(P.q_at(dps=P.WORK_DPS))
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(P.q_at(dps=P.WORK_DPS))
     ame = P.ALPHA.load_ame2020_by_za(P.ALPHA.AME_JSON_PATH)
     ea = ame[(2, 4)]
     m_alpha = four * u + mp.mpf(ea["mass_excess_keV"]) / 1000 - two * m_e
@@ -66,9 +66,9 @@ def main() -> int:
     checks = {"N1_within_0p25dex": all(abs(mp.mpf(r["dex_pred"])) <= mp.mpf("0.25") for r in rows.values()),
               "N2_closer_than_qs": all(abs(mp.mpf(r["dex_pred"])) < abs(mp.mpf(r["dex_qs5"])) for r in rows.values())}
     print(json.dumps(checks, indent=1))
-    (_HERE / "rn-ra.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
+    (_HERE / "rn-ra.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({"id": "alpha-radial-rn-ra", "prereg": "PREREGISTRATION-rn-ra.md",
         "data": {"S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()}, "rho": {k: mp.nstr(v, 10) for k, v in rho.items()},
-                 "rows": rows, "checks": checks}}, "proton"), indent=1) + "\n")
+                 "rows": rows, "checks": checks}}, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")
     return 0
 
 

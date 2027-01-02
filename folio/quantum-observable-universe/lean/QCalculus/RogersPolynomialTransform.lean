@@ -14,7 +14,7 @@ Rogers; the right side is its terminating `₃φ₂` expansion. No division and 
 The proof expands `(β z)_l` by Cauchy's `q`-binomial theorem (`H_eq`) and exchanges the sums. The inner
 sum is the `q`-Chu–Vandermonde sum `vandermonde`, proved by induction from the two Pascal terms.
 
--- Ref: [gasperrahman2004] Gasper–Rahman, Basic Hypergeometric Series, (1.5.3) and §7.4
+-- Ref: [gasper-rahman-2004] Gasper–Rahman, Basic Hypergeometric Series, (1.5.3) and §7.4
 -/
 
 set_option autoImplicit false

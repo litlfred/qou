@@ -30,11 +30,10 @@ variable {Γ Γ' : Type} [Group Γ] [Group Γ'] {f : Γ →* G} {f' : Γ' →* G
 noncomputable def resMap : groupCohomology.ResMap α
     ((A.comap f).formsComplex (σ.comp f))
     ((A'.comap f').formsComplex (σ'.comp f')) where
-  f n := { hom := ModuleCat.ofHom (φ.pull n)
-           comm := fun γ => ModuleCat.hom_ext (φ.pull_comm hσ h n γ) }
+  f n := Rep.ofHom ⟨φ.pull n, fun γ => φ.pull_comm hσ h n γ⟩
   comm n := by
     rw [SmoothAction.formsComplex_d, SmoothAction.formsComplex_d]
-    exact Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun η =>
+    exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun η =>
       (d_pull φ.contDiffOn φ.mapsTo η)))
 
 /-- The comparison with group cohomology is natural for equivariant maps. -/
@@ -47,7 +46,7 @@ theorem invariantFormsIso_res [CompleteSpace F] {p : E} {p' : E'} (c : Cutoff (A
         groupCohomology.map α (coeffId hσ h) n := by
   unfold Cutoff.invariantFormsIso
   refine groupCohomology.augmentedResolutionIso_res (φ.resMap hσ h) _ _ _ _ _ _ _ ?_ _ _ _ _ _ _ n
-  refine Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun (v : F) => ?_))
+  refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun (v : F) => ?_))
   refine ext fun x hx => ?_
   refine (ofFun_apply contDiffOn_const hx).trans (Eq.trans ?_
     (pull_apply φ.contDiffOn φ.mapsTo (const U v) hx).symm)

@@ -30,7 +30,7 @@ theorem kohnoUqTypeA (d N : ℕ) : KohnoUqTypeA d N := by
   intro s hs i hi j
   obtain ⟨h1, h2, h3⟩ := QOU.SchurWeyl.KohnoUq.kohno_uq_typeA (s := s) (si := s⁻¹)
     (mul_inv_cancel₀ hs) (i := i) (i1 := ⟨i + 1, hi⟩) rfl j
-  have hne : (j.castSucc : Fin (N + 1)) ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : (j.castSucc : Fin (N + 1)) ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   dsimp only
   rw [cartanK, cartanK, inv_inv, embedPair_kohnoT hne (pow_ne_zero 2 hs), ← inv_pow]
   -- each table is read off the entries of its operator, site by site
@@ -39,7 +39,8 @@ theorem kohnoUqTypeA (d N : ℕ) : KohnoUqTypeA d N := by
     ext a b <;> rw [toMatrix'_apply_δ]
   all_goals first
     | rw [cartanE_δ_apply]; rfl
-    | rw [coprodE_δ_apply, multiDiag, Finset.sum_apply, Finset.sum_apply]
+    | rw [coprodE_δ_apply, multiDiag]
+      erw [Finset.sum_apply, Finset.sum_apply]
       refine Finset.sum_congr rfl fun t _ => ?_
       rw [siteProd_apply]
       refine Finset.prod_congr rfl fun l _ => ?_

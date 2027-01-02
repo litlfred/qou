@@ -61,6 +61,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Core.OrderedRingConvexity
+import QOU.Core.AngleSimplex
 
 namespace IdealTetrahedronConcavity
 
@@ -68,8 +69,7 @@ open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlib
 
 /-- **The open angle simplex, in the `(alpha, beta)` chart.**
 `gamma = pi - alpha - beta` is then automatically positive. -/
-def angleSimplex : Set (ℝ × ℝ) :=
-  {p | 0 < p.1 ∧ 0 < p.2 ∧ p.1 + p.2 < Real.pi}
+abbrev angleSimplex : Set (ℝ × ℝ) := QOU.Core.AngleSimplex.angleSimplexR Real.pi
 
 /-- **The volume functional in the chart**, DEFINED as the Lobachevsky sum.
 
@@ -78,22 +78,7 @@ volume of the ideal tetrahedron is `qou-idvt` T2, which is open. -/
 noncomputable def volChart (p : ℝ × ℝ) : ℝ :=
   Lob p.1 + Lob p.2 + Lob (Real.pi - p.1 - p.2)
 
-theorem angleSimplex_convex : Convex ℝ angleSimplex := by
-  rintro p ⟨hp1, hp2, hp3⟩ r ⟨hr1, hr2, hr3⟩ α β hα hβ hαβ
-  refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp1 hr1
-  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp2 hr2
-  · have : α * p.1 + β * r.1 + (α * p.2 + β * r.2)
-        = α * (p.1 + p.2) + β * (r.1 + r.2) := by ring
-    rw [this]
-    exact QOU.Core.OrderedRingConvexity.convex_combo_lt hα hβ hαβ hp3 hr3
 
-/-- A point of the simplex has all three angles in `(0, π)`. -/
-theorem mem_angleSimplex_lt_pi {p : ℝ × ℝ} (hp : p ∈ angleSimplex) :
-    p.1 < Real.pi ∧ p.2 < Real.pi ∧ 0 < Real.pi - p.1 - p.2 := by
-  obtain ⟨h1, h2, h3⟩ := hp
-  exact ⟨by linarith, by linarith, by linarith⟩
 
 /-- The `AngleTriple` at a point of the open simplex. -/
 noncomputable def AngleTriple.ofChart (p : ℝ × ℝ) (hp : p ∈ angleSimplex) : AngleTriple where
@@ -102,7 +87,7 @@ noncomputable def AngleTriple.ofChart (p : ℝ × ℝ) (hp : p ∈ angleSimplex)
   γ := Real.pi - p.1 - p.2
   hα := hp.1
   hβ := hp.2.1
-  hγ := (mem_angleSimplex_lt_pi hp).2.2
+  hγ := (QOU.Core.AngleSimplex.mem_lt_pi hp).2.2
   sum := by ring
 
 /-! ### The one-dimensional restriction along a segment -/
@@ -138,18 +123,12 @@ noncomputable def dvolSeg (s : ℝ) : ℝ :=
 
 variable {a b u v}
 
-/-- Each angle is `< π` on `segSet`, because the three sum to `π`. -/
-theorem segSet_lt_pi {s : ℝ} (hs : s ∈ segSet a b u v) :
-    a + s * u < Real.pi ∧ b + s * v < Real.pi ∧
-      Real.pi - a - b + s * (-u - v) < Real.pi := by
-  obtain ⟨h1, h2, h3⟩ := hs
-  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
 /-- **First derivative of the restriction.** -/
 theorem hasDerivAt_volSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
     HasDerivAt (volSeg a b u v) (dvolSeg a b u v s) s := by
   obtain ⟨h1, h2, h3⟩ := hs
-  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  obtain ⟨p1, p2, p3⟩ := QOU.Core.AngleSimplex.segSet_lt_pi h1 h2 h3
   have e1 : HasDerivAt (fun t : ℝ => a + t * u) u s := by
     simpa using ((hasDerivAt_id s).mul_const u).const_add a
   have e2 : HasDerivAt (fun t : ℝ => b + t * v) v s := by
@@ -173,7 +152,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
           -(Real.cos (Real.pi - a - b + s * (-u - v)) /
               Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v) * (-u - v)) s := by
   obtain ⟨h1, h2, h3⟩ := hs
-  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  obtain ⟨p1, p2, p3⟩ := QOU.Core.AngleSimplex.segSet_lt_pi h1 h2 h3
   have e1 : HasDerivAt (fun t : ℝ => a + t * u) u s := by
     simpa using ((hasDerivAt_id s).mul_const u).const_add a
   have e2 : HasDerivAt (fun t : ℝ => b + t * v) v s := by
@@ -185,7 +164,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
       (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u) s := by
     have base : HasDerivAt (fun t : ℝ => deriv Lob (a + t * u))
         (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h1 p1).comp s e1
+      exact (hasDerivAt_deriv_Lob h1 p1).comp s e1
     have heq : (fun t : ℝ => deriv Lob (a + t * u)) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (a + t * u))) := by
       have hopen : IsOpen {t : ℝ | 0 < a + t * u ∧ a + t * u < Real.pi} := by
@@ -199,7 +178,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
       (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v * v) s := by
     have base : HasDerivAt (fun t : ℝ => deriv Lob (b + t * v))
         (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h2 p2).comp s e2
+      exact (hasDerivAt_deriv_Lob h2 p2).comp s e2
     have heq : (fun t : ℝ => deriv Lob (b + t * v)) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (b + t * v))) := by
       have hopen : IsOpen {t : ℝ | 0 < b + t * v ∧ b + t * v < Real.pi} := by
@@ -216,7 +195,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
     have base : HasDerivAt (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v)))
         (-(Real.cos (Real.pi - a - b + s * (-u - v)) /
             Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v)) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h3 p3).comp s e3
+      exact (hasDerivAt_deriv_Lob h3 p3).comp s e3
     have heq : (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v))) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (Real.pi - a - b + t * (-u - v)))) := by
       have hopen : IsOpen {t : ℝ | 0 < Real.pi - a - b + t * (-u - v) ∧
@@ -238,7 +217,7 @@ substituted, the three `Λ''` terms ARE its quadratic form. -/
 theorem deriv2_volSeg_neg {s : ℝ} (hs : s ∈ segSet a b u v) (hne : u ≠ 0 ∨ v ≠ 0) :
     deriv (deriv (volSeg a b u v)) s < 0 := by
   obtain ⟨h1, h2, h3⟩ := hs
-  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  obtain ⟨p1, p2, p3⟩ := QOU.Core.AngleSimplex.segSet_lt_pi h1 h2 h3
   -- rewrite `deriv (volSeg …)` as the closed form near `s`, then differentiate
   have hd : HasDerivAt (deriv (volSeg a b u v))
       (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u +
@@ -267,6 +246,12 @@ Proved by restricting to an arbitrary segment and applying Mathlib's
 `strictConcaveOn_of_deriv2_neg` to the restriction, whose second derivative is
 the `hessian_neg_definite` quadratic form. -/
 theorem strictConcaveOn_volChart : StrictConcaveOn ℝ angleSimplex volChart := by
+  have angleSimplex_convex : Convex ℝ angleSimplex := by
+    rintro p hp r hr α β hα hβ hαβ
+    have e : α • p + β • r = (α * p.1 + β * r.1, α * p.2 + β * r.2) := by
+      ext <;> simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    rw [e]
+    exact QOU.Core.AngleSimplex.combo_mem hp hr hα hβ hαβ
   refine ⟨angleSimplex_convex, ?_⟩
   rintro p hp r hr hpr α β hα hβ hαβ
   set u := r.1 - p.1 with hu
@@ -316,18 +301,11 @@ theorem strictConcaveOn_volChart : StrictConcaveOn ℝ angleSimplex volChart := 
 
 `volChart_maximiser_unique` below would hold vacuously on an empty simplex, and
 `strictConcaveOn_volChart` would be content-free.  Both anchor shapes the corpus
-actually uses are exhibited as genuine points, so neither is. -/
+actually uses are genuine points: `QOU.Core.AngleSimplex.regular_mem` (the regular
+tetrahedron, `t = π/3`) and `QOU.Core.AngleSimplex.octahedral_mem` (the L6a4 octahedral
+shape, `t = π/4`), stated over any ordered ring with `π` a ring element. -/
 
-/-- The regular ideal tetrahedron `(π/3, π/3, π/3)` lies in the open simplex. -/
-theorem regular_mem_angleSimplex :
-    ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) ∈ angleSimplex :=
-  ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
 
-/-- The octahedral shape `(π/2, π/4, π/4)` — the L6a4 symmetric point, and the
-`q → 1` Descartes shape — lies in the open simplex. -/
-theorem octahedral_mem_angleSimplex :
-    ((Real.pi / 2, Real.pi / 4) : ℝ × ℝ) ∈ angleSimplex :=
-  ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
 
 /-- **At most one maximiser.**  The immediate consequence, and the shape
 `qou-krvm` needs on the polytope (there, for the polytope's own functional --

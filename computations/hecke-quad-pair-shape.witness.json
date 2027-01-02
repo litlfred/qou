@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-20T21:52:06.339372+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-30T23:20:51.610891+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "quad_steps_not_matching_the_measured_shape",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 146,
+  "durationMs": 213,
   "computation": "hecke-quad-pair-shape",
   "scriptFile": "hecke_quad_pair_shape.py",
-  "scriptHash": "78aca045bdad",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "8a5db85a797b",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,15 +32,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1596,5 +1596,7 @@
     "Measured over a = 2..7 and b in {a, a+1, a+3} only, and against the reduction the engine's deg-lex strategy happens to produce. A Lean proof may follow a different chain.",
     "The context formulas are MEASURED then asserted, not derived -- the same status as the split formulas in hecke-corner-le-regime, and the reason the check is written per (a, b) rather than inferred from one case. A first guess at these contexts, made before running this, was wrong at every one of the 36 occurrences.",
     "Only the CONTEXTS are fitted. The Lean step lemma (quadStep) takes the contexts as parameters and so does not depend on these formulas being right; they are needed only when assembling the chain."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Grobner-Shirshov quadratic-pair word-context check over Z[h]; never evaluates a numerical q0"
 }

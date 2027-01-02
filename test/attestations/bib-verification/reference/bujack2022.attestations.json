@@ -69,7 +69,7 @@
             {
               "action": "compute-check",
               "rationale": "q\u2080 \u2248 1.109978595554181 in the block matches neither documented pin; per the 2026-08-07 owner directive new/touched compute defaults to the proton pin. Recompute \u03b7 and d* at q_parameter.Q and state the pin used.",
-              "target": "folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.md",
+              "target": "folio/meqou-empirics/predicted-spectra/schrodinger-color-falsifiability.md",
               "bean": "qou-fls0"
             }
           ],

@@ -16,7 +16,7 @@ up to a power of `q_i`, which is `0` for `n ≥ 1` by the `q`-Pascal rule. For `
 `i^{m} j i^{r}`, `m + r = n − 1`, is the difference of `[n choose r] [n − r]` and `[n choose r+1] [r+1]`, up to a
 power of `q_i`. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 1.4.3
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 1.4.3
 -/
 
 namespace QuantumWeight

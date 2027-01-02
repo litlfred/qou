@@ -75,9 +75,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-26T16:56:04.133456+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:52.348916+00:00",
  "scriptFile": "weak_one_b_probe.py",
- "scriptHash": "9e536ba00441",
- "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
+ "scriptHash": "405fc1117e82",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

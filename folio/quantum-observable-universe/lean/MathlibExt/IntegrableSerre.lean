@@ -12,7 +12,7 @@ commutes with all `E k` (`serre_comm`), provided that `E k F l = F l E k` for `k
 vector that is killed by all `E k` to such a vector. The same holds with `E` and `F` exchanged
 (`swap`).
 
--- Ref: [lusztig1993introduction] G. Lusztig, Introduction to Quantum Groups, Prop. 1.4.3
+-- Ref: [lusztig1993] G. Lusztig, Introduction to Quantum Groups, Prop. 1.4.3
 -/
 
 set_option autoImplicit false

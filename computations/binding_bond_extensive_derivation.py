@@ -38,6 +38,13 @@ EXPLORATORY — no production wiring, no fitted constant, no tier change.
 Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md §Part 11
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 
@@ -143,7 +150,10 @@ def main() -> int:
             unit="relative gap, 60-dps Gram vs 90-dps Gram",
             source=("⟨g⟩²_G across two independent precision builds: "
                     "gram_matrix_mp(60) vs gram_matrix_mp(90) (mpmath)."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "rational Markov-trace tr_M difference over Q across H_n bond graphs; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

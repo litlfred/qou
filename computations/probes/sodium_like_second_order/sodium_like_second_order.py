@@ -11,7 +11,13 @@ only generalises the occupied set to a ten-electron core.
 
 Usage: python3 sodium_like_second_order.py [--write] [--quick] [--regress]
 """
-import csv, json, math, pathlib, re, sys
+import csv, json, pathlib, re, sys
+
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 from fractions import Fraction as Fr
 
 import mpmath as mpm
@@ -22,6 +28,7 @@ sys.path.insert(0, str(HERE.parent / "one_valence_route_z"))
 import one_valence_second_order as so  # noqa: E402
 from one_valence_route_z import C_coeff, CORE_Ne, L_LETTER, LEVELS as LEVELDIR, CODATA, mul  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 mpm.mp.dps = 80
 WITNESS = HERE / "sodium-like-second-order.witness.json"
@@ -45,7 +52,7 @@ def _get_space(l, hyd, N, rates):
 def _fact_mpf(p):
     if p not in _FACT_MPF:
         with mpm.workdps(max(100, mpm.mp.dps + 20)):
-            _FACT_MPF[p] = mpm.mpf(math.factorial(p))
+            _FACT_MPF[p] = mpm.mpf(factorial(p))
     return _FACT_MPF[p]
 
 
@@ -57,21 +64,21 @@ def _inner_mpf(k, g_terms):
     acc = {}
     for c, m, b in g_terms:
         M = m + k
-        pref = c * Fr(math.factorial(M)) / b ** (M + 1)
+        pref = c * Fr(factorial(M)) / b ** (M + 1)
         k0 = (-(k + 1), Fr(0))
         acc[k0] = acc.get(k0, Fr(0)) + pref
         bp = Fr(1)
         for j in range(M + 1):
             kj = (j - (k + 1), b)
-            acc[kj] = acc.get(kj, Fr(0)) - pref * bp / math.factorial(j)
+            acc[kj] = acc.get(kj, Fr(0)) - pref * bp / factorial(j)
             bp *= b
         Mp = m - k - 1
         assert Mp >= 0
-        pref = c * Fr(math.factorial(Mp)) / b ** (Mp + 1)
+        pref = c * Fr(factorial(Mp)) / b ** (Mp + 1)
         bp = Fr(1)
         for j in range(Mp + 1):
             kj = (j + k, b)
-            acc[kj] = acc.get(kj, Fr(0)) + pref * bp / math.factorial(j)
+            acc[kj] = acc.get(kj, Fr(0)) + pref * bp / factorial(j)
             bp *= b
     with mpm.workdps(max(100, mpm.mp.dps + 20)):
         out = [(mpm.mpf(v.numerator) / v.denominator, p, mpm.mpf(a.numerator) / a.denominator)
@@ -353,7 +360,7 @@ def job(args):
     if f.exists():
         return args, mpm.mpf(json.load(open(f))["delta_extrapolated"])
     x = delta_run(CORE_Ne, val, N, rates_for(n), L)
-    json.dump({"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, open(f, "w"))
+    atomic_write_json(f, {"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, indent=None, ensure_ascii=True)
     return args, x
 
 
@@ -443,9 +450,9 @@ def main():
             row["delta_second_order"] = s(n - zion / mpm.sqrt(2 * ip2), 5) if ip2 > 0 else "unbound"
             rows.append(row)
         w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
-    print(json.dumps(w, indent=1))
+    print(json.dumps(w, indent=1, default=_mpf_strict_json_default))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
+        atomic_write_json(WITNESS, q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

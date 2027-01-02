@@ -1,8 +1,8 @@
 {
   "engine": "python-int+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:07:42.809493+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T12:11:12.046537+00:00",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
   "assertions": [
     {
       "name": "stokes_symmetry_exact",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 82,
+  "durationMs": 16,
   "computation": "qbeta-3bp8-w3-stokes-symmetry-constant",
   "scriptFile": "qbeta_3bp8_w3_stokes_symmetry_constant.py",
-  "scriptHash": "0f717944f260",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "9126c7a686da",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -135,5 +135,7 @@
     },
     "still_open": "deriving the integer 3 from the 13 categorical drivers; the sigma1sigma2 x-refinement for 4_1 (not in the literature)",
     "verdict": "A_ω = 3 IS AN EXACT STRUCTURE CONSTANT, q-INDEPENDENT. The certified Stokes matrix satisfies S⁺₁₂ + S⁺₂₁ = 3·S⁺₁₁ exactly, coefficient-by-coefficient through q^400 (and det S⁺ = 1). So the integer 3 is the coefficient of an identity holding at every order — not the value of an entry, and nothing about it deforms at the substrate. Of the three readings that coincide at q→0, the raw entry (1.5852) is EXCLUDED by the ϑ-reality bound A ≥ 2.054 (ThetaRealityBound), the value-ratio (3.7067) is q-dependent, and the symmetry constant is exactly 3 at all q. The corpus T4/T5 value is therefore VINDICATED, and 'does A_ω deform at the substrate?' was ill-posed. Scope-(a): the identities are exact and certified; the IDENTIFICATION of A_ω with the symmetry constant is a reading selection (reality exclusion + q-independence), NOT a derivation of 3 from the categorical drivers — that stays open. Nothing wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

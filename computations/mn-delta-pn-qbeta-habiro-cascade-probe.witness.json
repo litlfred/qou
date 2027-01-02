@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T08:43:48.702361+00:00",
-  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:16:05.513165+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "habiro_c3_reproduces_calanchored_qbeta_within_sigma",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 51,
+  "durationMs": 4,
   "computation": "mn-delta-pn-qbeta-habiro-cascade-probe",
   "scriptFile": "mn_delta_pn_qbeta_habiro_cascade_probe.py",
-  "scriptHash": "8c5a71b691d9",
-  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "scriptHash": "b55ba7d2a3c4",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,12 +32,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/canonical-exact-penalty-and-resistance-sandwich",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/canonical-exact-penalty-and-resistance-sandwich"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c6e5a6301a75",
+          "ts": "5759acdee80a",
+          "lean": "63f6122dc03d",
+          "lean_statement": "38eace5481d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1935a1a17b97cf99bcd7a3ab26795e5752ee10ef",
+        "evidence": "Independent review agent compared statement and narrative proof against the Lean module named in authorNotes (2026-12-26, bean qou-tbue): statement matches hypotheses, quantifiers and base ring; every identity checked; narrative follows the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "b6f44138aa9f",
+          "ts": "75b7f0c063e9",
+          "lean": "557f05eff3ca",
+          "lean_statement": "38eace5481d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (38eace5481d2) is unchanged since prior pass (agent:session, md=c6e5a6301a75), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b6f44138aa9f",
+          "ts": "4b546668924c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
+      }
+    ]
+  }
+}

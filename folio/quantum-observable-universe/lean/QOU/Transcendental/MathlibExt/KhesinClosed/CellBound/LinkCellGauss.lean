@@ -48,7 +48,7 @@ theorem link_cell_gauss (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3}
     rw [h1, abs_mul]
     exact mul_le_of_le_one_left (abs_nonneg _) hσ1
   have hac := continuousOn_of_piecewise ha.piecewise
-  refine (ENNReal.ofReal_le_ofReal h3).trans (h2.trans (mul_le_mul_left' (le_of_eq ?_) _))
+  refine (ENNReal.ofReal_le_ofReal h3).trans (h2.trans (mul_le_mul_right (le_of_eq ?_) _))
   rw [absGauss_bdry R hac fun c hc => ?_, Fin.sum_univ_four]
   rcases hc with rfl | rfl | rfl | rfl
   all_goals exact ⟨continuousOn_of_piecewise (hs _), fun t ht => (hin _ t ht).1⟩

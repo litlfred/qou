@@ -12,12 +12,26 @@ from __future__ import annotations
 import itertools
 import json
 from fractions import Fraction
-from math import comb, factorial
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
+
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.constants import q_at
 from qou_substrate.precision import set_compute_dps, fmt
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -137,8 +151,8 @@ def main():
                                        "PARTLY CLOSES" if a_sym >= 1 else "NO GAIN")
             res["replacement_arm_target_MeV"] = "13.88"
         out[mode] = res
-        print(mode, json.dumps(res, indent=1), flush=True)
-    (HERE / "q-jucys-murphy-cells.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(mode, json.dumps(res, indent=1, default=_mpf_strict_json_default), flush=True)
+    atomic_write_json(HERE / "q-jucys-murphy-cells.witness.json", out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

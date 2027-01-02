@@ -129,8 +129,8 @@ theorem trace_eq_trace_restrict_add_of_ker (f : V →ₗ[K] V) (P : Submodule K 
     (hker : LinearMap.ker g = P) (h : W →ₗ[K] W) (hgh : g ∘ₗ f = h ∘ₗ g) :
     trace K V f = trace K P (f.restrict hP) + trace K W h := by
   obtain ⟨C, hC⟩ := P.exists_isCompl
-  set πP := P.linearProjOfIsCompl C hC
-  set πC := C.linearProjOfIsCompl P hC.symm
+  set πP := P.projectionOnto C hC
+  set πC := C.projectionOnto P hC.symm
   have hsum : P.subtype ∘ₗ πP + C.subtype ∘ₗ πC = LinearMap.id := by
     ext v
     exact Submodule.IsCompl.projection_add_projection_eq_self hC v

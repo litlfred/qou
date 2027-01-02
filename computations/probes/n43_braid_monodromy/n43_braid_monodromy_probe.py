@@ -68,5 +68,7 @@ res["B3_dim_q_V_half"] = str(sp.factor(dimq))
 res["B3_framed_curl_normalised_trace"] = str(sp.simplify(1 / dimq))
 res["B2_log_weight_per_L.S_in_units_log_q"] = 4
 assert ok, "B1 failed"
-json.dump(q0_stamped(res, 'independent', 'exact sympy U_q(sl2) monodromy on V_l (x) V_1/2; never reads q0'),
-          open(Path(__file__).parent / "n43-braid-monodromy.witness.json", "w"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(res, "independent", "exact sympy U_q(sl2) monodromy on V_l (x) V_1/2; never reads q0")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+json.dump(_payload, open(Path(__file__).parent / "n43-braid-monodromy.witness.json", "w"), indent=1)

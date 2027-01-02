@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/descended-level-zero-commutative-model",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/descended-level-zero-commutative-model"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8817ea5ca8c",
+          "ts": "f9084463e361"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "612d0b3596c42a2f265af5996a00a66e7f94ccad",
+        "evidence": "Read against the Lean statement habiro_transients: the statement names the invertible elements and the definition of the transient trace as a difference of levels; the remark states the proposition as proved for the regularised traces and names which trace each uses."
+      },
+      {
+        "field_hash": {
+          "md": "5480c4a239f6",
+          "ts": "9de85f5dcd04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "904def1893d014820d8cbb48999abbe7d5932a73",
+        "evidence": "Read the remark again: the double sum is taken term by term in k and l, each term is a product of two odd functions of N; the note says that Lean covers only the version with the multiplicity [N]."
+      },
+      {
+        "field_hash": {
+          "md": "24d3faa0e7ab",
+          "ts": "72572a7699aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

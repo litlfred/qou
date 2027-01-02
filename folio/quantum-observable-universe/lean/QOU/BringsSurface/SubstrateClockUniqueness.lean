@@ -7,7 +7,9 @@ binding Borel variable = loop Schwinger proper time identification, §5/d′
 of the 2026-07-25 R2-core exploration). Under owner premise P2 ("proper
 time is computational time") BOTH counters — the binding side's
 (q-)Borel/jet-level counter and the loop's proper-time parameter — count
-the substrate's computation steps. The conjecture therefore FOLLOWS from a
+the substrate's computation steps. (In this file "clock" and "time" mean the
+step count. The clock of the category, the twist, is separate:
+`def:categorical-time`.) The conjecture therefore FOLLOWS from a
 smaller, more fundamental statement:
 
   **THE SUBSTRATE HAS ONE CLOCK** — any two step-counters of the
@@ -110,20 +112,19 @@ import Mathlib.Tactic.NormNum
 
 namespace QOU.AlgebraicSubstrate.SubstrateClock
 
-variable {M : Type*} [AddCommMonoid M] {K : Type*} [Field K]
+variable {M : Type*} [AddCommMonoid M] {K : Type*} [CommRing K]
 
 /-- A **clock** on the substrate's computation monoid `M`: a `K`-valued
 step-counter that (i) is additive under composition of computation
 segments — the algebraic core of "functorial under the substrate's
-composition of computation steps" — and (ii) is not identically zero —
-the algebraic shadow of cofinality (a counter that never registers any
-computation counts nothing). The order-theoretic clauses (strict
-monotonicity for the braiding-induced ordering `≺_∞`, cofinality in the
-well-founded computation order of `prop:ordering-jet-compatibility`) are
-archimedean-side refinements recorded in the audit; the downstream
-algebra uses only (i)+(ii). -/
+composition of computation steps" — and (ii) attains a unit value —
+the algebraic shadow of cofinality (over a field, "not identically zero"). The
+order-theoretic clauses (strict monotonicity for the braiding-induced ordering
+`≺_∞`, cofinality in the well-founded computation order of
+`prop:ordering-jet-compatibility`) are archimedean-side refinements recorded in
+the audit; the downstream algebra uses only (i)+(ii). -/
 def IsClock (T : M → K) : Prop :=
-  (∀ a b : M, T (a + b) = T a + T b) ∧ ∃ a : M, T a ≠ 0
+  (∀ a b : M, T (a + b) = T a + T b) ∧ ∃ a : M, IsUnit (T a)
 
 /-- An additive counter sends the empty computation to zero. -/
 theorem map_zero_of_additive (T : M → K)
@@ -165,7 +166,7 @@ content-bearing class with no instance; creating an instance without
 proving the substrate monoid's rank-one structure would be laundering. -/
 -- Ref: [leitner2026] docs/audits/2026-07-25-substrate-clock-uniqueness-reduction.md
 class SubstrateClockUniqueness (M : Type*) [AddCommMonoid M]
-    (K : Type*) [Field K] [CharZero K] : Prop where
+    (K : Type*) [CommRing K] [CharZero K] : Prop where
   /-- Any two clocks differ by a nonzero scale: the substrate's
   computational time is unique up to the P1-quotiented scale action. -/
   unique_up_to_scale :
@@ -183,11 +184,11 @@ theorem uniqueness_fails_for_two_generators [CharZero K] :
         ∃ lam : K, lam ≠ 0 ∧ ∀ a : ℕ × ℕ, T' a = lam * T a) := by
   intro h
   have hfst : IsClock (fun p : ℕ × ℕ => (p.1 : K)) := by
-    refine ⟨fun a b => ?_, ⟨(1, 0), by norm_num⟩⟩
+    refine ⟨fun a b => ?_, ⟨(1, 0), by simp⟩⟩
     show (((a + b).1 : ℕ) : K) = ((a.1 : ℕ) : K) + ((b.1 : ℕ) : K)
     rw [Prod.fst_add, Nat.cast_add]
   have hsnd : IsClock (fun p : ℕ × ℕ => (p.2 : K)) := by
-    refine ⟨fun a b => ?_, ⟨(0, 1), by norm_num⟩⟩
+    refine ⟨fun a b => ?_, ⟨(0, 1), by simp⟩⟩
     show (((a + b).2 : ℕ) : K) = ((a.2 : ℕ) : K) + ((b.2 : ℕ) : K)
     rw [Prod.snd_add, Nat.cast_add]
   obtain ⟨lam, hne, hprop⟩ := h _ _ hfst hsnd
@@ -204,26 +205,24 @@ scale. This is the exact open premise the primary conjecture reduces to:
 ATOMICITY of the substrate's computation monoid. Stated as a plain
 theorem, NOT an instance — instantiating the class at the substrate's
 monoid requires proving that monoid's atomicity, which is open. -/
-theorem unique_up_to_scale_of_atomic (g : M)
+theorem unique_up_to_scale_of_atomic [Nontrivial K] (g : M)
     (hgen : ∀ a : M, ∃ n : ℕ, a = n • g)
     (T T' : M → K) (hT : IsClock T) (hT' : IsClock T') :
     ∃ lam : K, lam ≠ 0 ∧ ∀ a : M, T' a = lam * T a := by
   obtain ⟨haddT, aT, haT⟩ := hT
   obtain ⟨haddT', aT', haT'⟩ := hT'
-  have hTg : T g ≠ 0 := by
+  have hTg : IsUnit (T g) := by
     obtain ⟨n, rfl⟩ := hgen aT
     rw [map_nsmul_of_additive T haddT g n] at haT
-    intro hzero
-    exact haT (by rw [hzero, mul_zero])
-  have hT'g : T' g ≠ 0 := by
+    exact isUnit_of_mul_isUnit_right haT
+  have hT'g : IsUnit (T' g) := by
     obtain ⟨n, rfl⟩ := hgen aT'
     rw [map_nsmul_of_additive T' haddT' g n] at haT'
-    intro hzero
-    exact haT' (by rw [hzero, mul_zero])
-  refine ⟨T' g / T g, div_ne_zero hT'g hTg, fun a => ?_⟩
+    exact isUnit_of_mul_isUnit_right haT'
+  refine ⟨T' g * Ring.inverse (T g), (hT'g.mul hTg.ringInverse).ne_zero, fun a => ?_⟩
   obtain ⟨n, rfl⟩ := hgen a
-  rw [map_nsmul_of_additive T haddT g n, map_nsmul_of_additive T' haddT' g n, div_eq_mul_inv]
-  linear_combination (-((n : K) * T' g)) * mul_inv_cancel₀ hTg
+  rw [map_nsmul_of_additive T haddT g n, map_nsmul_of_additive T' haddT' g n]
+  linear_combination (-((n : K) * T' g)) * Ring.mul_inverse_cancel _ hTg
 
 /-- **Conditional clock-level core (proved, sorry-free).** GIVEN the
 one-clock conjecture, the binding side's Borel/jet-level counter `Tb` and
@@ -246,7 +245,7 @@ read scale-covariantly at relative clock scale `lam` with measure unit
 `_of_` discipline), then the scale AND the unit are both forced:
 `lam = 1 ∧ ς = 1`. Two moments decide it: `m = 0` gives `lam·ς = 1`;
 `m = 1` gives `lam²·ς = 1`, hence `lam = 1`, hence `ς = 1`. -/
-theorem scale_and_unit_pinned_of_keystone [CharZero K]
+theorem scale_and_unit_pinned_of_keystone [IsDomain K] [CharZero K]
     (lam ς : K) (N : ℕ → K)
     (hrep : ∀ m : ℕ, N (m + 1) = lam ^ (m + 1) * ς * (m.factorial : K))
     (hkey : ∀ m : ℕ, ((m + 1 : ℕ) : K) * N (m + 1) = ((m + 1).factorial : K)) :
@@ -296,7 +295,7 @@ one-clock + representability + the proved keystone. What is NOT supplied:
 the analytic fields (`positive`, `integrable`) of
 `BindingKernelSchwingerRepresentation` — kernel representability stays
 open; see the file header's reduction chain. -/
-theorem borel_identification_core [CharZero K]
+theorem borel_identification_core [IsDomain K] [CharZero K]
     [SubstrateClockUniqueness M K]
     (Tb Ts : M → K) (hb : IsClock Tb) (hs : IsClock Ts)
     (N : ℕ → K) (ς : K)

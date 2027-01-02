@@ -63,7 +63,8 @@ The conjecture itself, and everything geometric: nothing here constructs the
 Reeb bundle `𝓡_p`, the colour-tube closure `K_β`, the JSJ decomposition of
 `𝓡_p \ ν(K_β)`, the Thurston volume, the Frobenius packing density `ρ_F`, or
 the Markov trace.  They are a finite index set and two functions the caller
-supplies.  The substantive bridge lives in `QOU.PhiQJSJ.bridge`.
+supplies.  The first terms of the dilogarithm tower are not such volumes
+(`QOU.Transcendental.MassTheory.TowerTermsNotVolumes.tower_terms_not_volumes`).
 
 Bean `qou-z9ws`.
 

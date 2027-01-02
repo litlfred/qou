@@ -12,6 +12,13 @@ Q3b  chain amplitude n -> p e⁻ ν̄ = b_q · c · b_ℓ for the four left/righ
 Exact sympy, no floats.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import itertools
 import json
@@ -85,7 +92,7 @@ def main():
            "checks": {"Q3a_dim2_scalar_on_W_minus": ok_a, "Q3b_same_magnitude_all_four": ok_b}}
     print(json.dumps(res, indent=1, ensure_ascii=False))
     pathlib.Path(__file__).with_name("lepton-strand-chirality.witness.json").write_text(
-        json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(res, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     assert ok_a
 
 

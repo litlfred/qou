@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kattan-singerman2024",
+  "type": "article",
+  "title": "Hecke-Farey coordinates for Bring's curve that gives Bring's surface",
+  "author": [
+    {
+      "family": "Kattan",
+      "given": "Doha"
+    },
+    {
+      "family": "Singerman",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        2,
+        13
+      ]
+    ]
+  },
+  "number": "arXiv:2402.08782",
+  "URL": "https://arxiv.org/abs/2402.08782",
+  "note": "verified 2026-12-27 on the arXiv API record 2402.08782 (title, authors, 13 Feb 2024). The Lean site gives the title as \"Bring's curve and Δ(2, 4, 5)\"; the arXiv title is used here. No journal reference was given."
+}

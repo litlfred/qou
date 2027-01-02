@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goldblatt1998",
+  "type": "book",
+  "title": "Lectures on the Hyperreals",
+  "author": [
+    {
+      "family": "Goldblatt",
+      "given": "Robert"
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "ISBN": "9781461268413",
+  "DOI": "10.1007/978-1-4612-0615-6",
+  "collection-title": "Graduate Texts in Mathematics",
+  "publisher-place": "New York, NY",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

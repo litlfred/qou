@@ -40,11 +40,11 @@ theorem demWord_append (u v : List (Fin n)) (f : MvPolynomial (Fin (n + 1)) ℤ)
   | nil => rfl
   | cons i t ih => rw [List.cons_append, demWord, ih, demWord]
 
-theorem castSucc_ne_succ' (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+theorem castSucc_ne_succ' (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
 
 /-- The two sides of a braid move give the same operator. -/
 theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
-    demWord (altWord i j ((Aₙ n) i j)) f = demWord (altWord j i ((Aₙ n) j i)) f := by
+    demWord (altWord i j ((CoxeterMatrix.A n) i j)) f = demWord (altWord j i ((CoxeterMatrix.A n) j i)) f := by
   have key : ∀ {i j : Fin n}, (i : ℕ) + 1 = j → ∀ f : MvPolynomial (Fin (n + 1)) ℤ,
       dem i.castSucc i.succ (dem j.castSucc j.succ (dem i.castSucc i.succ f)) =
         dem j.castSucc j.succ (dem i.castSucc i.succ (dem j.castSucc j.succ f)) := by
@@ -56,17 +56,17 @@ theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     have h2 : i.castSucc ≠ j.succ := fun h => by
       have := congrArg Fin.val h; simp only [Fin.val_succ, Fin.coe_castSucc] at this; omega
     exact dem_braid (castSucc_ne_succ' i) h2 h1 f
-  rw [(Aₙ n).symmetric j i]
+  rw [(CoxeterMatrix.A n).symmetric j i]
   by_cases hij : i = j
   · rw [hij]
   by_cases hadj : (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j
-  · have h3 : (Aₙ n) i j = 3 := by simp [Aₙ, hij, hadj]
+  · have h3 : (CoxeterMatrix.A n) i j = 3 := by simp [CoxeterMatrix.A, hij, hadj]
     rw [h3]
     simp only [altWord_succ, altWord_zero, demWord]
     rcases hadj with h | h
     · exact (key h f).symm
     · exact key h f
-  · have h2 : (Aₙ n) i j = 2 := by simp [Aₙ, hij, hadj]
+  · have h2 : (CoxeterMatrix.A n) i j = 2 := by simp [CoxeterMatrix.A, hij, hadj]
     rw [h2]
     simp only [altWord_succ, altWord_zero, demWord]
     push_neg at hadj
@@ -78,7 +78,7 @@ theorem demWord_altWord (i j : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
         omega
 
 theorem demWord_eq_of_braidEquiv {u v : List (Fin n)}
-    (h : BraidEquiv (fun a b => (Aₙ n) a b) u v) (f : MvPolynomial (Fin (n + 1)) ℤ) :
+    (h : BraidEquiv (fun a b => (CoxeterMatrix.A n) a b) u v) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     demWord u f = demWord v f := by
   induction h with
   | refl => rfl
@@ -98,13 +98,13 @@ theorem demWord_eq {u v : List (Fin n)} (hu : (permCoxeterSystem n).IsReduced u)
 /-- **The Demazure operator `π_w`.** -/
 noncomputable def demPerm (w : Perm (Fin (n + 1))) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     MvPolynomial (Fin (n + 1)) ℤ :=
-  demWord ((permCoxeterSystem n).exists_reduced_word' w).choose f
+  demWord ((permCoxeterSystem n).exists_isReduced w).choose f
 
 /-- `π_w` is the product of the `π_i` along any reduced word of `w`. -/
 theorem demWord_eq_demPerm {u : List (Fin n)} (hu : (permCoxeterSystem n).IsReduced u)
     (f : MvPolynomial (Fin (n + 1)) ℤ) :
     demWord u f = demPerm ((permCoxeterSystem n).wordProd u) f := by
-  have h := ((permCoxeterSystem n).exists_reduced_word' ((permCoxeterSystem n).wordProd u)).choose_spec
+  have h := ((permCoxeterSystem n).exists_isReduced ((permCoxeterSystem n).wordProd u)).choose_spec
   exact demWord_eq hu h.1 h.2 f
 
 /-! ## The longest permutation -/
@@ -128,7 +128,7 @@ theorem length_simple_mul_longest (i : Fin n) :
 /-- `π_i π_{w₀} = π_{w₀}`. -/
 theorem dem_demPerm_longest (i : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     dem i.castSucc i.succ (demPerm (longest n) f) = demPerm (longest n) f := by
-  obtain ⟨u, hu, hw⟩ := (permCoxeterSystem n).exists_reduced_word'
+  obtain ⟨u, hu, hw⟩ := (permCoxeterSystem n).exists_isReduced
     ((permCoxeterSystem n).simple i * longest n)
   have hprod : (permCoxeterSystem n).wordProd (i :: u) = longest n := by
     rw [CoxeterSystem.wordProd_cons, ← hw, CoxeterSystem.simple_mul_simple_cancel_left]
@@ -143,7 +143,7 @@ theorem dem_demPerm_longest (i : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
 /-- The values of `π_{w₀}` are symmetric polynomials. -/
 theorem act_demPerm_longest (σ : Perm (Fin (n + 1))) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     act σ (demPerm (longest n) f) = demPerm (longest n) f := by
-  obtain ⟨u, -, rfl⟩ := (permCoxeterSystem n).exists_reduced_word' σ
+  obtain ⟨u, -, rfl⟩ := (permCoxeterSystem n).exists_isReduced σ
   induction u with
   | nil => rw [CoxeterSystem.wordProd_nil, act_one]
   | cons i t ih =>

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+combinatorial",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T06:48:58.505594+00:00",
-  "commitSha": "a23d06ce2cb2ed2c353625a1ef00e254c69d47e1",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T20:11:02.052298+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "frobenius_distinct_odd_eq_self_conjugate",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2968,
+  "durationMs": 2434,
   "computation": "qbeta-c3-barodd-tetraplectic-reduction",
   "scriptFile": "qbeta_c3_barodd_tetraplectic_reduction_probe.py",
-  "scriptHash": "8bd2390267f0",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "b440a1a04af8",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -160,11 +161,17 @@
       "note": "corpus-natural point, NOT S-matched"
     },
     "open_target_S": {
-      "muon": "0.00968298",
-      "proton": "-0.03945936",
+      "muon": "0.31891043",
+      "proton": "0.26942835",
       "Vol_4_1": "2.02988321282",
-      "sign_flips": true,
+      "sign_flips": false,
       "handoff": "derived argument z(q0) via z->c_k evaluation map (PR #3458)"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.109978595642739046681795129380001752700065561029",
+    "proton": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "q0AnchorReason": "compares bar-odd tetraplectic S_TARGET at both canonical muon and proton pins via s_leak_targets()"
 }

@@ -8,6 +8,9 @@ import BraidKnotOctonion.PLVertexSlide
 import BraidKnotOctonion.Topology.PL.Braiding.Count
 import Mathlib.Algebra.BigOperators.Fin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -334,7 +337,7 @@ lemma finRotate_pow_val {m : ℕ} (q : Fin m) (t : ℕ) :
     rw [pow_succ', Equiv.Perm.mul_apply]
     rcases m with _ | m
     · exact q.elim0
-    · rw [finRotate_succ_apply, Fin.val_add, ih]
+    · rw [finRotate_apply, Fin.val_add, ih]
       simp only [Fin.val_one', Nat.add_mod_mod, Nat.mod_add_mod, ← Nat.add_assoc]
 
 lemma sig_pow (i : Fin L.k) (q : Fin (w hL hk i)) (t : ℕ) :
@@ -583,7 +586,7 @@ lemma period_strand (i : Fin L.k) (q : Fin (w hL hk i)) :
   unfold Function.IsPeriodicPt Function.IsFixedPt at hm
   rw [Equiv.Perm.iterate_eq_pow, hfix] at hm
   have hd := Nat.ModEq.add_left_cancel' q.val (show q.val + _ ≡ q.val + 0 [MOD w hL hk i]
-    by simpa using hm)
+    by unfold Nat.ModEq; simpa only [add_zero] using hm)
   exact Nat.le_of_dvd hpos (Nat.dvd_of_mod_eq_zero (by simpa [Nat.ModEq] using hd))
 
 /-- The block of each cycle. -/

@@ -57,7 +57,7 @@
   Ref: [leitner2026]
     - conj:q-aubin-lions
     - conj:ns-counterexample
-    - conj:critical-exponent
+    - conj:regularity-breakdown, Part A
     - def:blowup-yekutieli   (NOT `conj:` — no such label is declared by any
                                content block; the live one is a proposition in
                                `lifting-and-descent/`. Bean `qou-88nf`.)
@@ -69,6 +69,7 @@ import Mathlib.Tactic.Linarith
 -- `RegularityBreakdown` states its claim against the real Lebesgue measure
 -- rather than a numeric proxy for it (bean `qou-m7a2`).
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import QOU.LiftingDescent.TowerLifting
 
 namespace QOU.AlgebraicSubstrate
 
@@ -143,7 +144,7 @@ class NSCounterexample (vorticitySup : ℝ → ℝ) : Prop where
     ∃ T : ℝ, 0 ≤ T ∧ ∀ M : ℝ, ∀ t₀ : ℝ, t₀ < T →
       ∃ t : ℝ, t₀ < t ∧ t < T ∧ M < vorticitySup t
 
-/-- **§3b-cond hypothesis class** for `conj:critical-exponent`.
+/-- **§3b-cond hypothesis class** for Part A of `conj:regularity-breakdown`.
 
     Enstrophy diverges as `q → 1⁺` with a positive exponent `α`. Both the
     enstrophy function and the exponent are class **parameters** (`Prop`
@@ -201,7 +202,7 @@ class NSCounterexample (vorticitySup : ℝ → ℝ) : Prop where
     nothing and every `[CriticalExponent]`-conditional theorem was vacuous in
     its critical-exponent leg. Beans `qou-93hu` (the vacuity) and `qou-4670`
     (the boxed value). -/
--- Ref: [leitner2026] conj:critical-exponent
+-- Ref: [leitner2026] conj:regularity-breakdown, Part A
 class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
   /-- The exponent is positive: a genuine divergence, not a bounded
       oscillation. Mirrors upstream `criticalExponent_pos`. -/
@@ -217,8 +218,8 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
 
     Smoothness as lifting through the brane tower: `v` is smooth exactly when
     every obstruction class `κ_n(v)` vanishes. `obstruction n` is `κ_n(v)` at
-    tower level `n`, valued in a coefficient group modelled by `ℕ` with its
-    distinguished zero; `smooth` is the proposition "`v` lifts through the whole
+    tower level `n`, valued in a coefficient group `B`, of which only the zero is
+    used; `smooth` is the proposition "`v` lifts through the whole
     tower".
 
     Transcribed from the upstream carrier `QOU.FluidDynamics.BlowupYekutieli` in
@@ -258,12 +259,24 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
     `docs/audits/2026-08-30-qns-carriers-are-refutable.lean`. -/
 -- Ref: [leitner2026] def:blowup-yekutieli
 -- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
-class BlowupYekutieli (obstruction : ℕ → ℕ) (smooth : Prop) : Prop where
+class BlowupYekutieli {B : Type*} [Zero B] (obstruction : ℕ → B) (smooth : Prop) : Prop where
   /-- **Smoothness-as-lifting.** `v` is smooth iff every brane-tower
       obstruction class vanishes. The blow-up characterisation — some finite
       level has `κ_{n*}(v) ≠ 0` — is *derived* from this by contraposition,
       not assumed. -/
   smooth_iff_all_obstructions_vanish : smooth ↔ ∀ n : ℕ, obstruction n = 0
+
+/-- **The class holds for a tower whose obstructions do not depend on the choice of the lifts.**
+    Let `κ n x = 0` say that the element `x` of level `n` lifts to level `n + 1`, and let `κ n` take
+    the value `k n` on every element over `v`. Then "`v` lifts through the tower" and `k` satisfy
+    the class. Without the independence there is no such `k`
+    (`QOU.LiftingDescent.TowerLifting.exists_choice_dependent`). -/
+-- Ref: [leitner2026] prop:tower-lifting-obstruction
+theorem blowupYekutieli_of_independent {X : ℕ → Type*} {π : ∀ n, X (n + 1) → X n} {B : Type*}
+    [Zero B] {κ : ∀ n, X n → B} (hκ : ∀ n x, κ n x = 0 ↔ ∃ y, π n y = x) {v : X 0} {k : ℕ → B}
+    (hk : ∀ n x, QOU.LiftingDescent.TowerLifting.down π n x = v → κ n x = k n) :
+    BlowupYekutieli k (QOU.LiftingDescent.TowerLifting.LiftsThrough π v) :=
+  ⟨QOU.LiftingDescent.TowerLifting.liftsThrough_iff_of_independent hκ hk⟩
 
 /-- **§3b-cond hypothesis class** for `conj:regularity-breakdown`.
 

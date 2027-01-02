@@ -69,6 +69,13 @@ Not progress toward a proof. Eliminating a route narrows the search; it does not
 advance it. The conjecture is exactly as open as before.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import subprocess
@@ -204,7 +211,7 @@ def main() -> int:
     except Exception:
         head = "unknown"
     out = HERE / "qbeta-covariance-kernel-p3-special.witness.json"
-    out.write_text(json.dumps({
+    out.write_text(json.dumps(_WB.stamp_staleness_metadata({
         "computation": "qbeta-covariance-kernel-p3-special",
         "q0Anchor": "independent", "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal",
         "assertions": a, "allPassed": bool(ok),
@@ -216,7 +223,7 @@ def main() -> int:
         "provenance": {"headSha": head,
                        "producer": "computations/qbeta/qbeta_covariance_kernel_p3_special_probe.py",
                        "elapsed_s": round(time.monotonic() - t0, 3)},
-    }, indent=2) + "\n")
+    }, script_path=__file__, engine=None, q0_anchor=False), indent=2) + "\n")
     print(f"witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

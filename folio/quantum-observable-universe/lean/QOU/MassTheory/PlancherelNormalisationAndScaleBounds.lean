@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -63,200 +63,227 @@ namespace QOU.MassTheory.PlancherelNormalisationAndScaleBounds
 
 section AlgebraicIdentities
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_mul {a b : K} (ha : IsUnit a) (hb : IsUnit b) :
+    ri (a * b) = ri a * ri b := by
+  obtain ⟨u, rfl⟩ := ha
+  obtain ⟨v, rfl⟩ := hb
+  rw [← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, Ring.inverse_unit, mul_inv_rev,
+    Units.val_mul, mul_comm]
+
+private theorem ri_ri {a : K} (ha : IsUnit a) : ri (ri a) = a := by
+  obtain ⟨u, rfl⟩ := ha
+  rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+
+private theorem ri_pow {a : K} (ha : IsUnit a) (n : ℕ) : ri (a ^ n) = ri a ^ n := by
+  obtain ⟨u, rfl⟩ := ha
+  rw [← Units.val_pow_eq_pow_val, Ring.inverse_unit, Ring.inverse_unit, ← inv_pow,
+    Units.val_pow_eq_pow_val]
 
 /-! ### 1. Bean `qou-24w9`: `q`-Schur vs Wenzl/Markov Plancherel Normalisation -/
 
 /-- Balanced `[3]_q!^bal = (q + q⁻¹)(q² + 1 + q⁻²)`. -/
-def qFactThreeBalanced (q : K) : K := (q + q⁻¹) * (q ^ 2 + 1 + (q⁻¹) ^ 2)
+noncomputable def qFactThreeBalanced (q : K) : K := (q + ri q) * (q ^ 2 + 1 + ri q ^ 2)
 
 /-- `q`-Schur Plancherel weight for `λ = (3)`, content sum `c((3)) = 0 + 1 + 2 = 3`. -/
-def ySchur3 (q : K) : K := q ^ 3 / qFactThreeBalanced q
+noncomputable def ySchur3 (q : K) : K := q ^ 3 * ri (qFactThreeBalanced q)
 
 /-- `q`-Schur Plancherel weight for `λ = (2,1)`, content sum `c((2,1)) = 0 + 1 - 1 = 0`. -/
-def ySchur21 (q : K) : K := 1 / qFactThreeBalanced q
+noncomputable def ySchur21 (q : K) : K := ri (qFactThreeBalanced q)
 
 /-- `q`-Schur Plancherel weight for `λ = (1,1,1)`, content sum `c((1,1,1)) = 0 - 1 - 2 = -3`. -/
-def ySchur111 (q : K) : K := (q ^ 3)⁻¹ / qFactThreeBalanced q
+noncomputable def ySchur111 (q : K) : K := ri (q ^ 3) * ri (qFactThreeBalanced q)
 
 /-- **The `F_Bor` normaliser `[3]_q!^bal / q³` is identically `(y_{(3)}^Schur(q))⁻¹`
 and expands to `(1 + 2q² + 2q⁴ + q⁶) / q⁶`.** -/
-theorem qschur_trivial_inv_eq_fbor_normaliser (q : K) (hq : q ≠ 0) :
-    (ySchur3 q)⁻¹ = qFactThreeBalanced q / q ^ 3 ∧
-      (ySchur3 q)⁻¹ = (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) / q ^ 6 := by
-  constructor
-  · unfold ySchur3
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
-  · unfold ySchur3 qFactThreeBalanced
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q⁻¹^3*(q^5*q⁻¹^2 + q^4*q⁻¹ + 2*q^3*q⁻¹^2 + q^3 + 2*q^2*q⁻¹ + 2*q*q⁻¹^2
-        + q + q⁻¹)) * (mul_inv_cancel₀ hq)
+theorem qschur_trivial_inv_eq_fbor_normaliser (q : K) (hq : IsUnit q)
+    (hF : IsUnit (qFactThreeBalanced q)) :
+    ri (ySchur3 q) = qFactThreeBalanced q * ri (q ^ 3) ∧
+      ri (ySchur3 q) = (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) * ri (q ^ 6) := by
+  have h1 : ri (ySchur3 q) = qFactThreeBalanced q * ri (q ^ 3) := by
+    unfold ySchur3
+    rw [ri_mul (hq.pow 3) hF.ringInverse, ri_ri hF, mul_comm]
+  refine ⟨h1, ?_⟩
+  rw [h1]
+  unfold qFactThreeBalanced
+  rw [ri_pow hq 3, ri_pow hq 6]
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination (-ri q ^ 3 * (q ^ 5 * ri q ^ 2 + q ^ 4 * ri q + 2 * q ^ 3 * ri q ^ 2 + q ^ 3
+    + 2 * q ^ 2 * ri q + 2 * q * ri q ^ 2 + q + ri q)) * e
 
 /-- **Bar-conjugate duality of the extremal `q`-Schur Plancherel weights.**
 Under `q ↦ q⁻¹`, the trivial block `(3)` and sign block `(1,1,1)` swap, and their
 inverse normalisers differ by `q⁶`. -/
-theorem qschur_bar_conjugate_duality (q : K) (hq : q ≠ 0) :
-    ySchur111 q = ySchur3 q⁻¹ ∧ (ySchur111 q)⁻¹ = q ^ 6 * (ySchur3 q)⁻¹ := by
+theorem qschur_bar_conjugate_duality (q : K) (hq : IsUnit q)
+    (hF : IsUnit (qFactThreeBalanced q)) :
+    ySchur111 q = ySchur3 (ri q) ∧ ri (ySchur111 q) = q ^ 6 * ri (ySchur3 q) := by
   constructor
   · unfold ySchur111 ySchur3 qFactThreeBalanced
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
+    rw [ri_ri hq, ri_pow hq 3]
+    ring_nf
   · unfold ySchur111 ySchur3
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)) * (mul_inv_cancel₀ hq)
+    rw [ri_mul (hq.pow 3).ringInverse hF.ringInverse, ri_mul (hq.pow 3) hF.ringInverse,
+      ri_ri (hq.pow 3), ri_ri hF, ri_pow hq 3]
+    have e := Ring.mul_inverse_cancel q hq
+    linear_combination (-q ^ 3 * qFactThreeBalanced q * (q ^ 2 * ri q ^ 2 + q * ri q + 1)) * e
 
 /-- Convention-D Wenzl/Markov weight for `λ = (3)` on `H₃(q)`:
 `y_{(3)}^Wenzl(q) = (q² + q⁻²) / (q + q⁻¹)²`. -/
-def yWenzl3 (q : K) : K := (q ^ 2 + (q ^ 2)⁻¹) / (q + q⁻¹) ^ 2
+noncomputable def yWenzl3 (q : K) : K := (q ^ 2 + ri (q ^ 2)) * ri ((q + ri q) ^ 2)
 
 /-- Convention-D Wenzl/Markov weight for `λ = (2,1)` on `H₃(q)`:
 `y_{(2,1)}^Wenzl(q) = 1 / (q + q⁻¹)²`. -/
-def yWenzl21 (q : K) : K := 1 / (q + q⁻¹) ^ 2
+noncomputable def yWenzl21 (q : K) : K := ri ((q + ri q) ^ 2)
 
 /-- Convention-D Wenzl/Markov weight for `λ = (1,1,1)` on `H₃(q)` vanishes identically. -/
 def yWenzl111 (_q : K) : K := 0
 
 /-- **The Wenzl weights on `H₃(q)` are trace-normalised (`tr_M(1) = 1`).** -/
-theorem wenzl_weights_trace_normalised (q : K) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) :
+theorem wenzl_weights_trace_normalised (q : K) (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) :
     1 * yWenzl3 q + 2 * yWenzl21 q + 1 * yWenzl111 q = 1 := by
-  have hq21 : q ^ 2 + 1 ≠ 0 := by
-    intro h0
-    apply hq2
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q) * (mul_inv_cancel₀ hq) + (q⁻¹) * h0
-  have hden : 1 + q ^ 2 * 2 + q ^ 4 ≠ 0 := by
-    have hsq : 1 + q ^ 2 * 2 + q ^ 4 = (q ^ 2 + 1) ^ 2 := by ring
-    rw [hsq]
-    exact pow_ne_zero 2 hq21
   unfold yWenzl3 yWenzl21 yWenzl111
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^3*q⁻¹*(q + q⁻¹)⁻¹^2 - 2*q^2*q⁻¹^2*(q + q⁻¹)⁻¹^2 - q^2*(q
-      + q⁻¹)⁻¹^2 - q*q⁻¹^3*(q + q⁻¹)⁻¹^2 - 2*q*q⁻¹*(q + q⁻¹)⁻¹^2 + q*q⁻¹ - q⁻¹^2*(q
-      + q⁻¹)⁻¹^2 - 2*(q + q⁻¹)⁻¹^2 + 1) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*(q*(q + q⁻¹)⁻¹
-      + q⁻¹*(q + q⁻¹)⁻¹ + 1)) * (mul_inv_cancel₀ hq2)
+  rw [ri_pow hq 2, ri_pow hq2 2]
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (q + ri q) hq2
+  linear_combination (-q ^ 3 * ri q * ri (q + ri q) ^ 2 - 2 * q ^ 2 * ri q ^ 2 * ri (q + ri q) ^ 2
+    - q ^ 2 * ri (q + ri q) ^ 2 - q * ri q ^ 3 * ri (q + ri q) ^ 2
+    - 2 * q * ri q * ri (q + ri q) ^ 2 + q * ri q - ri q ^ 2 * ri (q + ri q) ^ 2
+    - 2 * ri (q + ri q) ^ 2 + 1) * e
+    + (q ^ 2 * ri q ^ 2 * (q * ri (q + ri q) + ri q * ri (q + ri q) + 1)) * e2
 
 /-- **The inverse Wenzl weight of the standard `(2,1)` block is `[2]_q² = (q + q⁻¹)² = (q - q⁻¹)² + 4`.**
 This collapses the Wenzl standard-block option and the Temperley–Lieb `δ^{n-1}` option
 into a single identity and identifies it with the Borromean trace denominator `h² + 4`. -/
-theorem wenzl_standard_block_inv_eq_two_bracket_sq (q : K) (hq : q ≠ 0) :
-    (yWenzl21 q)⁻¹ = (q + q⁻¹) ^ 2 ∧
-      (yWenzl21 q)⁻¹ = (q - q⁻¹) ^ 2 + 4 := by
-  constructor
-  · unfold yWenzl21
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · unfold yWenzl21
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (4) * (mul_inv_cancel₀ hq)
+theorem wenzl_standard_block_inv_eq_two_bracket_sq (q : K) (hq : IsUnit q)
+    (hq2 : IsUnit (q + ri q)) :
+    ri (yWenzl21 q) = (q + ri q) ^ 2 ∧
+      ri (yWenzl21 q) = (q - ri q) ^ 2 + 4 := by
+  have h1 : ri (yWenzl21 q) = (q + ri q) ^ 2 := by
+    unfold yWenzl21
+    exact ri_ri (hq2.pow 2)
+  refine ⟨h1, ?_⟩
+  rw [h1]
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination 4 * e
 
 /-- Phase-1c character `χ^{(2,1)}(β_Bor, q)` on the 3-strand Borromean braid. -/
-def chiBorromean21 (q : K) : K :=
-  (-q ^ 12 + 3 * q ^ 10 - 3 * q ^ 8 + 4 * q ^ 6 - 3 * q ^ 4 + 3 * q ^ 2 - 1) / q ^ 6
+noncomputable def chiBorromean21 (q : K) : K :=
+  (-q ^ 12 + 3 * q ^ 10 - 3 * q ^ 8 + 4 * q ^ 6 - 3 * q ^ 4 + 3 * q ^ 2 - 1) * ri (q ^ 6)
 
 /-- Lean-proved Borromean Markov trace closed form in terms of `h = q - q⁻¹`. -/
-def trMBorromean (q : K) : K :=
-  (4 + (q - q⁻¹) ^ 2 - 3 * (q - q⁻¹) ^ 4 - (q - q⁻¹) ^ 6) / ((q - q⁻¹) ^ 2 + 4)
+noncomputable def trMBorromean (q : K) : K :=
+  (4 + (q - ri q) ^ 2 - 3 * (q - ri q) ^ 4 - (q - ri q) ^ 6) * ri ((q - ri q) ^ 2 + 4)
 
 /-- **Three-way algebraic reconstruction**: the convention-D Wenzl weights combined with
 the Phase-1c character `χ^{(2,1)}(β_Bor, q)` reproduce `trMBorromean q` identically. -/
-theorem wenzl_reconstructs_borromean_trM (q : K) (hq : q ≠ 0) (_hq2 : q + q⁻¹ ≠ 0) :
+theorem wenzl_reconstructs_borromean_trM (q : K) (hq : IsUnit q) (_hq2 : IsUnit (q + ri q)) :
     yWenzl3 q * 1 + yWenzl21 q * chiBorromean21 q + yWenzl111 q * 1 =
       trMBorromean q := by
   unfold yWenzl3 yWenzl21 yWenzl111 chiBorromean21 trMBorromean
-  have hdenom : (q - q⁻¹) ^ 2 + 4 = (q + q⁻¹) ^ 2 := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-4) * (mul_inv_cancel₀ hq)
-  rw [hdenom]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q + q⁻¹)⁻¹^2*(q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5
-      + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹
-      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 4*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 4*q^4*q⁻¹^4
-      + 3*q^4*q⁻¹^2 + 3*q^4 + 3*q^3*q⁻¹^5 - 4*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
-      + 16*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 2*q*q⁻¹ + 3*q⁻¹^4 - 4)) * (mul_inv_cancel₀ hq)
+  have e := Ring.mul_inverse_cancel q hq
+  have hdenom : (q - ri q) ^ 2 + 4 = (q + ri q) ^ 2 := by linear_combination (-4 : K) * e
+  rw [hdenom, ri_pow hq 2, ri_pow hq 6, ri_pow _hq2 2]
+  linear_combination (-ri (q + ri q) ^ 2 * (q ^ 11 * ri q ^ 5 + q ^ 10 * ri q ^ 4
+    - 3 * q ^ 9 * ri q ^ 5 + q ^ 9 * ri q ^ 3 - 3 * q ^ 8 * ri q ^ 4 + q ^ 8 * ri q ^ 2
+    + 3 * q ^ 7 * ri q ^ 5 - 3 * q ^ 7 * ri q ^ 3 + q ^ 7 * ri q + 3 * q ^ 6 * ri q ^ 4
+    - 3 * q ^ 6 * ri q ^ 2 + q ^ 6 - 4 * q ^ 5 * ri q ^ 5 + 3 * q ^ 5 * ri q ^ 3
+    - 3 * q ^ 5 * ri q - 4 * q ^ 4 * ri q ^ 4 + 3 * q ^ 4 * ri q ^ 2 + 3 * q ^ 4
+    + 3 * q ^ 3 * ri q ^ 5 - 4 * q ^ 3 * ri q ^ 3 - 12 * q ^ 3 * ri q + 3 * q ^ 2 * ri q ^ 4
+    + 16 * q ^ 2 * ri q ^ 2 - 3 * q * ri q ^ 5 - 12 * q * ri q ^ 3 - 2 * q * ri q
+    + 3 * ri q ^ 4 - 4)) * e
 
 /-- **Net bar-asymmetry across `m_μ · F_Bor`.**
 Since `ℏ_sym² := q - 2 + q⁻¹ = q · ℏ_q²` where `ℏ_q = (q - 1)/q`, combining `1/ℏ_q²`
 with `[3]_q!^bal / q³` leaves a net `q⁻²` asymmetry relative to the bar-symmetric
 factor `[3]_q!^bal / ℏ_sym²`. -/
 theorem net_bar_asymmetry_mmu_fbor (q : K)
-    (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (_hsym : q - 2 + q⁻¹ ≠ 0) :
-    (q - 2 + q⁻¹) = q * ((q - 1) / q) ^ 2 ∧
-      (1 / ((q - 1) / q) ^ 2) * (qFactThreeBalanced q / q ^ 3) =
-        qFactThreeBalanced q / (q ^ 2 * (q - 2 + q⁻¹)) := by
-  have h1 : q - 2 + q⁻¹ = q * ((q - 1) / q) ^ 2 := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q^2*q⁻¹ + 2*q*q⁻¹ - q - q⁻¹ + 2) * (mul_inv_cancel₀ hq)
+    (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    (q - 2 + ri q) = q * ((q - 1) * ri q) ^ 2 ∧
+      ri (((q - 1) * ri q) ^ 2) * (qFactThreeBalanced q * ri (q ^ 3)) =
+        qFactThreeBalanced q * ri (q ^ 2 * (q - 2 + ri q)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have h1 : q - 2 + ri q = q * ((q - 1) * ri q) ^ 2 := by
+    linear_combination (-q ^ 2 * ri q + 2 * q * ri q - q - ri q + 2) * e
   refine ⟨h1, ?_⟩
-  rw [h1]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  have hhq : IsUnit ((q - 1) * ri q) := hq1.mul hq.ringInverse
+  rw [h1, ri_mul (hq.pow 2) (hq.mul (hhq.pow 2)), ri_mul hq (hhq.pow 2),
+    ri_pow hq 3, ri_pow hq 2]
+  ring
 
 /-! ### 2. Bean `qou-r0dn`: Per-Knot Hyperbolic Volume Scaling -/
 
 /-- Per-knot mass prediction `m(K) = m_e · (Vol(K) / ℏ_q²) · tr_M(K)`. -/
-def perKnotMass (me vol hbar_q trM : K) : K := me * (vol / hbar_q ^ 2) * trM
+noncomputable def perKnotMass (me vol hbar_q trM : K) : K := me * (vol * ri (hbar_q ^ 2)) * trM
 
 /-- **Volume-ratio scaling and relative substitution error.**
 At fixed `(m_e, ℏ_q, tr_M)`, the ratio of per-knot mass predictions equals `V₁ / V₂`,
 and the relative error of substituting `V_sub` for `V_true` equals `(V_sub - V_true) / V_true`. -/
 theorem perKnotMass_ratio_and_rel_err (me V_sub V_true hbar_q trM : K)
-    (hme : me ≠ 0) (hV : V_true ≠ 0) (hh : hbar_q ≠ 0) (htr : trM ≠ 0) :
-    perKnotMass me V_sub hbar_q trM / perKnotMass me V_true hbar_q trM = V_sub / V_true ∧
-      (perKnotMass me V_sub hbar_q trM - perKnotMass me V_true hbar_q trM) /
-        perKnotMass me V_true hbar_q trM = (V_sub - V_true) / V_true := by
+    (hme : IsUnit me) (hV : IsUnit V_true) (hh : IsUnit hbar_q) (htr : IsUnit trM) :
+    perKnotMass me V_sub hbar_q trM * ri (perKnotMass me V_true hbar_q trM) =
+        V_sub * ri V_true ∧
+      (perKnotMass me V_sub hbar_q trM - perKnotMass me V_true hbar_q trM) *
+        ri (perKnotMass me V_true hbar_q trM) = (V_sub - V_true) * ri V_true := by
   unfold perKnotMass
+  have hinv : ri (me * (V_true * ri (hbar_q ^ 2)) * trM) =
+      ri me * (ri V_true * hbar_q ^ 2) * ri trM := by
+    rw [ri_mul (hme.mul (hV.mul (hh.pow 2).ringInverse)) htr,
+      ri_mul hme (hV.mul (hh.pow 2).ringInverse),
+      ri_mul hV (hh.pow 2).ringInverse, ri_ri (hh.pow 2)]
+  have eme := Ring.mul_inverse_cancel me hme
+  have eh := Ring.mul_inverse_cancel (hbar_q ^ 2) (hh.pow 2)
+  have etr := Ring.mul_inverse_cancel trM htr
+  rw [hinv]
   constructor
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (V_sub*V_true⁻¹) * (mul_inv_cancel₀ hme)
-        + (-me*V_sub*me⁻¹*V_true⁻¹*(hbar_q^2*trM*hbar_q⁻¹^2*trM⁻¹ - 1)) * (mul_inv_cancel₀ hV)
-        + (me*V_true*V_sub*me⁻¹*V_true⁻¹^2*(hbar_q*hbar_q⁻¹ + 1)) * (mul_inv_cancel₀ hh)
-        + (me*V_true*hbar_q^2*V_sub*me⁻¹*V_true⁻¹^2*hbar_q⁻¹^2) * (mul_inv_cancel₀ htr)
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-V_true⁻¹*(V_true - V_sub)) * (mul_inv_cancel₀ hme)
-        + (me*me⁻¹*V_true⁻¹*(V_true - V_sub)*(hbar_q^2*trM*hbar_q⁻¹^2*trM⁻¹
-        - 1)) * (mul_inv_cancel₀ hV)
-        + (-me*V_true*me⁻¹*V_true⁻¹^2*(V_true - V_sub)*(hbar_q*hbar_q⁻¹
-        + 1)) * (mul_inv_cancel₀ hh)
-        + (-me*V_true*hbar_q^2*me⁻¹*V_true⁻¹^2*hbar_q⁻¹^2*(V_true - V_sub)) * (mul_inv_cancel₀ htr)
+  · linear_combination (V_sub * ri V_true) * eme
+      + (me * ri me * V_sub * ri V_true) * eh
+      + (me * ri me * hbar_q ^ 2 * ri (hbar_q ^ 2) * V_sub * ri V_true) * etr
+  · linear_combination ((V_sub - V_true) * ri V_true) * eme
+      + (me * ri me * (V_sub - V_true) * ri V_true) * eh
+      + (me * ri me * hbar_q ^ 2 * ri (hbar_q ^ 2) * (V_sub - V_true) * ri V_true) * etr
 
 /-! ### 3. Bean `qou-hgm6`: Berezinian Cross-Term & `ρ_binding` Constancy -/
 
 /-- Multiplicative lift `(A - B D⁻¹ C) / A` on the bar-even face from the Berezinian
 off-diagonal cross-term `t = B D⁻¹ C`. -/
-def berezinianEvenLift (A B C D : K) : K := (A - B * D⁻¹ * C) / A
+noncomputable def berezinianEvenLift (A B C D : K) : K := (A - B * ri D * C) * ri A
 
 /-- **Zero-mixing, exact surjectivity witness, and residual decomposition of the Berezinian lift.** -/
 theorem berezinianEvenLift_fit_and_residual (A B C D rStar : K)
-    (hA : A ≠ 0) (hC : C ≠ 0) (hD : D ≠ 0) :
+    (hA : IsUnit A) (hC : IsUnit C) (hD : IsUnit D) :
     berezinianEvenLift A 0 C D = 1 ∧
-      berezinianEvenLift A (A * (1 - rStar) * D * C⁻¹) C D = rStar ∧
-      berezinianEvenLift A B C D - rStar = (A * (1 - rStar) - B * D⁻¹ * C) / A := by
+      berezinianEvenLift A (A * (1 - rStar) * D * ri C) C D = rStar ∧
+      berezinianEvenLift A B C D - rStar = (A * (1 - rStar) - B * ri D * C) * ri A := by
   unfold berezinianEvenLift
+  have eA := Ring.mul_inverse_cancel A hA
+  have eC := Ring.mul_inverse_cancel C hC
+  have eD := Ring.mul_inverse_cancel D hD
   refine ⟨?_, ?_, ?_⟩
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (1) * (mul_inv_cancel₀ hA)
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (A*C*D*A⁻¹*C⁻¹*D⁻¹ - A*A⁻¹ + rStar) * (mul_inv_cancel₀ hA)
-        + (-A*A⁻¹*(A*A⁻¹ - rStar)) * (mul_inv_cancel₀ hC)
-        + (-A*C*A⁻¹*C⁻¹*(A*A⁻¹ - rStar)) * (mul_inv_cancel₀ hD)
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (rStar) * (mul_inv_cancel₀ hA)
+  · linear_combination eA
+  · linear_combination rStar * eA
+      + (-A * ri A * (1 - rStar)) * eC
+      + (-A * ri A * C * ri C * (1 - rStar)) * eD
+  · linear_combination rStar * eA
 
 /-- **Scale-free `ρ_binding` constancy across mirror pairs.**
 If `B_T = α_M · t_T` and `B_He3 = α_M · t_He3` share a single universal calibration `α_M`,
 then their scale-free ratios `B / |tr_M|` agree identically. -/
 theorem rho_binding_mirror_mismatch_zero_of_universal (alphaM tT tHe3 : K)
-    (htT : tT ≠ 0) (htHe3 : tHe3 ≠ 0) :
-    (alphaM * tT) / tT - (alphaM * tHe3) / tHe3 = 0 := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (alphaM*(tT*tHe3*tT⁻¹*tHe3⁻¹ - tT*tT⁻¹
-      + tHe3*tHe3⁻¹)) * (mul_inv_cancel₀ htT) + (-tT^2*alphaM*tT⁻¹^2) * (mul_inv_cancel₀ htHe3)
+    (htT : IsUnit tT) (htHe3 : IsUnit tHe3) :
+    (alphaM * tT) * ri tT - (alphaM * tHe3) * ri tHe3 = 0 := by
+  have eT := Ring.mul_inverse_cancel tT htT
+  have eH := Ring.mul_inverse_cancel tHe3 htHe3
+  linear_combination alphaM * eT - alphaM * eH
 
 /-- **Dimensionless mass ratios cancel the `m_e` scale factor identically (`qou-zufe`).** -/
-theorem dimensionless_mass_ratio_cancels_me (me R1 R2 : K) (hme : me ≠ 0) :
-    (me * R1) / (me * R2) = R1 / R2 :=
-  mul_div_mul_left R1 R2 hme
+theorem dimensionless_mass_ratio_cancels_me (me R1 R2 : K) (hme : IsUnit me) (hR2 : IsUnit R2) :
+    (me * R1) * ri (me * R2) = R1 * ri R2 := by
+  rw [ri_mul hme hR2]
+  have eme := Ring.mul_inverse_cancel me hme
+  linear_combination R1 * ri R2 * eme
 
 end AlgebraicIdentities
 

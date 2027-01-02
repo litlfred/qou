@@ -13,5 +13,13 @@
     "g_A_rel_err": "-0.005084841803545702402",
     "g_A_z_pull": "-4.98862095096",
     "disclosure": "first run used K^(1/2)=diag(q^(1/4),q^(-1/4)) (sqrt q) and gave 1.25814 (-1.35%); corrected to corpus [2]_q = q + 1/q, which moved the result toward PDG"
-  }
+  },
+  "scriptFile": "ga_qcg_axial_probe.py",
+  "scriptHash": "c6f27dcaa447",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:58:24.957019+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

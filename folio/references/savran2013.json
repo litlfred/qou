@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "savran2013",
+  "title": "Experimental studies of the pygmy dipole resonance",
+  "author": [
+    {
+      "family": "Savran",
+      "given": "D."
+    },
+    {
+      "family": "Aumann",
+      "given": "T."
+    },
+    {
+      "family": "Zilges",
+      "given": "A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "70",
+  "page": "210-245",
+  "DOI": "10.1016/j.ppnp.2013.02.003",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/j.ppnp.2013.02.003",
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "note": "verified 2026-12-27 on the GSI repository record GSI-2013-02391 (title, journal, volume, pages, 2013, DOI). The authors are from the Lean site; the GSI page showed none."
+}

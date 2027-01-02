@@ -158,4 +158,29 @@ theorem descent_both_levels (hG : V.toPresheaf.BinaryGluing) :
   ⟨V.chiralityDescent_of_ring_gluing hG,
     V.toMonoidPresheaf.units_binaryGluing (by rw [toMonoidPresheaf_toPresheaf]; exact hG)⟩
 
+omit V in
+/-- **Chirality descent without addition**, every item of `prop:chirality-pullback`. (1) Restriction of
+units is a group map. (2) Units glue when the monoids do. (3) Forgetting addition keeps the underlying
+presheaf. (4) A root is a unit with inverse the partner root, injectively and naturally. (5) Gluing of
+the rings gives gluing of the roots and of the units. -/
+theorem chirality_pullback :
+    (∀ (M : MonoidPresheaf.{u, v} α) {a b : α} (h : a ≤ b) (x y : (M.mon b)ˣ),
+      M.units.res h (x * y) = M.units.res h x * M.units.res h y ∧
+        M.units.res h x⁻¹ = (M.units.res h x)⁻¹) ∧
+    (∀ M : MonoidPresheaf.{u, v} α, M.toPresheaf.BinaryGluing → M.units.BinaryGluing) ∧
+    ∀ V : VacuumPresheaf.{u, v} α,
+      (V.toMonoidPresheaf.toPresheaf = V.toPresheaf ∧
+        (V.toMonoidPresheaf.toPresheaf.BinaryGluing ↔ V.toPresheaf.BinaryGluing)) ∧
+      ((∀ (a : α) (x : V.Root a), (V.rootUnit x : V.ring a) = x.1 ∧
+          (((V.rootUnit x)⁻¹ : (V.ring a)ˣ) : V.ring a) = -x.1 - V.δ a) ∧
+        (∀ a : α, Function.Injective (V.rootUnit (a := a))) ∧
+        ∀ {a b : α} (h : a ≤ b) (x : V.Root b),
+          V.rootUnit (V.roots.res h x) = V.toMonoidPresheaf.units.res h (V.rootUnit x)) ∧
+      (V.toPresheaf.BinaryGluing →
+        V.roots.BinaryGluing ∧ V.toMonoidPresheaf.units.BinaryGluing) :=
+  ⟨fun M _ _ h x y => ⟨map_mul (Units.map (M.res h)) x y, M.units_res_inv h x⟩,
+    fun M => M.units_binaryGluing, fun V => ⟨⟨V.toMonoidPresheaf_toPresheaf, Iff.rfl⟩,
+      ⟨fun _ _ => ⟨rfl, rfl⟩, fun _ => V.rootUnit_injective, V.rootUnit_res⟩,
+      fun hG => ⟨V.roots_binaryGluing hG, (V.descent_both_levels hG).2⟩⟩⟩
+
 end QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf

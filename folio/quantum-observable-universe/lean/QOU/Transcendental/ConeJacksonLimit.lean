@@ -27,11 +27,12 @@ No measured value. That the Bloch–Wigner volume function is such an `F`, with 
 namespace QOU.MassTheory.ConeJacksonLimit
 
 open Finset Filter Topology QOU.MassTheory.ConeJacksonVolume
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
 
 /-- **The cone limit.** -/
 theorem tendsto_cone_limit {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (F : ℝ → ℝ)
     (hc : ContinuousAt F 0) (h0 : F 0 = 0) :
-    Tendsto (jacksonInt p) atTop (𝓝 (1 - p)⁻¹) ∧
+    Tendsto (qIntPoly p) atTop (𝓝 (1 - p)⁻¹) ∧
     Tendsto (fun N : ℕ => (∑ a ∈ range N, ∑ b ∈ range N,
         jacksonDiff p (jacksonDiff p F) (p ^ (a + b))) / (1 - p) ^ 2) atTop
       (𝓝 (F 1 / (1 - p) ^ 2)) := by

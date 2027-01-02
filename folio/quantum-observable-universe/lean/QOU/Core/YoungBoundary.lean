@@ -21,7 +21,7 @@ not, and the row of the point decides.
 It follows that `|ω(u) - ω(u')| ≤ |u - u'|` (`abs_boundary_sub_le`), so `ω` is a continuous diagram in Biane's sense. All statements hold
 over any ordered commutative ring with a floor function.
 
--- Ref: [biane2001] §1.1 (arXiv math/0006111v2)
+-- Ref: [biane2000] §1.1 (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false
@@ -76,7 +76,7 @@ theorem exists_boundary_eq_abs : ∃ r : R, ∀ u : R, r ≤ |u| → boundary μ
   refine ⟨∑ c ∈ μ.cells, |(content c : R)| + 1, fun u hu => boundary_eq_abs μ fun c hc => ?_⟩
   have h1 := single_le_sum (f := fun c => |(content c : R)|) (fun c _ => abs_nonneg _) hc
   have h2 := abs_sub_abs_le_abs_sub u (content c)
-  simp only at h1
+  try simp only at h1
   linarith
 
 /-- The boundary, row by row. -/

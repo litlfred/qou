@@ -54,5 +54,14 @@
     }
   ],
   "consequence": "SHAPE constraint only: a bar-odd swing carried by this construction must have the form S = (q - q^{-1}) * (bar-even). This does NOT supply the magnitude and is NOT a derivation of c_3 -- the magnitude gate is bean qou-qb8e.",
-  "scope": "scope-(a). n=3 mechanism check. The R-matrix decomposition itself is symbolic in q and n-independent (it is the Hecke quadratic relation), but the S_odd factorization is measured only at the two n=3 root-of-unity points."
+  "scope": "scope-(a). n=3 mechanism check. The R-matrix decomposition itself is symbolic in q and n-independent (it is the Hecke quadratic relation), but the S_odd factorization is measured only at the two n=3 root-of-unity points.",
+  "scriptFile": "hh1_bar_odd_channel_is_skein_generated.py",
+  "scriptHash": "544e0e44043b",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:07:43.743169+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic HH1 bar-odd skein-generation algebra over generic q; no q0 calibration pin enters the computation."
 }

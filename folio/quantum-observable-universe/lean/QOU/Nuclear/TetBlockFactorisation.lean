@@ -335,4 +335,35 @@ theorem hN_isCoeff (N : ℕ) :
         simp only [hN]; ring_nf
     rw [prod_range_succ, mul_comm (∏ i ∈ range N, _) _, ← mul_assoc, hs, ih]
 
+open QOU.QBeta.TetIndexDegree in
+/-- **The tetrahedron index is a product of two blocks**, every item of `prop:tetrahedron-index-block-product`. The series
+`pN N n` and `hN N n` are the coefficients of the two finite products. (a) They agree with `(-1)^n q^{n(n-1)/2}/(q)_n` and
+`1/(q)_n` up to a multiple of `q^N`. (b) For `N > |j| + (2|m| + |j| + 2)(|m| + 1)` only finitely many terms of the sum
+`b_N(m,e)` have a coefficient of `q^j`, and their sum is the coefficient of `q^j` in `t^{em} I(m,e)`. -/
+theorem tetrahedron_index_block_product :
+    (∀ N : ℕ, (∀ n, (∏ i ∈ range N, (1 - Polynomial.C ((PowerSeries.X : PowerSeries ℤ) ^ i) * Polynomial.X)).coeff n = pN N n) ∧
+      PowerSeries.mk (hN N) * ∏ i ∈ range N, (1 - PowerSeries.C ((PowerSeries.X : PowerSeries ℤ) ^ i) * PowerSeries.X) = 1) ∧
+    (∀ N n : ℕ, X ^ N ∣ pN N n - (-1) ^ n * X ^ n.choose 2 * iqp n ∧ X ^ N ∣ hN N n - iqp n) ∧
+    ∀ (m e j : ℤ) (N : ℕ), |j| + (2 * |m| + |j| + 2) * (|m| + 1) < N →
+      (Function.support fun n : ℕ => if 0 ≤ (n : ℤ) + e then cz (pN N n * hN N ((n : ℤ) + e).toNat) (j - (1 - m) * n) else 0).Finite ∧
+      ∑ᶠ n : ℕ, (if 0 ≤ (n : ℤ) + e then cz (pN N n * hN N ((n : ℤ) + e).toNat) (j - (1 - m) * n) else 0) =
+        tetCoeff m e (2 * j - e * m) := by
+  refine ⟨fun N => ⟨pN_isCoeff N, hN_isCoeff N⟩, fun N n => ⟨pN_conv N n, hN_conv N n⟩, fun m e j N hj => ?_⟩
+  have hx : ∀ n : ℕ, j - (1 - m) * n = j - n + n * m := fun n => by ring
+  have hs : (Function.support fun n : ℕ => if 0 ≤ (n : ℤ) + e then
+      cz (pN N n * hN N ((n : ℤ) + e).toNat) (j - (1 - m) * n) else 0) ⊆ ↑(range (cutF m j)) := fun n hn => by
+    rw [Function.mem_support] at hn
+    by_contra hc
+    refine hn ?_
+    split_ifs
+    · rw [hx]
+      exact block_far N m j n _ (by simpa using hc)
+    · rfl
+  refine ⟨(range (cutF m j)).finite_toSet.subset hs, ?_⟩
+  have hk : (2 * j - e * m + e * m) / 2 = j := by omega
+  have hc : ((cutF m j : ℕ) : ℤ) = 2 * |m| + |j| + 2 := Int.toNat_of_nonneg (by positivity)
+  rw [finsum_eq_sum_of_support_subset _ hs, tet_block N (cutF m j) m e (2 * j - e * m) (by rw [hk, hc]; exact hj) (by rw [hk]), hk,
+    if_pos (by rw [sub_add_cancel]; exact even_two_mul j), blockF]
+  exact sum_congr rfl fun n _ => by rw [hx]
+
 end QOU.QBeta.TetBlockFactorisation

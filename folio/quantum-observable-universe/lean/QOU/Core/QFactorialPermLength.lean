@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 # QOU.Core.QFactorialPermLength — `∑_σ q^{inv σ} = [n]_q!`
 
 The Mahonian identity over any commutative ring: the generating function of the inversion number
-on `Equiv.Perm (Fin n)` is the `q`-factorial `qfact q n` of `QOU.Core.InvarianceCoefficients`.
+on `Equiv.Perm (Fin n)` is the `q`-factorial `qFactPoly q n`.
 
 Proof: `insertPerm p τ` inserts a new first value `p` into the permutation `τ` of `Fin n`
 (`σ 0 = p`, `σ (succ x) = p.succAbove (τ x)`, order-preserving on the tail). It is a bijection
@@ -23,6 +23,8 @@ No empirical value enters this file.
 -/
 
 namespace QOU.Core.QFactorialPermLength
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qFactPoly)
 
 open Finset QOU.Core.InvarianceCoefficients
 
@@ -93,9 +95,9 @@ theorem inv_insertPerm {n : ℕ} (p : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) :
 
 /-- Mahonian identity: `∑_σ q^{inv σ} = [n]_q!`. -/
 theorem sum_perm_q_pow_inv_eq_qfact {R : Type*} [CommRing R] (q : R) (n : ℕ) :
-    ∑ σ : Equiv.Perm (Fin n), q ^ inv σ = qfact q n := by
+    ∑ σ : Equiv.Perm (Fin n), q ^ inv σ = qFactPoly q n := by
   induction n with
-  | zero => simp [inv, qfact]
+  | zero => simp [inv, qFactPoly]
   | succ n ih =>
     rw [← Fintype.sum_bijective _ insertPerm_bijective
       (fun pt : Fin (n + 1) × Equiv.Perm (Fin n) => q ^ ((pt.1 : ℕ) + inv pt.2))
@@ -105,24 +107,24 @@ theorem sum_perm_q_pow_inv_eq_qfact {R : Type*} [CommRing R] (q : R) (n : ℕ) :
     simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
     rw [ih, qfact_succ, mul_comm]
     congr 1
-    rw [qint, Fin.sum_univ_eq_sum_range (fun i => q ^ i) (n + 1)]
+    rw [qIntPoly, Fin.sum_univ_eq_sum_range (fun i => q ^ i) (n + 1)]
 
 /-- `n = 2`: `1 + q`. -/
 theorem sum_perm_q_pow_inv_two {R : Type*} [CommRing R] (q : R) :
     ∑ σ : Equiv.Perm (Fin 2), q ^ inv σ = 1 + q := by
   rw [sum_perm_q_pow_inv_eq_qfact]
-  simp [qfact, qint, Finset.sum_range_succ, Finset.prod_range_succ]
+  simp [qFactPoly, qIntPoly, Finset.sum_range_succ, Finset.prod_range_succ]
 
 /-- `n = 3`: `(1 + q)(1 + q + q²)`. -/
 theorem sum_perm_q_pow_inv_three {R : Type*} [CommRing R] (q : R) :
     ∑ σ : Equiv.Perm (Fin 3), q ^ inv σ = (1 + q) * (1 + q + q ^ 2) := by
   rw [sum_perm_q_pow_inv_eq_qfact]
-  simp [qfact, qint, Finset.sum_range_succ, Finset.prod_range_succ]
+  simp [qFactPoly, qIntPoly, Finset.sum_range_succ, Finset.prod_range_succ]
 
 /-- `n = 4`: `(1 + q)(1 + q + q²)(1 + q + q² + q³)`. -/
 theorem sum_perm_q_pow_inv_four {R : Type*} [CommRing R] (q : R) :
     ∑ σ : Equiv.Perm (Fin 4), q ^ inv σ = (1 + q) * (1 + q + q ^ 2) * (1 + q + q ^ 2 + q ^ 3) := by
   rw [sum_perm_q_pow_inv_eq_qfact]
-  simp [qfact, qint, Finset.sum_range_succ, Finset.prod_range_succ]
+  simp [qFactPoly, qIntPoly, Finset.sum_range_succ, Finset.prod_range_succ]
 
 end QOU.Core.QFactorialPermLength

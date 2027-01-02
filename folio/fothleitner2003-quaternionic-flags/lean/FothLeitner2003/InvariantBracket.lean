@@ -56,9 +56,9 @@ lemma ext_mem (φ : 𝔤 →ₗ[K] L) {p : ℕ} {P : ExteriorAlgebra K 𝔤} (hP
     ext (A := A) φ P ∈ (⋀[A]^p L) := by
   refine hom_ind (C := fun p P => ext (A := A) φ P ∈ (⋀[A]^p L)) (fun a => ?_)
     (fun n x y hx hy => ?_) (fun n u w _ ih => ?_) hP
-  · dsimp only; rw [AlgHom.commutes, algebraMap_tower]; exact alg_mem _
-  · dsimp only; rw [map_add]; exact Submodule.add_mem _ hx hy
-  · dsimp only; rw [map_mul, ext_ι]; exact ι_mul_mem _ ih
+  · (try dsimp only); rw [AlgHom.commutes, algebraMap_tower]; exact alg_mem _
+  · (try dsimp only); rw [map_add]; exact Submodule.add_mem _ hx hy
+  · (try dsimp only); rw [map_mul, ext_ι]; exact ι_mul_mem _ ih
 
 variable [LieRinehart K A L]
 
@@ -95,8 +95,8 @@ theorem br_ext_zero (P Q : ExteriorAlgebra K 𝔤) :
     br K (ext (A := A) φ P) (ext ψ Q) = 0 := by
   refine hom_cases (C := fun P => br K (ext (A := A) φ P) (ext ψ Q) = 0) (fun x y hx hy => ?_)
     (fun p P hP => ?_) P
-  · dsimp only at hx hy ⊢; rw [map_add, map_add, AddMonoidHom.add_apply, hx, hy, add_zero]
-  dsimp only
+  · (try dsimp only at hx hy ⊢); rw [map_add, map_add, AddMonoidHom.add_apply, hx, hy, add_zero]
+  try dsimp only
   have ht := br_tder K (ext_mem (A := A) φ hP)
   induction Q using left_induction with
   | alg a => rw [AlgHom.commutes, br_const]
@@ -129,10 +129,10 @@ theorem br_ext (P Q : ExteriorAlgebra K 𝔤) :
     br K (ext (A := A) φ P) (ext φ Q) = c • ext φ (br K P Q) := by
   refine hom_cases (C := fun P => br K (ext (A := A) φ P) (ext φ Q) = c • ext φ (br K P Q))
     (fun x y hx hy => ?_) (fun p P hP => ?_) P
-  · dsimp only at hx hy ⊢
+  · try dsimp only at hx hy ⊢
     rw [map_add, map_add, map_add, AddMonoidHom.add_apply, AddMonoidHom.add_apply, hx, hy, map_add,
       smul_add]
-  dsimp only
+  try dsimp only
   have ht := br_tder K (ext_mem (A := A) φ hP)
   have ht' := br_tder K hP
   induction Q using left_induction with

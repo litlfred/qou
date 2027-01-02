@@ -28,8 +28,8 @@ lemma continuous_chartDensity {k : OpenPartialHomeomorph M R3} (hk : SmoothChart
   refine continuous_iff_continuousAt.2 fun z₀ => ?_
   let x₀ := k.symm z₀
   have hC : ContDiffAt ℝ 1 (fun z => extChartAt I x₀ (k.symm z)) z₀ := by
-    have h1 := (contMDiffAt_iff.1 (hk.smooth_symm z₀)).2
-    simpa [Function.comp_def] using h1
+    have h1 := (contMDiffAt_iff.1 (hk.smooth_symm z₀)).2.contDiffAt (by simp)
+    simpa [Function.comp_def, x₀] using h1
   have hs : ∀ᶠ z in 𝓝 z₀, k.symm z ∈ (extChartAt I x₀).source :=
     hk.smooth_symm.continuous.continuousAt.eventually
       ((isOpen_extChartAt_source x₀).mem_nhds (mem_extChartAt_source x₀))

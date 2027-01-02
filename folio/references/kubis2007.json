@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kubis2007",
+  "type": "article-journal",
+  "title": "The nuclear symmetry energy and stability of matter in neutron star",
+  "author": [
+    {
+      "family": "Kubis",
+      "given": "Sebastian"
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "volume": "76",
+  "page": "025801",
+  "DOI": "10.1103/PhysRevC.76.025801",
+  "URL": "https://doi.org/10.1103/PhysRevC.76.025801",
+  "note": "verified 2026-12-27 on the arXiv API record astro-ph/0611740 (title, author, journal reference Phys. Rev. C 76:025801, 2007, DOI)."
+}

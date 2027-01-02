@@ -132,26 +132,9 @@ instance regimeTransitionZ2_of_positive_gap
     RegimeTransitionZ2 demandT24 demandLplus :=
   ⟨by linarith [hpos.out]⟩
 
-/-- **He-4 demand closure — typeclass.**
-    Per-`(coeffs)` witness that at doubly magic `(Z = 2, N = 2)`
-    the `L₊`-derived NF has every coefficient nonneg. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-class He4DemandClosure (coeffs : List ℝ) : Prop where
-  /-- All NF coefficients are nonneg. -/
-  all_nonneg : ∀ c ∈ coeffs, 0 ≤ c
+/-! ## §7  Helium-4
 
-/-- **Default instance for the empty list** — vacuously true. -/
-instance : He4DemandClosure [] := ⟨fun x hx => by cases hx⟩
-
-/-- **Default instance for a singleton non-negative list**.
-    `He4DemandClosure [c]` follows from `0 ≤ c` directly. -/
-instance he4DemandClosure_singleton (c : ℝ) [hpos : Fact (0 ≤ c)] :
-    He4DemandClosure [c] :=
-  ⟨fun x hx => by
-    rcases List.mem_singleton.mp hx with rfl
-    exact hpos.out⟩
+When the normal form of helium-4 has no negative coefficient is a theorem:
+`QOU.Confinement.He4NormalForm.he4_demand`. -/
 
 end QOU.Interactions

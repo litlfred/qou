@@ -22,6 +22,7 @@ Archimedean step: T2 `exists_model_inverseCoupling_eq` (intermediate value theor
 namespace QOU.Transcendental.Observations.CouplingRange
 
 open QOU.Observations.CouplingNotFixedByAxioms
+open QStep (qIntSym)
 
 /-- **Every real `c > 90` is the inverse coupling of some model of the axioms**, because the
 inverse coupling is continuous in the twist scalar `s ≥ 1`, is `90` at `s = 1`, and exceeds `s`. -/
@@ -34,10 +35,10 @@ theorem exists_model_inverseCoupling_eq (k : ℕ) (hk : k ≠ 0) (c : ℝ) (hc :
   have hcont : ContinuousOn g (Set.Icc 1 c) := by
     have hinv : ContinuousOn (fun s : ℝ => s⁻¹) (Set.Icc 1 c) :=
       continuousOn_inv₀.mono fun s hs => (one_pos.trans_le hs.1).ne'
-    simp only [g, inverseCoupling, qInt]
+    simp only [g, inverseCoupling, qIntSym]
     fun_prop
   have hg1 : g 1 = 90 := by
-    simp [g, inverseCoupling, qInt]; norm_num
+    simp [g, inverseCoupling, qIntSym]; norm_num
   have hgc : c ≤ g c := by
     have h0 : (0 : ℝ) < c := by linarith
     have hge := inverseCoupling_ge (pow_nonneg h0.le k) (pow_nonneg (inv_nonneg.2 h0.le) k)

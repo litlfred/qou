@@ -25,6 +25,12 @@ categorical chain — likely Reshetikhin-Turaev at root-of-unity
 
 Status: EXPLORATORY. Probe document; no production wiring proposed.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -114,7 +120,11 @@ def torus_link_props(k: int) -> dict:
     """Standard properties of T(2, k) torus link."""
     n_components = 1 if k % 2 == 1 else 2
     # Genus: g(T(p,q)) = (p-1)(q-1)/2 for coprime; for gcd(p,q)=2: see formula
-    from math import gcd
+    def gcd(a: int, b: int) -> int:
+        a, b = abs(a), abs(b)
+        while b:
+            a, b = b, a % b
+        return a
     g_pq = gcd(2, k)
     if g_pq == 1:
         genus = (2 - 1) * (k - 1) // 2  # (p-1)(q-1)/2
@@ -149,7 +159,7 @@ def particle_assignment(k: int) -> str:
 
 def main() -> None:
     print("Q3: Markov trace closed form for T(2, k) torus knots/links")
-    print(f"50-dps mpmath; Q_0 = {Q_0}; h_0 = {float(h_of_q(Q_0)):.6f}")
+    print(f"50-dps mpmath; Q_0 = {Q_0}; h_0 = {_df(h_of_q(Q_0)):.6f}")
     print("Targeting Higgs = T(2,8); also Z = T(2,6), W± = T(2,4)")
     print("=" * 75)
 
@@ -171,14 +181,14 @@ def main() -> None:
 
         print(f"\nT(2,{k}) — {sm_assign}")
         print(f"  n_components = {props['n_components']}, genus = {props['genus']}, hyperbolic = {props['hyperbolic']}")
-        print(f"  tr_M(σ_1^{k})(q_0) = {float(tr_at_q0):.6f}")
+        print(f"  tr_M(σ_1^{k})(q_0) = {_df(tr_at_q0):.6f}")
         print(f"  h-expansion coefficients:")
         for cn, val in sorted(h_exp.items()):
             if not cn.startswith("c_"):
                 continue
             n = int(cn[2:])
             marker = "  ← non-trivial" if abs(val) > mpf("1e-10") else "  ≈ 0"
-            print(f"    {cn} (h^{n}): {float(val):+.6f}{marker}")
+            print(f"    {cn} (h^{n}): {_df(val):+.6f}{marker}")
 
         h_exp_json = {
             cn: (fmt(val) if cn.startswith("c_") else val)
@@ -202,12 +212,12 @@ def main() -> None:
     higgs_c2 = higgs_h_exp_mp.get("c_2", mpf(0))
     higgs_c4 = higgs_h_exp_mp.get("c_4", mpf(0))
     higgs_c6 = higgs_h_exp_mp.get("c_6", mpf(0))
-    print(f"Higgs T(2,8):            tr_M ~ {float(higgs_c0):+.4f} + {float(higgs_c2):+.4f}·h² + "
-          f"{float(higgs_c4):+.4f}·h⁴ + {float(higgs_c6):+.4f}·h⁶ + ...")
+    print(f"Higgs T(2,8):            tr_M ~ {_df(higgs_c0):+.4f} + {_df(higgs_c2):+.4f}·h² + "
+          f"{_df(higgs_c4):+.4f}·h⁴ + {_df(higgs_c6):+.4f}·h⁶ + ...")
     if abs(higgs_c2) < mpf("1e-6"):
         print("                          → h² cancellation (analogous to Borromean!)")
     else:
-        print(f"                          → h² coefficient is NON-ZERO ({float(higgs_c2):+.4f})")
+        print(f"                          → h² coefficient is NON-ZERO ({_df(higgs_c2):+.4f})")
         print("                            (different structure from Borromean)")
 
     # CRITICAL: torus knots are NOT hyperbolic; VolDensity fails

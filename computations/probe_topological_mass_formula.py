@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Probe — `conj:topological-mass-formula` (+ `-algebraic`) (I1).
+"""Probe — `def:vacuum-volume-scale` (+ `-algebraic`) (I1).
 
 Claims:
 
-  Archimedean (`mass-theory/topological-mass-formula.md`,
+  Archimedean (`mass-theory/vacuum-volume-scale.md`,
   Lean `qou:QOU.Torsion.ArchimedeanMassFormula`):
 
       𝔪(K) = Vol(K) / ℏ_q²,        ℏ_q = 1 - 1/q,
@@ -97,14 +97,14 @@ def _main() -> int:
     w = WitnessBuilder("probe-topological-mass-formula", engine="mpmath")
     w.set_description(
         "Symbolic + 50-dps numerical cross-check of the topological mass "
-        "formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (conj:"
-        "topological-mass-formula, Lean ArchimedeanMassFormula) and the "
+        "formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (def:"
+        "vacuum-volume-scale, Lean ArchimedeanMassFormula) and the "
         "algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-"
         "formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0."
     )
     # One witness, two content blocks: primary is the archimedean prop;
     # the algebraic sibling is recorded in data + a dedicated assertion.
-    w.set_content_block("conj:topological-mass-formula")
+    w.set_content_block("def:vacuum-volume-scale")
     w.add_parameter("q0", Q_50_DIGIT_STR)
     w.add_parameter("hbar_q_def", "1 - 1/q0")
     w.add_parameter("compute_dps", mp.mp.dps)
@@ -150,7 +150,7 @@ def _main() -> int:
         "Vol + Vol*(1/hbar^2 - 1) == Vol/hbar^2 at q0 (all sample knots, <=1e-25)",
         computed=mp.nstr(max_resid, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source=f"{len(vols)} sample hyperbolic-knot volumes",
     )
 
@@ -174,7 +174,7 @@ def _main() -> int:
         "mass_alg == phi1/hbar_sq at q0 (phi1 = Vol(4_1))",
         computed=mp.nstr(recon, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source="algebraic-side numerical check",
     )
 
@@ -224,7 +224,7 @@ def _main() -> int:
         "mass_alg == phi1/hbar_sq at q0 (phi1 = Vol(4_1))",
         computed=mp.nstr(recon, 6),
         expected="0",
-        tolerance=float(TOL),
+        tolerance="1e-25",
         source="algebraic-side numerical check",
     )
     wa.add_data("symbolic_algebraic_exact", bool(alg_exact))

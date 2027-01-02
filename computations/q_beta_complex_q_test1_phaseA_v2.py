@@ -24,6 +24,12 @@ Audit-only; ansatz-dependent per PR #1127 fitting-finding audit.
 """
 
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -60,13 +66,13 @@ def main() -> int:
     radius = k / mp.fabs(one_minus_k_sq)
 
     print("=== Apollonius circle from CAL-2 ===")
-    print(f"  k² = Vol(4_1) / 206.7682830  = {float(k_sq):.10f}")  # noqa: P31 — descriptive print of CAL-2 target in Apollonius diagnostic
-    print(f"  k  = |q-1| / |q|             = {float(k):.10f}")
-    print(f"  Circle center (real axis)    = {float(center):.10f}")
-    print(f"  Circle radius                = {float(radius):.10f}")
+    print(f"  k² = Vol(4_1) / 206.7682830  = {_df(k_sq):.10f}")  # noqa: P31 — descriptive print of CAL-2 target in Apollonius diagnostic
+    print(f"  k  = |q-1| / |q|             = {_df(k):.10f}")
+    print(f"  Circle center (real axis)    = {_df(center):.10f}")
+    print(f"  Circle radius                = {_df(radius):.10f}")
     print(f"  Real-axis intercepts:")
-    print(f"     q_+ = center + radius     = {float(center + radius):.10f}")
-    print(f"     q_- = center - radius     = {float(center - radius):.10f}")
+    print(f"     q_+ = center + radius     = {_df(center + radius):.10f}")
+    print(f"     q_- = center - radius     = {_df(center - radius):.10f}")
     print()
 
     # Verify Apollonius parametrization
@@ -76,7 +82,7 @@ def main() -> int:
     # Verify at θ=0: should give canonical q_0
     q0_check = q_on_circle(mp.mpf("0"))
     cal2_q0 = Vol_4_1 * mp.fabs(q0_check)**2 / mp.fabs(q0_check - 1)**2
-    print(f"  Verification at θ=0: q={complex(q0_check)}, CAL-2 = {float(cal2_q0):.10f} (target {float(cal2_target):.10f}, diff {float(cal2_q0 - cal2_target):+.2e})")
+    print(f"  Verification at θ=0: q=({_df(q0_check.real)}+{_df(q0_check.imag)}j), CAL-2 = {_df(cal2_q0):.10f} (target {_df(cal2_target):.10f}, diff {_df(cal2_q0 - cal2_target):+.2e})")
     print()
 
     # CAL-3 residual on the circle: g(θ) = |Q_β(q(θ))| - cal3_target
@@ -95,7 +101,7 @@ def main() -> int:
     for theta in thetas:
         try:
             r = cal3_residual(theta)
-            residuals.append((theta, r, float(r)))
+            residuals.append((theta, r, _df(r)))
         except Exception:
             residuals.append((theta, None, None))
 
@@ -104,8 +110,8 @@ def main() -> int:
     for i in range(0, N + 1, 30):
         theta, r, rf = residuals[i]
         q = q_on_circle(theta)
-        deg = float(theta) * 180 / _NI.PI
-        print(f"  {deg:7.1f}    {float(q.real):+.8f} {float(q.imag):+.8f}j     {float(cal3_target + r):.8f}      {rf:+.6e}")
+        deg = _df(theta * 180 / mp.pi)
+        print(f"  {deg:7.1f}    {_df(q.real):+.8f} {_df(q.imag):+.8f}j     {_df(cal3_target + r):.8f}      {rf:+.6e}")
 
     # Locate sign changes (= zeros of g(θ))
     print()
@@ -118,17 +124,17 @@ def main() -> int:
             continue
         if rf1 * rf2 < 0:
             sign_changes.append((i, thetas[i], thetas[i + 1], rf1, rf2))
-            deg1 = float(thetas[i]) * 180 / _NI.PI
-            deg2 = float(thetas[i + 1]) * 180 / _NI.PI
+            deg1 = _df(thetas[i] * 180 / mp.pi)
+            deg2 = _df(thetas[i + 1] * 180 / mp.pi)
             print(f"  sign change between θ={deg1:.2f}° and θ={deg2:.2f}° (residuals {rf1:+.2e} → {rf2:+.2e})")
 
     if not sign_changes:
         print(f"  NO SIGN CHANGES found in {N} samples — g(θ) has constant sign on the circle.")
         # Show min |residual|
-        min_idx = min(range(N + 1), key=lambda i: abs(residuals[i][2]) if residuals[i][2] is not None else float('inf'))
+        min_idx = min(range(N + 1), key=lambda i: abs(residuals[i][1]) if residuals[i][1] is not None else mp.inf)
         theta_min = thetas[min_idx]
         r_min = residuals[min_idx][2]
-        deg_min = float(theta_min) * 180 / _NI.PI
+        deg_min = _df(theta_min * 180 / mp.pi)
         print(f"  Closest approach at θ={deg_min:.2f}°: residual = {r_min:+.6e} MeV")
 
     # Refine each sign change to high precision
@@ -151,12 +157,12 @@ def main() -> int:
                 "abs_q": fmt(mp.fabs(q_zero)),
                 "is_real_axis": mp.fabs(q_zero.imag) < mp.mpf("1e-15"),
             })
-            deg = float(theta_zero) * 180 / _NI.PI
-            print(f"  θ = {deg:+.6f}°  =>  q = {float(q_zero.real):+.10f} + {float(q_zero.imag):+.10f}i")
-            print(f"     CAL-2 residual = {float(cal2_check):+.4e}   CAL-3 residual = {float(r_check):+.4e} MeV")
-            print(f"     |q| = {float(mp.fabs(q_zero)):.10f}, on-axis = {float(mp.fabs(q_zero.imag)) < 1e-15}")
+            deg = _df(theta_zero * 180 / mp.pi)
+            print(f"  θ = {deg:+.6f}°  =>  q = {_df(q_zero.real):+.10f} + {_df(q_zero.imag):+.10f}i")
+            print(f"     CAL-2 residual = {_df(cal2_check):+.4e}   CAL-3 residual = {_df(r_check):+.4e} MeV")
+            print(f"     |q| = {_df(mp.fabs(q_zero)):.10f}, on-axis = {mp.fabs(q_zero.imag) < mp.mpf('1e-15')}")
         except Exception as e:
-            print(f"  refinement failed at θ ∈ [{float(t1)}, {float(t2)}]: {e}")
+            print(f"  refinement failed at θ ∈ [{_df(t1)}, {_df(t2)}]: {e}")
 
     # Classify
     n_real = sum(1 for r in refined if r["is_real_axis"])
@@ -224,6 +230,11 @@ def main() -> int:
             "outcome_description": outcome_msg,
         },
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # bean qou-6irj: q0 here is SOLVED from the CAL-2 relation on the
+        # CODATA-2022 muon ratio (the real-axis intercept), i.e. the ideal
+        # CAL-2 muon layer (exception E2 of the 2026-08-30 ruling).
+        "q0Anchor": "muon",
+        "q0AnchorReason": "q0 is the real intercept of the CAL-2 (m_mu/m_e) Apollonius circle",
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)

@@ -82,7 +82,7 @@ def gram_at(q, z, dps):
 def spectrum(G, dps):
     with mp.workdps(dps):
         ev = mp.eigsy(G, eigvals_only=True)
-        vals = sorted([ev[i] for i in range(6)], key=lambda x: float(x))
+        vals = sorted([ev[i] for i in range(6)])
         det = mp.det(G)
         amax = max(abs(v) for v in vals)
         amin = min(abs(v) for v in vals)

@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -116,24 +117,6 @@ theorem bessho_sato_norm_sq_identity {R : Type*} [CommRing R] (q qi c s : R) :
   unfold reBS imBS
   ring
 
-/-- Helper: deduce `0 < qi`, `qi < 1`, and `0 < q - qi` from `q * qi = 1` and `1 < q` in any
-`[IsStrictOrderedRing R]`. -/
-lemma unit_inv_bounds_of_one_lt {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
-    0 < qi ∧ qi < 1 ∧ 0 < q - qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := by
-    by_contra hle
-    push_neg at hle
-    have hmul : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hq] at hmul
-    exact not_lt_of_ge hmul zero_lt_one
-  have hqilt1 : qi < 1 := by
-    have hpos : 0 < (q - 1) * qi := mul_pos (sub_pos.mpr hq1) hqipos
-    have hexp : (q - 1) * qi = 1 - qi := by linear_combination hq
-    linarith
-  exact ⟨hqipos, hqilt1, by linarith⟩
-
 /-- **Pure Ring-First Bessho–Sato Point-Gap Lower Bound (`Section 1A`):**
 Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1`, `1 < q`, and any
 algebraic circle point `(c, s)` satisfying `c² + s² = 1`:
@@ -151,7 +134,7 @@ theorem bessho_sato_point_gap_lower_bound {R : Type*} [CommRing R] [LinearOrder 
   have heq : (reBS q qi s) ^ 2 + (imBS q qi c) ^ 2 = (q - qi) ^ 2 + 4 * s ^ 2 := by
     rw [bessho_sato_norm_sq_identity, hcs, hq]
     ring
-  have hgap : 0 < q - qi := (unit_inv_bounds_of_one_lt hq hq1).2.2
+  have hgap : 0 < q - qi := (UnitGtOneDichotomy.bounds_of_one_lt hq hq1).2.2
   have hgap2 : 0 < (q - qi) ^ 2 := pow_pos hgap 2
   have hs2 : 0 ≤ 4 * s ^ 2 := by
     have : 0 ≤ s ^ 2 := sq_nonneg s
@@ -175,7 +158,7 @@ theorem bessho_sato_particle_hole_and_winding_sign {R : Type*} [CommRing R] [Lin
       windingDetBS qi q = q ^ 2 - qi ^ 2 ∧
       windingDetBS q qi < 0 ∧
       0 < windingDetBS qi q := by
-  have hb := unit_inv_bounds_of_one_lt hq hq1
+  have hb := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
   have hsum : 0 < q + qi := add_pos hqpos hb.1
   have hdiff2 : 0 < q ^ 2 - qi ^ 2 := by
@@ -335,7 +318,7 @@ theorem reeb_domain_wall_origin_localization_and_suppression
       0 < qi ^ s ∧
       qi ^ (s + 1) < qi ^ s ∧
       qi ^ (2 * Ls) * (1 + ((2 * Ls : ℕ) : R) * (q - 1)) ≤ 1 := by
-  obtain ⟨hqipos, hqilt1, _⟩ := unit_inv_bounds_of_one_lt hq hq1
+  obtain ⟨hqipos, hqilt1, _⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hqis : 0 < qi ^ s := pow_pos hqipos s
   have hdecay : qi ^ (s + 1) < qi ^ s := by
     rw [pow_succ]
@@ -375,7 +358,7 @@ theorem reeb_domain_wall_doubler_expulsion_and_n32_swap
       cornerTransferRatio qi 0 * cornerTransferRatio q 0 = 1 ∧
       cornerTransferRatio qi 0 < 1 ∧
       1 < cornerTransferRatio q 0 := by
-  obtain ⟨hqipos, hqilt1, _⟩ := unit_inv_bounds_of_one_lt hq hq1
+  obtain ⟨hqipos, hqilt1, _⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hmR : (1 : R) ≤ (m : R) := by exact_mod_cast hm
   have hge : 2 + qi ≤ cornerTransferRatio qi m := by
     unfold cornerTransferRatio

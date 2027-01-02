@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:03:29.164047+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:30.982679+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "m004_conventions_repinned",
@@ -118,11 +118,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 67,
+  "durationMs": 32,
   "computation": "deltalambda-normal-surface-classes-probe",
   "scriptFile": "deltalambda_normal_surface_classes_probe.py",
-  "scriptHash": "8d7b8c6e8f13",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "f916ee9db29f",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -132,15 +132,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1376,12 +1376,14 @@
     "upstream_witness_hashes": [
       {
         "path": "borromean-angle-structure-lp-probe.witness.json",
-        "sha256": "649a726fd9e7d995349f4c2502afe64407caefc25c123233a8443826fb1e6051",
-        "size_bytes": 42269,
-        "commitSha": "0ffdfb17fdd6ea87ae3cd184c497349cbfa51557",
-        "scriptCommitSha": "unknown",
-        "computedAt": "2026-07-24T21:05:38.195669+00:00"
+        "sha256": "e1685b8f6290c952fab4aecece242647abe2f67b80a51dcf2fe7e055f418fa86",
+        "size_bytes": 42860,
+        "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
+        "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
+        "computedAt": "2027-01-01T13:13:21.246245+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure integer normal-surface topology and SnapPy isometry-group combinatorics; no q0 evaluation."
 }

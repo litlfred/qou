@@ -16,11 +16,11 @@
   "uses": [
     "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
     "papers/speculative-open-problems/blocks/ident-ym-categorical-dictionary",
-    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
-    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
-    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap",
+    "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
+    "papers/meqou-foundations/blocks/rem-kummer-filtration-obstruction",
+    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaffe2006",

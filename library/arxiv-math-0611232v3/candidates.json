@@ -1,0 +1,65 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0611232v3",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "sha256": "0687ceb8a05ec002d10f3fced62d02fa79eca882a233d336a954dd13d38985d5",
+  "file": "arxiv-math-0611232v3.pdf"
+ },
+ "provenance": {
+  "title": "Growth estimates for discrete quantum groups",
+  "authors": "Teodor Banica, Roland Vergnioux",
+  "arxiv": {
+   "id": "math/0611232",
+   "version": "3",
+   "primary_class": "math.OA",
+   "stamp_date": "17 Dec 2008"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-ky44, 2026-12-27.",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "proposition": 1,
+   "theorem": 1
+  },
+  "formalization_candidates": 2
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.1",
+   "name": null,
+   "statement": "If the volumes of the balls of a finitely generated discrete quantum group are bounded by a polynomial in the radius, the group is amenable.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved: `MathlibExt.CompactQuantumGroup.amenable_of_polynomialGrowth`; over an ordered ring `MathlibExt.PositiveHaarAlgebra.coamenable_of_polynomialGrowth`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.1",
+   "name": null,
+   "statement": "The duals of the free quantum groups grow exponentially: A_o(n) for n >= 3, A_u(n) for n >= 2 and A_s(n) for n >= 5, each with an explicit ratio.",
+   "section_file": null,
+   "section_title": "§4",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Not in Lean. It needs the classification of the irreducible corepresentations of the free quantum groups.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  }
+ ]
+}

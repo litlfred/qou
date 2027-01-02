@@ -58,6 +58,13 @@ selection-blindness this session documented in three other places, where the
 magic set enters as an input and is presented as an output.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction
@@ -129,10 +136,12 @@ def main() -> int:
         scanned += 1
         for Di in range(0, 7):
             if hits_fps(C, -mp.mpf(Di) / 100)[0] >= 6:
-                good.add(float(-C))
+                good.add(-C)
                 break
     frac = len(good) / scanned
-    lo, hi = (min(good), max(good)) if good else (0.0, 0.0)
+    lo, hi = (min(good), max(good)) if good else (mp.mpf(0), mp.mpf(0))
+    from decimal import Decimal
+    lo_dec, hi_dec = Decimal(mp.nstr(lo, 15)), Decimal(mp.nstr(hi, 15))
 
     best = max(((hits_fps(-mp.mpf(c) * 5 / 1000, -mp.mpf(d) / 100), c, d)
                 for c in range(1, 61) for d in range(0, 7)),
@@ -141,9 +150,9 @@ def main() -> int:
 
     print(f"Casimir difference == 2l+1 exactly, l=1..12 : {not bad}")
     print(f"ln(q0)                                     : {mp.nstr(lnq, 8)}")
-    print(f">=6-hit window in C                        : [{lo:.3f}, {hi:.3f}]")
-    print(f"  width / fraction of scanned range        : {hi-lo:.3f} / {frac:.1%}")
-    print(f"  ln(q0) inside                            : {lo <= float(lnq) <= hi}")
+    print(f">=6-hit window in C                        : [{lo_dec:.3f}, {hi_dec:.3f}]")
+    print(f"  width / fraction of scanned range        : {hi_dec - lo_dec:.3f} / {frac:.1%}")
+    print(f"  ln(q0) inside                            : {lo <= lnq <= hi}")
     print(f"best anywhere in scan (hits, FP)           : {best[0][0]}, {best[0][1]}")
     print(f"at C = -ln q0, D = -0.02  (hits, FP)       : {at_lnq[0]}, {at_lnq[1]}")
 
@@ -163,10 +172,10 @@ def main() -> int:
     w.add_data("casimir_diff_equals_2l_plus_1", not bad)
     w.add_data("casimir_counterexamples", bad)
     w.add_data("ln_q0", mp.nstr(lnq, 20))
-    w.add_data("window_lo", f"{lo:.6f}")
-    w.add_data("window_hi", f"{hi:.6f}")
+    w.add_data("window_lo", f"{lo_dec:.6f}")
+    w.add_data("window_hi", f"{hi_dec:.6f}")
     w.add_data("window_fraction_of_scanned_range", f"{frac:.6f}")
-    w.add_data("ln_q0_inside_window", bool(lo <= float(lnq) <= hi))
+    w.add_data("ln_q0_inside_window", bool(lo <= lnq <= hi))
     w.add_data("best_hits_anywhere", best[0][0])
     w.add_data("best_false_positives", best[0][1])
     w.add_data("hits_at_ln_q0", at_lnq[0])

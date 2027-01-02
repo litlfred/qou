@@ -80,6 +80,13 @@ mpmath at 50 dps so the conditioning claim does not rest on the arithmetic it
 is measuring.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -148,7 +155,7 @@ def main() -> int:
 
     q = mp.mpf(str(Q0_PROTON))
     cap = CAP_FRAC * q
-    V = [mp.mpf(str(float(v)))
+    V = [mp.mpf(str(float(v)))  # float64-ok: intentionally mirrors production float64 V_hat under conditioning audit
          for v in CT.per_gen_V_hat_canonical(1, 0, include_inter=False)]
     v_max = max(V)
 
@@ -169,7 +176,7 @@ def main() -> int:
                  "at 95.91% of its singularity")
 
     # 2. Φ_q is enormous there — production's own float64 value.
-    phi_prod = [phi_q_safe(float(x)) for x in V]
+    phi_prod = [phi_q_safe(float(x)) for x in V]  # float64-ok: intentionally calls production float64 phi_q_safe under conditioning audit
     tot_prod = sum(phi_prod)
     print(f"  Φ_q(V̂) (float64, as production computes) = "
           f"{[f'{x:.6g}' for x in phi_prod]}")
@@ -206,7 +213,7 @@ def main() -> int:
                  "it, and its bound is still 7 orders above the June total")
 
     # 5. Neither current term reproduces June at today's V̂.
-    tt = sum(mp.mpf(str(tower_term_li2q(float(x)))) for x in V)
+    tt = sum(mp.mpf(str(tower_term_li2q(float(x)))) for x in V)  # float64-ok: intentionally calls production float64 tower_term_li2q under conditioning audit
     e0_tt = M_P_MEV / tt
     june_total = M_P_MEV / JUNE_E0_FULL
     # Bisect for the V̂ that WOULD give June's total through phi_q.

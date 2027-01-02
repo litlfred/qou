@@ -36,7 +36,7 @@ lemma absGauss_piece_le (a b : ℝ → M) {u v : ℝ} (hu : 0 ≤ u) (huv : u < 
       (div_le_one hw).2 (by linarith [ht.2])⟩
     rw [piece, div_mul_cancel₀ _ hw.ne', add_sub_cancel] at h1
     rw [gD_of_mem hx h1]
-  · rw [indicator_of_notMem hx]; exact zero_le _
+  · rw [indicator_of_notMem hx]; exact zero_le
 
 end
 

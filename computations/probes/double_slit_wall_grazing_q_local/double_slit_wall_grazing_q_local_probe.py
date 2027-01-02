@@ -9,14 +9,14 @@ BEFORE running any numerical evaluation.
 References:
   - Roger Bach, Damian Pope, Sy-Hwang Liou & Herman Batelaan,
     "Controlled double-slit electron diffraction", New J. Phys. 15, 033018 (2013)
-  - `folio/quantum-observable-universe/observations/proton-gravity-tests-intro.md`
-  - `folio/quantum-observable-universe/observations/w-boson-mass-discrepancy.md`
-  - `folio/quantum-observable-universe/observations/double-slit-analytical.md`
+  - `folio/meqou-empirics/observations/proton-gravity-tests-intro.md`
+  - `folio/meqou-empirics/observations/w-boson-mass-discrepancy.md`
+  - `folio/meqou-empirics/observations/double-slit-analytical.md`
 
 Precision & anti-fit discipline:
   - `mpmath` at `workdps = 80` (`OUT_DPS = 50` serialized),
   - `q0Anchor = "proton"` (`qou_substrate.constants.q_at(80)`),
-  - Form-B Bring-Schwinger `alpha_q` (`1/alpha_q = 137.035999127...`, ZERO CODATA alpha_EM),
+  - Form-C Bring-Schwinger `alpha_q` (`1/alpha_q = 137.035999127...`, ZERO CODATA alpha_EM),
   - CAL-1 `m_e` (`lambda_bar_{C,e} = hbar*c / m_e`), CAL-3 `m_{pi+-} = 139.57039 MeV`
     (`r_pi = hbar*c / m_{pi+-}`),
   - zero `float64` imports, literals, or casts, zero fitted parameters.
@@ -47,33 +47,19 @@ M_PI_CHARGED_MEV = mp.mpf("139.57039")
 RETIRED_SLIDER_DELTA_Q = mp.mpf("0.020")  # retired un-derived q = 1.020 slider offset
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM^{-1}(q)` at 85 dps."""
-    with mp.workdps(85):
-        q = mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(35):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-80):
-                break
-        return one / a
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 85 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 85)):
+        return alpha_inv_form_c(q_val)
 
 
 def evaluate_aperture_grazing_case(
@@ -171,7 +157,7 @@ def main() -> int:
         hbar_c_mev_fm = (hbar_j_s * c_m_s / (e_c * mp.mpf("1e6"))) * mp.mpf("1e15")
         m_e_mev = codata("electron mass energy equivalent in mev").value
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
 
         # Relativistic 600 eV electron de Broglie wavelength (Bach et al. 2013)
@@ -246,7 +232,7 @@ def main() -> int:
 
         print("=== qou-x9tm: Bach (2013) Double-Slit Wall-Grazing q_local(y) Evaluation (80 dps) ===")
         print(f"  q0 (proton pin)               = {fmt(q0, dps=30)}")
-        print(f"  1/alpha_q (Form B)            = {fmt(alpha_q_inv, dps=20)}")
+        print(f"  1/alpha_q (Form C)            = {fmt(alpha_q_inv, dps=20)}")
         print(f"  600 eV lambda_dB (rel) [pm]   = {fmt(lam_db_600_pm, dps=20)}")
         print(f"  r_pi = hbar*c/m_pi [fm]       = {fmt(r_pi_fm, dps=20)}")
         print(f"  lambda_bar_C,e [fm]           = {fmt(lambda_bar_ce_fm, dps=20)}")
@@ -276,7 +262,7 @@ def main() -> int:
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
-        wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
         wb.add_parameter("r_pi_CAL3_fm", fmt(r_pi_fm, dps=OUT_DPS))
         wb.add_parameter("lambda_bar_Ce_CAL1_fm", fmt(lambda_bar_ce_fm, dps=OUT_DPS))
         wb.add_parameter("lambda_dB_600eV_rel_pm", fmt(lam_db_600_pm, dps=OUT_DPS))

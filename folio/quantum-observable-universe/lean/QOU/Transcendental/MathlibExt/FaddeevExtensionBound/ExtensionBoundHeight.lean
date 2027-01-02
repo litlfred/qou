@@ -56,7 +56,6 @@ theorem extension_bound_height {b₀ : ℂ} (hb : 0 < b₀.re) {x₀ x₁ : ℝ}
     (hre.mono fun b hb w hw => by
       have hE := exp_ne_zero (2 * Real.pi * I * (b * w))
       have hG : gauss b w ≠ 0 := exp_ne_zero _
-      simp only
       rw [hstep hb hw, hg hb, show ((-1 : ℝ) : ℂ) * (2 * Real.pi * I * (b * w)) =
         -(2 * Real.pi * I * (b * w)) by push_cast; ring, exp_neg]
       field_simp; ring)

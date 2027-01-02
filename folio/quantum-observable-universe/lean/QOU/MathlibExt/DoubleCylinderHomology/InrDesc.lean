@@ -21,7 +21,9 @@ section
 variable {Z : TopCat.{u}} (a : cylinder X ⟶ Z) (b : Y ⟶ Z) (c : V ⟶ Z)
   (h₀ : cylinderEnd X 0 ≫ a = f ≫ b) (h₁ : cylinderEnd X 1 ≫ a = g ≫ c)
 
-theorem inr_desc : inr f g ≫ desc f g a b c h₀ h₁ = c := by simp [inr, desc]
+theorem inr_desc : inr f g ≫ desc f g a b c h₀ h₁ = c :=
+  (Category.assoc _ _ _).trans <|
+    (congrArg (coprod.inr ≫ ·) (pushout.inr_desc _ _ _)).trans (coprod.inr_desc _ _)
 
 end
 

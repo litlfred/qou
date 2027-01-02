@@ -16,7 +16,7 @@ module `𝟑̄`. The evaluation `ev : 𝟑 ⊗ 𝟑̄ → A` is a map of modules
 * `octet_multiplicity`: in the octet, the weight `0` has multiplicity `2`, the six roots have multiplicity `1`, and
   there are no other weights.
 
--- Ref: [humphreys1972lie] J. E. Humphreys, Introduction to Lie algebras and representation theory, §13.
+-- Ref: [humphreys1972introduction] J. E. Humphreys, Introduction to Lie algebras and representation theory, §13.
 -/
 
 open TensorProduct

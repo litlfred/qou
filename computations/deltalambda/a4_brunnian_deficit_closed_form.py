@@ -438,7 +438,7 @@ def main():
         w.add_data(k, v)
     w.add_assertion(
         "milnor_order_law_2_A_minus_1_exact",
-        computed=float(r3["leading_q_minus_1_order"] * 100 + r4["leading_q_minus_1_order"]),
+        computed=int(r3["leading_q_minus_1_order"] * 100 + r4["leading_q_minus_1_order"]),
         expected=406.0, tolerance=0.0,
         source="Exact series expansion at q=1 of the perblock deficit: leading "
                "(q-1)-order is 4=2(3-1) for the A=3 band commutator and 6=2(4-1) for "
@@ -447,7 +447,7 @@ def main():
     )
     w.add_assertion(
         "parity_sign_law_exact_at_q0",
-        computed=float(r3["deficit_sign_at_q0_exact"] * 10 + r4["deficit_sign_at_q0_exact"]),
+        computed=int(r3["deficit_sign_at_q0_exact"] * 10 + r4["deficit_sign_at_q0_exact"]),
         expected=9.0, tolerance=0.0,
         source="Exact rational-arithmetic signs of the deficit at the rational q0 pin: "
                "A=3 deficit +1 (binding), A=4 deficit -1 (tau_L4>1) — the (-1)^(A-1) "
@@ -455,12 +455,12 @@ def main():
     )
     w.add_assertion(
         "tau_L4_matches_independent_f64_measurement",
-        computed=r4["tau_at_q0_numeric"], expected=measured, tolerance=5e-8,
+        computed=r4["tau_at_q0_numeric"], expected=measured, tolerance="5e-08",
         source="The exact-symbolic pipeline evaluated at q0 reproduces the independent "
                "f64 pyhecke_native measurement tau_L4=1.000145898 "
                "(a4-h12-brunnian-deficit-measure.witness.json).",
     )
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     _log(f"witness -> {out.name}")
     return 0
 

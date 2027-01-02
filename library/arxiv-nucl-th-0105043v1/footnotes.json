@@ -1,0 +1,920 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-nucl-th-0105043v1",
+ "status": "determined",
+ "body_size": 12.0,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "e",
+   "context": "orkoftheelectroweakstandardmodeltheneutronbeta-decayn→p e−¯ν"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "ViathetheoreticalrelationA=2r(1−r)/(1+3r"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "ontheotherhandisproportionalto|Vud|2(g"
+  },
+  {
+   "page": 1,
+   "mark": "g",
+   "context": "V+ 3"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "V+ 3g"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "squaredFermi-couplingconstantG"
+  },
+  {
+   "page": 1,
+   "mark": "e",
+   "context": "F(knownfrommuon-decayµ−→e−¯ν"
+  },
+  {
+   "page": 1,
+   "mark": "a",
+   "context": "F(knownfrommuon-decayµ−→e−¯νe νµ),"
+  },
+  {
+   "page": 1,
+   "mark": "n",
+   "context": "espaceintegraldependingonlyontheneutron-protonmassdiﬀerenceM"
+  },
+  {
+   "page": 1,
+   "mark": "p",
+   "context": "ceintegraldependingonlyontheneutron-protonmassdiﬀerenceMn −M"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "averageoftheneutronlifetimeτ"
+  },
+  {
+   "page": 2,
+   "mark": "e",
+   "context": "1 −|Vus|2−|Vub|2.With|Vus|=0.2196 ± 0.0023fromtheanalysisofK"
+  },
+  {
+   "page": 2,
+   "mark": "3",
+   "context": " −|Vus|2−|Vub|2.With|Vus|=0.2196 ± 0.0023fromtheanalysisofKe"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "µ|n⟩=¯u"
+  },
+  {
+   "page": 2,
+   "mark": "5",
+   "context": "µ|n⟩=¯upγµ(gV−gAγ"
+  },
+  {
+   "page": 2,
+   "mark": "u",
+   "context": "µ|n⟩=¯upγµ(gV−gAγ5)"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "µ|n⟩=¯upγµ(gV−gAγ5)u"
+  },
+  {
+   "page": 2,
+   "mark": "5",
+   "context": "µ=¯uγµγ"
+  },
+  {
+   "page": 2,
+   "mark": "d",
+   "context": "µ=¯uγµγ5"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "(EmaxrN)"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "(EmaxrN)2/3≃1 · 10−5withEmax=M"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "(EmaxrN)2/3≃1 · 10−5withEmax=Mn −M"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "the correction from the weak magnetism (µ"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "the correction from the weak magnetism (µp−µ"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "the correction from the weak magnetism (µp−µn)(Emax/M"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "the correction from the weak magnetism (µp−µn)(Emax/Mp)"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "e correction from the weak magnetism (µp−µn)(Emax/Mp)2with µ"
+  },
+  {
+   "page": 2,
+   "mark": "n",
+   "context": "rom the weak magnetism (µp−µn)(Emax/Mp)2with µp= 2.793 and µ"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "mπ+−mπ"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "mπ+−mπ0= 4.6 MeVandmK"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "mπ+−mπ0= 4.6 MeVandmK0−mK+= 4.0 MeV[4].Theπ+−π"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "ρ−t)forthepionchargeformfactorFπ(t)givesfortheπ+−π"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "expressionFπ(t)=m"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "ρ/(m"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "mπ+−mπ"
+  },
+  {
+   "page": 2,
+   "mark": "3",
+   "context": "x + 2x"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "x + 2x3ln 2x −(2x"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "x"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "x"
+  },
+  {
+   "page": 2,
+   "mark": "m",
+   "context": "2π"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "x = mρ/2mπ"
+  },
+  {
+   "page": 2,
+   "mark": "0",
+   "context": "x = mρ/2mπ0= 2.85.TheK"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "−g"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "A"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "Am"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "g"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "A"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "Am"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "3 ln"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "3 ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "3 lnmπ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "2(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "−g"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "A"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "Am"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "3 ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "3 lnmπ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "2(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "−m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "(4πfπ)2ln"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "(4πfπ)2ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "(4πfπ)2ln mπ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "lnmπ"
+  },
+  {
+   "page": 3,
+   "mark": "4",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "4",
+   "context": "−m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)2(m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "π+−m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "g"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "3 ln"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "3 ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "3 lnmπ"
+  },
+  {
+   "page": 3,
+   "mark": "4",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "4",
+   "context": "−m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)2(m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "π+−m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "\u001am"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "3g"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "π+m"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "4(m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "π++ m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "π+−m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(4πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "mπ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "\u0011\u0012mπ+−mπ"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "g"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "Omittedtermsoftheorder(mπ+−mπ"
+  },
+  {
+   "page": 3,
+   "mark": "4",
+   "context": "Omittedtermsoftheorder(mπ+−mπ0)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "\u001a2m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "6DF−D"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "6DF−D2+ 3F"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "K"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "K0"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "K0m"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "lnmK"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "2(m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "K"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "K0 + m"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(8πfπ)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "m"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "K"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "K0−m"
+  },
+  {
+   "page": 4,
+   "mark": "0",
+   "context": "\u0012mK"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "6(6DF−D"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "6(6DF−D2 + 3F"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "g"
+  },
+  {
+   "page": 4,
+   "mark": "0",
+   "context": "\u0015\u0012mπ+−mπ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "ζ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "ζ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "ζ"
+  },
+  {
+   "page": 4,
+   "mark": "0",
+   "context": "whereζ=∆/mπ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "Stateddiﬀerently,wecanconcludethattheCVCrelationg"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "Here,MZ= 91.19 GeVistheZ"
+  },
+  {
+   "page": 5,
+   "mark": "s",
+   "context": "akingeﬀectsstartﬁrstatquadraticorderinthequarkmassdiﬀerencem"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "⟨B′|¯uγ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "withB∈{Λ, Σ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "withB∈{Λ, Σ0, Σ−, Ξ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "withB∈{Λ, Σ0, Σ−, Ξ0, Ξ−}andB′∈{p, n, Λ, Σ+, Σ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "gV (Σ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "gV (Ξ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "gV (Ξ−→Σ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "i\u0014m"
+  },
+  {
+   "page": 5,
+   "mark": "m",
+   "context": "K"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "Km"
+  },
+  {
+   "page": 5,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "4(m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "K+ m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "(8πfπ)"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "K−m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "i\u0014m"
+  },
+  {
+   "page": 5,
+   "mark": "m",
+   "context": "η"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ηm"
+  },
+  {
+   "page": 5,
+   "mark": "m",
+   "context": "ln"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "4(m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "η+ m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "m2η −m"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Λ→p) = 9D"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Λ→p) = 9D2+ 6DF+ 9F"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "β(Λ→p) = (D + 3F)"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "α(Σ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Σ0→p) = α(Σ−→n) = D"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Σ0→p) = α(Σ−→n) = D2−18DF + 9F"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "β(Σ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "β(Σ0→p) = β(Σ−→n) = 9(D −F)"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Ξ−→Λ) = 9D"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Ξ−→Λ) = 9D2−6DF+ 9F"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "β(Ξ−→Λ) = (D −3F)"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "α(Ξ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "α(Ξ0→Σ+) = α(Ξ−→Σ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Ξ0→Σ+) = α(Ξ−→Σ0) = D"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "α(Ξ0→Σ+) = α(Ξ−→Σ0) = D2+ 18DF+ 9F"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "β(Ξ"
+  },
+  {
+   "page": 5,
+   "mark": "0",
+   "context": "β(Ξ0→Σ+) = β(Ξ−→Σ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "β(Ξ0→Σ+) = β(Ξ−→Σ0) = 9(D + F)"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "(4m"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "K−m"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "δV (Σ"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "δV (Ξ"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "δV (Ξ0→Σ+) = δV (Ξ−→Σ"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": " Dand F.Chiral logarithmic corrections of the form (mK/4πfπ)"
+  }
+ ]
+}

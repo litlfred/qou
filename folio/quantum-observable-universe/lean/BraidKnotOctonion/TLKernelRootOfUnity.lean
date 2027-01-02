@@ -94,7 +94,8 @@ theorem a_braid : a q 0 * a q 1 * a q 0 - a q 0 = a q 1 * a q 0 * a q 1 - a q 1 
   have h1 := Hecke.σ_quadratic_qou K q q⁻¹ 2 (mul_inv_cancel₀ hq) 1
   have hb' : Hecke.σ K q q⁻¹ 2 0 * (Hecke.σ K q q⁻¹ 2 1 * Hecke.σ K q q⁻¹ 2 0)
       = Hecke.σ K q q⁻¹ 2 1 * (Hecke.σ K q q⁻¹ 2 0 * Hecke.σ K q q⁻¹ 2 1) := by
-    simpa only [mul_assoc] using hb
+    simp only [mul_assoc] at hb
+    exact hb
   simp only [a, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     smul_add, mul_assoc]
   rw [hb', h0, h1]
@@ -241,10 +242,10 @@ through `H/rad ≃ TL`, which needs `q` generic.) -/
 theorem jimbo_eq_tlRep_comp (m : ℕ) :
     jimbo q hq m
       = (tlRep (R := K) q q⁻¹ m (mul_inv_cancel₀ hq)).comp
-          ((skeinToTL hq m (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq m)) := by
+          ((skeinToTL (mul_inv_cancel₀ hq) m (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq m)) := by
   apply Hecke.hom_ext
   intro i
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, skeinToTL_theta_σ, map_sub, AlgHom.commutes,
+  rw [AlgHom.comp_apply, AlgHom.comp_apply, skeinToTL_theta_σ hq, map_sub, AlgHom.commutes,
     ← jimbo_tlE hq m i, tlE, map_sub, AlgHom.commutes, sub_sub_cancel]
 
 /-- **At the first root of unity the Hecke radical is strictly larger than the
@@ -254,7 +255,7 @@ symmetriser `x = a₀a₁a₀ − a₀ ∈ H₃` lies in the radical of the Jimb
 conditions are equivalent (`TLKernelEquality.theta_mem_tlKernelPulled_iff`). -/
 theorem not_rad_le_tlKernel_rootOfUnity (hω : q ^ 4 + q ^ 2 + 1 = 0) :
     ∃ x : Hecke K q q⁻¹ 2, (∀ y, jimboTrace q hq 2 (x * y) = 0) ∧ jimbo q hq 2 x ≠ 0 ∧
-      theta q hq 2 x ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
+      theta q hq 2 x ∉ tlKernelPulled (mul_inv_cancel₀ hq) 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
   refine ⟨symm3 q, symm3_mem_rad q hq hω, jimbo_symm3_ne_zero q hq hω, fun hx => ?_⟩
   apply jimbo_symm3_ne_zero q hq hω
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker] at hx

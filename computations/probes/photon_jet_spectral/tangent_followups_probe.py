@@ -4,6 +4,16 @@ Exact sympy over Q(q). Never reads q0."""
 import json, itertools
 from pathlib import Path
 import sympy as sp
+
+
+def _stamp(d):  # provenance stamp (bean qou-7aum): engine, scriptFile, commitSha
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/qou-substrate/python"))
+    from qou_substrate.witness import WitnessBuilder as _WB
+    d.setdefault("scriptFile", Path(__file__).name)
+    _WB.stamp_staleness_metadata(d, script_path=__file__, engine="sympy " + sp.__version__,
+                                 q0_anchor=False, q0_anchor_reason=d.get("q0AnchorReason"))
+    return d
 src = Path(__file__).with_name('photon_jet_probe.py').read_text().split('res = {}')[0]
 ns = {}; exec(src, ns)
 S0, S1, V, I6, h, q, vec = ns['S0'], ns['S1'], ns['V'], ns['I6'], ns['h'], ns['q'], ns['vec']
@@ -44,7 +54,7 @@ E3 = [sp.Matrix([int(i == j) for j in range(3)]) for i in range(3)]
 gens = [kron(e, r) for e in E3 for r in R] + [kron(r, e) for r in R for e in E3]
 r3 = sp.Matrix.hstack(*gens).rank(simplify=True)
 out['P10_rank_I3'] = int(r3); out['P10_dim_degree3_of_quadratic_algebra'] = 27 - int(r3)
-Path(__file__).with_name('tangent-followups.witness.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
+Path(__file__).with_name('tangent-followups.witness.json').write_text(json.dumps(_stamp(out), indent=1, ensure_ascii=False))
 for k, v in out.items(): print(k, ':', v)
 
 # P10b (exploratory, not pre-registered): position of R relative to the flip tau(x(x)y) = y(x)x
@@ -59,5 +69,5 @@ def capdim(A, B):
     MA, MB = sp.Matrix.hstack(*A), sp.Matrix.hstack(*B)
     return int(MA.rank(simplify=True)) + int(MB.rank(simplify=True)) - int(sp.Matrix.hstack(MA, MB).rank(simplify=True))
 out['P10b_dim_R_cap_Sym2'] = capdim(R, Sym); out['P10b_dim_R_cap_Alt2'] = capdim(R, Alt)
-Path(__file__).with_name('tangent-followups.witness.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
+Path(__file__).with_name('tangent-followups.witness.json').write_text(json.dumps(_stamp(out), indent=1, ensure_ascii=False))
 for k in ('P10b_dim_R_cap_tauR', 'P10b_dim_R_cap_Sym2', 'P10b_dim_R_cap_Alt2'): print(k, out[k])

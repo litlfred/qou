@@ -84,7 +84,7 @@ theorem exists_cuspNbhds {Γ Y : Type} [Group Γ] [TopologicalSpace Y] [LocallyC
         · rintro ⟨h1, h2⟩
           exact ⟨⟨x, h1, fun v hv => by have := h2 v; rw [hv] at this; norm_num at this⟩, h2, rfl⟩
       refine Eq.mpr (congrArg IsCompact this) ?_
-      refine (isCompact_stdSimplex (Fin 4)).inter_right ?_
+      refine (isCompact_stdSimplex ℝ (Fin 4)).inter_right ?_
       simp only [setOf_forall]
       exact isClosed_iInter fun v => isClosed_le (continuous_apply v) continuous_const
     refine ⟨⋃ i, s i '' D, isCompact_iUnion fun i => hD.image (hsc i), fun y hy => ?_⟩

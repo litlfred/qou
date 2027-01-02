@@ -23,6 +23,13 @@ Net: `M` is a real / q-difference `SL₂(ℝ)` operator with bar-even trace `τ(
 arithmetic SL₂(ℤ) monodromy. Constructing the explicit q-difference PF operator with this trace is
 the open keystone. Lean: QOU/Mass/TauQuantumIntegerForm.lean (3 thms, sorry-free).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -87,7 +94,10 @@ assert det_M == 1 and qint_identity == 0 and bar_even == 0
 print("det M =", det_M, "(SL₂) | [2]-form identity:", qint_identity, "| bar-even:", bar_even)
 print("τ−2 numerator over [2]: %s (roots %s); [2]≥2 ⇒ τ>2, min τ=21/8 at q=%s"
       % (tau2_num_b, [str(r) for r in sp.solve(tau2_num_b, b)], min_q))
-print("q₀: τ=%.6f  λ₊=%.6f (>1 extensive)  λ₋=%.6f" % (float(tau0), float(lamp0), float(1/lamp0)))
+from decimal import Decimal as _Dec
+def _df(x):
+    return _Dec(mp.nstr(mp.mpf(x), 18))
+print("q₀: τ=%.6f  λ₊=%.6f (>1 extensive)  λ₋=%.6f" % (_df(tau0), _df(lamp0), _df(1/lamp0)))
 
 out = {
   "description": ("z2bn lever-1 τ third probe (PF-monodromy SL₂ synthesis): M∈SL₂ with bar-even trace "
@@ -110,5 +120,5 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "z2bn-pf-monodromy-synthesis", out,
     script_path=__file__, engine="sympy", start_time=_T0,
-), extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates PF monodromy tau(q0) and eigenvalues at proton-anchored q_at(dps)"})
+), extra={"q0Anchor": "proton", "q0Value": __import__("q_parameter").Q_50_DIGIT_STR, "q0AnchorReason": "evaluates PF monodromy tau(q0) and eigenvalues at proton-anchored q_at(dps)"})
 print("witness ->", wpath)

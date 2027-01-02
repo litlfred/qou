@@ -91,10 +91,40 @@ def _load_parser():
 
 DFA = _load_parser()
 
+# The imported parser's DECL matches `def`/`abbrev` only, so before 2026-12-27
+# this audit never saw a `structure`, `class` or `inductive` at all: measured on
+# that date, 83 such full names were declared in both a sibling and the library,
+# 30 had drifted, and in 12 the block's lean.ref named the drifted copy (bean
+# qou-6f4w, PR 20639). Their header line is usually identical on both sides
+# (`structure Foo (M : Type*) where`); the drift is in the fields. So for these
+# kinds the comparison is over the whole body, comments removed, up to the next
+# top-level form (DFA.STOP).
+TYPE_DECL = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+    r"(structure|class(?:\s+inductive)?|inductive)\s+([A-Za-z_][\w'.]*)"
+)
 
-def declarations(path: Path) -> dict[str, tuple[int, str]]:
-    """FQN -> (1-based line, the raw declaration line)."""
-    out: dict[str, tuple[int, str]] = {}
+
+def _body(stripped: list[str], i: int) -> str:
+    """The declaration starting at line i, comments removed, to the next top-level form."""
+    out = [DFA.LINE_CMT.sub("", stripped[i])]
+    for ln in stripped[i + 1:]:
+        if DFA.STOP.match(ln) or DFA.IMP.match(ln):
+            break
+        out.append(DFA.LINE_CMT.sub("", ln))
+    body = norm(" ".join(out))
+    # `Real` and `ℝ` (likewise Int/ℤ, Nat/ℕ) are one type; spelling is not drift.
+    for word, sym in (("Real", "ℝ"), ("Int", "ℤ"), ("Nat", "ℕ")):
+        body = re.sub(rf"\b{word}\b(?!\.)", sym, body)
+    return body
+
+
+def declarations(path: Path) -> dict[str, tuple[int, str, str]]:
+    """FQN -> (1-based line, compared text, kind).
+
+    For def/abbrev the compared text is the raw declaration line (unchanged
+    behaviour); for structure/class/inductive it is the whole body (_body)."""
+    out: dict[str, tuple[int, str, str]] = {}
     stripped = DFA.strip_block_comments(path.read_text(errors="replace")).splitlines()
     raw = path.read_text(errors="replace").splitlines()
     stack: list[tuple[str, str]] = []
@@ -115,7 +145,14 @@ def declarations(path: Path) -> dict[str, tuple[int, str]]:
                 continue
             ns = ".".join(x for kind, x in stack if kind == "ns")
             fq = f"{ns}.{m.group(1)}" if ns else m.group(1)
-            out[fq] = (i + 1, raw[i].strip() if i < len(raw) else "")
+            out[fq] = (i + 1, raw[i].strip() if i < len(raw) else "", "def")
+            continue
+        if (m := TYPE_DECL.match(ln)):
+            if DFA.PRIV.match(ln):
+                continue
+            ns = ".".join(x for kind, x in stack if kind == "ns")
+            fq = f"{ns}.{m.group(2)}" if ns else m.group(2)
+            out[fq] = (i + 1, _body(stripped, i), m.group(1).split()[0])
     return out
 
 
@@ -137,32 +174,35 @@ def audit() -> list[dict]:
     for p in sorted((LEANROOT / "QOU").rglob("*.lean")):
         if ".lake" in p.parts:
             continue
-        for fq, (ln, sig) in declarations(p).items():
+        for fq, (ln, sig, _k) in declarations(p).items():
             lib[fq].append((str(p.relative_to(REPO)), ln, sig))
 
+    sibling_roots = [r for r in [PAPER, *sorted((REPO / "folio").glob("meqou-*"))] if r.is_dir()]
     rows: list[dict] = []
-    for p in sorted(PAPER.rglob("*.lean")):
-        if ".lake" in p.parts or "/lean/" in str(p):
-            continue
-        ref = block_ref(p)
-        for fq, (ln, sig) in declarations(p).items():
-            if fq not in lib:
+    for root in sibling_roots:
+        for p in sorted(root.rglob("*.lean")):
+            if ".lake" in p.parts or "/lean/" in str(p):
                 continue
-            lp, ll, ls = lib[fq][0]
-            rows.append(
-                {
-                    "fqn": fq,
-                    "sibling": str(p.relative_to(REPO)),
-                    "sibling_line": ln,
-                    "sibling_sig": sig,
-                    "library": lp,
-                    "library_line": ll,
-                    "library_sig": ls,
-                    "faithful": norm(sig) == norm(ls),
-                    "ref": ref,
-                    "live": ref == fq,
-                }
-            )
+            ref = block_ref(p)
+            for fq, (ln, sig, kind) in declarations(p).items():
+                if fq not in lib:
+                    continue
+                lp, ll, ls = lib[fq][0]
+                rows.append(
+                    {
+                        "fqn": fq,
+                        "kind": kind,
+                        "sibling": str(p.relative_to(REPO)),
+                        "sibling_line": ln,
+                        "sibling_sig": sig,
+                        "library": lp,
+                        "library_line": ll,
+                        "library_sig": ls,
+                        "faithful": norm(sig) == norm(ls),
+                        "ref": ref,
+                        "live": ref == fq,
+                    }
+                )
     return rows
 
 
@@ -192,6 +232,23 @@ def self_test() -> int:
             ok = False
         if "QOU.Demo.notARealDecl" in got:
             print("FAIL: declaration inside /- -/ was counted")
+            ok = False
+
+        # Two structures with the same header and different fields must compare
+        # different; a docstring or comment difference must not.
+        a = Path(td) / "a.lean"; b = Path(td) / "b.lean"; c = Path(td) / "c.lean"
+        a.write_text("namespace QOU\n/-- doc A -/\nstructure S (M : Type) where\n  x : M\nend QOU\n")
+        b.write_text("namespace QOU\nstructure S (M : Type) where\n  x : M\n  y : M\nend QOU\n")
+        c.write_text("namespace QOU\n/-- other doc -/\nstructure S (M : Type) where\n  x : M -- note\nend QOU\n")
+        da, db, dc = declarations(a), declarations(b), declarations(c)
+        if "QOU.S" not in da or da["QOU.S"][2] != "structure":
+            print("FAIL: structure not found ->", da)
+            ok = False
+        elif da["QOU.S"][1] == db["QOU.S"][1]:
+            print("FAIL: field drift under an identical header not seen")
+            ok = False
+        elif da["QOU.S"][1] != dc["QOU.S"][1]:
+            print("FAIL: docstring/comment difference counted as drift")
             ok = False
 
     # `live` must key on the ref naming THIS fqn, not merely on a ref existing.
@@ -228,7 +285,7 @@ def main() -> int:
         if r["faithful"] and not args.only_live:
             continue
         tag = "LIVE " if r["live"] else "     "
-        print(f"{tag}{'DRIFT' if not r['faithful'] else 'faithful'}  {r['fqn']}")
+        print(f"{tag}{'DRIFT' if not r['faithful'] else 'faithful'}  {r['kind']:9} {r['fqn']}")
         print(f"        sib {r['sibling']}:{r['sibling_line']}")
         print(f"        lib {r['library']}:{r['library_line']}")
 
@@ -238,6 +295,11 @@ def main() -> int:
     print(f"  faithful:                        {len(rows) - len(drifted)}")
     print(f"  drifted:                         {len(drifted)}")
     print(f"  LIVE (block lean.ref names it):  {len(live)}")
+    for k in ("def", "structure", "class", "inductive"):
+        kr = [r for r in rows if r["kind"] == k]
+        if kr:
+            print(f"    {k:9}: {len(kr)} shared, {sum(not r['faithful'] for r in kr)} drifted, "
+                  f"{sum(r['live'] for r in kr)} live, {sum(r['live'] and not r['faithful'] for r in kr)} live+drifted")
 
     if args.baseline:
         bp = Path(args.baseline)

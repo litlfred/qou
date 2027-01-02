@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_jucys_murphy_cells_probe.py",
  "schema": "q-jucys-murphy-cells-probe/v1",
  "preregistration": "computations/probes/q_jucys_murphy_isovector/PREREGISTRATION.md",
  "q0Anchor": "proton",

@@ -37,5 +37,12 @@
   "H1_q0sq_spread_halved": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2027-01-02T11:33:12.538082+00:00",
+ "scriptFile": "radius_sensitivity_probe.py",
+ "scriptHash": "fe187a417316",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

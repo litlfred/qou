@@ -1270,7 +1270,9 @@ def main() -> int:
             "balanced-side class readout at the q0 pins "
             "(N ~ several hundred; out of budget)"],
     })
-    wb.save()
+    wb.save({"q0Anchor": "comparison", "q0AnchorReason": (
+        "evaluates at both the muon and the proton pin (data.q0_pins); "
+        "bean qou-6irj: the witness carries several q values, so the payload-first resolver cannot pick one; declared here")})
     print("\nwitness saved; all assertions passed.", flush=True)
     return 0
 

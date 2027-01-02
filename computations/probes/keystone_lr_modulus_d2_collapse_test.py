@@ -103,14 +103,14 @@ def main():
     # numerical rank via singular values (row space dimension).
     try:
         _, S, _ = mp.svd(M)
-        svals = [float(abs(S[k])) for k in range(min(M.rows, M.cols))]
+        svals = [abs(S[k]) for k in range(min(M.rows, M.cols))]
     except Exception:
         # fallback: Gram determinant ranks
         svals = []
-    smax = max(svals) if svals else 1.0
-    tol = smax * 1e-20
+    smax = max(svals) if svals else mp.mpf(1)
+    tol = smax * mp.mpf("1e-20")
     rank = sum(1 for s in svals if s > tol)
-    print(f"\n  Ψ-value singular values: {[f'{s:.3e}' for s in svals]}")
+    print(f"\n  Ψ-value singular values: {[mp.nstr(s, 4) for s in svals]}")
     print(f"  numerical rank of Ψ-matrix (independent colour components) = {rank}")
 
     collapse = (rank <= 2) or (distinct_supports <= 2)

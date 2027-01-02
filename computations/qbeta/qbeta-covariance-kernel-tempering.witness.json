@@ -84,8 +84,15 @@
     }
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
     "producer": "computations/qbeta/qbeta_covariance_kernel_tempering_probe.py",
-    "elapsed_s": "5.527"
-  }
+    "elapsed_s": "4.726"
+  },
+  "scriptFile": "qbeta_covariance_kernel_tempering_probe.py",
+  "scriptHash": "828413c98c5b",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:52.736841+00:00",
+  "durationMs": 0
 }

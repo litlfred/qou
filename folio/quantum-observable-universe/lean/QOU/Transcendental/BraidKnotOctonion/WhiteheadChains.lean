@@ -35,6 +35,10 @@ zero for the other `n < N`.
 tends to `1`. So `(2π/N) log|J_N| → Vol` for one belt and along odd `N` for more (`volume_one_belt`,
 `volume_many_belts`), and the `lim sup` over all `N` is `Vol` for every chain (`limsup_volume`).
 
+**In terms of the central value** `S̃_N = S_{⌊N/2⌋,⌊N/4⌋}`: `lemma_2a` and `lemma_2b` compare `S_{n,k}`
+with `S̃_N` near the centre and far from it, and `lemma_4` and `lemma_5` are the expansions of `J_N` by the
+power `S̃_N^{c+d}`.
+
 **Why it holds.** Near `n = N/2`, `k = N/4` the numbers `S_{n,k}` are `S̃_N` times the Gaussian
 `exp(−(π/N)(x² + 2xy + 2y²))` in the signed distances `x`, `y` from the centre, and far from it they are
 negligible (`term_bound`, van der Veen's Lemma 2). Summing over `k` leaves `exp(−πx²/(2N))` times the

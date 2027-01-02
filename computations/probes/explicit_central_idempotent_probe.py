@@ -210,7 +210,7 @@ def main() -> int:
             "proposition's literal statement has the inner product "
             "range over cells of λ only; with that scope, the "
             "off-block projection does NOT vanish (off-block residue "
-            f"~{float(lit_off):.2e}).  The CORRECTED formula ranges the "
+            f"~{__import__('re').sub(r'e([+-])(\d)$', r'e\g<1>0\2', format(__import__('decimal').Decimal(mp.nstr(lit_off, 10)), '.2e'))}).  The CORRECTED formula ranges the "
             "inner product over the UNION of cell contents across "
             "every μ ⊢ n (= {-2, -1, 0, 1, 2} for n = 3), and "
             "gives the actual central idempotent structure: e_λ on "
@@ -261,7 +261,7 @@ def main() -> int:
         .add_assertion(
             name="e_lambda_eigenvalue_1_on_own_block",
             computed=max_idempotent_value_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over (λ ⊢ 3, T' ∈ SYT(λ)) of |e_λ · v_{T'} − 1|"
             ),
@@ -273,7 +273,7 @@ def main() -> int:
         .add_assertion(
             name="e_lambda_orthogonality_off_block",
             computed=max_off_block_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over (λ ⊢ 3, μ ⊢ 3 with μ ≠ λ, T' ∈ SYT(μ)) "
                 "of |e_λ · v_{T'} − 0|"
@@ -288,7 +288,7 @@ def main() -> int:
         .add_assertion(
             name="completeness_sum_e_lambda_equals_1",
             computed=max_completeness_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over T' ∈ ∪_μ SYT(μ) of |Σ_λ e_λ · v_{T'} − 1|"
             ),
@@ -306,19 +306,19 @@ def main() -> int:
     print(f"{'μ':<12} {'T_idx':<5} {'e_(3) value':<15} "
           f"{'e_(2,1) value':<15} {'e_(1^3) value':<15} {'Σ':<8}")
     for r in per_lambda_mu:
-        e3 = float(mp.mpf(r['e_lambda_values'].get('(3,)', '0')))
-        e21 = float(mp.mpf(r['e_lambda_values'].get('(2, 1)', '0')))
-        e111 = float(mp.mpf(r['e_lambda_values'].get('(1, 1, 1)', '0')))
+        e3 = mp.mpf(r['e_lambda_values'].get('(3,)', '0'))
+        e21 = mp.mpf(r['e_lambda_values'].get('(2, 1)', '0'))
+        e111 = mp.mpf(r['e_lambda_values'].get('(1, 1, 1)', '0'))
         print(f"  {r['mu']:<10} {r['T_prime_index']:<5} "
-              f"{e3:<15.10e} {e21:<15.10e} {e111:<15.10e} "
-              f"{float(mp.mpf(r['sum_over_lambda'])):.6f}")
+              f"{mp.nstr(e3, 11):<15} {mp.nstr(e21, 11):<15} {mp.nstr(e111, 11):<15} "
+              f"{mp.nstr(mp.mpf(r['sum_over_lambda']), 7)}")
     print()
     print(f"max own-block residue:   "
-          f"{float(max_idempotent_value_residue):.2e}")
+          f"{mp.nstr(max_idempotent_value_residue, 3)}")
     print(f"max off-block residue:   "
-          f"{float(max_off_block_residue):.2e}")
+          f"{mp.nstr(max_off_block_residue, 3)}")
     print(f"max completeness residue: "
-          f"{float(max_completeness_residue):.2e}")
+          f"{mp.nstr(max_completeness_residue, 3)}")
     return 0
 
 

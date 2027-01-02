@@ -42,6 +42,7 @@ import mpmath as mp
 
 import _path_bridge  # noqa: F401, E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 set_compute_dps()
 
@@ -108,7 +109,7 @@ if __name__ == "__main__":
             s = mp.mpf(str(whitehead_state_sum(N)))
             match = abs(v - s) < mp.mpf("1e-2") * s
             ok = ok and match
-            print(f"    N={N:2d}: vdV={float(v):.4f}  state-sum={float(s):.4f}  {'✓' if match else '✗'}")
+            print(f"    N={N:2d}: vdV={mp.nstr(v, 5)}  state-sum={mp.nstr(s, 5)}  {'✓' if match else '✗'}")
         print(f"    => {'AGREE — formula validated against the state sum' if ok else 'MISMATCH'}")
     except Exception as e:  # noqa: BLE001 — state sum optional at runtime
         print(f"    (state sum unavailable: {e})")
@@ -119,10 +120,10 @@ if __name__ == "__main__":
     for N in (11, 21, 41, 81, 161, 321, 641):
         g = 2 * mp.pi * mp.log(whitehead_kashaev(N)) / N
         gs[N] = g
-        print(f"    N={N:4d}: {float(g):.5f}   (err {float(g - VOL_4G):+.4f})")
+        print(f"    N={N:4d}: {mp.nstr(g, 6)}   (err {mp.nstr(g - VOL_4G, 5)})")
     rich = _richardson(gs)
-    print(f"    Richardson[{sorted(gs)[-2]},{sorted(gs)[-1]}] → {float(rich):.5f}   "
-          f"(4G={float(VOL_4G):.5f}, err {float(rich - VOL_4G):+.5f})")
+    print(f"    Richardson[{sorted(gs)[-2]},{sorted(gs)[-1]}] → {mp.nstr(rich, 6)}   "
+          f"(4G={mp.nstr(VOL_4G, 6)}, err {mp.nstr(rich - VOL_4G, 6)})")
 
     wit = {
         "description": "Whitehead link colored Jones via van der Veen's positive-sum formula (arXiv:math/0611181, Lemma 1), validated against the independent [Kas95] §3 state sum, and its Volume-Conjecture growth → Vol(Whitehead)=4G. Positive-sum form (S_{n,k}>0) toward the squeeze proof (bean qou-x76e/qou-t2sc).",
@@ -150,5 +151,5 @@ if __name__ == "__main__":
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2))
+    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     print(f"\n  Witness: {out}")

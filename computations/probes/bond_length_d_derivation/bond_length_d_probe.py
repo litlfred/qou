@@ -4,7 +4,7 @@ Lengths in units of lambda = hbar c/m_pi. AME2020 only in P5 (comparison, diagno
 from __future__ import annotations
 import json, sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _PR = _HERE.parent
@@ -40,7 +40,7 @@ def main() -> int:
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
     mpi = P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     n = lambda x, k=8: mp.nstr(x, k)  # noqa: E731
     h = mp.mpf(1) / 2
     # R2: cell consistency
@@ -85,7 +85,7 @@ def main() -> int:
     out = {"id": "bond-length-d-derivation", "prereg": "PREREGISTRATION.md", "lambda_pi_fm": n(lam, 10), "q0_sq": n(q2, 15),
            "d_star_R2": n(dstar, 30), "d_star_per_k": dk, "R1_family": fam, "q0_powers": qp,
            "energy_map": ints, "P5_scan": [(n(x, 4), n(y, 8)) for x, y in scan], "checks": chk}
-    (_HERE / "bond-length-d.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "bond-length-d.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

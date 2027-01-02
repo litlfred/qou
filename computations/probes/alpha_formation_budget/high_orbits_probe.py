@@ -8,10 +8,30 @@ from __future__ import annotations
 import json
 from fractions import Fraction
 from functools import cache
-from math import comb, factorial, prod
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
+
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+def prod(it, start: int = 1):
+    r = start
+    for x in it:
+        r *= x
+    return r
 
 import mpmath as mp
 from arm_levels_probe import _HERE, DPS, arm_scale, q0_stamped, solve_bcs_fermi_pair_amplitude, twice_nilsson_centroid
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 NEEDED = {"212Po": (128, "0.118"), "214Po": (130, "0.172")}
 CUTOFFS = (6, 7, 8, 10, 12)
@@ -112,9 +132,8 @@ def main() -> int:
         out = {"id": "alpha-formation-high-orbits", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-high-orbits.md",
                "earlier_part_p5_n6_212Po": old["part_p5_n6_212Po"], "rows": rows, "rise_212Po": mp.nstr(last / first, 8),
                "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "high-orbits.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+        atomic_write_json(_HERE / "high-orbits.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":

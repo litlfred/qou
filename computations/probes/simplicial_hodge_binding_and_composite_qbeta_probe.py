@@ -73,7 +73,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     CAP_PORTS,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -465,6 +465,13 @@ def main() -> int:
         parse_float=str,
     )["data"]["rows"]
     mt_by_zn: dict[tuple[int, int], dict] = {(int(r["Z"]), int(r["N"])): r for r in mt_rows}
+    mt_by_zn_cmp: dict[tuple[int, int], dict] = {
+        (int(r["Z"]), int(r["N"])): r
+        for r in json.loads(
+            (HERE / "comparison_bases" / "mass-table-2026-12-15-pre-site-sum.json").read_text(encoding="utf-8"),
+            parse_float=str,
+        )["rows"]
+    }
 
     ma_data = json.loads(
         (COMP / "master-atlas-80dps.witness.json").read_text(encoding="utf-8"),
@@ -513,7 +520,7 @@ def main() -> int:
     w_face = b_pair * rho_q1
     w_tet = b_pair * (rho_q1 ** 2)
     w_hinge = w_tet * eta_tv
-    _alpha_em = solve_form_b_alpha(q0)
+    _alpha_em = solve_form_c_alpha(q0)
 
     fcc_pts = build_fcc_shell_ordering(max(needed_a) + 4)
     root_cache: dict[tuple[int, int], mp.mpf] = {}
@@ -621,122 +628,133 @@ def main() -> int:
 
     precomp_ms = mp.mpf(time.perf_counter_ns() - t_pre0) / mp.mpf("1e6")
 
-    # Pre-extract corpus Coulomb, shell term, and production binding from witness + sqrt(A) table
-    ec_corp_by_zn: dict[tuple[int, int], mp.mpf] = {}
-    shell_by_zn: dict[tuple[int, int], mp.mpf] = {}
-    b_prod_by_zn: dict[tuple[int, int], mp.mpf] = {}
-    for z_a, n_a in needed_zn:
-        r_m = mt_by_zn[(z_a, n_a)]
-        ec_corp_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["E_C_corpus_MeV"])) if r_m.get("E_C_corpus_MeV") else mp.mpf(0)
-        shell_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_shell_MeV"])) if r_m.get("B_shell_MeV") else mp.mpf(0)
-        b_prod_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_pred_MeV"])) if r_m.get("B_pred_MeV") else mp.mpf(0)
+    def table_arms(mt_tbl: dict[tuple[int, int], dict]) -> tuple[dict, mp.mpf]:
+        """Score every arm on one mass table (Coulomb, shell and production binding come from it).
+        Called on the production table (the claim) and on the frozen 2026-12-15 table (comparison)."""
+        # Pre-extract corpus Coulomb, shell term, and production binding from witness + sqrt(A) table
+        ec_corp_by_zn: dict[tuple[int, int], mp.mpf] = {}
+        shell_by_zn: dict[tuple[int, int], mp.mpf] = {}
+        b_prod_by_zn: dict[tuple[int, int], mp.mpf] = {}
+        for z_a, n_a in needed_zn:
+            r_m = mt_tbl[(z_a, n_a)]
+            ec_corp_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["E_C_corpus_MeV"])) if r_m.get("E_C_corpus_MeV") else mp.mpf(0)
+            shell_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_shell_MeV"])) if r_m.get("B_shell_MeV") else mp.mpf(0)
+            b_prod_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_pred_MeV"])) if r_m.get("B_pred_MeV") else mp.mpf(0)
 
-    kramers_scale = (three * w_tet) / two
-    pair_unit_by_a: dict[int, mp.mpf] = {
-        a_val: kramers_scale / mp.sqrt(mp.mpf(a_val)) for a_val in needed_a
-    }
-    inv_a_by_a: dict[int, mp.mpf] = {a_val: one / mp.mpf(a_val) for a_val in needed_a}
+        kramers_scale = (three * w_tet) / two
+        pair_unit_by_a: dict[int, mp.mpf] = {
+            a_val: kramers_scale / mp.sqrt(mp.mpf(a_val)) for a_val in needed_a
+        }
+        inv_a_by_a: dict[int, mp.mpf] = {a_val: one / mp.mpf(a_val) for a_val in needed_a}
 
-    # q-Wigner 1-tetrahedron local Casimir enhancement [2]_{q_0}(q_0^2 + q_0^{-2}) / 4
-    q_wigner_1tet = (qn(2) * (q0 ** 2 + q0 ** (-2))) / four
+        # q-Wigner 1-tetrahedron local Casimir enhancement [2]_{q_0}(q_0^2 + q_0^{-2}) / 4
+        q_wigner_1tet = (qn(2) * (q0 ** 2 + q0 ** (-2))) / four
 
-    # ── 5. Fast < 20 ms O(1) 85-dps Evaluation Sweep Across 2,542 B & 1,009 Q_beta ──
-    t_sweep0 = time.perf_counter_ns()
-    b_star_sphere_nosh: dict[tuple[int, int], mp.mpf] = {}
-    b_star_sphere_sh: dict[tuple[int, int], mp.mpf] = {}
-    b_star_fcc_q0sq_nosh: dict[tuple[int, int], mp.mpf] = {}
-    b_hole_sphere_nosh: dict[tuple[int, int], mp.mpf] = {}
+        # ── 5. Fast < 20 ms O(1) 85-dps Evaluation Sweep Across 2,542 B & 1,009 Q_beta ──
+        t_sweep0 = time.perf_counter_ns()
+        b_star_sphere_nosh: dict[tuple[int, int], mp.mpf] = {}
+        b_star_sphere_sh: dict[tuple[int, int], mp.mpf] = {}
+        b_star_fcc_q0sq_nosh: dict[tuple[int, int], mp.mpf] = {}
+        b_hole_sphere_nosh: dict[tuple[int, int], mp.mpf] = {}
 
-    for z_a, n_a in needed_zn:
-        a_a = z_a + n_a
-        z_lab = z_a if z_a <= n_a else n_a
-        fo, (co0, co1, co2, co3, co4) = fast_orig_slot[a_a][z_lab]
-        s_orig = co0 + fo * (co1 + fo * (co2 + fo * (co3 + fo * co4)))
-        fh, (ch0, ch1, ch2, ch3, ch4) = fast_hole_slot[a_a][z_lab]
-        s_hole = ch0 + fh * (ch1 + fh * (ch2 + fh * (ch3 + fh * ch4)))
-        nz2_over_a = mp.mpf((n_a - z_a) ** 2) * inv_a_by_a[a_a]
-        u_unp = (z_a & 1) + (n_a & 1)
-        d_pair = pair_unit_by_a[a_a] if u_unp == 0 else (-pair_unit_by_a[a_a] if u_unp == 2 else mp.mpf(0))
-        ec_c = ec_corp_by_zn[(z_a, n_a)]
-        sh_c = shell_by_zn[(z_a, n_a)]
+        for z_a, n_a in needed_zn:
+            a_a = z_a + n_a
+            z_lab = z_a if z_a <= n_a else n_a
+            fo, (co0, co1, co2, co3, co4) = fast_orig_slot[a_a][z_lab]
+            s_orig = co0 + fo * (co1 + fo * (co2 + fo * (co3 + fo * co4)))
+            fh, (ch0, ch1, ch2, ch3, ch4) = fast_hole_slot[a_a][z_lab]
+            s_hole = ch0 + fh * (ch1 + fh * (ch2 + fh * (ch3 + fh * ch4)))
+            nz2_over_a = mp.mpf((n_a - z_a) ** 2) * inv_a_by_a[a_a]
+            u_unp = (z_a & 1) + (n_a & 1)
+            d_pair = pair_unit_by_a[a_a] if u_unp == 0 else (-pair_unit_by_a[a_a] if u_unp == 2 else mp.mpf(0))
+            ec_c = ec_corp_by_zn[(z_a, n_a)]
+            sh_c = shell_by_zn[(z_a, n_a)]
 
-        kin_sph = a_kin_sphere_mp * nz2_over_a
-        base_orig = s_orig + d_pair - ec_c
-        b_star_sphere_nosh[(z_a, n_a)] = base_orig - kin_sph
-        b_star_sphere_sh[(z_a, n_a)] = base_orig + sh_c - kin_sph
-        b_star_fcc_q0sq_nosh[(z_a, n_a)] = base_orig - a_kin_fcc_q0sq * nz2_over_a
-        b_hole_sphere_nosh[(z_a, n_a)] = (s_hole + d_pair - ec_c) - kin_sph
+            kin_sph = a_kin_sphere_mp * nz2_over_a
+            base_orig = s_orig + d_pair - ec_c
+            b_star_sphere_nosh[(z_a, n_a)] = base_orig - kin_sph
+            b_star_sphere_sh[(z_a, n_a)] = base_orig + sh_c - kin_sph
+            b_star_fcc_q0sq_nosh[(z_a, n_a)] = base_orig - a_kin_fcc_q0sq * nz2_over_a
+            b_hole_sphere_nosh[(z_a, n_a)] = (s_hole + d_pair - ec_c) - kin_sph
 
-    sweep_eval_ms = mp.mpf(time.perf_counter_ns() - t_sweep0) / mp.mpf("1e6")
+        sweep_eval_ms = mp.mpf(time.perf_counter_ns() - t_sweep0) / mp.mpf("1e6")
 
-    # ── 6. Score All Zero-Fit Self-Consistent Arms Across 2,542 B & 1,009 Q_beta ──
-    def score_arm(b_lookup: dict[tuple[int, int], mp.mpf]) -> dict[str, str | int]:
-        b_rels: list[mp.mpf] = []
-        b_abs: list[mp.mpf] = []
-        b_ame_tot = mp.mpf(0)
-        le10_cnt = 0
-        for z_a, n_a, _a_a, b_ame in nuclides_2542:
-            bp = b_lookup[(z_a, n_a)]
-            rel = abs(bp - b_ame) / b_ame
-            b_rels.append(rel)
-            b_abs.append(abs(bp - b_ame))
-            b_ame_tot += b_ame
-            if rel <= mp.mpf("0.10"):
-                le10_cnt += 1
+        # ── 6. Score All Zero-Fit Self-Consistent Arms Across 2,542 B & 1,009 Q_beta ──
+        def score_arm(b_lookup: dict[tuple[int, int], mp.mpf]) -> dict[str, str | int]:
+            b_rels: list[mp.mpf] = []
+            b_abs: list[mp.mpf] = []
+            b_ame_tot = mp.mpf(0)
+            le10_cnt = 0
+            for z_a, n_a, _a_a, b_ame in nuclides_2542:
+                bp = b_lookup[(z_a, n_a)]
+                rel = abs(bp - b_ame) / b_ame
+                b_rels.append(rel)
+                b_abs.append(abs(bp - b_ame))
+                b_ame_tot += b_ame
+                if rel <= mp.mpf("0.10"):
+                    le10_cnt += 1
 
-        q_rels: list[mp.mpf] = []
-        exo_cnt = 0
-        heavy_exo = 0
-        heavy_tot = 0
-        for z_a, n_a, a_a, q_exp in beta_1009:
-            qp = qn_t3_mev + b_lookup[(z_a + 1, n_a - 1)] - b_lookup[(z_a, n_a)]
-            if qp > 0:
-                exo_cnt += 1
-            if a_a >= 100:
-                heavy_tot += 1
+            q_rels: list[mp.mpf] = []
+            exo_cnt = 0
+            heavy_exo = 0
+            heavy_tot = 0
+            for z_a, n_a, a_a, q_exp in beta_1009:
+                qp = qn_t3_mev + b_lookup[(z_a + 1, n_a - 1)] - b_lookup[(z_a, n_a)]
                 if qp > 0:
-                    heavy_exo += 1
-            q_rels.append(abs(qp - q_exp) / q_exp)
+                    exo_cnt += 1
+                if a_a >= 100:
+                    heavy_tot += 1
+                    if qp > 0:
+                        heavy_exo += 1
+                q_rels.append(abs(qp - q_exp) / q_exp)
 
-        return {
-            "n_binding_nuclides": len(nuclides_2542),
-            "binding_mean_abs_rel_err": fmt(_avg(b_rels)),
-            "binding_median_abs_rel_err": fmt(_med(b_rels)),
-            "binding_weighted_abs_rel_err": fmt(mp.fsum(b_abs) / b_ame_tot),
-            "binding_mean_pct": fmt(_avg(b_rels) * hundred),
-            "binding_median_pct": fmt(_med(b_rels) * hundred),
-            "binding_weighted_pct": fmt((mp.fsum(b_abs) / b_ame_tot) * hundred),
-            "binding_within_10pct_count": le10_cnt,
-            "n_composite_qbeta": len(beta_1009),
-            "qbeta_exothermic_count": exo_cnt,
-            "qbeta_heavy_a100_exothermic_count": heavy_exo,
-            "qbeta_heavy_a100_total": heavy_tot,
-            "qbeta_mean_abs_rel_err": fmt(_avg(q_rels)),
-            "qbeta_median_abs_rel_err": fmt(_med(q_rels)),
-            "qbeta_mean_pct": fmt(_avg(q_rels) * hundred),
-            "qbeta_median_pct": fmt(_med(q_rels) * hundred),
+            return {
+                "n_binding_nuclides": len(nuclides_2542),
+                "binding_mean_abs_rel_err": fmt(_avg(b_rels)),
+                "binding_median_abs_rel_err": fmt(_med(b_rels)),
+                "binding_weighted_abs_rel_err": fmt(mp.fsum(b_abs) / b_ame_tot),
+                "binding_mean_pct": fmt(_avg(b_rels) * hundred),
+                "binding_median_pct": fmt(_med(b_rels) * hundred),
+                "binding_weighted_pct": fmt((mp.fsum(b_abs) / b_ame_tot) * hundred),
+                "binding_within_10pct_count": le10_cnt,
+                "n_composite_qbeta": len(beta_1009),
+                "qbeta_exothermic_count": exo_cnt,
+                "qbeta_heavy_a100_exothermic_count": heavy_exo,
+                "qbeta_heavy_a100_total": heavy_tot,
+                "qbeta_mean_abs_rel_err": fmt(_avg(q_rels)),
+                "qbeta_median_abs_rel_err": fmt(_med(q_rels)),
+                "qbeta_mean_pct": fmt(_avg(q_rels) * hundred),
+                "qbeta_median_pct": fmt(_med(q_rels) * hundred),
+            }
+
+        b_discrete_onecell = {
+            zn: exact_onecell_by_zn[zn] + shell_by_zn[zn] - ec_corp_by_zn[zn]
+            for zn in needed_zn
         }
 
-    b_discrete_onecell = {
-        zn: exact_onecell_by_zn[zn] + shell_by_zn[zn] - ec_corp_by_zn[zn]
-        for zn in needed_zn
-    }
+        arms = {
+            "production_contact_budget_baseline": score_arm(b_prod_by_zn),
+            "discrete_one_cell_edge_share_only": score_arm(b_discrete_onecell),
+            "star_one_cell_pion_sphere_kin_kramers_no_shell": score_arm(b_star_sphere_nosh),
+            "star_one_cell_pion_sphere_kin_kramers_with_shell": score_arm(b_star_sphere_sh),
+            "star_one_cell_fcc_q0sq_kin_kramers_no_shell": score_arm(b_star_fcc_q0sq_nosh),
+            "hole_star_one_cell_pion_sphere_kin_kramers_no_shell": score_arm(b_hole_sphere_nosh),
+        }
+        return arms, sweep_eval_ms
 
-    arms = {
-        "production_contact_budget_baseline": score_arm(b_prod_by_zn),
-        "discrete_one_cell_edge_share_only": score_arm(b_discrete_onecell),
-        "star_one_cell_pion_sphere_kin_kramers_no_shell": score_arm(b_star_sphere_nosh),
-        "star_one_cell_pion_sphere_kin_kramers_with_shell": score_arm(b_star_sphere_sh),
-        "star_one_cell_fcc_q0sq_kin_kramers_no_shell": score_arm(b_star_fcc_q0sq_nosh),
-        "hole_star_one_cell_pion_sphere_kin_kramers_no_shell": score_arm(b_hole_sphere_nosh),
-    }
+    arms, sweep_eval_ms = table_arms(mt_by_zn)
+    # Comparison arm (owner card 2026-12-27, "Two arms: production + old basis", issue #20862):
+    # the same arms on the mass table this probe was written against, frozen in
+    # comparison_bases/ (2026-12-15, before the site-sum Coulomb reached the table).
+    arms_cmp, _ = table_arms(mt_by_zn_cmp)
+    q_wigner_1tet = (qn(2) * (q0 ** 2 + q0 ** (-2))) / four
 
     # Print summary
     print("=== Simplicial Hodge-2, Polar Diffusivity & Self-Consistent 2,542 B + 1,009 Q_beta (85 dps) ===")
     print(f"  q0 = {mp.nstr(q0, 22)} | nu_q0/nu_1 = {mp.nstr(nu_q0_over_nu1, 18)} (jet resid {mp.nstr(nu_jet_resid, 4)})")
     print(f"  a_kin^sphere(m_p) = {mp.nstr(a_kin_sphere_mp, 10)} MeV | a_kin^FCC(q0^2 lam_pi) = {mp.nstr(a_kin_fcc_q0sq, 10)} MeV | a_kin^FCC(lam_pi) = {mp.nstr(a_kin_fcc_mp, 10)} MeV")
     print(f"  Garland K_4 gap=4 resid = {mp.nstr(garland_k4_resid, 4)} | Hodge-2 trace resid = {max_hodge_trace_resid} | O(1) sweep = {mp.nstr(sweep_eval_ms, 5)} ms (precomp {mp.nstr(precomp_ms, 5)} ms)")
-    for k_arm, st_arm in arms.items():
+    for k_arm, st_arm in [*arms.items(), *(("CMP " + k, v) for k, v in arms_cmp.items())]:
         print(
             f"  {k_arm:48s}: B_mean={mp.nstr(mp.mpf(str(st_arm['binding_mean_pct'])), 4)}% "
             f"B_med={mp.nstr(mp.mpf(str(st_arm['binding_median_pct'])), 4)}% "
@@ -793,6 +811,15 @@ def main() -> int:
         "fcc_clique_hodge_benchmarks": hodge_benchmarks,
     })
     wb.add_data("self_consistent_arms", arms)
+    wb.add_data("comparison_basis", {
+        "ruling": "owner card 2026-12-27 'Two arms: production + old basis' (issue #20862)",
+        "production": "current mass-table-comprehensive witness (site-sum Coulomb); the claim arm",
+        "comparison": (
+            "mass table at 3751cff62b (2026-12-15), frozen in "
+            "comparison_bases/mass-table-2026-12-15-pre-site-sum.json; labelled comparison, not a prediction"
+        ),
+    })
+    wb.add_data("comparison_self_consistent_arms_2026_12_15_table", arms_cmp)
 
     wb.add_assertion(
         "nu_q0_over_nu1_enclosure_1_004536_to_1_004538",
@@ -818,28 +845,57 @@ def main() -> int:
     best_arm = arms["star_one_cell_pion_sphere_kin_kramers_no_shell"]
     hole_arm = arms["hole_star_one_cell_pion_sphere_kin_kramers_no_shell"]
     prod_arm = arms["production_contact_budget_baseline"]
+    # Production arm (the claim): the star arms beat the production baseline on the SAME table.
+    # Relative only; the absolute levels are reported in self_consistent_arms, not gated, because a
+    # threshold re-sized to today's table would be a fit (owner card 2026-12-27).
     wb.add_assertion(
-        "self_consistent_binding_2542_improves_over_production",
+        "production_star_binding_2542_improves_over_production_baseline",
         1 if (
             mp.mpf(str(best_arm["binding_mean_abs_rel_err"])) < mp.mpf(str(prod_arm["binding_mean_abs_rel_err"]))
-            and mp.mpf(str(best_arm["binding_mean_pct"])) < mp.mpf("3.5")
-            and mp.mpf(str(hole_arm["binding_mean_pct"])) < mp.mpf("3.3")
+            and mp.mpf(str(hole_arm["binding_mean_abs_rel_err"])) < mp.mpf(str(prod_arm["binding_mean_abs_rel_err"]))
         ) else 0,
         1,
         0,
-        source="conj:star-homogenized-one-cell-kinetic-binding across 2,542 AME2020 nuclides",
+        source="conj:star-homogenized-one-cell-kinetic-binding: star arms vs production baseline, current mass table",
     )
     wb.add_assertion(
-        "self_consistent_qbeta_1009_improves_over_production",
+        "production_star_qbeta_1009_improves_over_production_baseline",
         1 if (
-            mp.mpf(str(best_arm["qbeta_median_pct"])) < mp.mpf("40.0")
-            and int(best_arm["qbeta_exothermic_count"]) >= 975
-            and mp.mpf(str(hole_arm["qbeta_median_pct"])) < mp.mpf("28.0")
-            and int(hole_arm["qbeta_exothermic_count"]) == 1009
+            mp.mpf(str(best_arm["qbeta_median_abs_rel_err"])) < mp.mpf(str(prod_arm["qbeta_median_abs_rel_err"]))
+            and mp.mpf(str(hole_arm["qbeta_median_abs_rel_err"])) < mp.mpf(str(prod_arm["qbeta_median_abs_rel_err"]))
+            and int(best_arm["qbeta_exothermic_count"]) > int(prod_arm["qbeta_exothermic_count"])
+            and int(hole_arm["qbeta_exothermic_count"]) > int(prod_arm["qbeta_exothermic_count"])
         ) else 0,
         1,
         0,
-        source="conj:star-homogenized-one-cell-kinetic-binding across 1,009 AME2020 composite beta- emitters",
+        source="conj:star-homogenized-one-cell-kinetic-binding: star arms vs production baseline, 1,009 composite beta- emitters",
+    )
+    # Comparison arm: the original claims, unchanged, on the 2026-12-15 mass table they were written on.
+    cbest = arms_cmp["star_one_cell_pion_sphere_kin_kramers_no_shell"]
+    chole = arms_cmp["hole_star_one_cell_pion_sphere_kin_kramers_no_shell"]
+    cprod = arms_cmp["production_contact_budget_baseline"]
+    wb.add_assertion(
+        "comparison_2026_12_15_table_self_consistent_binding_2542_improves_over_production",
+        1 if (
+            mp.mpf(str(cbest["binding_mean_abs_rel_err"])) < mp.mpf(str(cprod["binding_mean_abs_rel_err"]))
+            and mp.mpf(str(cbest["binding_mean_pct"])) < mp.mpf("3.5")
+            and mp.mpf(str(chole["binding_mean_pct"])) < mp.mpf("3.3")
+        ) else 0,
+        1,
+        0,
+        source="COMPARISON arm on the 2026-12-15 mass table (not production): original 2,542-nuclide claim",
+    )
+    wb.add_assertion(
+        "comparison_2026_12_15_table_self_consistent_qbeta_1009_improves_over_production",
+        1 if (
+            mp.mpf(str(cbest["qbeta_median_pct"])) < mp.mpf("40.0")
+            and int(cbest["qbeta_exothermic_count"]) >= 975
+            and mp.mpf(str(chole["qbeta_median_pct"])) < mp.mpf("28.0")
+            and int(chole["qbeta_exothermic_count"]) == 1009
+        ) else 0,
+        1,
+        0,
+        source="COMPARISON arm on the 2026-12-15 mass table (not production): original 1,009 composite Q_beta claim",
     )
 
     out_path = wb.save()

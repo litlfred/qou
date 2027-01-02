@@ -10,7 +10,7 @@ functions on `{0, …, d−1}^n`, the tensor space `(A^d)^{⊗n}`. `MathlibExt/Q
 has weight modules of `U_q(𝔤)`, with the Serre relations (`QWt`). This file identifies the two for
 `d = r + 1`, over any commutative ring `A` and for any unit `q`.
 
-* `vec r q`: the vector module.
+* `stdVec r q`: the vector module.
 * `tens r q n`: the tensor power, built one factor at a time by `QWt.tensor`; in particular the Serre
   relations hold.
 * `tens_E`: `E_i` is `raiseEnd`.
@@ -163,7 +163,7 @@ lemma move_serre (u v : Fin r → Fin (r + 1)) (h2 : ∀ i, u i ≠ v i)
     · exact fun h5 => h (h3 j i h5.symm).symm
 
 /-- **The vector module** `A^{r+1}` of `U_q(𝔰𝔩_{r+1})`, over any commutative ring. -/
-def vec (r : ℕ) (q : Aˣ) :
+def stdVec (r : ℕ) (q : Aˣ) :
     QWt q (cartanA r) (fun _ => 1) (Module.End A (Fin (r + 1) → A)) where
   E i := move A i.succ i.castSucc
   F i := move A i.castSucc i.succ
@@ -261,7 +261,7 @@ lemma snoc_ext {d n : ℕ} {T T' : Module.End A (Tensor A d (n + 1))}
   exact LinearMap.congr_fun h1 t
 
 /-- The trivial module, on functions on one point. -/
-def triv (r : ℕ) (q : Aˣ) :
+def stdTriv (r : ℕ) (q : Aˣ) :
     QWt q (cartanA r) (fun _ => 1) (Module.End A (Tensor A (r + 1) 0)) where
   E _ := 0
   F _ := 0
@@ -287,25 +287,25 @@ def triv (r : ℕ) (q : Aˣ) :
 /-- **The tensor power** `(A^{r+1})^{⊗n}` as a weight module of `U_q(𝔰𝔩_{r+1})`. -/
 noncomputable def tens (r : ℕ) (q : Aˣ) :
     (n : ℕ) → QWt q (cartanA r) (fun _ => 1) (Module.End A (Tensor A (r + 1) n))
-  | 0 => triv r q
-  | n + 1 => ((tens r q n).tensor (vec r q) cartanA_symm cartanA_diag cartanA_off).transport
+  | 0 => stdTriv r q
+  | n + 1 => ((tens r q n).tensor (stdVec r q) cartanA_symm cartanA_diag cartanA_off).transport
       (snocEquiv A (r + 1) n)
 
-lemma vec_Kz (q : Aˣ) (i : Fin r) (z : ℤ) (f : Fin (r + 1) → A) (x : Fin (r + 1)) :
-    (vec r q).Kz i z f x = ((q ^ (z * eWt x i) : Aˣ) : A) * f x := by
-  have h1 : (vec r q).P (eWt x) (Pi.single x 1 : Fin (r + 1) → A) = Pi.single x 1 := by
+lemma stdVec_Kz (q : Aˣ) (i : Fin r) (z : ℤ) (f : Fin (r + 1) → A) (x : Fin (r + 1)) :
+    (stdVec r q).Kz i z f x = ((q ^ (z * eWt x i) : Aˣ) : A) * f x := by
+  have h1 : (stdVec r q).P (eWt x) (Pi.single x 1 : Fin (r + 1) → A) = Pi.single x 1 := by
     funext y
     change (if eWt y = eWt x then (Pi.single x 1 : Fin (r + 1) → A) y else 0) = _
     by_cases hy : y = x
     · subst hy; rw [if_pos rfl]
     · rw [Pi.single_eq_of_ne hy, ite_self]
   rw [Kz, LinearMap.sum_apply, Finset.sum_apply]
-  have h2 : ∀ μ, (((((q ^ 1) ^ (z * μ i) : Aˣ) : A) • (vec r q).P μ) f) x
+  have h2 : ∀ μ, (((((q ^ 1) ^ (z * μ i) : Aˣ) : A) • (stdVec r q).P μ) f) x
       = if eWt x = μ then (((q ^ 1) ^ (z * μ i) : Aˣ) : A) * f x else 0 := fun μ => by
     change _ * (if eWt x = μ then f x else 0) = _
     rw [mul_ite, mul_zero]
   rw [Finset.sum_congr rfl fun μ _ => h2 μ, Finset.sum_ite_eq,
-    if_pos (show eWt x ∈ (vec r q).S from Finset.mem_image_of_mem _ (Finset.mem_univ x)), pow_one]
+    if_pos (show eWt x ∈ (stdVec r q).S from Finset.mem_image_of_mem _ (Finset.mem_univ x)), pow_one]
 
 lemma tens_P (q : Aˣ) (n : ℕ) (ν : Fin r → ℤ) (v : Tensor A (r + 1) n) (a : Fin n → Fin (r + 1)) :
     (tens r q n).P ν v a = if slWt (content a) = ν then v a else 0 := by
@@ -329,11 +329,11 @@ lemma tens_P (q : Aˣ) (n : ℕ) (ν : Fin r → ℤ) (v : Tensor A (r + 1) n) (
     change _ = if slWt (content (Fin.snoc b x : Fin (n + 1) → Fin (r + 1))) = ν
       then snocEquiv A (r + 1) n (w ⊗ₜ f) (Fin.snoc b x) else 0
     rw [content_snoc, slWt_add, snocEquiv_tmul, tens, transport_P]
-    have h1 : ((tens r q n).tensor (vec r q) cartanA_symm cartanA_diag cartanA_off).P ν (w ⊗ₜ f)
-        = ∑ κ ∈ (tens r q n).S, (tens r q n).P κ w ⊗ₜ (vec r q).P (ν - κ) f := by
+    have h1 : ((tens r q n).tensor (stdVec r q) cartanA_symm cartanA_diag cartanA_off).P ν (w ⊗ₜ f)
+        = ∑ κ ∈ (tens r q n).S, (tens r q n).P κ w ⊗ₜ (stdVec r q).P (ν - κ) f := by
       change Module.endTensorEndAlgHom (R := A) (S := A) (A := A) (tP _ _ ν) (w ⊗ₜ f) = _
       rw [tP, map_sum, LinearMap.sum_apply]; rfl
-    have h2 : ∀ κ, snocEquiv A (r + 1) n ((tens r q n).P κ w ⊗ₜ (vec r q).P (ν - κ) f)
+    have h2 : ∀ κ, snocEquiv A (r + 1) n ((tens r q n).P κ w ⊗ₜ (stdVec r q).P (ν - κ) f)
         (Fin.snoc b x) = if slWt (content b) = κ then
           (if slWt (content b) + eWt x = ν then f x * w b else 0) else 0 := fun κ => by
       rw [snocEquiv_tmul, ih]
@@ -346,7 +346,7 @@ lemma tens_P (q : Aˣ) (n : ℕ) (ν : Fin r → ℤ) (v : Tensor A (r + 1) n) (
         · rw [if_neg h5, if_neg fun h6 => h5 (by rw [h6, add_sub_cancel]), zero_mul]
       · rw [if_neg h, if_neg h, mul_zero]
     have h5 := map_sum (snocEquiv A (r + 1) n).toLinearMap
-      (fun κ => (tens r q n).P κ w ⊗ₜ[A] (vec r q).P (ν - κ) f) (tens r q n).S
+      (fun κ => (tens r q n).P κ w ⊗ₜ[A] (stdVec r q).P (ν - κ) f) (tens r q n).S
     simp only [LinearEquiv.coe_coe] at h5
     rw [h1, h5, Finset.sum_apply, Finset.sum_congr rfl fun κ _ => h2 κ, Finset.sum_ite_eq]
     by_cases h3 : slWt (content b) ∈ (tens r q n).S
@@ -390,16 +390,16 @@ theorem tens_E (q : Aˣ) (n : ℕ) (i : Fin r) :
   induction n with
   | zero =>
     refine LinearMap.ext fun v => funext fun a => ?_
-    rw [raiseEnd, endOf_apply]
+    refine Eq.trans ?_ (endOf_apply (raiseOp (q : A) ((q⁻¹ : Aˣ) : A) i.castSucc i.succ) v a).symm
     simp only [raiseOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
     change (0 : A) = _
     exact (Finset.sum_eq_zero fun b _ => zero_mul _).symm
   | succ n ih =>
     refine snoc_ext fun w f b x => ?_
     rw [raiseEnd_snoc, slice_snocEquiv, slice_snocEquiv, map_smul, ← ih, tens, transport_E]
-    change snocEquiv A (r + 1) n ((tens r q n).E i w ⊗ₜ (vec r q).Kz i 1 f
-      + w ⊗ₜ (vec r q).E i f) (Fin.snoc b x) = _
-    rw [map_add, Pi.add_apply, snocEquiv_tmul, snocEquiv_tmul, vec_Kz, kap_eq, one_mul]
+    change snocEquiv A (r + 1) n ((tens r q n).E i w ⊗ₜ (stdVec r q).Kz i 1 f
+      + w ⊗ₜ (stdVec r q).E i f) (Fin.snoc b x) = _
+    rw [map_add, Pi.add_apply, snocEquiv_tmul, snocEquiv_tmul, stdVec_Kz, kap_eq, one_mul]
     change _ + (if x = i.succ then f i.castSucc else 0) * w b = _
     rw [Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, ite_mul, zero_mul]
     ring
@@ -410,7 +410,8 @@ theorem lowerEnd_snoc {d n : ℕ} (q qi : A) (i j : Fin d) (v : (Fin (n + 1) →
     lowerEnd q qi (n + 1) i j v (Fin.snoc a x)
       = kap q qi i j x * lowerEnd q qi n i j (slice v x) a
         + (if x = i then slice v j a else 0) := by
-  simp only [lowerEnd, endOf_apply]
+  refine (endOf_apply (lowerOp q qi i j) v _).trans (Eq.trans ?_
+    (congrArg (fun z => kap q qi i j x * z + _) (endOf_apply (lowerOp q qi i j) (slice v x) a).symm))
   rw [sum_snoc]
   simp only [lowerOp, siteOp_succ_apply, Fin.init_snoc, Fin.snoc_last, add_mul,
     Finset.sum_add_distrib]
@@ -439,10 +440,11 @@ theorem tens_F (q : Aˣ) (n : ℕ) (i : Fin r) :
   induction n with
   | zero =>
     refine LinearMap.ext fun v => funext fun a => ?_
-    rw [LinearMap.smul_apply, Module.End.mul_apply, lowerEnd, Pi.smul_apply, endOf_apply]
+    refine Eq.trans ?_ (congrArg ((q : A) * ·)
+      (endOf_apply (lowerOp (q : A) ((q⁻¹ : Aˣ) : A) i.castSucc i.succ) ((tens r q 0).Kz i (-1) v) a)).symm
     simp only [lowerOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
     change (0 : A) = _
-    rw [Finset.sum_eq_zero fun b _ => zero_mul _, smul_zero]
+    rw [Finset.sum_eq_zero fun b _ => zero_mul _, mul_zero]
   | succ n ih =>
     refine snoc_ext fun w f b x => ?_
     have hsl : ∀ y, slice ((tens r q (n + 1)).Kz i (-1) (snocEquiv A (r + 1) n (w ⊗ₜ f))) y
@@ -458,11 +460,11 @@ theorem tens_F (q : Aˣ) (n : ℕ) (i : Fin r) :
       map_smul, kap_eq, h3]
     have h4 : (tens r q n).F i w b = (q : A) * lowerEnd (q : A) ((q⁻¹ : Aˣ) : A) n i.castSucc i.succ
         ((tens r q n).Kz i (-1) w) b := by rw [ih]; rfl
-    change ((((tens r q n).tensor (vec r q) cartanA_symm cartanA_diag cartanA_off).transport
+    change ((((tens r q n).tensor (stdVec r q) cartanA_symm cartanA_diag cartanA_off).transport
       (snocEquiv A (r + 1) n)).F i (snocEquiv A (r + 1) n (w ⊗ₜ f))) (Fin.snoc b x) = _
     rw [transport_F]
     change snocEquiv A (r + 1) n ((tens r q n).F i w ⊗ₜ f
-      + (tens r q n).Kz i (-1) w ⊗ₜ (vec r q).F i f) (Fin.snoc b x) = _
+      + (tens r q n).Kz i (-1) w ⊗ₜ (stdVec r q).F i f) (Fin.snoc b x) = _
     rw [map_add, Pi.add_apply, snocEquiv_tmul, snocEquiv_tmul, h4]
     change _ + (if x = i.castSucc then f i.succ else 0) * _ = _
     have h5 : ((q ^ eWt x i : Aˣ) : A) * ((q ^ (-eWt x i) : Aˣ) : A) = 1 := by

@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active N-Table Unification (`N70` & `N18`) — Bring's Surface `Σ₄` `(2,4,5)` Automorphic `q`-Szegő Kernel & `K`-Normalised Verma Log-Determinant Bridge
@@ -78,25 +79,6 @@ open Finset
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by
-    calc q * (1 - qi) = q - q * qi := by ring
-      _ = q - 1 := by rw [hinv]
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    linarith only [h1, hq1]
-  · linarith only [hpos]
 
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
@@ -492,7 +474,7 @@ theorem bring_pole_contraction_disk_proton_pin {R : Type*} [CommRing R] [LinearO
     (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     (0 < bringDenom q qi 15 ∧ bringDenom q qi 16 < 0) ∧
       (∀ n : ℕ, 0 < bringDenom q qi n ↔ n ≤ 15) := by
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hhpos : 0 < q - qi := sub_pos.mpr (lt_trans hqi1 hq1)
   have hD15_pos : 0 < bringDenom q qi 15 := by
     have e : bringDenom q qi 15 = 1 - q ^ 14 * (q ^ 2 - 1) := by
@@ -738,8 +720,8 @@ theorem verma_power_sum_pos_side_envelope {R : Type*} [CommRing R] [LinearOrder 
     0 < vermaPowerSum qi M k ∧
       0 < (q - qi) * qBalInt q qi k * vermaPowerSum qi M k ∧
       (q - qi) * qBalInt q qi k * vermaPowerSum qi M k < 1 := by
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have h2kM : 0 < 2 * k * M := Nat.mul_pos (Nat.mul_pos (by decide) hk) hM
   have hqpow_pos : 0 < qi ^ (2 * k * M) := pow_pos_of_pos hqi0 (2 * k * M)
   have hqpow_lt1 : qi ^ (2 * k * M) < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 (2 * k * M) h2kM
@@ -797,7 +779,7 @@ theorem n18_mixed_cable_21_characterisation {R : Type*} [CommRing R] [LinearOrde
         -((δ ^ 2 - 2) * δ ^ 2)) ∧
     (-((δ ^ 2 - 2) * δ ^ 2) < 0) ∧
     (δ * (δ ^ 2 - 2) = qBalInt q qi 4) := by
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hdelta_gt2 : 2 < q + qi := by
     have hsq : 0 < (q - 1) ^ 2 := by
       have h1 : 0 < q - 1 := sub_pos.mpr hq1

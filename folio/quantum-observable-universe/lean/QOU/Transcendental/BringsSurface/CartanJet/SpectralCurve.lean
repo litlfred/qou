@@ -9,7 +9,7 @@ For any plane curve `P(X, z) = 0`, in particular the colour cubic
 the branch points `∂P/∂X = 0`, the Cartan connection `X dz · H`
 prolonged by the classical jets `X⁽ᵏ⁾ = dᵏX/dzᵏ` has the multiplicative integral
 `exp ((∮ X dz) E₀)`: the jet levels `k ≥ 1` do not contribute. This is Step 4 of
-`conj:mi-sw-abelianisation` along a path, granted the Cartan hypothesis, which is not derived.
+`prop:mi-sw-abelianisation` along a path, granted the Cartan hypothesis, which is not derived.
 
 Archimedean step: T3 tendsto_orderedProd_spectral
 
@@ -43,7 +43,7 @@ theorem tendsto_orderedProd_spectral (P : ℂ[X][X]) {z x z' : ℝ → ℂ}
       ∀ (N : ℕ) (E : ℕ → A), (∀ i ≤ N, ∀ j ≤ N, Commute (E i) (E j)) →
         Tendsto (eulerOrderedProd fun t =>
             ∑ k ∈ Finset.range (N + 1), (φ t (δ^[k] (PlaneCurve.x P)) * z' t) • E k) atTop
-          (𝓝 (exp ℂ ((∫ t in (0 : ℝ)..1, x t * z' t) • E 0))) := by
+          (𝓝 (exp ((∫ t in (0 : ℝ)..1, x t * z' t) • E 0))) := by
   obtain ⟨φ, hφ, hloop, hd⟩ :=
     exists_path P (fun t ht => (hz t ht).differentiableWithinAt) hx hz1 hx1 h0 h1
   refine ⟨φ, hφ, fun N E hE => ?_⟩

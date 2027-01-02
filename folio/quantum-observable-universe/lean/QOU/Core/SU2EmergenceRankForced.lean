@@ -9,26 +9,20 @@ corpus proof nor the Lean carries that claim:
 
 * `prf:su2-emergence` argues `G = SL(2) ∩ U(2) = SU(2)` from two lemmas whose
   conclusions are *stated* as `G ⊆ SL(2,ℂ)` and `G ⊆ U(2)`. The rank is an
-  **input** to both, not an output of either. `VolumeForm.lean`'s own §2
-  heading says so: "SU(2) from **rank-2** + dagger".
+  **input** to both, not an output of either.
 * The block's `lean.ref` resolves to `QOU.SU2Emergence`, a `structure` whose
   fields are `gaugeGroupType`, `ext_sq_action` and
   `det_one : ∀ g, ext_sq_action g = 𝟙 exteriorSquare`. It never mentions
   `SU(2)` and never mentions the rank.
-* The two supporting lemmas are `class SU2EmergenceVolumeDeterminant
-  (det_g : ℝ) : Prop where det_eq_one : det_g = 1` and its dagger twin —
-  each restating its own conclusion, with docstrings saying the witness is
-  "pending".
 
-So the block asserted a theorem the formalisation did not have.
+So that structure alone does not give the theorem of the block.
 
 ## What was already there, and what was missing
 
-Two things **were** proved, sorry-free, in `su2_emergence_volume_determinant.lean`
+Two things are proved in `su2_emergence_volume_determinant.lean`
 and `su2_emergence_dagger_unitarity.lean`: that `det g = 1` lifts `g` into
 `SL(2,ℂ)`, and (`su2_emergence_combined`) that `g * star g = 1` together with
-`det g = 1` puts `g` in `Matrix.specialUnitaryGroup (Fin 2) ℂ`. Those are real
-derivations, not restatements.
+`det g = 1` puts `g` in `Matrix.specialUnitaryGroup (Fin 2) ℂ`.
 
 What was missing is the **rank**, and it is now available:
 `exteriorSquareDim_eq_one_iff : exteriorSquareDim N = 1 ↔ N = 2`
@@ -67,6 +61,7 @@ import QOU.StandardModel.su2_emergence_volume_determinant
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
 import QOU.BraidsAndKnots.WeakDoubletRankNaturality
 import QOU.Core.FibreRankChirality
+import MathlibExt.NoetherAxioms
 
 namespace QOU
 
@@ -82,7 +77,6 @@ theorem mem_specialUnitary_of_unitary_of_det_one
     {n : Type*} [DecidableEq n] [Fintype n]
     (g : Matrix n n R) (h_dag : g * star g = 1) (h_det : g.det = 1) :
     g ∈ Matrix.specialUnitaryGroup n R := by
-  rw [Matrix.mem_specialUnitaryGroup_iff]
   exact ⟨Matrix.mem_unitaryGroup_iff.mpr h_dag, h_det⟩
 
 variable {N : ℕ} (G : Set (Matrix (Fin N) (Fin N) R))
@@ -164,9 +158,10 @@ theorem su2_emergence_of_rankNaturality
   ⟨QOU.BraidsAndKnots.WeakDoublet.RankNaturality.dim_eq_two (s := s) (n := N) inferInstance,
    fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
-/-- **`thm:su2-emergence`.** Let `Q` be a two-strand chiral quantum observable universe over a commutative ring `R` with an
+/-- **The Noetherian form.** Let `Q` be a two-strand chiral quantum observable universe over a commutative ring `R` with an
 involution, and let the fibre of its fundamental object be free of rank `N`. Then `N = 2`, and a set of `N × N` matrices with
-`g g† = 1` and `det g = 1` lies in the special unitary group. The rank is the one of `thm:channel-ranks`. -/
+`g g† = 1` and `det g = 1` lies in the special unitary group. The rank is the one of `thm:channel-ranks`.
+This structure asks for a Noetherian vacuum algebra, hence a Noetherian `R`; `su2_emergence_of_fundamental_strand` needs neither. -/
 theorem su2_emergence_of_chiral (Q : QuantumObservableUniverse R)
     (hχ : Q.TwoStrandChiral)
     (b : letI := Q.catInst; Module.Basis (Fin N) R (Q.fibreFunctor.obj Q.fundamentalObj))
@@ -174,5 +169,27 @@ theorem su2_emergence_of_chiral (Q : QuantumObservableUniverse R)
     N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
   ⟨Q.fibreRank_eq_two_of_chiral hχ b, fun g hg =>
     mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
+
+section StrandAxioms
+
+open CategoryTheory MonoidalCategory MathlibExt MathlibExt.Noether
+
+universe v u v₀ u₀
+
+/-- **`thm:su2-emergence`.** Let `R` be a commutative ring with an involution, let `Y` be a fundamental strand of degree two
+(axioms N0, N1, N2, W2 and W3) seen through a monoidal functor `F` to `R`-modules, and let its fibre be free of rank `N`. Then
+`N = 2`, and a set of `N × N` matrices with `g g† = 1` and `det g = 1` lies in the special unitary group. The rank is item 3 of
+`prop:fundamental-strand-degree`; neither `R` nor the vacuum algebra is assumed to be Noetherian. -/
+theorem su2_emergence_of_fundamental_strand
+    {B : Type u₀} [Category.{v₀} B] [MonoidalCategory B] [BraidedCategory B]
+    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] [BalancedCategory C] [Preadditive C] [Linear R C]
+    {T : B ⥤ C} {F : C ⥤ ModuleCat R} [F.Monoidal] {Y : B} (S : Noether.FundamentalStrand T F Y) (h2 : S.degree = 2)
+    (b : Module.Basis (Fin N) R (F.obj (T.obj Y)))
+    (h_dag : ∀ g ∈ G, g * star g = 1) (h_det : ∀ g ∈ G, g.det = 1) :
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
+  ⟨(fundamental_strand_degree T F S b).1.2.2.1 h2, fun g hg =>
+    mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
+
+end StrandAxioms
 
 end QOU

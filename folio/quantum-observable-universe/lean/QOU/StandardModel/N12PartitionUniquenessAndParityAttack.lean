@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Hard-Root Attack #6 — `N12`: Global Partition Uniqueness of `{1, 2, 3}`, `Z ↔ H` `ℤ₂`-Framing Parity Breaking, & Custodial `F4` Quartic Locking
@@ -84,41 +85,6 @@ its exact minimal residual atom.
 set_option autoImplicit false
 
 namespace QOU.StandardModel.N12PartitionUniquenessAndParityAttack
-
-/-! ## §0. Constructive Helpers & Exhaustive Partition Combinatorics of `6` -/
-
-section Helpers
-
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hq2 : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
-  have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hinv
-  rcases le_or_gt (q - qi) 0 with hle | hpos
-  · have h1 : q * (q - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    exact False.elim (not_lt_of_ge h1 hq2)
-  · exact hpos
-
-private lemma qi_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hdiff : q * (1 - qi) = q - 1 := by linear_combination -hinv
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hdiff] at h1
-    exact False.elim (not_lt_of_ge h1 (sub_pos.mpr hq1))
-  · exact sub_pos.mp hpos
-
-end Helpers
 
 section PartitionClassification
 
@@ -202,7 +168,7 @@ theorem n12_three_part_plancherel_total_order {q qi : R}
      T222 < T321 ∧ T321 < T411) := by
   intro P4 P6 P8 P10 T222 T321 T411
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hq2_sub : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
   have hq2qi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hinv
   have hq4qi4 : q ^ 4 * qi ^ 4 = 1 := by linear_combination (q ^ 2 * qi ^ 2 + 1) * hq2qi2
@@ -245,8 +211,8 @@ theorem n12_strict_plancherel_monotonicity_and_convexity {q qi : R}
      2 < P2 ∧ P2 < P4 ∧ P4 < P6 ∧ P6 < P8) := by
   intro P2 P4 P6 P8
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi_lt1 : qi < 1 := qi_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2_gt1 : 1 < q ^ 2 := one_lt_pow₀ hq1 (by decide : 2 ≠ 0)
   have hq4_gt1 : 1 < q ^ 4 := one_lt_pow₀ hq1 (by decide : 4 ≠ 0)
   have hq6_gt1 : 1 < q ^ 6 := one_lt_pow₀ hq1 (by decide : 6 ≠ 0)
@@ -285,7 +251,8 @@ theorem n12_strict_plancherel_monotonicity_and_convexity {q qi : R}
     have : P2 - 2 = (q - qi) ^ 2 := by
       show (q ^ 2 + qi ^ 2) - 2 = (q - qi) ^ 2
       linear_combination 2 * hinv
-    exact sub_pos.mp (by rw [this]; exact sq_pos_of_pos (h_pos_of_gt_one hinv hq1))
+    exact sub_pos.mp (by
+      rw [this]; exact sq_pos_of_pos (UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1))
   have hP24 : P2 < P4 := sub_pos.mp (by rw [h42]; exact mul_pos hq2_sub (sub_pos.mpr (lt_trans hqi4_lt1 hq2_gt1)))
   have hP46 : P4 < P6 := sub_pos.mp (by rw [h64]; exact mul_pos hq2_sub (sub_pos.mpr (lt_trans hqi6_lt1 hq4_gt1)))
   have hP68 : P6 < P8 := sub_pos.mp (by rw [h86]; exact mul_pos hq2_sub (sub_pos.mpr (lt_trans hqi8_lt1 hq6_gt1)))
@@ -321,8 +288,8 @@ theorem n12_z2_twist_parity_and_f15_yukawa_separation {q qi : R}
      q2 * q3 * Y8 = q3 ^ 2 * (q ^ 8 - qi ^ 8)) := by
   intro h q2 q3 Y6 Y8
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hhpos : 0 < h := h_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hq2_sub : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
   have hq2qi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hinv
   have hinner : (q ^ 2 + qi ^ 2) * (q ^ 4 + qi ^ 4) - (q ^ 4 + 1 + qi ^ 4) =
@@ -412,7 +379,7 @@ theorem n12_f4_custodial_quartic_locks_mH_gt_mZ
      mW2 < mZ2 ∧
      mZ2 < mH2) := by
   intro q3
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hq3_eq : q3 = 3 + (q - qi) ^ 2 := by
     show q ^ 2 + 1 + qi ^ 2 = 3 + (q - qi) ^ 2
     linear_combination 2 * hinv

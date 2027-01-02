@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "prex2-2021",
+  "title": "Accurate determination of the neutron skin thickness of ²⁰⁸Pb through parity-violation in electron scattering",
+  "author": [
+    {
+      "family": "Adhikari",
+      "given": "D."
+    },
+    {
+      "literal": "PREX Collaboration"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "126",
+  "page": "172502",
+  "DOI": "10.1103/PhysRevLett.126.172502",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1103/PhysRevLett.126.172502",
+  "container-title": "Physical Review Letters",
+  "note": "verified 2026-12-27 on the arXiv API record 2102.10767 (title, first author, journal_ref, DOI)."
+}

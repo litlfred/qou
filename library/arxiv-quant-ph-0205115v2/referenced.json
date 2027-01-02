@@ -1,0 +1,60 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Both Toffoli and Controlled-NOT need little help to do universal quantum computation",
+    "version": "v2",
+    "document_number": "arXiv:quant-ph/0205115v2",
+    "date": "2002",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-quant-ph-0205115v2.pdf",
+    "sha256": "99d6536a470603889442c51daf0bebeebf2d8487462e41910c8d8a0cfaf07399",
+    "bytes": 149012,
+    "mtime": "2026-12-27T18:37:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 Preliminary",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3 Completeness proofs",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "4 Alternative proof for Theorem 1.1",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "5 Acknowledgment",
+      "page": 10
+    }
+  ],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/quant-ph/0205115v2"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record. The outline was read from the section headings in the text, not from an outline embedded in the file."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv's assumed licence for 1991-2003 submissions gives no right to redistribute. The knowledge graph holds the identity, the outline, and short statements in our own words of the results the folio formalises, each linked back to the source."
+  }
+}

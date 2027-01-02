@@ -1,0 +1,9 @@
+*Take three equal ellipses with a common centre, one in each coordinate plane, the long axis moving on cyclically from one plane to the next, and give each a direction of travel.*
+
+1. *The point reflection $p \mapsto -p$ maps each ellipse onto itself and keeps its direction. The half turn about a coordinate axis also maps each ellipse to itself, but reverses the direction of two of them. The third turn about the diagonal moves the three on cyclically.*
+2. *Let $S$ be a set of points of space, any two of them at squared distance at least $2$, where two points touch when their squared distance is $2$. Suppose that any two points of $S$ are joined by a chain of contacts, and that $S$ contains $(0,0,0)$, $(1,1,0)$, $(1,0,1)$ and $(0,1,1)$. Put a copy of the three ellipses at every point of $S$, each turned in space in any way. If at every point the reflection of its copy maps the points that touch it into $S$, then $S \subseteq \Lambda$, the face-centred cubic lattice.*
+3. *Conversely, $\Lambda$ has the property in item 2, however the copies are turned.*
+
+Such ellipses are the usual symmetric form of the Borromean rings, the link that joins the three constituents of a [nucleon](#def:borromean-baryon). This is a standard fact, used here only to read the result. Since the reflection takes each ring to itself, it also keeps the labels $\mathfrak{u}, \mathfrak{u}, \mathfrak{d}$ on them, which the third turn does not. It exchanges left and right. The Borromean rings allow this, being equal to their mirror image. The Hopf link that also belongs to the nucleon is not equal to its mirror image once its two circles have directions, so the statement concerns the Borromean rings alone.
+
+That the contacts of a nucleon are kept by this reflection is an assumption, :refterm[named choice N48]{#meqou-foundations:named-choice-n48}. The proposition says what follows from it.

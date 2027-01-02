@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wall1948",
+  "type": "book",
+  "title": "Analytic Theory of Continued Fractions",
+  "author": [
+    {
+      "family": "Wall",
+      "given": "H. S."
+    }
+  ],
+  "publisher": "D. Van Nostrand",
+  "publisher-place": "New York",
+  "collection-title": "The University Series in Higher Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1948
+      ]
+    ]
+  },
+  "number-of-pages": "xiii+433",
+  "URL": "https://mathshistory.st-andrews.ac.uk/Extras/Wall_Continued_fractions",
+  "note": "verified 2026-12-27 on the MacTutor page (title, author, 1948) and the title of the Cambridge Core record of the Mathematical Gazette review (pp. xiii, 433, 1948, University Series in Higher Mathematics, Van Nostrand, New York)."
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/BringH1ModTwo.lean",
+  "verdicts": {
+    "neg_eq_self": {
+      "hash": "58c4ce3c58a3",
+      "reuse": {
+        "result": "yes",
+        "route": "CharTwo.neg_eq once CharP R 2 is derived from h2 (Mathlib/Algebra/NoZeroSMulDivisors/Basic.lean:76)",
+        "checked": "read",
+        "evidence": "Local statement `theorem neg_eq_self (x : R) : -x = x` is Mathlib `neg_eq_self` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

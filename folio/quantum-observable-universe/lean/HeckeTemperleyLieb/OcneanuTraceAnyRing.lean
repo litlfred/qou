@@ -39,7 +39,7 @@ and `m+1`.  At the bottom, `Hecke 0 = K`, and `Sym 0` is commutativity of scalar
 Generic `[CommRing K]`; no hypothesis on `q`, `qi` or `z`, no `ℝ`, no division, no field.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403 (§5, the Ocneanu trace)
--- Ref: [kasselturaev2008] https://doi.org/10.1007/978-0-387-68548-9 (Thm 4.21)
+-- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9 (Thm 4.21)
 -/
 
 namespace QOU.SchurWeyl.OcneanuTraceAnyRing
@@ -99,7 +99,7 @@ theorem top_comm_incl_incl (m : ℕ) (a : Hecke K q qi m) :
       obtain ⟨i, rfl⟩ := hy
       rw [heckeIncl_σ, heckeIncl_σ]
       exact (σ_commute K q qi (m + 2) (Fin.last (m + 1)) (i.castSucc.castSucc)
-        (by simp [Fin.coe_castSucc]; omega)).symm
+        (by simp [Fin.coe_castSucc]; (try omega))).symm
   | algebraMap r => simp [Algebra.algebraMap_eq_smul_one]
   | add x y _ _ hx hy => rw [map_add, map_add, add_mul, mul_add, hx, hy]
   | mul x y _ _ hx hy =>

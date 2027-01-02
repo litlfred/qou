@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "leaver1985",
+  "type": "article-journal",
+  "title": "An analytic representation for the quasi-normal modes of Kerr black holes",
+  "author": [
+    {
+      "family": "Leaver",
+      "given": "E. W."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences",
+  "issued": {
+    "date-parts": [
+      [
+        1985,
+        12,
+        9
+      ]
+    ]
+  },
+  "volume": "402",
+  "page": "285-298",
+  "issue": "1823",
+  "DOI": "10.1098/rspa.1985.0119",
+  "URL": "https://doi.org/10.1098/rspa.1985.0119",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, pages, 9 Dec 1985, DOI)."
+}

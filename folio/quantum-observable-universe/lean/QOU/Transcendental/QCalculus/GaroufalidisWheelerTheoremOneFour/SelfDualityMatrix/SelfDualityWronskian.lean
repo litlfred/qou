@@ -107,7 +107,7 @@ theorem selfDuality_wronskian {z τ : ℂ} {p : Param n} (hτ : 0 < τ.im) (hr :
       rw [diffCoef, coeff_numPoly_map, hαs, coeff_denPoly_map, hρq, e_neg_inv, inv_inv]
       congr 1
       rw [mul_comm, ← prodPoly_smul, mul_comm, ← prodPoly_smul]
-      congr 2; funext i
+      congr 2; refine congrArg prodPoly (funext fun i => ?_)
       refine Fin.cases ?_ (fun i => ?_) i
       · simp only [b, Fin.cons_zero, e_neg_inv]; field_simp
       · simp only [b, Fin.cons_succ, hρβ]; field_simp
@@ -125,10 +125,8 @@ theorem selfDuality_wronskian {z τ : ℂ} {p : Param n} (hτ : 0 < τ.im) (hr :
       (fun s => ρ ((denPoly q⁻¹ β).coeff s)) v (e τ) (e z) (i := i) (l := l) (by omega) (by omega)
       hA0 hB0
       (fun k hk => by
-        simp only
         rw [Polynomial.coeff_eq_zero_of_natDegree_lt ((natDegree_num α).trans_le hk), map_zero])
       (fun k hk => by
-        simp only
         rw [Polynomial.coeff_eq_zero_of_natDegree_lt ((natDegree_den q⁻¹ β).trans_le hk), map_zero])
       (by rw [hv0, inv_mul_cancel₀ (h5 _)])
       (fun m hm hm' => by rw [hv, ratValue, dif_pos (by omega), if_neg (by omega)])

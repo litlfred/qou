@@ -271,7 +271,10 @@ def main() -> int:
         "Proves the EVALUATION is exact and correct at rational q. Recovering the "
         "Laurent polynomial from evaluations (interpolation) is standard and is NOT "
         "performed here, and no A=3 timing claim is made.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact rational-q evaluation of asymmetric seminormal gauge vs cached symbolic deuteron characters; no substrate q0 read.",
+    })
     return 0 if verdict else 1
 
 

@@ -72,7 +72,7 @@ lemma seg_deriv : ∃ C : Set ℝ, C.Countable ∧ ∃ B : ℝ, 0 ≤ B ∧ ∀ 
 
 lemma seg_closed {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) : ClosedCurve a (seg γ γ' τ) where
   nonneg := h.nonneg
-  cont := h.cont.add (continuousOn_const.smul (h'.cont.sub h.cont))
+  cont := h.cont.fun_add (continuousOn_const.fun_smul (h'.cont.fun_sub h.cont))
   closed := by unfold seg; rw [h.closed, h'.closed]
   ex := by
     obtain ⟨C, hC, B, _, hB⟩ := h.seg_deriv h'

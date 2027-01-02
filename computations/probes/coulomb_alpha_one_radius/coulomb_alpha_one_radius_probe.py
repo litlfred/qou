@@ -16,7 +16,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
-from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default, WitnessBuilder as _WB
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
@@ -64,7 +64,7 @@ def main() -> int:
     u = codata("atomic mass constant energy equivalent in mev").value
     lam_pi = hbar_c / ALPHA.M_PI_CHARGED_MEV
     c_fcc = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * three / two
-    alpha_q = one / ALPHA.solve_form_b_alpha_inv(q0)
+    alpha_q = one / ALPHA.solve_form_c_alpha_inv(q0)
     out: dict = {"q0": fmt(q0, dps=30), "c_cell_q0sq": fmt(c_cell, dps=30),
                  "c_fcc": fmt(c_fcc, dps=30), "ratio_cell_over_fcc": fmt(c_cell / c_fcc, dps=30)}
 
@@ -167,8 +167,8 @@ def main() -> int:
     print(f"\nkappa (210Po, comparison only) = {mp.nstr(kappa_210, 6)}")
     print("\nchecks:", json.dumps(checks, indent=1, default=_mpf_json_default))
     (_HERE / "coulomb-alpha-one-radius.witness.json").write_text(
-        json.dumps(q0_stamped({"id": "coulomb-alpha-one-radius", "prereg": "PREREGISTRATION.md",
-                    "dps": WORK_DPS, "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(q0_stamped({"id": "coulomb-alpha-one-radius", "prereg": "PREREGISTRATION.md",
+                    "dps": WORK_DPS, "data": out}, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
     return 0
 
 

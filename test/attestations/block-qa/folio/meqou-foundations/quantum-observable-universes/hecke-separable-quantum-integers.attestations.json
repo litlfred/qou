@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/hecke-separable-quantum-integers",
+    "path": "folio/meqou-foundations/quantum-observable-universes/hecke-separable-quantum-integers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "134417c02222",
+          "ts": "984d3f376323",
+          "lean": "801837d9c802",
+          "lean_statement": "5501ef94ee85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:17:42.210Z",
+        "reviewed_sha": "6b13adc42c67bdc65c1af113d9f970aa967a5416",
+        "evidence": "hecke_centre_and_separability has the three parts of the statement; narrative steps match Lean: heckeMap (specialisation), exists_dual_trace_generic/_laurent (part 1), centreEquivTrace (part 2), DualBases.avg_eq_one, jmProd_eq_unit, exists_content_ne, exists_avg_laurent (part 3)."
+      },
+      {
+        "field_hash": {
+          "md": "557422153aa1",
+          "ts": "968520e4ecb1",
+          "lean": "63580d5e3dbc",
+          "lean_statement": "fa63c84ba827"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:01:27.198Z",
+        "reviewed_sha": "906288290379a586b38053c18d2d2a714b09fd19",
+        "evidence": "hecke_centre_separability_split states (1)-(4): trace functions dual to the block words, centre free of rank p(n+1), a separability family, and the isomorphism with the product of End(R^SYT) with the Jucys-Murphy action q^c[c]; same hypotheses ([1..n+1] units for (3),(4))."
+      },
+      {
+        "field_hash": {
+          "md": "557422153aa1",
+          "ts": "968520e4ecb1",
+          "lean": "71fff71fef20",
+          "lean_statement": "fa63c84ba827"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:hecke-separable-quantum-integers (.md, -proof.md, and BraidKnotOctonion/HeckeSplitQuantumIntegers.lean): QOU.SchurWeyl.HeckeSplit.hecke_centre_separability_split bundles all 4 numbered clauses over [CommRing R] with q * qi = 1 — unique trace function prescribed on cocenterWord, Subalgebra.center R-linear equivalence to (Partition -> R), IsSeparabilityFamily of Wenzl idempotents when [m]_{q^2} are units for 1 <= m <= n+1, and split matrix-product algebra isomorphism with Jucys-Murphy elements acting by q^c [c]_q."
+      }
+    ]
+  }
+}

@@ -29,7 +29,7 @@ theorem exists_sqrt : ∃ (r : Herm A → Herm A) (V : Set (Herm A)), IsOpen V �
   have hf : ContDiffAt ℝ ω (sq : Herm A → Herm A) 1 :=
     ((selfAdjointPartL ℝ A).contDiff.comp ((selfAdjoint.submodule ℝ A).subtypeL.contDiff.mul
       (selfAdjoint.submodule ℝ A).subtypeL.contDiff)).contDiffAt
-  have hω : (1 : WithTop ℕ∞) ≤ ω := le_top
+  have hω : (ω : WithTop ℕ∞) ≠ 0 := WithTop.top_ne_zero
   have h1 : sq (1 : Herm A) = 1 := Subtype.ext (by rw [coe_sq, coe_one, mul_one])
   let r := hf.localInverse hasFDerivAt_sq_one hω
   have hr : ContDiffAt ℝ ω r 1 := by

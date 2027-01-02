@@ -27,13 +27,13 @@ theorem isConnectedAt_singVertex [PathConnectedSpace X] (x : X) : IsConnectedAt 
     refine ⟨mkSing (γ.toContinuousMap.comp (coordI 0)), ?_, ?_⟩
     · refine Eq.trans (sing_ext fun t => ?_) hv
       have h : coordI 0 (push (SimplexCategory.δ 0) t) = 0 :=
-        Subtype.ext (congrArg NNReal.toReal (push_δ_self (0 : Fin 2) t))
+        Subtype.ext (push_δ_self (0 : Fin 2) t)
       exact (congrArg γ h).trans γ.source
     · refine sing_ext fun t => ?_
       have h : coordI 0 (push (SimplexCategory.δ 1) t) = 1 := by
         have e := coord_one_dim (push (SimplexCategory.δ 1) t)
         have h1 : ((push (SimplexCategory.δ 1) t).down.1 1 : ℝ) = 0 :=
-          congrArg NNReal.toReal (push_δ_self (1 : Fin 2) t)
+          push_δ_self (1 : Fin 2) t
         rw [h1, add_zero] at e
         exact Subtype.ext e
       exact (congrArg γ h).trans γ.target
@@ -41,7 +41,8 @@ theorem isConnectedAt_singVertex [PathConnectedSpace X] (x : X) : IsConnectedAt 
 theorem subsingleton_kanPi_zero [SimplyConnectedSpace X] (x : X) :
     Subsingleton (KanPi (singVertex x) 0) := by
   have : Subsingleton (FundamentalGroup X x) :=
-    ⟨fun a b => Iso.ext (Subsingleton.elim (α := Path.Homotopic.Quotient x x) a.hom b.hom)⟩
+    ⟨fun a b => congrArg CategoryTheory.End.of
+      (Subsingleton.elim (α := Path.Homotopic.Quotient x x) a.asHom b.asHom)⟩
   have : Subsingleton (HomotopyGroup.Pi 1 X x) :=
     (HomotopyGroup.pi1EquivFundamentalGroup (X := X) (x := x)).subsingleton
   exact (piIso 0 X x).symm.toEquiv.subsingleton

@@ -13,10 +13,10 @@
   "label": "sec:yang-mills-framing-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
-    "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
+    "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap",
+    "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
   ],
   "cites": [
     "references/jaffe2006",

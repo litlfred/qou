@@ -78,13 +78,13 @@ lemma mean_ladder (A R : Fin K' → ℝ) (hR : ∀ j, r j < R j) : ∃ C : ℝ�
     (((m₁ j).add (m₂ j)).add (m₃ j)).add (m₄ j)
   refine ⟨fun v => ∑ j, 4 * (F₁ j v + F₂ j v + F₃ j v + F₄ j v),
     Finset.measurable_sum _ fun j _ => (hm j).const_mul _, ?_, fun v hv =>
-      Finset.sum_le_sum fun j _ => mul_le_mul_left' (add_le_add (add_le_add (add_le_add
+      Finset.sum_le_sum fun j _ => mul_le_mul_right (add_le_add (add_le_add (add_le_add
         (b₁ j v hv) (b₂ j v hv)) (b₃ j v hv)) (b₄ j v hv)) _⟩
   rw [lintegral_finset_sum _ fun j _ => (hm j).const_mul _]
   refine Finset.sum_le_sum fun j _ => ?_
   rw [lintegral_const_mul _ (hm j), lintegral_add_right _ (m₄ j), lintegral_add_right _ (m₃ j),
     lintegral_add_right _ (m₂ j)]
-  exact mul_le_mul_left' (add_le_add (add_le_add (add_le_add (i₁ j) (i₂ j)) (i₃ j)) (i₄ j)) _
+  exact mul_le_mul_right (add_le_add (add_le_add (add_le_add (i₁ j) (i₂ j)) (i₃ j)) (i₄ j)) _
 
 end Net
 

@@ -324,7 +324,10 @@ def main() -> int:
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md"
     )
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("helium-4"))
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic H_12 Hecke-algebra branching and dimension framework; no numeric q0 calibration pin enters the computation.",
+    })
     print(f"\n→ wrote {out}")
     print(f"  Framework documented; H_{{12}} extract deferred.")
     return 0

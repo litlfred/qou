@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "da50c999c8e6",
+          "ts": "e25bfefb1483",
+          "lean": "4808d4ffe060",
+          "lean_statement": "1ae5101d7bc0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6f81a003ecdc93c494051860fb653fafde6c5e2",
+        "evidence": "Independent review agent on 2027-01-01 read statement, proof and the Lean source (Lean not rebuilt) and recomputed the formulas. Statement matches det_smul_nzClass_mem_blochGroup; proof found correct. Afterwards an unsupported example in the commentary was replaced and the case of right sides -1 was added. These text changes were not reviewed again."
+      }
+    ]
+  }
+}

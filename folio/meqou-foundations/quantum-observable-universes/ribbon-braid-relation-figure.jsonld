@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/fig-ribbon-braid-relation",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-braid-relation",
+  "kind": "diagram",
+  "title": "The braid relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "tags": [
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-braid-relation-figure.md",
+  "meta": {
+    "file": "figures/ribbon-braid-relation.pdf",
+    "altFile": "figures/ribbon-braid-relation.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-braid-relation.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

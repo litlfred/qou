@@ -5,6 +5,9 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.Topology.PL.Seifert.FoldedStrands
 import BraidKnotOctonion.Topology.PL.LinkDiagram.ShortEdges
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -148,9 +151,9 @@ lemma card_IE : 2 * Fintype.card S.IE + S.BE.card = 3 * Fintype.card S.T := by
       exact ⟨(T', l), hmem, Prod.ext ((hg _ hmem).unique h.symm).1 ((hg _ hmem).unique h.symm).2⟩
   have h3 : A.card + B.card = (Finset.univ.filter fun q : S.T × Fin 3 => ∃ T' l, S.Opp q.1 T' q.2 l).card := by
     rw [hA, hB, ← Finset.filter_filter, ← Finset.filter_filter]
-    exact Finset.filter_card_add_filter_neg_card_eq_card _
+    exact Finset.card_filter_add_card_filter_not _
   have h4 : (Finset.univ.filter fun q : S.T × Fin 3 => ∃ T' l, S.Opp q.1 T' q.2 l).card + S.BE.card = Fintype.card (S.T × Fin 3) := by
-    rw [← Finset.card_univ, ← Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ) fun q : S.T × Fin 3 => ∃ T' l, S.Opp q.1 T' q.2 l]
+    rw [← Finset.card_univ, ← Finset.card_filter_add_card_filter_not (s := Finset.univ) fun q : S.T × Fin 3 => ∃ T' l, S.Opp q.1 T' q.2 l]
     congr 2
     ext q
     simp only [BE, Bd, Finset.mem_filter, Finset.mem_univ, true_and, not_exists]

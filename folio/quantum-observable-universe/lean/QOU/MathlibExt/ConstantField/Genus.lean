@@ -39,7 +39,7 @@ theorem isUnit_one_add_mul {A S : Type*} [CommRing A] [IsLocalRing A] [CommRing 
   by_contra hu
   obtain ⟨M, hM, hmem⟩ := exists_max_ideal_of_mem_nonunits hu
   haveI := hM
-  have h1 : (M.comap (algebraMap A S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+  have h1 : (M.comap (algebraMap A S)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) M
   have h2 : algebraMap A S t ∈ M := by
     rw [← Ideal.mem_comap, IsLocalRing.eq_maximalIdeal h1]; exact ht
   have h3 : (1 : S) ∈ M := by

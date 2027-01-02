@@ -45,10 +45,10 @@ namespace QOU.StandardModel.BringOrientation
 open Equiv QOU.StandardModel.BringTwist
 
 /-- `(g, cᵏ)` on the copy `ε`: `εᵏ · sgn(g) · (y ∘ g⁻¹)`, `k = 1` when `rev`. -/
-def act (ε : ℚ) (g : Perm (Fin 5)) (rev : Bool) (y : Fin 5 → ℚ) : Fin 5 → ℚ :=
+def act {R : Type*} [CommRing R] (ε : R) (g : Perm (Fin 5)) (rev : Bool) (y : Fin 5 → R) : Fin 5 → R :=
   fun i => (if rev then ε else 1) * twist g y i
 
-theorem act_eq (ε : ℚ) (g) (rev : Bool) (y : Fin 5 → ℚ) :
+theorem act_eq {R : Type*} [CommRing R] (ε : R) (g) (rev : Bool) (y : Fin 5 → R) :
     act ε g rev y = (if rev then ε else 1) • twist g y := by
   funext i; simp [act]
 
@@ -114,5 +114,49 @@ theorem minus_copy_diagonal_fixes (g : Perm (Fin 5)) (hg : g ∈ colourIsospin) 
 theorem plus_copy_odd_flips_all (g : Perm (Fin 5)) (hg : g ∈ colourIsospin)
     (hodd : Perm.sign g = -1) (rev : Bool) : act 1 g rev Y = -Y := by
   rw [act_eq, twist_colourIsospin g hg, hodd]; cases rev <;> simp
+
+/-! ## Every item of the proposition in one statement, over a commutative ring -/
+
+/-- **Every item of `prop:hypercharge-sign-is-bring-orientation`**, for charges in a commutative ring `R`. `(g, cᵏ)` acts on the copy
+`ε` by `εᵏ · sgn(g) · (y ∘ g⁻¹)`, and `Y = (-2,-2,-2,3,3)`. (1) In the `+` copy the colour swap `(01)` and the isospin swap `(34)` send
+`Y` to `-Y`, with or without `c`. (2) In the `-` copy `((01), c)`, `((34), c)` and `((01)(34), 1)` fix `Y`. (3) In the `-` copy `c`
+sends `Y` to `-Y`. The same holds for the twelve elements of `S₃ × S₂`: in the `-` copy each one fixes `Y` when the odd ones are paired
+with `c`, and in the `+` copy the odd ones send `Y` to `-Y`. Over the integers these twelve are the permutations that fix `Y`. -/
+theorem hypercharge_sign_is_bring_orientation_every_item {R : Type*} [CommRing R] :
+    let Y : Fin 5 → R := ![-2, -2, -2, 3, 3]
+    (∀ rev : Bool, act 1 (swap 0 1) rev Y = -Y ∧ act 1 (swap 3 4) rev Y = -Y) ∧
+    (act (-1) (swap 0 1) true Y = Y ∧ act (-1) (swap 3 4) true Y = Y ∧ act (-1) (swap 0 1 * swap 3 4) false Y = Y) ∧
+    act (-1) 1 true Y = -Y ∧
+    (∀ g ∈ colourIsospin, act (-1) g (decide (Perm.sign g = -1)) Y = Y ∧
+      (Perm.sign g = -1 → ∀ rev : Bool, act 1 g rev Y = -Y)) ∧
+    colourIsospin.card = 12 ∧ ∀ g : Perm (Fin 5), (fun i => YZ (g⁻¹ i)) = YZ ↔ g ∈ colourIsospin := by
+  intro Y
+  have hY : Y = fun i => ((YZ i : ℤ) : R) := by funext i; fin_cases i <;> simp [Y, YZ]
+  have key : ∀ g ∈ colourIsospin, twist g Y = fun i => (((Perm.sign g : ℤˣ) : ℤ) : R) * Y i := fun g hg => by
+    funext i
+    have h := congrFun (twistZ_colourIsospin g hg) i
+    simp only [twistZ, Pi.smul_apply, smul_eq_mul] at h
+    simp only [twist, hY]
+    exact_mod_cast congrArg (Int.cast : ℤ → R) h
+  have plus : ∀ g ∈ colourIsospin, Perm.sign g = -1 → ∀ rev : Bool, act 1 g rev Y = -Y := fun g hg hs rev => by
+    rw [act_eq, key g hg, hs]
+    funext i
+    cases rev <;> simp
+  have minus : ∀ g ∈ colourIsospin, act (-1) g (decide (Perm.sign g = -1)) Y = Y := fun g hg => by
+    rw [act_eq, key g hg]
+    funext i
+    rcases Int.units_eq_one_or (Perm.sign g) with h | h <;> simp [h]
+  have m1 : swap (0 : Fin 5) 1 ∈ colourIsospin := by decide
+  have m2 : swap (3 : Fin 5) 4 ∈ colourIsospin := by decide
+  have m3 : swap (0 : Fin 5) 1 * swap 3 4 ∈ colourIsospin := by decide
+  have s1 : Perm.sign (swap (0 : Fin 5) 1) = -1 := Perm.sign_swap (by decide)
+  have s2 : Perm.sign (swap (3 : Fin 5) 4) = -1 := Perm.sign_swap (by decide)
+  have s3 : Perm.sign (swap (0 : Fin 5) 1 * swap 3 4) = 1 := by rw [Perm.sign_mul, s1, s2]; rfl
+  refine ⟨fun rev => ⟨plus _ m1 s1 rev, plus _ m2 s2 rev⟩, ⟨?_, ?_, ?_⟩, ?_, fun g hg => ⟨minus g hg, plus g hg⟩, colourIsospin_card,
+    stabiliser_of_Y⟩
+  · simpa [s1] using minus _ m1
+  · simpa [s2] using minus _ m2
+  · simpa [s3] using minus _ m3
+  · funext i; simp [act, twist]
 
 end QOU.StandardModel.BringOrientation

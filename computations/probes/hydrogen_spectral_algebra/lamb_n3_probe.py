@@ -6,6 +6,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 def table(f):
@@ -36,5 +37,5 @@ def analyse(tab):
 out = {"H": analyse(table("computations/data/nist-asd-h-i/levels-labelled.json")),
        "D": analyse(table("computations/data/nist-asd-d-i-levels.json"))}
 out["N3_held"] = out["D"]["N1_held"]
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps(out, indent=1))

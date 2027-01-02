@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/equal-occupation-mirror-law",
+    "path": "folio/meqou-standard-model/nuclear-interactions/equal-occupation-mirror-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c40ea9b2c18a",
+          "ts": "1c7560fd8b79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "71912f609c5dd08c4653ea9865a38d51f040e0e4",
+        "evidence": "Independent agent review 2027-01-01, two passes, text against the Lean statements. First pass: no wrong theorem or constant; wording findings fixed. Second pass on the final text: PASS."
+      }
+    ]
+  }
+}

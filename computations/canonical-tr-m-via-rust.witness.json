@@ -1,17 +1,17 @@
 {
   "engine": "rust+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T06:43:51.578182+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T01:53:41.261252+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "durationMs": 0,
   "computation": "canonical-tr-m-via-rust",
   "scriptFile": "canonical_tr_m_via_rust.py",
-  "scriptHash": "bbcb0414f03e",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "2c65b84d8b69",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -33,6 +33,7 @@
   },
   "description": "Canonical |tr_M(β_canonical(Z, N))| via Rust+Python: the Rust binary `hecke-canonical-chi` computes per-partition χ^λ(β) at H_n via direct f64 Hoefsmit (with averaged-crossing expansion), and this script combines with y_λ(q_0) from wedderburn_jones_markov to yield |tr_M| = (1/2^k) · |Σ_λ y_λ · χ^λ_unnormalised|. Replaces the broken tensor-product `rho_k_full_via_wenzl_lr.py`.",
   "auditOnly": "docs/audits/2026-05-17-knot-fusion-step1-audit.md",
+  "q0Anchor": "proton",
   "rows": [
     {
       "atom": "p",
@@ -76,5 +77,6 @@
       "N": 2,
       "tr_M_q0_unavail_reason": "hecke-canonical-chi binary not built. Build via: cd tools/hecke-engine && cargo build --release --bin hecke-canonical-chi"
     }
-  ]
+  ],
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -294,7 +294,7 @@ def main():
     # If they're different, the bridge S is meaningful.
     # If they're the same, S = n!/[n]_q! × Vol/ℏ² always = constant × q-dependent.
 
-    if abs(float(hab_at_q0 - tr_M_at_q0)) < 1e-10:
+    if abs(hab_at_q0 - tr_M_at_q0) < mp.mpf("1e-10"):
         print("  !! Habiro sum = tr_M (same rational function)")
         print("  The 'bridge' is just the Plancherel × Vol factor")
         print("  S = (n!/[n]_q!) × (Vol/ℏ²) / Habiro × tr_M = 1 always")
@@ -357,7 +357,7 @@ def main():
     print(f"  Ratio          = {mp.nstr(habiro_numer / p_numer, 15)}")
     print()
 
-    if abs(float(habiro_numer / p_numer - 1)) < 1e-10:
+    if abs(habiro_numer / p_numer - 1) < mp.mpf("1e-10"):
         print("  ✓ Habiro numerator = p(u). The expansion is just a basis change.")
         print("  Therefore: Habiro sum from coefficients = tr_M.")
         print()
@@ -391,7 +391,7 @@ def main():
         tolerance=mp.mpf("1e-40"),
         source="Exact polynomial basis-change identity: sum_m a_m(u0) (u0; u0)_m == p(u0) at u0 = sqrt(q0)",
     )
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'evaluates Habiro cyclotomic expansion basis-change identity at canonical proton anchor q_parameter.Q_MP'})}")
 
 
 if __name__ == "__main__":

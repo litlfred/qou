@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "theberge-thomas1983",
+  "type": "article-journal",
+  "title": "Magnetic moments of the nucleon octet calculated in the cloudy bag model",
+  "author": [
+    {
+      "family": "Théberge",
+      "given": "S."
+    },
+    {
+      "family": "Thomas",
+      "given": "A. W."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "volume": "393",
+  "issue": "3",
+  "page": "252-282",
+  "DOI": "10.1016/0375-9474(83)90142-2",
+  "URL": "https://doi.org/10.1016/0375-9474(83)90142-2",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, date 1 Feb 1983, DOI). The same authors and title also head a short Phys. Rev. D 25 (1982) 284 letter; the Lean site cites the Nucl. Phys. A paper."
+}

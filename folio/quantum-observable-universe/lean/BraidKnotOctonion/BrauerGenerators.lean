@@ -125,7 +125,7 @@ theorem IsBrauer.of_bmw {P : Perm (Fin (n + 2)) →* A} {ε δ : k} {t e : Fin (
     have e1 : (1 : Fin (n + 2)).castSucc = (1 : Fin (n + 3)) := rfl
     have sj : adjSwap (1 : Fin (n + 2)) = swap 1 2 := by rw [adjSwap, e1, e2]
     have n02 : (0 : Fin (n + 3)) ≠ 2 := (Fin.succ_ne_zero (1 : Fin (n + 2))).symm
-    have n12 : (1 : Fin (n + 3)) ≠ 2 := (Fin.castSucc_lt_succ (1 : Fin (n + 2))).ne
+    have n12 : (1 : Fin (n + 3)) ≠ 2 := (Fin.castSucc_lt_succ (i := (1 : Fin (n + 2)))).ne
     let τ : Perm (Fin (n + 3)) := swap 2 (π 1)
     have t0 : τ 0 = 0 := swap_apply_of_ne_of_ne n02 h10.symm
     have t1 : τ 1 = 1 := swap_apply_of_ne_of_ne n12 h1.symm

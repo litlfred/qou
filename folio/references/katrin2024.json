@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "katrin2024",
+  "type": "article-journal",
+  "title": "Direct neutrino-mass measurement based on 259 days of KATRIN data",
+  "author": [
+    {
+      "family": "Aker",
+      "given": "M."
+    },
+    {
+      "family": "Batzler",
+      "given": "D."
+    },
+    {
+      "family": "Beglarian",
+      "given": "A."
+    }
+  ],
+  "container-title": "Science",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "volume": "388",
+  "page": "180-185",
+  "DOI": "10.1126/science.adq9592",
+  "URL": "https://doi.org/10.1126/science.adq9592",
+  "note": "verified 2026-12-27 on the arXiv API record 2406.13516 (title, journal reference Science 388, 180-185 (2025), DOI). First 3 authors transcribed (KATRIN Collaboration); the key's year is the arXiv year."
+}

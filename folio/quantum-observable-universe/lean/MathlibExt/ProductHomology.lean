@@ -4,6 +4,9 @@ import MathlibExt.SplitChains
 import MathlibExt.ResolutionComparison
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Homology of a product of simplicial sets, in terms of the factors
 
@@ -97,7 +100,7 @@ theorem kunneth_single (C D : ChainComplex (ModuleCat.{u} k) ℕ) {n : ℕ} (pq 
 theorem atVertex_eq (v : L _⦋0⦌) :
     atVertex K v = withPt (stdSimplexCone 0) K ≫ (K ◁ yonedaEquiv.symm v) := by
   refine CartesianMonoidalCategory.hom_ext _ _ rfl ?_
-  refine NatTrans.ext (funext fun Δ => funext fun z => ?_)
+  refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => ?_)
   refine congrArg ((yonedaEquiv.symm v).app Δ) ?_
   exact stdSimplex.objEquiv.injective (SimplexCategory.isTerminalZero.hom_ext _ _)
 

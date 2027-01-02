@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ocneanu1987",
+  "type": "chapter",
+  "title": "Quantized groups, string algebras, and Galois theory for algebras",
+  "author": [
+    {
+      "family": "Ocneanu",
+      "given": "A."
+    }
+  ],
+  "container-title": "Operator Algebras and Applications",
+  "editor": [
+    {
+      "family": "Evans",
+      "given": "David E."
+    },
+    {
+      "family": "Takesaki",
+      "given": "Masamichi"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "page": "119-172",
+  "DOI": "10.1017/CBO9780511662287.008",
+  "URL": "https://doi.org/10.1017/CBO9780511662287.008",
+  "note": "verified 2026-12-27 on the Cambridge Core chapter page (title, author, book, editors, pages 119-172, print 1989, DOI). The Lean site says LMS Lecture Note Series 136 (1988); the series number was not on the page and is left out. The key keeps its 1987 label."
+}

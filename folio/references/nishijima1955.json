@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nishijima1955",
+  "type": "article-journal",
+  "title": "Charge independence theory of V particles",
+  "author": [
+    {
+      "family": "Nishijima",
+      "given": "Kazuhiko"
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1955,
+        3,
+        1
+      ]
+    ]
+  },
+  "volume": "13",
+  "issue": "3",
+  "page": "285-304",
+  "DOI": "10.1143/PTP.13.285",
+  "URL": "https://doi.org/10.1143/PTP.13.285",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, pages, 1 Mar 1955, DOI)."
+}

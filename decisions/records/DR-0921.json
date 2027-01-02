@@ -49,7 +49,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "`scripts/generate-accuracy-scorecard.py` (`ew_sel`); ACCURACY.md Table 3.4a; `folio/quantum-observable-universe/notation/glossary-estimate-status.md`"
+      "ref": "`scripts/generate-accuracy-scorecard.py` (`ew_sel`); ACCURACY.md Table 3.4a; `folio/meqou-annexes/notation/glossary-estimate-status.md`"
     }
   ],
   "decidedAt": "2026-12-10",

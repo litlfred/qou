@@ -9,10 +9,17 @@ Pre-registration: computations/probes/w10_continuum_ecat_intranuc_em/PREREGISTRA
 Lean companion: folio/quantum-observable-universe/lean/QOU/QBeta/ContinuumECatIntraNucleonEM.lean
   (committed in 406133dcc7c; 0 sorry, 0 custom axioms, section 7c generic).
 
-Discipline: workdps = 80, q0Anchor = "proton", derived Form-B alpha_q(q_0), zero fitting,
+Discipline: workdps = 80, q0Anchor = "proton", derived Form C alpha_q(q_0), zero fitting,
 zero float64, zero empirical inputs inside model formulas.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction
@@ -69,12 +76,14 @@ def f_bor(qv: mpf, k1: int = -3) -> mpf:
     return abs(tr_m_borromean(qv)) * (qv ** k1) * q_fact3_balanced(qv)
 
 
-def form_b_alpha_q(qv: mpf) -> mpf:
-    """Derived Bring-surface Form-B fine-structure coupling (zero CODATA alpha):
-    alpha_q(q) = (q [9]_q [10]_q + 2 / (3 pi))^-1.
+def form_c_alpha_q(qv: mpf) -> mpf:
+    """Derived Bring-surface fine-structure coupling alpha_q(q) on the Form C cubic
+    (zero CODATA alpha). Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger). Was the tree-only Form B
+    (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27.
     """
-    inv_alpha = qv * q_int(qv, 9) * q_int(qv, 10) + mpf(2) / (mpf(3) * mp.pi)
-    return mpf(1) / inv_alpha
+    from alpha_em_form_c import alpha_form_c
+
+    return alpha_form_c(qv)
 
 
 def schur_h3(Q_val: mpf) -> dict[str, mpf]:
@@ -202,9 +211,9 @@ def main() -> int:
         hbar_c_mev_fm = (h_si * c_si / (mpf(2) * mp.pi)) * (mpf("1e9") / e_si)
         mpi_mev = +M_PI_PM_MEV_VALIDATION
 
-        # Derived Form-B fine-structure coupling and self-consistent nucleon mass (NO m_pi!)
-        alpha_q0 = form_b_alpha_q(q0)
-        alpha_qmu = form_b_alpha_q(q_mu)
+        # Derived Form C fine-structure coupling and self-consistent nucleon mass (NO m_pi!)
+        alpha_q0 = form_c_alpha_q(q0)
+        alpha_qmu = form_c_alpha_q(q_mu)
         fbor_q0 = f_bor(q0, -3)
         fbor_qmu = f_bor(q_mu, -3)
         mp_over_me_q0 = mpf(2) * (vol41 / (hbar0 ** 2)) * fbor_q0 - mpf(12)
@@ -240,7 +249,7 @@ def main() -> int:
         wb.add_parameter("lean_companion_commit", "406133dcc7c")
         wb.add_parameter("q0_proton_50dps", fmt50(q0))
         wb.add_parameter("q_muon_comparison_50dps", fmt50(q_mu))
-        wb.add_parameter("inv_alpha_form_b_q0", fmt50(mpf(1) / alpha_q0))
+        wb.add_parameter("inv_alpha_form_c_q0", fmt50(mpf(1) / alpha_q0))
         wb.add_parameter("m_model_q0_MeV", fmt50(m_model_q0_mev))
         wb.add_parameter("Vol_B3_8Catalan", fmt50(vol_b3))
         wb.add_parameter("R_B3_ball_radius", fmt50(r_b3))

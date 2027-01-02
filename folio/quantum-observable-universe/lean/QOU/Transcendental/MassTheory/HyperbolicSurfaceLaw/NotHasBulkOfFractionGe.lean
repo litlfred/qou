@@ -29,6 +29,8 @@ theorem not_hasBulk_of_fraction_ge (Asurf : ℝ → ℝ) (c : ℝ) (hc : 0 < c)
   obtain ⟨B, hB⟩ := Filter.eventually_atTop.mp h
   have h1 := hB (max A₀ B) (le_max_right _ _)
   have h2 := lt_of_le_of_lt (le_abs_self _) (hA₀ (max A₀ B) (le_max_left _ _))
+  dsimp only at h2
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h2
   linarith
 
 /-- The surface count of a hyperbolic-ball cluster under a radius assignment `Rof`: nucleon count

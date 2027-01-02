@@ -10,9 +10,11 @@ when `ζ² = −1` and `2` is a unit:
 
   `δ(4[ζ]) = 4 · (ζ ∧ (1 − ζ)) = ζ⁴ ∧ (1 − ζ) = 1 ∧ (1 − ζ) = 0`.
 
-No `⊗ ℚ` is needed, because `ζ` is a root of unity of order dividing `4`. The
-decomposition of the octahedron into four shape-`i` tetrahedra is cited, not
-formalised.
+No `⊗ ℚ` is needed, because `ζ` is a root of unity of order dividing `4`. That
+the complement is four ideal tetrahedra of shape `i` is proved in
+`QOU/Transcendental/WhiteheadComplement/BlochClass.lean` (`whitehead_blochClass`),
+and via layered gluing in `QOU.Transcendental.LayeredGluing.Whitehead`
+(`whitehead_complement`, `whitehead_shape`).
 
 Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator.
 
@@ -32,7 +34,7 @@ def whiteheadClass (ζ : F) : PreBloch F := 4 • (QuotientAddGroup.mk (gen ζ) 
 
 /-- A square root of `−1` is a unit: `ζ · (−ζ) = 1`. -/
 theorem isUnit_of_sq_eq_neg_one {ζ : F} (h : ζ ^ 2 = -1) : IsUnit ζ :=
-  isUnit_of_mul_eq_one _ (-ζ) (by linear_combination -h)
+  IsUnit.of_mul_eq_one (-ζ) (by linear_combination -h)
 
 /-- If `ζ² = −1` then `4 · u(ζ) = 0` in `F^×` written additively. -/
 theorem four_nsmul_u {ζ : F} (h : ζ ^ 2 = -1) : (4 : ℕ) • u ζ = 0 := by

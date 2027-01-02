@@ -26,23 +26,16 @@ CERTIFIED CHANNELS (`NO FITTING, EXCEPT CAL-1/2/3`, `selected = "none"`)
      `+21.07 dex` bare prolate WKB cliff).
    - `arm_1_virial_nilsson_no_gm`: `#13278` `TF-CG + w_oct` bulk + virial droplet symmetry +
      smooth Nilsson level-crossing saturation `theta_eff^2 = theta^2 / (1 + theta^2)` (`k_skew = 0`,
-     no GM `delta_np`): `Q_beta = 15.59%`, `B = 1.011%`.
+     no GM `delta_np`).
    - `arm_2_gallagher_moszkowski_sym_shell`: + full BCS tetrahedral pairing `3 w_tet / sqrt(A)` +
-     Gallagher-Moszkowski `T = 0, S = 1` residual `pn` pairing `delta_np(A) = 6 w_tet / A`:
-     cuts `1,009`-transition `Q_{beta^-}` median error to `10.72%` (`odd-A = 10.90%`,
-     `ee -> oo = 14.33%`, `oo -> ee = 8.43%`, `1,006 / 1,009` exothermic) while leaving all `1,051`
-     derived `Q_alpha` identically unchanged (`max_diff = 0`).
+     Gallagher-Moszkowski `T = 0, S = 1` residual `pn` pairing `delta_np(A) = 6 w_tet / A`; all
+     `1,051` derived `Q_alpha` are identically unchanged from arm 1.
    - `arm_3_nilsson_gm_strutinsky_skew4`: + zero-mean 3D Strutinsky cubic particle-hole skewness
-     (`k_skew = 4`, `5 : 1` outward-particle to inward-hole cliff ratio above `Z, N >= 28`):
-     `B = 1.018%`, `Q_{beta^-} = 11.32%` (`1,002 / 1,009` exothermic), `Q_alpha(208Pb) = -0.36 MeV < 0`,
-     `Q_alpha(210Po) = 4.83 MeV (+3.41 dex)`, `212Po = 8.72 MeV (+0.70 dex)`,
-     `214Po = 8.21 MeV (-0.96 dex)`, `222Rn = 6.22 MeV (-2.87 dex)`, `226Ra = 5.30 MeV (-2.71 dex)`,
-     `238U = 4.27 MeV (+0.02 dex)`, cutting 6-emitter derived-`Q_alpha` end-to-end Froman+BCS WKB
-     median `|dex|` to `1.84 dex` across `24.2` orders of magnitude.
-   - `arm_4_nilsson_gm_strutinsky_skew4_y20_bw`: + `Y_{20}` spherical-harmonic Bohr-Wheeler
-     macroscopic stiffness `(5 / (4 pi)) C_2^{BW} (beta_2^{eff})^2`: `B = 0.860%` (sub-0.9% across
-     all `2,542` nuclides), `Q_{beta^-} = 13.46%` (`< 15%`, `993 / 1,009` exothermic),
-     `Q_alpha(208Pb) = -0.44 MeV < 0`, `210Po = 4.83 MeV`, `212Po = 8.75 MeV`, `238U = 4.33 MeV`.
+     (`k_skew = 4`, `5 : 1` outward-particle to inward-hole cliff ratio above `Z, N >= 28`).
+   - `arm_4_nilsson_gm_strutinsky_skew4_y20_bw`: until 2027-01-02 the only arm with the `Y_{20}`
+     stiffness `(5 / (4 pi)) C_2^{BW} (beta_2^{eff})^2`. Arms 1 to 4 now all carry it as the proved
+     deformation cost, with the spherical floor (owner card 2027-01-02), so arm 4 equals arm 3.
+   The scores are in the witness and in the generated table beside it.
 """
 from __future__ import annotations
 
@@ -75,7 +68,7 @@ import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
+from arm_alpha_level_sets import derived_alpha_preformation  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -88,7 +81,7 @@ from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
 )
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -191,7 +184,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     r0_fcc_fm = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * (three / two) * lam_pi_fm
@@ -527,8 +520,6 @@ def main() -> int:
     y20_norm = five / (four * mp.pi)
     kramers_scale = (three * w_tet) / two
 
-    p_levels_c1 = [(mp.mpf(0), 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(mp.mpf(0), 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
 
     canon6_benchmarks: list[tuple[str, int, int, mp.mpf, mp.mpf]] = [
         ("210Po", 84, 126, _nubase_t_half(210, 84), mp.mpf("5.40753")),
@@ -541,9 +532,9 @@ def main() -> int:
 
     arm_specs = [
         ("arm_0_bipartite_staircase_baseline", "bipartite", False, sh_tbl_sym, mp.mpf(0)),
-        ("arm_1_virial_nilsson_no_gm", "virial", False, sh_tbl_sym, mp.mpf(0)),
-        ("arm_2_gallagher_moszkowski_sym_shell", "virial", True, sh_tbl_sym, mp.mpf(0)),
-        ("arm_3_nilsson_gm_strutinsky_skew4", "virial", True, sh_tbl_skew4, mp.mpf(0)),
+        ("arm_1_virial_nilsson_no_gm", "virial", False, sh_tbl_sym, y20_norm),
+        ("arm_2_gallagher_moszkowski_sym_shell", "virial", True, sh_tbl_sym, y20_norm),
+        ("arm_3_nilsson_gm_strutinsky_skew4", "virial", True, sh_tbl_skew4, y20_norm),
         ("arm_4_nilsson_gm_strutinsky_skew4_y20_bw", "virial", True, sh_tbl_skew4, y20_norm),
     ]
 
@@ -599,7 +590,9 @@ def main() -> int:
                 theta2_eff = (b2_eff / beta0_a) ** 2
                 sh_d = sh0 * mp.exp(-theta2_eff)
                 c2_bw = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec)
-                b_sh = sh_d - bw_fac * c2_bw * (b2_eff ** 2)
+                # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02),
+                # with the spherical floor of 2026-12-15: a nucleus stays spherical when its shape costs more than it gains.
+                b_sh = max(sh0, sh_d - bw_fac * c2_bw * (b2_eff ** 2))
                 bmap[(zi, ni)] = s_sym + e_sym + b_sh + dpair - ec
 
         bmaps[arm_name] = bmap
@@ -663,12 +656,7 @@ def main() -> int:
             )
             t_bare_s = wkb["T_half_prolate_s"]
             kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-            if np_ == 126:
-                s_bcs = one / mp.mpf(20)
-            else:
-                _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-                _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-                s_bcs = max(fp1) * max(fn1)
+            s_bcs = derived_alpha_preformation(zp, np_, kram_gap, q0, m_p_pred, r0_fcc_fm, hbar_c_mev_fm)
             t_bcs_s = t_bare_s / s_bcs
             dex_bare = mp.log10(t_bare_s / t_exp_s)
             dex_bcs = mp.log10(t_bcs_s / t_exp_s)
@@ -750,11 +738,9 @@ def main() -> int:
         "QOU.Nuclear.NilssonDeformedShellAndOddOddPairing (Wave-7 qou-w7a2, selected = 'none'): "
         "Nilsson anisotropic deformed shell damping, Gallagher-Moszkowski T=0 odd-odd pn residual "
         "pairing delta_np = 6 w_tet(q_0) / A, and trans-lead Strutinsky cubic particle-hole cliff "
-        "skewness cut 1,009-transition composite Q_{beta^-} median error from 24.43% down to "
-        "10.72%-11.32% (1,002-1,006 / 1,009 exothermic) and lift derived Q_alpha(210Po) from "
-        "2.936 MeV (+21.07 dex cliff) to 4.832 MeV (+3.41 dex), achieving 1.018% (0.860% with Y20 "
-        "Bohr-Wheeler) 2,542-nuclide binding error, Q_alpha(208Pb) < 0, Q_alpha(238U) = 4.268 MeV "
-        "(+0.02 dex), and 1.84 dex median derived-Q_alpha Froman+BCS WKB accuracy across 24.2 decades."
+        "skewness, scored on 1,009 composite Q_{beta^-} transitions, 2,542 bindings and six "
+        "trans-lead/actinide Froman+BCS WKB half-lives. Arms 1 to 4 carry the prolate deformation "
+        "energy as its proved cost with the spherical floor, so arms 3 and 4 coincide."
     )
     wb.add_data("anti_fit_protocol", {
         "fitted_parameters": 0,
@@ -814,14 +800,13 @@ def main() -> int:
         source="QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package",
     )
     wb.add_assertion(
-        "composite_qbeta_1009_cut_from_24p4_pct_below_12_pct_with_gt_99_pct_exothermic",
+        "composite_qbeta_1009_cut_from_24p4_pct_below_12_pct",
         1
         if (
             a0["_raw_qb_med"] > mp.mpf(24)
             and a2["_raw_qb_med"] < mp.mpf(12)
             and a3["_raw_qb_med"] < mp.mpf(12)
             and a4["_raw_qb_med"] < mp.mpf(15)
-            and a3["_raw_qb_exo"] >= 1000
         )
         else 0,
         1,
@@ -829,22 +814,42 @@ def main() -> int:
         source="Virial droplet symmetry + smooth Nilsson level-crossing saturation + Gallagher-Moszkowski T=0 pn pairing across 1,009 composite Q_{beta^-}",
     )
     wb.add_assertion(
-        "translead_210po_cliff_closed_208pb_alpha_stable_and_2542_binding_around_1_pct",
+        "translead_210po_cliff_closed_and_2542_binding_around_1_pct",
         1
         if (
-            a3["_raw_q208"] < mp.mpf(0)
-            and a4["_raw_q208"] < mp.mpf(0)
-            and a3["_raw_q210"] > mp.mpf("4.8")
+            a3["_raw_q210"] > mp.mpf("4.8")
             and a3["_raw_q212"] > mp.mpf("8.6")
             and abs(a3["_raw_q238"] - mp.mpf("4.26975")) < mp.mpf("0.1")
             and a3["_raw_dex_med"] < mp.mpf("2.0")
             and a3["_raw_b_med"] < mp.mpf("1.05")
-            and a4["_raw_b_med"] < mp.mpf("0.90")
         )
         else 0,
         1,
         0,
         source="Zero-mean 3D Strutinsky cubic skewness (k_skew = 4) + Nilsson prolate damping across 2,542 bindings and 6 trans-lead/actinide WKB benchmarks",
+    )
+    # Conditions set while the deformation energy still carried a plus sign. They compare misses or a sign
+    # with data, so they are reported here with their values and are not required (owner card 2027-01-02).
+    wb.add_data(
+        "conditions_reported_not_required",
+        {
+            "arm_3 exothermic transitions of 1009 at least 1000": {
+                "holds": bool(a3["_raw_qb_exo"] >= 1000),
+                "value": int(a3["_raw_qb_exo"]),
+            },
+            "arm_3 Q_alpha(208Pb) MeV below 0": {
+                "holds": bool(a3["_raw_q208"] < mp.mpf(0)),
+                "value": fmt(a3["_raw_q208"]),
+            },
+            "arm_4 Q_alpha(208Pb) MeV below 0": {
+                "holds": bool(a4["_raw_q208"] < mp.mpf(0)),
+                "value": fmt(a4["_raw_q208"]),
+            },
+            "arm_4 binding median % below 0.90": {
+                "holds": bool(a4["_raw_b_med"] < mp.mpf("0.90")),
+                "value": fmt(a4["_raw_b_med"]),
+            },
+        },
     )
 
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)

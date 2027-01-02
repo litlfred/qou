@@ -94,7 +94,7 @@ theorem argumentPrinciple_annulus_filter (u : ℂ → ℂ) (S : Finset ℂ) (m :
       exact hρa h.symm
     have := (circleIntegrable_sub_zpow_iff (c := (0:ℂ)) (w := a) (R := ρ) (n := -1)).2
       (Or.inr (Or.inr h0))
-    simpa using this.const_mul (m a : ℂ)
+    simpa [CircleIntegrable] using this.const_mul (m a : ℂ)
   have hRne : ∀ a ∈ S, R ≠ ‖a‖ := fun a ha => ((hS a ha).2).symm
   have hrne : ∀ a ∈ S, r ≠ ‖a‖ := fun a ha => ((hS a ha).1).symm
   have hbig : ∀ ρ : ℝ, 0 ≤ ρ → Metric.sphere (0:ℂ) ρ ⊆ A → (∀ a ∈ S, ρ ≠ ‖a‖) →

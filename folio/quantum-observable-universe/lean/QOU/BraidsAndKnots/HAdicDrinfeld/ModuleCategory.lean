@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.CasimirData
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.CategoryTheory.Category.Basic
 import Mathlib.CategoryTheory.Linear.Basic
 
@@ -110,12 +111,12 @@ def tensorHom {X X' Y Y' : Rep.{u, w, v} D} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
 
 theorem tensorHom_id (X Y : Rep.{u, w, v} D) :
     tensorHom (𝟙 X) (𝟙 Y) = 𝟙 (tensorObj X Y) := by
-  ext1; simp [TensorProduct.map_id]
+  ext1; simp [TensorProduct.map_id]; rfl
 
 theorem tensorHom_comp {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Rep.{u, w, v} D} (φ₁ : X₁ ⟶ X₂) (φ₂ : X₂ ⟶ X₃)
     (ψ₁ : Y₁ ⟶ Y₂) (ψ₂ : Y₂ ⟶ Y₃) :
     tensorHom (φ₁ ≫ φ₂) (ψ₁ ≫ ψ₂) = tensorHom φ₁ ψ₁ ≫ tensorHom φ₂ ψ₂ := by
-  ext1; simp [TensorProduct.map_comp]
+  ext1; simp [TensorProduct.map_comp]; rfl
 
 /-! ### The `k`-linear structure -/
 
@@ -173,7 +174,7 @@ instance : Linear k (Rep.{u, w, v} D) where
 /-- The action of the invariant tensor `t` on `X ⊗ Y`. -/
 def casimirHom (X Y : Rep.{u, w, v} D) : tensorObj X Y ⟶ tensorObj X Y :=
   ⟨pairAction X Y D.t, fun a => by
-    rw [tensorObj_ρ, ← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul (pairAction X Y),
+    erw [tensorObj_ρ, ← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul (pairAction X Y),
       ← map_mul (pairAction X Y), (D.invariant a).eq]⟩
 
 /-- The underlying map of a conjugate `i ≫ g ≫ i⁻¹`. -/
@@ -185,7 +186,7 @@ theorem conj_f {X Y : Rep.{u, w, v} D} (i : X ≅ Y) (g : Y ⟶ Y) (φ : X.V →
 
 /-- The underlying map, as a ring map on endomorphisms. -/
 def endRingHom (X : Rep.{u, w, v} D) : End X →+* Module.End k X.V where
-  toFun φ := Hom.f φ
+  toFun φ := Hom.f φ.asHom
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl

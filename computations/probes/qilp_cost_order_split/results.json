@@ -1,0 +1,80 @@
+[
+ {
+  "nucleus": "8Be",
+  "A": 8,
+  "contacts": 18,
+  "pn_contacts": 12,
+  "orders": {
+   "a_action_first": {
+    "feasible": true,
+    "optimal_placements": 2,
+    "bonds": "11.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "0.909091",
+    "pn_share_of_contacts": "0.666667",
+    "action": "3.4967956351"
+   },
+   "b_fixed_strands": {
+    "feasible": true,
+    "optimal_placements": 1,
+    "bonds": "12.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "0.666667",
+    "pn_share_of_contacts": "0.666667",
+    "action": "3.15635146401"
+   }
+  }
+ },
+ {
+  "nucleus": "12C",
+  "A": 12,
+  "contacts": 32,
+  "pn_contacts": 22,
+  "orders": {
+   "a_action_first": {
+    "feasible": true,
+    "optimal_placements": 7,
+    "bonds": "17.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "1.0",
+    "pn_share_of_contacts": "0.6875",
+    "action": "5.77659544268"
+   },
+   "b_fixed_strands": {
+    "feasible": true,
+    "optimal_placements": 4,
+    "bonds": "18.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "0.888889",
+    "pn_share_of_contacts": "0.6875",
+    "action": "5.65809718854"
+   }
+  }
+ },
+ {
+  "nucleus": "16O",
+  "A": 16,
+  "contacts": 48,
+  "pn_contacts": 32,
+  "orders": {
+   "a_action_first": {
+    "feasible": true,
+    "optimal_placements": 4,
+    "bonds": "24.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "1.0",
+    "pn_share_of_contacts": "0.666667",
+    "action": "8.01856417623"
+   },
+   "b_fixed_strands": {
+    "feasible": true,
+    "optimal_placements": 4,
+    "bonds": "24.0",
+    "max_spread": "1.0",
+    "pn_share_of_bonds": "1.0",
+    "pn_share_of_contacts": "0.666667",
+    "action": "8.01856417623"
+   }
+  }
+ }
+]

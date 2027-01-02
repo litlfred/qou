@@ -1,0 +1,9 @@
+The integral splits twice: first into a descended and a transient part, then each part into the pieces that the blow-ups create. The pieces that survive are the core holonomy and one integral for each exceptional divisor. The triangle inequality for a length function does the rest.
+
+**The descended part.** Hypotheses (a) to (e) are those of the [holonomy lemma](#lem:topological-mass-holonomy). The descended integrand contributes nothing over the exceptional discs, and on $\Sigma_0$ it agrees with $\alpha$, because the transient part lives at the centres, which are not on $\Sigma_0$. Stokes' theorem turns the remaining integral into the holonomy around the boundary, so $\mathrm{MI}\!\int_\Sigma \hat{\tau}_n(\alpha) = \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G})$.
+
+**The product formula.** By (f) the integral of $\alpha$ is the descended integral times the transient one. By (g) the transient one is the ordered product of the divisor integrals. This is the first claim.
+
+**The inequality.** A length function satisfies $\lVert g h \rVert \leq \lVert g \rVert + \lVert h \rVert$, and by induction $\lVert g_1 \cdots g_N \rVert \leq \sum_i \lVert g_i \rVert$; the empty product has length $0$. Applied to the product formula, with the holonomy as the first factor, this gives the bound.
+
+**A strict case.** Let the surface consist of two points, a core point and a centre, and let the integral of a real function be the sum of its values. Take $\alpha = 1$ on the core and $-1$ at the centre, and let $\hat{\tau}_n(\alpha)$ be $1$ on the core and $0$ at the centre. The disc $\Sigma_0$ is the core point, and $D_1 = E_1$ is the centre. The integral is additive and local, the descended part vanishes on $D_1$, and the transient part vanishes on the core, so (a) to (g) hold with holonomy $1$ and divisor integral $-1$. The left side is $\lvert 1 - 1 \rvert = 0$ and the right side is $1 + 1 = 2$. $\square$

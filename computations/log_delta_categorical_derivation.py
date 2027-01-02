@@ -16,7 +16,7 @@ The unified mass formula (prop:unified-curvature-rank-mass-formula):
 where:
   - α_k is the structural prefactor (α_0=α_1=α_3=1, α_2=z_mark²,
     α_{k≥4} = m_e · 8·G_Catalan, per
-    prop:plancherel-term-7-formulation)
+    `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E))
   - ~w_λ = dim_q² V_λ / [n]_q! is the q-deformed Wedderburn weight
   - The block-restricted Frobenius integral ∫_{A_λ} ρ(β_K) · 1
     factorizes as χ^λ(β_K) · dim_q V_λ (Schur-Weyl pairing)
@@ -35,7 +35,7 @@ This script:
      categorical closure (PR #787's diagnostic was correct).
 
 Ref: prop:unified-curvature-rank-mass-formula
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: docs/audits/2026-05-19-deprecated-but-valid-scripts-catalog.md
      (item 1: unified mass formula revival)
 """
@@ -94,7 +94,7 @@ def depth(lam: list[int]) -> int:
 
 def alpha_k(k: int) -> mp.mpf:
     """Structural prefactor α_k per prop:unified-curvature-rank-mass-formula
-    + prop:plancherel-term-7-formulation."""
+    + `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)."""
     z_mark = Q0**3 / (Q0**2 + 1)
     G = mp.catalan
     if k == 0: return mp.mpf(1)
@@ -186,11 +186,11 @@ def main() -> int:
             results.setdefault(weight_form, {})[atom] = {
                 "m_predicted": fmt(m),
                 "B_AME": fmt_datum(B, _AME_SIG[atom]),
-                "ratio": float(ratio),
-                "log_abs_ratio": float(log_abs_ratio),
+                "ratio": float(ratio),  # float64-ok: frozen witness JSON float field (zero-drift)
+                "log_abs_ratio": float(log_abs_ratio),  # float64-ok: frozen witness JSON float field (zero-drift)
             }
-            print(f"  {atom:<6} {weight_form:<14} {float(m):>14.4f} {float(B):>12.4f} "
-                  f"{float(ratio):>10.4f} {float(log_abs_ratio):>10.4f}")
+            print(f"  {atom:<6} {weight_form:<14} {mp.nstr(m, 8):>14} {mp.nstr(B, 8):>12} "
+                  f"{mp.nstr(ratio, 6):>10} {mp.nstr(log_abs_ratio, 6):>10}")
         print()
 
     # Per-weight-form cross-atom variance test
@@ -199,11 +199,11 @@ def main() -> int:
         if len(ratios) >= 2:
             rmin = min(abs(r) for r in ratios)
             rmax = max(abs(r) for r in ratios)
-            mom = rmax / rmin if rmin > 0 else float("inf")
+            mom = rmax / rmin if rmin > 0 else mp.inf
             mean_log = sum(r["log_abs_ratio"] for r in atom_data.values()) / len(atom_data)
             atom_data["__stats__"] = {
-                "max_over_min": float(mom),
-                "mean_log_abs_ratio": float(mean_log),
+                "max_over_min": float(mom),  # float64-ok: frozen witness JSON float field (zero-drift)
+                "mean_log_abs_ratio": float(mean_log),  # float64-ok: frozen witness JSON float field (zero-drift)
             }
     builder.add_data("unified_formula_per_weight_form", results)
     builder.add_data("canonical_status", "canonical-with-empirical-assignment")
@@ -215,7 +215,7 @@ def main() -> int:
 
     # Verdict
     best_wf = min(("y_lambda", "w_lambda", "identity"),
-                   key=lambda w: results[w].get("__stats__", {}).get("max_over_min", float("inf")))
+                   key=lambda w: results[w].get("__stats__", {}).get("max_over_min", mp.inf))
     best_mom = results[best_wf]["__stats__"]["max_over_min"]
     builder.add_data("best_weight_form", best_wf)
     builder.add_data("best_max_over_min", best_mom)

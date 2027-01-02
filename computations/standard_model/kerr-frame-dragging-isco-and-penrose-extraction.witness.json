@@ -1,0 +1,262 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:15:44.134390+00:00",
+  "commitSha": "505be9e4d6e16166fea89a3d3e8a7b19ab1ef34d",
+  "assertions": [
+    {
+      "name": "sympy_all_7_stage_t2_kerr_isco_penrose_gpb_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of QOU/Gravity/KerrFrameDraggingISCOAndPenroseExtractionBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "1.2215173152e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Cross-engine relative parity across 11 frame-dragging/ISCO/Penrose observables (FLINT 400-bit vs mpmath 120-dps)"
+    },
+    {
+      "name": "bpt_isco_quartic_and_universal_energy_identity_residuals_zero",
+      "computed": "2.4784588255e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact BPT quartic u^4-6u^2+8a*u-3a*^2=0 and 3 r_ISCO E^2 = 3 r_ISCO - 2 across all 5 spins"
+    },
+    {
+      "name": "isco_radius_and_novikov_thorne_efficiency_strict_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict ordering 1M < 1.237M < 3.439M < 6M < 9M and 3.775% < 5.719% < 10.216% < 32.099% < 42.265%"
+    },
+    {
+      "name": "penrose_extraction_ceiling_and_spin_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Christodoulou-Ruffini ceiling 2(1 - eps_P)^2 >= 1 and monotonic growth to 29.2893%"
+    },
+    {
+      "name": "gpb_schiff_geodetic_vs_frame_dragging_ratio_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact Schiff polar-orbit ratio 3 r^2 n_orb Omega_LT = C_norm R_E^2 omega_E Omega_geo"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 420,
+  "computation": "kerr-frame-dragging-isco-and-penrose-extraction",
+  "scriptFile": "standard_model/kerr_frame_dragging_isco_and_penrose_extraction_probe.py",
+  "scriptHash": "55860ff9a092",
+  "scriptCommitSha": "505be9e4d6e16166fea89a3d3e8a7b19ab1ef34d",
+  "precisionMetadata": {
+    "flint_bits": 400,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "1.2215173152e-119",
+    "parity_diffs_by_observable": {
+      "gpb_geodetic_rel": "2.64213762883e-120",
+      "gpb_frame_dragging_proj_rel": "3.80787113374e-120",
+      "lageos1_lt_rel": "3.23318399326e-120",
+      "lares_lt_rel": "1.25565695576e-120",
+      "isco_thorne_0p998_r_rel": "5.79180679226e-120",
+      "isco_thorne_0p998_eta_rel": "1.2215173152e-119",
+      "isco_schw_eta_rel": "2.85665734457e-120",
+      "isco_pro_eta_rel": "9.16265084902e-121",
+      "isco_retro_eta_rel": "5.77048699697e-120",
+      "penrose_extremal_rel": "1.32218558372e-120",
+      "penrose_thorne_0p998_rel": "6.0758048217e-120"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/kerr_frame_dragging_isco_and_penrose_extraction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/kerr_frame_dragging_isco_and_penrose_extraction_probe.py"
+  },
+  "description": "Zero-fit Kerr Frame-Dragging (GP-B, LAGEOS/LARES), Exact BPT ISCO Radiative Efficiency (3.77% -> 42.26%), & Christodoulou-Ruffini Penrose Extraction Ceiling (29.29%) (120/85-dps)",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure GR Kerr geodesic/ISCO geometry, Christodoulou-Ruffini irreducible mass, and weak-field Earth gravitomagnetic precession (independent of q_0 pin).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.KerrFrameDraggingISCOAndPenroseExtractionBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean theorems certify cleared polynomial and order identities over [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R]. Empirical Gravity Probe B and LAGEOS/LARES comparisons live strictly in `comparison_boundary_experimental` with zero parameter fitting (`selected = none`, `fitted_parameters = 0`).",
+  "symbolic_stage_t2_verification": {
+    "all_stage_t2_identities_exact": true,
+    "identities_detail": {
+      "isco_schwarzschild_factor_zero": true,
+      "isco_prograde_extremal_factor_zero": true,
+      "isco_retrograde_extremal_factor_zero": true,
+      "universal_novikov_thorne_energy_identity_zero": true,
+      "canonical_efficiency_ratios_exact": true,
+      "christodoulou_smarr_identity_zero": true,
+      "schiff_gpb_ratio_cancels_G_c_ME_zero": true
+    }
+  },
+  "earth_and_orbital_constants": {
+    "GM_Earth_m3_s2": "3.986004418e14",
+    "R_Earth_m": "6378137",
+    "C_norm_IERS": "0.3307007",
+    "omega_Earth_rad_s": "7.292115e-5",
+    "GJ_Earth_m5_s3": "391033608754184129749989.7901861298810000000000000000000000000000000000000000000000000"
+  },
+  "pillar1_gpb_and_lageos_frame_dragging": {
+    "gravity_probe_b": {
+      "semi_major_axis_m": "7027400",
+      "IM_Pegasi_declination_deg": "16.841",
+      "orbital_mean_motion_rad_s": "0.001071708996437464894721104652489034678136152058307745235584966983229810853750928481127",
+      "geodetic_spherical_mas_per_yr": "-6603.876323899905055210499643013446085372851411415408583419921531476149578758027721510",
+      "frame_dragging_full_vector_mas_per_yr": "-40.80259285460576056286248031104784646671700292679030643079687842650599875861519050292",
+      "frame_dragging_IM_Pegasi_proj_mas_per_yr": "-39.05266861905816508972125251765461567388793755151405424874001450813908697987076664045",
+      "schiff_ratio_rel_residual": "0"
+    },
+    "lageos_lares_census": {
+      "LAGEOS_1": {
+        "semi_major_axis_m": "12270000.00000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "eccentricity": "0.004500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "lense_thirring_nodal_mas_per_yr": "30.66276253592603031291092431051849093370804006697173649354965216550045157758571225973"
+      },
+      "LAGEOS_2": {
+        "semi_major_axis_m": "12163000.00000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "eccentricity": "0.01350000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "lense_thirring_nodal_mas_per_yr": "31.48679030660682182983556812640959239262629376725546498343941659294404414951790314873"
+      },
+      "LARES": {
+        "semi_major_axis_m": "7820300.000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "eccentricity": "0.0008000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "lense_thirring_nodal_mas_per_yr": "118.4300607326988414494255407339770633019115299560049682588841796638937837593967004528"
+      }
+    }
+  },
+  "pillar2_kerr_isco_and_novikov_thorne_efficiency": {
+    "isco_ladder": {
+      "extremal_retrograde_m1": {
+        "a_star": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ISCO_over_M": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "E_ISCO": "0.9622504486493762741819146341699290927460029187835447933643372108066294538382222428229",
+        "eta_radiative": "0.03774955135062372581808536583007090725399708121645520663566278919337054616177775717714",
+        "eta_radiative_percent": "3.774955135062372581808536583007090725399708121645520663566278919337054616177775717714",
+        "bpt_quartic_residual": "0",
+        "universal_energy_identity_diff": "3.872591914849318272818030633286351847570219192048790865487762941344416348097685964863e-121"
+      },
+      "schwarzschild_0": {
+        "a_star": "0",
+        "r_ISCO_over_M": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "E_ISCO": "0.9428090415820633658677924828064653857131145835846320487844531586604883189747380259003",
+        "eta_radiative": "0.05719095841793663413220751719353461428688541641536795121554684133951168102526197409974",
+        "eta_radiative_percent": "5.719095841793663413220751719353461428688541641536795121554684133951168102526197409974",
+        "bpt_quartic_residual": "2.478458825503563694603539605303265182444940282911226153912168282460426462782519017512e-119",
+        "universal_energy_identity_diff": "3.872591914849318272818030633286351847570219192048790865487762941344416348097685964863e-121"
+      },
+      "gw150914_0p69": {
+        "a_star": "0.6900000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ISCO_over_M": "3.438574112883921423813329123831795606431494035871018258626729533633726031877211222213",
+        "E_ISCO": "0.8978425180501511432051717597507621317365019759711415447619389338545878743158542652889",
+        "eta_radiative": "0.1021574819498488567948282402492378682634980240288584552380610661454121256841457347111",
+        "eta_radiative_percent": "10.21574819498488567948282402492378682634980240288584552380610661454121256841457347111",
+        "bpt_quartic_residual": "1.858844119127672770952654703977448886833705212183419615434126211845319847086889263134e-119",
+        "universal_energy_identity_diff": "1.549036765939727309127212253314540739028087676819516346195105176537766539239074385945e-120"
+      },
+      "thorne_limit_0p998": {
+        "a_star": "0.9980000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ISCO_over_M": "1.236970655175184290221570960139057061613029087327364761114033716897024357190481190827",
+        "E_ISCO": "0.6790058343838010994085370720184484989346012672314086467962720272443388339178825507357",
+        "eta_radiative": "0.3209941656161989005914629279815515010653987327685913532037279727556611660821174492643",
+        "eta_radiative_percent": "32.09941656161989005914629279815515010653987327685913532037279727556611660821174492643",
+        "bpt_quartic_residual": "4.647110297819181927381636759943622217084263030458549038585315529613299617717223157835e-120",
+        "universal_energy_identity_diff": "1.355407170197261395486310721650223146649576717217076802920717029470545721834190087702e-119"
+      },
+      "extremal_prograde_p1": {
+        "a_star": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ISCO_over_M": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "E_ISCO": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+        "eta_radiative": "0.4226497308103742354908512194980425443523982487298731239813976735160223276970666543063",
+        "eta_radiative_percent": "42.26497308103742354908512194980425443523982487298731239813976735160223276970666543063",
+        "bpt_quartic_residual": "0",
+        "universal_energy_identity_diff": "0"
+      }
+    },
+    "max_bpt_quartic_and_energy_identity_residual": "2.4784588255e-119"
+  },
+  "pillar3_christodoulou_penrose_extraction": {
+    "penrose_ladder": {
+      "a_0": {
+        "a_star": "0",
+        "M_irr_over_M": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "penrose_extraction_fraction": "0",
+        "penrose_extraction_percent": "0"
+      },
+      "a_0p5": {
+        "a_star": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_irr_over_M": "0.9659258262890682867497431997288973676339048390084045504023430763104232139798555163476",
+        "penrose_extraction_fraction": "0.03407417371093171325025680027110263236609516099159544959765692368957678602014448365244",
+        "penrose_extraction_percent": "3.407417371093171325025680027110263236609516099159544959765692368957678602014448365244"
+      },
+      "a_0p69": {
+        "a_star": "0.6900000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_irr_over_M": "0.9283882181415010961059735649459274760238196688785207151984216292801794919627118146464",
+        "penrose_extraction_fraction": "0.07161178185849890389402643505407252397618033112147928480157837071982050803728818535364",
+        "penrose_extraction_percent": "7.161178185849890389402643505407252397618033112147928480157837071982050803728818535364"
+      },
+      "a_0p9": {
+        "a_star": "0.9000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_irr_over_M": "0.8473163206129300549977403048683446980458859348862109152960858435386644232562257687276",
+        "penrose_extraction_fraction": "0.1526836793870699450022596951316553019541140651137890847039141564613355767437742312724",
+        "penrose_extraction_percent": "15.26836793870699450022596951316553019541140651137890847039141564613355767437742312724"
+      },
+      "a_0p998": {
+        "a_star": "0.9980000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_irr_over_M": "0.7291138191383826847520321422864971739459926538362812494888688081336618669376014479639",
+        "penrose_extraction_fraction": "0.2708861808616173152479678577135028260540073461637187505111311918663381330623985520361",
+        "penrose_extraction_percent": "27.08861808616173152479678577135028260540073461637187505111311918663381330623985520361"
+      },
+      "a_1": {
+        "a_star": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M_irr_over_M": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+        "penrose_extraction_fraction": "0.2928932188134524755991556378951509607151640623115259634116601310046337607689464805748",
+        "penrose_extraction_percent": "29.28932188134524755991556378951509607151640623115259634116601310046337607689464805748"
+      }
+    }
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical comparisons ONLY. Never used to fit parameters, select arms (`selected = none`), or gate mathematical pass/fail assertions.",
+    "gravity_probe_b_everitt2011_prl": {
+      "observed_geodetic_mas_per_yr": "-6601.8 +/- 18.3",
+      "everitt_full_GR_J2_solar_geodetic_mas_per_yr": "-6606.1",
+      "spherical_vs_obs_sigma": "-0.11346032",
+      "full_GR_vs_obs_sigma": "-0.23497268",
+      "observed_frame_dragging_mas_per_yr": "-37.2 +/- 7.2",
+      "everitt_full_GR_frame_dragging_mas_per_yr": "-39.2",
+      "spherical_LT_vs_obs_sigma": "-0.25731509",
+      "full_GR_LT_vs_obs_sigma": "-0.27777778"
+    },
+    "lageos_lares_ciufolini2019_2023": {
+      "published_LAGEOS1_LT_mas_per_yr": "30.67",
+      "measured_mu_ratio_GR": "0.994 +/- 0.002 (stat) +/- 0.02 (sys)"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl_status": "OPEN",
+    "fake_retirements": 0,
+    "explanation": "Gravity Probe B, LAGEOS/LARES frame-dragging, Kerr ISCO accretion efficiencies, and the Penrose irreducible-mass limit confirm GR gravitomagnetism and rotating-spacetime energetics, but do not derive the dimensionless UV ratio Mbar_Pl / M_GUT (F26 remains OPEN)."
+  }
+}

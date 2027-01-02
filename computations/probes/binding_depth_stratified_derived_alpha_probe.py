@@ -41,7 +41,7 @@ supplies no k≥4 values).
 Exploratory probe — audit-only witness, NOT wired into production.
 
 Ref: prop:alpha-k-derivation-procedure
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: docs/audits/2026-06-09-binding-canonical-default-depth-stratified.md
 """
 
@@ -264,9 +264,9 @@ def main() -> int:
         }
         print(f"\n== {name} ==")
         for a, r in res.items():
-            print(f"  {a:<5} B={float(mp.mpf(r['B_MeV'])):>9.4f}  "
-                  f"ratio={float(mp.mpf(r['ratio_pred_over_AME'])):>7.4f}")
-        print(f"  max/min |ratio| = {float(mom):.4f}")
+            print(f"  {a:<5} B={mp.nstr(mp.mpf(r['B_MeV']), 6):>9}  "
+                  f"ratio={mp.nstr(mp.mpf(r['ratio_pred_over_AME']), 5):>7}")
+        print(f"  max/min |ratio| = {mp.nstr(mom, 6)}")
 
     prod = summary["production_empirical"]
     der = summary["derived_h3_markov_pairing"]
@@ -305,7 +305,7 @@ def main() -> int:
         unit="B_pred/B_AME (D)",
         source="binding-depth-stratified-rust.witness.json regen 2026-06-22",
     )
-    builder.save()
+    builder.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     return 0
 
 

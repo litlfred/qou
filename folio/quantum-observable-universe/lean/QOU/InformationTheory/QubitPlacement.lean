@@ -116,12 +116,12 @@ lemma applyRealOp_placeKernel {σ : Fin l → Fin k} (hσ : Function.Injective �
   · intro _ _; exact Finset.mem_univ _
   · intro y' _
     refine Finset.mem_filter.2 ⟨Finset.mem_univ _, fun j hj => ?_⟩
-    dsimp only
+    (try dsimp only)
     rw [glueBits_off _ _ hj, glueBits_off _ _ hj]
   · intro z hz
     have hz := (Finset.mem_filter.1 hz).2
     funext j
-    dsimp only
+    (try dsimp only)
     by_cases hj : ∃ i, σ i = j
     · obtain ⟨i, rfl⟩ := hj; rw [glueBits_apply hσ]; rfl
     · push_neg at hj; rw [glueBits_off _ _ hj, ← hz j hj, glueBits_off _ _ hj]

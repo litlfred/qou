@@ -19,7 +19,7 @@ set_option autoImplicit false
 # Computational Universality of Toffoli and Hadamard (`prop:toffoli-hadamard-universality`)
 
 Stage-`T2` ring-first formalisation of **Toffoli and Hadamard are universal for quantum
-computation** (`prop:toffoli-hadamard-universality`; Shi 2002 Thm. 1.2, Aharonov 2003 Thm. 1;
+computation** (`prop:toffoli-hadamard-universality`; Hadamard case of Shi 2002 Thm. 1.1, Aharonov 2003 Thm. 2;
 bean `qou-12h1`) over arbitrary commutative rings `[CommRing R]` and ordered commutative rings
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` equipped with a dyadic Hadamard witness
 `s : R` (`2 * s ^ 2 = 1`), with zero analytic or field imports (`0` real/complex/field/matrix
@@ -36,7 +36,7 @@ tokens, `0` excluded-middle tactics, `0 sorry`).
    `[CommRing R]` that adding one ancilla qubit (`Fin.last m`) simulates any `T`-gate `m`-qubit
    quantum circuit over `R × R` gate amplitudes identically and preserves the exact output Born
    distribution on the first `m` qubits.
-3. **Aharonov's 12-Gate 3-Qubit Toffoli + Hadamard Infinite-Order Rotation (`§3`):**
+3. **A 12-Gate 3-Qubit Toffoli + Hadamard Rotation of Infinite Order (`§3`):**
    `four_mul_aharonov_u3`, `four_mul_aharonov_w3`, and `aharonov_toffoli_hadamard_infinite_order`
    construct the explicit 12-gate 3-qubit Toffoli+Hadamard operator
    `W_Ah = H^{⊗ 3} ∘ CCZ ∘ H^{⊗ 3} ∘ CCZ` (`aharonovCircuit3`), prove its invariant-plane action
@@ -51,8 +51,10 @@ tokens, `0` excluded-middle tactics, `0 sorry`).
    `≤ T * c_SK * (T + logInvEps) ^ d` (polynomial in `T` and `log(1/ε)`) whose output Born
    distribution on the first `m` qubits is within `ε` of `C` in total variation.
 
--- Ref: [shi2002] Y. Shi, Quantum Information and Computation 3(1), 84–92 (2003), arXiv:quant-ph/0205115, Thm. 1.2.
--- Ref: [aharonov2003] D. Aharonov, arXiv:quant-ph/0301040 (2003), Thm. 1 & Lem. 1–3.
+-- Ref: [shi2002] Y. Shi, Quantum Information and Computation 3(1), 84–92 (2003), arXiv:quant-ph/0205115, Thm. 1.1.
+-- The rotation of `§3` is a variant of the one in Shi's proof that the two gates generate a dense group;
+-- the names `aharonov…` of its declarations are historical.
+-- Ref: [aharonov2003] D. Aharonov, arXiv:quant-ph/0301040 (2003), Thm. 2.
 -/
 
 namespace QOU.InformationTheory.ToffoliHadamard
@@ -456,7 +458,7 @@ private lemma prod_snd_sum {R : Type*} [CommRing R] {α : Type*} [DecidableEq α
   | empty => rfl
   | @insert a s ha ih => simp [Finset.sum_insert ha, ih]
 
-/-- **Single-Gate Real Simulation (`shi2002` / `aharonov2003` Lem. 1):** `encodeRealGate U`
+/-- **Single-Gate Real Simulation (`aharonov2003`, real form of a gate):** `encodeRealGate U`
 acts on `encodeReal ψ` identically as `encodeReal (applyComplexGate U ψ)`. -/
 theorem encodeReal_simulates_gate {R : Type*} [CommRing R] {m : Nat}
     (U : ComplexGate R m) (ψ : ComplexQState R m) :
@@ -478,7 +480,7 @@ theorem encodeReal_simulates_gate {R : Type*} [CommRing R] {m : Nat}
       ↓reduceIte, complexMul]
     ring
 
-/-- **Circuit-Level Real Simulation (`shi2002` / `aharonov2003` Lem. 1):** Encoding an `m`-qubit
+/-- **Circuit-Level Real Simulation (`aharonov2003`, real form of a gate):** Encoding an `m`-qubit
 complex circuit gate-by-gate on `m + 1` qubits simulates the entire `T`-step complex evolution
 and preserves the first-`m`-qubit marginal Born distribution identically. -/
 theorem encodeReal_simulates_circuit {R : Type*} [CommRing R] {m : Nat}
@@ -499,7 +501,7 @@ theorem encodeReal_simulates_circuit {R : Type*} [CommRing R] {m : Nat}
 
 end RealEncoding
 
-/-! ## §3. Aharonov's 12-Gate 3-Qubit Toffoli + Hadamard Infinite-Order Rotation -/
+/-! ## §3. A 12-Gate 3-Qubit Toffoli + Hadamard Rotation of Infinite Order -/
 
 section AharonovInfiniteOrder
 
@@ -523,7 +525,7 @@ def cczCircuit3 : THCircuit 3 :=
 def hadamardAll3 : THCircuit 3 :=
   [.hadamard 0, .hadamard 1, .hadamard 2]
 
-/-- Aharonov's 12-gate 3-qubit Toffoli + Hadamard circuit
+/-- The 12-gate 3-qubit Toffoli + Hadamard circuit
 `W_Ah = H^{⊗ 3} ∘ CCZ ∘ H^{⊗ 3} ∘ CCZ`. -/
 def aharonovCircuit3 : THCircuit 3 :=
   cczCircuit3 ++ hadamardAll3 ++ cczCircuit3 ++ hadamardAll3
@@ -543,7 +545,7 @@ def paritySign3 {R : Type*} [CommRing R] : RealQState R 3 :=
       (if x 2 then (-1 : R) else 1)
 
 /-- Orthogonal complement vector `w₃ = ∑_{x ≠ 111} (-1)^{|x|} |x⟩ = u₃ + paritySign3` in
-Aharonov's 2-dimensional invariant plane. -/
+the 2-dimensional invariant plane. -/
 def w3 {R : Type*} [CommRing R] : RealQState R 3 :=
   fun x => if x 0 && x 1 && x 2 then 0 else paritySign3 x
 
@@ -705,7 +707,7 @@ lemma two_mul_hadamardAll3_w3 {R : Type*} [CommRing R] {s : R} (hs : 2 * s ^ 2 =
   have hp := hadamardAll3_paritySign3 (R := R) hs x
   linear_combination hu + 2 * hp
 
-/-- **Aharonov Invariant-Plane Action on `u₃ = |111⟩` (`aharonov2003` Lem. 3):**
+/-- **Invariant-Plane Action on `u₃ = |111⟩` (after `shi2002`):**
 `4 * W_Ah(|111⟩) = -3 |111⟩ - w₃` (`cos θ = -3/4`). -/
 theorem four_mul_aharonov_u3 {R : Type*} [CommRing R] {s : R} (hs : 2 * s ^ 2 = 1)
     (x : BitVec 3) :
@@ -766,7 +768,7 @@ theorem four_mul_aharonov_u3 {R : Type*} [CommRing R] {s : R} (hs : 2 * s ^ 2 = 
     _ = (2 * s ^ 2) * (-3 * u3 x - w3 x) := by ring
     _ = -3 * u3 x - w3 x := by rw [hs, one_mul]
 
-/-- **Aharonov Invariant-Plane Action on `w₃` (`aharonov2003` Lem. 3):**
+/-- **Invariant-Plane Action on `w₃` (after `shi2002`):**
 `4 * W_Ah(w₃) = 7 |111⟩ - 3 w₃` (`3² + (√7)² = 16 = 4²`). -/
 theorem four_mul_aharonov_w3 {R : Type*} [CommRing R] {s : R} (hs : 2 * s ^ 2 = 1)
     (x : BitVec 3) :
@@ -910,7 +912,7 @@ lemma pow_two_mul_iter_aharonov_u3 {R : Type*} [CommRing R] [LinearOrder R]
       linear_combination hpow + h4 - u3 x * hpR - w3 x * hqR
     linarith
 
-/-- **Aharonov Infinite-Order Irrational Rotation Theorem (`aharonov2003` Lem. 3):**
+/-- **Infinite-Order Irrational Rotation Theorem (after `shi2002`):**
 Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `2 * s ^ 2 = 1`, the 12-gate
 3-qubit Toffoli + Hadamard operator `aharonovCircuit3` has strictly infinite order on `|111⟩`:
 `W_Ah^n |111⟩ ≠ |111⟩` for every `n ≥ 1`. -/
@@ -1227,7 +1229,7 @@ lemma compileCircuitUniform_L2Within {R : Type*} [CommRing R] [LinearOrder R]
     rw [← hrad]
     exact htri.2
 
-/-- **Universality, given a compiler (Shi 2002 Thm. 1.2, Aharonov 2003 Thm. 1):** for every `m`-qubit quantum circuit `C : List Γ` of size `T = C.length` over a
+/-- **Universality, given a compiler (Hadamard case of Shi 2002 Thm. 1.1, Aharonov 2003 Thm. 2):** for every `m`-qubit quantum circuit `C : List Γ` of size `T = C.length` over a
 universal gate set `Γ`, every normalized initial `m`-qubit state `ψ₀`, and every tolerance `ε > 0`
 (with `1 ≤ 2 ^ logInvEps * ε`), there exists a concrete Toffoli + Hadamard circuit
 `C_TH : THCircuit (m + 1)` on `m + 1` qubits of size

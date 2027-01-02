@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.CompactSurface.ChartDerivative.CoeffEq
 
 set_option autoImplicit false

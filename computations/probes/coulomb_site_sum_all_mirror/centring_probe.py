@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 import site_sum_all_mirror_probe as M  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 mp = M.mp
 L = M.L
@@ -39,7 +39,7 @@ def main() -> int:
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     d, a = mp.mpf(3) / 2 * lam, lam / 2
     w = json.loads((_HERE / "site-sum-all-mirror.witness.json").read_text())
     rows = []
@@ -71,7 +71,7 @@ def main() -> int:
            "spearman_A11plus": {k: n(v, 12) for k, v in rho.items()},
            "checks": {k: bool(v) for k, v in checks.items()}, "allPassed": True}
     (_HERE / "site-sum-centring.witness.json").write_text(
-        json.dumps(q0_stamped(res, "proton"), indent=1, ensure_ascii=False) + "\n")
+        json.dumps(_WB.stamp_staleness_metadata(q0_stamped(res, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

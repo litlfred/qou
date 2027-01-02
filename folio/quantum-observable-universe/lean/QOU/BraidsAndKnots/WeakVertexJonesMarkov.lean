@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import QOU.BraidsAndKnots.WeakVertexCouplingNormalisation
 import Mathlib.Algebra.Ring.GeomSum
 
@@ -53,7 +54,7 @@ a generic commutative ring, with no square root and no ordering.
 ## The ratio, exactly — no limit and no derivative
 
 Clearing the framing makes the deviation polynomial, and the cofactors are
-cyclotomic (`geomCofactor`):
+cyclotomic (`qIntPoly`):
 
 * `jonesT35_sub_one_mul_pow`: `q²⁰(J − 1) = −(q⁸ − 1)(q¹² − 1)`
 * `jones_dev_eq_sSq_mul_geom`: `q²⁰(J − 1) = −(q · s²) · G₈(q) · G₁₂(q)`
@@ -92,6 +93,8 @@ Bean: `qou-q2l7`.
 -/
 
 namespace QOU.Braiding.WeakVertexT35
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_at_one qIntPoly_mul_sub_one)
 
 variable {K : Type*} [CommRing K]
 
@@ -176,30 +179,21 @@ theorem sSq_of_sq (u : K) (hu : IsUnit u) : sSqR (u ^ 2) = (u - Ring.inverse u) 
 
 /-! ## §4  The ratio in closed form -/
 
-/-- The cyclotomic cofactor `G_n(q) = 1 + q + ⋯ + q^{n-1}`, so that `G_n(q)(q − 1) = qⁿ − 1`. -/
-def geomCofactor (n : ℕ) (q : K) : K := ∑ i ∈ Finset.range n, q ^ i
-
-@[simp] theorem geomCofactor_one (n : ℕ) : geomCofactor n (1 : K) = (n : K) := by
-  simp [geomCofactor]
-
-theorem geomCofactor_mul (n : ℕ) (q : K) : geomCofactor n q * (q - 1) = q ^ n - 1 :=
-  geom_sum_mul q n
-
 /-- **The exact relation between the two couplings.** `q²⁰(J − 1) = −(q·s²)·G₈·G₁₂`: the
 `(q − 1)²` that makes `J − 1` second order is exactly the one in `s²`, and what is left
 over is the cyclotomic pair. -/
 theorem jones_dev_eq_sSq_mul_geom (q : K) (hq0 : IsUnit q) :
     q ^ 20 * (jonesT35 (Ring.inverse (q ^ 2)) - 1)
-      = -(q * sSqR q * (geomCofactor 8 q * geomCofactor 12 q)) := by
+      = -(q * sSqR q * (qIntPoly q 8 * qIntPoly q 12)) := by
   have e := Ring.mul_inverse_cancel q hq0
   have hs : q * sSqR q = (q - 1) ^ 2 := by
     simp only [sSqR]; linear_combination (q - 1) ^ 2 * e
-  rw [jonesT35_sub_one_mul_pow q hq0, hs, ← geomCofactor_mul 8 q, ← geomCofactor_mul 12 q]
+  rw [jonesT35_sub_one_mul_pow q hq0, hs, ← qIntPoly_mul_sub_one q 8, ← qIntPoly_mul_sub_one q 12]
   ring
 
 /-- The ratio of the two couplings, `−G₈(q)·G₁₂(q)/q¹⁹`. -/
 noncomputable def couplingRatio (q : K) : K :=
-  -(geomCofactor 8 q * geomCofactor 12 q) * Ring.inverse (q ^ 19)
+  -(qIntPoly q 8 * qIntPoly q 12) * Ring.inverse (q ^ 19)
 
 /-- **`(J − 1)/s² = couplingRatio q`.** No limit and no derivative: the whole comparison
 of the two couplings is one rational function. -/
@@ -217,11 +211,11 @@ theorem jones_dev_div_sSq (q : K) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
     linear_combination (-Ring.inverse (sSqR q)) * h1 + (q * Ring.inverse (q - 1) ^ 2) * et
   have key := jones_dev_eq_sSq_mul_geom q hq0
   have hJ := jonesT35_sub_one_mul_pow q hq0
-  rw [hinv, couplingRatio, ← geomCofactor_mul 8 q, ← geomCofactor_mul 12 q] at *
+  rw [hinv, couplingRatio, ← qIntPoly_mul_sub_one q 8, ← qIntPoly_mul_sub_one q 12] at *
   simp only [← Ring.inverse_pow] at *
   generalize jonesT35 (Ring.inverse q ^ 2) - 1 = J at *
-  generalize geomCofactor 8 q = G8 at *
-  generalize geomCofactor 12 q = G12 at *
+  generalize qIntPoly q 8 = G8 at *
+  generalize qIntPoly q 12 = G12 at *
   · linear_combination ((q^2*G8*G12*Ring.inverse q^19*Ring.inverse (q - 1)^2
       - q*J*Ring.inverse (q - 1)^2 - 2*q*G8*G12*Ring.inverse q^19*Ring.inverse (q - 1)^2
       + G8*G12*Ring.inverse q^19*Ring.inverse (q - 1)^2
@@ -238,7 +232,7 @@ theorem jones_dev_div_sSq (q : K) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
 `G₁₂(1) = 12`, so the classical limit of the ratio is `−8·12`. That derives the
 second-order leading coefficient of `J − 1` without differentiating anything. -/
 theorem couplingRatio_one : couplingRatio (1 : K) = -96 := by
-  simp only [couplingRatio, geomCofactor_one, one_pow, Ring.inverse_one]
+  simp only [couplingRatio, qIntPoly_at_one, one_pow, Ring.inverse_one]
   norm_num
 
 /-- The ratio is **not constant**, so no normalisation constant relates the two couplings —
@@ -247,7 +241,7 @@ rational points: `couplingRatio 1 = −96 ≠ couplingRatio 2`. -/
 theorem couplingRatio_not_constant :
     couplingRatio (1 : ℚ) ≠ couplingRatio (2 : ℚ) := by
   rw [couplingRatio_one]
-  simp only [couplingRatio, geomCofactor, Finset.sum_range_succ, Ring.inverse_eq_inv']
+  simp only [couplingRatio, qIntPoly, Finset.sum_range_succ, Ring.inverse_eq_inv']
   norm_num
 
 end QOU.Braiding.WeakVertexT35

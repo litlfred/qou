@@ -55,7 +55,7 @@ theorem transSq_mul_eq_zero {h : MvPolynomial (Fin 4) S} (hh : h * transSq = 0) 
       ⟨0, fun j hj => absurd hj (Fin.not_lt_zero j), by simp [ofLex_toLex]⟩
   have hlc : m.leadingCoeff (transSq : MvPolynomial (Fin 4) S) = 1 := by
     rw [transSq, m.leadingCoeff_sub_of_lt hlt, e03, m.leadingCoeff_monomial]
-  have := m.leadingCoeff_mul_of_isRegular_right hne (hlc ▸ isRegular_one)
+  have := m.leadingCoeff_mul_of_isRegular_right (f := h) (hlc ▸ isRegular_one)
   rw [hh, hlc, mul_one, m.leadingCoeff_zero] at this
   exact (m.leadingCoeff_ne_zero_iff.2 hne) this.symm
 

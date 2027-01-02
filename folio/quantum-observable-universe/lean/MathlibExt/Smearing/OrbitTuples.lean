@@ -98,7 +98,7 @@ theorem mapDomain_face {n : ℕ} (i : Fin (n + 2)) (c : Orb Γ (n + 1) →₀ k)
     mapDomain (face i) c (orb η) = ∑ᶠ h : Γ, c (orb (i.insertNth (α := fun _ => Γ) h η)) := by
   have hfin : ∀ c : Orb Γ (n + 1) →₀ k, (Function.support fun h : Γ =>
       c (orb (i.insertNth (α := fun _ => Γ) h η))).Finite := fun c =>
-    c.finite_support.preimage (orb_insertNth_injective i η).injOn
+    c.hasFiniteSupport.preimage (orb_insertNth_injective i η).injOn
   induction c using Finsupp.induction_linear with
   | zero => simp
   | add c d hc hd =>

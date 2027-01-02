@@ -145,7 +145,7 @@ theorem tau_jw_root {n : ℕ} (hn : n ≤ k) :
 theorem isUnit_tau_jw {n : ℕ} (hn : n + 1 ≤ k) : IsUnit (T.τ n (jw _ n)) := by
   rw [tau_jw_root k hζ T hε (by omega)]
   exact (hζ.isUnit_qint (by omega) (by omega)).mul
-    ((isUnit_of_mul_eq_one ε _ (by rw [mul_comm, hε])).pow _)
+    ((IsUnit.of_mul_eq_one (a := ε) _ (by rw [mul_comm, hε])).pow _)
 
 /-- **`p_n` survives semisimplification for `n + 1 ≤ k`.** -/
 theorem jw_not_negligible [Nontrivial K] {n : ℕ} (hn : n + 1 ≤ k) :

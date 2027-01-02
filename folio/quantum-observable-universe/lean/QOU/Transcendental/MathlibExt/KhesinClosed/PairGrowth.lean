@@ -65,7 +65,7 @@ theorem pair_growth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {J : 
   have := (convex_uIcc 0 r).norm_image_sub_le_of_norm_hasDerivWithin_le
     (f := fun s => y s - s • y' 0) (f' := fun s => y' s - y' 0)
     (C := 2 * K * |r| * (‖y 0‖ + ‖y' 0‖)) (fun x hx => by
-      simpa using ((h1 x (hs hx)).mono hs).sub ((hasDerivWithinAt_id x _).smul_const (y' 0)))
+      simpa using ((h1 x (hs hx)).mono hs).fun_sub ((hasDerivWithinAt_id x _).smul_const (y' 0)))
     a4 left_mem_uIcc right_mem_uIcc
   beta_reduce at this
   rw [zero_smul, sub_zero, sub_zero, Real.norm_eq_abs] at this

@@ -94,8 +94,8 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     intro w hw
     refine no_three hW0 hdW hhW w fun p hp l => ?_
     have := (Fintype.linearIndependent_iff.1 hw) (fun l => algebraMap k[X] (RatFunc k) (p l))
-      (by simpa only [Algebra.smul_def, Rebase.algebraMap_ratFunc, Rebase.lift_algebraMap]
-        using hp) l
+      (by simp only [Algebra.smul_def, Rebase.algebraMap_ratFunc, Rebase.lift_algebraMap] at hp ⊢
+          exact hp) l
     exact (map_eq_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))).1 this
   have hrank : Module.rank (RatFunc k) (Rebase k F h) ≤ 2 := by
     refine rank_le fun s hs => ?_
@@ -106,7 +106,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     obtain ⟨e⟩ : Nonempty (Fin 3 ↪ s) := Function.Embedding.nonempty_of_card_le hc'
     exact hnot3 (fun i => (e i : Rebase k F h)) (hs.comp e e.injective)
   haveI : FiniteDimensional (RatFunc k) (Rebase k F h) :=
-    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.nat_lt_aleph0 2))
+    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0))
   have hle : Module.finrank (RatFunc k) (Rebase k F h) ≤ 2 := by
     have := Module.finrank_eq_rank (R := RatFunc k) (M := Rebase k F h)
     exact_mod_cast this ▸ hrank
@@ -123,7 +123,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       obtain ⟨u, hu⟩ := Algebra.mem_bot.1 hz
       rw [Rebase.algebraMap_ratFunc] at hu
       have hzu : z = Rebase.lift h u := hu.symm
-      rw [hzu, Rebase.lift, RatFunc.liftAlgHom_apply]
+      rw [hzu, Rebase.lift]; erw [RatFunc.liftAlgHom_apply]
       have hm : ∀ p : k[X], aeval h p ∈ IntermediateField.adjoin k {h} := fun p =>
         IntermediateField.algebra_adjoin_le_adjoin k _ (Polynomial.aeval_mem_adjoin_singleton k _)
       exact div_mem (hm _) (hm _)
@@ -145,7 +145,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       algebraMap k[X] (RatFunc k) (C a + C b * X), ?_⟩
     rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap]
     simp only [map_add, map_mul, aeval_C, aeval_X]
-    rw [eq_div_iff hne, mul_comm]; exact he
+    erw [eq_div_iff hne]; rw [mul_comm]; exact he
   -- the restriction of an automorphism to `k(h)`
   have hρ : ∀ σ' : F ≃ₐ[k] F, ∃ ρ : RatFunc k →ₐ[k] RatFunc k,
       ∀ u, σ' (Rebase.lift h u) = Rebase.lift h (ρ u) := by
@@ -160,7 +160,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       rw [show (aeval r : k[X] →ₐ[k] RatFunc k) p = aeval r p from rfl] at h0
       rw [h0, map_zero] at h1
       exact Rebase.aeval_ne_zero h (nonZeroDivisors.ne_zero hp)
-        (σ'.injective (by rw [← h1, map_zero]))
+        (σ'.injective (by rw [← h1, map_zero]; (try rfl)))
     refine ⟨RatFunc.liftAlgHom (aeval r) hne, fun u => ?_⟩
     let σR' : Rebase k F h ≃ₐ[k] Rebase k F h :=
       (Rebase.equiv h).symm.trans (σ'.trans (Rebase.equiv h))
@@ -177,20 +177,20 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     (algebraMap (RatFunc k) (Rebase k F h)).injective
   let τ : RatFunc k ≃ₐ[k] RatFunc k := AlgEquiv.ofAlgHom ρ ρ'
     (AlgHom.ext fun u => hinjL (by
-      rw [AlgHom.comp_apply, ← hρσ, ← hρσ', AlgEquiv.apply_symm_apply, AlgHom.id_apply]))
+      rw [AlgHom.comp_apply, ← hρσ, ← hρσ']; erw [AlgEquiv.apply_symm_apply]; rw [AlgHom.id_apply]))
     (AlgHom.ext fun u => hinjL (by
-      rw [AlgHom.comp_apply, ← hρσ', ← hρσ, AlgEquiv.symm_apply_apply, AlgHom.id_apply]))
+      rw [AlgHom.comp_apply, ← hρσ', ← hρσ]; erw [AlgEquiv.symm_apply_apply]; rw [AlgHom.id_apply]))
   let σR : Rebase k F h ≃ₐ[k] Rebase k F h :=
     (Rebase.equiv h).symm.trans (σ.trans (Rebase.equiv h))
   have hpow : ∀ (n : ℕ) (z : F), (σR ^ n) z = (σ ^ n) z := by
     intro n
     induction n with
     | zero => intro z; rfl
-    | succ n ih => intro z; rw [pow_succ, pow_succ, AlgEquiv.mul_apply, AlgEquiv.mul_apply, ih]; rfl
+    | succ n ih => intro z; rw [pow_succ, pow_succ]; erw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ih]; (try rfl)
   have hτ : ∀ u, σR (algebraMap (RatFunc k) (Rebase k F h) u) =
       algebraMap (RatFunc k) (Rebase k F h) (τ u) := fun u => hρσ u
   have hσ5 : σR ^ 5 = 1 := by
-    ext z; rw [hpow, h5]; rfl
+    ext z; erw [hpow, h5]; rfl
   have hσ1 : σR ≠ 1 := by
     intro he
     apply h1

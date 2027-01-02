@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round 2 (PREREGISTRATION.md Addendum B, committed first): pn vs like alignment weights; q-6j cell weights.
 Exact in Q(q)/sympy; numerals at proton pin q0 = 1.1099785827513808; 0 fitted parameters."""
-from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import _mpf_strict_json_default, WitnessBuilder as _WB
 from qou_substrate.witness import q0_stamped
 import itertools, json, random
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -51,13 +51,16 @@ def sixj(j1, j2, j3, j4, j5, j6):
     s = sum((-1) ** z * qf(z + 1) / (sp.prod([qf(z - x) for x in a]) * sp.prod([qf(y - z) for y in b])) for z in range(z0, z1 + 1))
     d = sp.prod([Delta(*t) for t in tri])
     return d * s
+from decimal import Decimal as _Dec
+def _df(x):
+    return _Dec(mm.nstr(mm.mpf(x), 18))
 half = sp.Rational(1, 2)
 seen, t2 = {}, []
 for js in itertools.product((half, 1), repeat=6):
     v = sixj(*js)
     if v is None: continue
     tet = v * sp.sqrt(sp.prod([qi(2 * j + 1) for j in js]))
-    key = (round(float(ev(v)), 9), round(float(ev(tet)), 9))
+    key = (round(_df(ev(v)), 9), round(_df(ev(tet)), 9))
     if key in seen: continue
     seen[key] = 1
     t2.append({"spins": [str(j) for j in js], "sixj": str(mm.nstr(ev(v), 10)), "tet": str(mm.nstr(ev(tet), 10))})
@@ -80,9 +83,9 @@ for _ in range(20000):
 out = {"test1": t1, "test2": t2, "hits1": hits1, "hits2": hits2,
        "null_prob_any_pool1_hit": mm.nstr(mm.mpf(sum(nulls)) / len(nulls), 30), "n_pool1": len(pool1), "n_tetra_distinct": len(t2),
        "targets2": {k: str(mm.nstr(v, 10)) for k, v in tg2.items()}}
-Path(__file__).with_name("input-alignment-round2.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
+Path(__file__).with_name("input-alignment-round2.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, default=_mpf_strict_json_default))
 for r in t1: print(r["key"], r["exact"][:40], r["value"])
-print("hits1", json.dumps(hits1, default=_mpf_strict_json_default)); print("null_any", float(out["null_prob_any_pool1_hit"]))
+print("hits1", json.dumps(hits1, default=_mpf_strict_json_default)); print("null_any", _df(out["null_prob_any_pool1_hit"]))
 print("targets2", out["targets2"])
 for r in t2: print(r)
 print("hits2", json.dumps(hits2, default=_mpf_strict_json_default))

@@ -16,7 +16,7 @@ the Hecke parameter `h = q − q⁻¹`.  Then for every `a ≥ 1`,*
 ```
 
 Together with the forward law `a ∣ n → b_a ∣ b_n`
-(`morganVoyceB_dvd_of_dvd`, re-proved locally here), this establishes
+(`morganVoyceB_dvd_of_dvd`), this establishes
 the **strong-divisibility equivalence** `b_a ∣ b_n ⟺ a ∣ n`
 (`morganVoyceB_dvd_iff`) — the polynomial Fibonacci divisibility law,
 closing the mathematical half of the three-generation continuant
@@ -29,8 +29,7 @@ The `Polynomial ℤ` gcd-monoid infrastructure is thin, so we avoid the
 mod-reduction + degree bound:
 
 1. **Addition law** `b_{m+n+1} = b_{m+1} b_{n+1} + b_m b_n`
-   (`morganVoyceB_add`, re-proved locally: the sibling forward-law
-   branch is not on `main`).
+   (`morganVoyceB_add`).
 2. **Consecutive coprimality** `IsCoprime b_n b_{n+1}`
    (`morganVoyceB_coprime_succ`), from which
    `IsCoprime b_a b_{a·q+1}` (since `b_a ∣ b_{a·q}`).
@@ -53,13 +52,7 @@ namespace QOU.Archimedean
 
 open Polynomial
 
-/-! ### Addition law and forward strong divisibility (local re-proofs)
-
-These two results also live on the sibling branch
-`claude/electroweak-even-tower-2026-08-02` (file
-`QOU/ParticleInteractions/even_tower_continuant_harmonics.lean`).
-They are re-proved here so this file is self-contained when branched
-off `main`, where that sibling is not yet merged. -/
+/-! ### Addition law and forward strong divisibility -/
 
 /-- **Addition law** for the Morgan–Voyce continuant:
     `b_{m+n+1} = b_{m+1} b_{n+1} + b_m b_n`.

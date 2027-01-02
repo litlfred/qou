@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meyerhoff1986",
+  "type": "chapter",
+  "title": "Density of the Chern-Simons invariant for hyperbolic 3-manifolds",
+  "author": [
+    {
+      "family": "Meyerhoff",
+      "given": "Robert"
+    }
+  ],
+  "container-title": "Low-dimensional Topology and Kleinian Groups (Coventry/Durham, 1984)",
+  "collection-title": "London Mathematical Society Lecture Note Series",
+  "volume": "112",
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "page": "217-239"
+}

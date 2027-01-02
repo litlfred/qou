@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route74_snappy_gluing_symbolic_probe.py",
   "probe": "qbeta_5two_route74_snappy_gluing_symbolic",
   "beans": [
     "qou-m015",

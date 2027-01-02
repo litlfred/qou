@@ -61,7 +61,7 @@ variable {k : Type u} [CommRing k]
 
 /-- The map to the point. -/
 def toPt (K : SSet.{u}) : K ⟶ Δ[0] where
-  app n _ := stdSimplex.const 0 0 n
+  app n := TypeCat.ofHom fun _ => stdSimplex.const 0 0 n
   naturality _ _ _ := rfl
 
 variable {L : SSet.{u}} (c : Cone L)
@@ -94,8 +94,11 @@ noncomputable def aMap : chains k ⟶ TL k L where
     change (chains k).map f ≫ ChainTensor.inl _ _ (single c.pt) ≫ (aw k).app (K', L) =
       (ChainTensor.inl _ _ (single c.pt) ≫ (aw k).app (K, L)) ≫
         (prodChains k).map ((f, 𝟙 L) : (K, L) ⟶ (K', L))
-    rw [Category.assoc, ← (aw k).naturality, ← Category.assoc, ← Category.assoc]
-    congr 1
+    refine Eq.trans ?_ (Category.assoc _ _ _).symm
+    refine Eq.trans ?_ (congrArg (ChainTensor.inl _ _ (single c.pt) ≫ ·)
+      ((aw k).naturality ((f, 𝟙 L) : (K, L) ⟶ (K', L))))
+    refine Eq.trans ?_ (Category.assoc _ _ _)
+    refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (aw k).app (K', L)) ?_)
     change _ = ChainTensor.inl _ _ (single c.pt) ≫ ChainTensor.map ((chains k).map f)
       ((chains k).map (𝟙 L))
     rw [ChainTensor.inl_naturality, CategoryTheory.Functor.map_id]
@@ -127,8 +130,7 @@ namespace groupHomology
 variable {k : Type u} [CommRing k] {G H : Type u} [Group G] [Group H]
 
 theorem trivialMap_comp {K : Type u} [Group K] (f : G →* H) (g : H →* K) :
-    trivialMap k f ≫ (Action.res _ f).map (trivialMap k g) = trivialMap k (g.comp f) := by
-  simp only [trivialMap, CategoryTheory.Functor.map_id, Category.id_comp]
+    trivialMap k f ≫ (Rep.resFunctor f).map (trivialMap k g) = trivialMap k (g.comp f) := by
   rfl
 
 theorem map_trivial_comp {K : Type u} [Group K] (f : G →* H) (g : H →* K) (n : ℕ)
@@ -152,7 +154,7 @@ noncomputable def punitCone : SSet.Cone (N PUnit.{u + 1}) where
 theorem withPt_inv : SSet.EZ.withPt punitCone (N G) ≫ inv (prodNerve G PUnit.{u + 1}) =
     nmap (MonoidHom.inl G PUnit.{u + 1}) := by
   rw [IsIso.comp_inv_eq]
-  refine NatTrans.ext (funext fun n => funext fun x => ?_)
+  refine NatTrans.ext (funext fun n => ConcreteCategory.hom_ext _ _ fun x => ?_)
   obtain ⟨m⟩ := n
   induction m using SimplexCategory.rec with
   | _ m =>
@@ -186,10 +188,19 @@ theorem cross_onePU {p : ℕ} (x : groupHomology (Rep.trivial k G k) p) :
       HomologicalComplex.homologyMap (ChainTensor.inl _ _ (SSet.single punitCone.pt)) p ≫
         HomologicalComplex.homologyMap (Φ k G PUnit.{u + 1}) p =
       map (MonoidHom.inl G PUnit.{u + 1}) (trivialMap k _) p := by
-    rw [← HomologicalComplex.homologyMap_comp, Φ, ← Category.assoc (ChainTensor.inl _ _ _),
-      HomologicalComplex.homologyMap_comp (ChainTensor.inl _ _ _ ≫ _),
-      SSet.EZ.homologyMap_inl_aw (K := N G) punitCone, ← HomologicalComplex.homologyMap_comp,
-      ← HomologicalComplex.homologyMap_comp, ← Category.assoc ((SSet.chains k).map _),
+    have h₀ : HomologicalComplex.homologyMap (ChainTensor.inl _ _ (SSet.single punitCone.pt)) p ≫
+        HomologicalComplex.homologyMap (Φ k G PUnit.{u + 1}) p =
+        HomologicalComplex.homologyMap ((SSet.chains k).map (SSet.EZ.withPt punitCone (N G))) p ≫
+          HomologicalComplex.homologyMap ((SSet.chains k).map (inv (prodNerve G PUnit.{u + 1})) ≫
+            (nerveIso k (G × PUnit.{u + 1})).hom) p := by
+      refine (HomologicalComplex.homologyMap_comp _ _ p).symm.trans ?_
+      refine (congrArg (HomologicalComplex.homologyMap · p) (Category.assoc
+        (ChainTensor.inl _ _ (SSet.single punitCone.pt)) _ _).symm).trans ?_
+      refine (HomologicalComplex.homologyMap_comp _ _ p).trans ?_
+      exact congrArg (· ≫ HomologicalComplex.homologyMap _ p)
+        (SSet.EZ.homologyMap_inl_aw (k := k) (K := N G) punitCone p)
+    refine (congrArg (HomologicalComplex.homologyMap (nerveIso k G).inv p ≫ ·) h₀).trans ?_
+    rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp, ← Category.assoc ((SSet.chains k).map _),
       ← CategoryTheory.Functor.map_comp, withPt_inv, nerveIso_naturality, Iso.inv_hom_id_assoc]
   change (HomologicalComplex.homologyMap (Φ k G PUnit.{u + 1}) p).hom (ChainTensor.cross _
     ((HomologicalComplex.homologyMap (nerveIso k G).inv p).hom x ⊗ₜ

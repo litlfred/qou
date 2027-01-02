@@ -262,7 +262,7 @@ def main() -> int:
         .add_assertion(
             name="chi_33_h6_decoupling_matches_lr_branching",
             computed=chi_33_h6_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "|tr_H6 ρ_(3,3)(β_Bor_2) − Σ_(μ,ν) c^(3,3)_{μν} "
                 "χ_μ(β_{4_1}) χ_ν(β_{4_1})|"
@@ -280,7 +280,7 @@ def main() -> int:
         .add_assertion(
             name="chi_42_h6_decoupling_matches_lr_branching",
             computed=chi_42_h6_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "|tr_H6 ρ_(4,2)(β_Bor_2) − (1 + χ_(2,1))²|"
             ),

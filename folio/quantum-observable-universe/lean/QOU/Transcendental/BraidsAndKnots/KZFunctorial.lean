@@ -27,6 +27,14 @@ open Set QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic QOU.KZ.AssociatorKZ QOU.K
 variable {R S : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
   [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S]
 
+/-- `NormedSpace.exp` lemmas need a `ℚ`-algebra structure; restrict scalars from `ℂ`
+(Lean v4.35 port: Mathlib now states them over `ℚ`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfCR : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
+noncomputable local instance (priority := 10) normedAlgebraRatOfCS : NormedAlgebra ℚ S :=
+  NormedAlgebra.restrictScalars ℚ ℂ S
+
 omit [NormedAlgebra ℂ R] [CompleteSpace R] [NormedAlgebra ℂ S] [CompleteSpace S] in
 theorem map_isFormalGauge {F : Type*} [FunLike F R S] [RingHomClass F R S] (f : F)
     {M H : ℕ → R} (h : IsFormalGauge M H) : IsFormalGauge (fun k => f (M k)) (fun k => f (H k)) := by

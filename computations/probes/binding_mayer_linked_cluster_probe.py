@@ -34,7 +34,6 @@ target), not to reject the interface factors.
 """
 import json
 import sys
-from math import comb
 from pathlib import Path
 
 import mpmath as mp
@@ -72,7 +71,7 @@ def main():
     perbond = {}
     for k in ["D", "T", "3He", "4He"]:
         a = A[k]
-        npair = comb(a, 2)
+        npair = a * (a - 1) // 2
         perbond[k] = AME[k] / npair
         print(f"  {k:4s} A={a} pairs={npair}: B/pair = {mp.nstr(perbond[k], 6)} MeV"
               f"   B/A = {mp.nstr(AME[k]/a, 6)}")
@@ -94,7 +93,7 @@ def main():
     print("\npure-pairwise prediction (b3=b4=0, b2 from deuteron) vs AME:")
     pairwise = {}
     for k in ["T", "3He", "4He"]:
-        pred = comb(A[k], 2) * b2
+        pred = (A[k] * (A[k] - 1) // 2) * b2
         pairwise[k] = pred
         print(f"  {k:4s}: C({A[k]},2) b2 = {mp.nstr(pred, 6)}  vs AME {mp.nstr(AME[k], 6)}"
               f"   err = {mp.nstr((pred - AME[k]) / AME[k] * 100, 4)}%")

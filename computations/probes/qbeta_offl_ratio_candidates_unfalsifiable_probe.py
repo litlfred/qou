@@ -248,7 +248,13 @@ def main() -> int:
                      computed=mp.nstr(rt, 20), expected="0", tolerance="1e-20",
                      source="A_forced_by_ratio inverts theta_pair on the U1 "
                             "sample at full precision (relative error)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates L = log(Q_MP)^2 and A_crit at canonical proton pin "
+            "qou_substrate.constants.Q_MP"
+        ),
+    })
     print("  witness -> computations/probes/"
           "qbeta-offl-ratio-candidates-unfalsifiable.witness.json")
     return 0 if exhaustive else 1

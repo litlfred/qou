@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brambilla2005",
+  "type": "article-journal",
+  "title": "Effective-field theories for heavy quarkonium",
+  "author": [
+    {
+      "family": "Brambilla",
+      "given": "Nora"
+    },
+    {
+      "family": "Pineda",
+      "given": "Antonio"
+    },
+    {
+      "family": "Soto",
+      "given": "Joan"
+    },
+    {
+      "family": "Vairo",
+      "given": "Antonio"
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "77",
+  "issue": "4",
+  "page": "1423-1496",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1103/revmodphys.77.1423",
+  "note": "Checked against Crossref (doi:10.1103/revmodphys.77.1423) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

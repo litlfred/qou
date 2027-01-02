@@ -440,27 +440,14 @@ def two_term_nucleon_baseline_mev(dps: int = WORK_DPS) -> dict[str, Any]:
         return info
 
 
-def solve_alpha_form_b(q: mp.mpf, dps: int = WORK_DPS) -> mp.mpf:
-    """4-topology Form-B Bring-Schwinger cubic solver for alpha_EM(q_0) at >= 95 dps."""
+def solve_alpha_form_c(q: mp.mpf, dps: int = WORK_DPS) -> mp.mpf:
+    """Bring-Schwinger alpha_EM(q_0) on the Form C cubic at >= 95 dps. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the 4-topology Form B cubic (c_2 = 0) until 2026-12-27."""
+    from alpha_em_form_c import alpha_form_c
+
     with mp.workdps(dps + 10):
-        qq = +mp.mpf(q)
-        one = mp.mpf(1)
-        two = mp.mpf(2)
-        three = mp.mpf(3)
-        eight = mp.mpf(8)
-        h2 = (qq - one / qq) ** 2
-        t_term = qq * q_int(9, qq) * q_int(10, qq) + two / (three * mp.pi)
-        h_term = q_int(2, qq) / (eight * mp.pi)
-        a_val = one / t_term
-        tol = mp.mpf(10) ** (-(dps + 2))
-        for _ in range(60):
-            f_val = -h_term * h2 * (a_val**3) + h_term * (a_val**2) + t_term * a_val - one
-            fp_val = -three * h_term * h2 * (a_val**2) + two * h_term * a_val + t_term
-            step = f_val / fp_val
-            a_val -= step
-            if abs(step) < tol:
-                break
-        return +a_val
+        a_val = alpha_form_c(+mp.mpf(q))
+    return +a_val
 
 
 def eval_su4_h12_alpha_quartet(q: mp.mpf, dps: int = WORK_DPS) -> tuple[mp.mpf, mp.mpf, int]:
@@ -548,7 +535,7 @@ def get_tetrahedral_simplex_scales(dps: int = WORK_DPS) -> dict[str, Any]:
         mu4_gpmt = (-three * d_mod_211 + d_mod_1111) - four * mu3_gpmt
 
         # SU(4) 4-row H_12(q_0) tetrahedral alpha-quartet ground-state energy + FCC Coulomb.
-        alpha_em = solve_alpha_form_b(q0, work_dps)
+        alpha_em = solve_alpha_form_c(q0, work_dps)
         p4_alpha, z4_12, n_part_12 = eval_su4_h12_alpha_quartet(q0, work_dps)
         b4_hankel_net = -e0_twr * mp.log(p4_alpha)
 
@@ -580,7 +567,7 @@ def get_tetrahedral_simplex_scales(dps: int = WORK_DPS) -> dict[str, Any]:
             "m_e_MeV": me_mev,
             "m_pi_MeV": m_pi_mev,
             "m_p_pred_MeV": m_p_pred,
-            "alpha_em_form_b": alpha_em,
+            "alpha_em_form_c": alpha_em,
             "e0_tower_MeV": e0_twr,
             "phi1_wenzl_MeV": phi1_wenzl,
             "phi2_wenzl_MeV": phi2_wenzl,

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:36:19.527917+00:00",
-  "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T01:05:10.513445+00:00",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "durationMs": 0,
   "computation": "bw-chirality-isotopes",
   "scriptFile": "bw_chirality_isotopes.py",
-  "scriptHash": "67d9694b6a92",
-  "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
+  "scriptHash": "05be36b857d6",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -29,7 +32,7 @@
     "reproduce": "python3 -u computations/bw_chirality_isotopes.py"
   },
   "description": "Paper's full BW formula with chirality factors (derived in six-term-mass-formula-complete.md) applied to light isotopes. Coefficients from q-integer-mass-formula.md.  Verifies quoted errors for T (~0.5%), ³He (~0.9%), and extends to A≥5 where chirality limit → 1.",
-  "timestamp": "2026-12-23T02:36:19.494895+00:00",
+  "timestamp": "2027-01-02T01:05:10.482620+00:00",
   "q_0": "1.1099785827513808076",
   "coefficients_MeV": {
     "lambda_V": 15.67108731129087,

@@ -1,0 +1,1 @@
+For any $q \in \mathbb{C}^\times$, $q^{-1} = \bar q / |q|^2$, so $|q|^2 = 1$ immediately yields $\bar q = q^{-1}$ (item 1). For $q \in \mathbb{R}$ with $q > 1$, $\bar q = q$; if $q = q^{-1}$ held, multiplying by $q \neq 0$ would give $q^2 = 1$, contradicting $q > 1$ since $(q - 1)(q + 1) = q^2 - 1 > 0$ (item 2). $\square$

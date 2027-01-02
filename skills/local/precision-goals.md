@@ -1021,9 +1021,9 @@ Do not regress either.
 
 The substrate modulus q₀ has **one** value but **two** documented pins
 (authoritative corpus:
-[`knots-particles-confinement/three-calibration-discipline.md` §3](../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md),
-[`observations/epistemic-status-of-calibrations.md`](../../folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md),
-[`mass-theory/rem-qstar-decay-sector-q0.md`](../../folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md) — the decay-sector point `q*`, which is **conditional on (H1)** and is **NOT** an independent third determination; see registry §9f):
+[`knots-particles-confinement/three-calibration-discipline.md` §3](../../folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.md),
+[`observations/epistemic-status-of-calibrations.md`](../../folio/meqou-empirics/observations/epistemic-status-of-calibrations.md),
+[`mass-theory/rem-qstar-decay-sector-q0.md`](../../folio/meqou-standard-model/mass-theory/rem-qstar-decay-sector-q0.md) — the decay-sector point `q*`, which is **conditional on (H1)** and is **NOT** an independent third determination; see registry §9f):
 
 > **Dead citation corrected 2026-08-11.** This list previously named
 > `observations/substrate-anchor-alternatives.md`, which **does not exist**

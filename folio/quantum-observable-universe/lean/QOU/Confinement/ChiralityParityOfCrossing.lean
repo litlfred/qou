@@ -29,7 +29,9 @@ namespace QOU.QuarkState.ChiralityParity
 
 open QOU.QuarkState.Helicity QOU.QuarkState.WeakVertexMidpoint
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+
+local notation "ri" => Ring.inverse
 
 /-- The chirality swap extended linearly to `span{1, s}`. -/
 noncomputable def iotaSpan (q : K) (s : A) (a b : K) : A := a • swap q s + b • (1 : A)
@@ -38,48 +40,43 @@ noncomputable def iotaSpan (q : K) (s : A) (a b : K) : A := a • swap q s + b �
 def spanElt (s : A) (a b : K) : A := a • s + b • (1 : A)
 
 theorem iotaSpan_add_spanElt (q : K) (s : A) (a b : K) :
-    iotaSpan q s a b + spanElt s a b = (a * (q - q⁻¹) + 2 * b) • (1 : A) := by
+    iotaSpan q s a b + spanElt s a b = (a * (q - ri q) + 2 * b) • (1 : A) := by
   unfold iotaSpan spanElt swap
-  simp only [Ring.inverse_eq_inv']
   rw [smul_sub, smul_smul, add_smul, two_mul, add_smul]
   abel
 
 /-- **Odd line.** `a • s + b • 1` is `ι`-odd iff `a h + 2 b = 0`. -/
-theorem iotaSpan_odd_iff [Nontrivial A] (q : K) (s : A) (a b : K) :
-    iotaSpan q s a b = -spanElt s a b ↔ a * (q - q⁻¹) + 2 * b = 0 := by
-  rw [← add_eq_zero_iff_eq_neg, iotaSpan_add_spanElt, smul_eq_zero]
-  simp
+theorem iotaSpan_odd_iff [Nontrivial A] [NoZeroSMulDivisors K A] (q : K) (s : A) (a b : K) :
+    iotaSpan q s a b = -spanElt s a b ↔ a * (q - ri q) + 2 * b = 0 := by
+  rw [← add_eq_zero_iff_eq_neg, iotaSpan_add_spanElt]
+  exact ⟨fun h => (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_right one_ne_zero,
+    fun h => by rw [h, zero_smul]⟩
 
 /-- The odd line is the averaged crossing: if `a h + 2 b = 0` then
     `a • s + b • 1 = a • symCrossing q s`. -/
-theorem spanElt_eq_symCrossing_of_odd (h2 : (2 : K) ≠ 0) (q : K) (s : A) {a b : K}
-    (hab : a * (q - q⁻¹) + 2 * b = 0) : spanElt s a b = a • symCrossing q s := by
-  have hb : b = -(a * ((q - q⁻¹) / 2)) := by
-    apply mul_left_cancel₀ h2
-    rw [mul_neg, mul_left_comm, mul_div_cancel₀ _ h2]
-    linear_combination hab
+theorem spanElt_eq_symCrossing_of_odd (h2 : IsUnit (2 : K)) (q : K) (s : A) {a b : K}
+    (hab : a * (q - ri q) + 2 * b = 0) : spanElt s a b = a • symCrossing q s := by
+  have hb : b = -(a * ((q - ri q) * ri 2)) := by
+    linear_combination ri 2 * hab - b * Ring.mul_inverse_cancel (2 : K) h2
   rw [symCrossing_eq h2, spanElt, hb, smul_sub, smul_smul, neg_smul]
   abel
 
 /-- **Even line.** If `1` and `s` are linearly independent, `a • s + b • 1` is `ι`-even
     iff `a = 0`. -/
-theorem iotaSpan_even_iff (h2 : (2 : K) ≠ 0) (q : K) (s : A)
+theorem iotaSpan_even_iff (h2 : IsUnit (2 : K)) (q : K) (s : A)
     (hind : ∀ c d : K, c • s + d • (1 : A) = 0 → c = 0 ∧ d = 0) (a b : K) :
     iotaSpan q s a b = spanElt s a b ↔ a = 0 := by
   constructor
   · intro h
-    have key : (-(2 * a)) • s + (a * (q - q⁻¹)) • (1 : A) = 0 := by
+    have key : (-(2 * a)) • s + (a * (q - ri q)) • (1 : A) = 0 := by
       have h' : iotaSpan q s a b - spanElt s a b = 0 := sub_eq_zero.mpr h
       unfold iotaSpan spanElt swap at h'
-      simp only [Ring.inverse_eq_inv'] at h'
       rw [← h']
       rw [neg_smul, smul_sub, smul_smul, mul_smul, two_smul]
       abel
     have := (hind _ _ key).1
     have h2a : 2 * a = 0 := neg_eq_zero.mp this
-    rcases mul_eq_zero.mp h2a with h | h
-    · exact absurd h h2
-    · exact h
+    linear_combination ri 2 * h2a - a * Ring.mul_inverse_cancel (2 : K) h2
   · rintro rfl
     simp [iotaSpan, spanElt]
 

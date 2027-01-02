@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.PathFibration.ExistsPathLift
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # PathFibration: `loopToFibre_bijective`
 
@@ -70,13 +72,13 @@ def loopIncl : loopSpace Y y ⟶ pathSpace Y y :=
   ofHom ⟨fun γ => ⟨γ.toContinuousMap, γ.source⟩, Continuous.subtype_mk continuous_induced_dom _⟩
 
 /-- The base point of the singular simplicial set of the path space. -/
-abbrev pathVertex : (toSSet.obj (pathSpace Y y)) _⦋0⦌ := singVertex (constPath Y y)
+noncomputable abbrev pathVertex : (toSSet.obj (pathSpace Y y)) _⦋0⦌ := singVertex (constPath Y y)
 
 variable (Y y) in
 /-- The singular simplicial set of the loop space, mapped to the fibre of the path fibration. -/
 noncomputable def loopToFibre : toSSet.obj (loopSpace Y y) ⟶
     (fibre (toSSet.map (endpoint Y y)) ((toSSet.map (endpoint Y y)).app _ pathVertex) : SSet.{u}) where
-  app m s := ⟨(toSSet.map (loopIncl Y y)).app m s, ULift.ext _ _ (TopCat.hom_ext
+  app m := ↾fun s => ⟨(toSSet.map (loopIncl Y y)).app m s, ULift.ext (TopCat.hom_ext
     (ContinuousMap.ext fun t => (show Path y y from ConcreteCategory.hom s.down t).target))⟩
   naturality _ _ _ := rfl
 

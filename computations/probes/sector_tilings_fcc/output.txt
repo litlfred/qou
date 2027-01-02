@@ -1,0 +1,66 @@
+q=1 s^2 -0.0 photon letter trace -1.0 group size 12
+exp(i pi/4) s^2 2.0 photon letter trace 1.0 group size 48
+exp(i pi/6) s^2 1.0 photon letter trace -0.0 group size 24
+exp(i pi/10) s^2 0.381966 photon letter trace -0.618034 group size 120
+Phi12 (FCC)
+  photon letter V      trace (0, 0, 0, 0) (0.0000+0.0000i) order 4, up to scalars 2
+  Higgs mechanism V^2  trace (-2, 0, 0, 0) (-2.0000+0.0000i) order 2, up to scalars 1 = -1
+  nucleon V^3          trace (0, 0, 0, 0) (0.0000+0.0000i) order 4, up to scalars 2 = -V
+  electron             trace (0, 0, 0, 0) (0.0000+0.0000i) order 2, up to scalars 2
+  muon s0^4 s1^-1      trace (0, 0, 0, 0) (0.0000+0.0000i) order 2, up to scalars 2
+  tau s0^6 s1^-1       trace (0, 0, 0, 1) (0.0000+1.0000i) order 12, up to scalars 3 = -s1^-1
+  W s0^4               trace (-1, 0, 0, 0) (-1.0000+0.0000i) order 3, up to scalars 3
+  Z s0^6               trace (-2, 0, 0, 0) (-2.0000+0.0000i) order 2, up to scalars 1 = -1
+  Higgs boson s0^8     trace (-1, 0, 0, 0) (-1.0000+0.0000i) order 3, up to scalars 3
+Phi20 (Bring)
+  photon letter V      trace (0, 0, 0, 0, -1, 0, 1, 0) (-0.6180-0.0000i) order 10, up to scalars 5
+  Higgs mechanism V^2  trace (-1, 0, 0, 0, -1, 0, 1, 0) (-1.6180-0.0000i) order 5, up to scalars 5
+  nucleon V^3          trace (1, 0, 0, 0, 1, 0, -1, 0) (1.6180+0.0000i) order 10, up to scalars 5
+  electron             trace (0, 0, 0, 0, 0, 0, 0, 0) (0.0000+0.0000i) order 2, up to scalars 2
+  muon s0^4 s1^-1      trace (0, 0, 0, 0, 0, -1, 0, 0) (-0.0000-1.0000i) order 12, up to scalars 3
+  tau s0^6 s1^-1       trace (0, 0, 0, -1, 0, 1, 0, -1) (-0.0000-0.6180i) order 20, up to scalars 5
+  W s0^4               trace (0, 0, 0, 0, 1, 0, -1, 0) (0.6180+0.0000i) order 5, up to scalars 5
+  Z s0^6               trace (0, 0, 0, 0, -1, 0, 1, 0) (-0.6180-0.0000i) order 10, up to scalars 5
+  Higgs boson s0^8     trace (-1, 0, 0, 0, -1, 0, 1, 0) (-1.6180-0.0000i) order 5, up to scalars 5
+pi/4 h2 -2 angle 120.0 round a point 3.0 cosh side -0.33333333 -0.33333333
+pi/6 h2 -1 angle 90.0 round a point 4.0 cosh side 6.123234e-17 0.0
+pi/10 h2 -0.381966 angle 72.0 round a point 5.0 cosh side 0.4472136 0.4472136
+1 h2 0 angle 60.0 round a point 6.0 cosh side 1.0 1.0
+{3,7} h2 0.24698 angle 51.428571 round a point 7.0 cosh side 1.6559706 1.6559706
+{3,8} h2 0.414214 angle 45.0 round a point 8.0 cosh side 2.4142136 2.4142136
+{3,10} h2 0.618034 angle 36.0 round a point 10.0 cosh side 4.236068 4.236068
+gold theta 0, ideal
+non-discrete below h2 = 0.126640116127244
+FCC contacts 12 with an opposite 12 closed walks 2..8 [12, 48, 540, 4320, 42240, 403200, 4038300]
+HCP contacts 12 with an opposite 6 closed walks 2..8 [12, 48, 540, 4320, 42240, 403200, 4038300]
+Hurwitz units 24 traces Counter({'1': 8, '-1': 8, '0': 6, '2': 1, '-2': 1})
+units perp to 1+i 12 inner products from one [('-1', 1), ('-1/2', 4), ('0', 2), ('1', 1), ('1/2', 4)]
+each shell point touches {4} others; antipodal True
+min det (A3 with roots norm2 has 4): 4
+square plane inside: [(Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1))]
+hexagonal plane: x,y,y-x in shell True
+icosians 120 closed True
+traces a+b*phi Counter({('0', '0'): 30, ('1', '0'): 20, ('-1', '0'): 20, ('1', '-1'): 12, ('0', '1'): 12, ('0', '-1'): 12, ('-1', '1'): 12, ('-2', '0'): 1, ('2', '0'): 1})
+left cosets of the 24 Hurwitz units 5
+permutations of cosets by left mult 60 all even True
+nearest neighbours of 1 12 colours Counter({2: 3, 1: 3, 3: 3, 0: 3}) colour of 1 4
+swap 0<-> 0 240 closed under product False
+swap 0<-> 1 240 closed under product True
+swap 0<-> 2 240 closed under product True
+traces [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
+pair values for one u against all w of trace 1: Counter({0: 32, 1: 12, -1: 12})
+12096 = 12096  divisible by 5: False
+nT=2 nO=1 mode=0 nodes=234903 labelled solutions=3456
+  0T4O 3T2O 3T2O 3T2O 3T2O cusps 2 : 3456
+ex 0T4O 3T2O 3T2O 3T2O 3T2O cusps 2: 0-8:0 1-2:0 3-15:1 4-11:0 5-12:2 6-7:0 9-14:1 10-13:2
+x0
+nT=3 nO=1 mode=1 nodes=21802765 labelled solutions=0
+x0
+V with its axis: 4.0597664256 [m203(0,0)(0,0), 6^2_2(0,0)(0,0), L6a2(0,0)(0,0), otet04_00001(0,0)(0,0)]
+four regular ideal tetrahedra: 4.0597664256
+2 filled axis 1.0149416064  V^n over n 1.01494160641
+3 filled axis 2.4425749178  V^n over n 2.44257491781
+4 filled axis 3.08772655229  V^n over n 3.0877265523
+5 filled axis 3.41714189660  V^n over n 3.4171418966
+6 filled axis 3.60526644653  V^n over n 3.605266447
+7 filled axis 3.72205735818  V^n over n 3.722057358

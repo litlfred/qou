@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "raynaud1970",
+  "type": "article-journal",
+  "title": "Spécialisation du foncteur de Picard",
+  "author": [
+    {
+      "family": "Raynaud",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Publications Mathématiques de l'IHÉS",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "volume": "38",
+  "page": "27-76",
+  "DOI": "10.1007/BF02684651",
+  "URL": "https://www.numdam.org/item/PMIHES_1970__38__27_0",
+  "note": "verified 2026-12-27 on the Numdam article page (title, author, volume, pages 27-76, 1970, DOI)."
+}

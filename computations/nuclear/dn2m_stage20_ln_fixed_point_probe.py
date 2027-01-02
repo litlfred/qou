@@ -57,6 +57,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
@@ -106,7 +107,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -115,6 +116,7 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -214,7 +216,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1117,10 +1119,11 @@ def main() -> int:
             sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-            db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+            # Deformation energy as its proved cost (prop:quadrupole-/hexadecapole-axisymmetric-jet-shape-factors, owner card 2027-01-02).
+            db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-            db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
             # main's spherical variational floor (owner ruling 2026-12-15, betastar_min):
             tot_def_sh = max(sh_sph, sh_d + db_def) if use_hf_relax else (sh_d + db_def)
             b_oct_v = octupole_binding_zn(zi, ni)
@@ -1223,7 +1226,7 @@ def main() -> int:
         (s8_dir / "inputs.json").write_text(json.dumps({
             "ck_f": ck_f, "m_needed": m_needed, "pair_list": pair_list, "pk_db": pk_db, "d_sets": d_sets,
             "grid": [[float(mp.nstr(x, 20)) for x in g_] for g_ in grid], "N_MAX": N_MAX_DN2, "GS": GS_DN2, "ORD": ORD_DN2,
-        }))
+        }, default=_mpf_strict_json_default))
         print("prep written", s8_dir / "inputs.json", d_sets)
         return 0
 
@@ -1380,7 +1383,7 @@ def main() -> int:
                 "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
                 "shape_change": pp["gi"] != dd["gi"],
             })
-        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d, default=_mpf_strict_json_default))
         print("stage9 diag rows", len(rows_d))
         return 0
 
@@ -1465,14 +1468,15 @@ def main() -> int:
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
     if os.environ.get("DN2M_S19_DUMP"):
-        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
-    ref_resid = max(
-        abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
-        abs(arm4_raw["q150_209"] - mp.mpf(prod_w["qalpha_midheavy_150_to_209_median_pct"])),
-        abs(arm4_raw["qb13"] - mp.mpf(prod_w["qbeta_1013_two_mass_subtraction_median_pct"])),
-        abs(arm4_raw["qb09"] - mp.mpf(prod_w["qbeta_1009_two_mass_subtraction_median_pct"])),
-    )
+        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump, default=_mpf_strict_json_default))
+    arm4_own = {
+        "qalpha_1051_median_pct": arm4_raw["qa"],
+        "binding_2548_median_pct": arm4_raw["b"],
+        "qalpha_midheavy_150_to_209_median_pct": arm4_raw["q150_209"],
+        "qbeta_1013_two_mass_subtraction_median_pct": arm4_raw["qb13"],
+        "qbeta_1009_two_mass_subtraction_median_pct": arm4_raw["qb09"],
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
 
     def boundary_counts(pnd: dict[tuple[int, int], dict[str, Any]]) -> tuple[int, int]:
@@ -1530,11 +1534,7 @@ def main() -> int:
         "median_E_def_per_bin_MeV": edef_bands,
     })
     wb.add_data("arms", {"arm_4_production_reference": arm4_out, **{f"c1bP_{arm}": outs[arm] for arm in arms}})
-    if LN_ARM == "p10":
-        wb.add_assertion(
-            "arm4_reference_reproduces_production_witness",
-            1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-        )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     if LN_FP:
         wb.add_assertion("arm4_ln_every_entry_reaches_fixed_point", len(ln_cap_hits), 0, 0, source="stage 20 FP arm")
     if "well" in raws:

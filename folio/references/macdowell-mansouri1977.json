@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "macdowell-mansouri1977",
+  "type": "article-journal",
+  "title": "Unified geometric theory of gravity and supergravity",
+  "author": [
+    {
+      "family": "MacDowell",
+      "given": "S. W."
+    },
+    {
+      "family": "Mansouri",
+      "given": "F."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1977,
+        4,
+        4
+      ]
+    ]
+  },
+  "volume": "38",
+  "page": "739-742",
+  "issue": "14",
+  "DOI": "10.1103/PhysRevLett.38.739",
+  "URL": "https://doi.org/10.1103/PhysRevLett.38.739",
+  "note": "verified 2026-12-27 on the Scilit record (title, volume, issue, pages, 4 Apr 1977, DOI). Scilit lists no names; the authors are from the Lean site."
+}

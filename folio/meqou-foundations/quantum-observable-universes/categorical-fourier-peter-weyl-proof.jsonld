@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-categorical-fourier-peter-weyl",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-fourier-peter-weyl",
+  "kind": "proof",
+  "title": "Proof of Peter–Weyl from orthogonality",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-categorical-fourier-peter-weyl"
+  ],
+  "text": "categorical-fourier-peter-weyl-proof.md",
+  "provenance": "authored"
+}

@@ -106,6 +106,13 @@ What IS established for real atoms is section 1, `tr_M(free) = t_p^Z t_n^N`,
 verified exactly.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -158,8 +165,7 @@ MEAS_ATOM = {1: "1.14575969245730086", 2: "0.804315578262543954",
              3: "0.56462411245097933", 4: "0.396362319687651834"}
 MEAS_FREE_HOMOG = {1: "1.14575969245730086", 2: "1.31276527285984832",
                    3: "1.50411353530052405", 4: "1.72335266162679656"}
-from fractions import Fraction as _F
-MATRIX_ROUTE_SECONDS_AT_A4 = float(_F(19589, 10))
+MATRIX_ROUTE_SECONDS_AT_A4 = "1958.9"
 MEAS_FREE = {"2H": ("1.13171690432221", 1, 1),
              "3H": ("1.117846228978227", 1, 2),
              "3He": ("1.296675612244944", 2, 1)}

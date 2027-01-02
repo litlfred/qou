@@ -37,7 +37,7 @@ theorem exists_functionField_and_points : ∃ (_ : Algebra ℂ[X] (MeroFun X)) (
   haveI b5 : IsScalarTower ℂ (RatFunc ℂ) (MeroFun X) := IsScalarTower.of_algebraMap_eq fun x =>
     (e.commutes x).symm.trans (congrArg e (IsScalarTower.algebraMap_apply ℂ (RatFunc ℂ) (CompactSurface.Mero X) x))
   let e' : CompactSurface.Mero X ≃ₐ[RatFunc ℂ] MeroFun X := { e with commutes' := fun _ => rfl }
-  haveI b6 : FiniteDimensional (RatFunc ℂ) (MeroFun X) := e'.toLinearEquiv.finiteDimensional
+  haveI b6 : FiniteDimensional (RatFunc ℂ) (MeroFun X) := Module.Finite.equiv e'.toLinearEquiv
   refine ⟨b1, b2, b3, b4, b5, b6, Algebra.IsSeparable.of_algHom (RatFunc ℂ) (CompactSurface.Mero X) (e'.symm : MeroFun X →ₐ[RatFunc ℂ] CompactSurface.Mero X), ?_⟩
   have h1 : ∀ p, (fun f => CompactSurface.ord p (e.symm f)) = MeroFun.ordAt p := fun p => funext fun f => by
     rw [← he, e.apply_symm_apply]

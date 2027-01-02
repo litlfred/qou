@@ -26,7 +26,7 @@ and is then
 fully verified by Lean — the only unproved input is the class
 instance.
 
-LaTeX label: `conj:z-eq-n-rho-correction`
+Retired page: `fsh-guts/retired-blocks/z-eq-n-rho-correction`
 
 ## References
 

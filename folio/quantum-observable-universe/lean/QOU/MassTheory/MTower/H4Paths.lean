@@ -326,10 +326,10 @@ theorem act_eigen01 (u : Fin 24 → K) (hu0 : ms (hh q) 0 u = (q : K) • u) (hu
 
 /-- The restricted eigen lemma: `u · v = (Σ_j v_j q^{ℓ_j}) u` when `v` lives on `S₃` and `u` is a
 right eigenvector of `σ₀, σ₁`. -/
-theorem mulNF_eigen01 (u v : Fin 24 → K) (hu0 : ms (hh q) 0 u = (q : K) • u)
+theorem wordMulNF_eigen01 (u v : Fin 24 → K) (hu0 : ms (hh q) 0 u = (q : K) • u)
     (hu1 : ms (hh q) 1 u = (q : K) • u) (hv : ∀ j, j ∉ S3set → v j = 0) :
-    mulNF (hh q) u v = (∑ j, v j * (q : K) ^ len j) • u := by
-  unfold mulNF
+    wordMulNF (hh q) u v = (∑ j, v j * (q : K) ^ len j) • u := by
+  unfold wordMulNF
   rw [Finset.sum_smul]
   refine Finset.sum_congr rfl fun j _ => ?_
   by_cases hj : j ∈ S3set
@@ -340,7 +340,7 @@ variable (h2 : IsUnit (1 + (q : K) ^ 2)) (h3 : IsUnit (1 + (q : K) ^ 2 + (q : K)
   (h4 : IsUnit (1 + (q : K) ^ 2 + (q : K) ^ 4 + (q : K) ^ 6))
 include h2 h3 h4
 
-theorem P4_idem : mulNF (hh q) (P4 q) (P4 q) = P4 q := by
+theorem P4_idem : wordMulNF (hh q) (P4 q) (P4 q) = P4 q := by
   have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eN3 := Ring.mul_inverse_cancel _ (h2.mul h3)
   have eN4 := Ring.mul_inverse_cancel _ ((h2.mul h3).mul h4)
@@ -348,7 +348,7 @@ theorem P4_idem : mulNF (hh q) (P4 q) (P4 q) = P4 q := by
   have hN4 : N4 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) *
     (1 + (q : K) ^ 2 + (q : K) ^ 4 + (q : K) ^ 6) := rfl
   rw [← hN3] at eN3; rw [← hN4] at eN4
-  rw [mulNF_eigen (hh q) (q : K) _ _ (P4_right q)]
+  rw [wordMulNF_eigen (hh q) (q : K) _ _ (P4_right q)]
   conv_rhs => rw [← one_smul K (P4 q)]
   congr 1
   simp [P4, X4, len, Fin.sum_univ_succ]
@@ -357,14 +357,14 @@ theorem P4_idem : mulNF (hh q) (P4 q) (P4 q) = P4 q := by
   · linear_combination (1) * eN4 + (-Ring.inverse N₄) * hN4
 
 omit h4 in
-theorem P4_P3 : mulNF (hh q) (P4 q) (P3 q) = P4 q := by
+theorem P4_P3 : wordMulNF (hh q) (P4 q) (P3 q) = P4 q := by
   have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eN3 := Ring.mul_inverse_cancel _ (h2.mul h3)
   have hN3 : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
   have hN4 : N4 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) *
     (1 + (q : K) ^ 2 + (q : K) ^ 4 + (q : K) ^ 6) := rfl
   rw [← hN3] at eN3
-  rw [mulNF_eigen (hh q) (q : K) _ _ (P4_right q)]
+  rw [wordMulNF_eigen (hh q) (q : K) _ _ (P4_right q)]
   conv_rhs => rw [← one_smul K (P4 q)]
   congr 1
   simp [P3, X3, len, Fin.sum_univ_succ]
@@ -373,14 +373,14 @@ theorem P4_P3 : mulNF (hh q) (P4 q) (P3 q) = P4 q := by
   · linear_combination (1) * eN3 + (-Ring.inverse N₃) * hN3
 
 omit h4 in
-theorem P3_P4 : mulNF (hh q) (P3 q) (P4 q) = P4 q := by
+theorem P3_P4 : wordMulNF (hh q) (P3 q) (P4 q) = P4 q := by
   have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eN3 := Ring.mul_inverse_cancel _ (h2.mul h3)
   have hN3 : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
   have hN4 : N4 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) *
     (1 + (q : K) ^ 2 + (q : K) ^ 4 + (q : K) ^ 6) := rfl
   rw [← hN3] at eN3
-  rw [mulNF_left_eigen (hh q) (q : K) _ _ (P4_left q)]
+  rw [wordMulNF_left_eigen (hh q) (q : K) _ _ (P4_left q)]
   conv_rhs => rw [← one_smul K (P4 q)]
   congr 1
   simp [P3, X3, len, Fin.sum_univ_succ]
@@ -389,7 +389,7 @@ theorem P3_P4 : mulNF (hh q) (P3 q) (P4 q) = P4 q := by
   · linear_combination (1) * eN3 + (-Ring.inverse N₃) * hN3
 
 omit h4 in
-theorem P3_idem : mulNF (hh q) (P3 q) (P3 q) = P3 q := by
+theorem P3_idem : wordMulNF (hh q) (P3 q) (P3 q) = P3 q := by
   have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eN3 := Ring.mul_inverse_cancel _ (h2.mul h3)
   have hN3 : N3 q = (1 + (q : K) ^ 2) * (1 + (q : K) ^ 2 + (q : K) ^ 4) := rfl
@@ -398,7 +398,7 @@ theorem P3_idem : mulNF (hh q) (P3 q) (P3 q) = P3 q := by
   rw [← hN3] at eN3
   have hv : ∀ j, j ∉ S3set → P3 q j = 0 := by
     intro j hj; fin_cases j <;> simp_all [S3set, P3, X3]
-  rw [mulNF_eigen01 q _ _ (P3_right0 q) (P3_right1 q) hv]
+  rw [wordMulNF_eigen01 q _ _ (P3_right0 q) (P3_right1 q) hv]
   conv_rhs => rw [← one_smul K (P3 q)]
   congr 1
   simp [P3, X3, len, Fin.sum_univ_succ]
@@ -406,19 +406,19 @@ theorem P3_idem : mulNF (hh q) (P3 q) (P3 q) = P3 q := by
   all_goals generalize N4 q = N₄ at hN4 ⊢
   · linear_combination (1) * eN3 + (-Ring.inverse N₃) * hN3
 
-theorem Q4_idem : mulNF (hh q) (Q4 q) (Q4 q) = Q4 q := by
+theorem Q4_idem : wordMulNF (hh q) (Q4 q) (Q4 q) = Q4 q := by
   unfold Q4
-  rw [mulNF_sub_left, mulNF_sub_right, mulNF_sub_right, P3_idem q h2 h3,
+  rw [wordMulNF_sub_left, wordMulNF_sub_right, wordMulNF_sub_right, P3_idem q h2 h3,
     P3_P4 q h2 h3, P4_P3 q h2 h3, P4_idem q h2 h3 h4]
   abel
 
-theorem Q4_P4 : mulNF (hh q) (Q4 q) (P4 q) = 0 := by
+theorem Q4_P4 : wordMulNF (hh q) (Q4 q) (P4 q) = 0 := by
   unfold Q4
-  rw [mulNF_sub_left, P3_P4 q h2 h3, P4_idem q h2 h3 h4, sub_self]
+  rw [wordMulNF_sub_left, P3_P4 q h2 h3, P4_idem q h2 h3 h4, sub_self]
 
-theorem P4_Q4 : mulNF (hh q) (P4 q) (Q4 q) = 0 := by
+theorem P4_Q4 : wordMulNF (hh q) (P4 q) (Q4 q) = 0 := by
   unfold Q4
-  rw [mulNF_sub_right, P4_P3 q h2 h3, P4_idem q h2 h3 h4, sub_self]
+  rw [wordMulNF_sub_right, P4_P3 q h2 h3, P4_idem q h2 h3 h4, sub_self]
 
 omit h2 h3 h4 in
 /-- `P₃ ⊗ 1 = P₄ + Q₄`. -/

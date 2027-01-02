@@ -1,0 +1,13 @@
+The theorem has two conclusions, and they come from different hypotheses. The rank $N = 2$ comes from the axioms of the universe and uses only that the fibre is free of finite rank. The containment $G \subseteq \mathrm{SU}(N, R)$ is a statement about individual matrices and uses only the realisation hypothesis (2). The proof treats them separately and then puts them together.
+
+*The rank.* This is [item 3 of the fundamental-strand degree bound](#prop:fundamental-strand-degree) in degree two. The case $N = 0$ is excluded by **W3**, since on a zero fibre every map is the identity; **W3** excludes the zero ring for the same reason. Let $N \ge 1$. The idea is a count of vacuum states. Axiom **N2** says that the chain of the volume form is exact, so in each degree the ranks of its terms cancel. Over a residue field of $R$ this gives a recursion for the number $a_t$ of vacuum states of $t$ copies of $V$,
+$$
+  a_0 = 1, \qquad a_1 = N, \qquad a_t = N\,a_{t-1} - a_{t-2} \quad (t \ge 2).
+$$
+For $N \ge 3$ these numbers at least double at each step, and axiom **N0** allows only polynomial growth. For $N = 1$ the recursion gives $1, 1, 0, -1$, and $-1$ is not a dimension. So $N = 2$, and then $a_t = t + 1$. The volume form alone would not be enough, because a fibre of larger dimension can also have a rank-one antisymmetric part. Neither $R$ nor the vacuum algebra is assumed to be Noetherian.
+
+*The subgroup.* Hypothesis (2) says that each $g \in G$ is an $N \times N$ matrix over $R$ with $g\,g^{\dagger} = 1$ and $\det g = 1$. The first condition says $g \in \mathrm{U}(N, R)$, the second that $g \in \mathrm{SL}(N, R)$, and $\mathrm{SU}(N, R)$ is by definition $\mathrm{U}(N, R) \cap \mathrm{SL}(N, R)$. So $G \subseteq \mathrm{SU}(N, R)$. This step is valid at every $N$ and uses nothing about the rank.
+
+*Putting them together.* Substituting $N = 2$ from the first step into the second gives $G \subseteq \mathrm{SU}(2, R)$. The volume form is the source of the determinant condition; the Frobenius dagger contributes unitarity, which over $\mathbb{C}$ is what makes the group compact. If the Frobenius pairing is indefinite, condition (2) is replaced by preservation of a Hermitian form of signature $(1,1)$, and the same intersection argument gives $\mathrm{SU}(1,1) \cong \mathrm{SL}(2, \mathbb{R})$; this is the split real form of the remark after the statement, and it is not part of the theorem.
+
+*What the argument assumes.* The rank step assumes that the fibre is free of finite rank. The subgroup step is conditional on the realisation hypothesis (2), that the tensor automorphisms in $G$ act by such matrices; the argument does not derive it. The theorem covers the positive-definite (unitary) case only. $\square$

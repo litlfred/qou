@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cardoso2009",
+  "type": "article-journal",
+  "title": "Geodesic stability, Lyapunov exponents and quasinormal modes",
+  "author": [
+    {
+      "family": "Cardoso",
+      "given": "Vitor"
+    },
+    {
+      "family": "Miranda",
+      "given": "Alex S."
+    },
+    {
+      "family": "Berti",
+      "given": "Emanuele"
+    },
+    {
+      "family": "Witek",
+      "given": "Helvi"
+    },
+    {
+      "family": "Zanchin",
+      "given": "Vilson T."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "79",
+  "page": "064016",
+  "DOI": "10.1103/PhysRevD.79.064016",
+  "URL": "https://doi.org/10.1103/PhysRevD.79.064016",
+  "arxiv": "0812.1806",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:0812.1806 (title, authors, journal reference, DOI)."
+}

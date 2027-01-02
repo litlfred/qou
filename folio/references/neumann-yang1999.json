@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neumann-yang1999",
+  "type": "article-journal",
+  "title": "Bloch invariants of hyperbolic 3-manifolds",
+  "author": [
+    {
+      "family": "Neumann",
+      "given": "Walter D."
+    },
+    {
+      "family": "Yang",
+      "given": "Jun"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        1999,
+        1,
+        15
+      ]
+    ]
+  },
+  "volume": "96",
+  "issue": "1",
+  "page": "29-59",
+  "DOI": "10.1215/S0012-7094-99-09602-3",
+  "URL": "https://doi.org/10.1215/S0012-7094-99-09602-3",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 15 Jan 1999, DOI) and arXiv math/9712224."
+}

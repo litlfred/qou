@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gengmarshak1989",
+  "type": "article-journal",
+  "title": "Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint",
+  "author": [
+    {
+      "family": "Geng",
+      "given": "C. Q."
+    },
+    {
+      "family": "Marshak",
+      "given": "R. E."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "volume": "39",
+  "issue": "2",
+  "page": "693-696",
+  "DOI": "10.1103/PhysRevD.39.693",
+  "URL": "https://doi.org/10.1103/PhysRevD.39.693",
+  "note": "verified 2026-12-27 on APS abstract page (authors, issue, DOI) and Scilit (pages 693-696)"
+}

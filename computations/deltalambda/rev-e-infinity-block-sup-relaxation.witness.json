@@ -1,6 +1,6 @@
 {
   "schema": "https://litlfred.github.io/qou/schemas/witness/v1",
-  "computedAt": "2026-11-21T18:47:07.767446+00:00",
+  "computedAt": "2026-12-27T17:55:11.779593+00:00",
   "computation": {
     "script": "computations/deltalambda/rev_e_infinity_block_sup_relaxation_probe.py"
   },
@@ -20,10 +20,10 @@
     "Ghat_1": "0.777072792472441674676783274014",
     "integer_sup": "2.1598023761182859616035303726",
     "B_sharp_7349": "3.92139923021415319458053",
-    "B_jensen_over_measured_T": "2.69513027628779033641104297338",
+    "B_jensen_over_measured_T": "2.69513027628779033641104297337",
     "B_relax_over_measured_T": "2.25373133883860456408818003585",
     "B_certified_over_measured_T": "2.25373556700090488296611243154",
-    "certificate_slack": "6.4265741961233880087e-12",
+    "certificate_slack": "6.4265741961233880097e-12",
     "T_star": 7,
     "T_certified_argmax": 7,
     "T_measured_max": 12,
@@ -37,7 +37,7 @@
     "incumbent": "2.1598023761182859616035303726",
     "T": 7,
     "bound": "2.25373556700090488296611243154",
-    "slack": "6.4265741961233880087e-12",
+    "slack": "6.4265741961233880097e-12",
     "slack_as_fraction_of_gap": "6.8416436573e-11",
     "slack_if_boundary_rows_mischarged": "1.44695562039",
     "rows": [
@@ -98,7 +98,7 @@
     "blocks_enumerated": 6325875,
     "e_inf": "2.43929645512078402706542883973",
     "e_inf_7335_searched": "2.43929645512078402706542884314",
-    "difference": "-3.4102457e-27",
+    "difference": "-3.4106401e-27",
     "argmax_s_top_s_bot": [
       8,
       8
@@ -170,7 +170,7 @@
         "T": 3,
         "sup": "1.828411181542135961371",
         "certified_bound": "2.159802376118285961604",
-        "certificate_slack": "1.15962418676e-11",
+        "certificate_slack": "1.15929232275e-11",
         "excluded_by_row_box": false,
         "ordered": true,
         "profile": [
@@ -345,7 +345,7 @@
   },
   "jensen_P3": {
     "form": "sum_i f(Delta_i) <= (T-d) f(mean),  f(x) = eps(2d) - eps(2d+x) concave",
-    "sup": "2.69513027628779033641104297338",
+    "sup": "2.69513027628779033641104297337",
     "cut": 43,
     "rows": [
       {
@@ -473,7 +473,7 @@
     {
       "name": "P1 the real-u objective is the same function the integer enumeration maximised",
       "ok": true,
-      "detail": "F at the integer argmax reproduces #7349's enumerated maximum to -2.761e-30, and the Lambert tail resummation agrees with the direct sum to 3.155e-30 at 5 points.  Both matter: the relaxation is only a relaxation of the right problem if the extended function restricts correctly, and every evaluation here routes through the resummed tail rather than the sum #7349 used"
+      "detail": "F at the integer argmax reproduces #7349's enumerated maximum to -3.55e-30, and the Lambert tail resummation agrees with the direct sum to 3.155e-30 at 5 points.  Both matter: the relaxation is only a relaxation of the right problem if the extended function restricts correctly, and every evaluation here routes through the resummed tail rather than the sum #7349 used"
     },
     {
       "name": "P2 the block value is concave in u \u2014 measured, not assumed",
@@ -513,8 +513,11 @@
     {
       "name": "P9 the certified cut reproduces #7335's e_inf",
       "ok": true,
-      "detail": "the certificate's cut is s_t + s_b <= 27, 6,325,875 blocks, and the join over that window returns 2.43929645512078402706542883973 at (s_t, s_b) = (8, 8) with top block [3, 2, 1, 1, 1] \u2014 agreeing with #7335's independently searched 2.43929645512078402706542884314 to -3.41025e-27.  The block supremum over the same window is 2.159802376118285961604 at s = 14, comfortably under B_cert = 2.253735567000904883, so the cut is not merely large enough by luck.  This is the payoff: #7335's value was a search result, and inside the certified window it is a MAXIMUM \u2014 conditional now only on G1, not on how far the search happened to run"
+      "detail": "the certificate's cut is s_t + s_b <= 27, 6,325,875 blocks, and the join over that window returns 2.43929645512078402706542883973 at (s_t, s_b) = (8, 8) with top block [3, 2, 1, 1, 1] \u2014 agreeing with #7335's independently searched 2.43929645512078402706542884314 to -3.41064e-27.  The block supremum over the same window is 2.159802376118285961604 at s = 14, comfortably under B_cert = 2.253735567000904883, so the cut is not merely large enough by luck.  This is the payoff: #7335's value was a search result, and inside the certified window it is a MAXIMUM \u2014 conditional now only on G1, not on how far the search happened to run"
     }
   ],
-  "verdict": "Concavity of the block value turns sup_s Xblock from a search into a concave program, shrinking gap G2 from 1.82x to 1.04x and the e_inf cut from an unenumerable 90 to an enumerable 27; the supergradient certificate then makes that maximum rigorous with slack 6.4e-12, and the join over the certified window returns #7335's e_inf exactly.  So e_inf is no longer 'the best value a search found' but the maximum over a window proved to contain it -- conditional on G1 alone.  The certificate's own trap is recorded and recomputed every run: the KKT boundary rows carry negative gradients and must be charged at u = 1, not at their box ends, or the slack inflates by eleven orders of magnitude."
+  "verdict": "Concavity of the block value turns sup_s Xblock from a search into a concave program, shrinking gap G2 from 1.82x to 1.04x and the e_inf cut from an unenumerable 90 to an enumerable 27; the supergradient certificate then makes that maximum rigorous with slack 6.4e-12, and the join over the certified window returns #7335's e_inf exactly.  So e_inf is no longer 'the best value a search found' but the maximum over a window proved to contain it -- conditional on G1 alone.  The certificate's own trap is recorded and recomputed every run: the KKT boundary rows carry negative gradients and must be charged at u = 1, not at their box ends, or the slack inflates by eleven orders of magnitude.",
+  "engine": "python",
+  "scriptHash": "80860c5b9ede",
+  "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39"
 }

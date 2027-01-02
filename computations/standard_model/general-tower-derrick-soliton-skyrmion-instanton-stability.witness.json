@@ -1,0 +1,232 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:06:23.327777+00:00",
+  "commitSha": "59c2ac83522d38c609656123dc14cceb1318b6dd",
+  "assertions": [
+    {
+      "name": "sympy_all_5_derrick_and_bps_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "unique_d1_pure_scalar_and_unique_d3_e2_e4_windows",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "pure scalar: [1]; E_2+E_4: [3]"
+    },
+    {
+      "name": "unique_d4_e4_conformal_instanton_and_d5_d6_collapse",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "conformal E_4: [4]; total collapse: [5, 6]"
+    },
+    {
+      "name": "d3_skyrmion_12pi2_bound_in_118_to_119",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "12*pi^2=118.4352528"
+    },
+    {
+      "name": "d4_bpst_instanton_action_exceeds_850_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "S_BPST=859.6855755, log10(e^-S)=-373.35670"
+    },
+    {
+      "name": "d3_virial_relaxation_excess_matches_N64_gap_to_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-128"
+    },
+    {
+      "name": "dual_engine_11_pairs_115dps_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=7.62136e-119, max_rad=4.5131931e-128"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 56,
+  "computation": "general-tower-derrick-soliton-skyrmion-instanton-stability",
+  "scriptFile": "general_tower_derrick_soliton_skyrmion_instanton_stability_probe.py",
+  "scriptHash": "aa361c1c6701",
+  "scriptCommitSha": "59c2ac83522d38c609656123dc14cceb1318b6dd",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_derrick_soliton_skyrmion_instanton_stability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_derrick_soliton_skyrmion_instanton_stability_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified General Tower Pillar T18: d-dimensional Derrick scaling no-go (d>=2), unique d=3 E_2+E_4 Skyrmion/Hopfion/monopole stabilization window, D=4 BPST instanton conformal invariance, d>=5 collapse, BPS bounds, and homotopy defect codimension atlas (d=1..6).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "sm_assumptions": "0",
+    "sympy_stage_t2_certification": {
+      "sympy_exact_identity_defects": "0",
+      "identities_verified": "5",
+      "d1_kink_amgm_defect": "0",
+      "d3_e2_e4_amgm_defect": "0",
+      "d3_virial_curvature_2E2_defect": "0",
+      "bps_plus_completion_defect": "0",
+      "bps_minus_completion_defect": "0"
+    },
+    "d1_to_d6_derrick_soliton_and_defect_atlas": [
+      {
+        "d_spatial": "1",
+        "D_spacetime": "2",
+        "exp_E0": "-1",
+        "exp_E2": "1",
+        "exp_E4": "3",
+        "pure_scalar_E0_E2_stable": "1",
+        "skyrme_ym_E2_E4_stable": "0",
+        "e4_conformal_invariant": "0",
+        "e0_e2_e4_all_collapse": "0",
+        "localized_0d_defect_homotopy": "pi_0(M) (codim=1)",
+        "regime": "Pure scalar kink stable (E_2 = E_0, E''(1) = 2 E_0 > 0); pi_0(M) 0D kinks"
+      },
+      {
+        "d_spatial": "2",
+        "D_spacetime": "3",
+        "exp_E0": "-2",
+        "exp_E2": "0",
+        "exp_E4": "2",
+        "pure_scalar_E0_E2_stable": "0",
+        "skyrme_ym_E2_E4_stable": "0",
+        "e4_conformal_invariant": "0",
+        "e0_e2_e4_all_collapse": "0",
+        "localized_0d_defect_homotopy": "pi_1(M) (codim=2)",
+        "regime": "Pure scalar no-go; E_2 scale-invariant (BP O(3) lumps); E_4 balances E_0 (ANO pi_1 vortices)"
+      },
+      {
+        "d_spatial": "3",
+        "D_spacetime": "4",
+        "exp_E0": "-3",
+        "exp_E2": "-1",
+        "exp_E4": "1",
+        "pure_scalar_E0_E2_stable": "0",
+        "skyrme_ym_E2_E4_stable": "1",
+        "e4_conformal_invariant": "0",
+        "e0_e2_e4_all_collapse": "0",
+        "localized_0d_defect_homotopy": "pi_2(M) (codim=3)",
+        "regime": "UNIQUE E_2+E_4 soliton window (Skyrmions pi_3(S^3), Hopfions pi_3(S^2), 't Hooft-Polyakov pi_2 monopoles)"
+      },
+      {
+        "d_spatial": "4",
+        "D_spacetime": "5",
+        "exp_E0": "-4",
+        "exp_E2": "-2",
+        "exp_E4": "0",
+        "pure_scalar_E0_E2_stable": "0",
+        "skyrme_ym_E2_E4_stable": "0",
+        "e4_conformal_invariant": "1",
+        "e0_e2_e4_all_collapse": "0",
+        "localized_0d_defect_homotopy": "pi_3(M) (codim=4)",
+        "regime": "E_4 scale-invariant (4D Euclidean BPST instantons pi_3(SU(2)), 4-D=0); E_2 shrinks"
+      },
+      {
+        "d_spatial": "5",
+        "D_spacetime": "6",
+        "exp_E0": "-5",
+        "exp_E2": "-3",
+        "exp_E4": "-1",
+        "pure_scalar_E0_E2_stable": "0",
+        "skyrme_ym_E2_E4_stable": "0",
+        "e4_conformal_invariant": "0",
+        "e0_e2_e4_all_collapse": "1",
+        "localized_0d_defect_homotopy": "pi_4(M) (codim=5)",
+        "regime": "Total E_0+E_2+E_4 collapse (2-d=-3<0, 4-d=-1<0); requires E_{2k} with 2k>5"
+      },
+      {
+        "d_spatial": "6",
+        "D_spacetime": "7",
+        "exp_E0": "-6",
+        "exp_E2": "-4",
+        "exp_E4": "-2",
+        "pure_scalar_E0_E2_stable": "0",
+        "skyrme_ym_E2_E4_stable": "0",
+        "e4_conformal_invariant": "0",
+        "e0_e2_e4_all_collapse": "1",
+        "localized_0d_defect_homotopy": "pi_5(M) (codim=6)",
+        "regime": "Total E_0+E_2+E_4 collapse (2-d=-4<0, 4-d=-2<0); requires E_{2k} with 2k>6"
+      }
+    ],
+    "topological_bps_and_virial_invariants_85dps": {
+      "d1_phi4_kink_4_over_3_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "d2_ano_vortex_2pi_85dps": "6.283185307179586476925286766559005768394338798750211641949889184615632812572417997256",
+      "d2_bp_lump_d3_monopole_4pi_85dps": "12.56637061435917295385057353311801153678867759750042328389977836923126562514483599451",
+      "d3_skyrmion_faddeev_bound_12pi2_85dps": "118.4352528130723034260138919985138136237643928868894875169601925146405378690304629160",
+      "d3_hopfion_vk_exponent_85dps": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "d4_bpst_instanton_action_q0_85dps": "859.6855755499940060750316521569738486834991801396896162887589588852921729796310300315",
+      "d4_bpst_log10_tunneling_85dps": "-373.3567016331835037423114736744739468446170262144398401437461506845156219293021909552",
+      "d3_virial_E1_at_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "d3_virial_relaxation_excess_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "d3_virial_N64_gap_lock_residual": "0e-128"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "11",
+      "max_rel_diff": "7.62135997723e-119",
+      "worst_key": "d3_virial_relaxation_excess_N64_Q",
+      "max_rel_arb_radius": "4.51319310062e-128"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Derrick, G. H. (1964), J. Math. Phys. 5, 1252",
+        "role": "Exact spatial rescaling no-go excluding pure-scalar localized solitons for all d >= 2"
+      },
+      {
+        "ref": "Skyrme, T. H. R. (1961), Proc. R. Soc. A 260, 127; Faddeev, L. D. (1976)",
+        "role": "3D E_2 + E_4 baryon Skyrmion stabilization (pi_3(S^3)=Z) and Faddeev-Bogomol'nyi bound 12*pi^2*|B|"
+      },
+      {
+        "ref": "Bogomol'nyi, E. B. (1976), Sov. J. Nucl. Phys. 24, 449; Prasad, M. K., & Sommerfield, C. M. (1975), PRL 35, 760",
+        "role": "First-order BPS square-completion saturation for kinks, ANO vortices, monopoles, and instantons"
+      },
+      {
+        "ref": "'t Hooft, G. (1974), Nucl. Phys. B 79, 276; Polyakov, A. M. (1974), JETP Lett. 20, 194",
+        "role": "3D gauge-Higgs monopole (pi_2(G/H)=Z) stabilized by E_2(D phi) + E_4(F^2)"
+      },
+      {
+        "ref": "Belavin, A. A., Polyakov, A. M., Schwartz, A. S., & Tyupkin, Y. S. (1975), Phys. Lett. B 59, 85",
+        "role": "4D Euclidean BPST Yang-Mills instanton conformal invariance (4 - D = 0) and action S_E = 8*pi^2/g^2"
+      },
+      {
+        "ref": "Faddeev, L., & Niemi, A. J. (1997), Nature 387, 58; Vakulenko, A. F., & Kapitansky, L. V. (1979)",
+        "role": "3D knotted Hopfion solitons (pi_3(S^2)=Z) obeying E >= c |Q_H|^{3/4}"
+      },
+      {
+        "ref": "Manton, N., & Sutcliffe, P. (2004), Topological Solitons, Cambridge University Press; Esteban, M. J. (1986); Palais, R. S. (1979)",
+        "role": "Homotopy defect codimension atlas (codim = k + 1), Skyrmion minimizer existence, and symmetric criticality"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

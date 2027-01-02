@@ -47,6 +47,19 @@ export default chapter({
       ],
     }),
 
+    // ── D_q-modules on Bun_G ─────────────────────────────────────────
+    section({
+      title: "$\\mathcal{D}_q$-modules on $\\mathrm{Bun}_G$",
+      label: "sec:dq-modules-bun-g",
+      blocks: [
+        "dq-modules-intro",
+        "dq-module-bun-g",
+        "dq-module-support",
+        "dq-module-support-proof",
+        "dq-module-consequences",
+      ],
+    }),
+
     // ── q-Hecke correspondences ──────────────────────────────────────
     section({
       title: "$q$-Hecke correspondences",
@@ -102,8 +115,15 @@ export default chapter({
       label: "sec:q-gl-classical-limit",
       blocks: [
         "q-gl-classical-limit-intro",
+        "q-gl-rank-one",
+        "q-gl-rank-one-proof",
+        "q-gl-torus-line",
+        "q-gl-torus-line-proof",
+        "q-gl-betti-torus",
+        "q-gl-betti-torus-proof",
+        "linear-deformation-equivalence",
+        "linear-deformation-equivalence-proof",
         "q-gl-classical-limit",
-        "q-gl-classical-limit-proof",
         "q-gl-obstruction-classical-compatibility",
         "q-gl-physical-interpretation",
         "q-gl-automorphic-observability",
@@ -163,8 +183,10 @@ export default chapter({
         "cyclotomic-l-value-decomposition-details",
         "mirror-3d-3d-correspondence",
         "modular-s-transform-q-q-tilde",
+        "modular-s-transform-q-q-tilde-proof",
         "mutant-jones-bloch-group-intro",
         "quantum-langlands-dual",
+        "quantum-langlands-dual-proof",
         "higher-rank-ptolemy-and-quantum-teichmuller-gluing",
         "outro-q-geometric-langlands",
       ],

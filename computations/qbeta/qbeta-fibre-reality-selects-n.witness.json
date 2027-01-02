@@ -39,9 +39,13 @@
     }
   ],
   "allPassed": true,
-  "engine": "python",
-  "computedAt": "2026-12-23T00:07:48.680091+00:00",
   "scriptFile": "qbeta_fibre_reality_selects_n_probe.py",
-  "scriptHash": "dab245002c21",
-  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
+  "scriptHash": "18480d444016",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:45.889883+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

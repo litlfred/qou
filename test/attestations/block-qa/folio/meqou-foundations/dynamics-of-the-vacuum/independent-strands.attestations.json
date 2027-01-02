@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/independent-strands",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/independent-strands"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "574b436343b1",
+          "ts": "2c4938451c33",
+          "lean": "b1f6a75453df",
+          "lean_statement": "b0d8ac06e072"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/StrandsSplit.lean over [CommRing R]: dual-closed strand families, sector generation <S>, Hom(X, 1) tensor_R Hom(1, Y) -> Hom(X, Y) bijectivity definition of independent strand families over any commutative ring R, and iterated multi-family independence.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      }
+    ]
+  }
+}

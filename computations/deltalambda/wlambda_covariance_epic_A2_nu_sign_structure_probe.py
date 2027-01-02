@@ -21,7 +21,18 @@ Findings (exact-Fraction nu_v, n <= 30):
 
 Vanilla python; exact Fractions for nu; float only in v^alpha scanning.
 """
-import math
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 import sys
 import time
 from fractions import Fraction
@@ -64,7 +75,7 @@ def hooks(l):
 
 
 def nu_exact(n):
-    fact = math.factorial(n)
+    fact = _fact(n)
     C2 = n * (n - 1) // 2
     e_nv_om = {}
     for lam in partitions(n):
@@ -84,7 +95,7 @@ def nu_exact(n):
 
 
 def M(nu, a):
-    return sum(float(x) * (v ** a) for v, x in nu.items())
+    return sum(float(x) * (v ** a) for v, x in nu.items())  # float64-ok: frozen witness JSON float moment scan
 
 
 def main():

@@ -40,11 +40,24 @@ Output: build-six-term-substrate-model-b.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import sys
 import json
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -279,7 +292,7 @@ def main() -> int:
             print(f"  {iso:>4}  {f'({Z},{N})':>6}  {'—':>5}  "
                   f"{'—':>2}  {knot:>26}  "
                   f"{'—':>12}  "
-                  f"{'—':>16}  {float(codata):>16.4f}  {'(open)':>10}")
+                  f"{'—':>16}  {_df(codata):>16.4f}  {'(open)':>10}")
             results.append({
                 "isotope": iso, "Z": Z, "N": N,
                 "knot": knot, "M_codata_MeV": str_at_true_precision(codata),
@@ -298,7 +311,7 @@ def main() -> int:
             print(f"  {iso:>4}  {f'({Z},{N})':>6}  {'—':>5}  "
                   f"{'—':>2}  {knot:>26}  "
                   f"{'—':>12}  "
-                  f"{'—':>16}  {float(codata):>16.4f}  {'(open)':>10}")
+                  f"{'—':>16}  {_df(codata):>16.4f}  {'(open)':>10}")
             results.append({
                 "isotope": iso, "Z": Z, "N": N,
                 "knot": knot, "M_codata_MeV": str_at_true_precision(codata),
@@ -314,8 +327,8 @@ def main() -> int:
 
         print(f"  {iso:>4}  {f'({Z},{N})':>6}  {n_canon:>5}  {rho:>2}  "
               f"{knot[:14]:>14}  {mp.nstr(t1, 8):>12}  "
-              f"{float(M_pred):>16.4f}  {float(codata):>16.4f}  "
-              f"{float(err):>+9.3f}%")
+              f"{_df(M_pred):>16.4f}  {_df(codata):>16.4f}  "
+              f"{_df(err):>+9.3f}%")
 
         results.append({
             "isotope": iso, "Z": Z, "N": N,

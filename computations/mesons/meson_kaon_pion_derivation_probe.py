@@ -278,9 +278,9 @@ def evaluate_pin(pin_label: str, q: mpf, r_exp: mpf, rel_sig_r: mpf, alpha_c22: 
         }
 
     # Schwinger UV-interval sensitivity under Form B alpha_EM:
-    a_form_b = mpf(1) / alpha_arms["Form_B_BringSchwinger_1loop_0sorry"]
-    f_em_sigma = (mpf(2) * r2_exp / (a_form_b / mp.pi)) * rel_sig_r
-    f_em_req = (r2_exp - strong_34) / (a_form_b / mp.pi)
+    a_form_c = mpf(1) / alpha_arms["Form_C1_BlochB3_2loop_EmFermionLoop"]  # Form C since owner tap 2026-12-27
+    f_em_sigma = (mpf(2) * r2_exp / (a_form_c / mp.pi)) * rel_sig_r
+    f_em_req = (r2_exp - strong_34) / (a_form_c / mp.pi)
 
     uv_candidates = {
         "UV0_classical_1nat_core": mpf(1),
@@ -291,7 +291,7 @@ def evaluate_pin(pin_label: str, q: mpf, r_exp: mpf, rel_sig_r: mpf, alpha_c22: 
     }
     uv_results = {}
     for uv_name, f_val in uv_candidates.items():
-        r_uv = sqrt(strong_34 + (a_form_b / mp.pi) * f_val)
+        r_uv = sqrt(strong_34 + (a_form_c / mp.pi) * f_val)
         err_uv_ppb = (r_uv - r_exp) / r_exp * (mpf(10) ** 9)
         uv_results[uv_name] = {
             "F_EM_value": fmt(f_val),
@@ -303,8 +303,8 @@ def evaluate_pin(pin_label: str, q: mpf, r_exp: mpf, rel_sig_r: mpf, alpha_c22: 
     a_witten = mpf(1) / alpha_arms["Witten_CS_tower_shipped"]
     r_b = mpf(arm_results["Form_B_BringSchwinger_1loop_0sorry"]["m_K_over_m_pi_pred"])
     r_w = mpf(arm_results["Witten_CS_tower_shipped"]["m_K_over_m_pi_pred"])
-    lip_lhs = fabs(sqrt(strong_34 + (a_form_b / mp.pi) * em_planck) - sqrt(strong_34 + (a_witten / mp.pi) * em_planck))
-    lip_rhs = (em_planck / (mpf(2) * mp.pi * sqrt(strong_34))) * fabs(a_form_b - a_witten)
+    lip_lhs = fabs(sqrt(strong_34 + (a_form_c / mp.pi) * em_planck) - sqrt(strong_34 + (a_witten / mp.pi) * em_planck))
+    lip_rhs = (em_planck / (mpf(2) * mp.pi * sqrt(strong_34))) * fabs(a_form_c - a_witten)
 
     return {
         "pin": pin_label,

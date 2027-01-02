@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-bloch-group-element",
+  "kind": "proposition",
+  "title": "Borromean Jones polynomial in $h = q - q^{-1}$: $V(q^2)/4 = 1 + h^2/4 - \\tfrac{3}{4}h^4 - h^6/4$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "borromean",
+    "jones-polynomial",
+    "h-expansion",
+    "exact"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BorromeanJonesExpansion.borromean_jones_h_expansion",
+  "text": "borromean-bloch-group-element.md",
+  "leanSource": "borromean-bloch-group-element.lean",
+  "provenance": "authored"
+}

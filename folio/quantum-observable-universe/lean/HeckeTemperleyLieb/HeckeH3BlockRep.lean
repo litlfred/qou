@@ -11,10 +11,10 @@ the block *data* of the rank-3 Wedderburn picture
 $H_3(q) \cong K \times K \times M_2(K)$ (the two characters are
 `HeckeH3Characters`; this file supplies the $M_2$ block).
 
-Convention: base field $K$, $q \neq 0$, Hecke parameter
-$h = q - q^{-1}$ (eigenvalues $q$ and $-q^{-1}$).  The genericity
-denominator is $[2]_q$-type: $q^2 + 1 \neq 0$ (equivalently the two
-eigenvalues are distinct, $q \neq -q^{-1}$).  The seminormal matrices
+Convention: commutative ring $K$, $q$ a unit, Hecke parameter
+$h = q - q^{-1}$ (eigenvalues $q$ and $-q^{-1}$).  The
+denominator is $[2]_q$-type: $q^2 + 1$ is a unit (equivalently the
+difference $q + q^{-1}$ of the two eigenvalues is a unit).  The seminormal matrices
 
 $$ S_0 = \begin{pmatrix} q & 0 \\ 0 & -q^{-1} \end{pmatrix},
    \qquad
@@ -31,10 +31,9 @@ multiplicativity by the same structured route as the characters
 
 Over $\mathbb{R}$ the hypotheses hold for **every** $q \neq 0$
 ($q^2 + 1 > 0$), so the real block is unconditional — same pattern as
-`HeckeH2WedderburnReal`.  What remains for the full rank-3 Wedderburn
-*isomorphism* is bijectivity of the assembled map
-$(\chi_+, \chi_-, \rho)$ — the six-dimensional linear inversion —
-tracked in bean `qou-vndn`.
+`HeckeH2WedderburnReal`.  The assembled map $(\chi_+, \chi_-, \rho)$ is
+bijective when also $q^4 + q^2 + 1$ is a unit: `wedderburn₃` of
+`HeckeH3Wedderburn`.
 
 Base ring (§7c): generic `[CommRing K]` (owner, 2026-12-07: "No fractions").
 The two inverses, of `q` and of `q^2+1`, are `Ring.inverse`, under the unit

@@ -1,3 +1,4 @@
+import QOU.Core.RingInverse
 import Mathlib.Algebra.Module.End
 import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Algebra.Module.Submodule.Range
@@ -212,19 +213,19 @@ end IsometricDescentSplit
 
 section JacksonUVRegulator
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Discrete `q`-Jackson proper-time grid step `τ_j = τ0 * q^(2 * j)` (`j : ℕ`). -/
 def jacksonProperTime (τ0 q : K) (j : ℕ) : K :=
   τ0 * q ^ (2 * j)
 
-/-- Substrate quantum-calculus grain `ℏ_q = 1 - q⁻¹`. -/
-def hbarQ (q : K) : K :=
-  1 - q⁻¹
+/-- Substrate quantum-calculus grain `ℏ_q = 1 - Ring.inverse q`. -/
+noncomputable def hbarQ (q : K) : K :=
+  1 - Ring.inverse q
 
-/-- Geometric UV regulator partial sum `∑_{j=0}^{N-1} (q⁻¹)^j`. -/
-def uvRegulatorSum (q : K) (N : ℕ) : K :=
-  ∑ j ∈ Finset.range N, (q⁻¹) ^ j
+/-- Geometric UV regulator partial sum `∑_{j=0}^{N-1} (Ring.inverse q)^j`. -/
+noncomputable def uvRegulatorSum (q : K) (N : ℕ) : K :=
+  ∑ j ∈ Finset.range N, (Ring.inverse q) ^ j
 
 /-- **UV Proper-Time Floor:** For `1 < q` and `0 < τ0`, every discrete Jackson step satisfies
 `0 < τ0 ≤ τ_j = τ0 * q^(2j)` (eliminating the `τ → 0⁺` continuum coincidence singularity). -/
@@ -235,21 +236,24 @@ theorem jacksonProperTime_ge_floor {τ0 q : K} (hτ0 : 0 < τ0) (hq : 1 < q) (j 
   have hge : τ0 ≤ τ0 * q ^ (2 * j) := le_mul_of_one_le_right (le_of_lt hτ0) hpow
   exact ⟨hge, lt_of_lt_of_le hτ0 hge⟩
 
-/-- Positivity and reciprocal closed form of `ℏ_q = 1 - q⁻¹` for `1 < q`:
-`0 < ℏ_q` and `(ℏ_q)⁻¹ = q / (q - 1)`. -/
-theorem hbarQ_pos_and_inv {q : K} (hq : 1 < q) :
-    0 < hbarQ q ∧ (hbarQ q)⁻¹ = q / (q - 1) := by
+/-- Positivity and reciprocal closed form of `ℏ_q = 1 - Ring.inverse q` for `1 < q` with
+`q` and `q - 1` units: `0 < ℏ_q` and `Ring.inverse (ℏ_q) = q * Ring.inverse (q - 1)`. -/
+theorem hbarQ_pos_and_inv {q : K} (hq : 1 < q) (huq : IsUnit q) (hu1 : IsUnit (q - 1)) :
+    0 < hbarQ q ∧ Ring.inverse (hbarQ q) = q * Ring.inverse (q - 1) := by
   unfold hbarQ
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqne : q ≠ 0 := ne_of_gt hq0
   have hsub : 0 < q - 1 := sub_pos.mpr hq
-  have hsubne : q - 1 ≠ 0 := ne_of_gt hsub
-  have heq : 1 - q⁻¹ = (q - 1) / q := by
-    rw [sub_div, div_self hqne, one_div]
+  have hqi_pos : 0 < Ring.inverse q := QOU.Core.RingInverse.inverse_pos_of_pos hq0 huq
+  have heq : 1 - Ring.inverse q = (q - 1) * Ring.inverse q := by
+    have hmul := Ring.mul_inverse_cancel q huq
+    linear_combination -hmul
   refine ⟨?_, ?_⟩
   · rw [heq]
-    exact div_pos hsub hq0
-  · rw [heq, inv_div]
+    exact mul_pos hsub hqi_pos
+  · apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+    have hmulq := Ring.mul_inverse_cancel q huq
+    have hmul1 := Ring.mul_inverse_cancel (q - 1) hu1
+    linear_combination hmul1 - Ring.inverse (q - 1) * hmulq
 
 /-- Telescoping identity `(1 - x) * ∑_{j < N} x^j = 1 - x^N` over any commutative ring. -/
 theorem one_sub_mul_geom_sum {R : Type*} [CommRing R] (x : R) (N : ℕ) :
@@ -261,40 +265,57 @@ theorem one_sub_mul_geom_sum {R : Type*} [CommRing R] (x : R) (N : ℕ) :
     ring
 
 /-- **Exact Closed Form & Uniform `1 / ℏ_q` UV Bound:**
-For `1 < q` and every `N : ℕ`:
-1. `uvRegulatorSum q N = (1 - (q⁻¹)^N) / hbarQ q`,
-2. `uvRegulatorSum q N < (hbarQ q)⁻¹ = q / (q - 1)`. -/
-theorem uvRegulatorSum_eq_and_lt_inv_hbarQ {q : K} (hq : 1 < q) (N : ℕ) :
-    uvRegulatorSum q N = (1 - (q⁻¹) ^ N) / hbarQ q ∧
-      uvRegulatorSum q N < (hbarQ q)⁻¹ := by
-  obtain ⟨hhbar_pos, _⟩ := hbarQ_pos_and_inv hq
-  have hhbar_ne : hbarQ q ≠ 0 := ne_of_gt hhbar_pos
-  have htele : hbarQ q * uvRegulatorSum q N = 1 - (q⁻¹) ^ N :=
-    one_sub_mul_geom_sum q⁻¹ N
-  have hclosed : uvRegulatorSum q N = (1 - (q⁻¹) ^ N) / hbarQ q := by
-    rw [← htele, mul_div_cancel_left₀ _ hhbar_ne]
+For `1 < q` with `q` and `q - 1` units and every `N : ℕ`:
+1. `uvRegulatorSum q N = (1 - (Ring.inverse q)^N) * Ring.inverse (hbarQ q)`,
+2. `uvRegulatorSum q N < Ring.inverse (hbarQ q)`. -/
+theorem uvRegulatorSum_eq_and_lt_inv_hbarQ {q : K} (hq : 1 < q)
+    (huq : IsUnit q) (hu1 : IsUnit (q - 1)) (N : ℕ) :
+    uvRegulatorSum q N = (1 - (Ring.inverse q) ^ N) * Ring.inverse (hbarQ q) ∧
+      uvRegulatorSum q N < Ring.inverse (hbarQ q) := by
+  obtain ⟨hhbar_pos, _⟩ := hbarQ_pos_and_inv hq huq hu1
+  have huhbar : IsUnit (hbarQ q) := by
+    have heq : hbarQ q = (q - 1) * Ring.inverse q := by
+      unfold hbarQ
+      have hmul := Ring.mul_inverse_cancel q huq
+      linear_combination -hmul
+    rw [heq]
+    exact hu1.mul huq.ringInverse
+  have htele : hbarQ q * uvRegulatorSum q N = 1 - (Ring.inverse q) ^ N :=
+    one_sub_mul_geom_sum (Ring.inverse q) N
+  have hclosed : uvRegulatorSum q N = (1 - (Ring.inverse q) ^ N) * Ring.inverse (hbarQ q) := by
+    calc uvRegulatorSum q N
+        = (Ring.inverse (hbarQ q) * hbarQ q) * uvRegulatorSum q N := by
+            rw [Ring.inverse_mul_cancel _ huhbar, one_mul]
+      _ = Ring.inverse (hbarQ q) * (hbarQ q * uvRegulatorSum q N) := by rw [mul_assoc]
+      _ = (1 - (Ring.inverse q) ^ N) * Ring.inverse (hbarQ q) := by rw [htele, mul_comm]
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqinv_pos : 0 < q⁻¹ := inv_pos.mpr hq0
-  have hpow_pos : 0 < (q⁻¹) ^ N := pow_pos hqinv_pos N
-  have hnum_lt : 1 - (q⁻¹) ^ N < 1 := sub_lt_self 1 hpow_pos
-  have hlt : (1 - (q⁻¹) ^ N) / hbarQ q < 1 / hbarQ q :=
-    div_lt_div_of_pos_right hnum_lt hhbar_pos
-  rw [one_div] at hlt
+  have hqinv_pos : 0 < Ring.inverse q := QOU.Core.RingInverse.inverse_pos_of_pos hq0 huq
+  have hpow_pos : 0 < (Ring.inverse q) ^ N := pow_pos hqinv_pos N
+  have hnum_lt : 1 - (Ring.inverse q) ^ N < 1 := sub_lt_self 1 hpow_pos
+  have hinv_pos : 0 < Ring.inverse (hbarQ q) :=
+    QOU.Core.RingInverse.inverse_pos_of_pos hhbar_pos huhbar
+  have hlt : (1 - (Ring.inverse q) ^ N) * Ring.inverse (hbarQ q) < Ring.inverse (hbarQ q) := by
+    simpa [one_mul] using mul_lt_mul_of_pos_right hnum_lt hinv_pos
   exact ⟨hclosed, hclosed.symm ▸ hlt⟩
 
 /-- **Continuum `q → 1⁺` (`ℏ_q → 0⁺`) Divergence:**
-For every positive threshold `0 < M`, whenever `1 < q` and `q - 1 < M⁻¹`, the UV regulator
-ceiling `(ℏ_q)⁻¹ = q / (q - 1)` strictly exceeds `M`. -/
-theorem inv_hbarQ_gt_of_sub_lt_inv {q M : K} (hM : 0 < M) (hq : 1 < q)
-    (hclose : q - 1 < M⁻¹) :
-    M < (hbarQ q)⁻¹ := by
-  obtain ⟨_, hinv⟩ := hbarQ_pos_and_inv hq
+For every positive unit threshold `0 < M`, whenever `1 < q` (with `q` and `q - 1` units) and
+`q - 1 < Ring.inverse M`, the UV regulator ceiling `Ring.inverse (hbarQ q)` strictly exceeds `M`. -/
+theorem inv_hbarQ_gt_of_sub_lt_inv {q M : K} (hM : 0 < M) (huM : IsUnit M) (hq : 1 < q)
+    (huq : IsUnit q) (hu1 : IsUnit (q - 1)) (hclose : q - 1 < Ring.inverse M) :
+    M < Ring.inverse (hbarQ q) := by
+  obtain ⟨_, hinv⟩ := hbarQ_pos_and_inv hq huq hu1
   rw [hinv]
   have hsub_pos : 0 < q - 1 := sub_pos.mpr hq
-  have hmul : (q - 1) * M < M⁻¹ * M := mul_lt_mul_of_pos_right hclose hM
-  rw [inv_mul_cancel₀ (ne_of_gt hM)] at hmul
+  have hinv1_pos : 0 < Ring.inverse (q - 1) :=
+    QOU.Core.RingInverse.inverse_pos_of_pos hsub_pos hu1
+  have hmul : (q - 1) * M < Ring.inverse M * M := mul_lt_mul_of_pos_right hclose hM
+  rw [Ring.inverse_mul_cancel M huM] at hmul
   have hlt_q : (q - 1) * M < q := lt_trans hmul hq
-  exact (lt_div_iff₀' hsub_pos).mpr hlt_q
+  have hscaled := mul_lt_mul_of_pos_right hlt_q hinv1_pos
+  have hlhs : (q - 1) * M * Ring.inverse (q - 1) = M := by
+    rw [mul_right_comm, Ring.mul_inverse_cancel (q - 1) hu1, one_mul]
+  rwa [hlhs] at hscaled
 
 end JacksonUVRegulator
 

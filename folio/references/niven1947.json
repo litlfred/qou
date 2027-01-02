@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "niven1947",
+  "type": "article-journal",
+  "title": "A simple proof that π is irrational",
+  "author": [
+    {
+      "family": "Niven",
+      "given": "Ivan"
+    }
+  ],
+  "container-title": "Bulletin of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1947
+      ]
+    ]
+  },
+  "volume": "53",
+  "issue": "6",
+  "page": "509",
+  "URL": "https://heuklyd.github.io/papers/pdf/Niven-1947.pdf",
+  "note": "verified 2026-12-27 on a scan of the printed article (title, author, Bull. AMS 53 (6), p. 509, 1947). No DOI was checked."
+}

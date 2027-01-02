@@ -4,61 +4,70 @@
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.866Z\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:29
+msgctxt "title"
+msgid "A bar-invariant combination of the Hoefsmit coupling"
+msgstr ""
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:60
+msgctxt "title"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Lusztig 典范基、AJ 对应与逆极限"
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:4
 msgctxt "title"
 msgid "Stochastic Mechanics"
 msgstr "随机力学"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:40
 msgctxt "title"
-msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
-msgstr "随机 Markov 核、导航波适用范围与对数均值链式法则"
+msgid "The Markov closure of $\\sigma_1^2$"
+msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Markov braid-closure axioms and polynomial bar-involution tables"
-msgstr "Markov 辫闭合公理与多项式杠对合表"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
-msgstr "$c_5$ 的 Leibniz 杠分解与 Temperley–Lieb Bratteli 游走"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The Markov closure map and $c_k$ extraction"
-msgstr "马尔可夫闭合映射与 $c_k$ 的提取"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
-msgstr "经典极限函子、量子能隙坍缩与 Hochschild 形变塔"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Wigner obstruction reduction and twisted Hochschild tables"
-msgstr "Wigner 阻碍约化与扭曲 Hochschild 表"
-
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:50
 msgctxt "title"
 msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
 msgstr "Reeb 无穷小与动机–Galois 辫交换"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:18
 msgctxt "title"
-msgid "Classical limit: implications"
-msgstr "经典极限：推论"
+msgid "The stochastic reading"
+msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
-msgstr "Lusztig 典范基、AJ 对应与逆极限"
+#~ msgctxt "title"
+#~ msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+#~ msgstr "随机 Markov 核、导航波适用范围与对数均值链式法则"
+
+#~ msgctxt "title"
+#~ msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+#~ msgstr "Markov 辫闭合公理与多项式杠对合表"
+
+#~ msgctxt "title"
+#~ msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+#~ msgstr "$c_5$ 的 Leibniz 杠分解与 Temperley–Lieb Bratteli 游走"
+
+#~ msgctxt "title"
+#~ msgid "The Markov closure map and $c_k$ extraction"
+#~ msgstr "马尔可夫闭合映射与 $c_k$ 的提取"
+
+#~ msgctxt "title"
+#~ msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+#~ msgstr "经典极限函子、量子能隙坍缩与 Hochschild 形变塔"
+
+#~ msgctxt "title"
+#~ msgid "Wigner obstruction reduction and twisted Hochschild tables"
+#~ msgstr "Wigner 阻碍约化与扭曲 Hochschild 表"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: implications"
+#~ msgstr "经典极限：推论"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

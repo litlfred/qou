@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-droplet-skin-ratio-free",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:droplet-skin-ratio-free",
+  "kind": "proof",
+  "title": "Completing the square in the split",
+  "leanRef": "qou:QOU.Nuclear.DropletSkinRatioFree.skin_ratio_free",
+  "text": "droplet-skin-ratio-free-proof.md",
+  "provenance": "authored"
+}

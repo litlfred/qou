@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "carlson1916",
+  "type": "article-journal",
+  "title": "Arkiv för matematik, astronomi och fysik 11, no. 21 (title not verified)",
+  "author": [
+    {
+      "given": "Fritz",
+      "family": "Carlson"
+    }
+  ],
+  "container-title": "Arkiv för matematik, astronomi och fysik",
+  "volume": "11",
+  "issue": "21",
+  "issued": {
+    "date-parts": [
+      [
+        1916
+      ]
+    ]
+  },
+  "note": "Cited by Pólya 1920 (polya1920-ganze-ganzwertige-funktionen, fn. 3) together with carlson1914; see docs/audits/2026-12-06-carlson-gamma-ingest-and-numeric-vs-lean-triage.md. UNVERIFIED: the title was not read; only volume and number are known. ACCESS (checked 2026-12-27): public domain by age, but no copy reachable from this container. Needs an owner-supplied PDF."
+}

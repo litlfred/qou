@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:15:41.371617+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T15:15:11.048324+00:00",
   "computation": "qbeta-nz-even-series-fourone",
   "scriptFile": "qbeta_nz_even_series_fourone_probe.py",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "description": "NZ even-series probe for 4\u2081 from the CCGLS A-polynomial: numeric parity of v(u) (NZ85 oddness, convention-free), Cauchy-extracted series coefficients with \u211a(\u221a\u22123) recognition of \u03c4 and v\u2083, and the convention-free next-order ratio v\u2083/(2\u03c4) evaluated at the #3573 anchor coordinates (report-only). Companion to the Lean parity prune QOU/Knot/NeumannZagierParity.lean (no u\u00b3 rung). No c_k proposed; nothing wired.",
   "precisionMetadata": {
     "compute_dps": 60,
@@ -89,9 +89,9 @@
     }
   ],
   "allPassed": true,
-  "durationSeconds": 0.089304,
-  "scriptHash": "67eafc791b07",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "durationSeconds": 0.0961,
+  "scriptHash": "580586e18d62",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

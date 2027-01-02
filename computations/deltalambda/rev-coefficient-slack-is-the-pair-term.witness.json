@@ -1,6 +1,6 @@
 {
   "schema": "qou-witness/v1",
-  "computedAt": "2026-12-23T06:34:01.487704+00:00",
+  "computedAt": "2027-01-02T10:33:29.520634+00:00",
   "computation": "rev_coefficient_slack_is_the_pair_term_probe.py",
   "bean": "qou-hok7",
   "anchor": "physical_proton",
@@ -170,7 +170,10 @@
     }
   ],
   "verdict": "The bracket's 1.71x width is the single term E_2 per row, discarded by the bound's R <= (l-1)C step. Open problem relocated to a pair-term lower bound under the energy trade-off. NOT established: that the true coefficient is A*sqrt2.",
-  "engine": "python",
-  "scriptHash": "e1231ab4ffd1",
-  "commitSha": "59720b840120ebd39a9be0cac2c8c49802af3368"
+  "scriptHash": "0fd6d095a39f",
+  "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "engine": "mpmath",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

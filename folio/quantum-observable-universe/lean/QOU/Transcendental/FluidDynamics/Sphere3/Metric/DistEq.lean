@@ -1,29 +1,9 @@
-import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstDist
+import MathlibContrib.Analysis.Sphere3.Metric.DistEq
 
 /-!
-# The unit 3-sphere with its geodesic distance: `dist_eq`
+# `QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistEq` (import shim)
 
-Part of `QOU.Transcendental.FluidDynamics.Sphere3.Metric`.
-
-Archimedean step: T3 `dist_eq`
-
--- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
---   hyperbolic 3-space*.
+This module moved to `MathlibContrib.Analysis.Sphere3.Metric.DistEq` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistEq` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Topology Set InnerProductGeometry Real
-
-namespace QOU.FluidDynamics
-
-local notation "⟪" x ", " y "⟫" => inner ℝ x y
-
-namespace S3
-
-/-- **The distance** is the angle. -/
-theorem dist_eq (p q : S3) : dist p q = angle p.v q.v := rfl
-
-end S3
-
-end QOU.FluidDynamics

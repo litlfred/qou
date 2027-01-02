@@ -17,7 +17,7 @@ import coulomb_alpha_one_radius_probe as P  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
 from alpha_radial_overlap_probe import R_ho  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402  (q0-anchor refill ratchet)
 mp = P.mp
 
 HL = {"216Th": (90, 216, mp.mpf("26.3e-3"), mp.mpf(1)), "218Th": (90, 218, mp.mpf("122e-9"), mp.mpf(1))}
@@ -34,7 +34,7 @@ def main() -> int:
     m_n = P.codata("proton mass energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
     r0 = cf * lam
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(P.q_at(dps=P.WORK_DPS))
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(P.q_at(dps=P.WORK_DPS))
     ame = P.ALPHA.load_ame2020_by_za(P.ALPHA.AME_JSON_PATH)
     ea = ame[(2, 4)]
     m_alpha = four * u + mp.mpf(ea["mass_excess_keV"]) / 1000 - two * m_e
@@ -64,9 +64,9 @@ def main() -> int:
     checks = {"T1_qs_within_0p21dex": abs(mp.mpf(r["dex_qs5"])) <= mp.mpf("0.21"),
               "T2_trend_continues": mp.mpf(r["dex_qs5"]) >= mp.mpf("-0.031")}
     print(json.dumps(checks, indent=1))
-    (_HERE / "th.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-quasispin-th", "prereg": "PREREGISTRATION-th.md",
+    (_HERE / "th.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({"id": "alpha-quasispin-th", "prereg": "PREREGISTRATION-th.md",
         "data": {"S_req": {k: mp.nstr(v, 10) for k, v in sreq.items()}, "rho": {k: mp.nstr(v, 10) for k, v in rho.items()},
-                 "rows": rows, "checks": checks}}, "proton"), indent=1) + "\n")
+                 "rows": rows, "checks": checks}}, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")
     return 0
 
 

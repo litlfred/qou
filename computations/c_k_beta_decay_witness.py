@@ -173,10 +173,10 @@ def main() -> int:
               f"{mp.nstr(mp.mpf(r['bound_ppb']), 8):>17}")
     print()
     print(f"  Observed N=0 residual (single-wrap Q_β vs CODATA):")
-    print(f"    |Q_β^A - Q_β^CODATA|/Q_β^CODATA = {mp.nstr(r_0_observed_rel, 8)}  ({float(r_0_observed_rel*100):.4f}%)")
+    print(f"    |Q_β^A - Q_β^CODATA|/Q_β^CODATA = {mp.nstr(r_0_observed_rel, 8)}  ({mp.nstr(r_0_observed_rel * 100, 6)}%)")
     print(f"    |Q_β^A - Q_β^CODATA|            = {mp.nstr(r_0_observed_kev, 8)} keV")
     print()
-    print(f"  Bound at N=0                     = {mp.nstr(bound_n0_rel, 8)}  ({float(bound_n0_rel*100):.4f}%)")
+    print(f"  Bound at N=0                     = {mp.nstr(bound_n0_rel, 8)}  ({mp.nstr(bound_n0_rel * 100, 6)}%)")
     print(f"  margin = observed/bound          = {mp.nstr(margin, 6)}  (≤ 1 → inside bound ✓)")
     print(f"  speedup = bound/observed         = {mp.nstr(speedup, 6)}× (actual fall-off faster than ceiling)")
 
@@ -224,7 +224,7 @@ def main() -> int:
         # witness schema types `computed` as number|string precisely for this.
         computed=fmt(max_ge_ratio_dev),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
     )
 
     # The observation must sit inside the bound (margin ≤ 1).

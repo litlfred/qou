@@ -55,7 +55,16 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from math import comb  # noqa: E402
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 import mass_binding_dashboard as mbd  # noqa: E402
 import mpmath as mp  # noqa: E402
@@ -96,7 +105,7 @@ def run():
     ame = mbd._ame_table()
 
     def Bsym_prod(Z, N):
-        return E0 * (comb(Z, 2) * L["pp"] + Z * N * L["pn"] + comb(N, 2) * L["nn"])
+        return E0 * (_comb(Z, 2) * L["pp"] + Z * N * L["pn"] + _comb(N, 2) * L["nn"])
 
     def bame(Z, A):
         t = ame.get((Z, A))
@@ -109,7 +118,7 @@ def run():
         # Strong-core charge-symmetric split is 0 by the gg result (L_pp=L_pn=L_nn);
         # the higher-Z member loses ΔE_C of binding to extra Coulomb repulsion.
         dB_strong_cs = 0.0
-        dE_coulomb = float(mirror_displacement_mev(Zhi, Zlo, A, cell="q0sq"))  # > 0
+        dE_coulomb = float(mirror_displacement_mev(Zhi, Zlo, A, cell="q0sq"))  # float64-ok: frozen witness JSON float field (zero-drift)
         dB_pred = dB_strong_cs + dE_coulomb          # B(lo) − B(hi) predicted
         dB_ame = None
         blo, bhi = bame(Zlo, A), bame(Zhi, A)
@@ -122,16 +131,16 @@ def run():
             # recorded (`data.r0_fm`, `data.rows[].A`). Adding it would push this
             # witness's raw-float64 count 28 -> 31, i.e. a ratchet REGRESSION, to
             # carry a number the reader can already reconstruct.
-            "E_C_lo": float(coulomb_energy_mev(Zlo, A)),
-            "E_C_hi": float(coulomb_energy_mev(Zhi, A)),
+            "E_C_lo": float(coulomb_energy_mev(Zlo, A)),  # float64-ok: frozen witness JSON float field (zero-drift)
+            "E_C_hi": float(coulomb_energy_mev(Zhi, A)),  # float64-ok: frozen witness JSON float field (zero-drift)
             "dE_coulomb": dE_coulomb, "dB_pred_cs_plus_coulomb": dB_pred,
             "dB_AME": dB_ame, "dB_prod_sigma": dB_prod,
             "resid_cs_coulomb": (dB_pred - dB_ame) if dB_ame is not None else None,
             "resid_prod": (dB_prod - dB_ame) if dB_ame is not None else None,
         })
     return {"q0": q0, "E0_MeV": E0,
-            "alpha_hbar_c": float(alpha_em_hbar_c_mev_fm()),
-            "r0_fm": float(R0_FM), "rows": rows}
+            "alpha_hbar_c": float(alpha_em_hbar_c_mev_fm()),  # float64-ok: frozen witness JSON float field (zero-drift)
+            "r0_fm": float(R0_FM), "rows": rows}  # float64-ok: frozen witness JSON float field (zero-drift)
 
 
 def report(res):
@@ -152,7 +161,7 @@ def report(res):
         if r["resid_cs_coulomb"] is None:
             continue
         rc, rp = r["resid_cs_coulomb"], r["resid_prod"]
-        ratio = abs(rp / rc) if rc else float("inf")
+        ratio = abs(rp / rc) if rc else mp.inf
         print(f"| {r['pair']} | {rc:+.3f} | {rp:+.3f} | {ratio:.1f}× |")
 
     print("\n## Verdict\n")

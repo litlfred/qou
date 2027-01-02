@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T19:03:24.393246+00:00",
-  "commitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:22:56.882573+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "block_trace_p_equals_lean_trP",
@@ -123,11 +123,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2332,
+  "durationMs": 181,
   "computation": "binding-block-multiplicative",
   "scriptFile": "binding_block_multiplicative.py",
   "scriptHash": "aa4a2aad12df",
-  "scriptCommitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -135,13 +135,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -1224,11 +1223,11 @@
     "upstream_witness_hashes": [
       {
         "path": "binding-via-interface-knot.witness.json",
-        "sha256": "086e453ca86c9e7ed38dbae451d7094ba92856b795277e4e5e9c75388e657e60",
-        "size_bytes": 29646,
-        "commitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
-        "scriptCommitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
-        "computedAt": "2026-12-24T17:29:26.709539+00:00"
+        "sha256": "3fe2363af9a8be79032de6063436fb59470602d3e0dacabb81b13c45b4955230",
+        "size_bytes": 29873,
+        "commitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+        "scriptCommitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
+        "computedAt": "2026-12-24T19:03:36.035935+00:00"
       }
     ]
   },

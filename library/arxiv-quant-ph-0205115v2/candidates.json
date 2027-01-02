@@ -1,0 +1,191 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-quant-ph-0205115v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "pdf_sha256": "99d6536a470603889442c51daf0bebeebf2d8487462e41910c8d8a0cfaf07399",
+    "file": "arxiv-quant-ph-0205115v2.pdf"
+  },
+  "provenance": {
+    "title": "Both Toffoli and Controlled-NOT need little help to do universal quantum computation",
+    "authors": "Yaoyun Shi",
+    "arxiv": {
+      "id": "quant-ph/0205115",
+      "version": "2",
+      "primary_class": "quant-ph",
+      "stamp_date": "26 May 2002"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 11,
+    "by_kind": {
+      "theorem": 5,
+      "lemma": 4,
+      "proposition": 2
+    },
+    "formalization_candidates": 11
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1.1",
+      "name": null,
+      "statement": "The Toffoli gate together with any one-qubit real gate that does not preserve the computational basis is universal for quantum computing (our wording).",
+      "section_file": null,
+      "section_title": "1 Introduction",
+      "pages": "2",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Formalised: `QOU.InformationTheory.ToffoliHadamard.Universal.shi_theorem_1_1`.",
+      "fair_use": "short statement in our own words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1.2",
+      "name": null,
+      "statement": "The controlled NOT together with a one-qubit real gate T is universal for quantum computing when the square of T does not preserve the computational basis (our wording).",
+      "section_file": null,
+      "section_title": "1 Introduction",
+      "pages": "2",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Formalised: `QOU.InformationTheory.ToffoliHadamard.Universal.shi_theorem_1_2`.",
+      "fair_use": "short statement in our own words identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "3 Completeness proofs",
+      "pages": "4",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "3 Completeness proofs",
+      "pages": "4",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "3.3",
+      "name": "Wlodarski",
+      "statement": null,
+      "section_file": null,
+      "section_title": "3 Completeness proofs",
+      "pages": "4",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "3.4",
+      "name": "Kitaev",
+      "statement": null,
+      "section_file": null,
+      "section_title": "3 Completeness proofs",
+      "pages": "4",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.1",
+      "name": "Barenco et al.",
+      "statement": null,
+      "section_file": null,
+      "section_title": "4 Alternative proof for Theorem 1.1",
+      "pages": "6",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "4 Alternative proof for Theorem 1.1",
+      "pages": "6",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.4",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "4 Alternative proof for Theorem 1.1",
+      "pages": "7",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.5",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "4 Alternative proof for Theorem 1.1",
+      "pages": "8",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.6",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "4 Alternative proof for Theorem 1.1",
+      "pages": "10",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    }
+  ]
+}

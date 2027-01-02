@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F9` Final Binary Ribbon-Dressing Discrimination `(0,0,1,0)` vs `(1,1,1,0)` & Strong-CP `θ̄_QCD = 0` Skew-Cayley Protection Bridge
@@ -70,14 +71,6 @@ namespace QOU.StandardModel.F9FinalRibbonBitAndStrongCPProtectionBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 0 < vi := by
-  have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  rcases le_or_gt vi 0 with hle | hpos
-  · have h1 : v * vi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hvpos) hle
-    rw [hv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
 
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
@@ -175,7 +168,7 @@ theorem f9_final_binary_bit_duality_and_mutual_exclusion {R : Type*}
     (∀ au : R, ¬ (cd = q3 ^ 2 * au ^ 2 ∧ ad ^ 2 = q3 ^ 2 * au ^ 2)) := by
   intro h q2 q3
   have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hvipos : 0 < vi := inv_pos_of_gt_one hv hv1
+  have hvipos : 0 < vi := UnitGtOneDichotomy.pos_of_one_lt hv hv1
   have hvilt1 : vi < 1 := inv_lt_one_of_gt_one hv hv1
   have hhpos : 0 < h := by
     dsimp only [h]
@@ -266,7 +259,7 @@ theorem f9_branch1_vs_branch0_jarlskog_strict_sandwich {R : Type*}
     (0 < J0 ∧ v * J0 < J1 ∧ J1 < v ^ 3 * J0) := by
   intro h q2 q3 J0 J1
   have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hvipos : 0 < vi := inv_pos_of_gt_one hv hv1
+  have hvipos : 0 < vi := UnitGtOneDichotomy.pos_of_one_lt hv hv1
   have hvilt1 : vi < 1 := inv_lt_one_of_gt_one hv hv1
   have hv2pos : 0 < v ^ 2 := pow_pos_of_pos hvpos 2
   have hvi2pos : 0 < vi ^ 2 := pow_pos_of_pos hvipos 2

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # The sign of the nuclear Skein polynomial
@@ -156,18 +157,12 @@ section Sign
 
 variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {q qi z half : S}
 
-private theorem inv_facts (h1 : 1 < q) (hq : q * qi = 1) : 0 < qi ∧ qi < 1 := by
-  have h0 : 0 < qi := by
-    by_contra h
-    nlinarith [mul_nonneg (by linarith : (0 : S) ≤ q) (by linarith : (0 : S) ≤ -qi)]
-  exact ⟨h0, by nlinarith⟩
-
 private theorem half_pos' (h2 : 2 * half = 1) : 0 < half := by linarith
 
 /-- The traced volume of a proton is positive for every `q > 1`. -/
 theorem volume_proton_pos (h1 : 1 < q) (hq : q * qi = 1) (hz : z * (q + qi) = q ^ 2)
     (h2 : 2 * half = 1) (l : List Bool) : 0 < volume q qi z half true l := by
-  obtain ⟨hi, hi1⟩ := inv_facts h1 hq
+  obtain ⟨hi, hi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hq h1
   have hh := half_pos' h2
   have hs : 0 < q + qi := by linarith
   have hqp : 1 ≤ q ^ l.count true := one_le_pow₀ h1.le
@@ -187,7 +182,7 @@ theorem volume_neutron_sign (h1 : 1 < q) (hq : q * qi = 1) (hz : z * (q + qi) = 
     (h2 : 2 * half = 1) (l : List Bool) :
     ∃ c : S, 0 < c ∧ (q + qi) ^ 2 * volume q qi z half false l =
       c * (q ^ 2 + 1 + qi ^ 2 + (-1) ^ l.length * q ^ (2 * l.count false)) := by
-  obtain ⟨hi, -⟩ := inv_facts h1 hq
+  obtain ⟨hi, -⟩ := UnitGtOneDichotomy.pos_and_lt_one hq h1
   refine ⟨(half * (q + qi)) ^ l.count true * qi ^ l.count false,
     mul_pos (pow_pos (mul_pos (half_pos' h2) (by linarith)) _) (pow_pos hi _), ?_⟩
   have e : qi ^ l.count false * q ^ (2 * l.count false) = q ^ l.count false := by
@@ -200,7 +195,8 @@ theorem volume_neutron_pos_iff (h1 : 1 < q) (hq : q * qi = 1) (hz : z * (q + qi)
     0 < volume q qi z half false l ↔
       0 < q ^ 2 + 1 + qi ^ 2 + (-1) ^ l.length * q ^ (2 * l.count false) := by
   obtain ⟨c, hc, he⟩ := volume_neutron_sign h1 hq hz h2 l
-  have hs : 0 < (q + qi) ^ 2 := pow_pos (by linarith [(inv_facts h1 hq).1]) 2
+  have hs : 0 < (q + qi) ^ 2 :=
+    pow_pos (by linarith [(UnitGtOneDichotomy.pos_and_lt_one hq h1).1]) 2
   rw [← mul_pos_iff_of_pos_left hs, he, mul_pos_iff_of_pos_left hc]
 
 /-- A neutron followed by an even number of nucleons has positive traced volume. -/
@@ -276,12 +272,13 @@ theorem skein_odd_pos_iff (h1 : 1 < q) (hq : q * qi = 1) (hz : z * (q + qi) = q 
     0 < skein q qi z half (alternating [true] m) ↔
       0 < ∏ n ∈ Finset.range m, (q ^ 2 + 1 + qi ^ 2 - q ^ (2 * n)) := by
   obtain ⟨c, hc, he⟩ := skein_odd_sign h1 hq hz h2 m
-  have hs : 0 < (q + qi) ^ (2 * m) := pow_pos (by linarith [(inv_facts h1 hq).1]) _
+  have hs : 0 < (q + qi) ^ (2 * m) :=
+    pow_pos (by linarith [(UnitGtOneDichotomy.pos_and_lt_one hq h1).1]) _
   rw [← mul_pos_iff_of_pos_left hs, he, mul_pos_iff_of_pos_left hc]
 
 private theorem first_factors (h1 : 1 < q) (hq : q * qi = 1) :
     0 < q ^ 2 + 1 + qi ^ 2 - q ^ (2 * 0) ∧ 0 < q ^ 2 + 1 + qi ^ 2 - q ^ (2 * 1) := by
-  have := pow_pos (inv_facts h1 hq).1 2
+  have := pow_pos (UnitGtOneDichotomy.pos_and_lt_one hq h1).1 2
   have h0 : 0 < q := by linarith
   constructor
   · have : 0 < q ^ 2 := pow_pos h0 2

@@ -44,7 +44,7 @@ volume-based c_αα. This mirrors the proton case:
 
 i.e. `|tr_M|` alone is NOT the right substrate-pure derivation
 of binding/mass scales — the framework's volume × ℏ_q² × linking-
-weight machinery is the correct chain (per `prop:geom-universality`
+weight machinery is the correct chain (per `geom-universality` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 and the VolDensity formula). This script is a NEGATIVE finding: the
 Markov-trace value is interesting but does NOT substitute for the
 literature `Vol(7²_1)` in `alpha_cluster_recursion.py`.
@@ -125,7 +125,7 @@ def main() -> int:
     print(f"\n  7²_1 braid word (B_3): {braid}")
     print(f"  (length {len(braid)} crossings)")
     print(f"\n  q_0 (50 dps) = {q_str}")
-    print(f"  m_e = {float(M_E_MEV):.10f} MeV")
+    print(f"  m_e = {mp.nstr(mp.mpf(str(M_E_MEV)), 12)} MeV")
 
     # Markov trace under both conventions — mpf at 50 dps (L1 floor)
     print(f"\n[1/3] Markov trace under Wenzl Jones-Markov convention "

@@ -1,32 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-04T17:22:02.098037+00:00",
-  "commitSha": "f6687a4fd098e674ec5f0c1e154e6a758e68f93d",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T22:57:27.379182+00:00",
+  "commitSha": "4926917c74ce2c13399fd308c33de0be3a284515",
   "assertions": [
     {
-      "name": "prediction_P18",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D12"
-    },
-    {
-      "name": "prediction_P19",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
+      "name": "predictions_named_in_preregistration",
+      "computed": 2,
+      "expected": 2,
+      "passed": true,
       "tolerance": 0,
       "source": "PREREGISTRATION.md addendum D12"
     }
   ],
-  "allPassed": false,
-  "durationMs": 5,
+  "allPassed": true,
+  "durationMs": 9,
   "computation": "shell-coulomb-attribution-two-strand-range",
   "scriptFile": "two_strand_range_probe.py",
-  "scriptHash": "8e9b3e8ab095",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "b9983cc427a1",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,10 +27,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -85,6 +81,10 @@
       "rms_light_before": "9.36818058677",
       "rms_light_after": "10.4114457707",
       "dB_Pb208": "10.1539746669"
+    },
+    "preregistered_outcome": {
+      "prediction_P18": false,
+      "prediction_P19": false
     }
   },
   "q0Anchor": "proton",

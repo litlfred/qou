@@ -28,6 +28,13 @@ tune a multiplier. Calibrate on the substrate torus (theta_torus = 2 log q0).
 To parametrise we use s = sqrt(q) (everything rational in s -> no slow radical simplify);
 d/dq f = (df/ds)/(2s).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json
 import os
 import sys

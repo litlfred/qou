@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yagi2013",
+  "type": "article-journal",
+  "title": "I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars",
+  "author": [
+    {
+      "family": "Yagi",
+      "given": "Kent"
+    },
+    {
+      "family": "Yunes",
+      "given": "Nicolás"
+    }
+  ],
+  "container-title": "Science",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "341",
+  "page": "365-368",
+  "DOI": "10.1126/science.1236462",
+  "URL": "https://arxiv.org/abs/1302.4499",
+  "note": "verified 2026-12-27 on the arXiv record 1302.4499 (authors, journal-ref Science 341, 365 (2013), DOI). The arXiv title is the short 'I-Love-Q'; the published subtitle and the last page 368 were not checked on a publisher page. The Lean site also names the companion review Phys. Rep. 681 (2017) 1-72, which this entry does not cover."
+}

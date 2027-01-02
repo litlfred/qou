@@ -1,0 +1,55 @@
+{
+ "probe": "lamb_selfenergy_a50_realstate/stage1",
+ "scriptFile": "computations/probes/lamb_selfenergy_a50_realstate/stage1_selfenergy_realstate.py",
+ "photon_mass": "0.001",
+ "subtraction_point": "p2=0.5 m^2",
+ "rows": [
+  {
+   "p2": "0.9",
+   "A_sub_feynman": "-0.05174874068609872711875826",
+   "A_sub_realstate": "-0.05174874068609872711875826",
+   "B_sub_feynman": "0.1391747305137008404561976",
+   "B_sub_realstate": "0.1391747305137008404561976",
+   "gap_bound_A": "2.29e-43",
+   "gap_bound_B": "4.58e-43"
+  },
+  {
+   "p2": "0",
+   "A_sub_feynman": "0.03346516690835262942712346",
+   "A_sub_realstate": "0.03346516690835262942712346",
+   "B_sub_feynman": "-0.09767057558475766668067326",
+   "B_sub_realstate": "-0.09767057558475766668067326",
+   "gap_bound_A": "1.40e-44",
+   "gap_bound_B": "2.81e-44"
+  },
+  {
+   "p2": "-3",
+   "A_sub_feynman": "0.1182610002125694233220909",
+   "A_sub_realstate": "0.1182610002125694233220909",
+   "B_sub_feynman": "-0.3677191447162068950985751",
+   "B_sub_realstate": "-0.3677191447162068950985751",
+   "gap_bound_A": "1.05e-44",
+   "gap_bound_B": "2.10e-44"
+  },
+  {
+   "p2": "-100",
+   "A_sub_feynman": "0.3616930112939897237948419",
+   "A_sub_realstate": "0.3616930112939897237948419",
+   "B_sub_feynman": "-1.263085224179394614868867",
+   "B_sub_realstate": "-1.263085224179394614868867",
+   "gap_bound_A": "2.83e-41",
+   "gap_bound_B": "3.31e-43"
+  }
+ ],
+ "worst_gap_bound": "2.83e-41",
+ "P1_held": true,
+ "scriptHash": "758add8c6feb",
+ "scriptCommitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+ "commitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+ "engine": "python-flint",
+ "computedAt": "2026-12-31T15:29:42.614438+00:00",
+ "durationMs": 0,
+ "engineVersion": "python-flint 0.9.0",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "codata2010",
+  "type": "article-journal",
+  "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2010",
+  "author": [
+    { "family": "Mohr", "given": "Peter J." },
+    { "family": "Taylor", "given": "Barry N." },
+    { "family": "Newell", "given": "David B." }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "84",
+  "page": "1527-1605",
+  "issued": { "date-parts": [[2012]] },
+  "DOI": "10.1103/RevModPhys.84.1527",
+  "URL": "https://arxiv.org/abs/1203.5425",
+  "note": "Section IV.A.1 gives the full hydrogen energy-level theory term by term (self energy A62, A61, G_SE; vacuum polarisation V61, G_VP, Wichmann-Kroll; two-photon B40-B71; recoil E_S, E_R, E_RR, E_SEN; finite size E_NS). Used for the higher-order Lamb-shift terms (lamb_higher_order_terms_probe.py). Ingested as library/arxiv-1203.5425v1 (page sections), 2026-12-27."
+}

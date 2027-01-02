@@ -38,7 +38,8 @@ include hν hf hμ ho hz in
 the manifold**: `Σ aσ · vol(str σ) = Vol(M)`. -/
 theorem Geom.Quot.sum_svol_fund (lft : C(Δ (m + 1), M) → C(Δ (m + 1), Y))
     (hl : ∀ σ, p.comp (lft σ) = σ) :
-    (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ :=
-  h.sum_svol_eq hν hf hμ z (h.cover.marks_of_fund hg ho hz) lft hl
+    (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ := by
+  have h1 := h.sum_svol_eq hν hf hμ z (h.cover.marks_of_fund hg ho hz) lft hl MeasurableSet.univ
+  rwa [preimage_univ] at h1
 
 end MathlibExt.StraightDegree

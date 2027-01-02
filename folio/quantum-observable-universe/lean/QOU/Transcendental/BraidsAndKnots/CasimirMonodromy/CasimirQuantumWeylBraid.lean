@@ -30,7 +30,7 @@ theorem casimir_quantumWeyl_braid (hx : GLRelations x) (σ' : QWt qO (cartanA m)
       ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, (∀ μ, ∀ v ∈ weightSpace x μ, σ'.P μ (U (1 ⊗ₜ[ℂ] v)) = U (1 ⊗ₜ[ℂ] v)) ∧
         ∀ (g : BraidGroup m) z, U (formalAct (casimirFormal hx g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
   obtain ⟨U, hUP, hU⟩ := casimir_quantumWeyl hx σ' hwt hN
-  let f : (Module.End ℂ V)⟦X⟧ →+* Module.End ℂ⟦X⟧ W := (U.algConj ℂ⟦X⟧ : Module.End ℂ⟦X⟧ (ℂ⟦X⟧ ⊗[ℂ] V) →+* Module.End ℂ⟦X⟧ W).comp formalAct
+  let f : (Module.End ℂ V)⟦X⟧ →+* Module.End ℂ⟦X⟧ W := (U.conjAlgEquiv ℂ⟦X⟧ : Module.End ℂ⟦X⟧ (ℂ⟦X⟧ ⊗[ℂ] V) →+* Module.End ℂ⟦X⟧ W).comp formalAct
   have hf : ∀ p z, f p (U z) = U (formalAct p z) := fun p z => by
     change U (formalAct p (U.symm (U z))) = _
     rw [LinearEquiv.symm_apply_apply]

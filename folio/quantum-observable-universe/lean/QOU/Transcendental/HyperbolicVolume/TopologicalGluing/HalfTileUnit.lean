@@ -45,14 +45,15 @@ theorem exists_unit_halfTile (R : Type) [CommRing R] (hg : g.Full) (hp : IsLocal
     show (ε * δ) • _ = (1 : R) • _
     rw [mul_comm, mul_smul, hε, hδ, one_smul]
   refine ⟨⟨δ, ε, by rw [mul_comm]; exact hunit, hunit⟩, ?_⟩
-  have h3 : relCls _ 2 (⟨single (halfTile G i) (1 : R), hbd⟩ - δ • ⟨_, H.mem_cyc (k := R)⟩) = 0 := by
+  let a : relCyc (onSetCpx R (inS ({Quot.mk _ (i, centre)}ᶜ : Set (GluedSimplices G)))) 2 := ⟨single (halfTile G i) (1 : R), hbd⟩
+  have h3 : relCls _ 2 (a - δ • ⟨_, H.mem_cyc (k := R)⟩) = 0 := by
     rw [map_sub, map_smul, sub_eq_zero]; exact hδ.symm
   obtain ⟨b, hb⟩ := (relCls_eq_zero_iff _ 2 _).1 h3
   refine ⟨b, ?_⟩
   convert hb using 1
   congr 1
   show _ = single (halfTile G i) (1 : R) - δ • single _ (1 : R)
-  rw [smul_single_one]
+  exact congrArg (single (halfTile G i) (1 : R) - ·) (smul_single_one (α := (singular (GluedSimplices G)).S 3) (p.comp τ) δ).symm
 
 end QOU.HyperbolicVolume.TopologicalGluing
 

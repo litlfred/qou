@@ -15,7 +15,7 @@ On three strands the scalars are `q^6`, `1`, `q^{-6}` for `(3)`, `(2,1)`, `(1,1,
 LaTeX label: `prop:twist-block-constraints`
 
 -- Ref: [wenzl1988] §2
--- Ref: [ram1997-seminormal-representations] (3.20), Theorem 3.22
+-- Ref: [ram1997] (3.20), Theorem 3.22
 -/
 
 set_option autoImplicit false
@@ -72,7 +72,7 @@ theorem fullTwist_scalar (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q) (n
       | empty => simp
       | cons a s ha ih =>
         rw [Finset.cons_val, Multiset.map_cons, Multiset.prod_cons, ih, Finset.sum_cons, mul_add,
-          rzpow_add (isUnit_of_mul_eq_one q qi hqi)]
+          rzpow_add (IsUnit.of_mul_eq_one (a := q) qi hqi)]
     rw [← h3, esymm_card]
     exact h4 μ.cells
   rw [h1, (jm_esymm_central_and_spectrum q qi hqi hq2 n (n + 1)).2 hN, h2]

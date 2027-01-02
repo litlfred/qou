@@ -45,11 +45,11 @@ theorem exists_extension (k : Type*) [Field k] [Finite k] {n : ℕ} (hn : 0 < n)
       rw [pow_mul]; simpa using Nat.sub_dvd_pow_sub_pow (p ^ m) 1 n
     rw [hc, pow_mul]
     simpa using sub_dvd_pow_sub_pow (X ^ (p ^ m - 1) : (ZMod p)[X]) 1 c
-  have hsplit : Splits (algebraMap (ZMod p) (GaloisField p (m * n))) (X ^ p ^ m - X) := by
+  have hsplit : ((X ^ p ^ m - X : (ZMod p)[X]).map (algebraMap (ZMod p) (GaloisField p (m * n)))).Splits := by
     have h := FiniteField.splits_X_pow_nat_card_sub_X p (K := GaloisField p (m * n))
     rw [GaloisField.card p (m * n) hmn] at h
-    exact splits_of_splits_of_dvd _ (FiniteField.X_pow_card_pow_sub_X_ne_zero _ hmn
-      (Nat.Prime.one_lt Fact.out)) h hdvd
+    exact Splits.of_dvd h (Polynomial.map_ne_zero (FiniteField.X_pow_card_pow_sub_X_ne_zero _ hmn
+      (Nat.Prime.one_lt Fact.out))) (Polynomial.map_dvd _ hdvd)
   let φ : k →ₐ[ZMod p] GaloisField p (m * n) := IsSplittingField.lift k _ hsplit
   letI : Algebra k (GaloisField p (m * n)) := φ.toRingHom.toAlgebra
   haveI : Module.Finite k (GaloisField p (m * n)) := Module.Finite.of_finite

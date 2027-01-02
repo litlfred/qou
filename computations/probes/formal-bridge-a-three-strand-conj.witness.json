@@ -126,5 +126,11 @@
       "(0, 1, 1)",
       "-1/24"
     ]
-  ]
+  ],
+  "scriptFile": "formal_bridge_a_three_strand_conj_probe.py",
+  "scriptHash": "9ba1919a8f6d",
+  "scriptCommitSha": "878dc17aafc89f2927ca20ce4bd05d154d28f6ea",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
+  "computedAt": "2027-01-02T13:46:13.926666+00:00",
+  "durationMs": 0
 }

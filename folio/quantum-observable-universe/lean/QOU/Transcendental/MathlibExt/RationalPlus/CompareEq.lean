@@ -24,7 +24,9 @@ noncomputable def nerveTo : N π.ker ⟶ toSSet.obj (coneCover a h) :=
   sSetTopAdj.unit.app _ ≫ toSSet.map (toTop.map (SSet.nerveCover.ofKer π)) ≫ toSSet.map (incl a h)
 
 theorem compare_eq : compare k a h = (nerveIso k π.ker).inv ≫ (SSet.chains k).map (nerveTo a h) := by
-  rw [nerveTo, Functor.map_comp, Functor.map_comp]
+  refine Eq.trans ?_ (congrArg ((nerveIso k π.ker).inv ≫ ·)
+    (((SSet.chains k).map_comp _ _).trans
+      (congrArg ((SSet.chains k).map (sSetTopAdj.unit.app _) ≫ ·) ((SSet.chains k).map_comp _ _))).symm)
   exact Category.assoc _ _ _
 
 end TopCat.coneCover

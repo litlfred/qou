@@ -37,6 +37,19 @@ before measurement. No wiring. EXPLORATORY.
 Audit: docs/audits/2026-07-12-alien-calculus-review-binding-gevrey-half.md
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 
@@ -155,11 +168,11 @@ def main() -> int:
         rhs[i, 0] = mp.log(rt_mp[n])
     sol = mp.lu_solve(A, rhs)
     r_extrap_mp = mp.e ** sol[0, 0]
-    r_extrap = float(r_extrap_mp)
+    r_extrap = _df(r_extrap_mp)
     print(f"root test |b_n|^(1/n) (q=1): " +
-          ", ".join(f"n={n}: {float(v):.4f}" for n, v in rt_mp.items()))
+          ", ".join(f"n={n}: {_df(v):.4f}" for n, v in rt_mp.items()))
     print(f"  extrapolated (a/√n + c·ln n/n fit): {r_extrap:.4f}  vs  √2 = "
-          f"{float(SQRT2):.4f}  (rel err {abs(r_extrap / float(SQRT2) - 1):.3f})")
+          f"{_df(SQRT2):.4f}  (rel err {_df(abs(r_extrap_mp / SQRT2 - 1)):.3f})")
     radius_ok = abs(r_extrap_mp / SQRT2 - 1) < mp.mpf("0.10")
 
     # --- 2. Padé pole map ---
@@ -169,9 +182,9 @@ def main() -> int:
     rho = 1 / SQRT2
     print(f"\nPadé [28/28] poles (nearest 6 by |ξ|):")
     for z in poles[:6]:
-        print(f"  ξ = {mp.nstr(z, 6):>22}   |ξ| = {float(abs(z)):.4f}")
+        print(f"  ξ = {mp.nstr(z, 6):>22}   |ξ| = {_df(abs(z)):.4f}")
     n_real_band = sum(1 for z in real_pos if rho * mp.mpf("0.9") < abs(z) < 3)
-    print(f"nearest pole |ξ| = {float(abs(nearest)):.4f} vs ρ = 1/√2 = {float(rho):.4f}; "
+    print(f"nearest pole |ξ| = {_df(abs(nearest)):.4f} vs ρ = 1/√2 = {_df(rho):.4f}; "
           f"positive-real poles in [0.9ρ, 3): {n_real_band} (accumulation ⇒ non-polar, "
           f"branch/essential type)")
     pringsheim_ok = abs(mp.im(nearest)) < mp.mpf("1e-6") and mp.re(nearest) > 0
@@ -184,19 +197,19 @@ def main() -> int:
     bq = borel_half_coeffs(aDq)
     rtq_mp = {n: bq[n - 1] ** (mp.mpf(1) / n) for n in (7, 14, 21, NMAX_Q)}
     print(f"\nroot test |b_n|^(1/n) (q₀): " +
-          ", ".join(f"n={n}: {float(v):.4f}" for n, v in rtq_mp.items()))
+          ", ".join(f"n={n}: {_df(v):.4f}" for n, v in rtq_mp.items()))
     # q=1 root test is FALLING toward √2 from above? (check direction) — at q₀ it must RISE
     q1_dir = rt_mp[60] - rt_mp[30]
     q0_dir_mp = rtq_mp[NMAX_Q] - rtq_mp[14]
-    q0_dir = float(q0_dir_mp)
-    print(f"  trend q=1: {float(q1_dir):+.4f} (settling); trend q₀: {q0_dir:+.4f} (RISING ⇒ no "
+    q0_dir = _df(q0_dir_mp)
+    print(f"  trend q=1: {_df(q1_dir):+.4f} (settling); trend q₀: {q0_dir:+.4f} (RISING ⇒ no "
           f"finite-radius plateau — the level-1/2 plane collapses at q₀; q-Gevrey class)")
     q0_rises = q0_dir_mp > mp.mpf("0.05")
 
     # --- 4. geometric comparison (reported only) ---
     print(f"\ncolor-cubic branch moduli (z-plane, for reference only — NO identification "
           f"claimed): |z| ≈ 0.943, 1.000, 1.061")
-    print(f"measured level-1/2 datum (ξ-plane): ρ = 1/√2 ≈ {float(rho):.4f}, positive real "
+    print(f"measured level-1/2 datum (ξ-plane): ρ = 1/√2 ≈ {_df(rho):.4f}, positive real "
           f"axis, non-polar.")
 
     ok = radius_ok and pringsheim_ok and nearest_ok and accumulation and q0_rises
@@ -237,9 +250,9 @@ def main() -> int:
                     "|ξ|=%.4f ≈ 1/√2 on the positive real axis with %d real poles "
                     "accumulating (non-polar); q₀ root test rises %+0.4f (no plateau ⇒ "
                     "q-Gevrey class change from the Borel side)."
-                    % (r_extrap, 100 * abs(r_extrap / float(SQRT2) - 1),
-                       float(abs(nearest)), n_real_band, q0_dir)))
-        out = wb.save()
+                    % (r_extrap, _df(100 * abs(r_extrap_mp / SQRT2 - 1)),
+                       _df(abs(nearest)), n_real_band, q0_dir)))
+        out = wb.save({"q0Anchor": "proton"})
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

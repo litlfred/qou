@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-sums-and-products-of-q-holonomic-sequences",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sums-and-products-of-q-holonomic-sequences",
+  "kind": "proof",
+  "title": "Proof: Sums and products of $q$-holonomic sequences",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-sums-and-products-of-q-holonomic-sequences"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order",
+  "text": "sums-and-products-of-q-holonomic-sequences-proof.md",
+  "provenance": "authored"
+}

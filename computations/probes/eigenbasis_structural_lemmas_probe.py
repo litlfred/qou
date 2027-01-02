@@ -79,11 +79,18 @@ def main():
     def content(lam):
         return sum(j - i for i, r in enumerate(lam) for j in range(r))
 
+    _chi_cache = {}
+    def _chi_sym(lam, word):
+        key = (lam, tuple(word))
+        if key not in _chi_cache:
+            _chi_cache[key] = chi_lambda_symbolic(lam, word)
+        return _chi_cache[key]
+
     def diff_chars(A):
         n = 3 * A
         bp = atom_canonical_crossings(A, 0, include_inter=False)
         bn = atom_canonical_crossings(0, A, include_inter=False)
-        return {lam: sp.cancel(chi_lambda_symbolic(lam, bn) - chi_lambda_symbolic(lam, bp))
+        return {lam: sp.cancel(_chi_sym(lam, bn) - _chi_sym(lam, bp))
                 for lam in partitions_of(n)}, bp, bn
 
     assertions = []
@@ -128,7 +135,7 @@ def main():
         lams = list(partitions_of(n)) if A <= 2 else [(n,)]
         all_ok, bad = True, []
         for lam in lams:
-            e = sp.cancel(chi_lambda_symbolic(lam, bp))
+            e = sp.cancel(_chi_sym(lam, bp))
             exps = list(laurent_coeffs(e, Q).keys())
             par = {x % 2 for x in exps}
             ok = (par == {L % 2} or not par)  # empty ⇒ identically-zero char (vacuous)
@@ -202,6 +209,7 @@ def _emit_witness(assertions, signs):
         # evaluated at any q0. Without this the builder stamps the default proton
         # pin plus a q0Value, claiming a numeric anchor the computation never used.
         "q0Anchor": "independent",
+        "q0AnchorReason": "Exact symbolic sympy verification over generic indeterminate Q; no numeric q0 calibration pin enters the computation.",
         "name": "eigenbasis-structural-lemmas",
         "description": "Three structural lemmas the content/twist eigenbasis closes "
                        "(verified exact-symbolic; Lean formalization is the follow-up): "

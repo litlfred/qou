@@ -1,5 +1,7 @@
 # NT-T4 — conditional strong-AJ (4₁) ideal generation (§3b-cond)
 
+> **2026-12-28.** The hypotheses are now proved over any localisation of the coefficients in which the highest coefficient of the operator is a unit, and they fail for this operator without localisation: `StrongAJFigureEightTransfer.lean` (`transferLemmas_recOp`, `span_recIdeal_eq`, `not_transferLemmas_recOp`). The text below is the state of 2026-07-20.
+
 Bean `qou-fzjb`; branch `claude/qlift-borel-kernel-derivation-2026-07-20`.
 File: `content/quantum-observable-universe/lean/QOU/Machinery/StrongAJFigureEight.lean`
 (wired into `QOU.lean`). Verified `lean`-direct exit 0, sorry-free (below).

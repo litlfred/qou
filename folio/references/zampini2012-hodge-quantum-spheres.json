@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zampini2012-hodge-quantum-spheres",
+  "type": "article",
+  "title": "Hodge duality operators on left covariant exterior algebras over two and three dimensional quantum spheres",
+  "author": [
+    {
+      "family": "Zampini",
+      "given": "Alessandro"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1112.6383",
+  "note": "ACCESS: abstract only (arXiv:1112.6383v2). Used: Hodge operators on left covariant 3d calculi over quantum SU(2), built with non-canonical braidings, and the induced Hodge operators on the 2d calculus of the standard Podles sphere."
+}

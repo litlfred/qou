@@ -1,0 +1,696 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:09:13.305949+00:00",
+  "commitSha": "a265a37ff37a7db9299e1d720815e95ed57fe3fc",
+  "assertions": [
+    {
+      "name": "hurwitz_R_n1_composition_irrational_residual",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_n1_composition_irrational_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_R_spatial_dim_d",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_spatial_dim_d_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_R_spacetime_dim_D",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_spacetime_dim_D_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_R_lorentz_so1d_dim",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_lorentz_so1d_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_R_minimal_spinor_real_dim",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_minimal_spinor_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_R_herm2_light_cone_residual",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_R_herm2_light_cone_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_n2_composition_irrational_residual",
+      "computed": "0e-132",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_n2_composition_irrational_residual_dual_engine_parity",
+      "computed": "5.770611636116084863e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_spatial_dim_d",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_spatial_dim_d_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_spacetime_dim_D",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_spacetime_dim_D_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_lorentz_so1d_dim",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_lorentz_so1d_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_minimal_spinor_real_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_minimal_spinor_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_C_herm2_light_cone_residual",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_C_herm2_light_cone_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_n4_composition_irrational_residual",
+      "computed": "0e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_n4_composition_irrational_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_spatial_dim_d",
+      "computed": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_spatial_dim_d_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_spacetime_dim_D",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_spacetime_dim_D_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_lorentz_so1d_dim",
+      "computed": "15.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_lorentz_so1d_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_minimal_spinor_real_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_minimal_spinor_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_H_herm2_light_cone_residual",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_H_herm2_light_cone_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_n8_composition_irrational_residual",
+      "computed": "0e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_n8_composition_irrational_residual_dual_engine_parity",
+      "computed": "3.6931914471142943123e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_spatial_dim_d",
+      "computed": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_spatial_dim_d_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_spacetime_dim_D",
+      "computed": "10.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_spacetime_dim_D_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_lorentz_so1d_dim",
+      "computed": "45.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "45",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_lorentz_so1d_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_minimal_spinor_real_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_minimal_spinor_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_O_herm2_light_cone_residual",
+      "computed": "0e-132",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_O_herm2_light_cone_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_x_normsq",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_x_normsq_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_y_normsq",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_y_normsq_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_xy_normsq",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "sedenion_n16_zero_divisor_xy_normsq_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "sedenion_n16_norm_composition_defect",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "sedenion_n16_norm_composition_defect_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_unique_chiral_zero_pure_grav_count",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_unique_chiral_zero_pure_grav_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "hurwitz_unique_nonordered_comm_assoc_count",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_hurwitz_sl2k_tower"
+    },
+    {
+      "name": "hurwitz_unique_nonordered_comm_assoc_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "general-tower-hurwitz-division-algebras-sl2k",
+  "scriptFile": "general_tower_hurwitz_division_algebras_sl2k_probe.py",
+  "scriptHash": "b8be4b559d1e",
+  "scriptCommitSha": "a265a37ff37a7db9299e1d720815e95ed57fe3fc",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 130,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_hurwitz_division_algebras_sl2k_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_hurwitz_division_algebras_sl2k_probe.py"
+  },
+  "description": "135-dps flint.arb + 130-dps mpmath + exact SymPy (95-dps parity, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=independent, fake_retirements=0) certifying Hurwitz normed division algebras (1, 2, 4, 8), exact 1/2/4/8-square composition identities, constructive sedenion (n = 16) zero-divisor obstruction, and the Herm_2(K) / SL(2, K) = Spin(1, d) ladder (d = 2, 3, 5, 9).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "precision": {
+      "flint_arb_dps": "135",
+      "mpmath_dps": "130",
+      "parity_tolerance": "1e-95",
+      "certified_quantities": "30",
+      "max_dual_engine_gap": "3.6931914471143e-127"
+    },
+    "sympy_exact_verification": {
+      "sympy_1square_residual": "0",
+      "sympy_2square_brahmagupta_fibonacci_residual": "0",
+      "sympy_4square_euler_residual": "0",
+      "sympy_8square_degen_graves_residual": "0",
+      "sympy_herm2_light_cone_residual": "0",
+      "sympy_sedenion_e1_plus_e10_times_e4_minus_e15_normsq": "0"
+    },
+    "hurwitz_sl2k_spacetime_atlas": {
+      "R": {
+        "algebra_dim_k": "1",
+        "spatial_dim_d": "2",
+        "spacetime_dim_D": "3",
+        "lorentz_group": "SL(2, R) ~ Spin(1, 2)",
+        "lorentz_lie_dim": "3",
+        "minimal_spinor_real_dim": "2",
+        "ordered": "true",
+        "commutative": "true",
+        "associative": "true",
+        "alternative": "true",
+        "bott_mod8_spinor_match": "real_nonchiral",
+        "pure_grav_anomaly_free_chiral": "false"
+      },
+      "C": {
+        "algebra_dim_k": "2",
+        "spatial_dim_d": "3",
+        "spacetime_dim_D": "4",
+        "lorentz_group": "SL(2, C) ~ Spin(1, 3)",
+        "lorentz_lie_dim": "6",
+        "minimal_spinor_real_dim": "4",
+        "ordered": "false",
+        "commutative": "true",
+        "associative": "true",
+        "alternative": "true",
+        "bott_mod8_spinor_match": "complex_chiral_massive_majorana",
+        "pure_grav_anomaly_free_chiral": "true"
+      },
+      "H": {
+        "algebra_dim_k": "4",
+        "spatial_dim_d": "5",
+        "spacetime_dim_D": "6",
+        "lorentz_group": "SL(2, H) ~ Spin(1, 5)",
+        "lorentz_lie_dim": "15",
+        "minimal_spinor_real_dim": "8",
+        "ordered": "false",
+        "commutative": "false",
+        "associative": "true",
+        "alternative": "true",
+        "bott_mod8_spinor_match": "quaternionic_symplectic_majorana_weyl",
+        "pure_grav_anomaly_free_chiral": "false"
+      },
+      "O": {
+        "algebra_dim_k": "8",
+        "spatial_dim_d": "9",
+        "spacetime_dim_D": "10",
+        "lorentz_group": "SL(2, O) ~ Spin(1, 9)",
+        "lorentz_lie_dim": "45",
+        "minimal_spinor_real_dim": "16",
+        "ordered": "false",
+        "commutative": "false",
+        "associative": "false",
+        "alternative": "true",
+        "bott_mod8_spinor_match": "octonionic_majorana_weyl",
+        "pure_grav_anomaly_free_chiral": "false"
+      }
+    },
+    "sedenion_obstruction_n16": {
+      "witness_x": "e_1 + e_10",
+      "witness_y": "e_4 - e_15",
+      "normSq_x": "2",
+      "normSq_y": "2",
+      "normSq_xy": "0",
+      "composition_defect": "4 (exact nonzero breakdown)"
+    },
+    "uniqueness_verdict": {
+      "hurwitz_allowed_dims": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "hurwitz_spacetime_dims_D": [
+        "3",
+        "4",
+        "6",
+        "10"
+      ],
+      "hurwitz_spatial_dims_d": [
+        "2",
+        "3",
+        "5",
+        "9"
+      ],
+      "unique_nonordered_comm_assoc_algebra": "C (k = 2, d = 3, D = 4, SL(2, C))",
+      "unique_chiral_zero_pure_grav_algebra": "C (k = 2, d = 3, D = 4, SL(2, C))"
+    },
+    "comparison_boundary_tier2_topology": {
+      "status": "quarantined_hurwitz_1898_and_adams_1960_hopf_invariant_one",
+      "hurwitz_1898": "A. Hurwitz, Nachr. Ges. Wiss. Goettingen (1898), 309-316",
+      "adams_1960": "J. F. Adams, Ann. of Math. 72, 20-104 (1960) (Hopf invariant one iff n in {1, 2, 4, 8})"
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "General-Tower Pillar T19 Hurwitz normed division algebras, Cayley-Dickson composition identities, and SL(2, K) = Spin(1, d) ladder (independent of q_0 anchor).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0
+}

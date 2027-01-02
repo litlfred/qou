@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/sm-pieces/strength-of-the-line",
+    "path": "folio/meqou-standard-model/sm-pieces/strength-of-the-line"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3abd205e895c",
+          "ts": "289ff1dc7689"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "47d2713f676efe7903a783e570661b6b3fc69ef3",
+        "evidence": "Independent reading at e0caf28e15. Items 1-2 match strength_of_bound_line (arithmetic bound_scales, uniqueness of the scale scale_unique) with the three stated conditions; item 3 matches bound_of_one_scale; item 4 matches exists_bound_model and two_ne_three_zpow; item 5, for positive scales, matches bound_iff_connecting.",
+        "notes": "Lean read, not compiled. By hand, and checked by argument: different scales exclude being bound, the three conditions over a field, and the self-crossing -s_V s_W/T of the connecting strand on mixed states (also checked with explicit matrices for degrees (2,3) and (3,3) at q = 1.3)."
+      }
+    ]
+  }
+}

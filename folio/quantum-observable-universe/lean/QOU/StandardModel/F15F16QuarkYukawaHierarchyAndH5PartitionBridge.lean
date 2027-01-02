@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active F-Table Attack (`F15` & `F16`) — Complete `p(5) = 7` Bring `H₅(q)` Partition Uniqueness, 3-Generation Quark Yukawa Locks, Type-B Chiral Ratios & Flavour-Blind QCD RG Bridge
@@ -105,23 +106,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by linear_combination -hinv
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) hle
-    rw [hmul] at h1
-    linarith only [h1, hq1]
-  · linarith only [hpos]
-
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos hx n) hx
@@ -149,8 +133,8 @@ private lemma pow_lt_one_of_pos_lt_one {x : R} (hx0 : 0 < x) (hx1 : x < 1) :
 
 private lemma wfg_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
     (k : ℕ) (hk : 0 < k) : 0 < wFG q qi k := by
-  have hqi0 := inv_pos_of_gt_one hinv hq1
-  have hqi1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi0 := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hqpow := pow_gt_one_of_gt_one hq1 k hk
   have hqipow := pow_lt_one_of_pos_lt_one hqi0 hqi1 k hk
   simp only [wFG]
@@ -286,8 +270,8 @@ theorem h5_all_seven_partitions_strict_total_order {R : Type*} [CommRing R] [Lin
       0 < z5Casimir q qi .p311 ∧
       z5Casimir q qi .p11111 < 0 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hg := h5_all_seven_consecutive_gaps q qi hinv
   have hw2 : 0 < wFG q qi 2 := wfg_pos_of_gt_one hinv hq1 2 (by decide)
   have hw3 : 0 < wFG q qi 3 := wfg_pos_of_gt_one hinv hq1 3 (by decide)
@@ -346,8 +330,8 @@ theorem bring_three_generation_jm_ratio_tower {R : Type*} [CommRing R] [LinearOr
         c10Norm q qi * (q ^ 2 + qi ^ 2) ^ 2 * (q ^ 4 + qi ^ 4) ^ 2 *
           bulkGap q qi * (bulkGap q qi + 4) ∧
       e0 < 0 ∧ 0 < e1 ∧ e1 < e2 ∧ e2 < e3 := by
-  have hqi0 := inv_pos_of_gt_one hinv hq1
-  have hqi1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi0 := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2_gt1 : 1 < q ^ 2 := pow_gt_one_of_gt_one hq1 2 (by decide)
   have hqi2_lt1 : qi ^ 2 < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 2 (by decide)
   have hq2_pos : 0 < q ^ 2 := pow_pos_of_pos (lt_trans zero_lt_one hq1) 2
@@ -455,7 +439,7 @@ theorem c10_structural_candidates_strict_separation {R : Type*} [CommRing R] [Li
       mul_pos (by linarith only [hq3_gt3]) (by linarith only [hq3_gt3])
     have hp2 : 0 < qInt3 q qi - 1 := by linarith only [hq3_gt3]
     linarith only [hdiff, hp1, hp2]
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqi_ge : (100 : R) ≤ 111 * qi := by
     have hmul : 100 * q * qi ≤ 111 * qi := mul_le_mul_of_nonneg_right hhi (le_of_lt hqi0)
     have hid : 100 * q * qi = 100 := by linear_combination 100 * hinv
@@ -469,7 +453,7 @@ theorem c10_structural_candidates_strict_separation {R : Type*} [CommRing R] [Li
         mul_lt_mul_of_pos_left hgt (by norm_num)
       linarith only [hbad, hh_bound_scaled]
   have hh_nonneg : 0 ≤ q - qi := by
-    have hqi1 := inv_lt_one_of_gt_one hinv hq1
+    have hqi1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
     linarith only [hq1, hqi1]
   have hh_sq_bound : (10000 : R) * (q - qi) ^ 2 ≤ 441 := by
     have h1 : 0 ≤ (100 : R) * (q - qi) := by linarith only [hh_nonneg]

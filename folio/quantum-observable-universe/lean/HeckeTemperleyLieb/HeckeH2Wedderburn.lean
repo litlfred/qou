@@ -1,14 +1,13 @@
 import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Machinery.HeckeH2Wedderburn — explicit Wedderburn decomposition of H₂(q)
 
-Wenzl-bridge **stage 2b** (bean `qou-101j`, epic `qou-otbb`): the first
-*proved* semisimplicity content behind the cited criterion classes
-(`QOU.Information.PNeqNpEquivalence.WenzlCriterion`,
-`QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion`), at rank
-$n = 2$, on the concrete Hecke algebra `H2A` of
+Bean `qou-101j`, epic `qou-otbb`: the semisimplicity criterion at rank
+$n = 2$ (at every rank: `isSemisimpleRing_hecke_iff_schur` in
+`BraidKnotOctonion.SchurElementSemisimple`), on the concrete Hecke algebra `H2A` of
 `HeckeH2AlgebraInstance`.
 
 Given the two roots $\ell_\pm$ of the Hecke quadratic

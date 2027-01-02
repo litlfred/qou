@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from mpmath import mpf, fabs, nstr, pi as mppi
@@ -226,21 +227,21 @@ def main():
         "m_K_over_m_pi_within_500ppm",
         computed=_S(m_K_over_m_pi),
         expected=_S(target),
-        tolerance=0.002,
+        tolerance="0.002",
         source="(q₀⁵ − q₀⁻⁵) × (9/5)²",
     )
     wb.add_assertion(
         "chi5_equals_h_times_5q",
         computed=_S(chi5_match),
         expected=0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="q⁵−q⁻⁵ = h·[5]_q identity",
     )
     wb.add_assertion(
         "seifert_ratio_is_9_over_5",
         computed=_S(seifert_check),
         expected=0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="V(T(2,5))/V(T(2,3)) = 9/5",
     )
     wb.add_assertion(
@@ -266,32 +267,32 @@ def main():
     print("FORMULA:")
     print("  m_K/m_π = χ_{(2,1)}(σ₁⁵) × (V_S(T(2,5)) / V_S(T(2,3)))²")
     print("          = (q₀⁵ − q₀⁻⁵)   × (9/5)²")
-    print(f"          = {float(chi_5):.10f} × {float(seifert_sq):.6f}")
-    print(f"          = {float(m_K_over_m_pi):.10f}")
-    print(f"  PDG     = {float(target):.10f}")
-    print(f"  Error   = {float(err_ppm):.1f} ppm ({float(err_pct):.4f}%)")
+    print(f"          = {Decimal(nstr(chi_5, 20)):.10f} × {Decimal(nstr(seifert_sq, 20)):.6f}")
+    print(f"          = {Decimal(nstr(m_K_over_m_pi, 20)):.10f}")
+    print(f"  PDG     = {Decimal(nstr(target, 20)):.10f}")
+    print(f"  Error   = {Decimal(nstr(err_ppm, 20)):.1f} ppm ({Decimal(nstr(err_pct, 20)):.4f}%)")
     print()
     print("COMPONENTS:")
-    print(f"  Algebraic: χ_{{(2,1)}}(σ₁⁵) = q⁵ − q⁻⁵ = h·[5]_q = {float(chi_5):.15f}")
-    print(f"    h = q₀ − q₀⁻¹ = {float(h):.15f}")
-    print(f"    [5]_q = {float(qi_5):.15f}")
+    print(f"  Algebraic: χ_{{(2,1)}}(σ₁⁵) = q⁵ − q⁻⁵ = h·[5]_q = {Decimal(nstr(chi_5, 20)):.15f}")
+    print(f"    h = q₀ − q₀⁻¹ = {Decimal(nstr(h, 20)):.15f}")
+    print(f"    [5]_q = {Decimal(nstr(qi_5, 20)):.15f}")
     print(f"  Topological: V_S(T(2,5))/V_S(T(2,3)) = (3π/5)/(π/3) = 9/5")
-    print(f"    V_S(T(2,3)) = π/3 = {float(v_T23):.10f}")
-    print(f"    V_S(T(2,5)) = 3π/5 = {float(v_T25):.10f}")
-    print(f"    (9/5)² = 81/25 = {float(seifert_sq):.6f}")
+    print(f"    V_S(T(2,3)) = π/3 = {Decimal(nstr(v_T23, 20)):.10f}")
+    print(f"    V_S(T(2,5)) = 3π/5 = {Decimal(nstr(v_T25, 20)):.10f}")
+    print(f"    (9/5)² = 81/25 = {Decimal(nstr(seifert_sq, 20)):.6f}")
     print()
     print("SQUARING EXPONENT (power scan — a consistency check, NOT a proof):")
-    print(f"  (9/5)¹ → {float(pred_power1):.8f}  err = {float(err_power1):>8.0f} ppm")
-    print(f"  (9/5)² → {float(m_K_over_m_pi):.8f}  err = {float(err_ppm):>8.0f} ppm  ← BEST")
-    print(f"  (9/5)³ → {float(pred_power3):.8f}  err = {float(err_power3):>8.0f} ppm")
+    print(f"  (9/5)¹ → {Decimal(nstr(pred_power1, 20)):.8f}  err = {Decimal(nstr(err_power1, 20)):>8.0f} ppm")
+    print(f"  (9/5)² → {Decimal(nstr(m_K_over_m_pi, 20)):.8f}  err = {Decimal(nstr(err_ppm, 20)):>8.0f} ppm  ← BEST")
+    print(f"  (9/5)³ → {Decimal(nstr(pred_power3, 20)):.8f}  err = {Decimal(nstr(err_power3, 20)):>8.0f} ppm")
     print("  Consistent with exponent = n_quarks = 2 (meson qq̄), which the")
     print("  two-body rationale names in advance. The alternatives miss by 44%")
     print("  and 80%, not marginally, so this check cannot distinguish an")
     print("  a-priori exponent from one selected against the data — it only")
     print("  fails to contradict. Not evidence for the exponent.")
     print()
-    print(f"COMPARISON: 7/8×[2]_q² = {float(old_formula):.10f} (err {float(old_err_ppm):.0f} ppm)")
-    print(f"  Improvement: {old_err_ppm/err_ppm:.1f}× tighter + categorically derived")
+    print(f"COMPARISON: 7/8×[2]_q² = {Decimal(nstr(old_formula, 20)):.10f} (err {Decimal(nstr(old_err_ppm, 20)):.0f} ppm)")
+    print(f"  Improvement: {Decimal(nstr(old_err_ppm / err_ppm, 20)):.1f}× tighter + categorically derived")
 
 
 if __name__ == "__main__":

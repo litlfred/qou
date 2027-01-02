@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0009181v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page (https://arxiv.org/abs/math/0009181), license link, read 2026-12-27. The licence assumed for 1991-2003 submissions, for distribution by arXiv only: referenced (fair-use) entry. PDF not committed here (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "thread \"Prove cited quantum-group results in Lean\" (2026-12-27)"
+  },
+  "meta": {
+    "doc_id": "arxiv-math-0009181v3",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-math-0009181v3.pdf",
+    "source_sha256": "a8d6d5630c2ce83bfa0ac694d29d97634081dd7d3e2e730dd5a388b9695d73df",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

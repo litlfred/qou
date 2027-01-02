@@ -103,7 +103,7 @@ theorem weight_one_positive (q : ℝ) (hq : q ≠ 0) (w : List (Fin 3)) :
     0 < (word q w * word q w.reverse).trace := by
   rw [word_star]
   refine trace_mul_transpose_pos _ fun h => word_det_ne q hq w ?_
-  rw [h, det_zero ⟨0⟩]
+  rw [h, det_zero]
 
 /-- A real linear combination of words, and its star (each word reversed). -/
 noncomputable def elt (q : ℝ) (c : List (ℝ × List (Fin 3))) : Matrix (Fin 4) (Fin 4) ℝ :=
@@ -133,7 +133,7 @@ theorem dmetric_trace_nonneg (W : Matrix n n ℝ) (δ : n → ℝ) (hδ : ∀ i,
     intro k i; simp [mul_diagonal, diagonal_mul]
   have : (W * (diagonal δ * Wᵀ * diagonal δ⁻¹)).trace =
       ∑ i, ∑ j, W i j ^ 2 * δ j / δ i := by
-    simp only [trace, diag, mul_apply, hM]
+    simp only [trace, diag, mul_apply (M := W), hM]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
   rw [this]

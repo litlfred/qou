@@ -9,6 +9,13 @@ Characters via the exact Young seminormal reps of
 computations/probes/gg_ntower/gg_ntower_probe.py. No floats.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import sys
@@ -163,7 +170,7 @@ def main():
     checks["K4_flip_V_is_Vinv"] = bool(k4)
     out = {"q0Anchor": "independent", "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal", "recipe": "computations/probes/gg_quark_letters/preregistration.md (bca743c8b98)",
            "issue": 7754, "checks": checks, "rows": rows}
-    (HERE / "gg-quark-letters-h1.witness.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "gg-quark-letters-h1.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print(checks)
     sys.exit(0 if all(checks.values()) else 1)
 

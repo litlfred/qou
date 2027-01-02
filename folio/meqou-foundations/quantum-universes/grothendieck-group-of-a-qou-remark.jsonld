@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-grothendieck-group-of-a-qou-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:grothendieck-group-of-a-qou-remark",
+  "kind": "remark",
+  "title": "Block presentation, rank, quantum dimension and the fusion ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-grothendieck-group-of-a-qou",
+    "papers/meqou-foundations/blocks/rem-simple-objects-V",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-grothendieck-group-of-a-qou",
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "grothendieck-group",
+    "k-theory",
+    "wedderburn",
+    "quantum-dimension"
+  ],
+  "text": "grothendieck-group-of-a-qou-remark.md",
+  "provenance": "authored"
+}

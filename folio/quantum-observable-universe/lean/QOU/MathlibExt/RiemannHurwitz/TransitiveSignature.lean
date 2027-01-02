@@ -45,13 +45,31 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
 variable [∀ v : HeightOneSpectrum A, FiniteDimensional k (A ⧸ v.asIdeal)]
   [∀ P : HeightOneSpectrum B, FiniteDimensional k (B ⧸ P.asIdeal)]
 
+/-- In a Galois extension the index over a prime is the index of any prime above it. -/
+theorem ramificationIdxIn_below [IsGalois K L] (P : HeightOneSpectrum B) :
+    ramificationIdxIn (below A P).asIdeal B =
+      ramificationIdx' (below A P).asIdeal P.asIdeal := by
+  have := (below A P).isMaximal
+  letI := IsIntegralClosure.MulSemiringAction A K L B
+  have : IsGaloisGroup Gal(L/K) A B := IsGaloisGroup.of_isFractionRing _ _ _ K L
+  rw [ramificationIdxIn_eq_ramificationIdx (below A P).asIdeal P.asIdeal Gal(L/K),
+    ramificationIdx'_eq_ramificationIdx _ _ (below A P).ne_bot]
+
+/-- In a Galois extension the index over a prime is not zero. -/
+theorem ramificationIdxIn_ne_zero_of_isGalois [IsGalois K L] (v : HeightOneSpectrum A) :
+    ramificationIdxIn v.asIdeal B ≠ 0 := by
+  have := v.isMaximal
+  letI := IsIntegralClosure.MulSemiringAction A K L B
+  have : IsGaloisGroup Gal(L/K) A B := IsGaloisGroup.of_isFractionRing _ _ _ K L
+  exact ramificationIdxIn_ne_zero (B := B) (p := v.asIdeal) Gal(L/K)
+
 variable (k) in
 include k in
 /-- **The size of a fibre.** `e_v` times the number of primes over `v` is the degree. -/
 theorem card_primesOver_mul [IsGalois K L] (v : HeightOneSpectrum A) :
-    ramificationIdxIn v.asIdeal B * (primesOverFinset v.asIdeal B).card = Module.finrank K L := by
+    ramificationIdxIn v.asIdeal B * (IsDedekindDomain.primesOverFinset v.asIdeal B).card = Module.finrank K L := by
   have h := ramificationIdxIn_mul_deg₁_reducedLift (k := k) (B := B) K L v
-  have h1 : deg₁ k (reducedLift (B := B) v) = (primesOverFinset v.asIdeal B).card := by
+  have h1 : deg₁ k (reducedLift (B := B) v) = (IsDedekindDomain.primesOverFinset v.asIdeal B).card := by
     rw [reducedLift, deg₁_finset_sum]
     simp only [deg₁_single, primeDeg_eq_one, Nat.cast_one, mul_one, Finset.sum_const,
       Finset.card_attach, nsmul_eq_mul]
@@ -65,7 +83,7 @@ include k in
 /-- Only finitely many primes of `A` are ramified in `B`. -/
 theorem exists_ramified_finset [IsGalois K L] : ∃ S : Finset (HeightOneSpectrum A),
     ∀ P : HeightOneSpectrum B, below A P ∉ S →
-      ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal = 1 := by
+      ramificationIdx' (below A P).asIdeal P.asIdeal = 1 := by
   have hfin : ((fun P : HeightOneSpectrum B => below A P) ''
       ((divOfIdeal (differentIdeal A B)).support : Set (HeightOneSpectrum B))).Finite :=
     (Finset.finite_toSet _).image _
@@ -86,10 +104,10 @@ theorem exists_ramified_finset [IsGalois K L] : ∃ S : Finset (HeightOneSpectru
       rfl
   haveI : Algebra.IsSeparable (A ⧸ w.asIdeal) (B ⧸ P.asIdeal) :=
     Algebra.isSeparable_tower_top_of_isSeparable k _ _
-  have hne : ramificationIdx (algebraMap A B) w.asIdeal P.asIdeal ≠ 0 := by
-    rw [← ramificationIdxIn_eq_ramificationIdx w.asIdeal P.asIdeal K L]
-    exact ramificationIdxIn_ne_zero (K := K) (L := L) w.ne_bot
-  have he : ((ramificationIdx (algebraMap A B) w.asIdeal P.asIdeal : ℕ) : A ⧸ w.asIdeal) ≠ 0 := by
+  have hne : ramificationIdx' w.asIdeal P.asIdeal ≠ 0 := by
+    rw [← ramificationIdxIn_below K L P]
+    exact ramificationIdxIn_ne_zero_of_isGalois K L w
+  have he : ((ramificationIdx' w.asIdeal P.asIdeal : ℕ) : A ⧸ w.asIdeal) ≠ 0 := by
     rw [← map_natCast (algebraMap k (A ⧸ w.asIdeal))]
     exact (_root_.map_ne_zero _).2 (Nat.cast_ne_zero.2 hne)
   rw [divOfIdeal_differentIdeal_of_tame w P he] at h0
@@ -100,24 +118,23 @@ include k in
 /-- The same with one index for each prime of `A`. -/
 theorem ramificationIdxIn_eq_one [IsGalois K L] {S : Finset (HeightOneSpectrum A)}
     (hS : ∀ P : HeightOneSpectrum B, below A P ∉ S →
-      ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal = 1)
+      ramificationIdx' (below A P).asIdeal P.asIdeal = 1)
     {w : HeightOneSpectrum A} (hw : w ∉ S) : ramificationIdxIn w.asIdeal B = 1 := by
   haveI := w.isMaximal
-  have hpos : (primesOverFinset w.asIdeal B).card ≠ 0 := fun h0 => by
+  have hpos : (IsDedekindDomain.primesOverFinset w.asIdeal B).card ≠ 0 := fun h0 => by
     have := card_primesOver_mul k K L (B := B) w
     rw [h0, mul_zero] at this
     exact Module.finrank_pos.ne this
   obtain ⟨P, hP⟩ := Finset.card_pos.1 (Nat.pos_of_ne_zero hpos)
   have hb := (mem_primesOverFinset_iff w (factorPrime w ⟨P, hP⟩)).1 hP
   have h1 := hS (factorPrime w ⟨P, hP⟩) (by rw [hb]; exact hw)
-  rwa [← ramificationIdxIn_eq_ramificationIdx (below A _).asIdeal _ K L, hb] at h1
+  rwa [← ramificationIdxIn_below K L, hb] at h1
 
 /-- In characteristic zero every ramification index is nonzero in `k`. -/
 theorem ramificationIdx_cast_ne_zero [IsGalois K L] (P : HeightOneSpectrum B) :
-    ((ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal : ℕ) : k) ≠ 0 := by
-  haveI := (below A P).isMaximal
-  rw [← ramificationIdxIn_eq_ramificationIdx (below A P).asIdeal P.asIdeal K L]
-  exact Nat.cast_ne_zero.2 (ramificationIdxIn_ne_zero (K := K) (L := L) (below A P).ne_bot)
+    ((ramificationIdx' (below A P).asIdeal P.asIdeal : ℕ) : k) ≠ 0 := by
+  rw [← ramificationIdxIn_below K L P]
+  exact Nat.cast_ne_zero.2 (ramificationIdxIn_ne_zero_of_isGalois K L (below A P))
 
 end chart
 
@@ -153,7 +170,7 @@ theorem signature_of_list {g h n e : ℕ} (hg : 3 ≤ g) (hn : n = e * (g ^ 3 - 
     apply mul_left_cancel₀ h1
     linear_combination -hRH
   obtain ⟨h1, h2⟩ := WeierstrassSignature.signature_table hg he
-    (List.sorted_insertionSort (· ≤ ·) _)
+    (List.pairwise_insertionSort (· ≤ ·) _)
     (fun a ha => by simpa using (List.mem_filter.1 (hp.mem_iff.1 ha)).2)
     (by
       rcases hmem with h | h
@@ -183,8 +200,8 @@ noncomputable def placeIdx (v : Place (chart₁ k F) (chart₂ k F)) : ℕ :=
 
 /-- The number of places of `E` over a place `v` of `F`. -/
 noncomputable def fibreCard (v : Place (chart₁ k F) (chart₂ k F)) : ℕ :=
-  Sum.elim (fun v => (primesOverFinset v.asIdeal (chart₁ k E)).card)
-    (fun v => (primesOverFinset v.asIdeal (chart₂ k E)).card) v
+  Sum.elim (fun v => (IsDedekindDomain.primesOverFinset v.asIdeal (chart₁ k E)).card)
+    (fun v => (IsDedekindDomain.primesOverFinset v.asIdeal (chart₂ k E)).card) v
 
 variable [IsAlgClosed k] [IsGalois F E]
 
@@ -194,7 +211,7 @@ theorem placeIdx_mul_fibreCard (v : Place (chart₁ k F) (chart₂ k F)) :
 
 theorem one_le_placeIdx (v : Place (chart₁ k F) (chart₂ k F)) : 1 ≤ placeIdx k F E v := by
   rcases v with v | v <;>
-    exact Nat.one_le_iff_ne_zero.2 (ramificationIdxIn_ne_zero (K := F) (L := E) v.ne_bot)
+    exact Nat.one_le_iff_ne_zero.2 (ramificationIdxIn_ne_zero_of_isGalois F E v)
 
 /-- The Riemann–Hurwitz formula as a sum over a finite set of places of `F`. -/
 theorem exists_riemannHurwitz_finset [CharZero k] :

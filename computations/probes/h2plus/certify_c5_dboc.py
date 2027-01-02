@@ -43,6 +43,7 @@ import certify_c3_lower as C3L  # noqa: E402
 from certify_c5_expect import sqrt_up, q, MU  # noqa: E402
 from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
 
 pmul, padd, sc, dx, de, W = C5.pmul, C5.padd, C5.sc, C5.dx, C5.de, C5.W
 XI = {(1, 0): F(1)}
@@ -447,11 +448,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         workers = min(4, os.cpu_count() or 1)
         if workers <= 1:
-            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=None), indent=1), time.time() - t0)
+            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=None), indent=1, default=_mpf_strict_json_default), time.time() - t0)
         else:
             from multiprocessing import Pool
             with Pool(workers) as pool:
-                print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
+                print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1, default=_mpf_strict_json_default), time.time() - t0)
         sys.exit(0)
     workers = min(len(C5.POINTS), os.cpu_count() or 1)
     if workers <= 1:
@@ -464,15 +465,9 @@ if __name__ == "__main__":
            "mu": "M/2 (CAL-2)",
            "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
            "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-    (HERE / "h2plus-certified-c5-dboc.witness.json").write_text(
-        json.dumps(
-            q0_stamped(
+    atomic_write_json(HERE / "h2plus-certified-c5-dboc.witness.json", q0_stamped(
                 out,
                 "independent",
                 reason="reads no value of q0: exact rational H2+ C5.3a DBOC derivative intervals in atomic units",
-            ),
-            indent=2,
-        )
-        + "\n"
-    )
-    print(json.dumps(out, indent=1))
+            ), indent=2, ensure_ascii=True)
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

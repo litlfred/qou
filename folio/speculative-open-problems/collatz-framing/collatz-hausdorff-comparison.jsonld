@@ -16,9 +16,9 @@
   "uses": [
     "papers/speculative-open-problems/blocks/sec-collatz-intro",
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/speculative-open-problems/blocks/conj-collatz-contact-boundary",
-    "papers/quantum-observable-universe/blocks/rem-hausdorff-dimension-recurrence",
-    "papers/quantum-observable-universe/blocks/def-operational-entropy"
+    "papers/speculative-open-problems/blocks/rem-collatz-contact-boundary",
+    "papers/meqou-geometry-and-mass/blocks/rem-hausdorff-dimension-recurrence",
+    "papers/meqou-geometry-and-mass/blocks/def-operational-entropy"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "tags": [

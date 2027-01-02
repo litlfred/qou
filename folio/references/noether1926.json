@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "noether1926",
+  "type": "article-journal",
+  "title": "Ableitung der Elementarteilertheorie aus der Gruppentheorie",
+  "author": [
+    {
+      "family": "Noether",
+      "given": "Emmy"
+    }
+  ],
+  "container-title": "Jahresbericht der Deutschen Mathematiker-Vereinigung",
+  "volume": "34",
+  "page": "104",
+  "issued": {
+    "date-parts": [
+      [
+        1926
+      ]
+    ]
+  },
+  "URL": "https://hirzebruch.mpim-bonn.mpg.de/id/eprint/98/6/preprint_1997_34.pdf",
+  "note": "Checked 2026-12-29 against Hirzebruch, Emmy Noether and topology (MPIM preprint 1997-34, at the URL), which quotes the remark on Betti and torsion numbers."
+}

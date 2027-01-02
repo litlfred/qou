@@ -47,7 +47,7 @@ namespace Bridge
 lemma pow_mod_period (σ : Equiv.Perm (Fin n)) (r : Fin n) (m : ℕ) :
     (σ ^ (m % period σ r)) r = (σ ^ m) r := by
   have := Function.iterate_mod_minimalPeriod_eq (f := σ) (x := r) (n := m)
-  simpa only [Equiv.Perm.iterate_eq_pow] using this
+  simpa only [Equiv.Perm.iterate_eq_pow, period] using this
 
 lemma repOf_inj_of_sameCycle (σ : Equiv.Perm (Fin n)) {a b : Fin (reps σ).card}
     (h : σ.SameCycle (repOf σ a) (repOf σ b)) : a = b := by
@@ -148,7 +148,7 @@ lemma cycMap_bijective (τ : Equiv.Perm (Fin n)) : Function.Bijective (cycMap σ
     unfold cycMap at hab
     rw [hab] at h1
     have h3 := (sameCycle_conj_iff τ _ _).1 (h1.symm.trans h2)
-    simp only [Equiv.Perm.apply_inv_self] at h3
+    simp only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at h3
     exact repOf_inj_of_sameCycle σ h3
   · intro b
     refine ⟨cyc σ (τ (repOf _ b)), ?_⟩
@@ -163,7 +163,7 @@ lemma exists_pow_relV (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) :
   have hs : σ.SameCycle (repOf σ a) (τ (repOf (τ⁻¹ * σ * τ) (cycMap σ τ a))) := by
     have := cyc_spec (τ⁻¹ * σ * τ) (τ⁻¹ (repOf σ a))
     rw [sameCycle_conj_iff] at this
-    simpa using this.symm
+    simpa [cycMap] using this.symm
   exact hs.exists_nat_pow_eq
 
 /-- The number of passes from the representative of cycle `a` to the image of the matching

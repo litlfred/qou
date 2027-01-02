@@ -23,8 +23,7 @@ lemmas that make `σ_j` commute with `A_i`.
 | `sigma_comm_transpB_below` | `far j m`, `far j l` | `i < n` |
 
 The expansion `A_k = d · Σ_{i<k} T_(i,k)` needs **no bound at all** — it is the two recursions and
-`Finset` algebra, with no Hecke, braid or far relation anywhere.  That is the same phenomenon as
-`runB_peel_bot` in the full-twist port, and it is worth stating: the sum expansion, which is the
+`Finset` algebra, with no Hecke, braid or far relation anywhere: the sum expansion, which is the
 *conceptual* heart of the argument, is relation-free.  What costs bounds is only the commutation.
 
 `sigma_comm_transpB_far` is the one lemma whose bound is on a **different index** than the

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "laumon1996",
+  "type": "article",
+  "title": "Transformation de Fourier généralisée",
+  "author": [
+    {
+      "family": "Laumon",
+      "given": "Gérard"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "number": "arXiv:alg-geom/9603004",
+  "URL": "https://arxiv.org/abs/alg-geom/9603004"
+}

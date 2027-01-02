@@ -17,6 +17,15 @@ axis; Euler appears in the corpus only for Bring's `χ = −6`, the deltahedron 
 spectral-sequence Euler–Poincaré. Genuinely open — **but the claim shape failed at the held text
 before any search was needed**, and that is the main finding.
 
+> **Correction (2026-12-28, owner card DR-3410).** This corrects §2 (third row of the table and consequence 2) and the second and third tiers of §5. The constants printed in the proof of
+> Yekutieli's Lemma 4.4.13 (`a₀ = 2m`, `a₁ = 2·Σ len(Zⱼ)`) fail for small kites. The constants
+> `a₀ = 0`, `a₁ = 3l` hold, with `l` the number of segments (`2026-11-29-cited-results-errata.md`).
+> The lemma bounds the number of bad kites only from above, so it gives no lower bound for it. If the
+> singular locus runs along the edges of the kites, no kite is bad: `α = |x| dy`, with kites that meet
+> along `x = 0`. Hypothesis (H1) is therefore the assumption that the number of bad kites is at
+> least `9A + 1` for all large `A`. This is what `stokes_canonical_not_surfaceTerm` assumes, and the
+> theorem is unchanged.
+
 ## 2. The correction — Yekutieli's 1-dimensional statement had been imported into 2-dim
 
 `docs/audits/2026-08-30-nonabelian-stokes-and-the-surface-term.md` §2 reads the bad set as

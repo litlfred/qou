@@ -55,7 +55,7 @@ from pathlib import Path
 from sympy.functions.combinatorial.numbers import partition
 
 REPO = Path(__file__).resolve().parent.parent.parent
-MASS = REPO / "folio/quantum-observable-universe/mass-theory"
+MASS = REPO / "folio/meqou-standard-model/mass-theory"
 
 # Sweep bound for the enumerative half of checks 2-3. The EXACT argument in
 # check 4 does not depend on it; the sweep is corroboration, not the proof.

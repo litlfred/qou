@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import HeckeTemperleyLieb.OcneanuTrace
 import HeckeTemperleyLieb.HeckeSandwichReduces
 import QOU.MassTheory.MTower.CableStabilisationWeight
@@ -13,8 +14,8 @@ division, no measured value. This generalises `CableStabilisationWeight.lean` (`
 Setting: a Markov trace `T` on a braided tower, a family of consecutive generators
 `g i = T.g (m + i)` (`i = 0, 1, …`), a scalar `q`, and the stabilisation parameter `T.z`.
 
-* `cDesc g a len = g (a+len-1) ⋯ g a` (a descending layer), `cAsc g a r = g a ⋯ g (a+r-1)`.
-* `cabL g n l = Π_{j<n} cDesc g j l` : the `n` descending layers `g(j+l-1) ⋯ g j`, `j = 0 … n-1`
+* `desc g a len = g (a+len-1) ⋯ g a` (a descending layer), `asc g a r = g a ⋯ g (a+r-1)`.
+* `cabL g n l = Π_{j<n} desc g j l` : the `n` descending layers `g(j+l-1) ⋯ g j`, `j = 0 … n-1`
   (the positive permutation braid carrying `n` strands across `l` strands).  For `n = l = k` this
   is the `k`-strand cable word of the `k = 2` (`g1 g0 g2 g1`) and `k = 3`
   (`(g2 g1 g0)(g3 g2 g1)(g4 g3 g2)`) files, in 0-based indexing.
@@ -22,7 +23,7 @@ Setting: a Markov trace `T` on a braided tower, a family of consecutive generato
 **Results** (only the braid relation, far commutation, cyclicity of `tr`, Markov stabilisation and
 absorption of an element `Z` are used; the quadratic relation is not needed for the core).
 
-* `cabL_succ_right` : `cabL g n (l+1) = cAsc g l n * cabL g n l`.
+* `cabL_succ_right` : `cabL g n (l+1) = asc g l n * cabL g n l`.
 * `cabL_nat` : `g (l+j) * cabL g n l = cabL g n l * g j`  for `j + 2 ≤ n`.
 * **`tr_cabL_absorbed`** : if `Z ∈ H (m+n')` absorbs `g 0 … g (n'-1)` (`Z * g i = q • Z`) then
   `tr (Z * cabL g (n'+1) l) = z^l * q^(l*n') * tr Z`.  With `l = n'+1 = k`:
@@ -47,29 +48,20 @@ set_option autoImplicit false
 namespace QOU.MassTheory.MTower.CableStabilisation
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
+open ConsecutiveWord (asc desc)
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-! ## Words -/
 
-/-- Descending layer `g (a+len-1) ⋯ g (a+1) g a`. -/
-def cDesc (g : ℕ → A) (a : ℕ) : ℕ → A
-  | 0 => 1
-  | len + 1 => g (a + len) * cDesc g a len
-
-/-- Ascending word `g a g (a+1) ⋯ g (a+r-1)`. -/
-def cAsc (g : ℕ → A) (a : ℕ) : ℕ → A
-  | 0 => 1
-  | r + 1 => cAsc g a r * g (a + r)
-
 /-- The `n` descending layers, each of length `l`: `Π_{j<n} g (j+l-1) ⋯ g j`. -/
 def cabL (g : ℕ → A) : ℕ → ℕ → A
   | 0, _ => 1
-  | n + 1, l => cabL g n l * cDesc g n l
+  | n + 1, l => cabL g n l * desc g n l
 
 theorem cabL_zero_right (g : ℕ → A) : ∀ n, cabL g n 0 = 1
   | 0 => rfl
-  | n + 1 => by simp [cabL, cDesc, cabL_zero_right g n]
+  | n + 1 => by simp [cabL, desc, cabL_zero_right g n]
 
 /-! ## Commutation lemmas -/
 
@@ -78,33 +70,9 @@ section Comm
 variable (g : ℕ → A) (hfar : ∀ i j, i + 2 ≤ j → g j * g i = g i * g j)
 include hfar
 
-theorem comm_cDesc (p a : ℕ) :
-    ∀ len, a + len + 1 ≤ p → g p * cDesc g a len = cDesc g a len * g p := by
-  intro len
-  induction len with
-  | zero => intro _; simp [cDesc]
-  | succ len ih =>
-    intro h
-    have h1 : g p * g (a + len) = g (a + len) * g p := hfar (a + len) p (by omega)
-    calc g p * cDesc g a (len + 1) = (g p * g (a + len)) * cDesc g a len := by
-          simp only [cDesc, mul_assoc]
-      _ = g (a + len) * (g p * cDesc g a len) := by rw [h1, mul_assoc]
-      _ = g (a + len) * (cDesc g a len * g p) := by rw [ih (by omega)]
-      _ = cDesc g a (len + 1) * g p := by simp only [cDesc, mul_assoc]
-
-theorem comm_cAsc (p a : ℕ) :
-    ∀ r, a + r + 1 ≤ p → g p * cAsc g a r = cAsc g a r * g p := by
-  intro r
-  induction r with
-  | zero => intro _; simp [cAsc]
-  | succ r ih =>
-    intro h
-    have h1 : g p * g (a + r) = g (a + r) * g p := hfar (a + r) p (by omega)
-    calc g p * cAsc g a (r + 1) = (g p * cAsc g a r) * g (a + r) := by
-          simp only [cAsc, mul_assoc]
-      _ = cAsc g a r * (g p * g (a + r)) := by rw [ih (by omega), mul_assoc]
-      _ = cAsc g a r * (g (a + r) * g p) := by rw [h1]
-      _ = cAsc g a (r + 1) * g p := by simp only [cAsc, mul_assoc]
+theorem comm_cDesc (p a len : ℕ) (h : a + len + 1 ≤ p) :
+    g p * desc g a len = desc g a len * g p :=
+  ConsecutiveWord.commute_desc fun i _ hi => hfar i p (by omega)
 
 theorem comm_cabL (l p : ℕ) :
     ∀ n, n + l ≤ p → g p * cabL g n l = cabL g n l * g p := by
@@ -113,10 +81,10 @@ theorem comm_cabL (l p : ℕ) :
   | zero => intro _; simp [cabL]
   | succ n ih =>
     intro h
-    calc g p * cabL g (n + 1) l = (g p * cabL g n l) * cDesc g n l := by
+    calc g p * cabL g (n + 1) l = (g p * cabL g n l) * desc g n l := by
           simp only [cabL, mul_assoc]
-      _ = cabL g n l * (g p * cDesc g n l) := by rw [ih (by omega), mul_assoc]
-      _ = cabL g n l * (cDesc g n l * g p) := by
+      _ = cabL g n l * (g p * desc g n l) := by rw [ih (by omega), mul_assoc]
+      _ = cabL g n l * (desc g n l * g p) := by
           rw [comm_cDesc g hfar p n l (by omega)]
       _ = cabL g (n + 1) l * g p := by simp only [cabL, mul_assoc]
 
@@ -132,48 +100,26 @@ include hbr hfar
 
 omit hbr in
 /-- `cabL g n (l+1) = (g l ⋯ g (l+n-1)) * cabL g n l`. -/
-theorem cabL_succ_right (l : ℕ) : ∀ n, cabL g n (l + 1) = cAsc g l n * cabL g n l := by
+theorem cabL_succ_right (l : ℕ) : ∀ n, cabL g n (l + 1) = asc g l n * cabL g n l := by
   intro n
   induction n with
-  | zero => simp [cabL, cAsc]
+  | zero => simp [cabL, asc]
   | succ n ih =>
     have hc := comm_cabL g hfar l (l + n) n (by omega)
-    calc cabL g (n + 1) (l + 1) = cabL g n (l + 1) * (g (n + l) * cDesc g n l) := by
-          simp only [cabL, cDesc]
-      _ = cAsc g l n * cabL g n l * (g (n + l) * cDesc g n l) := by rw [ih]
-      _ = cAsc g l n * (cabL g n l * g (l + n)) * cDesc g n l := by
+    calc cabL g (n + 1) (l + 1) = cabL g n (l + 1) * (g (n + l) * desc g n l) := by
+          simp only [cabL, desc]
+      _ = asc g l n * cabL g n l * (g (n + l) * desc g n l) := by rw [ih]
+      _ = asc g l n * (cabL g n l * g (l + n)) * desc g n l := by
           rw [Nat.add_comm n l]; simp only [mul_assoc]
-      _ = cAsc g l n * (g (l + n) * cabL g n l) * cDesc g n l := by rw [hc]
-      _ = cAsc g l (n + 1) * cabL g (n + 1) l := by
-          simp only [cAsc, cabL, mul_assoc]
+      _ = asc g l n * (g (l + n) * cabL g n l) * desc g n l := by rw [hc]
+      _ = asc g l (n + 1) * cabL g (n + 1) l := by
+          simp only [asc, cabL, mul_assoc]
 
 /-- A generator one step up moves past an ascending word. -/
-theorem cAsc_nat (p : ℕ) :
-    ∀ n i, i + 2 ≤ n → g (p + i + 1) * cAsc g p n = cAsc g p n * g (p + i) := by
-  intro n
-  induction n with
-  | zero => intro i h; omega
-  | succ n ih =>
-    intro i h
-    by_cases h2 : i + 2 ≤ n
-    · have h1 : g (p + n) * g (p + i) = g (p + i) * g (p + n) := hfar (p + i) (p + n) (by omega)
-      calc g (p + i + 1) * cAsc g p (n + 1)
-          = (g (p + i + 1) * cAsc g p n) * g (p + n) := by simp only [cAsc, mul_assoc]
-        _ = cAsc g p n * (g (p + i) * g (p + n)) := by rw [ih i h2, mul_assoc]
-        _ = cAsc g p n * (g (p + n) * g (p + i)) := by rw [h1]
-        _ = cAsc g p (n + 1) * g (p + i) := by simp only [cAsc, mul_assoc]
-    · obtain rfl : n = i + 1 := by omega
-      have hc : g (p + i + 1) * cAsc g p i = cAsc g p i * g (p + i + 1) :=
-        comm_cAsc g hfar (p + i + 1) p i (by omega)
-      have hb := hbr (p + i)
-      calc g (p + i + 1) * cAsc g p (i + 1 + 1)
-          = (g (p + i + 1) * cAsc g p i) * g (p + i) * g (p + i + 1) := by
-            simp only [cAsc, mul_assoc, Nat.add_assoc]
-        _ = cAsc g p i * (g (p + i + 1) * g (p + i) * g (p + i + 1)) := by
-            rw [hc]; simp only [mul_assoc]
-        _ = cAsc g p i * (g (p + i) * g (p + i + 1) * g (p + i)) := by rw [hb]
-        _ = cAsc g p (i + 1 + 1) * g (p + i) := by
-            simp only [cAsc, mul_assoc, Nat.add_assoc]
+theorem cAsc_nat (p n i : ℕ) (h : i + 2 ≤ n) :
+    g (p + i + 1) * asc g p n = asc g p n * g (p + i) :=
+  ConsecutiveWord.gen_mul_asc (Nat.le_add_right p i) (by omega) (hbr (p + i)).symm
+    (fun j _ hj => hfar j (p + i + 1) (by omega)) fun j hj _ => (hfar (p + i) j hj).symm
 
 /-- **Naturality of the cable:** `g (l+j) * cabL g n l = cabL g n l * g j` for `j + 2 ≤ n`. -/
 theorem cabL_nat (n : ℕ) : ∀ l j, j + 2 ≤ n →
@@ -184,31 +130,20 @@ theorem cabL_nat (n : ℕ) : ∀ l j, j + 2 ≤ n →
   | succ l ih =>
     intro j hj
     calc g (l + 1 + j) * cabL g n (l + 1)
-        = (g (l + j + 1) * cAsc g l n) * cabL g n l := by
+        = (g (l + j + 1) * asc g l n) * cabL g n l := by
           rw [cabL_succ_right g hfar l n, Nat.add_right_comm, mul_assoc]
-      _ = (cAsc g l n * g (l + j)) * cabL g n l := by
+      _ = (asc g l n * g (l + j)) * cabL g n l := by
           rw [cAsc_nat g hbr hfar l n j hj]
-      _ = cAsc g l n * (cabL g n l * g j) := by rw [mul_assoc, ih j hj]
+      _ = asc g l n * (cabL g n l * g j) := by rw [mul_assoc, ih j hj]
       _ = cabL g n (l + 1) * g j := by
           rw [cabL_succ_right g hfar l n, mul_assoc]
 
 /-- An ascending word on shifted generators passes the cable. -/
-theorem cAsc_cabL (n l : ℕ) (s : ℕ) :
-    ∀ r, s + r + 1 ≤ n →
-      cAsc g (l + s) r * cabL g n l = cabL g n l * cAsc g s r := by
-  intro r
-  induction r with
-  | zero => intro _; simp [cAsc]
-  | succ r ih =>
-    intro h
-    have hn := cabL_nat g hbr hfar n l (s + r) (by omega)
-    calc cAsc g (l + s) (r + 1) * cabL g n l
-        = cAsc g (l + s) r * (g (l + (s + r)) * cabL g n l) := by
-          simp only [cAsc, mul_assoc, Nat.add_assoc]
-      _ = cAsc g (l + s) r * (cabL g n l * g (s + r)) := by rw [hn]
-      _ = (cAsc g (l + s) r * cabL g n l) * g (s + r) := by rw [mul_assoc]
-      _ = cabL g n l * cAsc g s (r + 1) := by
-          rw [ih (by omega)]; simp only [cAsc, mul_assoc]
+theorem cAsc_cabL (n l s r : ℕ) (h : s + r + 1 ≤ n) :
+    asc g (l + s) r * cabL g n l = cabL g n l * asc g s r := by
+  rw [← ConsecutiveWord.asc_shift]
+  exact (ConsecutiveWord.mul_asc_of_semiconj fun i _ hi =>
+    (cabL_nat g hbr hfar n l i (by omega)).symm).symm
 
 end Nat
 
@@ -219,23 +154,11 @@ section Mem
 variable (T : MarkovTrace R A) (m : ℕ) (g : ℕ → A) (hg : ∀ i, g i ∈ T.H (m + i + 1))
 include hg
 
-theorem mem_cDesc (a : ℕ) : ∀ len N, a + len ≤ N → cDesc g a len ∈ T.H (m + N) := by
-  intro len
-  induction len with
-  | zero => intro N _; exact Subalgebra.one_mem _
-  | succ len ih =>
-    intro N h
-    exact Subalgebra.mul_mem _ (T.H_mono (by omega : m + (a + len) + 1 ≤ m + N) (hg (a + len)))
-      (ih N (by omega))
+theorem mem_cDesc (a len N : ℕ) (h : a + len ≤ N) : desc g a len ∈ T.H (m + N) :=
+  ConsecutiveWord.desc_mem fun i _ _ => T.H_mono (by omega : m + i + 1 ≤ m + N) (hg i)
 
-theorem mem_cAsc (a : ℕ) : ∀ r N, a + r ≤ N → cAsc g a r ∈ T.H (m + N) := by
-  intro r
-  induction r with
-  | zero => intro N _; exact Subalgebra.one_mem _
-  | succ r ih =>
-    intro N h
-    exact Subalgebra.mul_mem _ (ih N (by omega))
-      (T.H_mono (by omega : m + (a + r) + 1 ≤ m + N) (hg (a + r)))
+theorem mem_cAsc (a r N : ℕ) (h : a + r ≤ N) : asc g a r ∈ T.H (m + N) :=
+  ConsecutiveWord.asc_mem fun i _ _ => T.H_mono (by omega : m + i + 1 ≤ m + N) (hg i)
 
 theorem mem_cabL (l : ℕ) : ∀ n N, (∀ j < n, j + l ≤ N) → cabL g n l ∈ T.H (m + N) := by
   intro n
@@ -264,15 +187,15 @@ theorem QWord.mem (T : MarkovTrace R A) (m : ℕ) (g : ℕ → A)
     exact Subalgebra.mul_mem _ (T.H_mono (by omega : m + i + 1 ≤ m + n') (hg i)) ih
 
 theorem QWord.cAsc_mul (g : ℕ → A) (n' : ℕ) (s : ℕ) :
-    ∀ r (u : A) (d : ℕ), s + r ≤ n' → QWord g n' u d → QWord g n' (cAsc g s r * u) (r + d) := by
+    ∀ r (u : A) (d : ℕ), s + r ≤ n' → QWord g n' u d → QWord g n' (asc g s r * u) (r + d) := by
   intro r
   induction r with
-  | zero => intro u d _ hu; simpa [cAsc] using hu
+  | zero => intro u d _ hu; simpa [asc] using hu
   | succ r ih =>
     intro u d h hu
     have := ih (g (s + r) * u) (d + 1) (by omega) (QWord.cons (s + r) (by omega) hu)
-    have e : cAsc g s (r + 1) * u = cAsc g s r * (g (s + r) * u) := by
-      simp only [cAsc, mul_assoc]
+    have e : asc g s (r + 1) * u = asc g s r * (g (s + r) * u) := by
+      simp only [asc, mul_assoc]
     rw [e, show r + 1 + d = r + (d + 1) by omega]
     exact this
 
@@ -309,28 +232,28 @@ theorem tr_cabL_word (T : MarkovTrace R A) (m : ℕ) (g : ℕ → A) (q : R)
     intro u d hu
     have hle : T.H (m + n') ≤ T.H (m + (l + n')) := T.H_mono (by omega)
     have hZ' : Z ∈ T.H (m + (l + n')) := hle hZ
-    have hAs : cAsc g l n' ∈ T.H (m + (l + n')) := mem_cAsc T m g hg l n' (l + n') le_rfl
+    have hAs : asc g l n' ∈ T.H (m + (l + n')) := mem_cAsc T m g hg l n' (l + n') le_rfl
     have hQ : cabL g (n' + 1) l ∈ T.H (m + (l + n')) :=
       mem_cabL T m g hg l (n' + 1) (l + n') (fun j hj => by omega)
     have hu' : u ∈ T.H (m + (l + n')) := hle (hu.mem T m g hg)
     have hshape : Z * cabL g (n' + 1) (l + 1) * u
-        = (Z * cAsc g l n') * g (l + n') * (cabL g (n' + 1) l * u) := by
+        = (Z * asc g l n') * g (l + n') * (cabL g (n' + 1) l * u) := by
       rw [cabL_succ_right g hfar l (n' + 1)]
-      simp only [cAsc, mul_assoc]
+      simp only [asc, mul_assoc]
     rw [hshape]
-    have hmem : (cabL g (n' + 1) l * u) * (Z * cAsc g l n') ∈ T.H (m + (l + n')) :=
+    have hmem : (cabL g (n' + 1) l * u) * (Z * asc g l n') ∈ T.H (m + (l + n')) :=
       Subalgebra.mul_mem _ (Subalgebra.mul_mem _ hQ hu') (Subalgebra.mul_mem _ hZ' hAs)
-    have hs1 : T.tr ((Z * cAsc g l n') * g (l + n') * (cabL g (n' + 1) l * u))
-        = T.z * T.tr ((Z * cAsc g l n') * (cabL g (n' + 1) l * u)) := by
+    have hs1 : T.tr ((Z * asc g l n') * g (l + n') * (cabL g (n' + 1) l * u))
+        = T.z * T.tr ((Z * asc g l n') * (cabL g (n' + 1) l * u)) := by
       rw [T.tr_mul_comm, ← mul_assoc, hM (l + n') _ hmem, T.tr_mul_comm]
     have hnat := cAsc_cabL g hbr hfar (n' + 1) l 0 n' (by omega)
-    have hrw : (Z * cAsc g l n') * (cabL g (n' + 1) l * u)
-        = Z * cabL g (n' + 1) l * (cAsc g 0 n' * u) := by
-      have hnat' : cAsc g l n' * cabL g (n' + 1) l = cabL g (n' + 1) l * cAsc g 0 n' := by
+    have hrw : (Z * asc g l n') * (cabL g (n' + 1) l * u)
+        = Z * cabL g (n' + 1) l * (asc g 0 n' * u) := by
+      have hnat' : asc g l n' * cabL g (n' + 1) l = cabL g (n' + 1) l * asc g 0 n' := by
         simpa using hnat
-      calc (Z * cAsc g l n') * (cabL g (n' + 1) l * u)
-          = Z * (cAsc g l n' * cabL g (n' + 1) l) * u := by simp only [mul_assoc]
-        _ = Z * cabL g (n' + 1) l * (cAsc g 0 n' * u) := by rw [hnat']; simp only [mul_assoc]
+      calc (Z * asc g l n') * (cabL g (n' + 1) l * u)
+          = Z * (asc g l n' * cabL g (n' + 1) l) * u := by simp only [mul_assoc]
+        _ = Z * cabL g (n' + 1) l * (asc g 0 n' * u) := by rw [hnat']; simp only [mul_assoc]
     rw [hs1, hrw, ih _ _ (QWord.cAsc_mul g n' 0 n' u d (by omega) hu)]
     ring
 
@@ -396,13 +319,13 @@ theorem tr_cabL_tower_inv (T : MarkovTrace R A) [BraidedTower T] (m : ℕ) (qi :
 
 /-- `cabL g 2 2` is the `k = 2` cable word `b a c b` (`a = g 0, b = g 1, c = g 2`). -/
 theorem cabL_two (g : ℕ → A) : cabL g 2 2 = g 1 * g 0 * g 2 * g 1 := by
-  simp [cabL, cDesc, mul_assoc]
+  simp [cabL, desc, mul_assoc]
 
 /-- `cabL g 3 3` is the `k = 3` cable word `(g3 g2 g1)(g4 g3 g2)(g5 g4 g3)` of
 `CableStabilisationWeightK3.lean` (there 1-based: here shifted by one). -/
 theorem cabL_three (g : ℕ → A) :
     cabL g 3 3 = (g 2 * g 1 * g 0) * (g 3 * g 2 * g 1) * (g 4 * g 3 * g 2) := by
-  simp [cabL, cDesc, mul_assoc]
+  simp [cabL, desc, mul_assoc]
 
 /-- The `k = 2` weight `z² q²` from the general theorem. -/
 theorem tr_cable_two_from_general (T : MarkovTrace R A) [BraidedTower T] (m : ℕ) (q : R) (Z : A)

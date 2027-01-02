@@ -80,15 +80,15 @@ theorem fam_cone (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
       calc ν {x | cseg k (k (u p x)) z₁ t ∈ A}
           ≤ ν {x | u p x ∈ k.source ∩ k ⁻¹' (Z ∩ {z | nrm z ≤ r})} :=
             measure_mono fun x hx => ⟨(hur p x).1, ⟨hx, (hur p x).2⟩, (hur p x).2⟩
-        _ ≤ c * (C * volume Z) := (hc p _ hZm).trans (mul_le_mul_left' (h1 Z hZ) _)
+        _ ≤ c * (C * volume Z) := (hc p _ hZm).trans (mul_le_mul_right (h1 Z hZ) _)
         _ ≤ c * (C * (ENNReal.ofReal ((1 - t) ^ 3)⁻¹ * (D * ν A))) := by
-            refine mul_le_mul_left' (mul_le_mul_left' ?_ _) _
-            refine le_trans ?_ (mul_le_mul_left' (h2 A hA) _)
+            refine mul_le_mul_right (mul_le_mul_right ?_ _) _
+            refine le_trans ?_ (mul_le_mul_right (h2 A hA) _)
             rw [← volume_homothety (by linarith) z₁]
             refine measure_mono fun z hz => ⟨hz.1, ?_⟩
             exact nrm_segment_le (hz.2.trans (le_max_left _ _)) (le_max_right _ _) ht
         _ ≤ c * (C * (ENNReal.ofReal (l ^ 3)⁻¹ * (D * ν A))) := by
-            refine mul_le_mul_left' (mul_le_mul_left' (mul_le_mul_right' ?_ _) _) _
+            refine mul_le_mul_right (mul_le_mul_right (mul_le_mul_left ?_ _) _) _
             refine ENNReal.ofReal_le_ofReal (inv_anti₀ (by positivity) ?_)
             exact pow_le_pow_left₀ hl.le h3.le 3
         _ = _ := by ring

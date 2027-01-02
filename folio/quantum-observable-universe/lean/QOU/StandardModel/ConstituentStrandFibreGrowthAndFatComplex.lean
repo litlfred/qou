@@ -1,3 +1,5 @@
+import MathlibExt.PolynomialLtTwoPow
+import QOU.BraidsAndKnots.FibreRankGrowth
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
@@ -462,40 +464,7 @@ end RootN26ConstituentRule
 
 section RootN46FibreGrowth
 
-/-- Clebsch–Gordan rank sequence `d_k = rank τ(V_k)` of a Bichon fibre functor of fundamental rank
-`n = rank τ(V₁)` (`V₁ ⊗ V_{k+1} ≅ V_k ⊕ V_{k+2}`, `V₀ = 𝟙`). -/
-structure FibreRanks (n : ℤ) (d : ℕ → ℤ) : Prop where
-  zero : d 0 = 1
-  one : d 1 = n
-  step : ∀ k, d (k + 2) = n * d (k + 1) - d k
-
-/-- Polynomial growth of the simple-object fibre ranks. -/
-def PolyBounded (d : ℕ → ℤ) : Prop :=
-  ∃ C m : ℕ, ∀ k : ℕ, d k ≤ (C : ℤ) * ((k : ℤ) + 1) ^ m
-
-theorem two_le_of_nonneg {n : ℤ} {d : ℕ → ℤ} (h : FibreRanks n d) (hd : ∀ k, 0 ≤ d k) :
-    2 ≤ n := by
-  by_contra hn
-  have h1 := hd 1
-  rw [h.one] at h1
-  have h2 := h.step 0
-  have h3 := h.step 1
-  rw [h.zero, h.one] at h2
-  rw [h2, h.one] at h3
-  have hn0 : n = 0 ∨ n = 1 := by omega
-  rcases hn0 with rfl | rfl
-  · have := hd 2; rw [h2] at this; norm_num at this
-  · have := hd 3; rw [h3] at this; norm_num at this
-
-theorem eq_succ_of_two {d : ℕ → ℤ} (h : FibreRanks 2 d) (k : ℕ) : d k = (k : ℤ) + 1 := by
-  have key : ∀ k : ℕ, d k = (k : ℤ) + 1 ∧ d (k + 1) = (k : ℤ) + 2 := by
-    intro j
-    induction j with
-    | zero => exact ⟨by simp [h.zero], by simp [h.one]⟩
-    | succ m ih =>
-        refine ⟨by rw [ih.2]; push_cast; ring, ?_⟩
-        rw [h.step m, ih.1, ih.2]; push_cast; ring
-  exact (key k).1
+open QOU.BraidsAndKnots.FibreRankGrowth (FibreRanks PolyBounded two_le_of_nonneg eq_succ_of_two)
 
 /-- For `3 ≤ n`, each simple-object fibre rank strictly exceeds twice the preceding rank. -/
 theorem strict_double_of_three_le {n : ℤ} {d : ℕ → ℤ} (h : FibreRanks n d) (hn : 3 ≤ n) (k : ℕ) :
@@ -548,30 +517,6 @@ theorem n46_one_level_lt_two_pow_iff_rank_two {n : ℤ} {d : ℕ → ℤ}
     refine ⟨2, ?_⟩
     rw [eq_succ_of_two h 2]
     norm_num
-
-theorem exists_affine_lt_two_pow (a b : ℕ) : ∃ t : ℕ, a + b * t < 2 ^ t := by
-  set s := a + 2 * b + 1 with hs
-  refine ⟨2 * s, ?_⟩
-  have h1 : s < 2 ^ s := Nat.lt_two_pow_self
-  have h2 : 2 ^ (2 * s) = 2 ^ s * 2 ^ s := by rw [two_mul, pow_add]
-  rw [h2]
-  have h3 : (s + 1) * (s + 1) ≤ 2 ^ s * 2 ^ s := Nat.mul_le_mul h1 h1
-  nlinarith
-
-theorem exists_poly_lt_two_pow (C m : ℕ) : ∃ k : ℕ, C * (k + 1) ^ m < 2 ^ k := by
-  obtain ⟨t, ht⟩ := exists_affine_lt_two_pow (C + 1) m
-  have hpos : 0 < 2 ^ t := Nat.pos_of_ne_zero (by positivity)
-  refine ⟨2 ^ t - 1, ?_⟩
-  have hk : 2 ^ t - 1 + 1 = 2 ^ t := Nat.sub_add_cancel hpos
-  rw [hk, ← pow_mul]
-  have hC : C < 2 ^ C := Nat.lt_two_pow_self
-  have hle : C + t * m ≤ 2 ^ t - 1 := by
-    have : C + t * m < 2 ^ t := by nlinarith
-    omega
-  calc C * 2 ^ (t * m) < 2 ^ C * 2 ^ (t * m) :=
-        Nat.mul_lt_mul_of_pos_right hC (by positivity)
-    _ = 2 ^ (C + t * m) := by rw [pow_add]
-    _ ≤ 2 ^ (2 ^ t - 1) := Nat.pow_le_pow_right (by norm_num) hle
 
 /-- Concrete Catalan numbers `Cat_k = (2k choose k) / (k + 1)` defined via
 `Nat.succ_dvd_centralBinom`. -/
@@ -631,7 +576,7 @@ theorem n46_kesten_catalan_iff_rank_two {n : ℕ} (hn : 2 ≤ n) :
   · rintro ⟨C, m, hbound⟩
     by_contra hne
     have h3 : 3 ≤ n := by omega
-    obtain ⟨k, hk⟩ := exists_poly_lt_two_pow C m
+    obtain ⟨k, hk⟩ := MathlibExt.PolynomialLtTwoPow.exists_poly_lt_two_pow C m
     have h89 : 2 ^ k * 4 ^ k ≤ n ^ (2 * k) := by
       calc 2 ^ k * 4 ^ k = (2 * 4) ^ k := (Nat.mul_pow 2 4 k).symm
         _ ≤ 9 ^ k := Nat.pow_le_pow_left (by norm_num) k

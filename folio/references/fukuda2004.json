@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fukuda2004",
+  "type": "article-journal",
+  "title": "Coulomb and nuclear breakup of a halo nucleus ¹¹Be",
+  "author": [
+    {
+      "family": "Fukuda",
+      "given": "N."
+    },
+    {
+      "literal": "others"
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "70",
+  "page": "054606",
+  "DOI": "10.1103/PhysRevC.70.054606",
+  "URL": "https://doi.org/10.1103/PhysRevC.70.054606",
+  "arxiv": "nucl-ex/0409020",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:nucl-ex/0409020 (title, first author of 16, journal reference, DOI)."
+}

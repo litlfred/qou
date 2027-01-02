@@ -102,13 +102,13 @@ def _main() -> None:
     print("=" * 74)
     print("Even-power h-ladder of interaction energies — where vdW sits")
     print("=" * 74)
-    print(f"  q₀ = {float(q):.6f}   h = q₀−q₀⁻¹ = {float(h):.5f}")
+    print(f"  q₀ = {mp.nstr(q, 7)}   h = q₀−q₀⁻¹ = {mp.nstr(h, 6)}")
     print(f"  ladder (interaction/covalent):")
     print(f"    covalent (trefoil)      h⁰ = 1")
-    print(f"    hydrogen bond           h² = {float(h2):.5f}   (verified: H₂O/HF ~1–2%)")
-    print(f"    van der Waals (Hopf)    h⁴ = {float(h4):.6f}   (per-contact, tested below)")
+    print(f"    hydrogen bond           h² = {mp.nstr(h2, 6)}   (verified: H₂O/HF ~1–2%)")
+    print(f"    van der Waals (Hopf)    h⁴ = {mp.nstr(h4, 6)}   (per-contact, tested below)")
     print()
-    print(f"  per-contact vdW test (L_vap/Z)/E_cov vs h⁴ = {float(h4):.6f}:")
+    print(f"  per-contact vdW test (L_vap/Z)/E_cov vs h⁴ = {mp.nstr(h4, 6)}:")
     print(f"    {'liquid':6s}{'E_cov':>7s}{'L_vap':>7s}{'Z':>3s}"
           f"{'vdW/contact':>12s}{'/E_cov':>9s}{'ratio/h⁴':>9s}")
     rows = []
@@ -119,17 +119,17 @@ def _main() -> None:
         ratio = (per_contact / ecov) if ecov is not None else None
         r_over_h4 = (ratio / h4) if ratio is not None else None
         rows.append((name, ecov, lvap, Z, per_contact, ratio, r_over_h4))
-        ecs = f"{float(ecov):7.0f}" if ecov is not None else f"{'—':>7s}"
-        rs = f"{float(ratio):9.5f}" if ratio is not None else f"{'—':>9s}"
-        rh = f"{float(r_over_h4):9.2f}" if r_over_h4 is not None else f"{'—':>9s}"
-        print(f"    {name:6s}{ecs}{float(lvap):7.2f}{Z:3d}{float(per_contact):12.3f}{rs}{rh}")
+        ecs = f"{int(mp.nint(ecov)):7d}" if ecov is not None else f"{'—':>7s}"
+        rs = f"{mp.nstr(ratio, 5):>9s}" if ratio is not None else f"{'—':>9s}"
+        rh = f"{mp.nstr(r_over_h4, 4):>9s}" if r_over_h4 is not None else f"{'—':>9s}"
+        print(f"    {name:6s}{ecs}{mp.nstr(lvap, 5):>7s}{Z:3d}{mp.nstr(per_contact, 4):>12s}{rs}{rh}")
     print()
     # bare e₊ (categorical) vs molecular per-contact vdW (h⁴):
     suppression = h4 / e_plus_qdim
-    print(f"  bare symmetric block e₊ (categorical) q-dim = {float(e_plus_qdim):.4f} "
-          f"(ℏ_q-scale ≈ {float(hbar_q):.3f})")
-    print(f"  molecular per-contact vdW ≈ h⁴ = {float(h4):.6f}")
-    print(f"  ⇒ archimedean suppression bare→molecular ≈ h⁴/e₊ = {float(suppression):.5f}")
+    print(f"  bare symmetric block e₊ (categorical) q-dim = {mp.nstr(e_plus_qdim, 5)} "
+          f"(ℏ_q-scale ≈ {mp.nstr(hbar_q, 4)})")
+    print(f"  molecular per-contact vdW ≈ h⁴ = {mp.nstr(h4, 6)}")
+    print(f"  ⇒ archimedean suppression bare→molecular ≈ h⁴/e₊ = {mp.nstr(suppression, 6)}")
     print(f"    (the 1/r⁶ inter-molecular separation; e₊ is the touching limit)")
     print()
     print("  TIER: even-power h-ladder = STRUCTURAL near-match (per-contact vdW is")

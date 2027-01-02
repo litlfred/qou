@@ -155,6 +155,10 @@ if __name__=='__main__':
         print(f"H4 mulσ{i} = "+emit_mulsigma(H4,i))
     print("H4 reduced words:", [reduced_word(p) for p in H4.S])
 
+from pathlib import Path as _PathW  # noqa: E402 — witness output root
+_HERE_W = _PathW(__file__).resolve().parent
+
+
 def emit_witness():
     import json
     H3=Hecke(3); H4=Hecke(4)
@@ -180,6 +184,8 @@ def emit_witness():
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
+    import sys as _sys
+    _sys.path.insert(0, str(_HERE_W.parents[1] / 'tools/qou-substrate/python'))
     from qou_substrate.witness import WitnessBuilder as _WB
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
@@ -219,8 +225,6 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
-from pathlib import Path as _PathW  # noqa: E402 — witness output root
-_HERE_W = _PathW(__file__).resolve().parent
 
 /-!
 # QOU.Machinery.H4 — the H₄(q) Markov trace on the Fin-24 GB normal-form module
@@ -274,3 +278,7 @@ theorem trM_smul (z h c : R) (v : Fin 24 → R) :
 
 end QOU.Machinery.H4
 '''
+
+
+if __name__ == '__main__' and '--witness' in __import__('sys').argv:
+    emit_witness()

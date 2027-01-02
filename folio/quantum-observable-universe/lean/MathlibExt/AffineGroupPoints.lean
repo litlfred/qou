@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib.RingTheory.TensorProduct.Basic
 import MathlibExt.HopfAntipodeAntimul
+import Mathlib.RingTheory.TensorProduct.Maps
+
 
 /-!
 # MathlibExt.AffineGroupPoints — the group of `S`-points of an affine group scheme
@@ -242,7 +244,7 @@ variable (Γ : Type*) [CommGroup Γ]
 
 /-- The point of `D(Γ) = Spec R[Γ]` over `S` attached to a character `χ : Γ → Sˣ`. -/
 noncomputable def ofChar (χ : Γ →* Sˣ) : Pts R (MonoidAlgebra R Γ) S :=
-  MonoidAlgebra.lift R Γ S ((Units.coeHom S).comp χ)
+  MonoidAlgebra.lift R S Γ ((Units.coeHom S).comp χ)
 
 lemma ofChar_single (χ : Γ →* Sˣ) (g : Γ) :
     (ofChar (R := R) (S := S) Γ χ).toAlgHom (MonoidAlgebra.single g 1) = (χ g : S) := by
@@ -256,7 +258,7 @@ lemma coe_toChar (f : Pts R (MonoidAlgebra R Γ) S) (g : Γ) :
     (toChar Γ f g : S) = f.toAlgHom (MonoidAlgebra.single g 1) := rfl
 
 lemma ofChar_toChar (f : Pts R (MonoidAlgebra R Γ) S) : ofChar (R := R) Γ (toChar Γ f) = f := by
-  apply MonoidAlgebra.algHom_ext
+  refine MonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro g
   exact (ofChar_single Γ (toChar Γ f) g).trans (coe_toChar Γ f g)
 
@@ -266,7 +268,7 @@ lemma toChar_ofChar (χ : Γ →* Sˣ) : toChar (R := R) Γ (ofChar Γ χ) = χ 
 
 lemma ofChar_mul (χ₁ χ₂ : Γ →* Sˣ) :
     ofChar (R := R) Γ (χ₁ * χ₂) = ofChar Γ χ₁ * ofChar Γ χ₂ := by
-  apply MonoidAlgebra.algHom_ext
+  refine MonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro g
   refine (ofChar_single Γ _ g).trans ?_
   show _ = (mulHom (ofChar (R := R) Γ χ₁).toAlgHom (ofChar Γ χ₂).toAlgHom)

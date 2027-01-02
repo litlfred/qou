@@ -64,13 +64,13 @@ theorem halfTwist_far_comm (hi : (i' : ℕ) = i + 1) (hk : (k' : ℕ) = k + 1)
   let α : Path (0 : I) 1 := ⟨ContinuousMap.id I, rfl, rfl⟩
   have key : ((α.prod (Path.refl (0 : I))).trans ((Path.refl (1 : I)).prod α)).Homotopic
       (((Path.refl (0 : I)).prod α).trans (α.prod (Path.refl (1 : I)))) := by
-    suffices h : (⟦(α.prod (Path.refl (0 : I))).trans ((Path.refl (1 : I)).prod α)⟧ :
-        Path.Homotopic.Quotient _ _) = ⟦((Path.refl (0 : I)).prod α).trans (α.prod (Path.refl (1 : I)))⟧ from
-      Quotient.exact h
-    rw [Path.Homotopic.comp_lift, Path.Homotopic.comp_lift, ← Path.Homotopic.prod_lift,
+    suffices h : Path.Homotopic.Quotient.mk ((α.prod (Path.refl (0 : I))).trans ((Path.refl (1 : I)).prod α)) =
+        Path.Homotopic.Quotient.mk (((Path.refl (0 : I)).prod α).trans (α.prod (Path.refl (1 : I)))) from
+      Path.Homotopic.Quotient.eq.mp h
+    rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.prod_lift,
       ← Path.Homotopic.prod_lift, ← Path.Homotopic.prod_lift, ← Path.Homotopic.prod_lift,
       Path.Homotopic.comp_prod_eq_prod_comp, Path.Homotopic.comp_prod_eq_prod_comp,
-      ← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift]
+      ← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_trans]
     congr 1
     · exact Quotient.sound ⟨(Path.Homotopy.transRefl α).trans (Path.Homotopy.reflTrans α).symm⟩
     · exact Quotient.sound ⟨(Path.Homotopy.reflTrans α).trans (Path.Homotopy.transRefl α).symm⟩
@@ -130,6 +130,6 @@ theorem halfTwist_far_comm (hi : (i' : ℕ) = i + 1) (hk : (k' : ℕ) = k + 1)
     intro a b c d h h' p q hpq; subst h h'; exact hpq
   convert aux h00 h11 hmap using 1 <;> ext t <;>
     simp only [Path.trans_apply, Path.cast_coe, Path.map_coe, Path.prod_coe, Path.refl_apply,
-      Function.comp_apply] <;> split_ifs <;> simp [α, e1, e2, e3, e4]
+      Function.comp_apply] <;> split_ifs <;> simp [α, e1, e2, e3, e4] <;> rfl
 
 end QOU.Transcendental.BraidsAndKnots.ConfigurationSpace

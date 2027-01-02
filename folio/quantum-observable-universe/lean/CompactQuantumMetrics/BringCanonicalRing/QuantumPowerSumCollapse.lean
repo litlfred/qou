@@ -215,12 +215,12 @@ noncomputable def coord (q : k) (i : Fin 5) : OqBring k q :=
 theorem coord_powerSum (q : k) (n : ℕ) (h₁ : 1 ≤ n) (h₃ : n ≤ 3) :
     ∑ i, coord q i ^ n = 0 := by
   have h := RingQuot.mkAlgHom_rel k (BringRel.powerSum (q := q) n h₁ h₃)
-  simpa only [map_sum, map_pow, map_zero] using h
+  simpa only [OqBring, coord, map_sum, map_pow, map_zero] using h
 
 theorem coord_rel (q : k) : Rel q (coord q) where
   comm i j h := by
     have h := RingQuot.mkAlgHom_rel k (BringRel.comm (q := q) i j h)
-    simpa only [map_mul, map_smul] using h
+    simpa only [OqBring, coord, map_mul, map_smul] using h
   sum := by simpa only [pow_one] using coord_powerSum q 1 le_rfl (by decide)
 
 theorem adjoin_coord (q : k) : Algebra.adjoin k (Set.range (coord q)) = ⊤ := by

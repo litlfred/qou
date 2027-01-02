@@ -1,0 +1,58 @@
+{
+  "target": "floor(<4_1>_N) for N = 3..24, the figure-eight Kashaev value at the embedding zeta_N = e^{2 pi i/N}, decided by sign certificates",
+  "target_value": "for each N in 3..24: n_N < <4_1>_N < n_N + 1, with n_N as tabulated in tarski_sign_certificates{,.part2}.witness.json, each inequality a sorry-free Lean theorem over any strictly ordered commutative ring",
+  "target_tolerance": 0.0,
+  "content_block": "",
+  "description": "Derivation chain for the 2 witnesses written by computations/knots/tarski_sign_certificates.py (bean qou-rc4t, Tarski route for finite-N comparisons). Every decision is exact: sympy Rational arithmetic produces the certificates, and Lean re-checks each one in QOU/Core/TarskiSignKashaevGen.lean (N = 3..16) and TarskiSignKashaevGen2.lean (N = 17..24), both sorry-free. No float, no cosine, no pi, no empirical value. The only non-algebraic input is the choice of embedding zeta_N = e^{2 pi i/N}, and it enters the Lean only as a hypothesis: c lies in the first dyadic window that holds no other root of Psi_N. The witnesses record the table; the Lean theorems are the proof.",
+  "steps": [
+    {
+      "name": "Kashaev sum reduced modulo the minimal polynomial",
+      "operation": "Let Psi_N be the minimal polynomial of c = zeta_N + zeta_N^{-1}. Reduce <4_1>_N = sum_{k<N} prod_{j<=k} (2 - C_j(c)) modulo Psi_N; Lean checks the reduction by linear_combination with the recorded quotient (kashaev_N*_value, over any commutative ring).",
+      "inputs": [],
+      "output_name": "reduced_sum",
+      "output_value": "<4_1>_N as a polynomial in c of degree < deg Psi_N (column 'reduced')",
+      "trust_basis": "lean-proven",
+      "lean_ref": "qou:QOU.Core.TarskiSignKashaev.Gen.kashaev_N5_value",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "kashaev1997",
+      "notes": "One representative lean_ref; the family is kashaev_N<N>_value, _window and _floor for every N, in namespace QOU.Core.TarskiSignKashaev.Gen (N = 3..16) and .Gen2 (N = 17..24)."
+    },
+    {
+      "name": "Embedding window and exclusion certificates",
+      "operation": "Follow c through the Conway / Gonshor sign expansion (GonshorState.step in QOU/Observations/SignSequence.lean). The embedding depth d is the first dyadic window holding no other root of Psi_N; that window is the embedding hypothesis. Each later sign is one exclusion certificate: Psi_N has constant sign on the half-window not containing c, shown by a Bernstein (bounded) or Taylor-shift (half-line) form with nonnegative coefficients.",
+      "inputs": ["reduced_sum"],
+      "output_name": "decision_window",
+      "output_value": "the dyadic window at the decision depth (columns embedding_window, signs, decision_window)",
+      "trust_basis": "lean-proven",
+      "lean_ref": "qou:QOU.Core.TarskiSignKashaev.Gen.kashaev_N5_window",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "gonshor1986"
+    },
+    {
+      "name": "Floor decided on the final window",
+      "operation": "Two Bernstein certificates on the decision window show f - n > 0 and n + 1 - f > 0 for f the reduced sum, so n < <4_1>_N < n + 1. Window ends p/2^j are stated as p < 2^j * c, so no division occurs.",
+      "inputs": ["decision_window"],
+      "output_name": "kashaev_floor",
+      "output_value": "floor(<4_1>_N) per N (column 'floor')",
+      "trust_basis": "lean-proven",
+      "lean_ref": "qou:QOU.Core.TarskiSignKashaev.Gen.kashaev_N5_floor",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "kashaev1997"
+    },
+    {
+      "name": "Certificate generation and table",
+      "operation": "The producer finds Psi_N, the quotient, the windows and the nonnegative Bernstein / Taylor-shift coefficients in exact rational arithmetic, writes the generated Lean files, and records the table of N, deg Psi_N, d, k and n as the two witnesses (part 1: N = 3..16, part 2: N = 17..24).",
+      "inputs": ["kashaev_floor"],
+      "output_name": "tarski_table",
+      "output_value": "tarski_sign_certificates.witness.json and tarski_sign_certificates.part2.witness.json",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "leitner2026",
+      "notes": "script: computations/knots/tarski_sign_certificates.py. This note claims both witnesses for the trust audit. The Lean files are the proof; the script only finds the certificates."
+    }
+  ]
+}

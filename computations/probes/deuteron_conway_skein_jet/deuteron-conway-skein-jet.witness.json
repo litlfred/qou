@@ -37,5 +37,13 @@
   "no_fit": true,
   "auditOnly": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:33:38.950341+00:00",
+  "scriptFile": "deuteron_conway_skein_jet_probe.py",
+  "scriptHash": "b7a2508ab5d5",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

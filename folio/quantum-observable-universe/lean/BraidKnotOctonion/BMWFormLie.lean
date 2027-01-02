@@ -30,6 +30,9 @@ set_option autoImplicit false
 
 namespace QOU.KohnoBCD.BMWTensor
 
+-- Lean v4.35 port: the commutator Lie structure is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open TensorProduct PairExtension RMatrixBraid Equiv
 
 universe u

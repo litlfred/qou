@@ -115,4 +115,24 @@ theorem colourWeighted_single (c : Chir) (σ σi a : A) :
     colourWeighted ({()} : Finset Unit) (fun _ => (1 : R)) (fun _ => c) σ σi a = gen σ σi a c := by
   simp [colourWeighted]
 
+/-- **A colour-weighted crossing depends on its weights only through one scalar**, every item of
+`prop:colour-weighted-channel-collapse`. `X = Σ Wᵢ g(εᵢ)` with `g(+1) = σ`, `g(-1) = σ⁻¹`, `g(0) = a`.
+(1) `X` in terms of the total weights. (2) `2X = 2σ - (2W₋ + W₀)h` when the weights sum to `1`.
+(3) `X - X† = (W₊ - W₋)h`. (4) What commutes with `σ`, `σ⁻¹` and `a` commutes with `X`. -/
+theorem colour_weighted_collapse {ι : Type*} (s : Finset ι) (W : ι → R) (e : ι → Chir) (σ : Aˣ)
+    (a : A) (h : R) (hσ : (σ : A) - ((σ⁻¹ : Aˣ) : A) = h • (1 : A))
+    (ha : (2 : R) • a = (σ : A) + ((σ⁻¹ : Aˣ) : A)) :
+    colourWeighted s W e (σ : A) ((σ⁻¹ : Aˣ) : A) a =
+      signWeight s W e .pos • (σ : A) + signWeight s W e .neg • ((σ⁻¹ : Aˣ) : A) +
+        signWeight s W e .zero • a ∧
+    (∑ i ∈ s, W i = 1 → (2 : R) • colourWeighted s W e (σ : A) ((σ⁻¹ : Aˣ) : A) a =
+      (2 : R) • (σ : A) - ((2 : R) * signWeight s W e .neg + signWeight s W e .zero) • h • (1 : A)) ∧
+    colourWeighted s W e (σ : A) ((σ⁻¹ : Aˣ) : A) a -
+        colourWeighted s W e ((σ⁻¹ : Aˣ) : A) (σ : A) a =
+      (signWeight s W e .pos - signWeight s W e .neg) • h • (1 : A) ∧
+    ∀ m : A, Commute m σ → Commute m ((σ⁻¹ : Aˣ) : A) → Commute m a →
+      Commute m (colourWeighted s W e (σ : A) ((σ⁻¹ : Aˣ) : A) a) :=
+  ⟨colourWeighted_eq s W e _ _ a, two_smul_colourWeighted s W e _ _ a h hσ ha,
+    colourWeighted_sub_swap s W e _ _ a h hσ, fun m => colourWeighted_comm s W e _ _ a m⟩
+
 end QOU.BraidsAndKnots.ColourWeightedChannelCollapse

@@ -38,7 +38,8 @@ theorem Geom.Quot.volume_le [T2Space M] [CompactSpace M] {μ : Measure M} (hμ :
       (toRelHS ℝ {y} (m + 1)).hom (absCls m z) = H.cls) :
     μ univ ≤ ENNReal.ofReal (v * z.1.sum fun _ a => |a|) := by
   choose lft hl using fun σ : C(Δ (m + 1), M) => exists_lift h.cov h.surj σ
-  obtain ⟨h1, h2⟩ := h.sum_svol_eq hν hf hμ z hz lft hl
+  obtain ⟨h1, h2⟩ := h.sum_svol_eq hν hf hμ z hz lft hl MeasurableSet.univ
+  rw [preimage_univ] at h1
   rw [← ENNReal.ofReal_toReal h2, ← h1]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [Finsupp.sum, Finsupp.sum, Finset.mul_sum]

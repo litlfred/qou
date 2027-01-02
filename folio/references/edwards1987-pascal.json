@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "edwards1987-pascal",
+  "type": "book",
+  "title": "Pascal's Arithmetical Triangle",
+  "author": [
+    {
+      "family": "Edwards",
+      "given": "A. W. F."
+    }
+  ],
+  "publisher": "Charles Griffin",
+  "publisher-place": "London",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "URL": "https://old.maa.org/press/maa-reviews/pascals-arithmetical-triangle-the-story-of-a-mathematical-idea",
+  "note": "Publisher and year checked 2026-12-29 against the MAA review; reprinted by Johns Hopkins University Press (2002) and Dover (2019). The publisher's description records the triangle in earlier Hindu and Arabic mathematics."
+}

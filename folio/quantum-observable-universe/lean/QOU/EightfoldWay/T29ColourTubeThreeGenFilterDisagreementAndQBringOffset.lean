@@ -75,7 +75,7 @@ ambient patch benchmark):
      strictly across `1 < q₁ < q₂`, isolating `QBringOffsetToHeckeTransferPremise` (`0` global instances).
 
 -- Ref: [bring1786] E. S. Bring, Quart. J. Pure Appl. Math. 6 (1864), 45–47 (orig. Lund, 1786)
--- Ref: [klein1884] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (Teubner, 1884)
+-- Ref: [klein1884ikosaeder] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (Teubner, 1884)
 -- Ref: [hurwitz1891] A. Hurwitz, Math. Ann. 39 (1891), 1–61
 -- Ref: [kashaev1995] R. M. Kashaev, Mod. Phys. Lett. A 10 (1995), 1409–1418
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. (2) 126 (1987), 335–388

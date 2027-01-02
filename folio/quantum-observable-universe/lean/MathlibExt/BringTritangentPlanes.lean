@@ -49,10 +49,10 @@ namespace BringTritangentPlanes
 
 open Equiv Finset BringCyclicFixedPoints BringWeierstrassPoints
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The plane `Σ lₖ xₖ = 0` contains the tangent line of the curve at `p`. -/
-def TangentAt (l p : Fin 5 → K) : Prop :=
+def TangentAt {K : Type*} [CommRing K] (l p : Fin 5 → K) : Prop :=
   ∀ x : Fin 5 → K, ∑ k, x k = 0 → ∑ k, p k * x k = 0 → ∑ k, p k ^ 2 * x k = 0 → ∑ k, l k * x k = 0
 
 /-- The plane `Σ lₖ xₖ = 0` meets Bring's curve exactly in the three different points `[w 0]`,
@@ -100,10 +100,10 @@ theorem IsTritangent.comp {l : Fin 5 → K} {w : Fin 3 → Fin 5 → K} (h : IsT
 /-! ## The two kinds of planes -/
 
 /-- The form `β x₃ - γ x₄`. -/
-def planeOne (β γ : K) : Fin 5 → K := ![0, 0, 0, β, -γ]
+def planeOne {K : Type*} [CommRing K] (β γ : K) : Fin 5 → K := ![0, 0, 0, β, -γ]
 
 /-- The form `h(α) x₂ + h(β) x₃ + h(γ) x₄` with `h(X) = (X - 1)(X + 4)`. -/
-def planeTwo (α β γ : K) : Fin 5 → K :=
+def planeTwo {K : Type*} [CommRing K] (α β γ : K) : Fin 5 → K :=
   ![0, 0, (α - 1) * (α + 4), (β - 1) * (β + 4), (γ - 1) * (γ + 4)]
 
 /-- The points of contact of `planeOne β γ`. -/
@@ -173,7 +173,7 @@ theorem root_ne : α ≠ 0 ∧ α ≠ 1 := by
     linear_combination a
 
 /-- **The planes of the first kind are tritangent.** -/
-theorem isTritangent_planeOne : IsTritangent (planeOne β γ) (contactOne α β γ) := by
+theorem isTritangent_planeOne (hcU : IsUnit γ) : IsTritangent (planeOne β γ) (contactOne α β γ) := by
   obtain ⟨hab, hac, hbc⟩ := h.ne (ten_ne h30) one_ne_zero
   obtain ⟨a0, a1⟩ := root_ne h30 h
   obtain ⟨b0, b1⟩ := root_ne h30 (IsRoots.rotate h)
@@ -236,7 +236,8 @@ theorem isTritangent_planeOne : IsTritangent (planeOne β γ) (contactOne α β 
     | 2, 1, hc => exact (b (hc 0)).elim
   · intro p hp ⟨s1, s2, s3⟩ hl
     simp [Fin.sum_univ_five, planeOne] at s1 s2 s3 hl
-    obtain ⟨t, h3⟩ : ∃ t, p 3 = t * γ := ⟨p 3 / γ, (div_mul_cancel₀ _ c0).symm⟩
+    obtain ⟨t, h3⟩ : ∃ t, p 3 = t * γ :=
+      ⟨p 3 * Ring.inverse γ, by rw [mul_assoc, Ring.inverse_mul_cancel _ hcU, mul_one]⟩
     have h4 : p 4 = t * β := by
       apply mul_left_cancel₀ c0
       rw [h3] at hl
@@ -296,7 +297,8 @@ theorem isTritangent_planeOne : IsTritangent (planeOne β γ) (contactOne α β 
       · exact w2 y z x
 
 /-- **The planes of the second kind are tritangent.** -/
-theorem isTritangent_planeTwo {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
+theorem isTritangent_planeTwo (hDU : IsUnit ((β - α) * (α * β - 1)))
+    {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     IsTritangent (planeTwo α β γ) (contactTwo u v α β γ) := by
   obtain ⟨hab, hac, hbc⟩ := h.ne (ten_ne h30) one_ne_zero
   obtain ⟨a0, a1⟩ := root_ne h30 h
@@ -396,10 +398,12 @@ theorem isTritangent_planeTwo {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
       exact mul_ne_zero (four_ne h30) (ten_ne h30) (by linear_combination -rc)
     obtain ⟨s, t, h2, h3⟩ : ∃ s t, p 2 = s * α + t * (α ^ 2 + α + 1) ∧
         p 3 = s * β + t * (β ^ 2 + β + 1) := by
-      refine ⟨(p 2 * (β ^ 2 + β + 1) - p 3 * (α ^ 2 + α + 1)) / ((β - α) * (α * β - 1)),
-        (α * p 3 - β * p 2) / ((β - α) * (α * β - 1)), ?_, ?_⟩ <;>
-      · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hD]
-        ring
+      have eD : (β - α) * (α * β - 1) * Ring.inverse ((β - α) * (α * β - 1)) = 1 :=
+        Ring.mul_inverse_cancel _ hDU
+      refine ⟨(p 2 * (β ^ 2 + β + 1) - p 3 * (α ^ 2 + α + 1)) * Ring.inverse ((β - α) * (α * β - 1)),
+        (α * p 3 - β * p 2) * Ring.inverse ((β - α) * (α * β - 1)), ?_, ?_⟩
+      · linear_combination -p 2 * eD
+      · linear_combination -p 3 * eD
     have h4 : p 4 = s * γ + t * (γ ^ 2 + γ + 1) := by
       apply mul_left_cancel₀ (h4 γ rc)
       rw [h2, h3] at hl

@@ -20,6 +20,9 @@ import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Constructive `[CommRing R]` Inhabitants for the 7 Hecke, Markov, Tableau & KL Carriers
 
@@ -193,14 +196,13 @@ theorem hecke_tower_twGen_injective (R : Type u) [CommRing R] [Nontrivial R] :
       rw [Equiv.swap_apply_of_ne_of_ne (by omega) (by omega), Equiv.swap_apply_left] at h1
       omega
   have hcoeff :
-      (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)) (Equiv.swap i (i + 1)) =
-        (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) :=
-    congrArg (fun f : MonoidAlgebra R (Equiv.Perm ℕ) => f (Equiv.swap i (i + 1))) himg
-  have hL : (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 1 :=
-    Finsupp.single_eq_same
-  have hR : (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 0 := by
-    change (Finsupp.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 0
-    rw [Finsupp.single_apply, if_neg hswap.symm]
+      (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) =
+        (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) :=
+    congrArg (fun f : MonoidAlgebra R (Equiv.Perm ℕ) => f.coeff (Equiv.swap i (i + 1))) himg
+  have hL : (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) = 1 :=
+    by rw [MonoidAlgebra.coeff_single, Finsupp.single_eq_same]
+  have hR : (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) = 0 := by
+    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg hswap.symm]
   rw [hL, hR] at hcoeff
   exact (one_ne_zero : (1 : R) ≠ 0) hcoeff
 
@@ -351,7 +353,10 @@ theorem sigma_inv_braid {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
   have hb : u * v * u = v * u * v :=
     Units.ext (QOU.SchurWeyl.Hecke.σ_braid K q qi n i hi)
   have hbi : (u * v * u)⁻¹ = (v * u * v)⁻¹ := congrArg Inv.inv hb
-  simpa only [mul_inv_rev, mul_assoc, Units.val_mul] using congrArg Units.val hbi
+  have h := congrArg Units.val hbi
+  simp only [mul_inv_rev, mul_assoc, Units.val_mul] at h
+  rw [mul_assoc, mul_assoc]
+  exact h
 
 /-- Inverse generators `σInv_i` far-commute whenever `q * qi = 1`. -/
 theorem sigma_inv_commute {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
@@ -362,20 +367,22 @@ theorem sigma_inv_commute {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
   let v := QOU.SchurWeyl.Hecke.σUnit K q qi n hqi j
   have hc : u * v = v * u := Units.ext (QOU.SchurWeyl.Hecke.σ_commute K q qi n i j hij)
   have hci : (v * u)⁻¹ = (u * v)⁻¹ := congrArg Inv.inv hc.symm
-  simpa only [mul_inv_rev, Units.val_mul] using congrArg Units.val hci
+  have h := congrArg Units.val hci
+  simp only [mul_inv_rev, Units.val_mul] at h
+  exact h
 
-/-- Lifted `K`-algebra map `Hecke K q qi n →ₐ[K] TwistAlg τ (Hecke K q qi n)` underlying the
-`τ`-semilinear bar endomorphism. -/
-def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
-    QOU.SchurWeyl.Hecke K q qi n →ₐ[K] TwistAlg τ (QOU.SchurWeyl.Hecke K q qi n) :=
+/-- Lifted `K`-algebra map `Hecke K q qi n →ₐ[K] TwistAlg τ (Hecke K q' qi' n)` underlying the
+`τ`-semilinear bar map from the parameters `q, qi` to `q', qi'`. -/
+def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q' * qi' = 1)
+    (τ : K →+* K) (hτq : τ q = qi') (hτqi : τ qi = q') (n : ℕ) :
+    QOU.SchurWeyl.Hecke K q qi n →ₐ[K] TwistAlg τ (QOU.SchurWeyl.Hecke K q' qi' n) :=
   QOU.SchurWeyl.Hecke.lift K q qi n
     (fun i : Fin n =>
-      (⟨QOU.SchurWeyl.Hecke.σInv K q qi n i⟩ : TwistAlg τ (QOU.SchurWeyl.Hecke K q qi n)))
+      (⟨QOU.SchurWeyl.Hecke.σInv K q' qi' n i⟩ : TwistAlg τ (QOU.SchurWeyl.Hecke K q' qi' n)))
     (fun i => TwistAlg.ext <| by
       simp only [TwistAlg.untwist_mul, TwistAlg.untwist_add, TwistAlg.untwist_smul,
         TwistAlg.untwist_one, map_sub, map_mul, hτq, hτqi]
-      rw [mul_comm qi q, hqi, one_smul]
+      rw [mul_comm qi' q', hqi, one_smul]
       exact sigma_inv_quadratic hqi n i)
     (fun i hi => TwistAlg.ext <| by
       simp only [TwistAlg.untwist_mul]
@@ -384,58 +391,67 @@ def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
       simp only [TwistAlg.untwist_mul]
       exact sigma_inv_commute hqi n i j hij)
 
-/-- Constructive `τ`-semilinear bar ring endomorphism on `Hecke K q qi n` over any `[CommRing K]`
-with `q * qi = 1`, `τ q = qi`, `τ qi = q`. -/
-def heckeBarRingHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
-    QOU.SchurWeyl.Hecke K q qi n →+* QOU.SchurWeyl.Hecke K q qi n where
+/-- Constructive `τ`-semilinear bar map `Hecke K q qi n →+* Hecke K q' qi' n` over any `[CommRing K]`
+with `q' * qi' = 1`, `τ q = qi'`, `τ qi = q'`. For `q' = q` it is the bar endomorphism; for `q' = qi` and
+`τ = id` it is the `K`-linear comparison of the algebras at `q` and at `q⁻¹`. -/
+def heckeBarRingHom {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q' * qi' = 1)
+    (τ : K →+* K) (hτq : τ q = qi') (hτqi : τ qi = q') (n : ℕ) :
+    QOU.SchurWeyl.Hecke K q qi n →+* QOU.SchurWeyl.Hecke K q' qi' n where
   toFun x := (heckeBarTwistAlgHom hqi τ hτq hτqi n x).untwist
   map_one' := congrArg TwistAlg.untwist (heckeBarTwistAlgHom hqi τ hτq hτqi n).map_one
   map_mul' x y := congrArg TwistAlg.untwist ((heckeBarTwistAlgHom hqi τ hτq hτqi n).map_mul x y)
   map_zero' := congrArg TwistAlg.untwist (heckeBarTwistAlgHom hqi τ hτq hτqi n).map_zero
   map_add' x y := congrArg TwistAlg.untwist ((heckeBarTwistAlgHom hqi τ hτq hτqi n).map_add x y)
 
-theorem hecke_bar_ring_hom_scalar {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) (a : K) :
+theorem hecke_bar_ring_hom_scalar {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q' * qi' = 1)
+    (τ : K →+* K) (hτq : τ q = qi') (hτqi : τ qi = q') (n : ℕ) (a : K) :
     heckeBarRingHom hqi τ hτq hτqi n (algebraMap K _ a) = algebraMap K _ (τ a) :=
   congrArg TwistAlg.untwist ((heckeBarTwistAlgHom hqi τ hτq hτqi n).commutes a)
 
 @[simp]
-theorem hecke_bar_ring_hom_sigma {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) (i : Fin n) :
+theorem hecke_bar_ring_hom_sigma {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q' * qi' = 1)
+    (τ : K →+* K) (hτq : τ q = qi') (hτqi : τ qi = q') (n : ℕ) (i : Fin n) :
     heckeBarRingHom hqi τ hτq hτqi n (QOU.SchurWeyl.Hecke.σ K q qi n i) =
-      QOU.SchurWeyl.Hecke.σInv K q qi n i :=
+      QOU.SchurWeyl.Hecke.σInv K q' qi' n i :=
   congrArg TwistAlg.untwist (QOU.SchurWeyl.Hecke.lift_σ K q qi n _ _ _ _ i)
 
-theorem hecke_bar_ring_hom_smul {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ)
+theorem hecke_bar_ring_hom_smul {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q' * qi' = 1)
+    (τ : K →+* K) (hτq : τ q = qi') (hτqi : τ qi = q') (n : ℕ)
     (a : K) (x : QOU.SchurWeyl.Hecke K q qi n) :
     heckeBarRingHom hqi τ hτq hτqi n (a • x) =
       τ a • heckeBarRingHom hqi τ hτq hτqi n x := by
   rw [Algebra.smul_def, map_mul, hecke_bar_ring_hom_scalar, ← Algebra.smul_def]
 
-theorem hecke_bar_ring_hom_involutive {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
-    (τ : K →+* K) (hτ : Function.Involutive τ) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
-    Function.Involutive (heckeBarRingHom hqi τ hτq hτqi n) := by
-  set φ := heckeBarRingHom hqi τ hτq hτqi n
+/-- **The bar map from `q` to `q'` and the one from `q'` to `q` are inverse to each other**, when the two maps of scalars are. -/
+theorem hecke_bar_ring_hom_leftInverse {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q * qi = 1)
+    (hqi' : q' * qi' = 1) (τ τ' : K →+* K) (hτ : Function.LeftInverse τ' τ) (hτq : τ q = qi') (hτqi : τ qi = q')
+    (hτq' : τ' q' = qi) (hτqi' : τ' qi' = q) (n : ℕ) :
+    Function.LeftInverse (heckeBarRingHom hqi τ' hτq' hτqi' n) (heckeBarRingHom hqi' τ hτq hτqi n) := by
+  set φ := heckeBarRingHom hqi' τ hτq hτqi n
+  set ψ := heckeBarRingHom hqi τ' hτq' hτqi' n
   let sqAlg : QOU.SchurWeyl.Hecke K q qi n →ₐ[K] QOU.SchurWeyl.Hecke K q qi n :=
-    { toRingHom := φ.comp φ
+    { toRingHom := ψ.comp φ
       commutes' := fun r => by
-        change φ (φ (algebraMap K _ r)) = algebraMap K _ r
+        change ψ (φ (algebraMap K _ r)) = algebraMap K _ r
         rw [hecke_bar_ring_hom_scalar, hecke_bar_ring_hom_scalar, hτ r] }
   have hsq : sqAlg = AlgHom.id K (QOU.SchurWeyl.Hecke K q qi n) := by
     apply QOU.SchurWeyl.Hecke.hom_ext
     intro i
-    change φ (φ (QOU.SchurWeyl.Hecke.σ K q qi n i)) = QOU.SchurWeyl.Hecke.σ K q qi n i
+    change ψ (φ (QOU.SchurWeyl.Hecke.σ K q qi n i)) = QOU.SchurWeyl.Hecke.σ K q qi n i
     rw [hecke_bar_ring_hom_sigma]
     unfold QOU.SchurWeyl.Hecke.σInv
-    rw [map_sub, hecke_bar_ring_hom_sigma, hecke_bar_ring_hom_smul, map_one, map_sub, hτq, hτqi]
+    rw [map_sub, hecke_bar_ring_hom_sigma, hecke_bar_ring_hom_smul, map_one, map_sub, hτq', hτqi']
     unfold QOU.SchurWeyl.Hecke.σInv
     have hneg : (qi - q) = -(q - qi) := by ring
     rw [hneg, neg_smul]
     abel
   intro x
   exact AlgHom.congr_fun hsq x
+
+theorem hecke_bar_ring_hom_involutive {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+    (τ : K →+* K) (hτ : Function.Involutive τ) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
+    Function.Involutive (heckeBarRingHom hqi τ hτq hτqi n) :=
+  hecke_bar_ring_hom_leftInverse hqi hqi τ τ hτ hτq hτqi hτq hτqi n
 
 /-- **Carrier 3a (`BarInvolution` over `[CommRing R]`):** genuine Kazhdan–Lusztig bar involution
 on `Hecke (LaurentPolynomial R) (T 1) (T (-1)) n` (`T 1 ↦ T (-1)`). -/
@@ -460,22 +476,48 @@ noncomputable def heckeLaurentBarInvolution (R : Type u) [CommRing R] (n : ℕ) 
       hτq hτqi n
     barM_smul := hecke_bar_ring_hom_smul hqi τ hτq hτqi n }
 
-/-- **Carrier 3b (`IsBar`):** constructive `IsBar q n τ` discharge for every `[Field K]`,
-`q : K` (`q ≠ 0`), and ring endomorphism `τ : K →+* K` with `τ q = q⁻¹`. -/
-def heckeFieldBarEndo (K : Type u) [Field K] (q : K) (hq0 : q ≠ 0)
-    (τ : K →+* K) (hτ : τ q = q⁻¹) (n : ℕ) :
-    QOU.SchurWeyl.Hecke K q q⁻¹ n →+* QOU.SchurWeyl.Hecke K q q⁻¹ n :=
+/-- **The Hecke algebras at `q` and at `q⁻¹` are isomorphic over `K`**, by `σ_i ↦ σ_i⁻¹`. -/
+def heckeInverseEquiv {K : Type*} [CommRing K] {q qi q' qi' : K} (hqi : q * qi = 1) (hqi' : q' * qi' = 1)
+    (hq : q = qi') (h : qi = q') (n : ℕ) :
+    QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] QOU.SchurWeyl.Hecke K q' qi' n where
+  toFun := heckeBarRingHom hqi' (RingHom.id K) hq h n
+  invFun := heckeBarRingHom hqi (RingHom.id K) h.symm hq.symm n
+  left_inv := hecke_bar_ring_hom_leftInverse hqi hqi' _ _ (fun _ => rfl) hq h h.symm hq.symm n
+  right_inv := hecke_bar_ring_hom_leftInverse hqi' hqi _ _ (fun _ => rfl) h.symm hq.symm hq h n
+  map_mul' := map_mul _
+  map_add' := map_add _
+  commutes' := hecke_bar_ring_hom_scalar hqi' (RingHom.id K) hq h n
+
+section FieldBar
+
+variable (K : Type u) [Field K] (q : K) {q' : K} (hq0 : q' ≠ 0) (τ : K →+* K) (hτ : τ q = q'⁻¹) (n : ℕ)
+
+/-- **Carrier 3b (`IsBar`):** the bar map `Hecke K q q⁻¹ n →+* Hecke K q' q'⁻¹ n` for every `[Field K]`,
+`q' ≠ 0`, and ring endomorphism `τ : K →+* K` with `τ q = q'⁻¹`. -/
+def heckeFieldBarEndo : QOU.SchurWeyl.Hecke K q q⁻¹ n →+* QOU.SchurWeyl.Hecke K q' q'⁻¹ n :=
   heckeBarRingHom (mul_inv_cancel₀ hq0) τ hτ (by rw [map_inv₀, hτ, inv_inv]) n
 
-theorem hecke_field_is_bar (K : Type u) [Field K] (q : K) (hq0 : q ≠ 0)
-    (τ : K →+* K) (hτ : τ q = q⁻¹) (n : ℕ) :
-    QOU.BraidKnot.CentralIdempotentInvolution.IsBar q n τ
+theorem hecke_field_is_bar :
+    QOU.BraidKnot.CentralIdempotentInvolution.IsBarTo q q' n τ
       (heckeFieldBarEndo K q hq0 τ hτ n) where
   tau_q := hτ
   map_scalar := hecke_bar_ring_hom_scalar (mul_inv_cancel₀ hq0) τ hτ
     (by rw [map_inv₀, hτ, inv_inv]) n
   map_sigma := hecke_bar_ring_hom_sigma (mul_inv_cancel₀ hq0) τ hτ
     (by rw [map_inv₀, hτ, inv_inv]) n
+
+variable {K} {q}
+
+/-- **The isomorphism `σ_i ↦ σ_i⁻¹` from the algebra at `q` to the one at `q⁻¹` takes `e_λ` to `e_λ`**, for `q ≠ 0` that is not a
+root of unity. -/
+theorem heckeInverseEquiv_centralIdem (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+    (lam : Nat.Partition (n + 1)) :
+    heckeInverseEquiv (mul_inv_cancel₀ hq) (mul_inv_cancel₀ (inv_ne_zero hq)) (inv_inv q).symm rfl n
+      (QOU.BraidKnot.ExplicitCentralIdempotentGeneral.centralIdem q n lam) =
+      QOU.BraidKnot.ExplicitCentralIdempotentGeneral.centralIdem q⁻¹ n lam :=
+  (hecke_field_is_bar K q (inv_ne_zero hq) (RingHom.id K) (inv_inv q).symm n).map_centralIdem n hq hq2 lam
+
+end FieldBar
 
 /-- Concrete unconditional `ℚ` inhabitant of `IsBar` at `q = -1` (`n : ℕ`). -/
 theorem hecke_rat_neg_one_is_bar (n : ℕ) :

@@ -14,6 +14,13 @@ Comparison only: E0 = m_e/(q(q-1)) and the linear-trace unit E0/R, R = tau_e/hba
 Radius: SU_q(2) route D = sqrt(q/2)/sqrt(eps), eps = gap/M.
 Measured values printed last, comparison only. mpmath 50 dps.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 from mpmath import mp, mpf, sqrt

@@ -30,7 +30,15 @@ from __future__ import annotations
 
 import json
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for _i in range(1, k + 1):
+        r = r * (n - k + _i) // _i
+    return r
+
 from pathlib import Path
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
@@ -44,7 +52,7 @@ sys.path.insert(0, str(REPO / "computations"))
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: numpy regression / frozen witness JSON float field
 from codata_constants import M_E_MEV  # noqa: E402
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -59,16 +67,16 @@ OUT = HERE / "isospin-bond-classes.witness.json"
 BANDS = [(2, 16), (17, 56), (57, 150), (151, 300), (2, 300)]
 
 ev = TetrahedralSimplicialEvaluator(q_at(30), mp.mpf(str(M_E_MEV)), mp.mpf(str(M_P_MEV_VALIDATION)), max_a=300)
-BP, R, RHO, WH = (float(ev.b_pair_mev), float(ev.w_like_ratio), float(ev.rho_q1), float(ev.w_hinge))
+BP, R, RHO, WH = (float(ev.b_pair_mev), float(ev.w_like_ratio), float(ev.rho_q1), float(ev.w_hinge))  # float64-ok: numpy regression / frozen witness JSON float field
 W = {"e": BP * (1 - R), "f": BP * RHO, "t": BP * RHO**2, "h": WH}
 
 
 def classes(A: int) -> list[tuple[str, tuple, float]]:
     c = ev.complex_for_a(A)
-    out = [("e", (u, v), W["e"] * float(ce)) for u, v, ce in c["edge_caps"]]
-    out += [("f", (i, j, k), W["f"] * float(cf)) for i, j, k, cf in c["tri_caps"]]
-    out += [("t", (i, j, k, m), W["t"] * float(ct)) for i, j, k, m, ct in c["tet_caps"]]
-    out += [("h", (t1, t2), W["h"] * float(ch)) for _u, _v, t1, t2, ch in c["hinge_caps"]]
+    out = [("e", (u, v), W["e"] * float(ce)) for u, v, ce in c["edge_caps"]]  # float64-ok: numpy regression / frozen witness JSON float field
+    out += [("f", (i, j, k), W["f"] * float(cf)) for i, j, k, cf in c["tri_caps"]]  # float64-ok: numpy regression / frozen witness JSON float field
+    out += [("t", (i, j, k, m), W["t"] * float(ct)) for i, j, k, m, ct in c["tet_caps"]]  # float64-ok: numpy regression / frozen witness JSON float field
+    out += [("h", (t1, t2), W["h"] * float(ch)) for _u, _v, t1, t2, ch in c["hinge_caps"]]  # float64-ok: numpy regression / frozen witness JSON float field
     return out
 
 
@@ -169,20 +177,20 @@ def local_search(A: int, Z: int) -> tuple[float, float]:
 
 def main() -> int:
     rows = json.loads(MT.read_text())["data"]["rows"]
-    C = {(int(r["Z"]), int(r["N"])): float(r["E_C_corpus_MeV"]) for r in rows if r.get("E_C_corpus_MeV") is not None}
+    C = {(int(r["Z"]), int(r["N"])): float(r["E_C_corpus_MeV"]) for r in rows if r.get("E_C_corpus_MeV") is not None}  # float64-ok: numpy regression / frozen witness JSON float field
     ame = json.loads(AME.read_text())["entries"]
     B, Q = {}, {}
     for e in ame:
         z, a = int(e["Z"]), int(e["A"])
         if a >= 2 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_total_keV") is not None:
-            B[(z, a - z)] = float(e["binding_energy_total_keV"]) / 1000
+            B[(z, a - z)] = float(e["binding_energy_total_keV"]) / 1000  # float64-ok: numpy regression / frozen witness JSON float field
         if a >= 2 and not e.get("beta_decay_energy_estimated") and e.get("beta_decay_energy_keV") is not None:
-            q = float(e["beta_decay_energy_keV"]) / 1000
+            q = float(e["beta_decay_energy_keV"]) / 1000  # float64-ok: numpy regression / frozen witness JSON float field
             if q > 0.01:
                 Q[(z, a - z)] = q
-    eps_f = float(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'pauli-ladder-conditional.witness.json'))['data']['inputs']['eps_F_MeV'])  # computations/pauli_ladder_conditional.py at the model m_N
+    eps_f = float(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'pauli-ladder-conditional.witness.json'))['data']['inputs']['eps_F_MeV'])  # computations/pauli_ladder_conditional.py at the model m_N  # float64-ok: numpy regression / frozen witness JSON float field
     summ = json.loads(MT.read_text())["data"]["summary"]
-    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION)  # model minus AME n-p
+    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION)  # model minus AME n-p  # float64-ok: numpy regression / frozen witness JSON float field
     T = []
     for (Z, N), qa in sorted(Q.items()):
         A = Z + N
@@ -193,7 +201,7 @@ def main() -> int:
         step = {k: pd[k] - pp[k] for k in pp}
         prod = sum(step.values())
         mix = exchangeable(A, Z + 1) - exchangeable(A, Z)
-        pauli = float(ladder_shift(N, Z, mp.mpf(eps_f)) - ladder_shift(N - 1, Z + 1, mp.mpf(eps_f)))
+        pauli = float(ladder_shift(N, Z, mp.mpf(eps_f)) - ladder_shift(N - 1, Z + 1, mp.mpf(eps_f)))  # float64-ok: numpy regression / frozen witness JSON float field
         T.append(dict(Z=Z, N=N, A=A, Q_AME=qa, need=need, prod=prod, mix=mix, pauli=pauli, **{"d" + k: v for k, v in step.items()}))
     x = np.array([(t["N"] - t["Z"] - 1) / t["A"] for t in T])
     readings = {
@@ -209,17 +217,17 @@ def main() -> int:
     for k, v in readings.items():
         v = np.array(v)
         s, i = np.polyfit(x, v, 1)
-        fits[k] = {"mean": round(float(v.mean()), 3), "slope_vs_(N-Z-1)/A": round(float(s), 2), "intercept": round(float(i), 3),
-                   "r": round(float(np.corrcoef(x, v)[0, 1]), 3), "asymmetry_coefficient_a=slope/4": round(float(s) / 4, 2)}
+        fits[k] = {"mean": round(float(v.mean()), 3), "slope_vs_(N-Z-1)/A": round(float(s), 2), "intercept": round(float(i), 3),  # float64-ok: numpy regression / frozen witness JSON float field
+                   "r": round(float(np.corrcoef(x, v)[0, 1]), 3), "asymmetry_coefficient_a=slope/4": round(float(s) / 4, 2)}  # float64-ok: numpy regression / frozen witness JSON float field
     bands = {}
     for lo, hi in BANDS:
         sel = [t for t in T if lo <= t["A"] <= hi]
-        bands[f"A_{lo}_{hi}"] = {"n": len(sel), **{k: round(float(np.mean([t[k] for t in sel])), 3) for k in ("need", "prod", "mix", "pauli", "de", "df", "dt", "dh")}}
+        bands[f"A_{lo}_{hi}"] = {"n": len(sel), **{k: round(float(np.mean([t[k] for t in sel])), 3) for k in ("need", "prod", "mix", "pauli", "de", "df", "dt", "dh")}}  # float64-ok: numpy regression / frozen witness JSON float field
     scores = {}
     for k in ("production", "exchangeable", "production+pauli", "exchangeable+pauli"):
         err = np.array([free_miss + st - t["need"] for st, t in zip(readings[k], T)])
         qa = np.array([t["Q_AME"] for t in T])
-        scores[k] = {"median_abs_pct": round(float(np.median(np.abs(err) / qa) * 100), 1), "exothermic": int(((qa + err) > 0).sum()), "mean_dQ_MeV": round(float(err.mean()), 3)}
+        scores[k] = {"median_abs_pct": round(float(np.median(np.abs(err) / qa) * 100), 1), "exothermic": int(((qa + err) > 0).sum()), "mean_dQ_MeV": round(float(err.mean()), 3)}  # float64-ok: numpy regression / frozen witness JSON float field
     search = []
     if "--no-search" not in sys.argv:
         for A in (16, 24, 40):

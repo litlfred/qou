@@ -177,7 +177,7 @@ def main() -> int:
                 "after_isospin_rule": params_after_flavor})
     w.add_assertion(
         "isospin_pair_decomposition_dims",
-        computed=float(d_triplet + d_singlet), expected=4.0, tolerance=0.0,
+        computed=(d_triplet + d_singlet) * 1.0, expected=4.0, tolerance=0.0,
         source="I=1/2 (x) I=1/2 = I=1 + I=0 with dims 3 + 1 = 4 = 2x2. The nucleon pair "
                "flavor space decomposes canonically, with I=1 exchange-symmetric and "
                "I=0 exchange-antisymmetric.",
@@ -192,7 +192,10 @@ def main() -> int:
                "rule, not an imposed constraint. Would be false if the rule permitted "
                "pp and nn to draw on different color summands.",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact SU(2) isospin I=1/2 tensor I=1/2 selection rule on A_5 color-sheet irreps; never reads q0",
+    })
     print(f"\nwitness -> {out.name}")
     return 0
 

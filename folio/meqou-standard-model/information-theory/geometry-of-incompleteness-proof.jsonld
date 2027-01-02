@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-geometry-of-incompleteness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:geometry-of-incompleteness",
+  "kind": "proof",
+  "title": "Proof that inaccessible degree-0 data exist",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-standard-model/blocks/def-computational-boundary",
+    "papers/meqou-geometry-and-mass/blocks/def-information-bandwidth"
+  ],
+  "text": "geometry-of-incompleteness-proof.md",
+  "provenance": "authored"
+}

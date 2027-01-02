@@ -157,9 +157,7 @@ exploratory.
 | Component | Status | Why |
 |---|---|---|
 | Yekutieli 2015 non-abelian Stokes theorem | **CANONICAL** | Valid external mathematics; published, peer-reviewed |
-| Geom(K) functor (prop:geom-universality) | **CANONICAL** | Unique functional satisfying additivity + functoriality + normalisation |
-| Three-layer chain (algebra → geometry → observable) | **CANONICAL** | Structural pipeline; Geom IS the geometrization step |
-| Linking weight concept (Geom_full / Geom_leading) | **CANONICAL** | What Geom assigns to multi-component links beyond bare volume |
+| Geom(K) functional | **RETIRED** (2026-12-27) | Needed a braid trace that vanishes on torus knots; `prop:braid-trace-never-zero` proves that no braid has trace zero. It was also not unique. In the Recycle Bin, `retired-blocks/geom-invariant`. The three-layer chain and the linking weight Geom_full / Geom_leading rested on it |
 | Non-abelian Stokes applied to 𝓑₃'s 8 ideal octahedra | **CANONICAL INFRASTRUCTURE** | The APPLICATION of Yekutieli to the Borromean surface is structural |
 | S₄↓S₃ branching factor = 2/5 | **PROVED** (Lean) | Standard S_n representation theory |
 | The specific coefficient `−G·h²` at q₀ | **EXPLORATORY** | The numerical claim that the h² coefficient IS −G (Catalan) is not yet derived from the canonical infrastructure |

@@ -14,7 +14,7 @@ to `cyc`, and the form is nondegenerate on `cyc`.
 
 -- Ref: [kashiwara1991] M. Kashiwara, On crystal bases of the q-analogue of universal enveloping
 --   algebras, Duke Math. J. 63 (1991)
--- Ref: [lusztig1993introduction] G. Lusztig, Introduction to Quantum Groups
+-- Ref: [lusztig1993] G. Lusztig, Introduction to Quantum Groups
 -/
 
 set_option autoImplicit false

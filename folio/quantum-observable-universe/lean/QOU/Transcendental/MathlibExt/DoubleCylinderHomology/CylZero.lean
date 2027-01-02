@@ -30,6 +30,7 @@ noncomputable def inr : V ⟶ doubleCylinder f g := coprod.inr ≫ pushout.inr _
 theorem cyl_zero : cylinderEnd X 0 ≫ cyl f g = f ≫ incl f g := by
   have := coprod.inl ≫= pushout.condition (f := coprod.desc (cylinderEnd X 0) (cylinderEnd X 1))
     (g := coprod.map f g)
-  simpa [cyl, incl] using this
+  simp only [coprod.inl_desc_assoc, coprod.inl_map_assoc] at this
+  exact this
 
 end TopCat.doubleCylinder

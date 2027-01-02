@@ -240,7 +240,13 @@ def main() -> int:
             source=("S^bal(n)*q^(n(n-1)/2) = Sigma_{w in Inv} q^(2 maj + content(RSK)) "
                     "verified exactly n<=8; insertion weights non-monomial (kernel is an "
                     "insertion recursion, not a finite q-difference operator)."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "verifies exact polynomial identity in Z[q] over S_n involutions "
+                "(n<=8) via RSK major index and content; never evaluates q0"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

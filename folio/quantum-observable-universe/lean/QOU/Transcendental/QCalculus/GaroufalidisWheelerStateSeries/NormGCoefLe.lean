@@ -30,7 +30,7 @@ theorem norm_gCoef_le {q : ℂ} {r : ℝ} (hqr : ‖q‖ ≤ r) (hr : r < 1) (k 
   · have hd : ‖qPochFin r r k‖ ≤ ‖qPochFin q q k‖ := by
       unfold qPochFin
       rw [norm_prod, norm_prod]
-      refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => ?_
+      refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
       rw [← pow_succ', ← pow_succ', show (1 : ℂ) - (r : ℂ) ^ (i + 1) = ((1 - r ^ (i + 1) : ℝ) : ℂ) by
         push_cast; ring, norm_real, Real.norm_of_nonneg (hp _ i.succ_pos).1.le]
       exact (hp _ i.succ_pos).2

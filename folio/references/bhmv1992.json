@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bhmv1992",
+  "type": "article-journal",
+  "title": "Three-manifold invariants derived from the Kauffman bracket",
+  "author": [
+    {
+      "family": "Blanchet",
+      "given": "Christian"
+    },
+    {
+      "family": "Habegger",
+      "given": "Nathan"
+    },
+    {
+      "family": "Masbaum",
+      "given": "Gregor"
+    },
+    {
+      "family": "Vogel",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Topology",
+  "volume": "31",
+  "issue": "4",
+  "page": "685-699",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1016/0040-9383(92)90002-Y",
+  "URL": "https://doi.org/10.1016/0040-9383(92)90002-Y",
+  "note": "Source of the twist eigenvalues mu_i and the loop eigenvalues lambda_i on the Jones-Wenzl elements of the skein algebra of the solid torus; cited as BHMV1 in masbaum2003."
+}

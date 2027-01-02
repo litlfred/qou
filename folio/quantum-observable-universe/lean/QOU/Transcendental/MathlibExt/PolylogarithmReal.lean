@@ -29,7 +29,7 @@ theorem beta3_from_jonquiere_real :
   beta3_from_jonquiere (Real.pi ^ 3)
 
 /-- Real specialization of `TheoremA` at `pi3 = Real.pi ^ 3`. -/
-abbrev TheoremAReal : Type :=
+abbrev TheoremAReal : Prop :=
   TheoremA ℝ (Real.pi ^ 3)
 
 end Polylogarithm

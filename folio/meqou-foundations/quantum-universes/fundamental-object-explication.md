@@ -1,0 +1,1 @@
+The next two definitions fix the building blocks of a universe: the :refterm[fundamental strands]{#fundamental-strand}, objects with a volume form that Noether's and Wigner's conditions control, and the :refterm[Tannaka dual]{#tannaka-dual} $G = \mathrm{Aut}^{\otimes}(\tau)$, the gauge group emergent from the fibre functor $\tau$.

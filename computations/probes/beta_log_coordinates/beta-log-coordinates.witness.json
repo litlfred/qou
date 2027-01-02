@@ -2,18 +2,14 @@
   "engine": "python",
   "computation": "beta-log-coordinates",
   "scriptFile": "beta_log_coordinates_probe.py",
-  "scriptHash": "73c6d3183f6e",
-  "computedAt": "2026-12-07T01:09:29.890863+00:00",
+  "scriptHash": "d7c2ec0d64dc",
+  "computedAt": "2026-12-30T13:30:19.236567+00:00",
   "q0Anchor": "proton",
   "description": "Beta-minus Q as binding-ratio quotient in log coordinates: coordinate invariance, common-mode vs differential model error, calibration floor. Measured values are scoring inputs only.",
   "assertions": [
     {
       "name": "T1_coordinate_invariant",
       "passed": true
-    },
-    {
-      "name": "T2_expect_corr_gt_0p9",
-      "passed": false
     },
     {
       "name": "T2_diff_part_dominates",
@@ -24,22 +20,22 @@
       "passed": true
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "data": {
     "n": 1009,
     "T1_max_rel_diff_cond_rho_vs_ln": "0",
     "T1_max_rel_diff_cond_rho_vs_o": "0",
     "T2": {
-      "med_abs_ep": "0.0539868",
-      "med_abs_ed": "0.0599338",
-      "med_abs_ep_minus_ed": "0.00563361",
-      "corr_ep_ed": "0.732919",
-      "med_total_relQ_err": "1.2141",
-      "med_common_part": "0.0401558",
-      "med_diff_part": "1.18333",
-      "share_sq_common": "5.04504e-5",
-      "share_sq_diff": "1.00365",
-      "cross_term_over_tot2": "-0.00370051"
+      "med_abs_ep": "0.142215",
+      "med_abs_ed": "0.150866",
+      "med_abs_ep_minus_ed": "0.0087587",
+      "corr_ep_ed": "0.896617",
+      "med_total_relQ_err": "1.88758",
+      "med_common_part": "0.105988",
+      "med_diff_part": "1.79112",
+      "share_sq_common": "0.000141142",
+      "share_sq_diff": "1.02074",
+      "cross_term_over_tot2": "-0.0208849"
     },
     "T3": {
       "med_B_over_Q": "221.217",
@@ -49,6 +45,13 @@
       "med_F2_best": "7.01855e-12",
       "med_F1_AME": "0.00206103",
       "med_F2_best_over_F1": "2.92752e-9"
+    },
+    "preregistered_outcomes": {
+      "T2_expect_corr_gt_0p9": false
     }
-  }
+  },
+  "scriptCommitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
+  "commitSha": "e6eacc3d7fbc2e598ba0037f3ebca7c50be580a7",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -190,8 +190,8 @@ def qn (m : ℕ) : K := ∑ i ∈ range m, Q ^ i
 theorem sum_pow_card_gt (S : Finset ℕ) :
     ∑ a ∈ S, Q ^ (S.filter (a < ·)).card = qn Q S.card := by
   induction S using Finset.induction_on_max with
-  | h0 => simp [qn]
-  | step a s h ih =>
+  | empty => simp [qn]
+  | insert a s h ih =>
     have ha : a ∉ s := fun h' => lt_irrefl _ (h a h')
     rw [sum_insert ha, card_insert_of_notMem ha, qn, sum_range_succ']
     have h1 : (insert a s).filter (a < ·) = ∅ := by

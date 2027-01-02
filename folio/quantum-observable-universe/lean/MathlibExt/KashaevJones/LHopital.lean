@@ -28,35 +28,31 @@ open Finsupp (single)
 noncomputable def eulL : (ℤ →₀ ℤ) →ₗ[ℤ] (ℤ →₀ ℤ) :=
   Finsupp.lsum ℤ fun k : ℤ => k • (Finsupp.lsingle k : ℤ →ₗ[ℤ] (ℤ →₀ ℤ))
 
-theorem eul_aux (k c : ℤ) : eulL (single k c) = single k (k * c) := by
-  refine (Finsupp.lsum_single ℤ _ k c).trans ?_
+/-- `T d/dT` as a linear map on `ℤ[T, T⁻¹]`. -/
+noncomputable def eulP : ℤ[T;T⁻¹] →ₗ[ℤ] ℤ[T;T⁻¹] :=
+  (AddMonoidAlgebra.coeffLinearEquiv ℤ).symm.toLinearMap ∘ₗ eulL ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv ℤ).toLinearMap
+
+theorem eul_aux (k c : ℤ) : eulP (AddMonoidAlgebra.single k c) = AddMonoidAlgebra.single k (k * c) := by
+  refine congrArg (AddMonoidAlgebra.coeffLinearEquiv ℤ).symm ((Finsupp.lsum_single ℤ _ k c).trans ?_)
   rw [LinearMap.smul_apply, Finsupp.lsingle_apply, Finsupp.smul_single, smul_eq_mul]
 
 /-- `T d/dT` on `ℤ[T, T⁻¹]`: `T^k ↦ k T^k`. -/
 noncomputable def eul : Derivation ℤ ℤ[T;T⁻¹] ℤ[T;T⁻¹] :=
-  Derivation.mk' eulL fun a b => by
+  Derivation.mk' eulP fun a b => by
     induction a using LaurentPolynomial.induction_on' with
     | add a a' h h' => rw [add_mul, map_add, h, h', map_add, add_smul, smul_add]; abel
     | C_mul_T m a =>
       induction b using LaurentPolynomial.induction_on' with
       | add b b' h h' => rw [mul_add, map_add, h, h', map_add, add_smul, smul_add]; abel
       | C_mul_T n b =>
-        rw [← single_eq_C_mul_T, ← single_eq_C_mul_T, AddMonoidAlgebra.single_mul_single]
-        refine (eul_aux _ _).trans ?_
-        refine Eq.trans ?_ (congrArg₂ (· + ·)
-          (congrArg (fun z : ℤ[T;T⁻¹] => (AddMonoidAlgebra.single m a : ℤ[T;T⁻¹]) * z) (eul_aux n b).symm)
-          (congrArg (fun z : ℤ[T;T⁻¹] => (AddMonoidAlgebra.single n b : ℤ[T;T⁻¹]) * z) (eul_aux m a).symm))
-        dsimp only
-        refine Eq.trans ?_ (congrArg₂ (· + ·) (AddMonoidAlgebra.single_mul_single ..).symm
-          (AddMonoidAlgebra.single_mul_single ..).symm)
-        rw [add_comm n m]
-        refine Eq.trans ?_ (Finsupp.single_add ..)
+        rw [← single_eq_C_mul_T, ← single_eq_C_mul_T, AddMonoidAlgebra.single_mul_single, eul_aux, eul_aux, eul_aux,
+          smul_eq_mul, smul_eq_mul, AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single, add_comm n m,
+          ← AddMonoidAlgebra.single_add]
         congr 1; ring
 
 theorem eul_T (k : ℤ) : eul (T k) = (k : ℤ[T;T⁻¹]) * T k := by
-  refine (show eul (T k) = (single k (k * 1) : ℤ →₀ ℤ) from eul_aux k 1).trans ?_
-  rw [← zsmul_eq_mul]
-  refine Eq.trans ?_ (Finsupp.smul_single k k (1 : ℤ)).symm
+  refine (show eul (T k) = AddMonoidAlgebra.single k (k * 1) from eul_aux k 1).trans ?_
+  rw [← zsmul_eq_mul, ← smul_eq_mul, ← AddMonoidAlgebra.smul_single]
   rfl
 
 variable (N : ℕ)
@@ -115,7 +111,6 @@ include hr hN in
 /-- `D'(r) (s - s⁻¹) = -4N`. -/
 theorem eul_qdim : spec r (eul (qdim N)) * (zp r 2 - zp r (-2)) = -(4 * N) := by
   have h := congrArg (fun z => spec r (eul z)) (qdim_mul N)
-  dsimp only at h
   rw [Derivation.leibniz, map_sub eul (T (2 * N)), eul_T, eul_T, map_add, map_sub, smul_eq_mul, smul_eq_mul, map_mul, map_mul,
     qdim_root hr hN, zero_mul, zero_add, map_sub, spec_T, spec_T, map_sub (spec r) (_ * _), map_mul, map_mul, spec_T, spec_T, map_intCast,
     map_intCast, half hr] at h

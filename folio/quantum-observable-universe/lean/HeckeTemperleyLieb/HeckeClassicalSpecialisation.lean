@@ -3,9 +3,8 @@ import HeckeTemperleyLieb.TwBasisField
 /-!
 # The classical specialisation `H_{n+1}(1) ≅ R[S_{n+1}]`
 
-Work item `qou-gmfz`, the part of `conj:kazhdan-lusztig-classical-limit` that the literature
-gives (Iwahori 1964; Kassel 1995 §X; Mathas 1999 §1.2): at `q = 1` the type-`A` Iwahori–Hecke
-algebra *is* the group algebra of the symmetric group, over every commutative ring.
+Work item `qou-gmfz`, a classical fact (Iwahori 1964; Kassel 1995 §X; Mathas 1999 §1.2):
+at `q = 1` the type-`A` Iwahori–Hecke algebra *is* the group algebra of the symmetric group, over every commutative ring.
 
 * `specialise`: the algebra map `H_{n+1}(1) → R[S_{n+1}]`, `σ_i ↦ s_i`. At `q = 1` the
   quadratic relation `σ_i² = (q - 1) σ_i + q` reads `σ_i² = 1`, and the braid and commutation
@@ -33,10 +32,10 @@ noncomputable def gen (i : Fin n) : MonoidAlgebra R (Equiv.Perm (Fin (n + 1))) :
   MonoidAlgebra.of R _ ((cs).simple i)
 
 theorem An_adj (i : Fin n) (hi : (i : ℕ) + 1 < n) :
-    CoxeterMatrix.Aₙ n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
+    CoxeterMatrix.A n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
   rw [An_val]; simp
 
-theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.Aₙ n i j = 2 := by
+theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.A n i j = 2 := by
   rw [An_val]
   have h1 : (i : ℕ) ≠ j := by omega
   have h2 : ¬((j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j) := by omega
@@ -90,13 +89,12 @@ theorem specialise_Tw (w : Equiv.Perm (Fin (n + 1))) :
 /-- The group-element basis of `R[S_{n+1}]`, indexed through `w ↦ w⁻¹`. -/
 noncomputable def invBasis :
     Module.Basis (Equiv.Perm (Fin (n + 1))) R (MonoidAlgebra R (Equiv.Perm (Fin (n + 1)))) :=
-  (Finsupp.basisSingleOne).reindex (Equiv.inv _)
+  (MonoidAlgebra.basis _ R).reindex (Equiv.inv _)
 
 theorem invBasis_apply (w : Equiv.Perm (Fin (n + 1))) :
     invBasis R n w = MonoidAlgebra.of R _ w⁻¹ := by
   unfold invBasis
-  erw [Module.Basis.reindex_apply, Finsupp.coe_basisSingleOne]
-  rfl
+  erw [Module.Basis.reindex_apply, MonoidAlgebra.basis_apply]
 
 theorem specialise_toLinearMap :
     (specialise R n).toLinearMap

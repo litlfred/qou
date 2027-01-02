@@ -1,26 +1,9 @@
-import Mathlib.Data.Real.Sqrt
-import QOU.Core.EuclideanSqrt
+import MathlibContrib.Data.Realisation.RealSqrt
 
 /-!
-# QOU.Transcendental.Realisation.RealSqrt — `ℝ` is Euclidean through `Real.sqrt`
+# `QOU.Transcendental.Realisation.RealSqrt` (import shim)
 
-The real place (tiny-Transcendental layout, owner card 2026-12-04): Mathlib's `Real.sqrt` is the
-chosen root of `QOU.Core.EuclideanSqrt ℝ`. A square root is algebraic, so this is not a naming
-bridge to a period or an exponential period; it is the completeness of `ℝ` used once, beside
-`CutRealisation`. With it every Core statement over a Euclidean ordered
-field (the Hecke / Temperley–Lieb / Young orthogonal forms, bean `qou-tnz3`) reads at `K = ℝ`
-with Hoefsmit's `b = Real.sqrt |aa′ + 1|`, exactly as `computations/hoefsmit_mpmath.py` writes it.
-
-Archimedean step: T2 instEuclideanSqrtReal (a nonnegative real has a square root: completeness
-of `ℝ`; the algebraic content needs only a real-closed field).
+This module moved to `MathlibContrib.Data.Realisation.RealSqrt` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Realisation.RealSqrt` lines keep working.
 -/
-
-namespace QOU.Transcendental.Realisation.RealSqrt
-
-/-- `ℝ` with `Real.sqrt` as its chosen square root. -/
-noncomputable instance instEuclideanSqrtReal : QOU.Core.EuclideanSqrt ℝ where
-  sqrt := Real.sqrt
-  sq_sqrt h := Real.sq_sqrt h
-  sqrt_nonneg := Real.sqrt_nonneg
-
-end QOU.Transcendental.Realisation.RealSqrt

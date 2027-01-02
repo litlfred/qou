@@ -8,7 +8,7 @@
 # skill's postcondition, made executable:
 #
 #   1. find every paper the branch touches (folio/<p>/ with folio/<p>/<p>.ts),
-#      always including quantum-observable-universe;
+#      always including the five MEQOU papers (split 2026-12-29);
 #   2. regenerate (default) or only check (--check) each paper's block nodes
 #      with scripts/gen-block-jsonld.sh, the wrapper that refuses a wrong
 #      platform;
@@ -29,7 +29,7 @@ set -uo pipefail
 ROOT=$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel) || exit 3
 cd "$ROOT" || exit 3
 
-base=origin/main check=0 papers=(quantum-observable-universe)
+base=origin/main check=0 papers=(meqou-foundations meqou-geometry-and-mass meqou-standard-model meqou-empirics meqou-annexes)
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --base) base=$2; shift ;;
@@ -59,8 +59,14 @@ args=(); for p in "${papers[@]}"; do args+=(--paper "$p"); done
 if [ "$check" -eq 0 ]; then
   bash scripts/gen-block-jsonld.sh "${args[@]}"; rc=$?
   [ "$rc" -eq 3 ] || [ "$rc" -eq 4 ] && exit "$rc"
+  if [ -f "cat-harness-tools/pipeline/gen-composite-jsonld.ts" ]; then
+    bun run cat-harness-tools/pipeline/gen-composite-jsonld.ts || exit 1
+  fi
 fi
 bash scripts/gen-block-jsonld.sh --check "${args[@]}"; rc=$?
+if [ "$rc" -eq 0 ] && [ -f "cat-harness-tools/pipeline/gen-composite-jsonld.ts" ]; then
+  bun run cat-harness-tools/pipeline/gen-composite-jsonld.ts --check; rc=$?
+fi
 
 head=$(git rev-parse --short=12 HEAD)
 nodes=$(git status --porcelain -- 'folio/*.jsonld' | wc -l | tr -d ' ')

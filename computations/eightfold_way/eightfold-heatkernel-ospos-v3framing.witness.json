@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T17:44:55.327215+00:00",
-  "commitSha": "8c3ba40410b6ad7d7df5f7534d0c542b4ace87ea",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2027-01-02T11:57:59.486461+00:00",
+  "commitSha": "622679d82be4ff5a19171cba4cb0c3a7a106204b",
   "assertions": [
     {
       "name": "qou_bwwr_gwp_spin1_split_and_q_heat_semigroup_vs_scalar_casimir",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 67,
+  "durationMs": 14,
   "computation": "eightfold-heatkernel-ospos-v3framing",
   "scriptFile": "eightfold_heatkernel_ospos_v3framing_probe.py",
-  "scriptHash": "5553b8e8db2c",
-  "scriptCommitSha": "8c3ba40410b6ad7d7df5f7534d0c542b4ace87ea",
+  "scriptHash": "c1ca5944e6ab",
+  "scriptCommitSha": "622679d82be4ff5a19171cba4cb0c3a7a106204b",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -42,15 +42,14 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -459,39 +458,6 @@
           "word": [
             1,
             1,
-            -2
-          ],
-          "end_slot_labels_1based": [
-            1,
-            3,
-            2
-          ],
-          "is_pure_braid": false,
-          "component_count": 2,
-          "closure_cycles_1based": [
-            [
-              1
-            ],
-            [
-              2,
-              3
-            ]
-          ],
-          "two_lk_pairs": {
-            "12": 2
-          },
-          "per_component_self_writhe_L": [
-            0,
-            -1
-          ],
-          "total_writhe": 1,
-          "framed_writhe_decomposition_matches": true,
-          "braid_lepton_sign_L": 1
-        },
-        "tau_braid_word": {
-          "word": [
-            1,
-            1,
             1,
             1,
             -2
@@ -520,6 +486,43 @@
             -1
           ],
           "total_writhe": 3,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 1
+        },
+        "tau_braid_word": {
+          "word": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -2
+          ],
+          "end_slot_labels_1based": [
+            1,
+            3,
+            2
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 6
+          },
+          "per_component_self_writhe_L": [
+            0,
+            -1
+          ],
+          "total_writhe": 5,
           "framed_writhe_decomposition_matches": true,
           "braid_lepton_sign_L": 1
         },

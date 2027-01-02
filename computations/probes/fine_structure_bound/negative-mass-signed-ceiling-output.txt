@@ -1,0 +1,16 @@
+box (3, 4, 4) m -0.95 t 1.0 wave: t*P 0.054 +- 0.000 (imaginary part 0.000), average phase 0.99, Re det<0 0.002, claim holds
+box (3, 4, 4) m -0.95 t 1.0 one link: t*P 0.043 +- 0.000 (imaginary part 0.000), average phase 0.99, Re det<0 0.002, claim holds
+box (3, 4, 4) m -0.95 t 3.0 wave: t*P 0.072 +- 0.001 (imaginary part 0.001), average phase 0.99, Re det<0 0.000, claim holds
+box (3, 4, 4) m -0.95 t 3.0 one link: t*P 0.060 +- 0.001 (imaginary part -0.001), average phase 0.99, Re det<0 0.000, claim holds
+box (3, 4, 4) m -0.6 t 1.0 wave: t*P 0.030 +- 0.000 (imaginary part 0.000), average phase 1.00, Re det<0 0.000, claim holds
+box (3, 4, 4) m -0.6 t 1.0 one link: t*P 0.024 +- 0.000 (imaginary part 0.000), average phase 1.00, Re det<0 0.000, claim holds
+box (3, 4, 4) m -0.6 t 3.0 wave: t*P 0.032 +- 0.000 (imaginary part 0.000), average phase 1.00, Re det<0 0.000, claim holds
+box (3, 4, 4) m -0.6 t 3.0 one link: t*P 0.027 +- 0.000 (imaginary part -0.000), average phase 1.00, Re det<0 0.000, claim holds
+box (4, 7, 7) m -0.95 t 1.0 wave: t*P 0.079 +- 0.002 (imaginary part 0.003), average phase 0.91, Re det<0 0.078, claim holds
+box (4, 7, 7) m -0.95 t 1.0 one link: t*P 0.059 +- 0.001 (imaginary part 0.000), average phase 0.91, Re det<0 0.078, claim holds
+box (4, 7, 7) m -0.95 t 3.0 wave: t*P 0.126 +- 0.007 (imaginary part -0.003), average phase 0.91, Re det<0 0.003, claim holds
+box (4, 7, 7) m -0.95 t 3.0 one link: t*P 0.091 +- 0.010 (imaginary part 0.001), average phase 0.91, Re det<0 0.003, claim holds
+box (4, 7, 7) m -0.6 t 1.0 wave: t*P 0.053 +- 0.001 (imaginary part 0.000), average phase 0.97, Re det<0 0.002, claim holds
+box (4, 7, 7) m -0.6 t 1.0 one link: t*P 0.038 +- 0.000 (imaginary part 0.000), average phase 0.97, Re det<0 0.002, claim holds
+box (4, 7, 7) m -0.6 t 3.0 wave: t*P 0.047 +- 0.001 (imaginary part -0.000), average phase 1.00, Re det<0 0.000, claim holds
+box (4, 7, 7) m -0.6 t 3.0 one link: t*P 0.039 +- 0.001 (imaginary part -0.000), average phase 1.00, Re det<0 0.000, claim holds

@@ -28,5 +28,8 @@
   },
   "volume": "8",
   "note": "arXiv:1109.1919. PDF library/arxiv-1109.1919v3/1109.1919v3.pdf. Descent data in cosimplicial crossed groupoids; a weak equivalence induces a bijection on gauge classes of descent data (Thm 0.1 / 2.4). Ingested 2026-09-05 (owner upload ad60e3f2).",
-  "URL": "https://arxiv.org/abs/1109.1919"
+  "URL": "https://arxiv.org/abs/1109.1919",
+  "issue": "4",
+  "page": "1083-1099",
+  "DOI": "10.4171/JNCG/179"
 }

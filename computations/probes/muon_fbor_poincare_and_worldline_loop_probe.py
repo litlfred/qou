@@ -18,7 +18,7 @@ cross-anchor `q0_comparison` at both `q_p` and `q_mu`):
       shared by the proton's `Vol(4_1) / hbar_q^2` constituent and the free
       muon shifts `q_p` by `-10.12 ppb`, re-absorbing `~87.2%` (`~92%` against
       the `200 ppb` nominal scale) of `delta` back into `q_p`, leaving
-      `m_mu / m_e` at `+184.12 ppb` while pulling Form-B `1 / alpha_EM` by
+      `m_mu / m_e` at `+184.12 ppb` while pulling Form C `1 / alpha_EM` by
       `-69.19 ppb`. A genuine resolution of the mu-p offset must therefore
       distinguish the free open-worldline muon from the bound colour-singlet
       Borromean constituent.
@@ -36,8 +36,8 @@ cross-anchor `q0_comparison` at both `q_p` and `q_mu`):
         4. `e_(2,1)`-projected adjacent-crossing EM trace (`-25.56 keV`,
            opposite sign and `112x` too large);
         5. non-covariant modulus-flipped two-term pin `+|tr_conn(p, V^3)|`
-           (shifts `q_p` by `+11.17 ppb` and degrades Form-B `1 / alpha_EM` to
-           `+75.97 ppb`).
+           (shifts `q_p` by `+11.17 ppb` and degrades Form C `1 / alpha_EM` to
+           `+76.31 ppb`).
 
   (c) Exact 4D Worldline QED 1-Loop Fermion Self-Energy Asymptotic:
       Direct 80-dps quadrature of the intrinsic-clock Schwinger proper-time
@@ -128,20 +128,12 @@ def m_p_one_term(q: mp.mpf, vol41: mp.mpf) -> mp.mpf:
     return mp.mpf(2) * m_mu_bare(q, vol41) * f_bor(q) - mp.mpf(12)
 
 
-def alpha_form_b_inv(q: mp.mpf) -> mp.mpf:
-    """Form-B inverse fine-structure fixed point: 1/a = T + a * H * (1 - h^2 * a)."""
-    h2 = (q - mp.mpf(1) / q) ** 2
-    t_tree = q * qbal(9, q) * qbal(10, q) + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-    h_loop = qbal(2, q) / (mp.mpf(8) * mp.pi)
-    a = mp.mpf(1) / t_tree
-    tol = mp.mpf(10) ** (-75)
-    for _ in range(200):
-        a_next = mp.mpf(1) / (t_tree + a * h_loop * (mp.mpf(1) - h2 * a))
-        if mp.fabs(a_next - a) < tol:
-            a = a_next
-            break
-        a = a_next
-    return mp.mpf(1) / a
+def alpha_form_c_inv(q: mp.mpf) -> mp.mpf:
+    """Inverse fine-structure constant on the Form C cubic. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the Form B fixed point 1/a = T + a H (1 - h^2 a) until 2026-12-27."""
+    from alpha_em_form_c import alpha_inv_form_c
+
+    return alpha_inv_form_c(q)
 
 
 def mat3(rows: list[list[mp.mpf]]) -> mp.matrix:
@@ -230,12 +222,12 @@ def evaluate_pin_bundle(
     h = q - mp.mpf(1) / q
     w = w_gen(q)
     h_loop = qbal(2, q) / (mp.mpf(8) * mp.pi)
-    ainv_b = alpha_form_b_inv(q)
+    ainv_b = alpha_form_c_inv(q)
     alpha_b = mp.mpf(1) / ainv_b
     mmu_pred = m_mu_bare(q, vol41)
     bare_ppb = (mmu_pred - mmu_exp) / mmu_exp * PPB
 
-    # Unwired working-assumption candidates (evaluated with both Form-B alpha(q) and CODATA alpha)
+    # Unwired working-assumption candidates (evaluated with both Form C alpha(q) and CODATA alpha)
     cand_bs_b = -(alpha_b**2) * h_loop * (h**2)
     cand_dc_b = -(mp.mpf(3) * alpha_b / (mp.mpf(4) * mp.pi)) * (w**2)
     cand_bs_codata = -(alpha_codata**2) * h_loop * (h**2)
@@ -294,7 +286,7 @@ def evaluate_pin_bundle(
         "q": fmt(q),
         "hbar_q": fmt(hbar_q(q)),
         "w_bar_even": fmt(w),
-        "alpha_formB_inv": fmt(ainv_b),
+        "alpha_formC_inv": fmt(ainv_b),
         "kappa_seifert": fmt(kappa_seifert),
         "m_mu_bare": fmt(mmu_pred),
         "bare_overshoot_ppb": fmt(bare_ppb),
@@ -380,8 +372,8 @@ def main() -> int:
     resid_coupled_ppb = (mmu_coupled - mmu_me) / mmu_me * PPB
     reabsorbed_exact = resid_coupled_ppb / bare_overshoot_ppb
 
-    ainv_qp = alpha_form_b_inv(q_p)
-    ainv_coupled = alpha_form_b_inv(q_p_coupled)
+    ainv_qp = alpha_form_c_inv(q_p)
+    ainv_coupled = alpha_form_c_inv(q_p_coupled)
     shift_ainv_coupled_ppb = (ainv_coupled - ainv_qp) / ainv_qp * PPB
 
     sl_mu = q_p * mp.diff(lambda x: m_mu_bare(x, vol41), q_p) / mmu_at_qp
@@ -458,7 +450,7 @@ def main() -> int:
     mup_with_ct3_ppb = (m_mu_bare(q_p_with_ct3, vol41) - mmu_me) / mmu_me * PPB
 
     shift_qp_ct5_two_term_ppb = (q_p_two_term - q_p) / q_p * PPB
-    ainv_two_term_resid_ppb = (alpha_form_b_inv(q_p_two_term) - ainv_exp) / ainv_exp * PPB
+    ainv_two_term_resid_ppb = (alpha_form_c_inv(q_p_two_term) - ainv_exp) / ainv_exp * PPB
 
     # ------------------------------------------------------------------
     # (c) 4D Worldline QED 1-Loop Fermion Self-Energy & Hecke Projectors
@@ -519,7 +511,7 @@ def main() -> int:
     print(f"  coupled re-pin Delta q_p  = {mp.nstr(shift_qp_coupled_ppb, 8)} ppb")
     print(f"  coupled m_mu/m_e residual = +{mp.nstr(resid_coupled_ppb, 8)} ppb  "
           f"(re-absorbed = {mp.nstr(reabsorbed_exact * 100, 5)}%)")
-    print(f"  coupled Form-B 1/alpha    = {mp.nstr(shift_ainv_coupled_ppb, 8)} ppb shift")
+    print(f"  coupled Form C 1/alpha    = {mp.nstr(shift_ainv_coupled_ppb, 8)} ppb shift")
     print(f"  proton ct3 (Q12p+Q23p)    = {mp.nstr(ct3_qadj_unproj_kev, 8)} keV vs needed "
           f"+{mp.nstr(needed_proton_kev_live_mu, 7)} keV (+{mp.nstr(needed_proton_kev_frozen_mu, 7)} keV frozen) "
           f"-> +{mp.nstr(mup_with_ct3_ppb, 6)} ppb")
@@ -563,7 +555,7 @@ def main() -> int:
             "post_coupled_mmu_resid_ppb": fmt(resid_coupled_ppb),
             "reabsorbed_fraction_exact": fmt(reabsorbed_exact),
             "reabsorbed_fraction_linear_slope_ratio": fmt(reabsorbed_linear_theorem),
-            "shift_alpha_formB_inv_ppb": fmt(shift_ainv_coupled_ppb),
+            "shift_alpha_formC_inv_ppb": fmt(shift_ainv_coupled_ppb),
         },
     )
     wb.add_data(
@@ -587,7 +579,7 @@ def main() -> int:
                 "ct3_induced_mu_p_residual_ppb": fmt(mup_with_ct3_ppb),
                 "ct4_e21_projected_adjacent_crossing_keV": fmt(ct4_qadj_e21_kev),
                 "ct5_modulus_flipped_two_term_q_p_shift_ppb": fmt(shift_qp_ct5_two_term_ppb),
-                "ct5_modulus_flipped_formB_alpha_inv_resid_ppb": fmt(ainv_two_term_resid_ppb),
+                "ct5_modulus_flipped_formC_alpha_inv_resid_ppb": fmt(ainv_two_term_resid_ppb),
             },
         },
     )
@@ -638,11 +630,11 @@ def main() -> int:
         source="87.18% of universal muon dressing re-absorbed into q_p via Borromean constituent",
     )
     wb.add_assertion(
-        name="coupled_repinning_pulls_formB_alpha_inv_neg_69p19_ppb",
+        name="coupled_repinning_pulls_formC_alpha_inv_neg_69p19_ppb",
         computed=fmt(shift_ainv_coupled_ppb),
         expected="-69.18536117",
         tolerance=mp.mpf("1e-5"),
-        source="Form-B 1/alpha_EM evaluated at coupled vs uncoupled proton pin",
+        source="Form C 1/alpha_EM evaluated at coupled vs uncoupled proton pin",
     )
     wb.add_assertion(
         name="proton_static_all_pairs_QPairP_vanishes_exactly",

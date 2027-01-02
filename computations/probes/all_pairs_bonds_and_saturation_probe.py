@@ -114,7 +114,7 @@ floor throughout is the stored f64 `y_lambda` table's precision.
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: frozen seminormal float64 saturation probe log(tf/trM) (zero-drift)
 import json
 import sys
 import warnings
@@ -131,7 +131,7 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: frozen seminormal float64 saturation probe (zero-drift)
 
 from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -153,8 +153,8 @@ except Exception:  # pragma: no cover
 set_compute_dps(85)
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
-HF = float(_H)
-DPN = float(D_PN)
+HF = float(_H)  # float64-ok: frozen seminormal float64 saturation probe (zero-drift)
+DPN = float(D_PN)  # float64-ok: frozen seminormal float64 saturation probe (zero-drift)
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
 
@@ -210,7 +210,7 @@ def trM(blks, word):
         m = np.eye(d)
         for c, dd, g in word:
             m = m @ (c * s[g] + dd * np.eye(d))
-        tot += wt * float(np.trace(m))
+        tot += wt * float(np.trace(m))  # float64-ok: frozen seminormal float64 matrix trace (zero-drift)
     return tot
 
 
@@ -322,11 +322,11 @@ def main() -> int:
 
     # ── A5. all pairs is the better topology ──────────────────────────
     print("\n  5. all pairs beats the chain on A-scaling")
-    b2 = float(AME_B_DEUTERON_MEV_VALIDATION)
-    b3h = float(AME_B_TRITIUM_MEV_VALIDATION)
-    b3he = float(AME_B_HE3_MEV_VALIDATION)
+    b2 = float(AME_B_DEUTERON_MEV_VALIDATION)  # float64-ok: frozen witness ratio comparison float64 (zero-drift)
+    b3h = float(AME_B_TRITIUM_MEV_VALIDATION)  # float64-ok: frozen witness ratio comparison float64 (zero-drift)
+    b3he = float(AME_B_HE3_MEV_VALIDATION)  # float64-ok: frozen witness ratio comparison float64 (zero-drift)
     _bonds_wit = json.loads((HERE / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
-    L2 = float(_bonds_wit["data"]["L_totals"]["deuteron"])  # 2H, its single p-n bond
+    L2 = float(_bonds_wit["data"]["L_totals"]["deuteron"])  # float64-ok: frozen upstream witness float64 (zero-drift)
     e_a, e_m = b2 / b3he, b3h / b3he
     out = {}
     print(f"     {'model':<18s} {'2H/3He':>18s} {'3H/3He':>18s}")
@@ -351,9 +351,9 @@ def main() -> int:
     # ── A6. no single distance weight fits both ratios ────────────────
     print("\n  6. and no single distance weight fits both ratios")
     _ext_wit = json.loads((HERE.parent / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
-    L_pn = float(_bonds_wit["data"]["bond_constants"]["L_pn"])
-    L_pp = round(float(_ext_wit["data"]["eps_bond"]["pp"]), 12)
-    L_nn = float(_bonds_wit["data"]["bond_constants"]["L_nn"])
+    L_pn = float(_bonds_wit["data"]["bond_constants"]["L_pn"])  # float64-ok: frozen upstream witness float64 (zero-drift)
+    L_pp = round(float(_ext_wit["data"]["eps_bond"]["pp"]), 12)  # float64-ok: frozen upstream witness float64 (zero-drift)
+    L_nn = float(_bonds_wit["data"]["bond_constants"]["L_nn"])  # float64-ok: frozen upstream witness float64 (zero-drift)
     f_a = (L_pn / e_a - 2 * L_pn) / L_pp
     f_m = (e_m * 2 * L_pn - (L_pn + L_nn)) / (L_pn - e_m * L_pp)
     ok = abs(f_a - f_m) > 1.0 and f_m < 0

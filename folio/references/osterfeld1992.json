@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "osterfeld1992",
+  "type": "article-journal",
+  "title": "Nuclear spin and isospin excitations",
+  "author": [
+    {
+      "family": "Osterfeld",
+      "given": "Franz"
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "volume": "64",
+  "issue": "2",
+  "page": "491-557",
+  "DOI": "10.1103/RevModPhys.64.491",
+  "URL": "https://doi.org/10.1103/RevModPhys.64.491",
+  "note": "verified 2026-12-27 on the OUCI record 4E1B8Lz4 (title, author, volume, issue, pages, 1992, DOI) and OSTI record 7205987."
+}

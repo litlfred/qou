@@ -4,6 +4,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.CategoryTheory.Monoidal.Linear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The hexagons on representations modulo `h^N`
 
@@ -47,7 +50,7 @@ namespace CasimirData
 /-- The cyclic leg permutation `(a ⊗ b) ⊗ c ↦ (b ⊗ c) ⊗ a`. -/
 def cycl : T3 k A →ₐ[k] T3 k A :=
   (Algebra.TensorProduct.comm k A (A ⊗[k] A)).toAlgHom.comp
-    (Algebra.TensorProduct.assoc k k A A A).toAlgHom
+    (Algebra.TensorProduct.assoc k k k A A A).toAlgHom
 
 theorem cycl_tmul (a b c : A) : cycl ((a ⊗ₜ[k] b) ⊗ₜ[k] c) = (b ⊗ₜ[k] c) ⊗ₜ[k] a := by
   simp [cycl]
@@ -96,7 +99,7 @@ theorem map_eval_k (f : T3 k A →ₐ[k] T3 k A) (a b : T3 k A) (Φ : FreeAlgebr
 theorem hexagon_forward_alg {Φ : FreeAlgebra ℚ (Fin 2)} (hΦ : Inv512 (Fil N 1) Φ)
     (hhex : Hexagon Φ E (RationalAssociator.t N 0) (RationalAssociator.t N 1)
       (RationalAssociator.t N 3)) :
-    D.assoc3 c hc Φ * cycl ((Algebra.TensorProduct.assoc k k A A A).symm
+    D.assoc3 c hc Φ * cycl ((Algebra.TensorProduct.assoc k k k A A A).symm
         (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.rMatrix E c)) * D.assoc3 c hc Φ) =
       cycl (tau12 (leg23 (D.rMatrix E c) * D.assoc3 c hc Φ * leg12 (D.rMatrix E c))) := by
   have hi := D.inv_mul_assoc3 c hc hΦ
@@ -130,9 +133,9 @@ theorem tau12_tau12 (x : T3 k A) : tau12 (tau12 x) = x := by
 
 /-- The swap of the last two legs, `(a ⊗ b) ⊗ c ↦ (a ⊗ c) ⊗ b`. -/
 def tau23 : T3 k A →ₐ[k] T3 k A :=
-  (Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+  (Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
     ((Algebra.TensorProduct.map (AlgHom.id k A) (Algebra.TensorProduct.comm k A A).toAlgHom).comp
-      (Algebra.TensorProduct.assoc k k A A A).toAlgHom)
+      (Algebra.TensorProduct.assoc k k k A A A).toAlgHom)
 
 theorem tau23_tmul (a b c : A) : tau23 ((a ⊗ₜ[k] b) ⊗ₜ[k] c) = (a ⊗ₜ[k] c) ⊗ₜ[k] b := by
   simp [tau23]
@@ -376,13 +379,13 @@ theorem hexagon_forward (hΦ : Inv512 (Fil N 1) Φ)
   have key := D.hexagon_forward_alg E c hc hΦ hhex
   have hA : ∀ (x : T3 k A) (u : (X.V ⊗[k] Y.V) ⊗[k] Z.V),
       TensorProduct.assoc k X.V Y.V Z.V (action3 X Y Z x u) =
-        action3' X Y Z (Algebra.TensorProduct.assoc k k A A A x)
+        action3' X Y Z (Algebra.TensorProduct.assoc k k k A A A x)
           (TensorProduct.assoc k X.V Y.V Z.V u) :=
     fun x u => LinearMap.congr_fun (assoc_action3 X Y Z x) u
   have h1 : ∀ u : (X.V ⊗[k] Y.V) ⊗[k] Z.V,
       pairAction X (tensorObj Y Z) (D.rMatrix E c) (TensorProduct.assoc k X.V Y.V Z.V u) =
         TensorProduct.assoc k X.V Y.V Z.V (action3 X Y Z
-          ((Algebra.TensorProduct.assoc k k A A A).symm
+          ((Algebra.TensorProduct.assoc k k k A A A).symm
             (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.rMatrix E c))) u) := by
     intro u
     rw [pairAction_tensor_right, hA, AlgEquiv.apply_symm_apply]; rfl
@@ -645,9 +648,9 @@ variable (P : BraidData D)
 
 /-- The associativity of the h-adic Drinfeld category, from the plain one. -/
 theorem associator_of_plain (X Y Z : Plain D P.U) (φ ψ : End ((X ⊗ Y) ⊗ Z))
-    (ha : Hom.f φ = action3 X Y Z (P.c • leg12 D.t))
-    (hb : Hom.f ψ = action3 X Y Z (P.c • leg23 D.t)) :
-    (show (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z from eval φ ψ P.Φ) ≫ (α_ X Y Z).hom =
+    (ha : Hom.f φ.asHom = action3 X Y Z (P.c • leg12 D.t))
+    (hb : Hom.f ψ.asHom = action3 X Y Z (P.c • leg23 D.t)) :
+    (show (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z from (eval φ ψ P.Φ).asHom) ≫ (α_ X Y Z).hom =
       (associator P.c P.hc P.U P.assoc.inv X Y Z).hom := by
   have key := eval_f (tensorObj (tensorObj X Y) Z) (action3 X Y Z).toRingHom _ _ _ _ ha hb P.Φ
   have e : (action3 X Y Z).toRingHom (eval (P.c • leg12 D.t) (P.c • leg23 D.t) P.Φ) =
@@ -656,10 +659,10 @@ theorem associator_of_plain (X Y Z : Plain D P.U) (φ ψ : End ((X ⊗ Y) ⊗ Z)
 
 /-- The braiding of the h-adic Drinfeld category, from the plain one. -/
 theorem braiding_of_plain (X Y : Plain D P.U) (φ : End (X ⊗ Y))
-    (ha : φ = P.c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) :
-    (show X ⊗ Y ⟶ X ⊗ Y from eval φ 0 P.E) ≫ (β_ X Y).hom = (braiding P.hc P.hE X Y).hom := by
-  have ha' : Hom.f φ = pairAction X Y (P.c • D.t) := by rw [ha, map_smul]; rfl
-  have hb : Hom.f (0 : End (X ⊗ Y)) = pairAction X Y 0 := (map_zero (pairAction X Y)).symm
+    (ha : φ.asHom = P.c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) :
+    (show X ⊗ Y ⟶ X ⊗ Y from (eval φ 0 P.E).asHom) ≫ (β_ X Y).hom = (braiding P.hc P.hE X Y).hom := by
+  have ha' : Hom.f φ.asHom = pairAction X Y (P.c • D.t) := by rw [ha, map_smul]; rfl
+  have hb : Hom.f (0 : End (X ⊗ Y)).asHom = pairAction X Y 0 := (map_zero (pairAction X Y)).symm
   have key := eval_f (tensorObj X Y) (pairAction X Y).toRingHom _ _ _ _ ha' hb P.E
   exact hom_ext (congrArg₂ (· ∘ₗ ·) (Plain.braiding_f P.U X Y) key)
 

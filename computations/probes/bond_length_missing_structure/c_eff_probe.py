@@ -16,7 +16,7 @@ def main():
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     c_fcc = (3 / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3) * mp.mpf(3) / 2
     skin_L2 = q0 ** 2 - c_fcc
     d = mp.mpf(3) / 2 * lam
@@ -48,7 +48,10 @@ def main():
         out["arms"][arm] = res
         print(arm, {k: v for k, v in res.items() if k != "c_eff"})
         print("  c_eff:", res["c_eff"])
-    (_HERE / "c-eff.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    (_HERE / "c-eff.witness.json").write_text(json.dumps(_payload, indent=1, ensure_ascii=False) + "\n")
 
 
 main()

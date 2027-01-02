@@ -34,7 +34,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, atomic_write_json
 
 set_compute_dps()
 
@@ -45,6 +45,7 @@ import certified_cell as CC  # noqa: E402
 import certify_c2_envelope as ENV  # noqa: E402
 import certify_c3_levels as C3  # noqa: E402
 from certify_c5_expect import sqrt_up  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 MU = C3.MU
 LIMIT = MU / 2
@@ -146,7 +147,7 @@ if __name__ == "__main__":
            "assertions": [{"name": "W_par_below_mu_over_2", "passed": wp <= LIMIT},
                           {"name": "W_perp_R2_below_mu_over_2", "passed": wq <= LIMIT}]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: exact rational H2+ H_pos bound on R >= 61/10 in atomic units"), indent=2) + "\n")
+    atomic_write_json(WIT, q0_stamped(out, "independent",
+        reason="reads no value of q0: exact rational H2+ H_pos bound on R >= 61/10 in atomic units"), indent=2, ensure_ascii=True)
     print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "tail", "allPassed")}, indent=2))
     sys.exit(0 if ok else 1)

@@ -5,9 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 # Toffoli and Hadamard are universal for quantum computation
 
-Theorem 1.2 of Y. Shi, *Both Toffoli and controlled-NOT need little help to do universal quantum
-computation*, arXiv:quant-ph/0205115, and Theorem 1 of D. Aharonov, *A simple proof that Toffoli and
-Hadamard are quantum universal*, arXiv:quant-ph/0301040, with an explicit size bound.
+Theorem 2 of D. Aharonov, *A simple proof that Toffoli and Hadamard are quantum universal*,
+arXiv:quant-ph/0301040, with an explicit size bound. It is also the Hadamard case of Theorem 1.1 of
+Y. Shi, *Both Toffoli and controlled-NOT need little help to do universal quantum computation*,
+arXiv:quant-ph/0205115, which `UniversalGates.Toffoli` proves for every gate.
 
 Why it holds. One extra wire carries the imaginary parts, so a complex gate on two wires becomes an
 orthogonal operator on three. On three wires Toffoli and Hadamard gates generate a dense subgroup of
@@ -29,7 +30,9 @@ for every `m ≥ 2`, every circuit `C` of `T` unitary gates on at most two of `m
 normalised initial state and every `0 < ε ≤ 1`, some circuit of Toffoli and Hadamard gates on `m + 1`
 wires has size at most `c T (1 + log (T / ε)) ^ d` and an output distribution on the first `m` wires
 within `ε` of that of `C` in total variation. The initial state is encoded by `encodeReal`, which
-only adds an ancilla in state `0` when the amplitudes are real, as for a basis state. -/
+only adds an ancilla in state `0` when the amplitudes are real, as for a basis state.
+
+Cited result: arxiv-quant-ph-0301040v1#theorem:2 -/
 theorem toffoli_hadamard_universality {s : ℝ} (hs : 2 * s ^ 2 = 1) :
     ∃ c d : ℕ, ∀ m : ℕ, 2 ≤ m → ∀ (C : List (SmallGate ℝ m)) (ψ₀ : ComplexQState ℝ m),
       ∑ x, complexBorn ψ₀ x = 1 → ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
@@ -51,12 +54,14 @@ theorem toffoli_hadamard_universality {s : ℝ} (hs : 2 * s ^ 2 = 1) :
     obtain ⟨C, hC, hl, hn⟩ := H us hus n
     refine ⟨C, hC, hl, fun Ψ => ?_⟩
     rw [hprod] at hn
-    let v : WireSpace 3 := Ψ
+    let v : WireSpace 3 := WithLp.toLp 2 Ψ
     have h1 := ContinuousLinearMap.le_of_opNorm_le _ hn v
-    rw [ContinuousLinearMap.sub_apply, prod_gateU_apply, norm_sub_rev] at h1
+    rw [ContinuousLinearMap.sub_apply, norm_sub_rev] at h1
     have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
     rw [mul_pow, hnorm, hnorm] at h2
-    exact h2
+    refine (le_of_eq (congrArg normSq (funext fun y => ?_))).trans h2
+    exact congrArg (· - applyRealOp (encodeRealGate V) Ψ y)
+      (congrFun (prod_gateU_apply hs C v) y).symm
   refine ⟨c * 2 ^ d, d, fun m hm C₁ ψ₀ hψ ε hε hε1 => ?_⟩
   choose f hf1 hf2 using fun g : SmallGate ℝ m => exists_two_qubit hm g
   set C := C₁.map f with hCdef

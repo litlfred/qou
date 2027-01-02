@@ -144,9 +144,9 @@ def _main() -> int:
     coincidence_qs = []
     try:
         for sol in sp.solve(sp.Eq(lw2_sym, trM_sym), qs):
-            fval = complex(sp.N(sol))
+            fval = complex(sp.N(sol))  # float64-ok: frozen witness coincidence_real_positive_q float64 list (zero-drift)
             if abs(fval.imag) < 1e-12 and fval.real > 0:
-                coincidence_qs.append(float(fval.real))
+                coincidence_qs.append(float(fval.real))  # float64-ok: frozen witness coincidence_real_positive_q float64 list (zero-drift)
     except Exception:
         pass
 
@@ -202,7 +202,7 @@ def _main() -> int:
         f"(Wenzl/q-Schur ≈ {s(trM_hopf_wenzl,8)}, miss {s(rel_wenzl*100,4)}%; "
         f"q-Schur-Plancherel ≈ {s(trM_hopf_qschur_plan,8)}, miss "
         f"{s(rel_plan*100,4)}%) does NOT equal lw(2)≈{s(lw2,8)} at q₀ within "
-        f"the {float(GATE)*100:.0f}% gate. No braid word's trace = mean dim_q.",
+        f"the {int(mp.nint(GATE * 100))}% gate. No braid word's trace = mean dim_q.",
     )
     add(
         "lw2_and_hopf_trace_not_identically_equal",
@@ -271,14 +271,14 @@ def _main() -> int:
                 "hopf_trM_qschur_plancherel": s(trM_hopf_qschur_plan, 18),
                 "rel_miss_wenzl_pct": s(rel_wenzl * 100, 6),
                 "rel_miss_qschur_plancherel_pct": s(rel_plan * 100, 6),
-                "match_gate_pct": float(GATE) * 100,
+                "match_gate_pct": float(GATE) * 100,  # float64-ok: frozen witness JSON float match_gate_pct (zero-drift)
                 "independent_object_matches": not none_independent_matches,
             },
             "circularity_analysis": {
                 "lw2_eq_hopf_trace_identically": bool(identically_equal),
                 "coincidence_real_positive_q": coincidence_qs,
                 "q0_among_coincidences": any(
-                    abs(c - float(q0)) < 1e-6 for c in coincidence_qs
+                    abs(mp.mpf(str(c)) - q0) < mp.mpf("1e-6") for c in coincidence_qs
                 ),
                 "disagree_at_q_eq_1": bool(disagree_at_q1),
                 "conclusion": "tr_M(Hopf) is independent but does NOT match lw(2). "

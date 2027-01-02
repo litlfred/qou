@@ -1,5 +1,6 @@
 import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 /-!
 # The units of an enveloping algebra are scalars
@@ -13,6 +14,8 @@ reordering a word changes it only by shorter words. If `k` is a domain, the degr
 namespace GroebnerShirshov.PBW
 
 open MvPolynomial
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 universe u v w
 
@@ -30,7 +33,7 @@ def LowDeg (A : Type u) (k : Type v) [CommRing k] (n : ℕ) : Submodule k (MvPol
     by_contra hd
     have h1 := notMem_support_iff.1 fun h => hd (hp m h)
     have h2 := notMem_support_iff.1 fun h => hd (hq m h)
-    exact mem_support_iff.1 hm (by rw [coeff_add, h1, h2, add_zero])
+    exact mem_support_iff.1 hm (by rw [MvPolynomial.coeff_add, h1, h2, add_zero])
   smul_mem' := fun c p hp m hm => hp m (support_smul hm)
 
 omit [LinearOrder A] in
@@ -85,7 +88,7 @@ theorem ctx_mem (B : Module.Basis A k L) (v w : List A) (x : L) {n : ℕ} (h : v
   have hx : (ιU x : UniversalEnvelopingAlgebra k L) = ∑ a ∈ (B.repr x).support, B.repr x a • ιU (B a) := by
     conv_lhs => rw [← B.linearCombination_repr x, Finsupp.linearCombination_apply, Finsupp.sum]
     exact (map_sum (ιU : L →ₗ⁅k⁆ UniversalEnvelopingAlgebra k L).toLinearMap _ _).trans
-      (Finset.sum_congr rfl fun a _ => LieHom.map_smul _ _ _)
+      (Finset.sum_congr rfl fun a _ => map_smul _ _ _)
   rw [hx, Finset.mul_sum, Finset.sum_mul]
   refine Submodule.sum_mem _ fun a _ => ?_
   rw [mul_smul_comm, smul_mul_assoc]
@@ -135,7 +138,7 @@ theorem sym_word (B : Module.Basis A k L) : ∀ n : ℕ, ∀ w : List A, w.lengt
       · simp
       · intro x y _ _ h h'; simpa using Submodule.add_mem _ h h'
       · intro c x _ h; simpa using Submodule.smul_mem _ _ h
-    let v : Sorted A := ⟨w.mergeSort (· ≤ ·), List.isChain_iff_pairwise.mpr (by simpa using List.sorted_mergeSort' (· ≤ ·) w)⟩
+    let v : Sorted A := ⟨w.mergeSort (· ≤ ·), List.isChain_iff_pairwise.mpr (by simpa using List.pairwise_mergeSort' (· ≤ ·) w)⟩
     have hp : w.Perm v.1 := (List.mergeSort_perm w _).symm
     have h1 := hs _ (by simpa [hw] using word_perm B hp [])
     rw [map_sub, sym_sorted, ← mon_perm hp] at h1
@@ -148,12 +151,12 @@ theorem LowDeg.mul {m n : ℕ} {p q : MvPolynomial A k} (hp : p ∈ LowDeg A k m
   obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (support_mul p q hx)
   have h1 := hp a ha
   have h2 := hq b hb
-  rw [Finsupp.degree_add]
+  rw [map_add]
   omega
 
 theorem mem_short (B : Module.Basis A k L) {n : ℕ} {x : UniversalEnvelopingAlgebra k L}
     (hx : sym B x ∈ LowDeg A k n) : x ∈ Short B n := by
-  have e : x = ∑ m ∈ (sym B x).support, coeff m (sym B x) • uword B (sortedEquivFinsupp.symm m).1 := by
+  have e : x = ∑ m ∈ (sym B x).support, (sym B x).coeff m • uword B (sortedEquivFinsupp.symm m).1 := by
     apply (sym B).injective
     conv_lhs => rw [(sym B x).as_sum]
     rw [map_sum]
@@ -248,7 +251,7 @@ theorem exists_algebraMap_eq_of_mul_eq_one [IsDomain k] (B : Module.Basis A k L)
     rw [sub_sub_cancel] at h3
     have := mem_lowDeg_iff.1 h3
     omega
-  refine ⟨coeff 0 (sym B x), (sym B).injective ?_⟩
+  refine ⟨(sym B x).coeff 0, (sym B).injective ?_⟩
   rw [Algebra.algebraMap_eq_smul_one, map_smul, sym_one, smul_eq_C_mul, mul_one]
   exact totalDegree_eq_zero_iff_eq_C.1 h0
 

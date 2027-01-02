@@ -1,5 +1,5 @@
 """PREREGISTRATION_SHAPE.md. Diagnostic only."""
-import sys, os, json, math
+import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMPD, os.path.join(COMPD, "substrate")]
 import mpmath as mp
@@ -13,7 +13,7 @@ summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json
 ev = TB.TetrahedralSimplicialEvaluator(q_at(85), mp.mpf(str(M_E_MEV)), mp.mpf(summ["m_p_pred_MeV"]), max_a=430)
 ev._fcc_pts = TB.build_fcc_shell_ordering(430, layers=False); ev._comp_cache.clear(); ev._zn_cache.clear()  # radial placement as in PR 12115
 ame = json.load(open(os.path.join(COMPD, "data", "ame2020.json")), parse_float=str)["entries"]
-Bm = {(int(e["Z"]), int(e["N"])): float(e["binding_energy_total_keV"])/1000 for e in ame if int(e["A"]) >= 4 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None}
+Bm = {(int(e["Z"]), int(e["N"])): float(e["binding_energy_total_keV"])/1000 for e in ame if int(e["A"]) >= 4 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None}  # float64-ok: frozen witness AME validation comparison
 S1 = json.load(open(os.path.join(HERE, "structure.witness.json")))["S1"]
 bins = [(17,30),(31,56),(57,100),(101,150),(151,220),(221,400)]
 pa = {b: [] for b in bins}
@@ -38,4 +38,7 @@ for (lo, hi), c in zip(bins, cN):
                         "F1": _dec(bulk*ft, 2), "F2": _dec(bulk*fe, 2)})
 def rms(key): return _dec(mp.sqrt(mp.fsum(((r[key]-r["c"])/r["c"])**2 for r in raw)/6), 3)
 res["rms_rel"] = {"constant_29.43": _dec(mp.sqrt(mp.fsum(((bulk-r["c"])/r["c"])**2 for r in raw)/6), 3), "F1": rms("F1"), "F2": rms("F2")}
-print(json.dumps(res, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shape.witness.json"), q0_stamped(res, "proton"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(res, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+print(json.dumps(res, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shape.witness.json"), _payload, indent=1)

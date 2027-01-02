@@ -145,8 +145,8 @@ theorem ising_not_dual_up_to_character [Nontrivial R] (hz : ζ ^ 8 = -1) (h2 : I
 theorem ising_commutant_scalar (hz : ζ ^ 8 = -1) (hh : 2 * h = 1) (X : M3 R)
     (hT : mul X (Tm ζ) = mul (Tm ζ) X) (hS : mul X (Sm ζ h) = mul (Sm ζ h) X) :
     X = ⟨X.a00, 0, 0, 0, X.a00, 0, 0, 0, X.a00⟩ := by
-  have h2 : IsUnit (2 : R) := isUnit_of_mul_eq_one _ h hh
-  have hhu : IsUnit h := isUnit_of_mul_eq_one _ 2 (by linear_combination hh)
+  have h2 : IsUnit (2 : R) := IsUnit.of_mul_eq_one (a := _) h hh
+  have hhu : IsUnit h := IsUnit.of_mul_eq_one (a := _) 2 (by linear_combination hh)
   have u1 : IsUnit (ζ - 1) := isUnit_of_mul_isUnit_left (y := -(ζ^7 + ζ^6 + ζ^5 + ζ^4 + ζ^3 + ζ^2 + ζ + 1))
     (by rw [show (ζ - 1) * -(ζ^7 + ζ^6 + ζ^5 + ζ^4 + ζ^3 + ζ^2 + ζ + 1) = 2 by linear_combination (-1 : R) * hz]; exact h2)
   have u2 : IsUnit (ζ + 1) := isUnit_of_mul_isUnit_left (y := -ζ^7 + ζ^6 - ζ^5 + ζ^4 - ζ^3 + ζ^2 - ζ + 1)

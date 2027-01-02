@@ -51,7 +51,7 @@
  "P5_scan": [
   [
    "1.3",
-   "0.068461342"
+   "0.068461341"
   ],
   [
    "1.35",
@@ -67,7 +67,7 @@
   ],
   [
    "1.5",
-   "0.046142138"
+   "0.046142139"
   ],
   [
    "1.55",
@@ -96,8 +96,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-22T17:44:52.495915+00:00",
+ "computedAt": "2027-01-02T11:33:24.369187+00:00",
  "scriptFile": "bond_length_d_probe.py",
- "scriptHash": "be5f0b4790f6",
- "commitSha": "cc3b747a5d397ddf3ceb0dd8bc15dbdc48388066"
+ "scriptHash": "4611cc816d24",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "durationMs": 0
 }

@@ -90,8 +90,15 @@
     ]
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
     "producer": "computations/qbeta/qbeta_layout_conflict_probe.py",
-    "elapsed_sec": 1.546
-  }
+    "elapsed_sec": 1.483
+  },
+  "scriptFile": "qbeta_layout_conflict_probe.py",
+  "scriptHash": "8ebaf47808f6",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:47.815361+00:00",
+  "durationMs": 0
 }

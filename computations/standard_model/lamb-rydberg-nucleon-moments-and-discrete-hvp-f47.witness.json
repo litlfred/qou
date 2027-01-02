@@ -1,0 +1,461 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T15:37:10.162135+00:00",
+  "commitSha": "130686a1b97ac279c6a373054768f58d9408dc1e",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_ring_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of all 13 Stage-T2 ring identities in LambRydbergNucleonMomentsAndDiscreteHvpBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_lt_1e95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Independent FLINT arb (115 dps) vs mpmath (115 dps) agreement across all 10 observables"
+    },
+    {
+      "name": "stage_t2_lamb_rydberg_and_quenching_orderings_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Numerical verification of H 2S-2P / R_inf monotonicity, Q_A < Q_M(K1) < Q_M(K2) < 1, 2 Q_M = 1 + Q_A, and exact isoscalar invariance under pion cloud"
+    },
+    {
+      "name": "discrete_regge_hvp_coupling_ordering_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict discrete Regge HVP ordering D5(Veneziano 4pi^2) < D4(Sakurai 8pi) < D3(q-Koszul)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 156,
+  "computation": "lamb-rydberg-nucleon-moments-and-discrete-hvp-f47",
+  "scriptFile": "lamb_rydberg_nucleon_moments_and_discrete_hvp_probe.py",
+  "scriptHash": "e6ad97e9c4dc",
+  "scriptCommitSha": "130686a1b97ac279c6a373054768f58d9408dc1e",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/lamb_rydberg_nucleon_moments_and_discrete_hvp_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/lamb_rydberg_nucleon_moments_and_discrete_hvp_probe.py"
+  },
+  "description": "Zero-fit 115/85-dps dual-engine (FLINT arb + mpmath) evaluation of the complete Lamb shift & Rydberg suite (H 2S-2P, H 1S-2S Rydberg lock, muD 2S-2P with #21830 canonical E_eta muon mass), individual nucleon magnetic moments (mu_p, mu_n via exact J_z = S_z + L_z = 1/2 quenching Q_M = (1 + Q_A)/2 on #21796 bag-free U_q(sl_2)), and discrete Regge pole-sum attack on qou-d0g7 (F47), accompanied by pure Stage-T2 Lean v4.35.0 module LambRydbergNucleonMomentsAndDiscreteHvpBridge.lean.",
+  "auditOnly": "docs/audits/2026-12-30-lamb-rydberg-nucleon-moments-and-discrete-hvp-f47.md",
+  "parameters": {
+    "compute_dps": "115",
+    "output_dps": "85",
+    "guard_digits": "30",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "q0Anchor": "proton",
+    "canonical_muon_screening": "E_eta_210p793ppb_Mp2Z_proved_21830"
+  },
+  "data": {
+    "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha0_inv_FormC_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "canonical_m_mu_over_m_e_E_eta_21830_85dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736",
+    "sympy_stage_t2_defects": {
+      "hydrogen_1S2S_finite_size_seven_eighths": "0",
+      "hydrogen_lamb_2S2P_difference": "0",
+      "deuteron_charge_radius_structure_difference": "0",
+      "angular_momentum_forces_QM_sum": "0",
+      "angular_momentum_forces_2QM_eq_1_plus_QA": "0",
+      "nucleon_isoscalar_sum": "0",
+      "nucleon_isovector_diff": "0",
+      "nucleon_isoscalar_invariance": "0",
+      "su6_plus_pion_cloud_deviation": "0",
+      "uq_sl2_magnetic_quenching_k2_minus_k1_cleared": "0",
+      "regge_pole_mass_sq_step": "0",
+      "sakurai_8pi_regge_spacing_pi": "0",
+      "veneziano_spacing_forces_4pi2_coupling": "0"
+    },
+    "dual_engine_max_abs_diff": "3.8089736e-99",
+    "pillar1_lamb_shift_and_rydberg_suite": {
+      "tier1_C_FS_H_1S_kHz_fm2_85dps": "1563.875326531716565453475803991574210100908706370519893125424901673856029280482550477",
+      "tier1_C_FS_H_2S_kHz_fm2_85dps": "195.4844158164645706816844754989467762626135882963149866406781127092320036600603188096",
+      "hydrogen_2S2P_and_1S2S_Rydberg_arms": {
+        "R1_QOU_4Compton_21815": {
+          "description": "Pure QOU 4-Compton r_p = 4 hbar c / m_p",
+          "r_E_p_fm": "0.84123563995120",
+          "H_2S2P_Lamb_MHz_85dps": "1057.832619903501648606583626947676178039670962485464552143409990797584843448778200932",
+          "H_2S2P_Lamb_MHz": "1057.8326199035",
+          "H_2S2P_sigma_vs_Bezginov2019": "0.88121984426519",
+          "H_2S2P_sigma_vs_LundeenPipkin1981": "-1.3755662775946",
+          "R_inf_implied_inv_m_85dps": "10973731.56816197390305230872539789403543688600671561270234701161486431613612912394843",
+          "R_inf_rel_shift_vs_CODATA22_ppt": "0.45325539643613",
+          "R_inf_sigma_vs_CODATA22": "0.41449192102573"
+        },
+        "R2_QOU_WeinbergVMD_21815": {
+          "description": "Bag-free Weinberg chiral VMD r_p (#21815)",
+          "r_E_p_fm": "0.83781825227291",
+          "H_2S2P_Lamb_MHz_85dps": "1057.831498218208225847016011713404091589560604616939115977772534893303681048644621051",
+          "H_2S2P_Lamb_MHz": "1057.8314982182",
+          "H_2S2P_sigma_vs_Bezginov2019": "0.53069319007058",
+          "H_2S2P_sigma_vs_LundeenPipkin1981": "-1.5001979768638",
+          "R_inf_implied_inv_m_85dps": "10973731.56812703417578637605971128277329339621007377458042681581106723631701448762473",
+          "R_inf_rel_shift_vs_CODATA22_ppt": "-2.7306868249427",
+          "R_inf_sigma_vs_CODATA22": "-2.4971520178020"
+        },
+        "R3_Ref_CODATA2022": {
+          "description": "CODATA 2022 reference 0.84075(64) fm",
+          "r_E_p_fm": "0.84075000000000",
+          "H_2S2P_Lamb_MHz_85dps": "1057.832460224124010043193376496798702986426552688743276628134009716131086133050152296",
+          "H_2S2P_Lamb_MHz": "1057.8324602241",
+          "H_2S2P_sigma_vs_Bezginov2019": "0.83132003875314",
+          "H_2S2P_sigma_vs_LundeenPipkin1981": "-1.3933084306656",
+          "R_inf_implied_inv_m_85dps": "10973731.56815700000000000000000000000000000000000000000000000000000000000000000000000",
+          "R_inf_rel_shift_vs_CODATA22_ppt": "0e-112",
+          "R_inf_sigma_vs_CODATA22": "0e-103"
+        },
+        "R4_Ref_CODATA2014_Legacy": {
+          "description": "Legacy CODATA 2014 0.8751(61) fm",
+          "r_E_p_fm": "0.87510000000000",
+          "H_2S2P_Lamb_MHz_85dps": "1057.843981967587092726392679678153938196251377248543453899732581165119510995495194229",
+          "H_2S2P_Lamb_MHz": "1057.8439819676",
+          "H_2S2P_sigma_vs_Bezginov2019": "4.4318648709665",
+          "H_2S2P_sigma_vs_LundeenPipkin1981": "-0.11311471254525",
+          "R_inf_implied_inv_m_85dps": "10973731.56851589440343801087805563721463749029461341628475122876340282855883534277587",
+          "R_inf_rel_shift_vs_CODATA22_ppt": "32.704864449157",
+          "R_inf_sigma_vs_CODATA22": "29.907866953168"
+        }
+      },
+      "muonic_deuterium_2S2P_arms": {
+        "B1_QOU_ReebCoester_Bd_plus_4C": {
+          "description": "QOU Reeb-Coester B_d = 2.1830 MeV + #21815 r_p(4C) + #21815 Foldy r_n^2 + Tier-2 rho_t",
+          "B_d_MeV": "2.1829946880400",
+          "C_FS_LO_muD_E_eta_meV_fm2_85dps": "6.073209517148476534851632539235674933804957081772422405008215050712146217930868821949",
+          "C_FS_full_muD_E_eta_meV_fm2": "6.1103095171485",
+          "r_d_predicted_fm_85dps": "2.141628997341769294827200797332121991126778120504658097856562814654926027479004390085",
+          "r_d_rel_err_vs_CREMA_pct": "0.75314483970650",
+          "DeltaE_muD_2S2P_meV_85dps": "202.4608085790795775891420736355888224285771221047788047013409661393870369348546771445",
+          "DeltaE_muD_rel_err_vs_CREMA_pct": "-0.20588254591809",
+          "DeltaE_at_CREMA_rd_E_eta_meV": "202.87823057225",
+          "DeltaE_at_CREMA_rd_bare_minus_E_eta_ueV": "-0.016427322724908",
+          "DeltaE_at_CREMA_rd_obstructed_E_meta_minus_E_eta_ueV": "3.5747964770717e-5"
+        },
+        "B2_AME2020_Bd_plus_4C": {
+          "description": "AME2020 B_d = 2.2246 MeV + #21815 r_p(4C) + #21815 Foldy r_n^2 + Tier-2 rho_t",
+          "B_d_MeV": "2.2245662000000",
+          "C_FS_LO_muD_E_eta_meV_fm2_85dps": "6.073187982293348080919964324042643638482654472868952995668141704887477346324528908978",
+          "C_FS_full_muD_E_eta_meV_fm2": "6.1102879822933",
+          "r_d_predicted_fm_85dps": "2.130106889658664289366598407150077163213963496795867572775285764048490103951716251055",
+          "r_d_rel_err_vs_CREMA_pct": "0.21108616115130",
+          "DeltaE_muD_2S2P_meV_85dps": "202.7616520640185990773330807090529847678718665299393784238835681843068169051961774310",
+          "DeltaE_muD_rel_err_vs_CREMA_pct": "-0.057595031499839",
+          "DeltaE_at_CREMA_rd_E_eta_meV": "202.87832787233",
+          "DeltaE_at_CREMA_rd_bare_minus_E_eta_ueV": "-0.016427245059254",
+          "DeltaE_at_CREMA_rd_obstructed_E_meta_minus_E_eta_ueV": "3.5747795760293e-5"
+        }
+      }
+    },
+    "pillar2_individual_nucleon_magnetic_moments": {
+      "P_L_K1_bagfree_Uqsl2_85dps": "0.1642734106854115916485818983809206818705188164667146221036166810976216223229643472248",
+      "P_L_K2_bagfree_Uqsl2_85dps": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+      "Q_A_K1_bagfree_Uqsl2_85dps": "0.7809687857527845444685574688254390908393082447110471705285110918698378369027142037003",
+      "Q_M_K1_bagfree_Uqsl2_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+      "Q_A_K2_bagfree_Uqsl2_85dps": "0.7821556959249901452790951168841445014883300706995266352920278062954007714050210159807",
+      "Q_M_K2_bagfree_Uqsl2_85dps": "0.8910778479624950726395475584420722507441650353497633176460139031477003857025105079903",
+      "arms": {
+        "N0_Static_SU6_NoQuenching": {
+          "description": "Static SU(6) baseline (P_L = 0, Q_M = 1, zero pion cloud)",
+          "Q_M_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_S_nm_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_S_rel_err_pct": "13.661599788329",
+          "mu_V_nm_85dps": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_V_rel_err_pct": "6.2498256590306",
+          "mu_p_nm_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_p_nm": "3.0000000000000",
+          "mu_p_rel_err_pct": "7.4172566491436",
+          "mu_n_nm_85dps": "-2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mu_n_nm": "-2.0000000000000",
+          "mu_n_rel_err_pct": "4.5454954369995",
+          "mu_p_over_mu_n": "-1.5000000000000",
+          "mu_p_over_mu_n_rel_err_pct": "2.7469009545942"
+        },
+        "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+          "description": "Bag-free #21796 U_q(sl_2) K1 (P_L = 1/(2[3]_q), Q_M = 1 - 1/(3[3]_q)), 1-body only",
+          "Q_M_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+          "mu_S_nm_85dps": "0.4452421964381961361171393672063597727098270611777617926321277729674594592256785509251",
+          "mu_S_rel_err_pct": "1.2138806808695",
+          "mu_V_nm_85dps": "2.226210982190980680585696836031798863549135305888808963160638864837297296128392754625",
+          "mu_V_rel_err_pct": "-5.3861885047956",
+          "mu_p_nm_85dps": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+          "mu_p_nm": "2.6714531786292",
+          "mu_p_rel_err_pct": "-4.3466094283397",
+          "mu_n_nm_85dps": "-1.780968785752784544468557468825439090839308244711047170528511091869837836902714203700",
+          "mu_n_nm": "-1.7809687857528",
+          "mu_n_rel_err_pct": "-6.9038679678219",
+          "mu_p_over_mu_n": "-1.5000000000000",
+          "mu_p_over_mu_n_rel_err_pct": "2.7469009545942"
+        },
+        "N2_BagFree_Uqsl2_K2_1BodyOnly": {
+          "description": "Bag-free #21796 U_q(sl_2) K2 (P_L = 1/([2]_q[3]_q)), 1-body only",
+          "Q_M_85dps": "0.8910778479624950726395475584420722507441650353497633176460139031477003857025105079903",
+          "mu_S_nm_85dps": "0.4455389239812475363197737792210361253720825176748816588230069515738501928512552539952",
+          "mu_S_rel_err_pct": "1.2813337353585",
+          "mu_V_nm_85dps": "2.227694619906237681598868896105180626860412588374408294115034757869250964256276269976",
+          "mu_V_rel_err_pct": "-5.3231340053607",
+          "mu_p_nm_85dps": "2.673233543887485217918642675326216752232495106049289952938041709443101157107531523971",
+          "mu_p_nm": "2.6732335438875",
+          "mu_p_rel_err_pct": "-4.2828621110461",
+          "mu_n_nm_85dps": "-1.782155695924990145279095116884144501488330070699526635292027806295400771405021015981",
+          "mu_n_nm": "-1.7821556959250",
+          "mu_n_rel_err_pct": "-6.8418249118257",
+          "mu_p_over_mu_n": "-1.5000000000000",
+          "mu_p_over_mu_n_rel_err_pct": "2.7469009545942"
+        },
+        "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+          "description": "Bag-free #21796 U_q(sl_2) K1 + #21747 Z_2(N+Delta) chiral pion cloud at R_4 = 4 hbar c / m_p",
+          "Q_M_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+          "mu_S_nm_85dps": "0.4452421964381961361171393672063597727098270611777617926321277729674594592256785509251",
+          "mu_S_rel_err_pct": "1.2138806808695",
+          "mu_V_nm_85dps": "2.357616060393398876540009147077986166846311862592593160087721986146323586285381387148",
+          "mu_V_rel_err_pct": "0.19851815509168",
+          "mu_p_nm_85dps": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+          "mu_p_nm": "2.8028582568316",
+          "mu_p_rel_err_pct": "0.35844824175026",
+          "mu_n_nm_85dps": "-1.912373863955202740422869779871626394136484801414831367455594213178864127059702836223",
+          "mu_n_nm": "-1.9123738639552",
+          "mu_n_rel_err_pct": "-0.034963466017158",
+          "mu_p_over_mu_n": "-1.4656434652556",
+          "mu_p_over_mu_n_rel_err_pct": "0.39354930624537"
+        },
+        "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+          "description": "Bag-free #21796 U_q(sl_2) K2 + #21747 Z_2(N+Delta) chiral pion cloud at R_4 = 4 hbar c / m_p",
+          "Q_M_85dps": "0.8910778479624950726395475584420722507441650353497633176460139031477003857025105079903",
+          "mu_S_nm_85dps": "0.4455389239812475363197737792210361253720825176748816588230069515738501928512552539952",
+          "mu_S_rel_err_pct": "1.2813337353585",
+          "mu_V_nm_85dps": "2.359099698108655877553181207151367930157589145078192491042117879178277254413264902499",
+          "mu_V_rel_err_pct": "0.26157265452656",
+          "mu_p_nm_85dps": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+          "mu_p_nm": "2.8046386220899",
+          "mu_p_rel_err_pct": "0.42219555904390",
+          "mu_n_nm_85dps": "-1.913560774127408341233407427930331804785506627403310832219110927604427061562009648504",
+          "mu_n_nm": "-1.9135607741274",
+          "mu_n_rel_err_pct": "0.027079589979067",
+          "mu_p_over_mu_n": "-1.4656647753290",
+          "mu_p_over_mu_n_rel_err_pct": "0.39500900224665"
+        },
+        "N5_BagFree_Uqsl2_K1_plus_Z2N_R4": {
+          "description": "Bag-free #21796 U_q(sl_2) K1 + #21747 Z_2(N) chiral pion cloud at R_4",
+          "Q_M_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+          "mu_S_nm_85dps": "0.4452421964381961361171393672063597727098270611777617926321277729674594592256785509251",
+          "mu_S_rel_err_pct": "1.2138806808695",
+          "mu_V_nm_85dps": "2.400387905853246567301622691568844660847806548541444220870243022453854351363836062271",
+          "mu_V_rel_err_pct": "2.0163186043812",
+          "mu_p_nm_85dps": "2.845630102291442703418762058775204433557633609719206013502370795421313810589514613196",
+          "mu_p_nm": "2.8456301022914",
+          "mu_p_rel_err_pct": "1.8899263421229",
+          "mu_n_nm_85dps": "-1.955145709415050431184483324362484888137979487363682428238115249486394892138157511345",
+          "mu_n_nm": "-1.9551457094151",
+          "mu_n_rel_err_pct": "2.2008384211601",
+          "mu_p_over_mu_n": "-1.4554567920888",
+          "mu_p_over_mu_n_rel_err_pct": "-0.30421675970599"
+        },
+        "N6_BagFree_Uqsl2_K1_plus_Z2ND_RBor": {
+          "description": "Bag-free #21796 U_q(sl_2) K1 + #21747 Z_2(N+Delta) chiral pion cloud at R_Bor",
+          "Q_M_85dps": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+          "mu_S_nm_85dps": "0.4452421964381961361171393672063597727098270611777617926321277729674594592256785509251",
+          "mu_S_rel_err_pct": "1.2138806808695",
+          "mu_V_nm_85dps": "2.362768488846032550652204988665679618285650427204555327996228173796381690253210823949",
+          "mu_V_rel_err_pct": "0.41749600501686",
+          "mu_p_nm_85dps": "2.808010685284228686769344355872039390995477488382317120628355946763841149478889374874",
+          "mu_p_nm": "2.8080106852842",
+          "mu_p_rel_err_pct": "0.54293481823789",
+          "mu_n_nm_85dps": "-1.917526292407836414535065621459319845575823366026793535364100400828922231027532273024",
+          "mu_n_nm": "-1.9175262924078",
+          "mu_n_rel_err_pct": "0.23436812662498",
+          "mu_p_over_mu_n": "-1.4643922726912",
+          "mu_p_over_mu_n_rel_err_pct": "0.30784520058340"
+        },
+        "N7_MITBag_R4_Ref_21747_plus_Z2ND": {
+          "description": "MIT-bag R_4 Q_M(P_L) comparison + #21747 Z_2(N+Delta) pion cloud",
+          "Q_M_85dps": "0.8878322451716204198644673910307183629243707673769987763207793445149891553379494473987",
+          "mu_S_nm_85dps": "0.4439161225858102099322336955153591814621853836884993881603896722574945776689747236993",
+          "mu_S_rel_err_pct": "0.91243332987023",
+          "mu_V_nm_85dps": "2.350985691131469245615480788622983210608103475146281137729031482596499178501862251020",
+          "mu_V_rel_err_pct": "-0.083272076162332",
+          "mu_p_nm_85dps": "2.794901813717279455547714484138342392070288858834780525889421154853993756170836974719",
+          "mu_p_nm": "2.7949018137173",
+          "mu_p_rel_err_pct": "0.073561811075343",
+          "mu_n_nm_85dps": "-1.907069568545659035683247093107624029145918091457781749568641810339004600832887527320",
+          "mu_n_nm": "-1.9070695685457",
+          "mu_n_rel_err_pct": "-0.31223356178463",
+          "mu_p_over_mu_n": "-1.4655479064923",
+          "mu_p_over_mu_n_rel_err_pct": "0.38700372838535"
+        }
+      }
+    },
+    "pillar3_discrete_regge_hvp_qou_d0g7_f47": {
+      "qou_d0g7_status": "OPEN (honest): light chiral sector replaced to 0.40% in a_mu and 0.0001 in da_had by discrete q-Koszul + Veneziano radial pole sum; dynamical derivation of g_{rho gamma} and chiral-Regge vs heavy-Coulombic threshold separation remain open.",
+      "exact_n_ge_1_radial_discrete_minus_continuum_const_85dps": "0.03648997397857652055902366700124443280684039533956589295287274612834502928294589785133",
+      "exact_heavy_Regge_minus_OS_threshold_const_85dps": "1.550735151008254217855946635290892529633325868246335011351753892058140771474636621998",
+      "da_heavy_Regge_threshold_excess_85dps": "0.002001154329255949735609625173711043419495852895461785059941898483760675244076824119401",
+      "arms": {
+        "D1_Uniform_Sakurai8pi_d_pi_2mq": {
+          "description": "Pure discrete uniform Regge tower: Sakurai g^2 = 8 pi, Delta M^2 = pi m_V^2, QOU 2 m_q heavy",
+          "a_mu_HVP_LO_1e10_85dps": "678.6096247547742747414429424538488276495645057291995137005511740540988725347756733126",
+          "a_mu_HVP_LO_1e10": "678.60962475477",
+          "a_mu_sigma_vs_WP2020": "-3.6225938113064",
+          "a_mu_sigma_vs_BMW2020": "-5.2527954991320",
+          "a_mu_diff_vs_21813_continuum_RChT_GS_1e10": "-29.440375245226",
+          "da_had5_MZ_bare_discrete_85dps": "0.02821428765105021654997715052461758696595715487793873796841774494308856011549407363988",
+          "da_had5_MZ_bare_discrete": "0.028214287651050",
+          "da_had5_MZ_minus_heavy_Regge_threshold_excess": "0.026213133321794",
+          "da_had5_bare_minus_PDG2024": "0.00055428765105022"
+        },
+        "D2_Uniform_qKoszul_d_3p17_2mq": {
+          "description": "Pure discrete uniform Regge tower: q-Koszul g^2 = 12 pi [2]_q/[3]_q, Delta M^2 = (2 pi/3)([3]_q/[2]_q) m_V^2",
+          "a_mu_HVP_LO_1e10_85dps": "683.3955443104754160832041406933419799253357795408102304469650903651519606808699142407",
+          "a_mu_HVP_LO_1e10": "683.39554431048",
+          "a_mu_sigma_vs_WP2020": "-2.4261139223811",
+          "a_mu_sigma_vs_BMW2020": "-4.3826283071863",
+          "a_mu_diff_vs_21813_continuum_RChT_GS_1e10": "-24.654455689525",
+          "da_had5_MZ_bare_discrete_85dps": "0.02824936919428894545132150196734696096923229046513364679499022092269348544154775437137",
+          "da_had5_MZ_bare_discrete": "0.028249369194289",
+          "da_had5_MZ_minus_heavy_Regge_threshold_excess": "0.026248214865033",
+          "da_had5_bare_minus_PDG2024": "0.00058936919428895"
+        },
+        "D3_Dual_qKoszul_n0_Veneziano_d2_2mq": {
+          "description": "Pure discrete dual Regge tower: q-Koszul n=0 + Veneziano d=2 (n>=1), QOU 2 m_q heavy",
+          "a_mu_HVP_LO_1e10_85dps": "705.7564108585341609121869413374987675677586008936606028612232791015714313428070094762",
+          "a_mu_HVP_LO_1e10": "705.75641085853",
+          "a_mu_sigma_vs_WP2020": "3.1641027146335",
+          "a_mu_sigma_vs_BMW2020": "-0.31701620753924",
+          "a_mu_diff_vs_21813_continuum_RChT_GS_1e10": "-2.2935891414658",
+          "da_had5_MZ_bare_discrete_85dps": "0.02867098478215129812028606797903429436551856379952939936024559978682493782765600442079",
+          "da_had5_MZ_bare_discrete": "0.028670984782151",
+          "da_had5_MZ_minus_heavy_Regge_threshold_excess": "0.026669830452895",
+          "da_had5_bare_minus_PDG2024": "0.0010109847821513"
+        },
+        "D4_Dual_Sakurai_n0_Veneziano_d2_JpsiUps": {
+          "description": "Pure discrete dual Regge tower: Sakurai n=0 + Veneziano d=2, J/psi & Upsilon heavy",
+          "a_mu_HVP_LO_1e10_85dps": "689.8096797881968762607168204682568098741880471154091610084357392123602125491048805975",
+          "a_mu_HVP_LO_1e10": "689.80967978820",
+          "a_mu_sigma_vs_WP2020": "-0.82258005295078",
+          "a_mu_sigma_vs_BMW2020": "-3.2164218566915",
+          "a_mu_diff_vs_21813_continuum_RChT_GS_1e10": "-18.240320211803",
+          "da_had5_MZ_bare_discrete_85dps": "0.02815257933876360047558780068684304984068661297369392216979003924679456639634742344710",
+          "da_had5_MZ_bare_discrete": "0.028152579338764",
+          "da_had5_MZ_minus_heavy_Regge_threshold_excess": "0.026151425009508",
+          "da_had5_bare_minus_PDG2024": "0.00049257933876360"
+        },
+        "D5_Pure_Veneziano_4pi2_d2_JpsiUps": {
+          "description": "Pure uniform Veneziano tower (g^2 = 4 pi^2, d=2 everywhere — demonstrates ground-state rho deficit)",
+          "a_mu_HVP_LO_1e10_85dps": "481.3631726699779438488265261065324878054180008180236784226115543119038040754947036783",
+          "a_mu_HVP_LO_1e10": "481.36317266998",
+          "a_mu_sigma_vs_WP2020": "-52.934206832506",
+          "a_mu_sigma_vs_BMW2020": "-41.115786787277",
+          "a_mu_diff_vs_21813_continuum_RChT_GS_1e10": "-226.68682733002",
+          "da_had5_MZ_bare_discrete_85dps": "0.02638491341774336277406570869011963515455439468692836595753891865980292628254909213134",
+          "da_had5_MZ_bare_discrete": "0.026384913417743",
+          "da_had5_MZ_minus_heavy_Regge_threshold_excess": "0.024383759088487",
+          "da_had5_bare_minus_PDG2024": "-0.0012750865822566"
+        }
+      }
+    },
+    "tier2_quarantined_constants": {
+      "hydrogen_2S2P_point_proton_QED_Yerokhin2019": {
+        "source": "V. A. Yerokhin, K. Pachucki & V. Patkos, Ann. Phys. (Berlin) 531 (2019) 1800324; CODATA 2022",
+        "nu_QED_point_proton_2S2P_MHz": "1057.69428",
+        "unc_MHz": "0.00010",
+        "quarantine_note": "Tier-2 multi-loop bound-state QED point-proton 2S-2P Lamb shift; LO finite-size slope C_FS(H, 2S) = (1/6) c R_inf (m_r/m_e)^3 / a_0^2 is computed directly from QOU Form-C alpha_0 and #21783 m_p/m_e."
+      },
+      "muonic_deuterium_2S2P_Krauth2016": {
+        "source": "J. J. Krauth et al., Ann. Phys. 366 (2016) 168; R. Pohl et al. (CREMA), Science 353 (2016) 669; J. L. Friar, J. Martorell & D. W. L. Sprung, PRA 56 (1997) 4579",
+        "E_QED_muD_meV": "228.7766",
+        "E_QED_muD_unc_meV": "0.0010",
+        "delta_C_FS_rad_muD_meV_fm2": "0.0371",
+        "E_TPE_muD_meV": "1.7096",
+        "E_TPE_muD_unc_meV": "0.0200",
+        "triplet_effective_range_rho_t_fm": "1.753",
+        "quarantine_note": "Tier-2 continuum bound-state QED + nuclear polarizability TPE + triplet NN effective range rho_t; LO C_FS^(LO)(mu D) = alpha_0^4 m_r(mu D)^3 / (12 (hbar c)^2) is computed directly from QOU Form-C alpha_0, #21830 canonical E_eta muon mass, and B_d."
+      },
+      "nucleon_pion_cloud_21747_and_discrete_hvp_f47": {
+        "source": "QOU #21747 (Cloudy Bag pion-cloud Z_2 isovector exchange shifts); QOU #21796 (U_q(sl_2) bag-free axial quenching); S. Peris, M. Perrottet & E. de Rafael, JHEP 05 (1998) 011",
+        "quarantine_note": "Tier-2 chiral pion-cloud isovector exchange shifts delta_mu_V from #21747 paired with Tier-1 bag-free #21796 U_q(sl_2) Q_M = (1 + Q_A)/2 = 1 - (2/3) P_L; discrete Regge HVP explicitly tracks the open qou-d0g7 (F47) gap (dynamical g_{rho gamma} + chiral Regge vs heavy Coulombic threshold)."
+      }
+    },
+    "comparison_boundary_experimental": {
+      "source": "S. R. Lundeen & F. M. Pipkin, PRL 46 (1981) 232; N. Bezginov et al., Science 365 (2019) 1007; C. G. Parthey et al., PRL 107 (2011) 203001; R. Pohl et al. (CREMA muD), Science 353 (2016) 669; CODATA 2022 (Rev. Mod. Phys. 97, 025002); CODATA 2014; PDG 2024 (PRD 110, 030001); WP2020 / BMW2020 / WP2025",
+      "H_2S2P_LundeenPipkin1981_MHz": {
+        "val": "1057.845",
+        "unc": "0.009"
+      },
+      "H_2S2P_Bezginov2019_MHz": {
+        "val": "1057.8298",
+        "unc": "0.0032"
+      },
+      "H_1S2S_Parthey2011_kHz": {
+        "val": "2466061413187.035",
+        "unc": "0.010"
+      },
+      "R_inf_CODATA2022_inv_m": {
+        "val": "10973731.568157",
+        "unc": "0.000012"
+      },
+      "muD_2S2P_CREMA2016_meV": {
+        "val": "202.8785",
+        "unc": "0.0034"
+      },
+      "r_d_CREMA2016_fm": {
+        "val": "2.12562",
+        "unc": "0.00078"
+      },
+      "mu_p_CODATA2022_nm": "2.79284734463",
+      "mu_n_CODATA2022_nm": "-1.91304273",
+      "mu_S_CODATA2022_nm": "0.439902307315",
+      "mu_V_CODATA2022_nm": "2.352945037315",
+      "mu_p_over_mu_n_CODATA2022": "-1.45989806",
+      "a_mu_HVP_LO_WP2020_1e10": {
+        "val": "693.1",
+        "unc": "4.0"
+      },
+      "a_mu_HVP_LO_BMW2020_1e10": {
+        "val": "707.5",
+        "unc": "5.5"
+      },
+      "a_mu_HVP_LO_WP2025_1e10": {
+        "val": "713.2",
+        "unc": "6.1"
+      },
+      "da_had5_PDG2024": {
+        "val": "0.02766",
+        "unc": "0.00010"
+      },
+      "note": "Isolated strictly for passive post-hoc comparison; zero measurement pass/fail gates."
+    }
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "fake_retirements": 0,
+  "leanModule": "QOU.StandardModel.LambRydbergNucleonMomentsAndDiscreteHvpBridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

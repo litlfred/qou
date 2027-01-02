@@ -37,7 +37,7 @@ variable {n : ℕ}
 
 theorem unit_of_det {z τ : ℂ} {p : Param n} (hV : VLocus z p τ) : IsUnit (ofEntries (QOU.QCalculus.GaroufalidisWheelerHypergeometric.V z p τ)) := by
   rw [LinearMap.isUnit_iff_isUnit_det, ← LinearMap.det_toMatrix', show LinearMap.toMatrix' (ofEntries (QOU.QCalculus.GaroufalidisWheelerHypergeometric.V z p τ)) =
-    QOU.QCalculus.GaroufalidisWheelerHypergeometric.V z p τ from funext fun i => funext fun j => by rw [toMatrix_entry, entry_ofEntries]]
+    QOU.QCalculus.GaroufalidisWheelerHypergeometric.V z p τ from funext fun i => funext fun j => (toMatrix_entry _ i j).trans (entry_ofEntries _ i j)]
   exact hV.2.2
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

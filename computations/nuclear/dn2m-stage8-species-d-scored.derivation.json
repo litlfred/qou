@@ -1,0 +1,92 @@
+{
+  "target": "dn2m stage-8 D-set arms (11/500, D_Thomas, corpus-well D_p/D_n; plus the Thomas rescore and its LN fixed-point variant): median binding / Q_alpha errors of c1bP against AME 2020",
+  "target_value": "per arm: E(Z,N) = E_arm4(Z,N) + E_def(beta2*, beta4*, gamma*), with delta_shell from the deformed oscillator and delta_P = -(E_corr - E_corr~) from Lipkin-Nogami at its fixed point; scored against AME 2020 at the comparison boundary only",
+  "target_tolerance": 0.0,
+  "content_block": "thm:lipkin-nogami-shared-core-qbeta-qalpha",
+  "description": "COMPOSITION chain for the 3 dn2m-stage8-species-d-scored* witnesses written by computations/nuclear/dn2m_stage8_species_d_scored_probe.py (bean qou-dn2m; preregistered in computations/nuclear/PREREGISTRATION_dn2m_stage8_species_d_scored.md). The arms differ in the l^2 strength D: the literature value 11/500 (a labelled comparison set), the zero-fit D_Thomas = (q0 - 1)/(4 q0^2), or the corpus-well D_p, D_n per A bin (dn2m-stage8-bin-d-table.result.json). It applies phenomenological nuclear-structure methods (Nilsson oscillator, Strutinsky smoothing, Lipkin-Nogami pairing) to the three calibrations and reports medians against AME 2020. This chain records the PIPELINE and its provenance. It does NOT claim that any of these methods follows from the categorical framework: only one step (the algebraic Lipkin-Nogami package) is Lean-proven, and it covers identities and an inequality, not the numerical fixed point. fitted_parameters = 0, selected = 'none'. The single-particle spectrum and the c1bP LN correction are binary64, as the producer header declares.",
+  "steps": [
+    {
+      "name": "Calibration inputs (Cal_e, Cal_q, Cal_pi)",
+      "operation": "Read the three calibrations allowed by three-calibration-discipline: m_e (CODATA, CAL-1), the proton-pinned q0 from m_p/m_e, and m_pi+- (PDG, CAL-3). No other measured value enters a predicted number; AME 2020 masses and Q values enter only at the final comparison step.",
+      "inputs": [],
+      "output_name": "calibrations",
+      "output_value": "(m_e, q0 proton pin, m_pi+-) at 95 working digits",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "leitner2026",
+      "notes": "script: computations/nuclear/dn2m_stage8_species_d_scored_probe.py (measured_inputs_declared header; q0Anchor = proton)"
+    },
+    {
+      "name": "Deformed single-particle spectrum",
+      "operation": "Diagonalise the deformed (beta2, beta4, gamma) oscillator with spin-orbit kappa = 1 and l^2 strength D in {11/500, D_Thomas = (q0 - 1)/(4 q0^2), corpus-well D_p, D_n} up to N_max 24/26, Delta N <= 2 hexadecapole coupling, on the c1bP grid.",
+      "inputs": [
+        "calibrations"
+      ],
+      "output_name": "levels",
+      "output_value": "single-particle levels per grid point and D set (binary64, converted exactly into the 95-digit pipeline)",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "nilsson1955",
+      "notes": "script: computations/nuclear/deformed_oscillator_dn2.py. Phenomenological input (Nilsson model); D = 11/500 is a literature value carried as a labelled comparison set, D_Thomas is the zero-fit set."
+    },
+    {
+      "name": "Strutinsky shell correction",
+      "operation": "delta_shell(M) = sum of occupied levels minus the Strutinsky-smoothed sum, order 6, width 1.2 hw0, per particle number M and grid point; the N_max convergence certificate (keV at the smallest A) is recorded per D set.",
+      "inputs": [
+        "levels"
+      ],
+      "output_name": "delta_shell",
+      "output_value": "Strutinsky table de(M; grid point) per D set",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "strutinsky1967",
+      "notes": "script: computations/nuclear/deformed_oscillator_dn2.py (shell_corrections)"
+    },
+    {
+      "name": "Lipkin-Nogami algebraic package",
+      "operation": "Over a strict linearly ordered commutative ring: the BCS particle-number variance is strictly positive, the single-shell seniority-zero eigenvalue is recovered, and E_LN = E_BCS - lambda2 (Delta N)^2 lies strictly below E_BCS and E_HF in the sub-critical regime. This justifies the sign and form of the LN correction used below; it does not prove convergence of the damped iteration.",
+      "inputs": [
+        "delta_shell"
+      ],
+      "output_name": "ln_package",
+      "output_value": "LN identities and stabilisation inequality",
+      "trust_basis": "lean-proven",
+      "lean_ref": "qou:QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "bohr-mottelson-pines1958"
+    },
+    {
+      "name": "LN pairing correction",
+      "operation": "delta_P = -(E_corr - E_corr~) from the Lipkin-Nogami equations for (Delta, lambda2, lambda1) on the discrete window and on the uniform Strutinsky ladder, damped steps as in production arm_4 (the -fp witness iterates to the fixed point, stage 20).",
+      "inputs": [
+        "ln_package"
+      ],
+      "output_name": "delta_pair",
+      "output_value": "LN pairing tables per arm, with arm4_ln_cap_hits and last-step residuals",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "leitner2026",
+      "notes": "script: computations/nuclear/deformed_oscillator_dn2.py (pairing_corrections); arm_4 table inline in the stage-20 probe."
+    },
+    {
+      "name": "Deformation-energy minimum and scoring at the comparison boundary",
+      "operation": "E_def = smooth deformation energy + delta_shell + delta_pair, minimised over the (beta2, beta4, gamma) grid on top of production arm_4. Medians of |error| on the stage-8 sets against AME 2020.",
+      "inputs": [
+        "delta_pair",
+        "calibrations"
+      ],
+      "output_name": "stage20_scores",
+      "output_value": "dn2m-stage8-species-d-scored{,-thomas-rescore,-thomas-rescore-fp}.witness.json",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "gb_filtration_level": 0,
+      "citation": "ame2020",
+      "notes": "script: computations/nuclear/dn2m_stage8_species_d_scored_probe.py. This note claims the family for the trust audit (basename match). AME 2020 enters here and only here, as the comparison target."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -27,7 +27,7 @@ def main() -> int:
     m_e = P.codata("electron mass energy equivalent in mev").value
     u = P.codata("atomic mass constant energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(q0)
     err = {k: [] for k in laws}
     print("pair       " + "".join(f"{k:>16}" for k in laws))
     for nm, z1, z2, A in P.MIR.PAIRS:
@@ -71,13 +71,13 @@ def main() -> int:
               "K3_T3_WKB_within_1dex": all(abs(v) <= 1 for v in wk["T3"].values()),
               "K4_T1_median_above_L2": med["T1"] > med["L2"]}
     print(json.dumps(checks, indent=1))
-    (_HERE / "skin.witness.json").write_text(json.dumps(q0_stamped({
+    (_HERE / "skin.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({
         "id": "coulomb-skin-step-count", "prereg": "PREREGISTRATION-skin.md",
         "data": {"mirror_err": {k: [mp.nstr(x, 8) for x in v] for k, v in err.items()},
                  "median_abs": {k: mp.nstr(v, 8) for k, v in med.items()},
                  "wkb_dex": {k: {n: mp.nstr(x, 8) for n, x in v.items()} for k, v in wk.items()},
                  "c_eff": {k: {A: mp.nstr(f(A) / mp.cbrt(A), 8) for A in (1, 3, 4, 39, 206, 234)} for k, f in laws.items()},
-                 "checks": checks}}, "proton"), indent=1, ensure_ascii=False) + "\n")
+                 "checks": checks}}, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

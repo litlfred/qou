@@ -24,7 +24,9 @@ theorem pullAct_contraction (g : Aˣ) (η : smoothForms F (cone A) (n + 1)) :
     pullAct g (contraction η) = contraction (pullAct g η) := ext fun y hy => by
   refine (pull_apply _ _ _ hy).trans (Eq.trans ?_ (contraction_apply _ hy).symm)
   rw [contraction_apply (y := sandwich (g : A) (star (g : A)) y) _ ((action A).mapsTo g hy),
-    pull_apply _ _ _ hy, ContinuousLinearMap.fderiv]
+    ContinuousLinearMap.fderiv]
+  refine Eq.trans ?_ (congrArg (fun β => β.curryLeft y) (pull_apply _ _ η hy)).symm
+  rw [ContinuousLinearMap.fderiv]
   refine ContinuousAlternatingMap.ext fun v => congrArg (η.1 _) (funext fun i => ?_)
   refine Fin.cases ?_ (fun i => ?_) i <;> rfl
 

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "tl_star_modular_check.py",
  "positive_band_k1": {
   "n": 6,
   "letters": 5,

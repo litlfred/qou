@@ -1,0 +1,379 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:03.480057+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of D-dim Dirac/scalar Weyl-GB-Ricci a_4 & conformal locus (8/8)"
+    },
+    {
+      "name": "marginal_a4_unique_at_D4",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact p(D, 2) = D - 4 = 0 uniqueness across D = 2..8"
+    },
+    {
+      "name": "even_odd_conformal_anomaly_parity_D2_to_D8",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Vassilevich-Gilkey even-D / odd-d conformal-anomaly parity across D = 2..8"
+    },
+    {
+      "name": "dirac_zero_R2_scalaron_unique_at_D4",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Dirac a_4 R^2 coefficient 3(D-4)/(D-1) vanishes uniquely at D = 4 for D >= 4"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "2.81768e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 41 tower invariants"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "general-tower-seeley-dewitt-spectral-action",
+  "scriptFile": "general_tower_seeley_dewitt_spectral_action_probe.py",
+  "scriptHash": "07e5be307cd4",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_seeley_dewitt_spectral_action_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_seeley_dewitt_spectral_action_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/GeneralTowerSeeleyDeWittSpectralActionAndConformalAnomalyBridge.lean",
+    "pillar": "General Tower Pillar T12 — D = d + 1 Seeley-DeWitt Spectral Action & Marginal-a_4 Uniqueness",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 8,
+    "defects": {
+      "dirac_a4_Ddim_weyl_gb_ricci_decomp": "0",
+      "dirac_a4_R2_vanishes_at_D4": "0",
+      "scalar_a4_Ddim_weyl_gb_ricci_decomp": "0",
+      "scalar_raw_R2_at_conformal_locus": "0",
+      "scalar_total_R2_at_conformal_locus": "0",
+      "conformal_coupling_quarter_deficit": "0",
+      "weyl_equals_euler_at_D3": "0",
+      "dirac_4d_minus18C2_plus11E4": "0"
+    }
+  },
+  "general_tower_spectral_action": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "tower_D2_to_D8": [
+      {
+        "D": 2,
+        "d_spatial": 1,
+        "even_D_has_conformal_anomaly": true,
+        "conformal_anomaly_order": "a_2",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 2,
+        "cutoff_powers": {
+          "a_0": 2,
+          "a_2": 0,
+          "a_4": -2,
+          "a_6": -4,
+          "a_8": -6
+        },
+        "spinor_trace_dim": 2,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+        "conformal_coupling_xi_c_exact_fraction": "0/4",
+        "conformal_coupling_xi_c": "0",
+        "quarter_minus_xi_c": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_raw_R2_coeff_at_xi_c": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_total_R2_coeff_at_xi_c": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "note": "Weyl tensor C_{abcd} vanishes identically for D <= 3"
+        }
+      },
+      {
+        "D": 3,
+        "d_spatial": 2,
+        "even_D_has_conformal_anomaly": false,
+        "conformal_anomaly_order": "NONE (odd D)",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 2,
+        "cutoff_powers": {
+          "a_0": 3,
+          "a_2": 1,
+          "a_4": -1,
+          "a_6": -3,
+          "a_8": -5
+        },
+        "spinor_trace_dim": 2,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.02244839026564582021113524795346159441027324292935334057766650464668240319659744706822",
+        "conformal_coupling_xi_c_exact_fraction": "1/8",
+        "conformal_coupling_xi_c": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "quarter_minus_xi_c": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_raw_R2_coeff_at_xi_c": "0.3125000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_total_R2_coeff_at_xi_c": "0.5625000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "note": "Weyl tensor C_{abcd} vanishes identically for D <= 3"
+        }
+      },
+      {
+        "D": 4,
+        "d_spatial": 3,
+        "even_D_has_conformal_anomaly": true,
+        "conformal_anomaly_order": "a_4",
+        "a4_is_marginal_Lambda0": true,
+        "uv_non_suppressed_count": 3,
+        "cutoff_powers": {
+          "a_0": 4,
+          "a_2": 2,
+          "a_4": 0,
+          "a_6": -2,
+          "a_8": -4
+        },
+        "spinor_trace_dim": 4,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.006332573977646110715242466450607977431522423417015409302850564493385820060139715074451",
+        "conformal_coupling_xi_c_exact_fraction": "2/12",
+        "conformal_coupling_xi_c": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "quarter_minus_xi_c": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "scalar_raw_R2_coeff_at_xi_c": "0",
+        "scalar_total_R2_coeff_at_xi_c": "0",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "A_Weyl_C2": "-18.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_GaussBonnet_E4": "11.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_Ricci_R2": "0",
+          "exact_zero_R2_scalaron": true
+        }
+      },
+      {
+        "D": 5,
+        "d_spatial": 4,
+        "even_D_has_conformal_anomaly": false,
+        "conformal_anomaly_order": "NONE (odd D)",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 3,
+        "cutoff_powers": {
+          "a_0": 5,
+          "a_2": 3,
+          "a_4": 1,
+          "a_6": -1,
+          "a_8": -3
+        },
+        "spinor_trace_dim": 4,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.001786386137616758867411971391040383349857162489561794408342484540072927465250820871722",
+        "conformal_coupling_xi_c_exact_fraction": "3/16",
+        "conformal_coupling_xi_c": "0.1875000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "quarter_minus_xi_c": "0.06250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_raw_R2_coeff_at_xi_c": "0.07812500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_total_R2_coeff_at_xi_c": "-0.04687500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "A_Weyl_C2": "-13.50000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_GaussBonnet_E4": "6.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_Ricci_R2": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "exact_zero_R2_scalaron": false
+        }
+      },
+      {
+        "D": 6,
+        "d_spatial": 5,
+        "even_D_has_conformal_anomaly": true,
+        "conformal_anomaly_order": "a_6",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 4,
+        "cutoff_powers": {
+          "a_0": 6,
+          "a_2": 4,
+          "a_4": 2,
+          "a_6": 0,
+          "a_8": -2
+        },
+        "spinor_trace_dim": 8,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.0005039302255187420185065945732588076342666146273043449489778394096185009655389920240348",
+        "conformal_coupling_xi_c_exact_fraction": "4/20",
+        "conformal_coupling_xi_c": "0.2000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "quarter_minus_xi_c": "0.05000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_raw_R2_coeff_at_xi_c": "0.2000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_total_R2_coeff_at_xi_c": "0",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "A_Weyl_C2": "-12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_GaussBonnet_E4": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_Ricci_R2": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "exact_zero_R2_scalaron": false
+        }
+      },
+      {
+        "D": 7,
+        "d_spatial": 6,
+        "even_D_has_conformal_anomaly": false,
+        "conformal_anomaly_order": "NONE (odd D)",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 4,
+        "cutoff_powers": {
+          "a_0": 7,
+          "a_2": 5,
+          "a_4": 3,
+          "a_6": 1,
+          "a_8": -1
+        },
+        "spinor_trace_dim": 8,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "0.0001421560920362729836584341591604852594877908892413574871174745585954819373415757923857",
+        "conformal_coupling_xi_c_exact_fraction": "5/24",
+        "conformal_coupling_xi_c": "0.2083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "quarter_minus_xi_c": "0.04166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "scalar_raw_R2_coeff_at_xi_c": "0.3125000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scalar_total_R2_coeff_at_xi_c": "0.06250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "A_Weyl_C2": "-11.25000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_GaussBonnet_E4": "4.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_Ricci_R2": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "exact_zero_R2_scalaron": false
+        }
+      },
+      {
+        "D": 8,
+        "d_spatial": 7,
+        "even_D_has_conformal_anomaly": true,
+        "conformal_anomaly_order": "a_8",
+        "a4_is_marginal_Lambda0": false,
+        "uv_non_suppressed_count": 5,
+        "cutoff_powers": {
+          "a_0": 8,
+          "a_2": 6,
+          "a_4": 4,
+          "a_6": 2,
+          "a_8": 0
+        },
+        "spinor_trace_dim": 16,
+        "heat_kernel_prefactor_4pi_neg_D_over_2": "4.010149318236068433262805963718239899151485099077446374284388856239711982637468847294e-5",
+        "conformal_coupling_xi_c_exact_fraction": "6/28",
+        "conformal_coupling_xi_c": "0.2142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+        "quarter_minus_xi_c": "0.03571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+        "scalar_raw_R2_coeff_at_xi_c": "0.4081632653061224489795918367346938775510204081632653061224489795918367346938775510204",
+        "scalar_total_R2_coeff_at_xi_c": "0.1224489795918367346938775510204081632653061224489795918367346938775510204081632653061",
+        "dirac_a4_weyl_gb_ricci_1440": {
+          "A_Weyl_C2": "-10.80000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "B_GaussBonnet_E4": "3.800000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_Ricci_R2": "1.714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+          "exact_zero_R2_scalaron": false
+        }
+      }
+    ],
+    "marginal_a4_unique_dimensions": [
+      4
+    ],
+    "even_D_conformal_anomaly_dimensions": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "odd_D_no_conformal_anomaly_dimensions": [
+      3,
+      5,
+      7
+    ],
+    "dirac_zero_R2_scalaron_dimensions_ge4": [
+      4
+    ]
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 41,
+    "max_abs_diff": "1.40884e-132",
+    "max_rel_diff": "2.81768e-131",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "D2_hk_pref": "0.0",
+      "D2_xi_deficit": "0.0",
+      "D2_scalar_raw_R2": "0.0",
+      "D3_hk_pref": "3.5221e-133",
+      "D3_xi_deficit": "0.0",
+      "D3_xi_c": "0.0",
+      "D3_scalar_raw_R2": "0.0",
+      "D4_dirac_weyl_A": "0.0",
+      "D4_dirac_gb_B": "0.0",
+      "D4_hk_pref": "0.0",
+      "D4_xi_deficit": "1.40884e-132",
+      "D4_xi_c": "0.0",
+      "D5_dirac_weyl_A": "0.0",
+      "D5_dirac_gb_B": "0.0",
+      "D5_dirac_R2_C": "0.0",
+      "D5_hk_pref": "2.20131e-134",
+      "D5_xi_deficit": "0.0",
+      "D5_xi_c": "0.0",
+      "D5_scalar_raw_R2": "0.0",
+      "D6_dirac_weyl_A": "0.0",
+      "D6_dirac_gb_B": "0.0",
+      "D6_dirac_R2_C": "0.0",
+      "D6_hk_pref": "1.10066e-134",
+      "D6_xi_deficit": "1.40884e-132",
+      "D6_xi_c": "0.0",
+      "D6_scalar_raw_R2": "0.0",
+      "D7_dirac_weyl_A": "0.0",
+      "D7_dirac_gb_B": "0.0",
+      "D7_dirac_R2_C": "0.0",
+      "D7_hk_pref": "2.75164e-135",
+      "D7_xi_deficit": "7.0442e-133",
+      "D7_xi_c": "0.0",
+      "D7_scalar_raw_R2": "0.0",
+      "D8_dirac_weyl_A": "0.0",
+      "D8_dirac_gb_B": "0.0",
+      "D8_dirac_R2_C": "0.0",
+      "D8_hk_pref": "6.87911e-136",
+      "D8_xi_deficit": "7.0442e-133",
+      "D8_xi_c": "0.0",
+      "D8_scalar_raw_R2": "0.0"
+    }
+  },
+  "literature_boundary": {
+    "sources": "Seeley 1967 Proc. Symp. Pure Math. 10 288, DeWitt 1965 Dynamical Theory of Groups and Fields, Gilkey 1975 J. Diff. Geom. 10 601, Vassilevich 2003 Phys. Rept. 388 279, Chamseddine & Connes 1997 CMP 186 731, QOU Pillar 2 (#22090), QOU Pillar 2B (#22104)",
+    "note": "Pure mathematical spectral-geometry invariants across D = 2..8; zero fitted parameters."
+  },
+  "honest_quarantine_verdict": {
+    "d3_D4_uniqueness": "Across the entire General Tower D = 2..8 (d = 1..7), D = 4 (d = 3) is the UNIQUE dimension where (i) a_4 (Yang-Mills F^2 + Higgs quartic + Weyl C^2 + Gauss-Bonnet E_4) is strictly marginal (Lambda^0) while a_2 ~ Lambda^2 and a_6 ~ Lambda^-2, (ii) a local even-D conformal anomaly hits a_4 specifically, and (iii) the Dirac spectral-action R^2 scalaron coefficient 3(D-4)/(D-1) vanishes identically (strictly positive for all D >= 5), matching the scalar conformal locus xi_c(4) = 1/6.",
+    "honest_quarantine": "The continuum Seeley-DeWitt heat-kernel expansion is strictly asymptotic (non-convergent at fixed Lambda), and D = 4 marginality of a_4 does NOT retire the a_0 cosmological constant (#21878 OPEN) or a_2 quadratic Higgs hierarchy (OPEN); fake_retirements = 0."
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates general-tower Seeley-DeWitt spectral action invariants at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -14,6 +14,13 @@ This probe checks the same on three strands and reads the corpus words:
 It also reads the corpus volume chart of QOU.Core.MassInRing (m_mu/m_e = v/hbar^2), where the
 volume v is constant in q. Nothing here is compared with a measured value.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 import mpmath as mp
 from pathlib import Path

@@ -52,10 +52,10 @@ theorem exists_lintegral_le_enorm [ν.IsOpenPosMeasure] {K : Set Aˣ} (hK : IsCo
   simp only [h₀, hq] at h₂
   refine h₂.trans ?_
   rw [ENNReal.coe_toNNReal (ENNReal.mul_ne_top hC (by finiteness)), mul_assoc]
-  refine mul_le_mul_left' ?_ C
+  refine mul_le_mul_right ?_ C
   have h₃ := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := ν) (p := 1) (q := 2) (f := q)
     (by norm_num) hqc.aestronglyMeasurable
-  rw [eLpNorm_one_eq_lintegral_enorm, ← eLpNorm_congr_ae hqF, ← Lp.enorm_def] at h₃
+  rw [eLpNorm_one_eq_lintegral_enorm hqc.aestronglyMeasurable, ← eLpNorm_congr_ae hqF, ← Lp.enorm_def] at h₃
   refine h₃.trans_eq ?_
   rw [mul_comm]
   norm_num

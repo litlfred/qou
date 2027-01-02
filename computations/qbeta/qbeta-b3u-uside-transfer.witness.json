@@ -3,8 +3,8 @@
   "description": "B3-U (bean z61d): u-side transfer gates U1/U2/U3 pre-stated in scope doc \u00a73 (merged PR #3455). Tests whether fibre parity (KC15/KC16) descends to the observable c_k via re-expansion in u = b*hbar_q^2. Exact symbolic; no anchors.",
   "audit_only": true,
   "tier": "structural-exact (symbolic; no fit, no anchors)",
-  "computedAt": "2026-12-22T16:45:40.950074+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:17:43.277809+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_b3u_uside_transfer_probe.py",
@@ -43,7 +43,7 @@
     "archimedean_eval_note": "owner 2026-06-16: c_k(q) fibre functions evaluated by Markov pairing at Vol=1",
     "registry": "docs/coordination/ck-dk-canonical-registry.md \u00a79"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

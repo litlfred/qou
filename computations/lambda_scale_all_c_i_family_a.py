@@ -205,9 +205,9 @@ def main() -> int:
     lambda_A_at_q0_symbolic = mp.mpf(str(sp.N(lambda_A_q.subs(q, Q0_EXACT), 50)))
     lambda_A_at_q0_h = mp.mpf(5) / 2 + mp.mpf(3) / 4 * H0 ** 2
     print(f"\nNumerical verification at q_0:")
-    print(f"  λ_A from q-expression: {float(lambda_A_at_q0_symbolic):.15f}")
-    print(f"  λ_A from h-expression: {float(lambda_A_at_q0_h):.15f}")
-    print(f"  diff: {float(lambda_A_at_q0_symbolic - lambda_A_at_q0_h):.6e}")
+    print(f"  λ_A from q-expression: {mp.nstr(lambda_A_at_q0_symbolic, 16)}")
+    print(f"  λ_A from h-expression: {mp.nstr(lambda_A_at_q0_h, 16)}")
+    print(f"  diff: {mp.nstr(lambda_A_at_q0_symbolic - lambda_A_at_q0_h, 7)}")
     w.add_data("lambda_A_at_q0_from_q_expr", mp.nstr(lambda_A_at_q0_symbolic, 20))
     w.add_data("lambda_A_at_q0_from_h_expr", mp.nstr(lambda_A_at_q0_h, 20))
 
@@ -221,13 +221,13 @@ def main() -> int:
     lambda_B_target = (M_P / M_E) * HBAR_Q**2 / VOL_B3
     rel_diff = (lambda_A_at_q0_symbolic - lambda_B_target) / lambda_B_target
     print(f"\nFamily B comparison:")
-    print(f"  λ_A           = {float(lambda_A_at_q0_symbolic):.10f}")
-    print(f"  λ_B (CODATA)  = {float(lambda_B_target):.10f}")
-    print(f"  rel diff      = {float(rel_diff):+.4%}")
+    print(f"  λ_A           = {mp.nstr(lambda_A_at_q0_symbolic, 11)}")
+    print(f"  λ_B (CODATA)  = {mp.nstr(lambda_B_target, 11)}")
+    print(f"  rel diff      = {mp.nstr(rel_diff * 100, 6)}%")
     w.add_data("lambda_B_target_at_q0", mp.nstr(lambda_B_target, 20))
     w.add_data("family_A_vs_B_rel_diff", mp.nstr(rel_diff, 20))
 
-    out = w.save()
+    out = w.save({"q0Anchor": "proton"})
     print(f"\nWitness emitted: {out.name}")
     return 0
 

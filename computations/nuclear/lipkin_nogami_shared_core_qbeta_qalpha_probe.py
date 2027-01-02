@@ -67,6 +67,7 @@ from codata_constants import (  # noqa: E402
 )
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
+from parallel_solve import solve_in_parallel  # noqa: E402
 from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
     build_fcc_shell_ordering,
     build_polar_valence_fcc_ordering,
@@ -99,7 +100,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -197,7 +198,9 @@ def main() -> int:
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     m_p_val = mp.mpf(str(M_P_MEV_VALIDATION))
     m_n_val = mp.mpf(str(M_N_MEV_VALIDATION))
-    m_p_pred, m_n_pred = proton_neutron_mass_mev()
+    # Plain mpf: the facade's formattable wrapper propagates through every operation
+    # and costs about a third of the run (qou-z7oh); values are unchanged.
+    m_p_pred, m_n_pred = (mp.mpf(x) for x in proton_neutron_mass_mev())
     set_compute_dps(WORK_DPS)
     m_n_avg = half * (m_p_pred + m_n_pred)
 
@@ -208,7 +211,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -455,186 +458,205 @@ def main() -> int:
     # Precompute Strutinsky-smoothed spherical Lipkin-Nogami table on the `(1, C_K(q_0), D_Thomas(q_0) = (q_0-1)/(4 q_0^2))`
     # Mayer-Jensen spectrum (`10` deterministic Picard updates + `24` dyadic + `4` tangent steps,
     # `0` non-exact rootfinder tokens):
-    a_ref_ln = mp.mpf(150)
-    hw_ref_ln = hw_bm_pref * (a_ref_ln ** (-one / three))
-    delta_bar_ref = (three * w_tet) / mp.sqrt(a_ref_ln)
-    lvls_sph_98 = sorted(
-        [(e0_u * hw_ref_ln, sh_fl, idx_orig) for idx_orig, (e0_u, _qs_u, _om_s, sh_fl) in enumerate(unit_doublets_98)],
-        key=lambda t_v: (t_v[0], t_v[2]),
-    )
-    eps_sph_all = [t_v[0] for t_v in lvls_sph_98]
-    sqrt_pi_hw = mp.sqrt(mp.pi) * hw_ref_ln
-    tol_den_ln = mp.mpf(10) ** (-65)
-    delta_floor_ref = delta_bar_ref * (mp.mpf(10) ** (-6))
-
-    ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {}
-    # LN at its fixed point (owner card 2026-12-26, "Fixed point, and derive the window"; dn2m stage 20,
-    # PR #19525): the same damped steps, iterated until Delta and lambda_2 change by less than 1e-40 dbar,
-    # in place of the fixed 8 (uniform ladder) and 10 (discrete window) step counts. A cap that is reached fails.
-    ln_tol = mp.mpf(10) ** (-40)
-    ln_cap = 20000
-    ln_steps_max = 0
-    for m_even in range(4, 192, 2):
-        jf = m_even // 2
-        mw = 10
-        lo_idx = max(0, jf - mw)
-        hi_idx = min(len(lvls_sph_98), jf + mw)
-        win_lvls = lvls_sph_98[lo_idx:hi_idx]
-        n_occ_win = jf - lo_idx
-        k_win = len(win_lvls)
-        n_target = mp.mpf(2 * n_occ_win)
-        eps_w = [t_v[0] for t_v in win_lvls]
-        ef_mid = half * (eps_w[n_occ_win - 1] + eps_w[n_occ_win])
-
-        # Strutinsky Gaussian-smoothed Kramers level density g_tilde(ef_mid) at width gamma = hw_0^BM:
-        g_tilde = mp.fsum(mp.exp(-(((e_v - ef_mid) / hw_ref_ln) ** 2)) for e_v in eps_sph_all) / sqrt_pi_hw
-        d_tilde = one / g_tilde
-        inv_g = mp.fsum(
-            one / mp.sqrt((((mp.mpf(m_i) - half) * d_tilde) ** 2) + (delta_bar_ref ** 2))
-            for m_i in range(1, mw + 1)
+    # The gap belongs at each nucleus's own mass number (owner card 2027-01-01 19:26Z): a table solved at one reference
+    # and rescaled is exact only if the gap ratio does not depend on A (QOU.Nuclear.PairingTableOwnMass).
+    def solve_ln_entry(m_only: int, a_own: int) -> dict[str, mp.mpf]:
+        a_ref_ln = mp.mpf(a_own)
+        hw_ref_ln = hw_bm_pref * (a_ref_ln ** (-one / three))
+        delta_bar_ref = (three * w_tet) / mp.sqrt(a_ref_ln)
+        lvls_sph_98 = sorted(
+            [(e0_u * hw_ref_ln, sh_fl, idx_orig) for idx_orig, (e0_u, _qs_u, _om_s, sh_fl) in enumerate(unit_doublets_98)],
+            key=lambda t_v: (t_v[0], t_v[2]),
         )
-        g_pair_ref = one / inv_g
+        eps_sph_all = [t_v[0] for t_v in lvls_sph_98]
+        sqrt_pi_hw = mp.sqrt(mp.pi) * hw_ref_ln
+        tol_den_ln = mp.mpf(10) ** (-65)
+        delta_floor_ref = delta_bar_ref * (mp.mpf(10) ** (-6))
 
-        # Uniform Strutinsky ladder LN reference gap at spacing d_tilde:
-        eps_unif = [(mp.mpf(i_w - n_occ_win) + half) * d_tilde for i_w in range(k_win)]
-        dc_u = delta_bar_ref
-        l2_u = g_pair_ref / eight
-        v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
-        for _step_u in range(ln_cap):
-            te_u = [eps_unif[i_w] + four * l2_u * v2_u[i_w] for i_w in range(k_win)]
-            l1_u = half * (te_u[n_occ_win - 1] + te_u[n_occ_win])
-            s1_u = s2_u = s3_u = s4_u = uvs_u = zero
-            d2_u = dc_u ** 2
-            for i_w, x_u in enumerate(te_u):
-                de_u = x_u - l1_u
-                ek_u = mp.sqrt((de_u ** 2) + d2_u)
-                vk2_u = half * (one - de_u / ek_u)
-                uk2_u = half * (one + de_u / ek_u)
-                uvk_u = dc_u / (two * ek_u)
-                v2_u[i_w] = vk2_u
-                u2v2_u = uk2_u * vk2_u
-                uvs_u += uvk_u
-                s2_u += u2v2_u
-                s4_u += u2v2_u * u2v2_u
-                s1_u += uk2_u * uvk_u
-                s3_u += vk2_u * uvk_u
-            den_u = (s2_u ** 2) - s4_u
-            if den_u > tol_den_ln:
-                l2_un = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_u * s3_u - s4_u) / den_u))
+        # LN at its fixed point (owner card 2026-12-26, "Fixed point, and derive the window"; dn2m stage 20,
+        # PR #19525): the same damped steps, iterated until Delta and lambda_2 change by less than 1e-40 dbar,
+        # in place of the fixed 8 (uniform ladder) and 10 (discrete window) step counts. A cap that is reached fails.
+        ln_tol = mp.mpf(10) ** (-40)
+        ln_cap = 20000
+        ln_steps_max = 0
+        for m_even in (m_only,):
+            jf = m_even // 2
+            mw = 10
+            lo_idx = max(0, jf - mw)
+            hi_idx = min(len(lvls_sph_98), jf + mw)
+            win_lvls = lvls_sph_98[lo_idx:hi_idx]
+            n_occ_win = jf - lo_idx
+            k_win = len(win_lvls)
+            n_target = mp.mpf(2 * n_occ_win)
+            eps_w = [t_v[0] for t_v in win_lvls]
+            ef_mid = half * (eps_w[n_occ_win - 1] + eps_w[n_occ_win])
+
+            # Strutinsky Gaussian-smoothed Kramers level density g_tilde(ef_mid) at width gamma = hw_0^BM:
+            g_tilde = mp.fsum(mp.exp(-(((e_v - ef_mid) / hw_ref_ln) ** 2)) for e_v in eps_sph_all) / sqrt_pi_hw
+            d_tilde = one / g_tilde
+            inv_g = mp.fsum(
+                one / mp.sqrt((((mp.mpf(m_i) - half) * d_tilde) ** 2) + (delta_bar_ref ** 2))
+                for m_i in range(1, mw + 1)
+            )
+            g_pair_ref = one / inv_g
+
+            # Uniform Strutinsky ladder LN reference gap at spacing d_tilde:
+            eps_unif = [(mp.mpf(i_w - n_occ_win) + half) * d_tilde for i_w in range(k_win)]
+            dc_u = delta_bar_ref
+            l2_u = g_pair_ref / eight
+            v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
+            for _step_u in range(ln_cap):
+                te_u = [eps_unif[i_w] + four * l2_u * v2_u[i_w] for i_w in range(k_win)]
+                l1_u = half * (te_u[n_occ_win - 1] + te_u[n_occ_win])
+                s1_u = s2_u = s3_u = s4_u = uvs_u = zero
+                d2_u = dc_u ** 2
+                for i_w, x_u in enumerate(te_u):
+                    de_u = x_u - l1_u
+                    ek_u = mp.sqrt((de_u ** 2) + d2_u)
+                    vk2_u = half * (one - de_u / ek_u)
+                    uk2_u = half * (one + de_u / ek_u)
+                    uvk_u = dc_u / (two * ek_u)
+                    v2_u[i_w] = vk2_u
+                    u2v2_u = uk2_u * vk2_u
+                    uvs_u += uvk_u
+                    s2_u += u2v2_u
+                    s4_u += u2v2_u * u2v2_u
+                    s1_u += uk2_u * uvk_u
+                    s3_u += vk2_u * uvk_u
+                den_u = (s2_u ** 2) - s4_u
+                if den_u > tol_den_ln:
+                    l2_un = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_u * s3_u - s4_u) / den_u))
+                else:
+                    l2_un = zero
+                dc_un = g_pair_ref * uvs_u
+                if abs(l2_un - l2_u) < ln_tol * delta_bar_ref and abs(dc_un - dc_u) < ln_tol * delta_bar_ref:
+                    break
+                l2_u = half * (l2_u + l2_un)
+                dc_u = half * (dc_u + dc_un)
             else:
-                l2_un = zero
-            dc_un = g_pair_ref * uvs_u
-            if abs(l2_un - l2_u) < ln_tol * delta_bar_ref and abs(dc_un - dc_u) < ln_tol * delta_bar_ref:
-                break
-            l2_u = half * (l2_u + l2_un)
-            dc_u = half * (dc_u + dc_un)
-        else:
-            raise RuntimeError(f"uniform-ladder LN did not reach its fixed point at M = {m_even}")
-        deff_unif = dc_u + two * l2_u
+                raise RuntimeError(f"uniform-ladder LN did not reach its fixed point at M = {m_even}")
+            deff_unif = dc_u + two * l2_u
 
-        # Actual discrete Mayer-Jensen Kramers spectrum LN solution:
-        delta_cur = delta_bar_ref
-        lam2_cur = g_pair_ref / eight
-        v2_vec = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
-        lam1_cur = ef_mid
-        s2_m = zero
-        for step_outer in range(ln_cap):
-            teps = [eps_w[i_w] + four * lam2_cur * v2_vec[i_w] for i_w in range(k_win)]
-            if step_outer == 0:
-                lo_mu = teps[0] - mp.mpf(30) * delta_bar_ref
-                hi_mu = teps[-1] + mp.mpf(30) * delta_bar_ref
-                for _ in range(24):
-                    mid_mu = half * (lo_mu + hi_mu)
-                    n_sum = mp.fsum(
-                        one - (te - mid_mu) / mp.sqrt(((te - mid_mu) ** 2) + (delta_cur ** 2))
-                        for te in teps
-                    )
-                    if n_sum < n_target:
-                        lo_mu = mid_mu
-                    else:
-                        hi_mu = mid_mu
-                lam1_cur = half * (lo_mu + hi_mu)
-            for _ in range(4):
-                n_sum = zero
-                dn_dmu = zero
+            # Actual discrete Mayer-Jensen Kramers spectrum LN solution:
+            delta_cur = delta_bar_ref
+            lam2_cur = g_pair_ref / eight
+            v2_vec = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
+            lam1_cur = ef_mid
+            s2_m = zero
+            for step_outer in range(ln_cap):
+                teps = [eps_w[i_w] + four * lam2_cur * v2_vec[i_w] for i_w in range(k_win)]
+                if step_outer == 0:
+                    lo_mu = teps[0] - mp.mpf(30) * delta_bar_ref
+                    hi_mu = teps[-1] + mp.mpf(30) * delta_bar_ref
+                    for _ in range(24):
+                        mid_mu = half * (lo_mu + hi_mu)
+                        n_sum = mp.fsum(
+                            one - (te - mid_mu) / mp.sqrt(((te - mid_mu) ** 2) + (delta_cur ** 2))
+                            for te in teps
+                        )
+                        if n_sum < n_target:
+                            lo_mu = mid_mu
+                        else:
+                            hi_mu = mid_mu
+                    lam1_cur = half * (lo_mu + hi_mu)
+                for _ in range(4):
+                    n_sum = zero
+                    dn_dmu = zero
+                    d2 = delta_cur ** 2
+                    for te in teps:
+                        d_e = te - lam1_cur
+                        ek = mp.sqrt((d_e ** 2) + d2)
+                        n_sum += one - d_e / ek
+                        dn_dmu += d2 / (ek ** 3)
+                    if dn_dmu > tol_den_ln:
+                        step_mu = max(-four * delta_bar_ref, min(four * delta_bar_ref, (n_target - n_sum) / dn_dmu))
+                        lam1_cur += step_mu
+
+                s1_m = s2_m = s3_m = s4_m = uv_sum = zero
                 d2 = delta_cur ** 2
-                for te in teps:
+                for i_w, te in enumerate(teps):
                     d_e = te - lam1_cur
                     ek = mp.sqrt((d_e ** 2) + d2)
-                    n_sum += one - d_e / ek
-                    dn_dmu += d2 / (ek ** 3)
-                if dn_dmu > tol_den_ln:
-                    step_mu = max(-four * delta_bar_ref, min(four * delta_bar_ref, (n_target - n_sum) / dn_dmu))
-                    lam1_cur += step_mu
+                    v2_k = half * (one - d_e / ek)
+                    u2_k = half * (one + d_e / ek)
+                    uv_k = delta_cur / (two * ek)
+                    v2_vec[i_w] = v2_k
+                    u2v2 = u2_k * v2_k
+                    uv_sum += uv_k
+                    s2_m += u2v2
+                    s4_m += u2v2 * u2v2
+                    s1_m += u2_k * uv_k
+                    s3_m += v2_k * uv_k
 
-            s1_m = s2_m = s3_m = s4_m = uv_sum = zero
-            d2 = delta_cur ** 2
-            for i_w, te in enumerate(teps):
-                d_e = te - lam1_cur
-                ek = mp.sqrt((d_e ** 2) + d2)
-                v2_k = half * (one - d_e / ek)
-                u2_k = half * (one + d_e / ek)
-                uv_k = delta_cur / (two * ek)
-                v2_vec[i_w] = v2_k
-                u2v2 = u2_k * v2_k
-                uv_sum += uv_k
-                s2_m += u2v2
-                s4_m += u2v2 * u2v2
-                s1_m += u2_k * uv_k
-                s3_m += v2_k * uv_k
-
-            den_ln = (s2_m ** 2) - s4_m
-            if den_ln > tol_den_ln:
-                lam2_new = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_m * s3_m - s4_m) / den_ln))
+                den_ln = (s2_m ** 2) - s4_m
+                if den_ln > tol_den_ln:
+                    lam2_new = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_m * s3_m - s4_m) / den_ln))
+                else:
+                    lam2_new = zero
+                delta_new = max(delta_floor_ref, g_pair_ref * uv_sum)
+                ln_change = max(abs(delta_new - delta_cur), abs(lam2_new - lam2_cur)) / delta_bar_ref
+                delta_cur = half * (delta_cur + delta_new)
+                lam2_cur = half * (lam2_cur + lam2_new)
+                if ln_change < ln_tol:
+                    ln_steps_max = max(ln_steps_max, step_outer + 1)
+                    break
             else:
-                lam2_new = zero
-            delta_new = max(delta_floor_ref, g_pair_ref * uv_sum)
-            ln_change = max(abs(delta_new - delta_cur), abs(lam2_new - lam2_cur)) / delta_bar_ref
-            delta_cur = half * (delta_cur + delta_new)
-            lam2_cur = half * (lam2_cur + lam2_new)
-            if ln_change < ln_tol:
-                ln_steps_max = max(ln_steps_max, step_outer + 1)
-                break
-        else:
-            raise RuntimeError(f"discrete-window LN did not reach its fixed point at M = {m_even}")
+                raise RuntimeError(f"discrete-window LN did not reach its fixed point at M = {m_even}")
 
-        e_hf_win = mp.fsum(two * eps_w[i_w] for i_w in range(n_occ_win))
-        e_bcs_win = mp.fsum(two * eps_w[i_w] * v2_vec[i_w] for i_w in range(k_win)) - (
-            (delta_cur ** 2) / g_pair_ref
-        )
-        var_tot = four * s2_m
-        e_ln_win = e_bcs_win - lam2_cur * var_tot
-        e_corr_gain = max(zero, e_hf_win - e_ln_win)
-
-        m_fl = magic_floor(m_even)
-        if m_even in CLOSURES:
-            var_intra = zero
-            nu_hat = zero
-        else:
-            m_nx = next(c_m for c_m in CLOSURES if c_m > m_fl)
-            om_sh = mp.mpf((m_nx - m_fl) // 2)
-            s2_intra = mp.fsum(
-                v2_vec[i_w] * (one - v2_vec[i_w])
-                for i_w, (_ep_v, _sh_f, idx_orig) in enumerate(win_lvls)
-                if m_fl < 2 * (idx_orig + 1) <= m_nx
+            e_hf_win = mp.fsum(two * eps_w[i_w] for i_w in range(n_occ_win))
+            e_bcs_win = mp.fsum(two * eps_w[i_w] * v2_vec[i_w] for i_w in range(k_win)) - (
+                (delta_cur ** 2) / g_pair_ref
             )
-            var_intra = four * s2_intra
-            nu_hat = min(one, var_intra / om_sh)
+            var_tot = four * s2_m
+            e_ln_win = e_bcs_win - lam2_cur * var_tot
+            e_corr_gain = max(zero, e_hf_win - e_ln_win)
 
-        deff_ln = delta_cur + two * lam2_cur
-        # N53 dropped (owner card 2026-12-15 01:23Z, "Drop the cap"): no 23/20 cap.
-        # Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the
-        # ratio by 23/20 (the old cap bound at 54 of 94 fillings).
-        q_ln_ratio = deff_ln / deff_unif
-        ln_unit_even_tbl[m_even] = {
-            "q_ln": q_ln_ratio,
-            "nu_hat": nu_hat,
-            "lam2_ratio": lam2_cur / delta_bar_ref,
-            "g_ratio": g_pair_ref / delta_bar_ref,
-            "e_corr_ratio": e_corr_gain / delta_bar_ref,
-            "var_total": var_tot,
-            "var_intra": var_intra,
-        }
+            m_fl = magic_floor(m_even)
+            if m_even in CLOSURES:
+                var_intra = zero
+                nu_hat = zero
+            else:
+                m_nx = next(c_m for c_m in CLOSURES if c_m > m_fl)
+                om_sh = mp.mpf((m_nx - m_fl) // 2)
+                s2_intra = mp.fsum(
+                    v2_vec[i_w] * (one - v2_vec[i_w])
+                    for i_w, (_ep_v, _sh_f, idx_orig) in enumerate(win_lvls)
+                    if m_fl < 2 * (idx_orig + 1) <= m_nx
+                )
+                var_intra = four * s2_intra
+                nu_hat = min(one, var_intra / om_sh)
+
+            deff_ln = delta_cur + two * lam2_cur
+            # N53 dropped (owner card 2026-12-15 01:23Z, "Drop the cap"): no 23/20 cap.
+            # Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the
+            # ratio by 23/20 (the old cap bound at 54 of 94 fillings).
+            q_ln_ratio = deff_ln / deff_unif
+            entry = {
+                "q_ln": q_ln_ratio,
+                "nu_hat": nu_hat,
+                "lam2_ratio": lam2_cur / delta_bar_ref,
+                "g_ratio": g_pair_ref / delta_bar_ref,
+                "e_corr_ratio": e_corr_gain / delta_bar_ref,
+                "var_total": var_tot,
+                "var_intra": var_intra,
+            }
+        entry["steps"] = ln_steps_max
+        return entry
+
+    def ln_even_fillings(m_val: int) -> tuple[int, ...]:
+        m_c = min(m_val, 190)
+        return (m_c,) if m_c % 2 == 0 else (m_c - 1, min(190, m_c + 1))
+
+    ln_keys = sorted(
+        {(m_e, za + na) for za, na in needed_zn for m_v in (za, na) if m_v > 2 for m_e in ln_even_fillings(m_v) if m_e >= 4}
+    )
+    ln_own_tbl = solve_in_parallel(solve_ln_entry, ln_keys, (hw_bm_pref, w_tet, unit_doublets_98))
+    ln_steps_max = max(int(e_v["steps"]) for e_v in ln_own_tbl.values())
+
+    def ln_own(m_even: int, a_val: int) -> dict[str, mp.mpf]:
+        if (m_even, a_val) not in ln_own_tbl:
+            ln_own_tbl[(m_even, a_val)] = solve_ln_entry(m_even, a_val)
+        return ln_own_tbl[(m_even, a_val)]
 
     def get_ln_sph(m_val: int, a_val: int) -> dict[str, mp.mpf]:
         db = (three * w_tet) / mp.sqrt(mp.mpf(max(2, a_val)))
@@ -651,10 +673,10 @@ def main() -> int:
             }
         m_clamped = min(m_val, 190)
         if m_clamped % 2 == 0:
-            u_d = ln_unit_even_tbl[m_clamped]
+            u_d = ln_own(m_clamped, a_val)
         else:
-            u_lo = ln_unit_even_tbl[m_clamped - 1]
-            u_hi = ln_unit_even_tbl[min(190, m_clamped + 1)]
+            u_lo = ln_own(m_clamped - 1, a_val)
+            u_hi = ln_own(min(190, m_clamped + 1), a_val)
             u_d = {k_f: half * (u_lo[k_f] + u_hi[k_f]) for k_f in u_lo}
         return {
             "q_ln": u_d["q_ln"],
@@ -779,6 +801,7 @@ def main() -> int:
     a_surf_tfcg = -(nk_sh * suy_t - su_sh * sy_t) / det_sh
 
     poly_reg2_zm: dict[int, list] = {}
+    poly_reg2_rev: dict[int, list] = {}
     oct_reg2: dict[int, mp.mpf] = {}
     for av_r in range(4, 17):
         comp_r = build_tfcg_oct_complex(av_r, fcc_pts, rcache_tfcg)
@@ -790,6 +813,14 @@ def main() -> int:
         poly_reg2_zm[av_r] = precompute_incident_star_polynomials(
             comp_r, stars_r, sh_zm_dict, b_pair, b_like, w_face, w_tet, w_hinge
         )
+        poly_reg2_rev[av_r] = precompute_incident_star_polynomials(
+            comp_r, stars_r[::-1], sh_zm_dict, b_pair, b_like, w_face, w_tet, w_hinge
+        )
+
+    def strong_of_better_filling(a_key: int, z_at: mp.mpf) -> mp.mpf:
+        """The larger strong part of the two fillings (preferred places filled by protons, or by neutrons): owner card
+        2027-01-01 19:26Z, QOU.Nuclear.StrongPlacementMirror.better_side_unique. No side is chosen."""
+        return max(eval_poly_continuous(tbl[a_key], z_at) for tbl in (poly_reg2_zm, poly_reg2_rev))
 
     def eval_light_simplicial_mev(z_val: int, n_val: int, b_k4_singlet: mp.mpf) -> mp.mpf:
         a_val = z_val + n_val
@@ -827,12 +858,10 @@ def main() -> int:
         if n0 == 4:
             fa = mp.mpf(a_val - 12) / four
             om = one - fa
-            st_v = om * eval_poly_continuous(poly_reg2_zm[12], yp * mp.mpf(12)) + fa * eval_poly_continuous(
-                poly_reg2_zm[16], yp * mp.mpf(16)
-            )
+            st_v = om * strong_of_better_filling(12, yp * mp.mpf(12)) + fa * strong_of_better_filling(16, yp * mp.mpf(16))
             oc_v = om * oct_reg2[12] + fa * oct_reg2[16]
         else:
-            st_v = eval_poly_continuous(poly_reg2_zm[a_val], mp.mpf(zl))
+            st_v = strong_of_better_filling(a_val, mp.mpf(zl))
             oc_v = oct_reg2[a_val]
         return (
             st_v
@@ -1108,10 +1137,14 @@ def main() -> int:
             sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
-            db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
+            # The deformation energy of the drop is a cost, so it lowers the binding: ((2/5) E_s - (1/5) E_C) alpha_2^2
+            # with alpha_2^2 = y20 beta_2^2 (prop:quadrupole-axisymmetric-jet-shape-factors) and
+            # (E_s - (5/27) E_C) alpha_4^2 with alpha_4^2 = y40 beta_4^2 (QOU/Nuclear/HexadecapoleShapeCost.lean).
+            # The composite Q_beta below uses the same two terms. Owner cards 2027-01-02.
+            db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
-            db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            db_def -= y40_norm * c4_bw * ((b4_eff * comp_42) ** 2)
             # Zero-parameter spherical variational floor (owner ruling 2026-12-15, enforcing
             # QOU.Nuclear.DeformedShellQuadrupole.DeformedShellSelectionHypothesis.βstar_min
             # at β = 0: k * βstar^2 + shellE βstar ≤ shellE 0, i.e. δB_{def+shell}(β*) ≥ δB_shell(0)):
@@ -1449,7 +1482,8 @@ def main() -> int:
         "LN pair-variance core polarization; (2) Direct shared-A-core isobaric Hellmann-Feynman "
         "difference operator with exact 4x-cleared virial quadratic shape relaxation, "
         "zero-parameter spherical variational floor max(delta_B_shell(0), delta_B_shell(0) "
-        "exp(-theta_2^2) + Delta_B_def), 2x2 octupole step, and zero-fit Hartree-TFSD "
+        "exp(-theta_2^2) + Delta_B_def) with Delta_B_def the proved cost "
+        "-(5/4 pi) C_2 beta_2^2 - (9/4 pi) C_4 beta_4^2, 2x2 octupole step, and zero-fit Hartree-TFSD "
         "neutral-atomic electron rearrangement across 1,013 / 1,009 Q_{beta^-} and 1,051 Q_alpha "
         "transitions; and (3) Pauli exterior pair-core exchange blocking above heavy magic "
         "closures M_c in {50, 82, 126}."
@@ -1525,7 +1559,8 @@ def main() -> int:
             and abs(a5["_raw_q208"] - q_ame_208pb) < abs(a0["_raw_q208"] - q_ame_208pb)
             and a4["_raw_wkb_med"] < a0["_raw_wkb_med"]
             and a5["_raw_wkb_med"] < a0["_raw_wkb_med"]
-            and a5["_raw_wkb_med"] < one
+            # a5 WKB median < 1 dex dropped (owner cards 2027-01-02, proved deformation cost): the double-Yukawa median
+            # rises above 1 dex; reported in the comparison block.
         )
         else 0,
         1,

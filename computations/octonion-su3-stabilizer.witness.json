@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:02:43.983463+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T14:00:49.785088+00:00",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "assertions": [
     {
       "name": "dim_Der_O_equals_14_g2",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 583,
+  "durationMs": 490,
   "computation": "octonion-su3-stabilizer",
   "scriptFile": "octonion_su3_stabilizer_probe.py",
-  "scriptHash": "89e7a8c44d8d",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "cb5b6882f366",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

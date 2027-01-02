@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-seifert-gram-jacobian",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:seifert-gram-jacobian",
+  "kind": "proof",
+  "title": "Proof of the Gram determinant ratio",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-seifert-gram-jacobian"
+  ],
+  "leanRef": "qou:QOU.Observations.SeifertGramRatio.seifert_gram_jacobian",
+  "leanVerified": true,
+  "text": "seifert-gram-jacobian-proof.md",
+  "provenance": "authored"
+}

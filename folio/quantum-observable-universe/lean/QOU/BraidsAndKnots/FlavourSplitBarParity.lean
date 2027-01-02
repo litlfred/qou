@@ -85,6 +85,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.Core.QStep
+import Mathlib.Tactic.IntervalCases
 
 namespace QOU.Hecke.FlavourSplitBarParity
 

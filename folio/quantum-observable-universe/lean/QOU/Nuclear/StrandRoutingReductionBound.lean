@@ -60,7 +60,7 @@ theorem cycleCount_sublist (c : Perm α) {l' l : List (α × α)} (h : l'.Sublis
     have k2 := cycleCount_le_swap_mul_add_one (c * wordPerm l₂) (c p.1) (c p.2)
     rw [e, List.length_cons]
     constructor <;> omega
-  | @cons₂ l₁ l₂ p h ih =>
+  | @cons_cons l₁ l₂ p h ih =>
     obtain ⟨h1, h2⟩ := ih (c * swap p.1 p.2)
     have e : ∀ m : List (α × α), c * wordPerm (p :: m) = c * swap p.1 p.2 * wordPerm m := by
       intro m; simp only [wordPerm, List.map_cons, List.prod_cons, mul_assoc]
@@ -83,7 +83,7 @@ theorem sign_sublist [Fintype α] (c : Perm α) {l' l : List (α × α)} (h : l'
     simp only [wordPerm, List.map_cons, List.prod_cons, sign_mul, sign_swap hp] at ih' ⊢
     rw [mul_left_comm, ih']
     ac_rfl
-  | @cons₂ l₁ l₂ p h ih =>
+  | @cons_cons l₁ l₂ p h ih =>
     have := ih (c * swap p.1 p.2) (fun q hq => hne q (List.mem_cons_of_mem _ hq))
     simp only [wordPerm, List.map_cons, List.prod_cons, List.length_cons, mul_assoc] at this ⊢
     simpa using this

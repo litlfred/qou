@@ -4,81 +4,95 @@
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.715Z\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Dynamics, Information, Emergence"
-msgstr "动力学、信息、涌现"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Fluid Dynamics of the Brane"
-msgstr "膜的流体动力学"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:19
 msgctxt "title"
 msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
 msgstr "$q$-形变流体力学与单纯形量子压强"
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:176
 msgctxt "title"
-msgid "Madelung acoustic geometry and geodesic vortex phase flow"
-msgstr "Madelung 声学几何与测地涡旋相位流"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
+msgstr "反平行涡丝碰撞、Biot–Savart 应变饱和与接触余度量各向同性"
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:45
 msgctxt "title"
-msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
-msgstr "$q$-Navier–Stokes 系统与双涡旋散射通道"
+msgid "Energy budgets and triads on $\\mathcal{O}_q(\\mathrm{SU}(2))$"
+msgstr ""
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:4
 msgctxt "title"
-msgid "Vortex spectrum and helicity"
-msgstr "涡旋谱与螺旋度"
+msgid "Fluid Dynamics of the Brane"
+msgstr "膜的流体动力学"
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:67
 msgctxt "title"
-msgid "Turbulence and acoustics"
-msgstr "湍流与声学"
+msgid "Little $q$-Legendre modes: which triads couple, and how far"
+msgstr ""
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Global regularity for $q > 1$"
-msgstr "$q > 1$ 时的整体正则性"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Levi vorticity twist and NS-regular observability"
-msgstr "Levi 涡度扭转与 NS-正则的可观测性"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
-msgstr "$\\mathbb{G}_m$ 微分丛、曲面 Euler 阻碍与局部上同调提升"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
-msgctxt "title"
-msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
-msgstr "阻碍塔、Kummer 特化与 Reeb–Beltrami 流"
-
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:133
 msgctxt "title"
 msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
 msgstr "可观测模张量范畴与单位根处的非对称辫结构"
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:155
 msgctxt "title"
-msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
-msgstr "单位层、壳尾坍缩、Leray 剖面与临界指数普适性"
+msgid "Regularity breakdown and critical-exponent universality"
+msgstr ""
 
-#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:122
 msgctxt "title"
-msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
-msgstr "反平行涡丝碰撞、Biot–Savart 应变饱和与接触余度量各向同性"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
+msgstr "$\\mathbb{G}_m$ 微分丛、曲面 Euler 阻碍与局部上同调提升"
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:35
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
+msgstr "$q$-Navier–Stokes 系统与双涡旋散射通道"
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:109
+msgctxt "title"
+msgid "Turbulence and the $q$-cascade"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts:85
+msgctxt "title"
+msgid "Vortex spectrum and helicity"
+msgstr "涡旋谱与螺旋度"
+
+#~ msgctxt "title"
+#~ msgid "Dynamics, Information, Emergence"
+#~ msgstr "动力学、信息、涌现"
+
+#~ msgctxt "title"
+#~ msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+#~ msgstr "Madelung 声学几何与测地涡旋相位流"
+
+#~ msgctxt "title"
+#~ msgid "Turbulence and acoustics"
+#~ msgstr "湍流与声学"
+
+#~ msgctxt "title"
+#~ msgid "Global regularity for $q > 1$"
+#~ msgstr "$q > 1$ 时的整体正则性"
+
+#~ msgctxt "title"
+#~ msgid "Levi vorticity twist and NS-regular observability"
+#~ msgstr "Levi 涡度扭转与 NS-正则的可观测性"
+
+#~ msgctxt "title"
+#~ msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+#~ msgstr "阻碍塔、Kummer 特化与 Reeb–Beltrami 流"
+
+#~ msgctxt "title"
+#~ msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+#~ msgstr "单位层、壳尾坍缩、Leray 剖面与临界指数普适性"
 
 #~ msgctxt "title"
 #~ msgid "$q$-deformed hydrodynamics"

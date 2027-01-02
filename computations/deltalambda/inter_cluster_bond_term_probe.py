@@ -65,6 +65,13 @@ EXPLORATORY — audit-only witness; no production wiring; no fitted constant.
 Audit: docs/audits/2026-07-13-inter-cluster-bond-term-derive-or-refute.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -74,6 +81,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
+from decimal import Decimal
 import json
 import sys
 from pathlib import Path
@@ -93,6 +101,10 @@ from experimental_constants import ALPHA_EM_INV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # ── derived scales (all corpus-derived; binding_qhamiltonian_rotational_scale.py)
 Q = Q_MP
@@ -181,7 +193,7 @@ def main() -> int:
             max_dev = dev
     witness_consistent = max_dev < mp.mpf("1e-9")
     print(f"\n[1] committed witness {wsrc.name}: deficits reproduce from the "
-          f"vendored AME2020\n    to {float(max_dev):.2e} MeV (consistency only; no recompute of the test).")
+          f"vendored AME2020\n    to {_d(max_dev):.2e} MeV (consistency only; no recompute of the test).")
 
     print(f"\n    derived scales: mu0 = {mp.nstr(MU0, 6)} MeV, hbar_q = "
           f"{mp.nstr(HBAR_Q, 6)}, mu0*hbar_q = {mp.nstr(E_UNIT, 6)} MeV")
@@ -222,9 +234,9 @@ def main() -> int:
             "H2_deuteron_channel_pred_MeV": fmt(h2), "H2_pred_over_deficit": fmt(r2),
             "H3_strand_pred_MeV": fmt(h3), "H3_pred_over_deficit": fmt(r3),
         }
-        print(f"    {iso:5s} {blab:22s} {float(deficit):>+8.3f} "
-              f"{float(h1):>8.3f} {float(r1):>6.2f} {float(h2):>8.3f} "
-              f"{float(r2):>6.2f} {float(h3):>9.3f} {float(r3):>6.2f}")
+        print(f"    {iso:5s} {blab:22s} {_d(deficit):>+8.3f} "
+              f"{_d(h1):>8.3f} {_d(r1):>6.2f} {_d(h2):>8.3f} "
+              f"{_d(r2):>6.2f} {_d(h3):>9.3f} {_d(r3):>6.2f}")
     # 9Be alternative reading: two alpha.n bonds (task-flagged)
     alt_9be_h1 = 2 * E_rot(SPIN["n"])
     alt_9be_h3 = 2 * E_rot(mp.mpf(3) / 2)
@@ -234,8 +246,8 @@ def main() -> int:
         "H3_pred_MeV": fmt(alt_9be_h3),
         "deficit_MeV": fmt(rows_num["9Be"]["deficit_MeV"]),
     }
-    print(f"    9Be alt (2x alpha-n):        H1 = {float(alt_9be_h1):.3f}  "
-          f"H3 = {float(alt_9be_h3):.3f}  vs deficit {float(rows_num['9Be']['deficit_MeV']):+.3f}")
+    print(f"    9Be alt (2x alpha-n):        H1 = {_d(alt_9be_h1):.3f}  "
+          f"H3 = {_d(alt_9be_h3):.3f}  vs deficit {_d(rows_num['9Be']['deficit_MeV']):+.3f}")
 
     # H1 verdict data
     one_bond = ["6Li", "7Li"]
@@ -244,10 +256,10 @@ def main() -> int:
     h1_zero_on_big = all(rows_num[i]["H1_spin_pred_MeV"] == 0 and rows_num[i]["deficit_MeV"] > 7
                          for i in pure_alpha)
     h1_bound = E_rot(1)              # max H1 bond value at j <= 1
-    print(f"\n    H1 (cluster-spin): undershoots 6Li x{float(h1_undershoot[0]):.1f}, "
-          f"7Li x{float(h1_undershoot[1]):.1f}; predicts EXACTLY 0 for the pure-alpha")
+    print(f"\n    H1 (cluster-spin): undershoots 6Li x{_d(h1_undershoot[0]):.1f}, "
+          f"7Li x{_d(h1_undershoot[1]):.1f}; predicts EXACTLY 0 for the pure-alpha")
     print(f"    composites carrying the LARGEST deficits (12C +7.27, 16O +14.44 MeV);")
-    print(f"    intensive bound: max per-bond value (j<=1) = {float(h1_bound):.3f} MeV. NEGATIVE.")
+    print(f"    intensive bound: max per-bond value (j<=1) = {_d(h1_bound):.3f} MeV. NEGATIVE.")
 
     # H2 verdict data
     h2_r6, h2_r7 = rows_num["6Li"]["H2_pred_over_deficit"], rows_num["7Li"]["H2_pred_over_deficit"]
@@ -256,9 +268,9 @@ def main() -> int:
     h2_ratios_pos = [rows_num[i]["H2_pred_over_deficit"] for i in rows_num if i != "8Be"]
     h2_spread = max(h2_ratios_pos) / min(h2_ratios_pos)
     print(f"    H2 (deuteron channel, j=3 fixed): right ORDER at one-bond "
-          f"(6Li {float(h2_r6):+.2f}x, 7Li {float(h2_r7):+.2f}x)\n    but 8Be violated by "
-          f"{float(h2_8be_viol):.2f} MeV (predicts 2.02 vs -0.09) and pred/deficit "
-          f"spans x{float(h2_spread):.1f}. NEGATIVE as universal quantum.")
+          f"(6Li {_d(h2_r6):+.2f}x, 7Li {_d(h2_r7):+.2f}x)\n    but 8Be violated by "
+          f"{_d(h2_8be_viol):.2f} MeV (predicts 2.02 vs -0.09) and pred/deficit "
+          f"spans x{_d(h2_spread):.1f}. NEGATIVE as universal quantum.")
 
     # H3 verdict data: overshoot monotone in A_light for the bond family
     fam = [("alpha-n", 1, alt_9be_h3 / 2, rows_num["9Be"]["deficit_MeV"] / 2),
@@ -269,7 +281,7 @@ def main() -> int:
     h3_ratios = [p / d for _, _, p, d in fam]
     h3_monotone = all(a < b for a, b in zip(h3_ratios, h3_ratios[1:]))
     print("    H3 (strand-count j = 3*A_light/2): pred/deficit "
-          + ", ".join(f"{n} {float(r):.2f}" for (n, _, _, _), r in zip(fam, h3_ratios)))
+          + ", ".join(f"{n} {_d(r):.2f}" for (n, _, _, _), r in zip(fam, h3_ratios)))
     print("    -> overshoot grows monotonically with A_light (q-exponential J_q^2")
     print("       vs the data's ~linear growth). NEGATIVE; failure shape recorded.")
 
@@ -293,8 +305,8 @@ def main() -> int:
         cal3_rats_num[name] = rats_num
         cal3[name] = {"quantum_MeV": fmt(qv),
                       "deficit_over_quantum": {iso: fmt(r) for iso, r in rats_num.items()}}
-        print(f"    {name:18s} = {float(qv):6.4f} MeV : " +
-              "  ".join(f"{i} {float(r):5.2f}" for i, r in rats_num.items()))
+        print(f"    {name:18s} = {_d(qv):6.4f} MeV : " +
+              "  ".join(f"{i} {_d(r):5.2f}" for i, r in rats_num.items()))
     # A^{-1/3} continuum form at the composite A
     cont = {iso: mp.mpf(3) / 5 * alpha_der * M_PI / mp.cbrt(ISO_A[iso])
             for iso in onebond_deficits}
@@ -318,19 +330,19 @@ def main() -> int:
     c_mean = sum(per_a, mp.mpf(0)) / len(per_a)
     lin_dev = max(abs(x / c_mean - 1) for x in per_a)
     print(f"    (b) one-bond deficit/A_light: " +
-          ", ".join(f"{i}(A={a}) {float(d / a):.3f}" for i, a, d in size_fam) +
-          f"  — mean {float(c_mean):.3f} MeV/nucleon, max dev {float(lin_dev) * 100:.1f}%")
+          ", ".join(f"{i}(A={a}) {_d(d / a):.3f}" for i, a, d in size_fam) +
+          f"  — mean {_d(c_mean):.3f} MeV/nucleon, max dev {_d(lin_dev * 100):.1f}%")
     print("        deficit is ~LINEAR in light-cluster nucleon count (3 points —")
     print("        GUARDED regularity, extensive-in-size, NOT a spin function).")
     # (c) vs the light cluster's own binding
     r_bd = rows_num["6Li"]["deficit_MeV"] / _ame_binding_mev(1, 2)
     r_bt = rows_num["7Li"]["deficit_MeV"] / _ame_binding_mev(1, 3)
-    print(f"    (c) deficit/B(light): 6Li/B_D = {float(r_bd):.3f}, 7Li/B_t = {float(r_bt):.3f}")
+    print(f"    (c) deficit/B(light): 6Li/B_D = {_d(r_bd):.3f}, 7Li/B_t = {_d(r_bt):.3f}")
     print("        -> NOT the light cluster's own binding (ratios differ x2.3).")
     # spin non-function: same-j bonds differ
     same_j_ratio = rows_num["7Li"]["deficit_MeV"] / (rows_num["9Be"]["deficit_MeV"] / 2)
     print(f"        same-j contrast: alpha-t vs alpha-n (both j=1/2) deficits differ "
-          f"x{float(same_j_ratio):.2f} -> deficit is not a function of bond spin.")
+          f"x{_d(same_j_ratio):.2f} -> deficit is not a function of bond spin.")
     # (d) pair-graph recounting
     print("    (d) complete-graph C(k,2) pair recounting (per-pair deficits):")
     pair_rows = {}
@@ -345,15 +357,15 @@ def main() -> int:
     for iso in ("8Be", "9Be", "11B", "12C", "14N", "16O", "19F"):
         pr = pair_rows[iso]
         print(f"        {iso:5s} pairs={pr['n_pairs']:2d}  "
-              f"deficit/pair = {float(pair_num[iso]):+7.3f} MeV")
+              f"deficit/pair = {_d(pair_num[iso]):+7.3f} MeV")
     flat_12_16 = abs(pair_num["12C"] / pair_num["16O"] - 1)
     aa_k2 = rows_num["8Be"]["deficit_MeV"]
     aa_k3 = pair_num["12C"]
-    print(f"        PURE-ALPHA FLATNESS: 12C {float(pair_num['12C']):.4f} vs "
-          f"16O {float(pair_num['16O']):.4f} MeV/pair — agree to "
-          f"{float(flat_12_16) * 100:.1f}%")
-    print(f"        CONTEXT SWITCH: the SAME alpha-alpha pair gives {float(aa_k2):+.3f} MeV at k=2")
-    print(f"        (8Be) but ~{float(aa_k3):.2f} MeV/pair at k>=3 — the pair term is MANY-BODY-")
+    print(f"        PURE-ALPHA FLATNESS: 12C {_d(pair_num['12C']):.4f} vs "
+          f"16O {_d(pair_num['16O']):.4f} MeV/pair — agree to "
+          f"{_d(flat_12_16 * 100):.1f}%")
+    print(f"        CONTEXT SWITCH: the SAME alpha-alpha pair gives {_d(aa_k2):+.3f} MeV at k=2")
+    print(f"        (8Be) but ~{_d(aa_k3):.2f} MeV/pair at k>=3 — the pair term is MANY-BODY-")
     print("        ACTIVATED, not pairwise-additive with a universal quantum.")
     print("        (9Be counterexample: 2.41 for its alpha-alpha pair would force a")
     print("        NEGATIVE alpha-n term — the pair-graph reading also fails mixed.)")
@@ -366,7 +378,7 @@ def main() -> int:
         "NEGATIVE (scope-(a)) for the pre-registered q-rotational inter-cluster "
         "bond term deficit(X.Y) = sum_bonds mu0*hbar_q*J_q^2(j): with j from "
         "measured cluster spins (H1) the form undershoots the one-bond deficits "
-        f"x{float(h1_undershoot[0]):.1f}-x{float(h1_undershoot[1]):.1f} and predicts exactly 0 "
+        f"x{_d(h1_undershoot[0]):.1f}-x{_d(h1_undershoot[1]):.1f} and predicts exactly 0 "
         "for the pure-alpha composites carrying the largest deficits (its values "
         "are intensively bounded at 0.32 MeV for j<=1 — same obstruction as the "
         "carrier-saturation result); with the fixed deuteron-channel quantum "
@@ -470,10 +482,10 @@ def main() -> int:
     wit["allPassed"] = all(a["passed"] for a in wit["assertions"])
     out = _HERE / "inter-cluster-bond-term.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    _dir = _os.path.dirname(_os.path.abspath(__file__))
+    while _dir != _os.path.dirname(_dir) and not _os.path.isdir(_os.path.join(_dir, "substrate")):
+        _dir = _os.path.dirname(_dir)
+    _sys.path.insert(0, _os.path.join(_dir, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath")
     wit["scriptFile"] = _os.path.basename(__file__)

@@ -86,11 +86,18 @@ theorem sub_top_mem {j : ℕ} (hc : IsUnit ((jacobiPoly q j).coeff j)) {P : K[X]
     subst this
     rw [coeff_sub, coeff_smul, smul_eq_mul, Ring.inverse_mul_cancel_right _ _ hc, sub_self]
 
-/-- Over a field, `q²` not a root of unity makes every `[n]_{q²}`, `n ≥ 1`, a unit. -/
-theorem jk_isUnit_of_not_root {F : Type*} [Field F] (q : Fˣ)
-    (hp : ∀ m : ℕ, ((q : F) * q) ^ (m + 1) ≠ 1) (n : ℕ) : IsUnit (jk ((q : F) * q) (n + 1)) := by
-  rw [← qSqNum_eq_jk]
-  exact (qSqNum_ne_zero_of_not_root q hp n).isUnit
+/-- Over any commutative ring, if `(q²)^{m+1} − 1` is a unit for every `m`, then every
+`[n+1]_{q²}` is a unit (via `(q² − 1) · [n+1]_{q²} = (q²)^{n+1} − 1`). -/
+theorem jk_isUnit_of_not_root {F : Type*} [CommRing F] (q : Fˣ)
+    (hp : ∀ m : ℕ, IsUnit (((q : F) * q) ^ (m + 1) - 1)) (n : ℕ) :
+    IsUnit (jk ((q : F) * q) (n + 1)) := by
+  have hmul : ((q : F) * q - 1) * jk ((q : F) * q) (n + 1) = ((q : F) * q) ^ (n + 1) - 1 := by
+    induction n with
+    | zero => simp [jk]
+    | succ k ih =>
+      rw [jk_succ', mul_add, mul_one, mul_left_comm, ih]
+      ring
+  exact isUnit_of_mul_isUnit_right (hmul.symm ▸ hp n)
 
 theorem lam_eq_cdiag (n : ℕ) : lam q n = ComponentLap.cdiag q 0 0 n := by
   simp [lam, ComponentLap.cdiag]
@@ -195,20 +202,6 @@ theorem raiseX_mem (k : ℕ) : raiseX q k ∈ degreeLT K (k + 2) := by
   | succ k =>
     rw [raiseX, mul_add, ← mul_assoc, ← C_mul]
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
-
-private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
-    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
-  intro P hP
-  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
-    ext j
-    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_range]
-    split_ifs with hj
-    · rfl
-    · exact coeff_eq_zero_of_degree_lt
-        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
-  rw [hsum]
-  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
 
 /-- `Raise` raises degree by at most one. -/
 theorem raise_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :

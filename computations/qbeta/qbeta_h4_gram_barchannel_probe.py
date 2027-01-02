@@ -100,11 +100,18 @@ def main():
     out = WitnessBuilder.wrap_legacy(
         "qbeta-h4-gram-barchannel-split", payload,
         script_path=__file__, engine="sympy",
-    ).save()
+    ).save({
+        "q0Anchor": "ambiguous",
+        "q0AnchorReason": (
+            "evaluates H_4 Gram bar-channel eigenvalues at 5-decimal rational "
+            "approximation q0 = 110998/100000 = 1.10998, which does not "
+            "distinguish proton from muon"
+        ),
+    })
 
     print("=== n=4 Gram bar-channel split (Brunnian/SDP route groundwork) ===")
-    print("  bar-EVEN (u1+u2): eigenvalue", ev_even, " @q0 =", float(ev_even.subs(q, q0)))
-    print("  bar-ODD  (u1-u2): eigenvalue", ev_odd, " @q0 =", float(ev_odd.subs(q, q0)))
+    print("  bar-EVEN (u1+u2): eigenvalue", ev_even, " @q0 =", sp.N(ev_even.subs(q, q0), 16))
+    print("  bar-ODD  (u1-u2): eigenvalue", ev_odd, " @q0 =", sp.N(ev_odd.subs(q, q0), 16))
     print("  both bar-invariant:", bool(bar_even_invariant and bar_odd_invariant))
     print("  witness ->", out)
     return 0

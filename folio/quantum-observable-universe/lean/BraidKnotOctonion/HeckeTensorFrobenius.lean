@@ -21,7 +21,7 @@ His generators are `g_i = q σ_i`, and his parameter is `q²`.
 * `trace_diag_eq`: the theorem. Both sides are trace functions, and they agree on the words of the
   Frobenius formula, which determine a trace function (`trace_ext`).
 
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991), Thm. 3.8, 4.2, 4.13.
 -/
 
@@ -390,7 +390,7 @@ theorem trace_diag_word (hqi : q * qi = 1) (x : Fin N → R) (left : ℕ → Boo
 /-- **Ram 1991, Theorem 3.8.** Let `H_{n+1}(q)` act on `V^{⊗(n+1)}`, `V = R^N`, by the Jimbo
 braiding, and let `D = diag(x_1, …, x_N)^{⊗(n+1)}`. For every `h` in `H_{n+1}(q)`,
 `tr(D h) = ∑_{λ ⊢ n+1} χ^λ(h) s_λ(x_1, …, x_N)`.
-Ref: [ram1991-frobenius-formula] Theorem 3.8.
+Ref: [ram1991] Theorem 3.8.
 Cited result: ram1991-frobenius-formula#theorem:3.8 -/
 theorem trace_diag_eq (hqi : q * qi = 1) (hq : GenericUnits q) (x : Fin N → R)
     (h : Hecke R q qi n) :

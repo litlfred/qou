@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Muon-Side QED/EW Two-Loop Self-Energy & Figure-Eight `4₁` Ribbon-Framing Closure Audit
@@ -72,26 +73,13 @@ theorem fig8_writhe_zero [CommRing R] (q : R) (k : ℕ) :
     ((1 : ℤ) + (-1) + 1 + (-1) = 0) ∧ q ^ (k * 0) = 1 := by
   exact ⟨by norm_num, by simp⟩
 
-/-- Helper: for `1 < q` and `q * qi = 1`, we have `0 < qi < 1 < q`. -/
-theorem inv_bounds_of_one_lt [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {q qi : R} (hq : q * qi = 1) (hgt : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hq_pos : 0 < q := by linarith
-  have hqi_pos : 0 < qi := by
-    have hmul : 0 < q * qi := by rw [hq]; exact zero_lt_one
-    exact pos_of_mul_pos_right hmul (le_of_lt hq_pos)
-  have hqi_lt : qi < 1 := by
-    have hmul : q * qi < q * 1 := by rw [hq, mul_one]; exact hgt
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hq_pos)
-  exact ⟨hqi_pos, hqi_lt⟩
-
 /-- Strict monotone power separation: for `1 < q`, `q * qi = 1`, and any `n ≥ 1`,
 `qi^n < 1 < q^n`, hence `q^n ≠ qi^n`. Therefore ANY nonzero ribbon-framing twist `w ≠ 0`
 strictly breaks amphichirality (`4₁ = \overline{4₁}`) and `N32` bar-evenness. -/
 theorem nonzero_framing_breaks_amphichirality [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hq : q * qi = 1) (hgt : 1 < q) :
     ∀ n : ℕ, 0 < n → qi ^ n < 1 ∧ 1 < q ^ n ∧ q ^ n ≠ qi ^ n := by
-  have ⟨hqi_pos, hqi_lt⟩ := inv_bounds_of_one_lt hq hgt
+  have ⟨hqi_pos, hqi_lt⟩ := UnitGtOneDichotomy.pos_and_lt_one hq hgt
   intro n hn
   induction n with
   | zero => exact False.elim (Nat.lt_irrefl 0 hn)
@@ -187,7 +175,7 @@ theorem habiroJ_amphichiral [CommRing R] (q qi : R) :
 theorem sym_laurent_strict_mono_step [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hq : q * qi = 1) (hgt : 1 < q) (m : ℕ) :
     q ^ m + qi ^ m < q ^ (m + 1) + qi ^ (m + 1) := by
-  have ⟨hqi_pos, hqi_lt⟩ := inv_bounds_of_one_lt hq hgt
+  have ⟨hqi_pos, hqi_lt⟩ := UnitGtOneDichotomy.pos_and_lt_one hq hgt
   have hstep : q ^ (m + 1) + qi ^ (m + 1) - (q ^ m + qi ^ m) =
       (q - 1) * (q ^ m - qi ^ (m + 1)) := by
     have hq_qi : q * qi ^ (m + 1) = qi ^ m := by
@@ -298,7 +286,7 @@ theorem kuperberg_A2_vs_A1_fig8_exact [CommRing R] [LinearOrder R] [IsStrictOrde
   have h2 : homflyA2 q qi - homflyA1 q qi = (heckeH q qi) ^ 2 * qDim5 q qi := by
     unfold homflyA2 homflyA1 heckeH qDim5
     linear_combination (2 * q ^ 4 + 2 * qi ^ 4 - 2 * q * qi - q ^ 2 * (q * qi - 1) - qi ^ 2 * (q * qi - 1)) * hq
-  have ⟨hqi_pos, hqi_lt⟩ := inv_bounds_of_one_lt hq hgt
+  have ⟨hqi_pos, hqi_lt⟩ := UnitGtOneDichotomy.pos_and_lt_one hq hgt
   have hh_pos : 0 < heckeH q qi := by unfold heckeH; linarith
   have hh2_pos : 0 < (heckeH q qi) ^ 2 := by positivity
   have hq3_pos : 0 < qDim3 q qi := by unfold qDim3; positivity

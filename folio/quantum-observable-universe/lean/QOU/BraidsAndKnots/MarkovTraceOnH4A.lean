@@ -152,19 +152,19 @@ def markovTraceH4A (z : K) : MarkovTrace 4 q (H4A K (q - q⁻¹)) where
   trace_gen := by
     intro i
     rcases generator_four_cases i with rfl | rfl | rfl
-    · simpa using traceMap_s0 K q z
-    · simpa using traceMap_s1 K q z
-    · simpa using traceMap_s2 K q z
+    · exact traceMap_s0 K q z
+    · exact traceMap_s1 K q z
+    · exact traceMap_s2 K q z
   trace_prod_gen := by
     intro i j hij
     rcases generator_four_cases i with rfl | rfl | rfl <;>
       rcases generator_four_cases j with rfl | rfl | rfl
     · exact absurd hij (by decide)
-    · simpa using traceMap_s0_mul_s1 K q z
-    · simpa using traceMap_s0_mul_s2 K q z
+    · exact traceMap_s0_mul_s1 K q z
+    · exact traceMap_s0_mul_s2 K q z
     · exact absurd hij (by decide)
     · exact absurd hij (by decide)
-    · simpa using traceMap_s1_mul_s2 K q z
+    · exact traceMap_s1_mul_s2 K q z
     · exact absurd hij (by decide)
     · exact absurd hij (by decide)
     · exact absurd hij (by decide)

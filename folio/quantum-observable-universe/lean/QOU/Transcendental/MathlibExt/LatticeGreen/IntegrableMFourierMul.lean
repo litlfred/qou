@@ -21,6 +21,6 @@ variable {ι : Type*} [Fintype ι]
 theorem integrable_mFourier_mul (v : ι → ℤ) {f : UnitAddTorus ι → ℂ} (hf : Integrable f) :
     MeasureTheory.Integrable fun x => mFourier v x * f x :=
   hf.bdd_mul (mFourier v).continuous.aestronglyMeasurable
-    ⟨1, fun x => ((mFourier v).norm_coe_le_norm x).trans mFourier_norm.le⟩
+    (c := 1) (Filter.Eventually.of_forall fun x => ((mFourier v).norm_coe_le_norm x).trans mFourier_norm.le)
 
 end LatticeGreen

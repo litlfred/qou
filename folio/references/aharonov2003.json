@@ -17,5 +17,10 @@
     ]
   },
   "URL": "https://arxiv.org/abs/quant-ph/0301040",
-  "note": "arXiv:quant-ph/0301040. Preprint, no journal DOI. Companion to shi2002; cited together as the actual provenance of Toffoli+Hadamard universality. Added 2026-08-29 (bean qou-nmqd)."
+  "note": "arXiv:quant-ph/0301040. Preprint, no journal DOI. Companion to shi2002; cited together as the actual provenance of Toffoli+Hadamard universality. Added 2026-08-29 (bean qou-nmqd).",
+  "library": {
+    "docId": "arxiv-quant-ph-0301040v1",
+    "dir": "library/arxiv-quant-ph-0301040v1",
+    "stage": "candidates"
+  }
 }

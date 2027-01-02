@@ -175,7 +175,7 @@ def main() -> int:
 
     # ── Part D: numerical at q_0 ───────────────────────────────
     q_val = Q_MP
-    print(f"  PART D: numerical evaluation at q_0 = {float(q_val):.14f}")
+    print(f"  PART D: numerical evaluation at q_0 = {mp.nstr(q_val, 15)}")
     bra2_num = q_val + 1/q_val
     print(f"      EmFermionLoop_V_F(q_0) = [2]_q at q_0 = {mp.nstr(bra2_num, 20)}")
     print(f"      Matches the [2]_q value used in #1521 identification ✓")

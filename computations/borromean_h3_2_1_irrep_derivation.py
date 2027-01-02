@@ -309,7 +309,11 @@ def main():
     import sys
     sys.path.insert(0, str(Path(__file__).parent / "substrate"))
     from witness_base import WitnessBuilder
-    out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
+    import mpmath as _mp
+    witness["q0Anchor"] = "independent"
+    witness["q0AnchorReason"] = "exact symbolic (2,1) irrep trace derivation at q=1 and formal h"
+    with _mp.workdps(70):
+        out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "borromean-h3-2-1-irrep-derivation", witness,
         script_path=__file__, engine="sympy",
     ))

@@ -1,13 +1,13 @@
 import QOU.Transcendental.MassTheory.BlochWignerPositive.SinAddSubSin
 
 /-!
-# `BlochWignerPositive`, step 5 of 9: `lob_sum_pos`
+# `BlochWignerPositive`, step 5 of 9: `lob_add_sub_pos`
 
 Split from `QOU.Transcendental.MassTheory.BlochWignerPositive` so that each module carries one archimedean step
 (per-theorem strangler, bean qou-tnz8). The overview is in the root file, which holds
 the three regulator statements and imports this chain. Names and namespaces are unchanged.
 
-Archimedean step: T3 lob_sum_pos
+Archimedean step: T3 lob_add_sub_pos
 -/
 
 namespace QOU.Archimedean.BlochWignerPositive
@@ -20,7 +20,7 @@ noncomputable section
 
 /-- **The Lobachevsky sum is positive.** For `0 < β < π` and `0 < α < π − β`,
 `Λ(α) + Λ(β) − Λ(α + β) > 0`. -/
-theorem lob_sum_pos {α β : ℝ} (hβ0 : 0 < β) (hβπ : β < π) (hα0 : 0 < α)
+theorem lob_add_sub_pos {α β : ℝ} (hβ0 : 0 < β) (hβπ : β < π) (hα0 : 0 < α)
     (hα : α < π - β) : 0 < Lob α + Lob β - Lob (α + β) := by
   set φ : ℝ → ℝ := fun x => Lob x + Lob β - Lob (x + β) with hφ
   set m : ℝ := (π - β) / 2 with hm
@@ -37,6 +37,7 @@ theorem lob_sum_pos {α β : ℝ} (hβ0 : 0 < β) (hβπ : β < π) (hα0 : 0 < 
       ((hasDerivAt_id x).add_const β)
     have := (h1.add_const (Lob β)).sub h2
     convert this using 1
+    all_goals try (funext w; rfl)
     simp
   have hsx : ∀ x, 0 < x → x < π - β → 0 < Real.sin x ∧ 0 < Real.sin (x + β) := fun x hx0 hx =>
     ⟨Real.sin_pos_of_pos_of_lt_pi hx0 (by linarith),

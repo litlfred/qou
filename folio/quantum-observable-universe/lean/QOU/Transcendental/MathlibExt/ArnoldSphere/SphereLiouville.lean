@@ -164,7 +164,7 @@ theorem integral_sphere_comp_flow {f : EuclideanSpace ℝ (Fin n) → ℝ} {L B 
     have pol : ∀ F : EuclideanSpace ℝ (Fin n) → ℝ, Continuous F →
         ∫ x, η ‖x‖ * F x = ∫ r, η r * (r ^ (n - 1) * I F r) := by
       intro F hF
-      rw [integral_polar_radius ((hcη.mul hF).integrable_of_hasCompactSupport (hsupp F)),
+      rw [integral_polar_radius ((hcη.fun_mul hF).integrable_of_hasCompactSupport (hsupp F)),
         ← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ioi (0 : ℝ))
           (f := fun r => η r * (r ^ (n - 1) * I F r))]
       · refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_

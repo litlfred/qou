@@ -86,8 +86,8 @@ theorem exists_density_ge (hI : ∀ x : M, extChartAt I x x ∈ interior (range 
       _ ≤ D * (L : ℝ≥0∞) ^ 3 * volume B :=
           hDi _ _ _ (hL.mono fun u hu => (hrt hu.1).2)
       _ ≤ D * (L : ℝ≥0∞) ^ 3 * (C * ν A) := by
-          refine mul_le_mul_left' ((hcmp B inter_subset_left hB).2.trans ?_) _
-          refine mul_le_mul_left' (measure_mono fun x hx => ?_) _
+          refine mul_le_mul_right ((hcmp B inter_subset_left hB).2.trans ?_) _
+          refine mul_le_mul_right (measure_mono fun x hx => ?_) _
           have := hx.2.2
           rwa [mem_preimage, e.left_inv hx.1] at this
       _ = _ := (mul_assoc _ _ _).symm

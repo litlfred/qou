@@ -161,7 +161,7 @@ def main() -> int:
     if min_bd != mp.inf:
         print(f"     min seed→boundary distance = {mp.nstr(min_bd, 6)}")
     print(f"     max anchor-induced seed shift = {mp.nstr(shift_max, 6)}")
-    print(f"     amplification (shift/distance) = {float(amp):.3e}"
+    print(f"     amplification (shift/distance) = {mp.nstr(amp, 4)}"
           f"   (lever class needs ~1; smooth-blind is ≪ 1)")
     wb.add_data("P2_boundary", {
         "n_boundaries": len(boundaries),
@@ -179,7 +179,7 @@ def main() -> int:
     # ---- P3: Jacobian conditioning at the geometric root ----
     dg_geom = 2 * Z_GEOM * (Z_GEOM - 1) * (2 * Z_GEOM - 1)
     cond = 1 / mp.fabs(dg_geom)
-    print(f"\n[P3] |g'(z_geom)|⁻¹ = {float(cond):.4f}  (O(1) ⇒ Newton at the complete "
+    print(f"\n[P3] |g'(z_geom)|⁻¹ = {mp.nstr(cond, 5)}  (O(1) ⇒ Newton at the complete "
           f"structure is well-conditioned; no amplification here)")
     wb.add_data("P3_jacobian", {"inv_abs_dg_at_geom_root": mp.nstr(cond, 50)})
     wb.add_assertion("p3_newton_well_conditioned",
@@ -201,7 +201,17 @@ def main() -> int:
         "with #3543's near-singular q0->m diagnosis. No ingredient excluded; "
         "no fit; nothing wired."
         if ok else "INCONCLUSIVE — an assertion failed; re-examine before citing."))
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "proton": mp.nstr(q_at(65), 55),
+            "muon": mp.nstr(q_muon_at(65), 55),
+        },
+        "q0AnchorReason": (
+            "compares Phi_q-pole-seeded Newton basin fates and seed-boundary "
+            "distances directly across proton and muon pins"
+        ),
+    })
     print("\nwitness -> computations/qbeta/qbeta-c3-phib-pole-seed-sensitivity.witness.json")
     return 0 if ok else 1
 

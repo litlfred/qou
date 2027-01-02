@@ -29,8 +29,8 @@ theorem divided_power_exp_log {a h : A} (ha : a ∈ I) (hh : h ∈ I) :
     hI.exp a * oneSubExpNeg hI a = hI.exp a - 1 ∧
     (∀ V M : A, C M * oneSubExpNeg hI a ^ 2 = C V ↔
         C M * (hI.exp a - 1) ^ 2 = C V * hI.exp a ^ 2) ∧
-    d⁄dX A (hI.exp a) = C a * hI.exp a ∧
-    (1 - C h * X) * d⁄dX A (pdLog hI h) = C h :=
+    d⁄dX (hI.exp a) = C a * hI.exp a ∧
+    (1 - C h * X) * d⁄dX (pdLog hI h) = C h :=
   ⟨exp_mul_exp_neg hI ha, coeff_oneSubExpNeg hI ha, exp_mul_oneSubExpNeg hI ha,
     mul_oneSubExpNeg_sq_eq_iff hI ha, derivative_exp hI ha, pdLog_ode hI hh⟩
 

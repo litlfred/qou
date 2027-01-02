@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import MathlibExt.KLR.Grading
 
 /-!
@@ -15,6 +16,8 @@ pair at a time. It gives a product of crossings `ψ`.
 set_option autoImplicit false
 
 namespace MathlibExt.KLR
+
+open ConsecutiveWord (desc desc_add desc_succ')
 
 /-! ## Words with the same letters end in the same configuration -/
 
@@ -158,53 +161,30 @@ theorem Path.snoc {v u w : List ℤ} {x : ℤ} {p : A} (h : S.Path (x :: v) u w 
       (p := p) (by simpa using ih) hf
     simpa using this
 
-variable (S) in
-/-- The product `ψ_{s+m-1} ⋯ ψ_{s+1} ψ_s`, which moves a letter from place `s` to place `s + m`. -/
-def run (s : ℕ) : ℕ → A
-  | 0 => 1
-  | m + 1 => S.ψ (s + m) * run s m
+theorem ψ_run_lt {r s : ℕ} (h : r + 1 < s) (m : ℕ) : S.ψ r * desc S.ψ s m = desc S.ψ s m * S.ψ r :=
+  ConsecutiveWord.commute_desc fun i _ _ => S.ψ_ψ_far r i (by omega)
 
-theorem run_succ' (s m : ℕ) : S.run s (m + 1) = S.run (s + 1) m * S.ψ s := by
-  induction m with
-  | zero => simp [run]
-  | succ m ih =>
-    rw [run, ih, run, mul_assoc, show s + (m + 1) = s + 1 + m by omega]
-
-theorem run_add (s m m' : ℕ) : S.run s (m + m') = S.run (s + m) m' * S.run s m := by
-  induction m' with
-  | zero => simp [run]
-  | succ m' ih => rw [← add_assoc, run, ih, run, mul_assoc, add_assoc]
-
-theorem ψ_run_lt {r s : ℕ} (h : r + 1 < s) (m : ℕ) : S.ψ r * S.run s m = S.run s m * S.ψ r := by
-  induction m with
-  | zero => simp [run]
-  | succ m ih =>
-    rw [run, ← mul_assoc, S.ψ_ψ_far r (s + m) (by omega), mul_assoc, ih, mul_assoc]
-
-theorem ψ_run_gt {r s m : ℕ} (h : s + m < r) : S.ψ r * S.run s m = S.run s m * S.ψ r := by
-  induction m with
-  | zero => simp [run]
-  | succ m ih =>
-    rw [run, ← mul_assoc, ← S.ψ_ψ_far (s + m) r (by omega), mul_assoc, ih (by omega), mul_assoc]
+theorem ψ_run_gt {r s m : ℕ} (h : s + m < r) : S.ψ r * desc S.ψ s m = desc S.ψ s m * S.ψ r :=
+  ConsecutiveWord.commute_desc fun i _ _ => (S.ψ_ψ_far i r (by omega)).symm
 
 /-- Moving `x` to the right past letters that are all far from it. -/
 theorem run_e {x : ℤ} (b : List ℤ) (hb : ∀ c ∈ b, Far x c) (a v : List ℤ) :
-    S.run a.length b.length * S.e (a ++ x :: (b ++ v))
-      = S.e (a ++ b ++ x :: v) * S.run a.length b.length := by
+    desc S.ψ a.length b.length * S.e (a ++ x :: (b ++ v))
+      = S.e (a ++ b ++ x :: v) * desc S.ψ a.length b.length := by
   induction b generalizing a with
-  | nil => simp [run]
+  | nil => simp
   | cons c b ih =>
     have h1 := ih (fun d hd => hb d (List.mem_cons_of_mem _ hd)) (a ++ [c])
     simp only [List.length_append, List.length_singleton, List.append_assoc, List.cons_append,
       List.nil_append] at h1
     simp only [List.length_cons, List.append_assoc, List.cons_append]
-    rw [run_succ', mul_assoc, S.ψ_e, ← mul_assoc, h1, mul_assoc]
+    rw [desc_succ', mul_assoc, S.ψ_e, ← mul_assoc, h1, mul_assoc]
 
 /-- That move can be undone. -/
 theorem exists_undo {x : ℤ} (b : List ℤ) (hb : ∀ c ∈ b, Far x c) (a v : List ℤ) :
-    ∃ t, t * (S.run a.length b.length * S.e (a ++ x :: (b ++ v))) = S.e (a ++ x :: (b ++ v)) := by
+    ∃ t, t * (desc S.ψ a.length b.length * S.e (a ++ x :: (b ++ v))) = S.e (a ++ x :: (b ++ v)) := by
   induction b generalizing a with
-  | nil => exact ⟨1, by simp [run]⟩
+  | nil => exact ⟨1, by simp⟩
   | cons c b ih =>
     obtain ⟨t, ht⟩ := ih (fun d hd => hb d (List.mem_cons_of_mem _ hd)) (a ++ [c])
     simp only [List.length_append, List.length_singleton, List.append_assoc,
@@ -212,12 +192,12 @@ theorem exists_undo {x : ℤ} (b : List ℤ) (hb : ∀ c ∈ b, Far x c) (a v : 
     have hc := hb c List.mem_cons_self
     refine ⟨S.ψ a.length * t, ?_⟩
     simp only [List.length_cons, List.cons_append]
-    rw [run_succ', mul_assoc (S.run _ _), S.ψ_e, ← mul_assoc (S.run _ _), mul_assoc (S.ψ _),
+    rw [desc_succ', mul_assoc (desc S.ψ _ _), S.ψ_e, ← mul_assoc (desc S.ψ _ _), mul_assoc (S.ψ _),
       ← mul_assoc t, ht, ← S.ψ_e, ← mul_assoc, S.ψ_sq_far _ _ _ _ hc.1 hc.2.1 hc.2.2]
 
 theorem Path.eq_of_run {x : ℤ} {b : List ℤ} (hb : ∀ c ∈ b, Far x c) {a v u : List ℤ} {p p' : A}
     (h : S.Path v u (a ++ x :: b) p) (h' : S.Path v u (a ++ x :: b) p')
-    (e : S.run a.length b.length * p = S.run a.length b.length * p') : p = p' := by
+    (e : desc S.ψ a.length b.length * p = desc S.ψ a.length b.length * p') : p = p' := by
   obtain ⟨t, ht⟩ := S.exists_undo b hb a v
   have h1 := h.e_mul
   have h2 := h'.e_mul
@@ -230,11 +210,11 @@ theorem Path.eq_of_run {x : ℤ} {b : List ℤ} (hb : ∀ c ∈ b, Far x c) {a v
 is moved back to the end, a path from `u` to `a ++ b`. -/
 theorem Path.follow {x : ℤ} {u v w : List ℤ} {p : A} (h : S.Path v (u ++ [x]) w p) :
     ∃ a b, w = a ++ x :: b ∧ (∀ c ∈ b, Far x c) ∧
-      S.Path (x :: v) u (a ++ b) (S.run a.length b.length * p) := by
+      S.Path (x :: v) u (a ++ b) (desc S.ψ a.length b.length * p) := by
   induction h with
   | refl =>
     refine ⟨u, [], rfl, by simp, ?_⟩
-    simpa [run] using Path.refl (S := S) (v := x :: v) (u := u)
+    simpa  using Path.refl (S := S) (v := x :: v) (u := u)
   | @step a₀ b₀ c d p hp hf ih =>
     obtain ⟨a, b, hw, hb, hq⟩ := ih
     have hpe := hp.e_mul
@@ -256,9 +236,9 @@ theorem Path.follow {x : ℤ} {u v w : List ℤ} {p : A} (h : S.Path v (u ++ [x]
         exacts [hf.symm, hb e he]
       · have h2 := S.ψ_sq_far a₀ c d (b₀ ++ v) hf.1 hf.2.1 hf.2.2
         simp only [List.append_assoc, List.cons_append] at hpe
-        have h3 : S.run a₀.length (c :: b₀).length * (S.ψ a₀.length * p)
-            = S.run (a₀ ++ [c]).length b₀.length * p := by
-          rw [List.length_cons, run_succ', ← hpe]
+        have h3 : desc S.ψ a₀.length (c :: b₀).length * (S.ψ a₀.length * p)
+            = desc S.ψ (a₀ ++ [c]).length b₀.length * p := by
+          rw [List.length_cons, desc_succ', ← hpe]
           simp only [mul_assoc] at h2 ⊢
           rw [← mul_assoc (S.ψ _) (S.e _), ← mul_assoc (S.ψ _) (S.ψ _ * _), h2]
           simp
@@ -275,30 +255,30 @@ theorem Path.follow {x : ℤ} {u v w : List ℤ} {p : A} (h : S.Path v (u ++ [x]
           tauto
         · have hxd : x ≠ d := (hb d (by simp)).1
           have h1 := Path.step (a := a ++ b₁) (b := b₀) (x := c) (z := d) (by simpa using hq) hf
-          have h2 : S.run a.length (b₁ ++ d :: c :: b₀).length * (S.ψ (a ++ x :: b₁).length * p)
-              = S.ψ (a ++ b₁).length * (S.run a.length (b₁ ++ c :: d :: b₀).length * p) := by
+          have h2 : desc S.ψ a.length (b₁ ++ d :: c :: b₀).length * (S.ψ (a ++ x :: b₁).length * p)
+              = S.ψ (a ++ b₁).length * (desc S.ψ a.length (b₁ ++ c :: d :: b₀).length * p) := by
             have hbr := S.braid (a ++ b₁) x c d (b₀ ++ v) fun h => hxd h.1
-            have hY : S.e (a ++ b₁ ++ x :: c :: d :: (b₀ ++ v)) * (S.run a.length b₁.length * p)
-                = S.run a.length b₁.length * p := by
+            have hY : S.e (a ++ b₁ ++ x :: c :: d :: (b₀ ++ v)) * (desc S.ψ a.length b₁.length * p)
+                = desc S.ψ a.length b₁.length * p := by
               have := S.run_e b₁ (fun e he => hb e (List.mem_append_left _ he)) a
                 (c :: d :: (b₀ ++ v))
               simp only [List.append_assoc, List.cons_append] at hpe this ⊢
               rw [← mul_assoc, ← this, mul_assoc, hpe]
-            have hrun : ∀ m, S.run a.length (b₁.length + (m + 2))
-                = S.run (a.length + b₁.length + 2) m * S.ψ (a.length + b₁.length + 1)
-                  * S.ψ (a.length + b₁.length) * S.run a.length b₁.length := fun m => by
-              rw [run_add, run_succ', run_succ']
+            have hrun : ∀ m, desc S.ψ a.length (b₁.length + (m + 2))
+                = desc S.ψ (a.length + b₁.length + 2) m * S.ψ (a.length + b₁.length + 1)
+                  * S.ψ (a.length + b₁.length) * desc S.ψ a.length b₁.length := fun m => by
+              rw [desc_add, desc_succ', desc_succ']
             rw [List.length_append] at hbr
             simp only [List.length_append, List.length_cons]
-            rw [hrun, ← add_assoc a.length, mul_assoc _ (S.run a.length _),
-              ← mul_assoc (S.run a.length _), 
+            rw [hrun, ← add_assoc a.length, mul_assoc _ (desc S.ψ a.length _),
+              ← mul_assoc (desc S.ψ a.length _), 
               ← S.ψ_run_gt (r := a.length + b₁.length + 1) (s := a.length) (m := b₁.length)
                 (by omega), mul_assoc (S.ψ _) _ p, ← hY]
-            generalize hYd : S.run a.length b₁.length * p = Y at *
+            generalize hYd : desc S.ψ a.length b₁.length * p = Y at *
             generalize S.e (a ++ b₁ ++ x :: c :: d :: (b₀ ++ v)) = E at *
             have hc := S.ψ_run_lt (r := a.length + b₁.length) (s := a.length + b₁.length + 2)
               (by omega) b₀.length
-            generalize S.run (a.length + b₁.length + 2) b₀.length = R at *
+            generalize desc S.ψ (a.length + b₁.length + 2) b₀.length = R at *
             generalize S.ψ (a.length + b₁.length + 1) = P' at *
             generalize S.ψ (a.length + b₁.length) = P at *
             calc R * P' * P * (P' * (E * Y)) = R * (P' * P * P' * E) * Y := by noncomm_ring
@@ -311,7 +291,7 @@ theorem Path.follow {x : ℤ} {u v w : List ℤ} {p : A} (h : S.Path v (u ++ [x]
         obtain ⟨rfl, h2⟩ := List.append_inj hw (by omega)
         obtain ⟨rfl, rfl⟩ := List.cons.inj h2
         refine ⟨a₀ ++ [d], b₀, by simp, fun e he => hb e (List.mem_cons_of_mem _ he), ?_⟩
-        rw [List.length_cons, run_succ', mul_assoc] at hq
+        rw [List.length_cons, desc_succ', mul_assoc] at hq
         simpa using hq
 
 /-- **The product of the crossings along a path depends only on its ends.** -/

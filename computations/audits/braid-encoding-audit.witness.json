@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-19T06:05:36.205893+00:00",
-  "commitSha": "665c91e403afeebcd6771573d0030f1bbfbf6af1",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:23.047262+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "axiomatic content block tracks the phase-1.6 closed form",
@@ -14,11 +14,11 @@
     },
     {
       "name": "the two independent tr_M(p,q0) derivations agree",
-      "computed": "0.666018202783994853755606235366717998115560668937341747423224",
+      "computed": "6.32131385036144239427575989590012145643716521549209543215527e-51",
       "expected": "0.0",
-      "passed": false,
-      "tolerance": "1e-3",
-      "source": "markov_trace_assembly_chain=0.629328402202921918165345746778485927600219400634359762811677 (Wenzl-bridge, its own target_tolerance=1e-9) vs phase_1_6_closed_form=1.88431946725497502509029472310815626347249744177191389544517 (option-b full chain). EXPECTED TO FAIL -- see bean qou-soj6"
+      "passed": true,
+      "tolerance": "1e-40",
+      "source": "markov_trace_assembly_chain=0.629328402202921918165345746778485927600219400634359762811677 vs canonical-word recompute=0.629328402202921918165345746778485927600219400634355784629332 (pyhecke_native MPFR seminormal characters x Wenzl-bridge y_lambda on canonical_word_for(1,0))"
     },
     {
       "name": "the retired Strategy-3 mass table has not returned",
@@ -29,12 +29,12 @@
       "source": "atomic-braid-mass-table.witness.json was deleted by owner directive (7f30a57924d); this audit must not start consuming it again"
     }
   ],
-  "allPassed": false,
-  "durationMs": 9,
+  "allPassed": true,
+  "durationMs": 167,
   "computation": "braid-encoding-audit",
   "scriptFile": "braid_encoding_audit.py",
-  "scriptHash": "965fa2534e52",
-  "scriptCommitSha": "4cbb6d128ea4eb5ccf1e0dbc47a1fc2dbbb00bdd",
+  "scriptHash": "eeec03885277",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1205,7 +1206,8 @@
         "strategy_3_tr_M_missing": true,
         "phase_1_6_closed_form": "1.88431946725497502509029472310815626347249744177191389544517",
         "markov_trace_assembly_chain": "0.629328402202921918165345746778485927600219400634359762811677",
-        "axiomatic_content_block": "1.88432"
+        "axiomatic_content_block": "1.88432",
+        "canonical_word_recompute": "0.629328402202921918165345746778485927600219400634355784629332"
       },
       "neutron": {
         "strategy_3_tr_M": null,
@@ -1247,14 +1249,17 @@
     "upstream_witness_hashes": [
       {
         "path": "option-b-proton-mass-full-chain.witness.json",
-        "sha256": "0ff461995c2c963f7436a071acf706f1df0359897bc94ba4ebae09722555e769",
-        "size_bytes": 17370,
-        "commitSha": "8772a849efb4861f76f881c41a069254dc3de4e4",
-        "scriptCommitSha": "be0795b0c101cbaab51379ce1d07aa3c2dee6815",
-        "computedAt": "2026-09-04T02:56:58.560640+00:00"
+        "sha256": "18698e98e77c8f75cbe3d36c60a36d501bbd7bb7cec08f9e89d6d807aa9c4c96",
+        "size_bytes": 18419,
+        "commitSha": "e863b5b3232fbcfa383341a126606ba761205330",
+        "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+        "computedAt": "2026-12-15T15:02:50.450753+00:00"
       }
     ]
   },
+  "caveats": [
+    "Option-b is the trace of the all-positive word, not the canonical one: phase_1_6_closed_form=1.88431946725497502509029472310815626347249744177191389544517 is sum y_lambda chi^lambda(sigma_1^7 sigma_2^4); the canonical word gives 0.629328402202921918165345746778485927600219400634355784629332; relative gap 1.99417515665754309779001755791376595952146283753387016795248. Different elements of H_3(q), so the gap is not a disagreement (trm_proton_five_values_census, beans qou-soj6, qou-4383)"
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

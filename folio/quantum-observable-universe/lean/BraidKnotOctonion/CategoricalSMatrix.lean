@@ -74,7 +74,7 @@ Verlinde formula, and `S² = dim · C`.  The normalisation by `D` lives in `Ribb
 
 ## References
 
-* [bakalov-kirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
+* [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
   functors*, AMS 2001, Ch. 2 and Def. 3.1.1.
 * [turaev1994] V. G. Turaev, *Quantum invariants of knots and 3-manifolds*, de Gruyter 1994,
   Ch. I and §II.1.

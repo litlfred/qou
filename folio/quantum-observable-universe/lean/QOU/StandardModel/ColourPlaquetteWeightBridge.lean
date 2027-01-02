@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Polynomial.Monic
 import QOU.StandardModel.ColourCharacterExpansionOrder
 
@@ -39,6 +40,8 @@ without any measured scale.
 -/
 
 namespace QOU.StandardModel.ColourPlaquetteWeightBridge
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
 
 open Polynomial Finset
 open QOU.StandardModel.ColourWilsonLoopAreaLaw (twistExp3)
@@ -100,16 +103,14 @@ theorem leading_terms_flat_of (κ : ℕ × ℕ → ℕ) (m : ℕ) (hm : 0 < m) (
 
 /-! ### The quantum dimension of an SU(3) channel and its degree -/
 
-/-- Gaussian integer `[n]_t = 1 + t + ⋯ + t^{n-1}` over `ℤ`. -/
-noncomputable def gauss (n : ℕ) : ℤ[X] := ∑ i ∈ range n, X ^ i
-
-theorem natDegree_gauss (n : ℕ) : (gauss (n + 1)).natDegree = n ∧ (gauss (n + 1)).Monic := by
+theorem natDegree_qIntPoly_X (n : ℕ) :
+    (qIntPoly (X : ℤ[X]) (n + 1)).natDegree = n ∧ (qIntPoly (X : ℤ[X]) (n + 1)).Monic := by
   induction n with
-  | zero => simp [gauss]
+  | zero => simp [qIntPoly]
   | succ n ih =>
-    have hs : gauss (n + 2) = gauss (n + 1) + X ^ (n + 1) := by
-      simp [gauss, Finset.sum_range_succ]
-    have hlt : (gauss (n + 1)).natDegree < (X ^ (n + 1) : ℤ[X]).natDegree := by
+    have hs : qIntPoly (X : ℤ[X]) (n + 2) = qIntPoly (X : ℤ[X]) (n + 1) + X ^ (n + 1) := by
+      simp [qIntPoly, Finset.sum_range_succ]
+    have hlt : (qIntPoly (X : ℤ[X]) (n + 1)).natDegree < (X ^ (n + 1) : ℤ[X]).natDegree := by
       rw [ih.1, natDegree_X_pow]; omega
     refine ⟨?_, ?_⟩
     · rw [hs, natDegree_add_eq_right_of_natDegree_lt hlt, natDegree_X_pow]
@@ -121,23 +122,26 @@ theorem natDegree_gauss (n : ℕ) : (gauss (n + 1)).natDegree = n ∧ (gauss (n 
 dimension written without division, in the variable `t = q²` up to a unit), then
 `natDegree D = 2 (a + b)`. -/
 theorem natDegree_qdim (a b : ℕ) (D : ℤ[X])
-    (hD : gauss 2 * D = gauss (a + 1) * gauss (b + 1) * gauss (a + b + 2)) :
+    (hD : qIntPoly (X : ℤ[X]) 2 * D =
+      qIntPoly (X : ℤ[X]) (a + 1) * qIntPoly (X : ℤ[X]) (b + 1) * qIntPoly (X : ℤ[X]) (a + b + 2)) :
     D.natDegree = 2 * (a + b) := by
-  have m1 := (natDegree_gauss a).2
-  have m2 := (natDegree_gauss b).2
-  have m3 := (natDegree_gauss (a + b + 1)).2
+  have m1 := (natDegree_qIntPoly_X a).2
+  have m2 := (natDegree_qIntPoly_X b).2
+  have m3 := (natDegree_qIntPoly_X (a + b + 1)).2
   have n1 := m1.ne_zero
   have n2 := m2.ne_zero
   have n3 := m3.ne_zero
-  have hP : (gauss (a + 1) * gauss (b + 1) * gauss (a + b + 2)).natDegree = 2 * (a + b) + 1 := by
+  have hP :
+      (qIntPoly (X : ℤ[X]) (a + 1) * qIntPoly (X : ℤ[X]) (b + 1) *
+        qIntPoly (X : ℤ[X]) (a + b + 2)).natDegree = 2 * (a + b) + 1 := by
     rw [Polynomial.Monic.natDegree_mul (m1.mul m2) m3, Polynomial.Monic.natDegree_mul m1 m2,
-      (natDegree_gauss a).1,
-      (natDegree_gauss b).1, (natDegree_gauss (a + b + 1)).1]; ring
+      (natDegree_qIntPoly_X a).1,
+      (natDegree_qIntPoly_X b).1, (natDegree_qIntPoly_X (a + b + 1)).1]; ring
   have hD0 : D ≠ 0 := by
     rintro rfl
     rw [mul_zero] at hD
     exact mul_ne_zero (mul_ne_zero n1 n2) n3 hD.symm
-  have h2 := natDegree_gauss 1
+  have h2 := natDegree_qIntPoly_X 1
   have := congrArg natDegree hD
   rw [Polynomial.Monic.natDegree_mul' h2.2 hD0, h2.1, hP] at this
   omega

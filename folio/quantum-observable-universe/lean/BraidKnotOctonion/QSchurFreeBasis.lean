@@ -5,6 +5,9 @@ import BraidKnotOctonion.QSchurDividedPower
 import BraidKnotOctonion.QSchurWeightIdempotent
 import MathlibExt.TriangularBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The q-Schur algebra over a commutative ring: free, and the image of the integral form
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-positive-window-proof",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-positive-window-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7d96f412d58",
+          "ts": "6a89642dd612",
+          "lean": "85b5374189b9",
+          "lean_statement": "79b5057b9e11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "48fec33b99ec3b3f023550c66a2e928e395cd6d0",
+        "evidence": "Independent review 2027-01-02 read the first draft against the Lean and checked every proof step; no false statement. Lean covers the first sentence of part 1 (forall_pos_iff) and that these are the weights of the trace; part 2 and the star form are proved on the page only. The gap found in the last step (one rescaling for all generators) was closed and checked by a script for five shapes; corrections not reviewed again."
+      }
+    ]
+  }
+}

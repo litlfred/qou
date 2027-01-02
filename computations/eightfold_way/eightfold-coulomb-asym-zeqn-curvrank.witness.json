@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T12:02:36.879778+00:00",
-  "commitSha": "c8230585414c0c14444452a26976675423bb9607",
+  "computedAt": "2027-01-02T15:25:31.209293+00:00",
+  "commitSha": "8f1f7267383d192b488053602cad837062967f95",
   "assertions": [
     {
       "name": "qou_nxvg_coulomb_telescopes_and_hook_obstruction_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 18,
   "computation": "eightfold-coulomb-asym-zeqn-curvrank",
   "scriptFile": "eightfold_coulomb_asym_zeqn_curvrank_probe.py",
-  "scriptHash": "356f271d31f5",
-  "scriptCommitSha": "aaec63f104730adb74b825c356042313c7f1e7cd",
+  "scriptHash": "14355b63c761",
+  "scriptCommitSha": "8f1f7267383d192b488053602cad837062967f95",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

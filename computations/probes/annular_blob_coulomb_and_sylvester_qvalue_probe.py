@@ -68,7 +68,7 @@ from tetrahedral_3d_electrical_stokes_binding_table_probe import (  # noqa: E402
     median_mp,
     precompute_complex_for_a,
     shell_f,
-    solve_form_b_alpha_85dps,
+    solve_form_c_alpha_85dps,
     tait_cushion_invariants_85dps,
 )
 
@@ -661,7 +661,7 @@ def main() -> int:
     m_pi_mev = mp.mpf(str(ma_data["anchors"]["m_pi_pm_MeV"]))
 
     # ── 2. Theorem #4 (`FccDiscretePoissonCoulomb`) & Watson Green Function ───
-    alpha_em = solve_form_b_alpha_85dps(q0)
+    alpha_em = solve_form_c_alpha_85dps(q0)
     lambda_pi_fm = hbar_c_mev_fm / m_pi_mev
     # Coordinate unit of the FCC grid: the nearest neighbour (1,1,0) lies at sqrt(2) a, and N47 sets
     # that spacing to (3/2) lambda_pi, so a = 3 lambda_pi / (2 sqrt(2)).
@@ -1135,7 +1135,7 @@ def main() -> int:
         "G_q_borromean_catalan": fmt(g_q),
         "hbar_c_MeV_fm_exact_SI": fmt(hbar_c_mev_fm),
         "d_Bor_fm": fmt(d_bor_fm),
-        "alpha_em_inv_form_B": fmt(one / alpha_em),
+        "alpha_em_inv_form_C": fmt(one / alpha_em),
         "E_C_bare_MeV": fmt(e_coul_bare_algebraic),
         "hbar_c_cancellation_residual_MeV": fmt(hbarc_cancel_resid),
         "annular_holonomy_q0_inv2": fmt(holonomy_b91),

@@ -808,4 +808,49 @@ theorem n28_full_bicovariant_exhaustion_and_palatini_capstone
 
 end Theorem10
 
+/-! ## Theorem 11: The Einstein eigenvalue along the diagonal loop -/
+
+section Theorem11
+
+/-- The scalar of `∇_Pal` is the trace of its two Ricci eigenvalues: with `[3]_q = H + 3` the
+quantum dimension of the `𝔰𝔩₂` block, `D² r_θ + (H + 3) D² r_sp = D · (D R_q)`. -/
+theorem palatini_scalar_eq_trace {R : Type*} [CommRing R] (H : R) :
+    rThPalNum H + (H + 3) * rSpPalNum H = palDen H * rScalPalNum H := by
+  unfold rThPalNum rSpPalNum palDen rScalPalNum; ring
+
+/-- **Theorem 11 (Einstein eigenvalues of `∇_Pal` along `θ` and along the loop).**
+Let `rTh`, `rSp` be the Ricci eigenvalues of `∇_Pal` on `θ` and on the `𝔰𝔩₂` block, which contains
+the diagonal loop `v = η₁₁ − η₂₂`, and `Rq` its scalar. For every `H ≥ 0`, the Einstein eigenvalue
+`GLoop = rSp − Rq/2` satisfies `D² GLoop = (H + 2)(H³ + 4H² + 5H + 4) > 0`, and it is smaller than
+`GTh = rTh − Rq/2`.
+
+On `SU_q(2)` the direction `θ` is timelike and the energy density is `GTh > 0`. On `SU_q(1,1)` the
+loop is timelike and lies on the minority side of the metric, so with the same coupling sign the
+energy density is `−GLoop < 0`. -/
+theorem palatini_loop_einstein_pos {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {H rTh rSp Rq GTh GLoop : K} (hH : 0 ≤ H)
+    (hTh : palDen H ^ 2 * rTh = rThPalNum H) (hSp : palDen H ^ 2 * rSp = rSpPalNum H)
+    (hR : palDen H * Rq = rScalPalNum H)
+    (hGTh : 2 * GTh = 2 * rTh - Rq) (hGLoop : 2 * GLoop = 2 * rSp - Rq) :
+    palDen H ^ 2 * (2 * GLoop) = 2 * ((H + 2) * (H ^ 3 + 4 * H ^ 2 + 5 * H + 4)) ∧
+      0 < GLoop ∧ GLoop < GTh := by
+  have hD : 0 < palDen H ^ 2 := by unfold palDen; positivity
+  have e : palDen H ^ 2 * (2 * GLoop) =
+      2 * ((H + 2) * (H ^ 3 + 4 * H ^ 2 + 5 * H + 4)) := by
+    unfold palDen rSpPalNum rScalPalNum at *
+    linear_combination (H ^ 2 + 3 * H + 4) ^ 2 * hGLoop + 2 * hSp - (H ^ 2 + 3 * H + 4) * hR
+  have d : palDen H ^ 2 * (GTh - GLoop) = 2 * (H + 2) * (2 * H ^ 2 + 7 * H + 4) := by
+    have h2 : 2 * (GTh - GLoop) = 2 * (rTh - rSp) := by linear_combination hGTh - hGLoop
+    have h1 : GTh - GLoop = rTh - rSp := by linarith
+    rw [h1]
+    unfold palDen rThPalNum rSpPalNum at *
+    linear_combination hTh - hSp
+  refine ⟨e, ?_, ?_⟩
+  · have hp : 0 < palDen H ^ 2 * (2 * GLoop) := by rw [e]; positivity
+    linarith [pos_of_mul_pos_right hp hD.le]
+  · have hp : 0 < palDen H ^ 2 * (GTh - GLoop) := by rw [d]; positivity
+    linarith [pos_of_mul_pos_right hp hD.le]
+
+end Theorem11
+
 end QOU.StandardModel.N28FullBicovariantExhaustionAndPalatini

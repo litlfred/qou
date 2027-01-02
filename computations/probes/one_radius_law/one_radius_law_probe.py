@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 from flint import arb, ctx, fmpq  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _SIB = _HERE.parent / "coulomb_alpha_one_radius"
@@ -61,7 +61,7 @@ def certified_sigma_cut(R, target, lo, hi, dps):
     decreasing in sigma (Gaussian smoothing of a positive-definite kernel), and every comparison is
     decided on arb balls, so each retained bracket provably contains the root. Cuts until the bracket
     is below 10^-dps; no floating-point root finder is involved. Returns the bracket midpoint (mpf)."""
-    with ctx.workprec(int(dps * 3.33) + 64):
+    with ctx.workprec((dps * 333) // 100 + 64):
         Rb, tb = _ball(R), _ball(target)
         lo_b, hi_b = _ball(lo), _ball(hi)
         if not (bool(_ball_of_selfenergy(Rb, lo_b) > tb) and bool(_ball_of_selfenergy(Rb, hi_b) < tb)):
@@ -94,7 +94,7 @@ def main() -> int:
     m_e = P.codata("electron mass energy equivalent in mev").value
     u = P.codata("atomic mass constant energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
 
     rows, eH, eL2, eq0 = [], [], [], []
     print("pair      c_H     err H    err L2   err q0²   H4 rel(exact vs 3/5Q)")
@@ -163,7 +163,7 @@ def main() -> int:
     print("post-hoc variant median", mp.nstr(100*med(eX), 4), "%, σ =", mp.nstr(sig_x*lam, 5), "fm")
     print("σ =", mp.nstr(sig, 6), "λ̄_π =", mp.nstr(sig * lam, 5), "fm;  (c_fcc/q0²)² =", out["fermi_gas_a_kin_ratio_q0sq_vs_core"])
     print(json.dumps(checks, indent=1))
-    (_HERE / "one-radius-law.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "one-radius-law.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

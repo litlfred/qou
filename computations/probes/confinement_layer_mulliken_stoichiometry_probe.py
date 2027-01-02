@@ -14,7 +14,7 @@ directly with `QOU.Observations.ConfinementLayerMullikenStoichiometry` (0 sorry,
      Evaluates all layer gaps and perturbations directly from (m_e, q_0) using
      post-#9360 derived 4-topology Form-B alpha_EM(q_0) (and conditional Form-C),
      hadron gap m_p(q_0), nuclear scale 2*E_0^ord0(q_0), Rydberg scale
-     Ry_FormB(q_0) = 13.60569312915 eV (+0.725 ppb vs CODATA-2022), and the
+     Ry_FormC(q_0) = 13.60569312915 eV (+0.725 ppb vs CODATA-2022), and the
      h_q^2 = (q_0 - q_0^{-1})^2 hydrogen-bond rung (~0.4167 eV water 2-H-bond
      cohesion, eta_3 ~ 3.06e-2), verifying `five_layer_adiabatic_telescoping_product`
      and base-q_0 hierarchy depths log_{q_0}(eta_k) at the physical proton pin
@@ -23,11 +23,11 @@ directly with `QOU.Observations.ConfinementLayerMullikenStoichiometry` (0 sorry,
   2. Zero-Fit Layer-3 Atomic Ionization I_1, Electron Affinity A_ea, Mulliken
      Electronegativity chi_M, and Parr-Pearson Hardness eta_PP across H..Ne (Z=1..10):
      - Exact Dirac reduced-mass protium ionization I_1(H; q_0) (+2.47 ppm vs NIST)
-       and Kellner-Hylleraas 217/128 Ry_FormB(q_0) helium closed form;
+       and Kellner-Hylleraas 217/128 Ry_FormC(q_0) helium closed form;
      - Zero-parameter 80-dps Roothaan-Slater-Condon variational Hartree-Fock solver
        (exact analytical factorial Slater R^k integrals, Russell-Saunders ground
        multiplets, uniform per-Z split-valence STO hierarchy polished at 80 dps)
-       scaled solely by derived Ry_FormB(q_0), verifying:
+       scaled solely by derived Ry_FormC(q_0), verifying:
          * Fenchel-Legendre subgradient interval & midpoint identities
            (`fenchel_subgradient_interval_iff_mulliken_hardness`),
          * Strict PPLB convexity eta_PP(Z) > 0 for all Z = 1..10,
@@ -214,7 +214,7 @@ def evaluate_five_layer_tower(q: mpf, m_e_mev: mpf) -> dict:
     tr_v3 = -p_bor / (q ** 6)
     eps_flav_v3 = h_q * tr_v3 / (q_int(2, q) ** 3)
     dt_all_raw = ttq.delta_t(q, "all_pairs", connected=False)
-    dm_em_v3_mev = alpha_b * mp_model_mev * dt_all_raw
+    dm_em_v3_mev = alpha_c * mp_model_mev * dt_all_raw
 
     # Scored baseline Q_beta(q) and two-channel Legendre-Borromean S04+E07 Delta m_np(q) (#9379)
     e0_ord0_mev = qbeta_e0.order_zero(q, m_e_mev)
@@ -233,13 +233,13 @@ def evaluate_five_layer_tower(q: mpf, m_e_mev: mpf) -> dict:
 
     # 4. Layer-3 atomic Rydberg scale Ry = (1/2) alpha_EM^2 m_e (zero fit!)
     ry_form_a_mev = (alpha_a ** 2) * m_e_mev / mpf(2)
-    ry_form_b_mev = (alpha_b ** 2) * m_e_mev / mpf(2)
     ry_form_c_mev = (alpha_c ** 2) * m_e_mev / mpf(2)
-    ry_form_b_ev = ry_form_b_mev * mpf("1e6")
+    ry_form_c_mev = (alpha_c ** 2) * m_e_mev / mpf(2)
+    ry_form_c_ev = ry_form_c_mev * mpf("1e6")
     ry_form_c_ev = ry_form_c_mev * mpf("1e6")
 
     # 5. Layer-4 molecular hydrogen-bond & van der Waals h_q^2 ladder (`hbond_categorical_action.py`)
-    e_cov_bohr_ev = ry_form_b_ev / mpf(3)
+    e_cov_bohr_ev = ry_form_c_ev / mpf(3)
     e_hbond_single_bohr_ev = h2 * e_cov_bohr_ev
     e_hbond_2h2o_bohr_ev = mpf(2) * e_hbond_single_bohr_ev
     # Water O-H covalent reference (460 kJ/mol -> eV via exact SI N_A*e/1000) * 2 H-bonds * h_q^2:
@@ -252,16 +252,16 @@ def evaluate_five_layer_tower(q: mpf, m_e_mev: mpf) -> dict:
     #    Delta_0 = m_p(q) / alpha_B(q) (preon/ribbon ultraviolet scale so Delta_1 / Delta_0 = alpha_B),
     #    Delta_1 = m_p(q)              (Layer-1 hadron mass gap ~938.27 MeV),
     #    Delta_2 = 2 * E_0^ord0(q)     (Layer-2 QOU nuclear binding scale ~8.37 MeV),
-    #    Delta_3 = Ry_FormB(q)         (Layer-3 QOU atomic Rydberg scale ~13.6057 eV),
+    #    Delta_3 = Ry_FormC(q)         (Layer-3 QOU atomic Rydberg scale ~13.6057 eV),
     #    Delta_4 = 2 * h_q^2 * E_cov   (Layer-4 QOU H-bond molecular cohesion ~0.3964 / 0.4167 eV).
-    delta_0_mev = mp_model_mev / alpha_b
+    delta_0_mev = mp_model_mev / alpha_c
     delta_1_mev = mp_model_mev
     delta_2_mev = delta_nuc_model_mev
-    delta_3_mev = ry_form_b_mev
+    delta_3_mev = ry_form_c_mev
     delta_4_pure_mev = e_hbond_2h2o_bohr_mev
     delta_4_h2o_mev = e_hbond_2h2o_ref_mev
 
-    eta_0 = delta_1_mev / delta_0_mev  # == alpha_b
+    eta_0 = delta_1_mev / delta_0_mev  # == alpha_c (Form C since owner tap 2026-12-27)
     eta_1_model = delta_2_mev / delta_1_mev
     eta_1_c12 = b_c12_pa_mev / delta_1_mev
     eta_2_model = delta_3_mev / delta_2_mev
@@ -302,16 +302,16 @@ def evaluate_five_layer_tower(q: mpf, m_e_mev: mpf) -> dict:
         "b_he4_per_A_AME_MeV": b_he4_pa_mev,
         "b_fe56_per_A_AME_MeV": b_fe56_pa_mev,
         "ry_form_a_eV": ry_form_a_mev * mpf("1e6"),
-        "ry_form_b_eV": ry_form_b_ev,
         "ry_form_c_eV": ry_form_c_ev,
-        "ry_form_b_rel_err_ppb": (ry_form_b_ev - RY_EXP_EV) / RY_EXP_EV * mpf("1e9"),
+        "ry_form_c_eV": ry_form_c_ev,
+        "ry_form_c_rel_err_ppb": (ry_form_c_ev - RY_EXP_EV) / RY_EXP_EV * mpf("1e9"),
         "ry_form_c_rel_err_ppb": (ry_form_c_ev - RY_EXP_EV) / RY_EXP_EV * mpf("1e9"),
         "e_hbond_2h2o_bohr_eV": e_hbond_2h2o_bohr_ev,
         "e_hbond_2h2o_ref_eV": e_hbond_2h2o_ref_ev,
         "dm_em_v3_MeV": dm_em_v3_mev,
         "dm_np_scored_MeV": dm_np_scored_mev,
         "dm_np_two_channel_MeV": dm_np_two_channel_mev,
-        "eta_0_form_b": eta_0,
+        "eta_0_form_c": eta_0,
         "eta_1_model": eta_1_model,
         "eta_1_c12_AME": eta_1_c12,
         "eta_2_model": eta_2_model,
@@ -969,7 +969,7 @@ def main() -> int:
     )
     hierarchy_ok = (
         tower_p["strict_hierarchy_holds"]
-        and mpf("7e-3") < tower_p["eta_0_form_b"] < mpf("8e-3")
+        and mpf("7e-3") < tower_p["eta_0_form_c"] < mpf("8e-3")
         and mpf("7e-3") < tower_p["eta_1_model"] < mpf("1e-2")
         and mpf("1e-6") < tower_p["eta_2_model"] < mpf("2e-6")
         and mpf("2.5e-2") < tower_p["eta_3_h2o_hbond"] < mpf("3.5e-2")
@@ -983,10 +983,10 @@ def main() -> int:
         source="Strict 5-layer hierarchy 0 < Delta_4 < Delta_3 < Delta_2 < Delta_1 < Delta_0 and adiabatic eta_k in (0, 1) at the physical proton pin",
     )
     check(
-        "derived_form_b_rydberg_matches_codata_within_1ppb",
-        abs(tower_p["ry_form_b_rel_err_ppb"]) < mpf("1.0")
+        "derived_form_c_rydberg_matches_codata_within_1ppb",
+        abs(tower_p["ry_form_c_rel_err_ppb"]) < mpf("1.0")
         and abs(tower_p["ry_form_c_rel_err_ppb"]) < mpf("0.1"),
-        computed=fmt(tower_p["ry_form_b_rel_err_ppb"], 15),
+        computed=fmt(tower_p["ry_form_c_rel_err_ppb"], 15),
         expected="0",
         tol="1.0",
         source="CODATA-2022 Rydberg constant times hc in eV",
@@ -995,7 +995,7 @@ def main() -> int:
     # =========================================================================
     # PART 2: Zero-Fit Layer-3 Atomic Ionization, Mulliken chi_M & Hardness
     # =========================================================================
-    ry_p = tower_p["ry_form_b_eV"]
+    ry_p = tower_p["ry_form_c_eV"]
 
     # 2a. Exact Dirac reduced-mass protium I_1(H; q_0) and Kellner-Hylleraas I_1(He; q_0)
     mu_red_p = tower_p["mp_model_MeV"] / (tower_p["mp_model_MeV"] + M_E_MEV)
@@ -1096,7 +1096,7 @@ def main() -> int:
                 "element": sym,
                 "Z": z_num,
                 "E_neutral_Ha": fmt(e_neu_ha, 35),
-                "I1_QOU_FormB_eV": fmt(ie_p, 35),
+                "I1_QOU_FormC_eV": fmt(ie_p, 35),
                 "I1_NIST_eV": ie_nist_s,
                 "I1_rel_err_pct": fmt(ie_rel_pct, 10),
                 "A_ea_variational_eV": fmt(ea_var_p, 25),
@@ -1394,13 +1394,13 @@ def main() -> int:
             "alpha_inv_form_c_bloch_b3": fmt(tw["alpha_inv_form_c"], 40),
             "mp_model_MeV": fmt(tw["mp_model_MeV"], 40),
             "delta_nuc_2E0_ord0_MeV": fmt(tw["delta_nuc_model_MeV"], 40),
-            "ry_form_b_eV": fmt(tw["ry_form_b_eV"], 40),
             "ry_form_c_eV": fmt(tw["ry_form_c_eV"], 40),
-            "ry_form_b_rel_err_ppb": fmt(tw["ry_form_b_rel_err_ppb"], 15),
+            "ry_form_c_eV": fmt(tw["ry_form_c_eV"], 40),
+            "ry_form_c_rel_err_ppb": fmt(tw["ry_form_c_rel_err_ppb"], 15),
             "ry_form_c_rel_err_ppb": fmt(tw["ry_form_c_rel_err_ppb"], 15),
             "e_hbond_2h2o_pure_bohr_eV": fmt(tw["e_hbond_2h2o_bohr_eV"], 40),
             "e_hbond_2h2o_OH_ref_eV": fmt(tw["e_hbond_2h2o_ref_eV"], 40),
-            "eta_0_form_b": fmt(tw["eta_0_form_b"], 40),
+            "eta_0_form_c": fmt(tw["eta_0_form_c"], 40),
             "eta_1_model_2E0_over_mp": fmt(tw["eta_1_model"], 40),
             "eta_1_12C_AME_over_mp": fmt(tw["eta_1_c12_AME"], 40),
             "eta_2_model_Ry_over_2E0": fmt(tw["eta_2_model"], 40),
@@ -1452,8 +1452,8 @@ def main() -> int:
     )
 
     print(
-        f"  Tower (proton pin): Ry_FormB = {mp.nstr(ry_p, 12)} eV ({mp.nstr(tower_p['ry_form_b_rel_err_ppb'], 4)} ppb), "
-        f"eta_0 = {mp.nstr(tower_p['eta_0_form_b'], 6)}, eta_1 = {mp.nstr(tower_p['eta_1_model'], 6)}, "
+        f"  Tower (proton pin): Ry_FormC = {mp.nstr(ry_p, 12)} eV ({mp.nstr(tower_p['ry_form_c_rel_err_ppb'], 4)} ppb), "
+        f"eta_0 = {mp.nstr(tower_p['eta_0_form_c'], 6)}, eta_1 = {mp.nstr(tower_p['eta_1_model'], 6)}, "
         f"eta_2 = {mp.nstr(tower_p['eta_2_model'], 6)}, eta_3(H2O) = {mp.nstr(tower_p['eta_3_h2o_hbond'], 6)}"
     )
     print(

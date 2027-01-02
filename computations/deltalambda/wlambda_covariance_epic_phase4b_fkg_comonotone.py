@@ -40,12 +40,25 @@ no `c_k`; L2 2/7.
 # Ref: [fulman2004stein] https://doi.org/10.1090/S0002-9947-04-03499-3
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction
 from itertools import combinations_with_replacement
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -88,7 +101,7 @@ def hook_prod(l):
 
 
 def fdim(l):
-    return math.factorial(sum(l)) // hook_prod(l)
+    return _fact(sum(l)) // hook_prod(l)
 
 
 def C2(l):
@@ -181,7 +194,7 @@ def main() -> int:
     print(f"\nROUTE Chebyshev (comonotonicity of C₂, Σln h):")
     rows = comonotone_fraction(NMAX_COMO)
     for (kk, conc, disc, frac) in [rows[0], rows[3], rows[7], rows[-1]]:
-        print(f"   k={kk:2d}: concord={conc} discord={disc} frac={float(frac):.4f}")
+        print(f"   k={kk:2d}: concord={conc} discord={disc} frac={mp.nstr(mp.mpf(frac.numerator) / frac.denominator, 4)}")
     not_comonotone = any(frac < Fraction(999, 1000) for (_k, _c, _d, frac) in rows)
     print(f"   NOT comonotone (some discordant pairs): {not_comonotone}  ⇒ Chebyshev ELIMINATED")
     print(f"   systematic discordant family: (m,2) vs (m,1,1)  [ΔC₂=−4 while ΔΣln h>0]")
@@ -227,7 +240,14 @@ def main() -> int:
             source=("C₂/Σln h not dominance-monotone (U-shaped); FKG eliminated (f not log-supermodular, "
                     "fails k=8); Chebyshev eliminated (~77% concordant). Interval reduction stands but "
                     "lowers dimension power only; Cov_β(C₂,ln f)≤0 on [2,3] open. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact S_k dominance-lattice FKG and Chebyshev comonotonicity tests; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heyde2010",
+  "type": "article-journal",
+  "title": "Magnetic dipole excitations in nuclei: elementary modes of nucleonic motion",
+  "author": [
+    {
+      "family": "Heyde",
+      "given": "Kris"
+    },
+    {
+      "family": "von Neumann-Cosel",
+      "given": "Peter"
+    },
+    {
+      "family": "Richter",
+      "given": "Achim"
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "volume": "82",
+  "page": "2365-2419",
+  "DOI": "10.1103/RevModPhys.82.2365",
+  "URL": "https://doi.org/10.1103/RevModPhys.82.2365",
+  "note": "verified 2026-12-27 on the arXiv API record 1004.3429 (title, authors, DOI). Volume, pages and year are from the Lean site and match the DOI."
+}

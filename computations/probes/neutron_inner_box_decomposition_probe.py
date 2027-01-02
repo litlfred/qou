@@ -13,7 +13,7 @@ replace those three by a dispersion integral over the structure function F_3^(0)
 nucleon elastic form factors and neutrino-scattering data.
 
 What the model supplies:
-  * alpha (Form B, master atlas; conditional row) - the overall factor;
+  * alpha (Form C, master atlas; conditional row) - the overall factor;
   * the coefficient 3 of the first log (gauge structure; no hadronic input);
   * 6 Qbar = 3Y, which is 1 only if the quark hypercharge Y = 1/3; Y is OPEN in the corpus
     (`flavor-charge-assignments`), so this coefficient is conditional.
@@ -22,11 +22,14 @@ m_A, C_Born, A_g, the higher-order rest. Taking them from the literature is impo
 term (fitting); they appear below ONLY on the comparison side, to size each term.
 
 Comparison inputs (never upstream of a model number):
-  M_Z = 91.1876 GeV (PDG 2024), m_p = 0.93827208816 GeV (CODATA 2022), m_A = 1.2 GeV,
+  M_Z = 91.1880 GeV (PDG 2024), m_p = 0.93827208816 GeV (CODATA 2022), m_A = 1.2 GeV,
   C_Born = 0.829, A_g = -0.34 (Marciano-Sirlin 2006), Delta_R^V = 0.02361(38) (MS 2006),
   Delta_R^V = 0.02467(22) (Seng et al. 2018), tau_n = 878.4(5) s (PDG 2024).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -74,9 +77,9 @@ def main() -> int:
     wb.add_parameter("q0_anchor", "proton")
     wb.add_parameter("zero_fitting", True)
 
-    # Model alpha (Form B).
+    # Model alpha (Form C).
     atlas = json.loads((_ROOT / "computations/master-atlas-80dps.witness.json").read_text())
-    alpha_inv = mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_b"]["pred"])
+    alpha_inv = mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"])
     a2p = one / alpha_inv / two_pi
 
     # Model-side coefficients, as functions of the quark hypercharge Y (Lean Section 1).
@@ -101,7 +104,7 @@ def main() -> int:
     )
 
     # Comparison side: literature scales and hadronic constants.
-    MZ = mp.mpf("91.1876")
+    MZ = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
     mpr = mp.mpf(_codata_value("proton mass energy equivalent in MeV")) / 1000  # GeV, CODATA 2022
     mA = mp.mpf("1.2")
     CB = mp.mpf("0.829")

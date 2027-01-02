@@ -1,0 +1,17 @@
+A. nonzero double covers fixed by S5: 0  A5: 0  S4: 3
+   map (1, 0) : S4-fixed covers 3 , of these read off the lattice position: 1
+   map (0, 1) : S4-fixed covers 3 , of these read off the lattice position: 1
+   map (1, 1) : S4-fixed covers 3 , of these read off the lattice position: 1
+B. longest loop 6 tiling edges, total 36  face word: b' e c' f a' d c a d' b f' e'  direction sum: [0, 0, 0]
+   a (1, 1, 0) corners [0, 5, 4, 2, 3, 1, 0]
+   b (1, -1, 0) corners [0, 5, 29, 14, 15, 1, 0]
+   c (1, 0, 1) corners [0, 24, 16, 17, 4, 5, 0]
+   d (1, 0, -1) corners [0, 5, 29, 14, 16, 24, 0]
+   e (0, 1, 1) corners [0, 5, 11, 6, 19, 21, 0]
+   f (0, 1, -1) corners [0, 21, 19, 26, 15, 1, 0]
+C. most contacts, by rule for places (Z,N): one nucleon per site | one per place | two per place (spin)
+   (1, 1) 1 1 1
+   (1, 2) 2 2 2
+   (2, 2) 4 4 4
+   (3, 3) 8 8 9
+   (4, 4) 13 13 16

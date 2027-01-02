@@ -165,4 +165,22 @@ theorem bethe_prefactor_of_cubic_shell {S : Type*} (α π ω e2 N : R) (avg : (S
   linear_combination (16 * π ^ 3 * α * ω * N) * hZ + (16 * π * α * ω * N) * hρ
     + (8 * π * α * ω ^ 2) * hN
 
+/-- **The mode norm `1/(2ω)` is a vacuum variance**, every item of `prop:photon-mode-norm`, over any
+commutative ring: (1) the ladder commutator, (2) the second moments in a vacuum, (3) the assembly of
+Bethe's prefactor. -/
+theorem photon_mode_norm {ω i : R} {Q P : A} (hi : i * i = -1) (hQP : Q * P - P * Q = i • (1 : A)) :
+    ann ω i Q P * cre ω i Q P - cre ω i Q P * ann ω i Q P = (2 * ω) • (1 : A) ∧
+    (∀ φ : A → R, IsVacuum ω i Q P φ →
+      4 * ω ^ 2 * φ (Q * Q) = 2 * ω ∧ 4 * φ (P * P) = 2 * ω ∧
+      4 * φ (P * P + ω ^ 2 • (Q * Q)) = 4 * ω ∧
+      (IsLeftRegular (2 * ω) → 2 * ω * φ (Q * Q) = 1)) ∧
+    ∀ α π e2 T N ρ : R, e2 = 4 * π * α → 3 * T = 2 → 2 * ω * N = 1 → 2 * π ^ 2 * ρ = ω ^ 2 →
+      4 * π * ω * (3 * π * (e2 * T * ρ * N) - 2 * α * ω) = 0 ∧
+      (IsLeftRegular (4 * π * ω) → 3 * π * (e2 * T * ρ * N) = 2 * α * ω) :=
+  ⟨ladder_comm ω i Q P hi hQP, fun _ hφ => ⟨four_omega_sq_vacuum_variance hφ hi hQP,
+    four_vacuum_momentum_variance hφ hi hQP, four_vacuum_energy hφ hi hQP,
+    two_omega_vacuum_variance hφ hi hQP⟩, fun α π e2 T N ρ he hT hN hρ =>
+    ⟨bethe_prefactor_assembly_cleared α π ω e2 T N ρ he hT hN hρ,
+      bethe_prefactor_assembly α π ω e2 T N ρ he hT hN hρ⟩⟩
+
 end QOU.StandardModel.PhotonModeNorm

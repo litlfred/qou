@@ -108,7 +108,7 @@ theorem gen_mul_invGen_eq_one (q : Rˣ) {i j : Fin n} (hij : i ≠ j) :
   · have hinv : ∀ u : St n, invGen q i j u t = if u = t then (↑q⁻¹ : R) else 0 := by
       intro u
       unfold invGen gen
-      rw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, if_pos hti]
+      erw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, if_pos hti]
       by_cases hut : u = t
       · subst hut; simp only [↓reduceIte, mul_one]; ring
       · simp only [hut, ↓reduceIte, mul_zero, sub_zero]
@@ -149,7 +149,7 @@ theorem gen_mul_invGen_eq_one (q : Rˣ) {i j : Fin n} (hij : i ≠ j) :
             (if u = t' then (1 : R) else 0) - (if u = t then (q : R) - (↑q⁻¹ : R) else 0) := by
         intro u
         unfold invGen gen
-        rw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
+        erw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
           if_neg hti, if_pos htf, ← ht'def]
         by_cases hut : u = t
         · simp only [hut, ↓reduceIte, mul_one]
@@ -196,7 +196,7 @@ theorem gen_mul_invGen_eq_one (q : Rˣ) {i j : Fin n} (hij : i ≠ j) :
       have hinv : ∀ u : St n, invGen q i j u t = if u = t' then (1 : R) else 0 := by
         intro u
         unfold invGen gen
-        rw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
+        erw [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
           if_neg hti, if_neg htf, ← ht'def]
         by_cases hut : u = t
         · simp only [hut, ↓reduceIte, mul_one]; ring

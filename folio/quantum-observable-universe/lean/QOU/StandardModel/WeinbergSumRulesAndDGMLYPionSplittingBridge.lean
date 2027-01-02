@@ -58,20 +58,6 @@ private lemma eq_of_mul_eq_mul_pos_left {R : Type*} [CommRing R] [LinearOrder R]
   · have hm := mul_lt_mul_of_pos_left hlt hc; linarith only [hm, h]
   · have hm := mul_lt_mul_of_pos_left hgt hc; linarith only [hm, h]
 
-/-- Helper: strict order from squares on positive elements. -/
-private lemma lt_of_sq_lt_sq_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hdiff : 0 < (b - a) * (b + a) := by
-    have hid : b ^ 2 - a ^ 2 = (b - a) * (b + a) := by ring
-    linarith only [hsq, hid]
-  have hba_pos : 0 < b + a := by linarith only [ha, hb]
-  have hmul : (b + a) * 0 < (b + a) * (b - a) := by
-    have hz : (b + a) * 0 = 0 := by ring
-    have hc : (b + a) * (b - a) = (b - a) * (b + a) := by ring
-    linarith only [hdiff, hz, hc]
-  have hsub : 0 < b - a := lt_of_mul_lt_mul_pos_left hba_pos hmul
-  linarith only [hsub]
-
 /-- Theorem 1 (Weinberg 1st & 2nd Sum Rules + KSRF Triple Algebraic Lock):
 Over any `[CommRing R]` with strict linear order, given `0 < f_pi_sq`, `0 < m_rho`, `0 < m_a1`,
 Weinberg's 1st sum rule `F_rho_sq - F_a1_sq = f_pi_sq`, Weinberg's 2nd sum rule
@@ -98,7 +84,7 @@ theorem weinberg_sum_rules_and_ksrf_triple_lock
     have hid : m_rho ^ 2 = m_rho * m_rho := by ring
     linarith only [h, hid]
   have hsq_lt : m_rho ^ 2 < m_a1 ^ 2 := by linarith only [hma2, hmr2_pos]
-  exact ⟨hFa1, hma2, lt_of_sq_lt_sq_of_pos hmr hma hsq_lt⟩
+  exact ⟨hFa1, hma2, lt_of_pow_lt_pow_left₀ 2 hma.le hsq_lt⟩
 
 /-- Theorem 2 (General Spontaneous Chiral Symmetry Breaking Positivity):
 For ANY `0 < f_pi_sq < F_rho_sq` and `0 < m_rho_sq`, Weinberg's 1st & 2nd sum rules
@@ -199,7 +185,7 @@ theorem dgmly_uv_divergence_cancellation_and_positivity
       linear_combination hD2
     exact eq_of_mul_eq_mul_pos_left (by linarith only [hmr2]) hmul2
   have hsq_lt : m_pi0 ^ 2 < m_pip ^ 2 := by linarith only [hm_diff, hdm_pos]
-  exact ⟨huv, hdm_pos, hksrf_collapse, lt_of_sq_lt_sq_of_pos hpi0 hpip hsq_lt⟩
+  exact ⟨huv, hdm_pos, hksrf_collapse, lt_of_pow_lt_pow_left₀ 2 hpip.le hsq_lt⟩
 
 /-- Theorem 5 (Dashen's Theorem, Strict `m_d > m_u` Proof, & Monotonicity of Dashen Violation on `R`):
 Over any `[CommRing R]` with strict linear order, given `0 < m_pi0 < m_pip`, `0 < m_Kp < m_K0`,

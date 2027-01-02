@@ -111,8 +111,15 @@
     }
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
     "producer": "computations/qbeta/qbeta_covariance_kernel_p3_special_probe.py",
-    "elapsed_s": 0.027
-  }
+    "elapsed_s": 0.036
+  },
+  "scriptFile": "qbeta_covariance_kernel_p3_special_probe.py",
+  "scriptHash": "5ad57191723c",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:46.120238+00:00",
+  "durationMs": 0
 }

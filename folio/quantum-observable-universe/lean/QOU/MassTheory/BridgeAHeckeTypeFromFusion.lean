@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.BraidedStrandAction
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.LinearCombination
 
+
 /-!
 # Bridge A's P1 in the aether's own category: Hecke type from the fusion rule
 
@@ -88,48 +89,53 @@ variable {C : Type*} [Category C] [Preadditive C] [Linear K C] [MonoidalCategory
 
 /-- `f ↦ X ◁ f` as a `K`-algebra map `End Y → End (X ⊗ Y)`. -/
 noncomputable def whiskerLeftAlg (X Y : C) : End Y →ₐ[K] End (X ⊗ Y) where
-  toFun f := X ◁ f
-  map_one' := MonoidalCategory.whiskerLeft_id X Y
-  map_mul' f g := by
-    simp only [End.mul_def]
-    exact MonoidalCategory.whiskerLeft_comp X g f
-  map_zero' := MonoidalPreadditive.whiskerLeft_zero
-  map_add' f g := MonoidalPreadditive.whiskerLeft_add f g
+  toFun f := End.of (X ◁ f.asHom)
+  map_one' := by ext; exact MonoidalCategory.whiskerLeft_id X Y
+  map_mul' f g := by ext; exact MonoidalCategory.whiskerLeft_comp X g.asHom f.asHom
+  map_zero' := by ext; exact MonoidalPreadditive.whiskerLeft_zero
+  map_add' f g := by ext; exact MonoidalPreadditive.whiskerLeft_add f.asHom g.asHom
   commutes' r := by
-    simp only [Algebra.algebraMap_eq_smul_one]
+    ext
+    simp only [Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.one_asHom]
     rw [MonoidalLinear.whiskerLeft_smul]
     exact congrArg (r • ·) (MonoidalCategory.whiskerLeft_id X Y)
 
 /-- `f ↦ α⁻¹ ≫ (f ▷ X) ≫ α` as a `K`-algebra map `End (X ⊗ X) → End (X ⊗ (X ⊗ X))`. -/
 noncomputable def conjWhiskerRightAlg (X : C) : End (X ⊗ X) →ₐ[K] End (X ⊗ (X ⊗ X)) where
-  toFun f := (α_ X X X).inv ≫ (f ▷ X) ≫ (α_ X X X).hom
+  toFun f := End.of ((α_ X X X).inv ≫ (f.asHom ▷ X) ≫ (α_ X X X).hom)
   map_one' := by
+    ext
     show (α_ X X X).inv ≫ (𝟙 (X ⊗ X) ▷ X) ≫ (α_ X X X).hom = 𝟙 _
     simp
   map_mul' f g := by
-    simp only [End.mul_def, MonoidalCategory.comp_whiskerRight, Category.assoc,
+    ext
+    simp only [End.mul_asHom, MonoidalCategory.comp_whiskerRight, Category.assoc,
       Iso.hom_inv_id_assoc]
   map_zero' := by
+    ext
     show (α_ X X X).inv ≫ ((0 : X ⊗ X ⟶ X ⊗ X) ▷ X) ≫ (α_ X X X).hom = 0
     simp
   map_add' f g := by
-    show (α_ X X X).inv ≫ ((f + g) ▷ X) ≫ (α_ X X X).hom =
-      (α_ X X X).inv ≫ (f ▷ X) ≫ (α_ X X X).hom + (α_ X X X).inv ≫ (g ▷ X) ≫ (α_ X X X).hom
+    ext
+    show (α_ X X X).inv ≫ ((f.asHom + g.asHom) ▷ X) ≫ (α_ X X X).hom =
+      (α_ X X X).inv ≫ (f.asHom ▷ X) ≫ (α_ X X X).hom +
+        (α_ X X X).inv ≫ (g.asHom ▷ X) ≫ (α_ X X X).hom
     rw [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
   commutes' r := by
+    ext
     simp only [Algebra.algebraMap_eq_smul_one]
     show (α_ X X X).inv ≫ ((r • 𝟙 (X ⊗ X)) ▷ X) ≫ (α_ X X X).hom = r • 𝟙 _
     rw [MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
     simp
 
 /-- The two-body braiding as an element of the two-strand algebra. -/
-abbrev braidEnd (X : C) : End (X ⊗ X) := (β_ X X).hom
+abbrev braidEnd (X : C) : End (X ⊗ X) := End.of (β_ X X).hom
 
 /-- The crossing of the first two of three strands, as an element of the three-strand algebra. -/
-noncomputable abbrev c₀ (X : C) : End (X ⊗ (X ⊗ X)) := (cross₀ X).hom
+noncomputable abbrev c₀ (X : C) : End (X ⊗ (X ⊗ X)) := End.of (cross₀ X).hom
 
 /-- The crossing of the last two of three strands. -/
-noncomputable abbrev c₁ (X : C) : End (X ⊗ (X ⊗ X)) := (cross₁ X).hom
+noncomputable abbrev c₁ (X : C) : End (X ⊗ (X ⊗ X)) := End.of (cross₁ X).hom
 
 /-- **Cluster factorization, three strands.** The crossing of the last two strands is the left
 whiskering of the one braiding. -/
@@ -139,6 +145,7 @@ theorem cross₁_eq (X : C) : c₁ X = whiskerLeftAlg (K := K) X (X ⊗ X) (brai
 associator-conjugate right whiskering of the one braiding. -/
 theorem cross₀_eq (X : C) :
     c₀ X = conjWhiskerRightAlg (K := K) X (braidEnd X) := by
+  ext
   show (cross₀ X).hom = _
   simp [cross₀, conjWhiskerRightAlg, braidEnd]
 

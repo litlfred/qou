@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riera-rodriguez1992",
+  "type": "article-journal",
+  "title": "The period matrix of Bring's curve",
+  "author": [
+    {
+      "family": "Riera",
+      "given": "Gonzalo"
+    },
+    {
+      "family": "Rodríguez",
+      "given": "Rubí E."
+    }
+  ],
+  "container-title": "Pacific Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1992,
+        5,
+        1
+      ]
+    ]
+  },
+  "volume": "154",
+  "issue": "1",
+  "page": "179-200",
+  "DOI": "10.2140/pjm.1992.154.179",
+  "URL": "https://doi.org/10.2140/pjm.1992.154.179",
+  "note": "verified 2026-12-27 on the MSP article page pjm/1992/154-1/p09 (title, authors, volume, issue, pages, 1 May 1992, DOI). The middle initial E. is from the Lean site."
+}

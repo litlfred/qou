@@ -19,8 +19,9 @@ Formalizes the Tier-B post-landing structural N-table closures strictly at pre-t
 Stages `T0..T2` (`[CommRing R]`, `0` `Matrix`, `0` `ModuleCat`, `0` `LinearMap`, `0` `[Field]`,
 `0` `ℝ`, `0` `Classical`, `0` `sorry`):
 
-1. **`N48` — Pure-FCC Uniqueness Among Barlow Close-Packed Stackings for 4-Chromatic `K₄`
-   Spin-Isospin Pauli Colouring (§1):**
+1. **`N48` — FCC is the stacking with no shared tetrahedron face (§1).** These facts do not
+   derive `N48`: the four states can be placed on every close-packed stacking
+   (`QOU.Nuclear.StackingFourStates.four_states`), so excluding a shared face is a premise.
    * `aba_bipyramid_apex_color_forced_eq`: in any `ABA` (`HCP`) mirror reflection layer, two
      tetrahedra `T_-` and `T_+` share a triangular `K₃` face (`5`-vertex trigonal bipyramid),
      forcing their two apexes to carry the **identical** 4th spin-isospin colour in every proper
@@ -66,7 +67,7 @@ Stages `T0..T2` (`[CommRing R]`, `0` `Matrix`, `0` `ModuleCat`, `0` `LinearMap`,
 
 namespace QOU.PreTranscription.PostLandingNTableClosures
 
-/-! ## §1. `N48` — Pure-FCC Uniqueness Among Barlow Close-Packed Stackings -/
+/-! ## §1. `N48` — FCC is the stacking with no shared tetrahedron face -/
 
 section N48PureFccBarlowUniqueness
 

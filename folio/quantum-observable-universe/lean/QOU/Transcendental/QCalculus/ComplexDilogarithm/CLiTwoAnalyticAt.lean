@@ -29,7 +29,7 @@ open Complex
 /-- `cLiTwo` is analytic at each point of the open unit disc. -/
 theorem cLiTwo_analyticAt {z : ℂ} (hz : ‖z‖ < 1) : AnalyticAt ℂ cLiTwo z := by
   refine cLiTwo_analyticOnNhd z ?_
-  rw [mem_emetric_ball_zero_iff,
+  rw [mem_eball_zero_iff,
     show (1 : ENNReal) = ((1 : NNReal) : ENNReal) by simp, enorm_lt_coe]
   exact_mod_cast hz
 

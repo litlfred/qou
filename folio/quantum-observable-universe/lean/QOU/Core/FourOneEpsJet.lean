@@ -51,7 +51,7 @@ Large-order data (not used in any proof; probe `computations/probes/fourone_eps_
 Garoufalidis–Gu–Mariño (arXiv:2007.10190).
 
 -- Ref: [garoufalidis-zagier2021] S. Garoufalidis, D. Zagier, Knots, perturbative series and quantum modularity, arXiv:2111.06645.
--- Ref: [garoufalidis-gu-marino2020] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
+-- Ref: [garoufalidis-gu-marino2021] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
 -- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315.
 -/
 

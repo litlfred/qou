@@ -27,7 +27,7 @@ Two carriers have been proposed for G.
              [m+2]_q * b_{m+2} = b_{m+1} + b_m,     [k]_q = (q^k - 1)/(q - 1),
 
          which, with x = q^m and sigma : x |-> qx, is exactly the operator named
-         as the kernel's carrier K by `conj:qdifference-kernel-prolongation-symbol`
+         as the kernel's carrier K by `qdifference-kernel-prolongation-symbol` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 
              L_K = (q^2 x - 1) sigma^2 - (q - 1) sigma - (q - 1).
 

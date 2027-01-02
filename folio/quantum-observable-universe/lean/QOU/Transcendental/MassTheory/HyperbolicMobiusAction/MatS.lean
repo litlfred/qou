@@ -17,7 +17,7 @@ open QOU.Archimedean.HyperbolicVolume
 open QOU.Core.UnitSphereInversion (inversion nsq nsq_pos_of_mem inversion_mem inversion_inversion)
 
 /-- `reflX` as a continuous linear map. -/
-def reflXL : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
+noncomputable def reflXL : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
   LinearMap.toContinuousLinearMap (Matrix.toLin' !![-1, 0, 0; 0, 1, 0; 0, 0, 1])
 
 /-- `S` (the inversion in the unit sphere followed by `x ↦ −x`) preserves `hypVolume`

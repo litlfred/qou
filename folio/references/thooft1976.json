@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "thooft1976",
+  "type": "article-journal",
+  "title": "Symmetry Breaking through Bell-Jackiw Anomalies",
+  "author": [
+    {
+      "family": "'t Hooft",
+      "given": "Gerard"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "volume": "37",
+  "issue": "1",
+  "page": "8-11",
+  "DOI": "10.1103/PhysRevLett.37.8",
+  "URL": "https://doi.org/10.1103/PhysRevLett.37.8",
+  "note": "verified 2026-12-27 on the Scilit record (title, volume, issue, pages, date 5 Jul 1976, DOI). The record lists no author; the single author 't Hooft is from the Lean site and the APS link in the search result."
+}

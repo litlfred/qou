@@ -50,10 +50,15 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
@@ -147,7 +152,7 @@ def main() -> int:
     print(f"  L1b(3He)                   = {mp.nstr(L1b_he3, 12)}")
     print(f"  lambda_emp(3He)            = {mp.nstr(lambda_emp_he3, 12)}")
     print(f"  residual_ratio (target)    = {mp.nstr(residual_ratio, 12)}")
-    print(f"  (1 - 1/r                   = {float(1 - 1/residual_ratio):.4%})")
+    print(f"  (1 - 1/r                   = {_d(1 - 1/residual_ratio):.4%})")
     print(f"  lambda_A (fitted)          = {mp.nstr(lam_A, 12)}")
     print(f"  tr_M(3He)  [H9 chi-cache]  = {mp.nstr(tr_he3, 12)}")
     print(f"  tr_M(p), tr_M(n)  [H3]     = {mp.nstr(tr_p, 12)}, {mp.nstr(tr_n, 12)}")
@@ -189,8 +194,8 @@ def main() -> int:
         verdict = _verdict(rel)
         if abs(rel) < abs(best[1]):
             best = (label, rel, fam)
-        print(f"  {label:<28s} {fam:<20s} {float(val):>12.6f} "
-              f"{float(rel):>+10.2%} {verdict:>18s}")
+        print(f"  {label:<28s} {fam:<20s} {_d(val):>12.6f} "
+              f"{_d(rel):>+10.2%} {verdict:>18s}")
         results.append({
             "label": label, "family": fam,
             "value_at_q0": str(val),
@@ -202,7 +207,7 @@ def main() -> int:
         "label": best[0], "relative_error": str(best[1]), "family": best[2],
     })
     print("-" * 78)
-    print(f"  best: {best[0]} ({best[2]})  rel_err {float(best[1]):+.2%}")
+    print(f"  best: {best[0]} ({best[2]})  rel_err {_d(best[1]):+.2%}")
 
     # Baseline-reproduction assertion (PR #1874's -18.15 % L1b verdict).
     pr1874_rel_err = (L1b_he3 - lambda_emp_he3) / lambda_emp_he3
@@ -210,7 +215,7 @@ def main() -> int:
         "L1b_He3_on_closure_volume",
         computed=pr1874_rel_err,
         expected="14.5430",
-        tolerance=2e-3,
+        tolerance="0.002",
         source="L1b(3He) relative error on the closure volume; -18.15% on the old 12.554 (bean qou-a3lh).",
     )
     # Baseline lambda_A/2 near-match reproduction (the PR #1882 best row).
@@ -219,7 +224,7 @@ def main() -> int:
         "lambdaA_over_2_on_closure_volume",
         computed=lamA_half_rel,
         expected="18.6836",
-        tolerance=2e-3,
+        tolerance="0.002",
         source=(
             "The PR #1882 near-match lambda_A/2 (+3.65%) disappears on the "
             "closure volume (bean qou-a3lh)."

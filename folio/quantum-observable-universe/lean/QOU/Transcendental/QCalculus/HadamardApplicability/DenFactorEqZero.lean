@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.PhiBProd
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!

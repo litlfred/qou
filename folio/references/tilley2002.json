@@ -1,0 +1,52 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tilley2002",
+  "type": "article-journal",
+  "title": "Energy levels of light nuclei A = 5, 6, 7",
+  "author": [
+    {
+      "family": "Tilley",
+      "given": "D. R."
+    },
+    {
+      "family": "Cheves",
+      "given": "C. M."
+    },
+    {
+      "family": "Godwin",
+      "given": "J. L."
+    },
+    {
+      "family": "Hale",
+      "given": "G. M."
+    },
+    {
+      "family": "Hofmann",
+      "given": "H. M."
+    },
+    {
+      "family": "Kelley",
+      "given": "J. H."
+    },
+    {
+      "family": "Sheu",
+      "given": "C. G."
+    },
+    {
+      "family": "Weller",
+      "given": "H. R."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "volume": "708",
+  "page": "3-163",
+  "URL": "https://nucldata.tunl.duke.edu/nucldata/ourpubs/2002TI10.shtml",
+  "note": "verified 2026-12-27 on the Duke Scholars record (title, eight authors, volume, pages 3-163, Jan 2002) and the TUNL Nuclear Data page for evaluation 2002TI10. No DOI was checked, so none is given."
+}

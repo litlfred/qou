@@ -37,7 +37,7 @@ decimal literals, zero `sorry`, zero custom `axiom`s) the structural unification
      `-1/2 < c < 1` (`0 < 2π/n < 2π/3`, i.e. `n ≥ 4`, collapsing at Euclidean `n = 3`, `c = -1/2`).
 
 4. **§4 — Bring $\mathbf{4} \otimes \overline{\mathbf{4}} = \mathbf{1} \oplus \mathbf{15}$ Quantum-Dimension Identity & Rule-13a Koide Protection Class:**
-   - Proves `[4]_q² = 1 + [3]_q [5]_q` over any `[Field F]` (`q ≠ 0`, `q - q⁻¹ ≠ 0`).
+   - Proves `[4]_q² = 1 + [3]_q [5]_q` over any `[CommRing F]` with `IsUnit (q - Ring.inverse q)`.
    - Isolates `KoideTopologicalProtectionHypothesis` (`0` global instances, `0` `True` fields),
      deriving the monic quadratic $\sqrt{m_\tau}$ resolvent from protected singlet–doublet
      equipartition welded to the figure-eight muon input.
@@ -45,7 +45,7 @@ decimal literals, zero `sorry`, zero custom `axiom`s) the structural unification
 ## References
 
 - [braden-disney-hogg-2022] Braden & Disney-Hogg, Eur. J. Math. 10 (2024) 3, arXiv:2208.13692
-- [rolfsen1976] Rolfsen, Knots and Links (1976)
+- [rolfsen] Rolfsen, Knots and Links (1976)
 - [koide1983prd] Koide, Phys. Rev. D 28 (1983) 252–254
 -/
 
@@ -383,126 +383,84 @@ end QuantumDimensionAndKoideProtection
 
 /-! ## The field forms of §2–§4 -/
 
-section FieldForms
+section NamedRingForms
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- **Seifert cable JSJ volume rigidity & unit three-point bend**:
-    For every Seifert-fibred cable pattern (`volPattern = 0`, covering $C_{2,3}(4_1)$,
-    $C_{2,5}(4_1)$, $C_{2,7}(4_1)$), `satelliteJSJVolume vol41 0 = vol41`, so the three-point
-    lepton bend ratio `x(5)² / (x(3) * x(7))` equals `1` identically. -/
+local notation "ri" => Ring.inverse
+
+/-- **Seifert cable JSJ volume rigidity & unit three-point bend** over any commutative ring. -/
 theorem pure_cable_jsj_volume_and_unit_bend
-    (vol41 : F) (hvol : vol41 ≠ 0) :
+    (vol41 : F) (hvol : IsUnit vol41) :
     satelliteJSJVolume vol41 0 = vol41 ∧
-    (satelliteJSJVolume vol41 0) ^ 2 /
-      (satelliteJSJVolume vol41 0 * satelliteJSJVolume vol41 0) = 1 := by
-  unfold satelliteJSJVolume
-  rw [add_zero]
-  refine ⟨rfl, ?_⟩
-  rw [← sq]
-  exact div_self (pow_ne_zero 2 hvol)
+    (satelliteJSJVolume vol41 0) ^ 2 *
+      ri (satelliteJSJVolume vol41 0 * satelliteJSJVolume vol41 0) = 1 :=
+  pure_cable_jsj_volume_and_unit_bendR vol41 hvol
 
-/-- **Universal Soma–Agol Satellite Forbidden-Gap Exclusion at Pole Order `k = 3`**:
-    Over any ordered field `K`, if `202 / 100 < vol41 < 204 / 100`, `91 / 100 < catalanG`,
-    and `33 / 10 < volTarget < 35 / 10` (rational enclosures of $\mathrm{Vol}(4_1)$,
-    Catalan's constant $G$, and $\mathrm{Vol}_{\mathrm{req}}^{(k=3)} = \hbar_{q_0}^3 m_\tau / m_e$),
-    then for **every** satellite pattern obeying the Thurston–Agol dichotomy
-    `volPattern = 0 ∨ 4 * catalanG ≤ volPattern`:
-    1. Every Seifert cable undershoots `volTarget` by at least `63 / 50`;
-    2. Every hyperbolic satellite (Whitehead, Mazur, twisted Whitehead, Berge, or iterated)
-       overshoots `volTarget` by at least `54 / 25`;
-    3. No satellite JSJ volume lies in `[33 / 10, 35 / 10]`. -/
+/-- **Universal Soma–Agol Satellite Forbidden-Gap Exclusion at Pole Order `k = 3`** over any
+    strictly ordered commutative ring (cleared denominators). -/
 theorem soma_agol_satellite_forbidden_gap_k3
     [LinearOrder F] [IsStrictOrderedRing F]
     (vol41 catalanG volPattern volTarget : F)
-    (h41_lo : (202 : F) / 100 < vol41)
-    (h41_hi : vol41 < (204 : F) / 100)
-    (hG_lo : (91 : F) / 100 < catalanG)
-    (ht_lo : (33 : F) / 10 < volTarget)
-    (ht_hi : volTarget < (35 : F) / 10) :
-    (volPattern = 0 → (63 : F) / 50 < volTarget - satelliteJSJVolume vol41 volPattern) ∧
-    (4 * catalanG ≤ volPattern → (54 : F) / 25 < satelliteJSJVolume vol41 volPattern - volTarget) ∧
+    (h41_lo : 202 < 100 * vol41)
+    (h41_hi : 100 * vol41 < 204)
+    (hG_lo : 91 < 100 * catalanG)
+    (ht_lo : 33 < 10 * volTarget)
+    (ht_hi : 10 * volTarget < 35) :
+    (volPattern = 0 → 63 < 50 * (volTarget - satelliteJSJVolume vol41 volPattern)) ∧
+    (4 * catalanG ≤ volPattern → 54 < 25 * (satelliteJSJVolume vol41 volPattern - volTarget)) ∧
     ((volPattern = 0 ∨ 4 * catalanG ≤ volPattern) →
-      ¬ ((33 : F) / 10 ≤ satelliteJSJVolume vol41 volPattern ∧
-         satelliteJSJVolume vol41 volPattern ≤ (35 : F) / 10)) := by
-  unfold satelliteJSJVolume
-  refine ⟨?_, ?_, ?_⟩
-  · intro hp
-    rw [hp]
-    linarith
-  · intro hp
-    linarith
-  · intro hdich hmem
-    rcases hdich with hp | hp
-    · rw [hp] at hmem
-      linarith [hmem.1]
-    · linarith [hmem.2]
+      ¬ (33 ≤ 10 * satelliteJSJVolume vol41 volPattern ∧
+         10 * satelliteJSJVolume vol41 volPattern ≤ 35)) :=
+  soma_agol_satellite_forbidden_gap_k3R vol41 catalanG volPattern volTarget
+    h41_lo h41_hi hG_lo ht_lo ht_hi
 
-/-- **Hyperbolicity window of $4_1(n)$ (`n ≥ 4` vs Euclidean `n = 3`)**:
-    Over any ordered field `K`, `1 < figEightLongTrace c` holds strictly across `-1 / 2 < c < 1`
-    (all cone angles `0 < 2π/n < 2π/3`, i.e. `n ≥ 4`), vanishes to `1` at `c = -1 / 2` (`n = 3`)
-    and `c = 1` (`α = 0`), and never exceeds `17 / 8`. -/
+/-- **Hyperbolicity window of $4_1(n)$ (`n ≥ 4` vs Euclidean `n = 3`)** over any strictly ordered
+    commutative ring (cleared denominators). -/
 theorem figEightLongTrace_hyperbolic_window
     [LinearOrder F] [IsStrictOrderedRing F]
-    (c : F) (hlo : -(1 / 2 : F) < c) (hhi : c < 1) :
-    1 < figEightLongTrace c ∧ figEightLongTrace c ≤ (17 : F) / 8 := by
-  have hfac : figEightLongTrace c - 1 = (1 - c) * (1 + 2 * c) :=
-    figEightLongTrace_sub_one_factor c
-  have hpos1 : 0 < 1 - c := by linarith
-  have hpos2 : 0 < 1 + 2 * c := by linarith
-  have hprod : 0 < (1 - c) * (1 + 2 * c) := mul_pos hpos1 hpos2
-  have hsq : 17 - 8 * figEightLongTrace c = (4 * c - 1) ^ 2 :=
-    figEightLongTrace_completed_square c
-  have hnonneg : 0 ≤ (4 * c - 1) ^ 2 := sq_nonneg (4 * c - 1)
-  exact ⟨by linarith, by linarith⟩
+    (c : F) (hlo : -1 < 2 * c) (hhi : c < 1) :
+    1 < figEightLongTrace c ∧ 8 * figEightLongTrace c ≤ 17 :=
+  figEightLongTrace_hyperbolic_windowR c hlo hhi
 
-theorem qBal_eq_div (k : ℕ) (q : F) : qBal k q = (q ^ k - (q⁻¹) ^ k) / (q - q⁻¹) := by
-  rw [qBal, Ring.inverse_eq_inv', div_eq_mul_inv]
+theorem qBal_eq_div (k : ℕ) (q : F) :
+    qBal k q = (q ^ k - (ri q) ^ k) * ri (q - ri q) := rfl
 
-/-- **Exact $\mathfrak{su}_q(4)$ / Bring-$H^{1,0}(\Sigma_4)$ Tensor-Square Identity**:
-    `[4]_q² = 1 + [3]_q * [5]_q` (`16 = 1 + 3 * 5` at `q = 1`), decomposing the squared quantum
-    dimension of Bring's 4D canonical space into the singlet `1` plus the `15`-dimensional
-    adjoint `[3]_q [5]_q`. -/
+/-- **Exact $\mathfrak{su}_q(4)$ / Bring-$H^{1,0}(\Sigma_4)$ Tensor-Square Identity** over any
+    commutative ring with `q - q⁻¹` a unit. -/
 theorem qBal_four_sq_eq_one_add_three_mul_five
-    (q : F) (_hq : q ≠ 0) (hqh : q - q⁻¹ ≠ 0) :
+    (q : F) (hqh : IsUnit (q - ri q)) :
     qBal 4 q ^ 2 = 1 + qBal 3 q * qBal 5 q :=
-  qBal_four_sq_eq_one_add_three_mul_fiveR q (by rw [Ring.inverse_eq_inv']; exact hqh.isUnit)
+  qBal_four_sq_eq_one_add_three_mul_fiveR q hqh
 
 /-- **Constructive Discharge of `KoideTopologicalProtectionHypothesis` (`def`, never `instance`):**
-Constructs `KoideTopologicalProtectionHypothesis F q vol41` over any `[Field F] [CharZero F]`
-directly from `[B : KoideSingletDoubletEquipartitionBridge F]` (discharged by open-strand cyclic
-trace uniqueness), non-zero electron amplitude `B.leptonRootMass 0 ≠ 0`, and the figure-eight
-saddle pin `(B.leptonRootMass 1)² (1 - q⁻¹)² = vol41 · (B.leptonRootMass 0)²`. -/
-def koideTopologicalProtection_of_bridge_and_vol41 [CharZero F] (q vol41 : F)
+Constructs `KoideTopologicalProtectionHypothesis F q vol41` over any `[CommRing F]` with
+`3`-torsion-freeness directly from `[B : KoideSingletDoubletEquipartitionBridge F]`, unit electron
+amplitude `IsUnit (B.leptonRootMass 0)`, and the figure-eight saddle pin. -/
+def koideTopologicalProtection_of_bridge_and_vol41 (h3 : ∀ z : F, 3 * z = 0 → z = 0)
+    (q vol41 : F)
     [B : KoideSingletDoubletEquipartition.KoideSingletDoubletEquipartitionBridge F]
-    (hu0 : B.leptonRootMass 0 ≠ 0)
-    (hmu : (B.leptonRootMass 1) ^ 2 * (1 - q⁻¹) ^ 2 = vol41 * (B.leptonRootMass 0) ^ 2) :
+    (hu0 : IsUnit (B.leptonRootMass 0))
+    (hmu : (B.leptonRootMass 1) ^ 2 * (1 - ri q) ^ 2 = vol41 * (B.leptonRootMass 0) ^ 2) :
     KoideTopologicalProtectionHypothesis F q vol41 where
   uAmp := B.leptonRootMass 0
   vAmp := B.leptonRootMass 1
   xAmp := B.leptonRootMass 2
-  h_u_unit := hu0.isUnit
-  h_protected_koide :=
-    (KoideSingletDoubletEquipartition.bridge_implies_resolvent_and_quartic
-      (fun z hz => (mul_eq_zero.mp hz).resolve_left (by norm_num))).1
-  h_muon_vol41 := by rw [Ring.inverse_eq_inv']; exact hmu
+  h_u_unit := hu0
+  h_protected_koide := (KoideSingletDoubletEquipartition.bridge_implies_resolvent_and_quartic h3).1
+  h_muon_vol41 := hmu
 
-/-- **Derived Monic $\sqrt{m_\tau / m_e}$ Quadratic Resolvent Welded to $\mathrm{Vol}(4_1)/\hbar_q^2$**:
-    Under `[h : KoideTopologicalProtectionHypothesis F q vol41]`, the normalized root ratios
-    `r_μ = h.vAmp / h.uAmp` and `r_τ = h.xAmp / h.uAmp` satisfy BOTH `r_μ² = vol41 / (1 - q⁻¹)²`
-    AND the parameter-free monic Koide quadratic `r_τ² - 4(1 + r_μ) r_τ + (1 + r_μ² - 4 r_μ) = 0`. -/
+/-- **Derived Monic $\sqrt{m_\tau / m_e}$ Quadratic Resolvent Welded to $\mathrm{Vol}(4_1)/\hbar_q^2$**
+    over any commutative ring. -/
 theorem tau_sqrt_ratio_resolvent_from_vol41
-    (q vol41 : F) (hq1 : 1 - q⁻¹ ≠ 0)
+    (q vol41 : F) (hq1 : IsUnit (1 - ri q))
     [h : KoideTopologicalProtectionHypothesis F q vol41] :
-    let rMu := h.vAmp / h.uAmp
-    let rTau := h.xAmp / h.uAmp
-    rMu ^ 2 = vol41 / (1 - q⁻¹) ^ 2 ∧
-    rTau ^ 2 - 4 * (1 + rMu) * rTau + (1 + rMu ^ 2 - 4 * rMu) = 0 := by
-  have hR := tau_sqrt_ratio_resolvent_from_vol41R q vol41
-    (by rw [Ring.inverse_eq_inv']; exact hq1.isUnit) (h := h)
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hR
-  exact hR
+    let rMu := h.vAmp * ri h.uAmp
+    let rTau := h.xAmp * ri h.uAmp
+    rMu ^ 2 = vol41 * ri ((1 - ri q) ^ 2) ∧
+    rTau ^ 2 - 4 * (1 + rMu) * rTau + (1 + rMu ^ 2 - 4 * rMu) = 0 :=
+  tau_sqrt_ratio_resolvent_from_vol41R q vol41 hq1
 
-end FieldForms
+end NamedRingForms
 
 end QOU.StandardModel.BringThreeGenerationsAndTauSatellite
