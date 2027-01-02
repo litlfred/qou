@@ -1,4 +1,4 @@
-# Can closed loops of matter give the line its strength?
+# Can matter give the line its strength?
 
 2027-01-02. Work item qou-vwl3. Research note: no page, number or definition changes. Follows the note on two charged bodies (#22857), where the strength of the line is free. By the owner's card of 2027-01-02 it stays open until a rule is found.
 
@@ -11,6 +11,8 @@ General model: letters `i` (all letters of all strands), each with a whole line 
 - **Rule F (loops).** `F(a)` is the sum of `u^(2aQ)` over the matter, weighted by a trace. The *induced form* is the second order of `F(a)/F(0)` in `a`.
 - **Rule S (self-consistent).** The line's own meeting `u^(a²)` is what its loops induce. Two versions: exactly for all `a`, or to second order.
 - **Rule R (ratio).** All strengths, of the line and of each strand, are induced by the same loops with one common constant.
+
+- **Rule D (duality), added before its proof.** From the owner, 2027-01-02, as relayed: *"strength of the line L.....   by duality needs to match matter"*. The manager's reading: a strand made of a letter of `V` and a letter of `W` is exterior when both crossings act together, `σ ⊗ σ = −1`. The line must cancel what is left of the full turn of two such strands in that state. To be settled: which strand the book means, and whether the exterior object of `V + W` in axiom S1 forces a value.
 
 **Tests, fixed now.**
 1. The first order of `F` must vanish, or the vacuum would be charged.
