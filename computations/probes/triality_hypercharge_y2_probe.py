@@ -7,6 +7,13 @@ Strands: u, d (T3 = ±1/2, charge T3 + Y/2) and ū, d̄ (negated). Lists of leng
 Scan Y = k/36, |Y| <= 4, and report every Y for which, for every list,
     total charge ∈ ℤ  ⟺  (n_q − n_q̄) ≡ 0 mod 3.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, pathlib
 from fractions import Fraction as F
 
@@ -43,5 +50,5 @@ out = {
     "consequence_eps_EM1_asymmetry_2Y": {str(y): str(2 * y) for y in sols if abs(y) <= 1},
 }
 p = pathlib.Path(__file__).with_name("triality-hypercharge-y2.witness.json")
-p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+p.write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=2, ensure_ascii=False) + "\n")
 print(json.dumps(out, indent=2, ensure_ascii=False))

@@ -75,7 +75,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import itertools
 import json
 import os
@@ -450,7 +450,7 @@ def main() -> int:
         "checks_total": len(results),
     }
     out = os.path.join(_COMPUTATIONS, "rev-pair-term-even-gap.witness.json")
-    atomic_write_json(out, json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), indent=2, ensure_ascii=True)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, ensure_ascii=True)
     print(f"witness -> {out}")
     return 0 if n_ok == len(results) else 1
 
