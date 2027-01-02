@@ -1,6 +1,6 @@
-Nuclei of two and three nucleons bind much less per nucleon than larger ones. This section collects three attempts to explain this. Each proposition below proves identities. The step from the identities to a nucleus is a choice or is open.
+Nuclei of two and three nucleons bind much less per nucleon than larger ones. This section collects three attempts to compute their binding. Each proposition below proves identities. The step from the identities to a nucleus is a choice or is open.
 
-The first attempt compares braids. [The bond deficit](#prop:light-nuclei-v3-bond-deficit) is the exact relative loss of trace when a second Borromean core is joined to a first. It is a pure number, and at the scale of the model it gives an energy far below the binding of the deuteron.
+The first attempt compares braids. [The bond deficit](#prop:light-nuclei-v3-bond-deficit) starts from the Borromean core, three strands braided so that no two of them are linked. Each braid has a number, its trace. The bond deficit is the exact relative loss of trace when a second core is joined to the first. It depends only on $q$, and at the scale of the model it gives an energy far below the binding of the deuteron.
 
 The second attempt treats each nucleon as a port of an electrical network. [The determinants of the port matrices](#prop:kirchhoff-tellegen-ckm-light-binding) are computed exactly. That these matrices are what remains of the quark strands is [a reading](#rem:kirchhoff-tellegen-port-reduction-reading), not a proved statement. Granting it, and with strengths chosen for the couplings, [two neutrons do not bind, while a proton and a neutron do](#rem:kirchhoff-tellegen-light-binding-signs).
 

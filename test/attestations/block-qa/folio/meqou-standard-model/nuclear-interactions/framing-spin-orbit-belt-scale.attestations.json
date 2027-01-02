@@ -119,6 +119,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package over [CommRing R] with unit A in R^x (q = A^4): strand-framing cancellation to q^{2l+1}, 2(l+1) equatorial belt occupancy and cumulative closures (2,8,20,28,50,82,126), V_0 > 0 scale homogeneity, and (41/676, 4/53) chamber projection bounds.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "60ee0845b955",
+          "ts": "6c59459b8a53",
+          "lean": "b54f7213bebd"
+        },
+        "result": "pass",
+        "evidence": "MATCH (statement and proof). framing_spinOrbit_belt_scale_package has the three items. Lean states the window cleared (41w < 676C, 53C < 4w, w < 53D, 430D < 11w) over an ordered ring, which over a field is the page's form. I redid the four linear combinations by hand. The evaluation at q_0 has no Lean, as the page says; I recomputed it and it holds (C_D = 0.05499, C_TV = 0.05311, both below 41/676 = 0.06065; rho = 1.22037; C_K inside both cones). Lean read, not compiled.",
+        "notes": "Independent read at fe79a6f6aa; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T15:09:25.000Z",
+        "reviewed_sha": "fe79a6f6aa8f5f105fcdeae07d5e2fe399dae4cc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

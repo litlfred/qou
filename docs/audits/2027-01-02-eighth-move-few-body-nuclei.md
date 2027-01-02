@@ -8,7 +8,7 @@ The section "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding
 
 | Page | Where it goes | Why |
 |---|---|---|
-| `prop:light-nuclei-v3-bond-deficit` with proof | speculations | one sentence of another page named it as a comparison; no result uses it |
+| `prop:light-nuclei-v3-bond-deficit` with proof | speculations | one proposition and its proof named it in a parenthesis, as a parallel; no result uses it |
 | `prop:kirchhoff-tellegen-ckm-light-binding` with proof, `rem:kirchhoff-tellegen-port-reduction-reading`, `rem:kirchhoff-tellegen-light-binding-signs` | speculations | determinants of small matrices; that the matrices describe nuclei is a reading, because the operator on the quark strands is not defined |
 | `prop:deuteron-and-hall-post-three-body` with proof | speculations | identities for a standard pion-exchange model; used only by the next page |
 | `prop:fujita-miyazawa-3n-bbn-qvalues` with proof | speculations | arithmetic identities; one theorem cited it without using it |
@@ -23,7 +23,7 @@ All of this follows the accepted plans of the two chapters.
 
 - The ribbon spin–orbit proposition and its proof lose one parenthesis each, which named the bond deficit as a parallel.
 - The theorem on the triton's axial current loses one citation.
-- Three pages on the operators of the Standard Model (Annexes) cited the port determinants. One link now goes to the two-port calculus in the same chapter, which proves the star–mesh step it is cited for. The other three are dropped, because the cited page did not prove the sentence or the sentence defines its terms itself.
+- Three pages on the operators of the Standard Model (Annexes) cited the port determinants. One link now goes to the two-port calculus in the same chapter, whose item 3 proves the step from star to triangle; the cell named the opposite direction and is corrected. One now goes to the proposition that proves the identities of row 32. The other two are dropped, because the sentence defines its terms itself.
 - The chapter thread and the openings of two sections are adapted.
 - The accuracy table keeps its three rows on these pages. Only the links change.
 
@@ -31,6 +31,8 @@ All of this follows the accepted plans of the two chapters.
 
 - The identities of the first three propositions that carry the argument hold by exact computation: both braid traces, the three port determinants, and the two cancellations at the origin (`docs/audits/2027-01-02-eighth-move-few-body-check.py`, needs `sympy`).
 - The bond deficit at the input $q_0$ is $0.0015$, which gives $6.3$ keV at the scale of the model. The new opening says "far below the binding of the deuteron" for this ($2.2$ MeV).
+
+- Found by the independent reader, older than this move and left for a separate repair: in the port-determinant proposition, item 3 compares $1 + 4g^2$ with the deuteron, where the determinant printed above it gives $1 + 6g^2$ at the same value. The sign is the same in both cases. The remark on light nuclei uses the right one.
 
 ## Conjectures
 

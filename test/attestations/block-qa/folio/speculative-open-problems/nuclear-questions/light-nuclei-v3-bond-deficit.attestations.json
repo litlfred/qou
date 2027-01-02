@@ -104,6 +104,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package over [CommRing R] (and field F for r_2 = t_4/t_3): generic-(z, h) traces t_3, t_4 of V_0^3 and V_1^3 V_0^3, cleared convention-D defect -(3 + h^2), and 1 - r_2 = (3/4)h^4 + (13/16)h^6 + O(h^8).",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "04095c5c5787",
+          "ts": "b2a2a7ac6469",
+          "lean": "5e83e37d8ccf"
+        },
+        "result": "pass",
+        "evidence": "MATCH (statement and proof). Lean assumes units in a commutative ring, which covers the page's field. I recomputed both traces in H_3 and H_4: exact. At q_0: h = 0.209060, 1 - r_2 = 0.00150284, ln(1/r_2) = 0.00150397, 6.30 keV. All as printed. Lean read, not compiled.",
+        "notes": "Independent read at fe79a6f6aa; entered from the reviewer's message by the session that edited the page.",
+        "reviewed_at": "2027-01-02T15:09:25.000Z",
+        "reviewed_sha": "fe79a6f6aa8f5f105fcdeae07d5e2fe399dae4cc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
