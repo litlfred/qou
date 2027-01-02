@@ -447,6 +447,13 @@ Another session read all changes against the pages. These places were corrected:
 
 The removed passage on the odd windings is in the Recycle Bin word for word, in the copy `retired-blocks/2026-12-23-seven-cited-results/eightfold-way/eightfold-open-problems.md`.
 
+## Two pages that still make the claim
+
+Not changed, for the owner:
+
+- `symmetry-preserving-leptons.md`: "The genus saturation at $T_{2,9}$ excludes fourth and higher generations." The accepted plan moves this page to the speculations.
+- `t211-ideal-annihilation.md`: it calls the fourth-generation candidate "topologically annihilated".
+
 ## The owner's two answers, 2027-01-02
 
 **The kaon ratio.** On the four introduction pages, before: "They are marked as fitted wherever they are used." After:

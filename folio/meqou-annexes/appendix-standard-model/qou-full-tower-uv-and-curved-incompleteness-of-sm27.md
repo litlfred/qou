@@ -16,8 +16,8 @@ $$
 
    The neutral kernel index Row 36 · $Z[\ker G_{\mathrm{SM}}]$ — Mathematical: gauge-quotient kernel $\ker\rho_{G_{\mathrm{SM}}} \subset H_n(q)$ ($w = 0$, $6Y = 0$, colour and weak singlet) and non-Markov centre; Physical: **:refterm[Balanced-writhe knot energy]{#balanced-writhe-knot-energy}** (zero-net-writhe gauge-silent knot sector) — is not among these eight active terms; whether it is populated at low energy is an open question.
 
-2. *Two algebraic exclusions of free Physics Standard Model degrees ($\mathcal{O}_{\mathrm{SM}}^{\mathrm{free}} \setminus \mathcal{O}_{\mathrm{QOU}}$).*
-   - *Fourth-generation winding-$9$ fission threshold:* The balanced quantum integers $[3]_q := q^2 + 1 + q_{\mathrm{Inv}}^2$ and $[9]_q := \sum_{j=-4}^{4} q^{2j}$ satisfy
+2. *One inequality of the odd ladder, and one algebraic exclusion of a free Physics Standard Model degree ($\mathcal{O}_{\mathrm{SM}}^{\mathrm{free}} \setminus \mathcal{O}_{\mathrm{QOU}}$).*
+   - *Winding-$9$ inequality of the odd ladder:* The balanced quantum integers $[3]_q := q^2 + 1 + q_{\mathrm{Inv}}^2$ and $[9]_q := \sum_{j=-4}^{4} q^{2j}$ satisfy
 
 $$
   [9]_q - 3[3]_q \;=\; (q - q_{\mathrm{Inv}})^2 [3]_q^3 \;>\; 0,

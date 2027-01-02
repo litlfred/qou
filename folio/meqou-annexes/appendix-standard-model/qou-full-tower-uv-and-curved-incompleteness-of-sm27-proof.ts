@@ -4,7 +4,7 @@ export default proof({
   label: "prf:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
   of: "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
   title:
-    "Proof of full-tower incompleteness of the $27$-term Physics Standard Model the winding-$9$ inequality of the odd ladder, and algebraic exclusion of tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$",
+    "Proof of full-tower incompleteness of the $27$-term Physics Standard Model, the winding-$9$ inequality of the odd ladder, and algebraic exclusion of tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$",
   uses: [
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "prop:qou-flat-d4-operator-exhaustion",
