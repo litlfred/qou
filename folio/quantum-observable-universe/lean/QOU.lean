@@ -937,6 +937,7 @@ import HeckeTemperleyLieb.JonesFourBraidExample
 import HeckeTemperleyLieb.JonesFourthRoot
 import HeckeTemperleyLieb.JonesFourthRootLinks
 import HeckeTemperleyLieb.JonesKnotModEight
+import HeckeTemperleyLieb.JonesPrimePowerLevel
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.JonesSixthRoot
 import HeckeTemperleyLieb.JonesThreeBraid
@@ -4850,7 +4851,6 @@ import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.QGeometricLanglands
 import QOU.InformationTheory.QouPNeqNp
-import QOU.InformationTheory.QuantumComputationalUniversality
 import QOU.InformationTheory.ReebTuringClassical
 import QOU.InformationTheory.ReversibleHistoryMap
 import QOU.InformationTheory.SkeinGradeConnective
