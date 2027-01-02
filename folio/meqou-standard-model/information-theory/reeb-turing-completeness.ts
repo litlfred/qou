@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-geometry-and-mass:prop:reeb-turing-completeness-classical",
     "meqou-foundations:def:categorical-reeb-derivation",
-    "def:computational-horizon",
+    "meqou-geometry-and-mass:def:computational-horizon",
     "meqou-geometry-and-mass:def:observable-mtc",
     "meqou-geometry-and-mass:rem:skein-turing-machine",
   ],

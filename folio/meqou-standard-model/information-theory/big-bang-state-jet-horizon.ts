@@ -8,5 +8,5 @@ export default remark({
     "big-bang-state", "jet-horizon", "initial-conditions",
     "degree-zero", "deep-quantum",
   ],
-  uses: ["meqou-geometry-and-mass:def:big-bang-state", "def:jet-horizon"],
+  uses: ["meqou-geometry-and-mass:def:big-bang-state", "meqou-geometry-and-mass:def:jet-horizon"],
 });

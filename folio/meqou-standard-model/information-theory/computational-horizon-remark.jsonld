@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The computational horizon as a jet horizon on the resolution tree",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-computational-horizon"
+    "papers/meqou-geometry-and-mass/blocks/def-computational-horizon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-computational-horizon",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-computational-horizon",
   "tags": [
     "definition-commentary"
   ],

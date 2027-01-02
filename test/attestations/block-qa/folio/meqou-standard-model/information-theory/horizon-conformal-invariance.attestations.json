@@ -80,6 +80,20 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against HorizonConformalInvarianceStatement.lean :: QOU.horizon_conformal_invariance_statement: unit-stable O(U)-submodule Gamma(U, A_0) satisfies lambda Gamma(U, A_0) = Gamma(U, A_0), invariant quotients, and conformal invariance of the jet horizon locus H on U.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      },
+      {
+        "field_hash": {
+          "md": "ad55b917e7c2",
+          "ts": "a219da9f654d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b3adf97913d0e91348cd2128defcbfba3dc5105",
+        "evidence": "Only the address of one link changed: the jet horizon moved to the chapter Information of Volume 1, and its label gained the volume in front. The words of the statement and the Lean are unchanged since the last pass."
       }
     ],
     "proof-statement-integrity": [

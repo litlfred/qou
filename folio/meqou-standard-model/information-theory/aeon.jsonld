@@ -14,8 +14,8 @@
   "kind": "definition",
   "title": "Aeon",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-observable-subcategory",
-    "papers/meqou-standard-model/blocks/def-jet-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon",
     "papers/meqou-geometry-and-mass/blocks/def-big-bang-state"
   ],
   "tags": [

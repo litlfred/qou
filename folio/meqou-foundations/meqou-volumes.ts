@@ -105,6 +105,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "climax-volume-mass",
       "mechanics-of-the-aether",
       "fluid-dynamics",
+      "information",
     ],
   },
   {

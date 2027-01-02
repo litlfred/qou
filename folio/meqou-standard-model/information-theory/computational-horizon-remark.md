@@ -1,6 +1,6 @@
-A :refterm[computational horizon]{#computational-horizon} is a barrier where evaluation outpaces verification. The resolution tree $\mathcal{R}(L)$ of a computation has leaves representing discrete histories, and its individual resolution paths furnish witnesses.
+A :refterm[computational horizon]{#meqou-geometry-and-mass:computational-horizon} is a barrier where evaluation outpaces verification. The resolution tree $\mathcal{R}(L)$ of a computation has leaves representing discrete histories, and its individual resolution paths furnish witnesses.
 
-The computational horizon applies the :refterm[jet horizon]{#jet-horizon} directly to the resolution tree. It separates the degree-$0$ answer from the degree $\geq 1$ witnesses via a codimension-$1$ barrier. This barrier turns opaque when the Markov trace fails to factor the Skein polynomial into $O(\mathrm{poly}(c))$ terms.
+The computational horizon applies the :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon} directly to the resolution tree. It separates the degree-$0$ answer from the degree $\geq 1$ witnesses via a codimension-$1$ barrier. This barrier turns opaque when the Markov trace fails to factor the Skein polynomial into $O(\mathrm{poly}(c))$ terms.
 
 **Structural parallel with the jet horizon.**
 

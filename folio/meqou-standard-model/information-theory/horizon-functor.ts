@@ -12,7 +12,7 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "def:observable-subcategory",
+    "meqou-geometry-and-mass:def:observable-subcategory",
     "def:aeon",
   ],
 });

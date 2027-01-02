@@ -3,7 +3,7 @@ quantum mechanics \cite{thooft2016} works with Bell's notion of beables, organis
 **beable algebra** $\mathcal{A}_{\mathrm{beable}}$, a maximal
 commuting subalgebra of observables whose simultaneous eigenstates
 constitute the ontological basis of the underlying deterministic
-:refterm[aether]{#meqou-annexes:aether}. The framework's :refterm[observable subcategory]{#observable-subcategory}
+:refterm[aether]{#meqou-annexes:aether}. The framework's :refterm[observable subcategory]{#meqou-geometry-and-mass:observable-subcategory}
 $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ realises
 this notion structurally, with the following dictionary:
 

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The horizon reading of incompleteness",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
-    "papers/meqou-standard-model/blocks/def-jet-horizon"
+    "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
   "tags": [
     "incompleteness",
     "jet-horizon",

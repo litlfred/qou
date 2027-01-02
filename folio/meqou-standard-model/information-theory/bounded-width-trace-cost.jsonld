@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A fixed-width trace costs linear time, not $3^c$",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-computational-horizon",
+    "papers/meqou-geometry-and-mass/blocks/def-computational-horizon",
     "papers/meqou-standard-model/blocks/prop-skein-polynomial-transfer-matrix"
   ],
   "tags": [

@@ -179,6 +179,20 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "03866242cf8d",
+          "ts": "73bc14b412a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b3adf97913d0e91348cd2128defcbfba3dc5105",
+        "evidence": "Only the address of one link changed: the jet horizon moved to the chapter Information of Volume 1, and its label gained the volume in front. The words of the statement and the Lean are unchanged since the last pass."
       }
     ],
     "proof-statement-integrity": [

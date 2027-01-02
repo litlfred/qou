@@ -409,8 +409,6 @@ export default chapter({
         "gs-normal-form-crystal-readings-proof",
         "braid-exclusion-symmetric-character-ratio",
         "braid-exclusion-symmetric-character-ratio-proof",
-        "skein-transseries-counting-barrier",
-        "skein-transseries-counting-barrier-proof",
       ],
     }),
   ],

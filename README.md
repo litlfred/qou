@@ -95,6 +95,7 @@ and shows `—` for a chapter that has not been published.
 | 4 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
 | 5 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
 | 6 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
+| 7 | Information | [`information/`](folio/meqou-geometry-and-mass/information/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter
 

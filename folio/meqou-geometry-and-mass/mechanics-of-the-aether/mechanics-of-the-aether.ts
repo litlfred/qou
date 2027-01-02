@@ -1,15 +1,15 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: Mechanics of the Aether. Closes Volume I, Mechanics.
+ * Chapter: Mechanics of the Aether. Part of Volume 1.
  *
  * Owner 2026-12-18: emergence pullback, "a mix of A and B ... current sections
  * are not optimized" (17:46Z); plan approved "agreed. go" (20:41Z). Blocks of
  * the emergence chapters that cite nothing in Volumes II or III move here,
  * regrouped by topic. Labels are unchanged, so every uses[] edge is kept.
  * Sections so far: 1 quantum pressure, 2 q-Navier--Stokes and vortices,
- * 3 the Navier--Stokes obstruction, 4 the Reeb clock, 5 heat, entropy and
- * temperature, 6 computation and channels, 7 the classical limit, 8 gravity and
+ * 3 the Navier--Stokes obstruction, 4 the Reeb clock, 5 heat and
+ * temperature, 6 computation, 7 the classical limit, 8 gravity and
  * horizons. Every chapter and section opens with a narrative intro (owner
  * 2026-12-18, 21:11Z).
  */
@@ -199,7 +199,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Heat, entropy and temperature",
+      title: "Heat and temperature",
       label: "sec:aether-heat-entropy",
       renamedFrom: ["sec:q-heat-kernel-analysis"],
       blocks: [
@@ -226,31 +226,20 @@ export default chapter({
         "quantum-temperature",
         "quantum-temperature-remark",
         "quantum-temperature-interpretation",
-        "quantum-entropy",
-        "boltzmann-constant",
-        "boltzmann-constant-motivation",
         "q-gaussian-solves-q-heat-interpretation",
         "q-heat-kernel-peter-weyl-interpretation",
       ],
     }),
     section({
-      title: "Computation and channels",
+      title: "Computation",
       label: "sec:aether-computation",
       blocks: [
         "aether-computation-intro",
-        "reeb-turing-completeness-classical",
-        "reeb-turing-completeness-classical-proof",
-        "block-rigidity",
-        "block-rigidity-proof",
         "toffoli-hadamard-universality",
         "flw-jones-wenzl-density",
         "skein-turing-machine",
         "jvw-tractable-orders",
         "jvw-tractable-orders-proof",
-        "one-dim-qou-channel",
-        "parallel-fibre-noninteraction",
-        "parallel-fibre-noninteraction-proof",
-        "fibre-channel-capacity",
       ],
     }),
     section({

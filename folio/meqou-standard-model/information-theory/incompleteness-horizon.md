@@ -1,6 +1,6 @@
 In the classical setting, circuits of reversible Toffoli gates \cite{toffoli1980,bennett1973} compute every finite bit function and three-dimensional steady contact Reeb flows simulate arbitrary Turing machines ([classical Reeb Turing completeness](#meqou-geometry-and-mass:prop:reeb-turing-completeness-classical)), while on the unit circle $|q| = 1$ at admissible roots of unity $q^2 = e^{2\pi i / r}$ unitary braid representations achieve special-unitary density on irreducible Jones--Wenzl summands ([Freedman--Larsen--Wang summand density](#meqou-geometry-and-mass:prop:flw-jones-wenzl-density)). For real $q > 0$ with $q \neq 1$, finite Hecke schedules remain algebraically invertible, because the quadratic relation makes each generator invertible, though non-unitary. Whenever arithmetic is encoded into such a countable braid-program repertoire ([Skein Turing machine](#meqou-geometry-and-mass:rem:skein-turing-machine)), Gödel's first incompleteness theorem \cite{goedel1931} and Turing's halting theorem \cite{turing1936} guarantee true degree-$0$ predicates that no finite derivation or terminating algorithm decides.
 
-Within the QOU, Turing undecidability, Gödel incompleteness, and horizon opacity arise as three faces of a single structural mechanism: **the inaccessibility of degree-$0$ sections** ([the geometry of incompleteness](#thm:geometry-of-incompleteness)).
+Within the QOU, Turing undecidability, Gödel incompleteness, and horizon opacity arise as three faces of a single structural mechanism: **the inaccessibility of degree-$0$ sections** ([the geometry of incompleteness](#meqou-geometry-and-mass:thm:geometry-of-incompleteness)).
 
 **The triangle.**
 
@@ -14,7 +14,7 @@ All three vertices rest on the filtration split between degree-$0$ data (the dec
 
 **Incompleteness is computational-horizon non-emptiness.**
 
-Any section $E \in \Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ that does not factor through a finite braid computation acts as a Gödelian degree-$0$ datum. The locus cut out by such sections is the [computational horizon](#def:computational-horizon) $\mathcal{H}_c = V(\mathfrak{h}_c)$, bounding the :refterm[polynomial observable subcategory]{#polynomial-observable-subcategory} $\mathcal{R}^{\circ}$ along the [computational boundary](#def:computational-boundary):
+Any section $E \in \Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ that does not factor through a finite braid computation acts as a Gödelian degree-$0$ datum. The locus cut out by such sections is the [computational horizon](#meqou-geometry-and-mass:def:computational-horizon) $\mathcal{H}_c = V(\mathfrak{h}_c)$, bounding the :refterm[polynomial observable subcategory]{#meqou-geometry-and-mass:polynomial-observable-subcategory} $\mathcal{R}^{\circ}$ along the [computational boundary](#meqou-geometry-and-mass:def:computational-boundary):
 
 $$
   \text{G\"{o}del--Turing diagonal witness}
@@ -27,7 +27,7 @@ $$
 
 **Comparison with physical horizon opacity.**
 
-In the physical horizon dictionary developed later in this chapter, the jet-horizon condition $\Gamma(\mathcal{H}, A_0) = 0$ mirrors $\Gamma(\mathcal{H}_c, A_0) = 0$: degree $\geq 1$ boundary evidence can propagate across the horizon surface while exact degree-$0$ interior answers remain unextractable by bounded external observers \cite{hawking1975}. Under this reading, information behind a horizon is neither algebraically destroyed nor finitely computable from outside: it occupies the semantic complement $\Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ forced whenever a countable computation system embeds arithmetic ([incompleteness implies non-empty horizon](#prop:incompleteness-implies-horizon)).
+In the physical horizon dictionary developed later in this chapter, the jet-horizon condition $\Gamma(\mathcal{H}, A_0) = 0$ mirrors $\Gamma(\mathcal{H}_c, A_0) = 0$: degree $\geq 1$ boundary evidence can propagate across the horizon surface while exact degree-$0$ interior answers remain unextractable by bounded external observers \cite{hawking1975}. Under this reading, information behind a horizon is neither algebraically destroyed nor finitely computable from outside: it occupies the semantic complement $\Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ forced whenever a countable computation system embeds arithmetic ([incompleteness implies non-empty horizon](#meqou-geometry-and-mass:prop:incompleteness-implies-horizon)).
 
 **Self-reference across regimes.**
 

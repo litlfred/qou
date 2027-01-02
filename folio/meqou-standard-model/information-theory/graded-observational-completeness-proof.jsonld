@@ -15,8 +15,8 @@
   "title": "Proof of inner versus outer cellular-automaton decidability and graded Gödel completeness",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
-    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
-    "papers/meqou-standard-model/blocks/def-jet-horizon"
+    "papers/meqou-geometry-and-mass/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-geometry-and-mass/blocks/def-jet-horizon"
   ],
   "cites": [
     "references/goedel1930",

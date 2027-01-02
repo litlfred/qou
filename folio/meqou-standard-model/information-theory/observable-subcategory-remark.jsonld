@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Observability, complement and components of the observable subcategory",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-observable-subcategory"
+    "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-observable-subcategory",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-observable-subcategory",
   "tags": [
     "definition-commentary"
   ],

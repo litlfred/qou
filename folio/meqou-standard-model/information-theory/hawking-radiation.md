@@ -1,4 +1,4 @@
-The :refterm[jet horizon]{#jet-horizon} provides an algebraic model of a black hole event horizon.
+The :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon} provides an algebraic model of a black hole event horizon.
 
 Hawking radiation \cite{hawking1975} predicts that black holes emit thermal radiation at temperature $T_H = \hbar c^3 / (8\pi G M k_B)$. This radiation carries no internal information. It exhibits a Planck spectrum determined entirely by the mass $M$.
 

@@ -11,7 +11,7 @@ $$
   \bigr\}.
 $$
 
-Each boundary object represents a :refterm[jet horizon]{#jet-horizon} or a :refterm[big bang state]{#meqou-geometry-and-mass:big-bang-state}.
+Each boundary object represents a :refterm[jet horizon]{#meqou-geometry-and-mass:jet-horizon} or a :refterm[big bang state]{#meqou-geometry-and-mass:big-bang-state}.
 
 An **:defterm[approach]{#horizon-approach}** of $\mathcal{A}$ to $\mathcal{Y} \in \partial\mathcal{A}$ is a cofiltered diagram $(\mathcal{X}_j)$ of objects of $\mathcal{A}$ with limit $\mathcal{Y}$. The boundary datum of $\mathcal{A}$ at $\mathcal{Y}$ along the approach is computed inside $\mathcal{A}$ alone, as the colimit of the degree $\geq 1$ data:
 $$

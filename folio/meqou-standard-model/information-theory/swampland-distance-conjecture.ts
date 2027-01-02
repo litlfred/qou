@@ -3,9 +3,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:swampland-distance-conjecture",
   title: "Swampland correspondence: the brane tower and the Distance Conjecture",
-  interprets: "def:jet-horizon",
+  interprets: "meqou-geometry-and-mass:def:jet-horizon",
   uses: [
-    "def:jet-horizon",
+    "meqou-geometry-and-mass:def:jet-horizon",
     "meqou-foundations:def:recursive-brane-tower",
     "meqou-foundations:def:direct-limit-algebra",
   ],

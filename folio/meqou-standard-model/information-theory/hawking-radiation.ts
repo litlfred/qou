@@ -7,9 +7,9 @@ export default remark({
     "hawking-radiation", "jet-horizon", "event-horizon",
     "black-hole", "thermal-radiation",
   ],
-  interprets: "def:jet-horizon",
+  interprets: "meqou-geometry-and-mass:def:jet-horizon",
   uses: [
-    "def:jet-horizon",
+    "meqou-geometry-and-mass:def:jet-horizon",
     "meqou-geometry-and-mass:def:operational-entropy",
   ],
   cites: ["hawking1975", "bekenstein1973"],
