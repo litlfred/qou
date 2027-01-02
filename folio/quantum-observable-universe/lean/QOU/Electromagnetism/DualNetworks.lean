@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Group.Embedding
 import QOU.Electromagnetism.StarPlaquetteField
@@ -416,5 +417,65 @@ theorem pair_beside (U : Rˣ) (n Q : ℤ) :
   rw [h1, h2, mul_add]; simp only [Units.val_mul]
 
 end PairBeside
+
+section TwoThreeMove
+
+/-- **(i) Faces, 2 → 3.** The inner face before the move has flux `φ`; after it the three new faces
+have fluxes `xᵢ + z`, with `z` the phase of the new edge, summed. The outer faces cancel. If for all
+`φ` and all `x₀, x₁, x₂` the weight `W φ` equals `C` times the sum, then `W` is constant. The
+independence of `φ` and the `xᵢ` is a property of the figure: the inner face shares no relation with
+the three new faces. -/
+theorem face_two_three {Φ R : Type*} [AddCommGroup Φ] [Fintype Φ] [CommRing R]
+    (W W₀ W₁ W₂ : Φ → R) (C : R)
+    (h : ∀ φ x₀ x₁ x₂, W φ = C * ∑ z, W₀ (x₀ + z) * W₁ (x₁ + z) * W₂ (x₂ + z)) (φ φ' : Φ) :
+    W φ = W φ' := by
+  rw [h φ 0 0 0, h φ' 0 0 0]
+
+/-- **(ii) Faces, 2 → 4** (four dimensions). All four faces carry the same weight `W ≥ 0` over a
+finite group of phases. If the sum over `z` of `∏ᵢ W(xᵢ + z)` does not depend on the `xᵢ`, then `W` is
+constant. Proof: at `(0, 0, a, a)` and `(0, 0, 0, 0)` the sums agree, so
+`Σ_z (W(z)² − W(z+a)²)² = 0`. A finite group of phases is enough; no charge parts are used. -/
+theorem face_two_four {Φ S : Type*} [AddCommGroup Φ] [Fintype Φ] [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] (W : Φ → S) (hW : ∀ x, 0 ≤ W x) (K : S)
+    (h : ∀ x₀ x₁ x₂ x₃, ∑ z, W (x₀ + z) * W (x₁ + z) * W (x₂ + z) * W (x₃ + z) = K) (a b : Φ) :
+    W a = W b := by
+  have sq : ∀ c, ∀ z, W z ^ 2 = W (c + z) ^ 2 := by
+    intro c
+    have h0 := h 0 0 0 0
+    have hc := h 0 0 c c
+    simp only [zero_add] at h0 hc
+    have hsum : ∑ z, (W z ^ 2 - W (c + z) ^ 2) ^ 2 = 0 := by
+      have e : ∀ z, (W z ^ 2 - W (c + z) ^ 2) ^ 2
+          = W z * W z * W z * W z - 2 * (W z * W z * W (c + z) * W (c + z))
+            + W (c + z) * W (c + z) * W (c + z) * W (c + z) := fun z => by ring
+      simp only [e, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      have shift : ∑ z, W (c + z) * W (c + z) * W (c + z) * W (c + z) = ∑ z, W z * W z * W z * W z :=
+        Fintype.sum_equiv (Equiv.addLeft c) _ _ (fun z => rfl)
+      rw [shift, h0, hc]; ring
+    intro z
+    have := (Finset.sum_eq_zero_iff_of_nonneg (fun z _ => sq_nonneg _)).1 hsum z (Finset.mem_univ z)
+    have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
+    linarith
+  have e := sq (b - a) a
+  rw [show b - a + a = b by abel] at e
+  exact (pow_left_inj₀ (hW a) (hW b) two_ne_zero).1 e
+
+/-- **(iii) Edges.** Over any commutative group of phases, with values in a commutative group: if
+`f(a − b) G(a) H(b) = K(a) K'(b)` for all `a, b`, then `f(x + y) f(0) = f(x) f(y)`, so `f` is a
+constant times a character: one fixed charge. `G, H, K, K'` collect the nine old edges and the corner
+factors. -/
+theorem edge_two_three {A M : Type*} [AddCommGroup A] [CommGroup M] (f G H K K' : A → M)
+    (h : ∀ a b, f (a - b) * G a * H b = K a * K' b) (x y : A) :
+    f (x + y) * f 0 = f x * f y := by
+  have hf : ∀ a b, f (a - b) = K a * K' b * (G a)⁻¹ * (H b)⁻¹ := fun a b => by
+    rw [← h a b, mul_right_comm (f (a - b) * G a) (H b), mul_inv_cancel_right, mul_inv_cancel_right]
+  have e1 := hf x (-y); have e2 := hf 0 0; have e3 := hf x 0; have e4 := hf 0 (-y)
+  rw [sub_neg_eq_add] at e1
+  rw [sub_self] at e2
+  rw [sub_zero] at e3
+  rw [zero_sub, neg_neg] at e4
+  rw [e1, e2, e3, e4]; ac_rfl
+
+end TwoThreeMove
 
 end QOU.Electromagnetism.DualNetworks

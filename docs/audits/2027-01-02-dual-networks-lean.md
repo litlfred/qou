@@ -22,9 +22,9 @@ Setting, given by the manager and not read from a page: light is a network whose
 ## 2. What is proved
 
 Lean:
-- `QOU/Electromagnetism/DualNetworks.lean`: 29 theorems over a commutative group or ring; order only in `thomson_unique`.
+- `QOU/Electromagnetism/DualNetworks.lean`: 32 theorems over a commutative group or ring; order only in `thomson_unique` and `face_two_four`.
 - `QOU/Transcendental/Observations/StarPlaquetteResistance.lean`: 1 theorem, the one archimedean statement (ℝ, π).
-Both pass lean-direct (`-DautoImplicit=false -s 65536`) with exit 0 and no warnings. All 30 theorems use at most `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`.
+Both pass lean-direct (`-DautoImplicit=false -s 65536`) with exit 0 and no warnings. All 33 theorems use at most `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`.
 Check script: `docs/audits/scripts/dual_networks_check.py` (integers and sympy, exact, 31/31).
 
 **1. Time on the powers of a line.** Take a commutative group M, a function t: ℤ → M and a full turn λ, with the balance law t(a + b) = t(a)·t(b)·λ^{ab}.
@@ -85,8 +85,15 @@ because −(k + n)² + 2(k + n)n = −k² + n². For a subgroup H of charges wit
 - Following the manager's correction (a), nothing here is called an electric part of T. The twists q^{9/5} and q^{14/5} are the fifth roots of the values above.
 
 **(c) A pair beside an edge** (`pair_beside`). For an edge of charge n with a pair of charge Q beside it in either direction, U^{−(n−Q)²} + U^{−(n+Q)²} = U^{−n²} U^{−Q²} (U^{2Qn} + U^{−2Qn}). This is exact, for a unit U of any commutative ring. With weight w the sum is U^{−n²}(1 + w′(U^{2Qn} + U^{−2Qn})), where w′ = w·U^{−Q²}.
-- *Second order* (script, analytic): with U = e^a the cost is a_eff n² + … with a_eff = a − 4a²Q²w/(1 + 2w). So 1/a_eff = 1/a + 4Q²w/(1 + 2w) to leading order: the pair acts as a parallel path whose conductance grows as Q². This agrees with #22966 §6.
-- The statement that no positive charge-dependent weight survives the 2-3 move is left until the checker has agreed to it, as the manager asked.
+- *Second order* (script, analytic): with U = e^a the cost is a_eff n² + … with a_eff = a − 4a²Q²w′/(1 + 2w′), where w′ = w·U^{−Q²} as above. Using w in place of w′ changes only the next order. So 1/a_eff = 1/a + 4Q²w/(1 + 2w) to leading order: the pair acts as a parallel path whose conductance grows as Q². This agrees with #22966 §6.
+
+**(d) Weights that see the charge, and the 2-3 move** (`face_two_three`, `face_two_four`, `edge_two_three`; the form the checker agreed to).
+- *(i) Faces, 2 → 3.* The weights sit on the faces. The outer faces are nowhere zero and cancel. The premise is that for all phases, W(φ) = C·Σ_z W₀(x₀+z)W₁(x₁+z)W₂(x₂+z), with φ and the xᵢ chosen independently. Then W is constant. The independence comes from the figure: the inner face before the move and the three new faces after it share no relation between φ and the differences xᵢ − xⱼ.
+- *(ii) Faces, 2 → 4* (four dimensions). All four faces carry the same weight W ≥ 0, over a finite group of phases. If Σ_z ∏ᵢ W(xᵢ + z) does not depend on the xᵢ, then W is constant.
+  - The proof is elementary and needs no charge parts. At (0, 0, a, a) and (0, 0, 0, 0) the sums agree, so Σ_z (W(z)² − W(z+a)²)² = 0. Hence W² is constant, and W ≥ 0 makes W constant.
+  - A finite group of phases is enough for the Lean statement.
+- *(iii) Edges.* Take any commutative group of phases, with values in a commutative group. If f(a − b)·G(a)·H(b) = K(a)·K′(b) for all a and b, then f(x + y)·f(0) = f(x)·f(y). So f is a constant times a character: it sees one fixed charge and nothing else. G, H, K and K′ collect the nine old edges and the corner factors.
+- *Not covered:* weights on tetrahedra, and corner weights that depend on all the charges meeting at a corner.
 
 ## 3. Not done here
 
