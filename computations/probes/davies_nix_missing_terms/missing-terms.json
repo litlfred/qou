@@ -1,0 +1,580 @@
+{
+  "now": {
+    "binding_median_pct": "0.677611310596",
+    "qalpha_median_pct": "28.7263833024",
+    "qalpha_heavy_median_pct": "27.3601472693",
+    "qalpha_heavy_signed_median_MeV": "-0.951352773096",
+    "qbeta_median_pct": "19.8472787221",
+    "n_deformed": 123,
+    "210Po": {
+      "Q_nuclear_MeV": "2.9355421783",
+      "Q_atomic_MeV": "2.9355421783",
+      "log10_T_ratio": "21.0686231278",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.13554227673",
+      "Q_atomic_MeV": "7.13554227673",
+      "log10_T_ratio": "5.38758890061",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.73032198342",
+      "Q_atomic_MeV": "6.73032198342",
+      "log10_T_ratio": "3.86268705648",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.18860401111",
+      "Q_atomic_MeV": "6.18860401111",
+      "log10_T_ratio": "-2.63791968364",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.47377765199",
+      "Q_atomic_MeV": "6.47377765199",
+      "log10_T_ratio": "-8.33823794501",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "6.05275758283",
+      "Q_atomic_MeV": "6.05275758283",
+      "log10_T_ratio": "-11.5039440988",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.86291342281"
+  },
+  "A1": {
+    "binding_median_pct": "0.677611310596",
+    "qalpha_median_pct": "28.7783336167",
+    "qalpha_heavy_median_pct": "27.6743138356",
+    "qalpha_heavy_signed_median_MeV": "-0.980105180289",
+    "qbeta_median_pct": "19.7243805735",
+    "n_deformed": 123,
+    "210Po": {
+      "Q_nuclear_MeV": "2.9355421783",
+      "Q_atomic_MeV": "2.90487451108",
+      "log10_T_ratio": "21.0686231278",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.13554227673",
+      "Q_atomic_MeV": "7.10487460952",
+      "log10_T_ratio": "5.38758890061",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.73032198342",
+      "Q_atomic_MeV": "6.6996543162",
+      "log10_T_ratio": "3.86268705648",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.18860401111",
+      "Q_atomic_MeV": "6.15691555457",
+      "log10_T_ratio": "-2.63791968364",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.47377765199",
+      "Q_atomic_MeV": "6.44105962855",
+      "log10_T_ratio": "-8.33823794501",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "6.05275758283",
+      "Q_atomic_MeV": "6.01795462459",
+      "log10_T_ratio": "-11.5039440988",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.86291342281"
+  },
+  "A2": {
+    "binding_median_pct": "0.677611310596",
+    "qalpha_median_pct": "27.4069885412",
+    "qalpha_heavy_median_pct": "26.3393249136",
+    "qalpha_heavy_signed_median_MeV": "-0.881554085131",
+    "qbeta_median_pct": "19.8309178434",
+    "n_deformed": 412,
+    "210Po": {
+      "Q_nuclear_MeV": "2.9355421783",
+      "Q_atomic_MeV": "2.9355421783",
+      "log10_T_ratio": "21.0688620335",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.13554227673",
+      "Q_atomic_MeV": "7.13554227673",
+      "log10_T_ratio": "5.38775984562",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.73032198342",
+      "Q_atomic_MeV": "6.73032198342",
+      "log10_T_ratio": "3.87339799427",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.18860401111",
+      "Q_atomic_MeV": "6.18860401111",
+      "log10_T_ratio": "-2.43635817105",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.47377765199",
+      "Q_atomic_MeV": "6.47377765199",
+      "log10_T_ratio": "-8.01261006218",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "5.62224442994",
+      "Q_atomic_MeV": "5.62224442994",
+      "log10_T_ratio": "-8.58714575452",
+      "t_parent": "0.736847884332",
+      "t_daughter": "0.0423201560149",
+      "daughter_beta2": "0.0529242778433"
+    },
+    "half_life_median_dex": "6.7001849539"
+  },
+  "A3": {
+    "binding_median_pct": "0.748636148283",
+    "qalpha_median_pct": "28.4104956418",
+    "qalpha_heavy_median_pct": "27.1248703963",
+    "qalpha_heavy_signed_median_MeV": "-0.885939595647",
+    "qbeta_median_pct": "18.6564464987",
+    "n_deformed": 125,
+    "210Po": {
+      "Q_nuclear_MeV": "3.05113554256",
+      "Q_atomic_MeV": "3.05113554256",
+      "log10_T_ratio": "19.5272305422",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.26114143164",
+      "Q_atomic_MeV": "7.26114143164",
+      "log10_T_ratio": "4.95909774237",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.86592894986",
+      "Q_atomic_MeV": "6.86592894986",
+      "log10_T_ratio": "3.35591594245",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.33808997898",
+      "Q_atomic_MeV": "6.33808997898",
+      "log10_T_ratio": "-3.28828830333",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.61724654073",
+      "Q_atomic_MeV": "6.61724654073",
+      "log10_T_ratio": "-8.93379490445",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "6.09597823984",
+      "Q_atomic_MeV": "6.09597823984",
+      "log10_T_ratio": "-11.7150121414",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.94644632341"
+  },
+  "B1": {
+    "binding_median_pct": "1.68207832291",
+    "qalpha_median_pct": "34.0349509637",
+    "qalpha_heavy_median_pct": "31.5488897438",
+    "qalpha_heavy_signed_median_MeV": "-1.44091223217",
+    "qbeta_median_pct": "17.9939637502",
+    "n_deformed": 121,
+    "210Po": {
+      "Q_nuclear_MeV": "2.44453815888",
+      "Q_atomic_MeV": "2.44453815888",
+      "log10_T_ratio": "28.8091575405",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "6.64518078585",
+      "Q_atomic_MeV": "6.64518078585",
+      "log10_T_ratio": "7.18292741989",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.24060958029",
+      "Q_atomic_MeV": "6.24060958029",
+      "log10_T_ratio": "5.83657708518",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "5.69875080392",
+      "Q_atomic_MeV": "5.69875080392",
+      "log10_T_ratio": "-0.320634018068",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "5.98252092004",
+      "Q_atomic_MeV": "5.98252092004",
+      "log10_T_ratio": "-6.12971622428",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "5.7419263039",
+      "Q_atomic_MeV": "5.7419263039",
+      "log10_T_ratio": "-9.91294334004",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.65632182208"
+  },
+  "B2": {
+    "binding_median_pct": "0.880534463667",
+    "qalpha_median_pct": "30.6561132018",
+    "qalpha_heavy_median_pct": "28.6447354015",
+    "qalpha_heavy_signed_median_MeV": "-1.3173004222",
+    "qbeta_median_pct": "24.6105846266",
+    "n_deformed": 123,
+    "210Po": {
+      "Q_nuclear_MeV": "2.50722592032",
+      "Q_atomic_MeV": "2.50722592032",
+      "log10_T_ratio": "27.6949052357",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "6.70737582083",
+      "Q_atomic_MeV": "6.70737582083",
+      "log10_T_ratio": "6.94397150204",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.32986615331",
+      "Q_atomic_MeV": "6.32986615331",
+      "log10_T_ratio": "5.45912457038",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "5.75830326485",
+      "Q_atomic_MeV": "5.75830326485",
+      "log10_T_ratio": "-0.618498416559",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "5.9841887933",
+      "Q_atomic_MeV": "5.9841887933",
+      "log10_T_ratio": "-6.13728270128",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "5.45734008846",
+      "Q_atomic_MeV": "5.45734008846",
+      "log10_T_ratio": "-8.33153894111",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.54062710166"
+  },
+  "B3": {
+    "binding_median_pct": "0.676031565232",
+    "qalpha_median_pct": "29.8009265535",
+    "qalpha_heavy_median_pct": "27.7958439932",
+    "qalpha_heavy_signed_median_MeV": "-0.951933527933",
+    "qbeta_median_pct": "19.8561712408",
+    "n_deformed": 123,
+    "210Po": {
+      "Q_nuclear_MeV": "2.9355421783",
+      "Q_atomic_MeV": "2.9355421783",
+      "log10_T_ratio": "21.0686231278",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.10693116388",
+      "Q_atomic_MeV": "7.10693116388",
+      "log10_T_ratio": "5.48689685775",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.65283315634",
+      "Q_atomic_MeV": "6.65283315634",
+      "log10_T_ratio": "4.1596473287",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "5.99488331813",
+      "Q_atomic_MeV": "5.99488331813",
+      "log10_T_ratio": "-1.75711802691",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.382736181",
+      "Q_atomic_MeV": "6.382736181",
+      "log10_T_ratio": "-7.94929625272",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "6.13037300373",
+      "Q_atomic_MeV": "6.13037300373",
+      "log10_T_ratio": "-11.8813215658",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.71809655524"
+  },
+  "B4": {
+    "binding_median_pct": "0.643030436068",
+    "qalpha_median_pct": "27.6290311684",
+    "qalpha_heavy_median_pct": "26.5479109497",
+    "qalpha_heavy_signed_median_MeV": "-0.836377985318",
+    "qbeta_median_pct": "20.3193652553",
+    "n_deformed": 123,
+    "210Po": {
+      "Q_nuclear_MeV": "3.04861089685",
+      "Q_atomic_MeV": "3.04861089685",
+      "log10_T_ratio": "19.5599444743",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.005216343452"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.24834305604",
+      "Q_atomic_MeV": "7.24834305604",
+      "log10_T_ratio": "5.00221590934",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.00524751000113"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.84285540522",
+      "Q_atomic_MeV": "6.84285540522",
+      "log10_T_ratio": "3.44101277155",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0398794218516"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.30230645792",
+      "Q_atomic_MeV": "6.30230645792",
+      "log10_T_ratio": "-3.13483047017",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.160226320053"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.58916119258",
+      "Q_atomic_MeV": "6.58916119258",
+      "log10_T_ratio": "-8.81883376502",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.203421323918"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "6.14499454098",
+      "Q_atomic_MeV": "6.14499454098",
+      "log10_T_ratio": "-11.9515512027",
+      "t_parent": "1.47543723849",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.288818144573"
+    },
+    "half_life_median_dex": "6.91052483718"
+  },
+  "A": {
+    "binding_median_pct": "0.745910208351",
+    "qalpha_median_pct": "27.3402649718",
+    "qalpha_heavy_median_pct": "26.0293549996",
+    "qalpha_heavy_signed_median_MeV": "-0.843568727709",
+    "qbeta_median_pct": "18.7859796576",
+    "n_deformed": 415,
+    "210Po": {
+      "Q_nuclear_MeV": "3.05113554256",
+      "Q_atomic_MeV": "3.02046787535",
+      "log10_T_ratio": "19.5274673319",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "7.26114143164",
+      "Q_atomic_MeV": "7.23047376442",
+      "log10_T_ratio": "4.95926675029",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.86592894986",
+      "Q_atomic_MeV": "6.83526128264",
+      "log10_T_ratio": "3.3664960512",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "6.33808997898",
+      "Q_atomic_MeV": "6.30640152245",
+      "log10_T_ratio": "-3.089241383",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "6.61724654073",
+      "Q_atomic_MeV": "6.58452851729",
+      "log10_T_ratio": "-8.61187415508",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "5.72233401727",
+      "Q_atomic_MeV": "5.68753105903",
+      "log10_T_ratio": "-9.15788226575",
+      "t_parent": "0.773988185697",
+      "t_daughter": "0.0776933497245",
+      "daughter_beta2": "0.0717089286153"
+    },
+    "half_life_median_dex": "6.78557045268"
+  },
+  "A+B": {
+    "binding_median_pct": "0.947221590878",
+    "qalpha_median_pct": "31.5967961414",
+    "qalpha_heavy_median_pct": "30.7255466893",
+    "qalpha_heavy_signed_median_MeV": "-1.53814976465",
+    "qbeta_median_pct": "21.69183794",
+    "n_deformed": 407,
+    "210Po": {
+      "Q_nuclear_MeV": "2.24692404252",
+      "Q_atomic_MeV": "2.2162563753",
+      "log10_T_ratio": "32.6285634071",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "212Po": {
+      "Q_nuclear_MeV": "6.42883074154",
+      "Q_atomic_MeV": "6.39816307432",
+      "log10_T_ratio": "8.04411881664",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "214Po": {
+      "Q_nuclear_MeV": "6.01281762864",
+      "Q_atomic_MeV": "5.98214996142",
+      "log10_T_ratio": "6.8522243831",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "222Rn": {
+      "Q_nuclear_MeV": "5.33997287554",
+      "Q_atomic_MeV": "5.308284419",
+      "log10_T_ratio": "1.80197225776",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "226Ra": {
+      "Q_nuclear_MeV": "5.66287454281",
+      "Q_atomic_MeV": "5.63015651938",
+      "log10_T_ratio": "-4.18506529117",
+      "t_parent": "0.0",
+      "t_daughter": "0.0",
+      "daughter_beta2": "0.0"
+    },
+    "238U": {
+      "Q_nuclear_MeV": "4.90694035713",
+      "Q_atomic_MeV": "4.87213739889",
+      "log10_T_ratio": "-4.15651435841",
+      "t_parent": "0.719679028227",
+      "t_daughter": "0.026933538774",
+      "daughter_beta2": "0.0422209518539"
+    },
+    "half_life_median_dex": "5.51864483713"
+  },
+  "measured_Q_MeV": {
+    "210Po": "5.407530",
+    "212Po": "8.954195",
+    "214Po": "7.833541",
+    "222Rn": "5.590389",
+    "226Ra": "4.870703",
+    "238U": "4.269858"
+  }
+}

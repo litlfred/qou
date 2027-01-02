@@ -169,8 +169,9 @@ and shows `—` for a chapter that has not been published.
 | 9 | Solitons on the Cone over Bring's Surface | [`solitons-framing/`](folio/speculative-open-problems/solitons-framing/) | — |
 | 10 | For Which Values of $q$ a Particle Stays Bound | [`confinement-phases/`](folio/speculative-open-problems/confinement-phases/) | — |
 | 11 | Open Questions on Nuclei | [`nuclear-questions/`](folio/speculative-open-problems/nuclear-questions/) | — |
-| 12 | Bring's Surface and the Curve $y^2 = x^5 - 1$ | [`genus-two-quintic/`](folio/speculative-open-problems/genus-two-quintic/) | — |
-| 13 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
+| 12 | Open Questions on a Dark Sector | [`dark-sector-questions/`](folio/speculative-open-problems/dark-sector-questions/) | — |
+| 13 | Bring's Surface and the Curve $y^2 = x^5 - 1$ | [`genus-two-quintic/`](folio/speculative-open-problems/genus-two-quintic/) | — |
+| 14 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
 
 ### Unital Gröbner Bases over Arbitrary Commutative Ground Rings
 

@@ -92,8 +92,11 @@ if __name__ == "__main__":
                   "Q1": bool(c4 < c3), "Q2": bool(c4 / c3 <= c3 / c2),
                   "A_max_KP_geometric": Amax, "Q3": bool(Amax < 452), "K_minus_1_signed": signed}
         print(v, out[v], flush=True)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
+                "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace); traces missing from the cache computed with "
+                          + ("FixedPointTrace (2**-400 fixed point, agrees with PointTrace to 5e-76 on two cached under traces)" if ENGINE == "fixed" else "PointTrace"),
+                "exploratory": True, "results": out}
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
     atomic_write_json(os.path.join(HERE, "sequential-capture-quadruple-" + "-".join(variants) + ".witness.json"),
-                      {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                       "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace); traces missing from the cache computed with "
-                                 + ("FixedPointTrace (2**-400 fixed point, agrees with PointTrace to 5e-76 on two cached under traces)" if ENGINE == "fixed" else "PointTrace"),
-                       "exploratory": True, "results": out}, indent=1)
+                      _payload, indent=1)

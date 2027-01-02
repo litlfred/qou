@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:38:28.232030+00:00",
-  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T16:03:52.825631+00:00",
+  "commitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
   "assertions": [
     {
       "name": "cyclic_combiner_identity_exact",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 106,
+  "durationMs": 42,
   "computation": "cyclic-intertwiner-verify",
   "scriptFile": "cyclic_intertwiner_verify.py",
   "scriptHash": "744565d6a988",
-  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "scriptCommitSha": "830223af9fa8a766f0a3f3336135b583934cece1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,13 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
