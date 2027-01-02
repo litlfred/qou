@@ -60,7 +60,7 @@ So "9 and 10 are the steps of a full turn" is right, and it is a plain count, li
 
 ## 5. One quantum?
 
-- **At the tick the value is zero, not one.** The drop is `1/X` with `X = q[n][n+1]`. At a zero of `[n+1]` one has `[n]² = 1` and `X = 0`. The added strand then short-circuits the row. Nothing there is equal to one quantum in units of the first resistor.
+- **At the tick the value is zero, not one.** The drop is `1/X` with `X = q[n][n+1]`. At a zero of `[n+1]` one has `[n]² = 1` and `X = 0`. The row with the added strand then has no resistance at all. Nothing there is equal to one quantum in units of the first resistor.
 - **Two different sides.** A channel of `transport-material-boundary` has a transmission between 0 and 1. That fits a crossing that preserves lengths, so the circle. The drop needs real `q`, where the crossing stretches one state by `q` and shrinks the other to `q⁻¹`. So "one channel" and "the size of the drop" are natural on different sides of the turn. This is an argument and not a proof.
 
 **So the gap of the last note stays: nothing here says that the step is one quantum.**
