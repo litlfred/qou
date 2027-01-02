@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-ruled-trace-deuteron-bond",
+  "@id": "papers/meqou-empirics/blocks/def-ruled-trace-deuteron-bond",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:ruled-trace-deuteron-bond",
-  "kind": "conjecture",
+  "label": "def:ruled-trace-deuteron-bond",
+  "kind": "definition",
   "title": "The ruled-trace deuteron bond",
   "tags": [
     "binding",
