@@ -51,7 +51,7 @@ For a single SL_2 with the four modes as spin 3/2 the pairs are [7] + [3]. Also 
 
 For n = 9 this counts pairs of the nine, which would be pairs of pairs of zero modes. That is a form of the product, with the [2] explained as one weak strand. It is no reason for n = 9.
 
-*Z5, the factor q.* Two sources exist now: the order X_+ X_- in L, and the inverse of one meeting of two weak strands in the symmetric state, which is q^-1 at the scale of the trivial determinant. For degree d the meeting is q^(2(d-1)/d). Both are exact. Only one may be used, or the formula gets q^2.
+*Z5, the factor q.* Two candidates exist: the order X_+ X_- in L, in one scale (a choice, since the book's own Casimir has no q), and the inverse of one meeting of two weak strands in the symmetric state, which is q^-1 at the scale of the trivial determinant. For degree d the meeting is q^(2(d-1)/d). Both are exact. Only one may be used, or the formula gets q^2.
 The symmetric pairs in this note are pairs of zero modes. The symmetric state of the meeting is one of two weak strands. They are not the same.
 
 ## 5. For the record: the strength from one turn
@@ -62,10 +62,11 @@ With the strength 1/15.05 at the common scale and 8/3 of it for the electric one
 
 | Part of 1/alpha = q [9][10] | Best source | Open |
 |---|---|---|
-| q, the product, the neighbour [10] | level n of L = X_+ X_- on the quantum sphere | why this operator, why the inverse of one level |
+| the product and the neighbour [10] | level n of the Casimir on the quantum sphere, [n][n+1] | why this operator, why the inverse of one level |
+| the factor q | L = X_+ X_- in one scale, or one inverse meeting of two weak strands | both are choices |
 | the number 9 | genus 4: 3g - 3, or 2g + 1 | why a number of the surface is a level on the sphere |
 
-So the question is now one sentence: **why does the coupling measure the level 3g - 3 (or 2g + 1) of the sphere operator?** A map from Bring's surface to the sphere would be the natural place to look. The two lines of the quadric give maps of degree 3, not 9.
+So two questions are left. One is the factor q. The other is: **why does the coupling measure the level 3g - 3 (or 2g + 1) of the sphere operator?** A map from Bring's surface to the sphere would be the natural place to look. The two lines of the quadric give maps of degree 3, not 9.
 
 ## 7. Limits
 

@@ -26,7 +26,7 @@ The idea does give a clean meaning to "one level": the top one. But it replaces 
 Take the relations of the corpus (`comm_rel` in `q_ns_spin_chain.lean`) and the same product rule, X(fg) = X(f) k(g) + f X(g). Then X(M) = (XM - MX) k^-1 on End(V_n).
 On the operators of weight 0, X_+ X_- has exactly the levels q[k][k+1], k = 0, ..., n, each once (exact, n up to 10, q = 2 and 3/2). So the top level of the body with [n + 1] states is q[n][n+1], with the factor q and with the order X_+ X_-.
 
-*A by-product.* The scale of X_+ X_- is fixed by the relation X_+ X_- - q^2 X_- X_+ = (1 - k^2)/(1 - q^-2). So it is not free once this relation is written with coefficient 1. This sharpens section 4 of the earlier note.
+*A by-product.* The scale of X_+ X_- is fixed by the relation X_+ X_- - q^2 X_- X_+ = (1 - k^2)/(1 - q^-2). So it is not free once this relation is written with coefficient 1. But the form of the relation is itself a choice of scale, and the book's Casimir C_q has [k][k+1] without q (earlier note, section 4). So the factor q is not explained here either.
 
 *The two labels.* The operator has n strands going in and n coming out, so 2n. That does explain why the same n is a spin for L and a number of strands for the body.
 
@@ -57,7 +57,7 @@ So there is no candidate. I looked only at bodies already in the notes.
 
 ## 7. What is left
 
-The form is settled better than before: q[n][n+1] is the top of the spectrum of one operator on one body. Open are the body with n = 9, and the meaning as a coupling.
+The pair [n][n+1] is the top of the spectrum of one operator on one body. Open are the body with n = 9, the factor q (a choice of scale and order), and the meaning as a coupling.
 
 ## 8. Limits
 

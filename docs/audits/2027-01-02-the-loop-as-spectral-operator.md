@@ -27,10 +27,11 @@ The rules were committed in d87c905fa5.
 
 > L_n = q [n][n+1], n = 0, 1, 2, ...
 
-So 1/alpha = q [9][10] is exactly **the level 9 of L**. The factor q and the pair come together, from one operator, with its normalisation fixed on other pages and for other reasons.
+So q [9][10] is **the level 9 of L**, in the scale in which X_+ and X_- have coefficient 1 on the generators.
+**But the factor q is a choice of scale and order.** The Casimir that the book singles out, on the same functions, has the levels [n][n+1] without q (section 4). So the operator gives the pair [9][10] at level 9. It does not explain the q. (Corrected after the independent reading; a first version said that L explains q.)
 
-**Verdict: selected.** S1, S2 and S3 hold. S5 fails: nothing picks the level 9. S4 fails as written, but is no longer needed: one level of L already contains q.
-This is the first source for the factor q that I found. What remains is one number, 9, and the reason why the coupling is the inverse of one level.
+**Verdict: selected.** S1, S2 and S3 hold. S5 fails: nothing picks the level 9. S4 fails.
+Open are the number 9, the factor q, and the reason why the coupling is the inverse of one level.
 
 I found no page or note that connects L with the fine structure constant (text search).
 
@@ -51,8 +52,11 @@ X_+ and X_- do not commute. On the sphere X_- X_+ = q^-2 X_+ X_- (from **Lean** 
 | X_+ X_- (the L of the book) | q [n][n+1] |
 | X_- X_+ | q^-1 [n][n+1] |
 | loop, symmetric | [n][n+1], up to (q - 1/q)^2 |
+| the book's Casimir C_q, the only one of its type with value 0 on the vacuum (`prop:q-casimir-unique`; **Lean** `casimir_spectrum`) | [n][n+1] |
+| Woronowicz's fields, X_- replaced by -q X_- (**Lean** `woronowiczChi2_field`), order of L | -q^2 [n][n+1] |
+| the same fields, other order | -[n][n+1] |
 
-The factor q is the trace of this order, a direction. The book fixed the order X_+ X_- before this question. It is still a choice, and the scale is the one in which X_+ and X_- send generators to generators with coefficient 1.
+So the same pair comes with q, 1/q, 1, -q^2 or -1. Only the order X_+ X_- with coefficient 1 on the generators gives q. The distinguished operator, C_q, gives no q.
 
 ## 5. The principle of the owner (S2 holds)
 
@@ -65,16 +69,16 @@ The loop sees the spin of a body and not its inside: it is one number on each si
 - 1/([1][2]) + ... + 1/([N][N+1]) = [N]/[N+1] (**Lean** `sum_inv`). It misses 1/q by q^-(N+1)/[N+1] (**Lean** `tail`). For real q > 1 this rest goes to 0, so the whole sum is 1/q. For q < 1 it is q.
 - So the sum of the inverses is finite for q not 1, and it is 1 at q = 1.
 - **Sum times level 9** is 1/(q [9][10]) for q > 1. I found no process in the book that multiplies the sum by one level. The natural quantity is the *share* of a level, which divides by the sum: q/([9][10]) for q > 1. That has the factor on the wrong side.
-- With L itself the question does not arise: 1/L_9 = 1/(q [9][10]).
+- With L in its scale one level is 1/L_9 = 1/(q [9][10]), but that q is the choice of section 4. With C_q the factor is missing.
 
 ## 7. What is open
 
 1. **The level 9.** All n are levels. The earlier notes found no reason for 9: not the quarks, not the clock, not the free bodies. In this picture the question is: which function of the direction does a coupling measure, and why of degree 9?
 2. **One level.** A propagator sums over all levels. Why only one counts is open. By the last note, a full average would remove n.
 3. **Which sphere.** L acts on the sphere of the group of the weak strand. Why this is the electric coupling is open.
-4. **The order** X_+ X_-, see section 4.
+4. **The factor q**: why the order X_+ X_- in this scale, and not C_q.
 
-*A possible test for 1:* degree 9 is the first function that changes sign under all nine mirrors of a tetrahedron with its mirror image (first note, section 5). That function is not a function of the height, so it is not in K[z] and needs the whole sphere, where the level has the same value. If the book gives a reason for that figure, sections 3 and 4 would supply the rest. At present it gives none.
+*A possible test for 1:* degree 9 is the first function that changes sign under all nine mirrors of a tetrahedron with its mirror image (first note, section 5). That function is not a function of the height, so it is not in K[z] and needs the whole sphere, where the level has the same value. If the book gives a reason for that figure, section 3 would supply the pair, and the factor q would stay open. At present it gives none.
 
 ## 8. Limits
 
