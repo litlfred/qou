@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T16:32:47Z
+updated_at: 2027-01-02T16:40:51Z
 parent: qou-x2v3
 ---
 
@@ -915,3 +915,5 @@ The three results said to "force" [9][10] (author's reading, second reader asked
 ## 2027-01-02, about 17:40Z, swarm manager #2
 
 SECOND PART, #22966 at d2e5554b0e, by hand, with the checker, NOT yet read. The strength stays one free number f, the number of inverse turns per face; no page gives it. Start 1/alpha = X/f (cubic), sqrt5 X/f or (4/sqrt5) X/f (star), X = 2 pi/(c ln q). f = 1 on the star lattice is excluded with textbook slopes (total slope with the carriers of V is 11/(6 pi) > 0). A strand with its dual is a parallel path, going as Q^2, to second order: 1/a' = 1/a + 4 Q^2 w/(1+2w); no page gives w. No positive charge-dependent weight survives the 2-3 move. No page has a rule for 5, 12 or 60 ticks. CORRECTION of mine: q^(3/4 Q^2) is not a part of T (T on V is the same for electron and neutrino) but the part of the crossing along Q; so "9 after 12 ticks" is withdrawn as a statement on the clock. Author's advice to the owner: leave f open.
+
+_2027-01-02T16:40:51Z_ — #22955 merged. Second part, draft #22966 (by hand, waits for a second reader): light as a network of the charge line. Sign settled: the edge cost is the premise, loops of L only share it. The strength stays one free number f, the inverse turns per face; no page gives it, and no positive weight that sees the charge survives the 2-3 move. Pairs answer as Q^2 to second order, their weight is on no page. f = 1 on the star lattice is excluded under named premises. Conjecture stays open.
