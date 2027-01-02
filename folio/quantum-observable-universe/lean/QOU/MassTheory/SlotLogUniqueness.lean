@@ -84,7 +84,7 @@ variable (F : PowerSeries R)
 theorem primitive_coeff_zero (hF : IsPrimitive F) : PowerSeries.coeff 0 F = 0 := by
   have h := congrArg (fun G : S => coeff
     (Finsupp.single (0, ()) 0 + Finsupp.single (1, ()) 0 : Fin 2 × Unit →₀ ℕ) G) hF
-  simp only at h
+  try simp only at h
   rw [coeff_subst_mulLaw, map_add, coeff_subst_X, coeff_subst_X] at h
   rw [show (delta 0 : Dist R Unit) = one by simp [delta, one], one_conv,
     show (one : Dist R Unit) = delta 0 by simp [delta, one], pair_delta] at h
@@ -97,7 +97,7 @@ theorem primitive_coeff_rec (hF : IsPrimitive F) (b : ℕ) (hb : b ≠ 0) :
     ((b + 1 : ℕ) : R) * PowerSeries.coeff (b + 1) F + (b : R) * PowerSeries.coeff b F = 0 := by
   have h := congrArg (fun G : S => coeff
     (Finsupp.single (0, ()) 1 + Finsupp.single (1, ()) b : Fin 2 × Unit →₀ ℕ) G) hF
-  simp only at h
+  try simp only at h
   rw [coeff_subst_mulLaw, map_add, coeff_subst_X, coeff_subst_X] at h
   rw [show (delta 1 : Dist R Unit) = deltaOne by rfl, deltaOne_conv_delta, pair_add, pair_smul,
     pair_smul, pair_delta, pair_delta] at h

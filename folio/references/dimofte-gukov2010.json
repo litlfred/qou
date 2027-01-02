@@ -10,7 +10,7 @@
     "sections": 15,
     "arxiv": "1003.4808v2"
   },
-  "type": "article",
+  "type": "chapter",
   "title": "Quantum field theory and the volume conjecture",
   "author": [
     {
@@ -25,10 +25,15 @@
   "issued": {
     "date-parts": [
       [
-        2010
+        2011
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1003.4808",
-  "note": "PDF library/arxiv-1003.4808v2/"
+  "note": "Published in Contemp. Math. 541 (AMS, 2011), pp. 41-67, DOI 10.1090/conm/541/10678; arXiv:1003.4808v2 held at library/arxiv-1003.4808v2/.",
+  "container-title": "Topology and Physics (Contemporary Mathematics)",
+  "volume": "541",
+  "page": "41-67",
+  "publisher": "American Mathematical Society",
+  "DOI": "10.1090/conm/541/10678"
 }

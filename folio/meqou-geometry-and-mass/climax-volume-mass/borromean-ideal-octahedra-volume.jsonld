@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-ideal-octahedra-volume",
+  "kind": "proposition",
+  "title": "The Borromean rings: two ideal octahedra over $\\mathbb{Z}[i]$ and volume $8G$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-artin-faithful-action",
+    "papers/meqou-geometry-and-mass/blocks/prop-ideal-gluing-presentation",
+    "papers/meqou-geometry-and-mass/blocks/prop-thurston-volume-additivity",
+    "papers/meqou-geometry-and-mass/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-borromean-ideal-octahedra-volume"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "tags": [
+    "borromean",
+    "hyperbolic-volume",
+    "ideal-tetrahedron",
+    "octahedron",
+    "bloch-wigner",
+    "catalan"
+  ],
+  "leanRef": "qou:QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling",
+  "text": "borromean-ideal-octahedra-volume.md",
+  "provenance": "authored"
+}

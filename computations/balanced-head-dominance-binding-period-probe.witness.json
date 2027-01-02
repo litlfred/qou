@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:05:24.591664+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-02T00:33:23.442223+00:00",
+  "commitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "durationMs": 0,
   "computation": "balanced-head-dominance-binding-period-probe",
   "scriptFile": "balanced_head_dominance_binding_period_probe.py",
-  "scriptHash": "49e49c3d6ad2",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "e40a79ca6111",
+  "scriptCommitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -348,7 +348,7 @@
     "head_concentrated": false,
     "K99_fraction_of_pn_nonincreasing": true
   },
-  "timestamp": "2026-12-15T23:05:24+00:00",
+  "timestamp": "2027-01-02T00:33:23+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

@@ -53,7 +53,7 @@ theorem smul_eq_self_pins_one {R V : Type*} [Ring R] [AddCommGroup V] [Module R 
     (hprop : X = c • G) (hiso : X = G) (hG : G ≠ 0) : c = 1 := by
   have h : c • G = (1 : R) • G := by rw [← hprop, hiso, one_smul]
   have h2 : (c - 1) • G = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.mp h2 with hc | hg
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with hc | hg
   · exact sub_eq_zero.mp hc
   · exact absurd hg hG
 
@@ -70,6 +70,9 @@ theorem canonical_frame_c_eq_one {T G_Markov G_Hodge : Matrix n n k} {c : k}
     (hprop : Tᵀ * G_Markov * T = c • G_Hodge)
     (hiso : Tᵀ * G_Markov * T = G_Hodge)
     (hGH : G_Hodge ≠ 0) : c = 1 :=
-  smul_eq_self_pins_one hprop hiso hGH
+  haveI : NoZeroSMulDivisors k (n → n → k) := ⟨fun {c M} h => or_iff_not_imp_left.mpr fun hc =>
+    funext fun i => funext fun j =>
+      (mul_eq_zero.mp (congrFun (congrFun h i) j : c * M i j = 0)).resolve_left hc⟩
+  smul_eq_self_pins_one (V := n → n → k) hprop hiso hGH
 
 end QOU.Archimedean.CanonicalTitsIso

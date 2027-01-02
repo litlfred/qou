@@ -31,10 +31,10 @@ theorem nonempty_ratAlgebra {R : Type*} [CommRing R] (h : ∀ n : ℕ, 0 < n →
 `⟨δ₁ * μ, f⟩ = ⟨μ, (1 + t) f'⟩`. If every positive integer is a unit, then the ring is a `ℚ`-algebra,
 in a unique way, and `⟨δ₁ * μ, log(1 + t)⟩ = μ₀`. -/
 theorem gm_primitive_distribution {R : Type*} [CommRing R] :
-    (∀ f : PowerSeries R, pair (deltaOne (R := R)) f = PowerSeries.coeff 0 (PowerSeries.derivative R f)) ∧
+    (∀ f : PowerSeries R, pair (deltaOne (R := R)) f = PowerSeries.coeff 0 (PowerSeries.derivative (R := R) f)) ∧
     (∀ (μ : Dist R Unit) (f : PowerSeries R),
       pair (conv (multiplicative (R := R)) deltaOne μ) f =
-        pair μ ((1 + PowerSeries.X) * PowerSeries.derivative R f)) ∧
+        pair μ ((1 + PowerSeries.X) * PowerSeries.derivative (R := R) f)) ∧
     ((∀ n : ℕ, 0 < n → IsUnit (n : R)) →
       Nonempty (Algebra ℚ R) ∧ Subsingleton (Algebra ℚ R) ∧
       ∀ [Algebra ℚ R] (μ : Dist R Unit),

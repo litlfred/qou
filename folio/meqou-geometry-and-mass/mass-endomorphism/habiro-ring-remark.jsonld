@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-habiro-ring-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:habiro-ring-remark",
+  "kind": "remark",
+  "title": "Elements and role of the Habiro ring",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
+    "papers/meqou-geometry-and-mass/blocks/def-algebraic-quantum-volume"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
+  "text": "habiro-ring-remark.md",
+  "provenance": "authored"
+}

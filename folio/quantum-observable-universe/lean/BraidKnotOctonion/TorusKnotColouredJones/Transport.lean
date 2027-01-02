@@ -3,6 +3,9 @@ import BraidKnotOctonion.ColouredJonesClosedBraid
 import BraidKnotOctonion.TorusKnotColouredJones.BraidFullTwist
 import BraidKnotOctonion.TorusKnotColouredJones.FullTwist
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braid operators in the basis of words
 
@@ -46,7 +49,7 @@ theorem wb_succ (d n : ℕ) (a : Wrd d n) (x : Fin (d + 1)) : wb d (n + 1) (a, x
   rw [Pi.basisFun_apply]
 
 /-- Operators on `V_d^{⊗(n+1)}` as operators on words. -/
-noncomputable def op (d n : ℕ) : Module.End Qs (pwQ d n).M ≃ₐ[Qs] Op Qs (Wrd d n) := (wb d n).repr.algConj Qs
+noncomputable def op (d n : ℕ) : Module.End Qs (pwQ d n).M ≃ₐ[Qs] Op Qs (Wrd d n) := (wb d n).repr.conjAlgEquiv Qs
 
 theorem op_single (d n : ℕ) (f : Module.End Qs (pwQ d n).M) (w : Wrd d n) : op d n f (single w 1) = (wb d n).repr (f (wb d n w)) := by
   change (wb d n).repr (f ((wb d n).repr.symm (single w 1))) = _

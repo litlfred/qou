@@ -128,11 +128,9 @@ noncomputable def mulHom : Presented F ⊗[R] Presented F →ₗc[R] Presented F
       generalize (comul (R := R) a) = s
       generalize (comul (R := R) b) = t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb, mul_add]
       | tmul b₁ b₂ =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb, add_mul]
         | tmul a₁ a₂ => exact (Algebra.TensorProduct.tmul_mul_tmul a₁ b₁ a₂ b₂).symm }
 

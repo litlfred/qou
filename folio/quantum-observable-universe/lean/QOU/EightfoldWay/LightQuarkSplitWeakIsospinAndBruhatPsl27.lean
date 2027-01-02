@@ -50,7 +50,7 @@ while `q₀` denotes solely our local ambient patch benchmark):
    - `weakIsospin_orthogonal_to_generation_grading`: formalizes `GenIndex3 × WeakIsospinSign`
      (`g ∈ {1, 2, 3}`, `2 T₃ ∈ {+1, -1}`), proving exact sum-zero orthogonality
      `∑_{s} f(g) · (2 T₃(s)) = 0` for **every** generation functional `f : GenIndex3 → R`
-     (including generation index `g`, 3-strand ruled lepton linking sums `{2, 2, 4}`, and torus
+     (including generation index `g`, 3-strand ruled lepton linking sums `{2, 4, 6}`, and torus
      winding `{3, 5, 7}`).
    - `gellMannNishijima_hypercharge_and_anomaly_lock`: verifies across all 3 quark and lepton
      generations the cleared charge law `6 Q = 3 (2 T₃) + 6 Y` (`Q = T₃ + Y`),
@@ -221,7 +221,7 @@ def doubledWeakT3 {R : Type*} [CommRing R] : WeakIsospinSign → R
   | .upType => 1
   | .downType => -1
 
-/-- Generation integer `g ∈ {1, 2, 3}`, ruled 3-strand lepton linking sum `{2, 2, 4}`
+/-- Generation integer `g ∈ {1, 2, 3}`, ruled 3-strand lepton linking sum `{2, 4, 6}`
 (`LinkingDoesNotFixCharge.lepton_linkSums`), and odd torus-knot winding `{3, 5, 7}`. -/
 def genNumber {R : Type*} [CommRing R] : GenIndex3 → R
   | .gen1 => 1
@@ -230,8 +230,8 @@ def genNumber {R : Type*} [CommRing R] : GenIndex3 → R
 
 def ruledLeptonLinkSum {R : Type*} [CommRing R] : GenIndex3 → R
   | .gen1 => 2
-  | .gen2 => 2
-  | .gen3 => 4
+  | .gen2 => 4
+  | .gen3 => 6
 
 def torusGenerationWinding {R : Type*} [CommRing R] : GenIndex3 → R
   | .gen1 => 3

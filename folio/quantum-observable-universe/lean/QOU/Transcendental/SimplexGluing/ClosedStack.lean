@@ -202,7 +202,6 @@ theorem exists_closed_stack {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G
       fun a => congrArg q ((hF i hi).top_f a), fun a => congrArg q ((hF i hi).top_g a),
       fun s a hf hg => congrArg q ((hF i hi).other s a hf hg)⟩)
     (fun s a => by
-      dsimp only
       rw [hq _ (hL N le_rfl s a), hq _ (hL 0 N.zero_le s a)]
       refine Quot.sound ⟨hLN s a, ?_⟩
       show L 0 s a = (ψ (μ s a), 0)
@@ -234,7 +233,7 @@ theorem exists_closed_stack {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G
       rw [hy, hL0, ← hψ]
       exact Prod.ext (congrArg ψ hs.symm) rfl
     rw [e, e', hΦN, hΦ0]; exact h₁ s a
-  have cΘ : Continuous Θ := continuous_quot_lift _ (continuousOn_iff_continuous_restrict.1 cΦ)
+  have cΘ : Continuous Θ := continuous_quot_lift _ (continuousOn_iff_continuous_domRestrict.1 cΦ)
   have hinv : ∀ (σ : Equiv.Perm (Fin 4)) (p : Point (Fin 4) ℝ 2),
       (p.map σ⁻¹).map σ = p ∧ (p.map σ).map σ⁻¹ = p := fun σ p =>
     ⟨Point.ext (funext fun i => congrArg p.coord (σ.apply_symm_apply i)),

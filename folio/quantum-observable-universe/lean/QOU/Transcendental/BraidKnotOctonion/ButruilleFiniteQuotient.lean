@@ -39,7 +39,7 @@ theorem isFiniteQuotientOf_of_local {G : Type} [Group G] [TopologicalSpace G] [C
     (hf₀ : ∀ y ∈ U, IsNKHomothetyNear P.X.nk X.nk c s f₀ y)
     (rec' : ∀ u ∈ U, ∃ n, P.act n P.o = u ∧ ∃ ψ : X.M ≃ₜ X.M, IsNKAut X.nk ψ ∧
       f₀ ∘ P.act n =ᶠ[𝓝 P.o] ψ ∘ f₀) : IsFiniteQuotientOf X P.X := by
-  haveI : LocPathConnectedSpace P.X.M := ChartedSpace.locPathConnectedSpace E6 P.X.M
+  haveI : LocallyPathConnectedSpace P.X.M := ChartedSpace.locPathConnectedSpace E6 P.X.M
   haveI : CompactSpace P.X.M := by
     refine ⟨?_⟩
     have h : IsCompact (Set.range fun g => P.act g P.o) :=

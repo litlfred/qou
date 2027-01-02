@@ -1,6 +1,9 @@
 import MathlibExt.ConfigurationSequence
 import MathlibExt.ConfigurationClass
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Alternating cocycles on configurations
 
@@ -50,15 +53,14 @@ theorem exists_linear [Algebra ℚ k] (h : X.IsCocycle k n ψ) : ∃ χ : X.chai
 
 theorem exists_value [Algebra ℚ k] (hX : X.GeneralPosition) (h : X.IsCocycle k n ψ) :
     ∃ φ : X.Z k n ⟶ Rep.trivial k G M, ∀ x (hx : x ∈ X.S (n + 1)),
-      φ.hom.hom ((X.toZ k n).hom.hom ⟨wedge k x, wedge_mem k hx⟩) = ψ x := by
+      φ.hom ((X.toZ k n).hom ⟨wedge k x, wedge_mem k hx⟩) = ψ x := by
   obtain ⟨χ, hχ⟩ := exists_linear k h
   let χ' : X.C k (n + 1) ⟶ Rep.trivial k G M :=
-    { hom := ModuleCat.ofHom χ
-      comm := fun g => ModuleCat.hom_ext (X.chains_ext k fun x hx => by
-        have e : (⟨rep k G V g (wedge k x), X.rep_mem k (n + 1) g _ (wedge_mem k hx)⟩ : X.chains k (n + 1)) =
-          ⟨wedge k (g • x), wedge_mem k (X.smul_mem g hx)⟩ := Subtype.ext (rep_wedge g x)
-        change χ ⟨rep k G V g (wedge k x), _⟩ = χ ⟨wedge k x, _⟩
-        rw [e, hχ _ (X.smul_mem g hx), hχ _ hx, h.smul g x hx]) }
+    Rep.ofHom ⟨χ, fun g => X.chains_ext k fun x hx => by
+      have e : (⟨rep k G V g (wedge k x), X.rep_mem k (n + 1) g _ (wedge_mem k hx)⟩ : X.chains k (n + 1)) =
+        ⟨wedge k (g • x), wedge_mem k (X.smul_mem g hx)⟩ := Subtype.ext (rep_wedge g x)
+      change χ ⟨rep k G V g (wedge k x), _⟩ = χ ⟨wedge k x, _⟩
+      rw [e, hχ _ (X.smul_mem g hx), hχ _ hx, h.smul g x hx]⟩
   have hz (z : X.chains k (n + 1)) (hz : bd k z.1 = 0) : χ z = 0 := by
     obtain ⟨w, hw, hwz⟩ := exists_bd_eq k hX (z := z.1) ⟨z.2, hz⟩
     have h₀ : χ ∘ₗ (bd k).restrict (X.bd_mem k (n + 1)) = 0 := X.chains_ext k fun x hx => by
@@ -74,11 +76,12 @@ theorem exists_value [Algebra ℚ k] (hX : X.GeneralPosition) (h : X.IsCocycle k
   have hS := sequence_shortExact k hX n
   have := hS.mono_f
   have := hS.epi_g
-  have hw : X.incl k (n + 1) ≫ χ' = 0 := Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z =>
-    hz ⟨z.1, z.2.1⟩ z.2.2))
+  have hw : X.incl k (n + 1) ≫ χ' = 0 :=
+    Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z =>
+      hz ⟨z.1, z.2.1⟩ z.2.2))
   refine ⟨hS.exact.desc χ' hw, fun x hx => ?_⟩
   have e := hS.exact.g_desc χ' hw
-  exact (congrArg (fun F => F.hom.hom ⟨wedge k x, wedge_mem k hx⟩) e).trans (hχ x hx)
+  exact (congrArg (fun F => F.hom ⟨wedge k x, wedge_mem k hx⟩) e).trans (hχ x hx)
 
 /-- **The linear map `H_0(G; Z_n) → M`** given by an alternating cocycle. -/
 def value [Algebra ℚ k] (hX : X.GeneralPosition) (h : X.IsCocycle k n ψ) : groupHomology (X.Z k n) 0 →ₗ[k] M :=
@@ -86,7 +89,7 @@ def value [Algebra ℚ k] (hX : X.GeneralPosition) (h : X.IsCocycle k n ψ) : gr
 
 /-- The class in `H_0(G; Z_n)` of the boundary of a configuration. -/
 def bdClass (X : Config G V) {x : Fin (n + 1) → V} (hx : x ∈ X.S (n + 1)) : groupHomology (X.Z k n) 0 :=
-  (H0π (X.Z k n)).hom ((X.toZ k n).hom.hom ⟨wedge k x, wedge_mem k hx⟩)
+  (H0π (X.Z k n)).hom ((X.toZ k n).hom ⟨wedge k x, wedge_mem k hx⟩)
 
 theorem value_bdClass [Algebra ℚ k] (hX : X.GeneralPosition) (h : X.IsCocycle k n ψ) {x : Fin (n + 1) → V}
     (hx : x ∈ X.S (n + 1)) : value k hX h (bdClass k X hx) = ψ x :=
@@ -98,7 +101,7 @@ theorem bdClass_induction (hX : X.GeneralPosition) {P : groupHomology (X.Z k n) 
     (h : ∀ x (hx : x ∈ X.S (n + 1)), P (bdClass k X hx)) (y) : P y := by
   obtain ⟨z, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π (X.Z k n))).1 inferInstance y
   obtain ⟨w, hw, hwz⟩ := exists_bd_eq k hX z.2
-  let F : X.chains k (n + 1) →ₗ[k] groupHomology (X.Z k n) 0 := (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.hom
+  let F : X.chains k (n + 1) →ₗ[k] groupHomology (X.Z k n) 0 := (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.toLinearMap
   have e : (H0π (X.Z k n)).hom z = F ⟨w, hw⟩ := congrArg _ (Subtype.ext hwz).symm
   rw [e]
   clear e hwz

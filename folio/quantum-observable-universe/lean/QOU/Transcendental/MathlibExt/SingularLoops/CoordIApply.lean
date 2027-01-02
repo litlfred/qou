@@ -20,9 +20,9 @@ open SSet
 variable {n : ℕ} {Z : TopCat.{u}} {z : Z}
 
 /-- A coordinate, as a point of the interval. -/
-def coordI (i : Fin (n + 1)) : C(simplex.{u} n, I) :=
-  ⟨fun t => ⟨t.down.1 i, NNReal.coe_nonneg _, coord_le_one t i⟩,
-    Continuous.subtype_mk (NNReal.continuous_coe.comp (continuous_coord i)) _⟩
+noncomputable def coordI (i : Fin (n + 1)) : C(simplex.{u} n, I) :=
+  ⟨fun t => ⟨t.down.1 i, t.down.2 i, coord_le_one t i⟩,
+    Continuous.subtype_mk (continuous_coord i) _⟩
 
 theorem coordI_apply (i : Fin (n + 1)) (t : simplex.{u} n) : (coordI i t : ℝ) = t.down.1 i := rfl
 

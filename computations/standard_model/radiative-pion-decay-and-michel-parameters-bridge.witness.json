@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:17.944593+00:00",
-  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
+  "computedAt": "2026-12-29T18:23:17.490249+00:00",
+  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -110,7 +101,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Custodial W_R defect 2*(MW/MR)^4 = 1.81666e-35 lies 31.700 orders below TWIST 90% CL"
+      "source": "Custodial W_R defect 2*(MW/MR)^4 = 2.03508e-35 lies 31.650 orders below TWIST 90% CL"
     },
     {
       "name": "kinoshita_sirlin_delta_q1_matches_18969_below_1e_80",
@@ -137,15 +128,15 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "F29 Wave-9 QOU substrate Michel V-A fixed point & custodial W_R defect match (<1e-80, diff [2.045e-120 +/- 3.20e-125])"
+      "source": "F29 Wave-9 QOU substrate Michel V-A fixed point & custodial W_R defect match (<1e-80, diff [2.625e-120 +/- 6.75e-125])"
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 15,
   "computation": "radiative-pion-decay-and-michel-parameters-bridge",
   "scriptFile": "radiative_pion_decay_and_michel_parameters_bridge_probe.py",
-  "scriptHash": "210c5194e93d",
-  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
+  "scriptHash": "8312974b6589",
+  "scriptCommitSha": "1d323acef45be561dce5c89031ad647ec5851198",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -157,11 +148,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -176,8 +164,8 @@
     "f_pi_hbar_q_MeV": "92.965608737156384505318748466308650",
     "m_rho_KSRF_hbar_q_MeV": "826.07063378763688382739697957402754",
     "f_pi_GT_cav_MeV": "94.497981114768139716580125506071533",
-    "M_R_custodial_1110_GeV": "46219846158.200047224031069729201371",
-    "M_W_2L_qou_GeV": "80.239672397422243315977978755644390",
+    "M_R_custodial_1110_GeV": "44926372822.758256882365515454146820",
+    "M_W_2L_qou_GeV": "80.239672382713662161127526688873198",
     "tau_mu_qou_18969_us": "2.1969826557963215350",
     "fitted_parameters": 0,
     "selected": "none"
@@ -208,7 +196,7 @@
         "michel_endpoint_spectrum_polarization"
       ],
       "va_fixed_point_exact_match": true,
-      "custodial_wr_defect_abs_diff": "[2.04503193217834854071839392383e-120 +/- 4.84e-150]"
+      "custodial_wr_defect_abs_diff": "[2.62493261416520678239347582218e-120 +/- 6.21e-150]"
     },
     "comparison_boundary": {
       "pibeta_FV_free": "0.0258",
@@ -424,16 +412,16 @@
       "pull_delta_vs_TWIST_sigma": "-1.44118",
       "pull_Pmu_xi_vs_TWIST_sigma": "-0.480000",
       "pull_eta_vs_PDG_sigma": "0.521739",
-      "M_W_plancherel_qou_GeV": "80.23967240",
-      "M_R_custodial_1110_GeV": "46219846158.2",
-      "delta_LR_MW_over_MR_sq": "3.013847703e-18",
-      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_85dps": "1.816655595052208207205607273365586720893206507210543520322980759839024855445884694802e-35",
-      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_short": "1.816655595e-35",
-      "Pmu_xi_custodial_85dps": "0.9999999999999999999999999999999999818334440494779179279439272663441327910679349278946",
+      "M_W_plancherel_qou_GeV": "80.23967238",
+      "M_R_custodial_1110_GeV": "44926372822.8",
+      "delta_LR_MW_over_MR_sq": "3.189889066e-18",
+      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_85dps": "2.035078451093376772756757167206111458073474678749542515415612384895715580780164153261e-35",
+      "defect_1_minus_Pmu_xi_2_MW_over_MR_pow4_short": "2.035078451e-35",
+      "Pmu_xi_custodial_85dps": "0.9999999999999999999999999999999999796492154890662322724324283279388854192652532125046",
       "TWIST_90CL_lower_bound": "0.99909",
       "TWIST_allowed_defect": "0.000910000",
-      "margin_factor_below_TWIST": "5.0092048e+31",
-      "orders_of_magnitude_below_TWIST": "31.6998",
+      "margin_factor_below_TWIST": "4.4715721e+31",
+      "orders_of_magnitude_below_TWIST": "31.6505",
       "kinoshita_sirlin_delta_q1_alpha0_85dps": "-0.004203843777868261692458401781155635701616454110372245612135145097908804751973798407933",
       "kinoshita_sirlin_delta_q1_alpha0_short": "-0.004203843778",
       "kinoshita_sirlin_delta_q1_alpha_mmu_85dps": "-0.004237186584709052610651309216979539733296677630398580831868315319986548223534667806561",

@@ -3,8 +3,8 @@
   "description": "R1 first walk: (N1) the T1 deck generator is a coordinate 4-cycle in the corpus's own S_5 action (P V = i V, P W = -i W, V on the defining equations, exact) \u2014 F is corpus-internal; (N2) the corpus P^1-cover (R=14, 6 pts) and the T1 E-cover (R=6, 2 pts) coexist RH-exactly; (N3) R1's remaining content = one bounded computation (braid generators on the chi=+-i eigenlines in the resolvent differential basis vs the T2 half-twist). Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-r1-naturality-walk.md",
   "tier": "symbolic-exact (N1/N2) + named remaining core (N3)",
-  "computedAt": "2026-12-20T21:33:25.853857+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T12:58:05.441146+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_r1_naturality_walk_probe.py",
@@ -43,7 +43,7 @@
     "corpus_blocks": "brings-curve, braid-group-action, brings-riemann-hurwitz, x5-bring-weight-identification",
     "scope_guard": "N3 named, not derived; R2 untouched (phase-4); no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

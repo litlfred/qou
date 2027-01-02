@@ -66,17 +66,17 @@ variable {K : Type*} [CommRing K] {C : Type*} [Category C] [MonoidalCategory C] 
 
 open MonObj in
 /-- When `A` has only scalar endomorphisms as a module, every element of `A` is a multiple of the unit. -/
-theorem exists_smul_unit (h : ∀ f : Mod_.regular A ⟶ Mod_.regular A, ∃ c : K, f = c • 𝟙 _) (x : 𝟙_ C ⟶ A) :
+theorem exists_smul_unit (h : ∀ f : Mod.regular A ⟶ Mod.regular A, ∃ c : K, f = c • 𝟙 _) (x : 𝟙_ C ⟶ A) :
     ∃ c : K, x = c • η[A] := by
-  have h1 : act (Mod_.regular A) = μ[A] := rfl
+  have h1 : act (Mod.regular A) = μ[A] := rfl
   let f : A ⟶ A := (ρ_ A).inv ≫ A ◁ x ≫ μ[A]
   have h2 : μ[A] ≫ f = A ◁ f ≫ μ[A] := by
     simp only [f, MonoidalCategory.whiskerLeft_comp, Category.assoc]
     rw [rightUnitor_inv_naturality_assoc, ← whisker_exchange_assoc, MonObj.mul_assoc]
     simp
-  obtain ⟨c, hc⟩ := h (homMk (M := Mod_.regular A) (N := Mod_.regular A) f h2)
+  obtain ⟨c, hc⟩ := h (homMk (M := Mod.regular A) (N := Mod.regular A) f h2)
   refine ⟨c, ?_⟩
-  have h3 : f = c • 𝟙 A := congrArg Mod_.Hom.hom hc
+  have h3 : f = c • 𝟙 A := congrArg Mod.Hom.hom hc
   have h4 : η[A] ≫ f = x := by
     simp only [f]
     rw [rightUnitor_inv_naturality_assoc, ← whisker_exchange_assoc, MonObj.one_mul]
@@ -115,9 +115,9 @@ theorem braiding_ev (ev : 𝒱 ⟨m, by omega⟩ ⊗ 𝒱 ⟨m, by omega⟩ ⟶ 
     have h2 := braiding_channel (T := T) (hε := hε) hg hq hδ hι h0 hz hℓ (m := 0) (i := m) (by omega) (by omega)
       (by omega) (by omega) i
     rw [Nat.sub_zero, Even.neg_one_pow (Nat.even_iff.2 he)] at h2
-    simp only [mul_zero, zero_mul, pow_zero, _root_.mul_one, one_smul] at h2
+    simp only [mul_zero, zero_mul, pow_zero, _root_.mul_one] at h2
     rw [Linear.comp_smul, ← Category.assoc, ← Linear.smul_comp]
-    exact congrArg (· ≫ ev) h2
+    exact congrArg (· ≫ ev) (h2.trans (_root_.one_smul _ _))
   · have h2 : ∀ f : 𝒱 l ⟶ 𝟙_ (TLMonObj T hε), f = 0 := fun f =>
       obj_hom_zero (T := T) (hε := hε) hg hq hδ hι h0 hz hℓ (i := l) (j := 0) (by omega) (by omega) (by omega) f
     rw [h2 (i ≫ ev), h2 (i ≫ _)]
@@ -182,7 +182,7 @@ pairing of `M` with `N` is. If `m ≡ 2 mod 4`, all pairings of `M` with `N` are
 of `M` with itself is. -/
 theorem pairings_D {B : TLMonObj T hε} [MonObj B]
     (hB : IsSumOf 𝒱 B fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 2 * m then 1 else 0)
-    (hB1 : ∀ f : Mod_.regular B ⟶ Mod_.regular B, ∃ c : K, f = c • 𝟙 _) {M N : Mod_ (TLMonObj T hε) B}
+    (hB1 : ∀ f : Mod.regular B ⟶ Mod.regular B, ∃ c : K, f = c • 𝟙 _) {M N : Mod (TLMonObj T hε) B}
     (hM : IsSumOf 𝒱 M.X fun l => if (l : ℕ) = m then 1 else 0)
     (hN : IsSumOf 𝒱 N.X fun l => if (l : ℕ) = m then 1 else 0) (hMN : ∀ f : M ⟶ N, f = 0) :
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
@@ -250,7 +250,7 @@ theorem pairings_D {B : TLMonObj T hε} [MonObj B]
     · haveI : IsEmpty (Fin (if (l : ℕ) = 0 ∨ (l : ℕ) = 2 * m then 1 else 0)) := by
         rw [if_neg (fun h => h.elim (fun h => hl.1 (Fin.ext h)) fun h => hl.2 (Fin.ext h))]; infer_instance
       exact Fintype.sum_empty _
-  obtain ⟨v, hv⟩ := ((isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)).mul hq).pow (m * (m + 2))
+  obtain ⟨v, hv⟩ := ((IsUnit.of_mul_eq_one (-ι) (by linear_combination -hι)).mul hq).pow (m * (m + 2))
   have hv1 : (v : K) * ((v⁻¹ : Kˣ) : K) = 1 := v.mul_inv
   have hv2 : ((v⁻¹ : Kˣ) : K) * (v : K) = 1 := v.inv_mul
   let ev : W ⊗ W ⟶ 𝟙_ (TLMonObj T hε) := ε_ W W
@@ -290,7 +290,7 @@ theorem pairings_D {B : TLMonObj T hε} [MonObj B]
 other. When the ring is not zero, these are the only dualities among them. -/
 theorem duals_D {B : TLMonObj T hε} [MonObj B]
     (hB : IsSumOf 𝒱 B fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 2 * m then 1 else 0)
-    (hB1 : ∀ f : Mod_.regular B ⟶ Mod_.regular B, ∃ c : K, f = c • 𝟙 _) {M N : Mod_ (TLMonObj T hε) B}
+    (hB1 : ∀ f : Mod.regular B ⟶ Mod.regular B, ∃ c : K, f = c • 𝟙 _) {M N : Mod (TLMonObj T hε) B}
     (hM : IsSumOf 𝒱 M.X fun l => if (l : ℕ) = m then 1 else 0)
     (hN : IsSumOf 𝒱 N.X fun l => if (l : ℕ) = m then 1 else 0) (hMN : ∀ f : M ⟶ N, f = 0)
     (hNM : ∀ f : N ⟶ M, f = 0) :
@@ -301,7 +301,7 @@ theorem duals_D {B : TLMonObj T hε} [MonObj B]
   have hm' : m < 2 * m + 1 := by omega
   have hm1 : ∀ l : Fin (2 * m + 1), (l : ℕ) = m ↔ l = ⟨m, hm'⟩ := fun l =>
     ⟨fun h => Fin.ext h, fun h => congrArg Fin.val h⟩
-  have key : ∀ {P : Mod_ (TLMonObj T hε) B}, IsSumOf 𝒱 P.X (fun l => if (l : ℕ) = m then 1 else 0) →
+  have key : ∀ {P : Mod (TLMonObj T hε) B}, IsSumOf 𝒱 P.X (fun l => if (l : ℕ) = m then 1 else 0) →
       Nonempty (P.X ≅ 𝒱 ⟨m, hm'⟩) := fun h =>
     iso_of_isSumOf (V := 𝒱) (l := ⟨m, hm'⟩) (by simpa only [hm1] using h)
   obtain ⟨e⟩ := key hM
@@ -313,7 +313,7 @@ theorem duals_D {B : TLMonObj T hε} [MonObj B]
       exact ⟨⟨0, 0, hz _ _, hz _ _⟩⟩
     · exact selfDual (T := T) (hε := hε) hg hq hδ hι h0 hz hℓ (i := m) (by omega)
   obtain ⟨E⟩ := hE
-  have hne : Nontrivial K → ∀ {P : Mod_ (TLMonObj T hε) B}, (P.X ≅ 𝒱 ⟨m, hm'⟩) → 𝟙 P.X ≠ 0 := fun hK P f h => by
+  have hne : Nontrivial K → ∀ {P : Mod (TLMonObj T hε) B}, (P.X ≅ 𝒱 ⟨m, hm'⟩) → 𝟙 P.X ≠ 0 := fun hK P f h => by
     letI := ribbonCategory (T := T) (hε := hε) hq hδ hι
     have hF := isModularFamily (T := T) (hε := hε) hg hq hδ hι h0 hz hℓ
     refine one_ne_zero (α := K) ((hF.simple ⟨m, hm'⟩).1 ?_)
@@ -332,10 +332,10 @@ theorem duals_D {B : TLMonObj T hε} [MonObj B]
 are those of `modules_D`; the last part says which of the two modules `M m`, `M (m+1)` on `V_m` are dual. -/
 theorem modules_D_dual (T : MarkovTower δ ε) (hε : δ * ε = 1) (hg : ∀ j ≤ 2 * m, IsUnit (qint δ (j + 1))) :
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
-    ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin (m + 2) → Mod_ (TLMonObj T hε) B),
+    ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin (m + 2) → Mod (TLMonObj T hε) B),
       (IsSumOf (fun l : Fin (2 * m + 1) => obj T hε hg l (by omega)) B
         (fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 2 * m then 1 else 0) ∧
-      IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod_.regular B) ∧
+      IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod.regular B) ∧
       (∀ c : Fin (m + 2), (c : ℕ) < m → (c : ℕ) % 2 = 0 →
         IsSumOf (fun l : Fin (2 * m + 1) => obj T hε hg l (by omega)) (M c).X
           fun l => if (l : ℕ) = c ∨ (l : ℕ) + c = 2 * m then 1 else 0) ∧
@@ -350,7 +350,7 @@ theorem modules_D_dual (T : MarkovTower δ ε) (hε : δ * ε = 1) (hg : ∀ j �
   obtain ⟨B, hB, M, h⟩ := modules_D T hε hm he hg hq hδ hι h0 hz hℓ
   refine ⟨B, hB, M, h, fun c d hc hd hcd => ?_⟩
   obtain ⟨hs, -, -, ⟨i⟩, -, hend, hL⟩ := h
-  have hB1 : ∀ f : Mod_.regular B ⟶ Mod_.regular B, ∃ c : K, f = c • 𝟙 _ := fun f => by
+  have hB1 : ∀ f : Mod.regular B ⟶ Mod.regular B, ∃ c : K, f = c • 𝟙 _ := fun f => by
     obtain ⟨x, hx⟩ := (hL.end_scalar 0).2 (i.hom ≫ f ≫ i.inv)
     refine ⟨x, ?_⟩
     have h1 : f = i.inv ≫ (i.hom ≫ f ≫ i.inv) ≫ i.hom := by simp

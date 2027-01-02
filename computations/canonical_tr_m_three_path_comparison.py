@@ -226,17 +226,17 @@ def main() -> int:
         else:
             orders = None
         print(f"    {r['atom']:<10}  ratio = {ratio}  "
-              f"(log10 ≈ {float(orders):+.2f})" if orders is not None else
+              f"(log10 ≈ {mp.nstr(orders, 4)})" if orders is not None else
               f"    {r['atom']:<10}  ratio = {ratio}")
 
     print("\n  T vs ³He on each path:")
     for path, m in [("bridge", bridge_map), ("markov_peel", peel_map),
                     ("pyhecke SW", pyhecke_map)]:
         try:
-            t = float(m.get("tritium", 0))
-            h3 = float(m.get("helium-3", 0))
+            t = mp.mpf(str(m.get("tritium", 0)))
+            h3 = mp.mpf(str(m.get("helium-3", 0)))
             ratio = h3 / t if t else None
-            print(f"    {path:<14}  T={t:.6e}  ³He={h3:.6e}  ratio={ratio}")
+            print(f"    {path:<14}  T={mp.nstr(t, 7)}  ³He={mp.nstr(h3, 7)}  ratio={ratio}")
         except (TypeError, ValueError):
             pass
 
@@ -267,10 +267,22 @@ def main() -> int:
     import sys
     sys.path.insert(0, str(HERE / "substrate"))
     from witness_base import WitnessBuilder
-    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
-        "canonical-tr-m-three-path-comparison", witness,
-        script_path=__file__, engine="mpmath",
-    ))
+    from qou_substrate.witness import _q0_value_for_anchor
+    out = _save_silent_witness(
+        WitnessBuilder.wrap_legacy(
+            "canonical-tr-m-three-path-comparison", witness,
+            script_path=__file__, engine="mpmath",
+        ),
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": _q0_value_for_anchor("proton"),
+            "q0AnchorReason": (
+                "compares three tr_M(q0) paths across proton-anchored "
+                "atomic-tr-m-mpfr-50dps-proton, markov-peel-atomic-tr-m, and "
+                "canonical-isospin-pyhecke witnesses"
+            ),
+        },
+    )
     print(f"\n  Witness: {out}")
     return 0
 

@@ -87,14 +87,15 @@ section LmQ
 
 variable {A : Type*} [Ring A] [Algebra ℚ A] (Q : Submodule ℚ A)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Left multiplication of `A` on `A ⧸ Q`, for `Q` closed under left multiplication. -/
 def lmQ (hQ : ∀ (a : A) {q : A}, q ∈ Q → a * q ∈ Q) :
     A →ₐ[ℚ] Module.End ℚ (A ⧸ Q) where
   toFun a := Q.mapQ Q (LinearMap.mulLeft ℚ a) (fun q hq => hQ a hq)
   map_one' := by ext x; simp
-  map_mul' a b := by ext x; simp
+  map_mul' a b := by ext x; simp [Submodule.mapQ_apply, mul_assoc]
   map_zero' := by ext x; simp
-  map_add' a b := by ext x; simp [add_mul]
+  map_add' a b := by ext x; simp [Submodule.mapQ_apply, add_mul, Submodule.Quotient.mk_add]
   commutes' r := by
     ext x
     simp [Algebra.algebraMap_eq_smul_one]

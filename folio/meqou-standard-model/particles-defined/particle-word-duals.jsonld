@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-particle-word-duals",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-word-duals",
+  "kind": "proposition",
+  "title": "Particle and antiparticle have the same braid class",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-standard-model/blocks/def-particle-conjugacy-class",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-muon",
+    "papers/meqou-standard-model/blocks/def-tau-lepton",
+    "papers/meqou-standard-model/blocks/def-neutrino-knot",
+    "papers/meqou-standard-model/blocks/def-pion",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-standard-model/blocks/def-higgs-boson",
+    "papers/meqou-standard-model/blocks/def-higgs-field",
+    "papers/meqou-standard-model/blocks/def-categorical-proton"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-particle-word-duals"
+  ],
+  "tags": [
+    "antiparticle",
+    "braid-group",
+    "conjugation",
+    "duality"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_duals",
+  "text": "particle-word-duals.md",
+  "provenance": "authored"
+}

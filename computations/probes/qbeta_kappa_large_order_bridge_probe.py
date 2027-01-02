@@ -68,7 +68,7 @@ its own tolerance source.  Self-contained (mpmath only).
 import datetime
 import hashlib
 import json
-import math
+from decimal import Decimal
 import os
 import subprocess
 import sys
@@ -493,7 +493,7 @@ def main():
                     "admissible_height": admissible_H,
                     "kappa5_height_projected": h5_proj,
                     "digits_needed_at_projected_height":
-                        f"{float(need5):.1f}"},
+                        f"{Decimal(mp.nstr(need5, 15)):.1f}"},
           expected="needed(H=100,n=2,m=3) = 2*log10(200)+3; inversion never "
                    "over-asks; monotone",
           source="PR #1805 entropy rule, identical machinery to "
@@ -520,8 +520,8 @@ def main():
             f"stable digits of kappa_5 (A-spread band, frontier pair) — "
             f"far below the {PSLQ_GATE_DIGITS}-digit gate; admissible PSLQ "
             f"height at that budget is {admissible_H} < floor {H_FLOOR}. "
-            f"Even the 14 witness digits fall ~{float(need5 - 14):.1f} digits "
-            f"short of the ~{float(need5):.1f} needed at the height-growth-"
+            f"Even the 14 witness digits fall ~{Decimal(mp.nstr(need5 - 14, 15)):.1f} digits "
+            f"short of the ~{Decimal(mp.nstr(need5, 15)):.1f} needed at the height-growth-"
             f"projected kappa_5 height ~{h5_proj:.0f} (heights 108 -> "
             f"21870 on the odd sqrt3 line) — the same entropy wall that "
             f"produced the #3571-class kappa_6 false positive. Refusing "
@@ -576,7 +576,7 @@ def main():
         f"identity; consecutive triples (3,4,5)->(4,5,6) drift only "
         f"dA ~ {mp.nstr(dA_sys, 2)}, dbeta ~ {mp.nstr(db_sys, 2)}). An "
         f"exact-arithmetic kappa_5 candidate still requires "
-        f"~{float(need5):.0f} trusted digits at the height-projected "
+        f"~{Decimal(mp.nstr(need5, 15)):.0f} trusted digits at the height-projected "
         f"Q(sqrt3)*pi^5 line (have {CONFIDENT_DIGITS[5]}; the large-order "
         f"form pins only ~{pinned_digits}) — PSLQ gate NOT met, PSLQ "
         f"skipped with logged budget; the route remains the bridge-"

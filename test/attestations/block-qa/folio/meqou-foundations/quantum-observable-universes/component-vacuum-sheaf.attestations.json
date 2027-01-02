@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/component-vacuum-sheaf",
+    "path": "folio/meqou-foundations/quantum-observable-universes/component-vacuum-sheaf"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c72b7ad0fc49",
+          "ts": "ba986898bebc",
+          "lean": "7edad890eb8f",
+          "lean_statement": "a1658588524c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "CompactQuantumMetrics/ComponentVacuumPresheaf.lean component_vacuum",
+        "notes": "Items 1 to 3 are the conjuncts; gluing by the unique function on the union, as in Lean."
+      }
+    ]
+  }
+}

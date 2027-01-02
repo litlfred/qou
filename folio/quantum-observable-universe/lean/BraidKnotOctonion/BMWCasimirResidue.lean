@@ -17,6 +17,8 @@ set_option autoImplicit false
 
 namespace QOU.KohnoBCD.BMWTensor
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open TensorProduct HeckeTemperleyLieb.YangBaxterBraidAction PairExtension RMatrixBraid Equiv
 
 universe u

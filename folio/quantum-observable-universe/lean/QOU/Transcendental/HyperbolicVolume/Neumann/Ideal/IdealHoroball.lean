@@ -36,18 +36,18 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
   have hFs : ∀ ξ ∈ upperHalfSpace, ∀ i j, ContDiffAt ℝ 2 (fun ξ => F ξ i j) ξ := fun ξ hq i j => by
     have hq' : 0 < ξ 2 := hq
     have h2 : ContDiffAt ℝ 2 (fun ξ : Fin 3 → ℝ => ((Real.sqrt (ξ 2) : ℝ) : ℂ)) ξ :=
-      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ ((contDiff_apply ℝ ℝ (2 : Fin 3)).contDiffAt.sqrt hq'.ne')
+      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ ((contDiff_apply ℝ (fun _ => ℝ) (2 : Fin 3)).contDiffAt.sqrt hq'.ne')
     have h3 : ((Real.sqrt (ξ 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
     have h0 : ∀ k : Fin 3, ContDiffAt ℝ 2 (fun ξ : Fin 3 → ℝ => ((ξ k : ℝ) : ℂ)) ξ := fun k =>
-      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ (contDiff_apply ℝ ℝ k).contDiffAt
+      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ (contDiff_apply ℝ (fun _ => ℝ) k).contDiffAt
     have hev : ∀ᶠ r in 𝓝 ξ, 0 < r 2 := isOpen_upperHalfSpace.mem_nhds hq
     fin_cases i <;> fin_cases j
     · exact h2.congr_of_eventuallyEq (hev.mono fun r hr => by show F r 0 0 = _; rw [hF r hr, (hent _ _ _ hr).1])
-    · exact (((h0 0).add ((h0 1).mul contDiffAt_const)).mul (h2.inv h3)).congr_of_eventuallyEq
-        (hev.mono fun r hr => by show F r 0 1 = _; rw [hF r hr, (hent _ _ _ hr).2.1, div_eq_mul_inv])
+    · exact (((h0 0).add ((h0 1).mul (contDiffAt_const (c := Complex.I)))).mul (h2.inv h3)).congr_of_eventuallyEq
+        (hev.mono fun r hr => by show F r 0 1 = _; rw [hF r hr, (hent _ _ _ hr).2.1, div_eq_mul_inv]; rfl)
     · exact (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq (hev.mono fun r hr => by show F r 1 0 = _; rw [hF r hr, (hent _ _ _ hr).2.2.1])
     · exact ((contDiffAt_const (c := (1 : ℂ))).mul (h2.inv h3)).congr_of_eventuallyEq
-        (hev.mono fun r hr => by show F r 1 1 = _; rw [hF r hr, (hent _ _ _ hr).2.2.2, div_eq_mul_inv])
+        (hev.mono fun r hr => by show F r 1 1 = _; rw [hF r hr, (hent _ _ _ hr).2.2.2, div_eq_mul_inv]; rfl)
   have hsm : ∀ p ∈ upperHalfSpace, ContDiffAt ℝ 2 (fun p : Fin 3 → ℝ => H • p) p := fun p hp =>
     ((contDiffAt_poincareExt H p hp).1.of_le (WithTop.coe_le_coe.2 le_top)).congr_of_eventuallyEq
       ((isOpen_upperHalfSpace.eventually_mem hp).mono fun r hr => mobiusSMul_of_mem hr)

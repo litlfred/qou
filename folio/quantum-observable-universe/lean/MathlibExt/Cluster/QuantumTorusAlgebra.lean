@@ -21,11 +21,15 @@ Nothing is assumed about `q` beyond being a unit; it may be a root of unity.
 
 set_option autoImplicit false
 
+
 namespace MathlibExt.Cluster.QuantumMutation
 
 section Algebra
 
 variable {K : Type*} [CommRing K] {Λ : Type*} [AddCommGroup Λ]
+
+/-- Lean v4.35 port: instance search no longer finds this inside `Module.End.instRing`. -/
+noncomputable instance : AddCommGroup (Λ →₀ K) := Finsupp.instAddCommGroup
 
 /-- Multiplication by `X_v` on the free module with basis `Λ`. -/
 noncomputable def torusMon (q : Kˣ) (ω : Λ →+ Λ →+ ℤ) (v : Λ) : Module.End K (Λ →₀ K) :=
@@ -77,14 +81,14 @@ theorem torusComb_mul_mem (f g : Λ →₀ K) :
     | zero => rw [map_zero, mul_zero]; exact zero_mem _
     | add f f' hf hf' => rw [map_add, mul_add]; exact add_mem hf hf'
     | single w c =>
-      rw [torusComb_single, torusComb_single, smul_mul_smul_comm, torusMon_isTorus.mul]
+      rw [torusComb_single, torusComb_single, smul_mul_smul_comm, (torusMon_isTorus (q := q) (ω := ω)).mul]
       refine Submodule.smul_mem _ _ (Submodule.smul_mem _ _ ⟨Finsupp.single (v + w) 1, ?_⟩)
       rw [torusComb_single, one_smul]
 
 /-- The span of the `X_v` as a subalgebra of the endomorphisms. -/
 noncomputable def torusSubalgebra : Subalgebra K (Module.End K (Λ →₀ K)) :=
   (LinearMap.range (torusComb q ω)).toSubalgebra
-    ⟨Finsupp.single 0 1, by rw [torusComb_single, one_smul, torusMon_isTorus.zero]⟩
+    ⟨Finsupp.single 0 1, by rw [torusComb_single, one_smul, (torusMon_isTorus (q := q) (ω := ω)).zero]⟩
     fun x y ⟨f, hf⟩ ⟨g, hg⟩ => hf ▸ hg ▸ torusComb_mul_mem q ω f g
 
 /-- **The quantum torus algebra**: the free module on `X_v`, `v ∈ Λ`, with
@@ -114,12 +118,12 @@ theorem QTorus.coe_basis (v : Λ) :
   rw [torusComb_single, one_smul]
 
 theorem QTorus.isTorus : IsTorus q ω (QTorus.basis q ω) where
-  zero := Subtype.ext ((QTorus.coe_basis q ω 0).trans torusMon_isTorus.zero)
+  zero := Subtype.ext ((QTorus.coe_basis q ω 0).trans (torusMon_isTorus (q := q) (ω := ω)).zero)
   mul v w := Subtype.ext <| by
     change (show torusSubalgebra q ω from QTorus.basis q ω v).1
         * (show torusSubalgebra q ω from QTorus.basis q ω w).1
       = _ • (show torusSubalgebra q ω from QTorus.basis q ω (v + w)).1
-    rw [coe_basis, coe_basis, coe_basis, torusMon_isTorus.mul]
+    rw [coe_basis, coe_basis, coe_basis, (torusMon_isTorus (q := q) (ω := ω)).mul]
 
 end Algebra
 

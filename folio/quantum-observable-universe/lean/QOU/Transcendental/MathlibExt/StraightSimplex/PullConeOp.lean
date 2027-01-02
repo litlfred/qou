@@ -24,7 +24,7 @@ theorem pull_coneOp (hU : Convex ℝ (U : Set E)) (hV : Convex ℝ (V : Set E'))
       coneOp hU p (pull a a.contDiff.contDiffOn h η) := by
   ext1 x hx
   rw [pull_apply _ _ _ hx, coneOp_apply _ _ _ (h hx), coneOp_apply _ _ _ hx, a.fderiv]
-  have h₁ := (ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin n) (G := F)
+  have h₁ := (ContinuousAlternatingMap.compContinuousLinearMapCLM (ι := Fin n) (F := F)
     a).intervalIntegral_comp_comm (intervalIntegrable_coneIntegrand hV ⟨a p, h p.2⟩ η (h hx))
   refine h₁.symm.trans (intervalIntegral.integral_congr fun t ht => ?_)
   rw [uIcc_of_le zero_le_one] at ht

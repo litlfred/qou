@@ -73,15 +73,15 @@ theorem PoleChart.setIntegral_div {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {Λ : 
   -- the divergence
   have hdiv1 : ∀ y ∈ S, axisSq y ≠ 0 → div U y = (F (Ψ y) : ℂ) * div P.V y +
       ∑ j, (fderiv ℝ (fun q => F (Ψ q)) y (Pi.single j 1) : ℂ) * P.V y j := fun y hy h => by
-    rw [← div_ofReal_mul ((hG.contDiffAt (Ψ.open_source.mem_nhds hy.1)).differentiableAt le_rfl)
-      fun i => (hVc y hy.1 h i).differentiableAt le_rfl]
+    rw [← div_ofReal_mul ((hG.contDiffAt (Ψ.open_source.mem_nhds hy.1)).differentiableAt one_ne_zero)
+      fun i => (hVc y hy.1 h i).differentiableAt one_ne_zero]
     exact Finset.sum_congr rfl fun i _ => by
       have h2 : (fun q => U q i) =ᶠ[𝓝 y] fun q => (F (Ψ q) : ℂ) * P.V q i := (hUe y hy).mono fun q hq => congrFun hq i
       rw [h2.fderiv_eq]
   have hdiv2 : ∀ y ∈ S, axisSq y ≠ 0 → ((fderiv ℝ Ψ y).det : ℂ) * div (fun q i => (F q : ℂ) * W q i) (Ψ y) = div U y := fun y hy h => by
     have h1 := div_mul_comp (χ := F) (W := W) (W' := P.V) (φ := Ψ) (p := y) (c := 1) (c' := ((fderiv ℝ Ψ y).det : ℂ))
       ((P.smooth.contDiffAt (Ψ.open_source.mem_nhds hy.1)).differentiableAt (by norm_num))
-      ((hF.contDiffAt (hUo.mem_nhds (hΨU y hy.1))).differentiableAt le_rfl) (P.differentiableAt y hy.1 h)
+      ((hF.contDiffAt (hUo.mem_nhds (hΨU y hy.1))).differentiableAt one_ne_zero) (P.differentiableAt y hy.1 h)
       (fun i => by rw [P.pull y hy.1 h i, one_mul]) (by rw [P.div_pull y hy.1 h, one_mul])
     rw [h1, hdiv1 y hy h, one_mul, one_mul]
   -- the bounds

@@ -106,7 +106,7 @@ focused follow-up.
 ## Cross-references
 
 - This branch's authors-note refresh:
-  [`authors-note.md@claude/pdf-build-split-O0pTu`](https://github.com/litlfred/qou/blob/claude/pdf-build-split-O0pTu/folio/quantum-observable-universe/introduction/authors-note.md)
+  [`authors-note.md@claude/pdf-build-split-O0pTu`](https://github.com/litlfred/qou/blob/claude/pdf-build-split-O0pTu/folio/meqou-foundations/introduction/authors-note.md)
 - This branch's coverage tooling:
   [`scripts/lean-coverage.ts`](https://github.com/litlfred/qou/blob/claude/pdf-build-split-O0pTu/scripts/lean-coverage.ts)
 - PR #820's verification sidecar:

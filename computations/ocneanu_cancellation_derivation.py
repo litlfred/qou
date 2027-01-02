@@ -297,10 +297,11 @@ _witness.add_assertion(
     name="symbolic χ^(2,1)(proton) matches numerical hecke_characters",
     computed=SYMBOLIC_CHI_2_1_AT_Q0,
     expected=NUMERICAL_CHI_2_1_AT_Q0,
-    tolerance=1e-3,
+    tolerance="0.001",
     source="cross-validation against build_seminormal_matrices",
 )
-out_path = _witness.save()
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+out_path = _witness.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
 
 print()
 print("=" * 70)

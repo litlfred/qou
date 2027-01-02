@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1980",
+  "type": "article-journal",
+  "title": "Thomas-Fermi model: The leading correction",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "container-title": "Physical Review A",
+  "volume": "22",
+  "issue": "5",
+  "page": "1827-1832",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1103/physreva.22.1827",
+  "note": "Checked against Crossref (doi:10.1103/physreva.22.1827) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

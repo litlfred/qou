@@ -6,6 +6,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Jones–Wenzl idempotents in the Karoubi envelope of the Temperley–Lieb algebras
 
@@ -216,20 +219,21 @@ variable (δ) in
 `[1], …, [n+1]` are units. -/
 noncomputable def endJWEquiv (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) :
     End (jwObj δ n hg) ≃+* K where
-  toFun f := aug n f.f
-  invFun c := scalarEnd δ n hg c
+  toFun f := aug n f.asHom.f
+  invFun c := .of (scalarEnd δ n hg c)
   left_inv f := by
+    apply End.ext
     apply Karoubi.hom_ext
-    exact (endJW_eq_smul n hg f).symm
+    exact (endJW_eq_smul n hg f.asHom).symm
   right_inv c := by
     show aug n (c • jw δ n) = c
     rw [map_smul, augmentation_jw n hg, smul_eq_mul, mul_one]
   map_mul' f g := by
-    change aug n ((g ≫ f).f) = aug n f.f * aug n g.f
+    change aug n ((g.asHom ≫ f.asHom).f) = aug n f.asHom.f * aug n g.asHom.f
     rw [comp_f_mul]
     exact map_mul _ _ _
   map_add' f g := by
-    show aug n ((f.f : TLFin K δ n) + (g.f : TLFin K δ n)) = aug n f.f + aug n g.f
+    show aug n ((f.asHom.f : TLFin K δ n) + (g.asHom.f : TLFin K δ n)) = aug n f.asHom.f + aug n g.asHom.f
     rw [map_add]
 
 end JW

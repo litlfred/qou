@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-reeb-linking-cwf-normalization",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-linking-cwf-normalization",
+  "kind": "proposition",
+  "title": "The normalisation $\\ell(z)^2(1+z^2) = z^2$ has a solution over $\\mathbb{R}$, none over $\\mathbb{Q}$, and forces criticality",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-reeb-pn-magnitude-criticality"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-reeb-linking-cwf-normalization"
+  ],
+  "tags": [
+    "exchange-sector",
+    "pn-bond",
+    "cwf",
+    "reeb-flow",
+    "gap-a4"
+  ],
+  "leanRef": "qou:QOU.MassTheory.linking_normalization",
+  "text": "reeb-linking-cwf-normalization.md",
+  "leanSource": "reeb-linking-cwf-normalization.lean",
+  "provenance": "authored"
+}

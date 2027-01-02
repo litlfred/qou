@@ -1,0 +1,18 @@
+offset needed 4.367e-05 m_e (1 sigma up to 4.83e-05)
+e          plain 3.088e-01 (    7072 x)   framed 6.304e-01 (   14436 x)
+mu         plain 4.731e-01 (   10832 x)   framed 7.182e-01 (   16447 x)
+tau        plain 3.784e-01 (    8666 x)   framed 7.811e-01 (   17885 x)
+mu e^-1    plain 7.527e-01 (   17236 x)   framed 7.527e-01 (   17236 x)
+tau e^-1   plain 6.575e-01 (   15056 x)   framed 7.744e-01 (   17732 x)
+tau mu^-1  plain 1.281e-01 (    2933 x)   framed 2.568e-01 (    5881 x)
+V^2        plain 7.198e-01 (   16482 x)   framed 7.198e-01 (   16482 x)
+V^3        plain 1.438e-03 (      33 x)   framed 1.438e-03 (      33 x)
+
+one missing state in degree 0: relative loss 9.817e-03, 46481 x the gap
+gap - 1 sigma  relation degree 149 to 176
+gap            relation degree 148 to 175
+gap + 1 sigma  relation degree 147 to 174
+degree   2: loss from 8.12e-01 to 9.72e-01
+degree   5: loss from 5.94e-01 to 8.88e-01
+degree  61: loss from 1.72e-03 to 1.21e-02
+degree 493: loss from 4.57e-23 to 2.28e-21

@@ -31,7 +31,7 @@ variable (x : ℕ → R) (n : ℕ)
 variable (P) in
 /-- The map `T ^ k a ↦ u ^ k a`, with weights `x_k`. -/
 noncomputable def weigh (u : Y P {i | i < n}) : Cyc P n →ₗ[R] Y P {i | i < n} where
-  toFun b := ∑ k : ZMod P.d, x k.val • (u ^ k.val * b k)
+  toFun b := ∑ k : ZMod P.d, x k.val • (u ^ k.val * b.coeff k)
   map_add' b b' := by
     rw [← sum_add_distrib]
     refine sum_congr rfl fun k _ => ?_
@@ -40,8 +40,8 @@ noncomputable def weigh (u : Y P {i | i < n}) : Cyc P n →ₗ[R] Y P {i | i < n
   map_smul' r b := by
     rw [RingHom.id_apply, smul_sum]
     refine sum_congr rfl fun k _ => ?_
-    change x k.val • (u ^ k.val * (r • b k)) = r • (x k.val • (u ^ k.val * b k))
-    rw [mul_smul_comm, smul_comm]
+    change x k.val • (u ^ k.val * (r • b).coeff k) = r • (x k.val • (u ^ k.val * b.coeff k))
+    rw [AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, mul_smul_comm, smul_comm]
 
 theorem weigh_single (u a : Y P {i | i < n}) (k : ZMod P.d) :
     weigh P x n u (AddMonoidAlgebra.single k a) = x k.val • (u ^ k.val * a) := by

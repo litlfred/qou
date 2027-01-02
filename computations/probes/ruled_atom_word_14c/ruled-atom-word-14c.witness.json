@@ -673,5 +673,12 @@
    39,
    -1
   ]
- ]
+ ],
+ "scriptFile": "ruled_atom_word_probe.py",
+ "scriptHash": "9b8d996c6fb1",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:58:24.133937+00:00",
+ "durationMs": 0
 }

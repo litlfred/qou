@@ -171,8 +171,8 @@ def main() -> int:
         assert name_p == name_m
         resid_p = _residual_at(q_p, f_p) * mp.mpf("1e9")
         resid_m = _residual_at(q_m, f_m) * mp.mpf("1e9")
-        rp = float(resid_p)
-        rm = float(resid_m)
+        rp = float(resid_p)  # float64-ok: frozen witness JSON float / tier display (zero-drift)
+        rm = float(resid_m)  # float64-ok: frozen witness JSON float / tier display (zero-drift)
         # tier rule
         if abs(rp) < 1 and abs(rm) < 1:
             tier = "TIER 1 (proved)"

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/riemann-surface-euler-characteristic",
+    "path": "folio/meqou-foundations/lifting-and-descent/riemann-surface-euler-characteristic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ebfd2206dddb",
+          "ts": "f8a8b87262b3",
+          "lean": "d21c25ff0a0e",
+          "lean_statement": "642920db6d18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "833116da4907b53ceb9a2c60bfd3622407f20222",
+        "evidence": "Lean compiled with exit 0 (axioms propext, Classical.choice, Quot.sound); page read against the Lean statement on 2026-12-27"
+      },
+      {
+        "field_hash": {
+          "md": "ebfd2206dddb",
+          "ts": "f8a8b87262b3",
+          "lean": "d21c25ff0a0e",
+          "lean_statement": "642920db6d18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8d154ddfffb6f5a7ff2929b91c4c57e47b58136e",
+        "evidence": "Second reading (bean qou-chgn): the page, its proof and the Lean theorem state the same equality; the proof now says that F is the image of t under the finite extension C(t) in the field of meromorphic functions"
+      }
+    ]
+  }
+}

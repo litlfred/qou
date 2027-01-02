@@ -1,18 +1,9 @@
-import Mathlib.Algebra.GeomSum
+import MathlibContrib.Algebra.Field.QVolumeCarrierAlgebra
 
 /-!
-# The q-volume denominator identity
+# `QOU.Observations.QVolumeCarrierAlgebra` (import shim)
 
-`1 − xⁿ = (1 − x) · Σ_{k<n} xᵏ` in any ring, used by `QOU.Observations.QVolumeCarrier` at
-`x = q⁻¹`, where the q-volume's denominator factors through `ℏ_q = 1 − q⁻¹`.
+This module moved to `MathlibContrib.Algebra.Field.QVolumeCarrierAlgebra` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Observations.QVolumeCarrierAlgebra` lines keep working.
 -/
-
-namespace QOU.Observations.QVolumeCarrier
-
-/-- **`1 − xⁿ = (1 − x) · Σ_{k<n} xᵏ`** in any ring. At `x = q⁻¹` the q-volume's denominator
-factors through `ℏ_q = 1 − q⁻¹`. -/
-theorem one_sub_pow_eq {R : Type*} [Ring R] (x : R) (n : ℕ) :
-    1 - x ^ n = (1 - x) * ∑ k ∈ Finset.range n, x ^ k :=
-  (mul_neg_geom_sum x n).symm
-
-end QOU.Observations.QVolumeCarrier

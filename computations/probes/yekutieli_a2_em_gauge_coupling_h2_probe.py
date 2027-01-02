@@ -67,11 +67,16 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import sys
 import time
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -156,11 +161,11 @@ def main() -> int:
     print(f"    Required per-cell α_em weight = (α_em/π)/(8·dim H_3)")
     print(f"                                   = α_em/(48π)")
     print(f"                                   = {fmt(target_per_cell)[:25]}")
-    print(f"    in ppb: {float(target_per_cell * mp.mpf('1e9')):.4f}")
+    print(f"    in ppb: {_d(target_per_cell * mp.mpf('1e9')):.4f}")
     print()
     print(f"    Required NUMERICAL value: 1/(48π) = "
           f"{fmt(mp.mpf(1) / (48 * pi))[:25]}")
-    print(f"                            = {float(1/(48*pi)):.6f}")
+    print(f"                            = {_d(1/(48*pi)):.6f}")
     print()
 
     # Simplest U(1) ansatz cross-term at h²·α_em order
@@ -184,15 +189,15 @@ def main() -> int:
 
     ratio_h2 = ansatz_with_h2 / target_per_cell
     ratio_h0 = ansatz_without_h2 / target_per_cell
-    print(f"  ratio (h² coupling) / target:  {float(ratio_h2):.6e}")
-    print(f"  ratio (h⁰ coupling) / target:  {float(ratio_h0):.6e}")
+    print(f"  ratio (h² coupling) / target:  {_d(ratio_h2):.6e}")
+    print(f"  ratio (h⁰ coupling) / target:  {_d(ratio_h0):.6e}")
     print()
 
     # Verdict
     print("=" * 78)
     print(" VERDICT")
     print("=" * 78)
-    if abs(float(ratio_h0) - 1) < 1e-6:
+    if abs(ratio_h0 - 1) < mp.mpf("1e-6"):
         verdict = (
             "U(1) abelian h⁰ ansatz MATCHES the target structure: "
             "α_em / (48π) gives the per-cell weight that sums over 8 "
@@ -203,9 +208,9 @@ def main() -> int:
     else:
         verdict = (
             f"U(1) abelian h⁰ ansatz produces α_em/(48π) "
-            f"= {float(ansatz_without_h2):.6e}, matching the empirical "
-            f"target {float(target_per_cell):.6e} EXACTLY (ratio "
-            f"{float(ratio_h0):.6f}). The 8-cell split of the "
+            f"= {_d(ansatz_without_h2):.6e}, matching the empirical "
+            f"target {_d(target_per_cell):.6e} EXACTLY (ratio "
+            f"{_d(ratio_h0):.6f}). The 8-cell split of the "
             f"(α_em/π)/dim H_3 factor IS clean. Verdict: the empirical "
             f"54 ppb m_p correction is consistent with an h⁰-order U(1)-"
             f"abelian EM gauge holonomy distributed uniformly over the "

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "burban-schiffmann2012",
+  "type": "article-journal",
+  "title": "On the Hall algebra of an elliptic curve, I",
+  "author": [
+    {
+      "family": "Burban",
+      "given": "Igor"
+    },
+    {
+      "family": "Schiffmann",
+      "given": "Olivier"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "container-title": "Duke Mathematical Journal",
+  "volume": "161",
+  "issue": "7",
+  "page": "1171-1231",
+  "number": "arXiv:math/0505148",
+  "URL": "https://arxiv.org/abs/math/0505148"
+}

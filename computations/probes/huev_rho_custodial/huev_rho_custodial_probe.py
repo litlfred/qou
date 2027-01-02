@@ -76,6 +76,8 @@ out["E6_triplets_fail"] = all(n * n - 1 != 3 * m * m for (n, m) in [(3, 0), (3, 
 
 print(json.dumps(out, indent=1, default=str))
 out = q0_stamped(out, "independent", "symbolic sympy identities in a formal q; reads no numerical q0")
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor="independent")
 Path(__file__).with_name("huev_rho_custodial.witness.json").write_text(
     json.dumps(out, indent=1, default=str) + "\n")
 sys.exit(0)

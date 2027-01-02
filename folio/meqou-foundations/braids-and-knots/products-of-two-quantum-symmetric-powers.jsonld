@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-products-of-two-quantum-symmetric-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:products-of-two-quantum-symmetric-powers",
+  "kind": "proposition",
+  "title": "Products of two quantum symmetric powers",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-products-of-two-quantum-symmetric-powers"
+  ],
+  "cites": [
+    "references/toledano-laredo2000"
+  ],
+  "tags": [
+    "quantum-group",
+    "symmetric-power",
+    "highest-weight",
+    "pieri-rule",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+  "text": "products-of-two-quantum-symmetric-powers.md",
+  "provenance": "authored"
+}

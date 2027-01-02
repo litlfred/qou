@@ -1,0 +1,265 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T18:53:26.563028+00:00",
+  "commitSha": "b99600785e8e78a644c547f2aa1fb9f3398c22fa",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification across all 10 Stage-T2 CMB & Hu-Sugiyama identities"
+    },
+    {
+      "name": "flint_128dps_vs_mpmath_120dps_max_rel_discrepancy",
+      "computed": "4.64778684533e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Dual-engine certification across 44 quantities (0 quadrature)"
+    },
+    {
+      "name": "baryon_loading_decelerates_sound_speed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "R_b(z_*) > 0 forces c_s(z_*) < c / sqrt(3)"
+    },
+    {
+      "name": "extra_neff_monotonically_shrinks_sound_horizon",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Raising N_eff in [3.044, 3.304, 3.544, 4.044] strictly decreases r_s(z_*)"
+    },
+    {
+      "name": "su7_dark_unconfined_gluon_dof_identity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2*(7^2 - 1) = 96 = 6 * 16 = 6 * g_gluon(SU(3))"
+    },
+    {
+      "name": "bbn_helium_raises_silk_damping_scale_for_4gen_neff",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Y_p(N_eff=4.044) > Y_p(QOU) forces r_D^2(4gen) > r_D^2(QOU)"
+    },
+    {
+      "name": "hubble_tension_forces_over_7pct_rs_shrinkage_and_cmb_locks_dq",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SH0ES vs Planck requires > 7% r_s shrinkage; |Delta alpha/alpha| < 2e-3 locks |Delta q/q_0| < 3e-4"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 99,
+  "computation": "cmb-sound-horizon-recombination-and-hubble-tension-audit",
+  "scriptFile": "cmb_sound_horizon_recombination_and_hubble_tension_probe.py",
+  "scriptHash": "d293006a1b32",
+  "scriptCommitSha": "b99600785e8e78a644c547f2aa1fb9f3398c22fa",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cmb_sound_horizon_recombination_and_hubble_tension_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cmb_sound_horizon_recombination_and_hubble_tension_probe.py"
+  },
+  "description": "128/120/85-dps dual-engine (python-flint + mpmath + exact SymPy) zero-fit audit of CMB recombination (z_* ~ 1089.9), exact closed-form sound horizon (r_s, r_drag, 100*theta_s, ell_A), SU(7)_dark dark-radiation entropy dilution & confinement mandate, Saha recombination |Delta q / q_0| < 2.93e-4 epoch lock, and the honest Planck vs SH0ES Hubble-tension audit.",
+  "parameters": {
+    "work_dps": 120,
+    "flint_dps": 128,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps_mpmath": 120,
+      "flint_dps": 128,
+      "output_dps": 85,
+      "quadrature_calls": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "epistemic_verdict": "Exact closed-form Hu-Sugiyama sound horizon and split elementary/2F1 D_M(z_*) reproduce Planck 2018 r_s(z_*), r_drag, 100*theta_s, and ell_A to < 0.1% at QOU's standard N_eff = 3.044. Because SU(7)_dark confines into 6.3-8.1 GeV glueballs well above recombination, its dark radiation Boltzmann-suppresses to Delta N_eff = 0 identically (whereas unconfined SU(7)_dark with g = 96 yields Delta N_eff = 2.60, ruled out at >15 sigma). Consequently QOU locks H_0 ~ 67.4 km/s/Mpc: the ~5 sigma SH0ES Hubble tension remains honestly OPEN (consistent with Freedman CCHP 2024 JWST TRGB at 1.36 sigma), and Planck's recombination |Delta alpha / alpha| < 2e-3 locks |Delta q / q_0| < 2.93e-4 at z_* = 1089.9."
+    },
+    "anchors_loaded_from_merged_witnesses": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "su7_dim_adj": "48",
+      "su7_mB_low_GeV": "4.378603078080000000000000000000000000000000000000000000000000000000000000000000000000",
+      "su7_mB_qdim_GeV": "4.701272137276378537075766284902914222911388249802858031572279683924956494124784908811",
+      "su7_mB_high_GeV": "5.629632528960000000000000000000000000000000000000000000000000000000000000000000000000",
+      "bbn_Neff_QOU": "3.04400000000",
+      "bbn_Yp_QOU_KoszulNative": "0.2461722810160394616453911117414113990936757114949997394448755990807873779823230780330",
+      "bbn_Yp_QOU_Born": "0.2461899369847769986352042512725289569496956080645086026784638071940160920140255652492",
+      "bbn_Yp_BSM_4gen_Neff4p044": "0.2598899369847769986352042512725289569496956080645086026784638071940160920140255652492",
+      "cogenesis_eta_B": "6.12000000000e-10",
+      "alpha_em_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "kappa_alpha_FormC": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_rydberg_FormC": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_identities_checked": 10,
+      "defect_count": 0,
+      "defects": {}
+    },
+    "pillar1_cmb_sound_horizon_and_baryon_loading_85dps": {
+      "Omega_gamma_h2_85dps": "0.00002472975328714088010048429702604924615437489338665801551540729555392943729000438549041",
+      "c_nu_factor_85dps": "0.2271073176602389633956045428335740333243443560510575667458812392996400922488196043292",
+      "Omega_r_h2_Neff3p044_85dps": "0.00004182579464262645764085885746987865299905477442351758691404118255324886265563872092005",
+      "z_eq_matter_radiation_85dps": "3402.880337874194001876854568474781671507217789454764594685498564277479391497475778556",
+      "R0_baryon_loading_today_85dps": "678.4337799570390910591582431561171759684017898856100688542709778290747070452689657351",
+      "R_b_at_z_star_85dps": "0.6218914127131587018838762174642661019766818739097367990817575787675308061501017175733",
+      "R_b_at_z_drag_85dps": "0.6394647953296502074190418338040955906728012798891643908743859010208632976843826849163",
+      "c_s_over_c_at_z_star_85dps": "0.4533446401197866191800806733710292106666310142578235493827602789322183141687939353446",
+      "odd_peak_compression_boost_1p3Rb_85dps": "2.86567423813947610565162865239279830593004562172921039724527273630259241845030515272",
+      "odd_minus_even_power_asymmetry_12Rb_85dps": "7.46269695255790442260651460957119322372018248691684158898109094521036967380122061088",
+      "r_s_z_star_rel_nu_Mpc_85dps": "144.4486095870069363703902896934038526630929982372873677221127041101407896596431657791",
+      "r_drag_rel_nu_Mpc_85dps": "147.1089771639013516772688275882967087503524938581150377797385246448964397324284984087",
+      "r_s_z_star_nonrel_nu_ref_Mpc_85dps": "144.2876778204641089476644349779902786054756082395222742698768260337131372342162439782",
+      "r_drag_nonrel_nu_ref_Mpc_85dps": "146.9434838102301023152942241142800965334093437382292822535601457385761913755551429701",
+      "D_M_z_star_Mpc_85dps": "13869.08535114964365733914006517337326022714702435168783981224643998614127860262376419",
+      "100_theta_s_rel_nu_85dps": "1.041515038156667085432485582359816590322420149386215849289415509678891670834275465818",
+      "ell_A_rel_nu_85dps": "301.6368020139165433879873907897783861906544722501430566081963876464817001466435261374",
+      "ell_1_first_peak_Hu2001_85dps": "221.0997758762008263033947574489075570777497281593548604938079521448710862074897046587"
+    },
+    "pillar2_su7_dark_radiation_and_confinement_mandate_85dps": {
+      "g_gluon_SU7_dark": 96,
+      "g_gluon_SU3": 16,
+      "T_rec_z_star_eV_85dps": "0.2562193818697608094064864511062392637539863160930357195559999659812789405590594825764",
+      "SU7_baryon_M_over_T_rec_85dps": "17089273442.65350363307963600036911371559838636823186907859536180711098227335856978986",
+      "confined_SU7_dark_Delta_Neff": "0",
+      "dNeff_per_boson_DOF_EW_decouple_85dps": "0.02677211768358738191655870718022178301969472869088962132108968224706051164398192770818",
+      "dNeff_1_massless_dark_scalar_EW_85dps": "0.02677211768358738191655870718022178301969472869088962132108968224706051164398192770818",
+      "dNeff_2_massless_dark_photon_EW_85dps": "0.05354423536717476383311741436044356603938945738177924264217936449412102328796385541637",
+      "dNeff_unconfined_SU3_16_EW_85dps": "0.4283538829373981106649393148835485283151156590542339411374349159529681863037108433309",
+      "dNeff_unconfined_SU7_96_EW_85dps": "2.570123297624388663989635889301291169890693954325403646824609495717809117822265059986",
+      "unconfined_SU7_Neff_pull_vs_Planck_sigma_85dps": "15.43601939779052155288021111353700688170996443720825674602711468069299481071920623521"
+    },
+    "pillar3_honest_hubble_tension_and_silk_damping_audit_85dps": {
+      "SH0ES_vs_Planck_H0_lift_pct_85dps": "8.432304038004750593824228028503562945368171021377672209026128266033254156769596199525",
+      "SH0ES_required_rs_shrink_pct_85dps": "-7.776560788608981380065717415115005476451259583789704271631982475355969331872946330778",
+      "r_drag_required_for_SH0ES_Mpc_85dps": "135.6514567360350492880613362541073384446878422782037239868565169769989047097480832421",
+      "r_s_required_for_SH0ES_Mpc_85dps": "133.1983132530120481927710843373493975903614457831325301204819277108433734939759036145",
+      "SH0ES_vs_Planck_quadrature_sigma_85dps": "4.847093957917193782880201149346274203039043544339618763993411858751364374650360708753",
+      "CCHP_TRGB_vs_Planck_quadrature_sigma_85dps": "1.359600588143329521185906359964608634950030211664515748701259888048300252921251721995",
+      "bbn_Yp_QOU_KoszulNative_85dps": "0.246172281016039461645391111741411399093675711494999739444875599080787377982323078033",
+      "bbn_Yp_BSM_4gen_Neff4p044_85dps": "0.2598899369847769986352042512725289569496956080645086026784638071940160920140255652492",
+      "silk_rD2_ratio_4gen_over_QOU_85dps": "1.018534616206745704661499629232569596579685530254274731945695764717232059762762297182",
+      "Neff_sound_horizon_scan": {
+        "QOU_standard_Neff_3p044": {
+          "N_eff": "3.044",
+          "Omega_r_h2_85dps": "0.00004182579464262645764085885746987865299905477442351758691404118255324886265563872092005",
+          "r_s_z_star_Mpc_85dps": "144.4486095870069363703902896934038526630929982372873677221127041101407896596431657791",
+          "r_drag_Mpc_85dps": "147.1089771639013516772688275882967087503524938581150377797385246448964397324284984087",
+          "rs_shift_pct_vs_QOU_85dps": "0.0",
+          "implied_H0_fixed_theta_s_km_s_Mpc_85dps": "67.36"
+        },
+        "BSM_dNeff_p0p26_Neff_3p304": {
+          "N_eff": "3.304",
+          "Omega_r_h2_85dps": "0.00004328603470584138870541121808597446304492099290892609169841858420233659281170472854545",
+          "r_s_z_star_Mpc_85dps": "143.1906942044960801713939406636943397633474974934693796564532448215147758167440342186",
+          "r_drag_Mpc_85dps": "145.8399787161419567852536149841464101064409492543589419036417232674484193178203424439",
+          "rs_shift_pct_vs_QOU_85dps": "-0.8708393844062344746334980134846520637490809565619318825515407268365399148655820758886",
+          "implied_H0_fixed_theta_s_km_s_Mpc_85dps": "67.95175060667644081716663533183414930402938197547842948978599382746344205103083732651"
+        },
+        "BSM_dNeff_p0p50_Neff_3p544": {
+          "N_eff": "3.544",
+          "Omega_r_h2_85dps": "0.00004463394861034747891884416634698598001033596381853394226861310880149449757115027404582",
+          "r_s_z_star_Mpc_85dps": "142.062800809261433487492888323260131540527516614159742808293414595480567160626498306",
+          "r_drag_Mpc_85dps": "144.7019767956148924600479890712637892376761666465450132767465807668197652627798533614",
+          "rs_shift_pct_vs_QOU_85dps": "-1.65166614242031784550371567379555898133450176512415031310927379320589833765718382363",
+          "implied_H0_fixed_theta_s_km_s_Mpc_85dps": "68.49124673280734098984573960775218703635889721324311724646732066208621520531682023155"
+        },
+        "BSM_4thGen_dNeff_p1p00_Neff_4p044": {
+          "N_eff": "4.044",
+          "Omega_r_h2_85dps": "0.00004744210257806850019682947522409330702161715321355029762318503504974013248666182717158",
+          "r_s_z_star_Mpc_85dps": "139.8085145339062202653531575885709335997173511895105517580818952768980525321745364799",
+          "r_drag_Mpc_85dps": "142.4269974262759592087963209970890316476871143327514623559105532554957761126741745744",
+          "rs_shift_pct_vs_QOU_85dps": "-3.212280870246666467373225595750448213297434433052261364410504708459778288668664734713",
+          "implied_H0_fixed_theta_s_km_s_Mpc_85dps": "69.59560634929043091670670615783999839182936617278792040104741561902630435063288807337"
+        }
+      }
+    },
+    "pillar4_saha_recombination_epoch_q_lock_85dps": {
+      "kappa_alpha_FormC_85dps": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_rydberg_FormC_85dps": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+      "Planck_alpha_variation_bound": "2.0e-3",
+      "Planck_dERyd_over_ERyd_bound_85dps": "0.004",
+      "Planck_epoch_dq_over_q0_bound_z1089_85dps": "0.0002926804873559295709617867412714456803464192329332017329682413108693371908350587896427",
+      "CMBS4_projected_dq_over_q0_bound_z1089_85dps": "0.00007317012183898239274044668531786142008660480823330043324206032771733429770876469741068"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "planck_2018_rs_star_Mpc": "144.43",
+      "planck_2018_rs_star_err_Mpc": "0.26",
+      "planck_2018_r_drag_Mpc": "147.09",
+      "planck_2018_r_drag_err_Mpc": "0.26",
+      "planck_2018_100_theta_s": "1.04110",
+      "planck_2018_100_theta_s_err": "0.00031",
+      "planck_2018_ell_1": "220.0",
+      "planck_2018_ell_1_err": "0.5",
+      "planck_2018_Neff": "2.99",
+      "planck_2018_Neff_err": "0.17",
+      "planck_2018_H0_km_s_Mpc": "67.36",
+      "planck_2018_H0_err": "0.54",
+      "shoes_2022_H0_km_s_Mpc": "73.04",
+      "shoes_2022_H0_err": "1.04",
+      "cchp_2024_trgb_H0_km_s_Mpc": "69.85",
+      "cchp_2024_trgb_H0_err": "1.75",
+      "planck_cmb_alpha_variation_bound": "2.0e-3",
+      "cmbs4_projected_alpha_variation_bound": "5.0e-4",
+      "citations": [
+        "P. J. E. Peebles and J. T. Yu, Astrophys. J. 162 (1970) 815",
+        "W. Hu and N. Sugiyama, Astrophys. J. 444 (1995) 489 & Astrophys. J. 471 (1996) 542",
+        "Planck Collaboration (N. Aghanim et al.), Astron. Astrophys. 641 (2020) A6 [arXiv:1807.06209]",
+        "A. G. Riess et al. (SH0ES), Astrophys. J. Lett. 934 (2022) L7 [arXiv:2112.04510]",
+        "W. L. Freedman et al. (CCHP / JWST), Astrophys. J. 985 (2025) 203 [arXiv:2408.06153]",
+        "L. Knox and M. Millea, Phys. Rev. D 101 (2020) 043533 [arXiv:1908.03663]",
+        "L. Hart and J. Chluba, Mon. Not. R. Astron. Soc. 474 (2018) 1850 [arXiv:1705.03925]"
+      ]
+    },
+    "dual_engine_crosscheck": {
+      "certified_quantities_count": 44,
+      "worst_quantity": "100_theta_s_rel_nu",
+      "max_abs_discrepancy": "1.995918675e-110",
+      "max_rel_discrepancy": "4.64778684533e-120",
+      "max_flint_arb_rel_radius": "5.2247890095e-126"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873"
+}

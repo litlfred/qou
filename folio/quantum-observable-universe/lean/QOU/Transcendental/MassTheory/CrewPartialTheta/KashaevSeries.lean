@@ -85,7 +85,7 @@ theorem value_eq (h : Good s t) (α : ℚ) {z : ℂˣ} (hz : (z : ℂ) = exp (2 
   have p₂ : ∀ j : ℕ, P * ((z ^ exp₂ s t N j : ℂˣ) : ℂ) = ex (M * j + res₂ s t) := fun j => by
     rw [hphase _ _ (h.four_exp₂ N j) (hodd₂ j), h.res₂_cast, hM]; push_cast; rfl
   have hzero : ∑ j ∈ range N, (ex (M * j + res₁ s t) - ex (M * j + res₂ s t)) = 0 := by
-    have := congrArg (P * ·) (h.sum_exp_eq_zero (fun _ => (self_eq_neg ℂ ℂ).1) hN hzN)
+    have := congrArg (P * ·) (h.sum_exp_eq_zero (fun (x : ℂ) => (self_eq_neg (a := x)).1) hN hzN)
     simp only [mul_sum, mul_sub, p₁, p₂, mul_zero] at this
     exact this
   -- the twisted function

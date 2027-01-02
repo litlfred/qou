@@ -3,8 +3,8 @@
   "description": "KC19 (eval-map affine kernel) and KC20 (degree-3 carrier cubic) both live in y=q\u00b2+q\u207b\u00b2; consistent (disjoint singularities), jointly sharpen the real-q/quadratic c\u2083 exclusion, and the C(3)=\u22122 flag is a wrong-anchor coincidence (c\u2083 q=1 shadow at y=2 gives C(2)=\u22124). No c_k value; nothing wired.",
   "auditOnly": "docs/audits/2026-07-11-qbeta-c3-kc19-kc20-consistency.md",
   "tier": "symbolic-exact (sympy; consistency cross-check of two proved-lean constraints)",
-  "computedAt": "2026-12-22T16:46:13.403095+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:17:46.716295+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_c3_kc19_kc20_consistency_probe.py",
@@ -55,7 +55,7 @@
     "does_not": "attempt a c\u2083 closure (discrete routes refuted #3536/#3567; survivor = analytic \u03a6_b state-integral, #3544/#3596)",
     "gate": "registry \u00a78 flip-flop guard \u2014 no c_k value, no wiring, no tier change"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant
 import BraidKnotOctonion.Topology.PL.TriangleComplex
 import BraidKnotOctonion.Topology.Surface.SeifertMatrix
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -67,9 +70,9 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
   obtain ⟨ε1, hε1, s1⟩ := lk_spec P Q h
   obtain ⟨ε2, hε2, s2⟩ := lk_spec _ Q h'
   obtain ⟨δ1, hδ1, hT1⟩ := t1.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull ℝ) Q.isClosed_carrier
   obtain ⟨δ2, hδ2, hT2⟩ := t2.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull ℝ) Q.isClosed_carrier
   set η := min (min ε1 ε2) (min δ1 δ2) with hη
   have hη0 : 0 < η := lt_min (lt_min hε1 hε2) (lt_min hδ1 hδ2)
   have hη1 : η ≤ ε1 := (min_le_left _ _).trans (min_le_left _ _)
@@ -110,8 +113,8 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
         simp only [Polygon.setV, Function.update_self]
         exact (dt none).trans_le hη2
       · rw [Function.update_of_ne (by simpa using hk)]
-        simpa [Polygon.setV, Function.update_of_ne hk] using
-          (dt (some (some (.inl k)))).trans_le hη2
+        simp only [Polygon.setV, Function.update_of_ne hk]
+        exact (dt (some (some (.inl k)))).trans_le hη2
     · rw [eg, Function.update_of_ne (by simp)]
       exact (dt (some (some (.inr j)))).trans_le hη2
   rw [s1 cP hcP nP, s2 _ hcP' nP']

@@ -53,7 +53,7 @@ theorem epsN_V3B_eq {q : ℝ} (hq : q ≠ 0) :
 /-- `f = q/[2]⁴ < q⁻²` for `q > 1`. -/
 theorem leptonFactor_lt_inv_sq {q : ℝ} (hq1 : 1 < q) : leptonFactor q < 1 / q ^ 2 := by
   unfold leptonFactor
-  simp only [qd2_eq]
+  simp only [qd2_eq, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hq0 : 0 < q := by linarith
   have hgt : q < q + q⁻¹ := by have := inv_pos.mpr hq0; linarith
   have h4 : q ^ 4 < (q + q⁻¹) ^ 4 := pow_lt_pow_left₀ hgt hq0.le (by norm_num)

@@ -223,7 +223,7 @@ lemma dominated : ∃ C : ℝ≥0∞, C < ⊤ ∧ Dominated (sphereTrack ha hρc
   · have : velS (poleOrbit g) ξ (sphS x) = 0 := by
       rw [velS, indicator_of_notMem (not_not.2 hx)]
     rw [this, enorm_zero, mul_zero, mul_zero]
-    exact zero_le _
+    exact zero_le
   · rw [pos_sphS hx, velS_sphS hx]
     have h0 := den_pos hρ x
     have e1 : ENNReal.ofReal (den ρ x) * ‖vel ξ x‖ₑ = ‖curl (pull a) x‖ₑ := by

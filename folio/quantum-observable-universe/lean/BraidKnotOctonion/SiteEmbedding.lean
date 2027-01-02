@@ -111,7 +111,7 @@ theorem siteHom_strandBraid {k n : ℕ} (ι : Fin (k + 1) ↪ Fin (n + 1)) (q qi
     (h0 : ι i.castSucc = j.castSucc) (h1 : ι i.succ = j.succ) :
     siteHom ι R d (strandBraid (d := d) q qi i) = strandBraid q qi j := by
   funext f g
-  rw [siteHom_apply, strandBraid, strandBraid, braidAt, braidAt, embedPair_apply, embedPair_apply]
+  erw [siteHom_apply]; rw [strandBraid, strandBraid, braidAt, braidAt, embedPair_apply, embedPair_apply]
   simp only [Function.comp_apply, h0, h1]
   rw [← ite_and]
   refine if_congr ⟨fun ⟨h, h'⟩ x hx hx' => ?_, fun h => ⟨fun x hx => h x (h0 ▸ (hx _).symm) (h1 ▸ (hx _).symm),
@@ -127,7 +127,7 @@ theorem siteHom_perm {τ : Equiv.Perm (Fin k)} {σ : Equiv.Perm (Fin n)} (h : �
     (h' : ∀ x, (∀ s, ι s ≠ x) → σ x = x) :
     siteHom ι R d (permRepN τ) = permRepN σ := by
   funext f g
-  rw [siteHom_apply, permRepN_apply, permRepN_apply, ← ite_and]
+  erw [siteHom_apply]; rw [permRepN_apply, permRepN_apply, ← ite_and]
   refine if_congr ⟨fun ⟨h1, h2⟩ => funext fun x => ?_, ?_⟩ rfl rfl
   · by_cases hs : ∃ s, ι s = x
     · obtain ⟨s, rfl⟩ := hs

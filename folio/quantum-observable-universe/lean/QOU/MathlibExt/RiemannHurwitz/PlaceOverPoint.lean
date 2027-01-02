@@ -75,13 +75,14 @@ theorem exists_place_over {y : E} {q : k[X][X]} (hq : q.Monic)
   have hxQ : algebraMap k[X] (chart₁ k E) (X - C a) ∈ Q := by
     rw [← hof]
     change AdjoinRoot.of q (X - C a) ∈ Q.comap _
-    rw [hQc, RingHom.mem_ker]
+    rw [show Q.comap (algebraMap (AdjoinRoot q) (chart₁ k E)) = _ from hQc, RingHom.mem_ker]
     change AdjoinRoot.lift _ _ _ _ = _
     rw [AdjoinRoot.lift_of, coe_evalRingHom]; simp
   have hyQ : y' - algebraMap k[X] (chart₁ k E) (C b) ∈ Q := by
     rw [← hof, ← hroot, ← map_sub]
     change AdjoinRoot.root q - AdjoinRoot.of q (C b) ∈ Q.comap _
-    rw [hQc, RingHom.mem_ker, map_sub]
+    rw [show Q.comap (algebraMap (AdjoinRoot q) (chart₁ k E)) = _ from hQc, RingHom.mem_ker,
+      map_sub]
     change AdjoinRoot.lift _ _ _ _ - AdjoinRoot.lift _ _ _ _ = _
     rw [AdjoinRoot.lift_of, AdjoinRoot.lift_root, coe_evalRingHom, eval_C, sub_self]
   have hne : algebraMap k[X] (chart₁ k E) (X - C a) ≠ 0 := fun h => by

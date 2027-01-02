@@ -37,8 +37,18 @@ theorem torsion_of_rep {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K
   obtain ⟨N, hN, hNx⟩ := kernel_finite L _ e
   exact ⟨2 * N, by omega, by rw [mul_nsmul]; exact hNx⟩
 
+/-- a minimal prime over the kernel of an algebra map is the preimage of a prime of the target -/
+private theorem exists_prime_comap_of_ker {k S T : Type*} [CommRing k] [CommRing S] [CommRing T]
+    [Algebra k S] [Algebra k T] (f : S →ₐ[k] T) (I P : Ideal S) (hI : ∀ x, x ∈ I ↔ f x = 0)
+    (hP : P ∈ I.minimalPrimes) : ∃ Q : Ideal T, Q.IsPrime ∧ Q.comap f.toRingHom = P := by
+  have hk : I = (⊥ : Ideal T).comap f.toRingHom := by
+    ext x; rw [hI, Ideal.mem_comap, Ideal.mem_bot]; rfl
+  rw [hk] at hP
+  obtain ⟨Q, hQ, -, hQc⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes (I := ⊥) f.toRingHom P hP
+  exact ⟨Q, hQ, hQc⟩
+
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **Proposition 3.2 of Li–Wang, algebraic form**: let `λ, μ` be commuting elements of the knot group
 of a closed braid, and `P` a minimal prime over the kernel of the eigenvalue map (an irreducible
 component of the closure of the set of eigenvalue pairs `(ρ(λ)₁₁, ρ(μ)₁₁)` of the representations with
@@ -52,21 +62,23 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
       (m : FractionRing (MvPolynomial (Fin 2) 𝕜 ⧸ P)) = algebraMap _ _ (Ideal.Quotient.mk P (X 1)) ∧
       ∃ N : ℕ, 0 < N ∧ N • sym2 l m = 0 := by
   haveI hPp : P.IsPrime := hP.1.1
-  set R := RU 𝕜 β lw mw
-  set ε : MvPolynomial (Fin 2) 𝕜 →+* R := (eig 𝕜 β lw mw).toRingHom
-  obtain ⟨Q, hQ, -, hQc⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes (I := ⊥) ε P hP
+  let R := RU 𝕜 β lw mw
+  let ε : MvPolynomial (Fin 2) 𝕜 →+* R := (eig 𝕜 β lw mw).toRingHom
+  have hI : ∀ x, x ∈ RingHom.ker (eig 𝕜 β lw mw) ↔ eig 𝕜 β lw mw x = 0 := fun x => RingHom.mem_ker
+  obtain ⟨Q, hQ, hQc⟩ := @exists_prime_comap_of_ker 𝕜 (MvPolynomial (Fin 2) 𝕜) (RU 𝕜 β lw mw) _ _ _ _ _
+    (eig 𝕜 β lw mw) (RingHom.ker (eig 𝕜 β lw mw)) P hI hP
   haveI := hQ
   haveI : IsDomain (R ⧸ Q) := Ideal.Quotient.isDomain Q
-  set A := MvPolynomial (Fin 2) 𝕜 ⧸ P
-  set D := R ⧸ Q
-  set K := FractionRing A
+  let A := MvPolynomial (Fin 2) 𝕜 ⧸ P
+  let D := R ⧸ Q
+  let K := FractionRing A
   have hle : P ≤ Q.comap ε := hQc.ge
   let φ : A →+* D := Ideal.quotientMap Q ε hle
   have hφ : Function.Injective φ := Ideal.quotientMap_injective' hQc.le
   letI : Algebra A D := φ.toAlgebra
   -- the localization of `D` at the nonzero elements of `A`
-  set M := Algebra.algebraMapSubmonoid D (nonZeroDivisors A)
-  set Loc := Localization M
+  let M := Algebra.algebraMapSubmonoid D (nonZeroDivisors A)
+  let Loc := Localization M
   have hM : M ≤ nonZeroDivisors D := by
     rintro _ ⟨s, hs, rfl⟩
     exact mem_nonZeroDivisors_of_ne_zero fun h => nonZeroDivisors.ne_zero hs (hφ (h.trans (map_zero φ).symm))
@@ -93,33 +105,44 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
     rw [localizationAlgebraMap_def]
     exact RingHom.finiteType_localizationPreserves (algebraMap A D) (nonZeroDivisors A) K Loc hAD
   obtain ⟨Mx, hMx⟩ := Ideal.exists_maximal Loc
-  letI : Field (Loc ⧸ Mx) := Ideal.Quotient.field Mx
-  letI : Algebra K (Loc ⧸ Mx) := ((Ideal.Quotient.mk Mx).comp (algebraMap K Loc)).toAlgebra
-  haveI : Algebra.FiniteType K (Loc ⧸ Mx) := (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective).comp hKL
-  haveI : Module.Finite K (Loc ⧸ Mx) := finite_of_finite_type_of_isJacobsonRing K (Loc ⧸ Mx)
+  have hfld : IsField (Loc ⧸ Mx) := (Ideal.Quotient.maximal_ideal_iff_isField_quotient Mx).1 hMx
+  letI algL : Algebra K (Loc ⧸ Mx) := Ideal.Quotient.algebra K
+  haveI finL : Algebra.FiniteType K (Loc ⧸ Mx) := (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective).comp hKL
   haveI : CharZero K := charZero_of_injective_ringHom (R := 𝕜)
     (f := (algebraMap A K).comp (algebraMap 𝕜 A)) (RingHom.injective _)
-  set L := Loc ⧸ Mx
-  let ψ : R →+* L := (Ideal.Quotient.mk Mx).comp ((algebraMap D Loc).comp (Ideal.Quotient.mk Q))
-  set g := PresentedGroup.mk β.rels lw
-  set h := PresentedGroup.mk β.rels mw
+  let ψ : R →+* (Loc ⧸ Mx) := (Ideal.Quotient.mk Mx).comp ((algebraMap D Loc).comp (Ideal.Quotient.mk Q))
+  let g := PresentedGroup.mk β.rels lw
+  let h := PresentedGroup.mk β.rels mw
   have hm : ∀ x ∈ ({(U 𝕜 lw).c, (U 𝕜 mw).c} : Set (B0 𝕜 (n := n))),
       Ideal.Quotient.mk (relIdeal 𝕜 β lw mw) x = 0 := fun x hx =>
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Or.inr hx))
   have hg : ψ (ρU 𝕜 β lw mw g).c = 0 := by rw [ρU_mk, SL2.map_c, hm _ (Or.inl rfl), map_zero]
   have hh : ψ (ρU 𝕜 β lw mw h).c = 0 := by rw [ρU_mk, SL2.map_c, hm _ (Or.inr rfl), map_zero]
-  -- the square `A → K → L` equals `A → D → L`
-  have sq : ∀ a : A, algebraMap K L (algebraMap A K a) = Ideal.Quotient.mk Mx (algebraMap D Loc (φ a)) := by
+  let aL : K →+* Loc ⧸ Mx := (Ideal.Quotient.mk Mx).comp (algebraMap K Loc)
+  -- the square `A → K → (Loc ⧸ Mx)` equals `A → D → (Loc ⧸ Mx)`
+  have sq : ∀ a : A, aL (algebraMap A K a) = Ideal.Quotient.mk Mx (algebraMap D Loc (φ a)) := by
     intro a
     change Ideal.Quotient.mk Mx (algebraMap K Loc (algebraMap A K a)) = _
     rw [localizationAlgebraMap_def, IsLocalization.map_eq]; rfl
-  have ev : ∀ i : Fin 2, algebraMap K L (algebraMap A K (Ideal.Quotient.mk P (X i))) =
+  have ev : ∀ i : Fin 2, aL (algebraMap A K (Ideal.Quotient.mk P (X i))) =
       ψ (![(ρU 𝕜 β lw mw g).a, (ρU 𝕜 β lw mw h).a] i) := by
     intro i
     rw [sq]
     change Ideal.Quotient.mk Mx (algebraMap D Loc (Ideal.Quotient.mk Q (eig 𝕜 β lw mw (X i)))) = _
     rw [eig, aeval_X]; rfl
-  obtain ⟨h0, h1, N, hN, hNx⟩ := @torsion_of_rep n β K L _ _ (Ideal.Quotient.field Mx) _ _
-    ((@SL2.map R _ L (Ideal.Quotient.field Mx).toCommRing ψ).comp (ρU 𝕜 β lw mw)) g h hcomm hg hh _ _ (ev 0) (ev 1)
+  let ρ' : β.group →* SL2 (Loc ⧸ Mx) :=
+    (@SL2.map (RU 𝕜 β lw mw) _ (Loc ⧸ Mx) _ ψ).comp (ρU 𝕜 β lw mw)
+  -- `torsion_of_rep` with "`L` is a field" given as a property of the ring `L`
+  have key : ∀ {L : Type u} [CommRing L] (_ : IsField L) [Algebra K L] [Algebra.FiniteType K L]
+      (ρ : β.group →* SL2 L) (g h : β.group), g * h = h * g → (ρ g).c = 0 → (ρ h).c = 0 →
+      ∀ x y : K, algebraMap K L x = (ρ g).a → algebraMap K L y = (ρ h).a →
+      ∃ (hx0 : x ≠ 0) (hy0 : y ≠ 0), ∃ N : ℕ, 0 < N ∧
+        N • sym2 (Units.mk0 x hx0) (Units.mk0 y hy0) = 0 := by
+    intro L _ hL _ _ ρ g h hcomm hg hh x y hx hy
+    letI : Field L := hL.toField
+    haveI : Module.Finite K L := finite_of_finite_type_of_isJacobsonRing K L
+    exact torsion_of_rep β ρ g h hcomm hg hh x y hx hy
+  obtain ⟨h0, h1, N, hN, hNx⟩ := @key (Loc ⧸ Mx) _ hfld algL finL
+    ρ' g h hcomm hg hh _ _ (ev 0) (ev 1)
   exact ⟨_, _, rfl, rfl, N, hN, hNx⟩
 end QOU.Core.MilnorK

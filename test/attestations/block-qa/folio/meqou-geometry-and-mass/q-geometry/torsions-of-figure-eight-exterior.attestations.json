@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70737387130b",
+          "ts": "59460e3707b3",
+          "lean": "604ee3056b73",
+          "lean_statement": "e71aa4c3372f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d40227d933ad498896a3b84737d07c74fd2900e3",
+        "evidence": "Independent review by a separate agent on 2027-01-01 compared statement and proof with the Lean file and recomputed the algebra; it found no false formula. The N = 4 and 6 first determinants are evaluated in Lean, not on the page. Afterwards the group was made an abstract presentation in the statement, and the sign convention, the misprint in the survey and the argument for rho(r) = 1 were added; not re-reviewed."
+      }
+    ]
+  }
+}

@@ -46,11 +46,11 @@
     "builds_on": "PR #4491 (\u03bc\u2083 frame-robustness, frame-independent ratio), #4364 (c\u2083 leading cluster), three-walls audit, Q_\u03b2 c\u2083 hypersensitivity (2026-07-12)",
     "no_fit": true
   },
-  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
   "scriptFile": "a3_precision_order_decomposition_probe.py",
-  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "engine": "python",
-  "computedAt": "2026-12-25T15:26:13.896508+00:00",
+  "computedAt": "2027-01-02T13:31:07.516510+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

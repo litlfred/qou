@@ -1,4 +1,6 @@
-# Full-Atlas (`2,548` Nuclides) Binding, `Q_β⁻`, and `Q_α` Accuracy Collapse via Canted Isovector Decomposition, Uniform FCC Wigner–Madelung Coulomb, and Zero-Fit `N43` Walecka QHD-I RMF Shells
+# Full-Atlas (`2,548` Nuclides) Binding, `Q_β⁻`, and `Q_α` Accuracy Collapse via Canted Isovector Decomposition, Uniform FCC Wigner–Madelung Coulomb, and `N43` Walecka QHD-I RMF Shells (comparison only)
+
+> **Status (owner card 2027-01-01 15:48:48Z, "Keep, label as not derived").** Not derived from QOU; comparison only. The shell table in this probe uses a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$. QOU derives neither. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge. The "zero fit" claims below are withdrawn: the smoothing order and width are standard inputs, and the probe also imports the Walecka QHD-I mean field (N43 was reopened for that import). The numbers below are kept as a record.
 
 **Date:** 2026-12-24  
 **Tracking:** Issue `#18883` (`qou-hd24`), building directly on merged PR `#18906` (`state-keyed-tl46-fcc-2548-binding`) and `#18898` (`QOU.Nuclear.HigherCellStateKeyedProjectors`).  

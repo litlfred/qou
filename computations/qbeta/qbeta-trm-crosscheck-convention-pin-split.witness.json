@@ -6,8 +6,8 @@
   "scope": "scope-(a), diagnosis only. Wires nothing, changes no value, regenerates no witness. Only one script in computations/ enforces a runtime pin, so this is this gate \u2014 not a corpus-wide class.",
   "q0Anchor": "muon",
   "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-  "computedAt": "2026-12-27T18:08:37.944556+00:00",
-  "commitSha": "df04f57807e26865c8ee650378cc2d741fc79776",
+  "computedAt": "2027-01-02T14:12:01.853972+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_trm_crosscheck_convention_pin_split_probe.py",
@@ -76,7 +76,7 @@
     "audit": "docs/audits/2026-07-18-avg-color-delta-q0-pin-mismatch.md",
     "corpus_context": "1966 of 2681 witnesses (73%) carry no q0Anchor"
   },
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
   "durationMs": 0,
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -35,7 +35,7 @@ theorem link_cell_le (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (h
     ENNReal.ofReal |(n : ℝ)| ≤ 4 * ∑ i, ENNReal.ofReal (6 * (A * E)) * dbl k R a (e i) := by
   have hac := continuousOn_of_piecewise ha.piecewise
   refine (link_cell_gauss hμ hk hE0 hR ha hc hs hin hE hn).trans
-    (mul_le_mul_left' (Finset.sum_le_sum fun i _ => ?_) _)
+    (mul_le_mul_right (Finset.sum_le_sum fun i _ => ?_) _)
   exact absGauss_le_kap hac hA (fun t ht => ⟨(hin i t ht).1, (hin i t ht).2.trans (by linarith)⟩)
     (hE i)
 

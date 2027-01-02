@@ -50,9 +50,9 @@ theorem resS_unique {p κ : ℝ} (hp : 0 < p) (hκ : p ≤ κ) {u u' u'' : ℝ �
       filter_upwards [eventually_gt_atTop 0] with r hr using hg r hr
   obtain ⟨d0, di⟩ := hsq0 _ hb
   have c0 : Tendsto (resS p κ) (𝓝[>] 0) (𝓝 0) := by
-    simpa [resS] using d0.const_mul ((1 - tS p κ) ^ 4 / (2 * κ))
+    (have hsf := d0.const_mul ((1 - tS p κ) ^ 4 / (2 * κ)); simp [resS] at hsf ⊢; exact hsf)
   have ci : Tendsto (resS p κ) atTop (𝓝 0) := by
-    simpa [resS] using di.const_mul ((1 - tS p κ) ^ 4 / (2 * κ))
+    (have hsf := di.const_mul ((1 - tS p κ) ^ 4 / (2 * κ)); simp [resS] at hsf ⊢; exact hsf)
   -- derivatives of the explicit solution, from `resS_ode`
   have hex := fun r (hr : 0 < r) => resS_ode (κ := κ) hp (by linarith : p < 2 * κ) hr
   have hD1 : ∀ x, 0 < x → HasDerivAt (resS p κ) (deriv (resS p κ) x) x := by

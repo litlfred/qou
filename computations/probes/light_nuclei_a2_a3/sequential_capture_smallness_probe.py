@@ -19,13 +19,17 @@ from __future__ import annotations
 
 import itertools
 import json
-import math
+import math  # float64-ok: f64 1/(3e) KP bound diagnostic and math.comb
 import os
 import sys
 import time
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_SUBSTRATE_PY = os.path.abspath(os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
+from qou_substrate.witness import q0_stamped  # noqa: E402
 _src = open(os.path.join(HERE, "sequential_capture_cluster_probe.py")).read().split("rows = []")[0]
 _g = {"__name__": "clu_lib", "__file__": os.path.join(HERE, "sequential_capture_cluster_probe.py")}
 exec(_src, _g)
@@ -75,21 +79,33 @@ if __name__ == "__main__":
                 continue
             d = abs(cumulant_val(T, h0, z0) - 1)
             mags[kd] = max(mags[kd], d)
-            rows.append({"T": [list(b) for b in T], "kind": kd, "abs_K_minus_1_q0": f"{float(d):.6e}"})
+            rows.append({"T": [list(b) for b in T], "kind": kd, "abs_K_minus_1_q0": f"{float(d):.6e}"})  # float64-ok: frozen witness 6e display
             print(f"[{time.time() - T0:6.1f}s]", rows[-1], flush=True)
     c2, ctri, c3 = mags["pair"], mags["triangle"], mags["triple"]
     thr = 1 / (3 * math.e)
-    S = lambda A: float(c2) * (A - 2) + float(ctri) * 2 * (A - 2) + float(c3) * math.comb(A - 2, 2)
+    S = lambda A: float(c2) * (A - 2) + float(ctri) * 2 * (A - 2) + float(c3) * math.comb(A - 2, 2)  # float64-ok: f64 KP sum bound
     Amax = 2
     while S(Amax + 1) <= thr and Amax < 10 ** 7:
         Amax += 1
     checks = {"S1": bool(4e-5 < c2 < 7e-5 and max(ctri, c3) < c2),
               "S2": bool(all(S(A) <= thr for A in range(2, 301))),
               "S3": bool(Amax < 10 ** 7),
-              "c2": f"{float(c2):.4e}", "ctri": f"{float(ctri):.4e}", "c3": f"{float(c3):.4e}",
+              "c2": f"{float(c2):.4e}", "ctri": f"{float(ctri):.4e}", "c3": f"{float(c3):.4e}",  # float64-ok: frozen witness 4e display
               "S_300": f"{S(300):.4e}", "threshold_1_over_3e": f"{thr:.4e}", "A_max_KP": Amax}
     print(checks)
+    payload = q0_stamped(
+        {
+            "q0Anchor": "proton",
+            "q0Source": q0src,
+            "description": __doc__.strip(),
+            "engine": "python-flint exact Q[h, z], exact rational evaluation",
+            "exploratory": True,
+            "checks": checks,
+            "rows": rows,
+        },
+        "proton",
+    )
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(payload, script_path=__file__, engine="python-flint", q0_anchor="proton")
     with open(os.path.join(HERE, "sequential-capture-smallness.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                   "engine": "python-flint exact Q[h, z], exact rational evaluation", "exploratory": True,
-                   "checks": checks, "rows": rows}, fh, indent=1)
+        json.dump(payload, fh, indent=1)

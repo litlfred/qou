@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-homfly-skein-of-the-annulus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:homfly-skein-of-the-annulus",
+  "kind": "proposition",
+  "title": "The Homfly skein of the annulus is a polynomial algebra",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-homfly-skein-of-the-annulus"
+  ],
+  "cites": [
+    "references/morton-2001-skein-murphy",
+    "references/turaev1988-solid-torus",
+    "references/hoste-kidwell1990"
+  ],
+  "tags": [
+    "homfly",
+    "skein-module",
+    "annulus",
+    "solid-torus"
+  ],
+  "leanRef": "qou:QOU.OrientedSkein.OS.annulus_polynomial_turns",
+  "text": "homfly-skein-of-the-annulus.md",
+  "provenance": "authored"
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T13:43:01.467641+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:28:17.015391+00:00",
+  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
   "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
   "scriptHash": "b0cc881c1803",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -222,7 +222,7 @@
     "qou_zero_fit_inputs_85dps": {
       "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "alpha_inv_FormC_from_18950": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
-      "S11_0_qou_1e25_MeV_b_from_18972": "3.94796892629533342466182169669"
+      "S11_0_qou_1e25_MeV_b_from_18972": "3.94796892629204550341625702382"
     },
     "pillar1_gamow_peaks_and_solar_rate_85dps": {
       "T_sun_core_K": "1.57e7",
@@ -233,8 +233,8 @@
         "Delta_E_0_keV": "6.627906148131938979576346708789605235404033234741009912238150782367653445148294796549",
         "tau": "13.49988734463316161958945157403303086766312449448686715838646904613385466009324290027",
         "nu_exponent": "3.833295781544387206529817191344343622554374831495622386128823015377951553364414300090",
-        "sigma_v_core_cm3_per_s": "1.41124034446319408486604650017e-43",
-        "tau_p_core_Gyr_at_np_3e25": "7.484689606168732181860888"
+        "sigma_v_core_cm3_per_s": "1.41124034446201878506055572165e-43",
+        "tau_p_core_Gyr_at_np_3e25": "7.484689606174965531320325"
       },
       "cno_14N_p_gamma": {
         "E_G_MeV": "45.08269134201468999585335123685258206597414796045303229277857169357056202018507048178",

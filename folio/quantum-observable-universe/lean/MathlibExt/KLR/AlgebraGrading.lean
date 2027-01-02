@@ -105,8 +105,13 @@ theorem fix_ψ {r : ℕ} (hr : r + 1 < n) {v : Fin n → I} {z : A} (hz : e v * 
     e (swapAt r hr v) * (ψ r * z) = ψ r * z := by
   rw [← mul_assoc, ← h.ψ_e r hr, mul_assoc, hz]
 
+omit h in
+private theorem single_finsetSum_ama {R G ι : Type*} [Semiring R] (s : Finset ι) (f : ι → R) (a : G) :
+    AddMonoidAlgebra.single a (∑ b ∈ s, f b) = ∑ b ∈ s, AddMonoidAlgebra.single a (f b) :=
+  map_sum (AddMonoidAlgebra.singleAddHom a) f s
+
 theorem sum_gE : ∑ w ∈ S, gE e w = 1 := by
-  have h1 := (Finsupp.single_finset_sum (M := A) S e (0 : ℤ)).symm
+  have h1 := (single_finsetSum_ama S e (0 : ℤ)).symm
   rw [h.sum_e] at h1
   exact h1
 
@@ -149,12 +154,12 @@ theorem eval₂_gY_mul {r s : ℕ} (hr : r < n) (hs : s < n) {v : Fin n → I} {
     eval₂ f (gX S e (degY c r) (y r)) (gX S e (degY c s) (y s)) * AddMonoidAlgebra.single d z =
       AddMonoidAlgebra.single (D + d) (eval₂ f (y r) (y s) * z) := by
   rw [eval₂, eval₂, Finsupp.sum, Finsupp.sum, Finset.sum_mul, Finset.sum_mul]
-  refine Eq.trans ?_ (Finsupp.single_finset_sum _ _ _).symm
+  refine Eq.trans ?_ (single_finsetSum_ama _ _ _).symm
   refine Finset.sum_congr rfl fun p hp => ?_
   have h1 := gY_pow_mul c h hs p.2 hz d
   have h2 := gY_pow_mul c h hr p.1 h1.2 (p.2 * degY c s v + d)
   rw [smul_mul_assoc, mul_assoc, h1.1, h2.1, ← add_assoc, hf p hp, smul_mul_assoc, mul_assoc]
-  exact Finsupp.smul_single _ _ _
+  exact AddMonoidAlgebra.smul_single _ _ _
 
 /-- The divided difference of a homogeneous polynomial, in three dots. -/
 theorem divDiff_gY_mul {r s t : ℕ} (hr : r < n) (hs : s < n) (ht : t < n) {v : Fin n → I}
@@ -165,14 +170,14 @@ theorem divDiff_gY_mul {r s t : ℕ} (hr : r < n) (hs : s < n) (ht : t < n) {v :
       AddMonoidAlgebra.single d z =
       AddMonoidAlgebra.single (D - degY c r v + d) (divDiff f (y r) (y s) (y t) * z) := by
   rw [divDiff, divDiff, Finsupp.sum, Finsupp.sum, Finset.sum_mul, Finset.sum_mul]
-  refine Eq.trans ?_ (Finsupp.single_finset_sum _ _ _).symm
+  refine Eq.trans ?_ (single_finsetSum_ama _ _ _).symm
   refine Finset.sum_congr rfl fun p hp => ?_
   rw [smul_mul_assoc, smul_mul_assoc]
-  refine Eq.trans ?_ (Finsupp.smul_single _ _ _)
+  refine Eq.trans ?_ (AddMonoidAlgebra.smul_single _ _ _)
   congr 1
   have h1 := gY_pow_mul c h hs p.2 hz d
   rw [mul_assoc, mul_assoc, h1.1, Finset.sum_mul, Finset.sum_mul]
-  refine Eq.trans ?_ (Finsupp.single_finset_sum _ _ _).symm
+  refine Eq.trans ?_ (single_finsetSum_ama _ _ _).symm
   refine Finset.sum_congr rfl fun i hi => ?_
   have h2 := gY_pow_mul c h ht (p.1 - 1 - i) h1.2 (p.2 * degY c s v + d)
   have h3 := gY_pow_mul c h hr i h2.2
@@ -251,7 +256,7 @@ theorem graded_relations (hc : ∀ i j, c i j = c j i) (hQ : IsHomog c Q) :
     have h5 := h.ψ_y_succ r hr v
     rw [sub_mul, mul_assoc, mul_assoc] at h5
     rw [h3, show degΨ c r v + (degY c (r + 1) v + 0) = degY c (r + 1) v + (degΨ c r v + 0) by ring]
-    refine (Finsupp.single_sub _ _ _).symm.trans ?_
+    refine (AddMonoidAlgebra.single_sub _ _ _).symm.trans ?_
     rw [h5]
     split_ifs with hv
     · congr 1
@@ -267,7 +272,7 @@ theorem graded_relations (hc : ∀ i j, c i j = c j i) (hQ : IsHomog c Q) :
     have h5 := h.y_succ_ψ r hr v
     rw [sub_mul, mul_assoc, mul_assoc] at h5
     rw [h3, show degΨ c r v + (degY c r v + 0) = degY c r v + (degΨ c r v + 0) by ring]
-    refine (Finsupp.single_sub _ _ _).symm.trans ?_
+    refine (AddMonoidAlgebra.single_sub _ _ _).symm.trans ?_
     rw [h5]
     split_ifs with hv
     · congr 1
@@ -317,7 +322,7 @@ theorem graded_relations (hc : ∀ i j, c i j = c j i) (hQ : IsHomog c Q) :
         swap_apply_of_ne_of_ne ne1 ne2, swap_apply_of_ne_of_ne ne3 ne1.symm]
       ring
     rw [hd, hd']
-    refine (Finsupp.single_sub _ _ _).symm.trans ?_
+    refine (AddMonoidAlgebra.single_sub _ _ _).symm.trans ?_
     rw [h5]
     split_ifs with hv
     · have hD : ∀ p ∈ (Q (v ⟨r, hr0⟩) (v ⟨r + 1, hr1⟩)).support,
@@ -494,7 +499,7 @@ theorem degMap_homog (d : ℤ) {x : KLRAlgebra Q S} (hx : x ∈ KLRAlgebra.homog
     degMap hc hQ x = AddMonoidAlgebra.single d x := by
   have h := KLRAlgebra.relations Q S
   have h1 : KLRAlgebra.homog Q S c d ≤ LinearMap.eqLocus (degMap hc hQ).toLinearMap
-      (Finsupp.lsingle d) := by
+      (AddMonoidAlgebra.lsingle (R := k) d) := by
     clear hx x
     refine Submodule.span_le.2 ?_
     rintro x ⟨w, hx⟩
@@ -511,7 +516,11 @@ theorem degMap_homog (d : ℤ) {x : KLRAlgebra Q S} (hx : x ∈ KLRAlgebra.homog
 include hc hQ in
 /-- **The algebra is graded**: it is the direct sum of its homogeneous parts. -/
 theorem KLRAlgebra.isInternal_homog : DirectSum.IsInternal (KLRAlgebra.homog Q S c) :=
-  isInternal_of_degMap (degMap hc hQ).toLinearMap (fun _ _ hx => degMap_homog hc hQ _ hx)
+  isInternal_of_degMap ((AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap ∘ₗ (degMap hc hQ).toLinearMap)
+    (fun _ _ hx => by
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, AlgHom.toLinearMap_apply,
+        degMap_homog hc hQ _ hx]
+      exact AddMonoidAlgebra.coeff_single _ _)
     (KLRAlgebra.iSup_homog Q S c)
 
 end Algebra

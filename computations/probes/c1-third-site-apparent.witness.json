@@ -58,11 +58,13 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "2b992eba2e3d",
+  "scriptHash": "a3ed4994d2e1",
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: exact Q(sqrt D) rational-arithmetic apparent-singularity checks at abstract rational q values",
   "engine": "python",
-  "computedAt": "2026-12-22T19:19:42.116648+00:00",
+  "computedAt": "2027-01-02T10:23:26.034962+00:00",
   "scriptFile": "c1_third_site_apparent_probe.py",
-  "commitSha": "1c4d182cf977c456941b09a48bd5e98df4bb324c"
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "durationMs": 0
 }

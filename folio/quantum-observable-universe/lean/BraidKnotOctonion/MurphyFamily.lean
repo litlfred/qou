@@ -2,6 +2,9 @@ import BraidKnotOctonion.MurphyContentWords
 import BraidKnotOctonion.MurphyStable
 import HeckeTemperleyLieb.RowsOrder
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The simple modules of all Hecke algebras `H_n(q)` form a labelled family
 

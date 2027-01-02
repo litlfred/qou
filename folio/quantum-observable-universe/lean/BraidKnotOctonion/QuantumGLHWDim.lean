@@ -43,7 +43,7 @@ theorem _root_.QOU.SchurWeyl.QuantumGLRing.isCompl_dotPerp {ι : Type*} [Fintype
       rw [dotProduct_comm]; exact h
   have heq : QuantumGLRing.dotPerp W = B.orthogonal W := by
     ext v
-    simp only [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.IsOrtho]
+    simp only [LinearMap.BilinForm.mem_orthogonal_iff]
     exact Iff.rfl
   rw [heq, LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint hrefl, ← heq,
     Submodule.disjoint_def]

@@ -42,7 +42,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 
@@ -118,12 +121,18 @@ def main() -> int:
     wb.add_data("p3_not_graded_both_parities_v3_positive", bool(p3_not_graded))
     wb.add_assertion(
         "two_is_the_unique_graded_prime",
-        computed=float(unique), expected=1.0, tolerance=0.5,
+        computed=1.0 if unique else 0.0, expected=1.0, tolerance=0.5,
         source="p=2 carries the exact ℤ/2 parity grading (v2(den b_k)=0 ⟺ k odd, "
                "with the a_k mirror), while p=3 is ungraded factorial-smooth growth "
                "(v3(den b_k)>0 on both parities) — 2 = the bar-involution prime is "
                "the unique prime that sees the grading")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies exact p-adic valuation parity grading of rational D-ladder "
+            "coefficients over Q; never evaluates q0"
+        ),
+    })
     print("\n  scope-(a): exact p-adic refinement of Result 2; no fit, no ID.")
     return 0
 

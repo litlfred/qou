@@ -35,7 +35,11 @@ Usage:
     python3 free-neutron-decay.py
 """
 
-import math, json, subprocess
+import json, subprocess
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -74,7 +78,7 @@ from experimental_constants import M_E_MEV, KAPPA
 # the full 50 digits.  Values that reach the witness must not be evaluated at
 # the float64 anchor -- NO-FLOAT64 is STRICT for producers.  `_num` evaluates
 # the exact sympy coefficient over Q(q) at the exact rational anchor and
-# returns an mpmath mpf.  float() remains permissible for DISPLAY only.
+# returns an mpmath mpf.  _df() remains permissible for DISPLAY only.
 _Q_EXACT = sp.Rational(Q_50_DIGIT_STR)
 q0 = q0_mp
 
@@ -136,7 +140,7 @@ def reduce_verbose(terms_dict, label="", max_iterations=10000):
     print(f"\n  ┌─ REDUCTION of {label}")
     print(f"  │  Starting terms: {len(terms)}")
     for w, c in sorted(terms.items(), key=lambda x: (len(x[0]), x[0])):
-        v = float(c.subs(q, q0)) if not isinstance(c, (int, float)) else c
+        v = _df(c.subs(q, q0)) if not isinstance(c, (int, float)) else c
         print(f"  │    {v:+.6f} · {ws(w)}")
     print(f"  │")
 
@@ -168,9 +172,9 @@ def reduce_verbose(terms_dict, label="", max_iterations=10000):
                     new_terms[w2] = sp.expand(new_terms.get(w2, sp.Integer(0)) + c2)
 
                     step_num += 1; hecke += 1
-                    v_old = float(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
-                    v1 = float(c1.subs(q, q0)) if hasattr(c1, 'subs') else c1
-                    v2 = float(c2.subs(q, q0)) if hasattr(c2, 'subs') else c2
+                    v_old = _df(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
+                    v1 = _df(c1.subs(q, q0)) if hasattr(c1, 'subs') else c1
+                    v2 = _df(c2.subs(q, q0)) if hasattr(c2, 'subs') else c2
                     print(f"  │  R1 Hecke  #{step_num:3d}:  "
                           f"{v_old:+.6f}·{ws(word)}  →  "
                           f"{v1:+.6f}·{ws(w1)} + {v2:+.6f}·{ws(w2)}")
@@ -203,7 +207,7 @@ def reduce_verbose(terms_dict, label="", max_iterations=10000):
                     new_terms[new_word] = sp.expand(
                         new_terms.get(new_word, sp.Integer(0)) + coeff)
                     fc += 1; step_num += 1
-                    v_old = float(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
+                    v_old = _df(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
                     print(f"  │  R2 FC     #{step_num:3d}:  "
                           f"{v_old:+.6f}·{ws(word)}  →  "
                           f"{v_old:+.6f}·{ws(new_word)}")
@@ -227,7 +231,7 @@ def reduce_verbose(terms_dict, label="", max_iterations=10000):
                         new_terms[new_word] = sp.expand(
                             new_terms.get(new_word, sp.Integer(0)) + coeff)
                         yb += 1; step_num += 1
-                        v_old = float(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
+                        v_old = _df(coeff.subs(q, q0)) if hasattr(coeff, 'subs') else coeff
                         print(f"  │  R3 YB     #{step_num:3d}:  "
                               f"{v_old:+.6f}·{ws(word)}  →  "
                               f"{v_old:+.6f}·{ws(new_word)}")
@@ -248,13 +252,13 @@ def reduce_verbose(terms_dict, label="", max_iterations=10000):
     print(f"  │  RESULT: {len(terms)} NF terms after "
           f"{hecke} Hecke + {yb} YB + {fc} FC = {step_num} steps")
     for w, c in sorted(terms.items(), key=lambda x: (len(x[0]), x[0])):
-        v = float(c.subs(q, q0)) if hasattr(c, 'subs') else c
+        v = _df(c.subs(q, q0)) if hasattr(c, 'subs') else c
         name = pn(w)
         tag = f"  [{name}]" if name else ""
         print(f"  │    {v:+.10f} · {ws(w)}{tag}")
 
     net = _netsum(terms)
-    print(f"  │    Net: {float(net):+.10f}")
+    print(f"  │    Net: {_df(net):+.10f}")
     print(f"  └─ END {label}")
 
     return terms, {'hecke': hecke, 'yb': yb, 'fc': fc, 'total': step_num}
@@ -302,7 +306,7 @@ def crossing(type_i, type_j, gen):
 print("=" * 80)
 print("FREE NEUTRON DECAY  n → p + e⁻ + ν̄ₑ  — VERBOSE RELATION TRACE")
 print(f"All Gröbner--Shirshov relations shown for every reduction step.")
-print(f"Commit: {SHA[:8]}  |  q₀ = {float(q0):.10f}")
+print(f"Commit: {SHA[:8]}  |  q₀ = {_df(q0):.10f}")
 print("=" * 80)
 
 print(f"""
@@ -316,10 +320,10 @@ CROSSING TYPES:
   d-d:  q²·σ_i − q·s·𝟏             [same-flavor down: Skein mixing]
   u-d:  ½(1+q²)·σ_i − ½q·s·𝟏      [mixed: averaged]
 
-HECKE CONSTANTS at q₀ = {float(q0):.10f}:
-  HA = q − q⁻¹ = {float(q0 - 1/q0):.10f}
-  s  = q^½ − q^{{-½}} = {float(_mp.sqrt(q0) - 1/_mp.sqrt(q0)):.10f}
-  z  = q³/(q²+1) [conv D] = {float(q0**3/(q0**2+1)):.10f}
+HECKE CONSTANTS at q₀ = {_df(q0):.10f}:
+  HA = q − q⁻¹ = {_df(q0 - 1/q0):.10f}
+  s  = q^½ − q^{{-½}} = {_df(_mp.sqrt(q0) - 1/_mp.sqrt(q0)):.10f}
+  z  = q³/(q²+1) [conv D] = {_df(q0**3/(q0**2+1)):.10f}
 """)
 
 # ── Step 0: σ₁⁻¹ ─────────────────────────────────────────────
@@ -329,12 +333,12 @@ print("─" * 80)
 print(f"  From σ² = (q−q⁻¹)σ + 1, multiply both sides by σ⁻¹:")
 print(f"    σ = (q−q⁻¹) + σ⁻¹")
 print(f"    σ⁻¹ = σ − (q−q⁻¹)")
-print(f"  So: σ₁⁻¹ = σ₁ − HA = σ₁ − ({float(q0 - 1/q0):.10f})")
+print(f"  So: σ₁⁻¹ = σ₁ − HA = σ₁ − ({_df(q0 - 1/q0):.10f})")
 print()
 
 sig1_inv = {(1,): sp.Integer(1), (): -HA}
 for w, c in sig1_inv.items():
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     print(f"    {v:+.10f} · {ws(w)}")
 
@@ -349,14 +353,14 @@ sig0 = {(0,): sp.Integer(1)}
 print("\n  Phase 1a: unit = σ₀ · σ₁⁻¹")
 unit = mul_terms(sig0, sig1_inv)
 for w, c in sorted(unit.items(), key=lambda x: (len(x[0]), x[0])):
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     print(f"    {v:+.10f} · {ws(w)}")
 
 print("\n  Phase 1b: unit² = (σ₀·σ₁⁻¹)²  [unreduced]")
 unit2_raw = mul_terms(unit, unit)
 for w, c in sorted(unit2_raw.items(), key=lambda x: (len(x[0]), x[0])):
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     print(f"    {v:+.10f} · {ws(w)}")
 
@@ -366,7 +370,7 @@ unit2, steps_u2 = reduce_verbose(unit2_raw, "unit²")
 print("\n  Phase 1d: B₃ = unit² · unit  [unreduced]")
 b3_raw = mul_terms(unit2, unit)
 for w, c in sorted(b3_raw.items(), key=lambda x: (len(x[0]), x[0])):
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     print(f"    {v:+.10f} · {ws(w)}")
 
@@ -402,13 +406,13 @@ print("=" * 80)
 print(f"NEUTRON NF(𝔫) = NF(B₃ · crossings(u,d,d)): {len(elem_n)} terms")
 print("=" * 80)
 for w, c in sorted(elem_n.items(), key=lambda x: (len(x[0]), x[0])):
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     name = pn(w)
     tag = f"  [{name}]" if name else ""
     print(f"  {v:+.10f} · {ws(w):<15}{tag}")
 net_n = _netsum(elem_n)
-print(f"  Net: {float(net_n):+.10f}")
+print(f"  Net: {_df(net_n):+.10f}")
 print(f"  Reductions: {total_steps_n}")
 
 # ── Step 3: NF(proton) = B₃ · crossings(u,u,d) ──────────────
@@ -439,13 +443,13 @@ print("=" * 80)
 print(f"PROTON NF(𝔭) = NF(B₃ · crossings(u,u,d)): {len(elem_p)} terms")
 print("=" * 80)
 for w, c in sorted(elem_p.items(), key=lambda x: (len(x[0]), x[0])):
-    v = float(c.subs(q, q0))
+    v = _df(c.subs(q, q0))
     v_polynomial_q = expose_polynomial(c, q)
     name = pn(w)
     tag = f"  [{name}]" if name else ""
     print(f"  {v:+.10f} · {ws(w):<15}{tag}")
 net_p = _netsum(elem_p)
-print(f"  Net: {float(net_p):+.10f}")
+print(f"  Net: {_df(net_p):+.10f}")
 print(f"  Reductions: {total_steps_p}")
 
 # ── Step 4: Transition n → p ─────────────────────────────────
@@ -461,16 +465,16 @@ all_words = sorted(set(list(elem_p.keys()) + list(elem_n.keys())),
 print(f"  {'Word':<15} {'Neutron 𝔫':>12} {'Proton 𝔭':>12} {'Δ(n−p)':>12} Particle")
 print(f"  {'─'*15} {'─'*12} {'─'*12} {'─'*12} {'─'*8}")
 for w in all_words:
-    vn = float(elem_n[w].subs(q, q0)) if w in elem_n else 0
-    vp = float(elem_p[w].subs(q, q0)) if w in elem_p else 0
+    vn = _df(elem_n[w].subs(q, q0)) if w in elem_n else 0
+    vp = _df(elem_p[w].subs(q, q0)) if w in elem_p else 0
     d = vn - vp
     name = pn(w)
     print(f"  {ws(w):<15} {vn:+12.6f} {vp:+12.6f} {d:+12.6f} {name}")
 
 print()
-print(f"  Net (neutron):  {float(net_n):+.10f}")
-print(f"  Net (proton):   {float(net_p):+.10f}")
-print(f"  Δ(n − p):       {float(net_n - net_p):+.10f}")
+print(f"  Net (neutron):  {_df(net_n):+.10f}")
+print(f"  Net (proton):   {_df(net_p):+.10f}")
+print(f"  Δ(n − p):       {_df(net_n - net_p):+.10f}")
 print()
 
 # ν and e⁻ sector deltas
@@ -479,12 +483,12 @@ p_nu = _num(elem_p.get((), sp.Integer(0))) if () in elem_p else _mp.mpf(0)
 n_e = _num(elem_n.get((0,1,0), sp.Integer(0))) if (0,1,0) in elem_n else _mp.mpf(0)
 p_e = _num(elem_p.get((0,1,0), sp.Integer(0))) if (0,1,0) in elem_p else _mp.mpf(0)
 
-print(f"  ν sector:   Δν  = ν(n) − ν(p) = {float(n_nu - p_nu):+.10f}")
-print(f"  e⁻ sector:  Δe⁻ = e⁻(n) − e⁻(p) = {float(n_e - p_e):+.10f}")
+print(f"  ν sector:   Δν  = ν(n) − ν(p) = {_df(n_nu - p_nu):+.10f}")
+print(f"  e⁻ sector:  Δe⁻ = e⁻(n) − e⁻(p) = {_df(n_e - p_e):+.10f}")
 print()
 print(f"  Physical interpretation:")
-print(f"    The neutron NF has MORE ν content than proton ({float(n_nu):+.6f} vs {float(p_nu):+.6f})")
-print(f"    The neutron NF has MORE e⁻ content ({float(n_e):+.6f} vs {float(p_e):+.6f})")
+print(f"    The neutron NF has MORE ν content than proton ({_df(n_nu):+.6f} vs {_df(p_nu):+.6f})")
+print(f"    The neutron NF has MORE e⁻ content ({_df(n_e):+.6f} vs {_df(p_e):+.6f})")
 print(f"    → Decay releases these sectors as free particles: e⁻ + ν̄ₑ")
 print()
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "87c00b38b405",
+          "ts": "88e8b2c90b5e",
+          "lean": "aa63b0fb22ef",
+          "lean_statement": "4da78ddb937a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9368f3f7d00bd7ee5ce28d66112b1b036be8fb64",
+        "evidence": "An independent review agent compared the first formula with qDim_cons_level_rational in QOU/MassTheory/PaddedShapeLevelRational.lean: it matches when q - 1/q is a unit. For other q, such as q = 1, the Lean quantum integer differs, and hookWeight_level gives the same identity without division; the author note now says so. The definitions of q and of the q-dimension, the ranges of the examples and the case of the empty partition were added after the review and not re-reviewed. The short form, its cancellation and the examples are proved on the page and are not in the Lean. Author and reviewer each checked both formulas by computer for all shapes up to 6 boxes."
+      }
+    ]
+  }
+}

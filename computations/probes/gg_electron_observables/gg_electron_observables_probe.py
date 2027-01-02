@@ -89,6 +89,8 @@ def main() -> int:
     wb = WitnessBuilder("gg-electron-observables", engine="mpmath", output_dir=HERE)
     for name, good, src in checks:
         wb.add_assertion(name, computed="1" if good else "0", expected="1", source=src)
+    from qou_substrate.precision import set_compute_dps as _set_dps
+    _set_dps(70)
     wb.save({
         "q0Anchor": "proton",
         "q0AnchorReason": "via h2_one_rule (cf.Q, proton pin)",

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "veneziano1979",
+  "type": "article-journal",
+  "title": "U(1) without instantons",
+  "author": [
+    {
+      "family": "Veneziano",
+      "given": "G."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "159",
+  "issue": "1-2",
+  "page": "213-224",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "DOI": "10.1016/0550-3213(79)90332-8",
+  "note": "Witten–Veneziano relation (with witten1979-u1). Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+}

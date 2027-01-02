@@ -42,7 +42,7 @@ theorem preg_of_piecewise {b : ℝ → M} (hb : PiecewiseC1 I b 1) : PReg I b :=
       refine ⟨B, fun r hr hr' => ?_⟩
       have h2 : r ∈ Ioo (max x u) (min y v) := ⟨max_lt hr.1 hr'.1, lt_min hr.2 hr'.2⟩
       have h3 := Icc_mem_nhds h2.1 h2.2
-      refine ⟨(h1.contDiffAt h3).differentiableAt le_rfl, ?_⟩
+      refine ⟨(h1.contDiffAt h3).differentiableAt one_ne_zero, ?_⟩
       rw [← derivWithin_of_mem_nhds h3]
       exact hB r (Ioo_subset_Icc_self h2)
     · exact ⟨0, fun r hr hr' => absurd ((max_lt hr.1 hr'.1).trans (lt_min hr.2 hr'.2))

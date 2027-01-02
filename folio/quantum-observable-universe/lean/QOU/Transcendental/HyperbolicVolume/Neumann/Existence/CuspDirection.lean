@@ -58,7 +58,7 @@ theorem cusp_direction {T Y : ℝ} (hY : 0 < Y) (h5 : 0 < 5 * T) {w : (Fin 3 →
     show 1 - ((5 * T / (5 * T * (1 / (c t ^ 2 + s t ^ 2))) : ℝ) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * ((5 * T * (2 * s t * c t / (c t ^ 2 + s t ^ 2)) / Y : ℝ) : ℂ)) = _
     rw [show 5 * T / (5 * T * (1 / (c t ^ 2 + s t ^ 2))) = c t ^ 2 + s t ^ 2 by field_simp]
   have hN : HasDerivAt (fun t => c t ^ 2 + s t ^ 2) 0 0 := by
-    have := (hdc.pow 2).add (hds.pow 2)
+    have := (hdc.fun_pow 2).fun_add (hds.fun_pow 2)
     simpa [hs0] using this
   have hA : HasDerivAt (fun t => 5 * T * (2 * s t * c t / (c t ^ 2 + s t ^ 2)) / Y) (5 * T / Y) 0 := by
     have := ((((hds.const_mul 2).mul hdc).div hN (by rw [hc0, hs0]; norm_num)).const_mul (5 * T)).div_const Y

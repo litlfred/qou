@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.CategoryTheory.Iso
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The associator on modules over a Casimir datum
 
@@ -87,7 +90,7 @@ theorem tensor_tensor_ρ' (X Y Z : Rep.{u, w, v} D) (a : A) :
 /-- The linear associator intertwines the two actions. -/
 theorem assoc_action3 (X Y Z : Rep.{u, w, v} D) (x : T3 k A) :
     (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap ∘ₗ action3 X Y Z x =
-      action3' X Y Z (Algebra.TensorProduct.assoc k k A A A x) ∘ₗ
+      action3' X Y Z (Algebra.TensorProduct.assoc k k k A A A x) ∘ₗ
         (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap := by
   induction x using TensorProduct.induction_on with
   | zero => simp
@@ -193,13 +196,13 @@ noncomputable instance : Linear ℚ (Rep.{u, w, v} D) where
 
 /-- Evaluation in `End X` and in the algebra acting on `X` agree. -/
 theorem eval_f {T : Type*} [Ring T] [Algebra ℚ T] (X : Rep.{u, w, v} D)
-    (act : T →+* Module.End k X.V) (a b : T) (φ ψ : End X) (ha : Hom.f φ = act a)
-    (hb : Hom.f ψ = act b) (p : FreeAlgebra ℚ (Fin 2)) :
-    Hom.f (eval φ ψ p) = act (eval a b p) := by
+    (act : T →+* Module.End k X.V) (a b : T) (φ ψ : End X) (ha : Hom.f φ.asHom = act a)
+    (hb : Hom.f ψ.asHom = act b) (p : FreeAlgebra ℚ (Fin 2)) :
+    Hom.f (eval φ ψ p).asHom = act (eval a b p) := by
   letI : Algebra ℚ (Module.End k X.V) := Algebra.compHom _ (algebraMap ℚ k)
   have h1 := map_eval (endRingHom X).toRatAlgHom φ ψ p
   have h2 := map_eval act.toRatAlgHom a b p
-  change Hom.f (eval φ ψ p) = eval (Hom.f φ) (Hom.f ψ) p at h1
+  change Hom.f (eval φ ψ p).asHom = eval (Hom.f φ.asHom) (Hom.f ψ.asHom) p at h1
   change act (eval a b p) = eval (act a) (act b) p at h2
   rw [h1, h2, ha, hb]
 

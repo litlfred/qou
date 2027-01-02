@@ -106,7 +106,7 @@
       "expected": true,
       "passed": true,
       "tolerance": "0.1",
-      "source": "content/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(6_2); resolution is thread-4 owner scope"
+      "source": "content/meqou-standard-model/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(6_2); resolution is thread-4 owner scope"
     },
     {
       "name": "s3_fork_3H_mismatch_documented",
@@ -114,7 +114,7 @@
       "expected": true,
       "passed": true,
       "tolerance": "0.1",
-      "source": "content/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(8_11); resolution is thread-4 owner scope"
+      "source": "content/meqou-standard-model/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(8_11); resolution is thread-4 owner scope"
     },
     {
       "name": "s3_fork_3He_mismatch_documented",
@@ -122,7 +122,7 @@
       "expected": true,
       "passed": true,
       "tolerance": "0.1",
-      "source": "content/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(L6a4); resolution is thread-4 owner scope"
+      "source": "content/meqou-standard-model/mass-theory/conj-canonical-knot-id-sdp.md §Historical evidence (volume matching) — documents that the table value is NOT Vol(L6a4); resolution is thread-4 owner scope"
     },
     {
       "name": "s3_orphan_3p16396_is_Vol_6_1",

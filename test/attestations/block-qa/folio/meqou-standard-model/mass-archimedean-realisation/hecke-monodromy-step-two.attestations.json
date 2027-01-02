@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b6dc6dbff75f",
+          "ts": "147a1f895063",
+          "lean": "fcd26a7705a3",
+          "lean_statement": "98de3e81cd69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e7f5dc58154ea5fb10c628b17945af8f56c4965",
+        "evidence": "Independent review, two rounds (2027-01-02). Statement items 1 to 3 against hecke_monodromy: homomorphism beta to B_3 with the permutation of the roots, factorisation through H_3(q) for every coupling, loop around a zero of the discriminant conjugate to sigma_1 in B_3 with (T-q)(T+1/q)=0, exchange of the two meeting roots at q=1. Proof steps 1 to 5 against RootCover/RootLift, BraidImage, ExistsFaithful, BraidHom, LocalRoot, BranchLoop. The last wording changes, which the reviewer proposed, were not reviewed again."
+      }
+    ]
+  }
+}

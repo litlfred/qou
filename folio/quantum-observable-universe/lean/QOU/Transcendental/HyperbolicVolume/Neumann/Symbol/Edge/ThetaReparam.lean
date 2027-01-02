@@ -47,7 +47,7 @@ theorem integral_theta_reparam {u v : ℝ} (hu : 0 < u) (hv : 0 < v) : (∀ t �
   have hDc : Continuous D := by fun_prop
   have hτc : ContinuousOn τ' (Icc 0 1) := continuousOn_const.div (hDc.pow 2).continuousOn fun t ht => (pow_pos (hD t ht) 2).ne'
   have hd : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt k (deriv k t) t :=
-    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt le_rfl).hasDerivAt
+    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt (by simp)).hasDerivAt
   have hdc : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ContinuousOn (deriv k) (Icc 0 1) := fun hk => (hk.continuousOn_deriv_of_isOpen hW le_rfl).mono hS
   let G : ℝ → ℂ := theta f g
   have hG : ContinuousOn G (Icc 0 1) :=
@@ -61,7 +61,7 @@ theorem integral_theta_reparam {u v : ℝ} (hu : 0 < u) (hv : 0 < v) : (∀ t �
     simp only [theta, G, e2 hf ef, e2 hg eg, ef t ht', eg t ht', Complex.real_smul]
     ring
   have e3 : ∫ t in (0 : ℝ)..1, τ' t • (G ∘ τ) t = ∫ t in τ 0..τ 1, G t :=
-    intervalIntegral.integral_comp_smul_deriv' (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
+    intervalIntegral.integral_deriv_smul_comp' (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
       (hG.mono (by rw [uIcc_of_le zero_le_one]; exact image_subset_iff.2 hτm))
   have t0 : τ 0 = 0 := by simp [τ, edgeProj]
   have t1 : τ 1 = 1 := by simp [τ, edgeProj, hv.ne']

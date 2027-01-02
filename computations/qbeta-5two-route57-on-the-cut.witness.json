@@ -127,10 +127,10 @@
   },
   "scriptFile": "qbeta_5two_route57_on_the_cut_probe.py",
   "scriptHash": "14413f902cd7",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptCommitSha": "0001cba43b0d778767d6354f9e326d24660afc0d",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-16T01:01:09.845307+00:00",
+  "computedAt": "2027-01-02T14:01:15.410867+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

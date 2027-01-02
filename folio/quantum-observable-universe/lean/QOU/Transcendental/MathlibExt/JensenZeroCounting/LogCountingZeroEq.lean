@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntire
 import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.Complex.ValueDistribution.CountingFunction
-import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
+import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 
 /-!
 # `JensenZeroCounting`, step 3 of 5: `logCounting_zero_eq`
@@ -36,7 +36,7 @@ theorem logCounting_zero_eq {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 :
     hd0, Int.cast_zero, zero_mul, add_zero]
   refine finsum_congr fun u => ?_
   rw [Function.locallyFinsuppWithin.toClosedBall,
-    Function.locallyFinsuppWithin.restrictMonoidHom_apply,
+    Function.locallyFinsuppWithin.restrictOrderMonoidHom_apply,
     MeromorphicOn.divisor_restrict han.meromorphicOn (subset_univ _)]
 
 

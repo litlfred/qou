@@ -1,0 +1,402 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T23:39:17.742717+00:00",
+  "commitSha": "53ef76688c429d3697fed3d86149cf06e7a72aed",
+  "assertions": [
+    {
+      "name": "sympy_all_10_stage_t2_identities_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 10 Stage-T2 algebraic identities in MuonLifetimeTauUniversalityAndCabibboAnomalyBridge.lean"
+    },
+    {
+      "name": "sirlin_mw_interdependence_residual_at_qou_scales",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact Sirlin identity M_W^2(1 - M_W^2/M_Z^2)(1 - Delta r) = pi alpha / (sqrt(2) G_F) at QOU scales"
+    },
+    {
+      "name": "superallowed_delta_rv_finite_shift_identity_residual",
+      "computed": "1.89762370591458248e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Exact opposite-sign finite-shift identity (Vud_2^2 - Vud_1^2)(1 + Drv_2) = -Vud_1^2 (Drv_2 - Drv_1)"
+    },
+    {
+      "name": "ks_phase_space_strictly_between_0_and_1_muon_and_tau",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Kinoshita-Sirlin strict ordering 0 < f(x_{mu/tau}) < f(x_{e/tau}) < 1 and 0 < f(x_{e/mu}) < 1"
+    },
+    {
+      "name": "sirlin_dMW_dDeltaR_strictly_negative_physical_branch",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Sirlin sign lock dM_W/d(Delta r) < 0 on physical electroweak branch s_W^2 < 1/2"
+    },
+    {
+      "name": "superallowed_dVud2_dDeltaRV_strictly_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Superallowed radiative sign lock d|V_ud|^2/d(Delta_R^V) < 0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "4.76798596107e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "130-dps FLINT arb vs 125-dps mpmath cross-engine parity across all observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 232,
+  "computation": "muon-lifetime-tau-universality-cabibbo-anomaly",
+  "scriptFile": "muon_lifetime_tau_universality_cabibbo_anomaly_probe.py",
+  "scriptHash": "b7cc2e014fca",
+  "scriptCommitSha": "53ef76688c429d3697fed3d86149cf06e7a72aed",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_lifetime_tau_universality_cabibbo_anomaly_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_lifetime_tau_universality_cabibbo_anomaly_probe.py"
+  },
+  "mission": "Track-1 Precision SM Recovery: Muon Lifetime (G_F / Delta r), Tau Leptonic Universality, & First-Row CKM Cabibbo Angle Anomaly Audit",
+  "leanFile": "folio/quantum-observable-universe/lean/QOU/StandardModel/MuonLifetimeTauUniversalityAndCabibboAnomalyBridge.lean",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Anchor": "proton",
+  "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "precision": {
+    "flintDps": 130,
+    "mpmathWorkDps": 125,
+    "outputDps": 85,
+    "numericalQuadratureCalls": 0,
+    "maxRelDiffFlintVsMpmath": "4.76798596107e-120",
+    "maxFlintRelRad": "1.13163091997e-115"
+  },
+  "sympyExactChecks": {
+    "count": 10,
+    "allZero": true,
+    "identities": {
+      "sym_1_ksPoly_factorization": "0",
+      "sym_2_ks_lower_bound_polynomial_core": "0",
+      "sym_3_ks_upper_bound_polynomial_core": "0",
+      "sym_4_ks_deriv_simpson_core": "0",
+      "sym_5_muon_lifetime_GF_sensitivity": "0",
+      "sym_6_sirlin_mw_delta_r_transfer": "0",
+      "sym_7_tau_leptonic_universality_ratio": "0",
+      "sym_8_tau_muon_lifetime_universality": "0",
+      "sym_9_superallowed_opposite_sign_shifts": "0",
+      "sym_10_ckm_first_row_kpi_triangle": "0"
+    }
+  },
+  "pillar1_muon_lifetime_GF_and_sirlin_delta_r": {
+    "inv_alpha_0_form_c_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "inv_alpha_m_mu_1L_85dps": "135.9576504252779546003907473987702829680675079839777092969677089781725555676852388278",
+    "v_EW_custodial_sigma_neg1_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "G_F_QOU_GeV_inv2_85dps": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+    "G_F_pull_vs_PDG2024_sigma": "-0.05305758352",
+    "G_F_rel_diff_vs_PDG2024_ppm": "-0.02729349172",
+    "f_KS_mu_e_codata_85dps": "0.9998129491713221977297459641555237648984674329345622501356222818096801237903862989329",
+    "f_KS_mu_e_qou_mmu_85dps": "0.9998129492502925242734290549941653007859612856550225073765214321715224815144926952756",
+    "R_QED_2L_vRS_plus_Wprop_85dps": "0.9958008102959736053926771623616867092666845764700147894950693263322640051915636648510",
+    "tau_mu_Arm1_QOU_GF_alpha_CODATA_mmu_s_85dps": "2.196982132750650811694347805679703103079053202407454166894208322709385342744654420281e-6",
+    "tau_mu_Arm1_pull_vs_MuLan_sigma": "0.4694321140",
+    "tau_mu_Arm1_rel_diff_vs_MuLan_ppm": "0.4700771667",
+    "tau_mu_Arm2_pure_QOU_mmu_s_85dps": "2.196979812952932768007825865347683780563848955336897618993066449920771794605510163776e-6",
+    "tau_mu_Arm2_pull_vs_MuLan_sigma": "-0.5850213942",
+    "tau_mu_Arm2_rel_diff_vs_MuLan_ppm": "-0.5858252796",
+    "sirlin_interdependence": {
+      "M_Z_QOU_GeV_85dps": "91.05654180178665846861196963318058673347073822492596385400382811264516044916608178964",
+      "Delta_r_QOU_85dps": "0.03737320798218055777211346214878367536230514347663699019404077683092699208121489196769",
+      "M_W_Sirlin_self_consistent_GeV_85dps": "80.18355429317513015684753264576574895041815148850275859178558909028572014742166556852",
+      "dM_W_dDelta_r_GeV_85dps": "-16.97743659594322625329406475157782588799573726146284002998565683806060155317796148517",
+      "sirlin_rel_residual": "0"
+    }
+  },
+  "pillar2_tau_leptonic_universality": {
+    "m_tau_QOU_Koide_from_CODATA_GeV_85dps": "1.776969027293157345404408108067437954141816887872481324342651517481082406411867078636",
+    "m_tau_QOU_Koide_pure_QOU_mmu_GeV_85dps": "1.776969369663524569283273192578824567311985843453966453446270852314052194665676638765",
+    "f_KS_tau_to_e_85dps": "0.9999993384397403886541106978420806482373619563867544153056536855255552256783915811260",
+    "f_KS_tau_to_mu_85dps": "0.9725632384375924604417107731731449064578629779077081616363106961591641327919729490423",
+    "QOU_universal_BR_tau_mu_over_BR_tau_e_85dps": "0.9725638818472066238980545567250816789033648055307678546233545415905609713578499108552",
+    "QOU_universal_BR_tau_e_pred_85dps": "0.1778661057118391583709961947325394895859448660972841240880431825366017906552108203408",
+    "QOU_universal_BR_tau_mu_pred_85dps": "0.1729861502201519024390914281894264641264931635627125258661397227997933632931920482761",
+    "inv_alpha_m_tau_1L_85dps": "134.8128156535191515047738480903809396366292606319176696703618539801093564551620680406",
+    "post_hoc_universality_diagnostics": {
+      "g_mu_over_g_e_from_HFLAV_BR_and_QOU_f_ratio": "1.001698152",
+      "g_tau_over_g_mu_from_HFLAV_and_QOU_pred": "1.000938171",
+      "g_tau_over_g_e_from_HFLAV_and_QOU_pred": "1.002637916",
+      "HFLAV_g_mu_over_g_e_pull_vs_1_sigma": "1.0625000",
+      "HFLAV_g_tau_over_g_mu_pull_vs_1_sigma": "0.64285714",
+      "HFLAV_g_tau_over_g_e_pull_vs_1_sigma": "1.9285714"
+    }
+  },
+  "pillar3_first_row_ckm_cabibbo_anomaly": {
+    "MS2006_to_QOU_3L_GLS_shift_identity_err": "1.89762370591e-85",
+    "radiative_and_ckm_matrix": {
+      "qou_native_3L_GLS_VMD": {
+        "label": "QOU native 3L-GLS + VMD + QED RG (qou-inner-radiative-correction-delta-rv)",
+        "tier": "native_qou",
+        "Delta_R_V_85dps": "0.02473687783230792779178854218310547009486680419463741082126166896375568113352978311514",
+        "V_ud_HT2020_Ft_85dps": "0.9736369436807946998004717039239434926876920777358688662633048575236032637879727808378",
+        "V_ud_QOU_FCC_Ft_85dps": "0.9740307599784932693817437790353246170887058933442954477084587505691977334015598926079",
+        "dVud2_dDeltaRV_85dps": "-0.9250851790416470605000979445676476197652573502256023183562498640852961193304318318358",
+        "first_row_deficits_by_Vus_arm": {
+          "qou_bring_5orbit_theta": {
+            "label": "QOU Bring-curve unique 5-orbit theta ratio",
+            "V_us_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001656789704451824529716454665927072278928710408193040646648849192203086959341822643947",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0008897664202496489798340515753755059601964955912787813049323920204123954599531872111487"
+          },
+          "qou_bring_CKM4A": {
+            "label": "QOU Bring-surface CKM_4A arm",
+            "V_us_85dps": "0.2250200431470000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001383512208227914831087776290566719447033856638307041082647731375330990309389991164105",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0006164889240257392812053732000151531283016418213927817409312742035402988100013557313069"
+          },
+          "exp_Kl3_FLAG": {
+            "label": "External comparison: K_{l3} + FLAG f_+(0)",
+            "V_us_85dps": "0.2232800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.002162551099921009887850617190566719447033856638307041082647731375330990309389991164105",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.001395527815718834337968214100015153128301641821392781740931274203540298810001355731307"
+          },
+          "exp_Kmu2_pimu2": {
+            "label": "External comparison: K_{mu2}/pi_{mu2} leptonic ratio",
+            "V_us_85dps": "0.2252600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001274441899921009887850617190566719447033856638307041082647731375330990309389991164105",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0005074186157188343379682141000151531283016418213927817409312742035402988100013557313069"
+          }
+        }
+      },
+      "qou_native_Weinberg_ln3": {
+        "label": "QOU native chiral VMD Weinberg-ln3 (qou-fcc-delta-c)",
+        "tier": "native_qou",
+        "Delta_R_V_85dps": "0.02452232118225349322380138367759638437536507502233581442980428930800000000000000000000",
+        "V_ud_HT2020_Ft_85dps": "0.9737388884314345727013296659322557485575504448854719248322276694970675662235675209605",
+        "V_ud_QOU_FCC_Ft_85dps": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402863",
+        "dVud2_dDeltaRV_85dps": "-0.9254726844306744554561368091368240746678707831681503583281578636055304472033058618840",
+        "first_row_deficits_by_Vus_arm": {
+          "qou_bring_5orbit_theta": {
+            "label": "QOU Bring-curve unique 5-orbit theta ratio",
+            "V_us_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001458264960845028321834236900809047971186525292934324036665910900186586248374104465198",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0006910810457390943620396727585966479723169821891661870193187486355810858973112549855229"
+          },
+          "qou_bring_CKM4A": {
+            "label": "QOU Bring-surface CKM_4A arm",
+            "V_us_85dps": "0.2250200431470000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001184987464621118623205558525448695139291671523048324472664793083314489598422272985357",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0004178035495151846634109943832362951404221284192801874553176308187089892473594235056812"
+          },
+          "exp_Kl3_FLAG": {
+            "label": "External comparison: K_{l3} + FLAG f_+(0)",
+            "V_us_85dps": "0.2232800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001964026356314213679968399425448695139291671523048324472664793083314489598422272985357",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.001196842441208279720173835283236295140422128419280187455317630818708989247359423505681"
+          },
+          "exp_Kmu2_pimu2": {
+            "label": "External comparison: K_{mu2}/pi_{mu2} leptonic ratio",
+            "V_us_85dps": "0.2252600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001075917156314213679968399425448695139291671523048324472664793083314489598422272985357",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0003087332412082797201738352832362951404221284192801874553176308187089892473594235056812"
+          }
+        }
+      },
+      "qou_native_Sector5_sharp": {
+        "label": "QOU native chiral VMD Sector-5 sharp (qou-fcc-delta-c)",
+        "tier": "native_qou",
+        "Delta_R_V_85dps": "0.02397644119419673656058430122135939554907486558843334562448702589800000000000000000000",
+        "V_ud_HT2020_Ft_85dps": "0.9739984030691353389410783163034053969786319327414583233507807295406506112958387730112",
+        "V_ud_QOU_FCC_Ft_85dps": "0.9743923655697887250856510227210014847876415243823167107625098593298693953000999897706",
+        "dVud2_dDeltaRV_85dps": "-0.9264596830712732984023147008002636847160439836505205207472425396032712479919880247151",
+        "first_row_deficits_by_Vus_arm": {
+          "qou_bring_5orbit_theta": {
+            "label": "QOU Bring-curve unique 5-orbit theta ratio",
+            "V_us_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0009527986233049861981381600299711327445157157811822307992373740577208622950235223678874",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0001852057238420225441219910530580099007847271660366791454809050052956825910929575724683"
+          },
+          "qou_bring_CKM4A": {
+            "label": "QOU Bring-surface CKM_4A arm",
+            "V_us_85dps": "0.2250200431470000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0006795211270810764995094816546107799126208620112962312352362562408487656450716908880457",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "8.807177238188715450668732230234293111012660384932041852021281157641405885887390737338e-5"
+          },
+          "exp_Kl3_FLAG": {
+            "label": "External comparison: K_{l3} + FLAG f_+(0)",
+            "V_us_85dps": "0.2232800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001458560018774171556272322554610779912620862011296231235236256240848765645071690888046",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0006909671193112079022561535776976570688898733961506795814797871884235859411411260926266"
+          },
+          "exp_Kmu2_pimu2": {
+            "label": "External comparison: K_{mu2}/pi_{mu2} leptonic ratio",
+            "V_us_85dps": "0.2252600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0005704508187741715562723225546107799126208620112962312352362562408487656450716908880457",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "0.0001971420806887920977438464223023429311101266038493204185202128115764140588588739073734"
+          }
+        }
+      },
+      "comparison_SGPR2018_Cirigliano": {
+        "label": "External comparison: SGPR 2018 / Cirigliano et al. 2023 dispersive Delta_R^V",
+        "tier": "comparison_boundary",
+        "Delta_R_V_85dps": "0.02467000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "V_ud_HT2020_Ft_85dps": "0.9736687166739589227029576928448758547765600976746206764376214603598871928724251125895",
+        "V_ud_QOU_FCC_Ft_85dps": "0.9740625458231855859413853588748088628910489553698990237118417962040427388339258422961",
+        "dVud2_dDeltaRV_85dps": "-0.9252059393068149689793638555633683270284289390215716423204307068740645717117009969196",
+        "first_row_deficits_by_Vus_arm": {
+          "qou_bring_5orbit_theta": {
+            "label": "QOU Bring-curve unique 5-orbit theta ratio",
+            "V_us_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001594917975016720377781075595243729175674572822652184827525385404224351954123170966233",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0008278446289852952654672415910290974816771023673369556110221277852200370414382470793668"
+          },
+          "qou_bring_CKM4A": {
+            "label": "QOU Bring-surface CKM_4A arm",
+            "V_us_85dps": "0.2250200431470000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001321640478792810679152397219883376343779719052766185263524267587352255304171339486391",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0005545671327613855668385632156687446497822485974509560470210099683479403914864155995251"
+          },
+          "exp_Kl3_FLAG": {
+            "label": "External comparison: K_{l3} + FLAG f_+(0)",
+            "V_us_85dps": "0.2232800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.002100679370485905735915238119883376343779719052766185263524267587352255304171339486391",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.001333606024454480623601404115668744649782248597450956047021009968347940391486415599525"
+          },
+          "exp_Kmu2_pimu2": {
+            "label": "External comparison: K_{mu2}/pi_{mu2} leptonic ratio",
+            "V_us_85dps": "0.2252600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001212570170485905735915238119883376343779719052766185263524267587352255304171339486391",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0004454968244544806236014041156687446497822485974509560470210099683479403914864155995251"
+          }
+        }
+      },
+      "comparison_MS2006_historic": {
+        "label": "External comparison: Marciano-Sirlin 2006 historic Delta_R^V",
+        "tier": "comparison_boundary",
+        "Delta_R_V_85dps": "0.02361000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "V_ud_HT2020_Ft_85dps": "0.9741727278612592376416249404231290049371692597498351124143180369082591644778623163837",
+        "V_ud_QOU_FCC_Ft_85dps": "0.9745667608727377078988415688727610527662013870445005412167741439823287511336200522355",
+        "dVud2_dDeltaRV_85dps": "-0.9271231266875539024788084409779674054518312002858818521655622026364770417137854992444",
+        "first_row_deficits_by_Vus_arm": {
+          "qou_bring_5orbit_theta": {
+            "label": "QOU Bring-curve unique 5-orbit theta ratio",
+            "V_us_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0006131840958837645255327292059031369373459188452544768688099915761478319813038565983149",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "0.0001546835934491067534061403724505394217052706228513993157470105872397388333431876462264"
+          },
+          "qou_bring_CKM4A": {
+            "label": "QOU Bring-surface CKM_4A arm",
+            "V_us_85dps": "0.2250200431470000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0003399065996598548269040508305427841054510650753684773048088737592757353313520251184732",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "0.0004279610896730164520348187478108922536001243927373988797481284041118354832950191260682"
+          },
+          "exp_Kl3_FLAG": {
+            "label": "External comparison: K_{l3} + FLAG f_+(0)",
+            "V_us_85dps": "0.2232800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.001118945491352949883666891730542784105451065075368477304808873759275735331352025118473",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "-0.0003510778020200786047280221521891077463998756072626011202518715958881645167049808739318"
+          },
+          "exp_Kmu2_pimu2": {
+            "label": "External comparison: K_{mu2}/pi_{mu2} leptonic ratio",
+            "V_us_85dps": "0.2252600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta_CKM_HT2020_Ft_85dps": "-0.0002308362913529498836668917305427841054510650753684773048088737592757353313520251184732",
+            "Delta_CKM_QOU_FCC_Ft_85dps": "0.0005370313979799213952719778478108922536001243927373988797481284041118354832950191260682"
+          }
+        }
+      }
+    },
+    "honest_anomaly_diagnosis": "QOU native 3L-GLS + VMD inner radiative correction Delta_R^V = 0.024737 agrees closely with dispersive SGPR 2018 / Cirigliano et al. 2023 (0.02467 +/- 0.00022), giving |V_ud| = 0.97364 at HT2020 Ft_bar = 3072.24 s (or 0.97403 at QOU FCC Ft_bar = 3069.76 s). Paired with QOU Bring-surface 5-orbit |V_us| = 0.22441 (which sits cleanly between K_{l3} = 0.22328 and K_{mu2}/pi_{mu2} = 0.22526), first-row unitarity exhibits a modest negative deficit Delta_CKM = -0.00165 at HT2020 Ft_bar (shrinking to -0.00088 at QOU FCC Ft_bar = 3069.76 s, demonstrating how nuclear isospin-breaking delta_C acts with exact opposite sign to Delta_R^V). Zero fitted parameters; fake_retirements = 0."
+  },
+  "comparison_boundary_experimental": {
+    "sources": "PDG 2024 (PRD 110, 030001); MuLan 2013 (PRD 87, 052003); HFLAV 2023 (PRD 107, 052008); Hardy & Towner 2020 (PRC 102, 045501); Seng, Gorchtein, Patel & Ramsey-Musolf 2018 (PRL 121, 241804); Cirigliano et al. 2023 (JHEP 04, 048); FLAG 2024",
+    "codata_physical_constants": {
+      "hbar_GeV_s": "6.582119569509066e-25",
+      "m_e_GeV": "0.00051099895069",
+      "m_mu_GeV": "0.1056583755",
+      "m_mu_over_m_e": "206.7682827",
+      "m_p_GeV": "0.93827208943",
+      "m_tau_GeV": "1.77693",
+      "m_tau_unc_GeV": "0.00009"
+    },
+    "mulan_pdg_muon": {
+      "tau_mu_s": "2.1969811e-6",
+      "tau_mu_unc_s": "0.0000022e-6",
+      "G_F_GeV_inv2": "1.1663788e-5",
+      "G_F_unc_GeV_inv2": "0.0000006e-5",
+      "M_W_PDG2024_GeV": "80.3692",
+      "M_W_unc_GeV": "0.0133",
+      "M_Z_PDG2024_GeV": "91.1880",
+      "M_Z_unc_GeV": "0.0020"
+    },
+    "hflav_pdg_tau": {
+      "tau_tau_s": "290.3e-15",
+      "tau_tau_unc_s": "0.5e-15",
+      "BR_tau_e": "0.1782",
+      "BR_tau_e_unc": "0.0004",
+      "BR_tau_mu": "0.1739",
+      "BR_tau_mu_unc": "0.0004",
+      "g_mu_over_g_e_HFLAV": "1.0017",
+      "g_mu_over_g_e_unc": "0.0016",
+      "g_tau_over_g_mu_HFLAV": "1.0009",
+      "g_tau_over_g_mu_unc": "0.0014",
+      "g_tau_over_g_e_HFLAV": "1.0027",
+      "g_tau_over_g_e_unc": "0.0014"
+    },
+    "ckm_first_row_and_beta": {
+      "Ft_bar_HT2020_s": "3072.24",
+      "Ft_bar_HT2020_unc_s": "1.85",
+      "Delta_R_V_SGPR2018": "0.02467",
+      "Delta_R_V_SGPR2018_unc": "0.00022",
+      "Delta_R_V_MS2006": "0.02361",
+      "Delta_R_V_MS2006_unc": "0.00038",
+      "V_ud_PDG2024": "0.97367",
+      "V_ud_PDG2024_unc": "0.00032",
+      "Kl3_Vus_fplus0": "0.21654",
+      "Kl3_Vus_fplus0_unc": "0.00041",
+      "FLAG_fplus0": "0.9698",
+      "FLAG_fplus0_unc": "0.0017",
+      "V_us_Kl3": "0.22328",
+      "V_us_Kl3_unc": "0.00058",
+      "Kmu2_pimu2_Vus_over_Vud": "0.23131",
+      "Kmu2_pimu2_unc": "0.00045",
+      "V_us_Kmu2_pimu2": "0.22526",
+      "V_us_Kmu2_pimu2_unc": "0.00045",
+      "V_ub_PDG2024": "0.00382",
+      "V_ub_PDG2024_unc": "0.00020"
+    },
+    "note": "All experimental values isolated strictly for post-hoc diagnostics; fitted_parameters = 0."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -401,7 +401,7 @@ def main() -> None:
     wb.add_assertion(
         "curvature_numeric_at_bring_tau0",
         computed=num["quarter_laplacian"], expected=num["expected"],
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="mpmath finite-difference quarter-Laplacian of "
                "log[(Im τ)²|η|⁴] at the Bring τ₀ = −0.5 + 0.186676i",
     )
@@ -471,7 +471,13 @@ def main() -> None:
                             "U_WP make no reference to the spin structure",
         },
     })
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies Quillen metric curvature on Bring modular curve at "
+            "tau_0 = -0.5 + 0.186676i; never evaluates physical q0"
+        ),
+    })
     print("\nwitness saved; all assertions passed.")
 
 

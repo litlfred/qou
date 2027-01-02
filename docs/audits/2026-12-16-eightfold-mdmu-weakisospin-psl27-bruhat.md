@@ -41,7 +41,7 @@ Substrate deformation $q(x) > 1$ varies locally across cosmic patches, cusps ($q
 ## 2. Part II (`qou-20sx`) — Orthogonal `(g, 2 T₃)` Weak-Isospin Grading & Hypercharge Lock
 
 `LightQuarkSplitWeakIsospinAndBruhatPsl27.lean` proves over arbitrary `[CommRing R]`:
-1. **`weakIsospin_orthogonal_to_generation_grading`:** On `GenIndex3 × WeakIsospinSign` ($g \in \{1, 2, 3\}$, $2 T_3 \in \{+1, -1\}$), $\sum_s 2 T_3(s) = 0$, $\sum_s (2 T_3(s))^2 = 2$, and $\sum_{g, s} f(g)\,(2 T_3(s)) = 0$ for **every** generation observable $f : \mathrm{GenIndex3} \to R$ — in particular generation index $\{1, 2, 3\}$, ruled 3-strand lepton linking sums $\{2, 2, 4\}$ (`LinkingDoesNotFixCharge.lepton_linkSums`), and torus-knot windings $\{3, 5, 7\}$.
+1. **`weakIsospin_orthogonal_to_generation_grading`:** On `GenIndex3 × WeakIsospinSign` ($g \in \{1, 2, 3\}$, $2 T_3 \in \{+1, -1\}$), $\sum_s 2 T_3(s) = 0$, $\sum_s (2 T_3(s))^2 = 2$, and $\sum_{g, s} f(g)\,(2 T_3(s)) = 0$ for **every** generation observable $f : \mathrm{GenIndex3} \to R$ — in particular generation index $\{1, 2, 3\}$, ruled 3-strand lepton linking sums $\{2, 2, 4\}$ (now $\{2, 4, 6\}$, since 2027-01-02) (`LinkingDoesNotFixCharge.lepton_linkSums`), and torus-knot windings $\{3, 5, 7\}$.
 2. **`gellMannNishijima_hypercharge_and_anomaly_lock`:** Across all 8 one-generation chiral slots (24 Weyl states across 3 generations):
    - Cleared Gell-Mann–Nishijima law $6 Q(\psi) = 3(2 T_3(\psi)) + 3 Y(\psi)$ ($Y = 2(Q - T_3)$) holds identically;
    - Left-handed doublets satisfy $3 Y_L = 3 B - 3 L$ ($Y(Q_L) = +1/3$, $Y(L_L) = -1$);

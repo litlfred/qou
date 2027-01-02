@@ -35,8 +35,8 @@ theorem trivialMap_eq_zero_of_straightClass [DecidableEq Γ] (hA : Convex ℝ (s
   have h₃ (γ : Fin (p + 2) → Γ) : simplexIntegral hA (p + 1) (orbitPt f ∘ γ) (invForm β) =
       ∑ i : Fin (p + 2), (-1 : ℤ) ^ (i : ℕ) • b (List.ofFn (i.removeNth γ)) := by
     have h₁ := hb' (List.ofFn γ) List.length_ofFn
-    rw [List.map_ofFn, listIntegral_ofFn] at h₁
-    exact h₁.trans (value_bdryList_ofFn (k := ℚ) b γ)
+    rw [List.map_ofFn] at h₁
+    exact (listIntegral_ofFn _ _ _ _).symm.trans <| h₁.trans (value_bdryList_ofFn (k := ℚ) b γ)
   obtain ⟨ξ, hξ, hξ'⟩ := (cutoff f hf).exists_invariant_primitive ((1 : Aˣ →* (ℝ →L[ℝ] ℝ)).comp f) hA
     (fun g => sandwich (f g : A) (star (f g : A))) (fun _ => rfl) (orbitPt f)
     (fun g γ => congrArg Subtype.val (orbitPt_smul f g γ)) p (invForm β) (d_invForm β)

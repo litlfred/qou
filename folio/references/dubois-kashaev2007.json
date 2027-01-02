@@ -25,5 +25,6 @@
   "page": "757-782",
   "DOI": "10.1007/s00208-007-0109-z",
   "URL": "https://arxiv.org/abs/math/0510607",
-  "note": "arXiv:math/0510607. Corollary 9 gives the Chern-Simons invariant of a torus knot at the irreducible SL(2,C)-characters of meridian trace 2 and -2; the sign printed at trace -2 looks like a slip (recomputed from Proposition 8 and Remark 10)."
+  "note": "arXiv:math/0510607. Corollary 9 gives the Chern-Simons invariant of a torus knot at the irreducible SL(2,C)-characters of meridian trace 2 and -2; the sign printed at trace -2 looks like a slip (recomputed from Proposition 8 and Remark 10).",
+  "issue": "4"
 }

@@ -2,6 +2,7 @@
 import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.VolumeCocycle
 import MathlibExt.OrbitCrossing
 import Mathlib.MeasureTheory.Group.FundamentalDomain
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # The signed volume of an ideal cycle is its degree times the covolume

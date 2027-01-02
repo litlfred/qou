@@ -38,7 +38,7 @@ theorem hasSum_borel {X : Type*} [MeasurableSpace X] {μ : Measure X} {w v : X �
     · refine (integrable_moment hw hv h hζ 2).congr (Filter.Eventually.of_forall fun x => ?_)
       simp only [tsum_mul_left]
       rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
-    · have := NormedSpace.expSeries_div_hasSum_exp ℂ (ζ * v x)
+    · have := NormedSpace.expSeries_div_hasSum_exp (ζ * v x)
       rw [← exp_eq_exp_ℂ] at this
       exact (this.mul_left _).mul_left _
   convert key using 1

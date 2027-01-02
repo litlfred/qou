@@ -41,5 +41,13 @@
   98,
   116,
   120
- ]
+ ],
+ "scriptFile": "audibility_and_depth_exact_probe.py",
+ "scriptHash": "ed42ab33a11c",
+ "scriptCommitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T12:39:46.405881+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

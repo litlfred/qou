@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schmidt1990-eisenstein",
+  "type": "article-journal",
+  "title": "Eisenstein's theorem on power series expansions of algebraic functions",
+  "author": [
+    {
+      "family": "Schmidt",
+      "given": "Wolfgang"
+    }
+  ],
+  "container-title": "Acta Arithmetica",
+  "volume": "56",
+  "issue": "2",
+  "page": "161-179",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.4064/aa-56-2-161-179",
+  "note": "Also zbMATH Zbl 0659.12003. The owner question named Acta Arith. 29 (1976) 375-379; zbMATH and Crossref give this 1990 paper as Schmidt's article with this title. Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

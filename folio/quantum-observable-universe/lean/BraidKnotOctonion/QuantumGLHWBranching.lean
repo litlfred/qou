@@ -54,7 +54,7 @@ theorem raiseEnd_snoc (q qi : R) (i j : Fin d) (v : (Fin (n + 1) → Fin d) → 
       = kap q qi i j x * raiseEnd q qi n i j (slice v x) a
         + (if x = j then slice v i a else 0) := by
   classical
-  simp only [raiseEnd, endOf_apply]
+  simp only [raiseEnd]; erw [endOf_apply, endOf_apply]
   rw [sum_snoc]
   simp only [raiseOp, siteOp_succ_apply, Fin.init_snoc, Fin.snoc_last, add_mul,
     Finset.sum_add_distrib]

@@ -1,6 +1,9 @@
 import BraidKnotOctonion.WenzlPath.AlcoveWeights
 import BraidKnotOctonion.WenzlPath.MarkovTraceWeights
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Markov trace on alcove paths (Wenzl 1988, Theorem 3.6(b))
 

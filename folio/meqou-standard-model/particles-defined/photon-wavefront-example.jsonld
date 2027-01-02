@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-photon-wavefront",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:photon-wavefront",
+  "kind": "example",
+  "title": "Continuing example: photon wavefront through a double slit",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-wavefront-propagation",
+    "papers/meqou-foundations/blocks/rem-instanton-on-shell",
+    "papers/meqou-standard-model/blocks/rem-knot-basis-color-content"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-localized-knot",
+  "cites": [
+    "references/huygens1690"
+  ],
+  "tags": [
+    "photon",
+    "wavefront",
+    "double-slit",
+    "empty-knot",
+    "diffraction",
+    "color-content"
+  ],
+  "text": "photon-wavefront-example.md",
+  "provenance": "authored"
+}

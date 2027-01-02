@@ -26,7 +26,7 @@ lemma off_curve {e : ℝ → M} (he : ContinuousOn e (Icc 0 1)) (hm : ∀ t ∈ 
     fun ⟨t, ht, h⟩ => hm t ht h, 0, ENNReal.zero_ne_top, fun q t ht A _ hAU => ?_⟩
   have h3 : {y : M | e t ∈ A} = ∅ := eq_empty_iff_forall_notMem.2 fun y hy =>
     hAU hy ⟨t, ht, rfl⟩
-  rw [h3, measure_empty]; exact zero_le _
+  rw [h3, measure_empty]; exact zero_le
 
 end
 

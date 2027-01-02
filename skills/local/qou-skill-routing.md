@@ -49,6 +49,7 @@ When a user request arrives, route to the right skill(s):
 | "meat / typed sub-claims / holds:Prop placeholder / bulk-split / docstring enrichment" | `local/lean-substantive-pass` | collaborator |
 | "simplify / streamline proofs" | `local/proof-simplifier` | collaborator |
 | "could this proof be pulled back / more general / simpler / audit proofs for generality" | `local/proof-pullback-audit` | collaborator |
+| "does Mathlib already have this / could this use a Mathlib lemma / should this be upstreamed to mathlib4 or a Reservoir lib" | `local/lean-mathlib-qa-audit` | collaborator |
 | "validate LaTeX" | `local/latex-validation` (qou overlay of sci `latex-validation`) | reader |
 | "validate content objects" | `local/content-validation` | reader |
 | "build content → LaTeX" | `local/content-validation` | reader |

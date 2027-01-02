@@ -4,6 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.BraidsAndKnots.S5SO3FiberAction
+import Mathlib.Tactic.Ring
 
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
@@ -287,7 +288,7 @@ cannot satisfy the Pauli-lock equal-scalars hypothesis against `isoMuPlus` / `is
 theorem classicalSpin_eq_twoRowIso_iff_q_sq_eq_one [IsReduced R] (ht : ((q : R) + ↑q⁻¹) * t = 1) {z : R}
     (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) :
     (4 * isoMuPlus q t z = 3 ∧ 4 * isoMuMinus q t z = 1) ↔ (q : R) ^ 2 = 1 := by
-  rw [classicalSpin_eq_twoRowIso_iff_sq_eq_zero ht hz, IsReduced.pow_eq_zero_iff two_ne_zero, sub_eq_zero]
+  rw [classicalSpin_eq_twoRowIso_iff_sq_eq_zero ht hz, pow_eq_zero_iff two_ne_zero, sub_eq_zero]
 
 end ClassicalSpin
 

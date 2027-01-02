@@ -8,5 +8,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Unique.IntegralC
 The curl has no divergence (`div_curl`) and is symmetric in `L²` (`integral_curl`). So a field without divergence and curl is zero
 (`eq_zero`), and the four properties determine the operator.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
 -/

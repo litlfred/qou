@@ -34,7 +34,8 @@ open scoped Manifold Topology ContDiff
 class NormedAddRing (A : Type*) extends Norm A, Ring A, MetricSpace A where
   dist_eq : ∀ x y : A, dist x y = ‖x - y‖
 
-instance (priority := 100) {A : Type*} [h : NormedAddRing A] : NormedAddCommGroup A := { h with }
+instance (priority := 100) {A : Type*} [h : NormedAddRing A] : NormedAddCommGroup A :=
+  { h with dist_eq := fun x y => by rw [neg_add_eq_sub, ← NormedAddRing.dist_eq, dist_comm] }
 
 /-- The multiplication and the involution are real-linear, and the involution is positive: `a* a + b* b = 0` only for `a = 0`. -/
 class RealStar (A : Type*) [NormedAddRing A] [NormedSpace ℝ A] [StarRing A] : Prop where
@@ -52,7 +53,7 @@ lemma comm_one (a b : A) (h : a * b = 1) : b * a = 1 := by
     { toFun := (a * ·), map_add' := mul_add a, map_smul' := fun r x => RealStar.mul_smul r a x }
   have h1 : L a * L b = 1 := LinearMap.ext fun x => by
     change a * (b * x) = x; rw [← mul_assoc, h, one_mul]
-  have h2 := congrArg (fun T : A →ₗ[ℝ] A => T 1) (LinearMap.mul_eq_one_comm.1 h1)
+  have h2 := congrArg (fun T : A →ₗ[ℝ] A => T 1) (mul_eq_one_comm.1 h1)
   have h3 : b * (a * 1) = 1 := h2
   rwa [mul_one] at h3
 

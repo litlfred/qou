@@ -1,145 +1,193 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.859Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:363
 msgctxt "title"
-msgid "Nuclear Interactions and Binding"
-msgstr "Ядерные взаимодействия и связь"
+msgid "$q$-Hydrodynamic models of nuclear matter"
+msgstr ""
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:136
 msgctxt "title"
-msgid "The Gröbner–Shirshov Reduction Engine"
-msgstr "Механизм редукции Грёбнера–Ширшова"
+msgid "Algebraic primality and two-row Markov bar parity"
+msgstr ""
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:512
 msgctxt "title"
-msgid "Confinement Operator Selection"
-msgstr "Выбор оператора конфайнмента"
+msgid "Atomic Braid Mass: Discrete Symmetries and CPT Closure"
+msgstr ""
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Operator selection by linear programming"
-msgstr "Выбор операторов линейным программированием"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Semidefinite selection, shell closure, and level sufficiency"
-msgstr "Полуопределённый отбор, замыкание оболочек и достаточность уровня"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Phase stratification, physical cluster chambers, and LP duality"
-msgstr "Фазовая стратификация, физические кластерные камеры и двойственность линейного программирования"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Algebraic primality and Convention-D bar parity"
-msgstr "Алгебраическая простота и бар-чётность в соглашении D"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
-msgstr "Двухнуклонный отбор по изоспину и логарифмическая связь Коши"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
-msgstr "Полоса раздела, супермультиплеты Вигнера $\\mathrm{SU}(4)$ и кристаллическая геометрия $A_3 \\cong D_3$"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
-msgstr "Четырёхстрочные вигнеровские изломы Юциса–Мёрфи, монопольный дрейф и электрослабый бег констант"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
-msgstr "Портовая редукция Кирхгофа–Теллегена и малочастичная первичная связь"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Nuclear Binding Regimes and Magic Numbers"
-msgstr "Режимы ядерной связи и магические числа"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Derived Light-Atom Normal Forms"
-msgstr "Выведенные нормальные формы лёгких атомов"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value"
-msgstr "Типизированный элемент Гарсайда и $\\mathcal{Q}_q$-значение с весами Грама"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
-msgstr "Трансфер-матрицы, символические нейтронные $Q$-значения и редукция по коединице"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
-msgstr "Спектральный мост $\\mathfrak{Q}_\\beta$, вырождение серебряного сечения и наблюдаемость дефицита"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
-msgstr "Отбор Гамова–Теллера, полюса границы типа B и радиационные сдвиги прямоугольных диаграмм"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:453
 msgctxt "title"
 msgid "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents"
 msgstr "Обменные моменты Кабиббо, формфакторы Беренса–Бюринга и аксиальные мезонные обменные токи"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:497
 msgctxt "title"
 msgid "Composite Atomic Braid and Wedderburn Binding Foundations"
 msgstr "Составная атомная коса и основы связи по Веддерберну"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:56
 msgctxt "title"
-msgid "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure"
-msgstr "Масса атомной косы: локальность, градуированная по пересечениям, и CPT-замыкание"
+msgid "Confinement Operator Selection"
+msgstr "Выбор оператора конфайнмента"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:668
 msgctxt "title"
-msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
-msgstr "Разложение по каналам на нуклон, нормировка наблюдателей-спектаторов и диспетчеризация по чётности"
+msgid "Counting Cells and Shells of the FCC Lattice"
+msgstr ""
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:418
 msgctxt "title"
-msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
-msgstr "Фильтрация по фробениусовой положительности, предформирование по сеньорити и вытянутое $Q_\\alpha$-туннелирование"
+msgid "Deeper Brane-Tower Terms and Deficit Observability"
+msgstr ""
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:331
 msgctxt "title"
-msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
-msgstr "Геометрия малочастичного гало, симплициальные границы режимов и наклоны капельной модели Дэвиса–Никса"
+msgid "Derived Light-Atom Normal Forms"
+msgstr "Выведенные нормальные формы лёгких атомов"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "Pair Production and Anyon Collapse"
-msgstr "Рождение пар и коллапс анионов"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
-msgctxt "title"
-msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
-msgstr "Канонический лагранжиан связи, тетраэдральное зеркальное оснащение и двухстрочные изобарические параболы"
-
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:735
 msgctxt "title"
 msgid "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement"
 msgstr "Экстенсивные каналы цветовых трубок, точные разностные законы $B^{**}$ и изобарическая перегруппировка"
 
-#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:634
+msgctxt "title"
+msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
+msgstr "Геометрия малочастичного гало, симплициальные границы режимов и наклоны капельной модели Дэвиса–Никса"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:203
+msgctxt "title"
+msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
+msgstr "Четырёхстрочные вигнеровские изломы Юциса–Мёрфи, монопольный дрейф и электрослабый бег констант"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:612
+msgctxt "title"
+msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
+msgstr "Фильтрация по фробениусовой положительности, предформирование по сеньорити и вытянутое $Q_\\alpha$-туннелирование"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:433
+msgctxt "title"
+msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
+msgstr "Отбор Гамова–Теллера, полюса границы типа B и радиационные сдвиги прямоугольных диаграмм"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:260
+msgctxt "title"
+msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
+msgstr "Портовая редукция Кирхгофа–Теллегена и малочастичная первичная связь"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:566
+msgctxt "title"
+msgid "Level Filling, Isovector Pairs, and Isospin Counting"
+msgstr ""
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:280
+msgctxt "title"
+msgid "Nuclear Binding Regimes and Magic Numbers"
+msgstr "Режимы ядерной связи и магические числа"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:4
+msgctxt "title"
+msgid "Nuclear Interactions and Binding"
+msgstr "Ядерные взаимодействия и связь"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:63
+msgctxt "title"
+msgid "Operator selection by linear programming"
+msgstr "Выбор операторов линейным программированием"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:687
+msgctxt "title"
+msgid "Pair Production and Anyon Collapse"
+msgstr "Рождение пар и коллапс анионов"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:540
+msgctxt "title"
+msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
+msgstr "Разложение по каналам на нуклон, нормировка наблюдателей-спектаторов и диспетчеризация по чётности"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:107
+msgctxt "title"
+msgid "Phase stratification, physical cluster chambers, and LP duality"
+msgstr "Фазовая стратификация, физические кластерные камеры и двойственность линейного программирования"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:88
+msgctxt "title"
+msgid "Semidefinite selection, shell closure, and level sufficiency"
+msgstr "Полуопределённый отбор, замыкание оболочек и достаточность уровня"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:708
+msgctxt "title"
+msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
+msgstr "Канонический лагранжиан связи, тетраэдральное зеркальное оснащение и двухстрочные изобарические параболы"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:20
+msgctxt "title"
+msgid "The Gröbner–Shirshov Reduction Engine"
+msgstr "Механизм редукции Грёбнера–Ширшова"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:178
+msgctxt "title"
+msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
+msgstr "Полоса раздела, супермультиплеты Вигнера $\\mathrm{SU}(4)$ и кристаллическая геометрия $A_3 \\cong D_3$"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:242
+msgctxt "title"
+msgid "The Isospin Casimir on n Strands"
+msgstr ""
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:598
+msgctxt "title"
+msgid "The q-Hankel Transform on a Lattice"
+msgstr ""
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:584
+msgctxt "title"
+msgid "Traces of Braid Operators and Isospin"
+msgstr ""
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:387
+msgctxt "title"
+msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
+msgstr "Трансфер-матрицы, символические нейтронные $Q$-значения и редукция по коединице"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:158
+msgctxt "title"
+msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
+msgstr "Двухнуклонный отбор по изоспину и логарифмическая связь Коши"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:348
+msgctxt "title"
+msgid "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value"
+msgstr "Типизированный элемент Гарсайда и $\\mathcal{Q}_q$-значение с весами Грама"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:758
 msgctxt "title"
 msgid "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality"
 msgstr "Переменная эйлерова характеристика, зеркальное расслоение и геометрическая универсальность"
+
+#: folio/meqou-standard-model/nuclear-interactions/nuclear-interactions.ts:474
+msgctxt "title"
+msgid "What the Construction Fixes in the Neutron–Proton Split"
+msgstr ""
+
+#~ msgctxt "title"
+#~ msgid "Algebraic primality and Convention-D bar parity"
+#~ msgstr "Алгебраическая простота и бар-чётность в соглашении D"
+
+#~ msgctxt "title"
+#~ msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
+#~ msgstr "Спектральный мост $\\mathfrak{Q}_\\beta$, вырождение серебряного сечения и наблюдаемость дефицита"
+
+#~ msgctxt "title"
+#~ msgid "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure"
+#~ msgstr "Масса атомной косы: локальность, градуированная по пересечениям, и CPT-замыкание"
 
 #~ msgctxt "title"
 #~ msgid "Semidefinite selection and dual stability"

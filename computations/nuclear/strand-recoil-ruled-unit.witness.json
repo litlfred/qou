@@ -1,0 +1,277 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T02:30:38.561837+00:00",
+  "commitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+  "assertions": [
+    {
+      "name": "C1_every_L1_arm_improves_heavy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "C2_every_L3_arm_worsens_light",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "C3_no_arm_meets_P4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "C4_best_heavy_above_0p12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 15,
+  "computation": "strand-recoil-ruled-unit",
+  "scriptFile": "strand_recoil_ruled_unit_probe.py",
+  "scriptHash": "36dce1564dd4",
+  "scriptCommitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/strand_recoil_ruled_unit_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/strand_recoil_ruled_unit_probe.py"
+  },
+  "description": "Target 5 step 9: the strand network's centre-of-mass zero-point energy on the ruled energy unit U-1 (five named routes to a frequency unit), subtracted at every A from the wave-2 arms L1 and L3, scored against AME2020. Nothing wired.",
+  "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
+  "parameters": {
+    "work_dps": 60,
+    "duration_ms": 27189
+  },
+  "data": {
+    "preregistration": "computations/nuclear/PREREGISTRATION_strand_recoil_ruled_unit.md",
+    "lean": [
+      "QOU.Nuclear.StrandHarmonic.energy_uniform",
+      "QOU.Nuclear.StrandHarmonic.recoil_sq_of_units"
+    ],
+    "anti_fit_protocol": {
+      "fitted_parameters_to_data": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "note": "E = ruled U-1; five frequency routes named; every arm reported"
+    },
+    "U1_MeV": "4.5450317634843190615",
+    "E_omega_MeV": {
+      "D0": "4.54503176348",
+      "Dd1": "6.473760998",
+      "Dd2": "9.15528060293",
+      "Dl1": "9.71064149699",
+      "Dl2": "13.7329209044"
+    },
+    "recoil_MeV": {
+      "D0_full": "0.7116705608",
+      "D0_kin": "0.3558352804",
+      "Dd1_full": "1.01367501",
+      "Dd1_kin": "0.5068375052",
+      "Dd2_full": "1.433552947",
+      "Dd2_kin": "0.7167764737",
+      "Dl1_full": "1.520512515",
+      "Dl1_kin": "0.7602562577",
+      "Dl2_full": "2.150329421",
+      "Dl2_kin": "1.075164711"
+    },
+    "median_abs_error_pct": {
+      "L1_no_recoil": {
+        "A_2_16": "8.2886",
+        "A_17_56": "1.01138",
+        "A_57_150": "0.645293",
+        "A_151_270": "0.390068",
+        "all": "0.507989"
+      },
+      "L1_no_recoil+D0_full": {
+        "A_2_16": "9.16585",
+        "A_17_56": "0.918033",
+        "A_57_150": "0.567609",
+        "A_151_270": "0.339767",
+        "all": "0.445805"
+      },
+      "L1_no_recoil+D0_kin": {
+        "A_2_16": "8.45058",
+        "A_17_56": "0.951151",
+        "A_57_150": "0.608368",
+        "A_151_270": "0.365393",
+        "all": "0.475972"
+      },
+      "L1_no_recoil+Dd1_full": {
+        "A_2_16": "9.88977",
+        "A_17_56": "0.976799",
+        "A_57_150": "0.531821",
+        "A_151_270": "0.318929",
+        "all": "0.421991"
+      },
+      "L1_no_recoil+Dd1_kin": {
+        "A_2_16": "8.78094",
+        "A_17_56": "0.935464",
+        "A_57_150": "0.591026",
+        "A_151_270": "0.354375",
+        "all": "0.46321"
+      },
+      "L1_no_recoil+Dd2_full": {
+        "A_2_16": "10.562",
+        "A_17_56": "0.911997",
+        "A_57_150": "0.485874",
+        "A_151_270": "0.289916",
+        "all": "0.387005"
+      },
+      "L1_no_recoil+Dd2_kin": {
+        "A_2_16": "9.17334",
+        "A_17_56": "0.919598",
+        "A_57_150": "0.566995",
+        "A_151_270": "0.339447",
+        "all": "0.444872"
+      },
+      "L1_no_recoil+Dl1_full": {
+        "A_2_16": "10.6795",
+        "A_17_56": "0.89317",
+        "A_57_150": "0.475101",
+        "A_151_270": "0.284695",
+        "all": "0.379858"
+      },
+      "L1_no_recoil+Dl1_kin": {
+        "A_2_16": "9.23715",
+        "A_17_56": "0.920893",
+        "A_57_150": "0.561664",
+        "A_151_270": "0.336576",
+        "all": "0.441772"
+      },
+      "L1_no_recoil+Dl2_full": {
+        "A_2_16": "11.9322",
+        "A_17_56": "0.863007",
+        "A_57_150": "0.407947",
+        "A_151_270": "0.241436",
+        "all": "0.330009"
+      },
+      "L1_no_recoil+Dl2_kin": {
+        "A_2_16": "10.0243",
+        "A_17_56": "0.966673",
+        "A_57_150": "0.524104",
+        "A_151_270": "0.315175",
+        "all": "0.417061"
+      },
+      "L3_three_term_all_closures": {
+        "A_2_16": "6.0153",
+        "A_17_56": "0.787711",
+        "A_57_150": "0.445683",
+        "A_151_270": "0.208816",
+        "all": "0.361053"
+      },
+      "L3_three_term_all_closures+D0_full": {
+        "A_2_16": "5.09157",
+        "A_17_56": "0.804466",
+        "A_57_150": "0.524569",
+        "A_151_270": "0.224528",
+        "all": "0.399169"
+      },
+      "L3_three_term_all_closures+D0_kin": {
+        "A_2_16": "5.5611",
+        "A_17_56": "0.81612",
+        "A_57_150": "0.485345",
+        "A_151_270": "0.215875",
+        "all": "0.374951"
+      },
+      "L3_three_term_all_closures+Dd1_full": {
+        "A_2_16": "4.47754",
+        "A_17_56": "0.798047",
+        "A_57_150": "0.555784",
+        "A_151_270": "0.227333",
+        "all": "0.417519"
+      },
+      "L3_three_term_all_closures+Dd1_kin": {
+        "A_2_16": "5.02819",
+        "A_17_56": "0.795582",
+        "A_57_150": "0.503009",
+        "A_151_270": "0.220392",
+        "all": "0.38506"
+      },
+      "L3_three_term_all_closures+Dd2_full": {
+        "A_2_16": "4.95403",
+        "A_17_56": "0.848232",
+        "A_57_150": "0.599424",
+        "A_151_270": "0.230535",
+        "all": "0.440203"
+      },
+      "L3_three_term_all_closures+Dd2_kin": {
+        "A_2_16": "5.07561",
+        "A_17_56": "0.805529",
+        "A_57_150": "0.525075",
+        "A_151_270": "0.224917",
+        "all": "0.399579"
+      },
+      "L3_three_term_all_closures+Dl1_full": {
+        "A_2_16": "5.05272",
+        "A_17_56": "0.849216",
+        "A_57_150": "0.608435",
+        "A_151_270": "0.229167",
+        "all": "0.444519"
+      },
+      "L3_three_term_all_closures+Dl1_kin": {
+        "A_2_16": "4.93971",
+        "A_17_56": "0.799904",
+        "A_57_150": "0.529645",
+        "A_151_270": "0.225566",
+        "all": "0.401615"
+      },
+      "L3_three_term_all_closures+Dl2_full": {
+        "A_2_16": "4.22583",
+        "A_17_56": "0.968902",
+        "A_57_150": "0.677635",
+        "A_151_270": "0.226378",
+        "all": "0.5029"
+      },
+      "L3_three_term_all_closures+Dl2_kin": {
+        "A_2_16": "4.54732",
+        "A_17_56": "0.793478",
+        "A_57_150": "0.561901",
+        "A_151_270": "0.226061",
+        "all": "0.420824"
+      }
+    },
+    "arms_meeting_P4": [],
+    "predictions": {
+      "C1_every_L1_arm_improves_heavy": true,
+      "C2_every_L3_arm_worsens_light": false,
+      "C3_no_arm_meets_P4": true,
+      "C4_best_heavy_above_0p12": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218735787360728141953187046446148821715188297525221"
+}

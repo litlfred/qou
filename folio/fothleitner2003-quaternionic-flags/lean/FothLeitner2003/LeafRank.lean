@@ -551,13 +551,14 @@ noncomputable def D (g : Mat K n) :
     ExteriorAlgebra K (Mat K n) →ₗ[K] ExteriorAlgebra K (Mat K n) :=
   (map (Ad g)).toLinearMap - LinearMap.id
 
+lemma D_apply (g : Mat K n) (x : ExteriorAlgebra K (Mat K n)) : D g x = map (Ad g) x - x := rfl
+
 lemma omega_eq_w4 (p q : Fin n) : (omega p q : ExteriorAlgebra K (Mat K n)) =
     w4 (E p q 1) (E p q (unit 1)) (E p q (unit 2)) (E p q (unit 3)) := omega_eq_w4' p q
 
 lemma D_ij (hij : i ≠ j) {c s : K} (h : c ^ 2 + s ^ 2 = 1) :
     D (rotG i j c s) (omega i j) = map (frA i j) (xD (c ^ 2 - s ^ 2) (2 * c * s)) := by
-  change map (Ad _) _ - _ = _
-  rw [omega_eq_w4, map_w4, Ad_rot_ij_one hij h, Ad_rot_ij_im hij c s (by simp [unit]),
+  rw [D_apply, omega_eq_w4, map_w4, Ad_rot_ij_one hij h, Ad_rot_ij_im hij c s (by simp [unit]),
     Ad_rot_ij_im hij c s (by simp [unit]), Ad_rot_ij_im hij c s (by simp [unit]), xD, map_sub,
     map_w4, map_w4]
   simp only [map_add, map_smul, frA, lc_e]
@@ -565,16 +566,14 @@ lemma D_ij (hij : i ≠ j) {c s : K} (h : c ^ 2 + s ^ 2 = 1) :
 
 lemma D_r (hij : i ≠ j) (c s ε : K) {r : Fin n} (h1 : r ≠ i) (h2 : r ≠ j) :
     D (rotG i j c s) (omega i r + ε • omega j r) = map (frB i j r) (yW ε c s) := by
-  change map (Ad _) _ - _ = _
-  rw [omega_eq_w4, omega_eq_w4, map_add, map_smul, map_w4, map_w4]
+  rw [D_apply, omega_eq_w4, omega_eq_w4, map_add, map_smul, map_w4, map_w4]
   simp only [Ad_rot_ir hij c s h1 h2, Ad_rot_jr hij c s h1 h2, yW, map_sub, map_add, map_smul,
     map_w4, frB, lc_e]
   rfl
 
 lemma D_pq (hij : i ≠ j) (c s : K) {p q : Fin n} (h1 : p ≠ i) (h2 : p ≠ j) (h3 : q ≠ i)
     (h4 : q ≠ j) : D (rotG i j c s) (omega p q) = 0 := by
-  change map (Ad _) _ - _ = _
-  rw [omega_eq_w4, map_w4]
+  rw [D_apply, omega_eq_w4, map_w4]
   simp only [Ad_rot_pq hij c s h1 h2 h3 h4]
   exact sub_self _
 
@@ -724,8 +723,8 @@ theorem kappaR_rotG (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1) :
     · rw [sg, if_pos hpq, one_smul]
     · exact map_zero _
   rw [h1, h2, sum_pairs hij (fun p q => sg K p q • D (rotG i j c s) (omega p q))
-    (fun p q => by dsimp only; rw [sg_swap q p, omega_swap q p, map_neg, smul_neg, neg_smul, neg_neg])
-    (fun p q a b c' d => by dsimp only; rw [D_pq hij.ne c s a b c' d, smul_zero]), map_add, map_sum]
+    (fun p q => by rw [sg_swap q p, omega_swap q p, map_neg, smul_neg, neg_smul, neg_neg])
+    (fun p q a b c' d => by rw [D_pq hij.ne c s a b c' d, smul_zero]), map_add, map_sum]
   congr 1
   · rw [D_ij hij.ne h, sg, if_pos hij, one_smul, map_map']
     congr 2
@@ -759,7 +758,7 @@ lemma full_rows (hij : i < j) {c s : K} (h : c ^ 2 + s ^ 2 = 1)
     (hc : c ∈ K⁰) (hs : s ∈ K⁰) (hm : ∀ r, i < r → r < j → 1 + 3 * s ^ 2 ∈ K⁰)
     (r : {r : Fin n // r ≠ i ∧ r ≠ j}) :
     Full (contrSpan (sg K i r • yW (sg K i r * sg K j r) c s)) := by
-  have hsi : sg K i r ∈ K⁰ := (isUnit_of_mul_eq_one _ _ (sg_sq r.2.1.symm)).mem_nonZeroDivisors
+  have hsi : sg K i r ∈ K⁰ := (IsUnit.of_mul_eq_one (a := _) _ (sg_sq r.2.1.symm)).mem_nonZeroDivisors
   refine Full.smul ?_ hsi
   have hcase : sg K i r * sg K j r = 1 ∨
       (sg K i r * sg K j r = -1 ∧ 1 + 3 * s ^ 2 ∈ K⁰) := by

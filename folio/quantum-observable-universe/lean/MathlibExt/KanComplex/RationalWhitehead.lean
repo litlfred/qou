@@ -36,15 +36,18 @@ theorem map_simplexClass (z : X _⦋n + 2⦌) :
 
 /-- The map of the total spaces. -/
 noncomputable def killedMap : killed x n ⟶ killed (f.app _ x) n where
-  app Δ z := ⟨(f.app Δ z.1.1, (Coch.map (n + 1) (KanPi.map f x (n + 1))).app Δ z.1.2), by
+  app Δ := TypeCat.ofHom fun z => ⟨(f.app Δ z.1.1, (Coch.map (n + 1) (KanPi.map f x (n + 1))).app Δ z.1.2), by
     refine Eq.trans (Subtype.ext (funext fun t => ?_))
       ((congrArg ((EM.map (n + 2) (KanPi.map f x (n + 1))).app Δ) z.2).trans
-        (congrFun (NatTrans.congr_app (EM.coboundary_naturality (KanPi.map f x (n + 1))) Δ) z.1.2))
-    exact congrArg (simplexClass (f.app _ x) n) (congrFun (f.naturality t.op) z.1.1).symm⟩
-  naturality _ _ g := funext fun z => Subtype.ext (Prod.ext (congrFun (f.naturality g) z.1.1) rfl)
+        (ConcreteCategory.congr_hom (NatTrans.congr_app (EM.coboundary_naturality (KanPi.map f x (n + 1))) Δ) z.1.2))
+    exact congrArg (simplexClass (f.app _ x) n) (ConcreteCategory.congr_hom (f.naturality t.op) z.1.1).symm⟩
+  naturality _ _ g := by
+    refine ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (Prod.ext ?_ ?_)
+    · exact ConcreteCategory.congr_hom (f.naturality g) z.1.1
+    · rfl
 
 theorem killedMap_base : (killedMap f x n).app _ (killed.base x n) = killed.base (f.app _ x) n :=
-  Subtype.ext (Prod.ext rfl (funext fun _ => map_one _))
+  Subtype.ext (Prod.ext rfl (funext fun _ => map_one (KanPi.map f x (n + 1))))
 
 /-- **The map of the total spaces is an isomorphism on homology.** -/
 theorem bijective_killedMap [Algebra ℚ k] [SSet.SplitChains k]
@@ -52,7 +55,7 @@ theorem bijective_killedMap [Algebra ℚ k] [SSet.SplitChains k]
     (m : ℕ) : Function.Bijective (hm ((chains k).map (killedMap f x n)) m) :=
   (killed.isPrincipal_proj x n).bijective_of_quotient (killedMap f x n) f rfl
     (EM.map (n + 1) (KanPi.map f x (n + 1))) (killed.isPrincipal_proj (f.app _ x) n)
-    (fun _ _ => Subtype.ext (Prod.ext rfl (funext fun _ => map_mul _ _ _))) EM.isGeneratedBy_one
+    (fun _ _ => Subtype.ext (Prod.ext rfl (funext fun _ => map_mul (KanPi.map f x (n + 1)) _ _))) EM.isGeneratedBy_one
     (Subtype.ext (funext fun _ => map_one _)) (EM.bijective_map h.ker h.coker n) hf m
 
 theorem map_proj_killedMap (j : ℕ) (a : KanPi (killed.base x n) j) :
@@ -76,9 +79,9 @@ end Naturality
 
 /-- The map of the Eilenberg subcomplexes. -/
 def eilenbergMap (M : ℕ) : (eilenberg x M : SSet.{u}) ⟶ (eilenberg (f.app _ x) M : SSet.{u}) where
-  app Δ z := ⟨f.app Δ z.1, fun g => (congrFun (f.naturality g.op) z.1).symm.trans
+  app Δ := TypeCat.ofHom fun z => ⟨f.app Δ z.1, fun g => (ConcreteCategory.congr_hom (f.naturality g.op) z.1).symm.trans
     ((congrArg (f.app _) (z.2 g)).trans (app_pt f x M))⟩
-  naturality _ _ g := funext fun z => Subtype.ext (congrFun (f.naturality g) z.1)
+  naturality _ _ g := ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (ConcreteCategory.congr_hom (f.naturality g) z.1)
 
 variable {x n}
 

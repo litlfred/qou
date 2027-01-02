@@ -2,7 +2,7 @@
 """Binding α_shift candidate cross-check — light nuclei A ∈ {2, 3, 4}.
 
 Numerical cross-check of the Lean instance
-[`lightNucleiForceCarrierKnot`](../../folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean#L251)
+[`lightNucleiForceCarrierKnot`](../../folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean#L251)
 against experimental binding energies. The §3b-cond instance is
 sorry-free at the structural level; this script reports whether the
 candidate `(p_A, k_A)` identifications, combined with the deuteron-
@@ -22,7 +22,7 @@ where:
 Reference:
   - [audit] docs/audits/2026-05-31-binding-alpha-shift-a4-status.md
   - [audit] docs/audits/2026-05-28-binding-endomorphism-analogy.md
-  - Lean: folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
+  - Lean: folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 
 Honest framing: the current candidate identifications were noted in
 the file as "agent-survey hypothesis (2026-05-30) suggests p ∈ {2, 3}
@@ -52,7 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 # (= 0.51099895069). Kept as exact decimal string at module scope and parsed
 # into mpmath inside high-precision functions after set_compute_dps().
 from codata_2022_source import M_E_MEV as _M_E_MEV  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 M_E_MEV_STR = str(_M_E_MEV)
 
 # Experimental binding energies, AME 2020 / NIST (MeV), exact decimal strings
@@ -126,7 +126,7 @@ class Candidate:
 
 
 # Mirrors `lightNucleusP` / `lightNucleusK` in
-# folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
+# folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 LIGHT_NUCLEI: list[Candidate] = [
     Candidate(A=2, nucleus="D",   p=2, k=3),
     Candidate(A=3, nucleus="T",   p=2, k=5),
@@ -215,7 +215,7 @@ def build_witness() -> dict:
             },
         },
         "lean_reference": (
-            "folio/quantum-observable-universe/mass-theory/"
+            "folio/meqou-standard-model/mass-theory/"
             "binding-alpha-shift-extension.lean::lightNucleiForceCarrierKnot"
         ),
         "predictions": rows,
@@ -243,9 +243,9 @@ def _gap_summary(rows: list[dict]) -> str:
         magic_clause = (
             f" For doubly-magic {m['nucleus']} the existing-but-unwired "
             f"magic_A formula B = ρ_F·m_e·A·8G predicts "
-            f"{float(mp.mpf(str(m['B_predicted_magic_A_MeV']))):.3f} MeV ({float(m_pct):+.1f}% miss), "
-            f"closing the alpha_shift gap by {float(gap_factor):.1f}× "
-            f"(|rel_err| {float(alpha_re):.4f} → {float(magic_re):.4f}) — wiring this in "
+            f"{mp.nstr(mp.mpf(str(m['B_predicted_magic_A_MeV'])), 5)} MeV ({mp.nstr(m_pct, 3)}% miss), "
+            f"closing the alpha_shift gap by {mp.nstr(gap_factor, 3)}× "
+            f"(|rel_err| {mp.nstr(alpha_re, 5)} → {mp.nstr(magic_re, 5)}) — wiring this in "
             f"is the next concrete step (see audit "
             f"docs/audits/2026-05-31-binding-magic-A-wireup.md)."
         )
@@ -254,9 +254,9 @@ def _gap_summary(rows: list[dict]) -> str:
         f"For heavier nuclei the simple alpha_shift proportionality miss "
         f"is substantial: worst case {worst['nucleus']} at "
         f"α_shift = {worst['alpha_shift']} predicts "
-        f"{float(mp.mpf(str(worst['B_predicted_MeV']))):.3f} MeV vs experimental "
-        f"{float(mp.mpf(str(worst['B_experimental_MeV']))):.3f} MeV "
-        f"({float(worst_ratio_pct):+.0f}% from 1×). "
+        f"{mp.nstr(mp.mpf(str(worst['B_predicted_MeV'])), 5)} MeV vs experimental "
+        f"{mp.nstr(mp.mpf(str(worst['B_experimental_MeV'])), 5)} MeV "
+        f"({mp.nstr(worst_ratio_pct, 3)}% from 1×). "
         f"Consistent with the file's narrative that ρ may not be "
         f"substrate-universal; per-A scaling (or a richer "
         f"force-carrier identification) is needed for A ≥ 3."
@@ -296,7 +296,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
+    atomic_write_json(out_path, witness, indent=2, ensure_ascii=False)
     print(f"witness emitted: {out_path}")
 
     if args.print:
@@ -309,9 +309,9 @@ def main() -> int:
         for row in witness["predictions"]:
             print(
                 f"  {row['A']:>2} {row['nucleus']:<5} {row['torus_knot']:<8} "
-                f"{row['alpha_shift']:>7} {float(mp.mpf(str(row['B_predicted_MeV']))):>10.4f} "
-                f"{float(mp.mpf(str(row['B_experimental_MeV']))):>10.4f} "
-                f"{float(mp.mpf(str(row['ratio_pred_over_exp']))):>9.4f}"
+                f"{row['alpha_shift']:>7} {mp.nstr(mp.mpf(str(row['B_predicted_MeV'])), 6):>10} "
+                f"{mp.nstr(mp.mpf(str(row['B_experimental_MeV'])), 6):>10} "
+                f"{mp.nstr(mp.mpf(str(row['ratio_pred_over_exp'])), 5):>9}"
             )
         print()
         print(f"  {witness['honest_gap_report']}")

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T11:21:19.423149+00:00",
-  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "computedAt": "2026-12-29T18:11:47.968009+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_14_identities_zero_defect",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "n28-4d-palatini-and-f26-instanton",
   "scriptFile": "n28_4d_palatini_and_f26_instanton_probe.py",
-  "scriptHash": "edf6c91617e4",
-  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
+  "scriptHash": "3e00e155b443",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -118,7 +118,7 @@
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "fitted_parameters": 0,
   "selected": "none",
-  "durationMs_internal": 70,
+  "durationMs_internal": 57,
   "lean_module": "QOU.StandardModel.N28FourDPalatiniAndF26InstantonBridge",
   "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/N28FourDPalatiniAndF26InstantonBridge.lean",
   "honest_scientific_verdict": {
@@ -290,8 +290,8 @@
     "sensitivity_cross_checks": {
       "S4_kashaev_anchor": "265.62794204632419790",
       "S4_kashaev_log10_ratio": "-77.132054037536",
-      "S4_pdg2024_comparison_arm": "287.30723291248646268",
-      "S4_pdg2024_log10_ratio": "-86.547250432286",
+      "S4_pdg2024_comparison_arm": "287.38588103795638724",
+      "S4_pdg2024_log10_ratio": "-86.581406879190",
       "S5_SU2_BPST_8pi2_over_g2sq_MZ": "185.45693056505312208",
       "S5_SU2_BPST_log10_ratio": "-42.314226142618"
     },
@@ -312,12 +312,12 @@
     "codata2022_alpha_em_inv_0_unc": "0.000000021",
     "pdg2024_M_Z_GeV": "91.1880",
     "pdg2024_alpha_em_inv_MZ": "127.951",
-    "pdg2024_sin2_theta_W_MZ": "0.23122",
+    "pdg2024_sin2_theta_W_MZ": "0.23129",
     "pdg2024_alpha_s_MZ": "0.1180",
     "planck2018_Omega_K_95CL_abs_bound": "0.004",
     "citations": [
       "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): m_p = 1.67262192595(52)e-27 kg, M_Pl = 2.176434(24)e-8 kg, alpha_EM^-1(0) = 137.035999177(21)",
-      "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880(20) GeV, alpha_EM^-1(M_Z) = 127.951(9), sin^2 theta_W(M_Z) MS-bar = 0.23122(4), alpha_s(M_Z) = 0.1180(9)",
+      "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880(20) GeV, alpha_EM^-1(M_Z) = 127.951(9), sin^2 theta_W(M_Z) MS-bar = 0.23129(4), alpha_s(M_Z) = 0.1180(9)",
       "Planck 2018 (Aghanim et al., Astron. Astrophys. 641 (2020) A6): |Omega_K| < 0.004 (95% CL, TT,TE,EE+lowE+lensing+BAO)",
       "Fefferman (1976), Monge-Ampere equations, the Bergman kernel, and geometry of pseudoconvex domains, Ann. Math. 103 (1976) 395-416",
       "Belavin, Polyakov, Schwartz, Tyupkin (1975), Pseudoparticle solutions of the Yang-Mills equations, Phys. Lett. B 59 (1975) 85-87"

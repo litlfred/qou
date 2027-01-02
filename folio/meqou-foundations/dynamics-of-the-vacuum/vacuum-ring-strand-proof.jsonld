@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-vacuum-ring-strand",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-ring-strand",
+  "kind": "proof",
+  "title": "Proof: the strand of degree two over the vacuum ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item",
+  "leanVerified": true,
+  "text": "vacuum-ring-strand-proof.md",
+  "provenance": "authored"
+}

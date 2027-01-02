@@ -156,13 +156,15 @@ omit [Fintype κ] in
 theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   XX p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.X (p, i) * (MvPolynomial.X (q, j) * f) =
-      MvPolynomial.X (q, j) * (MvPolynomial.X (p, i) * f)
+    erw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul]
+    simp only [Function.comp_apply, coordOp]
+    erw [AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulLeft]
     ring
   DD p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.pderiv (p, i) (MvPolynomial.pderiv (q, j) f) =
-      MvPolynomial.pderiv (q, j) (MvPolynomial.pderiv (p, i) f)
+    erw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul]
+    have hd : ∀ p i g, derivOp κ ι R p i g = MvPolynomial.pderiv (p, i) g := fun _ _ _ => rfl
+    simp only [Function.comp_apply, hd]
     induction f using MvPolynomial.induction_on with
     | C a => simp
     | add f g hf hg => simp only [map_add, hf, hg]
@@ -174,14 +176,15 @@ theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
       ring
   DX p i q j := by
     refine AddMonoidHom.ext fun f => ?_
-    show MvPolynomial.pderiv (p, i) (MvPolynomial.X (q, j) * f) =
-      MvPolynomial.X (q, j) * MvPolynomial.pderiv (p, i) f +
-        (if p = q ∧ i = j then 1 else 0 : AddMonoid.End (MvPolynomial (κ × ι) R)) f
+    erw [AddMonoid.End.coe_mul, AddMonoidHom.add_apply, AddMonoid.End.coe_mul]
+    have hd : ∀ p i g, derivOp κ ι R p i g = MvPolynomial.pderiv (p, i) g := fun _ _ _ => rfl
+    simp only [Function.comp_apply, hd, coordOp]
+    erw [AddMonoidHom.coe_mulLeft]
     rw [Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul, smul_eq_mul]
     by_cases e : p = q ∧ i = j
-    · obtain ⟨rfl, rfl⟩ := e; simp
+    · obtain ⟨rfl, rfl⟩ := e; simp; rfl
     · rw [if_neg e, Pi.single_eq_of_ne (fun e' => e ⟨(Prod.ext_iff.1 e').1.symm ,
         (Prod.ext_iff.1 e').2.symm⟩)]
-      simp
+      simp; rfl
 
 end QOU.BraidsAndKnots.CasimirFlatness

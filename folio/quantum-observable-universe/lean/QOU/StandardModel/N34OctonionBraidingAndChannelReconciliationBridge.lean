@@ -65,7 +65,7 @@ conditional):
 
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986), 247-252 (U_q(sl_N) R-matrix and Hecke representation)
 -- Ref: [kazhdanwenzl1993] D. Kazhdan and H. Wenzl, Adv. Soviet Math. 16 (1993), 111-136 (reconstruction of U_q(sl_N) categories)
--- Ref: [feng-rowell-ming2022] X. Feng, E. C. Rowell, and Z. Ming, Comm. Math. Phys. (2022) (6 braidings on SU(3)_k)
+-- Ref: [feng-rowell-ming2022-braided-su-n-k] X. Feng, E. C. Rowell, and Z. Ming, Comm. Math. Phys. (2022) (6 braidings on SU(3)_k)
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987), 335-388 (Ocneanu Markov trace z_N = q^N/[N]_q)
 -/
 

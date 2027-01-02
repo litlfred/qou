@@ -10,5 +10,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Basic.Maxwell
 
 `BS(∇f) = 0` needs that a function with a gradient of compact support is constant outside a ball: the outside of a ball is connected.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/

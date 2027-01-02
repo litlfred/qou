@@ -65,6 +65,7 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +74,10 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "substrate"))
 
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -141,8 +146,8 @@ def main() -> int:
                      "eps_correction": fmt(corr),
                      "b_pred_measured": str(MEASURED[A]),
                      "abs_dev": fmt(dev)})
-        print(f"A={A:>2}: closed {float(bp):.5f}  measured {MEASURED[A]}"
-              f"  (ε-corr {float(corr):+.5f})")
+        print(f"A={A:>2}: closed {_d(bp):.5f}  measured {MEASURED[A]}"
+              f"  (ε-corr {_d(corr):+.5f})")
 
     kappa_fw = -plateau / 4
     print(f"\nκ_FW = −plateau/4 = {mp.nstr(kappa_fw, 8)}")
@@ -191,10 +196,13 @@ def main() -> int:
                "(measured values rounded to 3-4 dp)")
     b.add_assertion(
         "plateau_equals_pn_trace_ratio_canonical",
-        computed=plateau, expected="2.693649885", tolerance=1e-8,
+        computed=plateau, expected="2.693649885", tolerance="1e-8",
         unit="log_q0(tau_p/tau_n)",
         source="tr_M_via_wenzl_bridge_mpfr on the canonical H_3 words at 50 dps")
-    b.save()
+    b.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates mirror-slope closed form b_pred at canonical proton anchor q_parameter.Q_MP",
+    })
     return 0
 
 

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-suslin-k3-bloch-group",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:suslin-k3-bloch-group",
+  "kind": "proof",
+  "title": "Proof of Suslin's $K_3$--Bloch group isomorphism for rings with many units",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-suslin-k3-bloch-group"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/loday1976"
+  ],
+  "leanVerified": true,
+  "text": "suslin-k3-bloch-group-proof.md",
+  "provenance": "authored"
+}

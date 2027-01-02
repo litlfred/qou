@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "antusch-king-spinrath2013",
-  "type": "article",
+  "type": "article-journal",
   "title": "GUT predictions for quark-lepton Yukawa coupling ratios with messenger masses from non-singlets",
   "author": [
     {
@@ -20,10 +20,16 @@
   "issued": {
     "date-parts": [
       [
-        2013
+        2014
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/1311.0877",
-  "note": "arXiv:1311.0877. Read via ar5iv 2026-12-18 (T6-lit). SU(5) and Pati-Salam tables of allowed Yukawa ratios. Journal venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "URL": "https://doi.org/10.1103/PhysRevD.89.055027",
+  "note": "arXiv:1311.0877. Read via ar5iv 2026-12-18 (T6-lit). SU(5) and Pati-Salam tables of allowed Yukawa ratios. Published in Phys. Rev. D 89(5), 055027 (2014) (verified via Crossref). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "container-title": "Physical Review D",
+  "volume": "89",
+  "issue": "5",
+  "page": "055027",
+  "publisher": "American Physical Society",
+  "DOI": "10.1103/PhysRevD.89.055027"
 }

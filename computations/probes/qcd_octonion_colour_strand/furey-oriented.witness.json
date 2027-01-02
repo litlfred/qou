@@ -732,5 +732,11 @@
    "A5_multiplicity_4": "2",
    "A5_multiplicity_5": "0"
   }
- }
+ },
+ "scriptHash": "2f27aa06e06c",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:50:33.317424+00:00",
+ "durationMs": 0
 }

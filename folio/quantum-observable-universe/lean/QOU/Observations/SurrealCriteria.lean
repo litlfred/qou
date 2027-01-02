@@ -27,13 +27,13 @@ variable (K : Type u) [SurrealField K]
 volume. -/
 theorem kashaevSurreal_iff (p : ℝ) (Knot : Type) (L : Knot → K) (vol : Knot → ℝ) :
     KashaevSurreal K p Knot L vol ↔ ∀ k, SurrealField.IsInfinitesimal
-      (2 * SurrealBase.ofReal p * L k / omegaSurreal K - SurrealBase.ofReal (vol k)) := by
+      (2 * SurrealBase.ofReal (K := K) p * L k / omegaSurreal K - SurrealBase.ofReal (K := K) (vol k)) := by
   constructor
   · intro h k
     have := standardPart_spec (h.scaled_log_isFinite k)
     rwa [h.st_volume_eq_asymptotic k] at this
   · intro h
-    have hf : ∀ k, SurrealField.IsFinite (2 * SurrealBase.ofReal p * L k / omegaSurreal K) :=
+    have hf : ∀ k, SurrealField.IsFinite (2 * SurrealBase.ofReal (K := K) p * L k / omegaSurreal K) :=
       fun k => by simpa using (h k).isFinite.add (ofReal_isFinite (vol k))
     exact ⟨hf, fun k => (SurrealField.isFinite_decomposition (hf k)).unique (standardPart_spec (hf k)) (h k)⟩
 
@@ -45,13 +45,13 @@ theorem kashaevSurreal_figureEight (p logThree vol : ℝ) (hp : 0 < p) {logOmega
     (h1 : ∀ n : ℕ, (n : K) < logOmega)
     (h2 : SurrealField.IsInfinitesimal (logOmega / omegaSurreal K)) :
     KashaevSurreal K p Unit
-      (fun _ => (SurrealBase.ofReal vol * omegaSurreal K + (3 * SurrealBase.ofReal p * logOmega -
-        SurrealBase.ofReal p * SurrealBase.ofReal logThree / 2)) / (2 * SurrealBase.ofReal p))
+      (fun _ => (SurrealBase.ofReal (K := K) vol * omegaSurreal K + (3 * SurrealBase.ofReal (K := K) p * logOmega -
+        SurrealBase.ofReal (K := K) p * SurrealBase.ofReal (K := K) logThree / 2)) / (2 * SurrealBase.ofReal (K := K) p))
       fun _ => vol := by
   rw [kashaevSurreal_iff]
   intro _
   have hω := omegaSurreal_ne_zero K
-  have hpK : (2 * SurrealBase.ofReal p : K) ≠ 0 := mul_ne_zero two_ne_zero fun h => hp.ne' (by
+  have hpK : (2 * SurrealBase.ofReal (K := K) p : K) ≠ 0 := mul_ne_zero two_ne_zero fun h => hp.ne' (by
     exact (SurrealBase.ofReal_strictMono (K := K)).injective (by rw [h, map_zero]))
   have := (kashaev_subleading_remainder_divergence K p logThree vol hp h1 h2).1
   rwa [mul_div_cancel₀ _ hpK, add_div, mul_div_cancel_right₀ _ hω, add_sub_cancel_left]

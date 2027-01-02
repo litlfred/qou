@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Punctured
+import QOU.Transcendental.MathlibExt.Rado.Punctured
 
 /-!
 # An edge minus its endpoints misses the marked vertices

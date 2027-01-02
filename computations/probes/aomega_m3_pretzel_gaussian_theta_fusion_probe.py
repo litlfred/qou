@@ -151,8 +151,9 @@ def main():
     rows = theta_gate()
     for r in rows:
         print(f"   b={r['b']} u={r['u']}: lhs {r['lhs']}  rhs {r['rhs_q^{1/2}y_=_-x_k']}  rel {r['rel_err']}")
+    import mpmath as _mp
     check("G1-theta(y;q) theta(-q^{-1/2}x^{-1};q^{-1}) == q^{1/2} y = -x_k at three (b,u): the Gaussians contribute the "
-          "MONOMIAL x_k^{-A} to the fusion, not 1", all(float(r["rel_err"]) < 1e-15 for r in rows), rows=rows)
+          "MONOMIAL x_k^{-A} to the fusion, not 1", all(_mp.mpf(r["rel_err"]) < _mp.mpf("1e-15") for r in rows), rows=rows)
 
     zeta = sp.Symbol("zeta")
     wit = json.load(open(os.path.join(HERE, "aomega-m3-rotated-index-three-knots.witness.json")))

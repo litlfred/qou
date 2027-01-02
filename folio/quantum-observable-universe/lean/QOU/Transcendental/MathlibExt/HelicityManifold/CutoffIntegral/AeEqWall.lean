@@ -27,7 +27,7 @@ lemma ae_eq_wall (O : Set (EuclideanSpace ℝ (Fin 3))) : (O ∩ {u : V3 | 0 ≤
         rw [LinearMap.mem_ker] at h2
         simp at h2
     exact h1
-  refine (ae_eq_refl _).inter ?_
+  refine Filter.EventuallyEq.inter (ae_eq_refl _) ?_
   refine eventuallyLE_antisymm_iff.2 ⟨?_, ?_⟩
   · filter_upwards [compl_mem_ae_iff.2 h0] with u hu h
     exact lt_of_le_of_ne h (Ne.symm hu)

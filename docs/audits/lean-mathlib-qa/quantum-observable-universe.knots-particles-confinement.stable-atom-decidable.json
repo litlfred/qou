@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/knots-particles-confinement/stable-atom-decidable.lean",
+  "verdicts": {
+    "rank_le_card": {
+      "hash": "9f7136a5c0c0",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `rank_le_card` (Mathlib/LinearAlgebra/Dimension/Basic.lean:67); the statements differ: local `theorem rank_le_card (l : ι) : D.rank l ≤ D.posEnergies.card`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

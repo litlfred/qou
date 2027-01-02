@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dipper-doty-stoll2014",
+  "type": "article-journal",
+  "title": "The quantized walled Brauer algebra and mixed tensor space",
+  "author": [
+    {
+      "family": "Dipper",
+      "given": "Richard"
+    },
+    {
+      "family": "Doty",
+      "given": "Stephen"
+    },
+    {
+      "family": "Stoll",
+      "given": "Friederike"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "container-title": "Algebras and Representation Theory",
+  "volume": "17",
+  "page": "675-701",
+  "DOI": "10.1007/s10468-013-9414-2",
+  "URL": "https://doi.org/10.1007/s10468-013-9414-2",
+  "note": "arXiv:0806.0264"
+}

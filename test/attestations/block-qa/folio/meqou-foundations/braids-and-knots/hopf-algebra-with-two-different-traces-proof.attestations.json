@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/hopf-algebra-with-two-different-traces-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9cd79e8712c4",
+          "ts": "75b525c37e67",
+          "lean": "2929633a22b3",
+          "lean_statement": "e6573255f590"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6775e0a438818372d61a83304dda00d81bd1b84",
+        "evidence": "An independent review agent compared the statement with example_3_5, trace_condition_fails_of_root and the preprint of Barrett and Westbury (Definition 3.1 and Example 3.5) and found it the same, checked every step of the written proof by hand, and recomputed the relations over Z[x] modulo the cyclotomic polynomial for r from 2 to 10. It found no mathematical error. It noted that the assumption 4r not 0 is needed only for the last claim, that the modules of rank 1 exist over other rings too, and that the glossary already mentions the example. Its corrections were applied and were not re-reviewed. No Lean build was run for this page; the Lean files are unchanged."
+      }
+    ]
+  }
+}

@@ -111,7 +111,7 @@ theorem Bser_convergesTo {τ ξ : ℂ} (hs : ‖e (τ / 4)‖ < 1) (hξ : ‖ξ�
     have hconst : ∀ m : ℕ, (1 - r) ^ m ≤ ∏ i ∈ Finset.range m, ‖1 - q * q ^ i‖ := by
       intro m
       calc (1 - r) ^ m = ∏ _i ∈ Finset.range m, (1 - r) := by simp
-        _ ≤ _ := Finset.prod_le_prod (fun i _ => h1r.le) (fun i _ => hfac1 i)
+        _ ≤ _ := Finset.prod_le_prod₀ (fun i _ => h1r.le) (fun i _ => hfac1 i)
     have hcI : c ≤ (1 - r) ^ I := by
       rw [hc]; linarith [pow_nonneg h1r.le I]
     rcases le_or_gt l I with hl | hl

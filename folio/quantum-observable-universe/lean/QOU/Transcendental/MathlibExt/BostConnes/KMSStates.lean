@@ -72,7 +72,9 @@ theorem scales_toPer (hφ : IsKMS μ e β φ) : Scales β (toPer e φ) := by
   have h1 : ∀ γ, toPer e φ (shift n hn (wave γ)) = ((n : ℝ) ^ (-β) : ℝ) * toPer e φ (wave γ) := by
     intro γ
     have h2 : mon μ e n n γ = (n : ℚ)⁻¹ • ∑ δ ∈ divs n hn γ, mon μ e 1 1 δ := by
-      simpa only [one_mul] using B.rel.mon_reduce hn one_pos one_pos γ (finite_division n hn γ)
+      have hX := B.rel.mon_reduce hn one_pos one_pos γ (finite_division n hn γ)
+      rw [one_mul] at hX
+      exact hX
     have h3 : mon μ e n 1 0 = μ n := by
       rw [mon, B.rel.mu_one, star_one, mul_one, B.rel.e_zero, mul_one]
     have h4 := hφ.kms n 1 hn one_pos 0 (e γ * star (μ n))

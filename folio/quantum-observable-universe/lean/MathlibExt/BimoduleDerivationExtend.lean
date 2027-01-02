@@ -76,7 +76,7 @@ theorem leibniz_tmul (δA : A →ₗ[R] N) (δB : B →ₗ[R] N)
   simp only [smul_add, mv, smul_smul, ← op_mul, tmul_mul_tmul, mul_one, one_mul] at hc ⊢
   have h2 := congrArg (fun t => ((a * a') ⊗ₜ[R] b) • δB b' + t +
     op (a' ⊗ₜ[R] (b * b')) • δA a) hc
-  simp only at h2
+  try simp only at h2
   convert h2 using 1 <;> abel
 
 /-- The extension is a bimodule derivation of `A ⊗ B`, given the Leibniz rules on the factors and

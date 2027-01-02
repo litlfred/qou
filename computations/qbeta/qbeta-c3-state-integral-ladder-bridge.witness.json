@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:08:15.514547+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2027-01-02T12:41:13.185821+00:00",
+  "commitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "assertions": [
     {
       "name": "S_equals_h_times_D_signflip_in_D",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "qbeta-c3-state-integral-ladder-bridge",
   "scriptFile": "qbeta_c3_state_integral_ladder_bridge_probe.py",
-  "scriptHash": "e12b704e5f41",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "69b921d9ef69",
+  "scriptCommitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -70,5 +70,11 @@
       "odd_channel_clarification": "bar-odd part is h*Q(sqrt3), not a separate Q(sqrt-3); sqrt-3 is the geometric cusp modulus of V",
       "exact_normalization_gap": "the exact ladder D(u) (corpus even/odd-channel program); state integral fixes only the D-scale"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.1099785956427390466817951293800017527000655610290"
+  },
+  "q0AnchorReason": "Compares the state-integral ladder bridge side-by-side at both the proton and muon q0 pins."
 }

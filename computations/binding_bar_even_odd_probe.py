@@ -24,6 +24,12 @@ Audit-only; no production wiring. E₀ = m_e/(q₀(q₀−1)) (CAL-1 + CAL-2).
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402
 import json
 import sys
@@ -68,7 +74,7 @@ def main() -> int:
     qbeta_codata = mp.mpf(str(Q_NEUTRON_MEV))
 
     print(f"\n  BAR-EVEN / BAR-ODD BINDING PROBE")
-    print(f"  q₀ = {float(q0):.10f}  q₀⁻¹ = {float(qi):.10f}  E₀ = {float(E0):.4f} MeV")
+    print(f"  q₀ = {_df(q0):.10f}  q₀⁻¹ = {_df(qi):.10f}  E₀ = {_df(E0):.4f} MeV")
     print(f"  B(q) = E₀·ln(tr_free(q)/tr_atom(q));  B_even=½[B(q₀)+B(q₀⁻¹)], "
           f"B_odd=½[B(q₀)−B(q₀⁻¹)]\n")
     print("| iso | B(q₀) | B(q₀⁻¹) | B_even (cosh) | B_AME | even err | B(q₀) err | B_odd (sinh) |")
@@ -87,20 +93,20 @@ def main() -> int:
         even_err = abs(B_even - b_ame) / b_ame
         raw_err = abs(B0 - b_ame) / b_ame
         rows.append((name, Z, N, B0, Bi, B_even, B_odd, b_ame, even_err, raw_err))
-        print(f"| {name} | {float(B0):.4f} | {float(Bi):.4f} | {float(B_even):.4f} "
-              f"| {float(b_ame):.4f} | {float(even_err)*100:.2f}% | {float(raw_err)*100:.2f}% "
-              f"| {float(B_odd):.4f} |")
+        print(f"| {name} | {_df(B0):.4f} | {_df(Bi):.4f} | {_df(B_even):.4f} "
+              f"| {_df(b_ame):.4f} | {_df(even_err)*100:.2f}% | {_df(raw_err)*100:.2f}% "
+              f"| {_df(B_odd):.4f} |")
 
     # mean abs err comparison
     mae_even = sum(r[8] for r in rows) / len(rows)
     mae_raw = sum(r[9] for r in rows) / len(rows)
-    print(f"\n  MAE: B_even = {float(mae_even)*100:.2f}%   B(q₀) raw = {float(mae_raw)*100:.2f}%")
-    print(f"  Q_β (CODATA) = {float(qbeta_codata):.4f} MeV  — compare B_odd column "
+    print(f"\n  MAE: B_even = {_df(mae_even)*100:.2f}%   B(q₀) raw = {_df(mae_raw)*100:.2f}%")
+    print(f"  Q_β (CODATA) = {_df(qbeta_codata):.4f} MeV  — compare B_odd column "
           f"(is the bar-odd part the decay partner?)")
 
     # bar/usual ratio structure (Askey/Rogers-Szegő tell): is tr(q⁻¹)/tr(q₀) a q-power?
     # A NEGATIVE ratio is not q₀^{-k} for any real k — `mp.log` of it returns
-    # an `mpc`, and `float(mpc)` raises. This crashed the probe outright, and
+    # an `mpc`, and `_df(mpc)` raises. This crashed the probe outright, and
     # the crash is the result: measured at BOTH pins (agreeing to 7 sig figs,
     # so it is not a re-pin artefact), D and T have a negative bar ratio while
     # ³He and ⁴He are positive. For the negative ones the Askey/Rogers-Szegő
@@ -118,8 +124,8 @@ def main() -> int:
         ratio = mp.mpf(str(tai)) / mp.mpf(str(ta0))
         neg = ratio < 0
         kpow = mp.log(abs(ratio)) / mp.log(q0)
-        print(f"| {name} | {float(ratio):.6e} | {'−' if neg else '+'} "
-              f"| {float(kpow):.4f} |")
+        print(f"| {name} | {_df(ratio):.6e} | {'−' if neg else '+'} "
+              f"| {_df(kpow):.4f} |")
         bar_ratio_rows.append({
             "iso": name, "ratio": fmt(ratio), "negative": bool(neg),
             "k_on_magnitude": fmt(kpow),

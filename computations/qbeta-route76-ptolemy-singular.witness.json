@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_route76_ptolemy_singular_probe.py",
   "probe": "qbeta_route76_ptolemy_singular",
   "beans": [
     "qou-ptlm",

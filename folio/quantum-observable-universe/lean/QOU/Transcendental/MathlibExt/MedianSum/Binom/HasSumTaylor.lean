@@ -21,8 +21,8 @@ theorem hasSum_taylor {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.bal
   obtain ⟨r, h1, h2⟩ := exists_between hx
   have hr : 0 < r := (norm_nonneg x).trans_lt h1
   lift r to NNReal using hr.le
-  have hx' : x ∈ EMetric.ball 0 r := by
-    rw [Metric.emetric_ball_nnreal]; exact mem_ball_zero_iff.2 h1
+  have hx' : x ∈ Metric.eball 0 r := by
+    rw [Metric.eball_coe]; exact mem_ball_zero_iff.2 h1
   have H := (hf.mono (Metric.closedBall_subset_ball h2)).hasFPowerSeriesOnBall hr
     |>.hasSum_iteratedFDeriv hx'
   simp only [zero_add] at H

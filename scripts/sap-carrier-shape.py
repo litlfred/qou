@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""For each still-live self-assuming projection, is its carrier a DEFECT or an ACCESSOR?
+r"""For each still-live self-assuming projection, is its carrier a DEFECT or an ACCESSOR?
 
 ## The question this answers, and the one it replaces
 
@@ -167,6 +167,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import paper_roots  # noqa: E402
+
 CONTENT = ROOT / "folio/quantum-observable-universe"
 
 # A field's type "looks like a claim" if it carries a relation or quantifier.
@@ -273,10 +276,11 @@ def _fields(body: str) -> list[tuple[list[str], str]]:
 
 def load_tree() -> dict[str, str]:
     out = {}
-    for f in glob.glob(str(CONTENT / "**/*.lean"), recursive=True):
-        if "/.lake/" in f:
-            continue
-        out[os.path.relpath(f, ROOT)] = Path(f).read_text(errors="replace")
+    for base in paper_roots(ROOT):
+        for f in glob.glob(str(base / "**/*.lean"), recursive=True):
+            if "/.lake/" in f:
+                continue
+            out[os.path.relpath(f, ROOT)] = Path(f).read_text(errors="replace")
     return out
 
 

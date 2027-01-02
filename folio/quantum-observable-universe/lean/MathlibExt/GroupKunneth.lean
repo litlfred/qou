@@ -2,6 +2,9 @@ import MathlibExt.SplitChains
 import MathlibExt.EilenbergZilber
 import MathlibExt.NerveChains
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Künneth theorem for group homology
 
@@ -146,7 +149,8 @@ variable {G' H' : Type u} [Group G'] [Group H']
 
 theorem prodNerve_naturality (f : G →* G') (g : H →* H') :
     nmap (f.prodMap g) ≫ prodNerve G' H' = prodNerve G H ≫ (nmap f ⊗ₘ nmap g) := by
-  refine NatTrans.ext (funext fun n => funext fun x => ?_)
+  refine NatTrans.ext (funext fun n => ?_)
+  ext x
   obtain ⟨m⟩ := n
   induction m using SimplexCategory.rec with
   | _ m =>

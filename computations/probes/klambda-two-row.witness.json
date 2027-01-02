@@ -3436,8 +3436,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-22T18:57:26.091630+00:00",
+ "computedAt": "2027-01-02T02:38:27.747956+00:00",
  "scriptFile": "klambda_two_row_probe.py",
- "scriptHash": "f3a0fb6bb304",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "f296b5d27885",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "durationMs": 0
 }

@@ -43,5 +43,8 @@ out = dict(bean="qou-zf1g", preregistration="computations/benchmarks/PREREGISTRA
                    gap_zero=G1_gap_zero, passed=G1_gap_zero),
            G2=dict(route="Conditional (Form C alpha; Kubo step from literature)", A_pred_percent=dec(A, 8),
                    A_obs_percent="2.3", sigma_percent="0.1", residual_pp=dec((A[0] - A_obs, A[1] - A_obs), 4), passed=G2_pass))
-(HERE / "honeycomb-zf1g.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(HERE / "honeycomb-zf1g.witness.json").write_text(json.dumps(_payload, indent=2) + "\n")
 print(out)

@@ -105,9 +105,11 @@ end Weak
 
 section Block
 
-/-! The block lives on `NeutronFourStrand`, whose letters are defined over a field. -/
+/-! The block lives on `NeutronFourStrand`, over any commutative ring with unit hypotheses. -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 open Matrix
 
@@ -137,16 +139,16 @@ def MN (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![1, q, q ^ 2; q, q ^ 2, q ^ 3; q ^ 2, q ^ 3, q ^ 4]
 
 /-- The `(3)`-isotypic projector of `H₃` on the neutron weight space, `v vᵀ/(q⁴+q²+1)`. -/
-def eN (q : K) : Matrix (Fin 3) (Fin 3) K := (q ^ 4 + q ^ 2 + 1)⁻¹ • MN q
+def eN (q : K) : Matrix (Fin 3) (Fin 3) K := ri (q ^ 4 + q ^ 2 + 1) • MN q
 
-theorem J4_NP_block (q : K) (hq : q ≠ 0) : toBlocks₁₂ (J4blk q) = J4NP q := by
+theorem J4_NP_block (q : K) (hq : IsUnit q) : toBlocks₁₂ (J4blk q) = J4NP q := by
+  have e := Ring.mul_inverse_cancel q hq
   simp only [J4blk, NeutronFourStrand.s1, NeutronFourStrand.s2, NeutronFourStrand.s3, fromBlocks_multiply, toBlocks_fromBlocks₁₂, Matrix.zero_mul,
     Matrix.mul_zero, add_zero, zero_add]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [J4NP, NeutronFourStrand.E, NeutronFourStrand.Et, B₁, B₂, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;>
     first | done | ring1 | skip
-  all_goals try have e := mul_inv_cancel₀ hq
   · linear_combination (-1) * e
   · linear_combination (-q) * e
   · linear_combination (-q) * e
@@ -156,7 +158,7 @@ theorem J4_NP_block (q : K) (hq : q ≠ 0) : toBlocks₁₂ (J4blk q) = J4NP q :
 
 /-- The `N`/`P` label does not commute with `J₄` (for `q² ≠ 1`): the `J₄` eigenlines are not the
 `n`, `p` lines. -/
-theorem PN_J4_not_comm (q : K) (hq : q ≠ 0) (h1 : q ^ 2 ≠ 1) :
+theorem PN_J4_not_comm (q : K) (hq : IsUnit q) (h1 : q ^ 2 ≠ 1) :
     (PN : Matrix NeutronFourStrand.Ix NeutronFourStrand.Ix K) * J4blk q ≠ J4blk q * PN := by
   intro h
   have hb := congrArg toBlocks₁₂ h
@@ -178,10 +180,12 @@ theorem trace_fromBlocks' {A B C D : Matrix (Fin 3) (Fin 3) K} :
 theorem MN_sq (q : K) : MN q * MN q = (q ^ 4 + q ^ 2 + 1) • MN q := by
   unfold MN; mat3
 
-theorem B1_MN (q : K) (hq : q ≠ 0) : B₁ q * MN q = q • MN q := by
+theorem B1_MN (q : K) (hq : IsUnit q) : B₁ q * MN q = q • MN q := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold MN B₁; mat3
 
-theorem B2_MN (q : K) (hq : q ≠ 0) : B₂ q * MN q = q • MN q := by
+theorem B2_MN (q : K) (hq : IsUnit q) : B₂ q * MN q = q • MN q := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold MN B₂; mat3
 
 theorem MN_EEt (q : K) : trace (MN q * NeutronFourStrand.E * NeutronFourStrand.Et) = q ^ 2 + 1 := by
@@ -192,7 +196,7 @@ theorem MN_EEt (q : K) : trace (MN q * NeutronFourStrand.E * NeutronFourStrand.E
 theorem MN_trace (q : K) : trace (MN q) = q ^ 4 + q ^ 2 + 1 := by
   unfold MN; simp [Matrix.trace_fin_three]; ring
 
-variable {q : K} (hq : q ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable {q : K} (hq : IsUnit q) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hD
 
 /-- `eN` is idempotent. -/
@@ -200,16 +204,13 @@ theorem eN_idem : eN q * eN q = eN q := by
   unfold eN
   rw [Matrix.smul_mul, Matrix.mul_smul, MN_sq, smul_smul, smul_smul]
   congr 1
-  all_goals try have eD := mul_inv_cancel₀ hD
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
-  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
-  · linear_combination (D) * eD
+  have eD := Ring.mul_inverse_cancel _ hD
+  linear_combination ri (q ^ 4 + q ^ 2 + 1) * eD
 
 /-- `eN` has trace `1` (rank one). -/
 theorem eN_trace : trace (eN q) = 1 := by
   unfold eN
-  rw [Matrix.trace_smul, MN_trace, smul_eq_mul, inv_mul_cancel₀ hD]
+  rw [Matrix.trace_smul, MN_trace, smul_eq_mul, Ring.inverse_mul_cancel _ hD]
 
 omit hD in
 include hq in
@@ -229,26 +230,26 @@ theorem B2_eN : B₂ q * eN q = q • eN q := by
 neutron: `(q²+1)/(q⁴+q²+1)`. -/
 theorem npRoundTrip_sym :
     trace (fromBlocks (eN q) 0 0 0 * NeutronFourStrand.s3 q * PP * NeutronFourStrand.s3 q) =
-      (q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1) := by
+      (q ^ 2 + 1) * ri (q ^ 4 + q ^ 2 + 1) := by
   have h : fromBlocks (eN q) 0 0 0 * NeutronFourStrand.s3 q * PP * NeutronFourStrand.s3 q =
       fromBlocks (eN q * NeutronFourStrand.E * NeutronFourStrand.Et) (eN q * NeutronFourStrand.E * !![q, 0, 0; 0, 0, 0; 0, 0, 0]) 0 0 := by
     simp [PP, NeutronFourStrand.s3, fromBlocks_multiply]
   rw [h]
   rw [trace_fromBlocks', Matrix.trace_zero, add_zero]
   unfold eN
-  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, MN_EEt, smul_eq_mul, div_eq_inv_mul]
+  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, MN_EEt, smul_eq_mul, mul_comm]
 
 /-- The same round trip returning through `σ₃⁻¹`. -/
 theorem npRoundTrip_sym_inv :
     trace (fromBlocks (eN q) 0 0 0 * NeutronFourStrand.s3 q * PP * NeutronFourStrand.s3Inv q) =
-      (q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1) := by
+      (q ^ 2 + 1) * ri (q ^ 4 + q ^ 2 + 1) := by
   have h : fromBlocks (eN q) 0 0 0 * NeutronFourStrand.s3 q * PP * NeutronFourStrand.s3Inv q =
-      fromBlocks (eN q * NeutronFourStrand.E * NeutronFourStrand.Et) (eN q * NeutronFourStrand.E * !![q⁻¹, 0, 0; 0, -(q - q⁻¹), 0; 0, 0, -(q - q⁻¹)]) 0 0 := by
+      fromBlocks (eN q * NeutronFourStrand.E * NeutronFourStrand.Et) (eN q * NeutronFourStrand.E * !![ri q, 0, 0; 0, -(q - ri q), 0; 0, 0, -(q - ri q)]) 0 0 := by
     simp [PP, NeutronFourStrand.s3, NeutronFourStrand.s3Inv, fromBlocks_multiply]
   rw [h]
   rw [trace_fromBlocks', Matrix.trace_zero, add_zero]
   unfold eN
-  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, MN_EEt, smul_eq_mul, div_eq_inv_mul]
+  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, MN_EEt, smul_eq_mul, mul_comm]
 
 end Block
 

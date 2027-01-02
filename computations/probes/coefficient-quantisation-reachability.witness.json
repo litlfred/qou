@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.16 + mpmath 1.4.1",
-  "computedAt": "2026-10-13T15:21:34.622405+00:00",
-  "commitSha": "607fa41877ecf00f1a0bfb9a85e8cd21594a50a3",
+  "engineVersion": "python 3.13.12 + mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:16:07.255471+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "entropy_guard_reported",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "coefficient-quantisation-reachability",
   "scriptFile": "coefficient_quantisation_reachability_probe.py",
-  "scriptHash": "a81e92bc8bbc",
-  "scriptCommitSha": "b66bb4547db13638c8099f077e34464f80e426d1",
+  "scriptHash": "2f811a7d530b",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,14 +24,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

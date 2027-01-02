@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-strength-of-the-line-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strength-of-the-line-reading",
+  "kind": "remark",
+  "title": "What the strength of the line gives for the weak mixing angle",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+    "papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-strength-of-the-line",
+  "tags": [
+    "standard-model",
+    "hypercharge",
+    "weak-mixing-angle",
+    "interpretation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.exchange_numbers",
+  "text": "strength-of-the-line-reading.md",
+  "provenance": "authored"
+}

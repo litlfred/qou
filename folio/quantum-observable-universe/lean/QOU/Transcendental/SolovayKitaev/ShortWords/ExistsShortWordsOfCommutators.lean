@@ -3,6 +3,9 @@ import QOU.Transcendental.SolovayKitaev.TangentCommutators
 import QOU.Transcendental.SolovayKitaev.NearIdentity
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Star.Unitary
+import Mathlib.GroupTheory.Commutator.Basic
+
+open scoped commutatorElement
 
 /-!
 # exists short words of commutators
@@ -75,7 +78,7 @@ theorem exists_short_words_of_commutators {𝓡 : Type*} [NormedRing 𝓡] [Norm
       have : ProperSpace 𝓡 := FiniteDimensional.proper ℝ 𝓡
       refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
       · have : ((unitary 𝓡 : Submonoid 𝓡) : Set 𝓡) =
-            {y | star y * y = 1} ∩ {y | y * star y = 1} := by ext y; exact unitary.mem_iff
+            {y | star y * y = 1} ∩ {y | y * star y = 1} := by ext y; exact Unitary.mem_iff
         rw [this]
         exact (isClosed_eq (by fun_prop) continuous_const).inter
           (isClosed_eq (by fun_prop) continuous_const)

@@ -186,6 +186,14 @@ def toWord (u : List Bool) : Word := u.map fun x => if x then a else b'
 theorem eval_cons (c : Crossing) (w : Word) : eval (c :: w) = evalLetter c * eval w := by
   simp [eval]
 
+open Matrix in
+/-- `SpecialLinearGroup.coe_inv` stated on an anonymous-constructor element, so that `simp` can
+use it after unfolding a definition into `⟨A, h⟩` (Lean v4.35 port). -/
+private theorem coe_inv_mk' {n : Type*} [DecidableEq n] [Fintype n] {R : Type*} [CommRing R]
+    (A : Matrix n n R) (h : A.det = 1) :
+    ↑(((⟨A, h⟩ : SpecialLinearGroup n R)⁻¹ : SpecialLinearGroup n R)) = A.adjugate :=
+  SpecialLinearGroup.coe_inv _
+
 /-- `burauNeg` sends a positive word to its `R/L` product. -/
 theorem burauNeg_toWord (u : List Bool) :
     ((burauNeg (eval (toWord u)) : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
@@ -197,7 +205,8 @@ theorem burauNeg_toWord (u : List Bool) :
     cases x
     · simp only [toWord, List.map_cons, Bool.false_eq_true, if_false] at ih ⊢
       rw [eval_cons, map_mul, Matrix.SpecialLinearGroup.coe_mul, ih]
-      simp only [evalLetter, Bool.false_eq_true, if_false, one_ne_zero, map_inv, burauNeg_σ]
+      simp only [evalLetter, Bool.false_eq_true, if_false, one_ne_zero, map_inv, burauNeg_σ,
+        Matrix.SpecialLinearGroup.coe_inv]
       ext i j; fin_cases i <;> fin_cases j <;>
         simp [burauGen, posMat, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
           Matrix.mul_apply, Fin.sum_univ_two]
@@ -235,14 +244,14 @@ theorem exponentSum_eval (w : Word) :
 
 section Rep
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `Tᵢ` as a unit, with inverse `Tᵢ⁻¹`. -/
-def heckeUnit (q : R) (hq : q ≠ 0) (i : Fin 2) : (Matrix (Fin 2) (Fin 2) R)ˣ :=
+noncomputable def heckeUnit (q : R) (hq : IsUnit q) (i : Fin 2) : (Matrix (Fin 2) (Fin 2) R)ˣ :=
   ⟨heckeMat q ⟨i, true⟩, heckeMat q ⟨i, false⟩, heckeMat_inv q hq i i.isLt true,
     by simpa using heckeMat_inv q hq i i.isLt false⟩
 
-theorem heckeUnit_relators (q : R) (hq : q ≠ 0) :
+theorem heckeUnit_relators (q : R) (hq : IsUnit q) :
     ∀ r ∈ braidRelators 2, (FreeGroup.lift (heckeUnit q hq)) r = 1 := by
   rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
   · exfalso; have := i.isLt; have := j.isLt; omega
@@ -253,13 +262,13 @@ theorem heckeUnit_relators (q : R) (hq : q ≠ 0) :
     simpa [heckeUnit] using heckeMat_braid q hq
 
 /-- The `(2,1)` representation of `B₃`. -/
-def rep21Hom (q : R) (hq : q ≠ 0) : BraidGroup 2 →* (Matrix (Fin 2) (Fin 2) R)ˣ :=
+noncomputable def rep21Hom (q : R) (hq : IsUnit q) : BraidGroup 2 →* (Matrix (Fin 2) (Fin 2) R)ˣ :=
   PresentedGroup.toGroup (heckeUnit_relators q hq)
 
-theorem rep21Hom_σ (q : R) (hq : q ≠ 0) (i : Fin 2) : rep21Hom q hq (σ i) = heckeUnit q hq i :=
+theorem rep21Hom_σ (q : R) (hq : IsUnit q) (i : Fin 2) : rep21Hom q hq (σ i) = heckeUnit q hq i :=
   PresentedGroup.toGroup.of _
 
-theorem rep21Hom_eval (q : R) (hq : q ≠ 0) (w : Word) (hw : InB3Letters w) :
+theorem rep21Hom_eval (q : R) (hq : IsUnit q) (w : Word) (hw : InB3Letters w) :
     ((rep21Hom q hq (eval w) : (Matrix (Fin 2) (Fin 2) R)ˣ) : Matrix (Fin 2) (Fin 2) R) =
       rep21 q w := by
   induction w with
@@ -274,7 +283,7 @@ theorem rep21Hom_eval (q : R) (hq : q ≠ 0) (w : Word) (hw : InB3Letters w) :
       simp [evalLetter, map_inv, rep21Hom_σ, heckeUnit]
 
 /-- **`χ₍₂,₁₎` is a class function:** conjugate braids have the same character. -/
-theorem chi21_conj (q : R) (hq : q ≠ 0) {w v : Word} (hw : InB3Letters w)
+theorem chi21_conj (q : R) (hq : IsUnit q) {w v : Word} (hw : InB3Letters w)
     (hv : InB3Letters v) (h : IsConj (eval w) (eval v)) : chi21 q w = chi21 q v := by
   obtain ⟨c, hc⟩ := isConj_iff.mp h
   have := congrArg (fun g => ((rep21Hom q hq g : (Matrix (Fin 2) (Fin 2) R)ˣ) :
@@ -301,8 +310,8 @@ theorem heckeMat_I (c : Crossing) (hc : c ∈ letters) :
   simp only [letters, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl <;>
     (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [heckeMat, burauC, evalLetter, sign, burauNeg_σ, burauGen,
-        Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two])
+      simp [heckeMat, burauC, evalLetter, sign, burauNeg_σ, burauGen, Ring.inverse_eq_inv',
+        Matrix.SpecialLinearGroup.coe_inv, coe_inv_mk', Matrix.adjugate_fin_two])
 
 theorem rep21_I (w : Word) (hw : InB3Letters w) :
     rep21 I w = I ^ writhe w • burauC (eval w) := by
@@ -331,7 +340,9 @@ theorem chi21_borromean_I : chi21 I [a, b', a, b', a, b'] = 18 := by
   have h4' : I⁻¹ ^ 4 = 1 := by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2']; norm_num
   have h6 : I ^ 6 = -1 := by rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, h2]; norm_num
   have h6' : I⁻¹ ^ 6 = -1 := by rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, h2']; norm_num
-  rw [chi21_borromean I I_ne_zero, h2, h2', h4, h4', h6, h6']
+  rw [chi21_borromean I I_ne_zero.isUnit]
+  simp only [Ring.inverse_eq_inv']
+  rw [h2, h2', h4, h4', h6, h6']
   norm_num
 
 end AtI
@@ -369,7 +380,7 @@ theorem burauNeg_toWord_eq_posProd (u : List Bool) :
       congr 1
       simp only [evalLetter, Bool.false_eq_true, if_false, one_ne_zero, map_inv, burauNeg_σ]
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp [burauGen, SL2Z.L, Matrix.SpecialLinearGroup.coe_inv,
+        simp [burauGen, SL2Z.L, coe_inv_mk',
           Matrix.adjugate_fin_two]
     · simp only [toWord, List.map_cons, if_true] at ih ⊢
       rw [eval_cons, map_mul, ih, SL2Z.posProd_cons_true]
@@ -382,12 +393,13 @@ theorem positiveRepresentatives : PositiveRepresentatives := fun M hM => by
   obtain ⟨u, hu⟩ := SL2Z.exists_conj_posProd M hM
   exact ⟨u, by rw [burauNeg_toWord_eq_posProd]; exact hu⟩
 
-theorem trace_isConj {M N : Matrix.SpecialLinearGroup (Fin 2) ℤ} (h : IsConj M N) :
+open Matrix in
+theorem trace_isConj {M N : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj M N) :
     (M : Matrix (Fin 2) (Fin 2) ℤ).trace = (N : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   obtain ⟨c, rfl⟩ := isConj_iff.mp h
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.trace_mul_cycle, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel,
-    Matrix.SpecialLinearGroup.coe_one, one_mul]
+  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul,
+    trace_mul_cycle, ← SpecialLinearGroup.coe_mul, inv_mul_cancel,
+    SpecialLinearGroup.coe_one, one_mul]
 
 /-- Conditional on the kernel fact: braids with conjugate `SL(2, ℤ)` images are
 conjugate up to a power of `Δ⁴`. -/
@@ -399,28 +411,14 @@ theorem lift_conj (hK : KernelIsDeltaFour) {g h : BraidGroup 2}
   obtain ⟨k, hk⟩ := hK (c' * g * c'⁻¹ * h⁻¹) (by simp [map_mul, map_inv, hc])
   exact ⟨k, isConj_iff.mpr ⟨c', mul_inv_eq_iff_eq_mul.mp hk⟩⟩
 
-/-- **The same-character fibre of `β_Bor` at writhe 0, at every length.** A writhe-0
-three-strand word whose `(2,1)` character equals that of `β_Bor` for every `q ≠ 0` is
-conjugate to `β_Bor` in `B₃`. Conditional on two classical facts, both named
-hypotheses: the kernel of `B₃ → SL(2, ℤ)` is `⟨Δ⁴⟩` (`KernelIsDeltaFour`) and hyperbolic
-classes have positive `R/L` representatives (`PositiveRepresentatives`).
-
-Proof. At `q = i` the character is the `SL(2, ℤ)` trace, 18. Its positive
-representative has `r` letters `R` and `l` letters `L`, with `2 + r·l ≤ 18`
-(`ptr_ge`). Lifting back to `B₃` costs a power of `Δ⁴` (writhe 12), so writhe 0 forces
-`r ≡ l (mod 12)`; with `r·l ≤ 16` and the one-letter traces `2 + r`, `2 + l`, this leaves
-`r = l ≤ 4`. Among those, trace 18 is `(RL)³` or `R⁴L⁴` (`trace18_small`), and `R⁴L⁴`
-has a different character at `q = 2`. -/
-theorem fibre_two_point_of (hK : KernelIsDeltaFour) (hP : PositiveRepresentatives)
-    (w : Word) (hw : InB3Letters w) (h0 : writhe w = 0)
-    (hI : chi21 Complex.I w = chi21 Complex.I [a, b', a, b', a, b'])
-    (h2q : chi21 (2 : ℂ) w = chi21 (2 : ℂ) [a, b', a, b', a, b']) :
-    IsConj (eval w) (eval [a, b', a, b', a, b']) := by
-  have htr : ((burauNeg (eval w) : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
-      Matrix (Fin 2) (Fin 2) ℤ).trace = 18 := by
-    have := hI
-    rw [chi21_I w hw h0, chi21_borromean_I] at this
-    exact_mod_cast this
+/-- **The trace-18 classes.** A writhe-0 three-strand braid whose image in `SL(2, ℤ)` has trace 18
+is conjugate to `β_Bor` or to a rotation of `R⁴L⁴`. -/
+theorem fibre_trace18 (hK : KernelIsDeltaFour) (hP : PositiveRepresentatives)
+    (w : Word) (h0 : writhe w = 0)
+    (htr : ((burauNeg (eval w) : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
+      Matrix (Fin 2) (Fin 2) ℤ).trace = 18) :
+    IsConj (eval w) (eval [a, b', a, b', a, b']) ∨
+      ∃ u ∈ r4l4, IsConj (eval w) (eval (toWord u)) := by
   obtain ⟨u, hu⟩ := hP _ (by rw [htr]; norm_num)
   have hpt : ptr u = 18 := by
     have := trace_isConj hu
@@ -465,14 +463,39 @@ theorem fibre_two_point_of (hK : KernelIsDeltaFour) (hP : PositiveRepresentative
   rcases trace18_small _ hr4 u hmem rfl hpt with hb6 | hr44
   · simp only [bor6, List.mem_cons, List.not_mem_nil, or_false] at hb6
     rcases hb6 with rfl | rfl
-    · exact hk
-    · exact hk.trans (eval_borOrbit_conj _ (by simp [borOrbit, toWord]))
+    · exact Or.inl hk
+    · exact Or.inl (hk.trans (eval_borOrbit_conj _ (by simp [borOrbit, toWord])))
+  · exact Or.inr ⟨u, hr44, hk⟩
+
+/-- **The same-character fibre of `β_Bor` at writhe 0, at every length.** A writhe-0
+three-strand word whose `(2,1)` character equals that of `β_Bor` for every `q ≠ 0` is
+conjugate to `β_Bor` in `B₃`. Conditional on two classical facts, both named
+hypotheses: the kernel of `B₃ → SL(2, ℤ)` is `⟨Δ⁴⟩` (`KernelIsDeltaFour`) and hyperbolic
+classes have positive `R/L` representatives (`PositiveRepresentatives`).
+
+Proof. At `q = i` the character is the `SL(2, ℤ)` trace, 18. Its positive
+representative has `r` letters `R` and `l` letters `L`, with `2 + r·l ≤ 18`
+(`ptr_ge`). Lifting back to `B₃` costs a power of `Δ⁴` (writhe 12), so writhe 0 forces
+`r ≡ l (mod 12)`; with `r·l ≤ 16` and the one-letter traces `2 + r`, `2 + l`, this leaves
+`r = l ≤ 4`. Among those, trace 18 is `(RL)³` or `R⁴L⁴` (`trace18_small`), and `R⁴L⁴`
+has a different character at `q = 2`. -/
+theorem fibre_two_point_of (hK : KernelIsDeltaFour) (hP : PositiveRepresentatives)
+    (w : Word) (hw : InB3Letters w) (h0 : writhe w = 0)
+    (hI : chi21 Complex.I w = chi21 Complex.I [a, b', a, b', a, b'])
+    (h2q : chi21 (2 : ℂ) w = chi21 (2 : ℂ) [a, b', a, b', a, b']) :
+    IsConj (eval w) (eval [a, b', a, b', a, b']) := by
+  rcases fibre_trace18 hK hP w h0 (by
+    have := hI
+    rw [chi21_I w hw h0, chi21_borromean_I] at this
+    exact_mod_cast this) with h | ⟨u, hr44, hk⟩
+  · exact h
   · exfalso
     have h2 := h2q
-    rw [chi21_conj 2 two_ne_zero hw (toWord_letters u) hk] at h2
+    rw [chi21_conj 2 (two_ne_zero : (2 : ℂ) ≠ 0).isUnit hw (toWord_letters u) hk] at h2
     simp only [r4l4, List.mem_cons, List.not_mem_nil, or_false] at hr44
     rcases hr44 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      (simp [chi21, rep21, toWord, heckeMat, Matrix.trace_fin_two] at h2; norm_num at h2)
+      (simp [chi21, rep21, toWord, heckeMat, Matrix.trace_fin_two] at h2;
+        norm_num at h2)
 
 
 /-- The fibre statement with `χ` matched at every `q ≠ 0`, conditional on the two

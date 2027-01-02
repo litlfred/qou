@@ -1,0 +1,9 @@
+Let $K$ be an ordered field and let $\alpha \in K$ be tracked by $n$ steps of Conway's dyadic sign expansion $\mathrm{follow}(\alpha, n)$, producing lower and upper rational bounds $\ell_n, h_n \in \mathbb{Q}$ born by day $n$.
+
+1. **Positivity certificates and root exclusion.** A Bernstein polynomial $\sum_{i \le d} c_i (x - a)^i (b - x)^{d-i}$ on $[a, b]$ ($a < b$) with $c_i \ge 0$ and $c_0, c_d > 0$ is strictly positive on $[a, b]$, and a Taylor upper-ray sum $\sum_{i \le d} c_i (x - m)^i$ with $c_i \ge 0$ and $c_0 > 0$ is strictly positive on $[m, \infty)$. Any root $\alpha \le b$ of $p \colon K \to K$ that has no zero on $[m, b]$ satisfies $\alpha < m$, deciding the next sign of $\alpha$ by a finite rational certificate.
+2. **Window containment and sign decision.** Whenever lower and upper bounds are active at depth $n$, one has $\ell_n < \alpha \le h_n$; hence any function $f \colon K \to K$ certified strictly positive on $[\ell_n, h_n]$ satisfies $f(\alpha) > 0$.
+3. **Archimedean locatedness.** When $K$ is Archimedean and both bounds are active at some depth $n$, the Gonshor dyadic cut of $\alpha$ is located.
+
+Nothing here uses the intermediate value theorem, a real-closed field, or the hypothesis that every observable is located: $\alpha$ is given, and only its dyadic window is refined. Birthdays grade these finite dyadic windows rather than the irrational algebraic number $\alpha$ itself (which is born on day $\omega$): the **decision depth** of a claim $0 < f(\alpha)$ is the least birthday $n$ at which a rational certificate settles it, and the **embedding depth** of a real algebraic generator is the shortest sign prefix whose window isolates it from its other conjugates.
+
+**Scope.** These are finite-$N$ statements. Any limiting claim as $N \to \infty$ (such as asymptotic growth of $q$-invariants at roots of unity) is not decided by finite sign prefixes and remains outside this proposition.

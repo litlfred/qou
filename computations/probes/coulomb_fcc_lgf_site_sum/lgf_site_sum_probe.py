@@ -9,7 +9,7 @@ from __future__ import annotations
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -113,7 +113,7 @@ def main() -> int:
                      "err_point_1_over_r": {k: n(v, 12) for k, v in r["err_pt"].items()},
                      "d_need_over_lambda_lgf": n(r["d_need_lgf"], 12), "d_need_over_lambda_point": n(r["d_need_pt"], 12)} for r in rows],
            "checks": checks}
-    (_HERE / "lgf-site-sum.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "lgf-site-sum.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

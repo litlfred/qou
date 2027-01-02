@@ -1,5 +1,8 @@
 import BraidKnotOctonion.TorusKnotColouredJones.DoubleBraiding
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The full twist on the tensor powers of `V_d`
 
@@ -300,8 +303,9 @@ theorem full_hom (hs : UnitGeneric s) (d : ℕ) : ∀ (n a : ℕ) (f : V R a →
         have h1 := LinearMap.congr_fun h x
         simp only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.id_apply, TensorProduct.map_tmul] at h1 ⊢
         rw [← TensorProduct.sum_tmul, h1]
-      have := LinearMap.congr_fun h2 (f x)
-      simpa only [LinearMap.sum_apply, LinearMap.comp_apply] using this
+      have h3 := LinearMap.congr_fun h2 (f x)
+      rw [LinearMap.sum_apply] at h3 ⊢
+      exact h3
     have key : ∀ k, full hsi d (n + 1) ∘ₗ (TensorProduct.map (i k) (LinearMap.id : V R d →ₗ[R] V R d) ∘ₗ
         (TensorProduct.map (p k) LinearMap.id ∘ₗ f)) =
         z (cas c - ((n + 1 : ℕ) + 1) * cas d) • (TensorProduct.map (i k) (LinearMap.id : V R d →ₗ[R] V R d) ∘ₗ

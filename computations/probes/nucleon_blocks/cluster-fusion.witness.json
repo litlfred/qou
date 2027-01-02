@@ -1,4 +1,5 @@
 {
+ "scriptFile": "cluster_fusion.py",
  "schema": "qou-probe-witness",
  "probe": "cluster_fusion.py",
  "bean": "qou-brng",

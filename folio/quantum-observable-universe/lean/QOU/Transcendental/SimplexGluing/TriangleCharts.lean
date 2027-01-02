@@ -122,7 +122,7 @@ theorem exists_triangle_charts :
     · refine ext _ _ (f0 _) ((f2 _).trans ?_)
       exact mul_div_cancel₀ _ (by linarith [lt p 0] : (0 : ℝ) < 1 - p.coord 0).ne'
     · exact cont hf (by fun_prop) (by fun_prop) (by fun_prop)
-    · exact (((cc 2).div (continuous_const.sub (cc 0)) fun p => by linarith [lt p 0]).prodMk (cc 0)).subtype_mk _
+    · exact (((cc 2).div (continuous_const.sub (cc 0)) fun p => (by linarith [lt p 0] : (0 : ℝ) < 1 - p.coord 0).ne').prodMk (cc 0)).subtype_mk _
   · have dpos : ∀ m : ℝ, 0 < m → m < 2 → 0 < 1 - |m - 1| := fun m h1 h2 => by
       have : |m - 1| < 1 := abs_lt.2 ⟨by linarith, by linarith⟩
       linarith

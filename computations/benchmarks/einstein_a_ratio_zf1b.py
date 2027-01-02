@@ -40,5 +40,7 @@ ratio = sp.Rational(sp.simplify(a32 / a42))
 out = {"bean": "qou-zf1b", "observable": "O2 A(3->2)/A(4->2)", "ratio_exact": str(ratio),
        "ratio_decimal_12": str(sp.Float(ratio, 12)), "target": "NIST ASD H I, pending fetch", "scored": False}
 out = q0_stamped(out, "independent", "exact sympy dipole sums for hydrogen; reads no q0")
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor="independent")
 Path(__file__).with_name("einstein-a-ratio-zf1b.witness.json").write_text(json.dumps(out, indent=2) + "\n")
 print(out)

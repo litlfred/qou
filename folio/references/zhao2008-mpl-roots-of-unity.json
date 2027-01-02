@@ -10,7 +10,7 @@
     "sections": 5,
     "arxiv": "0810.1064v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Multiple polylogarithm values at roots of unity",
   "author": [
     {
@@ -19,5 +19,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/0810.1064",
-  "note": "Registered 2026-08-08. PDF library/arxiv-0810.1064v1/0810.1064v1.pdf. arXiv:0810.1064. Q-linear relations among multiple polylogarithms evaluated at Nth roots of unity."
+  "note": "Registered 2026-08-08. PDF library/arxiv-0810.1064v1/0810.1064v1.pdf. arXiv:0810.1064; published in C. R. Math. Acad. Sci. Paris 346(19-20) (2008), 1029-1032, DOI 10.1016/j.crma.2008.09.011 (verified 2026-12-30). Q-linear relations among multiple polylogarithms evaluated at Nth roots of unity.",
+  "container-title": "Comptes Rendus Mathématique",
+  "volume": "346",
+  "issue": "19-20",
+  "page": "1029-1032",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.crma.2008.09.011"
 }

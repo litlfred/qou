@@ -4,7 +4,7 @@
   "computation": "aomega-m3-pairing-propagation-closes",
   "engine": "python+sympy",
   "scriptFile": "aomega_m3_pairing_propagation_closes_probe.py",
-  "computedAt": "2026-09-14T18:54:48.435718+00:00",
+  "computedAt": "2027-01-02T12:59:50.261118+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "parameters": {
@@ -54,8 +54,8 @@
     }
   ],
   "scriptHash": "3a56a921074a",
-  "scriptCommitSha": "unknown",
-  "commitSha": "9b5abe64b8c96b1dc006df98086dcf2f83348923",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

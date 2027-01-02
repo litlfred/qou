@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-port-cap-network-saturation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:port-cap-network-saturation",
+  "kind": "proposition",
+  "title": "The port budget on a network of bonds",
+  "tags": [
+    "nuclear-binding"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PortCapNetworkSaturation.port_cap_network_package",
+  "text": "port-cap-network-saturation.md",
+  "provenance": "authored"
+}

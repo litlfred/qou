@@ -43,6 +43,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
@@ -202,7 +203,7 @@ def main() -> int:
         })
         S_exact.append(S_crystal)
         print(f"  {atom:<6} {A:>2} {n:>3} {len(partitions):>5} "
-              f"{float(S_crystal):>15.10f}   = {S_crystal}")
+              f"{Decimal(_dec(S_crystal)):>15.10f}   = {S_crystal}")
 
     print("\n  S_crystal(A) is the crystal-side prediction for")
     print("  Term 7's shell-correction sum (no free parameter).")
@@ -239,7 +240,10 @@ def main() -> int:
             tolerance="0",
             source="⁴He doubly-magic structural cancellation",
         )
-        .save())
+        .save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact crystal-limit (q->0) character and classical (q=1) Plancherel rational sum; reads no substrate q0",
+        }))
     print(f"\n  Witness: {out}")
     return 0
 

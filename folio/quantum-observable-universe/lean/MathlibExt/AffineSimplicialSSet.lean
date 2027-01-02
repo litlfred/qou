@@ -35,12 +35,12 @@ variable (A : AffineSimplicial.{u})
 /-- The simplicial set of an affine simplicial set. -/
 def toSSet : SSet.{u} where
   obj n := A.S n.unop.len
-  map f σ := A.act (vtx f.unop) σ
+  map f := TypeCat.ofHom fun σ => A.act (vtx f.unop) σ
   map_id n := by
-    funext σ
+    refine ConcreteCategory.hom_ext _ _ fun σ => ?_
     exact A.act_vert σ
   map_comp f g := by
-    funext σ
+    refine ConcreteCategory.hom_ext _ _ fun σ => ?_
     show A.act (vtx (g.unop ≫ f.unop)) σ = A.act (vtx g.unop) (A.act (vtx f.unop) σ)
     rw [A.act_act]
     congr 1
@@ -64,14 +64,16 @@ def fullCpxIso :
       (freeSimplicial A k) :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by
     rintro i j (rfl : j + 1 = i)
-    rw [Iso.refl_hom, Iso.refl_hom, Category.id_comp, Category.comp_id, fullCpx_d,
-      AlgebraicTopology.alternatingFaceMapComplex_obj_d]
+    refine (Category.id_comp _).trans (Eq.trans ?_ (Category.comp_id _).symm)
+    rw [fullCpx_d, AlgebraicTopology.alternatingFaceMapComplex_obj_d]
     refine ModuleCat.hom_ext (Finsupp.lhom_ext' fun σ => LinearMap.ext_ring ?_)
-    simp only [AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_ofHom,
-      LinearMap.comp_apply, Finsupp.lsingle_apply, ModuleCat.hom_sum,
-      LinearMap.coeFn_sum, Finset.sum_apply, ModuleCat.hom_smul, LinearMap.smul_apply]
-    erw [sbd_single]
+    change (AlgebraicTopology.AlternatingFaceMapComplex.objD
+      (freeSimplicial A k) j).hom (Finsupp.single σ 1) = sbd j (Finsupp.single σ 1)
+    refine Eq.trans ?_ (sbd_single j σ).symm
+    rw [AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum]
+    refine (LinearMap.sum_apply _ _ _).trans ?_
     refine Finset.sum_congr rfl fun l _ => ?_
+    change ((-1 : ℤ) ^ (l : ℕ)) • ((freeSimplicial A k).δ l).hom (Finsupp.single σ 1) = _
     rw [← Int.cast_smul_eq_zsmul k, Int.cast_pow, Int.cast_neg, Int.cast_one]
     congr 1
     exact ModuleCat.free_map_apply (R := k) _ _)
@@ -88,7 +90,7 @@ def forgetIsoCoyoneda :
         refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
         simp })
     (fun f => by
-      funext m
+      refine ConcreteCategory.hom_ext _ _ fun m => ?_
       refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
       simp)
 
@@ -100,7 +102,7 @@ def freeIsoSigmaConst : ModuleCat.free.{u} k ≅ sigmaConst.obj (ModuleCat.of k 
 /-- The chains of an affine simplicial set, as the alternating face map complex of the
 coproduct-of-copies construction used by Mathlib's singular chain complex. -/
 def fullCpxIsoSigma :
-    fullCpx k A ≅ ((AlgebraicTopology.SSet.singularChainComplexFunctor (ModuleCat.{u} k)).obj
+    fullCpx k A ≅ ((SSet.chainComplexFunctor (ModuleCat.{u} k)).obj
       (ModuleCat.of k k)).obj (toSSet A) :=
   fullCpxIso A k ≪≫ (AlgebraicTopology.alternatingFaceMapComplex _).mapIso
     (((SimplicialObject.whiskering _ _).mapIso (freeIsoSigmaConst k)).app (toSSet A))

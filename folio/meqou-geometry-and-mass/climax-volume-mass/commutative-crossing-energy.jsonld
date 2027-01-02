@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-commutative-crossing-energy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:commutative-crossing-energy",
+  "kind": "remark",
+  "title": "Categorical coordinate of the commutative limit: $i$ as $\\sqrt{\\lambda_-}$ and the $\\mathbb{Z}_2 \\hookrightarrow \\mathrm{U}(1) \\hookrightarrow \\mathrm{U}_q(1)$ hierarchy",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-sqrt-q-ribbon-structure",
+    "papers/meqou-foundations/blocks/rem-archimedean-realisations",
+    "papers/meqou-foundations/blocks/prop-categorical-coordinate-ring"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-crossing-energy",
+  "tags": [
+    "categorical-coordinate",
+    "crossing-energy",
+    "commutative-limit",
+    "complex-structure",
+    "u1"
+  ],
+  "text": "commutative-crossing-energy.md",
+  "provenance": "authored"
+}

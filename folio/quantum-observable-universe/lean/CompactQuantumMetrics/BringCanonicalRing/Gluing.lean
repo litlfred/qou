@@ -42,7 +42,7 @@ theorem param_X_pow_mul_injective (i : Fin 2) (n : ℕ) {r s : BringRing k}
     funext p q
     have e := congrFun (congrFun h' p) q
     ext d
-    have := congrArg (coeff (Finsupp.single i n + d)) e
+    have := congrArg (fun r => r.coeff (Finsupp.single i n + d)) e
     simpa [X_pow_eq_monomial, coeff_monomial_mul] using this
   rw [this]
 
@@ -148,7 +148,7 @@ theorem exists_clear (f : BringRing k →ₐ[k] Polynomial (Chart k)) (z : Bring
     | add p q hp hq => rw [map_add, map_add]; exact add _ _ hp hq
     | mul_X p i hp =>
       rw [map_mul, map_mul]
-      exact mul _ _ hp ⟨1, x i, by rw [hx, pow_one, mul_comm]; rfl⟩
+      exact mul _ _ hp ⟨1, x i, by rw [hx, pow_one]; exact mul_comm (Polynomial.C (cx k i)) Polynomial.X⟩
   induction F using Polynomial.induction_on' with
   | add p q hp hq => exact add _ _ hp hq
   | monomial n c =>
@@ -265,7 +265,7 @@ theorem ovHom_inv₃ : ovHom k (inv₃ k) = toBig k (coord k 4) * i₃ k := by
 
 /-- Polynomials on the overlap in `Big k`; the variable is `x₄`. -/
 noncomputable def ovPoly : Polynomial (Overlap k) →ₐ[k] Big k :=
-  Polynomial.eval₂AlgHom' (ovHom k) (toBig k (coord k 4)) fun _ => mul_comm _ _
+  Polynomial.eval₂AlgHom (ovHom k) (toBig k (coord k 4)) fun _ => mul_comm _ _
 
 /-- A polynomial on the chart `x₄ = 1`, on the overlap. -/
 noncomputable def polyRes₄ : Polynomial (Chart k) →ₐ[k] Polynomial (Overlap k) :=
@@ -274,7 +274,7 @@ noncomputable def polyRes₄ : Polynomial (Chart k) →ₐ[k] Polynomial (Overla
 /-- A polynomial on the chart `x₃ = 1`, on the overlap: the variable `x₃` is `x₃ / x₄` times the
 variable `x₄`. -/
 noncomputable def polyRes₃ : Polynomial (Chart k) →ₐ[k] Polynomial (Overlap k) :=
-  Polynomial.eval₂AlgHom' (((Polynomial.CAlgHom (R := Overlap k)).restrictScalars k).comp (res₃ k))
+  Polynomial.eval₂AlgHom (((Polynomial.CAlgHom (R := Overlap k)).restrictScalars k).comp (res₃ k))
     (Polynomial.C (res₄ k (cx k 3)) * Polynomial.X) fun _ => mul_comm _ _
 
 theorem polyRes₄_C (a : Chart k) : polyRes₄ k (Polynomial.C a) = Polynomial.C (res₄ k a) :=

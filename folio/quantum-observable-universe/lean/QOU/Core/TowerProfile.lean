@@ -168,7 +168,7 @@ theorem stage_bounded (S : AdelicStep R ℚ) : ∀ n, |S.realStage n| ≤ |S.rea
   have h := S.tail 0 n (Nat.zero_le n)
   calc |S.realStage n| = |(S.realStage n - S.realStage 0) + S.realStage 0| := by ring_nf
     _ ≤ |S.realStage n - S.realStage 0| + |S.realStage 0| := abs_add_le _ _
-    _ ≤ S.rate 0 + |S.realStage 0| := add_le_add_right h _
+    _ ≤ S.rate 0 + |S.realStage 0| := add_le_add_left h _
     _ = _ := add_comm _ _
 
 /-- If `P` vanishes on the cut, then `|P(sₙ)| ≤ L rₙ`. -/

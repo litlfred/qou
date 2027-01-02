@@ -74,7 +74,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import datetime
 import json
 import os
@@ -378,7 +378,7 @@ def _main() -> int:
         "elapsed_seconds_note": "wall time is not recorded; it is not a result",
     }
     out = Path(__file__).with_name("gamma-gamma-bond-is-pair-independent.witness.json")
-    atomic_write_json(out, w, indent=1, ensure_ascii=True)
+    atomic_write_json(out, _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(Path(__file__).resolve().parents[2])}")
     print(f"  wall {time.time() - t0:.1f}s")
     return 0 if ok else 1

@@ -24,6 +24,13 @@ Checked here with sympy (no float):
     python3 computations/figures/bring_branch_point/bring_branch_point.py              # witness
     python3 computations/figures/bring_branch_point/bring_branch_point.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -103,7 +110,7 @@ def main():
                "construction": "p = a ramification point of z = x0/x1 on Bring's surface (x2 = x3), an edge midpoint of {5,4}",
                "illustrative": "no parameter; which of the six fixed points of (2 3) is drawn is a choice of edge",
                **mine}
-    (HERE / "bring-branch-point.witness.json").write_text(json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "bring-branch-point.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; exact identities verified")
 
 

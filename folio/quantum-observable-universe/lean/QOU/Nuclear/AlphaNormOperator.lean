@@ -34,23 +34,23 @@ section Form
 
 /-- The oscillator (Bargmann–Fischer) form: monomials are orthogonal, `⟨z^d, z^d⟩ = d!`. -/
 noncomputable def form (g : MvPolynomial α R) : MvPolynomial α R →+ R where
-  toFun f := ∑ d ∈ f.support, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R))
+  toFun f := ∑ d ∈ f.support, f.coeff d * (g.coeff d * d.prod fun _ k => (k.factorial : R))
   map_zero' := by simp
   map_add' p q := by
     have h : ∀ (f : MvPolynomial α R) (s : Finset (α →₀ ℕ)), f.support ⊆ s →
-        ∑ d ∈ f.support, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) =
-          ∑ d ∈ s, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) := fun f s hs =>
+        ∑ d ∈ f.support, f.coeff d * (g.coeff d * d.prod fun _ k => (k.factorial : R)) =
+          ∑ d ∈ s, f.coeff d * (g.coeff d * d.prod fun _ k => (k.factorial : R)) := fun f s hs =>
       sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, zero_mul]
     rw [h _ _ support_add, h p _ subset_union_left, h q _ (subset_union_right (s₁ := p.support)),
       ← sum_add_distrib]
-    exact sum_congr rfl fun d _ => by rw [coeff_add, add_mul]
+    exact sum_congr rfl fun d _ => by rw [MvPolynomial.coeff_add, add_mul]
 
 theorem form_eq_sum (g f : MvPolynomial α R) (s : Finset (α →₀ ℕ)) (hs : f.support ⊆ s) :
-    form g f = ∑ d ∈ s, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) :=
+    form g f = ∑ d ∈ s, f.coeff d * (g.coeff d * d.prod fun _ k => (k.factorial : R)) :=
   sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, zero_mul]
 
 theorem form_monomial (g : MvPolynomial α R) (d : α →₀ ℕ) (r : R) :
-    form g (monomial d r) = r * (coeff d g * d.prod fun _ k => (k.factorial : R)) := by
+    form g (monomial d r) = r * (g.coeff d * d.prod fun _ k => (k.factorial : R)) := by
   rw [form_eq_sum g _ {d} support_monomial_subset, sum_singleton, coeff_monomial, if_pos rfl]
 
 theorem form_one (g : MvPolynomial α R) : form g 1 = constantCoeff g := by
@@ -63,9 +63,9 @@ theorem form_X_mul (g f : MvPolynomial α R) (a : α) : form g (f * X a) = form 
   | add p q hp hq => rw [add_mul, map_add, map_add, hp, hq]
   | monomial d r =>
     rw [X, monomial_mul, mul_one, form_monomial, form_monomial]
-    have hc : coeff d (pderiv a g) = coeff (d + Finsupp.single a 1) g * (d a + 1 : ℕ) := by
+    have hc : (pderiv a g).coeff d = g.coeff (d + Finsupp.single a 1) * (d a + 1 : ℕ) := by
       induction g using MvPolynomial.induction_on' with
-      | add p q hp hq => rw [map_add, coeff_add, hp, hq, coeff_add, add_mul]
+      | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, hp, hq, MvPolynomial.coeff_add, add_mul]
       | monomial e s =>
         rw [pderiv_monomial, coeff_monomial, coeff_monomial]
         by_cases h : e = d + Finsupp.single a 1
@@ -153,23 +153,23 @@ noncomputable def shells (d : ι × σ →₀ ℕ) : ι →₀ ℕ := d.mapDomai
 
 /-- The part of `f` in which nucleon `i` is in shell `n i`. -/
 noncomputable def part (n : ι →₀ ℕ) : MvPolynomial (ι × σ) R →+ MvPolynomial (ι × σ) R where
-  toFun f := ∑ d ∈ f.support, if shells d = n then monomial d (coeff d f) else 0
+  toFun f := ∑ d ∈ f.support, if shells d = n then monomial d (f.coeff d) else 0
   map_zero' := by simp
   map_add' p q := by
     have h : ∀ (f : MvPolynomial (ι × σ) R) (s : Finset (ι × σ →₀ ℕ)), f.support ⊆ s →
-        ∑ d ∈ f.support, (if shells d = n then monomial d (coeff d f) else 0) =
-          ∑ d ∈ s, if shells d = n then monomial d (coeff d f) else 0 := fun f s hs =>
+        ∑ d ∈ f.support, (if shells d = n then monomial d (f.coeff d) else 0) =
+          ∑ d ∈ s, if shells d = n then monomial d (f.coeff d) else 0 := fun f s hs =>
       sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, map_zero, ite_self]
     rw [h _ _ support_add, h p _ subset_union_left, h q _ (subset_union_right (s₁ := p.support)),
       ← sum_add_distrib]
     refine sum_congr rfl fun d _ => ?_
-    rw [coeff_add, map_add]
+    rw [MvPolynomial.coeff_add, map_add]
     split_ifs <;> simp
 
 omit [Fintype ι] in
 theorem part_monomial (n : ι →₀ ℕ) (d : ι × σ →₀ ℕ) (r : R) :
     part n (monomial d r) = if shells d = n then monomial d r else 0 := by
-  change ∑ e ∈ (monomial d r).support, (if shells e = n then monomial e (coeff e (monomial d r)) else 0) = _
+  change ∑ e ∈ (monomial d r).support, (if shells e = n then monomial e ((monomial d r).coeff e) else 0) = _
   rw [sum_subset (support_monomial_subset (s := d) (a := r)) fun e _ he => by
     rw [notMem_support_iff.1 he, map_zero, ite_self], sum_singleton, coeff_monomial, if_pos rfl]
 
@@ -193,9 +193,9 @@ theorem graded_monomial (d : ι × σ →₀ ℕ) (r : R) :
 
 omit [Fintype ι] in
 theorem coeff_graded (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) :
-    coeff n (graded f) = collapse (part n f) := by
+    (graded f).coeff n = collapse (part n f) := by
   induction f using MvPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add, coeff_add, hp, hq, map_add, map_add]
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, hp, hq, map_add, map_add]
   | monomial d r =>
     rw [graded_monomial, coeff_monomial, part_monomial]
     split_ifs <;> simp
@@ -222,7 +222,7 @@ theorem graded_spread {N : ℕ} {p : MvPolynomial σ R} (hp : p.IsHomogeneous N)
   ring
 
 theorem coeff_sum_pow {S : Type*} [CommRing S] (n : ι →₀ ℕ) :
-    coeff n ((∑ i, X i : MvPolynomial ι S) ^ (∑ i, n i)) = Nat.multinomial univ n := by
+    ((∑ i, X i : MvPolynomial ι S) ^ (∑ i, n i)).coeff n = Nat.multinomial univ n := by
   rw [sum_pow_eq_sum_piAntidiag, coeff_sum, sum_eq_single (n : ι → ℕ)]
   · have h : (∏ i, X i ^ n i : MvPolynomial ι S) = monomial n 1 := by
       rw [monomial_eq]; simp [Finsupp.prod_fintype]

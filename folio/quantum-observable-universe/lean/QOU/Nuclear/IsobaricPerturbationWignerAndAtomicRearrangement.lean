@@ -62,7 +62,7 @@ zero `classical`) formalization for Wave-7 Accuracy & Derivation-Gap Task `qou-w
 
 -- Ref: [wigner1937] E. Wigner, "On the Consequences of the Symmetry of the Nuclear Hamiltonian on the Spectroscopy of Nuclei", Phys. Rev. 51 (1937), 106-119.
 -- Ref: [cottingham1963] W. N. Cottingham, "The neutron proton mass difference and electron scattering experiments", Ann. Phys. 25 (1963), 424-432.
--- Ref: [thomas1927] L. H. Thomas, "The calculation of atomic fields", Proc. Cambridge Philos. Soc. 23 (1927), 542-548.
+-- Ref: [thomas1927-tf] L. H. Thomas, "The calculation of atomic fields", Proc. Cambridge Philos. Soc. 23 (1927), 542-548.
 -- Ref: [moller1995] P. Moller, J. R. Nix, W. D. Myers, and W. J. Swiatecki, "Nuclear Ground-State Masses and Deformations", At. Data Nucl. Data Tables 59 (1995), 185-381.
 -/
 

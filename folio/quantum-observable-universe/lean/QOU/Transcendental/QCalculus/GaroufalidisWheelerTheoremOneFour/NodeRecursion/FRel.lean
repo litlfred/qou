@@ -30,7 +30,7 @@ theorem f_rel (h : GenericParam a b q) (j : ι) {t : ℂ} (ht : ∀ n : ℕ, t *
     ∑ s ∈ Finset.range (Fintype.card ι + 1), diffCoef a b q s t * ((q / b j) ^ s * qhCont (nodeParam a b q j (q ^ s * t))) = 0 := by
   have h1 := qhCont_rel (h.fw j t) ht
   have e1 : ∀ (c : ι → ℂ) s, (prodPoly fun i => q * c i / b j).coeff s = (q / b j) ^ s * (prodPoly c).coeff s := fun c s => by
-    rw [← prodPoly_smul]; congr 2; funext i; ring
+    rw [← prodPoly_smul]; congr 2; exact congrArg _ (funext fun i => by ring)
   have h2 : ∑ s ∈ Finset.range (Fintype.card ι + 1), (prodPoly (nodeParam a b q j t).2.2.1).coeff s * ((nodeParam a b q j t).2.2.2⁻¹) ^ s = 0 := by
     rw [← prodPoly_eval_sum]
     refine Finset.prod_eq_zero (Finset.mem_univ j) ?_

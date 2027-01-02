@@ -1,6 +1,9 @@
 import QOU.MassTheory.Backing.HeckeRadicalIsTlKernel
 import QOU.MassTheory.CategoricalMassMarkov
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Exactly when the radical of the Markov trace is the Temperley–Lieb ideal
 
@@ -92,7 +95,7 @@ theorem exists_sym_eq_mul {m : ℕ} (i : Fin m) :
     simpa [adjT, Perm.mul_apply] using hw'.le
   · intro w hw
     have hw' : w i.succ ≤ w i.castSucc := by simpa using hw
-    have := lt_of_le_of_ne hw' (w.injective.ne (Fin.castSucc_lt_succ i).ne')
+    have := lt_of_le_of_ne hw' (w.injective.ne (Fin.castSucc_lt_succ (i := i)).ne')
     simpa [asc, adjT, Perm.mul_apply] using this
   · intro w _
     simp only [mul_assoc, hs, mul_one]

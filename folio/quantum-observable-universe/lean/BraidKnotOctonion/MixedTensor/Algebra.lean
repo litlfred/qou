@@ -114,20 +114,20 @@ noncomputable def e : TwoHecke t r m n := mk t r m n (fE R m n)
 theorem rels : Rels t r m n (g t r m n) (gs t r m n) (e t r m n) := by
   have h : ∀ {x y}, TwoRel t r m n x y → mk t r m n x = mk t r m n y := fun h => RingQuot.mkAlgHom_rel R h
   constructor
-  · intro i j h1 h2; simpa only [map_mul] using h (.comm i j h1 h2)
-  · intro i j h1 h2; simpa only [map_mul] using h (.comms i j h1 h2)
-  · intro i h1; simpa only [map_mul] using h (.braid i h1)
-  · intro i h1; simpa only [map_mul] using h (.braids i h1)
-  · intro i h1; simpa only [map_mul, map_add, map_smul, map_one] using h (.quad i h1)
-  · intro i h1; simpa only [map_mul, map_add, map_smul, map_one] using h (.quads i h1)
-  · intro i j h1 h2; simpa only [map_mul] using h (.mixed i j h1 h2)
-  · intro i h1 h2; simpa only [map_mul] using h (.e_comm i h1 h2)
-  · intro j h1 h2 h3; simpa only [map_mul] using h (.e_comms j h1 h2 h3)
-  · intro h1 h2; simpa only [map_mul, map_smul] using h (.e_g_e h1 h2)
-  · intro h1 h2; simpa only [map_mul, map_smul] using h (.e_gs_e h1 h2)
-  · intro h1 h2; simpa only [map_mul, map_smul] using h (.e_e h1 h2)
-  · intro h1 h2; simpa only [map_mul, map_smul, map_sub, map_one] using h (.slide_right h1 h2)
-  · intro h1 h2; simpa only [map_mul, map_smul, map_sub, map_one] using h (.slide_left h1 h2)
+  · intro i j h1 h2; have e1 := h (.comm i j h1 h2); simp only [map_mul] at e1; exact e1
+  · intro i j h1 h2; have e1 := h (.comms i j h1 h2); simp only [map_mul] at e1; exact e1
+  · intro i h1; have e1 := h (.braid i h1); simp only [map_mul] at e1; exact e1
+  · intro i h1; have e1 := h (.braids i h1); simp only [map_mul] at e1; exact e1
+  · intro i h1; have e1 := h (.quad i h1); simp only [map_mul, map_add, map_smul, map_one] at e1; exact e1
+  · intro i h1; have e1 := h (.quads i h1); simp only [map_mul, map_add, map_smul, map_one] at e1; exact e1
+  · intro i j h1 h2; have e1 := h (.mixed i j h1 h2); simp only [map_mul] at e1; exact e1
+  · intro i h1 h2; have e1 := h (.e_comm i h1 h2); simp only [map_mul] at e1; exact e1
+  · intro j h1 h2 h3; have e1 := h (.e_comms j h1 h2 h3); simp only [map_mul] at e1; exact e1
+  · intro h1 h2; have e1 := h (.e_g_e h1 h2); simp only [map_mul, map_smul] at e1; exact e1
+  · intro h1 h2; have e1 := h (.e_gs_e h1 h2); simp only [map_mul, map_smul] at e1; exact e1
+  · intro h1 h2; have e1 := h (.e_e h1 h2); simp only [map_mul, map_smul] at e1; exact e1
+  · intro h1 h2; have e1 := h (.slide_right h1 h2); simp only [map_mul, map_smul, map_sub, map_one] at e1; exact e1
+  · intro h1 h2; have e1 := h (.slide_left h1 h2); simp only [map_mul, map_smul, map_sub, map_one] at e1; exact e1
 
 variable {t r m n} {A : Type*} [Ring A] [Algebra R A] {G Gs : ℕ → A} {E : A}
 
@@ -148,22 +148,22 @@ noncomputable def ofRels (H : Rels t r m n G Gs E) : TwoHecke t r m n →ₐ[R] 
       rw [fE, dif_pos ⟨h1, h2⟩, FreeAlgebra.lift_ι_apply]; rfl
     rintro x y (⟨i, j, h1, h2⟩ | ⟨i, j, h1, h2⟩ | ⟨i, h1⟩ | ⟨i, h1⟩ | ⟨i, h1⟩ | ⟨i, h1⟩ | ⟨i, j, h1, h2⟩ | ⟨i, h1, h2⟩ |
       ⟨j, h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩)
-    · simpa only [map_mul, hG i (by omega), hG j h2] using H.comm i j h1 h2
-    · simpa only [map_mul, hGs i (by omega), hGs j h2] using H.comms i j h1 h2
-    · simpa only [map_mul, hG i (by omega), hG (i + 1) (by omega)] using H.braid i h1
-    · simpa only [map_mul, hGs i (by omega), hGs (i + 1) (by omega)] using H.braids i h1
-    · simpa only [map_mul, map_add, map_smul, map_one, hG i h1] using H.quad i h1
-    · simpa only [map_mul, map_add, map_smul, map_one, hGs i h1] using H.quads i h1
-    · simpa only [map_mul, hG i h1, hGs j h2] using H.mixed i j h1 h2
-    · simpa only [map_mul, hG i (by omega), hE (by omega) h2] using H.e_comm i h1 h2
-    · simpa only [map_mul, hGs j h2, hE h3 (by omega)] using H.e_comms j h1 h2 h3
-    · simpa only [map_mul, map_smul, hG (m - 2) (by omega), hE (by omega) h2] using H.e_g_e h1 h2
-    · simpa only [map_mul, map_smul, hGs 0 (by omega), hE h1 (by omega)] using H.e_gs_e h1 h2
-    · simpa only [map_mul, map_smul, hE h1 h2] using H.e_e h1 h2
-    · simpa only [map_mul, map_smul, map_sub, map_one, hG (m - 2) (by omega), hGs 0 (by omega),
-        hE (by omega) (by omega)] using H.slide_right h1 h2
-    · simpa only [map_mul, map_smul, map_sub, map_one, hG (m - 2) (by omega), hGs 0 (by omega),
-        hE (by omega) (by omega)] using H.slide_left h1 h2⟩
+    · simp only [map_mul, hG i (by omega), hG j h2]; exact H.comm i j h1 h2
+    · simp only [map_mul, hGs i (by omega), hGs j h2]; exact H.comms i j h1 h2
+    · simp only [map_mul, hG i (by omega), hG (i + 1) (by omega)]; exact H.braid i h1
+    · simp only [map_mul, hGs i (by omega), hGs (i + 1) (by omega)]; exact H.braids i h1
+    · simp only [map_mul, map_add, map_smul, map_one, hG i h1]; exact H.quad i h1
+    · simp only [map_mul, map_add, map_smul, map_one, hGs i h1]; exact H.quads i h1
+    · simp only [map_mul, hG i h1, hGs j h2]; exact H.mixed i j h1 h2
+    · simp only [map_mul, hG i (by omega), hE (by omega) h2]; exact H.e_comm i h1 h2
+    · simp only [map_mul, hGs j h2, hE h3 (by omega)]; exact H.e_comms j h1 h2 h3
+    · simp only [map_mul, map_smul, hG (m - 2) (by omega), hE (by omega) h2]; exact H.e_g_e h1 h2
+    · simp only [map_mul, map_smul, hGs 0 (by omega), hE h1 (by omega)]; exact H.e_gs_e h1 h2
+    · simp only [map_mul, map_smul, hE h1 h2]; exact H.e_e h1 h2
+    · simp only [map_mul, map_smul, map_sub, map_one, hG (m - 2) (by omega), hGs 0 (by omega),
+        hE (by omega) (by omega)]; exact H.slide_right h1 h2
+    · simp only [map_mul, map_smul, map_sub, map_one, hG (m - 2) (by omega), hGs 0 (by omega),
+        hE (by omega) (by omega)]; exact H.slide_left h1 h2⟩
 
 theorem ofRels_mk (H : Rels t r m n G Gs E) (x : FreeAlgebra R (Gen m n)) :
     ofRels H (mk t r m n x) = FreeAlgebra.lift R (genVal m n G Gs E) x := RingQuot.liftAlgHom_mkAlgHom_apply ..
@@ -300,7 +300,6 @@ theorem brd_cup_cup (hqi : q * qi = 1) (v : (Fin m → Fin d) × (Fin n → Fin 
   have h := opW_cup_cup (q := q) (qi := qi) v
   have h1 := congrArg (fun u => opW R d (m + 2) (n + 2) (bri qi q (n + 2) 0)
     (opV R d (m + 2) (n + 2) (brd q qi (m + 2) m) u)) h
-  simp only at h1
   rw [← Module.End.mul_apply (opV R d _ _ _) (opV R d _ _ _), ← map_mul, brd_mul_bri hqi, map_one,
     ← Module.End.mul_apply (opV R d _ _ _) (opW R d _ _ _), (opV_opW _ _).eq, Module.End.mul_apply,
     ← Module.End.mul_apply (opW R d _ _ _) (opW R d _ _ _), ← map_mul, bri_mul_brd hqi', map_one] at h1

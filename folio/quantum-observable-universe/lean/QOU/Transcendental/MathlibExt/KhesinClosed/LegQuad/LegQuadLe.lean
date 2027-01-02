@@ -68,7 +68,7 @@ lemma leg_quad_le {g : ℝ → M → M} (A B z z' : R3) {R : ℝ}
   refine (link_cell_gauss hμ hk (by positivity) (hR ▸ lt_add_one _ :
     bd A B z' + 4 * (2 * bd A B z') < R) hl (quad_ends A B z' (g T y) y)
       (quad_smooth hk A B z' (g T y) y) hin hE hn).trans
-        (mul_le_mul_left' (Finset.sum_le_sum fun i _ => ?_) _)
+        (mul_le_mul_right (Finset.sum_le_sum fun i _ => ?_) _)
   rw [legLoop, absGauss_jn_left, absGauss_jn_left, absGauss_rev_left]
   exact add_le_add (absGauss_le_kap (continuousOn_of_piecewise ho) (chart_speed hk ho a1) (hinR i)
     (hE i)) (add_le_add (g3 i (g p x)) (g3 i x))

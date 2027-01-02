@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-crossing-from-loop-value",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crossing-from-loop-value",
+  "kind": "proof",
+  "title": "Proof that the loop value forces the crossing",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
+    "papers/meqou-foundations/blocks/thm-kauffman-crossing",
+    "papers/meqou-foundations/blocks/thm-kauffman-fusion",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "text": "crossing-from-loop-value-proof.md",
+  "provenance": "authored"
+}

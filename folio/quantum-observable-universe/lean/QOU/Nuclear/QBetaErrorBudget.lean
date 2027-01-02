@@ -72,8 +72,8 @@ theorem e0Tower_mul_sub_oneR (q qi : R) (hq : q * qi = 1) (hq1 : IsUnit (q - 1))
     (h2 : IsUnit (2 * q - 1)) :
     e0TowerOverMeR q qi * (q - 1) = q * Ring.inverse (2 * q - 1) := by
   have hT : 1 - (1 - qi) ^ 2 = qi ^ 2 * (2 * q - 1) := by linear_combination (-2 * qi) * hq
-  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hq
-  have hqU : IsUnit q := isUnit_of_mul_eq_one q qi hq
+  have hqi : IsUnit qi := IsUnit.of_mul_eq_one_right (b := qi) q hq
+  have hqU : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hq
   have eA := Ring.mul_inverse_cancel _ (hqU.mul hq1)
   have eB := Ring.mul_inverse_cancel _ ((hqi.pow 2).mul h2)
   have eC := Ring.mul_inverse_cancel _ h2
@@ -103,81 +103,108 @@ end Interaction
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `E₀^full / m_e = 1/(q(q−1)) / (1 − ℏ_q²)`, `ℏ_q = 1 − q⁻¹` (`qbeta_e0.tower_summed`). -/
-def e0TowerOverMe (q : R) : R := 1 / (q * (q - 1)) / (1 - (1 - q⁻¹) ^ 2)
+def e0TowerOverMe (q : R) : R := e0TowerOverMeR q (Ring.inverse q)
 
 /-- The scored cell divided by `m_e`: `E₀^full/m_e · |ε_flavour(V³)|`, with the sign of
 `ε_flavour(V³) < 0` on the physical range (`epsFlavour_V3_neg`) written out. -/
 def qbetaOverMe (q : R) : R := e0TowerOverMe q * -(epsFlavourV3 q)
 
 /-- The closed form `R(q)`. -/
-def rClosed (q : R) : R := -(q + 1) * polyP q / (q ^ 3 * (2 * q - 1) * (q ^ 2 + 1) ^ 3)
+def rClosed (q : R) : R :=
+  -(q + 1) * polyP q * Ring.inverse (q ^ 3 * (2 * q - 1) * (q ^ 2 + 1) ^ 3)
 
 /-- **The `1/h` of `E₀` cancels the `h` of the flavour split.** -/
-theorem e0_mul_h (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    1 / (q * (q - 1)) * (q - q⁻¹) = (q + 1) / q ^ 2 := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹*(q^3*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2
-      + q^2*q⁻¹*(q - 1)⁻¹ - q*q⁻¹^2*(q - 1)⁻¹ - q*q⁻¹^2 - q*q⁻¹
-      + q*(q - 1)⁻¹ - q⁻¹*(q - 1)⁻¹ - q⁻¹)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^4*(q
-      + 1)) * (mul_inv_cancel₀ hq1)
+theorem e0_mul_h (q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    Ring.inverse (q * (q - 1)) * (q - Ring.inverse q) = (q + 1) * Ring.inverse (q ^ 2) := by
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  generalize Ring.inverse (q - 1) = u1 at e1 ⊢
+  generalize Ring.inverse q = iq at e0 ⊢
+  linear_combination (-iq * (q ^ 3 * iq ^ 2 * u1 - q ^ 2 * iq ^ 2 + q ^ 2 * iq * u1 -
+      q * iq ^ 2 * u1 - q * iq ^ 2 - q * iq + q * u1 - iq * u1 - iq)) * e0 +
+    (q ^ 2 * iq ^ 4 * (q + 1)) * e1
 
 /-- **The scored `Q_β / m_e` is one rational function of `q`.** -/
-theorem qbetaOverMe_eq (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) : qbetaOverMe q = rClosed q := by
-  unfold qbetaOverMe e0TowerOverMe rClosed
-  rw [epsFlavour_V3_eq q hq hq2]
-  unfold fV3
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
-    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
-  rw [hT]
-  have hq1' : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
-  rw [hq1']
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((polyP q)*q⁻¹^3*(2 * q - 1)⁻¹*(q ^ 2 + 1)⁻¹^3*(q
-      + 1)*(q^5*q⁻¹^4*(q - 1)⁻¹ - q^4*q⁻¹^4*(q - 1)⁻¹ - q^4*q⁻¹^4
-      + q^4*q⁻¹^3*(q - 1)⁻¹ - q^3*q⁻¹^3*(q - 1)⁻¹ - q^3*q⁻¹^3
-      + q^3*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2 - q*q⁻¹
-      - 1)) * (mul_inv_cancel₀ hq) + (-q^5*(polyP q)*q⁻¹^8*(2 * q - 1)⁻¹*(q ^ 2 + 1)⁻¹^3*(q
-      + 1)) * (mul_inv_cancel₀ hq1)
+theorem qbetaOverMe_eq (q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (h2 : IsUnit (2 * q - 1))
+    (hq2 : IsUnit (q ^ 2 + 1)) : qbetaOverMe q = rClosed q := by
+  unfold qbetaOverMe e0TowerOverMe rClosed epsFlavourV3 epsN epsP qd2 polyP
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  have hqi : IsUnit (Ring.inverse q) := hq.ringInverse
+  have hqd2 : IsUnit (q + Ring.inverse q) := by
+    have h : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+      linear_combination (-q) * Ring.mul_inverse_cancel q hq
+    rw [h]; exact hq2.mul hqi
+  have hmul : e0TowerOverMeR q (Ring.inverse q) * (q - 1) = q * Ring.inverse (2 * q - 1) :=
+    e0Tower_mul_sub_oneR q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) hq1 h2
+  have he0 : e0TowerOverMeR q (Ring.inverse q) = q * Ring.inverse (2 * q - 1) * Ring.inverse (q - 1) := by
+    linear_combination Ring.inverse (q - 1) * hmul -
+      e0TowerOverMeR q (Ring.inverse q) * Ring.mul_inverse_cancel _ hq1
+  rw [he0]
+  rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev, ← Ring.inverse_pow, ← Ring.inverse_pow,
+    ← Ring.inverse_pow]
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have es := Ring.mul_inverse_cancel _ hqd2
+  generalize Ring.inverse (q + Ring.inverse q) = S at es ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
+  generalize Ring.inverse (2 * q - 1) = u2 at *
+  generalize Ring.inverse (q - 1) = u1 at e1 ⊢
+  generalize Ring.inverse q = iq at e0 es ⊢
+  have hST : S = q * T := by
+    linear_combination (-S) * e2 + T * (q * es - S * e0)
+  rw [hST]
+  set P := q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1
+  have hq2' : q ^ 2 * iq ^ 2 = 1 := by linear_combination (q * iq + 1) * e0
+  have hq3 : q ^ 3 * iq ^ 3 = 1 := by linear_combination (q ^ 2 * iq ^ 2 + q * iq + 1) * e0
+  have hfl : -(iq * (-P * iq ^ 6) * (q * T) ^ 3 - q * (-P * iq ^ 6) * (q * T) ^ 3) =
+      -(q - 1) * (q + 1) * P * iq ^ 4 * T ^ 3 := by
+    linear_combination (P * iq ^ 4 * T ^ 3) * hq3 - (P * q ^ 2 * iq ^ 4 * T ^ 3) * hq2'
+  rw [hfl]
+  linear_combination (-P * (q + 1) * u2 * T ^ 3 * iq ^ 3) * e0 -
+    (P * (q + 1) * u2 * T ^ 3 * iq ^ 3 * (q * iq)) * e1
 
 /-- **The weight-space trace of `V³` at `q = 1` is `3`** (`V³|_{q=1}` is the identity of `S₃`). -/
 theorem tau_V3_one :
-    -((1 : R) ^ 12 - 3 * 1 ^ 10 + 3 * 1 ^ 8 - 5 * 1 ^ 6 + 3 * 1 ^ 4 - 3 * 1 ^ 2 + 1) / 1 ^ 6
-      = 3 := by
-  norm_num
+    -((1 : R) ^ 12 - 3 * 1 ^ 10 + 3 * 1 ^ 8 - 5 * 1 ^ 6 + 3 * 1 ^ 4 - 3 * 1 ^ 2 + 1) *
+      Ring.inverse ((1 : R) ^ 6) = 3 := by
+  simp only [one_pow, Ring.inverse_one, mul_one]
+  ring
 
 /-- **Classical limit: `R(1) = 3/4 = 2 · 3 · (1/8)`.** -/
-theorem rClosed_one : rClosed (1 : R) = 3 / 4 := by
+theorem rClosed_one (h2 : IsUnit (2 : R)) : rClosed (1 : R) = 3 * Ring.inverse 4 := by
   unfold rClosed polyP
-  norm_num
-  -- generic field: `6 / 8 = 3 / 4` holds in every characteristic (both sides `0` in char 2)
-  rcases eq_or_ne (2 : R) 0 with h2 | h2
-  · rw [show (8 : R) = 2 * 4 by norm_num, show (4 : R) = 2 * 2 by norm_num, h2]
-    simp
-  · rw [show (6 : R) = 2 * 3 by norm_num, show (8 : R) = 2 * 4 by norm_num,
-      mul_div_mul_left _ _ h2]
+  have h4 : (4 : R) = 2 * 2 := by norm_num
+  have h8 : (8 : R) = 2 * 4 := by norm_num
+  have hu4 : IsUnit (4 : R) := by rw [h4]; exact h2.mul h2
+  have hu8 : IsUnit (8 : R) := by rw [h8]; exact h2.mul hu4
+  have hden : (1 : R) ^ 3 * (2 * 1 - 1) * (1 ^ 2 + 1) ^ 3 = 8 := by ring
+  have hnum : -((1 : R) + 1) *
+      ((1 : R) ^ 12 - 3 * 1 ^ 10 + 3 * 1 ^ 8 - 5 * 1 ^ 6 + 3 * 1 ^ 4 - 3 * 1 ^ 2 + 1) = 6 := by
+    ring
+  rw [hden, hnum]
+  have e4 := Ring.mul_inverse_cancel _ hu4
+  have e8 := Ring.mul_inverse_cancel _ hu8
+  linear_combination 3 * Ring.inverse 4 * e8 - 6 * Ring.inverse 8 * e4
 
-/-- At a field `e0TowerOverMe` is its ring form at `q' = q⁻¹`. -/
-theorem e0TowerOverMe_eq_R (q : R) : e0TowerOverMe q = e0TowerOverMeR q q⁻¹ := by
-  simp only [e0TowerOverMe, e0TowerOverMeR, Ring.inverse_eq_inv, div_eq_mul_inv]
+/-- `e0TowerOverMe` is `e0TowerOverMeR` at `Ring.inverse q`. -/
+theorem e0TowerOverMe_eq_R (q : R) : e0TowerOverMe q = e0TowerOverMeR q (Ring.inverse q) := rfl
 
-/-- **`E₀^full · (q − 1) = q/(2q − 1)`.** So for any functional `F = (q−1)·G`,
-`E₀^full · F / m_e = G · q/(2q−1)`, whose `q = 1` value is `G(1)`: the `q = 1` coefficient of
-`Q_β/m_e = E₀^full·F/m_e` is the first-order coefficient of `F` at `q = 1`. -/
-theorem e0Tower_mul_sub_one (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
-    e0TowerOverMe q * (q - 1) = q / (2 * q - 1) := by
-  simpa only [e0TowerOverMe_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using
-    e0Tower_mul_sub_oneR q q⁻¹ (mul_inv_cancel₀ hq) hq1.isUnit h2.isUnit
-/-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient.** If
-`F = (q − 1)²·G` then `E₀^full·F = (q − 1)·q·G/(2q − 1)`, which carries a factor `q − 1`. Every
-one-term cross term `C₁(X)` on record (67 of them, probe `qbeta_interaction_q1`) has this form. -/
-theorem e0Tower_mul_order_two (q G : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
-    e0TowerOverMe q * ((q - 1) ^ 2 * G) = (q - 1) * (q * G / (2 * q - 1)) := by
-  simpa only [e0TowerOverMe_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using
-    e0Tower_mul_order_twoR q q⁻¹ G (mul_inv_cancel₀ hq) hq1.isUnit h2.isUnit
+/-- **`E₀^full · (q − 1) = q/(2q − 1)`.** -/
+theorem e0Tower_mul_sub_one (q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (h2 : IsUnit (2 * q - 1)) :
+    e0TowerOverMe q * (q - 1) = q * Ring.inverse (2 * q - 1) :=
+  e0Tower_mul_sub_oneR q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) hq1 h2
+
+/-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient.** -/
+theorem e0Tower_mul_order_two (q G : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (h2 : IsUnit (2 * q - 1)) :
+    e0TowerOverMe q * ((q - 1) ^ 2 * G) = (q - 1) * (q * G * Ring.inverse (2 * q - 1)) :=
+  e0Tower_mul_order_twoR q (Ring.inverse q) G (Ring.mul_inverse_cancel q hq) hq1 h2
+
 end Generic
 
 /-! ## Archimedean: the bound holds for every pin -/
@@ -189,7 +216,7 @@ theorem rClosed_le_three_quarters {q : ℝ} (hq : 1 ≤ q) : rClosed q ≤ 3 / 4
     have : 0 < 2 * (1 + t) - 1 := by linarith
     positivity
   unfold rClosed polyP
-  rw [div_le_iff₀ hden]
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, div_le_iff₀ hden]
   have key : 3 / 4 * ((1 + t) ^ 3 * (2 * (1 + t) - 1) * ((1 + t) ^ 2 + 1) ^ 3)
       - (-((1 + t) + 1) * ((1 + t) ^ 12 - 3 * (1 + t) ^ 10 + 3 * (1 + t) ^ 8
           - 5 * (1 + t) ^ 6 + 3 * (1 + t) ^ 4 - 3 * (1 + t) ^ 2 + 1))
@@ -204,7 +231,9 @@ theorem rClosed_le_three_quarters {q : ℝ} (hq : 1 ≤ q) : rClosed q ≤ 3 / 4
 
 /-- **The scored `Q_β/m_e` is at most `3/4` for every pin `q > 1`.** -/
 theorem qbetaOverMe_le_three_quarters {q : ℝ} (hq : 1 < q) : qbetaOverMe q ≤ 3 / 4 := by
-  rw [qbetaOverMe_eq q (by positivity) (by linarith) (by linarith) (by positivity)]
+  rw [qbetaOverMe_eq q (show (q : ℝ) ≠ 0 by positivity).isUnit
+    (show q - 1 ≠ 0 by linarith).isUnit (show 2 * q - 1 ≠ 0 by linarith).isUnit
+    (show q ^ 2 + 1 ≠ 0 by positivity).isUnit]
   exact rClosed_le_three_quarters hq.le
 
 

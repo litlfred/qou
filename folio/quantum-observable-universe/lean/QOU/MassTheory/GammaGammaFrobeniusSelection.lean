@@ -156,12 +156,12 @@ theorem frobeniusFeasible_iff_std {q h : ℝ} (hq : 0 < q) (S : ℕ → Matrix (
     cases l with
     | triv =>
       show 0 ≤ (Matrix.diagonal fun _ => trivChar q w).trace
-      rw [trivChar_eq_one hq.ne' hw, Matrix.trace_diagonal]
+      rw [trivChar_eq_one hq.ne'.isUnit hw, Matrix.trace_diagonal]
       exact Finset.sum_nonneg fun _ _ => zero_le_one
     | std => exact hs hl
     | sgn =>
       show 0 ≤ (Matrix.diagonal fun _ => altChar q w).trace
-      rw [altChar_eq_one hq.ne' hw, Matrix.trace_diagonal]
+      rw [altChar_eq_one hq.ne'.isUnit hw, Matrix.trace_diagonal]
       exact Finset.sum_nonneg fun _ _ => zero_le_one
 
 /-- The empty word (the identity of `H₃`) is Frobenius-feasible: `tr 1 = 2`. -/
@@ -256,6 +256,7 @@ theorem hoefsmitVtx_traces {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b) :
         -(hOf q ^ 2) ^ 5 - 5 * (hOf q ^ 2) ^ 4 - 5 * (hOf q ^ 2) ^ 3 + 5 * (hOf q ^ 2) ^ 2
           + 5 * hOf q ^ 2 - 1 := by
   obtain ⟨hqinv, hh, ha, ha', hb, hq21⟩ := hoefsmit_relations hq1 hbr
+  rw [← Ring.inverse_eq_inv'] at hqinv hh
   unfold hoefsmitVtx
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [trace_vtx_pow_one hqinv hh ha ha' hb hq21]

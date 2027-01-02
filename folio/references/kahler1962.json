@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kahler1962",
+  "type": "article-journal",
+  "title": "Der innere Differentialkalkül",
+  "author": [
+    {
+      "family": "Kähler",
+      "given": "Erich"
+    }
+  ],
+  "container-title": "Rendiconti di Matematica e delle sue Applicazioni (Serie V)",
+  "volume": "21",
+  "page": "425-523",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  },
+  "note": "Repointed 2026-12-29 (citation audit Q69, owner ruling): E. Kähler, Der innere Differentialkalkül, Rend. Mat. Appl. (5) 21, 425-523, cited as 1962; zbMATH Zbl 0127.31404 dates it 1963. No DOI. The short note of the same title (Abh. Math. Semin. Univ. Hamb. 25, 192-205, 1962, DOI 10.1007/BF02992927, Zbl 0127.31403) is a different work. Cited in lean-electrical-networks/chapter-19-kahler-dirac.md for Kähler's idea of the Dirac operator acting on differential forms (here cochains of the cubical complex of Z^3) with Clifford actions. Light ingest: metadata only."
+}

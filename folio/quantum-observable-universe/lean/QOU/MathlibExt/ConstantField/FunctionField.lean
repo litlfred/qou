@@ -93,7 +93,7 @@ theorem finiteDimensional [FiniteDimensional (RatFunc k) F] :
   refine ⟨⟨(Set.finite_range fun i => algebraMap F F' (b i)).toFinset, ?_⟩⟩
   rw [Set.Finite.coe_toFinset, eq_top_iff]
   rintro y -
-  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
+  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y (fun f => ?_)
     (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
   · change algebraMap F F' f ∈ _
     rw [← b.sum_repr f, map_sum]
@@ -112,7 +112,7 @@ theorem isSeparable [Algebra.IsSeparable (RatFunc k) F] : Algebra.IsSeparable (R
     IsScalarTower.of_algebraMap_eq fun c => (algebraMap_mapConst hX c).symm
   refine ⟨fun y => ?_⟩
   rw [← mem_separableClosure_iff]
-  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
+  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y (fun f => ?_)
     (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
   · change algebraMap F F' f ∈ _
     rw [mem_separableClosure_iff]

@@ -2,7 +2,7 @@ import QOU.Core.BlochWignerFiveTermInstance
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.Transcendental.MassTheory.BlochSuslinComplex

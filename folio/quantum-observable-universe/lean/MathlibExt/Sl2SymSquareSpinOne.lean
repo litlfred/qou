@@ -116,7 +116,7 @@ lemma basisFun_eq_vb (n : ℕ) (i : Fin (n + 1)) : Pi.basisFun R (Fin (n + 1)) i
 @[simp] lemma psi_t (i j : Fin 3) : Psi R (t R i j) = psiN R i.val j.val := by
   have := ((Pi.basisFun R (Fin 3)).tensorProduct (Pi.basisFun R (Fin 3))).constr_basis R
     (fun p : Fin 3 × Fin 3 => psiN R p.1.val p.2.val) (i, j)
-  simpa [Psi, Module.Basis.tensorProduct_apply, basisFun_eq_vb, t] using this
+  simpa [Psi, Module.Basis.tensorProduct_apply, basisFun_eq_vb, t, vb] using this
 
 section ActionOnSummands
 
@@ -127,10 +127,10 @@ lemma d_ext {F G : D R →ₗ[R] X}
     (h2 : ∀ i, F (ι2 R (vb R 2 i)) = G (ι2 R (vb R 2 i)))
     (h4 : ∀ i, F (ι4 R (vb R 4 i)) = G (ι4 R (vb R 4 i))) : F = G := by
   apply LinearMap.prod_ext
-  · exact (Pi.basisFun R (Fin 1)).ext fun i => by simpa [basisFun_eq_vb, ι0] using h0 i
+  · exact (Pi.basisFun R (Fin 1)).ext fun i => by simpa [basisFun_eq_vb, ι0, vb] using h0 i
   · apply LinearMap.prod_ext
-    · exact (Pi.basisFun R (Fin 3)).ext fun i => by simpa [basisFun_eq_vb, ι2] using h2 i
-    · exact (Pi.basisFun R (Fin 5)).ext fun i => by simpa [basisFun_eq_vb, ι4] using h4 i
+    · exact (Pi.basisFun R (Fin 3)).ext fun i => by simpa [basisFun_eq_vb, ι2, vb] using h2 i
+    · exact (Pi.basisFun R (Fin 5)).ext fun i => by simpa [basisFun_eq_vb, ι4, vb] using h4 i
 
 @[simp] lemma dm_e_ι0 (x) : (Dm R).e (ι0 R x) = ι0 R (eV 0 x) := by
   simp [Dm, ι0]

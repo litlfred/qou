@@ -1,4 +1,5 @@
 {
+  "scriptFile": "jet_algebraic_independence_probe.py",
   "description": "Degree-d algebraic-independence probe for the h-jet series of tr_M(4_1), tr_M(5_2), tr_M(Borromean) about q = 1. Exact rational power-series division + exact nullspace over Q.",
   "scope_warning": "FIBRE-LEVEL ONLY. The q->1 jet of tr_M is NOT an expansion of Vol(K) -- the volume lives in the root-of-unity asymptotics. This probe does not bear directly on conj:hyperbolic-volume-transcendence; the bridge (SurrealParallelTransportBound + JetTransportImpliesIndependence) remains conjectural.",
   "structural_result": "All three traces are rational in u = sqrt(q), hence lie in Q(u), which has transcendence degree 1 over Q. An algebraic relation among them is therefore FORCED -- any two elements of Q(u) are already dependent. The probe measures the minimal degree, not the existence.",

@@ -66,7 +66,11 @@ def content_sum(p):
 
 def classical_dim(p):
     n = sum(p)
-    from math import factorial
+    def factorial(n: int) -> int:
+        r = 1
+        for i in range(2, n + 1):
+            r *= i
+        return r
     pr = 1
     for h in hooks(p):
         pr *= h

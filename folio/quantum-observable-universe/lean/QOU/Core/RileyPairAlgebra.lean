@@ -308,7 +308,7 @@ theorem model_corner (q : ℍ[R,0,1,c]) :
 
 /-- A quaternion is unitary for the canonical involution iff its reduced norm is `1`. -/
 theorem mem_unitary_iff (a : ℍ[R,0,1,c]) : a ∈ unitary ℍ[R,0,1,c] ↔ nrd a = 1 := by
-  rw [unitary.mem_iff, star_mul_eq_nrd, mul_star_eq_nrd]
+  rw [Unitary.mem_iff, star_mul_eq_nrd, mul_star_eq_nrd]
   constructor
   · rintro ⟨h, -⟩
     exact QuaternionAlgebra.coe_injective (h.trans QuaternionAlgebra.coe_one.symm)
@@ -328,9 +328,9 @@ def xS : unitary ℍ[R,0,1,c] := ⟨1 + (model c).n, (mem_unitary_iff _).2 nrd_o
 /-- Riley's meridian `y ↦ 1 + j − k` in the norm-one group. -/
 def yS : unitary ℍ[R,0,1,c] := ⟨1 + (model c).p, (mem_unitary_iff _).2 nrd_one_add_jk⟩
 
-theorem toUnits_xS : unitary.toUnits (xS (c := c)) = (model c).xU := Units.ext rfl
+theorem toUnits_xS : Unitary.toUnits (xS (c := c)) = (model c).xU := Units.ext rfl
 
-theorem toUnits_yS : unitary.toUnits (yS (c := c)) = (model c).yU := Units.ext rfl
+theorem toUnits_yS : Unitary.toUnits (yS (c := c)) = (model c).yU := Units.ext rfl
 
 /-- **Riley's `4₁` relation in the norm-one group.** -/
 theorem figureEight_relation_U (hc : c ^ 2 - c + 1 = 0) :
@@ -340,7 +340,7 @@ theorem figureEight_relation_U (hc : c ^ 2 - c + 1 = 0) :
   simp only at h
   have hx : ((xS : unitary ℍ[R,0,1,c]) : ℍ[R,0,1,c]) = 1 + (model c).n := rfl
   have hy : ((yS : unitary ℍ[R,0,1,c]) : ℍ[R,0,1,c]) = 1 + (model c).p := rfl
-  simp only [← unitary.star_eq_inv, Submonoid.coe_mul, unitary.coe_star, hx, hy,
+  simp only [← Unitary.star_eq_inv, Submonoid.coe_mul, Unitary.coe_star, hx, hy,
     star_one_add_n, star_one_add_p]
   exact h
 

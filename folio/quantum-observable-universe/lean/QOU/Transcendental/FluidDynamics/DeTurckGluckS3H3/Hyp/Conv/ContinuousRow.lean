@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Conv`.
 
 Archimedean step: T2 `continuous_row`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/
 
 set_option autoImplicit false
@@ -28,6 +28,7 @@ lemma continuous_row (a : Fin 3) : Continuous (row a) := by
   have h : row a = fun x => !₂[row a x 0, row a x 1, row a x 2] := funext fun x => by ext i; fin_cases i <;> rfl
   rw [h]
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-  fin_cases a <;> fin_cases i <;> simp [row] <;> fun_prop
+  fin_cases a <;> fin_cases i <;> simp [row] <;>
+    first | exact continuous_const | exact h4 | exact (h4.mul h1).neg | exact (h4.mul h2).neg
 
 end QOU.FluidDynamics.H3

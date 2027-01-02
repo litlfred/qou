@@ -31,4 +31,7 @@ for name, (A, E, kind) in C.items():
     out[name] = {"A": A, "kind": kind, "n_e": ne, "n_t": nt, "nt_over_ne": mp.nstr(tgt, 6), "mean": mp.nstr(mean, 6), "p10": mp.nstr(lo, 6), "p90": mp.nstr(hi, 6),
                  "width": mp.nstr(hi - lo, 4), "inside": bool(lo <= tgt <= hi)}
     print(name, out[name], flush=True)
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "chordal.witness.json"), "w"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(H, "chordal.witness.json"), "w"), indent=1)

@@ -1,0 +1,278 @@
+{
+  "engine": "mpmath+flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T14:54:23.488078+00:00",
+  "commitSha": "ddc1884a3f38ef4f0b605e6a11ee2d32ec39f970",
+  "assertions": [
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "3.00034190212e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "100-dps mpmath vs 384-bit flint.arb across all 5 CKM arms and all 5 rare FCNC observables"
+    },
+    {
+      "name": "buras_Rs_double_cancellation_residual_zero",
+      "computed": "1.4287342391e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Exact CKM-, f_{Bq}-, and M_{Bq}-free Buras R_s cancellation between BR(B_q->mumu) and DeltaM_{Bq}"
+    },
+    {
+      "name": "unimodular_cup_cuts_epsilon_K_error_over_2_8x_vs_wave14",
+      "computed": "2.88337",
+      "expected": "2.88",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "#21750 stage4A cuts |epsilon_K| residual 2.88x from Wave-14 -23.68% to -8.21% (-4.55% with FLAG F_K/B_K)"
+    },
+    {
+      "name": "BR_Bs_mumu_stage4A_within_1sigma_of_LHCb_CMS_ATLAS",
+      "computed": "0.895244",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Zero-fit BR(B_s -> mu+ mu-) = 3.582e-9 (+0.90 sigma vs LHCb/CMS/ATLAS 3.34(27)e-9, -0.56 sigma vs SM)"
+    },
+    {
+      "name": "BR_Kp_pinn_stage4A_matches_SM_within_0_5sigma",
+      "computed": "-0.133767",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Zero-fit BR(K+ -> pi+ nu nubar) = 8.266e-11 (-0.13 sigma vs SM 8.4(1.0)e-11, -1.58 sigma vs NA62 2024 13.0(3.0)e-11)"
+    },
+    {
+      "name": "BR_KL_pi0nn_stage4A_matches_SM_within_0_5sigma_and_obeys_GN",
+      "computed": "0.3145",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Zero-fit BR(K_L -> pi0 nu nubar) = 2.987e-11 (+0.31 sigma vs SM 2.94(15)e-11; GN ratio 0.361 << 4.326)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 759,
+  "computation": "gold-plated-fcnc-rare-decays-and-epsilon-k-bridge",
+  "scriptFile": "gold_plated_fcnc_rare_decays_and_epsilon_k_probe.py",
+  "scriptHash": "18fd60668720",
+  "scriptCommitSha": "ddc1884a3f38ef4f0b605e6a11ee2d32ec39f970",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gold_plated_fcnc_rare_decays_and_epsilon_k_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gold_plated_fcnc_rare_decays_and_epsilon_k_probe.py"
+  },
+  "description": "85-dps dual-engine (mpmath + 384-bit flint.arb) certification of gold-plated rare FCNC decays (B_s/B_d -> mu+ mu-, K+ -> pi+ nu nubar, K_L -> pi0 nu nubar) and indirect CP violation |epsilon_K| using #21750 zero-N40 Unimodular-Cup CKM, with exact Buras R_s double cancellation and Grossman-Nir bound (selected = none, fitted_parameters = 0).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384
+  },
+  "data": {
+    "policy": {
+      "q0Anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "symbolic_identities_certified": 4,
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384
+    },
+    "tier_classification": {
+      "tier1_exact_qou_algebra": [
+        "Exact MFV ratio BR(B_s->mumu)/BR(B_d->mumu) and Buras R_s double cancellation (CKM, f_{Bq}, and M_{Bq} cancel identically between BR and DeltaM)",
+        "Exact algebraic Grossman-Nir bound kappa_+ r_EM BR_L <= kappa_L BR_+ (strict whenever A_re != 0)",
+        "Exact CKM unitarity Jarlskog factorization of -Im(M_12) in |epsilon_K| and top-quark monotonicity",
+        "Zero-N40 #21750 Unimodular-Cup CKM elements (V_ud, V_us, V_td, V_ts, V_tb, J_CP)"
+      ],
+      "tier2_effective_sm_short_distance_inputs": [
+        "Standard Model 1-loop Inami-Lim functions S_0(x_t), Y_0(x_t), X_0(x_t) and NLO/NNLO QCD RG factors (eta_tt, eta_cc, eta_ct, eta_B, eta_X = 0.994, P_c = 0.404)",
+        "Hadronic bag factors (B_K_hat_QOU = 0.7560, B_hat_Bs, B_hat_Bd) and K_{l3} isospin normalizations (kappa_+, kappa_L, Delta_EM)",
+        "GoldPlatedFCNCShortDistancePremise (zero global instances, non-vacuous over Z, fake_retirements = 0)"
+      ]
+    },
+    "inami_lim_loop_functions_85dps": {
+      "x_t_85dps": "4.14755788502190232254192964644019105862062135370388359825240531226746501998403348945",
+      "S0_xt_85dps": "2.326172892729507691396268188322840356539771889574671115648990955893431117726414101215",
+      "Y0_xt_85dps": "0.9505521836602066915577735545242370852059113792102119076425456159434128278185675847288",
+      "X0_xt_85dps": "1.49218501434693884851460970007397739919977340121005483635589012129534916815830374864",
+      "X_t_NLO_85dps": "1.483231904260857215423522041873533534804574760802794507337754780567577073149353926148"
+    },
+    "epsilon_K_wave14_to_21750_error_cut_factor": "2.88337",
+    "arms": [
+      {
+        "ckm_arm_id": "stage2_wave14_unframed",
+        "abs_epsilon_K": {
+          "QOU_hadronic_85dps": "0.00170044162624999187639525762051977840520622932080424632493604808770144488808183082691",
+          "QOU_hadronic_rel_err_pct": "-23.6786",
+          "FLAG_FK_BK_hadronic_85dps": "0.001768253553281300419231250090435972334456629724888220877797935520429953512511577231885",
+          "FLAG_FK_BK_rel_err_pct": "-20.6349"
+        },
+        "B_to_mumu": {
+          "BR_Bs_mumu_85dps": "0.000000003335924065506679589035826498553422421838430812371990725752971123042627467440951464167",
+          "BR_Bs_mumu_sigma_comb24": "-0.0150961",
+          "BR_Bs_mumu_sigma_SM": "-2.31483",
+          "BR_Bd_mumu_85dps": "0.0000000000826979093900551870087934891562727825723178699850578683927013101947918779851988124566",
+          "BR_Bd_mumu_sigma_SM": "-4.06042",
+          "MFV_ratio_Bs_over_Bd_85dps": "40.33867470303717454398725142212800979886268468223562003384772286680532953171490083513",
+          "buras_Rs_double_cancellation_res": "1.4287342391e-101"
+        },
+        "K_to_pi_nunubar": {
+          "BR_Kp_pinn_85dps": "0.00000000006629876948414162210777657401242177202527330070259077354123074880512596202225538147348",
+          "BR_Kp_pinn_sigma_NA62_2024": "-2.12337",
+          "BR_Kp_pinn_sigma_SM": "-1.77012",
+          "BR_KL_pi0nn_85dps": "0.00000000002825273185898802078766322477705622016546054420959155198573895249354717870015772117676",
+          "BR_KL_pi0nn_sigma_SM": "-0.764845",
+          "Grossman_Nir_ratio_KL_over_Kp": "0.426142627968",
+          "Grossman_Nir_ceiling": "4.32575515062",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "flint_vs_mpmath_max_diff": "5.5809931215e-104"
+      },
+      {
+        "ckm_arm_id": "stage4A_unimodular_cup_ribbon_ad",
+        "abs_epsilon_K": {
+          "QOU_hadronic_85dps": "0.002045033963144247701912429345778013696730240465690515610799376061449996067201979190554",
+          "QOU_hadronic_rel_err_pct": "-8.21212",
+          "FLAG_FK_BK_hadronic_85dps": "0.002126587891103017648885221214570205885100826889225816849212474831283176752348883421524",
+          "FLAG_FK_BK_rel_err_pct": "-4.55171"
+        },
+        "B_to_mumu": {
+          "BR_Bs_mumu_85dps": "0.000000003581715776333174246759765186664295077375087432152819897524386471241685949169666420149",
+          "BR_Bs_mumu_sigma_comb24": "0.895244",
+          "BR_Bs_mumu_sigma_SM": "-0.559173",
+          "BR_Bd_mumu_85dps": "0.0000000000991709622388865756598126945105374819778929616395620621442102812575204512088921085804",
+          "BR_Bd_mumu_sigma_SM": "-0.765808",
+          "MFV_ratio_Bs_over_Bd_85dps": "36.11657783157743941238693744461722317859827961764993255676350440985446919114959826285",
+          "buras_Rs_double_cancellation_res": "1.4287342391e-101"
+        },
+        "K_to_pi_nunubar": {
+          "BR_Kp_pinn_85dps": "0.0000000000826623315459580949950557079375384911442772047120287281914657857719410591555744608074",
+          "BR_Kp_pinn_sigma_NA62_2024": "-1.57792",
+          "BR_Kp_pinn_sigma_SM": "-0.133767",
+          "BR_KL_pi0nn_85dps": "0.00000000002987175051900010974007993144843655390683317013738181936874772784977281920649019822421",
+          "BR_KL_pi0nn_sigma_SM": "0.3145",
+          "Grossman_Nir_ratio_KL_over_Kp": "0.36137077143",
+          "Grossman_Nir_ceiling": "4.32575515062",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "flint_vs_mpmath_max_diff": "3.06954621682e-103"
+      },
+      {
+        "ckm_arm_id": "stage4B_unimodular_cup_asym_ih_ad",
+        "abs_epsilon_K": {
+          "QOU_hadronic_85dps": "0.002040875224709706559618647855354836134679321757881712334772532025526887665084340861838",
+          "QOU_hadronic_rel_err_pct": "-8.39878",
+          "FLAG_FK_BK_hadronic_85dps": "0.002122263306300737716588730342948337083856758735045486263628522925177959055338464867414",
+          "FLAG_FK_BK_rel_err_pct": "-4.74581"
+        },
+        "B_to_mumu": {
+          "BR_Bs_mumu_85dps": "0.000000003582150915228343106992469629953487186603665855000862022087385612261586194214037886656",
+          "BR_Bs_mumu_sigma_comb24": "0.896855",
+          "BR_Bs_mumu_sigma_SM": "-0.556065",
+          "BR_Bd_mumu_85dps": "0.00000000009892292643689806602804382307865020346747583939933940051153851872031936892038850686015",
+          "BR_Bd_mumu_sigma_SM": "-0.815415",
+          "MFV_ratio_Bs_over_Bd_85dps": "36.2115340119194809227146962258146974404330579147958847564991522690539209377943372289",
+          "buras_Rs_double_cancellation_res": "0.0"
+        },
+        "K_to_pi_nunubar": {
+          "BR_Kp_pinn_85dps": "0.00000000008242723535543111577021529989009276510216297242279371612589137469848492191509013327458",
+          "BR_Kp_pinn_sigma_NA62_2024": "-1.58576",
+          "BR_Kp_pinn_sigma_SM": "-0.157276",
+          "BR_KL_pi0nn_85dps": "0.00000000002989721485837366334347800966316584949557087922016264656171910083177761855007343801748",
+          "BR_KL_pi0nn_sigma_SM": "0.331477",
+          "Grossman_Nir_ratio_KL_over_Kp": "0.362710392135",
+          "Grossman_Nir_ceiling": "4.32575515062",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "flint_vs_mpmath_max_diff": "4.74384415327e-103"
+      },
+      {
+        "ckm_arm_id": "stage4C_unimodular_cup_p7_non_n40",
+        "abs_epsilon_K": {
+          "QOU_hadronic_85dps": "0.002044589668293963544267945755739077946015968749857983643663666915238629323110617905869",
+          "QOU_hadronic_rel_err_pct": "-8.23206",
+          "FLAG_FK_BK_hadronic_85dps": "0.002126125878214370540646784246214204673961330543392803599341597837217660758512469315884",
+          "FLAG_FK_BK_rel_err_pct": "-4.57245"
+        },
+        "B_to_mumu": {
+          "BR_Bs_mumu_85dps": "0.000000003581762272629321688993107988598912782097481454311961686702815812928372313201776626529",
+          "BR_Bs_mumu_sigma_comb24": "0.895416",
+          "BR_Bs_mumu_sigma_SM": "-0.558841",
+          "BR_Bd_mumu_85dps": "0.00000000009914445821325327007930576232716397981685063300298060109547078124416055147161889566793",
+          "BR_Bd_mumu_sigma_SM": "-0.771108",
+          "MFV_ratio_Bs_over_Bd_85dps": "36.12670175598906801576989332937565542242095568984939274323700122961978794452940526289",
+          "buras_Rs_double_cancellation_res": "1.4287342391e-101"
+        },
+        "K_to_pi_nunubar": {
+          "BR_Kp_pinn_85dps": "0.00000000008263716686615089123987973112469369843795054127299166727836470920611710127378260035357",
+          "BR_Kp_pinn_sigma_NA62_2024": "-1.57876",
+          "BR_Kp_pinn_sigma_SM": "-0.136283",
+          "BR_KL_pi0nn_85dps": "0.00000000002987446708479415010397281246445713012813798795155847604957212143993908478195258200836",
+          "BR_KL_pi0nn_sigma_SM": "0.316311",
+          "Grossman_Nir_ratio_KL_over_Kp": "0.361513689514",
+          "Grossman_Nir_ceiling": "4.32575515062",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "flint_vs_mpmath_max_diff": "4.74384415327e-103"
+      },
+      {
+        "ckm_arm_id": "stage4D_raw_cup_Es_plus_rib23",
+        "abs_epsilon_K": {
+          "QOU_hadronic_85dps": "0.002003344362122475296554718218822515824428217023154395323965077898433202356900835528696",
+          "QOU_hadronic_rel_err_pct": "-10.0833",
+          "FLAG_FK_BK_hadronic_85dps": "0.002083235750104093934404201829972225733768061408972548087334559218419478102258944184835",
+          "FLAG_FK_BK_rel_err_pct": "-6.4975"
+        },
+        "B_to_mumu": {
+          "BR_Bs_mumu_85dps": "0.000000003583415664160397809968601886062538702487015001969870314094656989654154222246352463408",
+          "BR_Bs_mumu_sigma_comb24": "0.901539",
+          "BR_Bs_mumu_sigma_SM": "-0.547031",
+          "BR_Bd_mumu_85dps": "0.00000000009864458456787078331261728056927123232733146230075331796400605152570376373437284075419",
+          "BR_Bd_mumu_sigma_SM": "-0.871083",
+          "MFV_ratio_Bs_over_Bd_85dps": "36.32653206314521628718532387202687716432510611602013613612762672579367032403108904557",
+          "buras_Rs_double_cancellation_res": "2.85746847821e-101"
+        },
+        "K_to_pi_nunubar": {
+          "BR_Kp_pinn_85dps": "0.00000000008221453190846186767129824596863957089403916916631723399122121710939081884142014698702",
+          "BR_Kp_pinn_sigma_NA62_2024": "-1.59285",
+          "BR_Kp_pinn_sigma_SM": "-0.178547",
+          "BR_KL_pi0nn_85dps": "0.00000000002887724457012487630563586461916240158114382439271321424139913737210378883696540434253",
+          "BR_KL_pi0nn_sigma_SM": "-0.348504",
+          "Grossman_Nir_ratio_KL_over_Kp": "0.351242583273",
+          "Grossman_Nir_ceiling": "4.32575515062",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "flint_vs_mpmath_max_diff": "5.5809931215e-104"
+      }
+    ],
+    "global_flint_vs_mpmath_max_diff": "3.00034190212e-100",
+    "runtime_seconds": "1.50844"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

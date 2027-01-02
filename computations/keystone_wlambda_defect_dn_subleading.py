@@ -234,11 +234,15 @@ def _run():
                 held = ns[poly_degree + 1:]
                 held_out_ok = all(poly_eval(coeffs, n) == fracs[n] for n in held)
                 # common-denominator integer form
-                from math import gcd
+                def _gcd(a: int, b: int) -> int:
+                    a, b = abs(a), abs(b)
+                    while b:
+                        a, b = b, a % b
+                    return a
                 dens = [c.denominator for c in coeffs]
                 L = 1
                 for d_ in dens:
-                    L = L * d_ // gcd(L, d_)
+                    L = L * d_ // _gcd(L, d_)
                 int_coeffs = [int(c * L) for c in coeffs]
                 closed_form = {
                     "denominator": L,
@@ -330,7 +334,13 @@ def _run():
             computed=str(bool(held_out_ok)), expected="True",
             source="degree proved; interpolation exact; held-out n are not in the fit set",
         )
-    _wpath = _wb.save()
+    _wpath = _wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "extracts h^4 Taylor coefficient D(n) of 1-Z(n) about h=0 "
+            "(q=1 classical limit); never evaluates q0"
+        ),
+    })
     print(f"\nwitness -> {_wpath}")
     return 0
 

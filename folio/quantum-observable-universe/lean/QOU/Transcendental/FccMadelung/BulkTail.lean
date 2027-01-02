@@ -320,7 +320,7 @@ theorem bulk_tail (δ : Site → ℝ) (K₀ : ℝ) (hK₀ : 0 ≤ K₀)
   set Pin := P.filter (fun a => g a ≤ r) with hPin
   set Pout := P.filter (fun a => ¬ g a ≤ r) with hPout
   have hcard : (Pin.card : ℝ) + Pout.card = P.card := by
-    have := Finset.filter_card_add_filter_neg_card_eq_card (s := P) (fun a => g a ≤ r)
+    have := Finset.card_filter_add_card_filter_not (s := P) (fun a => g a ≤ r)
     exact_mod_cast this
   -- inner sites
   have hin : |∑ a ∈ Pin, (∑ c ∈ P.erase a, δ (a - c) - G)| ≤ Pin.card * (ε / 2) := by

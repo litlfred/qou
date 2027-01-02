@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import MathlibExt.AnnulusStrand
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -25,8 +28,11 @@ theorem one_comm (cen : ∀ (u : A 0) (g : A 1), T.ι 0 u * g = g * T.ι 0 u) {a
   have hP : T.P 1 = Algebra.adjoin R ((((T.P 0).map (T.ι 0) : Subalgebra R (A 1)) : Set (A 1)) ∪
       {((T.X 0 : (A 1)ˣ) : A 1), (((T.X 0)⁻¹ : (A 1)ˣ) : A 1)}) := rfl
   rw [hP] at ha hb
-  refine congrArg Subtype.val ((Algebra.adjoinCommRingOfComm R ?_).mul_comm ⟨a, ha⟩ ⟨b, hb⟩)
-  rintro a (⟨u, -, rfl⟩ | ha) b hb
+  refine Set.centralizer_centralizer_comm_of_comm ?_ _
+    (Algebra.adjoin_le_centralizer_centralizer R _ ha) _
+    (Algebra.adjoin_le_centralizer_centralizer R _ hb)
+  rintro a (⟨u, -, rfl⟩ | ha) b hb -
+  all_goals change _ * _ = _ * _
   · exact cen u b
   rcases hb with ⟨u, -, rfl⟩ | hb
   · exact (cen u a).symm
@@ -111,25 +117,27 @@ variable (H : AnnulusStrand R E F)
 
 /-- **The affine algebra on one strand is commutative.** -/
 theorem comm (x y : (⟨E⟩ : HTr R C) ⟶ ⟨E⟩)
-    (hx : (((𝟙_ (HTr R C)) ◁ x : 𝟙_ (HTr R C) ⊗ ⟨E⟩ ⟶ _) : End (Strand.U (⟨E⟩ : HTr R C) 1)) ∈ H.strand.tower.P 1)
-    (hy : (((𝟙_ (HTr R C)) ◁ y : 𝟙_ (HTr R C) ⊗ ⟨E⟩ ⟶ _) : End (Strand.U (⟨E⟩ : HTr R C) 1)) ∈ H.strand.tower.P 1) :
+    (hx : (End.of ((𝟙_ (HTr R C)) ◁ x : 𝟙_ (HTr R C) ⊗ ⟨E⟩ ⟶ _) : End (Strand.U (⟨E⟩ : HTr R C) 1)) ∈ H.strand.tower.P 1)
+    (hy : (End.of ((𝟙_ (HTr R C)) ◁ y : 𝟙_ (HTr R C) ⊗ ⟨E⟩ ⟶ _) : End (Strand.U (⟨E⟩ : HTr R C) 1)) ∈ H.strand.tower.P 1) :
     x ≫ y = y ≫ x := by
   have key : ∀ a ∈ H.strand.tower.P 1, ∀ b ∈ H.strand.tower.P 1, a * b = b * a := by
     have full : ∀ g : End (Strand.U (⟨E⟩ : HTr R C) 1), ∃ g' : (⟨E⟩ : HTr R C) ⟶ ⟨E⟩,
-        g = (𝟙_ (HTr R C)) ◁ g' := fun g =>
-      ⟨(λ_ _).inv ≫ g ≫ (λ_ _).hom, by
+        g = End.of ((𝟙_ (HTr R C)) ◁ g') := fun g =>
+      ⟨(λ_ _).inv ≫ g.asHom ≫ (λ_ _).hom, by
+        refine End.ext ?_
+        change g.asHom = 𝟙_ (HTr R C) ◁ _
         rw [← cancel_mono (λ_ (⟨E⟩ : HTr R C)).hom, leftUnitor_naturality]
         simp only [← Category.assoc, Iso.hom_inv_id]
-        exact congrArg (· ≫ _) (Category.id_comp g).symm⟩
+        exact congrArg (· ≫ _) (Category.id_comp g.asHom).symm⟩
     have cen : ∀ (u : End (Strand.U (⟨E⟩ : HTr R C) 0)) (g : End (Strand.U (⟨E⟩ : HTr R C) 1)),
         H.strand.tower.ι 0 u * g = g * H.strand.tower.ι 0 u := by
       intro u g
       obtain ⟨g', rfl⟩ := full g
-      exact whisker_exchange u g'
+      exact End.ext (whisker_exchange u.asHom g')
     exact fun a ha b hb => H.strand.tower.one_comm cen ha hb
   have h := key _ hy _ hx
   have h' : (𝟙_ (HTr R C)) ◁ (x ≫ y) = (𝟙_ (HTr R C)) ◁ (y ≫ x) := by
-    rw [MonoidalCategory.whiskerLeft_comp, MonoidalCategory.whiskerLeft_comp]; exact h
+    rw [MonoidalCategory.whiskerLeft_comp, MonoidalCategory.whiskerLeft_comp]; exact congrArg End.asHom h
   have h2 := congrArg (fun f => (λ_ _).inv ≫ f ≫ (λ_ _).hom) h'
   simpa using h2
 

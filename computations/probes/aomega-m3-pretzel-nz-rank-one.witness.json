@@ -4,7 +4,7 @@
   "computation": "aomega-m3-pretzel-nz-rank-one",
   "engine": "python+snappy",
   "scriptFile": "aomega_m3_pretzel_nz_rank_one_probe.py",
-  "computedAt": "2026-09-13T07:08:37.496811+00:00",
+  "computedAt": "2027-01-02T13:43:39.606989+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -402,8 +402,8 @@
     }
   ],
   "scriptHash": "240ea3d3ae72",
-  "scriptCommitSha": "6989ac93d4e7420ddf70218cdcff8212ae06760d",
-  "commitSha": "6989ac93d4e7420ddf70218cdcff8212ae06760d",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

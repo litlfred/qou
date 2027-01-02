@@ -50,6 +50,7 @@ the classical-potential naive 2-loop lacks.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -193,15 +194,22 @@ def _main() -> int:
         wb.add_data("naive_2loop_distinct_of_4", int(distinct))
         wb.add_data("t_coord_is_pure_imaginary", bool(t_is_imag))
         wb.add_data("convention_kappa1_eq_2pi_times_dg", True)
+        _rel_s = f"{Decimal(mp.nstr(rel, 18)):.1e}"
+        if len(_rel_s.split("e")[1]) == 2:  # e.g. '-6' -> '-06' to match %.1e
+            _h, _t = _rel_s.split("e")
+            _rel_s = f"{_h}e{_t[0]}0{_t[1]}"
         wb.add_assertion(
             name="genuine_2loop_is_quantum_dilog_not_classical_potential",
             computed=str(int(ok)), expected="1", tolerance=0,
-            source=("Kashaev-sum dimensionless 2-loop = %.9f = 11/(72√3) (rel err %.1e, no fit); "
-                    "naive classical 2-loop coordinate-dependent (%d distinct of 4, t pure-imag, "
+            source=(f"Kashaev-sum dimensionless 2-loop = {Decimal(mp.nstr(a1_phys, 18)):.9f} = 11/(72√3) "
+                    f"(rel err {_rel_s}, no fit); "
+                    f"naive classical 2-loop coordinate-dependent ({int(distinct)} distinct of 4, t pure-imag, "
                     "none=0.08819) ⇒ genuine object = quantum dilogarithm, κ₁=2π·11/(72√3)="
-                    "11√3π/108. Scope-(a); no c_k wired."
-                    % (float(a1_phys), float(rel), int(distinct))))
-        out = wb.save()
+                    "11√3π/108. Scope-(a); no c_k wired."))
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "figure-8 4_1 Kashaev quantum-dilogarithm 2-loop asymptotic 11/(72*sqrt(3)); never reads q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

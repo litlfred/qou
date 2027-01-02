@@ -32,6 +32,12 @@ Output: sublemma-2-1-deuteron-branching.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 import json
@@ -39,7 +45,6 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -235,10 +240,10 @@ def main() -> int:
         else:
             rel = abs(a - b) / abs(a)
         rel_diffs.append(rel)
-        print(f"  {str(lam):<10} {float(mp.re(a)):>+12.6e}+{float(mp.im(a)):+8.2e}i  "
-              f"{float(mp.re(b)):>+12.6e}+{float(mp.im(b)):+8.2e}i  {float(rel):>+10.2e}")
+        print(f"  {str(lam):<10} {_df(mp.re(a)):>+12.6e}+{_df(mp.im(a)):+8.2e}i  "
+              f"{_df(mp.re(b)):>+12.6e}+{_df(mp.im(b)):+8.2e}i  {_df(rel):>+10.2e}")
     max_rel = max(rel_diffs)
-    print(f"\n  max relative difference = {float(max_rel):.2e}")
+    print(f"\n  max relative difference = {_df(max_rel):.2e}")
     if max_rel < 1e-6:
         print("  ✓ VERIFIED: standard Hecke branching (Wenzl 1988) holds numerically")
         print("    for the no-interface case at q_0.")
@@ -258,9 +263,9 @@ def main() -> int:
                            "chi_disjoint": [fmt(mp.re(b)), fmt(mp.im(b))],
                            "ratio": [fmt(mp.re(ratio)), fmt(mp.im(ratio))],
                            "ratio_abs": fmt(abs(ratio))}
-        print(f"  {str(lam):<10} {float(mp.re(a)):>+12.6e}+{float(mp.im(a)):+8.2e}i  "
-              f"{float(mp.re(b)):>+12.6e}+{float(mp.im(b)):+8.2e}i  "
-              f"{float(abs(ratio)):>+10.4f}")
+        print(f"  {str(lam):<10} {_df(mp.re(a)):>+12.6e}+{_df(mp.im(a)):+8.2e}i  "
+              f"{_df(mp.re(b)):>+12.6e}+{_df(mp.im(b)):+8.2e}i  "
+              f"{_df(abs(ratio)):>+10.4f}")
 
     print(f"\n  Conclusion:")
     print(f"  The branching theorem Σ c^λ_{{μν}} χ^μ(β_p) χ^ν(β_n) reproduces")

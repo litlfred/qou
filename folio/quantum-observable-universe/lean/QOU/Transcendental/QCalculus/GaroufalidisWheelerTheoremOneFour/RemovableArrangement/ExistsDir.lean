@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Core.CutLimit
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour.RemovableClosure.ExtClosure
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 set_option autoImplicit false

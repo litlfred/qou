@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:09:04.363896+00:00",
-  "commitSha": "6e9c05100a137786ea1b339b5c6851f6fc00dbab",
+  "computedAt": "2027-01-01T06:03:56.388185+00:00",
+  "commitSha": "9440679134a4d7de6f85ed84b15fc3eda7a49e58",
   "assertions": [
     {
       "name": "partA_abs_error_within_2x_predicted_bound",
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10441,
+  "durationMs": 10004,
   "computation": "dilog-archimedean-limit-partA",
   "scriptFile": "dilog_archimedean_partA_witness.py",
-  "scriptHash": "4b23fcf908a5",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "88eba7227f95",
+  "scriptCommitSha": "9440679134a4d7de6f85ed84b15fc3eda7a49e58",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,14 +33,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -173,6 +174,8 @@
   },
   "refs": [
     "docs/audits/2026-06-07-dilog-archimedean-limit-part-A-elementary.md",
-    "content/quantum-observable-universe/mass-theory/dilogarithm-archimedean-limit.md"
-  ]
+    "folio/meqou-standard-model/mass-archimedean-realisation/dilogarithm-archimedean-limit.md"
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure mathematical Faddeev dilogarithm archimedean limit (1-q) log Phi_n(x;q) -> Li_2(x) along q = e^{-eps}; independent of q0."
 }

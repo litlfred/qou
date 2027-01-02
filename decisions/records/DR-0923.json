@@ -52,7 +52,7 @@
     },
     {
       "kind": "file",
-      "ref": "PR #13360; `folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.{md,lean}`, `rem:wedderburn-functional-atomic-reading`"
+      "ref": "PR #13360; `folio/meqou-standard-model/mass-theory/wedderburn-mass-formula.{md,lean}`, `rem:wedderburn-functional-atomic-reading`"
     }
   ],
   "decidedAt": "2026-12-10",

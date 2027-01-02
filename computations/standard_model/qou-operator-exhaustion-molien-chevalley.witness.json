@@ -1,0 +1,577 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:24:42.881003+00:00",
+  "commitSha": "385aa72fa58d571b66e8fd900f54b27400b4f299",
+  "assertions": [
+    {
+      "name": "sympy_exact_generic_qou_and_smeft_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of generic A_d* (d=2..6), S_5 Molien, S_5xZ_2 Hironaka, Higgs Weyl, generic r_V baryon dim, and SMEFT d=5,6 polynomials"
+    },
+    {
+      "name": "molien_group_average_vs_chevalley_hironaka_135dps",
+      "computed": "1.4626315036564496143e-126",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Direct 120/240-element conjugacy-class Molien average vs Chevalley-Shephard-Todd & Hironaka formulas across 4 scales"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "9.5413453889043498697e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 61 derived quantities (135-dps Arb vs 125-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "5.5032841073189591055e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 61 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 64,
+  "computation": "qou-operator-exhaustion-molien-chevalley",
+  "scriptFile": "qou_operator_exhaustion_molien_chevalley_probe.py",
+  "scriptHash": "1f7e50f676b5",
+  "scriptCommitSha": "385aa72fa58d571b66e8fd900f54b27400b4f299",
+  "precisionMetadata": {
+    "compute_dps": 125,
+    "output_dps": 60,
+    "guard_digits": 65,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_operator_exhaustion_molien_chevalley_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_operator_exhaustion_molien_chevalley_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.StandardModel.QOUOperatorExhaustionMolienChevalleyAndUnwantedTermsBridge",
+      "methodology": "Generic QOU (d, r_V, r_W, N_g) top-down invariant-ring exhaustion FIRST (all d >= 2 A_d* Molien/Chevalley-Shephard-Todd, general SU(r_V) baryon-violation dimension law 2*d_{B=1} = 3*(r_V+1), general N_H scalar ring), specializing corollarially to SM (4, 3, 2, 3) and SU(7)_dark (r_V = 7)."
+    },
+    "sympy_exact_exhaustion": {
+      "total_defects": 0,
+      "generic_aDStar_ladder_defects": 0,
+      "s5_class_divisibility_defects": 0,
+      "s5_molien_chevalley_defects": 0,
+      "a4star_p10_hilbert_defects": 0,
+      "s5_z2_hironaka_defects": 0,
+      "higgs_su2_u1_weyl_defects": 0,
+      "smeft_and_generic_rV_defects": 0,
+      "generic_dimension_ladder_d2_to_d6": {
+        "d_2_A2star": {
+          "S_dplus1_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "2",
+            "1",
+            "2",
+            "2",
+            "2"
+          ],
+          "S_dplus1_x_Z2_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "2",
+            "0",
+            "2"
+          ],
+          "unwanted_odd_counts_0_to_10": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0"
+          ]
+        },
+        "d_3_A3star": {
+          "S_dplus1_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "2",
+            "1",
+            "3",
+            "2",
+            "4",
+            "3",
+            "5"
+          ],
+          "S_dplus1_x_Z2_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "3",
+            "0",
+            "4",
+            "0",
+            "5"
+          ],
+          "unwanted_odd_counts_0_to_10": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "3",
+            "0"
+          ]
+        },
+        "d_4_A4star": {
+          "S_dplus1_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "3",
+            "5",
+            "5",
+            "7"
+          ],
+          "S_dplus1_x_Z2_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "3",
+            "0",
+            "5",
+            "0",
+            "7"
+          ],
+          "unwanted_odd_counts_0_to_10": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "3",
+            "0",
+            "5",
+            "0"
+          ]
+        },
+        "d_5_A5star": {
+          "S_dplus1_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "2",
+            "2",
+            "4",
+            "3",
+            "6",
+            "6",
+            "9"
+          ],
+          "S_dplus1_x_Z2_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "4",
+            "0",
+            "6",
+            "0",
+            "9"
+          ],
+          "unwanted_odd_counts_0_to_10": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "3",
+            "0",
+            "6",
+            "0"
+          ]
+        },
+        "d_6_A6star": {
+          "S_dplus1_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "2",
+            "2",
+            "4",
+            "4",
+            "6",
+            "7",
+            "10"
+          ],
+          "S_dplus1_x_Z2_counts_0_to_10": [
+            "1",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "4",
+            "0",
+            "6",
+            "0",
+            "10"
+          ],
+          "unwanted_odd_counts_0_to_10": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "2",
+            "0",
+            "4",
+            "0",
+            "7",
+            "0"
+          ]
+        }
+      },
+      "a4star_counts_deg_0_to_12": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "5",
+        "5",
+        "7",
+        "7",
+        "10"
+      ],
+      "s5_z2_counts_deg_0_to_12": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "2",
+        "0",
+        "3",
+        "0",
+        "5",
+        "0",
+        "7",
+        "0",
+        "10"
+      ],
+      "a4star_unwanted_odd_counts_deg_0_to_12": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "2",
+        "0",
+        "3",
+        "0",
+        "5",
+        "0",
+        "7",
+        "0"
+      ],
+      "higgs_N1_counts_deg_0_to_10": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    "pillar1_generic_qou_dimension_and_gauge_rank": {
+      "universal_aDStar_law_all_d_ge_2": "deg 1 = 0, deg 2 = 1 (e_2), deg 3 = 1 (unwanted cubic e_3)",
+      "universal_deg4_stabilization": "deg 4 = 1 at d = 2 (hexagonal A_2*), deg 4 = 2 (e_2^2, e_4) for all d >= 3",
+      "universal_z2_odd_annihilation": "S_{d+1} x Z_2 kills deg 3 (and all odd degrees) for every d >= 2",
+      "dimension_ladder_d2_to_d6_at_hbar_q": [
+        {
+          "dimension_d": "2",
+          "group": "S_3 on A_2*",
+          "H_Adstar_at_hbar_q_85dps": "1.010897823170574679312812654909950873648963972807960895490649653213186216004091906654",
+          "H_Adstar_Z2_at_hbar_q_85dps": "1.009915474671250874754804536850137346869788558928671251335599126144616427621198288126",
+          "unwanted_odd_fraction_at_hbar_q_15dps": "0.000971758447597376"
+        },
+        {
+          "dimension_d": "3",
+          "group": "S_4 on A_3*",
+          "H_Adstar_at_hbar_q_85dps": "1.010995260012274831922243895004395228824883526121429388282130317489900038228469243212",
+          "H_Adstar_Z2_at_hbar_q_85dps": "1.01001281682787699803264697217408108140219163292751939486192878276225403809665603914",
+          "unwanted_odd_fraction_at_hbar_q_15dps": "0.000971758447597376"
+        },
+        {
+          "dimension_d": "4",
+          "group": "S_5 on A_4*",
+          "H_Adstar_at_hbar_q_85dps": "1.011004914313947402683407104594865712460621524202091460958999424408327281977076454611",
+          "H_Adstar_Z2_at_hbar_q_85dps": "1.010012826301537137508085906927613853715568560144169209714488118617102400468133006955",
+          "unwanted_odd_fraction_at_hbar_q_15dps": "0.000981289010927787"
+        },
+        {
+          "dimension_d": "5",
+          "group": "S_6 on A_5*",
+          "H_Adstar_at_hbar_q_85dps": "1.011005870879629386913407765064704490129055825327749155692794748715260475421515905116",
+          "H_Adstar_Z2_at_hbar_q_85dps": "1.01001378192855172977631777005855029874982719795939313748227910927623955766278111719",
+          "unwanted_odd_fraction_at_hbar_q_15dps": "0.000981289010927787"
+        },
+        {
+          "dimension_d": "6",
+          "group": "S_7 on A_6*",
+          "H_Adstar_at_hbar_q_85dps": "1.01100596565780755207116987319238302800170440427902005990903495676867499902789104727",
+          "H_Adstar_Z2_at_hbar_q_85dps": "1.010013782021565382160781571764077329448727400963855361317338014898902606696949175729",
+          "unwanted_odd_fraction_at_hbar_q_15dps": "0.000981382573342788"
+        }
+      ],
+      "generic_baryon_violating_dimension_law": {
+        "formula": "2 * d_{Delta B = 1}(r_V) = 3 * (r_V + 1) for odd colour rank r_V >= 3",
+        "rV_3_SM_SU3c": {
+          "d_B1": "6",
+          "uv_suppression_power": "Lambda^-2",
+          "operator": "q^3 l"
+        },
+        "rV_5_BSM_SU5": {
+          "d_B1": "9",
+          "uv_suppression_power": "Lambda^-5",
+          "operator": "q^5 l"
+        },
+        "rV_7_QOU_SU7_dark": {
+          "d_B1": "12",
+          "uv_suppression_power": "Lambda^-8",
+          "operator": "q_D^7 l_D"
+        }
+      },
+      "generic_topological_strong_cp_law": {
+        "formula": "physical_theta = (n_simple + 1) - 1 (U1) - 1 (anomalous B+L) = n_simple - 1",
+        "SM_nSimple_2": "1 physical angle (theta_bar_3)",
+        "SM_plus_SU7dark_nSimple_3": "2 physical angles (theta_bar_3, theta_bar_7_dark)"
+      }
+    },
+    "pillar2_corollarial_d4_a4star_molien_and_hironaka": {
+      "s5_order": "120",
+      "s5_z2_order": "240",
+      "s5_z2_hironaka_primary_degrees": [
+        "2",
+        "4",
+        "6",
+        "10"
+      ],
+      "s5_z2_hironaka_secondary_degrees": [
+        "0",
+        "8"
+      ],
+      "s5_z2_secondary_syzygy": "(e_3 * e_5)^2 = (e_3^2) * (e_5^2)",
+      "evaluations_135dps": [
+        {
+          "point": "hbar_q",
+          "t_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+          "H_A4star_85dps": "1.011004914313947402683407104594865712460621524202091460958999424408327281977076454611",
+          "H_S5xZ2_Hironaka_85dps": "1.010012826301537137508085906927613853715568560144169209714488118617102400468133006955",
+          "unwanted_odd_excess_85dps": "0.0009920880124102651753211976672518587450529640579222512445113057912248815089434476552506",
+          "unwanted_odd_fraction_15dps": "0.000981289010927787",
+          "H_Higgs_N1_85dps": "1.009914519137249934862472346230732044830174622171736146944368025368669647385579096282",
+          "molien_vs_chevalley_rel_err_15dps": "0.0",
+          "z2_avg_vs_hironaka_rel_err_15dps": "1.46263150365645e-126"
+        },
+        {
+          "point": "t_1_over_5",
+          "t_85dps": "0.2",
+          "H_A4star_85dps": "1.052086672043021784616514284846860948632870486573348908651044044047224419782347996796",
+          "H_S5xZ2_Hironaka_85dps": "1.043405560007406969801690148758974664413834980268411862593107299632348978363493760972",
+          "unwanted_odd_excess_85dps": "0.008681112035614814814824136087886284219035506304937046057936744414875441418854235824439",
+          "unwanted_odd_fraction_15dps": "0.00825132782906295",
+          "H_Higgs_N1_85dps": "1.041666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "molien_vs_chevalley_rel_err_15dps": "0.0",
+          "z2_avg_vs_hironaka_rel_err_15dps": "0.0"
+        },
+        {
+          "point": "t_1_over_3",
+          "t_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "H_A4star_85dps": "1.18776049944373808010171646535282898919262555626191989828353464717101080737444373808",
+          "H_S5xZ2_Hironaka_85dps": "1.140820315771342107966549099186953136282495447920187115418113927800962078160289784731",
+          "unwanted_odd_excess_85dps": "0.04694018367239597213516736616587585291013010834173278286542071937004872921415395334918",
+          "unwanted_odd_fraction_15dps": "0.039519906323185",
+          "H_Higgs_N1_85dps": "1.125",
+          "molien_vs_chevalley_rel_err_15dps": "0.0",
+          "z2_avg_vs_hironaka_rel_err_15dps": "0.0"
+        },
+        {
+          "point": "t_1_over_2",
+          "t_85dps": "0.5",
+          "H_A4star_85dps": "1.67782898105478750640040962621607782898105478750640040962621607782898105478750640041",
+          "H_S5xZ2_Hironaka_85dps": "1.451858747916095586346482403830074080970138317808568704626052296303192360540030790927",
+          "unwanted_odd_excess_85dps": "0.2259702331386919200539272223860037480109164696978317050001637815257886942474756094828",
+          "unwanted_odd_fraction_15dps": "0.134680134680135",
+          "H_Higgs_N1_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "molien_vs_chevalley_rel_err_15dps": "8.80469103541775e-127",
+          "z2_avg_vs_hironaka_rel_err_15dps": "0.0"
+        }
+      ]
+    },
+    "pillar3_corollarial_sm_higgs_and_warsaw_d1_to_d6": {
+      "higgs_N1_hilbert_series": "1 / (1 - t^2) = 1 + t^2 + t^4 + t^6 + ...",
+      "higgs_multi_doublet_quartic_contrast": {
+        "NH_1": {
+          "bilinears": "1",
+          "quartics": "1"
+        },
+        "NH_2_2HDM": {
+          "bilinears": "4",
+          "quartics": "10"
+        },
+        "NH_3_3HDM": {
+          "bilinears": "9",
+          "quartics": "45"
+        }
+      },
+      "dim5_weinberg_deltaL_2": {
+        "polynomial_2_times_N5_complex": "Ng * (Ng + 1)",
+        "Ng1_complex": "1",
+        "Ng1_real": "2",
+        "Ng3_complex": "6",
+        "Ng3_real": "12"
+      },
+      "dim6_warsaw_complete_basis": {
+        "polynomial_4_times_B0_real": "107*Ng^4 + 2*Ng^3 + 135*Ng^2 + 60",
+        "polynomial_6_times_B1_complex": "19*Ng^4 + 3*Ng^3 + 2*Ng^2",
+        "polynomial_12_times_total_real": "397*Ng^4 + 18*Ng^3 + 413*Ng^2 + 180",
+        "Ng1_B0_warsaw_classes": "59",
+        "Ng1_B0_real": "76",
+        "Ng1_B1_unwanted_complex": "4",
+        "Ng1_B1_unwanted_real": "8",
+        "Ng1_total_real": "84",
+        "Ng3_B0_real": "2499",
+        "Ng3_B1_unwanted_complex": "273",
+        "Ng3_B1_unwanted_real": "546",
+        "Ng3_total_real": "3045"
+      },
+      "certified_ratios_85dps": {
+        "su7_dark_over_su3_sm_baryon_dim_ratio": "2.0",
+        "su5_over_su3_sm_baryon_dim_ratio": "1.5",
+        "ng1_dim6_bviol_real_fraction": "0.0952380952380952380952380952380952380952380952380952380952380952380952380952380952381",
+        "ng3_dim6_bviol_real_fraction": "0.1793103448275862068965517241379310344827586206896551724137931034482758620689655172414",
+        "ng3_over_ng1_dim5_growth": "6.0",
+        "ng3_over_ng1_dim6_b0_growth": "32.88157894736842105263157894736842105263157894736842105263157894736842105263157894737",
+        "ng3_over_ng1_dim6_b1_growth": "68.25",
+        "ng3_over_ng1_dim6_total_growth": "36.25",
+        "higgs_2hdm_over_1hdm_quartic_explosion": "10.0",
+        "dim4_physical_strong_cp_fraction_SM": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "dim4_physical_strong_cp_fraction_SM_plus_SU7dark": "0.5"
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 125,
+      "output_dps": 85,
+      "certified_quantity_count": 61,
+      "max_molien_identity_rel_err_15dps": "1.46263150365645e-126",
+      "max_rel_diff_15dps": "9.54134538890435e-124",
+      "max_rel_diff_quantity": "hbar_q_odd_frac",
+      "max_arb_rad_15dps": "5.50328410731896e-135",
+      "max_arb_rad_quantity": "ng3_over_ng1_dim6_b0_growth",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_literature": {
+      "schema": "qou.comparison_boundary_literature.v1",
+      "role": "published_invariant_theory_and_smeft_benchmarks_only",
+      "policy": "Owner Ruling #23: Published invariant-ring and SMEFT operator counts enter strictly as post-derivation comparison targets; zero external or measured literals enter any algebraic proof or derivation.",
+      "sources": {
+        "Molien_1897": "T. Molien, Sitzungsber. Konigl. Preuss. Akad. Wiss. (1897) 1152-1156",
+        "Shephard_Todd_1954": "G. C. Shephard and J. A. Todd, Canad. J. Math. 6 (1954) 274-304",
+        "Chevalley_1955": "C. Chevalley, Amer. J. Math. 77 (1955) 778-782",
+        "Weinberg_1979": "S. Weinberg, Phys. Rev. Lett. 43 (1979) 1566-1570",
+        "Grzadkowski_Warsaw_2010": "B. Grzadkowski, M. Iskrzynski, M. Misiak, J. Rosiek, JHEP 10 (2010) 085",
+        "Alonso_Jenkins_Manohar_Trott_2014": "R. Alonso, E. E. Jenkins, A. V. Manohar, M. Trott, JHEP 04 (2014) 159",
+        "Henning_Lu_Melia_Murayama_2017": "B. Henning, X. Lu, T. Melia, H. Murayama, JHEP 08 (2017) 016"
+      },
+      "published_smeft_counts": {
+        "dim5_Ng1_real": "2",
+        "dim5_Ng3_real": "12",
+        "dim6_Ng1_B0_warsaw_classes": "59",
+        "dim6_Ng1_B0_real": "76",
+        "dim6_Ng1_B1_complex": "4",
+        "dim6_Ng1_total_real": "84",
+        "dim6_Ng3_B0_real": "2499",
+        "dim6_Ng3_B1_complex": "273",
+        "dim6_Ng3_B1_real": "546",
+        "dim6_Ng3_total_real": "3045"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); generic A_d* (d=2..6) and A_4* Molien/Hironaka Hilbert series evaluated at hbar_q = 1 - q_0^-1."
+}

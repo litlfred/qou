@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/weight-two-li11-depth-reduction",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/weight-two-li11-depth-reduction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ddb6fc707cc7",
+          "ts": "28434c5ad701"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Li11DepthReduction.li11_depth_reduction_full: matches analytic Li_{1,1} identity and partial derivatives, formal power-series identity over [CommRing A] [Algebra Q A], and Dehn-Suslin symbol identity with 2-torsion error over [CommRing R]."
+      },
+      {
+        "field_hash": {
+          "md": "de9b483a4016",
+          "ts": "dd252ada5fe0",
+          "lean": "0782f8f7c23e",
+          "lean_statement": "f4233e6b0a72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "347134cda499086ef6ffd14a917ee699721cfe8b",
+        "evidence": "Verified moved/extracted Vol 0 statement against source Annex E/F block and Lean ref after move-not-copy conversion (renamedFrom, scope sentences, kind/proof justification, and lean.validation preserved from source)."
+      }
+    ]
+  }
+}

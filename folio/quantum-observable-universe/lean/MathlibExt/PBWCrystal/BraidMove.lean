@@ -13,7 +13,8 @@ of all monomials of the word `w`.
 
 **Theorem** (`BraidData.move_A1`, `move_A2`, `move_B2`). Let the word `w'` come from `w` by a braid move. Then
 `Lw S w' = Lw S w`, and a monomial of `w` is congruent modulo `q Lw S w` to the monomial of `w'` with the data changed by the
-rank-two rule at the affected letters.
+rank-two rule at the affected letters. In `move_A2_of` and `move_B2_of` the coefficients may lie in any subring in which the two PBW bases
+of the rank-two algebra are comparable.
 
 *Proof.* Write `w = u ++ m ++ v`, with `m` the letters that move, and let `τ` be the product of the `T_i` over `m`; it is
 the same for both sides by the braid relation. The monomial is `P_u(φ(b) τ(y))`, where `y` is the monomial of `v`, `φ` is
@@ -206,10 +207,11 @@ theorem move_A1 {i j : I} (hij : i ≠ j) (h : C.A i j = 0) (h' : C.A j i = 0) (
       | [(a, m), (b, n)], hl => simp at hl; obtain ⟨rfl, rfl⟩ := hl; exact ⟨(n, m), rfl⟩) u v
   exact ⟨key.1, fun a b ha hb c₁ c₂ => key.2 a b ha hb (c₁, c₂)⟩
 
-include hS
-
-/-- **A 3-term move** `(i, j, i) → (j, i, j)`: the data change by the rule of `sl₃` (`A2.M`), read by roots. -/
-theorem move_A2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (u v : List I) :
+omit [Nontrivial K] in
+/-- The move, from the comparison of the two PBW bases in rank two. -/
+theorem move_A2_of {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) {S : Subring K}
+    (c1 : latt S (A2.B' (q ^ C.d i)) = latt S (A2.B (q ^ C.d i)))
+    (c2 : ∀ c, Cong q (latt S (A2.B (q ^ C.d i))) (A2.B' (q ^ C.d i) (A2.M c)) (A2.B (q ^ C.d i) c)) (u v : List I) :
     D.lat S (u ++ [j, i, j] ++ v) = D.lat S (u ++ [i, j, i] ++ v) ∧
       ∀ a b : List (I × ℕ), a.map Prod.fst = u → b.map Prod.fst = v → ∀ c : A2.Dat,
         Cong q (D.lat S (u ++ [i, j, i] ++ v))
@@ -218,7 +220,6 @@ theorem move_A2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (u v : List I) 
   have hij : i ≠ j := by rintro rfl; rw [C.diag] at h; omega
   have hd : C.d j = C.d i := by have := C.symm i j; rw [h, h'] at this; omega
   set p : Kˣ := q ^ C.d i with hp
-  have hpS : AtZero S p := hS.pow (C.d_pos i)
   have hs1 := D.serre i j hij
   have hs2 := D.serre j i hij.symm
   have hl : C.serreLen i j = 2 := by simp [SymmCartan.serreLen, h]
@@ -240,10 +241,8 @@ theorem move_A2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (u v : List I) 
   have φ2 : φ (A2.x2 p) = D.F j := by simp [φ]
   have φ12 : φ (A2.x12 p) = D.T i (D.F j) := by rw [D.T_F_one i j h, A2.x12]; simp [φ1, φ2, hp]
   have φ21 : φ (A2.x21 p) = D.T j (D.F i) := by rw [D.T_F_one j i h', A2.x21]; simp [φ1, φ2, hd, hp]
-  have k := fun a => (A2.exists_kashiwaraOps (isUnit_qInt hpS) a).some
-  obtain ⟨c1, c2⟩ := (A2.isCrystalPair hpS k).compare
   have key := move_of (Q := fun i => q ^ C.d i) (F := D.F) (T := D.T) c1
-    (fun c => (c2 c).of_pow hS (C.d_pos i)) φ
+    c2 φ
     ((D.T i).comp ((D.T j).comp (D.T i))) (m := [i, j, i]) (m' := [j, i, j])
     (d := fun c => [(i, c.1), (j, c.2.1), (i, c.2.2)]) (d' := fun c => [(j, c.2.2), (i, c.2.1), (j, c.1)])
     (fun c v => by
@@ -264,9 +263,11 @@ theorem move_A2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (u v : List I) 
         simp at hl; obtain ⟨rfl, rfl, rfl⟩ := hl; exact ⟨(r, n, m), rfl⟩) u v
   exact ⟨key.1, key.2⟩
 
-/-- **A 4-term move** `(i, j, i, j) → (j, i, j, i)`, with `α_i` long: the data change by the rule of `B₂` (`B2.M`), read by
-roots. -/
-theorem move_B2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (u v : List I) :
+omit [Nontrivial K] in
+/-- The move, from the comparison of the two PBW bases in rank two. -/
+theorem move_B2_of {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) {S : Subring K}
+    (c1 : latt S (B2.B' (q ^ C.d j)) = latt S (B2.B (q ^ C.d j)))
+    (c2 : ∀ c, Cong q (latt S (B2.B (q ^ C.d j))) (B2.B' (q ^ C.d j) (B2.M c)) (B2.B (q ^ C.d j) c)) (u v : List I) :
     D.lat S (u ++ [j, i, j, i] ++ v) = D.lat S (u ++ [i, j, i, j] ++ v) ∧
       ∀ a b : List (I × ℕ), a.map Prod.fst = u → b.map Prod.fst = v → ∀ c : B2.Dat,
         Cong q (D.lat S (u ++ [i, j, i, j] ++ v))
@@ -276,7 +277,6 @@ theorem move_B2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (u v : List I) 
   have hd : C.d i = C.d j * 2 := by have := C.symm i j; rw [h, h'] at this; omega
   set p : Kˣ := q ^ C.d j with hp
   have hp2 : q ^ C.d i = p ^ 2 := by rw [hd, pow_mul]
-  have hpS : AtZero S p := hS.pow (C.d_pos j)
   have hs1 := D.serre i j hij
   have hs2 := D.serre j i hij.symm
   have hl : C.serreLen i j = 2 := by simp [SymmCartan.serreLen, h]
@@ -304,10 +304,8 @@ theorem move_B2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (u v : List I) 
     rw [D.TT_F_short i j h h', B2.x12']; simp [φ1, φ2, hp]
   have φ122' : φ (B2.x122' p) = D.T j (D.F i) := by
     rw [D.T_F_two i j h h', B2.x122']; simp [φ1, φ2, dp_map, hp]
-  have k := fun a => (B2.exists_kashiwaraOps (isUnit_qInt hpS) (isUnit_qInt hpS.sq) a).some
-  obtain ⟨c1, c2⟩ := (B2.isCrystalPair hpS k).compare
   have key := move_of (Q := fun i => q ^ C.d i) (F := D.F) (T := D.T) c1
-    (fun c => (c2 c).of_pow hS (C.d_pos j)) φ
+    c2 φ
     ((D.T i).comp ((D.T j).comp ((D.T i).comp (D.T j)))) (m := [i, j, i, j]) (m' := [j, i, j, i])
     (d := fun c => [(i, c.1), (j, c.2.1), (i, c.2.2.1), (j, c.2.2.2)])
     (d' := fun c => [(j, c.2.2.2), (i, c.2.2.1), (j, c.2.1), (i, c.1)])
@@ -328,6 +326,33 @@ theorem move_B2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (u v : List I) 
       | [(a, m), (b, n), (c, r), (e, s)], hl =>
         simp at hl; obtain ⟨rfl, rfl, rfl, rfl⟩ := hl; exact ⟨(s, r, n, m), rfl⟩) u v
   exact ⟨key.1, key.2⟩
+
+include hS
+
+/-- **A 3-term move** `(i, j, i) → (j, i, j)`: the data change by the rule of `sl₃` (`A2.M`), read by roots. -/
+theorem move_A2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (u v : List I) :
+    D.lat S (u ++ [j, i, j] ++ v) = D.lat S (u ++ [i, j, i] ++ v) ∧
+      ∀ a b : List (I × ℕ), a.map Prod.fst = u → b.map Prod.fst = v → ∀ c : A2.Dat,
+        Cong q (D.lat S (u ++ [i, j, i] ++ v))
+          (D.mon (a ++ [(j, (A2.M c).2.2), (i, (A2.M c).2.1), (j, (A2.M c).1)] ++ b))
+          (D.mon (a ++ [(i, c.1), (j, c.2.1), (i, c.2.2)] ++ b)) := by
+  have hpS : AtZero S (q ^ C.d i) := hS.pow (C.d_pos i)
+  have k := fun a => (A2.exists_kashiwaraOps (isUnit_qInt hpS) a).some
+  obtain ⟨c1, c2⟩ := (A2.isCrystalPair hpS k).compare
+  exact D.move_A2_of h h' c1 (fun c => (c2 c).of_pow hS (C.d_pos i)) u v
+
+/-- **A 4-term move** `(i, j, i, j) → (j, i, j, i)`, with `α_i` long: the data change by the rule of `B₂` (`B2.M`), read by
+roots. -/
+theorem move_B2 {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (u v : List I) :
+    D.lat S (u ++ [j, i, j, i] ++ v) = D.lat S (u ++ [i, j, i, j] ++ v) ∧
+      ∀ a b : List (I × ℕ), a.map Prod.fst = u → b.map Prod.fst = v → ∀ c : B2.Dat,
+        Cong q (D.lat S (u ++ [i, j, i, j] ++ v))
+          (D.mon (a ++ [(j, (B2.M c).2.2.2), (i, (B2.M c).2.2.1), (j, (B2.M c).2.1), (i, (B2.M c).1)] ++ b))
+          (D.mon (a ++ [(i, c.1), (j, c.2.1), (i, c.2.2.1), (j, c.2.2.2)] ++ b)) := by
+  have hpS : AtZero S (q ^ C.d j) := hS.pow (C.d_pos j)
+  have k := fun a => (B2.exists_kashiwaraOps (isUnit_qInt hpS) (isUnit_qInt hpS.sq) a).some
+  obtain ⟨c1, c2⟩ := (B2.isCrystalPair hpS k).compare
+  exact D.move_B2_of h h' c1 (fun c => (c2 c).of_pow hS (C.d_pos j)) u v
 
 end BraidData
 

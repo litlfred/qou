@@ -18,6 +18,6 @@ local notation "E3" => Fin 3 → ℝ
 variable (P Q : Polygon ℝ E3)
 
 lemma isCompact_segment₃ (a b : E3) : IsCompact (segment ℝ a b) := by
-  rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull
+  rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)
 
 end QOU.MathlibExt.PL

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lovelace1843",
+  "type": "article-journal",
+  "title": "Sketch of the Analytical Engine invented by Charles Babbage, Esq., by L. F. Menabrea, with notes by the translator",
+  "author": [
+    {
+      "family": "Lovelace",
+      "given": "Ada"
+    }
+  ],
+  "container-title": "Scientific Memoirs",
+  "volume": "3",
+  "page": "666-731",
+  "issued": {
+    "date-parts": [
+      [
+        1843
+      ]
+    ]
+  },
+  "URL": "https://gutenberg.org/ebooks/75107",
+  "note": "Title and year checked 2026-12-29 on the text at the URL; pages from the encyclopedia article on Note G. The notes are signed A.A.L."
+}

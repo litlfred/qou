@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T11:59:33.927892+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 6022,
+  "computedAt": "2027-01-02T14:57:52.354420+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
+  "durationMs": 6993,
   "computation": "qbeta-eta-square-fibre-probe",
   "scriptFile": "qbeta_eta_square_fibre_probe.py",
-  "scriptHash": "b8e385d4c21b",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "068f54b7e82e",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,5 +52,8 @@
   "verdict": {
     "cosh_sinh_fibre_compatible_through_ord": false,
     "eta_sq_is_u_series_through_ord": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "orients dnet sign at canonical proton pin q_parameter.Q_MP for ORD-17 eta-square fibre-descent check"
 }

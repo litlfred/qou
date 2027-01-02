@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_route75_multiknot_gluing_symbolic_probe.py",
   "probe": "qbeta_route75_multiknot_gluing_symbolic",
   "beans": [
     "qou-m015",

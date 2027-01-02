@@ -2,6 +2,9 @@ import MathlibExt.TiltingSl2.Filtration
 import MathlibExt.TiltingSl2.Twist
 import MathlibExt.TiltingSl2.WeylModules
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Filtrations of `M ⊗ V`
 

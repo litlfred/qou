@@ -1,6 +1,9 @@
 import BraidKnotOctonion.QuantumGLIntertwine
 import BraidKnotOctonion.QuantumGLWeights
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The weight decomposition of `(R^d)^{⊗(m+1)}` and its highest-weight spaces, over any ring
 
@@ -150,7 +153,7 @@ noncomputable def weights (d n : ℕ) : Finset (Fin d → ℕ) :=
 theorem sum_weightEnd_eq_one :
     ∑ μ ∈ weights d n, (weightEnd μ : Module.End R (Tensor R d n)) = 1 := by
   refine LinearMap.ext fun v => funext fun a => ?_
-  rw [LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_apply]
+  rw [LinearMap.coe_sum, Finset.sum_apply, Finset.sum_apply]
   simp only [weightEnd_apply, Module.End.one_apply]
   rw [Finset.sum_eq_single (content a)]
   · simp

@@ -21,7 +21,7 @@ open KaehlerDifferential MathlibExt.SymmetricDifferentials
 theorem eq_top_of_equiv_dual {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V]
     (U W : Submodule k V) (hW : W = ⊥) (e : (V ⧸ U) ≃ₗ[k] Module.Dual k ↥W) : U = ⊤ := by
   subst hW
-  exact Submodule.subsingleton_quotient_iff_eq_top.1 e.toEquiv.subsingleton
+  exact Submodule.Quotient.subsingleton_iff.1 e.toEquiv.subsingleton
 
 section Global
 
@@ -51,7 +51,8 @@ theorem global_basis (n : ℤ) : ∃ B : Module.Basis {i : Idx // 0 ≤ i.2 ∧ 
     Subtype.val_injective
   have e : Submodule.span k (Set.range (xfam k ∘ (Subtype.val : {i : Idx // 0 ≤ i.2 ∧ i.2 ≤ n - wt i.1} → Idx)))
       = im₄ k ⊓ im₃ k n := by
-    rw [global_eq_span, Set.range_comp, Subtype.range_coe]; rfl
+    rw [global_eq_span, Set.range_comp]
+    exact congrArg (fun S => Submodule.span k (xfam k '' S)) Subtype.range_coe
   refine ⟨(Module.Basis.span h).map (LinearEquiv.ofEq _ _ e), fun i => ?_⟩
   rw [Module.Basis.map_apply, LinearEquiv.coe_ofEq_apply, Module.Basis.span_apply]
   rfl

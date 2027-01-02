@@ -177,10 +177,10 @@ def main() -> int:
     wb.add_data("I_T_2mu_q0_q10", qcoeffs(index(2, 0)))
     wb.add_data("formula", "sum_k q^k J_D(2k,k,x) J_D(2k-x+2y,k,-2y)  (1604.02688 Ex 4.1)")
     wb.add_data("normalization_is_triality", "J_D symmetric form eq(4) = S_3 triality (#3868)")
-    wb.add_assertion("index_matches_primary_source", computed=float(all_ok),
+    wb.add_assertion("index_matches_primary_source", computed=1.0 if all_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="I_T(0), I_T(lam), I_T(2mu) match 1604.02688 Ex 4.1 to q^10")
-    wb.add_assertion("index_is_power_series", computed=float(neg_ok),
+    wb.add_assertion("index_is_power_series", computed=1.0 if neg_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="no negative q-powers (1-efficient, Cor 10.21)")
     wb.save(extra={

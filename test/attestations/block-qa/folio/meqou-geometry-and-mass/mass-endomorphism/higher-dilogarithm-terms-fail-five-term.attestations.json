@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/higher-dilogarithm-terms-fail-five-term",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/higher-dilogarithm-terms-fail-five-term"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a52955cccde4",
+          "ts": "293109df6f4d",
+          "lean": "8a22a1cb0848",
+          "lean_statement": "f554efa01bc8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31c03e7092a188c2acc22bd97a84731cd571a3c7",
+        "evidence": "An independent review agent compared (a) with polynomial_eq_zero_of_fiveTerm, of which it is the case of rational functions over a field, and (b) with order_coeff_eq_zero_of_fiveTerm, and checked both proofs. It found one false remark: the Rogers dilogarithm satisfies the relation only after pi^2/6 is subtracted. This, the source of the expansion, the word non-zero and the author note were corrected and not re-reviewed; the author checked the constant at one point by computer. The expansion and the remarks on triangulations are not in this Lean file."
+      }
+    ]
+  }
+}

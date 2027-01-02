@@ -74,5 +74,13 @@
  },
  "note": "units eps=lam=1, mpmath 40 dps, no datum read",
  "q0Anchor": "independent",
- "q0AnchorReason": "pure polynomial minima in units eps=lam=1; never reads q0"
+ "q0AnchorReason": "pure polynomial minima in units eps=lam=1; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:42.466004+00:00",
+ "scriptFile": "cluster_min_probe.py",
+ "scriptHash": "d0470b0088a4",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

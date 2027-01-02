@@ -173,7 +173,13 @@ def main():
         "measured words, as in the off-diagonal probes. A pass says a "
         "diagonal tailChain should be the same proof with blockPassFromTwo "
         "substituted; it does not say the Lean composes.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov diagonal tail check "
+            "over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  steps  fit-both  hpark(engine)  hpark(reordered)  zero")
     for r in rows:

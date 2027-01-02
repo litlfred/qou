@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mcguire1964",
+  "type": "article-journal",
+  "title": "Study of Exactly Soluble One-Dimensional N-Body Problems",
+  "author": [
+    {
+      "family": "McGuire",
+      "given": "J. B."
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "5",
+  "issue": "5",
+  "page": "622-636",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1704156",
+  "URL": "https://doi.org/10.1063/1.1704156",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}
