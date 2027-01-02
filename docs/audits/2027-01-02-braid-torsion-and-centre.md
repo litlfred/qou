@@ -11,7 +11,8 @@ image of an equivariant map is not commutative, a braid outside the centre commu
 ## Literature
 
 - Garside 1969: positive braids embed, least common multiples, the centre. All of this is classical.
-- Dehornoy, arXiv:math/0311327 (J. Algebra 281): no torsion from least common multiples alone. Our proof is the same idea, written with an order.
+- Dehornoy, arXiv:math/0311327 (J. Algebra 281): no torsion, from least common multiples and the absence of invertible positive elements. Ours is a variant: it bounds the powers of a torsion element in an order.
+- Older proofs of the two facts exist (from memory, not looked up: Chow 1948 for the centre, Fox and Neuwirth 1962 for torsion). Garside is cited as the source of the method, not for priority.
 - Mathlib has no braid groups. The repository had the half twist and its commutation rule (`monoidGarside_intertwine`), not cancellation.
 
 ## Lean
@@ -23,7 +24,7 @@ image of an equivariant map is not commutative, a braid outside the centre commu
 | `HeckeTemperleyLieb/BraidGarside.lean` | `toBraid_injective`, `exists_frac`, `braid_torsion_free`, `braid_centre`, `exponentSum_full`, together `braid_garside` |
 | `QOU/BringsSurface/ThirtyStrands.lean` | `torsion_and_centre` replaces a hypothesis; `exists_commuting`; `braid_labellings` |
 
-The first module also covers the positive monoids of types D and E, which are not used here. All three modules except the last one are general and
+The first module also covers the positive monoids of types D and E, which are not used here. The first three modules are general and
 should move to the mathlib4 fork (bean qou-cxgm).
 
 ## What is left: (R)
