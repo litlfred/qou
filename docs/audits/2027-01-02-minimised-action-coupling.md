@@ -34,3 +34,23 @@ From `prop:qou-canonical-action`: S_q = q·tr(R_∫) + tr(𝒟²) + ∫_A S(ψ)�
 ## 4. Verdict
 
 (c) is not reached: K_L has two free factors, the scale of the generator and the unit of the action. So the honest result is the one the rule names: **the axioms give ratios of couplings, not α.** Ratios of two directions' K at the same point do not depend on the unit of the action (`schur_scale`). They still depend on the relative normalisation of the two generators. No value was compared with 137.
+
+## 5. The twist by θ·a, following the coordinator's first pass (checked 2027-01-02)
+
+Set-up: `module-connection-twist` item 4 gives 𝒟 → 𝒟 + hθr, with h = 1 − q⁻¹ and r right multiplication by ι(a). The action is tr 𝒟² + λ⟨ψ, 𝒟ψ⟩, with λ the scale of ∫_A. Lean: [`TwistedActionContactTerm.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TwistedActionContactTerm.lean) (exit 0; standard axioms only).
+
+1. **The expansion, S(θ) = c + h(2d + λJ)θ + h²tθ².** Here d = tr(𝒟r), t = tr r² and J = ⟨ψ, rψ⟩. Correct; `trace_sq_expand` proves it for any cyclic additive trace.
+2. **The stationary value, c − (2d + λJ)²/(4t).** Correct (`quadratic_stationary`, `quadratic_value`; 2 and t units). The factor h cancels, and so does the scale of the one-form (`square_over_square`). The part quadratic in the charge is −λ²J²/(4t); λ does *not* cancel. **Addition to the first pass:** the same value contains −λ d J/t and −d²/t, so it is a pure J² term only when tr(𝒟r) = 0 at the background. This is also a Schur complement (§2) with θ as the interior variable and J as its source.
+3. **tr Q = 0 and tr Q² = 16 on three generations of 1 ⊕ 10 ⊕ 5̄.** Correct, with ordinary multiplicities (`sm_charge_sums`). **Caveats:**
+   - S2 fixes only the number three; the multiplets are S1.
+   - A categorical trace weights each simple by its quantum dimension. It would give a q-dependent value, and Q = T₃ + Y is not an intertwiner of the q-deformed doublet. Which trace applies is not settled, so 16 is a q = 1 statement.
+   - Reading the contact coefficient as α, as e², or as e²/4π is a further convention. Whether E is M or M ⊕ M* is a choice.
+   - No value was compared with a measured coupling.
+4. **Contact term: tr 𝒟² has no curvature-squared term.** Correct per `prop:qou-canonical-action` and `dirac-power-expansion-action-terms` item 2. **But the book is not consistent on this:** `categorical-action-vs-chern-simons` says the archimedean image of tr(L_q) is "the sum of the Einstein–Hilbert, Yang–Mills, and Dirac actions", and `instanton-intro` speaks of "the Yang–Mills term attached to the canonical action". This is an owner question; no page was edited.
+5. **Second order in θ of tr 𝒟⁴: h²(6 tr(𝒟²r²) + tr([𝒟, r]²)).** Correct. It equals h²(4 tr(𝒟²r²) + 2 tr(𝒟r𝒟r)) (`fourth_power_words`), the same weights as the corpus's traced fourth power (`dirac-power-expansion` item 3). The Chamseddine–Connes comparison is cited in the corpus (`chamseddine-connes-1997`), but the paper is not held in `library/`, so it was not checked against its text.
+
+**Answers to the coordinator's questions.**
+- **(i) Is λ = 1 forced?** No. `qou-canonical-action-scale` leaves λ free. The O_q(SU(2)) model fixes h(1) = 1 as part of its data (`comodule-universe` item 1), which is a property of that model, not an axiom. The normalisation of ψ is not forced either, and J² scales as the fourth power of it.
+- **(ii) Is E = M forced?** Not derived. The state term pairs through the antipode S(ψ), so the dual enters somewhere; which module is twisted is a choice.
+- **(iii) Does the tetrahedral K equal tr(r²)?** Both are Schur complements, but they are responses of different things: the charge of a state here, the boundary holonomy of a cusp there. No identification is made.
+- **(iv) No propagating photon at second order?** True of tr 𝒟² alone, and the book says so itself in two places. But it contradicts the archimedean reading quoted in item 4 of this section.
