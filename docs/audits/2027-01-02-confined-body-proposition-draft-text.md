@@ -1,6 +1,6 @@
 # Draft text: a confined body seen from outside
 
-2027-01-02. Work item qou-vwl3. **Proposed wording only.** No page, label or definition changes in this pull request. Nothing lands on a page without the owner's card.
+2027-01-02. Work item qou-vwl3. **Answered 2027-01-02:** the owner said "Yes, nucleon as remark (Recommended)". The blocks are now [the proposition](../../folio/meqou-foundations/quantum-observable-universes/confined-body-from-outside.md), [its proof](../../folio/meqou-foundations/quantum-observable-universes/confined-body-from-outside-proof.md) and [the remark](../../folio/meqou-foundations/quantum-observable-universes/confined-body-nucleon.md). There the processes are called $f_j$, since $T$ is the time. The text below is the draft as it was.
 
 It puts the result of [the note on a confined body](2027-01-02-a-confined-body-from-outside.md) into a proposition for the book. The Lean is on main: [`ConfinedFromOutside.lean`](../../folio/quantum-observable-universe/lean/QOU/Electromagnetism/ConfinedFromOutside.lean).
 
