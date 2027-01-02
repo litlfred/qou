@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/rem-unmapped-torus-knots",
     "papers/meqou-standard-model/blocks/def-electron-knot"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [
     "torus-knot",
     "prime-power",

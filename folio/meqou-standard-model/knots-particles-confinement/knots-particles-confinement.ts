@@ -286,8 +286,6 @@ export default chapter({
         "even-twist-action-convexity",
         "even-twist-action-convexity-proof",
         "even-twist-action-convexity-reading",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
         "force-carrier-bring-uniqueness-proof",
         "trace-fixing-symmetric-group-action",

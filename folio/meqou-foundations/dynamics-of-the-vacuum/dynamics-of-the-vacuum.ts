@@ -110,6 +110,8 @@ export default chapter({
         "two-eigenvalue-strand-proof",
         "strand-dimension-duality",
         "strand-dimension-duality-proof",
+        "multiplicative-families-of-shapes",
+        "multiplicative-families-of-shapes-proof",
         "strand-pair-endomorphisms",
         "strand-pair-endomorphisms-proof",
         "exterior-states-of-a-sum",

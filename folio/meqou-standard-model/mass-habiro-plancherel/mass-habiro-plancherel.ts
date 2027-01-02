@@ -173,6 +173,8 @@ export default chapter({
         "calibration-cohomology-alignment",
         "equivariant-hodge-moduli-calibration-reading",
         "bar-parity-split",
+        "bar-parity-split-proof",
+        "bar-parity-split-reading",
         "wenzl-A-operator",
         "hecke-1d-irrep-closed-form-character",
         "hecke-1d-irrep-closed-form-character-proof",

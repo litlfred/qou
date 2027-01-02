@@ -5,6 +5,6 @@ export default proof({
   title: "Seifert genera of the trefoil and the cinquefoil",
   uses: [
     "prop:bring-trefoil-cinquefoil-channel",
-    "prop:torus-embeddable-complete",
+    "prop:torus-knot-generators",
   ],
 });
