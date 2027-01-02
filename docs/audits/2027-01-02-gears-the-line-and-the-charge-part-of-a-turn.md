@@ -1,7 +1,7 @@
-# Gears, the line, and the photon part of a turn
+# Gears, the line, and the charge part of a turn
 
 2027-01-02. Work item qou-vwl3. Research note: no page, number or definition changes. Follows `2027-01-02-all-strands-one-photon-loop.md` and
-`2027-01-02-the-photon-as-stabiliser-and-lens.md`. The carry between two gears is in the two-strands session's note on nine as a gear (#22828).
+`2027-01-02-the-charge-symmetry-and-its-lens.md`. The carry between two gears is in the two-strands session's note on nine as a gear (#22828).
 
 Owner, 2027-01-02, as relayed by the swarm manager:
 - "[V.W] shoudl give the wight of the second gear ratio or so, no?"
@@ -9,6 +9,8 @@ Owner, 2027-01-02, as relayed by the swarm manager:
 - "not clear what is open/what is being calculated.  is it that maybe V+W* or W, W* interaction of whavet on L picks up somehitn.."
 
 ## The rules, committed before anything is proved
+
+The text is left as committed. "Photon part" in it means the part along the charge, called *charge part* below; the photon itself is another object (see the note before this one).
 
 Strands `X`, `Y` of coprime degrees `d`, `e` with trivial determinants, charged as `X ⊗ L^(ek)` and `Y ⊗ L^(-dk)`. `u` is the crossing of `L` with itself.
 
@@ -23,7 +25,7 @@ Strands `X`, `Y` of coprime degrees `d`, `e` with trivial determinants, charged 
 1. **Bare gears do not touch.** With coprime degrees and trivial determinants the turn of `X` around `Y` is 1. So `V` around `W` gives no ratio.
 2. **The line joins them.** The charged strands go around each other by `u^(-2dek²)`. By itself this is as free as `u`.
 3. **Under the one-scale premise it is a power of `q`:** `q^(-2/(d+e))`, for the Standard Model `q^(-2/5)`. The charge unit `k` drops out.
-4. **Under the same premise the photon part of a turn has a fixed exponent.** For states of charges `a`, `b` it is `q^(2ab/(Q,Q))`, and `q^(3ab/2)` in the Standard Model. The corpus lists
+4. **Under the same premise the charge part of a turn has a fixed exponent.** For states of charges `a`, `b` it is `q^(2ab/(Q,Q))`, and `q^(3ab/2)` in the Standard Model. The corpus lists
    electromagnetism as `q^(a Q₁Q₂)` with the exponent not fixed (table of forces as double braid channels). The premise fixes it, and the charge test is met.
 5. **What is open** is the step from a turn to a coupling. No rule of the book gives it. The natural classical one contradicts the formula the book uses.
 
@@ -54,15 +56,15 @@ premise says that the charged strands cross as if they were parts of one strand 
 
 **The order of the gears.** `[de]_q = [d]_q [e]_(q^d) = [e]_q [d]_(q^e)`: either gear can come first. This is arithmetic (`teeth_mul` in #22828) and does not use the crossings.
 
-## The photon part of a turn
+## The charge part of a turn
 
 Under the premise the exponents of `q` on letters come from the form in which the five letters are orthonormal, on weights that add to 0. Take `Q` with the charge 1 on the upper letter of `V`, 0 on the lower, and `-1/r` on
 each of `r` letters of `W`.
 
-- **The split.** A weight `x` is its charge `a` times `Q/(Q,Q)` plus a part that does not see `Q`. So the form of `x` and `y` is `ab/(Q,Q)` plus the rest (Lean, `photon_part`, cleared of fractions).
+- **The split.** A weight `x` is its charge `a` times `Q/(Q,Q)` plus a part that does not see `Q`. So the form of `x` and `y` is `ab/(Q,Q)` plus the rest (Lean, `charge_part`, cleared of fractions).
 - **The norm.** `(Q,Q) = 1 + 1/r` (Lean, `norm_of_charge`, in units of `1/r`), so `4/3` for three colours. A full turn has twice the crossing's exponent: `2ab/(Q,Q) = 3ab/2`.
 - **The weak share** of the norm is `(T₃,T₃)/(Q,Q) = r/(2(r+1))`, which is `3/8` at `r = 3`. This is the value already on the page `rem:weak-mixing-angle-what-is-missing`.
-- **General degrees.** With `d > 2` the vacuum on one letter of `X` leaves `d - 1` letters that are not told apart. There is one photon that treats them alike, with the charge `1/(d-1)` on each and
+- **General degrees.** With `d > 2` the vacuum on one letter of `X` leaves `d - 1` letters that are not told apart. There is one charge symmetry that treats them alike, with the charge `1/(d-1)` on each and
   `(Q,Q) = 1/(d-1) + 1/e`.
 
 This is the diagonal part of the turn. The crossing of `V` also exchanges letters, and that part is not a number.
@@ -72,16 +74,16 @@ rule "product of the gears, and the next integer" is refuted as the source of 9 
 
 ## Which trace
 
-Is the photon the difference between the pair `V V*` and the pair `W W*`?
+Is the charge the difference between the pair `V V*` and the pair `W W*`?
 
 - The neutral processes on `V + W` are `e_V` and `e_W`, by independence. The line charge is `3 e_V - 2 e_W`, or `e_V/2 - e_W/3`. So its line part is such a difference.
 - The combination with quantum trace 0 is `e_V/[2] - e_W/[3]`, with quantum norm `1/[2] + 1/[3]`. **It is not the line charge**, unless `[2] = 2`: the line charge has the quantum trace `-(2δ+1)(δ-2)` with `δ = [2]` (Lean, `line_trace`; the same number is
   on the page above).
-- The axioms decide between the two. The line is carried a whole number of times, and both determinants are neutral when the letters are counted plainly. So the photon's charges are plain numbers and not quantum integers.
+- The axioms decide between the two. The line is carried a whole number of times, and both determinants are neutral when the letters are counted plainly. So the electric charges are plain numbers and not quantum integers.
 - The exponent `3/2` uses no trace. It comes from the crossing's own form on weights, where each letter counts once. A quantum trace would enter only in the other premise, one action with one trace. There the quantum trace also mixes
-  `T₃` with `Y`, as the page says, so the split into photon and the rest would itself change.
+  `T₃` with `Y`, as the page says, so the split into charge and the rest would itself change.
 
-The weight inside `V` must be added to get `Q`. It is no process, so no combination of `e_V` and `e_W` is the whole photon.
+The weight inside `V` must be added to get `Q`. It is no process, so no combination of `e_V` and `e_W` is the whole charge.
 
 ## From a turn to a coupling
 
@@ -97,14 +99,14 @@ So the two cannot hold together. Nothing here chooses between them, and no value
 
 ## Against the tests
 
-The photon part is a fixed number times `ab`: passed, under Rule S. Nothing was chosen to reach a value. Rule G fails for bare strands and holds for charged ones only with Rule S.
+The charge part is a fixed number times `ab`: passed, under Rule S. Nothing was chosen to reach a value. Rule G fails for bare strands and holds for charged ones only with Rule S.
 
 ## What is being calculated, and what is open
 
 | | |
 |---|---|
 | Derived from the axioms | Which states have which charge; which pairs the line sees |
-| Derived from the one-scale premise | The exponent of `q` in the photon part of a turn |
+| Derived from the one-scale premise | The exponent of `q` in the charge part of a turn |
 | A premise, not derived | One scale for all charged strands |
 | Open | The step from a turn to a coupling |
 | Chosen on the page | `q^(-1)`, 9 and 10 |

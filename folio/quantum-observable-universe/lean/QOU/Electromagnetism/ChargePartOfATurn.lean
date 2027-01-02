@@ -4,13 +4,13 @@ import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# One scale for two charged strands, and the photon part of a turn
+# One scale for two charged strands, and the charge part of a turn
 
 Strands of degrees `d`, `e` with crossing scales `s ^ (-e)`, `s ^ (-d)` and `q = s ^ (d e)` carry the line charges `e k` and `-d k`.
 
 * `one_scale_degrees`: all crossings have one scale exactly if `s = u ^ ((d + e) k ^ 2)`.
 * `mutual_turn`, `self_turn`: the parts of the line in the full turns, as powers of `q`, cleared of fractions.
-* `photon_part`: a form on weights splits into its part along `Q`, which is the product of the charges, and a part that does not see `Q`.
+* `charge_part`: a form on weights splits into its part along `Q`, which is the product of the charges, and a part that does not see `Q`.
 * `norm_of_charge`: the norm of `Q` over the letters.
 * `line_trace`: the line charge does not have quantum trace `0`.
 -/
@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open Finset
 
-namespace QOU.Electromagnetism.PhotonPartOfATurn
+namespace QOU.Electromagnetism.ChargePartOfATurn
 
 section Scale
 
@@ -60,9 +60,9 @@ section Form
 
 variable {R ι : Type*} [CommRing R] (s : Finset ι)
 
-/-- **The photon part of a turn is the product of the charges.** For weights `x`, `y` and a direction `Q` with norm `N`, let `a`, `b` be their
+/-- **The charge part of a turn is the product of the charges.** For weights `x`, `y` and a direction `Q` with norm `N`, let `a`, `b` be their
 charges. Then `N x - a Q` and `N y - b Q` have charge `0`, and `N ^ 2` times the form of `x` and `y` is `N a b` plus the form of these two. -/
-theorem photon_part (Q x y : ι → R) (N a b : R) (hN : ∑ i ∈ s, Q i * Q i = N) (ha : ∑ i ∈ s, Q i * x i = a) (hb : ∑ i ∈ s, Q i * y i = b) :
+theorem charge_part (Q x y : ι → R) (N a b : R) (hN : ∑ i ∈ s, Q i * Q i = N) (ha : ∑ i ∈ s, Q i * x i = a) (hb : ∑ i ∈ s, Q i * y i = b) :
     ∑ i ∈ s, (N * x i - a * Q i) * Q i = 0 ∧
     N ^ 2 * ∑ i ∈ s, x i * y i = N * (a * b) + ∑ i ∈ s, (N * x i - a * Q i) * (N * y i - b * Q i) := by
   have e1 : ∑ i ∈ s, (N * x i - a * Q i) * Q i = N * ∑ i ∈ s, Q i * x i - a * ∑ i ∈ s, Q i * Q i := by
@@ -90,4 +90,4 @@ theorem line_trace {R : Type*} [CommRing R] (δ : R) :
     3 * δ + (-2) * (δ ^ 2 - 1) = -((2 * δ + 1) * (δ - 2)) ∧ (δ ^ 2 - 1) * δ + (-δ) * (δ ^ 2 - 1) = 0 := by
   constructor <;> ring
 
-end QOU.Electromagnetism.PhotonPartOfATurn
+end QOU.Electromagnetism.ChargePartOfATurn

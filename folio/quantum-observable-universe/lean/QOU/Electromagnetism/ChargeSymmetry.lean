@@ -2,18 +2,20 @@ import QOU.Electromagnetism.GenericChargeVertex
 import QOU.PreTranscription.T0RingFree
 
 /-!
-# The photon as the stabiliser of the vacuum, and observation as conjugation
+# The charge symmetry as the stabiliser of the vacuum, and observation as conjugation
 
 A tensor automorphism `g` of a transcription acts on one weight by a unit `t` and on the charge line by a unit `z`, so on a state of charge
-`x = (x₁, x₂)` by `t ^ x₁ * z ^ x₂`. The photon is what fixes the vacuum.
+`x = (x₁, x₂)` by `t ^ x₁ * z ^ x₂`. The charge symmetry is what fixes the vacuum. It is not the photon, which is the class of the element
+`1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹`; conjugation by the charge symmetry leaves that element alone, as it does every process.
 
-* `photon_one_parameter`: for a vacuum charge `h` with coprime entries the pairs `(t, z)` that fix the vacuum are one parameter `s`.
-* `photon_acts`: on a state `x` this parameter acts by `s ^ det (h, x)`.
+* `one_parameter`: for a vacuum charge `h` with coprime entries the pairs `(t, z)` that fix the vacuum are one parameter `s`.
+* `acts_by_det`: on a state `x` this parameter acts by `s ^ det (h, x)`.
 * `det_matter`: on matter the determinant counts the upper letters of `V` minus a third of the strands `W`.
-* `quantum_stabiliser`: for `q ≠ 1` the stabiliser in the quantum group has nothing else. `classical_extra`: at `q = 1` it has.
+* `quantum_stabiliser`: for `1 - q` a unit the stabiliser in the quantum group has nothing else. `classical_extra`: at `q = 1` it has.
 * `fixes_iff_natural`, `natural_comp`, `natural_tensor`: fixing the vacuum is the same as being natural for it as a new process.
 * `lens_process`, `lens_through_vacuum`, `lens_bent`, `lens_charge`, `lens_tangent`: conjugation leaves processes alone, cuts nothing, is the
   action on the bent strand, sees the change of charge, and is the commutator to first order.
+* `clock_tensor_iff`, `line_turn_moves_vacuum`: no turn of the clock and no turn of the line is a charge symmetry.
 -/
 
 set_option autoImplicit false
@@ -21,15 +23,15 @@ set_option autoImplicit false
 open CategoryTheory MonoidalCategory
 open QOU.Electromagnetism.GenericChargeVertex
 
-namespace QOU.Electromagnetism.PhotonStabiliser
+namespace QOU.Electromagnetism.ChargeSymmetry
 
 section Torus
 
 variable {U : Type*} [CommGroup U]
 
-/-- **One weight and one line leave one photon.** The pairs `(t, z)` that act as `1` on the vacuum's charge `h` are `(s ^ (-h₂), s ^ h₁)` for
+/-- **One weight and one line leave one parameter.** The pairs `(t, z)` that act as `1` on the vacuum's charge `h` are `(s ^ (-h₂), s ^ h₁)` for
 exactly one `s`, if the entries of `h` are coprime. -/
-theorem photon_one_parameter (h : ℤ × ℤ) (hc : IsCoprime h.1 h.2) (t z : U) :
+theorem one_parameter (h : ℤ × ℤ) (hc : IsCoprime h.1 h.2) (t z : U) :
     t ^ h.1 * z ^ h.2 = 1 ↔ ∃! s : U, t = s ^ (-h.2) ∧ z = s ^ h.1 := by
   obtain ⟨a, b, hab⟩ := hc
   constructor
@@ -46,8 +48,8 @@ theorem photon_one_parameter (h : ℤ × ℤ) (hc : IsCoprime h.1 h.2) (t z : U)
   · rintro ⟨s, ⟨rfl, rfl⟩, -⟩
     rw [← zpow_mul, ← zpow_mul, ← zpow_add, show -h.2 * h.1 + h.1 * h.2 = 0 by ring, zpow_zero]
 
-/-- **The photon acts on a state by the determinant with the vacuum's charge.** -/
-theorem photon_acts (h x : ℤ × ℤ) (s : U) : (s ^ (-h.2)) ^ x.1 * (s ^ h.1) ^ x.2 = s ^ detCharge h x := by
+/-- **The charge symmetry acts on a state by the determinant with the vacuum's charge.** -/
+theorem acts_by_det (h x : ℤ × ℤ) (s : U) : (s ^ (-h.2)) ^ x.1 * (s ^ h.1) ^ x.2 = s ^ detCharge h x := by
   rw [← zpow_mul, ← zpow_mul, ← zpow_add, detCharge]; congr 1; ring
 
 end Torus
@@ -61,7 +63,7 @@ section Quantum
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **For `q ≠ 1` nothing but the photon fixes the vacuum.** Let `a, b, c, d` satisfy the relations of the quantum group of `V` used here and let `w`, the
+/-- **For `1 - q` a unit nothing but the charge symmetry fixes the vacuum.** Let `a, b, c, d` satisfy the relations of the quantum group of `V` used here and let `w`, the
 action on the line, commute with `c`. If the lower letter times the line is fixed, `b w = 0` and `d w = 1`, and `1 - q` is a unit, then `b = c = 0` and `a = w`. -/
 theorem quantum_stabiliser (q : R) (hq : IsUnit (1 - q)) (a b c d w : A) (hac : a * c = q • (c * a)) (hdet : a * d - q • (b * c) = 1)
     (hw : w * c = c * w) (hwd : w * d = 1) (hb : b * w = 0) (hd : d * w = 1) : b = 0 ∧ c = 0 ∧ a = w := by
@@ -166,4 +168,31 @@ theorem lens_tangent {A : Type*} [Ring A] (ε D f : A) (h2 : ε * ε = 0) (hD : 
   · calc (1 + ε * D) * (1 - ε * D) = 1 - ε * D * (ε * D) := by noncomm_ring
       _ = 1 := by rw [e1, sub_zero]
 
-end QOU.Electromagnetism.PhotonStabiliser
+section Clock
+
+/-- **The clock is not a tensor automorphism.** By the balancing law the time of a pair is the meeting `m` of the two after their own times. It is the product
+of the two times exactly if the meeting takes no time. -/
+theorem clock_tensor_iff {D : Type u'} [Category.{v'} D] [MonoidalCategory D] {X Y : D} (tX : X ≅ X) (tY : Y ≅ Y) (t : X ⊗ Y ⟶ X ⊗ Y) (m : X ⊗ Y ⟶ X ⊗ Y)
+    (h : t = (tX.hom ⊗ₘ tY.hom) ≫ m) : t = (tX.hom ⊗ₘ tY.hom) ↔ m = 𝟙 _ := by
+  subst h
+  constructor
+  · intro e
+    have : (tX.inv ⊗ₘ tY.inv) ≫ (tX.hom ⊗ₘ tY.hom) ≫ m = (tX.inv ⊗ₘ tY.inv) ≫ (tX.hom ⊗ₘ tY.hom) := by rw [e]
+    simpa using this
+  · rintro rfl; simp
+
+/-- **No turn of the line fixes the vacuum.** `n` turns of `L` go around the line charge `c` by `u ^ (2 n c)` and around the strand by a root `l` with
+`l ^ 2 = 1`. If `u` has infinite order and `c ≠ 0`, the vacuum is fixed only for `n = 0`. -/
+theorem line_turn_moves_vacuum {U : Type*} [CommGroup U] (u l : U) (hu : ∀ m : ℤ, u ^ m = 1 → m = 0) (hl : l ^ (2 : ℤ) = 1) (n c : ℤ) (hc : c ≠ 0)
+    (h : l ^ n * u ^ (2 * n * c) = 1) : n = 0 := by
+  have h2 : u ^ (4 * n * c) = 1 := by
+    have := congrArg (· ^ (2 : ℤ)) h
+    simp only [mul_zpow, one_zpow] at this
+    rw [← zpow_mul, mul_comm n, zpow_mul, hl, one_zpow, one_mul, ← zpow_mul] at this
+    rw [← this]; congr 1; ring
+  have := hu _ h2
+  simpa [hc] using this
+
+end Clock
+
+end QOU.Electromagnetism.ChargeSymmetry

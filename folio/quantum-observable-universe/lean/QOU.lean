@@ -7061,8 +7061,8 @@ import QOU.StandardModel.LineAroundStrands
 import MathlibExt.ChargeLine
 import QOU.Electromagnetism.PhotonLoopCharges
 import QOU.Electromagnetism.GenericChargeVertex
-import QOU.Electromagnetism.PhotonStabiliser
-import QOU.Electromagnetism.PhotonPartOfATurn
+import QOU.Electromagnetism.ChargeSymmetry
+import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
