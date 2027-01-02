@@ -1,0 +1,79 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-convergence",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-convergence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68a5d5661b94",
+          "ts": "dc7ef0e1d4b9"
+        },
+        "result": "pass",
+        "evidence": "Read against QOU.Observations.QCollatz.q_collatz_theorem. Item 1 is QCollatzConvergence: every DomainStableOrbit in LaurentPolynomial Z (each step satisfies 2_q P' = P or 2_q P' = 3_q P + 1, as in the statement) reaches OnKnownCycle, which lists 0, -q^-2, q^-1 and 1+q^-1. Item 2 is the second conjunct, about syracuse^[N] (evalOne (P 0)). The narrative proof follows the Lean steps: forward and backward contraction, curve_sides, curve_bound, degree_bound, then the bounded-window theorem. Hypotheses are satisfiable (the three cycles are instances). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:34.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "68a5d5661b94",
+          "ts": "dc7ef0e1d4b9"
+        },
+        "result": "pass",
+        "evidence": "Read against QOU.Observations.QCollatz.q_collatz_theorem. Item 1 is QCollatzConvergence: every DomainStableOrbit in LaurentPolynomial Z (each step satisfies 2_q P' = P or 2_q P' = 3_q P + 1, as in the statement) reaches OnKnownCycle, which lists 0, -q^-2, q^-1 and 1+q^-1. Item 2 is the second conjunct, about syracuse^[N] (evalOne (P 0)). The narrative proof follows the Lean steps: forward and backward contraction, curve_sides, curve_bound, degree_bound, then the bounded-window theorem. Hypotheses are satisfiable (the three cycles are instances). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:43.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "68a5d5661b94",
+          "ts": "dc7ef0e1d4b9"
+        },
+        "result": "pass",
+        "evidence": "Read against QOU.Observations.QCollatz.q_collatz_theorem. Item 1 is QCollatzConvergence: every DomainStableOrbit in LaurentPolynomial Z (each step satisfies 2_q P' = P or 2_q P' = 3_q P + 1, as in the statement) reaches OnKnownCycle, which lists 0, -q^-2, q^-1 and 1+q^-1. Item 2 is the second conjunct, about syracuse^[N] (evalOne (P 0)). The narrative proof follows the Lean steps: forward and backward contraction, curve_sides, curve_bound, degree_bound, then the bounded-window theorem. Hypotheses are satisfiable (the three cycles are instances). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:34.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "68a5d5661b94",
+          "ts": "dc7ef0e1d4b9"
+        },
+        "result": "pass",
+        "evidence": "Read against QOU.Observations.QCollatz.q_collatz_theorem. Item 1 is QCollatzConvergence: every DomainStableOrbit in LaurentPolynomial Z (each step satisfies 2_q P' = P or 2_q P' = 3_q P + 1, as in the statement) reaches OnKnownCycle, which lists 0, -q^-2, q^-1 and 1+q^-1. Item 2 is the second conjunct, about syracuse^[N] (evalOne (P 0)). The narrative proof follows the Lean steps: forward and backward contraction, curve_sides, curve_bound, degree_bound, then the bounded-window theorem. Hypotheses are satisfiable (the three cycles are instances). Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:43.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-convergence-proof",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-convergence-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a73b20298b1",
+          "ts": "4ee26b392f7a"
+        },
+        "result": "pass",
+        "evidence": "Step by step against the Lean files in QOU/Transcendental/Observations/QCollatzConvergence: Forward (outer region), InnerRegion, SeriesBound, SeriesHolomorphic, Growth (constant 8 on |t| at most 1/2), Backward (limit for |t| below 1/64, then uniqueness on the connected region), CurvePoint with QCollatzCurve (the two factorisations, weight of modulus 4(1-x)|x+3/5|), CurveBound and DegreeBound (outer coefficient 21/20). The polynomial clearing step is clear_next. The conclusion uses reaches_cycle_of_bounded_window and syracuse_of_lift.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:43.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2a73b20298b1",
+          "ts": "4ee26b392f7a"
+        },
+        "result": "pass",
+        "evidence": "Step by step against the Lean files in QOU/Transcendental/Observations/QCollatzConvergence: Forward (outer region), InnerRegion, SeriesBound, SeriesHolomorphic, Growth (constant 8 on |t| at most 1/2), Backward (limit for |t| below 1/64, then uniqueness on the connected region), CurvePoint with QCollatzCurve (the two factorisations, weight of modulus 4(1-x)|x+3/5|), CurveBound and DegreeBound (outer coefficient 21/20). The polynomial clearing step is clear_next. The conclusion uses reaches_cycle_of_bounded_window and syracuse_of_lift.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2027-01-02T17:10:43.000Z",
+        "reviewed_sha": "47d23700ba93f75ef3ab4a982f0ca261ed1f1f25",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
