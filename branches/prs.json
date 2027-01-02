@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:51:29Z",
- "generatedBy": "preview-index.yml run 53231880985",
+ "generatedAt": "2027-01-02T01:54:48Z",
+ "generatedBy": "preview-index.yml run 53231916749",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,33 @@
  },
  "prs": [
   {
+   "number": 22734,
+   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d8c9daaefbb2f7f66cfeb740908ba4d62c0a2d36",
+   "branch": "claude/decay-form-name-2027-01-02",
+   "updatedAt": "2027-01-02T01:54:11Z",
+   "createdAt": "2027-01-02T01:28:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22743,
+   "title": "Paper blocks: Young symmetrisers, Bruhat order by ranks, rigid Hecke families, hook sum and contents",
+   "stage": "ready",
+   "labels": [],
+   "head": "160ec8be5351cb045497358f15bf834d1fa6f4cd",
+   "branch": "claude/hecke-kg-backfill-3-2027-01-02",
+   "updatedAt": "2027-01-02T01:53:36Z",
+   "createdAt": "2027-01-02T01:53:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22738,
    "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
    "stage": "draft",
@@ -85,21 +112,6 @@
    "createdAt": "2027-01-02T01:49:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22734,
-   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
-   "stage": "ready",
-   "labels": [],
-   "head": "11880d1f961b1a605ff30c988b784b90f30ddb69",
-   "branch": "claude/decay-form-name-2027-01-02",
-   "updatedAt": "2027-01-02T01:45:15Z",
-   "createdAt": "2027-01-02T01:28:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
   },
   {
    "number": 22737,
