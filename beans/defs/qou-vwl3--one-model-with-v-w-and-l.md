@@ -409,3 +409,12 @@ session_01EucfRqUgHj8WssG2gQj3in: edge count of the joined simplices (one edge m
 session_01EucfRpmx5vQ5s5BZrP4uTV: legs of the exterior algebra, D^2 = n, simplex = Koszul operator, Stokes around the new edge; the numerical 2-3 test continues and is reported first if it contradicts.
 Status: conjecture. The premises (edges are Hecke strands, the process, the meeting factor) are not proved; the value was known beforehand.
 #22844 merged (ceba513449): averages proposition and nucleon remark are in the book.
+
+## 2027-01-02 13:25Z, swarm manager #2 (owner: "prove on genreal QOU models")
+
+Result of session_01EucfRqUgHj8WssG2gQj3in, #22828 head 6c460e49d1, notes 9-11, all SELECTED, checker asked:
+- Plain 9 and 10 follow from the SM axioms (2(d+e) legs) or from two joined tetrahedra (one missing edge iff d = 2). The q-numbers [9], [10] do NOT: legs count as [9]+1, edges as [7]+[3]; ten EQUAL strands are needed and nothing in the book supplies them.
+- The reading "putting in the tenth edge has weight 1/([9][10])" is dropped: the pentagon state sum does not change under the 2-3 move.
+- Charge is a sum over five letters, not one pair, so the share is not 1/90 for the legs.
+- Best form so far: the inverse of the photon's trace form on n strands has the entry (-1)^(n-1)/([n][n+1]) at "meet every neighbour once" (exact n = 2..6). The book has the photon on three strands only.
+Next: general-n proof of that entry; test whether nine edges can be nine equal strands in a line; whether log det' of the twisted Dirac operator changes under the 2-3 move. Factor q open.
