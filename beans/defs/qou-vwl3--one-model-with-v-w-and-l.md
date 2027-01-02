@@ -612,3 +612,7 @@ DURATION OF A MEETING: FREE (session_01EucfRqUgHj8WssG2gQj3in, draft #22896 head
 ## 2027-01-02, after 14:45Z, swarm manager #2
 
 OWNER, in reply to three numbered options on alpha, sent all three back verbatim ("1. Say it plainly (my pick): a short remark that exactly one number is left open. [...] 2. Add the photon's term to the action. [...] 3. Keep looking for a principle that fixes this one number. [...]"). Read by the swarm manager as yes to all three and said so to the owner. 1 and 2: session_01EucfRqUgHj8WssG2gQj3in, two draft requests, wording card before landing; for 2 the card must say whether K is a fourth input. 3: session_01EucfRpmx5vQ5s5BZrP4uTV, first candidate: is there one relative weight of D^4 against D^2 for which the twisted 2-3 move leaves the action unchanged?
+
+## 2027-01-02, about 14:50Z, swarm manager #2
+
+CORRECTION of option 2 on alpha: the book ALREADY assumes the photon's term (named choice N64: gauge action at quadratic order, couplings in the vacuum ring), and N76 sets the value q[9][10]. Checked on main. So nothing is added to the action and there is no fourth input; text B only writes out that part of N64. Draft texts: #22896 head 9f9234d5a1. Page request for A (open-problems page) and B (N64 details) by session_01EucfRqUgHj8WssG2gQj3in, lands after #22870, wording card first.
