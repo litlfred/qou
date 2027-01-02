@@ -8,8 +8,8 @@ $$
    \oplus  Z \cdot e^-
 $$
 
-where $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H$ is the
-:refterm[proton]{#meqou-standard-model:categorical-proton} (color-linked quark triple), $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H$ is the :refterm[neutron]{#meqou-standard-model:categorical-neutron}, $e^-$ is the :refterm[electron]{#meqou-standard-model:electron-knot}, the closure of the word $\sigma_0\sigma_1\sigma_0 \in B_3$ (the positive Hopf link $T(2,2)$; the trefoil $T_{2,3}$ is the single-component alternative model), and $\oplus$ denotes Hopf linking.
+where $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ is the
+:refterm[proton]{#meqou-standard-model:categorical-proton} (three quark strands joined by the Borromean word), $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ is the :refterm[neutron]{#meqou-standard-model:categorical-neutron}, $e^-$ is the :refterm[electron]{#meqou-standard-model:electron-knot}, the closure of the word $\sigma_0\sigma_1\sigma_0 \in B_3$ (the positive Hopf link $T(2,2)$; the trefoil $T_{2,3}$ is the single-component alternative model), and $\oplus$ denotes Hopf linking.
 Here $Z$ is the atomic number (proton count) and $N$ is the
 neutron count, with $A = Z + N$ the mass number.
 Throughout, fraktur letters name particles ($\mathfrak{p}$ the
