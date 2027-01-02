@@ -343,6 +343,7 @@ def main() -> int:
     w.add_assertion("P2_R2_fails", str(verdict["R2"][0] == "FAIL"), "True")
     w.add_assertion("P3_signs_alternate_both_anchors", str(all(signs_alternate.values())), "True")
     w.save(extra={"q0Anchor": "comparison",  # q0 stamp (qou-3f7a)
+                  "q0Values": {"proton": str(q_at()), "muon": str(q_muon_at())},
                   "q0AnchorReason": "evaluates every route at both the proton and the muon anchor and reports each"})
     print("  witness written; predictions P1, P2, P3:",
           verdict["R1"][0] == "FAIL", verdict["R2"][0] == "FAIL", all(signs_alternate.values()))
