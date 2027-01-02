@@ -10,8 +10,8 @@ import Mathlib.Tactic.Ring
   the clock generator `𝒟 = 𝒜 + 1` and keep `𝒟_x² = 𝒟² + c²`.
 * `commuting_term_cross`: a term `C` that commutes with `D` gives the cross term `2 D C`, which vanishes
   only if `D C = 0` when `2` is not a zero divisor. So a charge term without cross term cannot commute
-  with the operator. In particular, right multiplication by `ι(a)`, which commutes with every left-module
-  map, does not give such a term.
+  with the operator. (Whether right multiplication by `ι(a)` commutes with the categorical Dirac
+  operator is not settled here: that operator contains the connection, which obeys a Leibniz rule.)
 * `meeting_exponent`: with additive charges and exponent `k x²` per object, the meeting exponent
   `k (x + y)² − k x² − k y²` is `2 k x y`.
 No `sorry`.

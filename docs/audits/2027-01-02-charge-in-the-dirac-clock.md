@@ -66,7 +66,7 @@ M_{X,Y} = T_{X⊗Y}T_X⁻¹T_Y⁻¹ is k(x + y)² − kx² − ky² = **2kxy**, 
   physical duration or angle; no page fixes it. The aeon time plays no part, and the process time only
   counts meetings.
 
-## 3. Summary
+## 3. Summary (superseded in part by §6)
 
 The charge enters the clock generator through one more Clifford letter, a forced form, and the meeting of
 two charges carries exactly 2kxy. But the line strength k is free, and the book's other Dirac operator
@@ -144,3 +144,33 @@ three quotations.)
 
 Lean: `QOU/BraidsAndKnots/ExteriorChargeTrace.lean`, lean-direct, `-DautoImplicit=false`, exit 0, no
 `sorry`. No value of q is computed, and no measured number is used.
+
+## 6. Corrections after the checker (2027-01-02) — these override §§2, 3 and 5 where they differ
+
+- **T1, the gap closed (checker).** "No cross term" is my rule T1, not a fact. That one more letter is
+  *needed* follows because on the label a, 𝒟 has eigenvalue a + 1 on a + 2 states and −(a + 1) on a
+  states, so its trace is 2(a + 1). An invertible C anticommuting with 𝒟 would exchange the two
+  eigenspaces, which would then have to be equally large. They are not, so for c ≠ 0 the space must grow:
+  a second copy is needed, as in 𝒟Γ + cX. Also: c² = 2kx² needs a square root of 2k in the ring. Cleaner is
+  a letter X with X² = 2k and c = x, which needs no root.
+- **T2, scope.** x and y are charges of L, line charges. 2kxy is not the product of the electric charges,
+  which contain the weak part as well (their strength is c = 2κ/(2 + κ) in #22857). "k is free" holds for
+  the present axioms. The owner has since decided to bind it, and the new clause in S1 would fix k.
+- **T3, corrected.** 𝒟_∇ is not a left-module map, because it contains the connection, which obeys a
+  Leibniz rule. So R_{ι(a)} need not commute with it. The cross term is ħ_q(𝒟R + R𝒟), which is 2ħ_q t(𝒟R)
+  only under a cyclic trace. The same wording is corrected in the docstring of `ChargedDiracClock.lean`.
+  "Verdict: different operators" is too strong. What is shown is that **no page identifies them**. The
+  sentence in §2 on the coupling note's exchange is withdrawn: the current t(𝒟R) contains q⁻¹ and ħ_q
+  (coupling note §4).
+- **T4, withdrawn.** `def:reeb-thermal-circle` says that the clock, the time operator T, is there before
+  transcription and carries no temperature, and that the thermal circle is a second circle. So the thermal
+  step does not apply to the meeting factor q^{2kxy}, and the reading e^{−βE} of §2 T4 is withdrawn. Besides:
+  - the thermal step acts on the aether by its torus weights, and the aether carries no L;
+  - even as a reading, E would not depend on distance, and its sign would depend on the direction of the
+    turn, so it is no Coulomb energy;
+  - process time counts transfer-operator T-steps (`def:super-time`), not meetings;
+  - on the Fourier axis, conjugation takes a crossing to its inverse (`prop:categorical-wick-rotation`,
+    item 2).
+  **What remains is a negative result: no page turns the meeting time of two charges into a duration or
+  an energy.** This also affects §5 F3, item 1, where the Wick rotation is named as a choice: it stays a
+  choice, and it does not act on the clock's factor either.

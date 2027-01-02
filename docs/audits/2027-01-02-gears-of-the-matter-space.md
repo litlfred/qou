@@ -80,9 +80,9 @@ letters.
 ## 5. Addendum (session_01EucfRqUgHj8WssG2gQj3in, #22858): the book's turn is not Λ
 
 The book does define one turn: `def:categorical-time`, the time operator T, q^{a(a+2)/2} on the label a
-(`prop:twist-symmetric-power`, `prop:super-time-square`). With T in place of Λ⁻¹, the quantum plane gives
-tr Tⁿ = Σ_a (a + 1) q^{n a(a+2)/2}: a theta-like sum, with no exact gears. It gives one gear only in the
+(`prop:twist-symmetric-power`, `prop:super-time-square`). With T⁻¹ in place of Λ⁻¹ (the minus sign is needed: for q > 1 the sum with T⁺ⁿ diverges), the quantum
+plane gives tr T^{−n} = Σ_a (a + 1) q^{−n a(a+2)/2}: a theta-like sum, with no exact gears. It gives one gear only in the
 limit q → 1 (their result; the form of the sum is checked by hand here, the limit is not). My rule R2
-asked for an operator of the book as the transport. The book's turn is T, so the two gears of §3 need the
-choice of Λ⁻¹ over the book's own turn. That makes choice 1 of §4 a departure from the page, not a mere
-convention.
+asked for an operator of the book as the transport. The book fixes what one turn is, T. So the two gears of §3 need
+Λ⁻¹ in place of the book's turn. Whether a closed line makes one turn each time it closes is a further
+premise in either case (checker; #22858 has the same correction open).
