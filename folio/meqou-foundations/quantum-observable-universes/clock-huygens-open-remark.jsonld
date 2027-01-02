@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-clock-huygens-open",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:clock-huygens-open",
+  "kind": "remark",
+  "title": "What Huygens' principle for the clock leaves open",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-clock-huygens",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
+    "papers/meqou-foundations/blocks/rem-wavefront-propagation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-clock-huygens",
+  "cites": [
+    "references/huygens1690",
+    "references/huygens1673"
+  ],
+  "tags": [
+    "time",
+    "twist",
+    "wavefront",
+    "huygens",
+    "q-spiral"
+  ],
+  "text": "clock-huygens-open-remark.md",
+  "provenance": "authored"
+}

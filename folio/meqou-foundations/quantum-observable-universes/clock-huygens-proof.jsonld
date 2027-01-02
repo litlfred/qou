@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-clock-huygens",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:clock-huygens",
+  "kind": "proof",
+  "title": "Proof of Huygens' principle for the clock",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-clock-huygens",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/prop-categorical-time-calculus",
+    "papers/meqou-foundations/blocks/def-super-time",
+    "papers/meqou-foundations/blocks/prop-super-time-meeting"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.ClockHuygens.clock_huygens",
+  "leanVerified": true,
+  "text": "clock-huygens-proof.md",
+  "provenance": "authored"
+}

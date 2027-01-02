@@ -6707,6 +6707,7 @@ import QOU.LeastAction.CyclotomicTraceFactors
 import QOU.LeastAction.SelectionRulePlaces
 import QOU.QuantumGroup.OverUnder
 import QOU.QuantumGroup.SuperTime
+import QOU.QuantumGroup.ClockHuygens
 import QOU.QuantumGroup.PairInteraction
 import QOU.QuantumGroup.PodlesFields
 import QOU.QuantumGroup.PodlesForms

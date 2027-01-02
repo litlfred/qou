@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/clock-huygens",
+    "path": "folio/meqou-foundations/quantum-observable-universes/clock-huygens"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbb94c708989",
+          "ts": "ab16088beda2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e164bd7ec3d051da44a17937aa0db2d5619020",
+        "evidence": "Compared item by item with QOU/QuantumGroup/ClockHuygens.lean (theorem clock_huygens, compiled with Lean 4.35.0, axioms propext, Classical.choice, Quot.sound). Item 1 = turns_cut, 2 = turns_two_cuts, 3 = turns_cut_scalar, 4 = label_step, 5 = label_ratio and label_unique, 6 = label_beat. Same hypotheses; the closing paragraph restates items 1, 5 and 6."
+      }
+    ]
+  }
+}
