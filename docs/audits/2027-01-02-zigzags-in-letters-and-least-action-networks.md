@@ -41,7 +41,7 @@ Each failure is counted as a choice. No condition is changed after the count.
 | G3, list of networks | below |
 | G4, electrical resistance picks the same | **fails** |
 | G5, strands 2 and 3, and who belongs to whom | half |
-| G6, the clock gives the phase | open, with one exact coincidence |
+| G6, the clock gives the phase | the value q² **holds** for one natural pair, for all degrees; what sits at the nine points is open |
 | G7, product and factor q | **fails** |
 
 ## 3. The curves in letters
@@ -79,7 +79,7 @@ Only one kind has a single orbit: all eight arrows join V and W. With V = {1, 2}
 
 *Controls, made after the result.* For the other split into two parts, 1 + 4, the longest mixed chain has five curves and two orbits. So both "eight" and "unique" belong to 2 + 3. For other numbers of letters, mixed: (1,2) 2, (2,2) 3, (1,3) 5, (3,3) 9, (2,4) 8. There is no general formula here, and for N ≠ 5 these arrows are not known to be curves on the surface of genus g_N.
 
-*Against it.* The 12 mixed roots are the carriers X and Y of SU(5). In the book V and W are independent, with no map from one to the other (`joined-strands-su5`). So the curves that carry the nine strands belong to carriers that the model does not have. As curves on the surface they exist, as particles they do not.
+*Against it.* The 12 mixed roots are the carriers X and Y of SU(5). In the book V and W are independent, with no map from one to the other (`joined-strands-su5`). So as carriers the model does not have them. As a *state* the book does have the strand that joins V and W: the connecting strand V_y ⊗ W_x* in `strength-of-the-line`, item 5. It says there that it "is not one of the states of a generation".
 
 ## 4. Networks
 
@@ -110,9 +110,11 @@ So the positive form is a **consequence** on this surface. The manager's count o
 
 On the disc with nine points, q² = t is the phase of one turn round a point. In the book such a turn is a meeting time (`def:categorical-time`, item 2). For charges a and b of the line it is μ^(2ab). With q = μ^(30 m²) (`strength-of-the-line`) the condition is **ab = 30 m²**.
 
-The charges of V and W are 3m and 2m with opposite signs. So an arrow between V and W carries 5m, and the volume forms Λ²V and Λ³W carry 6m. And 5 · 6 = 30. So an arrow that goes round a volume form picks up exactly q² (or its inverse).
+The charges of V and W are 3m and 2m with opposite signs. So an arrow between V and W carries 5m, and the volume forms Λ²V and Λ³W carry 6m. And 5 · 6 = 30.
 
-*Honest label:* I looked for a product 30 among the charges, so this was found and not predicted. Other products do not give it: 2·3 = 6, 5·5 = 25, 6·6 = 36, 5·2 = 10. To use it, the nine points would have to be volume forms, and no page says that. So the phase is not an arbitrary datum, since the clock can give it. But what sits at the nine points is open.
+**This holds for all degrees.** In `strength-of-the-line`, item 1, V has degree d and charge em, W has degree e and charge −dm, and being bound to L means μ^(2de(d+e)m²) = q². The strand that connects V and W carries (d+e)m, and each volume form carries dem. Their product is de(d+e)m². So **one turn of the connecting strand round a volume form is exactly q²** (or its inverse), for all d and e: the turn is the left side of the book's own condition. In other words: V and W are bound to L exactly when this turn has the time q².
+
+*Honest label:* I first looked for a product 30 among the charges, and then found the general formula on the page. Other pairs do not give it: 2·3 = 6, 5·5 = 25, 6·6 = 36, 5·2 = 10. To use it here, the strand that goes round would have to be the connecting strand, and the nine points would have to be volume forms. The first fits section 3, where the arrows join V and W. No page says the second. So the phase need not be a new datum, since the clock gives it. What sits at the nine points is open.
 
 ## 6. Choices
 
