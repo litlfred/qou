@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:08:34Z",
- "generatedBy": "preview-index.yml run 53314915507",
+ "generatedAt": "2027-01-02T15:11:50Z",
+ "generatedBy": "preview-index.yml run 53315506953",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,78 @@
  },
  "prs": [
   {
+   "number": 22912,
+   "title": "Several kinds of quanta split into factors, and glued octahedra have the link group",
+   "stage": "ready",
+   "labels": [],
+   "head": "97ebfa6fffc71ff5bc74a95fa90add3c48ef1717",
+   "branch": "claude/several-quanta-and-gluing-2027-01-02",
+   "updatedAt": "2027-01-02T15:11:40Z",
+   "createdAt": "2027-01-02T15:11:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a1bed555bf4d7a193ac59f16d8f109d15b6b6093",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T15:11:31Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22911,
+   "title": "The fewest crossings make every bond neutral",
+   "stage": "ready",
+   "labels": [],
+   "head": "59c73a56a1a9ebd7959f78331f94e82e88b60474",
+   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
+   "updatedAt": "2027-01-02T15:10:22Z",
+   "createdAt": "2027-01-02T15:04:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22895,
+   "title": "The port cap becomes a definition; rows that use it name it",
+   "stage": "ready",
+   "labels": [],
+   "head": "b83e778c88f1cad1a709ddb26628c9d1ec6a66cf",
+   "branch": "claude/port-cap-definition-2027-01-02",
+   "updatedAt": "2027-01-02T15:10:21Z",
+   "createdAt": "2027-01-02T14:40:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22908,
+   "title": "Note: a Koszul bicomplex for light and matter (option K)",
+   "stage": "draft",
+   "labels": [],
+   "head": "326babfdfc04a256321fe7cd213be500d019e14e",
+   "branch": "claude/light-matter-koszul-2027-01-02",
+   "updatedAt": "2027-01-02T15:09:06Z",
+   "createdAt": "2027-01-02T15:01:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22896,
    "title": "Notes and Lean: duration of a meeting, strength at a length, Bohr's atom",
    "stage": "draft",
@@ -75,38 +147,6 @@
    }
   },
   {
-   "number": 22864,
-   "title": "Foundations: a probe around a whole body does not see its inside",
-   "stage": "draft",
-   "labels": [],
-   "head": "3437568fe3694a1f82c018fa1a51b95dd9eda7de",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T15:08:05Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22870,
-   "title": "Draft: bind V and W to the line L in S1",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "9fe771925ba1fd7e986b3742daf89a98129c48c3",
-   "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T15:07:56Z",
-   "createdAt": "2027-01-02T12:39:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
    "number": 22904,
    "title": "Note: can a condition from matter fix the light term's coefficient? (option M)",
    "stage": "draft",
@@ -119,21 +159,6 @@
    "thread": {}
   },
   {
-   "number": 22911,
-   "title": "The fewest crossings make every bond neutral",
-   "stage": "ready",
-   "labels": [],
-   "head": "59c73a56a1a9ebd7959f78331f94e82e88b60474",
-   "branch": "claude/neutral-bonds-from-least-action-2027-01-02",
-   "updatedAt": "2027-01-02T15:07:37Z",
-   "createdAt": "2027-01-02T15:04:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
    "number": 22869,
    "title": "Note: from the meeting of two charges to a coupling",
    "stage": "draft",
@@ -142,33 +167,6 @@
    "branch": "claude/meeting-to-coupling-2027-01-02",
    "updatedAt": "2027-01-02T15:07:01Z",
    "createdAt": "2027-01-02T12:26:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22895,
-   "title": "The port cap becomes a definition; rows that use it name it",
-   "stage": "ready",
-   "labels": [],
-   "head": "b83e778c88f1cad1a709ddb26628c9d1ec6a66cf",
-   "branch": "claude/port-cap-definition-2027-01-02",
-   "updatedAt": "2027-01-02T15:06:37Z",
-   "createdAt": "2027-01-02T14:40:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22908,
-   "title": "Note: a Koszul bicomplex for light and matter (option K)",
-   "stage": "draft",
-   "labels": [],
-   "head": "090100e9b1ca52c15f64e9a87e915d5aecd81783",
-   "branch": "claude/light-matter-koszul-2027-01-02",
-   "updatedAt": "2027-01-02T15:04:53Z",
-   "createdAt": "2027-01-02T15:01:26Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -261,21 +259,6 @@
    "createdAt": "2027-01-02T14:51:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4640bff7b0a3b6efe81d0bf7d86a9a0c1b4c79ba",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T11:21:37Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
   },
   {
    "number": 22805,
