@@ -123,8 +123,8 @@ def main():
         if ck != 0:
             print(f"    h^{k}: {ck}")
 
-    R_at_h0 = float(R.subs(h, float(h0)).evalf())
-    print(f"  R(h₀) = {R_at_h0:.15e}")
+    R_at_h0 = mp.mpf(str(R.subs(h, sp.Float(mp.nstr(h0, 50), 50)).evalf(50)))
+    print(f"  R(h₀) = {mp.nstr(R_at_h0, 16)}")
     print()
 
     # ── 3. Δ_pn = m_p · X/(1 − X/2) ──────────────────────────
@@ -161,8 +161,8 @@ def main():
     for k in range(min(7, order + 1)):
         ck = sp.nsimplify(Delta_ser.coeff(h, k), rational=False)
         if ck != 0:
-            contrib = float(m_p_codata) * float(ck.evalf()) * float(h0)**k
-            print(f"    h^{k}: {mp.nstr(mp.mpf(str(contrib)), 10)} MeV  (c = {ck})")
+            contrib = m_p_codata * mp.mpf(str(ck.evalf(50))) * h0**k
+            print(f"    h^{k}: {mp.nstr(contrib, 10)} MeV  (c = {ck})")
     print()
 
     # ── 5. Cross-isotope: what can we extend to? ───────────────
@@ -210,9 +210,9 @@ def main():
     # m_n residual ∝ m_p residual × R + m_p × R_h2·h²
     # Q_β residual = Δ_pn residual − m_e (m_e has no h dependence)
 
-    m_p_h2_sensitivity = float(Rational(19, 2)) * 2 * float(m_mu)
-    print(f"  m_p sensitivity to h²: 2·m_μ × 19/2 = {m_p_h2_sensitivity:.1f} MeV per h²")
-    print(f"  At h₀²={float(h0**2):.6f}: h² contributes {m_p_h2_sensitivity * float(h0**2):.2f} MeV to m_p")
+    m_p_h2_sensitivity = mp.mpf(19) / 2 * 2 * m_mu
+    print(f"  m_p sensitivity to h²: 2·m_μ × 19/2 = {mp.nstr(m_p_h2_sensitivity, 6)} MeV per h²")
+    print(f"  At h₀²={mp.nstr(h0**2, 7)}: h² contributes {mp.nstr(m_p_h2_sensitivity * h0**2, 6)} MeV to m_p")
     print()
 
     # Where does the m_n 2.0 ppm residual come from?
@@ -274,7 +274,7 @@ def main():
         source="m_n via substrate identity + canonical flavor-split"
     )
 
-    out = w.save()
+    out = w.save({"q0Anchor": "proton"})
     print(f"\n  Witness: {out}")
 
 

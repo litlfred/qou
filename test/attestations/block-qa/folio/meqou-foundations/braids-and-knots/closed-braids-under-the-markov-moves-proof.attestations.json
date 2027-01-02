@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/closed-braids-under-the-markov-moves-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b1c2457c921f",
+          "ts": "7badb235cceb",
+          "lean": "ebc23fc376de",
+          "lean_statement": "4bd3798bc8fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5cfad5dade2d90afdcc843040c23586633a152f9",
+        "evidence": "An independent review agent compared the statement with reidemeisterEquiv_of_markovEquiv and the step lemmas and found it true. It asked for: the side of the closing arcs (without it the stabilisation step fails), a link to the page on Markov's theorem, which has both directions in space, the presentation of the braid group, and a fuller note on what the Lean diagrams record. All were made. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

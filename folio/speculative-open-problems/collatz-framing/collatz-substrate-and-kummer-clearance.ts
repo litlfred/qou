@@ -16,7 +16,7 @@ export default remark({
   ],
   uses: [
     "sec:collatz-intro",
-    "meqou-annexes:prop:q-syracuse-lift",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
     "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
   tags: ["collatz", "skein-module", "kummer-obstruction", "brings-surface", "rung-1a"],

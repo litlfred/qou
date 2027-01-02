@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Certified 85-dps three-generation CKM matrix, $|V_{ub}|$, $\\delta_{\\mathrm{CKM}}$, and Jarlskog $J_{\\mathrm{CP}}$ evaluations at common scale $\\mu_c = 2\\;\\mathrm{GeV}$",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
     "papers/meqou-annexes/blocks/conj-common-scale-skew-cayley-ckm-texture",
     "papers/meqou-annexes/blocks/prose-sm-params-ckm"
   ],

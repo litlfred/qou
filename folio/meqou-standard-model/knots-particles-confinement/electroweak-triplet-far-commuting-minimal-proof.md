@@ -4,4 +4,4 @@ Each even-twist carrier $T(2,2k)$ acts on a single strand-pair. Three mutually n
 
 **Enumeration**
 
-The genus filtration places the trivial Hopf link $T(2,2)$ at $g=0$ and the force-carrier saturation $\{T(2,9), T(3,5)\}$ at $g=4 = g(\Sigma_4)$. The open window $0 < g < 4$ contains exactly the genera $1,2,3$ ($k \in \{2,3,4\}$).
+The genus filtration places the trivial Hopf link $T(2,2)$ at $g=0$ and the genus-four pair $\{T(2,9), T(3,5)\}$ at $g=4 = g(\Sigma_4)$. The open window $0 < g < 4$ contains exactly the genera $1,2,3$ ($k \in \{2,3,4\}$).

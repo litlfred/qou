@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The pages of the torus knots $T(2, 2g+1)$ embed on Bring's surface, and their complements carry the Bring frame",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
     "papers/meqou-geometry-and-mass/blocks/prop-cohomological-embedding",
     "papers/meqou-foundations/blocks/def-brings-surface"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+  "interprets": "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
   "cites": [
     "references/milnor1950"
   ],

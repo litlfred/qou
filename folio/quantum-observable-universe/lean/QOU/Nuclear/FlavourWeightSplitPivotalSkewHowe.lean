@@ -44,33 +44,49 @@ open QOU.QBeta.FlavourWeightSplit
 open QOU.Braiding.ColourFlavourMirror
 open QOU.Braiding.JimboGl3Singlet
 
-section GenericField
+section GenericRing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+private lemma ring_inv_inv {q : R} (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  conv_lhs => rw [← hq.unit_spec, Ring.inverse_unit, Ring.inverse_unit, inv_inv, hq.unit_spec]
+
+private lemma isUnit_ring_inv {q : R} (hq : IsUnit q) : IsUnit (Ring.inverse q) := by
+  rw [← hq.unit_spec, Ring.inverse_unit]
+  exact hq.unit⁻¹.isUnit
+
+private lemma ring_inv_neg {q : R} (hq : IsUnit q) : Ring.inverse (-q) = -Ring.inverse q := by
+  have h : (-q) * (-Ring.inverse q) = 1 := by
+    rw [neg_mul_neg]; exact Ring.mul_inverse_cancel q hq
+  exact Ring.inverse_unit ⟨-q, -Ring.inverse q, h, by rw [mul_comm]; exact h⟩
 
 /-- Single-strand pivotal Cartan weight `K = diag(q, q⁻¹)` on `Fin 2` (`0 = u`, `1 = d`). -/
-def pivotalStrandWeight (q : R) (b : Fin 2) : R :=
-  if b = 0 then q else q⁻¹
+noncomputable def pivotalStrandWeight (q : R) (b : Fin 2) : R :=
+  if b = 0 then q else Ring.inverse q
 
 /-- Three-strand tensor-product pivotal weight `K^{⊗ 3}` on `(b₀, b₁, b₂) : Fin 2 × Fin 2 × Fin 2`. -/
-def pivotalCubeWeight (q : R) (b₀ b₁ b₂ : Fin 2) : R :=
+noncomputable def pivotalCubeWeight (q : R) (b₀ b₁ b₂ : Fin 2) : R :=
   pivotalStrandWeight q b₀ * pivotalStrandWeight q b₁ * pivotalStrandWeight q b₂
 
 /-- **On all three `uud` (`T₃ = +1/2`) basis states, `K^{⊗ 3}` acts by scalar `q`.** -/
-theorem pivotalCubeWeight_uud (q : R) (hq : q ≠ 0) :
+theorem pivotalCubeWeight_uud (q : R) (hq : IsUnit q) :
     pivotalCubeWeight q 0 0 1 = q ∧
       pivotalCubeWeight q 0 1 0 = q ∧
       pivotalCubeWeight q 1 0 0 = q := by
+  have e := Ring.mul_inverse_cancel q hq
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [pivotalCubeWeight, pivotalStrandWeight, hq]
+    simp [pivotalCubeWeight, pivotalStrandWeight] <;>
+    linear_combination q * e
 
 /-- **On all three `udd` (`T₃ = -1/2`) basis states, `K^{⊗ 3}` acts by scalar `q⁻¹`.** -/
-theorem pivotalCubeWeight_udd (q : R) (hq : q ≠ 0) :
-    pivotalCubeWeight q 0 1 1 = q⁻¹ ∧
-      pivotalCubeWeight q 1 0 1 = q⁻¹ ∧
-      pivotalCubeWeight q 1 1 0 = q⁻¹ := by
+theorem pivotalCubeWeight_udd (q : R) (hq : IsUnit q) :
+    pivotalCubeWeight q 0 1 1 = Ring.inverse q ∧
+      pivotalCubeWeight q 1 0 1 = Ring.inverse q ∧
+      pivotalCubeWeight q 1 1 0 = Ring.inverse q := by
+  have e := Ring.mul_inverse_cancel q hq
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [pivotalCubeWeight, pivotalStrandWeight, hq]
+    simp [pivotalCubeWeight, pivotalStrandWeight] <;>
+    linear_combination Ring.inverse q * e
 
 /-- **`Tr(K^{⊗ 3} M)` on `W_p` equals `q · tr_{W_p}(M)`.** -/
 theorem trace_Kp_mul (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
@@ -79,44 +95,44 @@ theorem trace_Kp_mul (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
 
 /-- **`Tr(K^{⊗ 3} M)` on `W_n` equals `q⁻¹ · tr_{W_n}(M)`.** -/
 theorem trace_Kn_mul (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
-    trace (Kn q * M) = q⁻¹ * trace M := by
+    trace (Kn q * M) = Ring.inverse q * trace M := by
   simp [Kn, trace_smul, smul_eq_mul]
 
 /-- **Reshetikhin–Turaev pivotal quantum-trace identity (`udd - uud`):**
-`(Tr_{W_n}(K^{⊗ 3} V³) - Tr_{W_p}(K^{⊗ 3} V³)) / (q + q⁻¹)³ = epsFlavourV3 q`. -/
+`(Tr_{W_n}(K^{⊗ 3} V³) - Tr_{W_p}(K^{⊗ 3} V³)) · ([2]_q³)⁻¹ = epsFlavourV3 q`. -/
 theorem pivotal_trace_diff_eq_epsFlavourV3 (q : R) :
-    (trace (Kn q * borromeanV3B q) - trace (Kp q * borromeanV3A q)) / (q + q⁻¹) ^ 3 =
+    (trace (Kn q * borromeanV3B q) - trace (Kp q * borromeanV3A q)) *
+        Ring.inverse ((q + Ring.inverse q) ^ 3) =
       epsFlavourV3 q := by
   rw [trace_Kn_mul, trace_Kp_mul]
-  unfold epsFlavourV3
-  simp only [epsN_eq, epsP_eq, qd2_eq]
+  unfold epsFlavourV3 epsN epsP qd2
   ring
 
 /-- **Reshetikhin–Turaev pivotal quantum-trace identity (`uud - udd` sign convention):**
-`(q · tr_{W_p}(V³) - q⁻¹ · tr_{W_n}(V³)) / (q + q⁻¹)³ = -epsFlavourV3 q`, and
-`(q⁻¹ · tr_{W_n}(V³) - q · tr_{W_p}(V³)) / (q + q⁻¹)³ = epsFlavourV3 q`. -/
+`(q · tr_{W_p}(V³) - q⁻¹ · tr_{W_n}(V³)) · ([2]_q³)⁻¹ = -epsFlavourV3 q`, and
+`(q⁻¹ · tr_{W_n}(V³) - q · tr_{W_p}(V³)) · ([2]_q³)⁻¹ = epsFlavourV3 q`. -/
 theorem pivotal_proton_minus_neutron_eq_neg_epsFlavourV3 (q : R) :
-    (q * trace (borromeanV3A q) - q⁻¹ * trace (borromeanV3B q)) / (q + q⁻¹) ^ 3 =
+    (q * trace (borromeanV3A q) - Ring.inverse q * trace (borromeanV3B q)) *
+        Ring.inverse ((q + Ring.inverse q) ^ 3) =
       -epsFlavourV3 q ∧
-    (q⁻¹ * trace (borromeanV3B q) - q * trace (borromeanV3A q)) / (q + q⁻¹) ^ 3 =
+    (Ring.inverse q * trace (borromeanV3B q) - q * trace (borromeanV3A q)) *
+        Ring.inverse ((q + Ring.inverse q) ^ 3) =
       epsFlavourV3 q := by
-  unfold epsFlavourV3
-  simp only [epsN_eq, epsP_eq, qd2_eq]
+  unfold epsFlavourV3 epsN epsP qd2
   exact ⟨by ring, by ring⟩
 
 /-- Skew-Howe parameter mirror `q ↦ -q⁻¹` preserves the Hecke linear parameter `h = q - q⁻¹`. -/
-theorem heckeH_skewHowe_invariant (q : R) :
-    (-q⁻¹) - (-q⁻¹)⁻¹ = q - q⁻¹ := by
-  rw [inv_neg, inv_inv]
+theorem heckeH_skewHowe_invariant (q : R) (hq : IsUnit q) :
+    (-Ring.inverse q) - Ring.inverse (-Ring.inverse q) = q - Ring.inverse q := by
+  rw [ring_inv_neg (isUnit_ring_inv hq), ring_inv_inv hq]
   ring
 
 /-- Link to `ColourFlavourMirror`: on the colour singlet `pure (eps q) f`, the composite crossing
 `X12 q B` acts on the flavour factor by `(-q⁻¹) • B f`. -/
-theorem skewHowe_singlet_scalar_twist (q : R) (hq : q ≠ 0)
+theorem skewHowe_singlet_scalar_twist (q : R) (hq : IsUnit q)
     {M : Type*} [AddCommGroup M] [Module R M] (B : M →ₗ[R] M) (f : M) :
-    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) := by
-  have h := X12_singlet q (isUnit_iff_ne_zero.mpr hq) B f
-  rwa [Ring.inverse_eq_inv] at h
+    X12 q B (pure (eps q) f) = pure (eps q) ((-Ring.inverse q) • B f) :=
+  X12_singlet q hq B f
 
 /-- `polyP` is even, so `polyP (-q) = polyP q`. -/
 theorem polyP_neg_arg (q : R) : polyP (-q) = polyP q := by
@@ -132,43 +148,41 @@ theorem fV3_neg_arg (q : R) : fV3 (-q) = fV3 q := by
   rw [h2, h4]
 
 /-- **Skew-Howe colour-singlet mirror identity on `fV3`:** `fV3 (-q⁻¹) = -fV3 q`. -/
-theorem fV3_skewHowe_mirror (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    fV3 (-q⁻¹) = -fV3 q := by
+theorem fV3_skewHowe_mirror (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    fV3 (-Ring.inverse q) = -fV3 q := by
   rw [fV3_neg_arg, fV3_bar_odd q hq hq2]
 
 /-- **Exact skew-Howe colour-singlet mirror antisymmetry (`q ↦ -q⁻¹`) on `epsFlavourV3`:**
-`epsFlavourV3 (-q⁻¹) = -epsFlavourV3 q` over any field. -/
-theorem epsFlavourV3_skewHowe_mirror (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    epsFlavourV3 (-q⁻¹) = -epsFlavourV3 q := by
-  have hq' : -q⁻¹ ≠ 0 := neg_ne_zero.mpr (inv_ne_zero hq)
-  have hq2' : (-q⁻¹) ^ 2 + 1 ≠ 0 := by
-    intro h
-    apply hq2
-    have e : q ^ 2 * ((-q⁻¹) ^ 2 + 1) = 1 + q ^ 2 := by
-      linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
-    rw [h, mul_zero] at e
-    linear_combination -e
-  rw [epsFlavour_V3_eq (-q⁻¹) hq' hq2', epsFlavour_V3_eq q hq hq2, fV3_skewHowe_mirror q hq hq2]
+`epsFlavourV3 (-q⁻¹) = -epsFlavourV3 q` over any commutative ring with `q` and `q² + 1` units. -/
+theorem epsFlavourV3_skewHowe_mirror (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    epsFlavourV3 (-Ring.inverse q) = -epsFlavourV3 q := by
+  have hqi := isUnit_ring_inv hq
+  have hq' : IsUnit (-Ring.inverse q) := hqi.neg
+  have hq2' : IsUnit ((-Ring.inverse q) ^ 2 + 1) := by
+    have e : (-Ring.inverse q) ^ 2 + 1 = (q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+      linear_combination -(q * Ring.inverse q + 1) * Ring.mul_inverse_cancel q hq
+    rw [e]
+    exact hq2.mul (hqi.pow 2)
+  rw [epsFlavour_V3_eq (-Ring.inverse q) hq' hq2', epsFlavour_V3_eq q hq hq2,
+    fV3_skewHowe_mirror q hq hq2]
 
-/-- **Magnitude-squared invariance of `epsFlavourV3` under `q ↦ -q⁻¹` over any field.** -/
-theorem epsFlavourV3_sq_skewHowe_invariant (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    epsFlavourV3 (-q⁻¹) ^ 2 = epsFlavourV3 q ^ 2 := by
+/-- **Magnitude-squared invariance of `epsFlavourV3` under `q ↦ -q⁻¹` over any commutative ring.** -/
+theorem epsFlavourV3_sq_skewHowe_invariant (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    epsFlavourV3 (-Ring.inverse q) ^ 2 = epsFlavourV3 q ^ 2 := by
   rw [epsFlavourV3_skewHowe_mirror q hq hq2, neg_sq]
 
-end GenericField
+end GenericRing
 
-section OrderedField
+section OrderedRing
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K]
 
-/-- **Absolute-value invariance `|epsFlavourV3 (-q⁻¹)| = |epsFlavourV3 q|` over any ordered field.** -/
-theorem abs_epsFlavourV3_skewHowe_invariant (q : K) (hq : q ≠ 0) :
-    |epsFlavourV3 (-q⁻¹)| = |epsFlavourV3 q| := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := by
-    have hsq : 0 ≤ q ^ 2 := sq_nonneg q
-    linarith
+/-- **Absolute-value invariance `|epsFlavourV3 (-q⁻¹)| = |epsFlavourV3 q|` over any linearly ordered
+commutative ring with `q` and `q² + 1` units.** -/
+theorem abs_epsFlavourV3_skewHowe_invariant (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    |epsFlavourV3 (-Ring.inverse q)| = |epsFlavourV3 q| := by
   rw [epsFlavourV3_skewHowe_mirror q hq hq2, abs_neg]
 
-end OrderedField
+end OrderedRing
 
 end QOU.QBeta.FlavourWeightSplitPivotalSkewHowe

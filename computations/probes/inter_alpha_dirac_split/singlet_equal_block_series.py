@@ -12,4 +12,7 @@ b = mp.mpf(json.load(open(f"{Q}/junction-singlet.witness.json"))["result"]["b_pa
 assert all(abs(T[m] - S[m]) < mp.mpf(10)**-15 for m in S)
 res = {f"J0({m},{m})/b": mp.nstr((2*T[m]-T[2*m])/b, 10) for m in range(1, 7)}
 print(json.dumps(res, indent=1, default=_mpfj))
-_awj(os.path.join(os.path.dirname(os.path.abspath(__file__)), "singlet-equal-block-series.witness.json"), q0_stamped(dict(probe="inter_alpha_dirac_split/singlet_equal_block_series", result=res), "proton"), indent=1, default=_j)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(dict(probe="inter_alpha_dirac_split/singlet_equal_block_series", result=res), "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+_awj(os.path.join(os.path.dirname(os.path.abspath(__file__)), "singlet-equal-block-series.witness.json"), _payload, indent=1, default=_j)

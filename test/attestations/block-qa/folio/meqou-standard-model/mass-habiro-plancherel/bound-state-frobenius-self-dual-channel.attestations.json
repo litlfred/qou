@@ -445,6 +445,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: bound-state-frobenius-self-dual-channel.md:9 still closes with the redundant restatement 'The Frobenius self-dual structure stems fundamentally from the genus-4 Bring requirement ... It forces exactly two permissible channels that happen to be exact transpose pairs.'"
+      },
+      {
+        "field_hash": {
+          "md": "878a60607509",
+          "ts": "5fe45c33c7c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated bound-state-frobenius-self-dual-channel.md:9: removed redundant closing paragraph restating the transpose-pair structure."
       }
     ],
     "trap-performed-warmth": [
@@ -497,6 +511,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: bound-state-frobenius-self-dual-channel.md:1,7,9 still retains 'act as strict transpose partitions', 'match identically', 'remains completely invariant', 'precisely mapping', 'stems fundamentally', and 'forces exactly two permissible channels' (contradicted at generic q by rem:force-carrier-channels-generic-q)."
+      },
+      {
+        "field_hash": {
+          "md": "878a60607509",
+          "ts": "5fe45c33c7c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated bound-state-frobenius-self-dual-channel.md:1,7,9: removed all six intensifiers and scoped transpose pairing to n = 4 consistent with rem:force-carrier-channels-generic-q."
       }
     ],
     "trap-nonspeakable": [

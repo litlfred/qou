@@ -121,7 +121,7 @@ theorem tau_jw_sl2_jimbo (n : ℕ) :
     ((2 : ℚ) + 2⁻¹) ^ (n + 1) *
         (markovTower (2 : ℚ) two_ne_zero (by norm_num)).τ n (jw ((2 : ℚ) + 2⁻¹) n)
       = qint ((2 : ℚ) + 2⁻¹) (n + 2) :=
-  tau_jw_sl2 _ (delta_mul_eps (2 : ℚ) two_ne_zero (by norm_num)) n
+  tau_jw_sl2 _ (delta_mul_eps (2 : ℚ) (2 : ℚ)⁻¹ (by norm_num) (by norm_num)) n
     (fun k _ => QOU.HeckeTemperleyLieb.KaroubiTLJW.isUnit_qint_succ _ (by norm_num) k)
 
 end NonVacuity

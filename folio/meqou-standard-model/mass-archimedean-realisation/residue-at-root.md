@@ -16,8 +16,8 @@ $$
 
 *evaluating identically within the residue field $\mathbb{Q}(\zeta_\ell)$.*
 
-The cyclotomic residue is defined purely algebraically within the Habiro completion of $\mathbb{Z}[q^{\pm 1}]$. It avoids complex-analytic limits entirely. The formulation keeps the algebraic sector strictly within $\mathbb{Q}$-coefficients, fulfilling the three-calibration discipline.
+The cyclotomic residue is defined over $\mathbb{Z}[q]$ inside the Habiro completion $\widehat{\mathbb{Z}[q]}$ via ring projection, without taking a complex-analytic limit as $q \to \zeta_\ell$.
 
 The cyclotomic projection $\pi_n$ is constructed: $\widehat{\mathbb{Z}[q]}$ is the ring of compatible threads in $\mathbb{Z}[q]/(q;q)_N$, $N \ge 0$, and $\pi_n$ reads off the level-$n$ class and reduces it modulo $\Phi_n(q)$, which divides $1 - q^n$ and hence $(q;q)_n$. It is a ring homomorphism, and on a polynomial it is reduction modulo $\Phi_n(q)$. The residue of a product is therefore the product of the residues.
 
-The hypothesis that $\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in $\widehat{\mathbb{Z}[q]}$ is pending. That membership, together with the reality of the residue and its dependence only on the class of $T_w$ modulo $J^{\ell+1}(q)$, is the open content of [Existence of the cyclotomic residue at each filtration level](#conj:gs-residue-at-root-existence).
+The hypothesis that $\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in $\widehat{\mathbb{Z}[q]}$ does not hold for all $w$: [no argument of the dilogarithm](#prop:no-nonzero-habiro-dilogarithm) gives a convergent non-zero product for which it does. The residue is defined for those $w$ and $\ell$ for which the product lies in the ring.

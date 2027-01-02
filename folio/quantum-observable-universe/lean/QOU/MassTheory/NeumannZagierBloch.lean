@@ -1,4 +1,5 @@
 import QOU.MassTheory.NahmBlochBridge
+import QOU.MassTheory.UniversalGluingRing
 
 /-!
 # Neumann–Zagier rows define Bloch classes, in every polarization
@@ -16,10 +17,10 @@ whose rows are gluing equations `∏_j z_j ^ A_kj (1 − z_j) ^ B_kj = 1` with e
 property), then `det B · ∑_i [z_i] ∈ B(F)`.
 
 No integrality of `B⁻¹A`, no invertibility of `B` and no choice of polarization is
-assumed (if `det B = 0` the statement is empty). The proof: with `C = adj B`,
-combining the rows with `C` gives `det B · (1 − z_i) = −∑_j (CA)_ij · z_i` additively,
-and `CA` is symmetric because `det B · CA = C (A Bᵀ) Cᵀ`. So
-`det B · δ ∑ [z_i] = −∑_{i,j} (CA)_ij z_i ∧ z_j = 0`.
+assumed (if `det B = 0` the statement is empty). The theorem has a form without matrices,
+`UniversalGluingRing.smul_blochClass_mem`: the rows are a homomorphism to the lattice of exponents
+(`rowHom`), `A Bᵀ` symmetric says that it is isotropic (`isotropic_rowHom`), and `det B` is one of its
+common denominators (`clears_det`).
 
 Pre-Archimedean only: no `ℝ`, `ℂ`, limit or regulator.
 
@@ -78,25 +79,71 @@ theorem rows_additive (s : NZSolution F ι A B) (k : ι) :
   have h := congrArg Additive.ofMul (s.rows k)
   simpa [ofMul_prod, ofMul_mul, ofMul_zpow] using h
 
-/-- Combining the rows with `adj B`: `∑_j (adj B · A)_ij z_j + det B · (1 − z_i) = 0`. -/
-theorem adjugate_combination (s : NZSolution F ι A B) (i : ι) :
-    ∑ j, (B.adjugate * A) i j • Additive.ofMul (s.w j) + B.det • Additive.ofMul (s.w' i) = 0 := by
-  have h : ∑ k, B.adjugate i k •
-      ∑ j, (A k j • Additive.ofMul (s.w j) + B k j • Additive.ofMul (s.w' j)) = 0 := by
-    simp [rows_additive s]
-  have hCB : ∀ j, (B.adjugate * B) i j = if i = j then B.det else 0 := by
-    intro j
-    rw [adjugate_mul, Matrix.smul_apply, Matrix.one_apply]
-    split_ifs <;> simp
-  have expand : ∑ k, B.adjugate i k •
-      ∑ j, (A k j • Additive.ofMul (s.w j) + B k j • Additive.ofMul (s.w' j)) =
-      ∑ j, (B.adjugate * A) i j • Additive.ofMul (s.w j) +
-        ∑ j, (B.adjugate * B) i j • Additive.ofMul (s.w' j) := by
-    simp only [Matrix.mul_apply, zsmul_sum', zsmul_add, Finset.sum_add_distrib, sum_zsmul',
-      zsmul_zsmul']
-    congr 1 <;> exact Finset.sum_comm
-  rw [expand] at h
-  simpa [hCB] using h
+/-! ### The rows as a system of gluing equations -/
+
+open QOU.Core.GluingLattice QOU.Archimedean.UniversalGluingRing
+
+/-- **The rows `(A | B)` as a homomorphism to the lattice of exponents**: `x` goes to the combination
+`∑_k x_k (A_k, B_k)` of the rows. -/
+def rowHom (A B : Matrix ι ι ℤ) : (ι → ℤ) →+ ExpVec ι :=
+  AddMonoidHom.mk' (fun x => (fun j => ∑ k, x k * A k j, fun j => ∑ k, x k * B k j)) fun x y =>
+    Prod.ext (funext fun j => by simp [add_mul, Finset.sum_add_distrib])
+      (funext fun j => by simp [add_mul, Finset.sum_add_distrib])
+
+theorem rowHom_fst (x : ι → ℤ) (j : ι) : (rowHom A B x).1 j = ∑ k, x k * A k j := rfl
+theorem rowHom_snd (x : ι → ℤ) (j : ι) : (rowHom A B x).2 j = ∑ k, x k * B k j := rfl
+
+/-- A solution of the rows is a solution of the system. -/
+def NZSolution.toSolution (s : NZSolution F ι A B) : Solution F (rowHom A B) where
+  w := s.w
+  w' := s.w'
+  hw' := s.hw'
+  rows x := by
+    have h : combo (fun j => Additive.ofMul (s.w j)) (fun j => Additive.ofMul (s.w' j))
+        (rowHom A B x) = 0 := by
+      have e : combo (fun j => Additive.ofMul (s.w j)) (fun j => Additive.ofMul (s.w' j))
+          (rowHom A B x) = ∑ k, x k •
+            ∑ j, (A k j • Additive.ofMul (s.w j) + B k j • Additive.ofMul (s.w' j)) := by
+        simp only [combo_apply, rowHom_fst, rowHom_snd, zsmul_sum', zsmul_add, zsmul_zsmul']
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.sum_add_distrib, sum_zsmul', sum_zsmul']
+      rw [e]
+      exact Finset.sum_eq_zero fun k _ => by rw [rows_additive, zsmul_zero]
+    have h' := congrArg Additive.toMul h
+    simpa [combo_apply, toMul_sum] using h'
+
+theorem blochClass_toSolution (s : NZSolution F ι A B) : s.toSolution.blochClass = nzClass s :=
+  (map_sum (QuotientAddGroup.mk' (pentagonSubgroup F)) _ _).symm
+
+/-- A dot product of two combinations of rows, expanded. -/
+theorem sum_mul_sum_sum (x y : ι → ℤ) (a b : ι → ι → ℤ) :
+    ∑ j, (∑ k, x k * a k j) * ∑ l, y l * b l j = ∑ k, ∑ l, x k * y l * ∑ j, a k j * b l j := by
+  simp only [Finset.sum_mul_sum]
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- The system is isotropic when `A Bᵀ` is symmetric. -/
+theorem isotropic_rowHom (hS : (A * Bᵀ).IsSymm) : Isotropic (rowHom A B) := by
+  intro x y
+  have hs : ∀ k l, ∑ j, A l j * B k j = ∑ j, A k j * B l j := fun k l => hS.apply k l
+  have e1 := sum_mul_sum_sum x y A B
+  have e2 : ∑ j, (∑ k, x k * B k j) * ∑ l, y l * A l j =
+      ∑ k, ∑ l, x k * y l * ∑ j, A l j * B k j := by
+    refine (sum_mul_sum_sum x y B A).trans ?_
+    simp only [mul_comm (A _ _)]
+  rw [omega, Finset.sum_sub_distrib, sub_eq_zero]
+  simp only [rowHom_fst, rowHom_snd, e1, e2, hs]
+
+/-- `det B` is a common denominator, by the rows of `adj B`. -/
+theorem clears_det : Clears (rowHom A B) B.det := fun i =>
+  ⟨B.adjugate i, funext fun j => by
+    change (B.adjugate * B) i j = _
+    rw [adjugate_mul]
+    simp [Matrix.one_apply, Pi.single_apply, eq_comm]⟩
 
 /-- `adj B · A` is symmetric when `A Bᵀ` is and `det B ≠ 0`. -/
 theorem adjugate_mul_isSymm (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0) :
@@ -117,28 +164,12 @@ theorem adjugate_mul_isSymm (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0) :
   rw [transpose_smul] at hsym
   exact smul_right_injective _ hd hsym
 
-/-- **Neumann–Zagier rows give a Bloch class, up to `det B`.** -/
+/-- **Neumann–Zagier rows give a Bloch class, up to `det B`.** This is `smul_blochClass_mem` for the system
+`rowHom A B` and the common denominator `det B`. -/
 theorem det_smul_nzClass_mem_blochGroup (hS : (A * Bᵀ).IsSymm) (s : NZSolution F ι A B) :
     B.det • nzClass s ∈ BlochGroup F := by
-  by_cases hd : B.det = 0
-  · simp [hd]
-  have hM := adjugate_mul_isSymm hS hd
-  set M := B.adjugate * A
-  have hgen : ∀ i, delta (wedge F) (gen (s.w i : F)) =
-      wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) := fun i => by
-    rw [delta_gen _ (s.w i).isUnit (by rw [← s.hw' i]; exact (s.w' i).isUnit), ← s.hw' i,
-      u_units, u_units]
-  simp only [BlochGroup, AddMonoidHom.mem_ker, nzClass, ← QuotientAddGroup.mk_zsmul,
-    deltaP_mk, map_zsmul, nzSum, map_sum, hgen, Finset.smul_sum]
-  have step : ∀ i, B.det • wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) =
-      - ∑ j, M i j • wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w j)) := fun i => by
-    rw [← map_zsmul, eq_neg_of_add_eq_zero_right (adjugate_combination s i), map_neg,
-      map_sum]
-    simp [map_zsmul, M]
-  simp only [step, Finset.sum_neg_distrib, neg_eq_zero]
-  refine sum_sum_eq_zero_of_antisymm _ (fun i j => ?_) (fun i => ?_)
-  · rw [wedge_antisymm, smul_neg, show M j i = M i j from hM.apply i j]
-  · rw [wedge_self, smul_zero]
+  rw [← blochClass_toSolution]
+  exact smul_blochClass_mem (isotropic_rowHom hS) clears_det s.toSolution
 
 /-! ## The gluing rows of the bundles `RᵃL`, `a ≥ 2`
 

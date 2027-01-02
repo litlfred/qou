@@ -69,7 +69,10 @@ from named_inputs import NI as _NI  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import json
-import math
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
 import warnings
 from pathlib import Path
 from datetime import datetime, timezone
@@ -191,11 +194,11 @@ def predict_binding(A: int, Z: int, N: int,
     B_sh_corrected = -B_sh  # flip to positive-binding contribution
     B_total = chirality_factor * B_b + zdep_factor * B_Z + B_sh_corrected
     return {
-        "B_bulk": float(B_b),
-        "B_Zdep": float(B_Z),
-        "B_shell": float(B_sh_corrected) if include_shell else 0.0,
-        "B_with_chirality": float(B_total),
-        "chirality_factor": float(chirality_factor),
+        "B_bulk": float(B_b),  # float64-ok: frozen witness JSON float field
+        "B_Zdep": float(B_Z),  # float64-ok: frozen witness JSON float field
+        "B_shell": float(B_sh_corrected) if include_shell else 0.0,  # float64-ok: frozen witness JSON float field
+        "B_with_chirality": float(B_total),  # float64-ok: frozen witness JSON float field
+        "chirality_factor": float(chirality_factor),  # float64-ok: frozen witness JSON float field
     }
 
 
@@ -210,7 +213,7 @@ def predict_binding_vanilla(A: int, Z: int, N: int) -> float:
          + sign * delta_P / mp.sqrt(A_mp)
          - lambda_ex * mp.power(mp.mpf(Z), mp.mpf('4/3')) / mp.power(A_mp, mp.mpf('1/3'))
          - delta_S * (magic_proximity(Z) + magic_proximity(N)) / mp.power(A_mp, mp.mpf('2/3')))
-    return float(B)
+    return float(B)  # float64-ok: frozen witness JSON float field
 
 
 def main() -> int:
@@ -218,32 +221,32 @@ def main() -> int:
     print("Paper's BW + chirality formula for light isotopes")
     print("=" * 100)
     print(f"  q_0 = {Q_50_DIGIT_STR[:18]}")
-    print(f"  [2]_q={float(B2):.6f}  [3]_q={float(B3):.6f}  "
-          f"[4]_q={float(B4):.6f}  [6]_q={float(B6):.6f}  [7]_q={float(B7):.6f}")
-    print(f"  h = q - q⁻¹ = {float(h):.6f}")
+    print(f"  [2]_q={_df(B2):.6f}  [3]_q={_df(B3):.6f}  "
+          f"[4]_q={_df(B4):.6f}  [6]_q={_df(B6):.6f}  [7]_q={_df(B7):.6f}")
+    print(f"  h = q - q⁻¹ = {_df(h):.6f}")
     print()
     print("  BW coefficients (MeV):")
-    print(f"    λ_V     = 2·[2]_q·[7]_q · m_e = {float(lambda_V):.6f}")
-    print(f"    λ_S     = 2·[4]_q² · m_e      = {float(lambda_S):.6f}")
-    print(f"    λ_C     = h·[6]_q · m_e       = {float(lambda_C):.6f}")
-    print(f"    a_asym  = 3·[2]_q·[7]_q · m_e = {float(a_asym):.6f}")
-    print(f"    δ_P     = [3]_q·[7]_q · m_e   = {float(delta_P):.6f}")
-    print(f"    λ_ex    = [3]_q/[2]_q · m_e   = {float(lambda_ex):.6f}")
-    print(f"    δ_S     = [2]_q²·[3]_q · m_e  = {float(delta_S):.6f}")
+    print(f"    λ_V     = 2·[2]_q·[7]_q · m_e = {_df(lambda_V):.6f}")
+    print(f"    λ_S     = 2·[4]_q² · m_e      = {_df(lambda_S):.6f}")
+    print(f"    λ_C     = h·[6]_q · m_e       = {_df(lambda_C):.6f}")
+    print(f"    a_asym  = 3·[2]_q·[7]_q · m_e = {_df(a_asym):.6f}")
+    print(f"    δ_P     = [3]_q·[7]_q · m_e   = {_df(delta_P):.6f}")
+    print(f"    λ_ex    = [3]_q/[2]_q · m_e   = {_df(lambda_ex):.6f}")
+    print(f"    δ_S     = [2]_q²·[3]_q · m_e  = {_df(delta_S):.6f}")
     print()
     print(f"  Chirality factors:")
-    print(f"    D (chiral+)   : 1+h   = {float(f_chiral_plus):.6f}")
-    print(f"    T/³He (amphi) : 1-h²  = {float(f_amphi):.6f}")
-    print(f"    ⁴He (Borro 2) : (1-h²)² = {float(f_borromean):.6f}")
+    print(f"    D (chiral+)   : 1+h   = {_df(f_chiral_plus):.6f}")
+    print(f"    T/³He (amphi) : 1-h²  = {_df(f_amphi):.6f}")
+    print(f"    ⁴He (Borro 2) : (1-h²)² = {_df(f_borromean):.6f}")
     print()
 
     # Observed binding energies (AME2020)
     CODATA = {
-        "D":    (1, 1, 2, float(AME_B_DEUTERON_MEV_VALIDATION)),
-        "T":    (1, 2, 3, float(AME_B_TRITIUM_MEV_VALIDATION)),
-        "3He":  (2, 1, 3, float(AME_B_HE3_MEV_VALIDATION)),
-        "4He":  (2, 2, 4, float(AME_B_HE4_MEV_VALIDATION)),
-        "6Li":  (3, 3, 6, float(AME_B_LI6_MEV_VALIDATION)),
+        "D":    (1, 1, 2, float(AME_B_DEUTERON_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float field
+        "T":    (1, 2, 3, float(AME_B_TRITIUM_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float field
+        "3He":  (2, 1, 3, float(AME_B_HE3_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float field
+        "4He":  (2, 2, 4, float(AME_B_HE4_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float field
+        "6Li":  (3, 3, 6, float(AME_B_LI6_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float field
         "7Li":  (3, 4, 7, _NI.AME2020_B_Li7_MEV),
         "9Be":  (4, 5, 9, _NI.AME2020_B_Be9_MEV),
         "11B":  (5, 6, 11, _NI.AME2020_B_B11_MEV),
@@ -282,13 +285,13 @@ def main() -> int:
         err = (B_pred - B_ame) / B_ame * 100
         print(f"  {iso:<5} {Z:>2} {N:>2} {A:>3} {r['B_bulk']:>9.4f} "
               f"{r['B_Zdep']:>9.4f} {r['B_shell']:>10.4f} "
-              f"{float(f_chir):>8.4f} {B_pred:>10.4f} {B_ame:>10.4f} "
+              f"{_df(f_chir):>8.4f} {B_pred:>10.4f} {B_ame:>10.4f} "
               f"{err:>+6.3f}%")
         rows.append({
             "isotope": iso, "Z": Z, "N": N, "A": A,
             "B_bulk": r["B_bulk"], "B_Zdep": r["B_Zdep"],
             "B_shell": r["B_shell"],
-            "chirality_factor": float(f_chir),
+            "chirality_factor": float(f_chir),  # float64-ok: frozen witness JSON float field
             "B_pred_MeV": B_pred, "B_AME_MeV": B_ame,
             "err_pct": err,
         })
@@ -312,18 +315,18 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "q_0": mp.nstr(Q_MP, 20),
         "coefficients_MeV": {
-            "lambda_V": float(lambda_V),
-            "lambda_S": float(lambda_S),
-            "lambda_C": float(lambda_C),
-            "a_asym":   float(a_asym),
-            "delta_P":  float(delta_P),
-            "lambda_ex": float(lambda_ex),
-            "delta_S":  float(delta_S),
+            "lambda_V": float(lambda_V),  # float64-ok: frozen witness JSON float field
+            "lambda_S": float(lambda_S),  # float64-ok: frozen witness JSON float field
+            "lambda_C": float(lambda_C),  # float64-ok: frozen witness JSON float field
+            "a_asym":   float(a_asym),  # float64-ok: frozen witness JSON float field
+            "delta_P":  float(delta_P),  # float64-ok: frozen witness JSON float field
+            "lambda_ex": float(lambda_ex),  # float64-ok: frozen witness JSON float field
+            "delta_S":  float(delta_S),  # float64-ok: frozen witness JSON float field
         },
         "chirality_factors": {
-            "D_chiral_plus":   float(f_chiral_plus),
-            "T_3He_amphi":     float(f_amphi),
-            "4He_Borromean":   float(f_borromean),
+            "D_chiral_plus":   float(f_chiral_plus),  # float64-ok: frozen witness JSON float field
+            "T_3He_amphi":     float(f_amphi),  # float64-ok: frozen witness JSON float field
+            "4He_Borromean":   float(f_borromean),  # float64-ok: frozen witness JSON float field
         },
         "rows": rows,
     }

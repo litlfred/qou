@@ -301,6 +301,22 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. q_jacobiator_statement: any commutative ring, q a unit different from 1; the witness is nonzero exactly when p(1-p) is (darboux_jac_ne_zero_iff)."
+      },
+      {
+        "field_hash": {
+          "md": "008866456e89",
+          "ts": "dfc4948d08ba",
+          "lean": "73f89ccfc1b1",
+          "lean_statement": "970beff1099f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

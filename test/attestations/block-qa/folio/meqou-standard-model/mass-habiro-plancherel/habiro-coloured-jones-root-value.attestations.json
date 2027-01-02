@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
         "evidence": "Reread. The statement is unchanged; the closing remark now points to the proved theorem and gives the factor (-1)^n q^(n(n+1)/2) between the two products, checked from (1-q^(N+j))(1-q^(j-N)) = -q^j(q^N+q^-N-q^j-q^-j)."
+      },
+      {
+        "field_hash": {
+          "md": "ea278d7078b2",
+          "ts": "bbceba0bd0e0",
+          "lean": "91991852481c",
+          "lean_statement": "b9c301fd62ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

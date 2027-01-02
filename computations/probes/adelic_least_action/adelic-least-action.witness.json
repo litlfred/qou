@@ -1723,10 +1723,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-30T11:52:00.853183+00:00",
+ "computedAt": "2027-01-02T13:42:53.955304+00:00",
  "scriptHash": "95a3c2b185f3",
- "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
  "q0AnchorReason": "q stays symbolic; the bond feasible sets read reading3_every_level flags from h2-ruled-electron.witness.json, computed at the proton pin",
- "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
  "durationMs": 0
 }

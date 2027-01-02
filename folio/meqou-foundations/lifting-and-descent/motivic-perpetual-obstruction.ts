@@ -54,7 +54,7 @@ export default theorem({
       kind: "refined-framing",
       date: "2026-12-07",
       body:
-        "Restated to what is proved (owner: \"Fix all as proposed\", 2026-12-07): the trace-growth bound of the Lean theorem is now a hypothesis and the conclusion is non-triviality outside a finite set of places. The previous statement, that $\\chi(A) \\neq 0$ forces non-triviality at every $p \\nmid \\chi(A)$ together with its Galois-cohomology form, its sketch and the subsumption paragraph, is kept in its original wording as conj:motivic-perpetual-obstruction-euler. Previous title: \"Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$\".",
+        "Restated to what is proved (owner: \"Fix all as proposed\", 2026-12-07): the trace-growth bound of the Lean theorem is now a hypothesis and the conclusion is non-triviality outside a finite set of places. The previous statement, that $\\chi(A) \\neq 0$ forces non-triviality at every $p \\nmid \\chi(A)$ together with its Galois-cohomology form, its sketch and the subsumption paragraph, is kept in its original wording as rem:motivic-perpetual-obstruction-euler. Previous title: \"Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$\".",
     },
     {
       kind: "refined-framing",

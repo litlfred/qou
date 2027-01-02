@@ -290,7 +290,7 @@ theorem card_erase_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfU
     simp only [F, ne_eq, Nat.cast_eq_zero]
     exact (numStandardYoungTableaux_pos _).ne'
   have key := hPtr (heckeIncl L q q⁻¹ m e)
-  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, ← trace_seminormalRepEnd,
+  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, seminormalRep, ← trace_seminormalRepEnd,
     trace_seminormalRep_heckeIncl] at key
   simp only [trace_seminormalRepEnd] at key
   have hl : ∀ x : Fin d, hwTrace q hq m (μ - Pi.single x 1) e
@@ -308,6 +308,7 @@ theorem card_erase_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfU
       (seminormalRep q hq hgen m (card_eraseCorner_of_card c.1 c.2 hP) e).trace
         = if eraseCorner P c.1 c.2 = partitionShape ν then F else 0 := fun c => by
     convert trace_seminormalRep_test q hq hgen m _ (card_eraseCorner_of_card c.1 c.2 hP) ν
+  simp only [seminormalRep] at hr
   simp only [hl, hr, Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
     nsmul_eq_mul] at key
   exact_mod_cast (mul_right_cancel₀ hF key).symm
@@ -790,7 +791,7 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
   have h₂ : Function.Surjective ρ₂ := by
     intro M
     have : LinearMap.toMatrix' M ∈ ρ.range := by
-      rw [seminormalRep_range_eq_top]; trivial
+      rw [show ρ.range = ⊤ from seminormalRepOf_range_eq_top ..]; trivial
     obtain ⟨z, hz⟩ := this
     refine ⟨z, ?_⟩
     change Matrix.toLin' (ρ z) = M

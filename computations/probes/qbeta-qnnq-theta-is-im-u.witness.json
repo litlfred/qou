@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:20:56.904246+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T14:22:38.603825+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "quantized_theta_fails_the_a_free_curve",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "qbeta-qnnq-theta-is-im-u",
   "scriptFile": "qbeta_qnnq_theta_is_im_u_probe.py",
   "scriptHash": "2e80a96a71b4",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

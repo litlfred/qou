@@ -210,7 +210,7 @@ def main():
         name="m_p_equals_2_m_mu_F_Bor_near_match_1pct",
         computed=near_match,
         expected=1.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source=(
             f"Candidate substrate identity m_p = 2·m_μ·|tr_M|·[3]_q!/q³ "
             f"matches CODATA to {mp.nstr(rel_err * 100, 6)}% at q_0. "

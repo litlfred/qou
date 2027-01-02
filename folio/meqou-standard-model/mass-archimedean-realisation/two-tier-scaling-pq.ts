@@ -5,8 +5,9 @@ export default remark({
   title:
     "Two-tier scaling of $P_K(q)$: quantum dimension $[N]_q$ (topological) and base mass $m_0$ (physical)",
   interprets: "rem:calibration-inputs",
+  cites: ["codata2022"],
   uses: [
-    "conj:three-calibration-inputs",
+    "rem:three-calibration-inputs",
     "def:three-calibration-discipline",
     "meqou-geometry-and-mass:prop:markov-trace-axiomatic-closed-form",
     "rem:kashaev-volume-density",

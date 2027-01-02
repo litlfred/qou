@@ -1,17 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:qou-motivic-galois-instance",
-  title:
-    "QOU $\\mathrm{MotivicGaloisCharacter}$ instance via Habiro $\\to \\mathrm{Frob}_p$",
+export default remark({
+  label: "rem:qou-motivic-galois-instance",
+  renamedFrom: ["conj:qou-motivic-galois-instance"],
+  title: "The Frobenius elements as values of the trace at $\\zeta_{2p}$ (a reading)",
   tags: [
     "motivic-galois",
     "frobenius",
     "habiro",
     "qou-substrate",
     "instance",
+    "reading",
   ],
   uses: [
+    "prop:markov-trace-at-roots-of-unity",
     "meqou-foundations:def:motivic-galois-character",
   ],
   cites: ["habiro2002", "yekutieli2010", "tate1967"],
@@ -23,6 +25,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (owner card tap 10:12Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the values at odd primes are now prop:markov-trace-at-roots-of-unity; the instance itself is a reading, because its target map is not constructed. The premise that the trace has a Habiro expansion is false and was corrected." },
     {
       kind: "caveat",
       date: "2026-11-28",

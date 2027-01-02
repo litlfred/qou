@@ -1,14 +1,19 @@
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.NS.CriticalExponent — `conj:critical-exponent` axiomatised
+# QOU.NS.CriticalExponent — the enstrophy divergence, Part A of `conj:regularity-breakdown`
+
+The proposition `prop:critical-exponent` on the page beside this file is
+proved in `QOU.FluidDynamics.CascadeClosure`. It computes the enstrophy of the
+deformed Kolmogorov spectrum. The class below is not that result. It states
+the open conjecture that the enstrophy of a flow diverges as `q → 1`.
 
 Conjectural content: **the enstrophy norm of the $q$-deformed
 Navier–Stokes flow diverges as $q \to 1$ with a positive critical
 exponent $\gamma_c$**, and the divergence rate is universal (does
 not depend on the initial data within a regularity class).
 
-LaTeX label: `conj:critical-exponent`
+LaTeX label: `conj:regularity-breakdown` (Part A)
 
 ## Conjectural content
 
@@ -30,12 +35,12 @@ explicit `[Instance]` hypothesis to retain
 
 ## References
 
-- [leitner2026] §Critical exponent of the enstrophy divergence at q = 1, `conj:critical-exponent`
+- [leitner2026] §Critical exponent of the enstrophy divergence at q = 1, Part A of `conj:regularity-breakdown`
 -/
 
 namespace QOU.FluidDynamics
 
-/-- **`conj:critical-exponent` (axiomatised).**
+/-- **Part A of `conj:regularity-breakdown`, as a hypothesis class.**
 
     The enstrophy of the $q$-NS flow blows up as $q \to 1$ with a
     universal positive critical exponent.  The final field encodes the

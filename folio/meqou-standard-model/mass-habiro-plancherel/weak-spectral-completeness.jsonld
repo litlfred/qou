@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
     "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content",
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+    "papers/meqou-standard-model/blocks/prop-electroweak-triplet-bring-embedding",
     "papers/meqou-standard-model/blocks/prop-bar-t-duality-aether"
   ],
   "proofs": [

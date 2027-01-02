@@ -99,6 +99,22 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:qbeta-per-block-chi-closed-forms); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "ae365273c7ad",
+          "ts": "974f75a64655",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-completeness-cold-3rt-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS: prop:qbeta-per-block-chi-closed-forms (.md, upgraded from conj:) matches QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.qbeta_per_block_chi_from_H3_representations (+ hecke_H3_V21_relations; 0 sorry, axioms [propext, Quot.sound] over [CommRing R] with q * qInv = 1) across all 6 conjuncts: exact closed forms for 4*chi_(3), 4*chi_(2,1), 4*chi_(1,1,1) on the 11-letter Borromean words B_n - B_p, antipode pairing q^4 chi_(1,1,1) = chi_(3), palindromy q^12 P(q^-1) = P(q) & P(1) = -1, and vanishing at q = 1."
       }
     ],
     "proof-statement-integrity": [
@@ -942,6 +958,22 @@
         "reviewed_sha": "5c28c86622bed6f4a44b0773b63c00c6654055b4",
         "evidence": "Zero.",
         "notes": "n/a"
+      },
+      {
+        "field_hash": {
+          "md": "ae365273c7ad",
+          "ts": "974f75a64655",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-completeness-cold-3rt-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cleaned all 3 U+2014 em-dashes in qbeta-per-block-chi-closed-forms.md (0 U+2014 and 0 --- remaining)."
       }
     ],
     "trap-triples": [

@@ -1,0 +1,3 @@
+The chain $\mathcal{C}_N$ is $N - 1$ Hopf links between neighbouring atoms, each of linking number $1$, so its total linking number is $N - 1$. The threading link $T(2, 2m)$ is the closure of the two-strand braid $\sigma_0^{2m}$; each of its $2m$ crossings is between the two components, so its linking number is half the number of crossings, $m$.
+
+For $N = 2m$ the difference is $(2m - 1) - m = m - 1$, which is at least $1$ when $m \ge 2$ and grows by one with each step $m \to m + 1$ (`ring_opening_exceeds_closure`, `weight_diff_monotone`). At $m = 3$ the weights are $5$ and $3$ and the difference is $2$ (`benzene_weights`, `alexander_weight_diff_six`).

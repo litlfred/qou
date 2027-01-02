@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-shell-average-order-width-free",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:shell-average-order-width-free",
+  "kind": "proof",
+  "title": "Proof: Every order and width of a finite shell average fits the premises",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-shell-average-order-width-free",
+    "papers/meqou-empirics/blocks/conj-folded-yukawa-shell-term"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SmoothingOrderWidthFree.order_width_free",
+  "text": "shell-average-order-width-free-proof.md",
+  "provenance": "authored"
+}

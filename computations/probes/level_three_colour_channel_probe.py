@@ -135,9 +135,10 @@ reported as what a fix would cost, not as a value derived here.
 """
 from __future__ import annotations
 
+from decimal import Decimal
+import re
 import sys
 import warnings
-from math import factorial
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -170,6 +171,21 @@ with mp.workdps(max(70, mp.mp.dps)):
     R_NUC = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
+def _fmt_sci(x, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(_d(x), spec))
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
 def qi(m):
     """balanced q-integer [m]_q"""
     return sum(_Q ** (m - 1 - 2 * i) for i in range(m))
@@ -200,7 +216,7 @@ def specht_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             pr *= (row - j) + (c[j] - i) - 1
-    return factorial(n) // pr
+    return _factorial(n) // pr
 
 
 def qdim(l, r):
@@ -240,19 +256,19 @@ def main() -> int:
         zs = {r: z_level(r) for r in range(1, 6)}
         for r, z in zs.items():
             flag = "   > 1  (the ONLY level that can unbind)" if z > 1 else ""
-            print(f"     r={r}: z_{r} = {float(z):.12f}{flag}")
+            print(f"     r={r}: z_{r} = {_d(z):.12f}{flag}")
         d2 = abs(zs[2] - _Q ** 3 / (_Q ** 2 + 1))
         d3 = abs(zs[3] - _Q ** 5 / (_Q ** 4 + _Q ** 2 + 1))
-        print(f"     z_2 vs convention D q^3/(q^2+1):     diff {float(d2):.2e}")
-        print(f"     z_3 vs the audit's q^5/(q^4+q^2+1):  diff {float(d3):.2e}")
+        print(f"     z_2 vs convention D q^3/(q^2+1):     diff {_fmt_sci(d2, '.2e')}")
+        print(f"     z_3 vs the audit's q^5/(q^4+q^2+1):  diff {_fmt_sci(d3, '.2e')}")
         ok = d2 < mp.mpf("1e-35") and d3 < mp.mpf("1e-35") and zs[1] > 1 \
             and all(zs[r] < 1 for r in (2, 3, 4, 5))
         print(f"     z_1 = q > 1 is the only level whose Markov parameter exceeds 1,")
         print(f"     hence the only one that could unbind anything at all (qou-v3u2:")
         print(f"     mu = z + d <= z, so z < 1 forces binding). Level 1 is abelian.")
         assertions.append(("A1_level_family_and_z3_verified", ok,
-                           f"z_2 matches convention D to {float(d2):.1e}, z_3 the "
-                           f"audit's value to {float(d3):.1e}; only z_1 > 1"))
+                           f"z_2 matches convention D to {_fmt_sci(d2, '.1e')}, z_3 the "
+                           f"audit's value to {_fmt_sci(d3, '.1e')}; only z_1 > 1"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A2. quantum-dimension weights subsume convention D ─────────────
@@ -265,23 +281,24 @@ def main() -> int:
                 tot = sum(w[p] * specht_dim(p) for p in w)
                 supp[(n, r)] = (len(live), len(w), max(len(p) for p in live))
                 print(f"     n={n} r={r}: {len(live)}/{len(w)} live, max rows "
-                      f"{max(len(p) for p in live)}, sum(y.dim) = {float(tot):.12f}")
-        ps, y, _c, _d, _m = load_cost("deuteron")
-        ref = {tuple(p): float(w) for p, w in zip(ps, y)}
+                      f"{max(len(p) for p in live)}, sum(y.dim) = {_d(tot):.12f}")
+        ps, y, _c, _d_cost, _m = load_cost("deuteron")
+        ref = {tuple(p): mp.mpf(str(w)) for p, w in zip(ps, y)}
         w6 = weights(6, 2)
-        worst = max(abs(float(w6[p]) - ref[p]) / max(abs(ref[p]), 1e-30)
-                    for p in w6 if abs(ref[p]) > 1e-30)
-        zeros_ok = all(abs(ref[p]) < 1e-30 for p in w6 if len(p) > 2)
-        print(f"     against load_cost at r=2: worst rel err {worst:.2e} on live")
+        _eps30 = mp.mpf("1e-30")
+        worst = max(abs(w6[p] - ref[p]) / max(abs(ref[p]), _eps30)
+                    for p in w6 if abs(ref[p]) > _eps30)
+        zeros_ok = all(abs(ref[p]) < _eps30 for p in w6 if len(p) > 2)
+        print(f"     against load_cost at r=2: worst rel err {_fmt_sci(worst, '.2e')} on live")
         print(f"     blocks (the stored-f64 floor), all >2-row weights zero: "
               f"{zeros_ok}")
         print(f"     so this construction SUBSUMES convention D as its r=2 member,")
         print(f"     and the level-3 channel is built rather than hypothesised.")
         ok = (all(supp[(n, r)][2] <= r for n in (3, 6) for r in (2, 3))
-              and worst < 1e-6 and zeros_ok)
+              and worst < mp.mpf("1e-6") and zeros_ok)
         assertions.append(("A2_weights_subsume_convention_D", ok,
                            f"support l<=r at all tested (n,r); r=2 matches "
-                           f"load_cost to {worst:.1e}"))
+                           f"load_cost to {_fmt_sci(worst, '.1e')}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A3. the colour singlet is exactly zero at r=2 ──────────────────
@@ -291,18 +308,18 @@ def main() -> int:
             w = weights(3, r)
             sing[r] = w[(1, 1, 1)]
             print(f"     r={r}:  " + "  ".join(
-                f"y{p} = {float(w[p]):.9f}" for p in sorted(w, key=lambda t: -len(t))))
+                f"y{p} = {_d(w[p]):.9f}" for p in sorted(w, key=lambda t: -len(t))))
         ok = abs(sing[2]) < mp.mpf("1e-30") and sing[3] > mp.mpf("1e-3")
         print(f"     three quarks in a baryon are totally antisymmetric in colour, so")
         print(f"     (1,1,1) IS the colour singlet. At r=2 its weight is not small —")
-        print(f"     it is exactly {float(sing[2]):.1e}. The substrate as configured has")
+        print(f"     it is exactly {_fmt_sci(sing[2], '.1e')}. The substrate as configured has")
         print(f"     NO COLOUR SINGLET AT ALL.")
         print(f"     This is the same fact that makes H_12 cheap (qou-38i9): the")
         print(f"     blocks that collapse are precisely where colour would live. The")
         print(f"     computational win and the absent colour are one statement.")
         assertions.append(("A3_colour_singlet_is_exactly_zero_at_r2", ok,
-                           f"y(1,1,1) = {float(sing[2]):.1e} at r=2, "
-                           f"{float(sing[3]):.9f} at r=3"))
+                           f"y(1,1,1) = {_fmt_sci(sing[2], '.1e')} at r=2, "
+                           f"{_d(sing[3]):.9f} at r=3"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A4. the observable, with nothing fitted ────────────────────────
@@ -315,33 +332,33 @@ def main() -> int:
         L_s = -mp.log(abs(_Q))
         r_sub = abs(L_a / L_s)
         print(f"     substrate blocks carry q and -1/q at EVERY level, so at d = 0:")
-        print(f"       L_antisym = {float(L_a):+.12f}   "
+        print(f"       L_antisym = {_d(L_a):+.12f}   "
               f"{'ATTRACTIVE' if L_a > 0 else 'repulsive'}   correct")
-        print(f"       L_sym     = {float(L_s):+.12f}   "
+        print(f"       L_sym     = {_d(L_s):+.12f}   "
               f"{'attractive' if L_s > 0 else 'REPULSIVE'}   correct")
-        print(f"       |L_a/L_s| = {float(r_sub):.12f}    QCD wants 2")
+        print(f"       |L_a/L_s| = {_d(r_sub):.12f}    QCD wants 2")
         print(f"     signs come out FREE; the ratio is wrong by exactly "
-              f"{float(2 / r_sub):.10f}")
+              f"{_d(2 / r_sub):.10f}")
         ok = L_a > 0 > L_s and abs(r_sub - 1) < mp.mpf("1e-30")
         assertions.append(("A4_colour_signs_right_ratio_wrong_by_two", ok,
-                           f"antisym attractive ({float(L_a):+.9f}), sym repulsive "
-                           f"({float(L_s):+.9f}), ratio {float(r_sub):.9f} vs QCD 2"))
+                           f"antisym attractive ({_d(L_a):+.9f}), sym repulsive "
+                           f"({_d(L_s):+.9f}), ratio {_d(r_sub):.9f} vs QCD 2"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A5. same degeneracy as the nuclear sector ──────────────────────
         print("\n  5. it is the SAME det T = -1 degeneracy")
         s = L_a + L_s
-        print(f"     L_antisym + L_sym = {float(s):.2e}  (exactly zero)")
+        print(f"     L_antisym + L_sym = {_fmt_sci(s, '.2e')}  (exactly zero)")
         print(f"     because q . (1/q) = 1, i.e. |det T| = 1 — the Hecke relation")
         print(f"     T^2 = hT + 1 fixing the eigenvalue product at -1.")
         print(f"     That is the obstruction qou-o8ww found capping the nuclear")
-        print(f"     T=0/T=1 ratio at 1 where nature wants {float(R_NUC):.2f}.")
+        print(f"     T=0/T=1 ratio at 1 where nature wants {_d(R_NUC):.2f}.")
         print(f"     ONE MECHANISM CAPS TWO INDEPENDENT SECTORS — quark and nuclear")
         print(f"     — and the quark version is the sharper test because its target")
         print(f"     is exact rather than measured.")
         ok = abs(s) < mp.mpf("1e-35")
         assertions.append(("A5_same_det_obstruction_caps_both_sectors", ok,
-                           f"L_a + L_s = {float(s):.2e}, exactly zero, from "
+                           f"L_a + L_s = {_fmt_sci(s, '.2e')}, exactly zero, from "
                            f"|det T| = 1"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -355,20 +372,20 @@ def main() -> int:
 
         e_q, e_n = e_for(mp.mpf(2)), e_for(R_NUC)
         print(f"     qou-vlrq: e/e_max = (R-1)/(R+1) for a target ratio R")
-        print(f"       QCD colour  R = 2       e = {float(e_q):.10f} = "
-              f"{float(e_q / e_max):.6f} e_max")
-        print(f"       nuclear     R = {float(R_NUC):.4f} e = {float(e_n):.10f} = "
-              f"{float(e_n / e_max):.6f} e_max")
-        print(f"     QCD's requirement is EXACTLY e_max/3 = {float(e_max / 3):.10f}")
+        print(f"       QCD colour  R = 2       e = {_d(e_q):.10f} = "
+              f"{_d(e_q / e_max):.6f} e_max")
+        print(f"       nuclear     R = {_d(R_NUC):.4f} e = {_d(e_n):.10f} = "
+              f"{_d(e_n / e_max):.6f} e_max")
+        print(f"     QCD's requirement is EXACTLY e_max/3 = {_d(e_max / 3):.10f}")
         print(f"     — a clean closed form the nuclear one does not have. But they")
-        print(f"     differ by {float(e_n / e_q):.4f}x, so a single universal framing")
+        print(f"     differ by {_d(e_n / e_q):.4f}x, so a single universal framing")
         print(f"     cannot serve both; it would have to be channel- or")
         print(f"     scale-dependent, and nothing supplies that.")
         ok = abs(e_q - e_max / 3) < mp.mpf("1e-30") and e_n / e_q > 2
         assertions.append(("A6_framing_fix_cannot_be_universal", ok,
                            f"QCD needs e_max/3 exactly; nuclear needs "
-                           f"{float(e_n / e_max):.6f} e_max; ratio "
-                           f"{float(e_n / e_q):.4f}"))
+                           f"{_d(e_n / e_max):.6f} e_max; ratio "
+                           f"{_d(e_n / e_q):.4f}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         all_ok = all(p for _, p, _ in assertions)
@@ -436,7 +453,7 @@ def main() -> int:
                                           "max_rows_live": supp[(n, r)][2]}
                          for (n, r) in supp})
             wb.add_data("convention_D_agreement",
-                        {"worst_rel_err_live_blocks": f"{worst:.3e}",
+                        {"worst_rel_err_live_blocks": _fmt_sci(worst, ".3e"),
                          "all_ge3row_weights_zero": zeros_ok})
             wb.add_data("colour_singlet",
                         {"y_111_at_r2": mp.nstr(sing[2], 6),
@@ -458,8 +475,8 @@ def main() -> int:
                          "e_for_QCD": mp.nstr(e_q, 12),
                          "e_for_QCD_over_e_max": "1/3 exactly",
                          "e_for_nuclear": mp.nstr(e_n, 12),
-                         "e_for_nuclear_over_e_max": f"{float(e_n / e_max):.6f}",
-                         "mismatch_factor": f"{float(e_n / e_q):.6f}"})
+                         "e_for_nuclear_over_e_max": f"{_d(e_n / e_max):.6f}",
+                         "mismatch_factor": f"{_d(e_n / e_q):.6f}"})
             for name, passed, detail in assertions:
                 wb.add_assertion(name=name, computed=str(int(bool(passed))),
                                  expected="1", tolerance=0, source=str(detail))

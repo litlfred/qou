@@ -19,7 +19,7 @@ $$
   \tag{S}
 $$
 
-Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (the pair ratio) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#meqou-standard-model:coulomb-charge}) and variable $t$ (cube root of mass number).
+Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (the pair ratio) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#meqou-foundations:writhe-character}) and variable $t$ (cube root of mass number).
 
 **Genus comparison.**
 
@@ -113,7 +113,7 @@ If the conjecture holds:
 
 **Computational evidence.**
 
-The fibrewise color curve $\mathcal{E}_z$ at $z = s - s^{-1}$, $s = \sqrt{q_0}$ ([Descartes elliptic curve](#meqou-geometry-and-mass:prop:descartes-elliptic-curve)), is:
+The fibrewise color curve $\mathcal{E}_z$ at $z = s - s^{-1}$ with $s > 0$ satisfying $s^2 = q_0$ ([Descartes elliptic curve](#meqou-geometry-and-mass:prop:descartes-elliptic-curve)), is:
 
 $$
   \mathcal{E}_q  :  y^2 = x^3 + 0.7087x + 0.8056,

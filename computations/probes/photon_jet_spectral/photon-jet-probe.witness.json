@@ -1,5 +1,4 @@
 {
- "scriptFile": "photon_jet_probe.py",
  "description": "photon jet / hearing-the-shape exact probe, H_3(q), convention D",
  "q0Anchor": "independent",
  "q0AnchorReason": "symbolic in q over Q(q) or at rational q; never reads the substrate q0",
@@ -60,5 +59,13 @@
    "(q,)"
   ],
   "P7_zD_at_minus_qinv_minus_zD": "-(q**4 + 1)/(q*(q**2 + 1))"
- }
+ },
+ "scriptFile": "photon_jet_probe.py",
+ "scriptHash": "fcf33505be29",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:40.945823+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

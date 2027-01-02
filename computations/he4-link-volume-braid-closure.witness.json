@@ -1,8 +1,8 @@
 {
   "engine": "snappy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:48:34.404345+00:00",
-  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "computedAt": "2027-01-02T16:11:38.352265+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "3H_closure_is_4_component",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "he4-link-volume-braid-closure",
   "scriptFile": "he4_link_volume_braid_closure.py",
   "scriptHash": "818ed31e2664",
-  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "scriptCommitSha": "2e42cb378655f6e15b918ec7cba5cd4f599f10d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

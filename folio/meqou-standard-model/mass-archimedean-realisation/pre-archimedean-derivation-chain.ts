@@ -6,7 +6,6 @@ export default prose({
   uses: [
     "meqou-geometry-and-mass:prop:chirality-writhe-ribbon-derivation",
     "meqou-geometry-and-mass:prop:x5-bring-weight-identification",
-    "conj:canonical-knot-id-sdp",
     "def:archimedean-realization-functor",
     "meqou-geometry-and-mass:prop:gb-spectral-sequence",
   ],

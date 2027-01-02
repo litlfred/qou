@@ -5,7 +5,7 @@ export default algorithm({
   renamedFrom: ["alg:lp-sdp-dual-emission", "alg:witness-json-pipeline"],
   title:
     "Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\\mathcal{L}_0\\text{--}\\mathcal{L}_4$)",
-  uses: [
+  uses: ["meqou-foundations:thm:ordered-field-strict-dual-slack-uniqueness", 
     "meqou-standard-model:prop:operator-selection-lp",
     "meqou-standard-model:prop:nuclear-chamber-groebner-basis",
   ],
@@ -17,10 +17,6 @@ export default algorithm({
     "goulart-chen2024",
     "dvorak-kolmogorov2024",
   ],
-  lean: {
-    ref: "qou:QOU.MathlibInfra.unique_primal_of_strict_dual_slack",
-    validation: "not_checked",
-  },
   computation: {
     engine: "python+mpmath",
     script:

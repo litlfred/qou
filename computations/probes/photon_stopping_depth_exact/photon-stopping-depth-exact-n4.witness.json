@@ -1,5 +1,4 @@
 {
- "scriptFile": "photon_stopping_depth_exact.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact arithmetic over Z[q]; never reads q0",
  "n": 4,
@@ -79,5 +78,12 @@
    "(-1)"
   ]
  ],
- "L_exact": 4
+ "L_exact": 4,
+ "scriptFile": "photon_stopping_depth_exact.py",
+ "scriptHash": "0cb389f8e28c",
+ "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+ "engine": "python",
+ "computedAt": "2027-01-02T12:21:07.107432+00:00",
+ "durationMs": 0
 }

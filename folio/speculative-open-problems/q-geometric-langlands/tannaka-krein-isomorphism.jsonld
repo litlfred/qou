@@ -15,10 +15,18 @@
   "title": "Tannaka--Krein duality for the aether",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
-    "papers/meqou-geometry-and-mass/blocks/def-local-cohomology-group"
+    "papers/meqou-geometry-and-mass/blocks/def-local-cohomology-group",
+    "papers/speculative-open-problems/blocks/def-dq-module-bun-g",
+    "papers/meqou-foundations/blocks/prop-tannaka-krein-equivalence",
+    "papers/meqou-foundations/blocks/prop-oq-su2-coend",
+    "papers/speculative-open-problems/blocks/ex-tannaka-krein-su2"
   ],
   "cites": [
-    "references/reshetikhin1991"
+    "references/reshetikhin1991",
+    "references/saavedra-rivano1972",
+    "references/deligne1990",
+    "references/ulbrich1990",
+    "references/joyal-street1991"
   ],
   "tags": [
     "tannaka-krein",

@@ -225,12 +225,13 @@ variable {q : K} {s : A}
 exactly off the classical points `q² = 1`. -/
 theorem oneSidedL_eq_oneSidedR_iff (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
     oneSidedL q s = oneSidedR q s ↔ q - q⁻¹ = 0 := by
-  rw [oneSidedL_eq hq hq2 hs, oneSidedR_eq hq hq2 hs]
+  have hq2u : IsUnit (q + Ring.inverse q) := by rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+  rw [oneSidedL_eqR hq.isUnit hq2u hs, oneSidedR_eqR hq.isUnit hq2u hs, Ring.inverse_eq_inv']
   constructor
   · intro h
     have h1 : (q - q⁻¹) • grading q s = 0 := by rw [sub_smul, h, sub_self]
     have h2 : (q - q⁻¹) • (1 : A) = 0 := by
-      rw [← grading_sq hq hq2 hs, ← smul_mul_assoc, h1, zero_mul]
+      rw [← grading_sqR hq.isUnit hq2u hs, ← smul_mul_assoc, h1, zero_mul]
     by_contra hne
     exact one_ne_zero ((smul_eq_zero.1 h2).resolve_left hne)
   · intro h
@@ -294,7 +295,8 @@ theorem modLine_neg_inv (hq : q ≠ 0) (h1 : |q| ≠ 1) : modLine (-q⁻¹) s = 
 /-- **The sign selector is flavour-invariant**: the inverse letter `s⁻¹` (a letter at
 `q⁻¹`) has the same positive line. -/
 theorem signLine_flip (hq : 0 < q) : signLine q⁻¹ (flip q s) = signLine q s := by
-  rw [signLine_of_pos (inv_pos.mpr hq), signLine_of_pos hq, flip_Pp]
+  rw [signLine_of_pos (inv_pos.mpr hq), signLine_of_pos hq, ← Ring.inverse_eq_inv',
+    flip_Pp (Or.inl hq.ne'.isUnit)]
 
 /-- **The modulus selector is flavour-covariant**: for `s⁻¹` it is the other line. -/
 theorem modLine_flip (h : 1 < |q|) : modLine q⁻¹ (flip q s) = Pm q s := by
@@ -303,7 +305,7 @@ theorem modLine_flip (h : 1 < |q|) : modLine q⁻¹ (flip q s) = Pm q s := by
   unfold modLine
   have : ¬ 1 < |q⁻¹| := by
     rw [abs_inv]; exact not_lt.mpr (inv_lt_one_of_one_lt₀ h).le
-  rw [if_neg this, flip_Pm]
+  rw [if_neg this, ← Ring.inverse_eq_inv', flip_Pm (Or.inl hq.isUnit)]
 
 /-- **The two selectors agree on a letter with positive parameter iff `q > 1`**
 (given the lines are distinct). -/

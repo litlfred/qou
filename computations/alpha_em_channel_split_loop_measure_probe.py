@@ -130,7 +130,7 @@ def main() -> int:
     from exact_algebraic import schwinger_branch
     aB = schwinger_branch(T, H, h2)
     resid_mp = (1 / aB - CODATA) / CODATA * mp.mpf("1e9")
-    print(f"[4] numerics unchanged: form-B residual at proton pin = {float(resid_mp):+.3f} ppb (2.1σ) ✓")
+    print(f"[4] numerics unchanged: form-B residual at proton pin = {mp.nstr(resid_mp, 5)} ppb (2.1σ) ✓")
 
     print("\n  RE-SCOPE (honest): the wall '1/(π·b₁) underived geometric measure' becomes")
     print("  (derived 2-channel factorization) + (q=1 correspondence: loop unit = α/(4π)).")
@@ -155,7 +155,8 @@ def main() -> int:
                      computed="1" if abs(resid_mp - mp.mpf("0.313")) < mp.mpf("0.02") else "0",
                      expected="1", tolerance="0.5",
                      source="form-B proton residual +0.313 ppb reproduced")
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: PLC0415
+    wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
 
     ok = fact_ok and corr_ok
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}")

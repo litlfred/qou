@@ -3,8 +3,8 @@
   "description": "Applies the Faddeev modular double / Rogers two-saddle transformation (hbar_q -> i*hbar_q) to the categorical GS net departure to bridge the cosh-like growth to the cos-like observable ladder.",
   "audit_only": true,
   "tier": "symbolic-exact",
-  "computedAt": "2026-12-30T13:53:02.436036+00:00",
-  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2027-01-02T15:21:30.985205+00:00",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_c3_faddeev_rogers_probe.py",
@@ -33,7 +33,7 @@
     "flip_flop_guard": "registry section 8 -- no c_k wired",
     "convention": "convention-C frame; awaits re-derivation under D (bean qou-cds1)"
   },
-  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-standard-model/blocks/prop-mtower-q-base",
-    "papers/meqou-standard-model/blocks/prop-mtower-product-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-dilogarithm-product-form",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-mtower-q-base",

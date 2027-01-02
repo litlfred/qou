@@ -277,7 +277,7 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"\nWitness emitted: {out.name}")
     return 0
 

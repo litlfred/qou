@@ -1,5 +1,4 @@
 {
- "scriptFile": "bring_branch_point.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact algebraic identities with no q; q0 is not read",
@@ -37,5 +36,13 @@
  ],
  "cot2_pi5": [
   "2*sqrt(5)/5 + 1"
- ]
+ ],
+ "scriptFile": "bring_branch_point.py",
+ "scriptHash": "6cf091943785",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:28.928278+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

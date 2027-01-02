@@ -372,7 +372,13 @@ def main() -> int:
             source=detail,
         )
 
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates generic-genus F36 and Bring g=4 lock witnesses at canonical "
+            "proton pin q_at"
+        ),
+    })
     print(f"Wrote witness: {out_path}")
     return 0
 

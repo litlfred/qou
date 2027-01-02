@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-no-spectator-free-bond",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-spectator-free-bond",
+  "kind": "proposition",
+  "title": "For $q > 0$, only $q = 1$ lets a bond rule ignore the nucleons in between",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-no-spectator-free-bond"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "temperley-lieb",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SpectatorFreeBond.no_rule",
+  "text": "no-spectator-free-bond.md",
+  "provenance": "authored"
+}

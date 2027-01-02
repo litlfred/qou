@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:52.671454+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T16:12:59.829327+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "tails_not_matching_the_collision_pattern",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 106,
+  "durationMs": 140,
   "computation": "hecke-tail-collision-check",
   "scriptFile": "hecke_tail_collision_check.py",
   "scriptHash": "521b911a6e18",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

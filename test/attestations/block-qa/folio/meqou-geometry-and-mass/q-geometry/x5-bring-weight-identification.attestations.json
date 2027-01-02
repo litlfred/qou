@@ -195,6 +195,22 @@
         "reviewed_at": "2026-12-11T16:30:16.037Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Statement restricted to spans of powers (md:1-9). weight_match_iso (x5-bring-weight-identification.lean): transcendental x, w eigenvectors with the same eigenvalue mu give K[x] ~ K[w], f(x) -> f(w), both actions f -> f(mu X) (equivariance). Proof supplies eigenvalues (prop:x5-z5-automorphism, lagrangeResolvent_shift_eigenvalue) and transcendence (x non-constant on infinite curve; w1 nonzero linear form on canonical curve, homogeneous ring a domain). Compiled, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "43a592e07d9e",
+          "ts": "86d74df95d0d",
+          "lean": "d357be4cb30a",
+          "lean_statement": "a1f3fec6d930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "milnor-amalgamated-flow": [

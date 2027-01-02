@@ -22,7 +22,7 @@
     "papers/meqou-foundations/blocks/rem-hodge-laplacian-relation",
     "papers/meqou-geometry-and-mass/blocks/prop-cohomological-embedding",
     "papers/meqou-foundations/blocks/rem-instanton-on-shell",
-    "papers/meqou-foundations/blocks/conj-cosimplicial-crossed-groupoid"
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid"
   ],
   "cites": [
     "references/kassel1995",

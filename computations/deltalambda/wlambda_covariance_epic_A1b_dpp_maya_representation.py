@@ -46,9 +46,16 @@ L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+import mpmath as _mp
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -88,7 +95,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def C2content(l):
@@ -142,22 +149,23 @@ def main() -> int:
     THETA = 4.0
     # Proved Poisson tail bound: sum_{n > N} e^{-theta} theta^n / n!
     #   <= e^{-theta} * theta^{N+1} / (N+1)! / (1 - theta / (N+2)) for N+2 > theta.
-    TAIL_TOL = 1e-10
+    TAIL_TOL = _mp.mpf("1e-10")
+    theta_mp = _mp.mpf(THETA)
     n_cutoff = int(THETA)
     while True:
         tail_bound = (
-            math.exp(-THETA)
-            * (THETA ** (n_cutoff + 1))
-            / math.factorial(n_cutoff + 1)
-            / (1.0 - THETA / (n_cutoff + 2))
+            _mp.exp(-theta_mp)
+            * (theta_mp ** (n_cutoff + 1))
+            / _factorial(n_cutoff + 1)
+            / (1 - theta_mp / (n_cutoff + 2))
         )
         if tail_bound < TAIL_TOL:
             break
         n_cutoff += 1
-    print(f"\nθ-poissonized Plancherel (θ={THETA}, |λ|≤{n_cutoff}, proved tail < {tail_bound:.2e}): occupations are DETERMINANTAL")
+    print(f"\nθ-poissonized Plancherel (θ={THETA}, |λ|≤{n_cutoff}, proved tail < {_mp.nstr(tail_bound, 3)}): occupations are DETERMINANTAL")
     print("  (Borodin–Okounkov–Olshanski, discrete-Bessel kernel). Compute Cov_θ(N_v, Σh²):")
     allL = [l for nn in range(0, n_cutoff + 1) for l in partitions_of(nn)]
-    wt = [math.exp(-THETA) * THETA ** sum(l) * (dim(l) / math.factorial(sum(l))) ** 2 for l in allL]
+    wt = [_mp.exp(-theta_mp) * theta_mp ** sum(l) * (_mp.mpf(dim(l)) / _factorial(sum(l))) ** 2 for l in allL]
     wtot = sum(wt)
     hookcounts = [hooks_mult(l) for l in allL]
     vmax = 10

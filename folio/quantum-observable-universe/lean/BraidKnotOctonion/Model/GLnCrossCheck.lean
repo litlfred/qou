@@ -46,37 +46,36 @@ def castMarkov {R : Type*} [CommRing R] {q qi z z' : R} (T : HeckeCoset.MarkovTr
   tr_incl := T.tr_incl
   tr_markov := hz ▸ T.tr_markov
 
-variable {K : Type u} [Field K]
+variable {K : Type u} [CommRing K]
 
 theorem sum_wt_two (q qi : K) : (∑ i, wt 2 q qi i) = q + qi := by
   simp [wt, W, Fin.sum_univ_two]
 
 /-- **The `n = 2` closure trace is the convention-`D` Markov trace.**  For every level `m` and
 every `x ∈ H_{m+1}(q)`, `[2]_q^{-(m+1)}` times the closure of `ρ_m(x)` on `(K²)^{⊗(m+1)}` equals
-the Ocneanu-weighted seminormal trace `wtrace` of `x`. -/
-theorem closure_eq_wtrace_two (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1)
-    (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    (q + q⁻¹)⁻¹ ^ (m + 1) *
-        unitScalar K ((leftTrace (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0)).fullTr (m + 1)
-          ((crossing (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0)).revAction m x).asHom) =
-      _root_.QOU.SchurWeyl.SeminormalRep.wtrace q hq0 hq2 m x := by
-  have hd0 : q + q⁻¹ ≠ 0 := by
-    intro h0
-    apply hq21
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq0
-    rw [← this, h0, mul_zero]
-  have hd : (∑ i, wt 2 q q⁻¹ i) * (q + q⁻¹)⁻¹ = 1 := by
-    rw [sum_wt_two, mul_inv_cancel₀ hd0]
-  have hz : q ^ 2 * (q + q⁻¹)⁻¹ = q ^ 3 / (q ^ 2 + 1) := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-q^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq0)
-        + (-q^2*(q^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - q*(q ^ 2
-        + 1)⁻¹ + (q + q⁻¹)⁻¹)) * (mul_inv_cancel₀ hq21) + (q^3*(q ^ 2 + 1)⁻¹^2*(q^2
-        + 1)) * (mul_inv_cancel₀ hd0)
+the Ocneanu-weighted seminormal trace `wtraceOf` of `x`. -/
+theorem closure_eq_wtrace_two (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i))
+    (m : ℕ) (x : Hecke K q qi m) :
+    Ring.inverse (q + qi) ^ (m + 1) *
+        unitScalar K ((leftTrace (n := 2) q qi hqi).fullTr (m + 1)
+          ((crossing (n := 2) q qi hqi).revAction m x).asHom) =
+      _root_.QOU.SchurWeyl.SeminormalRep.wtraceOf q qi hqi hq2 m x := by
+  have hqi_unit : IsUnit qi := IsUnit.of_mul_eq_one_right q hqi
+  have hd_eq : q + qi = (q ^ 2 + 1) * qi := by linear_combination -q * hqi
+  have hdU : IsUnit (q + qi) := hd_eq ▸ hq21.mul hqi_unit
+  have hd : (∑ i, wt 2 q qi i) * Ring.inverse (q + qi) = 1 := by
+    rw [sum_wt_two, Ring.mul_inverse_cancel _ hdU]
+  have hz : q ^ 2 * Ring.inverse (q + qi) = q ^ 3 * Ring.inverse (q ^ 2 + 1) := by
+    have ed := Ring.mul_inverse_cancel _ hdU
+    have e2 := Ring.mul_inverse_cancel _ hq21
+    linear_combination (-q ^ 2 * Ring.inverse (q + qi) * Ring.inverse (q ^ 2 + 1)) * hqi
+      - (q ^ 2 * Ring.inverse (q + qi)) * e2
+      + (q ^ 3 * Ring.inverse (q ^ 2 + 1)) * ed
   have key := HeckeCoset.markovTrace_unique
-    (castMarkov (markovFamily (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0) (q + q⁻¹)⁻¹ hd) hz)
-    (_root_.QOU.SchurWeyl.SeminormalRep.ocneanuMarkovTrace q hq0 hq2 hq21 hgen) m x
+    (castMarkov (markovFamily (n := 2) q qi hqi (Ring.inverse (q + qi)) hd) hz)
+    (_root_.QOU.SchurWeyl.SeminormalRep.ocneanuMarkovTraceOf q qi hqi hq2 hq21 hgen) m x
   exact key
 
 end QOU.OrientedSkein.GLn

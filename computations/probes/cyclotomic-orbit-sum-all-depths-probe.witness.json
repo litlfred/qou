@@ -1,25 +1,25 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-14T18:32:02.498475+00:00",
-  "commitSha": "add691a2b88eb013ec31006640e2c3e1444ccb07",
+  "computedAt": "2027-01-02T20:37:55.938944+00:00",
+  "commitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "assertions": [
     {
       "name": "clausen_orbit_sum_closed_form_all_N_n",
-      "computed": "3.622271631530684947003647716355116712273012479255655275833045955974201e-71",
+      "computed": "3.62227163153068494700364771635511671227301247925565527583305e-71",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-40",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40",
       "unit": "max over (N ∈ 2..8, n ∈ 2..5) of |orbit_sum − ((N^{1-n}-1)ζ(n) [odd] or 0 [even])|",
       "source": "Multiplication formula for polylogarithms at roots of unity (Lewin 1991): Σ_{k=0..N-1} Li_n(z^{1/N} ζ_N^k) = N^{1-n} Li_n(z). Set z = 1 and take Re / Im to separate odd / even depths."
     }
   ],
   "allPassed": true,
-  "durationMs": 320,
+  "durationMs": 301,
   "computation": "cyclotomic-orbit-sum-all-depths-probe",
   "scriptFile": "cyclotomic_orbit_sum_all_depths_probe.py",
-  "scriptHash": "56adfb397545",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "74d51b97e2dd",
+  "scriptCommitSha": "b5b7084ffce39d4756cc188c91be5ea23433899a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -277,5 +278,7 @@
         "residue": "0.0"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure polylogarithm / Glaisher Clausen orbit-sum identity at roots of unity; independent of q_0."
 }

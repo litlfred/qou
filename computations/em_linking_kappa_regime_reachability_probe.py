@@ -291,7 +291,10 @@ def main() -> None:
         tolerance=0, unit="boolean",
         source=(f"alpha_max = {mp.nstr(a_hi, 8)} against the 10% "
                 f"saturation onset {sat['10pct']['alpha_required']}."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic EM-linking kappa-regime reachability audit; reads no value of q0.",
+    })
 
     print(f"alpha spanned: [{mp.nstr(a_lo,6)}, {mp.nstr(a_hi,6)}]  "
           f"over A = {min(r['A'] for r in bound)}..{max(r['A'] for r in bound)}")

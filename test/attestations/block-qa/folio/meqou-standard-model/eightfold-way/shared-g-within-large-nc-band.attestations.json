@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/shared-g-within-large-nc-band",
+    "path": "folio/meqou-standard-model/eightfold-way/shared-g-within-large-nc-band"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "46cb1069b1fe",
+          "ts": "221c4d1db777",
+          "lean": "a001055ee2bc",
+          "lean_statement": "5ecba5d4e152"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "two-elements-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec10c1f4d2e16c604f3ef88ef126a617cfda2171",
+        "evidence": "Items 1 and 2 are two_elements_compared (q qi = 1, cleared definitions of both elements). The narrative gap identity is cleared_gap, T >= 3 is three_le, item 1 is elements_eq_iff with three_eq_iff, item 2 is elements_band_iff."
+      },
+      {
+        "field_hash": {
+          "md": "d7dfc43e7d49",
+          "ts": "221c4d1db777",
+          "lean": "a001055ee2bc",
+          "lean_statement": "5ecba5d4e152"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41e5e33aabb7d797434a8ec5c55dc1193ec78014",
+        "evidence": "Independent review 2027-01-01 (not the author): items 1 and 2 are two_elements_compared; gap identity cleared_gap, T >= 3 three_le, item 1 elements_eq_iff with three_eq_iff, item 2 elements_band_iff; narrative proof matches."
+      }
+    ]
+  }
+}

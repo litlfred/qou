@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:klein-and-bring-elliptic-quotient-j-invariants",
+  "kind": "theorem",
+  "title": "Weierstrass Tate invariants and negative rational $j$-invariants of Klein and Bring elliptic quotients",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-klein-and-bring-elliptic-quotient-j-invariants"
+  ],
+  "cites": [
+    "references/tate1974",
+    "references/klein1879",
+    "references/elkies1999",
+    "references/cremona1997",
+    "references/riera-rodriguez-1992"
+  ],
+  "tags": [
+    "klein-quartic",
+    "brings-surface",
+    "elliptic-curves",
+    "j-invariant"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j",
+  "text": "klein-and-bring-elliptic-quotient-j-invariants.md",
+  "provenance": "authored"
+}

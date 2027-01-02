@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "halverson1996",
+  "type": "article-journal",
+  "title": "Characters of the centralizer algebras of mixed tensor representations of $\\mathrm{GL}(r, \\mathbb{C})$ and the quantum group $\\mathcal{U}_q(\\mathfrak{gl}(r, \\mathbb{C}))$",
+  "author": [
+    {
+      "family": "Halverson",
+      "given": "Tom"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "container-title": "Pacific Journal of Mathematics",
+  "volume": "174",
+  "issue": "2",
+  "page": "359-410",
+  "DOI": "10.2140/pjm.1996.174.359",
+  "URL": "https://doi.org/10.2140/pjm.1996.174.359",
+  "note": "Theorems 4.4, 6.13 and 7.19 read through a summary of the PDF."
+}

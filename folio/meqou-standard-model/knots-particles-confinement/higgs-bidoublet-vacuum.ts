@@ -12,8 +12,9 @@ export default definition({
     "plantey-solberg2024-custodial",
     "etingof-gelaki-nikshych-ostrik2015-tensor-categories",
   ],
-  uses: ["prop:higgs-vacuum-residual-idempotent", "conj:g-action-on-aether"],
+  uses: ["prop:higgs-vacuum-residual-idempotent", "rem:g-action-on-aether", "def:standard-model"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Added two sentences after fact 2: in the category of axiom S0, X_H is read by N12 as the restriction of scalars of the Higgs strand (complexified A + A*, the pair (H, H tilde)), not as the tensor product of that category; both readings restrict to the same custodial object, and on the tensor product every gauge mass vanishes. Owner card tap by Carl 2027-01-01 23:08:49Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMW9CZCxnBVdvfrDgNBsurm7), option \"Add a clause to N12\" on \"Where should the Higgs-object choice go, now that S0 gives the rest?\". Lean QOU.StandardModel.GaugeEmbeddingVsSAxioms (isTensor_eq_natural, tensor_massless, restriction_gaugeEmbedding, tensor_not_gaugeEmbedding, s0_data_gives_both_objects); audit docs/audits/2027-01-01-gauge-embedding-vs-s-axioms.md." },
     {
       kind: "note",
       date: "2026-12-31",

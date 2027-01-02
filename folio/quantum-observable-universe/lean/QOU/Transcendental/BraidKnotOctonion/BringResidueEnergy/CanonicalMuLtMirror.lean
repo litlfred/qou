@@ -25,6 +25,9 @@ theorem canonical_mu_lt_mirror (q t : ℝ) (hq : 1 < q) (ht : t < 0) :
       < mu q ((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) (q ^ 2 / (q ^ 2 + 1) ^ 2) (-t) := by
   have hs := chiral_split q ((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) (q ^ 2 / (q ^ 2 + 1) ^ 2) t
   have h1 := chiral_sign_canonical q t hq ht
-  have h2 := chiral_factor_pos_conventionD q (cos (π * t)) (cos_le_one _)
+  have h2 : 0 < (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+      - cos (π * t) * (q ^ 2 / (q ^ 2 + 1) ^ 2) := by
+    simpa only [div_eq_mul_inv] using chiral_factor_pos_conventionD q (cos (π * t)) _
+      (mul_inv_cancel₀ (by positivity)) (cos_le_one _)
   nlinarith [mul_neg_of_neg_of_pos h1 h2]
 end QOU.MassTheory.BringResidueEnergy

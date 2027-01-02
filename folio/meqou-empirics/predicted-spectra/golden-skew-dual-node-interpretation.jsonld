@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Mathematical novelty of the skew-dual stability margin",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node"
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node",
+  "interprets": "papers/meqou-foundations/blocks/prop-bar-dual-golden-node",
   "text": "golden-skew-dual-node-interpretation.md",
   "provenance": "authored"
 }

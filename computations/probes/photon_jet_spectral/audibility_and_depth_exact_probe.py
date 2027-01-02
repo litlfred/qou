@@ -7,6 +7,13 @@
     every product of at most 3 photons; F_4 = H_4 by full rank at a rational q.
  C. n = 5: ranks of F_k in exact rational arithmetic (Fraction) at q = 7/5 and 11/3.
 Never reads q0."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -141,4 +148,4 @@ for qv in (Fr(7, 5), Fr(11, 3)):
     r5, _ = fr_rank_basis(5, qv, 7)
     out[f'C_n5_ranks_at_q={qv}'] = r5
     print('C n=5 q', qv, r5, flush=True)
-Path(__file__).with_name('audibility-and-depth-exact.witness.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
+Path(__file__).with_name('audibility-and-depth-exact.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False))

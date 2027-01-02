@@ -15,7 +15,7 @@
   "title": "Analytic obstructions: what breaks under surreal replacement",
   "uses": [
     "papers/meqou-annexes/blocks/def-ecalle-borel-resummation",
-    "papers/meqou-annexes/blocks/def-birthday-grading",
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
     "papers/meqou-foundations/blocks/def-classical-limit-functor",
     "papers/meqou-standard-model/blocks/rem-kashaev-volume-density"
   ],

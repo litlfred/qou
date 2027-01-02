@@ -344,17 +344,17 @@ def main() -> int:
         "auditOnly; comparison to published mathematics; no fit; nothing "
         "wired.")
     w.add_assertion("sum_rule_exact", computed=r_sum, expected=0.0,
-                    tolerance=float(EXACT_TOL),
+                    tolerance="1e-35",
                     source="sum_j Re V_j = -3 pi^2/2")
     w.add_assertion("relation_V3_from_V1", computed=r_rel, expected=0.0,
-                    tolerance=float(EXACT_TOL),
+                    tolerance="1e-35",
                     source="V3 = -2 Re V1 - 3 pi^2/2")
     w.add_assertion("extraction_is_centering", computed=cen,
-                    expected=0.0, tolerance=float(EXACT_TOL),
+                    expected=0.0, tolerance="1e-35",
                     source="sum_j V_j^ext = 0 -- the pi^2/2 shift centers")
     w.add_assertion("legacy_literals_are_extraction_convention",
                     computed=max(d1, d3), expected=0.0,
-                    tolerance=float(CONV_TOL),
+                    tolerance="0.0002",
                     source="both legacy literals match the extraction "
                            "convention to ~4 digits")
     # Was `computed=incons, expected=incons` -- so it passed even at incons = 0,
@@ -433,7 +433,13 @@ def main() -> int:
                             "relation at the cost of omega*(1-y) arguments",
     })
     w.add_data("verdict", verdict)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies exact 5_2 algebraic saddle sum rule sum_j Re V_j = -3 pi^2/2 "
+            "and provenance of legacy saddle literals; never evaluates q0"
+        ),
+    })
     print("\n  witness written")
     return 0 if ok else 1
 

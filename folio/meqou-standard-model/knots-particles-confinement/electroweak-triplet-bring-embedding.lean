@@ -15,7 +15,7 @@ closure: the number of cycles of the braid's permutation, fixed points included
 (`closureComponents`). The genus is the solution `g` of `χ = 2 - 2g - μ` (`IsSeifertGenus`);
 it is not defined as `k - 1`, it is computed to be `k - 1` (`isSeifertGenus_iff`).
 
-The co-embedding in the genus-4 fibre of Bring's surface (`prop:torus-embeddable-complete`)
+The embedding of each surface in Bring's surface (`meqou-geometry-and-mass:prop:torus-knot-generators`)
 and the Hoefsmit idempotent decomposition (`thm:hoefsmit-ew-cell-content`) are separate
 results and are not part of this file; `4 = g(Σ₄)` enters only as a number to compare with.
 

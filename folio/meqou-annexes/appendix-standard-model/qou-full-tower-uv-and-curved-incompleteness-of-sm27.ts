@@ -7,15 +7,15 @@ export default proposition({
     validation: "leanok",
   },
   title:
-    "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
+    "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, the winding-$9$ inequality of the odd ladder, and algebraic exclusion of tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$",
   uses: [
     "prop:qou-flat-d4-operator-exhaustion",
     "meqou-foundations:def:aether-parameter",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:kron-reduction",
     "thm:two-stage-weinberg-chiral-threshold-rg",
-    "thm:nearest-neighbor-complex-cayley-su3",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
   ],
   cites: [
     "amaldi-deboer-furstenau1991",

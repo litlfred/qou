@@ -15,6 +15,13 @@ Exact: letter coefficients in Q[h], basis traces in Z[h, z] (hecke_flint.trT), s
 is a polynomial in Q[h, z]. Block 0 factors out (towerTr_disjoint), so the tail suffices.
 """
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import itertools
 import json
@@ -102,8 +109,8 @@ checks = {"rule_B_generic_z": f"{ok}/{total}"}
 print(checks)
 assert ok == total
 with open(os.path.join(HERE, "a3-bonds-generic-z.witness.json"), "w") as fh:
-    json.dump({"q0Anchor": "independent",
+    json.dump(_WB.stamp_staleness_metadata({"q0Anchor": "independent",
                "q0AnchorReason": "exact fmpq_mpoly arithmetic in Q[h, z] with both h = q - q^-1 "
                                  "and the Markov parameter z formal; q0 is never read",
                "description": __doc__.strip(), "engine": "python-flint exact Q[h, z]",
-               "exploratory": True, "checks": checks, "rows": rows}, fh, indent=1)
+               "exploratory": True, "checks": checks, "rows": rows}, script_path=__file__, engine="flint", q0_anchor=False), fh, indent=1)

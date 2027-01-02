@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-braid-group-torsion-centre",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-group-torsion-centre",
+  "kind": "proposition",
+  "title": "The braid group has no torsion, and the full twist generates its centre",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-braid-group-torsion-centre"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/dehornoy2004"
+  ],
+  "tags": [
+    "braid-group",
+    "full-twist",
+    "torsion",
+    "centre",
+    "positive-braids"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.BraidGarside.braid_garside",
+  "text": "braid-group-torsion-centre.md",
+  "provenance": "authored"
+}

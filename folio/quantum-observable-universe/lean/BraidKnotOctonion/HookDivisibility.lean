@@ -401,26 +401,30 @@ section Schur
 
 open Polynomial
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-theorem aeval_qIntPoly {Q : F} (hQ1 : Q ≠ 1) (m : ℕ) :
-    aeval Q (qIntPoly ℤ m) = (1 - Q ^ m) / (1 - Q) := by
+theorem aeval_qIntPoly {Q : F} (hQ1 : IsUnit (1 - Q)) (m : ℕ) :
+    aeval Q (qIntPoly ℤ m) = (1 - Q ^ m) * Ring.inverse (1 - Q) := by
   simp only [qIntPoly, map_sum, map_pow, aeval_X]
-  rw [geom_sum_eq hQ1, ← neg_div_neg_eq, neg_sub, neg_sub]
+  have hg : (∑ i ∈ range m, Q ^ i) * (1 - Q) = 1 - Q ^ m := geom_sum_mul_neg Q m
+  have hu := Ring.mul_inverse_cancel (1 - Q) hQ1
+  linear_combination Ring.inverse (1 - Q) * hg - (∑ i ∈ range m, Q ^ i) * hu
 
 /-- **`c_λ ∣ [n]_Q!` over `ℤ[Q]`.** For every Young diagram `μ` with `n` cells there is an integer
-polynomial `P` with `[n]_Q! = c_λ(Q) · Q^{n(λ)} · P(Q)` in every field, for `Q ≠ 0, 1`. -/
+polynomial `P` with `[n]_Q! = c_λ(Q) · Q^{n(λ)} · P(Q)` in every commutative ring where `Q`,
+`1 - Q`, and each `1 - Q^{h(x)}` are units. -/
 theorem exists_qFactorial_eq_schurElt_mul (μ : YoungDiagram) :
-    ∃ P : ℤ[X], ∀ (Q : F), Q ≠ 0 → Q ≠ 1 →
-      ∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) / (1 - Q) =
+    ∃ P : ℤ[X], ∀ (Q : F), IsUnit Q → IsUnit (1 - Q) →
+      (∀ x ∈ μ.cells, IsUnit (1 - Q ^ hook μ x)) →
+      ∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) * Ring.inverse (1 - Q) =
         schurElt Q μ * (Q ^ nPart μ * aeval Q P) := by
   obtain ⟨P, hP⟩ := hookProd_dvd_qFactorial (R := ℤ) μ
-  refine ⟨P, fun Q hQ0 hQ1 => ?_⟩
+  refine ⟨P, fun Q hQ0 hQ1 hh => ?_⟩
   have h := congrArg (aeval Q) hP
   simp only [map_mul, map_prod, aeval_qIntPoly hQ1] at h
-  rw [h, schurElt_eq]
-  linear_combination (-((∏ x ∈ μ.cells, (1 - Q ^ hook μ x) / (1 - Q)) * aeval Q P))
-    * mul_inv_cancel₀ (pow_ne_zero (nPart μ) hQ0)
+  rw [h, schurElt_eq Q μ hh]
+  linear_combination (-((∏ x ∈ μ.cells, (1 - Q ^ hook μ x) * Ring.inverse (1 - Q)) * aeval Q P))
+    * Ring.mul_inverse_cancel _ (hQ0.pow (nPart μ))
 
 end Schur
 

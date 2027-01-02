@@ -43,10 +43,29 @@ complete — 77/77 partitions, partial=false).
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import sys
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 25))
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def _prod(xs) -> int:
+    res = 1
+    for x in xs:
+        res *= x
+    return res
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -58,7 +77,6 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-import math  # noqa: E402
 
 UPSTREAM = "chi-helium-4-h12-at-q0-50dps.witness.json"
 
@@ -157,14 +175,14 @@ def main() -> int:
     #   contribution = y_λ(q_0) · χ^λ_q(β_⁴He)   (Frobenius pairing)
     n_strands = 12
     y_at_q0 = y_lambda_at(n_strands, Q_MP)
-    fact_n = math.factorial(n_strands)
+    fact_n = _factorial(n_strands)
 
     with mp.workdps(50):
         by_part = {}
         for entry in body["by_partition"]:
             part = tuple(entry["partition"])
             hooks = hook_lengths(part)
-            dim = fact_n // math.prod(hooks)
+            dim = fact_n // _prod(hooks)
             y_lam = mp.mpf(str(y_at_q0[part]))
             chi_lam = mp.mpf(entry["chi_lambda"])
             by_part[part] = {
@@ -247,13 +265,13 @@ def main() -> int:
         print(f"  two-row stratum ratio  = {mp.nstr(two_row_ratio, 8)} "
               f"(full Λ²; ≥0.80 claim)")
         print(f"  top-5 cumulative |.|   = {mp.nstr(top5_cum_pct, 6)}%  "
-              f"[cited {float(CITED_TOP5_ABS_PCT)}%]  "
+              f"[cited {_d(CITED_TOP5_ABS_PCT)}%]  "
               f"(all two-row: {top5_all_two_row})")
         print(f"  top-5 cumulative signed= "
               f"{mp.nstr(top5_signed_cum_pct, 6)}%  "
-              f"[cited {float(CITED_TOP5_SIGNED_PCT)}%]")
+              f"[cited {_d(CITED_TOP5_SIGNED_PCT)}%]")
         print(f"  trivial rep (12)       = {mp.nstr(trivial_pct, 4)}%  "
-              f"[cited {float(CITED_PCT[(12,)])}%]")
+              f"[cited {_d(CITED_PCT[(12,)])}%]")
         print(f"  sign rep (1¹²)         = {mp.nstr(sign_contrib, 4)}  "
               f"[cited 0]")
         print()
@@ -262,7 +280,7 @@ def main() -> int:
             pct = abs(v["contribution"]) / abs_tr_M * 100
             print(f"    {str(part):<10} dim={v['dim']:>4}  "
                   f"c_λ={mp.nstr(v['contribution'], 6):>14}  "
-                  f"{float(pct):5.1f}%")
+                  f"{_d(pct):5.1f}%")
 
         # ── Witness data ──────────────────────────────────────────
         w.add_parameter("q_0", body.get("q_0_50dps"))
@@ -313,7 +331,7 @@ def main() -> int:
             tolerance=0,
             source=(
                 f"prop:he4-two-row-dominance formal claim: two-row "
-                f"stratum ratio ≥ 0.80 (computed {float(two_row_ratio):.4f})"
+                f"stratum ratio ≥ 0.80 (computed {_d(two_row_ratio):.4f})"
             ),
         )
         w.add_assertion(

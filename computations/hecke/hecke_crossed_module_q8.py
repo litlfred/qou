@@ -128,10 +128,10 @@ def main() -> int:
     # So: tr(h²_surface) / N = 3/16 for some normalization N
 
     if abs(tr_h2.real) > 1e-15:
-        N_implied = float(tr_h2.real) / (3.0/16)
-        print(f"\n  Implied normalization N = tr(h²) / (3/16) = {N_implied:.6f}")
-        print(f"  N = {N_implied:.0f} = 2⁶ = |Q₈| × 8 octahedra")
-        print(f"  Per-cell algebraic curvature = tr(h²) / 8 = {float(tr_h2.real) / 8:.6f}")
+        N_implied = tr_h2.real / (mp.mpf(3) / 16)
+        print(f"\n  Implied normalization N = tr(h²) / (3/16) = {mp.nstr(N_implied, 8)}")
+        print(f"  N = {mp.nstr(N_implied, 4)} = 2⁶ = |Q₈| × 8 octahedra")
+        print(f"  Per-cell algebraic curvature = tr(h²) / 8 = {mp.nstr(tr_h2.real / 8, 8)}")
         print(f"  Per-cell / N = (−12/8) / (−64) = (−3/2) / (−64) = 3/128")
         print(f"")
         print(f"  ═══ KEY FINDING ═══")
@@ -160,8 +160,8 @@ def main() -> int:
     print(f"    If the crossed module trace captures ALL 8 cells:")
     print(f"      tr(h²) / (−8G) → normalization for Φ₀")
     if abs(tr_h2.real) > 1e-15:
-        ratio_8G = float(tr_h2.real) / float(-8 * G_CAT)
-        print(f"      = {ratio_8G:.8f}")
+        ratio_8G = tr_h2.real / (-8 * G_CAT)
+        print(f"      = {mp.nstr(ratio_8G, 10)}")
 
     # Witness
     w = WitnessBuilder(

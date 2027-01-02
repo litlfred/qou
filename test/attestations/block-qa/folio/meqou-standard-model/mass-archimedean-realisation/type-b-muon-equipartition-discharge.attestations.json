@@ -89,6 +89,23 @@
         },
         "reviewed_tree": "781e097dcb65260680cd9137de5176c80040a785",
         "evidence": "Cold independent verification after syncing jantzen2003 and kassel1995 into type-b-muon-equipartition-discharge.ts cites: Items 1-4 of thm:type-b-muon-equipartition-discharge / prf:type-b-muon-equipartition-discharge match QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package (typeBSpinorT0_properties, color_singlet_equipartition_forces_third_shift, H3NF.borromeanCore_pure_21_and_wedderburn, trM4_typeB_factored_through_defect_and_chi21, borromean_color_singlet_equipartition_cleared, homogeneous_hbar_inv_ratio_cancels, euler_jet_promotes_simple_pole_to_double_pole, koide_cleared_quadratic_and_jet_propagation; 0 sorry, 0 custom axioms)."
+      },
+      {
+        "field_hash": {
+          "md": "d6d12c51ffaa",
+          "ts": "aa5f6037b998",
+          "lean": "5ed8bb29b64c",
+          "lean_statement": "6585b3b0adcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.StandardModel.TypeBMuonEquipartitionDischarge.thm_type_b_muon_equipartition_discharge over [CommRing R] with unit q in R^x and z(q^2 + 1) = q^3: (2,1) Type-B boundary operator T_0 = diag(q^2, 1) defect trace and Z/3Z equipartition, pure-(2,1) Borromean V^3 - 1 localization in H_3(R, h), and first-order jet discharge.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

@@ -6,7 +6,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:torus-hopf-stability",
-  uses: ["def:crossing-energy", "def:hadron", "rem:skein-crossing-asymmetry"],
+  uses: ["def:crossing-energy", "def:hadron", "rem:skein-crossing-asymmetry", "meqou-foundations:prop:two-strand-torus-conway-genus"],
   title:
     "Crossing-count criterion for stability of torus-knot composites",
   tags: [

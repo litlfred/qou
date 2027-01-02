@@ -26,13 +26,18 @@ Precision requirements for evaluating Σ_all(A) numerically:
 With symbolic formula: ANY A — no cancellation, no precision concern.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
 from q_parameter import Q_50_DIGIT_STR
 from datetime import datetime, timezone
 from itertools import product as cartesian
 from pathlib import Path
-import math
 from mpmath import mp
 import sympy as sp
 import time
@@ -91,22 +96,22 @@ def main():
         s = sig_all_symbolic(par, dau)
         f = sp.factor(s)
         elapsed = time.time() - t0
-        val = float(f.subs(q, q0))
+        val = float(f.subs(q, q0))  # float64-ok: frozen witness JSON float value
         rows.append({
             "A": A, "par": par, "dau": dau,
             "elapsed_s": elapsed,
             "factored_str": str(f),
             "value_at_q0": val,
-            "abs_log10": float(mp.log10(abs(val))),
+            "abs_log10": float(mp.log10(abs(val))),  # float64-ok: frozen witness JSON float value
         })
         print(f"A={A}: {elapsed:.2f}s — {f}")
-        print(f"   |Σ_all|(q0) = {abs(val):.6e}, log10 = {float(mp.log10(abs(val))):.4f}")
+        print(f"   |Σ_all|(q0) = {abs(val):.6e}, log10 = {_df(mp.log10(abs(val))):.4f}")
 
     # Two-step ratio (exact symbolic): Σ(A+2)/Σ(A) should be (q^4-1)^2 · 3 / (8 q^4)
     print()
     print("Two-step decay rate (symbolic):")
     asym_ratio_sym = sp.Rational(3, 8) * (q**4 - 1)**2 / q**4
-    asym_ratio_q0 = float(asym_ratio_sym.subs(q, q0))
+    asym_ratio_q0 = float(asym_ratio_sym.subs(q, q0))  # float64-ok: frozen witness JSON float value
     print(f"  Σ(A+2)/Σ(A) = 3(q⁴-1)²/(8q⁴) = {sp.factor(asym_ratio_sym)}")
     print(f"  at q0: {asym_ratio_q0:.10e}")
 
@@ -125,8 +130,8 @@ def main():
     per_A_decay = mp.sqrt(asym_ratio_q0)
     log10_decay = mp.log10(per_A_decay)
     print()
-    print(f"Per-A geometric mean decay rate: {float(per_A_decay):.6f}")
-    print(f"log10 per-A: {float(log10_decay):.4f}")
+    print(f"Per-A geometric mean decay rate: {_df(per_A_decay):.6f}")
+    print(f"log10 per-A: {_df(log10_decay):.4f}")
 
     # Precision schedule
     print()
@@ -137,7 +142,7 @@ def main():
         # crossover when |Σ| < 10^floor:
         c0_log10 = mp.log10(abs(rows[0]['value_at_q0']))
         # actually fit
-        import numpy as np
+        import numpy as np  # float64-ok: console-only linear polyfit diagnostic
         As = np.array([r['A'] for r in rows])
         log_vals = np.array([r['abs_log10'] for r in rows])
         slope, intercept = np.polyfit(As, log_vals, 1)
@@ -157,8 +162,8 @@ def main():
         ),
         "two_step_ratio_symbolic": str(sp.factor(asym_ratio_sym)),
         "two_step_ratio_at_q0": asym_ratio_q0,
-        "per_A_decay_rate": float(per_A_decay),
-        "log10_per_A_decay": float(log10_decay),
+        "per_A_decay_rate": float(per_A_decay),  # float64-ok: frozen witness JSON float value
+        "log10_per_A_decay": float(log10_decay),  # float64-ok: frozen witness JSON float value
         "rows": rows,
         "precision_schedule": {
             "f64": 27,

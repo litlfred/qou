@@ -1,13 +1,13 @@
 {
   "engine": "sympy series + mpmath 65 dps",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:20:55.383124+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T13:56:14.328448+00:00",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "durationMs": 0,
   "computation": "qbeta-c3-per-block-categorical-probe",
   "scriptFile": "qbeta_c3_per_block_categorical_probe.py",
   "scriptHash": "0b270bbd477d",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 60,

@@ -53,10 +53,10 @@ state-independent contextuality, and topological braiding (directly grounding Is
      (`4 * (a00*a11 - a01*a10)^2 = 1` cleared as `16 * det^2 = 4`) for `R_check |00>` and
      exact Coffman-Kundu-Wootters 3-tangle `tau3 = 1` (cleared Cayley hyperdeterminant) for the
      2-braid 3-qubit state `R_check_23 R_check_12 |000>`!
-4. **Zero-Global-Typeclass Tier-2 Quarantine Premises (`fake_retirements = 0`, `F26 = OPEN`)**
-   - Explicit record premises for `Pan et al. (2000)` 3-photon GHZ, `Kirchmair et al. (2009)`
-     trapped-ion Peres-Mermin (`5.46 ± 0.04 > 4`), and `Kauffman-Lomonaco (2004)` universal
-     braid gates, with constructive integer non-vacuity and master capstone.
+
+The records of the two experiments (`Pan et al. (2000)`, `Kirchmair et al. (2009)`) and the two
+small theorems about them are not used here. They are in the Lean file of
+`rem:ghz-peres-mermin-and-su2-braid-comparison`.
 -/
 
 namespace QOU.StandardModel.GHZMerminPeresContextualityAndEntanglementBraidBridge
@@ -659,58 +659,7 @@ theorem two_braid_three_qubit_ghz_maximal_three_tangle {R : Type*} [CommRing R] 
     normSq = 4 ∧ hyperdet = -4 ∧ 4 * (-hyperdet) = normSq ^ 2 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
-/-! ## §4. Zero-Global-Typeclass Tier-2 Empirical Quarantine & Master Capstone -/
-
-/-- Tier-2 empirical record for `Pan et al. (2000)` (Nature 403, 515) 3-photon GHZ test
-(correlation visibility `V ≈ 71%`, Mermin `M_3 ≈ 2.84 > 2`). -/
-structure Pan2000ThreePhotonGHZPremise (R : Type*) [CommRing R] where
-  visibilityPercent : R
-  merminObserved : R
-  merminClassicalCeiling : R
-  merminQuantumMax : R
-
-/-- Tier-2 empirical record for `Kirchmair et al. (2009)` (Nature 460, 494, `arXiv:0904.1655`)
-state-independent trapped-ion Peres-Mermin contextuality test (`chi_KS = 5.46 ± 0.04 > 4`,
-`+36.5` sigma across `6,600` preparations). -/
-structure Kirchmair2009PeresMerminPremise (R : Type*) [CommRing R] where
-  chiObserved : R
-  chiSigma : R
-  chiNoncontextualCeiling : R
-  chiQuantumValue : R
-
-/-- Tier-2 theoretical & honesty quarantine record for `Kauffman-Lomonaco (2004)` braiding
-universality and QOU Issue `#21933` (`F26` explicitly OPEN, `fakeRetirements = 0`). -/
-structure KauffmanLomonacoBraidQuarantinePremise (R : Type*) [CommRing R] where
-  braidOrder : Nat
-  concurrenceSquared : R
-  threeTangle : R
-  f26GravityOpenFlag : Bool
-  fakeRetirements : Nat
-
-/-- Strict cleared hierarchy separating Mermin LHV (`2`) from quantum GHZ (`4`) and
-Peres-Mermin noncontextual (`4`) from quantum state-independent (`6`). -/
-theorem ghz_and_peres_mermin_strict_ceilings {R : Type*} [CommRing R]
-    [LinearOrder R] [IsStrictOrderedRing R]
-    (pG : Pan2000ThreePhotonGHZPremise R)
-    (pK : Kirchmair2009PeresMerminPremise R)
-    (hGc : pG.merminClassicalCeiling = 2) (hGq : pG.merminQuantumMax = 4)
-    (hKc : pK.chiNoncontextualCeiling = 4) (hKq : pK.chiQuantumValue = 6) :
-    pG.merminClassicalCeiling < pG.merminQuantumMax ∧
-      pK.chiNoncontextualCeiling < pK.chiQuantumValue := by
-  rw [hGc, hGq, hKc, hKq]
-  constructor <;> linarith [zero_lt_one (α := R)]
-
-/-- Constructive integer non-vacuity witness for all three Tier-2 quarantine structures
-(scaled by `100` for integer representation, `F26 = true` open, `fakeRetirements = 0`). -/
-theorem ghz_peres_mermin_braid_premises_nonvacuity_int :
-    ∃ (pG : Pan2000ThreePhotonGHZPremise Int)
-      (pK : Kirchmair2009PeresMerminPremise Int)
-      (pB : KauffmanLomonacoBraidQuarantinePremise Int),
-      pG.merminObserved > pG.merminClassicalCeiling ∧
-      pK.chiObserved > pK.chiNoncontextualCeiling ∧
-      pB.braidOrder = 8 ∧ pB.f26GravityOpenFlag = true ∧ pB.fakeRetirements = 0 := by
-  refine ⟨⟨71, 284, 200, 400⟩, ⟨546, 4, 400, 600⟩, ⟨8, 1, 1, true, 0⟩, ?_⟩
-  decide
+/-! ## §4. Master Capstone -/
 
 /-- Master Stage-T2 capstone packaging all four pillars:
 (1) GHZ LHV `+1` lock and Mermin `M_3^2 = 4`,
@@ -739,5 +688,138 @@ theorem ghz_peres_mermin_and_su2_braid_master_capstone {R A : Type*}
   have h4 := (su2_entanglement_braid_yang_baxter M12 M23 h12 h23 hanti).2.2
   have h5 := su2_entanglement_braid_order_eight_spinor_periodicity M12 h12
   exact ⟨h1, h2, h3, h4, h5.2.1, h5.2.2⟩
+
+/-- **Bundled Monograph Package (GHZ Nonlocality, Peres–Mermin Contextuality, & `SU(2)` Braid Gate):**
+Single Stage-`T2` (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and `[Ring A]`) theorem
+packaging all seven algebraic pillars of this module with zero `[Field]` or `Matrix` binders:
+1. GHZ 3-party LHV product lock (`+1`), deterministic contradiction (`1 = -1`), and Mermin
+   square identity (`M_3^2 = 4`, `-2 ≤ M_3 ≤ 2`);
+2. Non-commutative quantum GHZ operator product (`= -1`);
+3. Peres–Mermin `3×3` noncontextual parity lock, deterministic contradiction, and Cabello
+   noncontextual ceiling (`R1 + R2 + R3 + C1 + C2 - C3 ≤ 4`);
+4. Explicit non-commutative 2-qubit Pauli realization of the Peres–Mermin square (`chi_KS = 6`);
+5. Cleared Kauffman–Lomonaco braided Yang–Baxter equation (`2 * (M12 + M23)`), order-8 spinor
+   periodicity (`R^2 = 2 M`, `R^4 = -4`, `R^8 = 16`), and commuting-generator YBE defect;
+6. Explicit Pauli-ring Kauffman–Lomonaco generators (`M12 = I_u * X1 * Y2`, `M23 = I_u * X2 * Y3`);
+7. Cleared Bell maximal concurrence (`C = 1`) and 2-braid 3-qubit GHZ 3-tangle (`tau_3 = 1`). -/
+theorem ghz_peres_mermin_and_su2_braid_package {R A : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] :
+    (∀ x1 x2 x3 y1 y2 y3 : R,
+      x1 * x1 = 1 → x2 * x2 = 1 → x3 * x3 = 1 →
+      y1 * y1 = 1 → y2 * y2 = 1 → y3 * y3 = 1 →
+      (x1 * y2 * y3) * (y1 * x2 * y3) * (y1 * y2 * x3) * (x1 * x2 * x3) = 1 ∧
+      (x1 * y2 * y3 = -1 → y1 * x2 * y3 = -1 → y1 * y2 * x3 = -1 → x1 * x2 * x3 = 1 → False) ∧
+      (x1 * x2 * x3 - x1 * y2 * y3 - y1 * x2 * y3 - y1 * y2 * x3) ^ 2 = 4 ∧
+      -2 ≤ x1 * x2 * x3 - x1 * y2 * y3 - y1 * x2 * y3 - y1 * y2 * x3 ∧
+      x1 * x2 * x3 - x1 * y2 * y3 - y1 * x2 * y3 - y1 * y2 * x3 ≤ 2)
+    ∧ (∀ X1 Y1 X2 Y2 X3 Y3 : A,
+      X1 * X1 = 1 → Y1 * Y1 = 1 → X2 * X2 = 1 → Y2 * Y2 = 1 → X3 * X3 = 1 → Y3 * Y3 = 1 →
+      Y2 * X2 = -(X2 * Y2) →
+      X1 * X2 = X2 * X1 → X1 * Y2 = Y2 * X1 → Y1 * X2 = X2 * Y1 → Y1 * Y2 = Y2 * Y1 →
+      X1 * X3 = X3 * X1 → X1 * Y3 = Y3 * X1 → Y1 * Y3 = Y3 * Y1 →
+      X2 * X3 = X3 * X2 → X2 * Y3 = Y3 * X2 → Y2 * Y3 = Y3 * Y2 →
+      (X1 * Y2 * Y3) * (Y1 * X2 * Y3) * (Y1 * Y2 * X3) * (X1 * X2 * X3) = -1)
+    ∧ ((∀ v11 v12 v13 v21 v22 v23 v31 v32 v33 : R,
+        v11 * v11 = 1 → v12 * v12 = 1 → v13 * v13 = 1 →
+        v21 * v21 = 1 → v22 * v22 = 1 → v23 * v23 = 1 →
+        v31 * v31 = 1 → v32 * v32 = 1 → v33 * v33 = 1 →
+        (v11 * v12 * v13) * (v21 * v22 * v23) * (v31 * v32 * v33) =
+          (v11 * v21 * v31) * (v12 * v22 * v32) * (v13 * v23 * v33) ∧
+        (v11 * v12 * v13) * (v21 * v22 * v23) * (v31 * v32 * v33) *
+          (v11 * v21 * v31) * (v12 * v22 * v32) * (v13 * v23 * v33) = 1 ∧
+        (v11 * v12 * v13 = 1 → v21 * v22 * v23 = 1 → v31 * v32 * v33 = 1 →
+         v11 * v21 * v31 = 1 → v12 * v22 * v32 = 1 → v13 * v23 * v33 = -1 → False))
+      ∧ (∀ R1 R2 R3 C1 C2 C3 : R,
+        R1 * R1 = 1 → R2 * R2 = 1 → R3 * R3 = 1 →
+        C1 * C1 = 1 → C2 * C2 = 1 → C3 * C3 = 1 →
+        R1 * R2 * R3 * C1 * C2 * C3 = 1 →
+        R1 + R2 + R3 + C1 + C2 - C3 ≤ 4))
+    ∧ (∀ X1 Y1 X2 Y2 : A,
+      X1 * X1 = 1 → Y1 * Y1 = 1 → X2 * X2 = 1 → Y2 * Y2 = 1 →
+      Y1 * X1 = -(X1 * Y1) → Y2 * X2 = -(X2 * Y2) →
+      X1 * X2 = X2 * X1 → X1 * Y2 = Y2 * X1 → Y1 * X2 = X2 * Y1 → Y1 * Y2 = Y2 * Y1 →
+      let Z12 := X1 * Y1 * Y2 * X2
+      let R1 := X1 * X2 * (X1 * X2)
+      let R2 := Y2 * Y1 * (Y1 * Y2)
+      let R3 := (X1 * Y2) * (Y1 * X2) * Z12
+      let C1 := X1 * Y2 * (X1 * Y2)
+      let C2 := X2 * Y1 * (Y1 * X2)
+      let C3 := (X1 * X2) * (Y1 * Y2) * Z12
+      R1 = 1 ∧ R2 = 1 ∧ R3 = 1 ∧ C1 = 1 ∧ C2 = 1 ∧ C3 = -1 ∧
+        R1 + R2 + R3 + C1 + C2 - C3 = 6)
+    ∧ ((∀ M12 M23 : A,
+        M12 * M12 = -1 → M23 * M23 = -1 → M12 * M23 + M23 * M12 = 0 →
+        (1 + M12) * (1 + M23) * (1 + M12) = 2 * (M12 + M23) ∧
+        (1 + M23) * (1 + M12) * (1 + M23) = 2 * (M12 + M23) ∧
+        (1 + M12) * (1 + M23) * (1 + M12) = (1 + M23) * (1 + M12) * (1 + M23))
+      ∧ (∀ M : A, M * M = -1 →
+        (1 + M) ^ 2 = 2 * M ∧ (1 + M) ^ 4 = -4 ∧ (1 + M) ^ 8 = 16)
+      ∧ (∀ M12 M23 : A,
+        M12 * M12 = -1 → M23 * M23 = -1 → M12 * M23 = M23 * M12 →
+        (1 + M12) * (1 + M23) * (1 + M12) - (1 + M23) * (1 + M12) * (1 + M23) =
+          2 * (M12 - M23)))
+    ∧ (∀ I_u X1 X2 Y2 Y3 : A,
+      I_u * I_u = -1 →
+      I_u * X1 = X1 * I_u → I_u * X2 = X2 * I_u → I_u * Y2 = Y2 * I_u → I_u * Y3 = Y3 * I_u →
+      X1 * X1 = 1 → X2 * X2 = 1 → Y2 * Y2 = 1 → Y3 * Y3 = 1 →
+      Y2 * X2 = -(X2 * Y2) →
+      X1 * X2 = X2 * X1 → X1 * Y2 = Y2 * X1 → X1 * Y3 = Y3 * X1 →
+      X2 * Y3 = Y3 * X2 → Y2 * Y3 = Y3 * Y2 →
+      (I_u * X1 * Y2) * (I_u * X1 * Y2) = -1 ∧
+      (I_u * X2 * Y3) * (I_u * X2 * Y3) = -1 ∧
+      (I_u * X1 * Y2) * (I_u * X2 * Y3) + (I_u * X2 * Y3) * (I_u * X1 * Y2) = 0)
+    ∧ ((((1 : R) * 0 - 0 * 0 = 0) ∧
+        4 * ((1 : R) * (-1) - 0 * 0) ^ 2 = ((1 : R) * 1 + 0 * 0 + 0 * 0 + (-1) * (-1)) ^ 2)
+      ∧ (let a000 : R := 1
+         let a001 : R := 0
+         let a010 : R := 0
+         let a011 : R := -1
+         let a100 : R := 0
+         let a101 : R := -1
+         let a110 : R := -1
+         let a111 : R := 0
+         let normSq : R := a000 ^ 2 + a001 ^ 2 + a010 ^ 2 + a011 ^ 2 +
+                           a100 ^ 2 + a101 ^ 2 + a110 ^ 2 + a111 ^ 2
+         let d1 : R := a000 ^ 2 * a111 ^ 2 + a001 ^ 2 * a110 ^ 2 +
+                       a010 ^ 2 * a101 ^ 2 + a100 ^ 2 * a011 ^ 2
+         let d2 : R := a000 * a111 * a011 * a100 + a000 * a111 * a101 * a010 +
+                       a000 * a111 * a110 * a001 + a011 * a100 * a101 * a010 +
+                       a011 * a100 * a110 * a001 + a101 * a010 * a110 * a001
+         let d3 : R := a000 * a110 * a101 * a011 + a111 * a001 * a010 * a100
+         let hyperdet : R := d1 - 2 * d2 + 4 * d3
+         normSq = 4 ∧ hyperdet = -4 ∧ 4 * (-hyperdet) = normSq ^ 2)) := by
+  refine ⟨fun x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3 =>
+      ⟨ghz_mermin_lhv_product_eq_one x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3,
+       fun h1 h2 h3 h4 =>
+         ghz_mermin_deterministic_contradiction x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3 h1 h2 h3 h4,
+       mermin_three_party_lhv_square_eq_four x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3,
+       (mermin_three_party_lhv_bounded x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3).1,
+       (mermin_three_party_lhv_bounded x1 x2 x3 y1 y2 y3 hx1 hx2 hx3 hy1 hy2 hy3).2⟩,
+    fun X1 Y1 X2 Y2 X3 Y3 hX1 hY1 hX2 hY2 hX3 hY3 hXY2 h12_XX h12_XY h12_YX h12_YY
+        h13_XX h13_XY h13_YY h23_XX h23_XY h23_YY =>
+      ghz_quantum_operator_product_eq_neg_one X1 Y1 X2 Y2 X3 Y3 hX1 hY1 hX2 hY2 hX3 hY3 hXY2
+        h12_XX h12_XY h12_YX h12_YY h13_XX h13_XY h13_YY h23_XX h23_XY h23_YY,
+    ⟨fun v11 v12 v13 v21 v22 v23 v31 v32 v33 h11 h12 h13 h21 h22 h23 h31 h32 h33 =>
+        ⟨(peres_mermin_noncontextual_parity_lock
+            v11 v12 v13 v21 v22 v23 v31 v32 v33 h11 h12 h13 h21 h22 h23 h31 h32 h33).1,
+         (peres_mermin_noncontextual_parity_lock
+            v11 v12 v13 v21 v22 v23 v31 v32 v33 h11 h12 h13 h21 h22 h23 h31 h32 h33).2,
+         fun hR1 hR2 hR3 hC1 hC2 hC3 =>
+           peres_mermin_noncontextual_contradiction
+             v11 v12 v13 v21 v22 v23 v31 v32 v33 h11 h12 h13 h21 h22 h23 h31 h32 h33
+             hR1 hR2 hR3 hC1 hC2 hC3⟩,
+      fun R1 R2 R3 C1 C2 C3 hR1 hR2 hR3 hC1 hC2 hC3 hprod =>
+        peres_mermin_cabello_noncontextual_bound R1 R2 R3 C1 C2 C3 hR1 hR2 hR3 hC1 hC2 hC3 hprod⟩,
+    fun X1 Y1 X2 Y2 hX1 hY1 hX2 hY2 hXY1 hXY2 h12_XX h12_XY h12_YX h12_YY =>
+      peres_mermin_quantum_two_qubit_pauli_realization
+        X1 Y1 X2 Y2 hX1 hY1 hX2 hY2 hXY1 hXY2 h12_XX h12_XY h12_YX h12_YY,
+    ⟨fun M12 M23 h12 h23 hanti => su2_entanglement_braid_yang_baxter M12 M23 h12 h23 hanti,
+     fun M hM => su2_entanglement_braid_order_eight_spinor_periodicity M hM,
+     fun M12 M23 h12 h23 hcomm => commuting_braid_ybe_defect M12 M23 h12 h23 hcomm⟩,
+    fun I_u X1 X2 Y2 Y3 hI hIX1 hIX2 hIY2 hIY3 hX1 hX2 hY2 hY3 hXY2 h12_XX h12_XY h13_XY h23_XY h23_YY =>
+      kauffman_lomonaco_pauli_braid_generators
+        I_u X1 X2 Y2 Y3 hI hIX1 hIX2 hIY2 hIY3 hX1 hX2 hY2 hY3 hXY2 h12_XX h12_XY h13_XY h23_XY h23_YY,
+    ⟨braid_bell_state_maximal_concurrence (R := R),
+     two_braid_three_qubit_ghz_maximal_three_tangle (R := R)⟩⟩
 
 end QOU.StandardModel.GHZMerminPeresContextualityAndEntanglementBraidBridge

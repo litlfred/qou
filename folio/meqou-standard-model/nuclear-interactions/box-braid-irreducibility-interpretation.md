@@ -1,11 +1,11 @@
 **Reading the knot as the box of $\gamma\gamma \to \nu\nu^{\sigma}$.**
-Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. The braid $(\sigma_0\sigma_1)^5$ has $10$ crossings, and no diagram of $T_{3,5}$ has fewer ([box-braid minimality](#prop:box-braid-irreducibility)). The reading would then give:
+Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. The braid $(\sigma_0\sigma_1)^5$ has $10$ crossings, and no diagram of $T_{3,5}$ has fewer ([box-braid minimality](#meqou-foundations:prop:positive-full-twist-braid-minimality)). The reading would then give:
 
 1. The process cannot occur before Planck step $10$.
-2. No simpler mediator exists.
+2. No simpler weak vertex exists.
 3. The box is the minimum-crossing topology for any $\gamma$–$\nu$ interaction.
 
-These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible mediators, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. The weak-mediator reading of $T_{3,5}$ also differs from the [unmapped torus knots](#rem:unmapped-torus-knots) remark, which reads $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.
+These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible weak vertices, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. That $T_{3,5}$ is the weak vertex is an assumption of [beta decay](#def:beta-decay-skein); the [unmapped torus knots](#rem:unmapped-torus-knots) remark names the $gg \to c\bar{c}$ vertex as a rejected alternative.
 
 **The box braid: crossing-by-crossing.**
 
@@ -19,7 +19,7 @@ The process $\gamma\gamma \to \nu\nu^{\sigma}$ has no single-vertex realisation.
 Within this model, every neutrino decay channel is suppressed:
 1. **No :refterm[beta decay]{#beta-decay-skein}.** The neutrino is an elementary knot (the unknot) with no internal constituents.
 2. **Suppressed scattering decay.** Any decay channel passes through the $T_{3,5}$ topology. The topological obstruction barrier scales with the invariant crossing number and suppresses the channel.
-3. **No simpler process in the model.** $T_{3,5}$ is the only cross-family mediator in this model.
+3. **No simpler process in the model.** $T_{3,5}$ is the only cross-family vertex in this model.
 
 The model therefore predicts strong suppression of neutrino decay. It does not prove that the neutrino cannot decay.
 

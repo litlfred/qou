@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "parekh-thompson2021" },
   { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
@@ -366,6 +367,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vaksman-korogodsky-1989" },
 
   // ── Koelink 1994 — E_q(2) and the Hahn–Exton q-Bessel function ──
+  { id: "koike1989" },
   { id: "koelink1994" },
 
   // ── Koelink–Swarttouw 1994 — q-Bessel zeros, q-Hankel transform ──
@@ -513,6 +515,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
   { id: "baranovsky-ginzburg1996" },
 
+  // ── Bogopolski–Sviridov 2008 ──────────────────────────────────
+  { id: "bogopolski-sviridov2008" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -580,6 +585,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Jones 1987 ────────────────────────────────────────────────
   { id: "jones1987" },
+
+  // ── Mroczkowski 2021 — roots of unity as zeros of Jones polynomials ──
+  { id: "mroczkowski2021" },
 
   // ── Birman and Lin 1993 ───────────────────────────────────────
   { id: "birmanlin1993" },
@@ -655,6 +663,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Vershik-Kerov 1977 (Plancherel asymptotics / limit shape) ──
   { id: "vershik-kerov1977" },
 
+  { id: "kerov1992-q-hook-walk" },
+  { id: "bryson-ono-pitman-rhoades2012" },
+  { id: "hikami-lovejoy2014" },
   { id: "kerov1993" },
 
   { id: "wedderburn1908" },
@@ -811,7 +822,20 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Birman 1974 ───────────────────────────────────────────────
   { id: "bellingeri2004" },
+  { id: "birman-hilden1975" },
   { id: "birman1974" },
+  { id: "garsia-mellit2016" },
+  { id: "grushko1940" },
+  { id: "hu2025-skein-pentagon" },
+  { id: "schiffmann-vasserot2011" },
+  { id: "schiffmann-vasserot2013" },
+  { id: "burban-schiffmann2012" },
+  { id: "morton-samuelson2021" },
+  { id: "bittmann-chandler-mellit-novarini2023" },
+  { id: "stallings1965" },
+  { id: "przytycki1998-3-coloring" },
+  { id: "wada1992" },
+  { id: "zenkevich2023" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
   { id: "kassel1995" },
@@ -976,6 +1000,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Aharonov-Jones-Landau 2009: BQP approx of Jones ───────────
   { id: "aharonov2009" },
+  { id: "kuperberg2015-jones-approx" },
+  { id: "aaronson2005-postbqp" },
 
   // ── Geck-Pfeiffer 2000: Schur elements / symmetrizing trace ───
 
@@ -1162,6 +1188,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gaitsgory-raskin2024-glc1" },
   { id: "laumon1996" },
   { id: "benzvi-nadler2016-betti" },
+  { id: "gaitsgory-lysenko2018-metaplectic" },
+  { id: "finkelberg-lysenko2010-twisted-satake" },
   { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
@@ -1187,6 +1215,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "bowman-enyang-goodman2018" },
+  { id: "lambropoulou1994" },
+  { id: "lehrer-zhang2015" },
+  { id: "hu-xiao2010" },
 
   // Orellana (1998/1999) is NOT registered here. It was already registered
   // 2026-06-28 further down this file, under the same id `orellana1998` and
@@ -1225,6 +1257,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Osterwalder–Schrader (1973): Axioms for Euclidean Green's functions I ──
   { id: "osterwalder1973" },
+  { id: "chen-junge2023" },
 
   // ── Osterwalder–Schrader (1975): Axioms for Euclidean Green's functions II ──
   { id: "osterwalder1975" },
@@ -1434,6 +1467,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // multiple authors (e.g. `kazhdan-lusztig1979`).
 
   // ── Conway 1976 (On Numbers and Games / surreal numbers) ──────
+  { id: "conway1970" },
   { id: "conway1976" },
 
   // ── Gonshor 1986 (sign-sequence construction) ────────────────
@@ -1983,6 +2017,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Orellana 1999 — weights of Markov traces on Hecke algebras ─
   { id: "orellana1998" },
 
+  // ── Orellana 1999 — weights of Markov traces on Hecke algebras ─
+
   // ── James 1984 — representation theory of S_n ─────────────────
   { id: "james1984representation" },
 
@@ -2007,6 +2043,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "karolinsky-pianzola-stolin2019" },
   { id: "banicavergnioux2009" },
   { id: "kyed2008" },
   { id: "walton-wang2016" },
@@ -2020,6 +2057,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "artin-tate-vandenbergh1991" },
   { id: "artin-tate-vandenbergh1990" },
   { id: "bocklandt-schedler-wemyss2010" },
+  { id: "he-vanoystaeyen-zhang2013" },
   { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 
@@ -2148,6 +2186,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── DLMF ch. 12 (parabolic cylinder functions D_nu: Weber equation, Gamma-pole parity selection) ──
   { id: "dlmf-ch12" },
+  { id: "olver1974" },
+  { id: "olver1975" },
 
   // ── Whipple 1917 (toroidal transformation: Legendre functions at cosh vs coth argument) ──
   { id: "whipple1917" },
@@ -2163,6 +2203,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Terwilliger 2001 (Leonard pairs: classification via two tridiagonal ops) ──
   { id: "terwilliger2001" },
+  { id: "askey-wilson1979" },
+  { id: "berenstein-zwicknagl2008" },
 
   // ── Ponsot–Teschner 2001 (non-compact 6j / modular double: b ↔ 1/b) ──
   { id: "ponsot-teschner2001" },
@@ -2193,6 +2235,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bigelow 2001 — braid groups are linear (LKB faithful) ─────
   { id: "bigelow2001" },
+  { id: "bigelow2005-iwahori-hecke" },
 
   // ── Baez–Huerta 2010 — algebra of GUTs ────────────────────────
   { id: "baez-huerta2010" },
@@ -2334,6 +2377,16 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis-hodgson-hoffman-rubinstein2016" },
 
   { id: "calegari-garoufalidis-zagier2017" },
+  { id: "cho2013-optimistic" },
+  { id: "cho2014-existence" },
+  { id: "angiono-yamane2014" },
+  { id: "mcphail-snyder2022" },
+  { id: "cho-murakami2015" },
+  { id: "yoon2018-potential" },
+  { id: "waldhausen1968" },
+  { id: "aschenbrenner-friedl-wilton2015" },
+  { id: "gruen2022-symmetric-r-matrix" },
+  { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
 
@@ -2347,6 +2400,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "broda2002" },
 
+  { id: "kashaev1994" },
   { id: "kashaev1995" },
 
   { id: "dang-purcell" },
@@ -2409,6 +2463,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "futer-gueritaud-angled" },
 
+  { id: "marche2024-two-bridge-volume" },
+
   { id: "finkelstein2008" },
 
   { id: "bieliavsky" },
@@ -2463,6 +2519,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "reshetikhin-turaev1990" },
 
   { id: "turaev1988" },
+  { id: "turaev1988-solid-torus" },
+  { id: "hoste-kidwell1990" },
+  { id: "turaev1990-operator-invariants" },
+  { id: "ariki1994-semisimplicity" },
+  { id: "ariki-koike1994" },
+  { id: "morton-hadji2002" },
 
   { id: "faddeev-kashaev-volkov2000" },
 
@@ -2472,6 +2534,217 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Borodin–Okounkov–Olshanski 2000 (descent DPP / discrete Bessel kernel) ──
   { id: "borodin-okounkov-olshanski2000" },
+  // 2026-12-27: Lean -- Ref: keys that the backlog pass could not verify, checked against Crossref and zbMATH (bean qou-m8gh).
+  { id: "polyak1997" },
+  { id: "rayleigh1879" },
+  { id: "riley2021-nicer" },
+  { id: "miller2021-nicer" },
+  { id: "ring1996" },
+  { id: "riska1989" },
+  { id: "rocamaza2013" },
+  { id: "rocamaza2015" },
+  { id: "danos1958" },
+  { id: "okamoto1958" },
+  { id: "sachs1947" },
+  { id: "sagawa2007" },
+  { id: "scheerbaum1976" },
+  { id: "schwinger1980" },
+  { id: "seifert1950" },
+  { id: "sobiczewski-litvinov2014" },
+  { id: "stallings1978" },
+  { id: "sumino2009" },
+  { id: "suzuki1990" },
+  { id: "nakazawa2015" },
+  { id: "noble1980" },
+  { id: "ma-et-al2024" },
+  { id: "maskit1971" },
+  { id: "melnikov2000" },
+  { id: "milne2017" },
+  { id: "misra-miwa1990" },
+  { id: "montvay-munster1994" },
+  { id: "morpurgo1989" },
+  { id: "moshinsky-szczepaniak1989" },
+  { id: "mottelson-valatin1960" },
+  { id: "mumford1983" },
+  { id: "myers1977" },
+  { id: "morton1988" },
+  { id: "lewittes-1963" },
+  { id: "lipkin1978" },
+  { id: "loiudice1978" },
+  { id: "lowdin1950" },
+  { id: "jennings1990" },
+  { id: "khriplovich1986" },
+  { id: "kruppa1998" },
+  { id: "kuribayashi-kimura1990" },
+  { id: "hashimoto2006" },
+  { id: "hartle1967" },
+  { id: "schutzenberger1953" },
+  { id: "lakshmibai-raghavan" },
+  { id: "leclerc-thibon1996" },
+  { id: "lifshitz1946" },
+  { id: "hashizume1958" },
+  { id: "mayer1940" },
+  { id: "jacobi1829" },
+  { id: "schubert1949" },
+  { id: "hellstrom2002" },
+  { id: "abbott2017-gw170817" },
+  { id: "abbott2018" },
+  { id: "abdurashitov2009" },
+  { id: "acfw2006" },
+  { id: "acg2011" },
+  { id: "adams1962" },
+  { id: "adams1985" },
+  { id: "adhikari2021" },
+  { id: "adhikari2022" },
+  { id: "adrich2005" },
+  { id: "ahn2013" },
+  { id: "ajimura2001" },
+  { id: "alexander1928" },
+  { id: "antony-pape-britz1997" },
+  { id: "aoki2017" },
+  { id: "apostol1976" },
+  { id: "arnold1985" },
+  { id: "artin1947" },
+  { id: "ashtekar-baez-corichi-krasnov1998" },
+  { id: "askey-wilson1985" },
+  { id: "askey1978" },
+  { id: "aumann1999" },
+  { id: "aczel1966" },
+  { id: "berndtevanswilliams1998" },
+  { id: "bourbaki-lie1975" },
+  { id: "fricke-klein1897" },
+  { id: "borho1983partial" },
+  { id: "epstein-petronio1994" },
+  { id: "csiszar1967" },
+  { id: "belyaev1959" },
+  { id: "grojnowski1999affine" },
+  { id: "jaffe-witten2006" },
+  { id: "whitney1937" },
+  { id: "foot-joshi-lew-volkas1990" },
+  { id: "cantarella-deturck-gluck2000" },
+  { id: "euler1735" },
+  { id: "bohr-mottelson1975" },
+  { id: "babu-mohapatra1989" },
+  { id: "bahcall1997" },
+  { id: "bahcall2005" },
+  { id: "baikov2017" },
+  { id: "baker-norine2007" },
+  { id: "bali2001" },
+  { id: "bck2006" },
+  { id: "bekavac2007" },
+  { id: "bell-skyrme1956" },
+  { id: "bender1999" },
+  { id: "berline-getzler-vergne1992" },
+  { id: "berman1975" },
+  { id: "berry-howls1990" },
+  { id: "bertotti2003-cassini" },
+  { id: "bhowmick-mukhopadhyay2020" },
+  { id: "birkhan2017" },
+  { id: "birmanwenzl1989" },
+  { id: "blaizot1980" },
+  { id: "blr1990" },
+  { id: "blunden-iqbal1987" },
+  { id: "boguta-bodmer1977" },
+  { id: "bohigas1979" },
+  { id: "bohle1984" },
+  { id: "borsanyi-bmw2015" },
+  { id: "bott1954" },
+  { id: "bps1988" },
+  { id: "brack1972" },
+  { id: "braden-disney-hogg-2024" },
+  { id: "brambilla2005" },
+  { id: "bratteli-robinson1997" },
+  { id: "broadhurst1991" },
+  { id: "broughton1990" },
+  { id: "brown2012" },
+  { id: "buchdahl1959" },
+  { id: "chodos1974" },
+  { id: "clemens1980" },
+  { id: "cleveland1998" },
+  { id: "coleman-glashow1961" },
+  { id: "coleman1973" },
+  { id: "conway-sloane1999" },
+  { id: "degrand1975" },
+  { id: "deligne-milne1982" },
+  { id: "dgg1975" },
+  { id: "dimofte-garoufalidis2013" },
+  { id: "dimofte2011" },
+  { id: "dolgachev2012" },
+  { id: "dye-1995" },
+  { id: "e871-1998" },
+  { id: "edge-1981" },
+  { id: "eht2019" },
+  { id: "eht2022" },
+  { id: "eichten1990" },
+  { id: "eisenbud1995" },
+  { id: "enders1999" },
+  { id: "enders2005" },
+  { id: "ericson1973" },
+  { id: "esteban2024-nufit60" },
+  { id: "faddeev-kashaev1994" },
+  { id: "federman1966" },
+  { id: "fenchel1929" },
+  { id: "fonseca2021-j0740" },
+  { id: "franks-williams1987" },
+  { id: "frodden-ghosh-perez2011" },
+  { id: "fujita-ikeda1965" },
+  { id: "fukumahosonokawai1994" },
+  { id: "garoufalidis-gu-marino2020" },
+  { id: "gasper-rahman2004" },
+  { id: "gasperrahman2004" },
+  { id: "gasser-leutwyler-rusetsky2020" },
+  { id: "geiger-nuttall1911" },
+  { id: "gentile1940" },
+  { id: "georgi1974" },
+  { id: "georgi_quinn_weinberg1974" },
+  { id: "gerritzen-vdput1980" },
+  { id: "ggm2020" },
+  { id: "ghj1989" },
+  { id: "glashow1961" },
+  { id: "glendenning1997" },
+  { id: "gompfstipsicz1999" },
+  { id: "guichon1988" },
+  { id: "harrison-perkins-scott2002" },
+  { id: "hartshorne1977" },
+  { id: "humphreys1972lie" },
+  { id: "kassel-turaev2008" },
+  { id: "kasselturaev2008" },
+  { id: "kauffman1994" },
+  { id: "kaul-majumdar2000" },
+  { id: "kazhdan-wenzl1993" },
+  { id: "klein1884" },
+  { id: "koide1983" },
+  { id: "kondev2021-nubase2020" },
+  { id: "lampylyavskyy2015" },
+  { id: "lattimer1991-durca" },
+  { id: "lep_sld2006" },
+  { id: "lusztig1993introduction" },
+  { id: "marcianosirlin2006" },
+  { id: "myers1980" },
+  { id: "neumann-zagier-1985" },
+  { id: "osterwalder-schrader1973" },
+  { id: "pasquiersaleur1990" },
+  { id: "pimsnerpopa1986" },
+  { id: "reshetikhin-turaev1991" },
+  { id: "reshetikhinturaev1991" },
+  { id: "rolfsen1976" },
+  { id: "turaevviro1992" },
+  { id: "wang2021-ame2020" },
+  { id: "ward1950" },
+  { id: "weinberg-treiman1959" },
+  { id: "weinberg1979" },
+  { id: "wesszumino1990" },
+  { id: "wesszumino1991" },
+  { id: "wigner1934" },
+  { id: "witten1982" },
+  { id: "barrett-westbury1993" },
+  { id: "dubois-yamaguchi2012-multivariable-torsion" },
+  { id: "heckenberger-schmudgen1996" },
+  { id: "neumann-2003" },
+  { id: "0406276v1" },
+  { id: "arxiv-math-0102098v1" },
+  { id: "arxiv-math-0305113v3" },
+  { id: "arxiv-math-0408078v2" },
   { id: "borodin2007periodic-schur" },
   { id: "brundan2017" },
   { id: "tonini2014" },
@@ -2575,6 +2848,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "blanchet1998-hecke-modular" },
   { id: "cairns1951-schoenflies" },
   { id: "brown1960-schoenflies" },
+  { id: "brown1962-collar" },
   { id: "duval-kook-lee-martin-simplicial-resistance" },
   { id: "conway-torquato2006-tetrahedra" },
   { id: "gromada2020-thesis" },
@@ -3311,6 +3585,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kadison1999" },
   { id: "jones1983" },
   { id: "lin1977" },
+  { id: "lin-zheng2006" },
+  { id: "isidro-labastida-ramallo1993" },
+  { id: "birman-kofman2009" },
+  { id: "petrou-hikami2024" },
   { id: "vandaele1994" },
   { id: "abramsky-heunen2012" },
   { id: "podles1987" },
@@ -3370,6 +3648,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garside1969" },
   { id: "birman-ko-lee1998" },
   { id: "dehornoy2015" },
+  { id: "dehornoy2004" },
   { id: "gaiotto-moore-neitzke2013" },
   { id: "etnyre-ghrist2000" },
   { id: "bralic1980" },
@@ -3389,6 +3668,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rivoal2000" },
   { id: "nesterenko1996" },
   { id: "dipper-james1987" },
+  { id: "dipper-james1989" },
+  { id: "dipper-james1991" },
   { id: "murphy1995" },
   { id: "faddeev-reshetikhin-takhtajan1988" },
   { id: "gould-zhang-bracken1991" },
@@ -3576,6 +3857,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "boyer-galicki1999" },
   { id: "sparks2011" },
   { id: "blair2010" },
+  { id: "blair-kjuchukova-velazquez-villanueva2020" },
   { id: "geiges2008" },
   { id: "dragomir-tomassini2006" },
   { id: "boyer-galicki2008" },
@@ -3761,6 +4043,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco1993-iii" },
   { id: "ohtsuki2002problems" },
   { id: "halverson1995" },
+  { id: "dipper-doty-stoll2013" },
+  { id: "dipper-doty-stoll2014" },
+  { id: "halverson1996" },
+  { id: "benkart-et-al1994" },
+  { id: "kosuda-murakami1993" },
   { id: "kim-kusner1993" },
   { id: "pemantle-wilson-melczer2024" },
   { id: "boden-shimoda2023" },
@@ -3891,6 +4178,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "long1986" },
+  { id: "lvovski2019" },
+  { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
   { id: "shum1994" },
   { id: "muger2003" },
@@ -3969,6 +4259,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "waldschmidt2004-open-diophantine" },
   { id: "waldschmidt2006-periods" },
   { id: "wolfart-wustholz1985" },
+  { id: "wolf-gray1968" },
+  { id: "singer1960" },
+  { id: "nagy2002" },
+  { id: "fukami-ishihara1955" },
   { id: "andersen1992" },
   { id: "boe-kujawa-nakano2019" },
   { id: "gruber2023" },
@@ -4270,6 +4564,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ramirez-jimenez-etal2026" },
   { id: "zhou-wang-sun2025" },
   { id: "slater1930" },
+  { id: "bach-lieb-loss-solovej1994" },
   { id: "condon-shortley1935" },
   { id: "fock1935" },
   { id: "layzer1959" },
@@ -4440,6 +4735,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "difrancesco-golinelli-guitter1997" },
   { id: "elliott1953" },
   { id: "kauffman-lins1994" },
+  { id: "maria-queffelec2025-hecke" },
   { id: "maria2019" },
   { id: "traldi2005" },
   { id: "makowsky2023" },
@@ -4492,6 +4788,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cochran1985" },
   { id: "hoste1984" },
   { id: "murakami1986" },
+  { id: "gyoja1986" },
+  { id: "lascoux-thibon2001" },
+  { id: "schachinger2023" },
+  { id: "costantino-le2019" },
   { id: "carpi-gaudio-giorgetti-hillier2023" },
   { id: "giorgetti-yuan-zhao2024" },
   { id: "bohr1913" },
@@ -4658,6 +4958,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "borcea-branden-liggett2009" },
   { id: "boros-moll2002" },
   { id: "creignou-diet2008" },
+  { id: "roy1992" },
+  { id: "goncharov-rudenko2018" },
   { id: "roy2008" },
   { id: "futer-kalfagianni-purcell2010" },
   { id: "zhu-etal2010" },
@@ -4825,6 +5127,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2021-prex2" },
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
+  { id: "abbott2019-gw170817-properties" },
   { id: "sneden2008-rprocess" },
   { id: "kimura2003" },
   { id: "schur1911" },
@@ -4841,6 +5144,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bozejko-speicher1994" },
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
+  { id: "majid1998-braided-reconstruction" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
   // 2026-12-27: Lean -- Ref: keys with no entry (check-citation-keys.py), bean qou-m8gh, range t-z.
@@ -4880,7 +5184,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "anderson1963" },
   { id: "yang-mills1954" },
   { id: "shaw1956thesis" },
-  { id: "glashow1961" },
   { id: "schrodinger1932" },
   { id: "meitner-frisch1939" },
   { id: "fukui1952" },
@@ -5106,12 +5409,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "elliott-skyrme1955" },
   // 2026-12-27: keys cited by Lean -- Ref: lines with no entry (check-citation-keys.py), bean qou-m8gh.
   { id: "yukawa1935" },
-  { id: "wigner1934" },
-  { id: "ward1950" },
-  { id: "weinberg1979" },
-  { id: "weinberg-treiman1959" },
-  { id: "whitney1937" },
-  { id: "witten1982" },
   // 2026-12-28: next batch of dangling Lean -- Ref: keys (check-citation-keys.py), bean qou-m8gh.
   { id: "grojnowski-vazirani2001" },
   { id: "frenkel1957" },
@@ -5138,13 +5435,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "landauer1961" },
   { id: "mahler1960" },
   { id: "mahler1964" },
-  { id: "seifert1950" },
   { id: "hotqcd2019" },
   { id: "beeks2025-th229" },
   { id: "buttiker1986-series" },
   { id: "lee-yang1956-gparity" },
   { id: "sachse1890" },
-  { id: "misra-miwa1990" },
   { id: "elshowk-paulos2013" },
   { id: "freedman-larsen-wang2002-universal" },
   { id: "abel1826-mechanik" },
@@ -5223,6 +5518,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huynh-le2007" },
   { id: "kim-kim-yoon2018" },
   { id: "kim-kim-yoon2023" },
+  // 2027-01-01: Beilinson cyclotomic elements span K_5(Q(zeta_5)) tensor Q (surreal appendix relabel).
+  { id: "beilinson1985" },
+  { id: "huber-wildeshaus1998" },
+  { id: "neukirch1988" },
+  { id: "kerr-yang2018" },
+  // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
+  { id: "ehrlich2001" },
+  { id: "chang-keisler1990" },
+  // 2027-01-01: cited in the quark-lepton unification scale blocks; data checked against the arXiv API.
+  { id: "hall-manzari-murgui2026" },
+  { id: "volkas1995" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

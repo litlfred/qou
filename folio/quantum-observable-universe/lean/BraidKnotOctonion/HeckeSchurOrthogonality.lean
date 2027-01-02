@@ -80,7 +80,9 @@ theorem symTrace_eq_sum_schur_partition (q : K) (hq0 : q ≠ 0)
     symTrace q q⁻¹ m x
       = ∑ lam : Nat.Partition (m + 1),
           (heckeProduct q hq0 hq2 m x lam).trace / schurElt (q ^ 2) (partitionShape lam) := by
-  rw [SeminormalRep.symTrace_eq_sum_schur q hq0 hq2 m x]
+  rw [SeminormalRep.symTrace_eq_sum_schur q q⁻¹ (mul_inv_cancel₀ hq0)
+    ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2) m x]
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   exact (Fintype.sum_equiv (partitionShapeEquiv (m + 1)) _ _ (fun lam => rfl)).symm
 
 /-- **Schur orthogonality, matrix-coefficient form.** -/
@@ -98,7 +100,8 @@ theorem schur_orthogonality (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotR
               mu (Matrix.single d a 1)) lam b c := by
   classical
   have hc : schurElt (q ^ 2) (partitionShape mu) ≠ 0 :=
-    schurElt_ne_zero _ (pow_ne_zero 2 hq0) (gen_of_notRootOfUnity hq2) _
+    schurElt_ne_zero _ (pow_ne_zero 2 hq0).isUnit
+      (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2)) _
   obtain ⟨x, hx⟩ := heckeProduct_surjective q hq0 hq2 m
     (Pi.single (M := fun nu : Nat.Partition (m + 1) =>
       Matrix (StandardYoungTableau (partitionShape nu))
@@ -207,7 +210,8 @@ theorem heckeChar_linearIndependent (q : K) (hq0 : q ≠ 0)
   simp only [schur_orthogonality_char, mul_ite, mul_zero, Finset.sum_ite_eq',
     Finset.mem_univ, if_true] at hz
   have hc : schurElt (q ^ 2) (partitionShape mu) ≠ 0 :=
-    schurElt_ne_zero _ (pow_ne_zero 2 hq0) (gen_of_notRootOfUnity hq2) _
+    schurElt_ne_zero _ (pow_ne_zero 2 hq0).isUnit
+      (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2)) _
   have hf : (Fintype.card (StandardYoungTableau (partitionShape mu)) : K) ≠ 0 :=
     Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rcases mul_eq_zero.mp hz with h | h

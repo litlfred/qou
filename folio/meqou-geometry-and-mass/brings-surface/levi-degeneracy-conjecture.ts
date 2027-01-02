@@ -28,7 +28,7 @@ export default conjecture({
         "`rem:hyperbolic-overlap-saturation`, `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
         "`rem:observability-independent-motivation` (+ its table), " +
-        "`conj:ns-obstruction-tower` (proof step (d) withdrawn) and " +
+        "`rem:ns-obstruction-tower` (proof step (d) withdrawn) and " +
         "`rem:ns-obstruction-tower-summary`. In Lean, " +
         "`levi_growth_trichotomy.lean` now carries `GrowthExponent` (no Levi " +
         "reading, no branch fields) and `levi_pair_channel_branch_b.lean` keeps " +
@@ -70,7 +70,7 @@ export default conjecture({
         "texts not held). The old `LeviDegeneracy` class (degeneracy set of an " +
         "abstract `leviForm` equal to $\\{1/\\kappa\\}$) is removed: under this " +
         "reading the Levi datum lives on the flow domain, not on the $q$-ladder. " +
-        "`conj:root-of-unity-truncation` is dropped from `uses` for the same reason. " +
+        "`prop:root-of-unity-truncation` is dropped from `uses` for the same reason. " +
         "**The five notes below are kept as records**: the pair-channel " +
         "$\\beta = 1$ result, the lock formula $\\mathcal{C}_L = \\Gamma/(\\pi\\nu_q)$ " +
         "and $\\kappa^2 = V_2/V_1 \\to 0$ are statements about the Townsend core " +
@@ -81,7 +81,7 @@ export default conjecture({
         "old statement (not edited here): `rem:core-levi-interpretation` and " +
         "`rem:hyperbolic-overlap-saturation` (both assert branch (A)), " +
         "`rem:observability-fluid-context`, `rem:q-metric-contact-deformation`, " +
-        "`rem:observability-independent-motivation`, `conj:ns-obstruction-tower` " +
+        "`rem:observability-independent-motivation`, `rem:ns-obstruction-tower` " +
         "and `rem:ns-obstruction-tower-summary` (Levi eigenvalues / condition " +
         "number). " +
         "The conjecture is NOT resolved. Audits: " +

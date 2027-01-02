@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T12:42:01.363863+00:00",
-  "commitSha": "3449454b5035db1e8d4771ede1fc0dffac49d94c",
+  "computedAt": "2027-01-01T17:19:30.530134+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "basis_size_invariant",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9621,
+  "durationMs": 24595,
   "computation": "alpha-em-4pi-b4-pslq",
   "scriptFile": "alpha_em_4pi_b4_pslq.py",
-  "scriptHash": "93cd18010e07",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "199c2aae6950",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -296,5 +296,7 @@
       "maxcoeff": 50,
       "maxsteps": 2000
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure Goncharov D_4 / tetralog PSLQ search against experimental CODATA alpha/(4*pi); reads no value of q0."
 }

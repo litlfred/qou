@@ -1,5 +1,4 @@
 {
- "scriptFile": "qjacobi_hard_edge_sigma_probe.py",
  "id": "qjacobi-hard-edge-sigma",
  "prereg": "PREREGISTRATION.md",
  "data": {
@@ -23,5 +22,13 @@
   "J2_sigma_A_independent": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:22.384806+00:00",
+ "scriptFile": "qjacobi_hard_edge_sigma_probe.py",
+ "scriptHash": "1cca608a65cc",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

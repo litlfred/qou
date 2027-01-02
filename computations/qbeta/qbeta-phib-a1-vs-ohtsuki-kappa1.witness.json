@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:48:42.351296+00:00",
-  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "computedAt": "2027-01-02T14:18:57.896746+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "A1_exact_but_not_ohtsuki_kappa1",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "qbeta-phib-a1-vs-ohtsuki-kappa1",
   "scriptFile": "qbeta_phib_a1_vs_ohtsuki_kappa1.py",
   "scriptHash": "ebe455b95b89",
-  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+  "scriptCommitSha": "2e42cb378655f6e15b918ec7cba5cd4f599f10d0",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,

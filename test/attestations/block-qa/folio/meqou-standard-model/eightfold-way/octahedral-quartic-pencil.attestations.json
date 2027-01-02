@@ -71,6 +71,39 @@
         },
         "reviewed_tree": "8e06ee7e1aab035f801b02075f2e4586a2acc17d",
         "evidence": "Second-reading clauses proved in the bundling Lean theorem; compiled with lean-direct, standard axioms only (issue 21093)"
+      },
+      {
+        "field_hash": {
+          "md": "6c2a0713e20d",
+          "ts": "08b97700f973",
+          "lean": "4ce70420f56b",
+          "lean_statement": "797cae369c81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU/EightfoldWay/OctahedralQuartics.lean :: octahedral_quartic_pencil over {R : Type*} [CommRing R]: item 1 (A_4/S_4 invariant quartic pencil when 2 is regular), item 2 (8(t+1)(t+2)(t-2)^2 x^7 = 0, smoothness on Spec R when R is reduced and 2, t+1, t+2, t-2 are units, and explicit singular fibres at t = -1, 2, -2), and item 3 (2v = 0 and 2w = 0 for stable pairs) match every Lean conjunct.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "316fada4733f",
+          "ts": "08b97700f973",
+          "lean": "4ce70420f56b",
+          "lean_statement": "797cae369c81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

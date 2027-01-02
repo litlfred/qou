@@ -82,11 +82,12 @@ def snappy_facts() -> dict:
     import warnings
     warnings.filterwarnings("ignore")
     M = snappy.Link(braid_closure=[1, 1, 1]).exterior()   # σ₁³ closure
-    shapes = [complex(z) for z in M.tetrahedra_shapes("rect")]
+    shapes = [mp.mpc(str(z.real()), str(z.imag())) if callable(getattr(z, "real", None)) else mp.mpc(str(z.real), str(z.imag)) for z in M.tetrahedra_shapes("rect")]
     G = M.fundamental_group()
+    vol_mp = mp.mpf(str(M.volume()))
     return {
         "manifold": "sigma_1^3 closure = trefoil T(2,3)",
-        "volume": float(M.volume()),
+        "volume": mp.nstr(vol_mp, 16),
         "solution_type": M.solution_type(),
         "num_tetrahedra": int(M.num_tetrahedra()),
         "shapes": [f"{z.real:.6f}{z.imag:+.6f}j" for z in shapes],
@@ -206,7 +207,7 @@ def main() -> int:
     wb.add_assertion("meridian_map_verified", computed=str(bool(map_ok)), expected="True")
     if have_snappy:
         wb.add_assertion("deuteron_is_torus_knot_vol_zero",
-                         computed=str(abs(facts["volume"]) < 1e-9), expected="True")
+                         computed=str(abs(mp.mpf(facts["volume"])) < mp.mpf("1e-9")), expected="True")
     else:
         # REFUSE rather than silently drop it (bean qou-9ugp, 2026-09-04).
         #
@@ -228,7 +229,7 @@ def main() -> int:
               "hiding the loss of the check that supports owner ruling A "
               "(2026-08-29). Install snappy and re-run.")
         return 2
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={"auditOnly": True, "q0Anchor": "proton"})
 
     print("=== Deuteron octahedral gluing setup (trefoil T(2,3), σ₁³) ===")
     if have_snappy:

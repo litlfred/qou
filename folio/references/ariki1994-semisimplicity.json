@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ariki1994-semisimplicity",
+  "type": "article-journal",
+  "title": "On the semi-simplicity of the Hecke algebra of (Z/rZ) ≀ S_n",
+  "author": [
+    {
+      "family": "Ariki",
+      "given": "Susumu"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "container-title": "Journal of Algebra",
+  "volume": "169",
+  "page": "216-225",
+  "note": "Bibliographic data and theorem number taken from the survey of Mathas, arXiv:math/0204025; the article itself was not read."
+}

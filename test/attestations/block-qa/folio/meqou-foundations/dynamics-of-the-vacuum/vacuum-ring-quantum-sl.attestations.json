@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-quantum-sl",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-quantum-sl"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8aa89606281b",
+          "ts": "e133c674b8fd",
+          "lean": "59aa1e89e7e5",
+          "lean_statement": "ec4b32f09f5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-author-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ebd2df465d1f2e4bdc46b3f128f97ac8cc324e2",
+        "evidence": "vacuum_ring_quantum_sl_every_item states items 1-6 in order; compiled, axioms propext, Classical.choice, Quot.sound",
+        "notes": "Items match clause by clause: flip, vacuumEquiv, strandFix, volume_mem, crossOp_bar and crossOp_inverse, nonempty_vacuumIso and vacuumHopf_baseChange and nonempty_scaleEquiv. The proof follows the same route as the Lean files."
+      }
+    ]
+  }
+}

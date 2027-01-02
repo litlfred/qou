@@ -12,9 +12,12 @@
  },
  "q0Anchor": "independent",
  "q0AnchorReason": "reads no value of q0: exact symbolic Breit-Pauli contact matrix elements on hydrogenic orbitals",
- "engine": "python",
- "computedAt": "2026-12-26T15:36:08.991497+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:48:02.036900+00:00",
  "scriptFile": "r1_contact.py",
- "scriptHash": "c2685c173a27",
- "commitSha": "1c3606885db7dbd0051c4325f7a8aff1032f21e4"
+ "scriptHash": "f5f7f2a52de6",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

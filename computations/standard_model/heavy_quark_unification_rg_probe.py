@@ -1390,15 +1390,24 @@ def _evaluate_top_sector(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> d
     }
 
 
-# Labels of the legacy down-sector boundary arms (SM-only running from the boundary scale; no left-right stage).
+# Labels of the five computed down-sector boundary rungs (SM-only running from the boundary scale; no left-right stage).
+# Owner tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ, "Show the P2 arms,
+# list every rung"): the window k in [6, 8] (F19) was a selection by miss among these rungs and is no longer used
+# (it is free over a model of S0-S2: QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model). The
+# value point is the rung premise P2 gives, y_b = y_tau at M_U = Lambda_EWB(q_0); every rung is listed, none picked.
+P2_VALUE_RUNG = "MU_Lambda_EWB_cubic"
+_RETIRED_WINDOW_NOTE = (
+    "computed rung, listed only; the former window k in [6, 8] (F19) was a selection by miss and is no longer used "
+    "(CharmBottomWindowOverSMModel.window_free_over_model); b-tau below M_R, excluded by P2"
+)
 LEGACY_THRESHOLD_ARM_LABELS: dict[str, str] = {
-    "M4C_PatiSalam_Sweedler_k6_3hop": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
-    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
-    "M4C_PatiSalam_Sweedler_k8_4hop": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
-    "MR_LeftRight_Sweedler_k14": "legacy SM-only arm at M_R(k_R = 14) (k_R = 14 is F2, Fit/display); no left-right stage",
+    "M4C_PatiSalam_Sweedler_k6_3hop": "k = 6 " + _RETIRED_WINDOW_NOTE,
+    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": "k = 7 " + _RETIRED_WINDOW_NOTE,
+    "M4C_PatiSalam_Sweedler_k8_4hop": "k = 8 " + _RETIRED_WINDOW_NOTE,
+    "MR_LeftRight_Sweedler_k14": "computed rung, listed only: b-tau at M_R(k_R = 14) (k_R = 14 is F2) with SM-only running; not P2",
     "MU_Lambda_EWB_cubic": (
-        "legacy SM-only arm: b-tau at Lambda_EWB with pure SM running (the 'SM desert'); "
-        "the left-right stage is in lr_stage_bottom_tau_at_MU_family"
+        "P2 rung (value point): y_b = y_tau at M_U = Lambda_EWB(q_0) (premise P2), SM-only running below M_U; "
+        "the run with a left-right stage between M_R and M_U is lr_stage_bottom_tau_at_MU_family"
     ),
 }
 
@@ -2291,8 +2300,10 @@ def _write_markdown_report(out_md: Path, data: dict[str, Any]) -> None:
         f"| `M_R` (`k = 14` desert) | `{mr['mb_msbar_mb_gev'][:9]}` | `{mr['mb_rel_pct_vs_pdg'][:8]}%` | `{mr['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{mr['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{mr['ms_msbar_2gev_mev'][:9]}` | `{mr['md_msbar_2gev_mev'][:9]}` |",
         f"| `Lambda_EWB` (full desert) | `{mu['mb_msbar_mb_gev'][:9]}` | `{mu['mb_rel_pct_vs_pdg'][:8]}%` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{mu['ms_msbar_2gev_mev'][:9]}` | `{mu['md_msbar_2gev_mev'][:9]}` |",
         "",
-        "The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage "
-        "(`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display). Sections 1–2 are a legacy display at the retired "
+        "The five rows above are every computed boundary rung, with SM-only running from the boundary and no left–right stage. "
+        "The `Lambda_EWB` row is the rung premise P2 gives (`y_b = y_tau` at `M_U`) and is the value point; the other four are "
+        "listed only. The former window `k in [6, 8]` (F19) was a selection by miss among these rungs and is no longer used "
+        "(`CharmBottomWindowOverSMModel.window_free_over_model`); `k_R = 14` is F2. Sections 1–2 are a display at the retired "
         "`alpha_s` threshold seeds `(3/4, 12/5) m_tau(q_0)`, kept for downstream consumers of this witness.",
         "",
         "## 2b. Self-Consistent `alpha_s` Thresholds (owner card 2026-12-26, `selected = none`)",
@@ -2721,7 +2732,8 @@ def main() -> int:
 
     # Comparison block (owner card 2026-12-18, "Fixes, citations and restatements"): the PDG
     # closeness checks are reported here and never gate allPassed. No arm is selected by them
-    # (selected = none); the k in [6, 8] window and k_R = 14 are named choices F19 and F2.
+    # (selected = none); k_R = 14 is named choice F2. The k in [6, 8] window (F19) is retired (owner tap 2027-01-02):
+    # the check below records why it was a selection by miss, and gates nothing.
     comparison_checks = [
         {
             "name": "zero_fit_top_pole_mass_from_MR_gU_matches_pdg_within_quarter_percent",
@@ -2744,7 +2756,7 @@ def main() -> int:
                 and mp.fabs(ms_ps7 - pdg_ms) / pdg_ms < mp.mpf(3) / mp.mpf(100)
             ),
             "tolerance": "0.0064",
-            "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
+            "source": "Record of the retired selection by miss (F19, owner tap 2027-01-02; not used by any row): integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
         },
     ]
     # Left-right bidoublet family vs PDG: descriptive only, selects nothing (no arm, no k_R, no matching).
@@ -2838,6 +2850,13 @@ def main() -> int:
         },
         "bottom_charm_georgi_jarlskog_arms": {
             "selected": "none",
+            "value_point_rung": P2_VALUE_RUNG,
+            "value_point_rule": (
+                "premise P2: y_b = y_tau at M_U = Lambda_EWB(q_0); no measured value enters the choice. All five computed "
+                "rungs (k = 6, 7, 8, M_R(k_R = 14), M_U) are listed; the former window k in [6, 8] (F19) was a selection by "
+                "miss and is no longer used (owner tap 2027-01-02 19:00:57Z, decision "
+                "cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ; CharmBottomWindowOverSMModel.window_free_over_model)"
+            ),
             "alpha_s_status": (
                 "legacy display at the retired seed thresholds; the same arms at their own self-consistent thresholds "
                 "are in alpha_s_threshold_fixed_point.legacy_arms"

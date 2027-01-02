@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:52.639860+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T13:34:23.842426+00:00",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "durationMs": 0,
   "computation": "electron-m_e-derivation",
   "scriptFile": "derive_m_e_hecke_path_a.py",
   "scriptHash": "81224730550a",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "144e4cec9a12b22a61a9a1e01bd9e916cf656f38",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

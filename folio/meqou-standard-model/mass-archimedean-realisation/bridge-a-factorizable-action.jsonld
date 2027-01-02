@@ -5,40 +5,31 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-bridge-a-factorizable-action",
+  "@id": "papers/meqou-standard-model/blocks/def-bridge-a-factorizable-action",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:bridge-a-factorizable-action",
-  "kind": "conjecture",
-  "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space",
+  "label": "def:bridge-a-factorizable-action",
+  "kind": "definition",
+  "title": "Bridge A: the $n$-body sector of the action",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-hecke-monodromy-step-two"
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-standard-model/blocks/def-aether-connection-three-strands"
   ],
   "cites": [
+    "references/artin1925",
     "references/kohno1987",
-    "references/drinfeld1990",
-    "references/deligne1970",
-    "references/kassel1995",
-    "references/jones1987",
-    "references/etingof-ostrik2004",
-    "references/kazhdanwenzl1993",
-    "references/podles1995",
-    "references/belkale-fakhruddin-mukhopadhyay2023",
-    "references/toledano-laredo2000",
-    "references/etingof-geer2006",
-    "references/brochier-jordan-snyder2018"
+    "references/drinfeld1990"
   ],
   "tags": [
     "tier:keystone",
-    "hecke-quadratic",
+    "selected",
     "monodromy",
     "kz-connection",
-    "axiom-class",
-    "open-problem"
+    "braiding"
   ],
-  "leanRef": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+  "leanRef": "qou:QOU.MassTheory.BridgeAHeckeNStrand.crossN",
   "text": "bridge-a-factorizable-action.md",
   "provenance": "authored"
 }

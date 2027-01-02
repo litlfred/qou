@@ -16,4 +16,4 @@ The figure-eight knot, the Whitehead link and the Borromean rings have ideal tri
 
 See [Table 3](#tbl:bloch-wigner-mathlib-filler-table3-data) for remaining blocked components.
 
-This filler assigns every Bloch-Wigner value in the $\alpha_{\text{EM}}$ chain an explicit Lean carrier. Each level of the hierarchy $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ has a Lean carrier. The substantive theorems relating the levels are not yet formalised.
+The remaining formalisation tasks are the theorems relating the three levels $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ across the $\alpha_{\text{EM}}$ chain.

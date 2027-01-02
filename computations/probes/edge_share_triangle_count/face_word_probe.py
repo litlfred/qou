@@ -105,6 +105,6 @@ for A in range(3,9):
         r[tag]=dict(t_e=mp.nstr(te,15),t_ef=mp.nstr(tf,15),R=None if R is None else mp.nstr(R,10),
                     rho=mp.nstr(tf/te,10),zD_nt=mp.nstr(zD**nt,10))
     r["c1"]=mp.nstr(mp.mpf(ne+nt)/ne,10); rows.append(r); print(r,flush=True)
-from qou_substrate.witness import q0_stamped
-json.dump(q0_stamped(dict(P1_abs_err=mp.nstr(P1,5),rows=rows),"proton"),open(Path(__file__).parent/"face-word.witness.json","w"),indent=1)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
+json.dump(_WB.stamp_staleness_metadata(q0_stamped(dict(P1_abs_err=mp.nstr(P1,5),rows=rows),"proton"), script_path=__file__, engine=None, q0_anchor="proton"),open(Path(__file__).parent/"face-word.witness.json","w"),indent=1)
 print("P1",P1)

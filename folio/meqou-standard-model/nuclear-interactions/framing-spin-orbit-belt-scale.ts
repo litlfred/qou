@@ -10,9 +10,7 @@ export default proposition({
   uses: [
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:categorical-lagrangian",
-    "prop:shell-closure-stability",
-    "prop:light-nuclei-v3-bond-deficit",
-    "prop:demand-stability",
+    "prop:shell-transition-knot",
   ],
   cites: [
     "kauffman-lins1994",

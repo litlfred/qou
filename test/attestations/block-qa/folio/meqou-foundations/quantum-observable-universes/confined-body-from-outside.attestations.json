@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/confined-body-from-outside",
+    "path": "folio/meqou-foundations/quantum-observable-universes/confined-body-from-outside"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "77cf5787a79b",
+          "ts": "f35496a2fd90"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exposition-order-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "7a0444e229f2875f31eb52ccb3c6d6151e8deb14",
+        "evidence": "Read at 46dfea1bc0, items 1 to 3 of the statement and the proof against body_from_outside, sum_over_insides and electric_from_outside. Each item has its clause, with the same hypotheses.",
+        "notes": "The remark on the nucleon now names the condition of one electric charge that item 3 needs. The Lean was read, not compiled."
+      }
+    ]
+  }
+}

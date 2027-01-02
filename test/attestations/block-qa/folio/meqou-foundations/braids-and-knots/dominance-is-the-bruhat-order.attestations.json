@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/dominance-is-the-bruhat-order",
+    "path": "folio/meqou-foundations/braids-and-knots/dominance-is-the-bruhat-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25a7fadb648f",
+          "ts": "03c326286ec8",
+          "lean": "246fd3c84fb4",
+          "lean_statement": "4358311b5a49"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "48fec33b99ec3b3f023550c66a2e928e395cd6d0",
+        "evidence": "Independent review 2027-01-02 read the first draft against the Lean and checked every proof step; no false statement. Afterwards stated for compositions, as in CompositionDominanceBruhat.dominates_iff_bruhatLe, with the same proof; corrections not reviewed again."
+      }
+    ]
+  }
+}

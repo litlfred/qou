@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Quantum A-polynomial saddle regimes and the $\\Phi_q$--$\\mathrm{Li}_2^q$ correspondence",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-phi-q-aj-machinery-identification"
+    "papers/meqou-standard-model/blocks/rem-phi-q-aj-machinery-identification"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-phi-q-aj-machinery-identification",
+  "interprets": "papers/meqou-standard-model/blocks/rem-phi-q-aj-machinery-identification",
   "cites": [
     "references/garoufalidis-wheeler-modular"
   ],

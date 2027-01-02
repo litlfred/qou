@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Telling the muon and tau from the W and Z on the same torus links",
   "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/def-annular-particle-label",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
     "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"

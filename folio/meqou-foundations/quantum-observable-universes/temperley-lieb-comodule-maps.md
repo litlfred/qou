@@ -14,6 +14,6 @@ so that every planar diagram $d$ of non-crossing arcs with $n$ points at the bot
 
 No quantum integer $[k]_q$ has to be a unit, or even nonzero. So $q$ may be a root of unity, where $V^{\otimes n}$ need not be a direct sum of simple comodules, and $K$ may have zero divisors.
 
-For the full $q$-Schur algebra in place of the Temperley–Lieb algebra, the corresponding theorem over a field and an arbitrary $q$ is in \cite{du-parshall-scott1998}.
+For the full $q$-Schur algebra in place of the Temperley–Lieb algebra, the classical field-coefficient counterpart at arbitrary $q$ is in \cite{du-parshall-scott1998}.
 
 **Historical note.** The Catalan numbers are older than their name. Mingantu used them in China in the 1730s in power series for the sine, and Euler and Segner studied them in the 1750s; the paper of Catalan is from 1838 \cite{pak2014-catalan}.

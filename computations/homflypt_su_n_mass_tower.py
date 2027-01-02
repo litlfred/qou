@@ -110,7 +110,7 @@ def main():
         if abs(n_val) > mp.mpf("1e-30"):
             ratio = p_val / n_val
             ratios[N] = ratio
-            print(f"  SU({N}): P(p)/P(n) = {float(ratio):.10f}")
+            print(f"  SU({N}): P(p)/P(n) = {mp.nstr(ratio, 11)}")
         else:
             print(f"  SU({N}): P(n) ≈ 0 — ratio undefined")
 
@@ -127,7 +127,7 @@ def main():
         diff = p_fam_mpf[N] - n_fam_mpf[N]
         mirror_diffs[N] = diff
         mirror_worst_gap = max(mirror_worst_gap, abs(diff))
-        print(f"  SU({N}): ΔP = {float(diff):+.10f}")
+        print(f"  SU({N}): ΔP = {mp.nstr(diff, 11)}")
 
     # ── Q_β BACK-SOLVE (a fit, NOT a prediction) ─────────────────
     # ⚠ This block does NOT predict Q_β. It assumes the experimental
@@ -145,8 +145,8 @@ def main():
             # back-solved E₀ (would be channel-independent IFF |ΔP| were
             # the right structural quantity — it is not).
             E0_implied = Q_beta_target / abs(dp)
-            print(f"  SU({N}): |ΔP| = {float(abs(dp)):.8f}, "
-                  f"back-solved E₀ = {float(E0_implied):.4f} MeV "
+            print(f"  SU({N}): |ΔP| = {mp.nstr(abs(dp), 9)}, "
+                  f"back-solved E₀ = {mp.nstr(E0_implied, 6)} MeV "
                   f"(≠ canonical 4.186 ⇒ fit, not prediction)")
 
     # ── Figure-eight amphicheirality check ───────────────────────

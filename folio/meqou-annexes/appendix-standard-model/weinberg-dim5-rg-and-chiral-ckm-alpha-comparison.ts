@@ -10,9 +10,11 @@ export default remark({
     "meqou-standard-model:def:three-calibration-discipline",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "thm:weinberg-rg-and-strange-meson-channel",
-    "thm:nearest-neighbor-complex-cayley-su3",
-    "thm:higgs-plancherel-and-spectral-quartic",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
+    "meqou-foundations:thm:plancherel-quantum-dimension-and-spectral-quartic",
     "prop:strange-ratio-from-kaon-pion-core",
+    "meqou-foundations:prop:cleared-algebraic-ellipse-chain",
+    "meqou-foundations:prop:cleared-skew-cayley-unitarity",
   ],
   cites: [
     "babu-leung-pantaleone1993",

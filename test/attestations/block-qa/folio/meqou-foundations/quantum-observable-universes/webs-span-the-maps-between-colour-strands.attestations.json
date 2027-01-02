@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/webs-span-the-maps-between-colour-strands",
+    "path": "folio/meqou-foundations/quantum-observable-universes/webs-span-the-maps-between-colour-strands"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb3891a5b170",
+          "ts": "614cf7543222",
+          "lean": "53a0195beb27",
+          "lean_statement": "424b0061d145"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6ff6a1d470ae70f7ce59eaa5b7e103dd35ceb73",
+        "evidence": "Independent review agent compared the page with the Lean (span_webs, merge_split, split_merge, web_square, span_threeWebs, linearIndependent_threeWebs, vertices_equivariant: same ring and unit hypotheses, same algebra U, same letter order and coproduct side) and found no false statement in items 1 to 3. Its corrections (credit to Cautis, Kamnitzer and Morrison and to Jimbo, the dual strand only for sl_3, the remark on three quarks, an unneeded hypothesis on [2], notation) were applied and not reviewed again. Not in Lean: the remark on every ring and on the last operator, and the vertices when [2] is not a unit; the page's note says so."
+      }
+    ]
+  }
+}

@@ -40,6 +40,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (d2e9d9c33fed) is unchanged since prior pass (agent:writer-a3, md=d5170da25bde), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "4c8ada9839c3",
+          "ts": "60219210cd18",
+          "lean": "c6585cb70124",
+          "lean_statement": "d2e9d9c33fed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against borromean-diquark-quadrupole-split.lean :: prop_borromean_diquark_quadrupole_split over [CommRing R] with units q, q_{1/2} in R^x (q_{1/2}^2 = q): 6-word Hecke normal-form expansion of V^3 - 1, commuting Jucys-Murphy elements J_2, J_3, central (2,1) Wedderburn reduction, and diquark quadrupole contrast.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

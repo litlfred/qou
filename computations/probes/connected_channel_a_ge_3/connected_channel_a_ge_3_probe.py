@@ -77,6 +77,8 @@ def main():
          "scriptFile": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
          "computation": "connected-channel-a-ge-3", "audit_only": True, "free_parameters": 0,
          "reads_measured_values": False, "q0Anchor": "proton", "convention": "D", "result": res}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton")
     Path(__file__).with_name("connected_channel_a_ge_3_probe.witness.json").write_text(
         json.dumps(w, indent=1, ensure_ascii=False) + "\n")
 

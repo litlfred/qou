@@ -97,8 +97,10 @@ def main():
         assertions.append({"name": name, "passed": bool(cond), "detail": detail})
         print(f"  [{'PASS' if cond else 'FAIL'}] {name}\n         {detail}")
 
+    from decimal import Decimal
+    _fdec = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
     print("Ursell b3 across every evaluable binding channel\n")
-    print(f"  measured b3/b2 = {MEASURED} = +{float(MEASURED):.10f}\n")
+    print(f"  measured b3/b2 = {MEASURED} = +{_fdec(MEASURED):.10f}\n")
     print(f"  {'channel':28} {'b2':>10} {'b3':>11} {'b3/b2':>9} {'rel err':>10}")
 
     rows = []
@@ -107,8 +109,8 @@ def main():
         rows.append({"channel": ch, "b2": str(b2), "b3": str(b3),
                      "b3_over_b2": str(ratio),
                      "rel_err_fraction": str((ratio - MEASURED) / MEASURED)})
-        print(f"  {ch:28} {float(b2):10.5f} {float(b3):11.5f} "
-              f"{float(ratio):9.4f} {float((ratio - MEASURED) / MEASURED) * 100:9.1f}%")
+        print(f"  {ch:28} {_fdec(b2):10.5f} {_fdec(b3):11.5f} "
+              f"{_fdec(ratio):9.4f} {_fdec((ratio - MEASURED) / MEASURED) * 100:9.1f}%")
     print()
 
     ratios = {r["channel"]: F(r["b3_over_b2"]) for r in rows}
@@ -121,21 +123,21 @@ def main():
 
     check("the SHIPPED channel is among them",
           ratios["ch1 observe-early (SHIPPED)"] < 0,
-          f"ch1 = {float(ratios['ch1 observe-early (SHIPPED)']):.4f}. This is "
+          f"ch1 = {_fdec(ratios['ch1 observe-early (SHIPPED)']):.4f}. This is "
           "the channel binding_canonical actually ships, and the one none of "
           "the earlier exclusions in this arc could reach")
 
     additive = [v for k, v in ratios.items() if not k.startswith("ch1")]
     check("the three bond-additive channels cluster near -1",
           all(abs(v - F(-1)) < F(1, 20) for v in additive),
-          f"ch3, ch4, ch5 = {[round(float(v), 4) for v in additive]}. On the "
+          f"ch3, ch4, ch5 = [{', '.join(f'{_fdec(v):.4f}' for v in additive)}]. On the "
           "chain they sum one term per bond and A=3 has twice A=2's bond count "
           "-- the same ratio-of-2 that TypeWeightedChainRatio proves pins "
           "b3/b2 to -1")
 
     check("ch1 differs BECAUSE it is not additive -- two families, two failures",
           abs(ratios["ch1 observe-early (SHIPPED)"] - F(-1)) > F(1, 4),
-          f"ch1 = {float(ratios['ch1 observe-early (SHIPPED)']):.4f}, away from "
+          f"ch1 = {_fdec(ratios['ch1 observe-early (SHIPPED)']):.4f}, away from "
           "the additive cluster. Its trace prefactor |tr_p|^Z|tr_n|^N is "
           "exponential in A, so it fails SEPARATELY rather than as one shared "
           "artefact -- which makes the joint negative harder to blame on a "

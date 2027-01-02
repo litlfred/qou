@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-linking-does-not-fix-charge",
     "papers/meqou-annexes/blocks/rem-linking-words-particle-reading",
-    "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant",
+    "papers/meqou-foundations/blocks/prop-framed-braid-levi-grading-invariant",
     "papers/meqou-annexes/blocks/prop-quark-word-mass-determinant"
   ],
   "tags": [

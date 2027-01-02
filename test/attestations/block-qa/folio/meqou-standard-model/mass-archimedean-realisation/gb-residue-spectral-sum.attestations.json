@@ -386,6 +386,55 @@
         },
         "reviewed_tree": "23c09960b08c0841343c94e8b18d63dc70d1ab02",
         "notes": "Second review of the change that takes the Markov trace itself, not its absolute value, as the single-level mass: statement, narrative proof and Lean declaration agree."
+      },
+      {
+        "field_hash": {
+          "md": "b92412dbeb06",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "8a5e1552dd37",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "73c8380888fb",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "003e817a9acbe8caf1ac48b6692494f4ac888ac4",
+        "evidence": "Renewed 2027-01-02: one sentence of a remark after the statement changed (the Habiro evaluation does not exist for all braids, prop:no-nonzero-habiro-dilogarithm). Statement, proof and Lean are unchanged since the previous pass and were not reviewed again in full; the changed sentence was read by an independent review agent."
       }
     ],
     "proof-rater-strategy-clarity": [

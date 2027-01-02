@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Saturation, and notation for the full-twist and mass endomorphism",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells"
+    "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells",
   "tags": [
     "saturated-shells",
     "full-twist",

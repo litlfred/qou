@@ -1,0 +1,1 @@
+For a general system of inequalities $\Omega(P)$ can be disconnected, and two components can have the same active support. For [the confinement semidefinite program](#meqou-standard-model:prop:confinement-sdp) as it stands, $\Omega(P)$ is every $q > 1$ at which the blocks are defined.

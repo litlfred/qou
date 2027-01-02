@@ -56,7 +56,13 @@ export default paper({
     chapterRef({ dir: "birch-swinnerton-dyer-framing" }),
     chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "exceptional-divisor-framing" }),
     chapterRef({ dir: "yang-mills-framing" }),
+    chapterRef({ dir: "solitons-framing" }),
+    chapterRef({ dir: "confinement-phases" }),
+    chapterRef({ dir: "nuclear-questions" }),
+    chapterRef({ dir: "dark-sector-questions" }),
+    chapterRef({ dir: "genus-two-quintic" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

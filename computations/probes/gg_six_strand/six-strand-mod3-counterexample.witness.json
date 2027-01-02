@@ -256,5 +256,12 @@
     }
    }
   }
- }
+ },
+ "scriptHash": "7b0227a0937d",
+ "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "engine": "python",
+ "computedAt": "2027-01-02T15:59:18.322901+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

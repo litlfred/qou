@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of [the $G$-action conjecture](#conj:g-action-on-aether), and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \emptystrand \to A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to \emptystrand$ such that $\varepsilon \circ \eta = t \cdot \mathrm{id}_{\emptystrand}$ with $t \in K^{\times}$.
+Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of [the proposed $G$-action](#rem:g-action-on-aether), and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \emptystrand \to A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to \emptystrand$ such that $\varepsilon \circ \eta = t \cdot \mathrm{id}_{\emptystrand}$ with $t \in K^{\times}$.
 
 The :defterm[Higgs bidoublet vacuum]{#higgs-bidoublet-vacuum} is the point / copoint pair
 
@@ -14,6 +14,8 @@ The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts.
 
 1. If $\emptystrand$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \emptystrand$, every morphism $\emptystrand \to A^{(H)}$ is zero (Schur's lemma). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$. Here $\mathbf{C}$ is the custodial category, the representations of the diagonal $\mathrm{SU}(2)_V$ that the vacuum leaves unbroken. Under the gauge group $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ the vacuum point is a vector that is not invariant, and that non-invariance is what gives the $W$ and $Z$ their masses.
 2. The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity). So $X_H$ does carry one.
+
+In the category of axiom S0 of [the Standard Model](#def:standard-model), where $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ acts, $X_H$ is read by :refterm[N12]{#meqou-foundations:named-choice-n12} as the restriction of scalars of the Higgs strand $A^{(H)}$, whose complexification is $A^{(H)} \oplus A^{(H)*}$, the pair $(H, \tilde H)$, and not as the tensor product $A^{(H)} \otimes A^{(H)*}$ of that category. Both readings restrict to the same custodial object, with the same $\eta$ and $\varepsilon$, but on the tensor product the gauge action fixes $\eta$ and every gauge mass vanishes.
 
 The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of [the vacuum-idempotent proposition](#prop:higgs-vacuum-residual-idempotent). Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$. As an immediate commutative-ring corollary of the self-dual shift-Laplacian $K_{W,W^*} = [2]_q - 2$ (which obeys $[3]_q = 3 + h^2 = 3 + K_{W,W^*}([2]_q + 2)$), the squared residual excess above its classical value factors identically as
 

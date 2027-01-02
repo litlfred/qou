@@ -26,7 +26,7 @@ $$
   (p - m)\cosh\lambda + (p + m)\sinh\lambda,
 $$
 
-so the mirror operation $\sigma$, which exchanges $p$ and $m$, negates the symmetric total and fixes the antisymmetric total. The $\cosh$ channel binds independently of charge; the sign-blind $\sinh$ channel distinguishes charge ([channel identification](#rem:crossing-energy-interpretation)), and is what survives when a composite is paired with its mirror. The [electromagnetic coupling](#meqou-standard-model:prop:em-coupling-projection) is a multiple of the antisymmetric eigenvalue $q^{-1}$.
+so the mirror operation $\sigma$, which exchanges $p$ and $m$, negates the symmetric total and fixes the antisymmetric total. The $\cosh$ channel binds independently of charge; the sign-blind $\sinh$ channel distinguishes charge ([channel identification](#rem:crossing-energy-interpretation)), and is what survives when a composite is paired with its mirror. The [electromagnetic coupling](#meqou-standard-model:prop:em-coupling-projection) has the numerator $q^{-1}$ by assumption; it is not derived from the antisymmetric eigenvalue $-q^{-1}$.
 
 **Comparison.**
 
@@ -42,5 +42,5 @@ so the mirror operation $\sigma$, which exchanges $p$ and $m$, negates the symme
 
 1. *The QOU metric is symmetric and emergent.* No antisymmetric part of a metric appears anywhere in the construction. The asymmetry is located upstream of spacetime, in the braided category; the metric is downstream and emergent.
 
-2. *The instability results do not transfer.* The inconsistency theorems of \cite{damour1993} concern a propagating antisymmetric tensor field with its own field equations. The QOU antisymmetric channel is an eigenvalue of a braiding morphism in a :refterm[rigid monoidal category]{#meqou-foundations:rigid-monoidal-category} and satisfies no field equations, so those results have no target here. The framework is correspondingly not a competing theory of non-symmetric gravitation; it is compared with the canonical quantum-gravity programmes in the [preceding section](#meqou-standard-model:rem:lqg-adm-ashtekar-comparison), not with this one.
+2. *The instability results do not transfer.* The inconsistency theorems of \cite{damour1993} concern a propagating antisymmetric tensor field with its own field equations. The QOU antisymmetric channel is an eigenvalue of a braiding morphism in a :refterm[rigid monoidal category]{#meqou-foundations:rigid-monoidal-category} and satisfies no field equations, so those results have no target here. The framework is correspondingly not a competing theory of non-symmetric gravitation; it is compared with the canonical quantum-gravity programmes in the [preceding section](#meqou-geometry-and-mass:rem:lqg-adm-ashtekar-comparison), not with this one.
 

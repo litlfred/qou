@@ -29,7 +29,7 @@ export default proposition({
   uses: [
     "def:quantum-dilogarithm-volume",
     "meqou-geometry-and-mass:def:mass-identity",
-    "meqou-foundations:conj:cosimplicial-crossed-groupoid",
+    "meqou-foundations:prop:cosimplicial-crossed-groupoid",
   ],
   cites: [
     "suslin1991",

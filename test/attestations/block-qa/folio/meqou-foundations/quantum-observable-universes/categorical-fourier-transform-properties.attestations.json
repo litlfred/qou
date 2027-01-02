@@ -390,6 +390,20 @@
         "severity": "minor",
         "evidence": "The .ts title promises a three-item structure - 'Realisations of the categorical Fourier transform: Peter--Weyl, Wick rotation, and base rings' - but the block delivers only two: sentences 1-2 are Peter--Weyl, sentence 3 is base rings, and Wick rotation appears nowhere in the .md. The third slot is filled by a cross-reference in uses[] (rem:laplace-fourier-wick-rotation), not by content. A three-item title over a two-item block is the reflex triple in its clearest form.",
         "notes": "Proposed (.ts edit, not applied): either retitle 'Peter--Weyl realisation of the categorical Fourier transform and its base rings', or add the one sentence the title promises ('Over an archimedean base the Wick rotation xi -> is identifies F with the categorical Laplace transform'). The in-body triple 'F_p, Q_p, and Z[q,q^{-1}]' is substantive and is not the finding."
+      },
+      {
+        "field_hash": {
+          "md": "26a0c8d59936",
+          "ts": "4ba12b739ce9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Added the Wick-rotation sentence promised by the .ts title ('Over an archimedean base, the Wick rotation xi -> is identifies F with the categorical Laplace transform'), fulfilling uses[]."
       }
     ],
     "trap-closing-aphorism": [

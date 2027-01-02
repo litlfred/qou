@@ -102,107 +102,44 @@ theorem isUnit_offDiag_axialDist {μ : YoungDiagram} (q : R) (hq : IsUnit q)
 
 end RingForm
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] [Nontrivial K] (q : K)
 
-/-- **`offDiag` vanishes only at `d = ±1`.**  Equivalently: away from the scalar (same-row /
-same-column) distances the off-diagonal entry of the generator matrix is nonzero. -/
-theorem eq_one_or_neg_one_of_offDiag_eq_zero (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {d : ℤ} :
-    offDiag q d = 0 → d = 1 ∨ d = -1 := by
-  intro hzero
-  rcases lt_or_ge d 0 with hneg | hpos
-  · -- the interesting branch
-    rw [offDiag, if_pos hneg] at hzero
-    set A : K := q ^ (2 * d) with hAdef
-    have hA0 : A ≠ 0 := zpow_ne_zero _ hq0
-    have hA1 : A ≠ 1 := by rw [hAdef]; exact zpow_ne_one hq2 (by omega)
-    have hinv : q ^ (-2 * d) = A⁻¹ := by
-      rw [hAdef, ← zpow_neg]; congr 1; ring
-    have hnegd : q ^ (-2 * -d) = A := by rw [hAdef]; congr 1; ring
-    rw [seminormalParam_eq_div, seminormalParam_eq_div, hinv, hnegd] at hzero
-    have hd1 : (1 : K) - A⁻¹ ≠ 0 := by
-      intro h
-      apply hA1
-      linear_combination A * h + mul_inv_cancel₀ hA0
-    have hd2 : (1 : K) - A ≠ 0 := sub_ne_zero.mpr (Ne.symm hA1)
-    have hd2' : A - (1 : K) ≠ 0 := sub_ne_zero.mpr hA1
-    -- clear denominators and factor
-    have key : (A - q ^ 2) * (A * q ^ 2 - 1) = 0 := by
-      have e := mul_inv_cancel₀ hq0
-      have ea := mul_inv_cancel₀ hA0
-      have eu := mul_inv_cancel₀ hd1
-      have ev := mul_inv_cancel₀ hd2
-      simp only [div_eq_mul_inv] at hzero
-      generalize (1 - A⁻¹)⁻¹ = u at eu hzero
-      generalize (1 - A)⁻¹ = v at ev hzero
-      generalize A⁻¹ = a at ea eu hzero
-      generalize q⁻¹ = r at e hzero
-      have h' : (1 - a) * (1 - A) + (q - r) ^ 2 = 0 := by
-        linear_combination (1 - a) * (1 - A) * hzero - (q - r) ^ 2 * ((1 - A) * v * eu + ev)
-      linear_combination (-A * q ^ 2) * h' - q ^ 2 * (1 - A) * ea - 2 * A * (q ^ 2 - 1) * e
-        + A * (q * r - 1) * e
-    rcases mul_eq_zero.mp key with h | h
-    · left
-      have : q ^ (2 * d) = q ^ (2 : ℤ) := by rw [← hAdef]; rw [zpow_two, ← pow_two]; linear_combination h
-      have hexp : 2 * d = 2 := by
-        by_contra hne
-        exact zpow_ne_one hq2 (sub_ne_zero_of_ne hne)
-          (by rw [zpow_sub₀ hq0, this, div_self (zpow_ne_zero _ hq0)])
-      omega
-    · right
-      have hpow : q ^ (2 * d + 2) = 1 := by
-        rw [zpow_add₀ hq0, ← hAdef]
-        rw [show ((2 : ℤ)) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast]
-        linear_combination h
-      have := zpow_ne_one hq2 (m := 2 * d + 2)
-      by_contra hne
-      exact this (by omega) hpow
-  · rw [offDiag_of_not_neg q (by omega)] at hzero
-    exact absurd hzero one_ne_zero
+/-- **`offDiag` vanishes exactly at `d = -1`** — over any nontrivial commutative ring with `q` a
+unit and `GenericUnits q`.
 
-/-- **`offDiag` vanishes exactly at `d = -1`** — the biconditional, and it is *stronger* than
-the disjunction `eq_one_or_neg_one_of_offDiag_eq_zero` concludes.
-
-The `d = 1` disjunct is never realised: `offDiag` takes the plain branch for every `d ≥ 0`
-(`offDiag_of_not_neg`), so `offDiag q 1 = 1 ≠ 0` in any field. Only the negative branch can
-vanish, and there the two-to-one argument leaves `d = -1` alone.
-
-This is the honest `_iff_` for this entry, and it is **not** the one the declaration's old name
-`offDiag_eq_zero_iff` promised. That name suggested `offDiag q d = 0 ↔ d = 1 ∨ d = -1`, whose
-reverse direction is **false** at `d = 1` — so no amount of work could have produced it. Bean
-`qou-y4ca` asked whether that converse was true; it is not, and this is what the corpus licenses
-instead. -/
-theorem offDiag_eq_zero_iff_eq_neg_one (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {d : ℤ} :
+The `d = 1` case is never realised: `offDiag` takes the plain branch for every `d ≥ 0`
+(`offDiag_of_not_neg`), so `offDiag q 1 = 1 ≠ 0`. For every `d ≠ -1`, `isUnit_offDiag` makes
+`offDiag q d` a unit, hence nonzero; at `d = -1`, `a(-1) · a(1) = -1` gives `1 + (-1) = 0`. -/
+theorem offDiag_eq_zero_iff_eq_neg_one (hq0 : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) {d : ℤ} :
     offDiag q d = 0 ↔ d = -1 := by
   constructor
   · intro hzero
-    rcases eq_one_or_neg_one_of_offDiag_eq_zero q hq0 hq2 hzero with h | h
-    · subst h
-      rw [offDiag_one] at hzero
-      exact absurd hzero one_ne_zero
-    · exact h
-  · intro h
-    subst h
-    exact offDiag_neg_one q hq0 hq2
+    by_contra hd
+    exact (isUnit_offDiag q hq0 hq2 hd).ne_zero hzero
+  · rintro rfl
+    rw [offDiag, if_pos (by omega : (-1 : ℤ) < 0), neg_neg,
+      mul_comm (seminormalParam q (-1)) (seminormalParam q 1),
+      seminormalParam_mul_neg_one_of_isUnit q hq0 (hq2.isUnit (by omega)) (hq2.isUnit (by omega))]
+    ring
+
+/-- **`offDiag` vanishes only at `d = ±1`.**  Equivalently: away from the scalar (same-row /
+same-column) distances the off-diagonal entry of the generator matrix is nonzero. -/
+theorem eq_one_or_neg_one_of_offDiag_eq_zero (hq0 : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) {d : ℤ} :
+    offDiag q d = 0 → d = 1 ∨ d = -1 :=
+  fun h => Or.inr ((offDiag_eq_zero_iff_eq_neg_one q hq0 hq2).mp h)
 
 /-- **Admissible swaps carry a nonzero off-diagonal entry.**  Combines
-`TableauCells.two_le_natAbs_axialDist` with `offDiag_eq_zero_iff_eq_neg_one`: an admissible swap
-is at distance `|d| ≥ 2`, and `offDiag` vanishes only at `d = -1`.
-
-Retargeted from `eq_one_or_neg_one_of_offDiag_eq_zero` (bean `qou-y4ca`). The disjunction
-obliged this proof to dispatch a `d = 1` case that cannot occur — `offDiag q 1 = 1 ≠ 0` — so
-the `rcases … <;> omega` discharged one real case and one vacuous one. The biconditional
-supplies `d = -1` directly. -/
-theorem offDiag_axialDist_ne_zero {μ : YoungDiagram} (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+`TableauCells.two_le_natAbs_axialDist` with `isUnit_offDiag_axialDist`: an admissible swap
+is at distance `|d| ≥ 2`, so its off-diagonal entry is a unit, hence nonzero. -/
+theorem offDiag_axialDist_ne_zero {μ : YoungDiagram} (hq0 : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q)
     (T : QOU.Mathlib.StandardYoungTableau μ) {k : ℕ}
     (hk : k ∈ Set.Icc 1 μ.cells.card) (hk' : k + 1 ∈ Set.Icc 1 μ.cells.card)
     (hadm : TableauCells.SwapAdmissible T k) :
-    offDiag q (TableauCells.axialDist T k) ≠ 0 := by
-  intro hzero
-  have hbound := TableauCells.two_le_natAbs_axialDist T hk hk' hadm
-  have h : TableauCells.axialDist T k = -1 :=
-    (offDiag_eq_zero_iff_eq_neg_one q hq0 hq2).mp hzero
-  omega
+    offDiag q (TableauCells.axialDist T k) ≠ 0 :=
+  (isUnit_offDiag_axialDist q hq0 hq2 T hk hk' hadm).ne_zero
 
 end SeminormalRep
 

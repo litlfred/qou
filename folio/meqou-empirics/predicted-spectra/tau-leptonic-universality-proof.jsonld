@@ -15,7 +15,7 @@
   "title": "Proof of Lepton universality from the $T_{3,5}$ weak vertex",
   "uses": [
     "papers/meqou-empirics/blocks/prop-tau-leptonic-universality",
-    "papers/meqou-standard-model/blocks/def-lepton-number-categorical"
+    "papers/meqou-empirics/blocks/rem-beta-decay-skein-properties"
   ],
   "text": "tau-leptonic-universality-proof.md",
   "provenance": "authored"

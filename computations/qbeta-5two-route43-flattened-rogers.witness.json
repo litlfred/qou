@@ -91,10 +91,10 @@
   },
   "scriptFile": "qbeta_5two_route43_flattened_rogers_probe.py",
   "scriptHash": "10b0f77bd946",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "scriptCommitSha": "ebc54e2d66f07091ad4aee0919debb04660cb465",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "engine": "python",
-  "computedAt": "2026-12-22T17:38:02.768147+00:00",
+  "computedAt": "2027-01-02T15:23:32.258926+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

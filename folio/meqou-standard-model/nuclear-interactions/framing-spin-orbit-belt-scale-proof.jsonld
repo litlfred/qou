@@ -17,9 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-categorical-lagrangian",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-stability",
-    "papers/meqou-standard-model/blocks/prop-light-nuclei-v3-bond-deficit",
-    "papers/meqou-standard-model/blocks/prop-demand-stability"
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
   ],
   "leanRef": "qou:QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package",
   "text": "framing-spin-orbit-belt-scale-proof.md",

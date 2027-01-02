@@ -1,38 +1,14 @@
-*Let $K$ be a field containing the bond-factor algebra, with
-$[2]_v = v + v^{-1}$ invertible. There is a linking-amplitude assignment
-$\ell : K \to K$ on bond factors such that*
+*Let $K$ be a commutative ring. Call a function $\ell : K \to K$ a* normalised amplitude *if*
 
 $$
-  \ell(z)^2\,\bigl(1 + z^2\bigr) \;=\; z^2
+  \ell(z)^2\,(1 + z^2) \;=\; z^2 \qquad\text{for all } z \in K .
 $$
 
-*for every bond factor $z$, and the physical pn-bond magnitude is
-$g = \ell(z)$ evaluated at the Markov bond factor $z = 1/[2]_v$.*
+1. *Over $\mathbb{R}$ there is one, $\ell(z) = z/\sqrt{1+z^2}$.*
+2. *Over $\mathbb{Q}$ there is none.*
+3. *Let $\ell$ be a normalised amplitude over $K$ and $t \in K$ invertible. Then $g = \ell(t^{-1})$
+   satisfies $g^2\,(1 + t^2) = 1$.*
 
-The equation states, square-root-free, that the amplitude is the
-unit-normalized transverse component $\ell(z) = z/\sqrt{1+z^2} =
-\sin(\arctan z)$: the bond strand's direction in the two-channel
-Temperley–Lieb decomposition is $(1, z)$ — the direct channel with
-amplitude $1$ and the exchange channel with the Markov conditional-expectation
-weight $z = \delta^{-1}$ — and the Gauss–Călugăreanu–White–Fuller linking
-integrand reads that direction through unit tangents per unit arc length.
-The tangent identification is the Markov property (a theorem); the sine
-normalization is the CWF unit-tangent structure (a theorem); what this
-conjecture asserts is the remaining physical identification: *the Reeb
-linking amplitude is the CWF functional evaluated on the channel-space
-direction*.
-
-**Consequence (proved conditional on this conjecture)**
-
-Given the conjecture, the pn-bond magnitude satisfies the deformed-criticality
-equation of
-[the criticality proposition](reeb-pn-magnitude-criticality.md):
-$g^2\,(1 + [2]_v^2) = 1$, equivalently $g^2\,(5 + (v - v^{-1})^2) = 1$.
-
-**Scope of the conjecture**
-
-It does not supply the MeV unit for the deuteron binding law: the linear
-$B(^2\mathrm{H}) = 5g$ rule remains a near-match with its unit anchor open. The conjecture is not
-proved, so nothing here is carried downstream.
-
-**Scope of the formal statement.** Over $\mathbb{R}$ the normalisation has the solution $\ell(z) = z/\sqrt{1+z^2}$; over $\mathbb{Q}$ it has none, because at $z = 1$ it would need a rational square root of $2$. So the normalisation is an equation whose solvability depends only on the base ring; the physical identification of $\ell$ with the Reeb linking amplitude is not proved.
+With $t = [2]_v = v + v^{-1}$ the equation in item 3 is the
+[deformed-criticality equation](#prop:reeb-pn-magnitude-criticality), which can also be written
+$g^2\,(5 + (v - v^{-1})^2) = 1$.

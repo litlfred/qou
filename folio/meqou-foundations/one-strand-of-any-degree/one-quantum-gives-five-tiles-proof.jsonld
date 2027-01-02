@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-one-quantum-gives-five-tiles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:one-quantum-gives-five-tiles",
+  "kind": "proof",
+  "title": "Proof that one kind of exchanged quantum gives a phase times five tiles",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-one-quantum-gives-five-tiles"
+  ],
+  "text": "one-quantum-gives-five-tiles-proof.md",
+  "provenance": "authored"
+}

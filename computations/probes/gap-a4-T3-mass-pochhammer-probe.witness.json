@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-24T01:42:34.669393+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "computedAt": "2027-01-01T02:37:57.120557+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "P4_control_proton_ratio_is_one",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 6,
   "computation": "gap-a4-T3-mass-pochhammer-probe",
   "scriptFile": "gap_a4_T3_mass_pochhammer_probe.py",
-  "scriptHash": "372843a652bf",
-  "scriptCommitSha": "867a39d5f980c7e9275f6d63f253ffb2dd6989f5",
+  "scriptHash": "3fc23f4f8fe2",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

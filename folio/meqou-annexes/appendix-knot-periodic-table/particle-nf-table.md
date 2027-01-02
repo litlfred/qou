@@ -52,9 +52,8 @@ own knot type.
 
 4. **:refterm[Coxeter step]{#meqou-standard-model:coxeter-step}** $L_{\pm}$ is already a basis element of $H_3(q)$, carrying clockwise and counter-clockwise intra-baryon colour circulation ($\chi_{(2,1)}(L_\pm) = -1 < 0$, unconfined alone; the [four-strand octet operators](#meqou-standard-model:def:four-strand-octet-operators) live at $n = 4$, on the $(3,1)$ block of $H_4(q)$).
    The Borromean braid $B_3 = (\sigma_0\sigma_1^{-1})^3$, cubed from the :refterm[Borromean step]{#meqou-standard-model:borromean-step} $V_0 = \sigma_0\sigma_1^{-1}$, contains
-   both $L_+$ and $L_-$ in its NF.  This is the
-   Hopf link $\mathcal{L}_H$ from [Definition](#meqou-standard-model:def:borromean-baryon):
-   $B = \mathcal{B}_3 \oplus \mathcal{L}_H$.
+   both $L_+$ and $L_-$ in its NF.  It closes to the
+   Borromean link $\mathcal{B}_3$ of the [Borromean baryon](#meqou-standard-model:def:borromean-baryon).
 
 5. **Hopf self-link** $\sigma_i^2 = h_{\mathrm{A}}\cdot\sigma_i +
    \mathbf{1}$.  This is the Hecke relation itself — squaring

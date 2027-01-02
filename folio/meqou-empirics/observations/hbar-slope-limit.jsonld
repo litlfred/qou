@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-hbar-slope-limit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hbar-slope-limit",
+  "kind": "proposition",
+  "title": "The slope in $\\hbar$ of Kashaev's sequence tends to the volume, and is not exact",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-hbar-slope-limit"
+  ],
+  "cites": [
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "mass-theory",
+    "kashaev"
+  ],
+  "leanRef": "qou:QOU.Observations.HbarSlope.hbar_slope_statement",
+  "text": "hbar-slope-limit.md",
+  "provenance": "authored"
+}

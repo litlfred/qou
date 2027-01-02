@@ -1,4 +1,13 @@
-# Unimodular Quantum-Cup CKM Closure, GMO Nonet Curvature–Singlet Lift, and Heavy-Quark `BD-1 × SO(10)` Mixing Bridge
+# Unimodular Quantum-Cup CKM Closure, GMO Nonet Curvature–Singlet Lift, and Heavy-Quark `BD-1 × SO(10)` Mixing Bridge (CKM arm selected, not derived)
+
+> **Status (owner card 2027-01-01 16:34:16Z, "Label it as selected").** The Pillar A CKM result is
+> **selected, not derived**. The headline arm (Stage 4A, "all 13 ≤ 1.12σ") was picked from eight arms
+> by comparing with PDG data. Its factors (ribbon v, asym-IH, the v^{±1} up rescaling) were added round
+> by round to shrink the sin 2β miss, so "zero fit" and `selected = "none"` do not describe the headline.
+> The "unimodular cup" up step (a_u, c_u) ↦ (v⁻¹a_u, v c_u) is the diagonal torus element diag(v⁻¹, v),
+> not the cup Ê, which is antidiagonal. Under `conj:ckm-hodge-dual-coupling` both up steps get the same
+> factor (PR #21487, `CkmMirrorNullLine`). No number here changes. The review is summarised in the PR
+> that added this block.
 
 - **Date:** 2026-12-30
 - **Lean 4.35.0 module (pure Stage `T2`, `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`, `0` `sorry`, `0` custom axioms, `0` `Field`/`Matrix`/`Module`/`ℝ`/`ℂ`/`ℚ`, `0` `Classical`/`noncomputable`, `0` measured values in proofs):**

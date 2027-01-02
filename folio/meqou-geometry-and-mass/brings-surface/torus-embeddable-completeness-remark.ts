@@ -1,8 +1,8 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:torus-embeddable-complete",
+  interprets: "prop:torus-knot-generators",
   label: "rem:torus-embeddable-completeness-remark",
   title: "Number-theoretic nature of the completeness bound",
-  uses: ["prop:torus-embeddable-complete"],
+  uses: ["prop:torus-knot-generators"],
 });

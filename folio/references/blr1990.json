@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blr1990",
+  "type": "book",
+  "title": "Néron Models",
+  "author": [
+    {
+      "family": "Bosch",
+      "given": "Siegfried"
+    },
+    {
+      "family": "Lütkebohmert",
+      "given": "Werner"
+    },
+    {
+      "family": "Raynaud",
+      "given": "Michel"
+    }
+  ],
+  "publisher": "Springer Berlin Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-642-51438-8",
+  "note": "Checked against Crossref (doi:10.1007/978-3-642-51438-8) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

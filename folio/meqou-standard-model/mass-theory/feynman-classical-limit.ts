@@ -1,22 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:feynman-classical-limit",
-  renamedFrom: ["prop:feynman-classical-limit"],
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration",
-    validation: "not_checked",
-  },
-  title: "Classical limit: recovery of the symmetric path integral",
+export default proposition({
+  label: "prop:feynman-classical-limit",
+  renamedFrom: ["conj:feynman-classical-limit"],
+  lean: { ref: "qou:QOU.SchurWeyl.MarkovTraceAtOne.tr_word", validation: "validated" },
+  title: "At $q = 1$ the Markov trace counts the cycles of the permutation",
   tags: ["path-integral", "feynman", "classical-limit", "hecke-degeneration"],
-  uses: [
-    "meqou-geometry-and-mass:prop:feynman-categorical-trace",
-    "meqou-geometry-and-mass:def:q-energy",
-    "meqou-annexes:conj:classical-limit-stpart",
-    "meqou-foundations:rem:hecke-algebra-from-braiding",
-  ],
+  uses: ["meqou-foundations:rem:hecke-algebra-from-braiding"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (owner card tap 10:12Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): items 1, 2 and the trace part of 5 are proved and form the block; items 3, 4 and the rest of 5 moved to rem:feynman-classical-limit-reading. Lean: toPerm (item 1), tr_word (item 2), two_pow_mul_tr_word (item 3)." },
+    { kind: "status", date: "2027-01-01", body: "The block this one is conditional on was split under the owner's card of 2027-01-01 (\"A Yes, one rule (Recommended)\"): the case of rational structure constants is now `prop:classical-limit-stpart` (proved), and the functor statement is the reading `rem:classical-limit-functor-question`. This block stays a conjecture; its condition now points at the reading. Whether items 1, 2, 4 and 5, which are statements about rational structure constants, can be restated as a proposition is not decided here." },
     { kind: "note", date: "2026-12-23", body: "Item (1), T_i^2 = 1 at q = 1, is now the theorem `QOU.SchurWeyl.Hecke.σ_sq_eq_one_at_one` on Hecke K 1 1 n over any commutative ring. The field `symmetric_degeneration` of `ClassicalLimitDegeneration` was removed: its hypothesis q = 1 contradicts the generic parameter's q^1 ≠ 1, so it held vacuously (carrier hygiene, bean qou-szd6)." },
-    { kind: "note", date: "2026-12-15", body: "Proved sub-result for item 2 (q = 1 side): with F(w) the number of two-colourings f with f ∘ w = f, so F(w) = 2^{c(w)}, the function w ↦ F(w)/2^n on S_n is a class function (`QOU.MassTheory.ClassicalMarkovTrace.F_conj`) and satisfies the Markov step with z = 1/2: 2·F(w·(a b)) = F(w) when w fixes the new strand b (`F_mul_swap`). By Ocneanu's uniqueness of the Markov trace with given z, it is the trace at z(1) = 1/2 named in item 2. The limit q → 1 itself (and conj:classical-limit-stpart) is not part of this sub-result. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" (issue #14945)." },
+    { kind: "note", date: "2026-12-15", body: "Proved sub-result for item 2 (q = 1 side): with F(w) the number of two-colourings f with f ∘ w = f, so F(w) = 2^{c(w)}, the function w ↦ F(w)/2^n on S_n is a class function (`QOU.MassTheory.ClassicalMarkovTrace.F_conj`) and satisfies the Markov step with z = 1/2: 2·F(w·(a b)) = F(w) when w fixes the new strand b (`F_mul_swap`). By Ocneanu's uniqueness of the Markov trace with given z, it is the trace at z(1) = 1/2 named in item 2. The limit q → 1 itself (and prop:classical-limit-stpart) is not part of this sub-result. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" (issue #14945)." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:classical-limit-stpart` (owner: propagation runs both ways). Flip back when `conj:classical-limit-stpart` is proved." },
     {
       kind: "caveat",

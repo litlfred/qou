@@ -184,7 +184,8 @@ theorem trace_nfN (q : K) (hq : q ≠ 0) (v : Fin 6 → K) :
 /-- `chi21` is the trace of the reduced-Burau representation `rho` of `PhotonPairNormalForm`. -/
 theorem trace_rho_eq_chi21 (q : K) (hq : q ≠ 0) (v : Fin 6 → K) :
     trace (rho q v) = chi21 (q - q⁻¹) v := by
-  simp [rho, rA, rB, chi21, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [rho, rA, rB, chi21, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two,
+    Ring.inverse_eq_inv']
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-(v 3) - (v 4)) * (mul_inv_cancel₀ hq)
 

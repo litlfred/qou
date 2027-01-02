@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
     "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
-    "papers/meqou-standard-model/blocks/prop-cocenter-trace-and-outer-derivation-wall"
+    "papers/meqou-foundations/blocks/prop-hochschild-cocenter-cyclic-trace-factorisation"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
   "cites": [

@@ -5,7 +5,7 @@ export default introduction({
   uses: [
     "conj:adelic-critical-line-persistence",
     "rem:rh-cech-patching",
-    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:def:categorical-invariant-hom-group",
     "meqou-foundations:prop:bring-frobenius-traces",
     "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
   ],

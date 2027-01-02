@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/thm-channel-ranks",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
     "papers/meqou-foundations/blocks/thm-aether-as-observer-colimit"
   ],

@@ -60,14 +60,14 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "qbeta_aomega_stokes3_tracefield_probe.py",
   "scriptHash": "687a845a0b1d",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "engine": "sympy",
-  "computedAt": "2026-08-23T09:44:53.595027+00:00",
-  "durationMs": 61,
+  "computedAt": "2027-01-02T11:48:54.574731+00:00",
+  "durationMs": 2887,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_aomega_stokes3_tracefield_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

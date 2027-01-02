@@ -88,6 +88,8 @@ def _run_main():
            "preregistration": "computations/probes/nucleus_bond_valence/PREREGISTRATION.md",
            "ame_source": "computations/data/ame2020.json (experimental entries, A >= 2)",
            "named": light, "stats": stats}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
     atomic_write_json(HERE / "nucleus-bond-valence-ame-comparison.witness.json", out, indent=1, ensure_ascii=True)
     return 0
 

@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:su5-hypercharge-n3-gate",
   title: "$\\mathrm{SU}(5)$ is rung five of the level tower the fibre stands on",
-  interprets: "conj:sm-gauge-truncation",
-  uses: ["conj:sm-gauge-truncation", "conj:sm-hypercharge-invariant"],
+  interprets: "rem:sm-gauge-truncation",
+  uses: ["rem:sm-gauge-truncation", "meqou-foundations:prop:framed-braid-levi-grading-invariant"],
   cites: ["baez-huerta2010"],
   tags: [
     "appendix",
@@ -16,6 +16,7 @@ export default remark({
     "scope",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap 2026-12-26 10:11:41Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBJkDwNkWhdA2yowudjXoyA), verbatim option \"Hypercharge is a fibre derivation\". Added: the abelian charge on 5 = W ⊕ V is a fibre derivation commuting with sl(W) ⊕ sl(V), not a monoidal gauge automorphism, and preserves only the joint Λ⁵ form (gauge group S(U(3)×U(2))). No wording removed (salvaged from PR #19753)." },
     {
       kind: "caveat",
       date: "2026-08-25",

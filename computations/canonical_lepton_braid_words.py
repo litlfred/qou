@@ -45,6 +45,12 @@ Audit-only; this is the operator-level F_ℓ derivation probe.
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 import sys
 from datetime import datetime, timezone
@@ -215,8 +221,8 @@ def main() -> int:
     # under D; a surviving one would be z_C showing through.
     z = q0 ** 3 / (q0 ** 2 + 1)
 
-    print(f"=== Substrate at q_0 = {float(q0):.10f} ===")
-    print(f"  h = {float(h):.6f}, z = {float(z):.6f}")
+    print(f"=== Substrate at q_0 = {_df(q0):.10f} ===")
+    print(f"  h = {_df(h):.6f}, z = {_df(z):.6f}")
     print()
 
     # Canonical lepton braid Markov traces
@@ -256,7 +262,7 @@ def main() -> int:
         b["mass_dim"] = result["total"]
         b["mass_breakdown"] = result
         results[name] = b
-        print(f"{name:45s}  {float(mp.fabs(b['tr_M'])):12.6f}  {b['n_generators']:6d}  {float(result['total']):12.6f}")
+        print(f"{name:45s}  {_df(mp.fabs(b['tr_M'])):12.6f}  {b['n_generators']:6d}  {_df(result['total']):12.6f}")
 
     print()
 
@@ -269,7 +275,7 @@ def main() -> int:
         codata = cal2_target if "muon" in name else cal_tau_e
         rel = (ratio - codata) / codata * 100 if codata != 0 else 0
         verdict = "CLOSE" if mp.fabs(rel) < 5 else "OFF"
-        print(f"  {name:45s}  ratio = {float(ratio):.4f}  CODATA = {float(codata):.4f}  {float(rel):+.2f}%  [{verdict}]")
+        print(f"  {name:45s}  ratio = {_df(ratio):.4f}  CODATA = {_df(codata):.4f}  {_df(rel):+.2f}%  [{verdict}]")
     print()
 
     # Cross-check: with descended term INCLUDED (Φ_q convention)
@@ -283,7 +289,7 @@ def main() -> int:
         codata = cal2_target if "muon" in name else cal_tau_e
         rel = (ratio - codata) / codata * 100 if codata != 0 else 0
         verdict = "CLOSE" if mp.fabs(rel) < 5 else "OFF"
-        print(f"  {name:45s}  ratio = {float(ratio):.4f}  CODATA = {float(codata):.4f}  {float(rel):+.2f}%  [{verdict}]")
+        print(f"  {name:45s}  ratio = {_df(ratio):.4f}  CODATA = {_df(codata):.4f}  {_df(rel):+.2f}%  [{verdict}]")
     print()
 
     print("=== Verdict ===")

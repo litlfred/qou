@@ -6,33 +6,28 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-# General-Tower Pillar T13: Permutohedral `A_n^*` Lattice Geometry, Covering Thickness `θ(A_n^*)`, Quantizer Second Moment `G(A_n^*)`, Voronoi Volumes, Kissing Numbers, & `E_8` / `D_n` Comparison Across `n = 1..8`
+# Permutohedral `A_n^*` Covering-to-Packing Ratio, Deep-Hole Sum of Squares, `A_4^*` Covering Advantage over `D_4`, & Kissing-Number Inequalities (`n = 1..8`)
 
-Stage-`T2` general-tower lattice-geometry formalization over any
+Stage-`T2` lattice-geometry algebraic formalization over any
 `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` / `ℕ`
 (zero global instances, zero `3+1D`/SM assumptions up front, `selected = "none"`,
 `fitted_parameters = 0`, `fake_retirements = 0`):
 
-1. **Exact Closed-Form Permutohedral `A_n^*` Invariants (`n ≥ 1`):**
-   - Dual determinant cleared law `(n + 1) * det(A_n^*) = 1` (`det(A_n) = n + 1`);
-   - Exact kissing numbers `K(A_1^*) = 2` and `K(A_n^*) = 2(n + 1)` for `n ≥ 2`
-     (`2, 6, 8, 10, 12, 14, 16, 18` for `n = 1..8`) vs primal `K(A_n) = n(n + 1)`
-     (`2, 6, 12, 20, 30, 42, 56, 72`), proving `K(A_n^*) = K(A_n)` for `n ∈ {1, 2}` and
-     `K(A_n^*) < K(A_n)` strictly for all `n ≥ 3`;
-   - Exact permutohedral Voronoi facet count `F(A_n^*) = 2^{n+1} - 2` (`2, 6, 14, 30, 62, 126, 254, 510`);
+1. **Defined Permutohedral `A_n^*` Formulas & Deep-Hole Sum of Squares (`n ≥ 1`):**
+   - Defined kissing formulas `anStarKissing` (`2n` for `n ≤ 1`, `2(n + 1)` for `n ≥ 2`),
+     `anPrimalKissing n = n(n + 1)`, and Voronoi facet count `anStarVoronoiFacets n = 2^{n+1} - 2`,
+     evaluated for `n = 1..8`, with strict inequality `anStarKissing n < anPrimalKissing n` for `n ≥ 3`;
    - **First-Principles Deep-Hole Norm Proof (`n : ℕ`):** Proves by induction
-     `3 * ∑ k ∈ Finset.range (n + 1), (2k - n)^2 = n(n + 1)(n + 2)`, deriving
-     Conway–Sloane's exact covering radius `12(n + 1) R_cov^2 = n(n + 2)`;
-   - **Exact Covering-to-Packing Ratio `3 R_cov^2 = (n + 2) R_pack^2`:**
-     yields `R_cov^2 / R_pack^2 = (n + 2) / 3`, proving `R_cov^2 = 2 R_pack^2` (`R_cov = √2 R_pack`)
-     EXACTLY at `n = 4` (`A_4^*`) and strictly beating the hypercube `ℤ^n` (`(n + 2)/3 < n`) for
-     EVERY `n ≥ 2`!
-2. **Exact `A_n^*` vs `D_4` / `E_8` Covering-vs-Packing Tradeoff & Quantizer Moments:**
-   - Proves exact cleared `D_4` vs `A_4^*` covering ratio `64 * (θ(D_4) / θ(A_4^*))^2 = 125`
-     (`θ(D_4) > θ(A_4^*)` strictly: `A_4^*` beats `D_4` and `ℤ^4` covering by `1.3975×`);
-   - Certifies exact rational permutohedral facet-pyramid average squared radius
-     `<||x||^2>` for `n = 1..4` (`1/24, 5/54, 19/128, 389/1875`) and honest `E_8` dominance
-     in `n = 8` (`K(E_8) = 240 > 18 = K(A_8^*)`).
+     `3 * ∑ k ∈ Finset.range (n + 1), (2k - n)^2 = n(n + 1)(n + 2)`;
+   - **Covering-to-Packing Ratio from Cleared Radius Premises (`3 R_cov^2 = (n + 2) R_pack^2`):**
+     from `12(n + 1) R_cov^2 = n(n + 2)` and `4(n + 1) R_pack^2 = n` (`0 < n`), proves
+     `3 R_cov^2 = (n + 2) R_pack^2`, specializing to `R_cov^2 = R_pack^2` (`n = 1`),
+     `R_cov^2 = 2 R_pack^2` (`n = 4`), and `n + 2 < 3n` (`1 < n`).
+2. **`A_4^*` Covering Advantage over `D_4` (`θ(A_4^*) < θ(D_4)`) & 8D Kissing Hierarchy:**
+   - From `4 θ_D4 = π^2` and `5 s5 θ_A4 = 2 π^2` (`0 < s5`, `s5^2 = 5`, `0 < θ_A4`), proves
+     `8 θ_D4 = 5 s5 θ_A4`, `64 θ_D4^2 = 125 θ_A4^2`, and `θ_A4 < θ_D4` (so `A_4^*` has the
+     strictly lower, hence better, covering thickness than `D_4`);
+   - Proves `anStarKissing 8 < anPrimalKissing 8 < 240`.
 -/
 
 namespace QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge
@@ -230,5 +225,48 @@ def a8Star_rung_int_model : PermutohedralLatticeRung ℤ where
   h_det := rfl
   h_ratio := rfl
   covering_optimality_open_for_n_ge_6 := True
+
+/-- Bundled Stage-`T2` monograph package uniting the evaluated `n = 1..8` kissing-number and
+Voronoi-facet formulas, strict dual-below-primal kissing inequality for `n ≥ 3`,
+first-principles deep-hole sum-of-squares identity `3 * ∑_{k=0}^n (2k - n)^2 = n(n + 1)(n + 2)`,
+covering-to-packing ratio `3 R_cov^2 = (n + 2) R_pack^2` from cleared radius premises,
+`A_4^*` covering advantage over `D_4` (`8 θ_{D_4} = 5 s_5 θ_{A_4^*}`,
+`64 θ_{D_4}^2 = 125 θ_{A_4^*}^2`, `θ_{A_4^*} < θ_{D_4}`), and 8D kissing hierarchy
+`K(A_8^*) < K(A_8) < 240`. -/
+theorem permutohedral_anstar_covering_kissing_and_voronoi_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    (nNat mNat : ℕ) (hm3 : 3 ≤ mNat)
+    (n R_cov_sq R_pack_sq pi_sq s5 theta_D4 theta_A4 : R)
+    (hn : 0 < n)
+    (hcov : 12 * (n + 1) * R_cov_sq = n * (n + 2))
+    (hpack : 4 * (n + 1) * R_pack_sq = n)
+    (hs5_pos : 0 < s5) (hs5_sq : s5 ^ 2 = 5)
+    (hA4_pos : 0 < theta_A4)
+    (hD4 : 4 * theta_D4 = pi_sq)
+    (hA4 : 5 * s5 * theta_A4 = 2 * pi_sq) :
+    ((anStarKissing 1 = 2 ∧ anStarKissing 2 = 6 ∧ anStarKissing 3 = 8 ∧ anStarKissing 4 = 10 ∧
+      anStarKissing 5 = 12 ∧ anStarKissing 6 = 14 ∧ anStarKissing 7 = 16 ∧ anStarKissing 8 = 18) ∧
+     (anPrimalKissing 1 = 2 ∧ anPrimalKissing 2 = 6 ∧ anPrimalKissing 3 = 12 ∧ anPrimalKissing 4 = 20 ∧
+      anPrimalKissing 5 = 30 ∧ anPrimalKissing 6 = 42 ∧ anPrimalKissing 7 = 56 ∧ anPrimalKissing 8 = 72) ∧
+     (anStarVoronoiFacets 1 = 2 ∧ anStarVoronoiFacets 2 = 6 ∧ anStarVoronoiFacets 3 = 14 ∧
+      anStarVoronoiFacets 4 = 30 ∧ anStarVoronoiFacets 5 = 62 ∧ anStarVoronoiFacets 6 = 126 ∧
+      anStarVoronoiFacets 7 = 254 ∧ anStarVoronoiFacets 8 = 510)) ∧
+    anStarKissing mNat < anPrimalKissing mNat ∧
+    (3 * ∑ k ∈ Finset.range (nNat + 1), ((2 * (k : ℤ) - (nNat : ℤ)) ^ 2) =
+      (nNat : ℤ) * ((nNat : ℤ) + 1) * ((nNat : ℤ) + 2)) ∧
+    (3 * R_cov_sq = (n + 2) * R_pack_sq ∧
+      (n = 1 → R_cov_sq = R_pack_sq) ∧
+      (n = 4 → R_cov_sq = 2 * R_pack_sq) ∧
+      (1 < n → n + 2 < 3 * n)) ∧
+    (8 * theta_D4 = 5 * s5 * theta_A4 ∧
+      64 * theta_D4 ^ 2 = 125 * theta_A4 ^ 2 ∧
+      theta_A4 < theta_D4) ∧
+    (anStarKissing 8 < anPrimalKissing 8 ∧ anPrimalKissing 8 < 240) := by
+  exact ⟨anStar_kissing_and_facets_table_n1_to_n8,
+    anStar_kissing_lt_primal_for_n_ge_3 mNat hm3,
+    anStar_deep_hole_sum_of_squares nNat,
+    anStar_covering_to_packing_ratio_exact hn hcov hpack,
+    a4Star_strictly_beats_d4_covering hs5_pos hs5_sq hA4_pos hD4 hA4,
+    anStar_quantizer_cleared_and_e8_contrast.2⟩
 
 end QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge

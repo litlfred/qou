@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-theory/traces-see-the-borromean-word-at-fourth-order",
+    "path": "folio/meqou-standard-model/mass-theory/traces-see-the-borromean-word-at-fourth-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62a161e6ae84",
+          "ts": "07f1ebcda001",
+          "lean": "41e68826b272",
+          "lean_statement": "89172148e8d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4fdd0ee3a86c8b370872a127f29d714778627f9c",
+        "evidence": "An independent review agent compared the statement with trace_borromean and found the same hypotheses, element z and range of the trace. It checked steps 1 to 3 of the proof and the fourth-order term, and confirmed the example on both weight spaces and for the Markov trace by computer. It found one false sentence (the word need not differ from 1 at order h^2), a clash of the letter z and missing hypotheses in the example. These, the title and the link to the depth of a braid were changed and not re-reviewed. The form of the fourth-order term and the example are not in this Lean file."
+      }
+    ]
+  }
+}

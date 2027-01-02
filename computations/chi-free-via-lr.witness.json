@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:08:17.899683+00:00",
-  "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T17:11:36.979902+00:00",
+  "commitSha": "40fc1c9da3b5ee7febd5711b3f66137edc6677fe",
   "assertions": [
     {
       "name": "free_lr_matches_witnesses_machine_eps",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 23,
   "computation": "chi-free-via-lr",
   "scriptFile": "chi_free_via_lr.py",
-  "scriptHash": "4770dc015e1a",
-  "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+  "scriptHash": "85e4c572526b",
+  "scriptCommitSha": "40fc1c9da3b5ee7febd5711b3f66137edc6677fe",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,7 +53,7 @@
         "atom": "D",
         "n_strands": 6,
         "n_partitions": 11,
-        "elapsed_sec": 0.0078,
+        "elapsed_sec": 0.001,
         "max_rel_vs_witness": "1.637e-49",
         "validated": true
       },
@@ -58,13 +61,13 @@
         "atom": "T",
         "n_strands": 9,
         "n_partitions": 30,
-        "elapsed_sec": 0.0322
+        "elapsed_sec": 0.0077
       },
       {
         "atom": "3He",
         "n_strands": 9,
         "n_partitions": 30,
-        "elapsed_sec": 0.009,
+        "elapsed_sec": 0.0026,
         "max_rel_vs_witness": "2.749e-49",
         "validated": true
       },
@@ -72,11 +75,14 @@
         "atom": "4He",
         "n_strands": 12,
         "n_partitions": 77,
-        "elapsed_sec": 0.2826,
+        "elapsed_sec": 0.0535,
         "max_rel_vs_witness": "6.153e-49",
         "validated": true
       }
     ],
     "nucleon_cache": "6 base χ^{μ⊢3}(β_{p,n}) from chi-{p,n}-h3 MPFR"
-  }
+  },
+  "q0AnchorReason": "Reads nucleon cache from chi-{proton,neutron}-h3-at-q0-50dps and validates against chi-*-free-h*-at-q0-50dps (all proton-pin q0 witnesses)",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

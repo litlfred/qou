@@ -265,9 +265,9 @@
   ],
   "allPassed": true,
   "scriptHash": "550512f2fe8e",
-  "scriptCommitSha": "unknown",
-  "commitSha": "6c10b35e0e6e28c7cf09d49c4cb076b9f38c9fb6",
-  "computedAt": "2026-08-24T19:21:24.670291+00:00",
-  "durationMs": 528,
-  "engineVersion": "3.11.15"
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
+  "computedAt": "2027-01-02T11:50:28.787143+00:00",
+  "durationMs": 3956,
+  "engineVersion": "3.13.12"
 }

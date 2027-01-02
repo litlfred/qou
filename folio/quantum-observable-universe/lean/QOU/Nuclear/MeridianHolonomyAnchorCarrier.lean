@@ -73,9 +73,9 @@ deformation (whose phase channel remains the open
 `rem:faddeev-function-decay-phase`). No `c_k` value is produced;
 nothing inverts `Q_β`/CODATA; nothing is wired.
 
-Base ring: `sensitivity_sq` is generic `Field R` (§7c-clean, no ordering); the
-two inequality corollaries specialise to `ℝ` (they are genuinely archimedean —
-they order magnitudes), which is the correct wall placement.
+Base ring: `sensitivity_sq` is generic `[CommRing R]` with unit hypotheses
+(§7c-clean, no ordering); the two inequality corollaries specialise to `ℝ` (they
+are genuinely archimedean — they order magnitudes), which is the correct wall placement.
 
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
 -- Ref: [leitner2026] docs/audits/2026-07-25-meridian-holonomy-c3-anchor.md
@@ -89,16 +89,21 @@ open QOU.Knot.CuspShapeBarParity
 
 /-- **Boost-hyperbola sensitivity identity.** The logarithmic `q`-sensitivity of
 the bar-odd meridian-deformation shape `barOdd q = q − q⁻¹` is the ratio
-`barEven q / barOdd q` (`d(barOdd q)/d(log q) = barEven q`); its SQUARE is pinned
-exactly by the boost hyperbola `barEven² − barOdd² = 4` to
-`1 + 4/(barOdd q)²`. Generic field, no archimedean structure (§7c). -/
-theorem sensitivity_sq {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
-    (hodd : barOdd q ≠ 0) :
-    (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
-  have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq.isUnit
-  have hodd2 : (barOdd q) ^ 2 ≠ 0 := pow_ne_zero 2 hodd
-  rw [div_pow, div_eq_mul_inv, div_eq_mul_inv]
-  linear_combination ((barOdd q) ^ 2)⁻¹ * hhyp + mul_inv_cancel₀ hodd2
+`barEven q * Ring.inverse (barOdd q)` (`d(barOdd q)/d(log q) = barEven q`); its SQUARE
+is pinned exactly by the boost hyperbola `barEven² − barOdd² = 4` to
+`1 + 4 * Ring.inverse ((barOdd q)²)`. Generic commutative ring, no archimedean structure (§7c). -/
+theorem sensitivity_sq {R : Type*} [CommRing R] {q : R} (hq : IsUnit q)
+    (hodd : IsUnit (barOdd q)) :
+    (barEven q * Ring.inverse (barOdd q)) ^ 2 = 1 + 4 * Ring.inverse ((barOdd q) ^ 2) := by
+  have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq
+  have hodd2 : IsUnit ((barOdd q) ^ 2) := hodd.pow 2
+  have hinv : Ring.inverse ((barOdd q) ^ 2) = Ring.inverse (barOdd q) ^ 2 :=
+    (Ring.inverse_pow (barOdd q) 2).symm
+  rw [mul_pow, hinv]
+  have hcan : (barOdd q) ^ 2 * Ring.inverse (barOdd q) ^ 2 = 1 := by
+    rw [← hinv]
+    exact Ring.mul_inverse_cancel _ hodd2
+  linear_combination Ring.inverse (barOdd q) ^ 2 * hhyp + hcan
 
 /-- **A large deformation-magnitude amplification forces the compact locus.**
 Over `ℝ`: if the amplification `ρ = |barEven q / barOdd q|` reaches a threshold
@@ -110,7 +115,8 @@ holonomy-deformation magnitude is anchor-smooth wherever `q` is bounded away fro
 theorem barOdd_sq_le_of_amplification {q : ℝ} (hq : q ≠ 0) (hodd : barOdd q ≠ 0)
     {N : ℝ} (hN : 1 < N) (hamp : N ^ 2 ≤ (barEven q / barOdd q) ^ 2) :
     (barOdd q) ^ 2 ≤ 4 / (N ^ 2 - 1) := by
-  have hs := sensitivity_sq hq hodd
+  have hs : (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
+    simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using sensitivity_sq hq.isUnit hodd.isUnit
   have hpos : (0 : ℝ) < (barOdd q) ^ 2 := by positivity
   have hN1 : (0 : ℝ) < N ^ 2 - 1 := by nlinarith
   have h1 : N ^ 2 - 1 ≤ 4 / (barOdd q) ^ 2 := by rw [hs] at hamp; linarith
@@ -128,7 +134,9 @@ theorem amplification_le_of_barOdd_sq_ge {q : ℝ} (hq : q ≠ 0)
     (barEven q / barOdd q) ^ 2 ≤ 1 + 4 / δ := by
   have hodd : barOdd q ≠ 0 := by
     intro h; rw [h] at hb; norm_num at hb; linarith
-  rw [sensitivity_sq hq hodd]
+  have hs : (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
+    simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using sensitivity_sq hq.isUnit hodd.isUnit
+  rw [hs]
   have hmono : 4 / (barOdd q) ^ 2 ≤ 4 / δ := by gcongr
   linarith
 

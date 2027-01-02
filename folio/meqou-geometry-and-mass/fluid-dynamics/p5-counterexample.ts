@@ -8,6 +8,7 @@ export default conjecture({
   uses: [
     "conj:universality",
     "rem:acoustic-horizon-conditions",
+    "prop:straight-vortex-pair",
   ],
   tags: [
     "counter-example",
@@ -18,6 +19,7 @@ export default conjecture({
     "vortex-collision",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02 10:12Z, option \"Correct all ten, open the PR\". The initial data now carry a disturbance along the tubes (prop:straight-vortex-pair)." },
     {
       kind: "note",
       date: "2026-11-24",

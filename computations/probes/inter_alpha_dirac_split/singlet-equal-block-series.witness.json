@@ -10,9 +10,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T18:56:48.911338+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T02:48:35.883670+00:00",
  "scriptFile": "singlet_equal_block_series.py",
- "scriptHash": "e19bc24e81da",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+ "scriptHash": "6a54d5966f6f",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

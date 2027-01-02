@@ -76,6 +76,7 @@ No Δ_λ, no μ fitted, nothing wired, no target adopted or rejected in compute.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -118,28 +119,28 @@ def main() -> int:
     mu4_mev = MU4 * B_D
     frac = abs(mu4_mev) / B_4HE
     print(f"\n [1] the target in physical units")
-    print(f"     μ₄ = {float(MU4):+.4f} × B(D) = {float(B_D):.6f} MeV  "
-          f"= {float(mu4_mev):+.3f} MeV")
-    print(f"     B(⁴He) = {float(B_4HE):.3f} MeV")
-    print(f"     ⇒ |μ₄| is {float(100 * frac):.1f}% of the ⁴He binding energy")
+    print(f"     μ₄ = {Decimal(mp.nstr(MU4, 20)):+.4f} × B(D) = {Decimal(mp.nstr(B_D, 20)):.6f} MeV  "
+          f"= {Decimal(mp.nstr(mu4_mev, 20)):+.3f} MeV")
+    print(f"     B(⁴He) = {Decimal(mp.nstr(B_4HE, 20)):.3f} MeV")
+    print(f"     ⇒ |μ₄| is {Decimal(mp.nstr(100 * frac, 20)):.1f}% of the ⁴He binding energy")
 
     r_n3lo = abs(mu4_mev) / N3LO_4N_MEV
     r_srg = abs(mu4_mev) / SRG_4N_MEV
     print(f"\n [2] literature bounds on the GENUINE 4N content of ⁴He")
-    print(f"     SRG-induced 4N, λ=2 fm⁻¹ (arXiv:0905.1873): ~{float(SRG_4N_MEV):.3f} MeV"
-          f"  = {float(100 * SRG_4N_MEV / B_4HE):.2f}%")
-    print(f"     N³LO long-range 4N (same paper's estimate): ~{float(N3LO_4N_MEV):.3f} MeV"
-          f"  = {float(100 * N3LO_4N_MEV / B_4HE):.2f}%")
-    print(f"     ⇒ QOU μ₄ exceeds the N³LO 4N estimate by {float(r_n3lo):.0f}×")
-    print(f"     ⇒ QOU μ₄ exceeds SRG-induced 4N by        {float(r_srg):.0f}×")
+    print(f"     SRG-induced 4N, λ=2 fm⁻¹ (arXiv:0905.1873): ~{Decimal(mp.nstr(SRG_4N_MEV, 20)):.3f} MeV"
+          f"  = {Decimal(mp.nstr(100 * SRG_4N_MEV / B_4HE, 20)):.2f}%")
+    print(f"     N³LO long-range 4N (same paper's estimate): ~{Decimal(mp.nstr(N3LO_4N_MEV, 20)):.3f} MeV"
+          f"  = {Decimal(mp.nstr(100 * N3LO_4N_MEV / B_4HE, 20)):.2f}%")
+    print(f"     ⇒ QOU μ₄ exceeds the N³LO 4N estimate by {Decimal(mp.nstr(r_n3lo, 20)):.0f}×")
+    print(f"     ⇒ QOU μ₄ exceeds SRG-induced 4N by        {Decimal(mp.nstr(r_srg, 20)):.0f}×")
 
     mu4_check = S4 - G4
     print(f"\n [3] where the size comes from — the reference, not the physics")
-    print(f"     s₄ (ρ_strong own 4-body) = {float(S4):+.4f} = {float(S4 * B_D):+.2f} MeV")
-    print(f"     g₄ (ρ_grad  own 4-body)  = {float(G4):+.4f} = {float(G4 * B_D):+.2f} MeV")
-    print(f"     μ₄ = s₄ − g₄             = {float(mu4_check):+.4f} = "
-          f"{float(mu4_check * B_D):+.2f} MeV   (reproduces the witness)")
-    print(f"     but s₄ alone is {float(100 * S4 * B_D / B_4HE):.0f}% of B(⁴He) — ALSO far too")
+    print(f"     s₄ (ρ_strong own 4-body) = {Decimal(mp.nstr(S4, 20)):+.4f} = {Decimal(mp.nstr(S4 * B_D, 20)):+.2f} MeV")
+    print(f"     g₄ (ρ_grad  own 4-body)  = {Decimal(mp.nstr(G4, 20)):+.4f} = {Decimal(mp.nstr(G4 * B_D, 20)):+.2f} MeV")
+    print(f"     μ₄ = s₄ − g₄             = {Decimal(mp.nstr(mu4_check, 20)):+.4f} = "
+          f"{Decimal(mp.nstr(mu4_check * B_D, 20)):+.2f} MeV   (reproduces the witness)")
+    print(f"     but s₄ alone is {Decimal(mp.nstr(100 * S4 * B_D / B_4HE, 20)):.0f}% of B(⁴He) — ALSO far too")
     print(f"     large for a 4N force. The inflation is in the C(A,k) simplex basis,")
     print(f"     which has no saturation mechanism, not only in ρ_grad.")
 
@@ -207,7 +208,10 @@ def main() -> int:
     wb.add_assertion("mu4_decomposition_reproduces_witness", str(bool(decomp_ok)), "True")
     wb.add_assertion("mu4_exceeds_literature_4N_by_over_10x", str(bool(implausible)), "True")
     wb.add_assertion("s4_alone_also_exceeds_10pct_of_B4He", str(bool(s4_also_inflated)), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure AME2020 and literature 4N bound comparison independent of substrate q0",
+    })
     print("\nwitness → mu4-vs-nuclear-4n-force-bound.witness.json")
     ok = decomp_ok and implausible and s4_also_inflated
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

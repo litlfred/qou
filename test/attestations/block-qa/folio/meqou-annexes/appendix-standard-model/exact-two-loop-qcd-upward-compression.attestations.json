@@ -152,6 +152,38 @@
           "reviewed_at": "",
           "md": "32e08add377a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4c1b6ecf204f",
+          "ts": "b38996502693",
+          "lean": "57ac5b32bf00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/StandardModel/StrongCouplingBetaCascade.lean :: strong_coupling_beta_cascade_master over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]: exact cleared three-step upward logarithmic scale-parameter cascade across N_f = 3 -> 4 -> 5 and 2/23 heavy-quark threshold suppression.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      },
+      {
+        "field_hash": {
+          "md": "7da864cea200",
+          "ts": "bcf9a48962bb",
+          "lean": "57ac5b32bf00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:charm-bottom-window-p2-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T20:02:04.485420Z",
+        "reviewed_sha": "55ad2454d94ec51e54273fdd94faaa36ac170f95",
+        "evidence": "Only the empirical-comparison sentence changed (owner tap 2027-01-02, 'Show the P2 arms, list every rung'): the model's own thresholds are now m_c 1.3381 and m_b 5.5479 GeV at the P2 boundary M_U, giving 0.11628 (2L), 0.11749 (4L, -0.57 sigma), alpha_s(m_tau) 0.3217, read from strong-coupling-upward-rg-audit.witness.json published_arm. Items 1-4 and the Lean (lean hash 57ac5b32bf00 unchanged; StrongCouplingBetaCascade.strong_coupling_beta_cascade_master) are untouched and still match; the Lean states none of these numbers."
       }
     ]
   }

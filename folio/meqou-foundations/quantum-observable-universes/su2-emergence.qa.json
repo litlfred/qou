@@ -52,8 +52,25 @@
         "reviewed_at": "2026-12-19T00:46:34.256Z",
         "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
         "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      },
+      {
+        "field_hash": {
+          "md": "0d70d60bf0e3",
+          "ts": "742bba6c8e38",
+          "lean": "473c69dcfa7c",
+          "proof_md": "61444f463c06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T01:53:49.000Z",
+        "reviewed_sha": "4abf8b3e542644dbc52090b4a0ef6a0ac1c47208",
+        "evidence": "PASS. The page and QOU.su2_emergence_of_fundamental_strand have the same hypotheses: a fundamental strand of degree two (N0, N1, N2, W2, W3), a fibre free of rank N, matrices with g g† = 1 and det g = 1. Both conclude N = 2 and G inside SU(N). The Lean is more general: any monoidal functor, any set of matrices. The proof takes the rank from the fundamental-strand degree bound, as the Lean does: N0 excludes N >= 3, N2 excludes N = 1. The page excludes N = 0 and the zero ring by W3. In Lean, W3 gives the nonzero ring, and N = 0 is excluded by the clause of exactness that the volume form spans a line. Axioms: propext, Classical.choice, Quot.sound."
       }
     ]
   },
-  "updated_at": "2026-12-19T00:46:34.256Z"
+  "updated_at": "2027-01-02T01:53:49.000Z"
 }

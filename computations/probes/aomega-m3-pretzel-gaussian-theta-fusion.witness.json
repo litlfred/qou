@@ -4,7 +4,7 @@
   "computation": "aomega-m3-pretzel-gaussian-theta-fusion",
   "engine": "python+sympy+mpmath",
   "scriptFile": "aomega_m3_pretzel_gaussian_theta_fusion_probe.py",
-  "computedAt": "2026-09-13T17:59:20.321960+00:00",
+  "computedAt": "2027-01-02T15:32:22.232474+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -177,9 +177,9 @@
       "matches": {}
     }
   ],
-  "scriptHash": "47b88ffab13d",
-  "scriptCommitSha": "unknown",
-  "commitSha": "1f7602c9c1ab36cc111a13320d4bbffbee06ccb7",
+  "scriptHash": "6833fa26c72d",
+  "scriptCommitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
+  "commitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

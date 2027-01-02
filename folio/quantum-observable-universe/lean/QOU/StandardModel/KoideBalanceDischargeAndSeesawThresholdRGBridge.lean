@@ -18,7 +18,7 @@ binders, zero `ℝ`/`ℂ`/`ℚ`, complete proofs, zero global instances of physi
 premises) formalization addressing the two primary leptonic blockers on `main`:
 
 1. **§1 — Exact Algebraic Discharge of `QOU.MassTheory.LeptonReading.KoideBalance`
-   (`conj:lepton-equipartition`) & Minimal Irreducible Scalar Leaf:**
+   (`def:lepton-equipartition`) & Minimal Irreducible Scalar Leaf:**
    - Directly imports `QOU.MassTheory.LeptonEquipartitionIndependence` and proves
      `koideBalance_of_s3_doublet_amplitude_lock`: for ANY zero-sum normalized $S_3$ doublet
      `(c₀, c₁, c₂)` (`c₀ + c₁ + c₂ = 0`, `2 (c₀² + c₁² + c₂²) = 3`), the root-mass vector
@@ -34,7 +34,7 @@ premises) formalization addressing the two primary leptonic blockers on `main`:
    - Proves the exact converse `koideBalance_iff_amplitude_lock_on_doublet` over ordered rings,
      establishing that `r² = 2 a₀²` (the classical `d = 2` fibre-functor `4 = 4` Schur–Weyl
      amplitude lock on `V^{⊗3} = V_{3/2} ⊕ 2 V_{1/2}`) is the **unique minimal irreducible scalar
-     leaf** of `conj:lepton-equipartition` (`fake_retirements = 0`).
+     leaf** of `def:lepton-equipartition` (`fake_retirements = 0`).
    - Proves `q_deformed_schur_weyl_defect_strict_pos`: weighting by the pivotal quantum dimension
      `d = [2]_q` introduces the strictly positive defect `(q² + 1)(q² - 1)² > 0` for all `1 < q`.
 
@@ -342,7 +342,7 @@ end SeesawThresholdRGOrdered
 
 /-! ## §3. Zero-Global-Instance Tier-2 Quarantine Premises, Non-Vacuity, & Bundled Capstone -/
 
-/-- **Irreducible minimal scalar leaf for `conj:lepton-equipartition` (zero global instances,
+/-- **Irreducible minimal scalar leaf for `def:lepton-equipartition` (zero global instances,
 `fake_retirements = 0`).**
 Isolates the exact single scalar condition `r² = 2 a₀²` (classical `d = 2` fibre-functor `4 = 4`
 Schur–Weyl amplitude lock on `V^{⊗3}`) that discharges `KoideBalance` and constructs

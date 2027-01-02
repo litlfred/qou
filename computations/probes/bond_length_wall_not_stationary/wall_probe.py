@@ -41,4 +41,7 @@ L5 = {"family_size_distinct": len(uniq), "within_1.7pct_of_3/2": len(hits), "fra
 chk = {"L1_L2_theorem_cited": True, "L3_V_and_Vprime_vanish_at_contact": L3["V(3/2)"] == "0" and L3["V'(3/2)"] == "0",
        "L4_within_5pct_proton": abs(mp.mpf(L4["vs_0.841_pct"])) < 5, "L5_ge_10pct": mp.mpf(L5["fraction"]) >= mp.mpf("0.1")}
 print(json.dumps({"L3": L3, "L4": L4, "L5": L5, "checks": chk}, indent=1))
-(_HERE / "wall.witness.json").write_text(json.dumps(q0_stamped({"L3": L3, "L4": L4, "L5": L5, "checks": chk}, "proton"), indent=1) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"L3": L3, "L4": L4, "L5": L5, "checks": chk}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(_HERE / "wall.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")

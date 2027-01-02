@@ -634,6 +634,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/jones-polynomials.md:7 still closes 'The finite-field and archimedean models thus produce identical knot-theoretic output', restating the preceding sentence while dropping its 'where both are defined' qualifier."
+      },
+      {
+        "field_hash": {
+          "md": "0dce899fb47d",
+          "ts": "0e7ae37cc6f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed redundant closing restatement sentence that dropped the 'where both are defined' qualifier."
       }
     ],
     "trap-performed-warmth": [

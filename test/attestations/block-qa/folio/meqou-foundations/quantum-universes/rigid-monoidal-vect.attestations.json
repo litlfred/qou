@@ -529,6 +529,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-universes/rigid-monoidal-vect.md:1 still asserts 'Both arise as representations of a function algebra.' (modules over C[z] carry an endomorphism rather than forming Vect_C, and Rep(SU(2)) consists of comodules over O(SU(2))).",
         "notes": "Cold re-review (qou-vstf Batch 11): inaccurate 'Both arise as representations' generalisation remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9e1067cfd40d",
+          "ts": "9b489932e8b7",
+          "lean": "a3d212ed3f14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Corrected inaccurate 'Both arise as representations of a function algebra' to distinguish Vect_C from Rep(SU(2)) as comodules of O(SU(2))."
       }
     ],
     "trap-nonspeakable": [

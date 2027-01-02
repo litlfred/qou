@@ -45,7 +45,7 @@ Independence here flows through the **proved** `triangular'`; there is no indepe
 
 ## Base ring (§7c)
 
-`variable {k : Type} [Field k] [CharZero k]` — algebraic; `Field` is what `Basis.mk` /
+`variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]` — algebraic; `Field` is what `Basis.mk` /
 `finrank` need, `CharZero` is inherited from the brick-4 signature contract. No `ℝ`, no
 `Real.*`, no ordering on `k`.
 
@@ -68,7 +68,7 @@ open QOU.BraidKnot.SpechtStandardBasis
 -- brick-4 / capstone interface) and disable the linter for the file rather than drop the typeclass.
 set_option linter.unusedSectionVars false
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 variable {μ : YoungDiagram}
 
 /-- **Linear independence of the corestricted standard polytabloids — sourced from the PROVED

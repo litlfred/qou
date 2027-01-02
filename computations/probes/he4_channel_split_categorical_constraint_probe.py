@@ -58,6 +58,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import json
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -140,13 +141,13 @@ def main() -> int:
     frac_TD = sum(entries[i]["fraction"] for i in trace_dominant_idx)
     frac_other = sum(entries[i]["fraction"] for i in other_idx)
     print(f"HC1: uniform-on-trace-dominant (≤ 2-row partitions)")
-    print(f"  trace-dominant fraction of tr_M: {float(frac_TD)*100:.2f}%")
-    print(f"  other fraction:                  {float(frac_other)*100:.2f}%")
+    print(f"  trace-dominant fraction of tr_M: {Decimal(mp.nstr(frac_TD * 100, 20)):.2f}%")
+    print(f"  other fraction:                  {Decimal(mp.nstr(frac_other * 100, 20)):.2f}%")
     rho_F_star_HC1 = (rho_F_required - rho_F_postulated * frac_other) / frac_TD
     print(f"  ρ_F^*(trace-dominant) = "
           f"{fmt(rho_F_star_HC1)[:25]}")
     print(f"  deviation from 2:     "
-          f"{float(rho_F_star_HC1 - rho_F_postulated):.6f}")
+          f"{Decimal(mp.nstr(rho_F_star_HC1 - rho_F_postulated, 20)):.6f}")
     print()
 
     # HC2: top-k localized
@@ -159,8 +160,8 @@ def main() -> int:
         frac_rest = 1 - frac_k
         rho_F_star_k = (rho_F_required - rho_F_postulated * frac_rest) / frac_k
         top_str = ",".join(str(tuple(e["partition"])) for e in top_k)[:30]
-        print(f"  {k:>3} {top_str:<30} {float(frac_k)*100:>11.2f}% "
-              f"{float(rho_F_star_k):>16.6f}")
+        print(f"  {k:>3} {top_str:<30} {Decimal(mp.nstr(frac_k * 100, 20)):>11.2f}% "
+              f"{Decimal(mp.nstr(rho_F_star_k, 20)):>16.6f}")
         hc2_results.append({
             "k": k,
             "top_partitions": [list(e["partition"]) for e in top_k],
@@ -209,8 +210,8 @@ def main() -> int:
             note = f"(half-pair; {other_in_pair} not cached)"
         else:
             note = ""
-        indiv = ",".join(f"{float(e['fraction']):.4f}" for e in es)
-        print(f"  {str(key):<40} {float(pair_frac)*100:>14.2f}% {indiv} {note}")
+        indiv = ",".join(f"{Decimal(mp.nstr(e['fraction'], 20)):.4f}" for e in es)
+        print(f"  {str(key):<40} {Decimal(mp.nstr(pair_frac * 100, 20)):>14.2f}% {indiv} {note}")
         pairs_summary.append({
             "pair": [list(p) for p in key],
             "n_cached_in_pair": len(es),
@@ -262,8 +263,8 @@ def main() -> int:
             f"  RULE: ρ_F^λ varies on cached trace-dominant partitions; "
             f"ρ_F^λᵀ = 2 on uncached bar-paired transposes.\n\n"
             f"Under HC1 (uniform-on-trace-dominant), ρ_F^* = "
-            f"{float(rho_F_star_HC1):.6f} (deviation "
-            f"{float(rho_F_star_HC1 - 2):.4f} from 2). Whether this "
+            f"{Decimal(mp.nstr(rho_F_star_HC1, 20)):.6f} (deviation "
+            f"{Decimal(mp.nstr(rho_F_star_HC1 - 2, 20)):.4f} from 2). Whether this "
             f"value has a substrate identification needs a separate "
             f"PSLQ / categorical-derivation probe."
         )
@@ -273,7 +274,7 @@ def main() -> int:
             f"top-8 pairs are half-cached. The bar-involution structure "
             f"does NOT cleanly pin the channel split via half-pair "
             f"asymmetry alone. Under HC1, ρ_F^* = "
-            f"{float(rho_F_star_HC1):.6f} on trace-dominant. Further "
+            f"{Decimal(mp.nstr(rho_F_star_HC1, 20)):.6f} on trace-dominant. Further "
             f"categorical constraints needed (e.g. Plancherel weight "
             f"hierarchy, or bar-symmetric vs bar-antisymmetric sector "
             f"discrimination)."
@@ -312,7 +313,10 @@ def main() -> int:
         source="B_AME / (m_e · 4 · 8G)",
     )
 
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads proton-anchored chi-helium-4-h12-at-q0-50dps cache for 4He channel-split analysis",
+    })
     print(f"✓ Witness: {out.name}")
     return 0
 

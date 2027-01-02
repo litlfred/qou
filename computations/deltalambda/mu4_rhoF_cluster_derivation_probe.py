@@ -68,7 +68,6 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
-from math import comb
 from pathlib import Path
 from datetime import datetime, timezone
 

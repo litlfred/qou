@@ -15,9 +15,10 @@
   "title": "Empirical comparison of Davies--Nix Maxwell $1/r$ Coulomb, $\\kappa_{SS}(q_0) = \\tfrac{9}{4} q_0^{-1}$ droplet stiffening, derived $Q_\\alpha^{\\mathrm{der}}$ across $1{,}051$ emitters, and end-to-end Fr\\\"oman prolate WKB half-lives",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
-    "papers/meqou-standard-model/blocks/conj-droplet-isobaric-and-davies-nix-slope",
+    "papers/meqou-standard-model/blocks/def-droplet-isobaric-and-davies-nix-slope",
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
   "cites": [

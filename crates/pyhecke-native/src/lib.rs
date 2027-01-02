@@ -639,6 +639,44 @@ fn chi_q_via_gp(
     })
 }
 
+/// **Per-`μ_p` contributions to `χ^λ(β_left · σ_k^{±1} · β_right)`, exactly at rational `q`** (bean `qou-bi43`).
+///
+/// One FFI call per (shape, split word). `q` is given as `(numerator, denominator)` decimal
+/// strings; each contribution comes back as an exact `"num/den"` (or integer) string, keyed by
+/// the row counts of `μ_p ⊢ k_split`. The contributions sum to the full character. Rust twin of
+/// `computations/derived_chi_catalogue_matrix_m.py::chi_lambda_mu_p_contributions` evaluated at
+/// that `q`.
+#[pyfunction]
+fn chi_mu_p_contributions_exact(
+    py: Python<'_>,
+    shape: Vec<usize>,
+    word_left: Vec<(i32, u32)>,
+    bridge_sign: i32,
+    word_right: Vec<(i32, u32)>,
+    k_split: usize,
+    q_num: String,
+    q_den: String,
+) -> PyResult<Vec<(Vec<usize>, String)>> {
+    let parse = |s: &str| {
+        s.trim()
+            .parse::<num_bigint::BigInt>()
+            .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("bad integer {s:?}: {e}")))
+    };
+    let (n, d) = (parse(&q_num)?, parse(&q_den)?);
+    if d == num_bigint::BigInt::from(0) || n == num_bigint::BigInt::from(0) {
+        return Err(pyo3::exceptions::PyValueError::new_err("q must be a nonzero rational"));
+    }
+    let q = num_rational::BigRational::new(n, d);
+    Ok(py.detach(|| {
+        hecke_engine::seminormal_exact::chi_mu_p_contributions_exact(
+            &shape, &word_left, bridge_sign, &word_right, k_split, &q,
+        )
+        .into_iter()
+        .map(|(mu, v)| (mu, v.to_string()))
+        .collect()
+    }))
+}
+
 /// **Trivial-rep consistency pre-check for the GP path (bean `qou-b2ie`).**
 ///
 /// Returns `True` iff the Geck-Pfeiffer q-MN path reproduces the EXACT
@@ -2064,6 +2102,7 @@ fn pyhecke_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(chi_q_word, m)?)?;
     m.add_function(wrap_pyfunction!(lr_coefficient, m)?)?;
     m.add_function(wrap_pyfunction!(chi_q_via_gp, m)?)?;
+    m.add_function(wrap_pyfunction!(chi_mu_p_contributions_exact, m)?)?;
     m.add_function(wrap_pyfunction!(chi_lambdas_via_gp, m)?)?;
     m.add_function(wrap_pyfunction!(chi_gp_trivial_rep_consistent, m)?)?;
     m.add_function(wrap_pyfunction!(debug_reduced_basis, m)?)?;

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-confined-body-from-outside",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:confined-body-from-outside",
+  "kind": "proposition",
+  "title": "A probe around a whole body does not see its inside",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-confined-body-from-outside"
+  ],
+  "tags": [
+    "observation",
+    "braiding",
+    "naturality",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.Electromagnetism.ConfinedFromOutside.body_from_outside",
+  "text": "confined-body-from-outside.md",
+  "provenance": "authored"
+}

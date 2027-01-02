@@ -6,7 +6,7 @@ $$
   \sum_{w \in \mathrm{supp}} c_w \cdot w.
 $$
 
-Each amplitude $c_w \in \mathbb{Z}[q^{1/2}, q^{-1/2}]$ is an exact Laurent polynomial in the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$. The support $\mathrm{supp} \subset S_A$ consists of reduced words in the symmetric group.
+Each amplitude $c_w \in \mathbb{Z}[q^{\pm 1}]$ is an exact Laurent polynomial in the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$. The support $\mathrm{supp} \subset S_A$ consists of reduced words in the symmetric group.
 
 **Content of the NF**
 
@@ -87,7 +87,7 @@ The per-generator transfer matrix therefore determines the Pauli factor. What it
 
 For every nucleus with $Z = N$ the proton and neutron pairs cancel and $F_{\mathrm{Pauli}} = (-1)^{\binom{A}{2}}$. The values at $q_0$ are listed in [Table 3](#tbl:groebner-nf-computation-table3-data).
 
-The exact normal forms for $A \leq 12$ use the $I_8 + I_9$ projection to keep the support bounded. That projection does not commute with the characters, so the projected polynomials $\mathrm{net}(\check{q})$ and $\mathrm{tr}_{\mathrm{alt}}(\check{q})$ in the spinor information rate $\check{q} = q^{1/2}$ are data of the projected element, not character values of the nucleus element.
+The exact normal forms for $A \leq 12$ use the $I_8 + I_9$ projection to keep the support bounded. That projection does not commute with the characters, so the projected polynomials $\mathrm{net}(\check{q})$ and $\mathrm{tr}_{\mathrm{alt}}(\check{q})$ in the spinor information rate $\check{q}$ ($\check{q}^2 = q$) are data of the projected element, not character values of the nucleus element.
 
 **Streaming pattern discovery**
 

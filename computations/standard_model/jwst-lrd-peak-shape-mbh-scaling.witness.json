@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T19:53:37.539638+00:00",
-  "commitSha": "5b0b41b599931cc7ca902536a4ed5b2a22a625a2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:36:34.569846+00:00",
+  "commitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "assertions": [
     {
       "name": "sympy_all_lean_theorems_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 65,
+  "durationMs": 23,
   "computation": "jwst-lrd-peak-shape-mbh-scaling",
   "scriptFile": "jwst_lrd_peak_shape_mbh_scaling_probe.py",
-  "scriptHash": "cc6179259f98",
-  "scriptCommitSha": "5b0b41b599931cc7ca902536a4ed5b2a22a625a2",
+  "scriptHash": "1fdfeb91aaa3",
+  "scriptCommitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 85,
@@ -74,13 +74,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.RibbonTwistSpinOrbitShapeAndWindow
 import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
-import QOU.MassTheory.FramingSpinOrbitDiracScale
 
 /-!
 # Framing Spin–Orbit `2ℓ + 1` Ribbon/Belt Unification & Scale Window Bridge (`qou-frso`)
 
-Unifies over `[CommRing R]` and strict ordered fields `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
+Unifies over `[CommRing R]` and strict ordered commutative rings
+`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
 (`0 sorry`, `0` custom axioms, `0` `ℝ`/`ℂ` imports; Refs: `qou-frso`, `qou-clkh`) the Jones–Wenzl
 ribbon-twist `2ℓ + 1` spin–orbit shape (`RibbonTwistSpinOrbitShapeAndWindow`), the `2(ℓ + 1)`
 equatorial `q`-tetrahedron belt perimeter (`ThreeDimTetrahedralVsOneDimChainSaturation`), and the
@@ -179,16 +179,15 @@ theorem spinOrbit_cones_scale_invariant {R : Type*} [CommRing R] [LinearOrder R]
     · exact lt_of_mul_lt_mul_left (by linarith [hc.facet_5]) hV.le
     · exact lt_of_mul_lt_mul_left (by linarith [hc.facet_6]) hV.le
 
-/-- **Exact Rational Projection Window of `InZeroFPSevenMagicGapChamber` (`cum ≤ 184`):**
+/-- **Exact Cleared-Denominator Projection Window of `InZeroFPSevenMagicGapChamber` (`cum ≤ 184`):**
 Every `(ω, C, D)` in the `7/7` zero-false-positive hexagonal chamber satisfies
-`41 / 676 < C / ω < 4 / 53` (`≈ (0.060651, 0.075472)`) and
-`1 / 53 < D / ω < 11 / 430` (`≈ (0.018868, 0.025581)`). -/
+`41 ω < 676 C`, `53 C < 4 ω`, `ω < 53 D`, and `430 D < 11 ω` (equivalently
+`41 / 676 < C / ω < 4 / 53` and `1 / 53 < D / ω < 11 / 430` over an ordered field). -/
 theorem inZeroFPSevenMagicGapChamber_projection_bounds
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ω C D : K} (hc : InZeroFPSevenMagicGapChamber ω C D) :
-    (41 / 676 : K) < C / ω ∧ C / ω < (4 / 53 : K) ∧
-    (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K) := by
-  obtain ⟨hω, _, _⟩ := hc.pos
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {ω C D : R} (hc : InZeroFPSevenMagicGapChamber ω C D) :
+    41 * ω < 676 * C ∧ 53 * C < 4 * ω ∧
+    ω < 53 * D ∧ 430 * D < 11 * ω := by
   have h1 := hc.facet_1
   have h2 := hc.facet_2
   have h3 := hc.facet_3
@@ -196,16 +195,12 @@ theorem inZeroFPSevenMagicGapChamber_projection_bounds
   have h6 := hc.facet_6
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- 47 * (14C + 6D) - 6 * (-3C + 47D) = 676 C > 41 ω
-    rw [lt_div_iff₀ hω]
     linarith
-  · -- 33 * (12C + 5D) - 5 * (5C + 33D) = 371 C < 28 ω, and 28 / 371 = 4 / 53
-    rw [div_lt_iff₀ hω]
+  · -- 33 * (12C + 5D) - 5 * (5C + 33D) = 371 C < 28 ω, and 371 = 7 * 53, 28 = 7 * 4
     linarith
-  · -- 12 * (5C + 33D) - 5 * (12C + 5D) = 371 D > 7 ω, and 7 / 371 = 1 / 53
-    rw [lt_div_iff₀ hω]
+  · -- 12 * (5C + 33D) - 5 * (12C + 5D) = 371 D > 7 ω, and 371 = 7 * 53
     linarith
   · -- 3 * (8C + 18D) + 8 * (-3C + 47D) = 430 D < 11 ω
-    rw [div_lt_iff₀ hω]
     linarith
 
 /-- **Master Package (`framing_spinOrbit_belt_scale_package`, `qou-frso`):**
@@ -246,10 +241,10 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
         InMayerJensenIntruderCone (V₀ * ω) (V₀ * C) (V₀ * D)) ∧
       (InZeroFPSevenMagicGapChamber ω C D ↔
         InZeroFPSevenMagicGapChamber (V₀ * ω) (V₀ * C) (V₀ * D))) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ω C D : K},
+    (∀ {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {ω C D : R},
       InZeroFPSevenMagicGapChamber ω C D →
-      (41 / 676 : K) < C / ω ∧ C / ω < (4 / 53 : K) ∧
-      (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) := by
+      41 * ω < 676 * C ∧ 53 * C < 4 * ω ∧
+      ω < 53 * D ∧ 430 * D < 11 * ω) := by
   refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree⟩, ?_, ?_, ?_⟩
   · intro R _ u_strand A ℓ hℓ
     exact dressedRibbonTwist_spinOrbit_ratio_eq u_strand A hℓ
@@ -259,7 +254,7 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
     exact twiceNilssonCentroidEnergy_scale V₀ ω C D s
   · intro R _ _ _ V₀ ω C D hV
     exact spinOrbit_cones_scale_invariant hV
-  · intro K _ _ _ ω C D hc
+  · intro R _ _ _ ω C D hc
     exact inZeroFPSevenMagicGapChamber_projection_bounds hc
 
 end ScaleWindowAndPlacement

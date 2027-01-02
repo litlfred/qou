@@ -45,42 +45,37 @@ lattice.  Nothing here bears on arbitrary `z`, which is off it.
 
 ## Base ring (§7c)
 
-Generic `[Field F]` / `[Field K]` throughout.  No ordering, no `ℝ`.
+Generic `[CommRing F]` / `[CommRing K]` throughout.  No ordering, no `ℝ`.
 
 LaTeX label: `thm:wenzl-markov-corner`
 -/
 
 namespace QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 section Algebra
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- **Distinct exponents give distinct powers** at a non-root-of-unity `Q`. -/
-theorem pow_ne_pow_of_ne {Q : F} (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1)
+/-- **Distinct exponents give distinct powers** (in a nontrivial ring) when `1 − Qⁿ` are units. -/
+theorem pow_ne_pow_of_ne [Nontrivial F] {Q : F} (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
     {m n : ℕ} (hmn : m ≠ n) : Q ^ m ≠ Q ^ n := by
-  have key : ∀ a b : ℕ, a < b → (Q : F) ^ a ≠ Q ^ b := by
-    intro a b hab hEq
-    have hsplit : (Q : F) ^ b = Q ^ a * Q ^ (b - a) := by
-      rw [← pow_add]; congr 1; omega
-    rw [hsplit] at hEq
-    have hone : (Q : F) ^ (b - a) = 1 :=
-      mul_left_cancel₀ (pow_ne_zero a hQ0) (by rw [mul_one]; exact hEq.symm)
-    exact one_sub_pow_ne_zero hgen (n := b - a) (by omega) (by rw [hone, sub_self])
-  rcases Nat.lt_or_ge m n with h | h
-  · exact key m n h
-  · exact fun hEq => key n m (by omega) hEq.symm
+  intro hEq
+  exact (pow_sub_pow_isUnit hQ0 hgen hmn).ne_zero (sub_eq_zero.mpr hEq)
 
-/-- `[r]_Q ≠ 0` for `r ≠ 0`: it divides `1 − Q^r`, which `hgen` keeps nonzero. -/
-theorem levelBracket_ne_zero {Q : F} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hr : r ≠ 0) :
-    levelBracket r Q ≠ 0 := by
-  intro h
-  refine one_sub_pow_ne_zero hgen hr ?_
-  rw [one_sub_pow_eq_mul_levelBracket r Q, h, mul_zero]
+/-- `[r]_Q` is a unit for `r ≠ 0`: it divides `1 − Q^r`, which `hgen` keeps a unit. -/
+theorem levelBracket_isUnit {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r : ℕ}
+    (hr : r ≠ 0) : IsUnit (levelBracket r Q) :=
+  isUnit_levelBracket_of_gen hgen hr
+
+/-- `[r]_Q ≠ 0` for `r ≠ 0` (in a nontrivial ring). -/
+theorem levelBracket_ne_zero [Nontrivial F] {Q : F} (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n))
+    {r : ℕ} (hr : r ≠ 0) : levelBracket r Q ≠ 0 :=
+  (levelBracket_isUnit hgen hr).ne_zero
 
 end Algebra
 
@@ -121,55 +116,54 @@ contributes `w_ν/[r]_Q`.  Non-addable rows drop out on their own: the `q`-ratio
 vanishes there.
 
 `hgap` is the `0/0` guard, supplied at the corner node by `betaR_succ_ne_of_corner`. -/
-theorem sum_wenzlWeight_node_weighted {F : Type*} [Field F] (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
-    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r b : ℕ} {ν : YoungDiagram}
+theorem sum_wenzlWeight_node_weighted {F : Type*} [CommRing F] (Q : F) (hQ0 : IsUnit Q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - Q ^ n)) {r b : ℕ} {ν : YoungDiagram}
     (hrν : ν.colLen 0 ≤ r) (hb : b < r)
     (hgap : ∀ i, i < r → i ≠ b → betaR r ν i + 1 ≠ betaR r ν b) :
     (∑ a ∈ Finset.range r,
         (if IsAddableCell ν (a, ν.rowLen a) then
           wenzlWeight r Q (addCellOrSelf ν (a, ν.rowLen a))
-            * (Q * Q ^ betaR r ν a / (Q * Q ^ betaR r ν a - Q ^ betaR r ν b))
+            * (Q * Q ^ betaR r ν a * Ring.inverse (Q * Q ^ betaR r ν a - Q ^ betaR r ν b))
         else 0))
-      = Q ^ r / (Q - 1) / levelBracket r Q * wenzlWeight r Q ν := by
+      = Q ^ r * Ring.inverse (Q - 1) * Ring.inverse (levelBracket r Q) * wenzlWeight r Q ν := by
   classical
-  have hbr : levelBracket r Q ≠ 0 := levelBracket_ne_zero hgen (by omega)
+  have hQ1 : IsUnit (Q - 1) := isUnit_sub_one_of_gen hgen
+  have hbr : IsUnit (levelBracket r Q) := levelBracket_isUnit hgen (by omega)
   have hterm : ∀ a ∈ Finset.range r,
       (if IsAddableCell ν (a, ν.rowLen a) then
         wenzlWeight r Q (addCellOrSelf ν (a, ν.rowLen a))
-          * (Q * Q ^ betaR r ν a / (Q * Q ^ betaR r ν a - Q ^ betaR r ν b))
+          * (Q * Q ^ betaR r ν a * Ring.inverse (Q * Q ^ betaR r ν a - Q ^ betaR r ν b))
       else 0)
-        = ((∏ j ∈ (Finset.range r).erase a,
-              (Q * Q ^ betaR r ν a - Q ^ betaR r ν j) / (Q ^ betaR r ν a - Q ^ betaR r ν j))
-            * (Q * Q ^ betaR r ν a / (Q * Q ^ betaR r ν a - Q ^ betaR r ν b)))
-          * (wenzlWeight r Q ν / levelBracket r Q) := by
+        = ((∏ j ∈ (Finset.range r).erase a, (Q * Q ^ betaR r ν a - Q ^ betaR r ν j))
+            * Ring.inverse (∏ j ∈ (Finset.range r).erase a, (Q ^ betaR r ν a - Q ^ betaR r ν j))
+            * (Q * Q ^ betaR r ν a * Ring.inverse (Q * Q ^ betaR r ν a - Q ^ betaR r ν b)))
+          * (wenzlWeight r Q ν * Ring.inverse (levelBracket r Q)) := by
     intro a ha
     rw [Finset.mem_range] at ha
     by_cases hadd : IsAddableCell ν (a, ν.rowLen a)
     · rw [if_pos hadd, addCellOrSelf_of hadd,
-        wenzlWeight_addCell_eq Q hQ0 hgen hadd ha hrν hbr]
+        wenzlWeight_addCell_eq Q hQ0 hgen hadd ha hrν hbr, Finset.prod_mul_distrib]
+      have hinv : (∏ j ∈ (Finset.range r).erase a, Ring.inverse (Q ^ betaR r ν a - Q ^ betaR r ν j))
+          = Ring.inverse (∏ j ∈ (Finset.range r).erase a, (Q ^ betaR r ν a - Q ^ betaR r ν j)) :=
+        (QOU.QInteger.inverse_prod _ _).symm
+      rw [hinv]
       ring
     · rw [if_neg hadd]
       obtain ⟨hpos, heq⟩ := not_isAddableCell_rowEnd ν hadd
-      rw [Finset.prod_div_distrib, qratio_prod_eq_zero_of_not_addable Q hpos ha heq,
-        zero_div, zero_mul, zero_mul]
+      rw [qratio_prod_eq_zero_of_not_addable Q hpos ha heq, zero_mul, zero_mul, zero_mul]
   have hne : ∀ i ∈ Finset.range r, i ≠ b →
-      Q * (fun i => Q ^ betaR r ν i) i - (fun i => Q ^ betaR r ν i) b ≠ 0 := by
+      IsUnit (Q * (fun i => Q ^ betaR r ν i) i - (fun i => Q ^ betaR r ν i) b) := by
     intro i hi hib
     rw [Finset.mem_range] at hi
     dsimp only
     rw [show Q * Q ^ betaR r ν i = Q ^ (betaR r ν i + 1) from (pow_succ' Q _).symm]
-    exact sub_ne_zero.mpr (pow_ne_pow_of_ne hQ0 hgen (hgap i hi hib))
-  have hsum := LagrangeCoeffSum.sum_prod_qratio_weighted
+    exact pow_sub_pow_isUnit hQ0 hgen (hgap i hi hib)
+  have hsum := LagrangeCoeffSum.sum_prod_qratio_weighted_ring
     (s := Finset.range r) (v := fun i => Q ^ betaR r ν i)
-    (betaR_pow_injOn hQ0 hgen r ν) (fun i _ => pow_ne_zero _ hQ0) hQ0 hQ1
+    (betaR_pow_sub_isUnit hQ0 hgen r ν) (fun i _ => hQ0.pow _) hQ0 hQ1
     (Finset.mem_range.mpr hb) hne
   rw [Finset.card_range] at hsum
-  rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul]
-  rw [show (∑ a ∈ Finset.range r,
-        (∏ j ∈ (Finset.range r).erase a,
-            (Q * Q ^ betaR r ν a - Q ^ betaR r ν j) / (Q ^ betaR r ν a - Q ^ betaR r ν j))
-          * (Q * Q ^ betaR r ν a / (Q * Q ^ betaR r ν a - Q ^ betaR r ν b)))
-      = Q ^ r / (Q - 1) from hsum]
+  rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, hsum]
   ring
 
 /-- **Bridge between the corpus's two `axialDistance`s.**
@@ -208,18 +202,15 @@ node weight by `axialDistance_corner_addable` + `seminormalParam_node_form`.  Th
 
 Note there is **no `a = b` special case**: at `s.1 = c.1` the axial distance is `1` and the node form
 gives `(q − q⁻¹)·Q/(Q−1) = q` on its own. -/
-theorem wenzlWeight_markov_corner (q : K) (hq : q ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1)
+theorem wenzlWeight_markov_corner (q : K) (hq : IsUnit q)
+    (hgen : ∀ n : ℕ, 0 < n → IsUnit (1 - (q ^ 2 : K) ^ n))
     {r : ℕ} (hr : r ≠ 0) (ν : YoungDiagram) {c : ℕ × ℕ} (hc : IsCornerCell ν c) :
     (∑ s : {s : ℕ × ℕ // IsAddableCell ν s},
         wenzlWeight r (q ^ 2) (addCell ν s.1 s.2) * seminormalParam q (axialDistance c s.1))
-      = (q ^ 2) ^ r / (q * levelBracket r (q ^ 2)) * wenzlWeight r (q ^ 2) ν := by
+      = (q ^ 2) ^ r * Ring.inverse (q * levelBracket r (q ^ 2)) * wenzlWeight r (q ^ 2) ν := by
   classical
-  have hQ0 : (q ^ 2 : K) ≠ 0 := pow_ne_zero _ hq
-  have hQ1 : (q ^ 2 : K) ≠ 1 := by
-    have h := hgen 1 one_ne_zero
-    rwa [zpow_one] at h
-  have hbr : levelBracket r (q ^ 2 : K) ≠ 0 := levelBracket_ne_zero hgen hr
+  have hQ0 : IsUnit (q ^ 2 : K) := hq.pow 2
+  have hbr : IsUnit (levelBracket r (q ^ 2 : K)) := levelBracket_isUnit hgen hr
   by_cases hrν : ν.colLen 0 ≤ r
   · have hcr : c.1 < r := lt_of_lt_of_le (isCornerCell_row_lt hc) hrν
     -- Step 1: the subtype sum is a guarded row sum.
@@ -255,7 +246,7 @@ theorem wenzlWeight_markov_corner (q : K) (hq : q ≠ 0)
     · intro a hra
       by_cases hadd : IsAddableCell ν (a, ν.rowLen a)
       · rw [if_pos hadd, addCellOrSelf_of hadd,
-          wenzlWeight_addCell_beyond_eq_zero hQ0 hgen hbr hra hadd, zero_mul]
+          wenzlWeight_addCell_beyond_eq_zero hra hadd, zero_mul]
       · rw [if_neg hadd]
     · intro a ha
       have hnot : ¬ IsAddableCell ν (a, ν.rowLen a) := by
@@ -275,48 +266,56 @@ theorem wenzlWeight_markov_corner (q : K) (hq : q ≠ 0)
           wenzlWeight r (q ^ 2) (addCellOrSelf ν (a, ν.rowLen a))
             * seminormalParam q (axialDistance c (a, ν.rowLen a))
         else 0)
-          = (q - q⁻¹) *
+          = (q - Ring.inverse q) *
             (if IsAddableCell ν (a, ν.rowLen a) then
               wenzlWeight r (q ^ 2) (addCellOrSelf ν (a, ν.rowLen a))
                 * (q ^ 2 * (q ^ 2) ^ betaR r ν a
-                    / (q ^ 2 * (q ^ 2) ^ betaR r ν a - (q ^ 2) ^ betaR r ν c.1))
+                    * Ring.inverse (q ^ 2 * (q ^ 2) ^ betaR r ν a - (q ^ 2) ^ betaR r ν c.1))
             else 0) := by
       intro a ha
       rw [Finset.mem_range] at ha
       by_cases hadd : IsAddableCell ν (a, ν.rowLen a)
       · rw [if_pos hadd, if_pos hadd]
-        have hden : q ^ 2 * (q ^ 2) ^ betaR r ν a - (q ^ 2) ^ betaR r ν c.1 ≠ 0 := by
+        have hden : IsUnit (q ^ 2 * (q ^ 2) ^ betaR r ν a - (q ^ 2) ^ betaR r ν c.1) := by
           rw [show q ^ 2 * (q ^ 2) ^ betaR r ν a = (q ^ 2) ^ (betaR r ν a + 1) from
             (pow_succ' (q ^ 2) _).symm]
           by_cases hac : a = c.1
           · rw [hac]
-            refine sub_ne_zero.mpr (pow_ne_pow_of_ne hQ0 hgen (by omega))
-          · exact sub_ne_zero.mpr
-              (pow_ne_pow_of_ne hQ0 hgen (betaR_succ_ne_of_corner hc hcr ha hac))
+            exact pow_sub_pow_isUnit hQ0 hgen (by omega)
+          · exact pow_sub_pow_isUnit hQ0 hgen (betaR_succ_ne_of_corner hc hcr ha hac)
+        have hnf := seminormalParam_node_form q hq ((q ^ 2) ^ betaR r ν a) ((q ^ 2) ^ betaR r ν c.1)
+          (hQ0.pow _) _ (zpow_node_dictionary hQ0 _ _) hden
         rw [axialDistance_eq_tableauContent, axialDistance_corner_addable r ν hadd hc (by exact ha) hcr,
-          seminormalParam_node_form q hq ((q ^ 2) ^ betaR r ν a) ((q ^ 2) ^ betaR r ν c.1)
-            (pow_ne_zero _ hQ0) _ (zpow_node_dictionary hQ0 _ _) hden]
+          hnf]
         ring
       · rw [if_neg hadd, if_neg hadd, mul_zero]
     rw [Finset.sum_congr rfl hnode, ← Finset.mul_sum,
-      sum_wenzlWeight_node_weighted (q ^ 2 : K) hQ0 hQ1 hgen hrν hcr
-        (fun i hi hic => betaR_succ_ne_of_corner hc hcr hi hic)]
-    have hQm1 : (q ^ 2 : K) - 1 ≠ 0 := sub_ne_zero.mpr hQ1
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-(wenzlWeight r (q ^ 2) ν)*(levelBracket r (q ^ 2))⁻¹*(q^2*q⁻¹*(q ^ 2
-        - 1)⁻¹ + q*(q ^ 2 - 1)⁻¹ - q⁻¹*(q ^ 2 - 1)⁻¹
-        - q⁻¹)*(q^2)^r) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hQ0))
-        + (-q*(wenzlWeight r (q ^ 2) ν)*q⁻¹^2*(levelBracket r (q ^ 2))⁻¹*(q^2*(q ^ 2 - 1)⁻¹
-        - (q ^ 2 - 1)⁻¹ - 1)*(q^2)^r) * (mul_inv_cancel₀ hbr)
-        + (q*(wenzlWeight r (q ^ 2) ν)*(levelBracket r (q ^ 2))*q⁻¹^2*(levelBracket r (q ^ 2))⁻¹^2*
-        (q^2)^r) * (mul_inv_cancel₀ hQm1)
+      sum_wenzlWeight_node_weighted (q ^ 2 : K) hQ0 hgen hrν hcr
+        (fun i hi hic => betaR_succ_ne_of_corner hc hcr hi hic),
+      Ring.mul_inverse_rev]
+    have hQm1 : IsUnit ((q ^ 2 : K) - 1) := isUnit_sub_one_of_gen hgen
+    have eqq := Ring.mul_inverse_cancel q hq
+    have eQm1 := Ring.mul_inverse_cancel _ hQm1
+    have hfac : (q - Ring.inverse q) * Ring.inverse (q ^ 2 - 1) = Ring.inverse q := by
+      have h1 : q - Ring.inverse q = (q ^ 2 - 1) * Ring.inverse q := by
+        linear_combination -q * eqq
+      rw [h1]
+      linear_combination Ring.inverse q * eQm1
+    calc (q - Ring.inverse q)
+          * ((q ^ 2) ^ r * Ring.inverse (q ^ 2 - 1) * Ring.inverse (levelBracket r (q ^ 2))
+            * wenzlWeight r (q ^ 2) ν)
+        = ((q - Ring.inverse q) * Ring.inverse (q ^ 2 - 1))
+          * ((q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2)) * wenzlWeight r (q ^ 2) ν) := by ring
+      _ = Ring.inverse q
+          * ((q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2)) * wenzlWeight r (q ^ 2) ν) := by rw [hfac]
+      _ = (q ^ 2) ^ r * (Ring.inverse (levelBracket r (q ^ 2)) * Ring.inverse q)
+          * wenzlWeight r (q ^ 2) ν := by ring
   · push_neg at hrν
-    have hz : wenzlWeight r (q ^ 2 : K) ν = 0 := (wenzlWeight_eq_zero_iff hQ0 hgen hbr ν).mpr hrν
+    have hz : wenzlWeight r (q ^ 2 : K) ν = 0 := wenzlWeight_eq_zero_of_lt_colLen _ hrν
     rw [hz, mul_zero]
     refine Finset.sum_eq_zero fun s _ => ?_
     have hzz : wenzlWeight r (q ^ 2 : K) (addCell ν s.1 s.2) = 0 :=
-      (wenzlWeight_eq_zero_iff hQ0 hgen hbr _).mpr
-        (lt_of_lt_of_le hrν (colLen_zero_le_addCell s.2))
+      wenzlWeight_eq_zero_of_lt_colLen _ (lt_of_lt_of_le hrν (colLen_zero_le_addCell s.2))
     rw [hzz, zero_mul]
 
 end QOU.SchurWeyl

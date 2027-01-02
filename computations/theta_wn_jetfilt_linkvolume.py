@@ -151,7 +151,10 @@ def main() -> int:
                 source=(f"super-exp a_D^(n)·Vol worst |err| = {mp.nstr(w_jet*100, 3)}% (>5%): volume is "
                         "the isospin carrier but a_D^(n) ≠ the magic-shell 2·A multiplicity; "
                         "closure needs (multiplicity)×Vol_n(K), Hopf-Vol=0 deuteron separate."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "Evaluates jet-filtration link-volume binding probe at proton-pinned Q_MP.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

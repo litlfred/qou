@@ -87,7 +87,9 @@ if __name__ == "__main__":
         C, Ep, B = run(A)
         res[A] = {"C_A": mm.nstr(C, 15), "E_plus_MeV": mm.nstr(Ep, 12), "B_MeV": mm.nstr(B, 12)}
         print(A, res[A], flush=True)
-    Path(__file__).with_name("a3_connected_channel_forward.witness.json").write_text(json.dumps(
-        {"schema": "witness/v1", "scriptFile": "computations/probes/a3_connected_channel/a3_connected_channel_forward.py",
-         "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
-         "reads_measured_values": False, "result": res}, indent=1, default=_mpf_json_default) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {"schema": "witness/v1", "scriptFile": "computations/probes/a3_connected_channel/a3_connected_channel_forward.py",
+                "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
+                "reads_measured_values": False, "result": res}
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    Path(__file__).with_name("a3_connected_channel_forward.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_json_default) + "\n")

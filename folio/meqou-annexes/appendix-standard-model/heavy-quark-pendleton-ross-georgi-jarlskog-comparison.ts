@@ -11,7 +11,7 @@ export default remark({
     "prop:quark-word-mass-determinant",
     "prop:quark-top-row-from-weight-symmetry",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
-    "conj:bar-even-vertex-conjugate-mass",
+    "def:bar-even-vertex-conjugate-mass",
     "prop:charm-lock-coefficient-from-bar-even-mass",
     "prop:strange-ratio-from-kaon-pion-core",
   ],
@@ -60,6 +60,12 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 19:00:57Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3oSJGZTPeu8Vf5kjgySpuQ), option \"Show the P2 arms, list every rung\", on the card \"The charm-bottom window was picked by its miss; what should the rows do?\" Ruling: a less accurate derived route outranks a fitted one. The window k in [6, 8] (F19) was a selection by miss among the five computed boundary rungs and is no longer used; it is free over a model of S0 to S2 (QOU.StandardModel.CharmBottomWindowOverSMModel.window_free_over_model). The rows read the rung P2 gives (b-tau, Clebsch and charm locks at M_U = Lambda_EWB) and list all five rungs (k = 6, 7, 8, M_R at k_R = 14, M_U); values move (m_c 1.2757 -> 1.3381 GeV at the P2 rung). Old text in fsh-guts/retired-blocks/charm-bottom-window-2027-01-02/ (7f9df749803). Audit docs/audits/2027-01-02-charm-bottom-window.md." },
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 20:16:02Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMASqvFzCLsm4ku2cwZSozNV), verbatim \"Note only, keep it Selected\": item 2 now says why the quark-lepton window (F19) is a fit: its lower end is the measured SM crossing y_b = y_tau (hall-manzari-murgui2026), no premise selects k, P2 puts the boundary at M_U, and a gauge SU(4)_C stage in the window contradicts the Left-Right running. No number changed.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

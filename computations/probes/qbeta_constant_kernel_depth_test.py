@@ -22,6 +22,12 @@ Companion: docs/audits/2026-06-04-c4-gap-no-constant-kernel-recursion.md.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -80,8 +86,8 @@ def _run_main() -> int:
                           "predicted": mp.nstr(pred, 12),
                           "match": bool(match)}
         flag = "✓" if match else "✗"
-        print(f"  k={k}: c_k = {float(actual):>12.6f}  "
-              f"b²·c_{{k-2}} = {float(pred):>12.6f}  {flag}")
+        print(f"  k={k}: c_k = {_df(actual):>12.6f}  "
+              f"b²·c_{{k-2}} = {_df(pred):>12.6f}  {flag}")
 
     # Test 2: depth-3 fitted to {c_5, c_6, c_7} → check c_8, c_9, c_10
     print("\n── Test 2: depth-3 c_{k+1} = α·c_k + β·c_{k-1} + γ·c_{k-2} ──")
@@ -111,9 +117,9 @@ def _run_main() -> int:
             "rel_err_pct": mp.nstr(rel * 100, 8),
             "match": bool(match),
         }
-        flag = "✓" if match else f"✗ ({float(rel*100):.2f}% off)"
-        print(f"  c_{kpred}: predicted = {float(pred):>10.4f}  "
-              f"actual = {float(actual):>10.4f}  {flag}")
+        flag = "✓" if match else f"✗ ({_df(rel*100):.2f}% off)"
+        print(f"  c_{kpred}: predicted = {_df(pred):>10.4f}  "
+              f"actual = {_df(actual):>10.4f}  {flag}")
 
     print("\n── Verdict ──")
     print("  Test 1: holds for k ≥ 8 only (pure σ-action tower).")

@@ -17,7 +17,7 @@ export default remark({
   uses: [
     "prop:operator-selection-lp",
     "prop:confinement-sdp",
-    "conj:color-superconductivity-borromean",
+    "rem:color-superconductivity-borromean",
   ],
   cites: [],
   authorNotes: [

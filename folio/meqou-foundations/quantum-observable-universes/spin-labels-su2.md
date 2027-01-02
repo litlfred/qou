@@ -13,8 +13,8 @@ For $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))$, the simple objects are the irre
 
 Concretely:
 - $V_0 = \mathbb{C}$ is the trivial representation.
-- $V_{1/2} = \mathbb{C}^2$ is the defining representation, functioning as the :refterm[fundamental object]{#fundamental-object} $V$.
-- $V_1 = \mathfrak{su}(2)_{\mathbb{C}} \cong \mathbb{C}^3$ is the adjoint representation, acting as $\mathrm{Ad}(A)$.
-- $V_{3/2} = \mathrm{Sym}^3(\mathbb{C}^2) \cong \mathbb{C}^4$ corresponds to homogeneous cubics in two variables.
+- $V_{1/2} = \mathbb{C}^2$ is the defining representation, the :refterm[fundamental object]{#fundamental-object} $V$.
+- $V_1 = \mathfrak{su}(2)_{\mathbb{C}} \cong \mathbb{C}^3$ is the adjoint representation $\mathrm{Ad}(A)$.
+- $V_{3/2} = \mathrm{Sym}^3(\mathbb{C}^2) \cong \mathbb{C}^4$ is the space of homogeneous cubics in two variables.
 
-Every finite-dimensional representation decomposes as $W \cong \bigoplus_j V_j^{\oplus m_j}$. The polynomial ring $\mathbb{C}[z] = \bigoplus_{n \geq 0} \mathrm{Sym}^n V$ serves as the coordinate ring of the projective line $\mathbb{P}(V)$, where each homogeneous component $\mathrm{Sym}^n V \cong V_{n/2}$ is an irreducible representation of dimension $n + 1$.
+Every finite-dimensional representation decomposes as $W \cong \bigoplus_j V_j^{\oplus m_j}$. The polynomial ring $\mathbb{C}[z] = \bigoplus_{n \geq 0} \mathrm{Sym}^n V$ is the coordinate ring of the projective line $\mathbb{P}(V)$, where each homogeneous component $\mathrm{Sym}^n V \cong V_{n/2}$ is an irreducible representation of dimension $n + 1$.

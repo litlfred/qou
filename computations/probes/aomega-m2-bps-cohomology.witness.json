@@ -51,9 +51,9 @@
     "conjectural_not_claimed": "that the closed-sector 3d-3d category of T[K] IS this (Q,W) — the M3 categorified-AJ / Hecke->BPS bridge, literature-open; A_omega=3 remains certified-as-GGM-DT-count, conditionally adopted"
   },
   "scriptHash": "fa16e351b981",
-  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
-  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "scriptCommitSha": "e3e67e9b84993190ebdd927307510442952073a9",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "engine": "python",
-  "computedAt": "2026-12-30T11:51:40.049011+00:00",
+  "computedAt": "2027-01-02T13:43:07.958432+00:00",
   "durationMs": 0
 }
