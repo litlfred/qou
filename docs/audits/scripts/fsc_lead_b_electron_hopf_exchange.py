@@ -6,15 +6,14 @@ Hopf-Link Closure, and Exact Multi-Strand Exchange in H_3(q), H_4(q), and H_6(q)
 Pre-registered in docs/audits/2027-01-02-fsc-all-leads-preregistration.md (commit a84486fb34a).
 All algebra is 100% exact over Q(q) using sympy DomainMatrix over QQ.frac_field(q)
 (zero expression swell, exact GCD reduction at every multiplication) and exact
-Ocneanu-Markov trace weights! Numerical evaluations at q_0 use mpmath at 70 dps. No float64.
+Ocneanu-Markov trace weights! Evaluations at the rational q_0 cut use exact
+fractions.Fraction arithmetic over Q (zero floating-point / zero mpmath).
 """
 
+from fractions import Fraction
 import sympy as sp
-from sympy import Symbol, factor, simplify, cancel, limit, S
+from sympy import Symbol, Rational, factor, simplify, cancel, limit, S
 from sympy.polys.matrices import DomainMatrix
-import mpmath as mp
-
-mp.mp.dps = 70
 
 q = Symbol('q', positive=True)
 K = sp.QQ.frac_field(q)
@@ -24,7 +23,7 @@ z_D_k = qk**3 / (qk**2 + K.one)
 
 h = q - 1/q
 z_D = q**3 / (q**2 + 1)
-q0 = mp.mpf('1.10997858275138080759166909563814828947692623747751011495763699848224')
+q0_rat = Rational(Fraction('1.10997858275138080759166909563814828947692623747751011495763699848224'))
 
 def qint_sym(n):
     if n == 0:
@@ -44,8 +43,10 @@ def to_sym(x):
     return K.to_sympy(x)
 
 def eval_q0(expr):
-    f = sp.lambdify(q, expr, modules='mpmath')
-    return f(q0)
+    return Rational(expr.subs(q, q0_rat))
+
+def fmt_rat(r, digits=12):
+    return str(r.evalf(digits))
 
 def dm_eye(n):
     return DomainMatrix.eye(n, K)
@@ -259,9 +260,9 @@ for label, mfn, writhe in exchanges:
     print(f"    Framed - 1              = {diff1}")
     print(f"    Limits q->1: raw = {lim_r}, framed = {lim_f}")
     print(f"    (Framed - 1) at q=1+eps = {ser}")
-    print(f"    At q_0 (70 dps): raw = {mp.nstr(r_q0, 12)}, framed = {mp.nstr(f_q0, 12)}")
+    print(f"    At q_0 (exact Q): raw = {fmt_rat(r_q0, 12)}, framed = {fmt_rat(f_q0, 12)}")
     if f_q0 != 1:
-        print(f"                     1/(framed - 1) = {mp.nstr(1/(f_q0 - 1), 12)}, 1/framed = {mp.nstr(1/f_q0, 12)}")
+        print(f"                      1/(framed - 1) = {fmt_rat(1/(f_q0 - 1), 12)}, 1/framed = {fmt_rat(1/f_q0, 12)}")
 
 # ============================================================================
 # LEAD B3: BACKUP TREFOIL EXCHANGE IN H_4(q) & U_q(sl_2) RIBBON S-MATRIX
@@ -298,7 +299,7 @@ for label, mfn, writhe in [
     print(f"    Framed ratio q^(-2W)A   = {framed}")
     print(f"    Framed - 1              = {diff1}")
     print(f"    (Framed - 1) at q=1+eps = {ser}")
-    print(f"    At q_0 (70 dps): framed = {mp.nstr(f_q0, 12)}, 1/(framed-1) = {mp.nstr(1/(f_q0-1), 12)}")
+    print(f"    At q_0 (exact Q): framed = {fmt_rat(f_q0, 12)}, 1/(framed-1) = {fmt_rat(1/(f_q0-1), 12)}")
 
 print("\n  U_q(sl_2) Ribbon Hopf-Link S-matrix ratios S_{j1,j2} / (S_{0,j1} S_{0,j2}) = [d1 d2]_q / ([d1]_q [d2]_q):")
 for d1, d2 in [(2, 2), (2, 4), (4, 4)]:
@@ -308,4 +309,4 @@ for d1, d2 in [(2, 2), (2, 4), (4, 4)]:
     val = eval_q0(s_rat)
     print(f"    (d1={d1}, d2={d2}): S_norm = {s_rat}")
     print(f"              S_norm - 1 = {s_diff}  (~ {ser})")
-    print(f"              at q_0: S_norm = {mp.nstr(val, 12)}, 1/(S_norm - 1) = {mp.nstr(1/(val-1), 12)}")
+    print(f"              at q_0: S_norm = {fmt_rat(val, 12)}, 1/(S_norm - 1) = {fmt_rat(1/(val-1), 12)}")

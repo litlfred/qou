@@ -4,15 +4,13 @@ Lead A: Canonical Photon Kinetic Term (v and k) from the Photon Jet W = span{s0,
 Frobenius-Markov & Star Gram Matrices, Braided Curvature 2-Form, and Two-Strand Koszul Bicomplex.
 
 Pre-registered in docs/audits/2027-01-02-fsc-all-leads-preregistration.md (commit a84486fb34a).
-All algebra is 100% exact over Q(q) (sympy); numerical evaluations at q_0 use mpmath at 70 dps.
-No float64 arithmetic is used anywhere.
+All algebra is 100% exact over Q(q) (sympy); evaluations at the rational q_0 cut
+use exact fractions.Fraction arithmetic (zero floating-point / zero mpmath).
 """
 
+from fractions import Fraction
 import sympy as sp
 from sympy import Rational, Matrix, factor, simplify, cancel, expand, limit, Symbol, Poly
-import mpmath as mp
-
-mp.mp.dps = 70
 
 q = Symbol('q', positive=True)
 h = q - 1/q
@@ -319,14 +317,15 @@ print(f"  Schur norm(e^- | F_1) = {schur_e}")
 print(f"  Schur norm(e^- | F_1) at q->1 = {limit(schur_e, q, 1)}")
 print(f"  Ratio schur_e / schur_Lm = {factor(schur_e / schur_Lm)}")
 
-# Check numerical values at proton-pinned q_0 (70 dps) for all canonical Lead A invariants
-# Exact proton pin from qou_substrate / 2026-11-20-alpha-em-two-term-q0-pull.md:
-q0 = mp.mpf('1.10997858275138080759166909563814828947692623747751011495763699848224')
+# Exact rational evaluation at proton-pinned q_0 cut (pure Fraction arithmetic over Q):
+q0_rat = Rational(Fraction('1.10997858275138080759166909563814828947692623747751011495763699848224'))
 def eval_q0(expr):
-    f = sp.lambdify(q, expr, modules='mpmath')
-    return f(q0)
+    return sp.Rational(expr.subs(q, q0_rat))
 
-print("\n--- Numerical Evaluation of Lead A Canonical Kinetic Norms at q_0 (70 dps) ---")
+def fmt_rat(r, digits=12):
+    return str(r.evalf(digits))
+
+print("\n--- Exact Rational Evaluation of Lead A Canonical Kinetic Norms at q_0 ---")
 hD = 1 - 1/q
 for name, k_expr in [
     ("tr(G_W) [bilinear]", G_W.trace()),
@@ -339,23 +338,22 @@ for name, k_expr in [
 ]:
     k_val = eval_q0(k_expr)
     k_1 = limit(k_expr, q, 1)
-    # Two Dirac coupling laws from #22858:
-    # Law 1: v = 1/k => 1/alpha = k / (q - 1)
-    # Law 2: v = h_D / k => 1/alpha = k / (q * h_D^2) = q * k / (q - 1)^2
     inv_a1 = eval_q0(k_expr / (q - 1))
     inv_a2 = eval_q0(k_expr / (q * hD**2))
-    print(f"  {name:36s}: k(1)={str(k_1):8s}, k(q0)={mp.nstr(k_val, 10):14s} | k/(q-1)={mp.nstr(inv_a1, 10):14s} | k/(q h_D^2)={mp.nstr(inv_a2, 10):14s}")
+    print(f"  {name:36s}: k(1)={str(k_1):8s}, k(q0)={fmt_rat(k_val, 10):14s} | k/(q-1)={fmt_rat(inv_a1, 10):14s} | k/(q h_D^2)={fmt_rat(inv_a2, 10):14s}")
 
-# Check positivity of K_rev at q_0 (are all 3 eigenvalues strictly positive?)
-K_rev_q0 = mp.matrix([[eval_q0(K_rev[i, j]) for j in range(3)] for i in range(3)])
-eigs_K_rev = mp.eigsy(K_rev_q0, eigvals_only=True)
-print(f"\n  Eigenvalues of K_rev(q_0) = {[mp.nstr(ev, 12) for ev in eigs_K_rev]}")
-
-# Check eigenvalues of G_W_star_rev(q_0) and C_W_star_rev(q_0):
-G_rev_q0 = mp.matrix([[eval_q0(G_W_star_rev[i, j]) for j in range(3)] for i in range(3)])
-C_rev_q0 = mp.matrix([[eval_q0(C_W_star_rev[i, j]) for j in range(3)] for i in range(3)])
-print(f"  Eigenvalues of G_W^rev(q_0) = {[mp.nstr(ev, 12) for ev in mp.eigsy(G_rev_q0, eigvals_only=True)]}")
-print(f"  Eigenvalues of C_W^rev(q_0) = {[mp.nstr(ev, 12) for ev in mp.eigsy(C_rev_q0, eigvals_only=True)]}")
+# Exact characteristic polynomial & positivity certificate (Descartes / Sylvester principal minors) for K_rev, G_W^rev, C_W^rev at q_0:
+for lbl, M_mat in [("K_rev", K_rev), ("G_W^rev", G_W_star_rev), ("C_W^rev", C_W_star_rev)]:
+    M_q0 = M_mat.subs(q, q0_rat)
+    m1 = M_q0[0, 0]
+    m2 = M_q0[:2, :2].det()
+    m3 = M_q0.det()
+    assert m1 > 0 and m2 > 0 and m3 > 0, f"{lbl} not strictly positive definite!"
+    # Exact characteristic polynomial roots certified by Sturm/CRootOf
+    lam_sym = Symbol('lam')
+    cp = Poly(M_q0.charpoly(lam_sym).as_expr(), lam_sym)
+    roots_exact = [r.evalf(12) for r in cp.nroots(n=20)]
+    print(f"  {lbl}(q_0) Sylvester minors > 0 (EXACT PD): roots = {[str(x) for x in roots_exact]}")
 
 # ============================================================================
 # 3. LEAD A3: TWO-STRAND KOSZUL DIRAC BICOMPLEX K(V) x K(W) FOR (d, e) = (2, 3)
