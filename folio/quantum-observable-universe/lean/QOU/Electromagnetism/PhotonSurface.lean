@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.Ring
@@ -16,7 +15,7 @@ set_option autoImplicit false
 # The photon's relation and the twists of a surface
 
 Algebra only; no topology and no measured value. A Dehn twist acts on the homology of a surface as
-`1 + n` with `n * n = 0` and `n` not zero. The photon's letters satisfy `(s - q)(s + 1/q) = 0`.
+`1 + n` with `n * n = 0`, and no number except zero kills `n`. The photon's letters satisfy `(s - q)(s + 1/q) = 0`.
 
 * `twist_forces_root`: if a multiple of `1 + n` satisfies the photon's relation, then `q * q = -1`.
 * `four_vanishes`, `ten_vanishes`: at such a `q` the quantum numbers 4 and 10 are zero.
@@ -27,7 +26,7 @@ Algebra only; no topology and no measured value. A Dehn twist acts on the homolo
 namespace QOU.Electromagnetism.PhotonSurface
 
 theorem twist_forces_root {R A : Type*} [CommRing R] [IsDomain R] [Ring A] [Algebra R A]
-    [Module.IsTorsionFree R A] {n : A} (hn : n ≠ 0) (hnn : n * n = 0) {q p u : R}
+    {n : A} (hn : ∀ c : R, c • n = 0 → c = 0) (hnn : n * n = 0) {q p u : R}
     (hqp : q * p = 1) (hu : u ≠ 0)
     (h : (u • (1 + n) - q • (1 : A)) * (u • (1 + n) + p • (1 : A)) = 0) : q * q = -1 := by
   have e1 : ((u - q) * (u + p)) • (1 : A) + (u * (2 * u - q + p)) • n = 0 := by
@@ -38,10 +37,10 @@ theorem twist_forces_root {R A : Type*} [CommRing R] [IsDomain R] [Ring A] [Alge
   have e2 : ((u - q) * (u + p)) • n = 0 := by
     have := congrArg (· * n) e1
     simpa [add_mul, smul_mul_assoc, hnn] using this
-  have c0 : (u - q) * (u + p) = 0 := (smul_eq_zero.mp e2).resolve_right hn
+  have c0 : (u - q) * (u + p) = 0 := hn _ e2
   have c1 : u * (2 * u - q + p) = 0 := by
     rw [c0, zero_smul, zero_add] at e1
-    exact (smul_eq_zero.mp e1).resolve_right hn
+    exact hn _ e1
   have c2 : 2 * u - q + p = 0 := (mul_eq_zero.mp c1).resolve_left hu
   rcases mul_eq_zero.mp c0 with h0 | h0
   · linear_combination q * c2 - 2 * q * h0 - hqp
