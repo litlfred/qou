@@ -4785,6 +4785,7 @@ import QOU.Electromagnetism.ChargeOnLoops
 import QOU.Electromagnetism.ChargedStatesOfMatter
 import QOU.Electromagnetism.ChainShare
 import QOU.Electromagnetism.CircuitShares
+import QOU.Electromagnetism.SeriesRow
 import QOU.Electromagnetism.CoherentCrossings
 import QOU.Electromagnetism.ChargeOnStrands
 import QOU.Electromagnetism.MasslessRow

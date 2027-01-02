@@ -17,3 +17,100 @@ Owner, verbatim, relayed by the swarm manager: *"keep pushing on why this share 
 - **S5.** Light multiplies a state by a phase that depends on its charge (`field-of-light`). A reading that needs more than this is not light.
 - **S6.** No measured value is used, and no comparison with one is made.
 - **S7.** "No" is an answer. The choices are counted.
+
+The rules were committed in ca32c7cf74a.
+
+## 2. Answer
+
+**Not yet. The proposed sentence is the formula itself in the words of a circuit.** But the attack makes it sharper, and it removes one assumption.
+
+1. **Why the change, and not the last resistor: this has an answer.** Adding the last resistor does the opposite of one open channel laid beside the whole row. Conductances side by side add, so a channel shows up as a change.
+2. **"One closed strand is one channel" fails as a rule.** The drop is different at every step. At most one step of the row can be one quantum, and the row does not say which.
+3. **The first resistor is the weak half.** Light would meet the whole row. With `Z₀/2` for the whole row, the formula does not come out.
+4. **No chance is needed.** As a drop in conductance the strength is `s` itself, and the Born rule is not used. As a share or a chance, it would be the odds `s/(1-s)`, and the book's form would not come out.
+5. **Light does not single out the word.** It sees only how many letters are charged.
+
+## 3. The change as a channel (question 2)
+
+Let `a` be the resistance of the row of `n`, `b = a + r` that of the row of `n+1`, `r = q^(-2n)` the last resistor. Take `X` with `r X = a b`. Then (Lean, `bypass`, `drop_is_channel`)
+
+> `X` beside the longer row gives exactly the shorter row, and `1/a - 1/b = 1/X`.
+
+For this row `X = q[n][n+1]`, in units of the first resistor (`row_product`). So bypassing the last resistor and opening a channel `X` across the whole row are the same thing for the two ends.
+
+- **Gain.** `transport-material-boundary` says that one open channel has the conductance `e²/h`. Channels lie side by side, and their conductances add. So if there is a channel, it is in the *change*. The last resistor itself lies in the row. Its value `q^(-2n)` is no conductance of a channel, and there is no reason why it should be one.
+- **Direction.** The channel is open when the observer's strand is *bypassed*. Joining the strand closes it.
+- **Limit.** `X` is defined by the two rows. That it is a channel, and fully open, is put in.
+
+**Every strand one quantum? No.** For `q > 1` the number `q[n][n+1]` grows with `n`. So the drops `1/2, 1/6, 1/12, …` at `q = 1`, and likewise for `q > 1`, are all different. If the strands are equal and each were one channel, all drops would have to be equal. So the sentence can hold at one step only. "One closed strand = one channel" is not a law from which the step at nine follows; it is a statement about that step.
+
+## 4. Where `Z₀/2` sits (question 1)
+
+`drop_over_short` and `drop_over_long` give the ratio for all three places:
+
+| `Z₀/2` is | (drop) · `Z₀/2` |
+|---|---|
+| the first resistor | `1/(q[n][n+1])` |
+| the whole row before | `q^(-n)/[n+1]` |
+| the whole row after | `q^(-(n+1))/[n]` |
+
+- **What light meets.** In the definition `α = (Z₀/2)/(h/e²)`, `Z₀/2` is the vacuum as a wave meets it, both sides together (`sheet_reflection`). If the row is the vacuum, light meets the whole row. That gives the second or the third line, and not the formula.
+- **The first line needs the vacuum twice:** as one resistor for the unit, and as `n` resistors for the row.
+- **A row with one strand is not the vacuum.** It is one strand V. The row without strands has resistance zero.
+- **Two sides are not a row.** The two sides of the vacuum lie side by side for a sheet, `Z₀` and `Z₀`. The resistors of the row lie one after the other.
+- I found no page with a resistor for a strand, or with `Z₀/2` as the first of several.
+
+## 5. Ratio or odds, chance or not (questions 3 and 4)
+
+**The sheet.** A sheet with the conductance `2a/Z₀` lies beside the vacuum with `2/Z₀`. Of the whole current it takes the share `a/(1+a)`. So the *strength* `a` is the odds of the *share*. The rule is in the denominator: the share contains the sheet, the strength does not.
+
+| Reading of `s` | Denominator | `1/α` |
+|---|---|---|
+| drop of the conductance, in units of the first resistor | one resistor, without the channel | `1/s` |
+| share of the word among all words | the whole, with the word itself | `1/s - 1` |
+
+So the two readings are not the same, and the choice follows from the reading. The book's form needs the first one. **"The share is light's strength" is, taken literally, the second one, and then it is not the book's form.** The better sentence is "the *drop* is light's strength".
+
+**Chance.**
+- `measurement-observation-intro` says that the book does not derive the Born rule. I found no other page that names it.
+- `stationary-measure-is-pivotal-trace` does give chances to words, as the steady state of a hopping process. It is for strands that are not sorted, and the page calls it a way to estimate the trace.
+- In the sheet no chance equals the strength. The amplitude sent back is `a/(1+a)`, its chance is the square, and the chance to be absorbed is `2a/(1+a)²`.
+- **Gain:** the drop in conductance needs no chance at all. So this assumption falls away. The price is section 4.
+
+## 6. Does light read the word? (question 5)
+
+- Light multiplies a state by a phase that depends on its charge (`field-of-light`). It changes no letter. The word is read, and `u` does not become `d`.
+- But the phase depends only on the *number* of charged letters. All `n` words with one different letter get the same phase. Together they have the share `q^(n-2)/[n+1]`, and `[n]` does not occur in it.
+- To find the different letter in the *last* place, all strands must be read one by one. That is more than this phase does.
+- The share belongs to one state of the row. The strength of light is the same for every charged thing. A word in one state is a property of matter; a conductance of the vacuum is a property of light. This also speaks for the drop and against the word.
+
+**So the picture of the word does not survive as light.** The number does, as a property of the row.
+
+## 7. What it replaces in the book (question 6)
+
+`em-coupling-projection` chooses three things, the numerator `q⁻¹`, the 9 and the 10, and it says that the coupling "is taken to be" their quotient.
+
+| Chosen there | With the row |
+|---|---|
+| 10 | follows from 9, one more strand |
+| `q⁻¹` | follows, up to one yes or no: which letter is the equal one |
+| 9 | still chosen |
+| "is taken to be" | still there, now as the sentence below |
+
+The row itself is new and is put in: nine strands V, sorted, closed by the trace.
+
+## 8. The shortest honest sentence
+
+> **Assumption.** Nine strands of the vacuum are a row of resistors `1, q⁻², …, q⁻¹⁶` in units of `Z₀/2`, and joining a tenth closes one open channel.
+
+By section 3 and the page `h/e² = Z₀/(2α)` this says `α = 1/(q[9][10])`, no more and no less. So it is a restatement (rule S2) and not a reason.
+
+**Choices in it:** (1) the vacuum is a row with these resistors; (2) the unit is the first one, and not the whole row; (3) nine; (4) this one step is one open channel. Beside them one yes or no: `q⁻²` or `q²` for the steps. So four choices and one sign, as in #23043. The Born rule is no longer among them.
+
+**What would be a reason:** a page or a proof for (2) or (4) that does not use the number. For (4) the test is hard, because of section 3: it must explain why the step from nine to ten is one quantum and the other steps are not.
+
+## 9. Checks
+
+- **Lean** (compiled directly, standard axioms, no `sorry`): `QOU/Electromagnetism/SeriesRow.lean` with `row_sum`, `row_product`, `bypass`, `drop_is_channel`, `drop_over_short`, `drop_over_long`, for every `n` and any commutative ring with `q q' = 1`. The full library was not built.
+- **By hand:** the growth of `q[n][n+1]`, the shares of the sheet, and sections 6 to 8.
+- **Searched:** the pages for the Born rule, for `Z₀`, and for Landauer's conductance. A page with other words may have escaped me.
