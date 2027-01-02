@@ -17,6 +17,7 @@ network, `b`, is arbitrary.
 * `exists_swaps_ge_loop`: so for some choice of that edge the swaps do at least as well.
 * `tree_swaps_ge_loop`: the case of spanning trees, which is Kirchhoff's cofactor by the matrix-tree theorem. Forests
   rooted at a ground are the same case, with the ground as one more vertex.
+* `tree_swaps_energy_le`: the same for an energy `-κ L`, with `L` nondecreasing, for example a logarithm.
 * `average_rerouted`, `average_rerouted_le`: the energies of the currents `i` of the loop, when the current of one edge is
   sent back round the loop and the other edges have half the resistance. Their average is at most `∑ i²`.
 
@@ -149,6 +150,18 @@ theorem tree_swaps_ge_loop {G : SimpleGraph V} {v : V} {p : G.Walk v v} (hp : p.
   · obtain ⟨H, hH, he⟩ := hF T hT
     refine not_cycle_subset_tree hp hH fun e hx => ?_
     rw [← he]; exact_mod_cast h (List.mem_toFinset.mpr hx)
+
+/-- **The network energy.** Let `L` be nondecreasing on the positive values, for example a logarithm, and let the energy
+be `-κ L` of the sum over `F` with `κ ≥ 0`. If that sum is positive for the loop, some choice of swaps has no more
+energy. -/
+theorem tree_swaps_energy_le {G : SimpleGraph V} {v : V} {p : G.Walk v v} (hp : p.IsCycle) (F : Finset (Finset (Sym2 V)))
+    (hF : ∀ T ∈ F, ∃ H : SimpleGraph V, H.IsAcyclic ∧ (T : Set (Sym2 V)) = H.edgeSet) {b : Sym2 V → R}
+    (hb : ∀ e, 0 ≤ b e) {c : R} (hc : 0 ≤ c) {L : R → R} (hL : ∀ x y, 0 < x → x ≤ y → L x ≤ L y) {κ : R} (hκ : 0 ≤ κ)
+    (hpos : 0 < poly F (more b p.edges.toFinset c)) :
+    ∃ e ∈ p.edges.toFinset, -(κ * L (poly F (more b (p.edges.toFinset.erase e) (2 * c)))) ≤
+      -(κ * L (poly F (more b p.edges.toFinset c))) := by
+  obtain ⟨e, he, h⟩ := tree_swaps_ge_loop hp F hF hb hc
+  exact ⟨e, he, neg_le_neg (mul_le_mul_of_nonneg_left (hL _ _ hpos h) hκ)⟩
 
 end Trees
 

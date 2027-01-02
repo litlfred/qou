@@ -143,3 +143,8 @@ np gains and nn loses, which is the difference that counting strands cannot give
 strands that should reduce to these matrices is not defined, and it cannot be symmetric
 (`rem:kirchhoff-tellegen-port-reduction-reading`). The theorem of section 2 is for positive symmetric conductances and does not
 cover it. The next question is whether an exchange of strands gives such a gyrator, for a proton and a neutron only.
+
+**With the positivity rows of the q-ILP.** The proposal for the q-ILP with
+exchanges (branch `claude/q-ilp-exchange-proposal-2027-01-02`) shows that at `q = 1` at least one strand must stay where it is. That holds for loops and swaps alike as long as
+one strand is free, so it does not change section 2. It does exclude an exchange that moves every strand, and for two
+nucleons it allows exactly two swaps or none. The tables of section 4 do not use these rows.
