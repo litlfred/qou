@@ -160,8 +160,8 @@ theorem frobenius_pairing_every_item :
         (ρ_ X).inv ≫ (X ◁ η) ≫ (α_ X X X).inv ≫ (pr ▷ X) ≫ (λ_ X).hom = 𝟙 X ∧
         (λ_ X).inv ≫ (η ▷ X) ≫ (α_ X X X).hom ≫ (X ◁ pr) ≫ (ρ_ X).hom = 𝟙 X) ∧
     ∀ {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [F : FrobeniusCopairingData R A],
-      (∀ b : A, TensorProduct.lid R A
-        (LinearMap.rTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) →
+      (∀ b : A, TensorProduct.rid R A
+        (LinearMap.lTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) →
       (∀ a b : A, pairing (R := R) F.ε a b = F.ε (a * b)) ∧
         Function.Bijective (pairing (R := R) (A := A) F.ε) :=
   ⟨fun qu =>
