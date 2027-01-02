@@ -906,3 +906,8 @@ OWNER: "T(2,9), T(3,5)-->what is simplest ribbon that intertwines, or can we do 
 ## 2027-01-02, about 17:15Z, swarm manager #2
 
 T(3,5) follow-up: drafts at e122117a3f on draft #22960, not yet read. Extra findings: force-carrier-spectral-interpretation says three results "force" [9][10], against N76 (a choice, proved free); intro-sm-26-parameters row 15 says "derived" where the cited page assumes; bound-state-frobenius-self-dual-channel gives each knot one channel, against the exact table; muon_linkSum (Lean name). Texts for the first two asked, the third if short. Cards after one reading. #22956 can land alone.
+
+## 2027-01-02, about 17:30Z, swarm manager #2
+
+LANDED: #22955 (vacuum loop on the line) at 2c3436a45d, merge 55eb1961e5, checker PASS, preflight green.
+The three results said to "force" [9][10] (author's reading, second reader asked): the axiom gives nothing on genus; the classification gives crossings 9 and 10 once genus 4 and crossing numbers are chosen; the q-dimensions exist for every n. So N76 stands. Not traced: intro-key-results calls the genus-4 surface "proved modulo Archimedean condition", chi-minus-six-chain step 5 says it is chosen.
