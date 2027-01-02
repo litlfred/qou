@@ -10,7 +10,7 @@ $$
   \mathrm{st}\!\bigl(d_{1 + \varepsilon} f(x)\bigr) = f'(x) .
 $$
 
-More generally $(f(x + h) - f(x))/h$ is finite with standard part $f'(x)$, for every real $x$ and every infinitesimal $h \neq 0$. The Jackson derivative is the case $h = \varepsilon x$. The proof is by induction on the degree. Write $D(f)$ for the quotient. It is additive in $f$, and for the polynomial $x f$ it is $(x + h) D(f) + f(x)$. The :refterm[standard-part map]{#standard-part-functor} is a ring homomorphism on the finite surreal numbers, so $\mathrm{st}\, D(xf) = x\, \mathrm{st}\, D(f) + f(x)$, which is the rule for the derivative.
+More generally $(f(x + h) - f(x))/h$ is finite with standard part $f'(x)$, for every real $x$ and every infinitesimal $h \neq 0$. The Jackson derivative is the case $h = \varepsilon x$. The proof is by induction on the degree. Write $D(f)$ for the quotient. It is additive in $f$, and for the polynomial $x f$ it is $(x + h) D(f) + f(x)$. The :refterm[standard-part map]{#meqou-foundations:standard-part-functor} is a ring homomorphism on the finite surreal numbers, so $\mathrm{st}\, D(xf) = x\, \mathrm{st}\, D(f) + f(x)$, which is the rule for the derivative.
 
 The number $d_{1 + \varepsilon} f(x)$ need not be born by day $\omega$. For $f(x) = x^2$, $x = 2$ and $\varepsilon = 1/\omega$ it is $4 + 2\varepsilon$, which is born later ([proof](#rem:birthday-grading-remark)).
 
