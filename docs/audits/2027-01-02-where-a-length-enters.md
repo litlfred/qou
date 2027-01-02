@@ -29,14 +29,14 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 
 *Part two, on the network with edge lengths and on whether the conductance is a property of `L`, starts at section 9. Its answer is in section 11.*
 
-**No derived ratio of two lengths, one of the charge line and one of light, was found. And in the book's own dimensions a length is not what is missing.**
+**No derived ratio of two lengths, one of the charge line and one of light, was found. And in four dimensions, and in contact dimension 3, a length is not what is missing.**
 
 - The book has one unit of length, taken from a measured mass. Every other length is that unit times a pure number, or a number in a geometry whose size was set by hand.
 - No page searched gives the charge line `L` a length. The axioms S0 to S2 contain no metric.
 - Five places come near. Each fails at least one rule (section 4).
 - **Hydrogen shows `α`, but does not fix it** (section 5). Its length over its time is `αc/2` on every level, and the electron's mass drops out. That number is the strength that was put in.
 - No page gives a charged pair a length per tick of the clock in units of the electron's Compton length.
-- In four dimensions, and in contact dimension 3, the photon's own term has a coefficient without length. So what is missing is a pure number in front of that term, relative to the charges. A length would only be needed in other dimensions.
+- In four dimensions, and in contact dimension 3, the photon's own term has a coefficient without length. So what is missing is a pure number in front of that term, relative to the charges. In other dimensions a length is needed. One of them is in the book: contact dimension 5 (section 6).
 
 ## 3. The table
 
@@ -50,9 +50,10 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | [Unit of nuclear length](../../folio/meqou-standard-model/nuclear-interactions/nuclear-length-unit.md) | reduced Compton length of the pion | unit | measured mass |
 | [Nuclear spacing, N47](../../folio/meqou-foundations/introduction/intro-named-choices.md) | spacing 3/2 of that unit, range 1/2 of it | ratio | chosen |
 | [Uniform sphere](../../folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md) | nuclear charge radius | ratio | chosen |
+| [Coulomb cell](../../folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md) | nuclear charge radius `q² A^(1/3)` in units of the pion's length | ratio | chosen |
 | [Bag radius](../../folio/meqou-standard-model/eightfold-way/bag-pressure-balance-leaves-radius-free.md) | radius of a nucleon | free | proved free |
 | [Lattice of N64](../../folio/meqou-annexes/appendix-standard-model/bring-wall-lattice.md) | spacing `a` | unit | chosen, no value |
-| [Decay length on the lattice of N64](../../folio/meqou-annexes/appendix-standard-model/effective-action-details.md) | `q = e^(a/ξ)`, so `ξ/a = 1/ln q` | ratio | derived on the lattice; no page says which particle `ξ` belongs to |
+| [Decay length on the lattice of N64](../../folio/meqou-annexes/appendix-standard-model/effective-action-details.md) | `q = e^(a/ξ)`, so `ξ/a = 1/ln q` | ratio | chosen: the page calls it equivalent to a clause of N64, and not derived without it; no page says which particle `ξ` belongs to |
 | [Bohr radius](../../folio/meqou-empirics/predicted-spectra/bohr-model-physical-scale.md) | `ħ/(mcα)` | ratio to the Compton length is `1/α` | rests on the hypothesis `κ = αħc` |
 | [H₂ bond length](../../folio/meqou-standard-model/molecular-construction/h2-bond-length-interpretation.md) | `q²` read as a length | ratio | a reading |
 | [Edge of the regular cells](../../folio/meqou-geometry-and-mass/q-geometry/q-cell-fcc-deficit-closed-form.md) | `2 ln q` in hyperbolic space | number | chosen edge, in units of the radius of curvature |
@@ -63,7 +64,7 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | Hyperbolic volumes, e.g. the [Borromean scale](../../folio/meqou-standard-model/mass-theory/binding-scale-catalan.md) | volume at curvature −1, used as a mass or an energy | number | volume derived, its use chosen |
 | [Planck step](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-planck-step.md) | the circuit of the fibre, set to 1 | angle, "no length scale" | derived number of steps, no length |
 | [Planck length in `q`](../../folio/meqou-standard-model/information-theory/g-q-closed-form.md) | `ℓ_P² = ħG/c³ = q` in the model's units | number | derived from defined quantities; `G_q` is in no field equation |
-| [Speed of light](../../folio/meqou-foundations/lifting-and-descent/information-speed-of-light.md) | weight across the fibre over weight along it, `1/(q−1)` | ratio of weights | derived from the connection |
+| [Speed of light](../../folio/meqou-foundations/lifting-and-descent/information-speed-of-light.md) | weight across the fibre over weight along it, `1/(q−1)` | ratio of weights | chosen: a definition, from the weights of the connection |
 | [Distance from the Dirac operator](../../folio/meqou-geometry-and-mass/mass-endomorphism/finite-connes-forces-trivial-kernel.md) | distance between states | number | finite only after a quotient; no distance between charges |
 | [Lattice Maxwell page](../../folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-hodge-continuum-maxwell-limit.md) | spacing `a` across and `a/q` along the fibre | ratio `q` | chosen in the statement |
 | [Fringe wavelength](../../folio/meqou-foundations/measurement-observation/double-slit-q-phase.md) | `q` times the de Broglie wavelength | ratio `q` | derived there; it belongs to the probe particle, not to `L` |
@@ -84,18 +85,18 @@ Owner, 2027-01-02, as relayed by the swarm manager: *"work all options."* This i
 | Spacing `a` of the Maxwell lattice | a free step `γ` | `a/γ`, called the speed of light there |
 | Radius in hydrogen | powers of `q` in the twist | `2a₀` per power of `q` (a reading, section 5) |
 | Radius in hydrogen | `ħ` over the binding energy | `αc/2` (section 5) |
-| Circle of the Fefferman metric | it is the clock | length zero |
+| Circle of the Fefferman metric | not the clock: the clock is the Reeb flow on the contact space below it | length zero |
 
 The [survey of units](2026-12-12-units-and-scale-factors-survey.md) found before that the angle clock and the Planck clock differ by a factor that only gravity would fix, and that no page derives an energy per step. I found nothing that changes this.
 
-**What was searched.** All pages of the five volumes for the words for lengths, radii, areas, volumes, distances, spacings, fibre sizes, geodesics and metrics, and all block titles and labels with such words. I read the pages in the table, and not every hit. Pages that only compare a length with a measurement are left out.
+**What was searched.** All pages of the five volumes for the words for lengths, radii, areas, volumes, distances, spacings, fibre sizes, geodesics and metrics, and all block titles and labels with such words. I read the pages in the table, and not every hit. Pages that only compare a length with a measurement are left out. The table is not proved complete.
 
 ## 4. The five that come near
 
 | Candidate | C1 derived | C2 same geometry | C3 line and light | C4 enters the force |
 |---|---|---|---|---|
 | Planck length over the circle of the fibre (Kaluza–Klein) | no: the circle has no length | no | no | no |
-| Weights across and along the fibre, `c_q` | yes | yes | light yes, line no | no |
+| Weights across and along the fibre, `c_q` | in part: a definition on weights of the connection | yes | light yes, line no | no |
 | Spacings `a` and `a/q` of the Maxwell lattice | no: the spacing is a hypothesis | yes | no | it is there, and drops out |
 | Compton length over Bohr radius | no | yes | no | it is `α` itself |
 | Length per tick in hydrogen, over the Compton length | no | yes | no | `2/α`, the same number again |
@@ -105,7 +106,7 @@ None passes C1 to C3. By O2 none is evaluated.
 **Kaluza–Klein.** The rule needs a circle with a length, and a Planck length in the same metric.
 - On the book's Lorentzian circle bundle the circle is a light ray, so its length is zero.
 - On the contact space the circuit is set to 1 by convention. Rescaling the contact form changes the circle and the base differently.
-- The circle is the clock of the book. No page says that it is the circle on which `L` is carried.
+- The circuit on the contact space is the clock of the book. The circle of the light rays is a second circle, above that space. No page says that either is the circle on which `L` is carried.
 - `G_q` is a defined number and stands in no field equation.
 
 **The speed of light.** It compares two directions, not two objects. The direction along the fibre is time and not the charge line.
@@ -122,7 +123,7 @@ So it is `1/(4πε · distance)` with the true distance. **`q` drops out**, and 
 
 The owner asked to look at length over time in the Bohr model. All of it below follows from [the Bohr model page](../../folio/meqou-empirics/predicted-spectra/bohr-model-from-scale-balance.md), and is proved in [`HydrogenLengthAndClock.lean`](../../folio/quantum-observable-universe/lean/QOU/Observations/HydrogenLengthAndClock.lean).
 
-**Length in ticks.** The twist of the label `n − 1` is `q^((n²−1)/2)`, by [the square of the time operator](../../folio/meqou-foundations/quantum-observable-universes/super-time-square.md). If it is `q^k`, then
+**Length in ticks.** The twist of the label `n − 1` is `q^((n²−1)/2)`, by [the square of the time operator](../../folio/meqou-foundations/quantum-observable-universes/super-time-square.md). If it is `q^k`, and different powers of `q` differ, then
 
 r_n = a₀ (1 + 2k).
 
@@ -147,9 +148,11 @@ A term quadratic in the field needs a coefficient. Count how it changes when all
 - On a space of dimension `D` the term scales with `μ^(D−4)`. It has no length exactly for `D = 4`, the dimension of N64.
 - On a contact space of dimension `2n+1`, rescale the contact form by `μ`. The term scales with `μ^(n−1)`. It has no length exactly for `n = 1`. The book already has this, as `u^(2n−2)` for a rescaling by `u²`, on [routes to a gravitational coupling](../../folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-routes.md).
 
-So in the two settings the book uses, the coefficient is a pure number. A ratio of lengths could be equal to it, but nothing asks for one. On a surface, such as Bring's, a length is needed.
+So for `D = 4` and for `n = 1` the coefficient is a pure number. A ratio of lengths could be equal to it, but nothing asks for one. On a surface, such as Bring's, a length is needed.
 
-**A correction to [the note on the size of a unit of charge](2027-01-02-size-of-a-unit-of-charge.md).** It says that the book's action has no term quadratic in the curvature. That is right for the canonical action. But [the curvature–Levi functional](../../folio/meqou-foundations/models-of-qous/q-yang-mills-levi.md) does have one. In contact dimension 3 its coefficient at weak field is 1. This does not give a strength:
+**The book also has a case with a length.** Its curvature–Levi functional is defined with the self-dual part of the curvature. That part needs contact dimension 5, so `n = 2`. There the term scales with `μ`, and its coefficient carries a length. Contact dimension 3 is a second reading, with the whole curvature across the fibre in place of the self-dual part. The page on routes to a gravitational coupling says both.
+
+**A correction to [the note on the size of a unit of charge](2027-01-02-size-of-a-unit-of-charge.md).** It says that the book's action has no term quadratic in the curvature. That is right for the canonical action. But [the curvature–Levi functional](../../folio/meqou-foundations/models-of-qous/q-yang-mills-levi.md) does have one. Read in contact dimension 3, with the whole curvature across the fibre in place of the self-dual part, its coefficient at weak field is 1. As defined, in contact dimension 5, the 1 stands in a unit of length that is not given. This does not give a strength:
 - the connection in it is the instanton connection, not that of `L`;
 - it has only the part of the field across the fibre. The part along the clock, which carries the force between charges at rest, is absent;
 - it has no source, so the 1 is not relative to anything.
@@ -208,7 +211,7 @@ A and B are exchanged by `K → 1/(4π²K)`. Form A goes to 0 for `q → 1`, and
 
 - **Is the conductance a property of `L`? No, not the ordinary one.** `L` gives the unit in which it is counted, because its charges are whole numbers. How many units there are belongs to the vacuum round `L`. The braiding is a property of `L`.
 - **Edge lengths can be put in, and `1/r` follows.** On the tetrahedra and octahedra the edge length then drops out of the force. What stays is the free constant `ε`.
-- **No law of a network fixes the scale of the conductances.** This is proved in Lean.
+- **None of the laws checked here fixes the scale of the conductances:** Kirchhoff, elimination, re-gluing, star and triangle. This is proved in Lean. Section 13 names what is not covered.
 - **If the ordinary conductance is zero, the charged world does collapse:** there is no light and no charge that can stand alone.
 
 ## 12. The conductance and `L`
@@ -286,6 +289,7 @@ Nature satisfies the second inequality. The first has no number here to compare 
 
 ## 16. What part two does not show
 
-- It does not show that `K` can never be derived. It shows that no law of a network can do it, and that the strand axioms do not contain it.
+- Rule O3 (no comparison with a measured number) was kept in part one. Part two compares with one in section 12, and says so there.
+- It does not show that `K` can never be derived. It shows that the laws checked here cannot do it, and that the strand axioms do not contain it.
 - The checks of re-gluing are single examples for the two negative results. For the two positive ones there is an argument by hand.
 - The product of strands and network in section 12 is read from the axioms and is not in Lean.
