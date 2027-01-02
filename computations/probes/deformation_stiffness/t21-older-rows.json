@@ -1,0 +1,366 @@
+[
+ {
+  "row": "Davies-Nix, binding, Q_beta and Q_alpha, prolate arm",
+  "calculation": "davies_nix",
+  "figures": {
+   "binding_median_pct": {
+    "K": "1.05147565",
+    "C": "0.81640999",
+    "F": "0.81640999"
+   },
+   "binding_mean_pct": {
+    "K": "1.41124713",
+    "C": "1.11111145",
+    "F": "1.11111145"
+   },
+   "qbeta_median_pct": {
+    "K": "24.4297932",
+    "C": "21.3917965",
+    "F": "21.3917965"
+   },
+   "qalpha_all_median_abs_rel_err_pct": {
+    "K": "18.5832353",
+    "C": "27.5173482",
+    "F": "27.5173482"
+   },
+   "qalpha_heavy_A_ge_150_median_abs_rel_err_pct": {
+    "K": "16.3658283",
+    "C": "26.2639144",
+    "F": "26.2639144"
+   },
+   "Q_alpha_208Pb_MeV": {
+    "K": "-3.4681752",
+    "C": "-4.7184276",
+    "F": "-4.7184276"
+   }
+  }
+ },
+ {
+  "row": "Davies-Nix, lower-energy shape",
+  "calculation": "davies_nix",
+  "figures": {
+   "binding_median_pct": {
+    "K": "1.05669117",
+    "C": "0.67761131",
+    "F": "0.67761131"
+   },
+   "binding_mean_pct": {
+    "K": "1.41660625",
+    "C": "0.94920436",
+    "F": "0.94920436"
+   },
+   "qbeta_median_pct": {
+    "K": "24.0613036",
+    "C": "19.8472787",
+    "F": "19.8472787"
+   },
+   "qalpha_all_median_abs_rel_err_pct": {
+    "K": "19.8320709",
+    "C": "28.7263833",
+    "F": "28.7263833"
+   },
+   "qalpha_heavy_A_ge_150_median_abs_rel_err_pct": {
+    "K": "17.1660741",
+    "C": "27.3601472",
+    "F": "27.3601472"
+   },
+   "Q_alpha_208Pb_MeV": {
+    "K": "-1.9287792",
+    "C": "-1.9287792",
+    "F": "-1.9287792"
+   }
+  }
+ },
+ {
+  "row": "Nilsson attenuation, skewness 4",
+  "calculation": "nilsson",
+  "figures": {
+   "binding_2542_median_pct": {
+    "K": "1.01794329",
+    "C": "0.86049648",
+    "F": "0.95903659"
+   },
+   "binding_2542_mean_pct": {
+    "K": "1.59163070",
+    "C": "1.49137683",
+    "F": "1.56595229"
+   },
+   "qbeta_1009_median_pct": {
+    "K": "11.3244850",
+    "C": "13.4580519",
+    "F": "11.5082379"
+   },
+   "qalpha_heavy_A_ge_150_median_pct": {
+    "K": "21.1908520",
+    "C": "22.4735746",
+    "F": "19.6629163"
+   },
+   "wkb_6_emitter_prolate_BCS_median_abs_dex": {
+    "K": "1.65256291",
+    "C": "2.08317573",
+    "F": "1.85808749"
+   },
+   "Q_alpha_208Pb_derived_MeV": {
+    "K": "-0.3570569",
+    "C": "-0.4372848",
+    "F": "0.05665260"
+   }
+  }
+ },
+ {
+  "row": "Nilsson attenuation, symmetric shell",
+  "calculation": "nilsson",
+  "figures": {
+   "qbeta_1009_median_pct": {
+    "K": "11.1453264",
+    "C": "13.0127301",
+    "F": "10.6025171"
+   }
+  }
+ },
+ {
+  "row": "Shared A-4, single Yukawa",
+  "calculation": "shared_alpha",
+  "figures": {
+   "binding_2542_median_pct": {
+    "K": "0.56111170",
+    "C": "0.83466791",
+    "F": "0.57257712"
+   },
+   "binding_2542_mean_pct": {
+    "K": "1.15044187",
+    "C": "1.49087408",
+    "F": "1.19378290"
+   },
+   "qbeta_1009_median_pct": {
+    "K": "9.74097584",
+    "C": "9.74097584",
+    "F": "9.74097584"
+   },
+   "qalpha_1051_median_pct": {
+    "K": "18.7701224",
+    "C": "23.5460506",
+    "F": "20.6542430"
+   },
+   "qalpha_heavy_A_ge_150_median_pct": {
+    "K": "17.0389853",
+    "C": "20.8328334",
+    "F": "17.6982639"
+   },
+   "wkb_6_emitter_prolate_BCS_median_abs_dex": {
+    "K": "1.41998536",
+    "C": "2.23197284",
+    "F": "2.11673616"
+   },
+   "Q_alpha_208Pb_derived_MeV": {
+    "K": "-0.0740531",
+    "C": "-0.2247075",
+    "F": "0.28943830"
+   }
+  }
+ },
+ {
+  "row": "Shared A-4, double Yukawa",
+  "calculation": "shared_alpha",
+  "figures": {
+   "qalpha_1051_median_pct": {
+    "K": "22.7112969",
+    "C": "24.8812876",
+    "F": "21.1946066"
+   },
+   "wkb_6_emitter_prolate_BCS_median_abs_dex": {
+    "K": "0.69213404",
+    "C": "2.00100360",
+    "F": "1.94893457"
+   },
+   "Q_alpha_208Pb_derived_MeV": {
+    "K": "-0.3055995",
+    "C": "-0.4599718",
+    "F": "0.05665260"
+   }
+  }
+ },
+ {
+  "row": "Signed Lande-Nordheim, composite Q_beta",
+  "calculation": "shared_alpha",
+  "figures": {
+   "binding_2542_median_pct": {
+    "K": "0.56167424",
+    "C": "0.83380454",
+    "F": "0.56707660"
+   },
+   "qbeta_1009_median_pct": {
+    "K": "9.72731403",
+    "C": "9.72731403",
+    "F": "9.72731403"
+   }
+  }
+ },
+ {
+  "row": "3D Lande-Nordheim, six emitters",
+  "calculation": "shared_alpha",
+  "figures": {
+   "derived_3D_arm6_vs_gs_median_pct": {
+    "K": "63.8790136",
+    "C": "63.8790136",
+    "F": "63.8790136"
+   }
+  }
+ },
+ {
+  "row": "Atlas weld, binding and composite Q_beta",
+  "calculation": "atlas",
+  "figures": {
+   "binding_2548_median_pct": {
+    "K": "0.56040300",
+    "C": "0.81808518",
+    "F": "0.56248583"
+   },
+   "binding_2548_mean_pct": {
+    "K": "1.13117325",
+    "C": "1.30741130",
+    "F": "1.13207162"
+   },
+   "rest_mass_2548_median_pct": {
+    "K": "0.00570630",
+    "C": "0.00720675",
+    "F": "0.00503513"
+   },
+   "qbeta_1013_unified_median_pct": {
+    "K": "9.74541287",
+    "C": "9.74541287",
+    "F": "9.74541287"
+   },
+   "qbeta_1009_canonical_median_pct": {
+    "K": "9.70468555",
+    "C": "9.70468555",
+    "F": "9.70468555"
+   }
+  }
+ },
+ {
+  "row": "Hellmann-Feynman Nilsson, parabola arm",
+  "calculation": "isobaric",
+  "figures": {
+   "qbeta_1009_median_pct": {
+    "K": "15.6318782",
+    "C": "14.8977376",
+    "F": "14.8977376"
+   }
+  }
+ },
+ {
+  "row": "Hellmann-Feynman Nilsson, single-Yukawa arm",
+  "calculation": "isobaric",
+  "figures": {
+   "qbeta_1009_median_pct": {
+    "K": "9.98594384",
+    "C": "9.98594384",
+    "F": "9.98594384"
+   },
+   "binding_2542_median_pct": {
+    "K": "0.86049648",
+    "C": "0.86049648",
+    "F": "0.95903659"
+   }
+  }
+ },
+ {
+  "row": "Two-harmonic damping",
+  "calculation": "isobaric",
+  "figures": {
+   "wkb_6_emitter_prolate_BCS_median_abs_dex": {
+    "K": "1.59888051",
+    "C": "1.79612099",
+    "F": "1.79612099"
+   }
+  }
+ },
+ {
+  "row": "Second harmonic + K4 quartet",
+  "calculation": "surface",
+  "figures": {
+   "qalpha_1051_median_pct": {
+    "K": "15.5911976",
+    "C": "16.9794603",
+    "F": "14.5182657"
+   },
+   "qalpha_band_A150_to_179_median_pct": {
+    "K": "16.2653309",
+    "C": "18.5620984",
+    "F": "17.2580502"
+   },
+   "qalpha_band_A180_to_209_median_pct": {
+    "K": "25.8595629",
+    "C": "38.0571974",
+    "F": "40.0400766"
+   },
+   "qalpha_mid_544_A150_to_209_median_pct": {
+    "K": "19.4509787",
+    "C": "25.7879490",
+    "F": "21.4540775"
+   },
+   "Q_alpha_208Pb_derived_MeV": {
+    "K": "-0.2397457",
+    "C": "-0.3904001",
+    "F": "0.35977487"
+   }
+  }
+ },
+ {
+  "row": "Hartree-Thomas-Fermi-Scott, Q_beta",
+  "calculation": "coupled",
+  "figures": {
+   "median_rel_err_pct": {
+    "K": "9.72515820",
+    "C": "9.72515820",
+    "F": "9.72515820"
+   }
+  }
+ },
+ {
+  "row": "Hartree-Thomas-Fermi-Scott, Q_alpha",
+  "calculation": "coupled",
+  "figures": {
+   "qalpha_1051_median_pct": {
+    "K": "23.3109085",
+    "C": "25.2562446",
+    "F": "21.4099414"
+   },
+   "qalpha_heavy_actinide_A_ge_220_median_pct": {
+    "K": "6.23868305",
+    "C": "11.7679439",
+    "F": "12.3074393"
+   },
+   "wkb_6_emitter_median_abs_dex": {
+    "K": "0.68736906",
+    "C": "2.05715329",
+    "F": "1.99297610"
+   }
+  }
+ },
+ {
+  "row": "c1bP, binding and Q_alpha",
+  "calculation": "c1bp8",
+  "figures": {
+   "binding_2548_median_pct": {
+    "K": "0.52754465",
+    "C": "0.62121305"
+   },
+   "qalpha_1051_median_pct": {
+    "K": "20.0678701",
+    "C": "20.0678701"
+   }
+  }
+ },
+ {
+  "row": "c1bP, two-mass Q_beta",
+  "calculation": "c1bp20",
+  "figures": {
+   "qbeta_1009_two_mass_median_pct": {
+    "K": "11.7463884",
+    "C": "10.7515063"
+   }
+  }
+ }
+]

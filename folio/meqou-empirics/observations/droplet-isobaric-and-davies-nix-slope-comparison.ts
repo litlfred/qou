@@ -10,6 +10,7 @@ export default remark({
     "meqou-standard-model:def:droplet-isobaric-and-davies-nix-slope",
     "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
     "meqou-standard-model:def:prolate-fcc-quadrupole-wkb",
+    "meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors",
   ],
   computation: {
     engine: "mpmath",
@@ -42,6 +43,7 @@ export default remark({
     "wkb",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 14:29Z (\"Yes, with spherical floor, open PR\"): the prolate variants count the deformation energy as the proved cost; Variant 5 takes the lower-energy shape and now feeds the half-lives; Variant 4 keeps the wrong sign as a labelled control." },
     {
       kind: "status",
       date: "2026-12-09",
