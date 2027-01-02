@@ -5,7 +5,8 @@ the canonical closure is a connected sum with one summand for each nucleon, and
 each summand needs at least two generators.
 
 **Step 1: few bridges give few generators.** Write $S(L)$ for the double cover of
-$S^3$ branched over $L$. Suppose $L$ has a position with $m$ maxima. A level sphere
+$S^3$ branched over $L$. Suppose $L$ has a position with $m$ maxima. After an
+isotopy that keeps their number, all maxima lie above all minima. A level sphere
 between the maxima and the minima cuts $S^3$ into two balls, and each of them meets
 $L$ in $m$ unknotted arcs. The double cover of a ball branched over $m$ unknotted
 arcs is a handlebody of genus $m - 1$. So $S(L)$ is a union of two handlebodies of

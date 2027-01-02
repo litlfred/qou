@@ -12,7 +12,7 @@ infinite group, which we glue together from two groups of matrices.
 Following the eleven letters of the word gives the colours $1, b, c$ back, and
 $bc \ne cb$. This is a finite check.
 
-**The proton block on the $\sigma^{-1}$ branch.** A search in small groups finds no such
+**The proton block on the $\sigma^{-1}$ branch.** A search in some small groups found no such
 colouring, so we build a group for it. Take the colours
 
 $$

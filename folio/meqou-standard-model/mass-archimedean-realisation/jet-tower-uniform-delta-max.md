@@ -20,7 +20,9 @@ $$
 So $\Delta_{\max} = (w(V)+w(U))/(1-r)$ bounds every level, and for $z < 1$ the contributions
 tend to $0$. The function $\mathfrak{m}$ is the single-generator and the pair term of the
 [mass-endomorphism tower](#ident:mass-endomorphism-tower), and $z$ is there the
-Markov parameter $q^3/(q^2+1)$, which is at most $1$ for $q \le 1.46$.
+Markov parameter $q^3/(q^2+1)$, which is at most $1$ for $q \le 1.46$. The tower has the absolute value
+$|V_iV_j|$ in the pair term. That is the case of non-negative values here, and replacing each $V_i$ by
+$|V_i|$ changes neither the hypotheses nor the bound.
 
 **What is a reading.** The proposition takes $z^{n-1}V_i$ as the generator values at level
 $n$, one factor $z$ for each step of the tower. This is a choice. The [convergence of the

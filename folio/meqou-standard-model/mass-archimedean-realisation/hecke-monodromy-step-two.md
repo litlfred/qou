@@ -6,7 +6,7 @@ following properties.*
 1. *Its monodromy factors through the map $\pi_1(\mathbb{C} \setminus \Delta) \to B_3$ given by the
    motion of the three roots of $P$, and through the Hecke algebra $H_3(q)$, whose generators
    $g_1, g_2$ satisfy $g_i^2 = (q - q^{-1})g_i + 1$ and $g_1g_2g_1 = g_2g_1g_2$.*
-2. *A simple loop around a point of $\Delta$ acts by a conjugate of $g_1$. So its monodromy $T$
+2. *A simple counterclockwise loop around a point of $\Delta$ acts by a conjugate of $g_1$. So its monodromy $T$
    satisfies $(T - q)(T + q^{-1}) = 0$.*
 3. *For $q = 1$ this $T$ is an involution: it exchanges the two tensor factors that belong to the two
    roots of $P$ that meet at the point.*
@@ -28,7 +28,7 @@ It is [flat](#prop:kz-flat-every-n), and it descends to unordered configurations
 symmetric group permutes the tensor factors. The Casimir $\Omega$ has the eigenvalues $\tfrac12$ on the
 symmetric and $-\tfrac32$ on the antisymmetric part. So a half turn of two neighbouring points acts with the
 eigenvalues $e^{\pi i\lambda/2}$ and $-e^{-3\pi i\lambda/2}$. Multiplying each half turn by
-$e^{\pi i \lambda/2}$ makes them $q$ and $-q^{-1}$. This is the monodromy representation that Kohno and
+$e^{\pi i \lambda/2}$, which is tensoring with a flat line bundle, makes them $q$ and $-q^{-1}$. This is the monodromy representation that Kohno and
 Drinfeld identified with the representation of $H_3(q)$ on the tensor power
 \cite{kohno1987,drinfeld1990}; the passage to the Hecke algebra is that of Jones \cite{jones1987}. The bundle
 of the statement is the pull-back of this one along $z \mapsto \{X_1(z), X_2(z), X_3(z)\}$. For $q = 1$ we have
