@@ -18707,3 +18707,5 @@ import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.StandardModel.HiggsGaugeEmbeddingPremise
 import QOU.StandardModel.SymmetricSquareOnStrandSets
 import QOU.Core.QKostantSquare
+import QOU.MassTheory.MTower.NucleonColouredJones
+import QOU.StandardModel.Particles.SectorTwists
