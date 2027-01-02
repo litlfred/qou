@@ -98,7 +98,7 @@ theorem exists_nonzero_trLim_orthogonal :
     towerSpan_heckeColimit q hq0 hq2 hq21 hgen
   refine ⟨ofLimₐ ℝ q q⁻¹ 2 x, ?_, ?_⟩
   · intro h
-    exact hx0 (ofLimₐ_injective hq0 hq2 2 (by rw [h, map_zero]))
+    exact hx0 (ofLimₐ_injective q q⁻¹ 2 (by rw [h, map_zero]))
   · have hrad : ofLimₐ ℝ q q⁻¹ 2 x ∈
         rad (heckeColimitMarkovTrace q hq0 hq2 hq21 hgen) := by
       refine mem_rad_of_exhausted (heckeColimitMarkovTrace q hq0 hq2 hq21 hgen)
