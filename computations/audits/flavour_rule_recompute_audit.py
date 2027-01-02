@@ -13,6 +13,8 @@ except the AME2020 masses the published Q_alpha rows are already scored on.
 
 The ruled reading used for numbers: one letter sigma for every pair and the
 parameter p of F set to q. "proton = neutron" does not use p = q; the sizes do.
+Two more columns keep the average: for every mixed pair, and (section chain) for
+the proton-neutron pair only, with all quark pairs sigma.
 
 Sections (run one with --section NAME):
   algebra    the two rules in H_2, H_3 and on F (x) F, exact
@@ -194,6 +196,12 @@ def sec_nucleon() -> None:
     exact("nn/pp weight ratio is q^4", z / (z - h), q**4)
 
 
+def quarks_same(name: str, value) -> None:
+    """Record a chain value with every quark pair sigma and the proton-neutron pair averaged."""
+    print(f"    quarks sigma, pn averaged: {name}: {show(value, 7)}")
+    OUT.setdefault("chain_quarks_sigma_pn_averaged", []).append({"quantity": name, "value": fmt(mp.mpf(value))})
+
+
 def sec_chain() -> None:
     print("chain")
     import _path_bridge  # noqa: F401
@@ -205,6 +213,7 @@ def sec_chain() -> None:
                pp=f([(1, 0)]), nn=f([(1, -A.h)]), pn=f([(1, A.D_PN)]))
     new = dict(p=f(u0) + f(u1), n=f(u0) + f(u1), pp=f([(1, 0)]), nn=f([(1, 0)]), pn=f([(1, 0)]))
     avg = dict(old, nn=old["pp"], n=f(A._NEUTRON_G0) + f(u1))  # u1 has the letter sigma at the like pair
+    pnavg = dict(new, pn=old["pn"])  # quark pairs all sigma, the proton-neutron pair averaged
     B = lambda t, Z, N: (Z*t["p"] + N*t["n"] + max(0, Z-1)*t["pp"] + max(0, N-1)*t["nn"]  # noqa: E731
                          + (t["pn"] if Z and N else 0))
     rows = json.loads((ROOT / "computations/mass-table-comprehensive.witness.json").read_text())["data"]["rows"]
@@ -214,6 +223,7 @@ def sec_chain() -> None:
     check("B_sym_1d column reproduced, largest deviation [MeV]", dev, "0", "1e-3")
     for nm, k in (("2H", (1, 1)), ("3H", (1, 2)), ("3He", (2, 1)), ("4He", (2, 2))):
         row("chain", f"B_sym_1d {nm} [MeV]", B(old, *k), B(new, *k), B(avg, *k))
+        quarks_same(f"B_sym_1d {nm} [MeV]", B(pnavg, *k))
     ame = json.loads((ROOT / "computations/data/ame2020.json").read_text())["entries"]
     ab = {(int(e["Z"]), int(e["N"])): e for e in ame}
     ok = lambda e: e and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None  # noqa: E731
@@ -223,7 +233,7 @@ def sec_chain() -> None:
                 ["M3a_kA_plaquette_pos"]["per_A"]["A=4"]["bind_exact_in_Eosc_MeV"])
     in_table = {(r["Z"], r["N"]) for r in rows}
     res = {}
-    for nm, t in (("old", old), ("new", new), ("avg", avg)):
+    for nm, t in (("old", old), ("new", new), ("avg", avg), ("pnavg", pnavg)):
         b4 = 2 * B(t, 4, 4) - B(t, 6, 6)
         R = []
         for e in ame:
@@ -249,6 +259,7 @@ def sec_chain() -> None:
     check("Q_alpha mixed, all, median error (published)", res["old"]["Q_alpha mixed, all: median error [%]"], "320.3", "0.05")
     for k in res["old"]:
         row("chain", k, res["old"][k], res["new"][k], res["avg"][k])
+        quarks_same(k, res["pnavg"][k])
 
 
 def sec_beta() -> None:
