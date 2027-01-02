@@ -1,7 +1,7 @@
 # Does the electrical network pay for a nuclear bond? (2027-01-02)
 
 Bean qou-6ldx. Owner, 2027-01-02 15:11:51Z, on "nothing in the paper pays for a bond yet": *"electriucal network"*.
-Continues [what pays for a nuclear bond](2027-01-02-what-pays-for-a-bond.md). Research only: no page changes, no measured
+Continues [what pays for a nuclear bond](2027-01-02-what-pays-for-a-bond.md). Section 2 is the page `prop:network-prefers-swaps`; the rest is research only: no measured
 value is used, and no alternative is chosen by its number.
 
 **Answer.** Partly for the shape of the bonds; not yet for their size, nor for two neutrons.
@@ -95,8 +95,8 @@ Take `c = 1`; only `c/m` enters **G**.
   conductance 2 beside an existing 2 multiplies the sum by at most 2.) So among exchanges by swaps, one strand pair for
   each bond is enough. By hand. For all exchanges this was checked only up to five nucleons (numeric).
 
-All exchanges of two, three and four nucleons with three strands each, for **G** with `m = 1` (numeric,
-`computations/probes/strands_as_conductors/windows.py` for the cases, then exact thresholds):
+All exchanges of two, three and four nucleons with three strands each, for **G** with `m = 1` (the cases
+from a floating-point scan that is not kept in the repository, then exact thresholds):
 
 | Nucleons | Cheapest exchange as `κ` grows |
 |---|---|
