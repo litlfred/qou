@@ -4,7 +4,8 @@ Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page te
 (owner ruling 2026-08-02). Owner, 2027-01-02: "work all options." This is option M.
 
 K is the coefficient of the photon's own (curvature-squared) term. Earlier notes found that no page fixes
-it (`d4-weight-from-the-two-three-move`, §7).
+it (`d4-weight-from-the-two-three-move`, §7). **Scope of the answer below:** it covers the conditions named
+in §2 (anomaly, index, level/θ) and the supertrace sums of §3, not every conceivable condition.
 
 ## 1. Rules, fixed before the derivation
 
