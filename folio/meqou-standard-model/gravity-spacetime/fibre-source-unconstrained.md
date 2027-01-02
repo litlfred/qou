@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $M$ an $R$-module. Let $G$, $g$, $T$ be symmetric bilinear forms on $M$, let $\theta$ be a linear form, and let $K \in M$ satisfy $g(K,K) = T(K,K) = 0$ and $\theta(K) = 0$. Then for every unit $\kappa$ and all $\Lambda, L \in R$ there is a symmetric bilinear form $S$ with $\kappa\, S(K,K) = G(K,K)$ such that
+Let $R$ be a commutative ring and $M$ an $R$-module. Let $G$, $g$, $T$ be symmetric bilinear forms on $M$, let $\theta$ be a linear form, and let $K \in M$ satisfy $g(K,K) = T(K,K) = 0$ and $\theta(K) = 0$. Then for every unit $\kappa$ and all $\Lambda, L \in R$ the form $S = \kappa^{-1}(G + \Lambda g - L\,\theta\otimes\theta) - T$ is symmetric and bilinear, has $\kappa\, S(K,K) = G(K,K)$, and satisfies
 $$
   G + \Lambda g = \kappa\,(T + S)
   \quad\Longleftrightarrow\quad

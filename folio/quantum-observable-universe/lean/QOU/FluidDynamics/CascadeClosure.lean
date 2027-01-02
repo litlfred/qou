@@ -180,16 +180,38 @@ theorem transfer_le {a b : K} (hb : 0 ≤ b) (hab : b ≤ a) :
     a * (a ^ 2 - b ^ 2) ≤ a ^ 3 - b ^ 3 := by
   nlinarith [mul_nonneg (pow_nonneg hb 2) (sub_nonneg.2 hab)]
 
+/-- The spectrum falls from the first mode to the second: `[2]^(-5/3) < [1]^(-5/3)`, where
+`c_k` is the inverse cube root of `[k]`. -/
+theorem gap_pos {q p : K} (q0 : 0 < q) (p0 : 0 < p) (hqp : q * p = 1) {c : ℕ → K}
+    (hc3 : ∀ k, 1 ≤ k → c k ^ 3 * qNum q p k = 1) : c 2 ^ 5 < c 1 ^ 5 := by
+  have h1 : c 1 ^ 3 = 1 := by simpa [qNum] using hc3 1 le_rfl
+  have h2 := hc3 2 (by norm_num)
+  have h2' := le_qNum q0 p0 hqp 2
+  have c1 : c 1 = 1 := by nlinarith [sq_nonneg (c 1 + 1), sq_nonneg (c 1 - 1), sq_nonneg (c 1)]
+  have c2 : 0 < c 2 := by
+    by_contra h
+    rw [not_lt] at h
+    have : c 2 ^ 3 ≤ 0 := by nlinarith [sq_nonneg (c 2), mul_nonneg (sq_nonneg (c 2)) (neg_nonneg.2 h)]
+    push_cast at h2'; nlinarith
+  have c2' : c 2 < 1 := by
+    by_contra h
+    rw [not_lt] at h
+    have : 1 ≤ c 2 ^ 3 := one_le_pow₀ h
+    push_cast at h2'; nlinarith
+  rw [c1, one_pow]
+  exact pow_lt_one₀ c2.le c2' (by norm_num)
+
 /-- **The cascade spectrum, in one statement**: the size of the enstrophy, the order of the
-depth, and the bound on the transfer rate. -/
+depth, the bound on the transfer rate, the gap, and the value `[k] = k` at `q = 1`. -/
 theorem cascade_enstrophy {q p R : K} (hq : 1 < q) (p0 : 0 < p) (hqp : q * p = 1) {N : ℕ}
     (hR2 : 2 ≤ R) (h1 : q ^ N ≤ R) (h2 : R < q ^ (N + 1)) {c b : ℕ → K} (hb : ∀ k, 0 ≤ b k)
     (hc3 : ∀ k, 1 ≤ k → c k ^ 3 * qNum q p k = 1) (hb3 : ∀ k, b k ^ 3 = k) :
     ((N : K) ^ 4 ≤ 16 * R ^ 2 * (∑ k ∈ Icc 1 N, k * c k ^ 2) ^ 3 ∧
       (∑ k ∈ Icc 1 N, k * c k ^ 2) ^ 3 ≤ (N : K) ^ 4) ∧
     (1 < 2 * ((N + 1 : ℕ) * (q - 1)) ∧ N * (q - 1) ≤ R - 1) ∧
-    ∀ x y : K, 0 ≤ y → y ≤ x → x * (x ^ 2 - y ^ 2) ≤ x ^ 3 - y ^ 3 :=
+    (∀ x y : K, 0 ≤ y → y ≤ x → x * (x ^ 2 - y ^ 2) ≤ x ^ 3 - y ^ 3) ∧
+    c 2 ^ 5 < c 1 ^ 5 ∧ ∀ k : ℕ, qNum (1 : K) 1 k = k :=
   ⟨enstrophy_cube_bounds hq.le p0 hqp h1 hb hc3 hb3, depth_bounds hq hR2 h1 h2,
-    fun _ _ => transfer_le⟩
+    fun _ _ => transfer_le, gap_pos (hq.trans' one_pos) p0 hqp hc3, fun k => by simp [qNum]⟩
 
 end QOU.FluidDynamics.CascadeClosure

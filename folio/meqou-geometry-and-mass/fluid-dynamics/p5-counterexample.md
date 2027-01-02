@@ -1,13 +1,13 @@
 Consider the $q \to 1^+$ degeneration of solutions to the $q$-NS model, proposing an anti-parallel vortex-pair scenario in which the limiting flow loses smoothness at a finite time $T^*$.
 
 **The initial data.**
-Configure an anti-parallel vortex pair: two counter-rotating vortex tubes approaching each other by mutual induction. In the $q$-deformed setting, the circulation is quantised at $\Gamma_q = [j]_q[j+1]_q$ with $j = 1/2$, and separation $d$ is measured in units of the :refterm[aether]{#meqou-annexes:aether} grain $\hbar_q = 1 - q^{-1} = (q-1)/q$.
+Configure an anti-parallel vortex pair: two counter-rotating vortex tubes, with a disturbance that varies along the tubes. An [exactly straight pair](#prop:straight-vortex-pair) keeps its distance, so the approach needs the disturbance. In the $q$-deformed setting, the circulation is quantised at $\Gamma_q = [j]_q[j+1]_q$ with $j = 1/2$, and separation $d$ is measured in units of the :refterm[aether]{#meqou-annexes:aether} grain $\hbar_q = 1 - q^{-1} = (q-1)/q$.
 
 **Phase 1: conjectured $q$-deformed evolution ($q > 1$).**
 Conditional on $q$-NS well-posedness for $q > 1$, each deformed trajectory remains globally smooth, with filament interaction governed by the Hecke channel algebra and short-range core overlap opposed by :refterm[quantum pressure]{#quantum-pressure} $Q_q$ at scale $d_{\min} \sim \hbar_q > 0$.
 
 **Phase 2: the $q \to 1^+$ degeneration.**
-As $q \to 1^+$, the grain scale $\hbar_q \to 0$ and quantum pressure $Q_q \to 0$ vanish alongside the unrescaled viscosity $\nu_q = (q-1)/(2q) \to 0$ (landing in the inviscid Euler limit unless rescaled to the physical unit layer). The conjecture posits that without quantum pressure to arrest mutual induction, the limiting cores collide at a finite time $T^*$.
+As $q \to 1^+$, the grain scale $\hbar_q \to 0$ and quantum pressure $Q_q \to 0$ vanish alongside the unrescaled viscosity $\nu_q = (q-1)/(2q) \to 0$ (landing in the inviscid Euler limit unless rescaled to the physical unit layer). The conjecture posits that without quantum pressure to arrest the approach, the limiting cores of suitable disturbed data collide at a finite time $T^*$.
 
 **Phase 3: conjectured singular-set structure.**
 At the posited collision time $T^*$, the conjecture proposes that vorticity concentrates along a one-dimensional collision segment $\Sigma$:

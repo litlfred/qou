@@ -20,7 +20,7 @@ open Set MeasureTheory
 /-- **The lower bound `c / (T - t)` forces the time integral to diverge**: no function above
 it is integrable up to `T`. -/
 theorem not_integrable_of_rate {ω : ℝ → ℝ} {c T : ℝ} (hc : 0 < c) (hT : 0 < T)
-    (h : ∀ t ∈ Ico 0 T, c / (T - t) ≤ ω t) : ¬ IntegrableOn ω (Ico 0 T) := by
+    (h : ∀ t ∈ Ico 0 T, c / (T - t) ≤ ω t) : ¬ MeasureTheory.IntegrableOn ω (Ico 0 T) := by
   intro hω
   have hmeas : AEStronglyMeasurable (fun t : ℝ => (t - T)⁻¹) (volume.restrict (Ico 0 T)) :=
     ((measurable_id.sub_const T).inv).aestronglyMeasurable

@@ -3,7 +3,6 @@ Copyright (c) 2027 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import QOU.QuantumGroup.PodlesFields
-import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # No Weitzenböck identity with a left-linear Laplacian on quantum `SU(2)` (bean qou-vr0o)
@@ -11,8 +10,8 @@ import Mathlib.RingTheory.TensorProduct.Basic
 `R` is a commutative ring and `q` a unit. Let `X₊ = raise` and `X₋ = lower` on `O_q(SU(2))`, and
 let `E` be the algebra of constant endomorphisms of a free spinor module. A Dirac operator with
 Clifford elements `c₊`, `c₋` has the second-order weight-zero part
-`X₋X₊ ⊗ c₋c₊ + X₊X₋ ⊗ c₊c₋`. A Laplacian that contracts the two derivatives with a left-linear
-metric has the second-order weight-zero part `(g₁ X₋X₊ + g₂ X₊X₋) ⊗ 1`.
+`X₋X₊ · c₋c₊ + X₊X₋ · c₊c₋`. A Laplacian that contracts the two derivatives with a left-linear
+metric has the second-order weight-zero part `g₁ X₋X₊ + g₂ X₊X₋`.
 
 * `clifford_symbol`: if the two differ by a term of order zero, then
   `c₋c₊ + q² c₊c₋ = g₁ + q² g₂`.
@@ -26,7 +25,6 @@ set_option autoImplicit false
 
 namespace QOU.QuantumGroup.SUq2LeftLaplacian
 
-open TensorProduct
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 open QOU.QuantumGroup.PodlesStrongGrading QOU.QuantumGroup.PodlesSpinorModule
 open QOU.QuantumGroup.PodlesSpinorDirac QOU.QuantumGroup.PodlesFields
@@ -54,44 +52,49 @@ theorem counit_lower_raise_beta_gamma :
     PodlesSpinorDirac.field_gamma]
   simp [counit, diagCharAlgHom]
 
-variable {E : Type*} [Ring E] [Algebra R E]
+/-! The operators on spinors live in an `R`-algebra `D` that contains the functions through `i`
+and the constant endomorphisms through `j`, with an evaluation `ev` at the counit. The case of
+the page is `D = O_q(SU(2)) ⊗ E`. -/
+
+variable {E D : Type*} [Ring E] [Algebra R E] [Ring D] [Algebra R D]
 
 /-- **The Clifford relation that a left-linear Laplacian forces.** If the second-order
 weight-zero part of the squared Dirac operator minus that of the Laplacian is multiplication by
-an element `C` of `O_q(SU(2)) ⊗ E`, then `c₋c₊ + q² c₊c₋ = g₁ + q² g₂`. -/
-theorem clifford_symbol {a b : E} {g₁ g₂ : R} {C : OqSU2 R q ⊗[R] E}
+an element `C`, then `c₋c₊ + q² c₊c₋ = g₁ + q² g₂`. -/
+theorem clifford_symbol {i : OqSU2 R q →ₐ[R] D} {j : E →ₐ[R] D} {ev : D →ₐ[R] E}
+    (hi : ∀ x, ev (i x) = counit q x • (1 : E)) (hj : ∀ s, ev (j s) = s)
+    {a b : E} {g₁ g₂ : R} {C : D}
     (h : ∀ x ∈ F q 0,
-      lower q (raise q x) ⊗ₜ[R] (b * a) + raise q (lower q x) ⊗ₜ[R] (a * b)
-          - (g₁ • lower q (raise q x) + g₂ • raise q (lower q x)) ⊗ₜ[R] (1 : E)
-        = (x ⊗ₜ[R] (1 : E)) * C) :
+      i (lower q (raise q x)) * j (b * a) + i (raise q (lower q x)) * j (a * b)
+          - i (g₁ • lower q (raise q x) + g₂ • raise q (lower q x)) = i x * C) :
     b * a + ((q ^ 2 : Rˣ) : R) • (a * b) = (g₁ + ((q ^ 2 : Rˣ) : R) * g₂) • (1 : E) := by
   have hC : C = 0 := by
     have h1 := h 1 (by simpa [mono, wordWt] using mono_mem (R := R) q [])
-    simpa [PodlesSpinorDirac.field_one, ← Algebra.TensorProduct.one_def] using h1.symm
-  have h2 := h _ (beta_gamma_mem q)
-  rw [raise_lower_zero q (beta_gamma_mem q), hC, mul_zero] at h2
-  have h3 := congrArg (fun y => TensorProduct.lid R E ((counit q).toLinearMap.rTensor E y)) h2
-  simp only [map_sub, map_add, LinearMap.rTensor_tmul, TensorProduct.lid_tmul, map_smul,
-    AlgHom.toLinearMap_apply, counit_lower_raise_beta_gamma, map_zero] at h3
+    simpa [PodlesSpinorDirac.field_one] using h1.symm
+  have h3 := congrArg ev (h _ (beta_gamma_mem q))
+  rw [raise_lower_zero q (beta_gamma_mem q), hC, mul_zero] at h3
+  simp only [map_sub, map_add, map_mul, hi, hj, map_smul, counit_lower_raise_beta_gamma,
+    map_zero, smul_mul_assoc, one_mul] at h3
   have h4 := congrArg (fun y => (q : R) • y) h3
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by simp
-  simp only [smul_sub, smul_add, smul_smul, smul_eq_mul, smul_zero, sub_eq_zero] at h4
+  simp only [smul_sub, smul_add, smul_smul, smul_zero, sub_eq_zero, ← add_smul] at h4
   have e1 : (q : R) * (((q ^ 2 : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)) = ((q ^ 2 : Rˣ) : R) := by
     linear_combination ((q ^ 2 : Rˣ) : R) * hq
   have e2 : (q : R) * (g₁ * ((q⁻¹ : Rˣ) : R) + g₂ * (((q ^ 2 : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)))
       = g₁ + ((q ^ 2 : Rˣ) : R) * g₂ := by
     linear_combination (g₁ + ((q ^ 2 : Rˣ) : R) * g₂) * hq
-  rwa [hq, one_smul, e1, e2] at h4
+  simpa only [hq, one_smul, e1, e2] using h4
 
 /-- **No Weitzenböck identity with a left-linear Laplacian.** With `c₊² = 0`, an identity
 `D² = Laplacian + (order zero)` forces `(q² - 1) (g₁ + q² g₂)² = 0`. -/
-theorem no_left_laplacian {a b : E} (ha : a * a = 0) {g₁ g₂ : R} {C : OqSU2 R q ⊗[R] E}
+theorem no_left_laplacian {i : OqSU2 R q →ₐ[R] D} {j : E →ₐ[R] D} {ev : D →ₐ[R] E}
+    (hi : ∀ x, ev (i x) = counit q x • (1 : E)) (hj : ∀ s, ev (j s) = s)
+    {a b : E} (ha : a * a = 0) {g₁ g₂ : R} {C : D}
     (h : ∀ x ∈ F q 0,
-      lower q (raise q x) ⊗ₜ[R] (b * a) + raise q (lower q x) ⊗ₜ[R] (a * b)
-          - (g₁ • lower q (raise q x) + g₂ • raise q (lower q x)) ⊗ₜ[R] (1 : E)
-        = (x ⊗ₜ[R] (1 : E)) * C) :
+      i (lower q (raise q x)) * j (b * a) + i (raise q (lower q x)) * j (a * b)
+          - i (g₁ • lower q (raise q x) + g₂ • raise q (lower q x)) = i x * C) :
     ((((q ^ 2 : Rˣ) : R) - 1) * (g₁ + ((q ^ 2 : Rˣ) : R) * g₂) ^ 2) • (1 : E) = 0 := by
-  have hs := clifford_symbol q h
+  have hs := clifford_symbol q hi hj h
   set t := ((q ^ 2 : Rˣ) : R)
   set κ := g₁ + t * g₂
   have h1 : a * b * a = κ • a := by

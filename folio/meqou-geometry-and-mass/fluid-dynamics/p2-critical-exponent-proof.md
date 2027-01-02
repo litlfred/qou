@@ -8,4 +8,8 @@ Below the cut-off the deformed integers differ from the ordinary ones by at most
 
 *Item 3.* Put $x^3 = [k+1]_q$ and $y^3 = [k]_q$, so $0 \le y \le x$. The claim is $x\,(x^2 - y^2) \le x^3 - y^3$, that is $y^2 (x - y) \ge 0$.
 
+*Item 4.* Here $[1]_q = 1$ and $[2]_q = q + q^{-1} \ge 2$, so $[2]_q^{-5/3} < 1$.
+
+*Item 5.* At $q = 1$ every one of the $k$ terms of $[k]_q$ is $1$.
+
 By item 2, $N$ lies between two positive multiples of $(q-1)^{-1}$ once $q$ is close to $1$, and item 1 then gives the order of $S$. $\square$

@@ -1,6 +1,6 @@
 Let $R$ be a commutative ring and $q \in R$ a unit. Let $X_+$ and $X_-$ be the raising and lowering fields on $\mathcal{O}_q(SU(2))$, as in [the Podleś spinor curvature](#prop:podles-spinor-curvature-trace), and let $F_0$ be the functions of weight $0$. Let $E$ be an $R$-algebra, the constant endomorphisms of a free spinor module, and let $c_+, c_- \in E$ be the Clifford elements of the two horizontal one-forms, with $c_+^2 = 0$. Let $g_1, g_2 \in R$ and put $\kappa = g_1 + q^2 g_2$.
 
-Suppose that on $F_0$ the second-order part of the squared Dirac operator minus that of the Laplacian has order zero: there is $C \in \mathcal{O}_q(SU(2)) \otimes E$ with
+Suppose that on $F_0$ the second-order part of the squared Dirac operator minus that of the Laplacian has order zero: there is an element $C$ of $D = \mathcal{O}_q(SU(2)) \otimes E$ with
 $$
   X_-X_+x \otimes c_-c_+ + X_+X_-x \otimes c_+c_- - (g_1\, X_-X_+ + g_2\, X_+X_-)\,x \otimes 1 = (x \otimes 1)\, C
   \qquad (x \in F_0).
