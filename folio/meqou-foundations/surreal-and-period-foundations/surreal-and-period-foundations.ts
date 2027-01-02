@@ -22,6 +22,8 @@ export default chapter({
         "q-affine-syracuse-lift-proof",
         "q-affine-bounded-window",
         "q-affine-bounded-window-proof",
+        "q-affine-convergence",
+        "q-affine-convergence-proof",
       ],
     }),
     section({

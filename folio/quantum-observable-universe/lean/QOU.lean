@@ -16379,6 +16379,11 @@ import QOU.Transcendental.Observations.StarPlaquetteCoulomb
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral
+import QOU.Transcendental.Observations.QCollatzConvergence
+import QOU.Transcendental.Observations.QCollatzConvergence.Backward
+import QOU.Transcendental.Observations.QCollatzConvergence.Curve
+import QOU.Transcendental.Observations.QCollatzConvergence.Degree
+import QOU.Transcendental.Observations.QCollatzConvergence.Region
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical
 import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdLtTwo
