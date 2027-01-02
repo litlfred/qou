@@ -39,4 +39,4 @@ $$
 
 **Physical significance**
 
-Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, which is assumed to be the weak vertex. That trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ depends on the weak vertex alone rather than on the daughter channel. Lepton-flavour differences enter exclusively through the daughter mass in the kinematic phase-space factor $f(m_\ell^2 / m_\tau^2)$.
+Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ depends on the weak vertex alone rather than on the daughter channel. Lepton-flavour differences enter exclusively through the daughter mass in the kinematic phase-space factor $f(m_\ell^2 / m_\tau^2)$.

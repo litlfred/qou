@@ -22,6 +22,6 @@ $$
 t\,\sigma - t^{-1}\sigma^{-1} \;=\; (t - t^{-1})(t + t^{-1})\, P_L .
 $$
 
-So the choice of which crossing carries the weight, left open in [the force–knot identification](#rem:force-knot-identification), is the same choice as the left line.
+So the choice of which crossing carries the weight, left open in [the force-carrier identification](#rem:force-knot-identification), is the same choice as the left line.
 
 The knot-level scope of this statement and the origin of the definition of $W$ are discussed in [the weak-vertex scope remark](#meqou-empirics:rem:weak-vertex-left-projector-scope).
