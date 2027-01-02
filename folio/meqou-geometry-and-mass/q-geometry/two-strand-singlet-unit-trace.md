@@ -10,7 +10,7 @@ So $V_-$ is the image of $\mathrm{coev}_A \colon \emptystrand \to A \otimes A$, 
 $$
   (a + bP_1)(a + bP_2)\,P_1 \;=\; P_2 P_1 .
 $$
-The left side is $(a^2 + ab\,\delta + b^2)\,P_1 + ab\,P_2P_1$, and $P_1$ and $P_2P_1$ are linearly independent: by the snake identities a relation $x P_1 + y P_2P_1 = 0$ gives $x P + y\,\mathrm{id} = 0$ in $E$, and $P = \delta e_-$ with $\delta \neq 0$. So $ab = 1$ and $\delta = -(a^2 + a^{-2})$. The eigenvalues of $c_{A,A}$ are then $a$ and $a + b\,\delta = -a^{-3}$, with ratio $-a^{4}$. This has to be $-q^2$, so $a^2 = \pm q$, that is $u^2 = \pm q$, with two cases:
+The left side is $(a^2 + ab\,\delta + b^2)\,P_1 + ab\,P_2P_1$, and $P_1$ and $P_2P_1$ are linearly independent: by the snake identities a relation $x P_1 + y P_2P_1 = 0$ gives $x P + y\,\mathrm{id} = 0$ in $E$, and $P = \delta e_-$ with $\delta \neq 0$. So $ab = 1$ and $\delta = -(a^2 + a^{-2})$. The eigenvalues of $c_{A,A}$ are then $a$ and $a + b\,\delta = -a^{-3}$, with ratio $-a^{4}$. This has to be $-q^2$, so $a^2 = \pm q$, that is $u^2 = \pm q$. Over any commutative ring, $ab = 1$, $\delta = -(a^2 + b^2)$ and the two eigenvalues $a = u^{-1}q$ and $a + b\,\delta = -u^{-1}q^{-1}$ already give $u^4 = q^2$. Over the fraction field there are two cases:
 
 - $u^2 = q$ and $\delta = -[2]_q$. This is the usual quantum $\mathrm{SL}(2)$. Its volume pairing is antisymmetric, and $\dim_q A = +[2]_q$ comes from the pivotal structure, not from this cup and cap.
 - $u^2 = -q$ and $\delta = [2]_q$.
