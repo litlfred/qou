@@ -184,7 +184,14 @@ lean_subkgs() {
   grep -q -- '--boundary-modules' "$kg" && lib+=(--boundary-modules QOU.Transcendental)
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
-  ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
+  # The commit each declaration page names as built: the one the store was compiled
+  # from, which the store records. The site's own commit would be wrong there, and
+  # would change all ~9,400 pages on every build, so every preview stored ~69 MB of
+  # them (2027-01-02, run 53332154682) beside a live site that differs only in it.
+  ref=$(python3 -I -c 'import json,re
+r = str(json.load(open("lean/config.json")).get("ref", ""))
+print(r if re.fullmatch("[0-9a-f]{40}", r) else "")' 2>/dev/null || true)
+  ref=${ref:-${SITE_COMMIT:-$(git rev-parse HEAD)}}
   if [ -f "$SUBKGS" ]; then
     bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --store lean --site "$dest" -- \
       --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ "${lib[@]}" --no-rail | grep -v 'NOT railed' || true
