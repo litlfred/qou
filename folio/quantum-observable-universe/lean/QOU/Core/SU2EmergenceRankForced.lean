@@ -77,7 +77,6 @@ theorem mem_specialUnitary_of_unitary_of_det_one
     {n : Type*} [DecidableEq n] [Fintype n]
     (g : Matrix n n R) (h_dag : g * star g = 1) (h_det : g.det = 1) :
     g ∈ Matrix.specialUnitaryGroup n R := by
-  rw [Matrix.mem_specialUnitaryGroup_iff]
   exact ⟨Matrix.mem_unitaryGroup_iff.mpr h_dag, h_det⟩
 
 variable {N : ℕ} (G : Set (Matrix (Fin N) (Fin N) R))
@@ -175,17 +174,17 @@ section StrandAxioms
 
 open CategoryTheory MonoidalCategory MathlibExt MathlibExt.Noether
 
-universe w v u v₀ u₀
+universe v u v₀ u₀
 
 /-- **`thm:su2-emergence`.** Let `R` be a commutative ring with an involution, let `Y` be a fundamental strand of degree two
 (axioms N0, N1, N2, W2 and W3) seen through a monoidal functor `F` to `R`-modules, and let its fibre be free of rank `N`. Then
 `N = 2`, and a set of `N × N` matrices with `g g† = 1` and `det g = 1` lies in the special unitary group. The rank is item 3 of
 `prop:fundamental-strand-degree`; neither `R` nor the vacuum algebra is assumed to be Noetherian. -/
-theorem su2_emergence_of_fundamental_strand {R : Type w} [CommRing R] [StarRing R]
+theorem su2_emergence_of_fundamental_strand
     {B : Type u₀} [Category.{v₀} B] [MonoidalCategory B] [BraidedCategory B]
     {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] [BalancedCategory C] [Preadditive C] [Linear R C]
-    {T : B ⥤ C} {F : C ⥤ ModuleCat.{w} R} [F.Monoidal] {Y : B} (S : Noether.FundamentalStrand T F Y) (h2 : S.degree = 2)
-    {N : ℕ} (b : Module.Basis (Fin N) R (F.obj (T.obj Y))) (G : Set (Matrix (Fin N) (Fin N) R))
+    {T : B ⥤ C} {F : C ⥤ ModuleCat R} [F.Monoidal] {Y : B} (S : Noether.FundamentalStrand T F Y) (h2 : S.degree = 2)
+    (b : Module.Basis (Fin N) R (F.obj (T.obj Y)))
     (h_dag : ∀ g ∈ G, g * star g = 1) (h_det : ∀ g ∈ G, g.det = 1) :
     N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
   ⟨(fundamental_strand_degree T F S b).1.2.2.1 h2, fun g hg =>
