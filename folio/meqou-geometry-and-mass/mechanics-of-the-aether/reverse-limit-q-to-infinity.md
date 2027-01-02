@@ -67,7 +67,7 @@ The remaining conditions on $(\psi L, \psi B)$ are the images under $\psi$ of th
 
 **Interpretation.** This paragraph is a reading within the framework, not a consequence of the proposition.
 
-If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../../meqou-standard-model/nuclear-interactions/c-from-color-flavor-swap.md).
+If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation, separate from a charge conjugation that acts on colours.
 
 **Diagnostics**
 
