@@ -1,0 +1,15 @@
+Let $X$ be a homogeneous strict nearly Kähler six-manifold, and let $x$ be a point with $\nabla J \ne 0$ at $x$.
+
+**The pair of $X$.** By [items 1 and 2 of the page on infinitesimal automorphisms](#prop:nearly-kahler-local-to-global), the infinitesimal automorphisms at $x$ form a Lie algebra $\mathfrak{g}$ of finite dimension that maps onto $T_x X$, and it is a nearly Kähler pair. By [item 1 of the algebraic page](#prop:nearly-kahler-pairs-of-dimension-six) the isotropy algebra $\mathfrak{h}$ has the dimension $0$, $1$, $2$, $3$, $4$ or $8$.
+
+**The pairs of the models.** The four models are compact and simply connected. Their groups act on them, and so the Lie algebra of each group maps to the algebra of infinitesimal automorphisms at the base point. For the flags, $\mathbb{CP}^3$ and $S^6$ the image is a nearly Kähler pair with an isotropy algebra of dimension $2$, $4$ and $8$. For $S^3 \times S^3$ and the group $\mathrm{SU}(2) \times \mathrm{SU}(2)$ it has the dimension $0$.
+
+**Dimensions $2$, $4$ and $8$.** Let $Y$ be the model with this dimension and $\mathfrak{l}$ the Lie algebra of its group. It is simple, so it maps injectively, and it is the pair of the model. By [item 3 of the algebraic page](#prop:nearly-kahler-pairs-of-dimension-six) there is an isomorphism $\mathfrak{l} \to \mathfrak{g}$ that induces a complex linear homothety of the tangent spaces. By [item 3 of the page on infinitesimal automorphisms](#prop:nearly-kahler-local-to-global), $X$ is a finite quotient of $Y$.
+
+**Dimensions $0$ and $1$.** By [item 2 of the algebraic page](#prop:nearly-kahler-pairs-of-dimension-six), $\mathfrak{g}$ contains a subalgebra $\mathfrak{l} \cong \mathfrak{so}(3) \oplus \mathfrak{so}(3)$ that maps bijectively to $T_x X$, with the standard structure. The Lie algebra of $\mathrm{SU}(2) \times \mathrm{SU}(2)$ with the structure of the model has the same form. So $X$ is a finite quotient of $S^3 \times S^3$.
+
+**Dimension $3$.** By the algebraic page, $\mathfrak{g} \cong \mathfrak{so}(3) \oplus \mathfrak{so}(3) \oplus \mathfrak{so}(3)$, and $\mathfrak{h}$ is the diagonal. The elements with last component $0$ form a subalgebra that meets $\mathfrak{h}$ only in $0$. It has dimension six, so it maps bijectively to $T_x X$, and it is a nearly Kähler pair with isotropy algebra $0$. We continue as in dimension $0$.
+
+**Dimensions $0$ and $1$ do not occur for the full algebra.** In these cases $X$ is a finite quotient of $S^3 \times S^3$, so the algebras of infinitesimal automorphisms at a point of $X$ and of $S^3 \times S^3$ agree. That of $S^3 \times S^3$ has an isotropy algebra of dimension at least $3$: the structure of the model is also preserved by the maps $(p, q) \mapsto (p u^{-1}, q u^{-1})$ with $u \in \mathrm{SU}(2)$, because the formulas for $g$ and $J$ are invariant under simultaneous rotations of $x$ and $y$. This justifies the table.
+
+**Uniqueness.** This is [item 2 of the page of the models](#prop:four-homogeneous-nearly-kahler-models). $\square$

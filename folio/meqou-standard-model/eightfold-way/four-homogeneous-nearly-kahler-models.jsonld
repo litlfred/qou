@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:four-homogeneous-nearly-kahler-models",
+  "kind": "proposition",
+  "title": "The four homogeneous nearly Kähler models",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-four-homogeneous-nearly-kahler-models"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/wolf-gray1968",
+    "references/fukami-ishihara1955",
+    "references/gray1970"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_iff",
+  "text": "four-homogeneous-nearly-kahler-models.md",
+  "provenance": "authored"
+}

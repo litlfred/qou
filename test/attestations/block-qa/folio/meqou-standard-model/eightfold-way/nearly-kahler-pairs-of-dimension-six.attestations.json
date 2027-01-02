@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six",
+    "path": "folio/meqou-standard-model/eightfold-way/nearly-kahler-pairs-of-dimension-six"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c9da7d7bec2f",
+          "ts": "2393e1b7a00a",
+          "lean": "7093e5e40f3b",
+          "lean_statement": "79bae51bb67c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5595103df0f1c7825019b42e1854b54d80330ab",
+        "evidence": "An independent review agent compared items 1 and 2 with IsNearlyKahlerPair.classification, item 3 with unique and item 4 with lieAlgebra and the four example pairs, and found them the same. It checked every step of the written proof. It found one missing step (the complex trace of S_x is 0, torsionDefect_trace), a missing third fact on su(3), and a missing invariance of the scalar product under sigma, and asked for a comparison with the two more rows in Butruille's list. A script checks the nearly Kaehler equations, the isotropy dimension and the Ricci tensor for the examples. It read the statements and headers of the Lean and selected proofs, not all long proofs. Its corrections were applied and were not re-reviewed. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}
