@@ -22,7 +22,7 @@ export default prose({
     "conj:groupoid-hecke-realization",
     "meqou-annexes:rem:sm-gauge-truncation",
     "conj:framed-braid-levi-grading-invariant",
-    "meqou-annexes:conj:sm-colour-stabilizer-action",
+    "meqou-annexes:prop:sm-colour-stabilizer-action",
     "meqou-annexes:ident:strong-cp-nearest-neighbor-su3-coupling",
     "prop:levi-grading-fermat-cubic",
     "meqou-annexes:prose:sm-operator-comparison-tables",

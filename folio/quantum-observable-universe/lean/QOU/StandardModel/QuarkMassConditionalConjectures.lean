@@ -17,7 +17,7 @@ one unproved hypothesis, stated here as a content-bearing class with no instance
   locks hold for the model's Yukawa couplings with one Georgi–Jarlskog Clebsch, the
   `q`-Clebsch `g = -q^{±4}[3]_q`, and charm coefficient `c₁₀ = g²`; at `q = 1` they are the
   classical locks of `HeavyQuarkGeorgiJarlskogBridgeClass`.
-* `ChiralLightQuarkMassLaws` (`conj:chiral-light-quark-mass-laws`): the leading-order chiral
+* `ChiralLightQuarkMassLaws` (`def:chiral-light-quark-mass-laws`): the leading-order chiral
   meson mass laws (Gell-Mann–Oakes–Renner with Dashen's electromagnetic term) hold for the
   model's pion and kaon masses. The strange ratio is not part of it
   (`QOU.StandardModel.StrangeRatioFromKaonPionCore`).
@@ -27,7 +27,7 @@ division, no analysis. Consequences of each class are proved; consistency is sho
 rational model, which is not registered as an instance.
 
 -- Ref: [leitner2026] def:heavy-quark-yukawa-boundary-locks — content block
--- Ref: [leitner2026] conj:chiral-light-quark-mass-laws — content block
+-- Ref: [leitner2026] def:chiral-light-quark-mass-laws — content block
 -/
 
 namespace QOU.StandardModel.QuarkMassConditionalConjectures
@@ -108,7 +108,7 @@ theorem heavyQuarkYukawaBoundaryLocks_consistent :
     down_electron_eq := by norm_num
     charm_lock := by norm_num }
 
-/-- **Conjecture (`conj:chiral-light-quark-mass-laws`).** The model's squared pion and kaon
+/-- **Definition (`def:chiral-light-quark-mass-laws`).** The model's squared pion and kaon
 masses obey the leading-order chiral laws with condensate scale `B` and Dashen
 electromagnetic shift `d_em` (kaon share `ε_em`):
 `M_{π⁰}² = B(m_u + m_d)`, `M_{π⁺}² = B(m_u + m_d) + d_em`,

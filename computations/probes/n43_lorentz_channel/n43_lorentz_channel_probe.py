@@ -7,7 +7,7 @@ Extends ../thomas_half_dirac/thomas_half_probe.py with the scalar channel. Never
 import json
 from pathlib import Path
 import sympy as sp
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 x, y, z = sp.symbols('x y z', real=True)
 m, eps = sp.symbols('m epsilon', positive=True)
@@ -85,5 +85,5 @@ res = {
 for kk, vv in res.items():
     print(kk, ":", vv)
 assert all(res[kk] for kk in res if kk.startswith("P")), "a preregistered claim failed"
-json.dump(q0_stamped(res, 'independent', 'exact sympy Dirac reduction with scalar, vector and tensor channels; never reads q0'),
+json.dump(_WB.stamp_staleness_metadata(q0_stamped(res, 'independent', 'exact sympy Dirac reduction with scalar, vector and tensor channels; never reads q0'), script_path=__file__, engine="sympy", q0_anchor=False),
           open(Path(__file__).parent / "n43-lorentz-channel.witness.json", "w"), indent=1)

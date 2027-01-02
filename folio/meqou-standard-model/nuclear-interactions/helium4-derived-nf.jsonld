@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/rem-helium-hopf-diagram",
     "papers/meqou-standard-model/blocks/def-categorical-neutron"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon",
+  "interprets": "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon",
   "tags": [
     "helium",
     "alpha-particle",

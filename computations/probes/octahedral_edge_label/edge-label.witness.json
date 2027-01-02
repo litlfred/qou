@@ -16,9 +16,12 @@
  "E5_rel_diff": "1.5558e-61",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-25T13:23:53.638594+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:17.150788+00:00",
  "scriptFile": "edge_label_probe.py",
- "scriptHash": "aa2c407ca648",
- "commitSha": "2d5b986f2513eb95e6bbdc6ee3edc60698d60f23"
+ "scriptHash": "dfa526daa421",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }
